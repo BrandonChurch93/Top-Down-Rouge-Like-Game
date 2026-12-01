@@ -584,11 +584,62 @@ def _layout_uses():
             for v in e: walk(v, f)
     for f in sorted(glob.glob(os.path.join(ROOT, 'layouts', '**', '*_upright_phone.json'), recursive=True)):
         rel = os.path.relpath(f, ROOT)
-        if any(p.startswith(('_', 'bad_')) for p in rel.split(os.sep)): continue
+        if any(p.startswith(('_', 'bad_')) for p in rel.split(os.sep)) or len(rel.split(os.sep)) < 3: continue          # a file at the top of layouts/ is a fixture of the pilot, not a screen (RULINGS-G2 P2C-94, point 2)
         try:
             with open(f, encoding='utf-8') as fh: walk(json.load(fh), rel)
         except (OSError, ValueError): pass
     return uses
+
+
+def tab_room(el, shape, RJ=None):
+    """The room of a tab's label in the layout element that draws it: (inner width, size, lines), as the lint
+    (fit_layout) judges it under G2R-13 correction 13: the plate's width less the side room at each side (the
+    element's `pad`, never under the shape's least side room) and less an icon beside the word."""
+    RJ = RJ or _rules(); ins = _tab_rule(RJ, shape)[2]; w = el['box'][2]
+    pad = el.get('pad', RJ.get('label_inset_pt', 8)); pl, pr = (pad, pad) if isinstance(pad, (int, float)) else pad
+    rw = w - max(pl, ins) - max(pr, ins)
+    if el.get('icon') and el.get('icon_side', 'left') != 'top':
+        rw -= _icon_w(el['icon'], el.get('icon_h', round(el['box'][3] * 0.5, 2)))[0] + el.get('gap', 8)
+    return (round(rw, 2), el['size'], el.get('lines', 1))
+
+
+def tab_uses(labels, layouts=None):
+    """G2R-13 correction list (f): a tab key's room comes from the layout that draws it.
+    labels: {tab key: its words}. layouts: [(file, the layout's dict)]; None reads layouts/ (examples left out).
+    -> {key: dict(room, file, el, shape, spare, boxes, uses)}. The text file's rule for a room (its line 12): the
+    upright phone's box; where no upright phone layout draws the key, the iPad's. PROPOSAL (text tools builder): of
+    the boxes of that shape the hardest one stands, the one with the least width to spare beside the word at the
+    box's own size (a set is drawn at 15 pt in one view and at 18 pt in another, so the least width alone would not
+    name it)."""
+    if layouts is None:
+        import glob
+        layouts = []
+        for sh in ('upright_phone', 'ipad'):
+            for f in sorted(glob.glob(os.path.join(ROOT, 'layouts', '**', f'*_{sh}.json'), recursive=True)):
+                rel = os.path.relpath(f, ROOT)
+                if any(p.startswith(('_', 'bad_')) for p in rel.split(os.sep)) or len(rel.split(os.sep)) < 3: continue          # a file at the top of layouts/ is a fixture of the pilot, not a screen (RULINGS-G2 P2C-94, point 2)
+                try:
+                    with open(f, encoding='utf-8') as fh: layouts.append((rel, json.load(fh)))
+                except (OSError, ValueError): pass
+    RJ = _rules(); found = {}
+    def walk(e, f, shape):
+        if isinstance(e, dict):
+            k = e.get('text_key')
+            if k in labels and e.get('role') == 'tab' and 'part' in e and 'box' in e and 'size' in e and e.get('style'):
+                room = tab_room(e, shape, RJ)
+                spare = room[0] - width(labels[k], e['style'], room[1], e.get('weight'), e.get('tracking_em'))
+                found.setdefault(k, {}).setdefault(shape, []).append(dict(room=room, file=f, el=e, shape=shape, spare=spare))
+            for v in e.values(): walk(v, f, shape)
+        elif isinstance(e, list):
+            for v in e: walk(v, f, shape)
+    for f, L in layouts:
+        if isinstance(L, dict) and L.get('shape') in ('upright_phone', 'ipad'): walk(L, f, L['shape'])
+    out = {}
+    for k, by in found.items():
+        us = by.get('upright_phone') or by['ipad']
+        d = dict(min(us, key=lambda u: (round(u['spare'], 2), u['file']))); d['boxes'] = len({u['room'] for u in us}); d['uses'] = len(us)
+        out[k] = d
+    return out
 
 
 _TAB_ROWS = [   # (screen, the keys in the order drawn, the box of the row in pt, lines a label may take in an equal cell, where the box comes from)
@@ -600,9 +651,27 @@ _TAB_ROWS = [   # (screen, the keys in the order drawn, the box of the row in pt
 _STEP_WORDS = {'a': '(a) equal widths at 15 pt', 'b': '(b) label plus the same padding at 15 pt', 'c': '(c) label plus the same padding at {size:g} pt', 'd': '(d) a grid at 15 pt', None: 'none of the four'}
 
 
-def _tab_rows_text(strings):
-    """The section of the fit list on rows of tabs: each row laid by tab_row(), with what was tried before."""
-    o = ['## The rows of tabs (F1, F2, L15)', '',
+def _tab_rows_text(strings, tabs=None):
+    """The section of the fit list on rows of tabs. tabs: tab_uses(); a row whose keys a layout draws is listed with
+    its room from that layout; a row no layout draws is laid by tab_row(), with what was tried before."""
+    tabs = tabs or {}; o = []
+    if tabs:
+        o += ['## Tab keys: the room from the layout that draws the tab', '',
+              'STATED `dk_decisions/round7/lead/g2/RULINGS-G2.md` line 376 (f): `fit-all` takes a tab key\'s room from the layout that draws it. '
+              'MEASURED by `dk.measure.tab_uses()` at this run: the room is the plate\'s width less the side room at each side '
+              '(the element\'s `pad`, never under the shape\'s least side room; correction 13) and less an icon beside the word, at the element\'s size and lines, as the lint judges it. '
+              'The shape is the upright phone; where no upright phone layout draws the key, the iPad (the text file\'s rule for a room, its line 12). '
+              'PROPOSAL (text tools builder): of the boxes of that shape the hardest stands, the one with the least width to spare beside the word at the box\'s own size. '
+              'Whether a set has one size, stands at its kind\'s size and fills its rows is the lint\'s to judge (`--fit-layout`), not this list\'s.', '',
+              '| key | words | layout | shape | plate pt | side room pt | room | word pt | to spare pt | boxes of that shape | the text file\'s room |', '|---|---|---|---|---|---|---|---|---|---|---|']
+        for k, u in tabs.items():
+            r = u['room']; fr = u.get('file_room')
+            o.append(f'| `{k}` | `{u["label"]}` | `{u["file"]}` | {u["shape"].replace("_", " ")} | {u["el"]["box"][2]:g} | {(u["el"]["box"][2] - r[0]) / 2:g} | {r[0]:g}/{r[1]:g}/{r[2]} | {r[0] - u["spare"]:.1f} | {u["spare"]:.1f} | '
+                     f'{u["boxes"]} in {u["uses"]} uses | ' + ('{:g}/{:g}/{}'.format(*fr) if fr else 'none') + ' |')
+        o.append('')
+    left = [row for row in _TAB_ROWS if not all(k in tabs for k in row[1])]
+    if not left: return o
+    o += ['## The rows of tabs (F1, F2, L15)', '',
          '**Re-ruled.** G2R-13 correction 13 (`dk_decisions/round7/lead/g2/RULINGS-G2.md`, 10:16 PM and 10:41 PM MT, Nov 30, 2026) replaces the rule this section lays rows by: a set is at 18 pt or at the floor of 15 pt, '
          'the side room goes from 16 pt down to 8, and a set takes more rows before its letters step down. The rows below are RULINGS-5 L15\'s and are kept as a record until the layouts are rebuilt; '
          'the lint (`--fit-layout`) judges a set of tabs by correction 13 in the layout that draws it.', '',
@@ -610,7 +679,7 @@ def _tab_rows_text(strings):
          f'(a) equal widths at 15 pt, (b) label plus the same padding at 15 pt, none under {_TAB_MIN} pt, the row filling its box, (c) as (b) at 14 pt then 13 pt for every label of the row, '
          '(d) a grid of fewer columns at 15 pt whose rows each fill the width. MEASURED by `dk.measure.tab_row()` in `tab_selected` (Vollkorn Bold, letter spacing 0.02 em; `tab_unselected` sets the same widths). '
          f'MY READING: the {_TAB_MIN} pt floor holds for an equal cell too; in (d) each row is laid by (a), else (b). Tab labels do not grow with Text size (L2), so each row holds at 125% and 150%.', '']
-    for screen, ks, box, nl, src in _TAB_ROWS:
+    for screen, ks, box, nl, src in left:
         try: labels = [strings.get(k)['text'] for k in ks]
         except Exception: continue
         lay = tab_row(labels, box=box, lines=nl); n = len(labels); gaps = _TAB_GAP * (n - 1)
@@ -643,6 +712,7 @@ def fit_all(out_path=None, quiet=False):
     for d_ in strings.pending():
         if d_['what'].startswith('placeholder') and not d_['landed']: pend_ph.setdefault(d_['name'], []).append(d_)
     recs = [(k, strings.get(k)) for k in strings.keys()]
+    tabs = tab_uses({k: (strings.longest(k) if r['kind'] == 'text' else r['text']) for k, r in recs if is_tab_key(k) and r.get('text')})      # correction list (f)
     for k, (t, room, why) in _RULED_NEW.items():
         if k not in {x for x, _ in recs}:
             recs.append((k, dict(key=k, text=t, room=tuple(float(x) for x in room[:2]) + (room[2],), status=f'RULINGS-3 {why}', fills='', line=None, section='', kind='text', new=True, own=True)))
@@ -654,10 +724,16 @@ def fit_all(out_path=None, quiet=False):
         codex = dict(lay=lay, room={k: (c['tab_w'] - 2 * _TAB_PAD, lay['size'], c['lines']) for k, c in zip(_CODEX_TABS, cells)})
     for k, r in recs:
         if r['room'] is None: rows.append(dict(key=k, room=None, line=r['line'])); continue
-        room = r['room']; text_over = None
-        if k in _RULED_ROOM and tuple(room) != tuple(_RULED_ROOM[k][0]):
+        room = r['room']; text_over = None; tu = tabs.get(k)
+        if tu:          # G2R-13 correction list (f): the tab's room is its plate's in the layout that draws it
+            tu['label'] = strings.longest(k); tu['file_room'] = tuple(room)
+            if (round(room[0], 1), room[1], room[2]) != (round(tu['room'][0], 1), tu['room'][1], tu['room'][2]):
+                ruled.append((k, 'G2R-13 correction list (f), correction 13', f'room {room[0]:g}/{room[1]:g}/{room[2]}' + (f' (line {r["line"]})' if r['line'] else ' (its ruling row)'),
+                              f'room {tu["room"][0]:g}/{tu["room"][1]:g}/{tu["room"][2]}, the inside of its tab in `{tu["file"]}`'))
+            room = tu['room']
+        elif k in _RULED_ROOM and tuple(room) != tuple(_RULED_ROOM[k][0]):
             ruled.append((k, _RULED_ROOM[k][1], f'room {room[0]:g}/{room[1]:g}/{room[2]} (line {r["line"]})', 'room {}/{}/{}'.format(*_RULED_ROOM[k][0]))); room = _RULED_ROOM[k][0]
-        if codex and k in codex['room'] and (round(codex['room'][k][0], 1), codex['room'][k][1], codex['room'][k][2]) != (round(room[0], 1), room[1], room[2]):
+        if not tu and codex and k in codex['room'] and (round(codex['room'][k][0], 1), codex['room'][k][1], codex['room'][k][2]) != (round(room[0], 1), room[1], room[2]):
             cr = codex['room'][k]
             ruled.append((k, 'F1, F2, L15 (3)', f'room {room[0]:g}/{room[1]:g}/{room[2]} (line {r["line"]})', f'room {cr[0]:.1f}/{cr[1]:g}/{cr[2]}, the inner width of its tab at {cr[1]:g} pt')); room = (round(cr[0], 2), cr[1], cr[2])
         if k in _RULED_CAPS and '{' + _RULED_CAPS[k] + '}' in r['text']:
@@ -677,7 +753,9 @@ def fit_all(out_path=None, quiet=False):
             ruled.append((k, kl_['ruling'], was_, f'its own longest: `{strings.longest(k)}`' + (f' (the widest of {len(kl_["cases"])} cases read from the plan)' if len(kl_['cases']) > 1 else '')))
         t = text_over or (r['text'] if r.get('own') else strings.longest(k))       # a new key of strings is filled as any other (its blanks at their longest)
         tabkey = is_tab_key(k)
-        if k in uses:      # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
+        if tu:             # the tab's own element, on its own shape
+            el = tu['el']; st = el['style']; src = tu['file']; grows = scales(st, el.get('scales'), el.get('fixed_size'))
+        elif k in uses:    # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
             f, el = max(uses[k], key=lambda fe: width(t, fe[1]['style'], size, fe[1].get('weight'), fe[1].get('tracking_em')))
             st = el['style']; src = f; grows = scales(st, el.get('scales'), el.get('fixed_size'))
             for f2, e2 in uses[k]:
@@ -692,7 +770,7 @@ def fit_all(out_path=None, quiet=False):
         if hud and src is None: grows = False
         other = 'small' if _style(st)['font'] == 'display' else ('button_on_gold' if t.upper() == t else 'item_name')
         d = dict(key=k, line=r['line'], text=t, room=room, style=st, kind=r.get('kind', 'text'), grows=grows, hud=hud, layout=src)
-        sz = {s: size_at(st, size, s, element_scales=grows, shape='upright_phone') for s in SCALES}          # the text file's rooms are the upright phone's
+        sz = {s: size_at(st, size, s, element_scales=grows, shape=tu['shape'] if tu else 'upright_phone') for s in SCALES}          # the text file's rooms are the upright phone's
         if r.get('kind') == 'rank_card':
             # a rank card body: whole stat lines side by side as tags, three spaces apart, wrapping; a tag is not broken
             ls = r['lines']; d['tags'] = len(ls)
@@ -732,7 +810,7 @@ def fit_all(out_path=None, quiet=False):
          f'- Source: `game-plan/GAME-PLAN-text.md`. Keys read: {len(strings.keys())} ({len([d for d in checked if d["kind"] == "text" and d["line"]])} with words, {len([d for d in checked if d["kind"] == "rank_card"])} rank card bodies). '
          f'Rows not parsed: {len(strings.problems())}. Keys added by a ruling and not yet in the file: {len([d for d in checked if not d["line"]])}.',
          '- Each placeholder is filled with its longest value (section 2 of that file), or with a wider word where the plan holds one (listed below); a plural is checked in its longest form. Room is width in pt / size in pt / most lines (STATED, section 1 of that file).',
-         '- Rulings used (STATED, `dk_decisions/round7/lead/RULINGS-3.md`): T1 (what grows with Text size), F1 and F2 (tab labels), F10 (the first-chest lesson). Where the text file does not carry a ruling yet, the ruling is used and the row is listed below.',
+         '- Rulings used (STATED, `dk_decisions/round7/lead/RULINGS-3.md`): T1 (what grows with Text size), F1 and F2 (tab labels), F10 (the first-chest lesson). A tab key\'s room comes from the layout that draws the tab (STATED `dk_decisions/round7/lead/g2/RULINGS-G2.md` line 376 (f)); the table is below. Where the text file does not carry a ruling yet, the ruling is used and the row is listed below.',
          f'- What grows (T1 (1)): reading text in mixed case grows; a capitals label on a button, tab or header, the title, and the HUD\'s numerals and name plate do not. The word on a badge grows (RULINGS-5 L2). In this tool: the style\'s `scales` ({in_file}), or the layout element\'s own `scales`. '
          'PROPOSAL (text tools builder), for keys no layout draws yet: HUD text is every key under `run.hud.` and `run.boss.` that is not a sentence; the sentences there (land rule lines, `run.boss.escaped`) are captions and grow.',
          '- Size at 125% and 150%: the room\'s size times 1.25 and 1.5 for a key that grows; the same size for one that does not. The room\'s width stays.',
@@ -790,7 +868,7 @@ def fit_all(out_path=None, quiet=False):
         o += ['| key | ruling | the text file says | checked as |', '|---|---|---|---|']
         for k, why, was, now_ in ruled: o.append(f'| `{k}` | {why} | {esc(was)} | {esc(now_)} |')
         o.append('')
-    o += _tab_rows_text(strings)
+    o += _tab_rows_text(strings, tabs)
     o += ['## Keys a layout draws at another size than the room gives', '',
           'The room\'s size is the plan\'s; the layout decides in the end. Listed so the two can be brought together.', '']
     if not size_diff: o += ['None.', '']
@@ -836,11 +914,13 @@ def fit_all(out_path=None, quiet=False):
               f'{len(probs)} rows not parsed; wrote {out_path}')
         for d in sorted(missed, key=lambda d: (d['line'] or 10 ** 6)):
             print(f'   MISS  {d["key"]}  room {rm(d)}  {d["style"]}  grows {d["grows"]}  lines {d["n"][1]}/{d["n"][1.25]}/{d["n"][1.5]} of {d["room"][2]}  widest {d["wide"][1]:.1f}/{d["wide"][1.25]:.1f}/{d["wide"][1.5]:.1f} pt')
-    return dict(checked=len(checked), bad=bad, missed=missed, plus1=plus1, grow=grow, problems=probs, rows=rows, wider_names=wider_names, ruled=ruled, codex=codex)
+    return dict(checked=len(checked), bad=bad, missed=missed, plus1=plus1, grow=grow, problems=probs, rows=rows, wider_names=wider_names, ruled=ruled, codex=codex, tabs=tabs)
 
 
 # ---------------------------------------------------------------------------------------------- --fit-layout
 
+OWN_WORDS = 'own_words'      # P2C-71: the element's mark for a box a ruling sizes to its own words
+_RULING_NAME = re.compile(r'\b(P2C-\d+(?: \([a-z]\))?|P2-\d+|G2R-\d+[a-z]?|RULINGS-[A-Z0-9]+|LR\d+|correction \d+)')      # how a note names a ruling
 _PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')     # as compose.py: these labels keep 8 pt each side on a plate
 _TAB_INSET = 16      # RULINGS-5 L15 (1): a tab's label stood at least 16 pt from each edge of its plate (re-ruled: see _tab_rule)
 # G2R-13 correction 13 with its line "Rows", G2R-13a points 6 and 15 (STATED dk_decisions/round7/lead/g2/RULINGS-G2.md): a tab's
@@ -902,7 +982,11 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     A miss: a line wider than the room, more lines than allowed, or the lines taller than the box. Type is never
     made smaller to pass. A file with "text_scale" at its top is laid out for that size and is checked at that size
     only. longest=True also counts as a miss a key that does not fit when its blanks hold their longest values.
-    -> dict(file, texts, misses=[...], warns=[...], scales). Prints one line for each miss."""
+    P2C-71: an element marked `"own_words": true` is a box a ruling sizes to its own words (a land's plaque is as wide
+    as its land's name). The longest values are not put into it; it is checked against the words the layout gives it.
+    The mark is allowed only where the element's "note" names the ruling; without one it is a miss. `false` is the
+    same as not written; any other value is a miss.
+    -> dict(file, texts, misses=[...], warns=[...], scales, own_words=[...]). Prints one line for each miss."""
     try: from dk import strings
     except ImportError: import strings
     with open(path, encoding='utf-8') as f: L = json.load(f)
@@ -912,7 +996,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     pair = bool(RJ.get(PAIR_KEY))
     own = L.get('text_scale')
     scales_ = list(text_scales) if text_scales else ([float(own)] if own else [1, 1.25, 1.5])
-    texts = []; misses = []; warns = []; tabs = []
+    texts = []; misses = []; warns = []; tabs = []; marked = []
     def walk(el, trail):
         if not isinstance(el, dict): return
         nm = el.get('name') or el.get('text_key') or el.get('name_id') or el.get('role') or '?'
@@ -973,6 +1057,14 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         except strings.Unfilled as e:
             words = str(el['text']) if 'text' in el else strings.longest(key)
             warns.append(dict(file=path, element=who, at=None, what='drawn', words=words, why=f'a blank is left unfilled ({e}); measured with "{words}"'))
+        if el.get(OWN_WORDS, False) is not False:          # P2C-71; false is the same as not written (as compose.py reads it)
+            if el[OWN_WORDS] is not True: misses.append(dict(file=path, element=who, at=None, what='rule', words=words, why=f'P2C-71: "{OWN_WORDS}" is true or false; this one is {el[OWN_WORDS]!r}'))
+            else:
+                ruling = ', '.join(dict.fromkeys(_RULING_NAME.findall(str(el.get('note', '')))))
+                marked.append(dict(file=path, element=who, words=words, key=key, ruling=ruling or None))
+                if not ruling: misses.append(dict(file=path, element=who, at=None, what='rule', words=words,
+                                                  why=f'P2C-71: "{OWN_WORDS}" is allowed only where a ruling sizes a box to its own words, and the element\'s "note" names that ruling (as `P2C-50 (b)`); this one has no such note'))
+                long_words = None          # the box holds its own words only: the longest values are not put into it
         if (el.get('role') == 'badge' or str(el.get('part', '')).split('.')[0] == 'badge') and not scales(el['style'], el.get('scales'), el.get('fixed_size')):
             warns.append(dict(file=path, element=who, at=None, what='rule', words=words, why='RULINGS-5 L2: the word on a badge grows with Text size, and its plate with it; this one is set not to grow'))
         for s in scales_:
@@ -1013,7 +1105,8 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     if not quiet:
         pc = lambda s: f'{s * 100:g}%'
         print(f'{path}: {len(texts)} texts at ' + ', '.join(pc(s) for s in scales_) + (f' (the file is laid out for {pc(float(own))})' if own and not text_scales else '')
-              + f': {len(misses)} miss{"es" if len(misses) != 1 else ""}' + (f', {len(warns)} to look at' if warns else '') + (f', {len(notes)} old blank name{"s" if len(notes) != 1 else ""}' if notes else ''))
+              + f': {len(misses)} miss{"es" if len(misses) != 1 else ""}' + (f', {len(warns)} to look at' if warns else '') + (f', {len(notes)} old blank name{"s" if len(notes) != 1 else ""}' if notes else '')
+              + (f', {len(marked)} box{"es" if len(marked) != 1 else ""} marked "{OWN_WORDS}"' if marked else ''))
         for key_, old_, new_ in notes:
             print(f'  NOTE: {path}: `{key_}` is filled with the old blank `{old_}=`; the new one is `{new_}=` ({strings.get(key_).get("pending") or strings.get(key_).get("new")}). It fills while the key is pending and fails once the text file carries it')
         for tag, lst in (('MISS', misses), ('LOOK', warns)):
@@ -1022,7 +1115,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
                 bx = f' box {[round(v, 2) for v in m["box"]]}, {m["style"]} {m["size"]:g}' + (' (grows)' if m['grows'] else ' (does not grow)') + ':' if 'box' in m else ':'
                 wd = f' "{m["words"]}"' if m.get('words') or 'box' in m else ''
                 print(f'  {tag}{at}{lv}: {m["element"]}:{wd}{bx} {m["why"]}')
-    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_, notes=notes)
+    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_, notes=notes, own_words=marked)
 
 
 # ---------------------------------------------------------------------------------------------- --card-bodies
@@ -1156,10 +1249,13 @@ def main(argv):
             if a == '--text-scale': ts = [float(next(it))]
             elif not a.startswith('--'): rest.append(a)
         if not rest: print('give one layout file or more: python3 -m dk.measure --fit-layout layouts/x_upright_phone.json'); return 2
-        bad = 0
+        bad = 0; marked = []
         for p in rest:
-            try: bad += len(fit_layout(p, ts, '--longest' in argv)['misses'])
+            try: r = fit_layout(p, ts, '--longest' in argv); bad += len(r['misses']); marked += r['own_words']
             except (OSError, ValueError) as e: print(f'{p}: could not be read: {e}'); bad += 1
+        if marked:          # P2C-71: the run's report lists every marked box by layout and name, with their count
+            print(f'Boxes marked "{OWN_WORDS}" (P2C-71: sized to their own words by a ruling; the longest values are not put into them): {len(marked)} in {len({d["file"] for d in marked})} layout{"s" if len({d["file"] for d in marked}) != 1 else ""}')
+            for d in marked: print(f'  OWN: {d["file"]}: {d["element"]}: "{d["words"]}"' + (f' ({d["ruling"]})' if d['ruling'] else ' (no ruling named in its note: a MISS above)'))
         return 1 if bad else 0
     if len(argv) >= 3:
         t, st, size = argv[0], argv[1], float(argv[2]); print(f'{width(t, st, size):.2f} pt wide, capitals {cap_height(st, size):.2f} pt')

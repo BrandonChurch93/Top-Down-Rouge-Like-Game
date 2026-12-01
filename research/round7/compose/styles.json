@@ -380,8 +380,8 @@
    "glow": false
   },
   "ahead": {
-   "filter": "grayscale(1) brightness(.94)",
-   "_note": "P2C-47 point 2 (Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. Painted ahead: cool white (220, 219, 221); travelled: warm cream (249, 234, 196) (THIRD-LIST T8, MEASURED by the comparer)."
+   "filter": "grayscale(1) brightness(1.23)",
+   "_note": "RULINGS-G2 P2C-67 (c) (4:57 AM MT, Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. The kit's travelled dash is rgb(244, 177, 7) (MEASURED by proof/check_p2c47.py), and through 1.23 it is rgb(220, 220, 220) (MEASURED by the same proof, line C1); painted ahead: cool white (220, 219, 221) (THIRD-LIST T8, MEASURED by the comparer). P2C-47 point 2's 0.94 is void: it started from the cream (249, 234, 196), which is not the kit's dash."
   },
   "lag ghost": {
    "filter": "saturate(.35) brightness(1.5)",

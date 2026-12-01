@@ -460,3 +460,57 @@ three Text sizes (`section_head`, `notice`, `button_w`, `header`), and by the co
   `screens/resume_panel.py` is the STAND-IN). Not built in this stamp: the head's room must give way only where
   the word's line meets the X's box, and `w.head_h` and the panel must then agree on it. For the end read.
 - Still waiting on the compose tool's `"as_label"` (Store 3:33 AM MT, Upgrades 2:47 AM MT).
+
+## The sixth stamp: the Stable's asks of P2C-65
+
+- Stable, after 4:50 AM MT (P2C-65, 4:35 AM MT): (1) (d) a tapped row plate down to `S.row_min`. Built:
+  `low=True` on `w.row_plate` and `w.row_plate_h`. The default is unchanged, so no other list moves.
+  (2) (f) the turning thing with no plinth. Built: `w.turning(plinth=False)`, `w.on_floor`; MEASURED by my test
+  equal to the Stable's `stand()`. (3) (a) the tick badge. Lifted as `w.tick_badge(S, cell)`; the Loadout's
+  copy and the two imports of it can go (told: Stable, Loadout).
+- The compose tool builder, 4:53 AM MT: `as_label`, `icon_filter` live. Built: both in `el.KEYS`; `w.button(price=)`
+  marks its word and its figure (Store 3:33 AM MT, Upgrades 2:47 AM MT); `w.R(tone='dim')` sets the dim coin
+  (Results, 4:59 AM MT), `w.L(icon_filter=)`.
+- The lead, after 4:57 AM MT, P2C-67 (f): the kit's names owed, a named hook and no build. Built: `w.KIT_OWED`,
+  `w.kit_piece()`, `w.slot(hud=True)`, `w.pause_box` by the hook. PROPOSAL: a piece that lands is switched in
+  the table by hand, after a count, not by itself the moment the kit holds the id (a new rim or a new plate may
+  ask a new inset). P2C-67 (g): the five PROPOSALS of the fifth stamp are taken.
+- Saves, after 4:55 AM MT: a public name for `chrome._PROMPT_W`. Built: `chrome.PROMPT_W`,
+  `chrome.prompt_widths(S)`. P2C-64 (c) in `chrome.prompt`: the sideways phone's unnamed prompt goes on to the
+  design box. It changes only a prompt that stopped before.
+
+## The seventh stamp: the Close X's room, P2C-71, P2C-72
+
+- The lead, after 4:57 AM MT: the Close X's room in a panel's head (Title, 4:14 AM MT). Built: `w.head_h(...,
+  close_x=True)` (`.x_side`), `w.panel(close_x=True, head=)`, `chrome.modal(head=)`. The head gives way only
+  where the word's line meets the X's band and the word reaches the X. A head a writer already stepped down
+  clear of the X is planned at that step and gives up nothing more. PROPOSAL: the word steps down and is not
+  moved under the X.
+- The text tools builder, 5:12 AM MT, P2C-71: `own_words` and `note` pass through `text()` and `w.L`. Built.
+  `own_words` is in `el.KEYS` since 6:23 AM MT, with `layer` (`face`, `rim`; P2C-67 (b)): the compose tool's
+  `EL_KEYS` has both since 6:17 AM MT (STATED by its builder, 6:18 AM MT; `SCHEMA.md` lines 560 and 561).
+  Asked by Land view (5:27 AM MT) and read by World map (`'own_words' in el.KEYS`).
+- The lead, P2C-72 (d): the header's two-line title on the upright phone. Built in `chrome.header`. PROPOSAL:
+  the two-line box is the whole room between Back and the wallet, less `S.pad - S.pad_min` given up at each
+  side that holds a control, and the words are centred in it; the rule keeps its place under the second line
+  and gives way before the two lines do.
+- The lead, P2C-75: `S.knight_land_h` (live 5:25 AM MT, before this stamp).
+- Land view, 5:27 AM MT, P2C-72 (c): a rules head on a row as high as its line. Built: `row='line'` on
+  `w.section_head` and `w.section_head_h`; MEASURED equal to its `_shead`.
+- The compose tool builder, 5:29 AM MT: the element key `layer` (`face`, `rim`; the two-layer part `tile.art`,
+  P2C-67 (b)) comes with its next move-in. It joins `el.KEYS` then, by hand.
+
+## After the seventh stamp
+
+- The lead, 5:58 AM MT, P2C-85 (a): the Stable's mount as high as its stall on the computer. Built:
+  `w.turning(plinth=False, plate=)`, `w.on_floor(lap_x=)`, `w.PLATE_LAP`. PROPOSAL: the library does not name
+  the shape; where the arrows leave no room it gives a smaller box (`.full` False) and stops under `S.art_min`,
+  so the writer keeps the form under the plate there. P2C-87 (d): the two-line title stays as built.
+- Stable, 6:05 AM MT: a plate row's value capped at half the row breaks the cloth row on two lines on the
+  computer at 150% though label and value hold on one. Built in `_fact_plan`: the value passes half where every
+  label and value of the set then hold on one line.
+- Land view, 6:05 AM MT, on its picture of the two-line title: (1) the rule lies on the plate's rim. Built: no
+  rule under two lines there. (2) The plate's corner rivets show half hidden behind Back and the wallet.
+  MEASURED: the rivets reach 22.3 pt in at 72 pt, the controls stand 12 pt in; so on every upright header since
+  the first stamp. Not changed: clear of the rivets the title loses about 21 pt. Put to the lead as a kit
+  question (PROPOSAL: a header plate with no corner rivets for the phone; as built until then).

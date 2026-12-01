@@ -85,6 +85,10 @@ BUILD_FILE = os.path.join(REPO, 'game-plan', 'BALANCE-build.md')
 # (key, words, room or None, row, the existing key it goes after in the text file, what the row says of it)
 _R6_ACTIONS = ('Move Up', 'Move Down', 'Move Left', 'Move Right', 'Pause', 'Reroll', 'Banish', 'Hold', 'Skip', 'Quick-pick 1', 'Quick-pick 2',
                'Quick-pick 3', 'Previous Tab', 'Next Tab', 'Turn Plinth Left', 'Turn Plinth Right', 'Open Settings')      # STATED GAME-PLAN-settings.md line 234, in its order
+# RULINGS-G2 P2C-85 (e) (5:57 AM MT, Dec 1, 2026): the two actions read `Turn Knight Left` and `Turn Knight Right`; the key names stay
+# (`menu.remap.turn_plinth_left`, `_right`); `GAME-PLAN-settings.md` line 234 changes with them (the lead's, at the integration).
+_R6_ACTION_WORDS = {'Turn Plinth Left': 'Turn Knight Left', 'Turn Plinth Right': 'Turn Knight Right'}
+_R6_ACTION_RULED = 'RULINGS-G2 P2C-85 (e)'
 RULED_NEW = [
     ('run.chest.war_gold', 'War chest: +{amount}', (300, 12, 1), 'R23 (LR356)', 'run.chest.gold', 'One line under the chest summary\'s gold number, only for a war chest; room 300 pt, `fine`, 1 line'),
     ('run.chest.redraw_dim_used', 'Used this run', (300, 12, 2), 'R22 (LR355)', 'run.chest.redraw', 'Reason line under a dimmed Redraw with no charge left; room 300 pt, `fine`, 2 lines'),
@@ -95,13 +99,21 @@ RULED_NEW = [
     ('menu.resume.discard_title', 'DISCARD THIS RUN?', (312, 22, 1), 'M13 (LR390)', 'menu.resume.discard', 'Title of the discard prompt'),
     ('menu.resume.discard_body', 'It cannot be resumed. Your gold and unlocks stay as they are.', (312, 16, 3), 'M13 (LR390)', 'menu.resume.discard_title', 'Body of the discard prompt'),
     ('menu.resume.discard_btn', 'DISCARD', (132, 16, 1), 'M13 (LR390)', 'menu.resume.discard_body', 'Confirm button of the discard prompt'),
-    ('menu.save.play_unsaved', 'Play without saving', (132, 16, 2), 'M32 (LR409)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
+    ('menu.save.play_unsaved', 'PLAY WITHOUT SAVING', (132, 16, 2), 'M32 (LR409); capitals RULINGS-G2 P2C-88 (c)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
     ('menu.map.enter', 'ENTER', (132, 16, 1), 'RULINGS-7 TX5', 'menu.map.lock_place', 'The land\'s action in the World Map\'s land tip (RULINGS-6 M37); opens the Land view; room as `menu.land.start`'),
     ('menu.land.found_named', 'Found here: {weapon}', (312, 16, 2), 'M41 (LR418)', 'menu.land.found_hint', 'Takes the place of `menu.land.found_hint` once the level\'s weapon is revealed'),
     ('menu.stable.equip', 'EQUIP', (102, 32, 1), 'RULINGS-G2 P2-54, P2C-29 (N7, `stable 6`; first RULINGS-6 M64, LR441)', 'menu.stable.equipped',
      'Action of an owned mount that is not equipped: gold `main`. P2C-29: the plate is as wide as the word at `main` and the plate\'s ends ask (`equip_w`, about 148 on the upright phone); P2-22\'s 139 falls. The room is the word\'s own: MEASURED `EQUIP` is 101.7 pt at 32, 102 in whole numbers'),
     ('menu.abandon.action', 'ABANDON', (132, 16, 1), 'RULINGS-G2 P2C-26', 'menu.abandon.title_ride',
      'The action of the Abandon prompt on both of its titles, in place of `menu.common.confirm` (`CONFIRM`): a button that names its act is read without its title. Room as `menu.resume.abandon` (line 331)'),
+    # RULINGS-G2 P2C-88 (d) (6:08 AM MT, Dec 1, 2026): two keys, because one key cannot wear two cases. Words by the lead; the ruling gives no
+    # room, so each room is a PROPOSAL of the text tools builder and says why.
+    ('run.card.tool_cancel', 'Cancel', (86, 12, 1), 'RULINGS-G2 P2C-88 (d)', 'run.card.tool_skip',
+     'The tool plate\'s word while a card is being picked (the level-up and the banish prompt), in mixed case as the tools are; `run.card.cancel` (`CANCEL`) stays for command plates. '
+     'Room PROPOSAL of the text tools builder: the room of the other tool words (`run.card.tool_skip`, line 150)'),
+    ('menu.save.export_code', 'EXPORT CODE', (323, 23, 1), 'RULINGS-G2 P2C-88 (d)', 'menu.save.export_btn',
+     'The gold plate of the prompt for a save that cannot be read (`save_notices/incompatible`), over `PLAY WITHOUT SAVING` and `DELETE SAVE`; `menu.save.export_btn` (`Export code`) stays for the small plates in notices. '
+     'Room PROPOSAL of the text tools builder, by the rule of P2C-61 (e) (the upright phone\'s box in the layout that draws it): MEASURED on `layouts/save_notices/incompatible_upright_phone.json`, 6:35 AM MT, Dec 1, 2026: 323 pt wide at 23, one line (the word is 164.4 pt)'),
     # RULINGS-G2 P2C-43 (2:47 AM MT, Dec 1, 2026): keys the writers asked for. Words by the lead; a room the ruling does not give is a PROPOSAL of the text tools builder and says why.
     ('menu.loadout.mount_line', '{mount} \u2022 {state}', (478, 20, 1), 'RULINGS-G2 P2C-43 (a) (P2C-16)', 'menu.loadout.mount_lock',
      'The Loadout\'s focus line where it holds on one line (iPad, computer): the mount\'s name, the bullet, then `menu.loadout.owned`, `menu.loadout.equipped` or `menu.loadout.mount_lock`. On the two phones the name stands over the state, two lines, no mark, and this key is not drawn. '
@@ -134,14 +146,18 @@ RULED_NEW = [
     ('menu.remap.title', 'REMAP KEYS', None, 'M24 (LR401)', 'menu.settings.choice.delay_s', 'Title of the Remap keys view; the row gives no room'),
     ('menu.remap.primary', 'Primary', None, 'RULINGS-7 TX2 (key: RULINGS-6 M24, LR401; word: M23, LR400)', 'menu.remap.title', 'Head of the first key slot; the row gives no room'),
     ('menu.remap.secondary', 'Secondary', None, 'RULINGS-7 TX2 (key: RULINGS-6 M24, LR401; word: M23, LR400)', 'menu.remap.primary', 'Head of the second key slot; the row gives no room'),
-    ('menu.remap.reset', 'Reset to defaults', None, 'RULINGS-7 TX4 (RULINGS-6 M24, LR401)', 'menu.remap.secondary', 'Fixed outside the scroll; the row gives no room. Takes the place of `menu.settings.key_bindings.reset`, retired by TX4'),
+    ('menu.remap.reset', 'RESET TO DEFAULTS', None, 'RULINGS-7 TX4 (RULINGS-6 M24, LR401); capitals RULINGS-G2 P2C-88 (c)', 'menu.remap.secondary', 'Fixed outside the scroll; the row gives no room. Takes the place of `menu.settings.key_bindings.reset`, retired by TX4'),
     ('menu.remap.capture', 'Press any key, or Esc to cancel', None, 'RULINGS-7 TX4 (RULINGS-6 M24, LR401)', 'menu.remap.reset', 'The small prompt over the view while a slot waits for a key; the row gives no room. Takes the place of `menu.settings.key_bindings.prompt`, retired by TX4'),
-] + [('menu.remap.' + re.sub(r'[^a-z0-9]+', '_', a.lower()), a, None, 'RULINGS-7 TX3 (RULINGS-6 M24, LR401)',
-      'menu.remap.' + (re.sub(r'[^a-z0-9]+', '_', _R6_ACTIONS[i - 1].lower()) if i else 'capture'), 'Action name, row %d of 17 (`GAME-PLAN-settings.md` line 234); the row gives no room' % (i + 1))
+] + [('menu.remap.' + re.sub(r'[^a-z0-9]+', '_', a.lower()), _R6_ACTION_WORDS.get(a, a), None,
+      'RULINGS-7 TX3 (RULINGS-6 M24, LR401)' + ('; words ' + _R6_ACTION_RULED if a in _R6_ACTION_WORDS else ''),
+      'menu.remap.' + (re.sub(r'[^a-z0-9]+', '_', _R6_ACTIONS[i - 1].lower()) if i else 'capture'),
+      'Action name, row %d of 17 (`GAME-PLAN-settings.md` line 234)' % (i + 1)
+      + ('. Words by %s: line 234 writes `%s` and changes with this key; the key\'s name stays' % (_R6_ACTION_RULED, a) if a in _R6_ACTION_WORDS else '')
+      + '; the row gives no room')
      for i, a in enumerate(_R6_ACTIONS)] + [
-    ('menu.remap.tab_keyboard', 'Keyboard', None, 'M26a (in LR403)', 'menu.remap.open_settings', 'Only if M26a stays (an addition Brandon can cut): tab of the keyboard list; the row gives no room'),
-    ('menu.remap.tab_controller', 'Controller', None, 'M26a (in LR403)', 'menu.remap.tab_keyboard', 'Only if M26a stays: tab of the controller list; the row gives no room'),
-    ('menu.remap.capture_pad', 'Press a button, or B to cancel', None, 'M26a (in LR403)', 'menu.remap.tab_controller', 'Only if M26a stays: the capture line of the controller list; the row gives no room'),
+    ('menu.remap.tab_keyboard', 'KEYBOARD', None, 'M26a (in LR403); capitals RULINGS-G2 P2C-88 (c)', 'menu.remap.open_settings', 'Tab of the keyboard list (M26a stays: RULINGS-G2 P2C-67 (e)). The room is the word\'s own inside the tab (the plate less its side rooms), the hardest a layout gives it; the row gives no room'),
+    ('menu.remap.tab_controller', 'CONTROLLER', None, 'M26a (in LR403); capitals RULINGS-G2 P2C-88 (c)', 'menu.remap.tab_keyboard', 'Tab of the controller list (M26a stays: RULINGS-G2 P2C-67 (e)). The room is the word\'s own inside the tab (the plate less its side rooms), the hardest a layout gives it; the row gives no room'),
+    ('menu.remap.capture_pad', 'Press a button, or B to cancel', None, 'M26a (in LR403)', 'menu.remap.tab_controller', 'The capture line of the controller list (M26a stays: RULINGS-G2 P2C-67 (e)); the row gives no room'),
 ]
 
 # RULINGS-7 TX6, ruled in RULINGS-G2 P2C-61 (e): the 28 keys whose ruling row gives no room take the room of the
@@ -176,8 +192,11 @@ TX6_ROOMS = {
     'menu.remap.turn_plinth_left': (572, 26, 2),
     'menu.remap.turn_plinth_right': (572, 26, 2),
     'menu.remap.open_settings': (572, 26, 2),
-    'menu.remap.tab_keyboard': (458, 26, 1),
-    'menu.remap.tab_controller': (458, 26, 1),
+    # The two tabs: the word's own room, the plate of 458 pt less the side room of 8 at each side (measure.tab_room). Ruled by the lead's mail
+    # with P2C-88 (ruled 6:08 AM MT, Dec 1, 2026): a tab key's room is the hardest room any layout gives it. P2C-61 (e) had the plate's width, 458.
+    # dk/tests/text_file_edits_g2.py stops when the layouts give another room.
+    'menu.remap.tab_keyboard': (442, 26, 1),
+    'menu.remap.tab_controller': (442, 26, 1),
     'menu.remap.capture_pad': (321, 20, 4),          # drawn by no layout at 2:56 AM; ruled: the room of menu.remap.capture
 }
 # The style of the box each room was read from (the two tabs are judged by the tab rule, so they are not here); the
@@ -282,6 +301,16 @@ PENDING_TEXT = {
     'run.card.partner_evolves_two': ('Evolves {weapon_a} or {weapon_b}', 'Evolves {base_weapon_a} or {base_weapon_b}', 'RULINGS-G2 P2-60',
                                      {'base_weapon_a': 'weapon_a', 'base_weapon_b': 'weapon_b'}),
 }
+# RULINGS-G2 P2C-88 (c) (6:08 AM MT, Dec 1, 2026): a command plate's word and a tab's word are in capitals. The 17 of its 21 keys
+# that the text file holds; the same words in capitals (the other 4 are new by a ruling and stand in RULED_NEW).
+P2C88 = 'RULINGS-G2 P2C-88 (c)'
+P2C88_CAPS = (('run.card.banish_confirm', 'Banish'), ('run.card.cancel', 'Cancel'), ('run.chest.collect', 'Collect'), ('run.chest.not_now', 'Not now'),
+              ('run.evolve.continue', 'Continue'), ('run.pause.leave_save_btn', 'Save and leave'), ('run.pause.leave_end_btn', 'End the run'),
+              ('run.pause.leave_cancel', 'Cancel'), ('run.pause.restart_btn', 'Restart'), ('run.revive.rise', 'Rise again'), ('run.revive.fall', 'Fall'),
+              ('menu.main.view_victory', 'View victory'), ('menu.settings.key_bindings.label', 'Remap keys'), ('menu.settings.export', 'Export save code'),
+              ('menu.settings.import', 'Import save code'), ('menu.settings.delete', 'Delete save'), ('menu.settings.credits', 'Credits'))
+for _k, _was in P2C88_CAPS:
+    PENDING_TEXT[_k] = (_was, _was.upper(), P2C88 + (' (amends Part 2 `title 9`, P2-26)' if _k == 'menu.main.view_victory' else ''), {})
 
 
 def _target(key):
@@ -514,6 +543,10 @@ KEY_LONGEST = [
     ('menu.upgrades.value_pct', _upgrade_cases('pct', _UP_PCT, lambda x: str(int(round(x * 100)))), 'STATED `BALANCE.md` lines 97 to 110 (Permanent upgrades) and line 1014 (the row "Worth of each permanent rank"): five ranks, rank times the kind\'s worth; no percent kind passes +50% (Health, Pickup range).', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
     ('menu.upgrades.value_armour', _upgrade_cases('s', ('up_armour',), lambda x: f'{x:.1f}'), 'STATED `BALANCE.md` line 103 and line 1014: Armour is 0.6 a rank, 3.0 at rank 5.', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
     ('menu.upgrades.value_healing', _upgrade_cases('s', ('up_healing',), lambda x: f'{x:.1f}'), 'STATED `BALANCE.md` line 104 and line 1014: Healing is +0.1 a second a rank, +0.5 at rank 5.', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
+    ('run.result.survival_bonus', {'n': '3'}, 'STATED `BALANCE.md` line 1007: `quarter_bonus_marks` are three, a quarter, a half and three quarters of the level\'s length; a clear pays the three it has passed.',
+     'RULINGS-G2 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)'),
+    ('run.result.damage_dps', {'dps': '9,999'}, 'No rule caps it. MEASURED in the plan, `BALANCE.md` line 162, the model\'s arithmetic: the whole build\'s ceiling, all six weapons evolved with all upgrades, is 3,960 crowd DPS, and one weapon is a share of it; '
+     'the largest in the sample runs of lines 705 to 722 is 103. Four digits are laid for.', 'RULINGS-G2 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)'),
     ('menu.achievements.reward', _reward_cases, 'STATED `GAME-PLAN-catalogue.md` lines 160 to 168, column Reward ID: the nine rewards an achievement gives.', 'RULINGS-G2 P2C-24'),
 ]
 _BOUND = re.compile(r'Longest: ((?:`\{\w+\}` `[^`]*`(?:, | and )?)+)')

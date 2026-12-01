@@ -81,7 +81,8 @@ _SIZES = {
  'lettering_main_card_w': (0, 218, 0, 0),    # P2-45: on the sideways Main beside a Resume card, the word alone (STATED by the Title writer)
  'action_col_w':  (343, 306, 456, 796),     # the Title's and the Main menu's column of actions, the painted stack (STATED by the Title writer)  # SHARED S2: on the Main menu (MEASURED by the Title writer)
  'knight_l':      (32.1, 32.1, 49.3, 80.0),  # 1 L, the knight's length on screen (STATED BALANCE-feel.md lines 57 to 60); the Results writer's ask
- 'knight_marker_h': (68, 68, 100, 116),    # SHARED S4: the knight marker, one height on the Land view and the World map
+ 'knight_marker_h': (68, 68, 100, 116),    # SHARED S4: the knight marker on the World map (P2C-75: on the computer each screen takes its painting's height)
+ 'knight_land_h': (68, 68, 100, 168),      # P2C-72 (f), P2C-75: the knight on the Land view; the computer's 168 px stands beside a seal of 128 px
  'node_seal':     (52, 56, 92, 128),       # `land_view 1` (menus_b.md line 91): a level's seal across; its number in `number_l`
  'buy_tile':      (94, 94, 120, 160),      # `store 7`: the Buy prompt's picture tile on `well.art` (STATED by the Store writer)
  'prompt_plain_w': (0, 530, 770, 1016),    # SHARED S7: a plain confirm or notice is as wide as its longest line asks, up to this; upright the full column

@@ -45,7 +45,87 @@ def line_for(r, room_text=None):
     what = re.sub(r'[;.]? ?[Tt]he row gives no room\.?', '', r['what'] or '').strip()
     if note: what = (what.rstrip('.') + '. ' if what else '') + note[0].upper() + note[1:]
     room = '%d/%d/%d' % r['room'] if r['room'] else (room_text if room_text is not None else OWED)
-    return '| `%s` | `%s` | %s | %s | %s |' % (r['key'], r['text'], st, room, what.replace('|', '/'))
+    return noted_old('| `%s` | `%s` | %s | %s | %s |' % (r['key'], r['text'], st, room, what.replace('|', '/')))
+
+
+# RULINGS-G2 P2C-94 (a) (6:41 AM MT, Dec 1, 2026): a string's fit is judged by the real measure (check_text_real).
+# Where the old length model of check_text.py refuses a string that the real measure passes, the row's last cell
+# says so with the real widths, as the text file's line 528 does, and the proof stands on the gate, with the old
+# model's refusals on a line of their own.
+OLD_NOTES = {}          # key -> the sentence for the last cell of its row; filled by note_refusals() from a run of the gate
+OLD_MARK = 'old length model'
+FIT_ERR = re.compile(r': \d+ lines at \d+ chars a line, room ')          # a fit refusal among the old check's errors
+
+
+def old_refusals(outdir):
+    """The rows the old length model refuses and the real measure passes, read from the gate's own list of its run
+    (check_text_diff.md in outdir). -> [dict], or None where the list is not there."""
+    try: t = open(os.path.join(outdir, 'check_text_diff.md'), encoding='utf-8').read()
+    except OSError: return None
+    m = re.search(r'^## Old says it does not fit, the real measure says it does: (\d+)\n(.*?)(?=^## |\Z)', t, re.M | re.S)
+    if not m: return None
+    out = []
+    for l in m.group(2).split('\n'):
+        c = re.match(r'^\| (.*?) \| `(.+?)` \| ([\d.]+)/([\d.]+)/(\d+) \| `(.*)` \| (\d+) at (\d+) \((\d+)\) \| (\d+), ([\d.]+), (\w+) \|$', l)
+        if c: out.append(dict(where=c.group(1), key=c.group(2), room=(float(c.group(3)), float(c.group(4)), int(c.group(5))), words=c.group(6), old_n=int(c.group(7)), cpl=int(c.group(8)),
+                              longest=int(c.group(9)), new_n=int(c.group(10)), wide=float(c.group(11)), style=c.group(12)))
+    assert len(out) == int(m.group(1)), 'check_text_diff.md: %s rows said, %d read' % (m.group(1), len(out))
+    return out
+
+
+def old_note(d):
+    """The sentence for a row's last cell."""
+    pl = lambda n: '' if n == 1 else 's'
+    return ('The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds %d characters at %g pt; it makes %d line%s of these words, the longest of %d characters, for a room of %d line%s), '
+            'the real measure passes it (%d line%s, the widest %.1f pt in %s), and the fit is judged by `dk/tests/check_text_real.py` (RULINGS-G2 P2C-94 (a)).'
+            % (d['cpl'], d['room'][1], d['old_n'], pl(d['old_n']), d['longest'], d['room'][2], pl(d['room'][2]), d['new_n'], pl(d['new_n']), d['wide'], measure.face_of(d['style'])))
+
+
+def old_said(d):
+    """One refusal, for the proof's own line."""
+    return ('`%s` in %g/%g/%d (`%s`): the old model makes %d line%s at %d characters a line, the longest of %d; the real measure %d line%s, the widest %.1f pt in `%s`'
+            % (d['key'], d['room'][0], d['room'][1], d['room'][2], d['words'], d['old_n'], '' if d['old_n'] == 1 else 's', d['cpl'], d['longest'], d['new_n'], '' if d['new_n'] == 1 else 's', d['wide'], d['style']))
+
+
+def noted_old(row):
+    """A table row with the sentence of P2C-94 (a) at the end of its last cell, where the old model refuses its key
+    (OLD_NOTES) and the cell does not say so yet."""
+    m = re.match(r'^\| `([^`]+)` \|', row or '')
+    if not m or m.group(1) not in OLD_NOTES or OLD_MARK in row: return row
+    body = row.rstrip(); body = body[:-1].rstrip() if body.endswith('|') else body
+    return body + ('' if body.endswith(('|', '.')) else '.') + ' ' + OLD_NOTES[m.group(1)] + ' |'
+
+
+def gate_refusals(newtext):
+    """Run the gate (check_text_real) on a copy of the plan that holds newtext. -> the rows the old model refuses
+    and the real measure passes (old_refusals), or None."""
+    tmp = tempfile.mkdtemp(prefix='dk_edits_')
+    try:
+        gp = os.path.join(tmp, 'game-plan'); os.makedirs(os.path.join(gp, 'model')); os.makedirs(os.path.join(tmp, 'out'))
+        for f in os.listdir(REPO):
+            if f not in ('game-plan', '.git'): os.symlink(os.path.join(REPO, f), os.path.join(tmp, f))
+        for f in os.listdir(os.path.join(REPO, 'game-plan')):
+            if f not in ('model', 'GAME-PLAN-text.md'): os.symlink(os.path.join(REPO, 'game-plan', f), os.path.join(gp, f))
+        with open(os.path.join(gp, 'GAME-PLAN-text.md'), 'w', encoding='utf-8') as fh: fh.write(newtext)
+        for f in ('check_text.py', 'check_catalogue.py'): shutil.copy(os.path.join(REPO, 'game-plan', 'model', f), os.path.join(gp, 'model', f))
+        subprocess.run([sys.executable, '-B', '-m', 'dk.tests.check_text_real'], cwd=ROOT, capture_output=True, text=True, env=dict(os.environ, DK_REPO=tmp, DK_CHECK_OUT=os.path.join(tmp, 'out')))
+        return old_refusals(os.path.join(tmp, 'out'))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def note_refusals(newtext):
+    """Fill OLD_NOTES from a run of the gate on newtext. -> the refusals."""
+    ref = gate_refusals(newtext) or []
+    for d in ref:
+        if d['where'].startswith('line '): OLD_NOTES[d['key']] = old_note(d)
+    return ref
+
+
+def rows_noted(newtext, ref):
+    """-> (the refusals that are rows of a key, those of them whose row in newtext says so in its last cell)"""
+    ls = newtext.split('\n'); keyed = [d for d in ref if d['where'].startswith('line ')]
+    return keyed, [d for d in keyed if any(l.startswith('| `%s` |' % d['key']) and OLD_MARK in l for l in ls)]
 
 
 def plan():
@@ -102,16 +182,20 @@ def run_checks(newtext, want_keys, base=()):
         with open(os.path.join(gp, 'GAME-PLAN-text.md'), 'w', encoding='utf-8') as fh: fh.write(newtext)
         for f in ('check_text.py', 'check_catalogue.py'): shutil.copy(os.path.join(REPO, 'game-plan', 'model', f), os.path.join(gp, 'model', f))
         env = dict(os.environ, DK_REPO=tmp, DK_CHECK_OUT=os.path.join(tmp, 'out'))
-        r = subprocess.run([sys.executable, '-B', 'game-plan/model/check_text.py'], cwd=tmp, capture_output=True, text=True)
-        e = re.findall(r'^ERRORS:.*$', r.stdout, re.M); c = re.findall(r'^Keys with text:.*$', r.stdout, re.M)
-        errs = _errs(r.stdout); fresh = [x for x in errs if x not in base]; ok &= not fresh and bool(e)
-        res.append('- `python3 game-plan/model/check_text.py` (the plan\'s old check, unchanged; a record, not the gate): exit %d, `%s`, `%s`. ' % (r.returncode, e[-1] if e else 'no ERRORS line', c[0] if c else 'no count line')
-                   + ('It says the same of the file as it stands, with no line added (%s): errors that are new on the copy: %s.' % ('; '.join('`%s`' % x for x in base) or 'no error', '; '.join('`%s`' % x[:160] for x in fresh[:3]) + (' and %d more' % (len(fresh) - 3) if len(fresh) > 3 else '') if fresh else 'none')))
         r = subprocess.run([sys.executable, '-B', '-m', 'dk.tests.check_text_real'], cwd=ROOT, capture_output=True, text=True, env=env)
         e = re.findall(r'^ERRORS:.*$', r.stdout, re.M); c = re.findall(r'^Keys with text:.*$', r.stdout, re.M); ok &= r.returncode == 0
         errs = _errs(r.stdout)
-        res.append('- `python3 -B -m dk.tests.check_text_real` (the plan\'s check, widths in the real typefaces): exit %d, `%s`, `%s`.' % (r.returncode, e[-1] if e else 'no ERRORS line', c[0] if c else 'no count line')
+        res.append('- The gate, `python3 -B -m dk.tests.check_text_real` (the plan\'s check, widths in the real typefaces; a string\'s fit is judged by it, RULINGS-G2 P2C-94 (a)): exit %d, `%s`, `%s`.' % (r.returncode, e[-1] if e else 'no ERRORS line', c[0] if c else 'no count line')
                    + ''.join(' `%s`.' % x[:200] for x in errs[:4]))
+        ref = old_refusals(os.path.join(tmp, 'out')); keyed, said = rows_noted(newtext, ref or []); ok &= ref is not None and len(said) == len(keyed)
+        res.append('- The old length model\'s refusals (an estimate, the first gate and not the last: text file line 27; not the gate), MEASURED in the same run of the gate, which carries the model over unchanged: %s'
+                   % ('not read.' if ref is None else 'none.' if not ref else 'it refuses %d string%s that the real measure passes: %s. %d of the %d rows say so in their last cell.' % (len(ref), '' if len(ref) == 1 else 's', '; '.join(old_said(d) for d in ref), len(said), len(keyed))))
+        r = subprocess.run([sys.executable, '-B', 'game-plan/model/check_text.py'], cwd=tmp, capture_output=True, text=True)
+        e = re.findall(r'^ERRORS:.*$', r.stdout, re.M); c = re.findall(r'^Keys with text:.*$', r.stdout, re.M)
+        errs = _errs(r.stdout); fresh = [x for x in errs if x not in base]; other = [x for x in fresh if not FIT_ERR.search(x)]; ok &= not other and bool(e)
+        res.append('- `python3 game-plan/model/check_text.py` itself (the plan\'s old check, unchanged; a record, not the gate): exit %d, `%s`, `%s`. ' % (r.returncode, e[-1] if e else 'no ERRORS line', c[0] if c else 'no count line')
+                   + 'Its errors on the file as it stands, with no line added: %s. New on the copy: %d refusal%s of its length model (the line above), and errors of any other kind: %s.'
+                   % ('; '.join('`%s`' % x for x in base) or 'none', len(fresh) - len(other), '' if len(fresh) - len(other) == 1 else 's', '; '.join('`%s`' % x[:160] for x in other[:3]) + (' and %d more' % (len(other) - 3) if len(other) > 3 else '') if other else 'none'))
         code = ('import json\nfrom dk import strings\nrn = strings.ruled_new()\n'
                 'print(json.dumps(dict(keys=len(strings.keys()), problems=[list(p[1:]) for p in strings.problems()], '
                 'held=[r["key"] for r in rn if r["in_file"]], same=[r["key"] for r in rn if r["in_file"] and r["file_text"] == r["text"] '
@@ -159,13 +243,14 @@ def main(argv):
     src, rows = plan()
     with_room = [p for p in rows if not p['r']['tx6']]; no_room = [p for p in rows if p['r']['tx6']]          # tx6: the ruling row gave no room; RULINGS-G2 P2C-61 (e) ruled one
     m26 = [p for p in rows if p['r']['row'].startswith('M26a')]
+    note_refusals(added(src, with_room))          # P2C-94 (a): a row the old model refuses says so, with or without --prove
     o = []
     o.append('# Lines to add to `%s` for the keys RULINGS-6 created, as ruled in RULINGS-7 (TX1 to TX6)' % REL)
     o.append('')
     o.append('Written %s by `python3 -B -m dk.tests.text_file_edits_r6%s` (text tools builder). The keys, words, rooms and ruling rows are read from `strings.ruled_new()` in `dk/strings.py`, which holds them letter for letter from `dk_decisions/round7/lead/RULINGS-6.md` and `RULINGS-7.md`. Line numbers are those of the plan clone at commit `%s` (%d lines). Nothing here is applied: the clone is read only for me.'
              % (now(), ' --prove' if prove else '', commit(), len(src) - (1 if src[-1] == '' else 0)))
     o.append('')
-    o.append('Counts, MEASURED by this script: %d new keys (%d `run.`, %d `menu.`); %d have a room in their ruling row (Part A); %d had none and got one by RULINGS-G2 P2C-61 (e): those rows are in `list/text_file_edits_g2.md`, section C, and not here (Part B); %d of those stand only if M26a stays.'
+    o.append('Counts, MEASURED by this script: %d new keys (%d `run.`, %d `menu.`); %d have a room in their ruling row (Part A); %d had none and got one by RULINGS-G2 P2C-61 (e): those rows are in `list/text_file_edits_g2.md`, section C, and not here (Part B); %d of those are the rows of M26a, which stays (RULINGS-G2 P2C-67 (e)).'
              % (len(rows), sum(1 for p in rows if p['r']['key'].startswith('run.')), sum(1 for p in rows if p['r']['key'].startswith('menu.')), len(with_room), len(no_room), len(m26)))
     o.append('')
     o.append('How to apply: for each block, paste its lines, in order, directly after the named line. Work from the bottom of the file up, or by the key named, so the line numbers hold. Each line is a full table row in the file\'s form: key, text, status, room, fills. Every status is `PROPOSAL (RULINGS-6 row, LR number)` or `PROPOSAL (RULINGS-7 TXn ...)`, the mark that the key is new by that ruling. Part A may go in now. Part B and the two edits of Part C wait for their rooms (RULINGS-7 TX6).')
@@ -209,7 +294,7 @@ def main(argv):
     o.append('')
     o.append('- TX1. M19 named the wrong key. `menu.settings.save_status` stays the row\'s label `Save status` (line %s); `Saved in this browser` takes `menu.settings.save_browser`, beside `menu.settings.save_ok` (line %s).' % (strings.get('menu.settings.save_status')['line'], strings.get('menu.settings.save_ok')['line']))
     o.append('- TX2. `menu.remap.primary` `Primary` and `menu.remap.secondary` `Secondary` are confirmed.')
-    o.append('- TX3. The 17 action keys stand as named, `menu.remap.move_up` to `menu.remap.open_settings`; words STATED `game-plan/GAME-PLAN-settings.md` line 234.')
+    o.append('- TX3. The 17 action keys stand as named, `menu.remap.move_up` to `menu.remap.open_settings`; words STATED `game-plan/GAME-PLAN-settings.md` line 234, but for two: `menu.remap.turn_plinth_left` reads `Turn Knight Left` and `menu.remap.turn_plinth_right` reads `Turn Knight Right` (STATED `RULINGS-G2.md` P2C-85 (e); the key names stay, and line 234 changes with them).')
     o.append('- TX4. `menu.remap.reset` and `menu.remap.capture` are the Remap view\'s keys; `menu.settings.key_bindings.reset` and `menu.settings.key_bindings.prompt` are retired in the same edit.')
     o.append('- TX5. `menu.map.enter` `ENTER`, room 132/16/1 as `menu.land.start`: the land\'s action in the World Map\'s land tip (RULINGS-6 M37). It is in Part A. MEASURED: `ENTER` is %.1f pt wide at 16 pt in `button_on_gold`.' % measure.width('ENTER', 'button_on_gold', 16))
     o.append('- TX6. The %d rooms come from the Settings and Remap keys layouts; ruled in RULINGS-G2 P2C-61 (e).' % len(no_room))
@@ -225,10 +310,10 @@ def main(argv):
         base = _errs(_old_check_as_it_stands())
         res, ok1, _ = run_checks(added(src, with_room), {p['r']['key'] for p in with_room}, base); o += res; ok &= ok1
         o.append('')
-        o.append('Result: %s' % ('The copy passes the plan\'s check (`check_text_real`), the old check says nothing new of it, and `dk/strings.py` reads every added row with the ruling\'s words and room. The proof with the %d rows of Part B is in `list/text_file_edits_g2.md`, section E.' % len(no_room) if ok else 'a check failed; see the lines above.'))
+        o.append('Result: %s' % ('PASS on the gate (`check_text_real`, the real measure; RULINGS-G2 P2C-94 (a)). The old check adds no error but the refusals of its length model, each on the line above with the real widths and noted in its row, and `dk/strings.py` reads every added row with the ruling\'s words and room. The proof with the %d rows of Part B is in `list/text_file_edits_g2.md`, section E.' % len(no_room) if ok else 'a check failed; see the lines above.'))
         o.append('')
     with open(OUTFILE, 'w', encoding='utf-8') as fh: fh.write('\n'.join(o))
-    print('%d new keys: %d with a room in their ruling row, %d with a room by P2C-61 (e), listed in text_file_edits_g2.md (%d only if M26a stays); wrote %s%s' % (len(rows), len(with_room), len(no_room), len(m26), OUTFILE, '' if not prove else '; proof ' + ('ok' if ok else 'FAILED')))
+    print('%d new keys: %d with a room in their ruling row, %d with a room by P2C-61 (e), listed in text_file_edits_g2.md (%d of M26a, which stays); wrote %s%s' % (len(rows), len(with_room), len(no_room), len(m26), OUTFILE, '' if not prove else '; proof ' + ('ok' if ok else 'FAILED')))
     return 0 if ok else 1
 
 

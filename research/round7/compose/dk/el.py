@@ -238,9 +238,17 @@ def text(S, box, w, role='body', *, on='dark', tone=None, style=None, align='cen
     """Words in a box. role: a type role of S.t, or a tuple of roles (the first that fits the box is used, so a long
     title steps down: role=('title', 'head')). The size is S.t.<role>; there is no way to give a bare size.
     kind='read' marks a readout (a count, a clock) that must lie inside the design box.
+    own_words=True with note='<the ruling>: why' (P2C-71): this box is sized to its own words by that ruling; the
+    lint checks it with the words it holds and leaves the longest values out. It stops without the note.
     scales=False: words that are a name and no sentence, set in a role that grows (LR327 (1): a boss's name in
     `call`): they keep the role's size at every Text size. True is not taken: the role decides what grows."""
     if scales not in (None, False): raise LayoutError('text(scales=): only False (a name that is no sentence, LR327 (1)); the role decides what grows')
+    if 'own_words' in kw:
+        # P2C-71: a box a ruling sizes to its own words (a land's plaque as wide as its land's name): the lint leaves
+        # the longest values out of it. Only True, and only with note= naming the ruling (as 'P2C-50 (b): ...').
+        if kw['own_words'] is not True: raise LayoutError(f'own_words= is True or is not given (P2C-71), not {kw["own_words"]!r}')
+        if not str(kw.get('note') or '').strip(): raise LayoutError('own_words=True needs note= naming the ruling that sizes this box to its own words (P2C-71), as note=\'P2C-50 (b): ...\'')
+        if OWN_WORDS not in KEYS: del kw['own_words']          # until the compose tool takes the key the note alone is written
     fixed = scales is False
     w = words(w); roles = role if isinstance(role, (tuple, list)) else (role,)
     p = pad if pad is not None else 0
@@ -347,7 +355,10 @@ def tap_h(S, drawn):
 KEYS = set('''box name role bleed opacity rotate flip effect source children fill shape radius stroke stroke_w points dash
 cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side icon_color text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
-clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut break'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
+clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut break
+as_label icon_filter own_words layer'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
+OWN_WORDS = 'own_words'     # P2C-71. In KEYS since compose.py's EL_KEYS has it (6:17 AM MT, Dec 1, 2026); the tool draws nothing for it, dk.measure's lint reads it
+LAYERS = ('face', 'rim')    # P2C-67 (b): "layer" on an element of the two-layer tile part (tile.art), the tool's key since 6:17 AM MT
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
 _kit = None
@@ -369,6 +380,10 @@ def lint(e, path='', out=None):
     here = f'{path}/{e.get("name", "?")}'
     for k in e:
         if k not in KEYS: out.append(f'{here}: unknown element key "{k}"')
+    if OWN_WORDS in e and OWN_WORDS in KEYS:
+        if e[OWN_WORDS] is not True: out.append(f'{here}: "own_words" is true or is not written (P2C-71)')
+        elif not str(e.get('note') or '').strip(): out.append(f'{here}: "own_words" needs a "note" that names the ruling (P2C-71)')
+    if 'layer' in e and e['layer'] not in LAYERS: out.append(f'{here}: "layer" is one of {list(LAYERS)} (P2C-67 (b)), not {e["layer"]!r}')
     if 'role' in e and e['role'] not in ROLES: out.append(f'{here}: unknown role "{e["role"]}"')
     if 'part' in e and e['part'] not in kit_ids(): out.append(f'{here}: part "{e["part"]}" is not in kit/kit_parts.json')
     if str(e.get('icon', '')).startswith('icon_'): out.append(f'{here}: icon "{e["icon"]}": icons are named icon.<name>')

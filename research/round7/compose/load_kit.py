@@ -209,6 +209,66 @@ def kit_fit(pid, e, mm, ppp=None):
     return row
 
 
+def given_fit(pid, e, text, ppp=None):
+    """RULINGS-G2 P2C-67 (a) (the lead's ruling of 4:57 AM MT, Dec 1, 2026): a kit row that carries `slices_b1` is taken as given; RUN_REACH guards only
+    the rows without. The redraw cuts each run where its plain stretch begins, whatever the ratio to the corner (plate.row's top rail: 507 px for a corner
+    of 27). The form, STATED in references/kit/parts/kit_parts_status.json revision 3, block "redraw_parts": `left 43 top 30 right 39 bottom 33`,
+    `left 60 right 64`, or `none: a fixed piece, ...`.
+    A frame here takes the four sides; a plate here takes left and right as its caps (a plate of this tool is scaled whole in its height: a top and a
+    bottom given for it are named in the report and not used); `none: a fixed piece`: laid whole.
+    `ppp`: the row's own px_per_pt where it carries one (none does today).
+    -> a row like kit_fit's, with "given"; None where the words name no side and no fixed piece (then the row is fitted as a row without)."""
+    text = str(text).strip(); g = {a_: int(v) for a_, v in re.findall(r'\b(left|top|right|bottom)\s+(\d+)\b', text)}; w, h = e['size']; kind = e.get('kind', 'piece')
+    mine = f'plate, caps {e["caps"][0]} and {e["caps"][1]} px' if e.get('caps') else 'frame, slices ' + '/'.join(str(e['slice'][q]) for q in ('left', 'top', 'right', 'bottom')) + ' px (left/top/right/bottom)' if isinstance(e.get('slice'), dict) else kind
+    row = dict(mine=mine, kit=f'slices_b1: {text}', used='this tool', why='', far=False, given=text)
+    if not g:
+        if not re.match(r'none\b.*fixed piece', text): return None
+        if kind in ('plate', 'frame'):
+            if e.pop('turned', None): e['size'] = [h, w]
+            for q in FRAME_KEYS + PLATE_KEYS: e.pop(q, None)
+            e['kind'] = 'piece'; e['fixed'] = True
+            row.update(used='the kit, as given', far=True, why=f'slices_b1 says a fixed piece: it is laid whole ({e["size"][0]} by {e["size"][1]} px), never cut or stretched')
+        else: row.update(used='the kit, as given', why='slices_b1 says a fixed piece, and it is a piece here: laid whole')
+        return row
+    four = all(q in g for q in ('left', 'top', 'right', 'bottom')); two = 'left' in g and 'right' in g
+    if kind == 'frame' and four:
+        if g['left'] + g['right'] >= w or g['top'] + g['bottom'] >= h or min(g.values()) < 1:
+            row.update(far=True, why=f'the given slices leave no run in a piece {w} by {h} px: this tool\'s fit is kept'); return row
+        old = dict(e['slice']); new = {q: g[q] for q in ('left', 'top', 'right', 'bottom')}
+        e['slice'] = new; e['run'] = [w - new['left'] - new['right'], h - new['top'] - new['bottom']]
+        # the scale: only the row's own px_per_pt. The kit list's number belongs to the revision 2 piece, which is of another size (MEASURED: card.frame.default 721 by 721 px
+        # there, 1075 by 374 px in the redraw), so it is not carried over; without a number of its own the part keeps the "slice_pt" it has (PROPOSAL, 5:02 AM MT, Dec 1, 2026)
+        if ppp: e['slice_pt'] = round(new['top'] / ppp, 3); sc_ = f'"slice_pt" {e["slice_pt"]:g}: the art at the row\'s own {ppp:g} px per pt'
+        else: sc_ = f'"slice_pt" {e.get("slice_pt")} kept as the part has it: the row gives no px_per_pt, so the scale the art is painted for is UNKNOWN ({round(new["top"] / e["slice_pt"], 2) if e.get("slice_pt") else "?"} px per pt as drawn)'
+        if pid in RULED_SLICE_PT:
+            by_kit = e.get('slice_pt'); e['slice_pt'] = float(RULED_SLICE_PT[pid][0])
+            sc_ = f'"slice_pt" {e["slice_pt"]:g}: ruled, {RULED_SLICE_PT[pid][1]}' + (f' (the kit list\'s px per pt gives {by_kit:g})' if by_kit else '')
+        row.update(used='the kit, as given', far=max(abs(new[q] - old.get(q, 0)) for q in new) > 5,
+                   why=f'slices_b1, taken as given (P2C-67 (a); RUN_REACH not asked): slices {new["left"]}/{new["top"]}/{new["right"]}/{new["bottom"]} px (left/top/right/bottom)' + (f'; {sc_}' if sc_ else ''))
+        return row
+    if kind in ('plate', 'piece') and two:
+        l, r = g['left'], g['right']
+        if l + r >= w: row.update(far=True, why=f'the given caps {l} and {r} px leave no run in a piece {w} px wide: this tool\'s fit is kept'); return row
+        far = kind != 'plate' or max(abs(l - e['caps'][0]), abs(r - e['caps'][1])) > 5
+        if kind != 'plate':
+            for q in FRAME_KEYS: e.pop(q, None)
+            e['kind'] = 'plate'
+        e['caps'] = [l, r]; e['run'] = w - l - r
+        tb = [f'{q} {g[q]} px' for q in ('top', 'bottom') if q in g]
+        row.update(used='the kit, as given', far=far, why=f'slices_b1, taken as given (P2C-67 (a)): caps {l} and {r} px, run {w - l - r} px' + ('' if kind == 'plate' else f'; it was a {kind} here')
+                   + (f'. NOT USED: {" and ".join(tb)}: a plate of this tool is scaled whole in its height' if tb else ''))
+        if tb: row['not_used'] = tb
+        return row
+    row.update(far=True, why=f'slices_b1 names {", ".join(sorted(g))} and the part is a {kind} here: this tool has no cut of that make; its own fit is kept')
+    return row
+
+
+def _num(v):
+    try: v = float(v)
+    except (TypeError, ValueError): return None
+    return v if v > 0 else None
+
+
 def dotted(s): return re.sub(r'[ _/]+', '.', str(s).strip().lower()).strip('.')
 
 
@@ -225,6 +285,7 @@ def main(argv=None):
     ap.add_argument('--copy', action='store_true', help='copy the pieces into the parts folder (default: parts.json names each where it lies, COMMON line 30)')
     ap.add_argument('--point', action='store_true', help='the default now; kept so that an older call still runs')
     ap.add_argument('--keep-scale', action='store_true', help='a frame keeps the scale this tool\'s own fit drew it at ("slice_pt" scaled with the slice), not the kit list\'s px_per_pt')
+    ap.add_argument('--table', default='parts', help='the block of the status file that holds the pieces (default parts; the redraw landing of revision 3 stands in redraw_parts)')
     ap.add_argument('--own-fit', action='store_true', help='(proofs) keep this tool\'s own fit: do not take the kit\'s measures')
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--report', default=None, help='also write the report to this file')
     a = ap.parse_args(argv)
@@ -237,20 +298,20 @@ def main(argv=None):
     T = json.load(open(a.template)); mine = {p: t for p, t in T.items() if 'states' not in t and 'copy_of' not in t}
     # ---- the pieces and their status lines
     pieces = []
-    if isinstance(K, dict) and isinstance(K.get('parts'), list):
-        for p in K['parts']:
+    if isinstance(K, dict) and isinstance(K.get(a.table), list):
+        for p in K[a.table]:
             pcs = p.get('pieces') or [dict(piece=None)]
-            for pc in pcs: pieces.append(dict(id=p.get('id'), piece=pc.get('piece'), file=pc.get('file'), status=pc.get('status', pc.get('status_line', p.get('status'))), fault=pc.get('fault', p.get('fault')), alone=len(pcs) == 1))
-    if isinstance(K, dict) and isinstance(K.get('parts'), dict):      # the filed form: part id -> piece name -> its line
-        for kid, pcs in K['parts'].items():
+            for pc in pcs: pieces.append(dict(id=p.get('id'), piece=pc.get('piece'), file=pc.get('file'), status=pc.get('status', pc.get('status_line', p.get('status'))), fault=pc.get('fault', p.get('fault')), alone=len(pcs) == 1, given=pc.get('slices_b1'), given_ppp=pc.get('px_per_pt')))
+    if isinstance(K, dict) and isinstance(K.get(a.table), dict):      # the filed form: part id -> piece name -> its line
+        for kid, pcs in K[a.table].items():
             if not isinstance(pcs, dict): continue
             for pn, pc in pcs.items():
-                if isinstance(pc, dict): pieces.append(dict(id=kid, piece=pn, file=pc.get('file'), status=pc.get('status'), fault=pc.get('words') or pc.get('fault'), alone=len(pcs) == 1))
+                if isinstance(pc, dict): pieces.append(dict(id=kid, piece=pn, file=pc.get('file'), status=pc.get('status'), fault=pc.get('words') or pc.get('fault'), alone=len(pcs) == 1, given=pc.get('slices_b1'), given_ppp=pc.get('px_per_pt')))
     flat = K.get('pieces') if isinstance(K, dict) else K if isinstance(K, list) else None
     if isinstance(flat, list):
         n = {}
         for pc in flat: n[pc.get('id', pc.get('part'))] = n.get(pc.get('id', pc.get('part')), 0) + 1
-        for pc in flat: pieces.append(dict(id=pc.get('id', pc.get('part')), piece=pc.get('piece'), file=pc.get('file'), status=pc.get('status', pc.get('status_line')), fault=pc.get('fault'), alone=n[pc.get('id', pc.get('part'))] == 1))
+        for pc in flat: pieces.append(dict(id=pc.get('id', pc.get('part')), piece=pc.get('piece'), file=pc.get('file'), status=pc.get('status', pc.get('status_line')), fault=pc.get('fault'), alone=n[pc.get('id', pc.get('part'))] == 1, given=pc.get('slices_b1'), given_ppp=pc.get('px_per_pt')))
     if not pieces: print(f'ERROR {kp}: no piece found in it (looked for "parts": {{id: {{piece: ...}}}}, "parts": [{{"id", "pieces": [...]}}] and "pieces": [...])', file=sys.stderr); return 2
     lines = {}
     if a.status_lines:
@@ -278,7 +339,7 @@ def main(argv=None):
         part = next((c for c in cands if c and c in mine and c not in taken), None)
         if part: taken[part] = name
         if f: used_files.add(f)
-        rows.append(dict(name=name, part=part, file=f, status=st, fault=fault, said=said, known=not (raw is None or said.startswith('status "'))))
+        rows.append(dict(name=name, part=part, file=f, status=st, fault=fault, said=said, known=not (raw is None or said.startswith('status "')), given=pc.get('given'), given_ppp=pc.get('given_ppp')))
     for r in rows:      # a fill made by code has no picture to take: a picture sent for it is not used
         if r['part'] and mine[r['part']].get('kind') == 'ramp' and r['file']: r['said'] = (r['said'] + '; ' if r['said'] else '') + f'{r["file"]} not used: the part is a fill made by code'; r['file'] = None
     load = [r for r in rows if r['part'] and (r['file'] or mine[r['part']].get('kind') == 'ramp')]
@@ -307,7 +368,9 @@ def main(argv=None):
         except (OSError, ValueError, KeyError, TypeError, AttributeError): pass
         for r in load:
             kid, _, pn = r['name'].partition('/'); mm = (meas.get(kid) or {}).get(pn) if isinstance(meas.get(kid), dict) else None; e = fitted.get(r['part'])
-            if isinstance(mm, dict) and e and e.get('size') and not a.own_fit: r['fit'] = kit_fit(r['part'], e, mm, None if a.keep_scale else ppp.get((kid, pn)))
+            gf = given_fit(r['part'], e, r['given'], _num(r.get('given_ppp'))) if r.get('given') and e and e.get('size') and not a.own_fit else None      # P2C-67 (a): a row with slices_b1 is taken as given
+            if gf: r['fit'] = gf
+            elif isinstance(mm, dict) and e and e.get('size') and not a.own_fit: r['fit'] = kit_fit(r['part'], e, mm, None if a.keep_scale else ppp.get((kid, pn)))
         # ---- where each plate's end art stops in the rows its content stands in (G2R-5 point 3): its own field beside "caps"
         for r in load:
             e = fitted.get(r['part'])
@@ -372,6 +435,11 @@ def main(argv=None):
               'or the kit list\'s corner_px scaled to the picture (a frame). ' + ('The kit\'s numbers are in parts.json wherever "used" says the kit.' if not a.own_fit else 'Run with --own-fit: this tool\'s fit is in parts.json.'), '',
               '| kit piece | part here | this tool\'s own fit | the kit | used | why |', '|---|---|---|---|---|---|']
         o += [f'| {r["name"]} | {r["part"]} | {r["fit"]["mine"]} | {r["fit"]["kit"][:150]} | {r["fit"]["used"]} | {r["fit"]["why"]} |' for r in far]
+        gv = [r for r in fits if r['fit'].get('given')]
+        if gv:
+            o += ['', f'### Rows whose slices are given ({len(gv)}; `slices_b1`, RULINGS-G2 P2C-67 (a))', '', 'Taken as the row gives them: `RUN_REACH` is not asked for these rows. STATED in the status file, block `' + a.table + '`.', '',
+                  '| kit piece | part here | this tool\'s own fit | given | used | why |', '|---|---|---|---|---|---|']
+            o += [f'| {r["name"]} | {r["part"]} | {r["fit"]["mine"]} | {r["fit"]["given"]} | {r["fit"]["used"]} | {r["fit"]["why"]} |' for r in gv]
         sc = [r for r in fits if r['fit'].get('scale')]
         if sc:
             o += ['', f'### The scale a frame\'s art is drawn at ({len(sc)} frames)', '',

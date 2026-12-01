@@ -99,7 +99,8 @@ Run `python3 -m dk.measure --fit-layout layouts/<your>.json` (more than one file
 - `load_kit.py FOLDER` (KIT-RULINGS-2 KP42): takes the kit's pieces into `parts/`, each with its status
   (`passed`, `fault` with its words, `not judged`), and prints every part of this tool with no piece and every
   piece with no part. `--dry-run` writes nothing; `--to DIR` loads into another parts folder; `--point` copies
-  nothing. Its first lines say what it reads; `SCHEMA.md` section 10.
+  nothing. Its first lines say what it reads; `SCHEMA.md` section 10. `--table NAME`: the block of the status file that
+  holds the pieces (default `parts`). A row that carries `slices_b1` is taken as given (P2C-67 (a), Dec 1).
 - `make.py <module>` and `dk/`: the layout library (its own `dk/README.md`; owner the layout library builder).
   `make.py` needs `screens/<module>.py`; no screen module is in this folder.
 - `icons.json`: the icon names and the plain marks the tool draws for an icon that has no cut picture yet
@@ -709,10 +710,11 @@ to 7e76d399541ea1c8db03d9b5015f559f; `styles.json` e334c32ff7a0edfe1c99a19d5a1a8
   - `python3 proof/check_kg6.py` exit 0: 50 pictures, 0 differ (ended 4:47 AM), against a store made again by the
     tool before at about 4:36 AM (`--remake`, exit 0, 50 pictures).
   - `python3 proof/check_fills.py --old-tool <compose.py before>` exit 0, 5 lines (ended 4:49 AM).
-  - No browser: the HTML of 1,211 layouts of `layouts/`, this tool against the tool before, the same styles and
-    parts. With the switch off: 1,211 the same. With the rule on (before the switch was made): 1,169 the same, 42
-    differ; the first difference of each of 13 of them was read by me and is a text with a separator dot (the dot
-    gone at a line end, or the glue gone on one line); the other 29 were not read.
+  - No browser: the HTML of the layouts of `layouts/`, this tool against the tool before, the same styles and
+    parts. With the switch off (1,211 layouts, about 4:33 AM): 1,211 the same. With the rule on, the files as moved
+    in (1,212 layouts, about 5:00 AM): 1,160 the same, 52 differ in 60 places, and every one of the 60 places holds
+    a separator dot on one side or the other (read by a script: `difflib` over the HTML cut at its tags; the dot
+    gone at a line end, or the glue gone on a dot text of one line). Those 52 want a render again.
 - Faults of mine in this gate, mended:
   - `proof/check_kg6.py --remake` at 4:07 AM drew 21 of 50 pictures and wrote the store over. Why it stopped is
     UNKNOWN (the tool's output was not kept; the run at about 4:36 AM drew all 50). Since 4:16 AM a remake that does
@@ -723,3 +725,85 @@ to 7e76d399541ea1c8db03d9b5015f559f; `styles.json` e334c32ff7a0edfe1c99a19d5a1a8
   - `proof/check_break.py` section 4 asked every old tool to stop on the key; an old tool made since 3:36 AM knows it.
 - Not run on these files: `proof/run_proofs.py` (the whole set; queued next, with `check_kg6.py --remake` first,
   because `styles.json` changed). `check_p2c47.py` is now in its list.
+
+### 6:51 AM MT, Dec 1: slices given by the kit, the two-layer tile part, the dash ahead at 1.23, `"own_words"` (RULINGS-G2 P2C-67 (a) to (d), P2C-71)
+
+Moved in together at 6:17 AM MT (clock read). md5 before and after: `compose.py` 7e76d399541ea1c8db03d9b5015f559f
+to 41b06b65fcb8cd6ed367b803d99c6294; `load_kit.py` 8e30641c9317c181aa91884cee18406d to
+0866a16ab7f8a50348d056a1c470cbec; `styles.json` 16826f9d107f3d6f6b547a1ec587d5ad to
+33afabf3d7b0e11c5729fed379a41db8; `parts.template.json` 427a30ecc3602d71b2861129dc538e90 to
+486b4923909a5459b7fdc357731eb3c0; `parts/parts.json` 68484f19090ae0110a6c1ed14df0f235 to
+280c533027db33d1e332bfa2188d1ff9. `rules.json` is as it was (`separator_dot_rule` stays true, P2C-67 (d)).
+`SCHEMA.md` has the rows (the dash's row changed, two rows added at its end, stamped 6:17 AM MT). This block was
+written at 6:51 AM MT.
+
+- (a) `load_kit.py`: a kit row that carries `slices_b1` is taken as given. A frame takes its four sides, a plate its
+  left and right caps (its top and bottom are named NOT USED in the report), a fixed piece is laid whole.
+  `RUN_REACH` is asked only of rows without `slices_b1`. New option `--table NAME`: the block of the status file
+  that holds the pieces (default `parts`; the redraw rows stand in `redraw_parts`). The report has a new section,
+  "Rows whose slices are given".
+  - PROPOSAL of the tool builder: for such a row `slice_pt` keeps the part's own value unless the row carries
+    `px_per_pt`. Why: the kit list's px per pt belongs to the revision 2 piece, which has another size.
+  - MEASURED by the tool builder, no render, 5:00 to 5:03 AM MT, into a scratch folder
+    (`nice python3 load_kit.py /home/user/workspace/tdr_r6/references/kit/parts --table redraw_parts --to <scratch>`):
+    13 pieces, 12 loaded, exit 1 only because `pill.pale` has no part here. Frames as given: `plate.row`
+    507/64/99/61 px (left/top/right/bottom), `card.frame.default` 43/30/39/33, cosmetic 1, 2 and 6. Plates: the two
+    tabs, the two chips, `pill.dark`. `panel.crest` and `seal`: fixed pieces. With the default table: `parts.json`
+    the same as the loader before wrote it, but for the `made` time stamp; the 5 sides `RUN_REACH` did not take
+    are still not taken.
+  - Not done: the redraw rows are not loaded into `parts/` (not asked; a load changes pictures under the writers).
+  - A row set by hand in `parts/parts.json` (`box.block`, `tile.art`) is kept by a later load: STATED `load_kit.py`
+    lines 396 to 412 (it starts from the folder's `parts.json` and writes over only the parts it loaded). Not tried.
+- (b) The two-layer tile part, `tile.art`, states `normal`, `chosen`, `locked` (`"kind": "tile"` in `parts.json`):
+  the rim (`file`) as a nine-slice with a clear middle, the face (`face`) scaled whole to the rim's inside and
+  reaching 2 px under the rim (`TILE_UNDER`). New element key, additive: `"layer": "face"` or `"layer": "rim"` draws
+  that layer alone; left out, both. The pictures in `parts/` are a made-up test pair drawn by code
+  (`python3 proof/make_tile_test.py`, six WebP, 1,784 bytes in all); every draw says `STAND-IN` in the measures. The
+  painted layers come with a redraw landing. The well of its own shape stays one fixed piece (`dk/tiles.py`, not
+  touched).
+  - PROPOSALS of the tool builder: the name `tile.art` and its three states; "scaled whole" read as the whole face
+    stretched to the inside on both axes, nothing cut off (a face of another shape than the inside is squeezed);
+    `TILE_UNDER` 2 px; the key `"layer"`; a rim that cannot be read (not clear at its middle, or the clear middle
+    runs out to the edge) gives the note `rim of the tile not read` and the face laid as a plain rectangle inside
+    the four slices, not a stop.
+  - UNKNOWN: the names the painted layers land under; how `load_kit.py` takes two pictures for one part (not
+    built); the scale the painted rims are made for (`slice_pt` 7.5 is the test pair's).
+- (c) `styles.json` `states` `ahead`: `grayscale(1) brightness(1.23)` (was `.94`).
+- (d) `rules.json` `separator_dot_rule` stays true: nothing changed.
+- `"own_words": true` on an element (P2C-71; asked by the text tools builder, 5:12 AM MT): let through. The tool
+  draws nothing for it and checks nothing by it. A value that is not true or false stops the tool (exit 2).
+- MEASURED by the tool builder, each run through the slot wrapper with `nice`:
+  - Before the move-in, on the files that were moved in (as scratch copies):
+    - `python3 proof/check_tile.py` exit 0, 7 lines, 0 not as it must be (ended 6:04 AM). A wide, a tall and a
+      low tile on the iPad (300 by 90, 110 by 220, 200 by 60 pt): the corner marks the same px at all four corners
+      of all three. The face's ramp runs end to end as a face laid whole gives it (wide: red 41 to 198 against 41 to
+      199), at most 2.0 off a straight line. States: rim rgb(88, 80, 81), (255, 207, 79), (52, 48, 48) as the
+      pictures; no state against `normal`: 0 px differ. The face and the rim as two elements against the tile:
+      2,930 px differ, the largest 1 of 255. `"layer": "top"` and `layer` on `card.frame.dark`: exit 2 each. A rim
+      with its top rail cut through: exit 0 and the note. `own_words`: 0 px differ with and without, the same
+      checks; `"yes"`: exit 2.
+    - `python3 proof/check_p2c47.py` exit 0, 11 lines (ended 5:49 AM). The kit's travelled dash is
+      rgb(244, 177, 7); ahead it is rgb(220, 220, 220); 100.0% of the px within 3 of 255 of the travelled dash
+      through the filter. The painted dash ahead is (220, 219, 221) (MEASURED by the comparer).
+    - `python3 proof/check_kg6.py` exit 0: 50 pictures, 0 differ (ended 6:17 AM), against a store made again at
+      about 5:00 AM by the tool before with the styles before.
+    - No browser: the HTML of 1,222 layouts of `layouts/`, this tool against the tool before, the same styles and
+      parts (ended 6:03 AM): 1,222 the same.
+    - On the files before the move-in: `python3 proof/run_proofs.py` exit 0, 98 lines, 0 not as it must be (ended
+      5:42 AM).
+  - After the move-in, on the live files (one slot call, 6:36 to 6:51 AM):
+    - `python3 proof/check_kg6.py --remake` exit 0, 50 pictures (ended 6:46 AM): the store is of the live tool and
+      the live styles.
+    - `python3 proof/check_p2c47.py` exit 0, 11 lines, 0 not as it must be (ended 6:47 AM): travelled
+      rgb(244, 177, 7), ahead rgb(220, 220, 220), 100.0% within 3 of 255 (the largest difference 7).
+    - `python3 proof/check_tile.py` exit 0, 7 lines, 0 not as it must be (ended 6:49 AM), on the six pictures in
+      `parts/`.
+    - `python3 proof/check_kit_load.py` exit 0, 19 lines, 0 not as it must be (ended 6:51 AM).
+- Faults of mine in this gate, mended before the move-in:
+  - The first run of `proof/check_tile.py` (ended 5:48 AM) said NO three times. Two were the proof's: line 2 set a bound
+    too tight for the low tile, line 4 compared too near the cut corner. One was a wrong test: I asked the tool to
+    stop on a rim not clear at its middle, made by filling the picture's middle; a nine-slice never draws the
+    picture's middle, so nothing can show there. The tool no longer stops on a rim it cannot read (the PROPOSAL
+    above), and the proof cuts the top rail instead.
+- Not run on the moved-in files: `proof/run_proofs.py` (the whole set; 49 minutes at this load).
+  `check_tile.py` is now in its list.

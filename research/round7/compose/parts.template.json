@@ -730,5 +730,25 @@
   "floor_inset_pt": 2.5,
   "inner_shadow_pt": 0,
   "corner_of_width": 0.0192
+ },
+ "tile.art": {
+  "states": {
+   "normal": "tile.art.normal",
+   "chosen": "tile.art.chosen",
+   "locked": "tile.art.locked"
+  },
+  "default_state": "normal"
+ },
+ "tile.art.normal": {
+  "kind": "tile",
+  "slice_pt": 7.5
+ },
+ "tile.art.chosen": {
+  "kind": "tile",
+  "slice_pt": 7.5
+ },
+ "tile.art.locked": {
+  "kind": "tile",
+  "slice_pt": 7.5
  }
 }

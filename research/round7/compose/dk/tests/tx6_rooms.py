@@ -28,8 +28,8 @@ def uses(keys):
         if d.get('text_scale', 1) != 1: continue
         def walk(o):
             if isinstance(o, dict):
-                if o.get('text_key') in keys and 'box' in o:
-                    u[o['text_key']][(os.path.basename(os.path.dirname(f)), d.get('shape'))][(round(float(o['box'][2]), 1), float(o.get('size', 0)), int(o.get('lines', 1)), o.get('style'))] += 1
+                if o.get('text_key') in keys and 'box' in o and o.get(measure.OWN_WORDS) is not True:          # a box marked as sized to its own words (P2C-71) is not the key's room
+                    u[o['text_key']][(os.path.basename(os.path.dirname(f)), d.get('shape'))][(round(float(measure.tab_room(o, d.get('shape'))[0] if o.get('role') == 'tab' and 'part' in o and 'size' in o else o['box'][2]), 1), float(o.get('size', 0)), int(o.get('lines', 1)), o.get('style'))] += 1          # a tab: the word's own room inside the plate
                 for v in o.values(): walk(v)
             elif isinstance(o, list):
                 for v in o: walk(v)

@@ -1,12 +1,12 @@
 # Proof: dk/measure.py against what Chromium draws
 
-Written by `python3 -m dk.tests.test_measure` on Dec 1, 2026, 4:47 AM MT. Do not edit by hand; run it again.
+Written by `python3 -m dk.tests.test_measure` on Dec 1, 2026, 5:45 AM MT. Do not edit by hand; run it again.
 
 All numbers here are MEASURED by this test on this machine. Widths are in pt (1 pt is 1 CSS px on the page).
 
 ## Part A: against the tool's own measures
 
-The tool: `compose.py` (sha256 9f0e0f6047bf, 172484 bytes)
+The tool: `compose.py` (sha256 bc457cf6e1e8, 177469 bytes)
 
 - 36 one-line strings, 31 styles, sizes 11 to 48 pt, 2 to 68 characters, drawn on 4 shapes (computer, ipad, sideways_phone, upright_phone): 144 widths read from the tool's measures files (the text's drawn box).
 - Largest difference: **0.016 pt** (`Cinder Hatchets + Gambler's Bones`, text, 28 pt, upright_phone: tool 437.703, measure.py 437.687). Asked: under 1 pt.

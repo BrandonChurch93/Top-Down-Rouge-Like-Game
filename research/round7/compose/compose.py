@@ -15,7 +15,7 @@ Exit    0 every check passed, 1 at least one miss, 2 a layout could not be read.
 1 CSS px = 1 pt. The page is drawn by headless Chromium at the shape's px per pt. One browser for the whole run."""
 import argparse, glob, html, io, json, math, os, re, shutil, sys, tempfile, time
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ROLES = ('primary', 'secondary', 'small', 'tab', 'row', 'chip', 'pause', 'iconbox', 'icon', 'toggle', 'slider', 'stepper', 'field', 'seal', 'read')
@@ -28,11 +28,11 @@ TOP_KEYS = {'screen', 'screen_id', 'shape', 'ref', 'proposals', 'elements', 'tex
 EL_KEYS = {'box', 'name', 'role', 'bleed', 'opacity', 'rotate', 'flip', 'effect', 'source', 'children',
            'fill', 'shape', 'radius', 'cut', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
            'picture', 'crop', 'fit', 'anchor', 'darken',
-           'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'well', 'seat', 'padlock', 'kind',
+           'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'well', 'seat', 'padlock', 'kind', 'layer',
            'icon', 'icon_h', 'icon_side', 'icon_color', 'icon_filter', 'as_label', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines', 'break',
            'line_height', 'pad', 'gap', 'weight', 'color', 'tracking_em', 'hl', 'hl_color', 'fixed_size', 'scales',
            'clip', 'content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar',
-           'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note'}
+           'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note', 'own_words'}
 LANCZOS = Image.LANCZOS
 
 
@@ -451,6 +451,45 @@ class Kit:
         if rep: notes.append(f'{pid}: an edge run ({(sw - l - r) * s / k:.0f} pt across, {(sh - t - b) * s / k:.0f} pt down at this band) is shorter than this use ({mw / k:.0f} by {mh / k:.0f} pt); it is mirrored and repeated')
         self.cache[key] = (self._save(key, out), th / k, notes, factor); return self.cache[key]
 
+    def tile(self, pid, w, h, k, slice_pt=None, layer=None):
+        """RULINGS-G2 P2C-67 (b) (the lead's ruling of 4:57 AM MT, Dec 1, 2026): a two-layer part, for a picture tile that is not the well's own shape.
+        The rim (parts.json "file", "slice", "slice_pt"): a nine-slice with a clear middle, laid as frame() lays a frame: corners at their own shape,
+        edges cropped from the runs, nothing stretched (the picture's own middle, inside the four slices, is never drawn).
+        The face (parts.json "face"): one picture, never cut, scaled whole to the rim's inside.
+        The rim's inside is read from the rim as it is laid at this size: its clear middle (alpha under 128 and closed in by the rim), and TILE_UNDER
+        px further under the rim, so the rim's soft inner edge has the face behind it; the face is cut to that shape, so it follows a cut corner and
+        never shows outside the rim. Where the rim cannot be read so (it is not clear at the middle of a tile this small, or it does not close its
+        middle in), the face is laid as a plain rectangle inside the four slices and `why` says it. layer: None (the face with the rim over it),
+        'face' or 'rim' (that layer alone, at the same place).
+        -> (path, band in pt, notes, factor, the face's box in px of this picture (x, y, w, h) or None where no face is laid, why or None)"""
+        e = self.P[pid]; path, band, notes, factor = self.frame(pid, w, h, k, slice_pt); key = ('t', path, layer)
+        if key in self.cache: return self.cache[key]
+        rim = Image.open(path).convert('RGBA'); W, H = rim.size; mid = (1 + W // 2, 1 + H // 2); why = None
+        solid = Image.new('L', (W + 2, H + 2), 0); solid.paste(rim.getchannel('A').point(lambda v: 255 if v >= 128 else 0), (1, 1))
+        ImageDraw.floodfill(solid, (0, 0), 64)                                # 64: clear and reached from outside the picture
+        if solid.getpixel(mid) == 255: why = 'the rim is not clear at the middle of a tile this size'
+        elif solid.getpixel(mid) == 64: why = 'the rim does not close its middle in: the clear middle runs out to the picture\'s edge'
+        if why is None:
+            m = solid.crop((1, 1, W + 1, H + 1)); hole = m.point(lambda v: 255 if v == 0 else 0); inside = m.point(lambda v: 0 if v == 64 else 255)      # hole: clear and closed in by the rim
+            mask = ImageChops.multiply(hole.filter(ImageFilter.MaxFilter(2 * self.TILE_UNDER + 1)), inside.filter(ImageFilter.MinFilter(3)))
+            mask = ImageChops.lighter(mask, hole)
+        else:
+            sl = e['slice']; s_ = band * k / sl['top']; lw, rw, th, bh = (round(sl[q] * s_) for q in ('left', 'right', 'top', 'bottom')); mask = Image.new('L', (W, H), 0)
+            if W - lw - rw > 0 and H - th - bh > 0: ImageDraw.Draw(mask).rectangle((lw, th, W - rw - 1, H - bh - 1), fill=255)
+        box = mask.getbbox(); fb = (box[0], box[1], box[2] - box[0], box[3] - box[1]) if box else None
+        if layer == 'rim': out = path
+        else:
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            if fb: lay.paste(self.face(pid).resize(fb[2:], LANCZOS), fb[:2]); lay.putalpha(ImageChops.multiply(lay.getchannel('A'), mask))
+            out = self._save(('tp', path, layer), lay if layer == 'face' else Image.alpha_composite(lay, rim))
+        self.cache[key] = (out, band, notes, factor, fb, why); return self.cache[key]
+
+    TILE_UNDER = 2      # px of the drawn picture: how far the face reaches under the rim past its clear middle (PROPOSAL; the rim's soft inner edge is about 1 px)
+
+    def face(self, pid):
+        if ('face', pid) not in self.im: self.im[('face', pid)] = Image.open(os.path.join(self.dir, self.P[pid]['face'])).convert('RGBA')
+        return self.im[('face', pid)]
+
     def floor_tile(self, pid):
         """the floor and its three mirror pictures as one tile, so a field larger than the floor repeats without a seam"""
         key = ('fl', pid)
@@ -678,6 +717,8 @@ class Composer:
         """html of one kit part drawn at w x h pt at `pos`; -> (html, part id, entry). grey: the filter of a state that greys the part, laid on each
         of its pictures here, with the glow added after it at full strength (G2R-2 point 5), where the caller does not wrap the part in that filter."""
         el = el or {}; pid, e, left = self.kit.resolve(part, states, who); self.use(pid); k = self.k; kind = e.get('kind', 'piece'); out = ''
+        if el.get('layer') is not None and (kind != 'tile' or el['layer'] not in ('face', 'rim')):      # P2C-67 (b)
+            raise LayoutError(f'{self.name}: {who}: "layer" is "face" or "rim", on a two-layer part (parts.json "kind": "tile"); "{pid}" is a {kind}' if kind != 'tile' else f'{self.name}: {who}: "layer" is "face" or "rim", or left out (both); it is {json.dumps(el["layer"])}')
         self.drawn.setdefault(pid, []).append((round(float(w), 2), round(float(h), 2)))     # KG24: every size a part is drawn at goes to the measures
         eff_name = effect if effect is not None else (e.get('effect') if glow else None)
         eff = self.S['effects'].get(eff_name, '') if eff_name else ''
@@ -738,6 +779,19 @@ class Composer:
                     self.use(fid); out += self.floor_html(fid, fe, iw, ih, f'left:{inset:.3f}px;top:{inset:.3f}px;', ax + inset, ay + inset, who, sh)
                 else:
                     out += f'<div class="v" style="position:absolute;left:{inset:.3f}px;top:{inset:.3f}px;width:{iw:.3f}px;height:{ih:.3f}px;background:{ff};border-radius:2px;{sh}"></div>'
+            clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
+            out += self.skin_img(path, f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}{clipcss}', mdepth, sub)
+        elif kind == 'tile':      # P2C-67 (b): a rim (nine-slice, clear middle) with a face scaled whole to its inside
+            lay = el.get('layer')
+            if not isinstance(e.get('face'), str) or not isinstance(e.get('slice'), dict): raise LayoutError(f'parts.json: "{pid}" is a tile and needs "file" (the rim), "slice" and "face" (the face\'s picture)')
+            path, band, notes, factor, fb, why = self.kit.tile(pid, w, h, k, el.get('slice_pt'), lay)
+            if why: self.note('rim of the tile not read', who, f'{pid}: {why}; ' + ('the face is laid as a plain rectangle inside the rim\'s four slices' if fb else 'no face is laid'))
+            if lay != 'face':
+                self.grow(pid, e, w, h, 'band', band * k, e['slice']['top'], who)
+                for n in notes: self.note('run mirrored and repeated', who, n)
+            if lay != 'rim' and fb:
+                fs = self.kit.face(pid).size; ax_ = 0 if fb[2] / fs[0] >= fb[3] / fs[1] else 1
+                self.grow(pid, e, w, h, 'face', fb[2 + ax_], fs[ax_], who)
             clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
             out += self.skin_img(path, f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}{clipcss}', mdepth, sub)
         elif kind == 'floor':
@@ -850,6 +904,8 @@ class Composer:
         name = el.get('name', f'element {eid}'); who = f'element "{name}"'
         bad = set(el) - EL_KEYS
         if bad: raise LayoutError(f'{self.name}: {who}: unknown key(s) {sorted(bad)} (see SCHEMA.md)')
+        if 'own_words' in el and el['own_words'] not in (True, False):      # RULINGS-G2 P2C-71: a mark for the lint of dk/measure.py (--longest); this tool draws nothing for it
+            raise LayoutError(f'{self.name}: {who}: "own_words" is true or false')
         if el.get('shape') == 'line' or ('points' in el and 'box' not in el):
             if len(el.get('points', [])) != 4: raise LayoutError(f'{self.name}: {who}: a line needs "points": [x1, y1, x2, y2]')
             x1, y1, x2, y2 = el['points']; sw = el.get('stroke_w', 1); rnd = el.get('cap') == 'round'
@@ -1691,7 +1747,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         return '\n'.join(o) + '\n'
 
 
-STRETCH_AXIS = {'height': 'height', 'band': "band (the frame's corner and edge thickness)", 'tile': "tile (the floor's own scale)", 'whole': 'whole picture, fitted in its box'}
+STRETCH_AXIS = {'height': 'height', 'band': "band (the frame's corner and edge thickness)", 'tile': "tile (the floor's own scale)", 'whole': 'whole picture, fitted in its box', 'face': "face (a tile's face, scaled whole to the rim's inside; the larger of its two factors)"}
 def stretch_table(rows):
     """Job D: one table of the kit pieces drawn larger than their pixels, the largest factor of each piece first. rows: (layout name, shape, row of the measures' "stretched")."""
     best = {}

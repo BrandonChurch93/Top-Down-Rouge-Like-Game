@@ -21,6 +21,33 @@ G2 = lambda ruling: str(ruling).startswith(('RULINGS-G2', 'N17'))
 
 
 TX6_NOTE = 'Room: RULINGS-7 TX6, P2C-61 (e).'
+# RULINGS-G2 P2C-88 (f): line 30 of the text file is reworded by the control, not by the case. The ruling's words, letter for letter.
+LINE30_OLD = ('reading text scales, which is every word set in mixed case; a label set in capitals on a control or a bar (buttons, tabs, header titles), '
+              'the title lettering and the HUD\'s numerals and name plate keep their size; every badge grows, and its plate with it, whatever case its word is set in (LR321).')
+LINE30_NEW = ('reading text scales: sentences, names, descriptions, values, row labels, tooltips, lock lines, prompt bodies, captions, teach lines, card text and the words on chips; '
+              'the word on a button or a tab, in whatever case it is set, a header title, the title lettering and the HUD\'s numerals and name plate keep their size; '
+              'every badge grows, and its plate with it, whatever case its word is set in (LR321).')
+TAB_WHY = ('the lead\'s mail to the text tools builder with P2C-88 (ruled 6:08 AM MT, Dec 1, 2026): a tab key\'s room in the text file is the hardest room any layout gives it '
+           '(RULINGS-G2 G2R-13 correction list (f): the room of the layout that draws the tab)')
+
+
+TAB_NOTE = 'Room: the word\'s own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, %s.'
+
+
+def tab_rooms():
+    """{tab key: measure.tab_uses()'s pick}: the hardest room a layout gives the key, on the shape the text file's
+    line 12 names (the upright phone; the iPad where no upright phone layout draws the key). MEASURED at this run."""
+    lab = {}
+    for k in strings.keys():
+        if not measure.is_tab_key(k): continue
+        try: lab[k] = strings.longest(k)
+        except Exception: lab[k] = strings.get(k)['text']
+    return measure.tab_uses(lab)
+
+
+def _room_cell(line, old, new):
+    cell = ' | %g/%g/%d | ' % tuple(old); assert line.count(cell) == 1, (line, cell)
+    return line.replace(cell, ' | %g/%g/%d | ' % tuple(new))
 NBSP_NOTE = {'menu.store.achievement_task': 'No-break spaces (U+00A0) stand after the dot and on each side of the word of, so the count never splits (P2C-61 (f)): copy this row, do not retype it.'}
 
 
@@ -38,7 +65,12 @@ def edits():
         if d['what'] == 'words':
             n = key_at[d['name']]; old = src[n - 1]; cell = '| `%s` | `%s` |' % (d['name'], d['was'])
             if not old.startswith(cell): raise SystemExit('MISS  %s: line %d is not as strings.py says' % (d['name'], n))
-            out.append(dict(kind='words', line=n, old=old, new='| `%s` | `%s` |' % (d['name'], d['now']) + old[len(cell):], why=d['ruling'], name=d['name']))
+            rest = old[len(cell):]; why = d['ruling']
+            m = re.match(r' MEASURED ([^|]+?) \|', rest)
+            if m and d['ruling'].startswith(strings.P2C88):          # the painting shows the old words: the row can no longer say MEASURED (PROPOSAL of the text tools builder)
+                rest = ' PROPOSAL (%s; %s paints `%s`) |' % (strings.P2C88, m.group(1), d['was']) + rest[m.end():]
+                why += '; the status no longer says MEASURED, since the painting it names shows `%s`: PROPOSAL of the text tools builder' % d['was']
+            out.append(dict(kind='words', line=n, old=old, new='| `%s` | `%s` |' % (d['name'], d['now']) + rest, why=why, name=d['name']))
         elif d['what'] == 'placeholder value':
             n = ph_at[d['name']]; old = src[n - 1]; cell = '| `{%s}` | `%s` | ' % (d['name'], d['was'])
             if not old.startswith(cell): raise SystemExit('MISS  {%s}: line %d is not as strings.py says' % (d['name'], n))
@@ -80,9 +112,25 @@ def edits():
             if v['line']: out.append(dict(kind='retired', line=v['line'], old=src[v['line'] - 1], new=None, why='%s: retired, `%s` takes its place' % (v['ruling'], v['use']), name=k))
         cl = [n for n, l in enumerate(src, 1) if l == r6.COV_OLD]
         if len(cl) != 1: raise SystemExit('MISS  the coverage row of the Settings copy is not in %s as listed' % REL)
-        out.append(dict(kind='coverage', line=cl[0], old=r6.COV_OLD, new=r6.COV_NEW, why='PROPOSAL (text tools builder): the coverage row names the prefix `menu.remap.`, so the Remap keys view is counted as covered', name='coverage row'))
+        out.append(dict(kind='coverage', line=cl[0], old=r6.COV_OLD, new=r6.COV_NEW, why='RULINGS-G2 P2C-67 (e): the coverage row names the prefix `menu.remap.`, so the Remap keys view is counted as covered', name='coverage row'))
+    l30 = [n for n, l in enumerate(src, 1) if LINE30_OLD in l]          # P2C-88 (f)
+    if len(l30) == 1: out.append(dict(kind='line', line=l30[0], old=src[l30[0] - 1], new=src[l30[0] - 1].replace(LINE30_OLD, LINE30_NEW), why='RULINGS-G2 P2C-88 (f)', name='line 30'))
+    elif not any(LINE30_NEW in l for l in src): raise SystemExit('MISS  the sentence of line 30 that P2C-88 (f) rewords is not in %s as the ruling quotes it' % REL)
+    for k, u in sorted(tab_rooms().items(), key=lambda kv: key_at.get(kv[0], 0)):          # a tab key's room: the hardest room a layout gives it
+        want = (float(u['room'][0]), float(u['room'][1]), int(u['room'][2]))
+        if k not in key_at:          # new by a ruling: its room stands in strings.py and must be the layout's
+            if tuple(strings.get(k)['room']) != want: raise SystemExit('MISS  %s: strings.py gives the room %s, the layouts give %s (%s); change it in strings.py' % (k, strings.get(k)['room'], want, u['file']))
+            continue
+        have = tuple(strings.get(k)['room'])
+        if have == want: continue
+        n = key_at[k]; prev = next((e for e in out if e['line'] == n and e['old'] is not None), None)
+        def noted(line):          # the row's last cell tells of the room before: say so in the row (PROPOSAL of the text tools builder)
+            l = _room_cell(line, have, want).rstrip(); body = l[:-1].rstrip()
+            return body + ('' if body.endswith(('|', '.')) else '.') + ' ' + TAB_NOTE % ('%g/%g/%d' % have) + ' |'
+        if prev: prev['new'] = noted(prev['new']); prev['why'] += '; room: ' + TAB_WHY; prev['tab'] = dict(was=have, now=want, use=u)
+        else: out.append(dict(kind='room', line=n, old=src[n - 1], new=noted(src[n - 1]), why=TAB_WHY, name=k, tab=dict(was=have, now=want, use=u)))
     for e in out:          # P2C-61 (f): words that hold a no-break space say so in the row, where the eye cannot see it
-        if e['new'] and '\u00a0' in e['new'].split('|')[2]:
+        if e['new'] and e['kind'] != 'line' and '\u00a0' in e['new'].split('|')[2]:
             if e['name'] not in NBSP_NOTE: raise SystemExit('MISS  %s: its words hold a no-break space and NBSP_NOTE has no line for it' % e['name'])
             l = e['new'].rstrip(); body = l[:-1].rstrip(); e['new'] = body + ('' if body.endswith(('|', '.')) else '.') + ' ' + NBSP_NOTE[e['name']] + ' |'
     return src, out
@@ -125,10 +173,14 @@ def prove(newtext, ed):
             if f not in ('model', 'GAME-PLAN-text.md'): os.symlink(os.path.join(r6.REPO, 'game-plan', f), os.path.join(gp, f))
         with open(os.path.join(gp, 'GAME-PLAN-text.md'), 'w', encoding='utf-8') as fh: fh.write(newtext)
         for f in ('check_text.py', 'check_catalogue.py'): shutil.copy(os.path.join(r6.REPO, 'game-plan', 'model', f), os.path.join(gp, 'model', f))
-        env = dict(os.environ, DK_REPO=tmp, DK_CHECK_OUT=os.path.join(tmp, 'out'))
+        tabs = {e['name']: list(e['tab']['now']) for e in ed if e.get('tab')}
+        env = dict(os.environ, DK_REPO=tmp, DK_CHECK_OUT=os.path.join(tmp, 'out'), DK_TABKEYS=json.dumps(sorted(tabs)), DK_L30=LINE30_NEW)
         r = subprocess.run([sys.executable, '-B', '-m', 'dk.tests.check_text_real'], cwd=ROOT, capture_output=True, text=True, env=env)
         e = re.findall(r'^ERRORS:.*$', r.stdout, re.M); errs = r6._errs(r.stdout); ok &= r.returncode == 0
-        res.append('- `python3 -B -m dk.tests.check_text_real` on the copy (the plan\'s check, widths in the real typefaces): exit %d, `%s`.' % (r.returncode, e[-1] if e else 'no ERRORS line') + ''.join(' `%s`.' % x[:220] for x in errs[:5]))
+        res.append('- The gate, `python3 -B -m dk.tests.check_text_real` on the copy (the plan\'s check, widths in the real typefaces; a string\'s fit is judged by it, RULINGS-G2 P2C-94 (a)): exit %d, `%s`.' % (r.returncode, e[-1] if e else 'no ERRORS line') + ''.join(' `%s`.' % x[:220] for x in errs[:5]))
+        ref = r6.old_refusals(os.path.join(tmp, 'out')); keyed, said = r6.rows_noted(newtext, ref or []); ok &= ref is not None and len(said) == len(keyed)
+        res.append('- The old length model\'s refusals (`game-plan/model/check_text.py`: an estimate, the first gate and not the last, text file line 27; not the gate), MEASURED in the same run of the gate, which carries the model over unchanged: %s'
+                   % ('not read.' if ref is None else 'none.' if not ref else 'it refuses %d string%s that the real measure passes: %s. %d of the %d rows say so in their last cell.' % (len(ref), '' if len(ref) == 1 else 's', '; '.join(r6.old_said(d) for d in ref), len(said), len(keyed))))
         code = ('import json\nfrom dk import strings\np = [d for d in strings.pending() if str(d["ruling"]).startswith(("RULINGS-G2", "N17"))]\n'
                 'old = []\n'
                 'for k, v in (("run.card.tool_reroll", dict(n=2)), ("run.card.partner_evolves_one", dict(weapon="Longbow")), ("run.evolve.recipe", dict(weapon="Longbow", relic="Quiver")), ("menu.store.achievement_task", dict(achievement="Dawnbringer", done=9, count=80))):\n'
@@ -138,6 +190,8 @@ def prove(newtext, ed):
                 'ph={d["name"]: strings.placeholders().get(d["name"]) for d in p if d["what"].startswith("placeholder")}, '
                 'longest={d["name"]: strings.longest(d["name"]) for d in p if d["what"] == "longest of a key"}, keys=len(strings.keys()), '
                 'rn={r["key"]: [r["in_file"], r["file_text"] == r["text"], [float(x) for x in strings.get(r["key"])["room"]] == [float(x) for x in r["room"]], r["tx6"]] for r in strings.ruled_new()}, '
+                'tabrooms={k: list(strings.get(k)["room"]) for k in json.loads(__import__("os").environ["DK_TABKEYS"])}, '
+                'l30=sum(1 for l in open(strings.TEXT_FILE, encoding="utf-8").read().split(chr(10)) if __import__("os").environ["DK_L30"] in l), '
                 'retired={k: v["line"] for k, v in strings.retired().items()}, cover=sum(1 for l in open(strings.TEXT_FILE, encoding="utf-8").read().split(chr(10)) if "`menu.remap.`" in l and l.startswith("| SCREENS-menus Copy: Settings")))))')
         r = subprocess.run([sys.executable, '-B', '-c', code], cwd=ROOT, capture_output=True, text=True, env=env)
         try: d = json.loads(r.stdout.strip().split('\n')[-1])
@@ -156,33 +210,64 @@ def prove(newtext, ed):
                    'old blank names that still fill (`n=`, `weapon=`, `achievement=`): %s.' % (d['keys'], d['landed'], d['n'], ', '.join(d['not_landed']) or 'none', len(same), len(d['words']), len(samep), len(d['ph']), len(samel), len(lng), len(d['problems']), ', '.join(d['old_still_fill']) or 'none, each raises `Unfilled`'))
         res.append('- The keys of RULINGS-6 and RULINGS-7 on the copy: %d of the %d rows of section C are read from the file with the ruling\'s words and the room of P2C-61 (e); %d of all %d keys new by a ruling are read from the file with their words and rooms; '
                    '%d of %d retired keys have no row left; the coverage row names `menu.remap.` in %d line.' % (len(txok), len(want_tx), len(allok), len(d['rn']), len(gone), len(d['retired']), d['cover']))
+        tabok = [k for k, v in tabs.items() if [float(x) for x in d['tabrooms'].get(k, ())] == [float(x) for x in v]]
+        want30 = sum(1 for e in ed if e['kind'] == 'line'); good3 = len(tabok) == len(tabs) and d['l30'] == 1
+        ok &= good3
+        res.append('- P2C-88 and the tab keys on the copy: %d of %d tab keys give the layout\'s room from the file\'s own row; the reworded sentence of line 30 stands in %d line (%d edit of it in this list).' % (len(tabok), len(tabs), d['l30'], want30))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return res, ok
 
 
 def main():
-    src, ed = edits(); pa = part_a(); new = applied(src, ed + pa); res, ok = prove(new, ed)
+    src, ed = edits(); pa = part_a()
+    # RULINGS-G2 P2C-94 (a): a row the old length model refuses and the real measure passes says so in its last cell.
+    # The refusals are read from a run of the gate on the copy with every edit made; then the rows are noted.
+    ref = r6.note_refusals(applied(src, ed + pa)); pa = part_a(); old_noted = []
+    for e in ed:
+        if e['new'] and r6.noted_old(e['new']) != e['new']: e['new'] = r6.noted_old(e['new']); old_noted.append(e['name'])
+    for d in ref:          # a row of the file that no edit of this list touches
+        if not d['where'].startswith('line '): continue
+        at = [i + 1 for i, l in enumerate(src) if l.startswith('| `%s` |' % d['key'])]
+        if len(at) == 1 and r6.OLD_MARK not in src[at[0] - 1] and not any(e['line'] == at[0] and e['old'] is not None for e in ed):
+            ed.append(dict(kind='note', line=at[0], old=src[at[0] - 1], new=r6.noted_old(src[at[0] - 1]), why='RULINGS-G2 P2C-94 (a): the old length model refuses the row, the real measure passes it', name=d['key'])); old_noted.append(d['key'])
+    new = applied(src, ed + pa); res, ok = prove(new, ed)
     tx = [e for e in ed if e['kind'] == 'tx6 key']; dele = [e for e in ed if e['kind'] == 'retired']; G = ('tx6 key', 'retired', 'coverage')
-    o = ['# Edits to `%s` for G2R-13 Part 2 (P2-54, P2-60; corrections P2C-24, P2C-26, P2C-29, P2C-43, P2C-61), N17, and the rooms of RULINGS-7 TX6' % REL, '',
+    o = ['# Edits to `%s` for G2R-13 Part 2 (P2-54, P2-60; corrections P2C-24, P2C-26, P2C-29, P2C-43, P2C-61, P2C-67, P2C-85, P2C-88, P2C-94), N17, the rooms of RULINGS-7 TX6, and the tab keys\' rooms' % REL, '',
          'Written %s by `python3 -B -m dk.tests.text_file_edits_g2` (text tools builder). Read from `strings.pending()` in `dk/strings.py`, which holds each entry until the text file carries it; '
          'the text file read is commit %s, %d lines. The plan is not written by this tool: the text file integrator makes the edits.' % (r6.now(), r6.commit(), len(src) - (1 if src[-1] == '' else 0)), '',
          'STATED: `dk_decisions/round7/lead/g2/RULINGS-G2.md` P2-54 and P2-60, and `lead/g2/part2/PART2-CORRECTIONS-1.md` P2C-24 (a key\'s own longest values, in the last cell of its row as `Longest:`), P2C-26, P2C-29, and `lead/g2/RULINGS-G2.md` P2C-43 (the keys the writers asked for; the attack names are a draft table for the catalogue, `list/attack_names.md`); `dk_decisions/round7/lead/integrate2/NEW-SMALL-RULINGS.md` N17. All PROPOSAL of the lead; '
          'the rooms of the new keys, the blank `{base_weapon}` in `run.evolve.recipe` and the one-key form of `menu.store.achievement_task` are PROPOSAL of the text tools builder (each row says why).', '',
          'STATED: `lead/g2/part2/PART2-CORRECTIONS-2.md` P2C-61: (e) rules the rooms of the %d keys of RULINGS-6 whose row gave none (RULINGS-7 TX6), section C here; (f) rules the no-break spaces of `menu.store.achievement_task`. '
          'Those %d rows were Part B of `list/text_file_edits_r6.md`, with the two edits of its Part C; they stand here now and nowhere else.' % (len(tx), len(tx)), '',
+         'STATED: `lead/g2/RULINGS-G2.md` P2C-88: (c) %d keys of the text file change to the same words in capitals (the other 4 of its 21 are new by a ruling: `menu.save.play_unsaved` in Part A of `list/text_file_edits_r6.md`, `menu.remap.reset`, `menu.remap.tab_keyboard` and `menu.remap.tab_controller` in section C here); '
+         '`menu.main.view_victory` is among them, which amends Part 2 `title 9` (P2-26: "mixed case as its key has it"); (d) two new keys, `run.card.tool_cancel` and `menu.save.export_code`, their rooms PROPOSAL of the text tools builder, accepted in P2C-94 (b) and read again before the integration; (f) line 30 is reworded. '
+         'PROPOSAL of the text tools builder: where a row\'s status says MEASURED on a painting and P2C-88 changes its words, the status becomes PROPOSAL and names what the painting shows (%d rows; accepted in P2C-94 (c)). '
+         'STATED `lead/g2/RULINGS-G2.md` P2C-85 (e): `menu.remap.turn_plinth_left` and `_right` read `Turn Knight Left` and `Turn Knight Right` (section C).' % (
+             sum(1 for e in ed if e['kind'] == 'words' and e['why'].startswith(strings.P2C88)), sum(1 for e in ed if e['kind'] == 'words' and 'no longer says MEASURED' in e['why'])), '',
+         'STATED `lead/g2/RULINGS-G2.md` P2C-94 (d): a tab key\'s room in the text file is the word\'s own room (the plate less its side rooms) on the upright phone, or on the iPad where the upright phone has no such tab, in the use with the least to spare. '
+         'As read here: the shape is the one the text file\'s line 12 names; '
+         'the hardest box is the one that leaves the word the least width to spare at the box\'s own size. The layouts move as the writers work: the %d rooms are MEASURED at this run and are run again before the integration (section A2).' % sum(1 for e in ed if e.get('tab')), '',
+         'STATED `lead/g2/RULINGS-G2.md` P2C-94 (a): a string\'s fit is judged by the real measure, `dk/tests/check_text_real.py`; the old length model of `game-plan/model/check_text.py` is an estimate. Where the old model refuses a row of this list that the real measure passes, '
+         'the row\'s last cell says so with the real widths, as the text file\'s line 528 does (%d rows here: %s), and the proof of section E stands on the gate, with the old model\'s refusals on a line of their own.' % (len(old_noted), ', '.join('`%s`' % k for k in old_noted) or 'none'), '',
          'The line numbers are those of the commit named above. Where the file has moved since (the %d rows of Part A of `list/text_file_edits_r6.md` are not in the copy read), go by the key each edit names.' % len(pa), '',
          'Counts, MEASURED by this script: %d lines to change, %d lines to add, %d lines to delete.' % (sum(1 for e in ed if e['old'] is not None and e['new'] is not None), sum(1 for e in ed if e['old'] is None), len(dele)), '',
          '## A. Lines to change (%d)' % sum(1 for e in ed if e['old'] is not None and e['kind'] not in G), '']
     for e in sorted((e for e in ed if e['old'] is not None and e['kind'] not in G), key=lambda e: e['line']):
         o += ['Line %d (%s):' % (e['line'], e['why']), '', '```', e['old'], '```', '', 'becomes', '', '```', e['new'], '```', '']
+    tb = sorted((e for e in ed if e.get('tab')), key=lambda e: e['line'])
+    o += ['## A2. The tab keys\' rooms in section A (%d), MEASURED by `dk.measure.tab_uses()` at this run' % len(tb), '', '| line | key | words | room in the file | room now | layout | word pt | to spare pt |', '|---|---|---|---|---|---|---|---|']
+    for e in tb:
+        t = e['tab']; u = t['use']
+        o.append('| %d | `%s` | `%s` | %g/%g/%d | %g/%g/%d | `%s` | %.1f | %.1f |' % ((e['line'], e['name'], strings.longest(e['name'])) + tuple(t['was']) + tuple(t['now']) + (u['file'], u['room'][0] - u['spare'], u['spare'])))
+    o += ['', 'The two tab keys new by a ruling, `menu.remap.tab_keyboard` and `menu.remap.tab_controller`, carry their layout\'s room in their rows of section C (442/26/1: the plate of 458 pt less 8 at each side).', '']
     o += ['## B. Lines to add (%d)' % sum(1 for e in ed if e['old'] is None and e['kind'] not in G), '']
     for e in sorted((e for e in ed if e['old'] is None and e['kind'] not in G), key=lambda e: e['line']):
         o += ['After line %d (%s; %s):' % (e['line'], 'the row of `%s`' % e['after'] if e.get('after') else 'the placeholder table', e['why']), '', '```', e['new'], '```', '']
     o += ['## C. The keys of RULINGS-6 that had no room: %d lines to add, %d to delete, 1 to change (RULINGS-7 TX6, ruled in P2C-61 (e))' % (len(tx), len(dele)), '',
           'STATED P2C-61 (e): each key takes the room of the layout that draws it (the key\'s home layout; the upright phone where it draws the key, else the iPad, since no phone draws the Remap view); every `menu.remap.` action name takes the list row\'s room, 572/26/2; '
           '`menu.remap.capture_pad` takes the room of `menu.remap.capture`. The boxes were MEASURED by `dk/tests/tx6_rooms.py` on the layouts at 100%% at 2:56 AM MT, Dec 1, 2026 (`list/tx6_rooms.md`). '
-          'STATED RULINGS-6 line 142: the rows of `menu.remap.tab_keyboard`, `menu.remap.tab_controller` and `menu.remap.capture_pad` stand only if M26a stays (an addition Brandon can cut).', '']
+          'STATED `lead/g2/RULINGS-G2.md` P2C-67 (e): M26a stays, so the rows of `menu.remap.tab_keyboard`, `menu.remap.tab_controller` and `menu.remap.capture_pad` stand; the coverage row gains `menu.remap.`.', '']
     seen = []
     for e in tx:
         if e['line'] not in seen: seen.append(e['line'])

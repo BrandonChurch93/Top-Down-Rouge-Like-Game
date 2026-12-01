@@ -202,7 +202,10 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
     and the computer it stands at the word's left inside the bar, the pair centred, and there is no rule.
     The title fits by its steps (shapes.TITLE_STEPS); one that fits at none takes a row of its own under the row,
     inside the plate (.title_row), and .body starts under it: read .body, never S.header_h, for where the view
-    starts.
+    starts. On the upright phone (P2C-72 (d)) a title of two words or more first stands on two lines at its
+    smallest step in the one row, centred between Back and the wallet (S.pad_min to each at the least), where
+    that holds for every title of among= and their widest fills; .title_lines says which (1 or 2). The rule
+    under the word is left out under two lines where it would lie on the plate's lower rim (the plate of 72).
     bar=False: a view painted without a bar (the Loadout, the Outfitter): Back, the title and the wallet alone,
     over the painting; no plate, no seal, no rule.
     lap=True (P2-44, `store 2`: Store, Land view, Codex, Stable, Upgrades, the upright phone only; nothing changes
@@ -251,8 +254,31 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
     if size is None and sw and drop_seal:                             # the seal beside the word gives way first
         size = next((sz for sz in sizes if tw(sz) <= right - left + TOL), None)
         if size is not None: sw = 0; lead = 0
+    # P2C-72 (d), the upright phone: before the header takes a second row, a title of two words or more that holds
+    # one line at no step stands on two lines at its smallest step in the one row, centred between Back and the
+    # wallet, which keep S.pad_min to it at the least. One form for the set: every title of among= and each widest
+    # fill must hold so (a name that holds one line stands on one, at that step, in the same box).
+    two = False; rule_y = None
+    if size is None and up:
+        sz = sizes[-1]; l2 = left - ((S.pad - S.pad_min) if back else 0); r2 = right + ((S.pad - S.pad_min) if coins is not None else 0)
+        room2 = math.floor((r2 - l2) * 2) / 2; lh2 = r05(sz * 1.2 + 0.249); cap2 = sz * shapes.CAP_H
+        def holds2(y):
+            if measure.width(y.text, st, sz) + 2 <= room2 + TOL: return True
+            return len(y.text.split()) >= 2 and measure.lines(y.text, st, sz, room2) <= 2 and measure.widest(y.text, st, sz, room2) <= room2 + TOL
+        top2 = row.y + sh * (1 - shapes.CREST_LAP); air2 = HEADER_AIR * S.pad_s
+        rim2 = row.y1 - S.pad_s                                       # the plate's lower rim (MEASURED on the Land view's picture, Dec 1: its gold line stands about 7 pt over the plate's foot)
+        if room2 > 0 and all(holds2(y) for y in far) and top2 + air2 + cap2 + lh2 <= rim2 + TOL:
+            two = True; size = sz
     foot = row.y1; own = size is None
-    if not own:
+    if two:
+        cap = cap2; lh = lh2; rg = max(S.pad_s * 0.75, 0.2 * size)
+        block = cap + lh + rg + S.pip                                 # two lines and the rule under them
+        ruled = top2 + air2 + block <= rim2 + TOL                     # the rule gives way where it would lie on the plate's rim (72 pt: it does)
+        if not ruled: block = cap + lh
+        y0 = max(top2 + air2, top2 + (rim2 - top2 - block) / 2)       # the first line's capitals start here: the block centred between the seal's foot and the rim
+        tb = Box(l2, r05(y0 - (lh - cap) / 2), room2, 2 * lh); lines = 2
+        if ruled: rule_y = y0 + cap + lh + rg - S.pip / 2
+    elif not own:
         pair = lead + tw(size)
         x = row.cx - pair / 2                                         # centred on the plate where that holds,
         if x < left - TOL or x + pair > right + TOL: x = (left + right - pair) / 2      # else between Back and the wallet
@@ -265,6 +291,7 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
         else:
             cy = row.cy
         tb = Box(r05(x + lead), r05(cy - lh / 2), tw(size), lh); lines = 1
+        if up: rule_y = cy + cap / 2 + rg - S.pip / 2
     else:
         # the title fits at no step between Back and the wallet: a row of its own under them, inside the plate
         # the row stands between the plate's rivets, which grow with the plate's height (MEASURED by the Land view
@@ -283,9 +310,10 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
     if sw and not own: out.append(w.part(Box(r05(x), r05(row.cy - sh / 2), sw, sh), 'seal', name='header seal'))
     e = w.el(tb, 'screen title', style=st, size=size, scales=False, align='center', lines=lines, line_height=1.2 if lines > 1 else None)
     out.append(title.put(e))
-    if up and not own:
+    if rule_y is not None:
         rw = min(S.head_rule_w, right - left)
-        out.append(w.rule_diamond(S, Box(r05(row.cx - rw / 2) if abs(tb.cx - row.cx) < 1 else r05(tb.cx - rw / 2), r05(cy + cap / 2 + rg - S.pip / 2), rw, S.pip), name='header rule'))
+        out.append(w.rule_diamond(S, Box(r05(row.cx - rw / 2) if abs(tb.cx - row.cx) < 1 else r05(tb.cx - rw / 2), r05(rule_y), rw, S.pip), name='header rule'))
+    out.title_lines = lines
     out.title = tb; out.plate = plate; out.b = Box(row.x, pg.y, row.w, foot - pg.y); out.seal = bool(up or (sw and not own))
     out.lap = over if (up and lap) else 0                              # how far the seal stands above the page's top
     top = foot + S.gap; out.body = Box(pg.x, top, pg.w, pg.y1 - top)
@@ -535,7 +563,8 @@ def modal(S, width=None, height=None, title=None, *, box=None, close_x=True, tit
     if small is None: small = S.name == 'sideways_phone'
     ov = 0
     if head is not None and seal:
-        ov = w.head_h(S, w.panel_head_w(S, box.w if box else min(width, S.box.w), back), head, small=small, rule=rule, among=among, word2=word2, step=step).over
+        ov = w.head_h(S, w.panel_head_w(S, box.w if box else min(width, S.box.w), back), head, small=small, rule=rule, among=among, word2=word2, step=step,
+                      close_x=bool(close_x and not back)).over
     if box: b = box
     else:
         hh = min(height, S.box.h - ov); b = S.box.centre(min(width, S.box.w), hh + ov); b = Box(b.x, b.y + ov, b.w, hh)
@@ -546,7 +575,18 @@ def modal(S, width=None, height=None, title=None, *, box=None, close_x=True, tit
     return out
 
 
-_PROMPT_W = (361, 420, 480, 560, 640)      # pt: the prompt's width, then wider where its words would not fit the height
+_PROMPT_W = (361, 420, 480, 560, 640)      # pt: the prompt's width, then wider where its words would not fit the height; on the sideways phone then the design box (P2C-64 (c))
+PROMPT_W = _PROMPT_W                       # the ladder by its public name, for a panel of a screen's own that walks it
+
+
+def prompt_widths(S):
+    """The widths a prompt or a notice of a screen's own tries in turn on this shape, in pt of the shape (px on the
+    computer): the ladder, none wider than the design box; on the sideways phone the design box last (P2C-64 (c))."""
+    out = []
+    for v in [S.pt(v) for v in _PROMPT_W] + ([S.box.w] if S.name == 'sideways_phone' else []):
+        v = min(S.box.w, v)
+        if not out or v > out[-1] + TOL: out.append(v)
+    return out
 
 
 def panel_width(S, head, *, small=None, word2=False, among=(), least=None):
@@ -634,7 +674,7 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
         else: width = most or None
     # a named width is where the prompt starts: where its words do not hold the design box's height there (a larger
     # Text size on the sideways phone), it widens by the ladder, then to the design box, as an unnamed one does
-    widths = ([width] + [v for v in [S.pt(v) for v in _PROMPT_W] + [S.box.w] if v > width + TOL]) if width else [S.pt(v) for v in _PROMPT_W]
+    widths = ([width] + [v for v in [S.pt(v) for v in _PROMPT_W] + [S.box.w] if v > width + TOL]) if width else [S.pt(v) for v in _PROMPT_W] + ([S.box.w] if S.name == 'sideways_phone' and S.box.w > S.pt(_PROMPT_W[-1]) + TOL else [])      # P2C-64 (c): the sideways phone's prompt widens to the design box (734 pt) before it stops
     if not width:
         # the panel is first as wide as lets the title stand at its full size on two lines or fewer (the iPad's and
         # the computer's `display2` asks a wider panel than the phone's 361 pt). PROPOSAL

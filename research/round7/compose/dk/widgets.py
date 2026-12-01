@@ -32,10 +32,17 @@ INK = {  # PROPOSAL: the colours of shapes drawn by code. Rules: MEASURED by the
 _FAR = {}          # (key, style, role, size): the key's widest fill
 
 
+ICON_FILTERS = (None, 'dim')          # the named treatments of an icon the tool knows (styles.json `icon_filters`)
+
+
 class L:
     """One line of words inside a card or a row: L(K('menu.store.owned'), role='small', tone='gold', icon='coin')."""
-    def __init__(self, w, role='small', tone=None, icon=None, lines=1, style=None, pitch=None, brk=None):
+    def __init__(self, w, role='small', tone=None, icon=None, lines=1, style=None, pitch=None, brk=None, icon_filter=None, own_words=None, note=None):
+        self.own = dict(own_words=own_words, note=note) if own_words is not None else (dict(note=note) if note else {})      # P2C-71: text(own_words=True, note='<ruling>: why')
         self.w, self.role, self.tone, self.icon, self.lines, self.style = words(w), role, tone, icon, lines, style
+        if icon_filter not in ICON_FILTERS: raise LayoutError(f'icon_filter: one of {ICON_FILTERS[1:]} (styles.json `icon_filters`), not {icon_filter!r}')
+        if icon_filter and not icon: raise LayoutError('icon_filter= is a treatment of the line\'s icon: give icon= too')
+        self.icon_filter = icon_filter          # the tool's "icon_filter": 'dim', the grey coin stack before a dim line (P2C-47 (d), P2C-55 (b))
         self.brk = brk              # the tool's "break" for words on two lines or more: 'sentence' (P2C-64 (d): a prompt's or a note's body), 'hl', 'dot'
         self.pitch = pitch          # the line's pitch as a share of its size: None is 1.2; shapes.LIST_PITCH (1.1) in a list of stat lines (G2R-13 point 10)
 
@@ -95,7 +102,7 @@ class L:
         if self.icon and align in ('center', 'right'): lines = max(lines, 2)
         return text(S, box, self.w, self.role, on=on, tone=self.tone, style=self.style, align=align, valign=valign, lines=lines,
                     icon=icon_id(self.icon), icon_h=self.icon_h(S) if self.icon else None, gap=r05(S.pad_s / 2) if self.icon else None, name=name,
-                    line_height=self.pitch, **({'break': self.brk} if (self.brk and n >= 2) else {}))
+                    line_height=self.pitch, icon_filter=self.icon_filter, **self.own, **({'break': self.brk} if (self.brk and n >= 2) else {}))
 
 
 def _line(x, default_role='small', **kw):
@@ -659,7 +666,8 @@ def button(S, box, w, kind='main', *, icon=None, state=None, focus=False, gold=F
     at its kind's size, scaled with the plate, and steps down as one with its group (points 14, 16).
     price= (SHARED N11; kinds PRICE_KINDS): the amount stands on the plate with the word, `BUY (coin) 400`, one
     centred group at the word's size that steps down together. A whole number, or words. state='disabled' (short
-    of gold): the plate is dead and still reads its price. Ask button_w(..., price=) for its width; in
+    of gold): the plate is dead and still reads its price (its word and figure carry the tool's `as_label`, so
+    they are drawn as the dead label is; the coin keeps the grey: P2C-47, P2C-55 (a)). Ask button_w(..., price=) for its width; in
     buttons_step() and buttons_widths() give {'price': ...} with the act. .word is the word, .figure the amount."""
     if kind not in _BTN: raise LayoutError(f'button kind must be one of {list(_BTN)}, not {kind!r}')
     if gold and kind not in ('small', 'tool', 'second2'): raise LayoutError(f'gold=True is for a small button, a tool and a second2 (P2-26: the one gold control on Main); a {kind} button has its own plate')
@@ -708,8 +716,10 @@ def button(S, box, w, kind='main', *, icon=None, state=None, focus=False, gold=F
     elif price is not None:
         nm = name or w.text
         e = el(plate, nm, role=role, part=pid, state=_states(state), focus=focus, source=source, kind=_tool_kind(kind))
-        wt = el(Box(0, 0, 1, plate.h), f'{nm} word', style=style, size=size, scales=False); w.put(wt)
-        ft = el(Box(0, 0, 1, plate.h), f'{nm} price', style=style, size=size, scales=False, icon='icon.coin', align='left', pad=0); _price_words(price).put(ft)
+        # as_label (the tool's key, P2C-47): the word and the figure are the plate's label, so on a dead plate they
+        # are drawn as its dead label is (3.0 to 1 or more), not as live ink under the grey; the coin keeps the grey
+        wt = el(Box(0, 0, 1, plate.h), f'{nm} word', style=style, size=size, scales=False, as_label=True); w.put(wt)
+        ft = el(Box(0, 0, 1, plate.h), f'{nm} price', style=style, size=size, scales=False, icon='icon.coin', align='left', pad=0, as_label=True); _price_words(price).put(ft)
         def relay(j, e=e, wt=wt, ft=ft, w=w):
             """The group laid again at step j of the ladder: the screen calls it when the button's group steps down."""
             sz = sizes[j]; wfar, g1, ih, cw, g2, ffar = _price_parts(S, w, kind, gold, sz, price)
@@ -731,6 +741,8 @@ def button(S, box, w, kind='main', *, icon=None, state=None, focus=False, gold=F
     if not padlock: e['padlock'] = False              # the tool draws no padlock on this locked plate: the screen places the lock
     if lock_warn: e.warn = lock_warn
     if stand_in: e['note'] = 'STAND-IN: ' + stand_in
+    dead = kit_piece('button.disabled')          # P2C-67 (f): the laid dead plate of either kind, the day it lands; until then the state by code
+    if dead and 'disabled' in (e.get('state') if isinstance(e.get('state'), (list, tuple)) else [e.get('state')]): e['part'] = dead
     # G2R-5, G2R-13 point 15: the word and the icon stand on one line in the run between the rivets; a button
     # that does not hold them so is a MISS (make.py: exit 1), not a warning
     if i is None:
@@ -757,9 +769,27 @@ def icon_box(S, box, icon, *, state=None, focus=False, name=None):
 def back(S, box): return icon_box(S, box, 'back', name='Back')          # LR-K5 (1): an arrow, no word
 
 
+# Kit pieces named for the redraw (P2C-67 (f), RULINGS-G2.md): the hook's name, and the piece drawn until the
+# named piece lands (None: nothing of its own is drawn yet; the state or the mark stays by code). When a piece
+# lands its kit id goes here in one place, the count is taken again, and no screen changes its call.
+KIT_OWED = {
+    'slot.hud': 'slot',                  # the HUD's slot: a thin pale-bronze rim, about 0.05 of the side; `slot` stays the panels'
+    'seal.star.pale': None,              # the cream star on the HUD's level seal; the red wax star stays on the heads' seal
+    'pause.box': 'button.iconbox',       # the HUD's Pause box as a piece of its own; its kit id is the reference chat's to give (this is the hook's name only)
+    'button.disabled': None,             # a dead button of either kind, laid; until it lands the state by code, with `as_label` on a priced button's words
+}
+
+
+def kit_piece(hook):
+    """The kit part a hook of KIT_OWED draws today (None: none yet). A screen or the HUD asks by the hook's
+    name, so the day the piece lands one line of the library changes and no call does."""
+    if hook not in KIT_OWED: raise LayoutError(f'kit_piece: one of {sorted(KIT_OWED)}, not {hook!r}')
+    return KIT_OWED[hook]
+
+
 def pause_box(S, dimmed=False):
-    """The Pause box, at the one place its shape gives it (LR-K4)."""
-    return el(S.pause_box, 'Pause', role='pause', part='button.iconbox', icon='icon.pause', icon_h=r05(S.pause_box.h / 2),
+    """The Pause box, at the one place its shape gives it (LR-K4). Its piece: kit_piece('pause.box')."""
+    return el(S.pause_box, 'Pause', role='pause', part=kit_piece('pause.box'), icon='icon.pause', icon_h=r05(S.pause_box.h / 2),
               state='dimmed' if dimmed else None)
 
 
@@ -1289,6 +1319,17 @@ def _badge_look(gold):
 def _badge_icon_h(S): return r05(S.drawn('badge'))
 
 
+def tick_badge(S, cell, name='worn tick badge'):
+    """The mark of the thing worn or ridden on a tile with no words (P2C-28; P2C-45 (b); P2C-65 (a)): a gold tick
+    badge at the tile's upper right, inside its rim (S.badge_h square, half of S.pad_s in from the two edges).
+    STAND-IN (K): the badge plate, gold face, with `icon.tick` and no word; the kit has no tick badge.
+    Lifted from the Loadout's module, where three screens took it (the Loadout, the Outfitter, the Stable)."""
+    d = S.badge_h; inset = r05(S.pad_s / 2)
+    need(S, cell, 'tick badge', w=d + 2 * inset, h=d + 2 * inset)
+    return el(Box(cell.x1 - inset - d, cell.y + inset, d, d), name, part='badge', state='gold',
+              icon=icon_id('tick'), icon_h=_badge_icon_h(S))
+
+
 def badge(S, box, w, *, gold=False, icon=None, align='left', valign='top', name=None):
     """A small label tab on a card (New, Owned, Weapon). As wide as its word; the box is its room.
     gold: False: the dark plate with a cream word (a kind: Weapon, Relic). 'word': the dark plate with the word in
@@ -1335,10 +1376,18 @@ def section_pill_h(S):
     return r05(S.grown(S.section_pill_h, 'section_pill') + 0.249)
 
 
-def section_head_h(S, form='rules'):
+def section_head_h(S, form='rules', *, row=None, w=None, width=None):
     """The height a section head takes from its box's top: 'rules' and 'pill' strip_h(S); 'lead' its line and
-    S.pad_s / 2 of air; 'side' nothing (it stands beside the content)."""
+    S.pad_s / 2 of air; 'side' nothing (it stands beside the content).
+    row='line' (the rules form, P2C-72 (c)): a row as high as the word's own line in place of the strip; give w=
+    and width= (the head's words and its box's width) and it is as many lines as the words ask there at this
+    Text size."""
     if form not in ('rules', 'pill', 'lead', 'side'): raise LayoutError("section_head form: 'rules', 'pill', 'lead' or 'side'")
+    if row not in (None, 'line'): raise LayoutError("section_head row: None (the strip's height) or 'line' (the word's own line, P2C-72 (c))")
+    if row == 'line':
+        if form != 'rules': raise LayoutError("section_head row='line' is the rules form's (P2C-72 (c))")
+        if (w is None) != (width is None): raise LayoutError("section_head_h(row='line'): give w= and width= together, or neither (one line)")
+        return S.line_h('section', 1 if w is None else L(w, 'section').need(S, width))
     return 0 if form == 'side' else (S.line_h('section') + r05(S.pad_s / 2)) if form == 'lead' else strip_h(S)
 
 
@@ -1349,7 +1398,7 @@ def section_head_w(S, ws):
     return max(math.ceil(max(width_of(S, y, 'section', 'item_name') for y in _far_words(S, words(x), 'section', 'item_name'))) + 2 for x in ws)
 
 
-def section_head(S, box, w, *, form='rules', rail=False, tone=None, width=None, name=None):
+def section_head(S, box, w, *, form='rules', rail=False, tone=None, width=None, row=None, name=None):
     """A section's heading, as the references draw it (RULINGS-G2 G2R-13 point 33; P2C-45 (j)). Four forms:
     form='lead': gold capitals in `section` at the box's leading edge, one rule with its diamond from the word
       to the box's right end: the head of a framed group, at its top left (`UI73-3_m1 take 2`: MOUNT, STARTER).
@@ -1361,7 +1410,9 @@ def section_head(S, box, w, *, form='rules', rail=False, tone=None, width=None, 
       row right of the head (S.pad after it); .foot is the box's top (nothing is taken from the height).
     form='rules': gold capitals in `section`, centred between two short pointed rules: a head inside a panel's
       flow (FEATURED EVENT, RIDER, MUTATION PREVIEW). tone='plain': the word in cream (P2-33: the boss warning's
-      kind word between its two rules).
+      kind word between its two rules). row='line' (P2C-72 (c): the Level Panel's heads): the head is as high as
+      its word's own line, not the strip; where the words ask two lines in the box at a larger Text size they
+      stand alone on those lines. section_head_h(S, 'rules', row='line', w=, width=) is that height.
     form='pill': a cream word in mixed case, in `section_pill`, on an iron pill S.section_pill_h high: the head
       of a box of its own (Found weapons, Evolved Forms, Weapons, Damage by weapon).
     It takes the box's top and is strip_h(S) high, as a section strip is, so one may stand where the other stood;
@@ -1373,6 +1424,8 @@ def section_head(S, box, w, *, form='rules', rail=False, tone=None, width=None, 
     if form not in ('rules', 'pill', 'lead', 'side'): raise LayoutError("section_head form: 'rules', 'pill', 'lead' or 'side'")
     w = words(w); nm = name or f'head {w.text}'
     if width is not None and form != 'side': raise LayoutError("section_head width=: the side form's (the word's column)")
+    if row not in (None, 'line'): raise LayoutError("section_head row: None (the strip's height) or 'line' (the word's own line, P2C-72 (c))")
+    if row == 'line' and form != 'rules': raise LayoutError("section_head row='line' is the rules form's (P2C-72 (c))")
     if form in ('lead', 'side'):
         if rail: raise LayoutError("section_head: rail=True is the pill's")
         if tone not in (None, 'plain'): raise LayoutError("section_head tone: None (gold) or 'plain' (cream)")
@@ -1393,11 +1446,12 @@ def section_head(S, box, w, *, form='rules', rail=False, tone=None, width=None, 
         return out
     if form == 'rules':
         if rail: raise LayoutError("section_head: rail=True is the pill's (a rules head stands in a panel's flow)")
-        b = box.top(strip_h(S))
         if tone not in (None, 'plain'): raise LayoutError("section_head tone: None (gold) or 'plain' (cream)")
+        n = L(w, 'section', tone=tone).need(S, box.w) if row == 'line' else 1
+        b = box.top(S.line_h('section', n) if row == 'line' else strip_h(S))
         tw = math.ceil(width_of(S, w, 'section', 'item_name')) + 2
-        if tw + 2 * (S.pad_s + S.pad) > b.w + TOL:              # no room for a rule at each side: the words alone
-            out = Els_([text(S, b, w, 'section', tone=tone, name=nm)])
+        if n > 1 or tw + 2 * (S.pad_s + S.pad) > b.w + TOL:     # no room for a rule at each side: the words alone
+            out = Els_([text(S, b, w, 'section', tone=tone, name=nm, lines=n)])
         else:
             tb = b.centre(w=tw); e = text(S, tb, w, 'section', tone=tone, name=nm)
             rw = min(tb.x - S.pad_s - b.x, b.x1 - tb.x1 - S.pad_s, 3 * S.pad_s + tw / 2)        # short rules, not out to the box's ends
@@ -1574,7 +1628,7 @@ class R:
     amount: words (F(num(60), 'gold')), or a whole number, which is written as the game writes one.
     tone: for the label ('dim', 'gold', 'good', 'danger'). The amount is gold on a gold line and the plain number
     on every other: styles.json holds a number in two styles only, plain and gold, so a 'dim' line has a dim
-    label and a plain amount."""
+    label, a grey coin (the tool's `"icon_filter": "dim"`, P2C-47 (d), P2C-55 (b)) and a plain amount."""
     KINDS = ('line', 'total', 'head', 'note', 'detail')
 
     def __init__(self, label, amount=None, kind='line', tone=None):
@@ -1592,7 +1646,8 @@ class R:
         if k == 'head': return L(self.label, 'fine', tone=t or 'dim', lines=2), None
         if k == 'note': return L(self.label, 'small', tone=t or 'dim', lines=2), L(self.amount, 'small', tone=t or 'dim') if self.amount else None
         if k == 'detail': return L(self.label, 'small', tone=t, lines=3), None
-        return (L(self.label, 'body', tone=t, lines=2, pitch=P, icon='coin' if self.amount else None),
+        # a dim gold line (`Gold lost`): its coin is the grey stack (P2C-47 (d), P2C-55 (b): the tool's "icon_filter")
+        return (L(self.label, 'body', tone=t, lines=2, pitch=P, icon='coin' if self.amount else None, icon_filter='dim' if (t == 'dim' and self.amount) else None),
                 L(self.amount, 'value', tone='gold' if t == 'gold' else None, pitch=P) if self.amount else None)
 
 
@@ -1824,14 +1879,15 @@ def slot_ranks(S, box, rank, *, name='rank'):
                  name=f'{name} pip {i + 1}') for i in range(RANKS)]
 
 
-def slot(S, box, art=None, *, rank=None, state=None, empty=False, name='slot'):
+def slot(S, box, art=None, *, rank=None, state=None, empty=False, name='slot', hud=False):
     """An item slot, empty or holding painted art (a path from art/art_index.json). empty=True: a slot nothing is
     carried in, at low opacity (KIT-GAP-RULINGS G14). rank=: the ranks held by the thing carried (0 to 5): the
-    five rank marks along the slot's foot (P2C-57, w.slot_ranks)."""
+    five rank marks along the slot's foot (P2C-57, w.slot_ranks). hud=True: the HUD's slot, kit_piece('slot.hud')
+    (P2C-67 (f): the panels' `slot` stands in until `slot.hud` lands)."""
     if rank is not None and (empty or not art): raise LayoutError('slot rank=: the rank of a thing carried (give its art); an empty slot has none')
     kids = [picture(box.inset(r05(box.w * 0.08)), art, name=f'{name} art', fit='contain')] if art else None
     if rank is not None: kids += slot_ranks(S, box, rank, name=f'{name} rank')
-    return _lit(el(box, name, part='slot', state=_states(state), children=kids, opacity=EMPTY_SLOT if empty else None))
+    return _lit(el(box, name, part=kit_piece('slot.hud') if hud else 'slot', state=_states(state), children=kids, opacity=EMPTY_SLOT if empty else None))
 
 
 def strip_fit(S, width, cols=6, split=None):
@@ -2225,7 +2281,7 @@ def grid_cols(S, width, least, most=None, cards=None, frame='dark'):
     return n
 
 
-def _plate_plan(S, width, r):
+def _plate_plan(S, width, r, low=False):
     """How a row plate lays its words in that width. r: a dict of what row_plate takes. The price or state stands at
     the right end; where a word of the name or of the effect is then wider than its room (a larger text size), it
     goes under the words (T1 (2): the row grows). Returns a dict: under, room, rw, nm, ef, rt, name_h, eff_h, right_h, h."""
@@ -2245,7 +2301,7 @@ def _plate_plan(S, width, r):
     if rw and not under and fixed is None and _ROW_BAND:                    # the pips over the price at the right end, clear of the band too
         pic = max(pic, (S.pip + S.pad_s / 2 if marks and rt else 0) + (rt.h(S, rw) if rt else S.pip) + 2 * ri)
     return dict(under=under, room=room, rw=rw, nm=nm, ef=ef, rt=rt, marks=marks, name_h=name_h, eff_h=eff_h, right_h=right_h,
-                h=r05(max(S.row_h, h, pic) + 0.249))
+                h=r05(max(S.row_min if low else S.row_h, h, pic) + 0.249))
 
 
 def _row_slot(S):
@@ -2253,26 +2309,30 @@ def _row_slot(S):
     return S.row_h - S.pad_s
 
 
-def row_plate_h(S, width=None, rows=None, *, lines=2, name_lines=1):
+def row_plate_h(S, width=None, rows=None, *, lines=2, name_lines=1, low=False):
     """The height the rows of a list need, one height for all of them. Give the list's width and the rows as dicts
     of what row_plate takes (name, effect, right, marks, art or icon): the words are measured, so the rows grow at a
     larger text size. Or give lines= and name_lines= alone. Let the list scroll (Scroll) when the rows do not all
-    fit; do not squeeze rows into the room that is left."""
-    if rows: return max(_plate_plan(S, width, r)['h'] for r in rows)
-    return r05(max(S.row_h, (2 * row_in(S) if _ROW_BAND else S.pad_s) + S.line_h('name', name_lines) + (S.line_h('small', lines) if lines else 0)) + 0.249)
+    fit; do not squeeze rows into the room that is left.
+    low=True: the least is S.row_min (the floor the tool tests on a tapped row: 52, 52, 52, 73) in place of S.row_h
+    (the iPad's 62): only where a ruling asks a count of rows whole in view (P2C-65 (d)). The words are never cut:
+    a row whose words need more is that much higher."""
+    if rows: return max(_plate_plan(S, width, r, low)['h'] for r in rows)
+    return r05(max(S.row_min if low else S.row_h, (2 * row_in(S) if _ROW_BAND else S.pad_s) + S.line_h('name', name_lines) + (S.line_h('small', lines) if lines else 0)) + 0.249)
 
 
 def row_plate(S, box, name, *, art=None, icon=None, effect=None, right=None, right_w=None, marks=None, tapped=True,
-              state=None, focus=False, label=None):
+              state=None, focus=False, label=None, low=False):
     """A row of a list: icon or art in a slot, name, a line under it (the effect), and at the right end a price or a
     state (right=L(...)). tapped=False is a row that is only read. right_w keeps that much room at the right end
     free instead: put a control there with nest(row, w.button(S, row.right, ...)). .right is that room.
     marks=(filled, total) or (filled, total, kind) draws pips over the words at the right end (a rank).
     The name may take two lines and the effect three, more at a larger text size; where a word is then too wide
-    for its room the price or state goes under the words. row_plate_h() gives the height all that needs."""
-    p = _plate_plan(S, box.w, dict(name=name, art=art, icon=icon, effect=effect, right=right, right_w=right_w, marks=marks))
+    for its room the price or state goes under the words. row_plate_h() gives the height all that needs.
+    low=True: the row may be as low as S.row_min (see row_plate_h())."""
+    p = _plate_plan(S, box.w, dict(name=name, art=art, icon=icon, effect=effect, right=right, right_w=right_w, marks=marks), low)
     nm, ef, rt, rw = p['nm'], p['ef'], p['rt'], p['rw']
-    need(S, box, f'row "{nm.w.text}"', h=S.row_h if tapped else None)
+    need(S, box, f'row "{nm.w.text}"', h=(S.row_min if low else S.row_h) if tapped else None)
     title = label or nm.w.text
     if p['h'] > box.h + 0.5:
         raise LayoutError(f'row "{title}" is {box.h:g} pt high and its words need {p["h"]:g}: '
@@ -2553,7 +2613,9 @@ def panel(S, box, title=None, *, close_x=False, title_role='head', tone=None, cr
     title: a plain title in `title_role` at the top of the panel's inset (a panel that is not a moment's head: a
       level's name, a list's name). crest=True then stands the crest on the top edge (.crest_over above it, in pt)
       and the title starts under the seal's foot (.crest_foot).
-    close_x=True adds the X of LR-K5 (2) at the top right (for a panel that asks no question).
+    close_x=True adds the X of LR-K5 (2) at the top right (for a panel that asks no question). A head whose word
+      would lie on the X is laid in the room the X leaves (the X's box and S.pad_s off each side, the word still
+      centred): ask its height with head_h(..., close_x=True). A head under the X's band or short of it keeps its size.
     back=True (SHARED S9; with head=): Back, the arrow box, stands inside the head at its left on the word's line
       (Settings, Remap keys, Credits, Import); the word stays centred on the panel under the seal, in the room
       between the arrow box and its like at the right. .back is the control; the head is as high as both ask.
@@ -2580,6 +2642,8 @@ def panel(S, box, title=None, *, close_x=False, title_role='head', tone=None, cr
         return e
     if head is not None:
         side = (icon_box_side(S, 'back') + S.pad_s) if back else 0
+        if close_x and not back:        # the X's room, only where the word would lie on it (LR-K5 (2); the Title writer's ask of 4:14 AM MT, Dec 1)
+            side = _head_x_side(S, inner.w, head, small, seal, rule, counter, among, 'title_red' if tone == 'danger' else 'title', word2, step)
         H = _head(S, Box(inner.x + side, box.y, inner.w - 2 * side, box.h), head, form='panel', small=small, seal=seal, rule=rule, counter=counter,
                among=among, tone=tone, word2=word2, step=step, name=f'{name} head')
         bk = None
@@ -3096,17 +3160,76 @@ def turning_fits(S, inner, caps=True):
     return inner.h >= turn_arrows_h(S, caps) - TOL and inner.w >= 2 * (turn_box(S) + S.gap) + max(S.art_min, S.pt(PLINTH_MARK[0])) - TOL
 
 
-def turning(S, inner, pid, *, caps=True, plain=False, name='figure', owed=None, figure=None):
+PLATE_LAP = 0.25        # P2C-85 (a): a name plate at the stall's upper left lies over this share of the figure's box, at its upper left corner
+
+
+def on_floor(S, room, pid, *, name='figure', owed=None, figure=None, lap_x=None):
+    """A figure standing on the floor the backdrop paints, with no plinth (the Stable's stall, P2C-65 (f)): the
+    picture drawn whole in `room`, never above its own pixels (RULINGS-5 L14), centred, its lowest painted point on
+    the room's foot. pid None, a thing with no picture yet, or owed=: the placeholder, PLINTH_FIGURE wide to high
+    (or figure=(w, h)), at the room's foot. .figure and .art are the picture's box (.art None for a placeholder),
+    .plinth None, .room the room, .feet the level of the feet.
+    lap_x= (P2C-85 (a); turning(plate=) gives it): the right end of a name plate at the room's upper left. The
+    figure's box is then not centred: its left edge stands PLATE_LAP of its own width left of that end, so the
+    plate lies over its upper left corner; it is as high as the room where it then stays inside the room's two
+    sides, else as large as stays inside them (.full says which)."""
+    from . import art as _art
+    try: info = _art.info(pid) if (pid and not owed) else None
+    except KeyError: info = None
+    out = Els_(); out.room, out.plinth, out.feet, out.art, out.full = room, None, room.y1, None, True
+    if lap_x is not None and not (room.x - TOL <= lap_x <= room.x1 + TOL): raise LayoutError(f'on_floor lap_x=: the plate ends at {lap_x:g}, outside the figure\'s room ({room.x:g} to {room.x1:g})')
+    # the widest box that keeps its left edge PLATE_LAP of its width left of lap_x and stays between the room's sides
+    wide = room.w if lap_x is None else max(0, min((lap_x - room.x) / PLATE_LAP, (room.x1 - lap_x) / (1 - PLATE_LAP)))
+    if info is None:
+        fx, fy = figure or PLINTH_FIGURE; mw = S.pt(PLINTH_MARK[0])
+        fw = max(0, min(wide, room.h * fx / fy)); fh = fw * fy / fx; out.full = fw >= room.h * fx / fy - TOL
+        box = Box(r05(room.cx - fw / 2) if lap_x is None else r05(lap_x - fw * PLATE_LAP), r05(room.y1 - fh), r05(fw), r05(fh)); out.figure = box
+        out.append(placeholder(S, box.centre(w=max(box.w, mw)), owed or 'ART'))        # ART OWED
+        return out
+    iw, ih = info['size']; foot = (info.get('content_box') or (0, 0, iw, ih))[3] / ih      # the lowest painted point, as a share of the height
+    k = min(wide / iw, room.h / (ih * foot), 1 / S.k); out.full = k >= min(room.h / (ih * foot), 1 / S.k) - 1e-9
+    pb = Box(r05(room.cx - iw * k / 2) if lap_x is None else r05(lap_x - iw * k * PLATE_LAP), r05(room.y1 - ih * foot * k), r05(iw * k), r05(ih * k)); out.art = out.figure = pb
+    out.append(picture(pb, _art.path(pid, S=S, box=pb), name=name, fit='contain'))
+    return out
+
+
+def turning(S, inner, pid, *, caps=True, plain=False, plinth=True, name='figure', owed=None, figure=None, plate=None):
     """A thing shown in the round (Store, Outfitter, Loadout, Stable): the turn arrows at the lower corners of
     `inner`, each with its cap under it when keys or a controller were used last (caps=False: the legend names
     them), and the figure on its plinth in the larger of two rooms: between the arrows at full height, or over
     them at full width. plain=True: bare arrows at mid height at the two sides, the figure between them (P2-48).
+    plinth=False (the Stable, P2C-65 (f)): the boxed arrows at the lower corners and the figure between them on
+    the floor the backdrop paints, its feet level with the arrows' foot; no plinth is drawn and no room is kept
+    for one (on_floor(); .feet is that level, .plinth None).
+    plate= (with plinth=False; P2C-85 (a), the Stable on the computer): the box of the name plate at inner's upper
+    left, where inner is the stall's whole room and not the room under the plate. The figure's box then runs
+    inner's height down to the arrows' foot, and its left edge stands at the plate's right end less PLATE_LAP (a
+    quarter) of the box's width, so the plate lies over the box's upper left corner: draw the plate after what
+    this returns. The box stays clear of the two arrows (S.gap, as between them); where it cannot at that height
+    it is as large as holds (.full False) and it stops under S.art_min. No plate is drawn here.
     Ask turning_fits() first where the room may be low. Returns the figure's elements, then
     the arrows; .arrows, .figure, .plinth, .art as on_plinth() gives them."""
+    if plain and not plinth: raise LayoutError('turning: plain=True (bare arrows at mid height) or plinth=False (boxed arrows, the feet at their foot), not both')
     if not turning_fits(S, inner, caps):
         raise LayoutError(f'a turning preview needs {turn_arrows_h(S, caps):g} pt of height for its arrows and room for a figure between them: '
                           f'{inner.w:g} by {inner.h:g} pt was given (ask w.turning_fits(), or give caps=False and name the keys in the legend)')
     arrows = turn_arrows(S, inner, caps=caps, at='middle' if plain else 'foot', plain=plain)
+    if plate is not None:    # P2C-85 (a): the figure as high as the stall, the name plate over its upper left corner
+        if plinth: raise LayoutError('turning plate=: the form with no plinth (plinth=False, P2C-85 (a))')
+        if plate.x < inner.x - TOL or plate.y < inner.y - TOL or plate.x1 > inner.x1 + TOL or plate.y1 > arrows.left.y + TOL:
+            raise LayoutError(f'turning plate=: the name plate ({plate.x:g}, {plate.y:g}, {plate.w:g} by {plate.h:g}) stands inside the room given, over the arrows; '
+                              f'the room is ({inner.x:g}, {inner.y:g}, {inner.w:g} by {inner.h:g}) and the arrows start at {arrows.left.y:g}')
+        room = Box(arrows.room.x, inner.y, arrows.room.w, arrows.left.y1 - inner.y)
+        if not (room.x < plate.x1 < room.x1): raise LayoutError(f'turning plate=: the plate ends at {plate.x1:g}; it must end between the two arrows ({room.x:g} to {room.x1:g}) for the figure to stand at its end')
+        out = on_floor(S, room, pid, name=name, owed=owed, figure=figure, lap_x=plate.x1)
+        if out.feet - out.figure.y < S.art_min - TOL:
+            raise LayoutError(f'turning plate=: beside the plate\'s end the figure is {out.feet - out.figure.y:g} pt high, under the least picture ({S.art_min:g}): lay it under the plate (leave plate= out)')
+        out += arrows; out.arrows = arrows
+        return out
+    if not plinth:           # P2C-65 (f): no plinth; the feet level with the arrows' foot
+        out = on_floor(S, Box(arrows.room.x, inner.y, arrows.room.w, arrows.left.y1 - inner.y), pid, name=name, owed=owed, figure=figure)
+        out += arrows; out.arrows = arrows
+        return out
     if plain:                # P2-48: bare arrows free at the sides, at mid height; the figure between them
         out = on_plinth(S, Box(arrows.room.x, inner.y, arrows.room.w, inner.h), pid, name=name, owed=owed, figure=figure)
         out += arrows; out.arrows = arrows
@@ -3327,14 +3450,34 @@ def _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word
     return P
 
 
-def head_h(S, width, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), style='title', word2=False, counter_at='right', step=0):
+def _head_x_side(S, width, w, small, seal, rule, counter, among, style, word2, step):
+    """The room a panel's head gives up at each side for the Close X at the panel's top right (LR-K5 (2)): the
+    X's box and S.pad_s, as a plain title keeps (the word stays centred); 0 where the word, laid in the whole
+    room, lies under the X's band or ends short of the X, so such a head loses no size. width: the head's whole
+    room, panel_head_w(S, the panel's width)."""
+    A = _head_plan(S, width, w, 'panel', small, seal, rule, counter, among, style, word2, 'right', step)
+    side = S.icon + S.pad_s; st = _ms(style)
+    meets = A.block_y < S.panel_in + S.icon - TOL and A.block_y + A.block_h > S.panel_in + TOL       # the X: S.icon square at the panel's inset
+    half = max((measure.width(x.text, st, A.size) if A.lines == 1 else measure.widest(x.text, st, A.size, A.room)) for x in _head_far(S, A.t, style)) / 2
+    if A.c is not None: half += (A.gap + A.cw_pill) / 2          # the word and its counter are one centred group
+    return side if (meets and half > width / 2 - side + TOL) else 0
+
+
+def head_h(S, width, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), style='title', word2=False, counter_at='right', step=0,
+           close_x=False):
     """What a head takes, before it is laid: .h under its top edge (the panel's top edge, or the plate's), .over
     above it (the seal's lap, 0.40 of its height), .size, .role, .lines of the word, .pw the plate's width
     (form='plate'). The same arguments as head(). Give up the rule, then the seal, where the height is short.
     step=1 (SHARED N5): the word starts one step down its ladder (a panel whose content misses by less than a
-    step's gain)."""
-    P = _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word2, counter_at, step)
-    return SimpleNamespace(h=P.h, over=P.over, size=P.size, role=P.role, lines=P.lines, pw=getattr(P, 'pw', None), seal=bool(P.ch or getattr(P, 'sw', 0)))
+    step's gain).
+    close_x=True (a panel that closes with the X, w.panel(close_x=True), chrome.modal()): the head is planned in
+    the room the X leaves it, where its word would lie on the X (.x_side: what it gives up at each side, else 0)."""
+    xs = 0
+    if close_x:
+        if form != 'panel': raise LayoutError("head_h close_x=: the X stands at a panel's top right; the head's form is 'panel'")
+        xs = _head_x_side(S, width, w, small, seal, rule, counter, among, style, word2, step)
+    P = _head_plan(S, width - 2 * xs, w, form, small, seal, rule, counter, among, style, word2, counter_at, step)
+    return SimpleNamespace(h=P.h, over=P.over, size=P.size, role=P.role, lines=P.lines, pw=getattr(P, 'pw', None), seal=bool(P.ch or getattr(P, 'sw', 0)), x_side=xs)
 
 
 def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), tone=None, word2=False, name='head',
@@ -4040,7 +4183,10 @@ def _fact_plan(S, width, rows, form, gold, pitch, lined):
         # gold line, the value centred in its cell on up to two lines
         lw = min(max(a.width(S) for a, b in prs), r05(iw / 2)); vw = iw - lw - 2 * S.pad_s - 1
     else:
-        vw = min(max(b.width(S) for a, b in prs), r05(iw / 2)); lw = iw - vw - S.pad
+        # the value's column is half the row at most; it passes half where every label and every value of the set
+        # then hold on one line (the Stable's cloth row at 150%, Dec 1: label 317 and value 450 in 872 px)
+        vmax = max(b.width(S) for a, b in prs); lmax = max(a.width(S) for a, b in prs)
+        vw = vmax if lmax + S.pad + vmax <= iw + TOL else min(vmax, r05(iw / 2)); lw = iw - vw - S.pad
     if lw < 0 or vw < 0: raise LayoutError(f'fact rows do not hold in {width:g} pt')
     for a, b in prs:
         for x, xw, what in ((a, lw, 'label'), (b, vw, 'value')):
