@@ -1,0 +1,5 @@
+f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd  Rouge lite Game - K07 Gold Frame - Edge Take A - Clear Top Row.png
+807d4e643ce1efcdd768c47e7abbf1ec16b5c5d6913c2eed6b21e2b62bf33faf  Rouge lite Game - K07 Gold Frame - Edge Take B - Cut Top Row.png
+0471226b0e4bcfc280608243fd3ce6eb543224ab3c16728db57e20be8a60532e  KBA-REDRAW-62.md
+7282c5e6d1a8af0bb84912a598367a53df9e2582698da952ce57b756c440fa39  KBA-REDRAW-62.tsv
+76e3656cee5ab8e75eafb3f6891ee213151eabec1aabeeba657ab44d82ccb28f  kba_redraw62.py

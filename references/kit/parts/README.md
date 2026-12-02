@@ -414,3 +414,15 @@ One picture is replaced at its own path by its mended bytes, on root's pick 430 
 | `redraw/plaque.land.plaque.png` | 1 | 93 | `3753e3b7278de523d41bc53cd42e414482dece6aa625ad11b338d0b22bd09c88` | `41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43` |
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
+
+## Revision 19: landing 23, Redraw Mend 4 (`redraw/card.frame.gold.frame.png`)
+
+Prepared by painter_ab (PAB77) for root. This revision sits on revision 18. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Root named this landing Redraw Mend 4 (PAB78); the name Redraw Mend 3 stays with revision 18, the land plaque.
+
+Edge mend only. One picture is replaced at its own path, on root's working pick after the cutter's proposal: `redraw/card.frame.gold.frame.png` takes the bytes of the cutter's take A of KBA-REDRAW-62 ("Rouge lite Game - K07 Gold Frame - Edge Take A - Clear Top Row.png"). Mend 2 (landing 16) left 265 ink px on row 0, 236 of them in 78 runs on the top run (Project Planner's composer read, his Mail 31, point 11; MEASURED by root and by painter_ab's survey PAB76). Take A sets row 0 to (0, 0, 0, 0): 266 px change (the 265 ink px and 1 px of alpha 0 with RGB (0, 0, 1)); nothing is painted; size 1191 x 531, mode RGBA and the slice 39, 38, 39, 37 are unchanged; 0 px differ in rows 1 to 530 (MEASURED, by decoding). Take B (Cut Top Row, 1191 x 530) is kept as a filed take in the drafts. Take and bin unchanged (R1.3c take 1, not judged); measured_on_sha256 unchanged, as in pick 377.
+
+| file | lines | px changed | was sha256 | now sha256 |
+|---|---|---|---|---|
+| `redraw/card.frame.gold.frame.png` | 1 | 266 | `ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909` | `f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd` |
+
+MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.

@@ -1,0 +1,27 @@
+# root_k07_edge_check1.py	clock 8:46:55 AM MT, Wed Dec 2 2026	alpha above 0 is ink; a run is a row of ink px side by side; boxes native
+file	bytes	sha256	size	note
+main	96229	ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909	1191x531	r6/kit/out/root_scan3/kit_on_main/redraw/card.frame.gold.frame.png
+take A	95471	f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd	1191x531	r6/kit/redraw/inbox/x_kba_REDRAW_62/Rouge lite Game - K07 Gold Frame - Edge Take A - Clear Top Row.png
+take B	95464	807d4e643ce1efcdd768c47e7abbf1ec16b5c5d6913c2eed6b21e2b62bf33faf	1191x530	r6/kit/redraw/inbox/x_kba_REDRAW_62/Rouge lite Game - K07 Gold Frame - Edge Take B - Cut Top Row.png
+painter_ab control, clean copy	97736	7225434d2e030efc5c0d03db3304c1bf705b8a39d26886c09a8452cc8f2a189a	1191x531	r6/kit/out/pab76/controls/CTRL-A-clean-copy.png
+main	row 0	ink px 265	runs 85	between x 39 and 1152: ink px 236, runs 78
+main	row 1	ink px 1173	runs 3	between x 39 and 1152: ink px 1113, runs 1
+main	row 2	ink px 1175	runs 3	between x 39 and 1152: ink px 1113, runs 1
+main	row 530	ink px 1171	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take A	row 0	ink px 0	runs 0	between x 39 and 1152: ink px 0, runs 0
+take A	row 1	ink px 1173	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take A	row 2	ink px 1175	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take A	row 530	ink px 1171	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take B	row 0	ink px 1173	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take B	row 1	ink px 1175	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take B	row 2	ink px 1178	runs 2	between x 39 and 1152: ink px 1113, runs 1
+take B	row 529	ink px 1171	runs 3	between x 39 and 1152: ink px 1113, runs 1
+take A against main	px that differ (any channel)	266	of them in row 0: 266	outside row 0: 0
+take A row 0	alpha max 0	rgb max 0	main row 0 alpha max 255	
+take A rows 1 to 530 equal to main rows 1 to 530 (RGBA)	True			
+take B equal to main rows 1 to 530 (RGBA)	True	px that differ 0		
+main	outer lines	left column: ink px 511, runs 3	right column: ink px 511, runs 3	bottom row: ink px 1171, runs 3
+take A	outer lines	left column: ink px 511, runs 3	right column: ink px 511, runs 3	bottom row: ink px 1171, runs 3
+take B	outer lines	left column: ink px 511, runs 3	right column: ink px 511, runs 3	bottom row: ink px 1171, runs 3
+take A against the painter_ab control (row 0 cleared by another hand)	RGBA equal True	alpha equal and colour equal wherever alpha is above 0: True	px that differ 0	
+retained px	take A rows 1 to 530: 631230	take B: 631230		

@@ -1,0 +1,9 @@
+start 8:37:37 AM MT
+01 258 rows in the table; 258 match in bytes and SHA-256; 0 do not []; files in the folder not in the table: 0 []
+control C1 gold frame, top line depth 0: must be listed: ink 265, runs 85, next line ink 1173, listed True -> held
+control C2 gold frame, top line depth 1: must not be listed: ink 1173, runs 3, next line ink 1175, listed False -> held
+control C3 clean copy CTRL-A, top line depth 0: must not be listed: ink 0, runs 0, next line ink 1173, listed False -> held
+control C4 planted copy CTRL-B (12 runs of 3 px), top line depth 0: must be listed: ink 36, runs 12, next line ink 1173, listed True -> held
+survey: 258 pictures, 4 without alpha [('fill.goldleaf.field.webp', 'RGB', 1523, 990), ('floor.iron.floor.2274x1422.png', 'RGB', 2274, 1422), ('floor.iron.floor.webp', 'RGB', 1536, 1024), ('floor.parchment.floor.webp', 'RGB', 1530, 969)]; lines measured 4064; listed lines 22 in 21 pictures
+sheet Rouge lite Game - Round 7 Kit Edge Ink Survey After Mend 2 Listed Lines At 8 Times Dec 2 - 2000x6000.png: 22 lines shown; All 22 listed lines are shown. At full length they need 6300 px: 6 of 110 segments of 248 px with the least ink on the listed line are left out (their ink: 0 px of 3283); each strip names the x ranges it shows.
+end 8:37:41 AM MT

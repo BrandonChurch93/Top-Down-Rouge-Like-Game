@@ -1879,7 +1879,7 @@
    }
   }
  },
- "revision": "18 (PAB-REDRAW-40, prepared for root, not landed). Revision 17 (landing 16) is kept, except: redraw/plaque.land.plaque.png replaced at its own path by its mended bytes (Redraw Mend 3, root's pick 430: the 93 px of alpha over 0 left on row 0 by Mend 2 cleared to (0, 0, 0, 0); nothing painted); its row carries the new sha256, bytes and one line of words. The cutter's readings on that row were taken on the file before the mends, as in pick 377.",
+ "revision": "19 (PAB77, prepared for root, not landed). Revision 18 is kept, except: redraw/card.frame.gold.frame.png replaced at its own path by the cutter's take A of KBA-REDRAW-62 (landing 23, Redraw Mend 4, edge mend only: row 0 cleared to (0, 0, 0, 0), 266 px; nothing painted); its row carries the new sha256, bytes and one line of words; take and bin unchanged. The cutter's readings on that row were taken on the file before the mends, as in pick 377.",
  "redraw_parts": {
   "card.frame.default": {
    "frame": {
@@ -2710,8 +2710,8 @@
   "card.frame.gold": {
    "frame": {
     "file": "redraw/card.frame.gold.frame.png",
-    "sha256": "ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909",
-    "bytes": 96229,
+    "sha256": "f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd",
+    "bytes": 95471,
     "width": 1191,
     "height": 531,
     "take": "R1.3c take 1",
@@ -2719,7 +2719,7 @@
     "slices_b1": "L 39 T 38 R 39 B 37 paint px (MEASURED.json paint_caps)",
     "slices_b1_evidence": "r6/kit/redraw/inbox/x_kba_R1.3c_t1_cut/MEASURED.json (sha256 c6d5b4d6c5a809873b4e993908d532da4cbbf7c8d450ebd2b913966f7fa79f2b)",
     "status": "not judged",
-    "words": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F069), 906 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c, 98,897 B, md5 e2c801b091cc57453a558f5108564219; the mended file md5 fb6389b72cf1c9997d0c4fad63b067df; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+    "words": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F069), 906 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c, 98,897 B, md5 e2c801b091cc57453a558f5108564219; the mended file md5 fb6389b72cf1c9997d0c4fad63b067df; the cutter's readings on this row were taken on the pre-mend file and are not taken again; mended again by the cutter knight_builder_a (KBA-REDRAW-62, take A, Clear Top Row), landed by root's working pick after PAB77 (landing 23, Redraw Mend 4; edge mend only): on row 0 only, the 265 ink px left there by Mend 2 (236 of them in 78 runs on the top run x 39 to 1151) and 1 px of alpha 0 with RGB (0, 0, 1) set to (0, 0, 0, 0), 266 px in all; nothing painted; size 1191 x 531, mode RGBA and the slice 39, 38, 39, 37 unchanged; 0 px differ in rows 1 to 530 (MEASURED by decoding); the landing-16 file: sha256 ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909, 96,229 B, md5 fb6389b72cf1c9997d0c4fad63b067df; the mended file md5 d606ea6e332f038b95e1024e1631e6ef; take B (Cut Top Row, 1191 x 530) is kept as a filed take in the drafts; the cutter's readings on this row were taken on the file before the mends (sha256 f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c), as in pick 377, and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
     "source": "r6/kit/redraw/inbox/x_kba_R1.3c_t1_cut/paint.png",
     "landing": 2,
     "beside_revision_2_piece": "card.frame.gold.frame"
