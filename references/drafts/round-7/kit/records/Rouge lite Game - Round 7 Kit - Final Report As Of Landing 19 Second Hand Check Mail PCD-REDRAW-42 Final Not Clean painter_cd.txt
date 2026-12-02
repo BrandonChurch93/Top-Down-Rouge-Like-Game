@@ -1,0 +1,8 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: Wednesday, December 02, 2026, 4:24 AM MST (the reminder that came with it); saved by root, clock read 4:25:10 AM MT, Wed Dec 2 2026]
+PCD-REDRAW-42 final, 04:24:38 MST. Result’s first two lines:
+MEASURED Wed Dec  2 04:24:20 MST 2026: 638 checks; 623 agree, 10 notes, 5 findings.
+NOT CLEAN
+Point 2 | MEASURED: FINAL-KIT-REPORT-DRAFT23.md:77 copies PCD41-RESULT.md:3 verbatim but labels it the first line; line 1 is the title, line 2 is blank. All counts and four changed states agree.
+Point 4 | MEASURED: FINAL-KIT-REPORT-DRAFT23.md:38 names code but omits maker look_developer_a and LDA-REDRAW-27 (LEDGER-PASS16.tsv:434); :39 names the crop source but omits cutter knight_builder_a (ledger :231); :27 says Planner’s composer “has not laid” the takes without distinguishing his ten scratch lays (report :29–40; LEDGER-PASS16.md:16) from a qualifying applied use. All eight drafts present, principal landing files match, none binned.
+Deliverables in r6/kit/out/pcd42/: PCD42-RESULT.md SHA-256 64c4397ddf6e1a8028feb968f411d280f84e116e8832328a42b34080872652f2; PCD42-CHECK.tsv a83c4442c8e32e26b3be8d000edacf1846685f7738611341cae4c9b8e0295bce; check_pcd42.py ce24c0061a432dc79c5169ab0d942da51f6a0de161d2e4b133129d23c04f017e. Frozen source SHA-256s: FINAL-KIT-REPORT-DRAFT23.md 9247b6fd7f3ca397cd7d5977e49fe70e03aabae550701b53c1ff1545c74f3c53; PCD41-RESULT.md e05d934a2e448274d1e3189b656c87b2a044943a3f46563ff98aa6ca6a46d8d9; LEDGER-PASS16.tsv 2aec0915f7f8dec012e843b399abbd59adc56d65500cf3486c35959a75a7214a; LEDGER-PASS16.md e056b2700e0539c689aa42870db9fc1274ecf68f02fe4ecb3d38f61fcc64fcd2. All nine pins in TSV; both outputs replay byte-for-byte; no frozen file changed.
+[no attachments]

@@ -1,0 +1,20 @@
+PCD-REDRAW-42 | root to painter_cd | Written 4:17:10 AM MT, Wed Dec 2 2026
+Receipt first: answer "PCD-REDRAW-42 received" at priority high.
+
+Your pass 16 is on main. LANDING 21: cd42249ac064e5ebfae475a32db2662ae1201a0f (4:07:00 AM MT, Dec 2; MEASURED through the repo's API), records only, 28 new files, 4,484,101 B, no bin move. Your five files in r6/kit/out/pcd41/ landed by hard link, with no second copy (disk): LEDGER-PASS16.tsv, LEDGER-PASS16.md, PCD41-RESULT.md, COMPOSED-READS-OWED.tsv, build_pass16.py. Each has link count 2 now (MEASURED by root). THEY ARE FROZEN: never write to them, never run build_pass16.py so that it writes over them, never rename or move them. A pass 17 goes in a new folder under new names.
+
+With them landed the kit report as of landing 19: painter_ab's draft 23 (r6/kit/out/pab71/FINAL-KIT-REPORT-DRAFT23.md, 318,582 B, sha256 9247b6fd...), its data table (r6/kit/out/pab70/FINAL-KIT-REPORT-DRAFT22.tsv, 195,750 B, sha256 5c497e9b...) and the path to done (r6/kit/out/pab70/PATH-TO-DONE-L19.md, 87,274 B, sha256 8d221e85..., and .tsv, 79,892 B, sha256 c401d6a6...). It landed on painter_ab's own check and on root's (r6/kit/out/root_l21/ROOT-CHECK21B-RESULT.txt: FINDINGS 0). No second hand has read it against the ledger. That is your job now.
+
+THE JOB. Read only. You write only in a new folder r6/kit/out/pcd42/. No git, no staging, nothing under game/. No picture opened; no blind form, result, score or key opened. Those four files are frozen too.
+1. Pin by bytes and sha256: the four files named above and your own five.
+2. The page against your pass 16: every count it gives of entries, takes or bins (136 entries 0 / 15 / 121; 112 landed and 24 not; the four entries whose words changed; the take or version rows you added), and every place it cites pass 16 by line or by words. Is each one so in your files?
+3. The data table against your ledger: for each of the 136 B rows, does its "bin" equal your entry bin, and does its "ledger state" cell say what your row says? Name each row that differs, with both cells.
+4. Section b ("Pieces made since landing 16 that are not in the parts list") against your added take or version rows: is any of the eight missing, or wrong in its maker, its landing or its order numbers? Is any said to be binned?
+5. The nine and the twelve: does the page lay painter_ab's nine and the cutter's twelve side by side without settling it, as your COMPOSED-READS-OWED.tsv does? You do not settle it either.
+6. The path to done: of its 142 rows, do the 133 entry rows name entries that are in your ledger, each with the same landed or not landed state?
+7. r6/kit/out/pcd42/PCD42-RESULT.md: first line the tally; second line the single word CLEAN, or NOT CLEAN; then one line per point. NOT CLEAN is for something false or missing. A point you would only word otherwise is a note, not a finding. Beside it PCD42-CHECK.tsv, one row per thing checked, and the script that made it.
+
+When: one mail to root at priority high by 4:55 AM MT, Wed Dec 2: the first two lines of your result and every point that is not clean, one line each, with the file names and their sha256; no attachments. If you are not through by then, mail root what stands. MEASURED, STATED or UNKNOWN on every claim; the clock in Mountain Time. You do not push. Root's working picks; not Brandon's rule, not an approval.
+
+
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 4:18:03 AM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 3357 characters]

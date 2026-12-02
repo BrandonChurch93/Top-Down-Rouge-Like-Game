@@ -1,0 +1,13 @@
+check_errata1.py run by painter_ab, Wed Dec  2 04:31:07 MST 2026 (Mountain Time)
+--- SELFTEST=1 python3 -B check_errata1.py
+SELFTEST wrong report line number caught ['finding 1: as-landed quote not at draft 23 line 76', 'finding 1: page line number']
+SELFTEST changed word in as-landed quote caught ['finding 2: as-landed quote not at draft 23 line 38', 'finding 2: as_landed not on the page']
+SELFTEST wrong evidence line number caught ['finding 4: evidence not at r6/kit/out/pcd41/LEDGER-PASS16.tsv:232']
+SELFTEST changed word in evidence quote caught ['finding 5a: evidence not at r6/kit/out/pcd41/LEDGER-PASS16.md:16', 'finding 5a: evidence_words not on the page']
+SELFTEST page quote altered caught ['finding 5b: as_landed not on the page']
+SELFTEST page line number wrong caught ['finding 1: page line number']
+SELFTEST caught 6 of 6
+exit 0
+--- python3 -B check_errata1.py
+rows 6 FINDINGS 0
+exit 0

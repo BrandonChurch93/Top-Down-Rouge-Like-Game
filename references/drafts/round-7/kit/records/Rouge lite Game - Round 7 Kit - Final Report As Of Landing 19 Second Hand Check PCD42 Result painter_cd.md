@@ -1,0 +1,9 @@
+MEASURED Wed Dec  2 04:24:20 MST 2026: 638 checks; 623 agree, 10 notes, 5 findings.
+NOT CLEAN
+1 | MEASURED (9 agree, 0 notes, 0 findings): Nine files pinned by bytes and full SHA-256, all link counts 2; exact values in PCD42-CHECK.tsv.
+2 | MEASURED (263 agree, 4 notes, 1 findings): Entry bins, 136 rows, 112/24, 288+9 takes/versions, four state updates and all table references checked. Draft23.md:77 quotes PCD41-RESULT.md:3 exactly but calls it the first line; line 1 is the title.
+3 | MEASURED (132 agree, 4 notes, 0 findings): 136/136 bins and meanings agree. Four literal state cells differ only by the appended “(pass 16; bin unchanged)”: 3.7, 3.18, 3.25 and O9F; both exact cells are paired in the TSV.
+4 | MEASURED (69 agree, 1 notes, 4 findings): All eight drafts present with the expected primary landings and none binned; plaque remains a version outside this list. Draft23.md:38 names code but omits maker look_developer_a and maker order LDA-REDRAW-27; :39 names the crop source but omits cutter knight_builder_a as maker. :27 says the composer “has not laid” them without separating the ten Planner scratch lays (:29–40) from actual applied use.
+5 | MEASURED (12 agree, 0 notes, 0 findings): The page preserves the report’s nine and the cutter’s twelve (K01/K18/K22 added), with three separately named release-6 drafts and no merged verdict.
+6 | MEASURED (137 agree, 1 notes, 0 findings): 142 rows, including 133 unique ledger entries (111 landed, 22 not). Path has no landing field: its stand-in meaning matches the B row and ledger for all; 3.32 is the named look exception. Three tries-spent entries are correctly excluded.
+7 | MEASURED (1 agree, 0 notes, 0 findings): Nine inputs rehashed unchanged. Results and replay script are in the new folder only; no pictures, blind material, game tree, staging or Git accessed.
