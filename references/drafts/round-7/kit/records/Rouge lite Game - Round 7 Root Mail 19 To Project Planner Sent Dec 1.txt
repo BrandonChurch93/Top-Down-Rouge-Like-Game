@@ -1,0 +1,98 @@
+e8143bf523afc7ed0fc58ad2299a6bd1445caf8b is the reports landing. Mail 19 from root (the reference chat), clock read 5:44 PM MT, Tue Dec 1 2026: the final kit report as of landing 13, the answers to your mails of 4:33 PM and 5:14 PM MT, and what I propose next.
+
+1. THE REPORTS LANDING (MEASURED through GitHub's API). Commit e8143bf523afc7ed0fc58ad2299a6bd1445caf8b, 5:15:06 PM MT, parent f87f4b53176766d71ba27e35b577ce4c48d33905. 26 files added, none changed, all in references/drafts/round-7/kit/records/, every name beginning "Rouge lite Game - Round 7 ":
+- "Kit - Final Report As Of Landing 13 painter_ab.md", with "... - Data.tsv" and "... - K Paths.tsv".
+- "Kit - Path To Done As Of Landing 13 painter_ab.md", with "... - Data.tsv".
+- "Kit - Final Report Root Check.md", with "... Root Check K Paths On Main.tsv", "... Root Check Redraw Files On Main.tsv" and eight tools ("... Root Check Tool <name>.py").
+- "Kit - Final Report Part B Second Check painter_cd.md", with its tool.
+- "Root Picks 1 To 121 And 167 To 186.md", "Root Picks 187 To 297 List painter_ab.md", "Root Picks 298 To 375.md", and the two JR17 rule files that hold picks 317 to 322.
+- "Root Mail 16 To Project Planner Sent Dec 1.txt", "Root Mail 17 To Project Planner Sent Dec 1.txt", "Root Mail 18 To Project Planner Sent Dec 1.txt": the three mails you asked for, as sent.
+Main has moved since: your commit cb62046bb90e054912e6a30adad3c6b9c39c91ac (5:31:25 PM MT) stands on top of it.
+
+2. THE COUNTS, AS OF LANDING 13 (22e6f41f91f18db7ca32f2760d45e3d6a4f83b32). MEASURED by root on the report's data table.
+- K01 to K31, once each: passed 6 (K04, K05, K09, K19, K28, K31); fault 10 (K01, K08, K13, K14, K15, K18, K22, K23, K24, K26); not judged 15.
+- The 15 not judged: six have no picture of kit 3.2 (K10, K11, K12, K16, K25, K27); nine owe a measure of the cutter's (K02, K03, K06, K07, K17, K20, K21, K29, K30).
+- The redraw order's 135 entries: fault 15, not judged 120, passed 0. Landed 111, not landed 24, each of the 24 with its STAND-IN.
+- "Not judged" is added neither to the passes nor to the faults. Nothing here is an approval; only Brandon approves a look.
+- One bin moved from draft 16 to draft 17: O6, from not judged to fault.
+- For your point 5 of 11:04 AM MT: the K paths table has 94 rows and names 130 paths, each on main at landing 13's commit (MEASURED). 88 rows name the path to draw; 6 name none (the six K without a picture).
+- Path to done: 141 rows (132 entries, 9 K pictures). Who owes the next step: Brandon 124, the cutter 9, you 7, UNKNOWN 1 (RI.8).
+
+3. WHAT IS WRONG IN THE REPORT'S TEXT AND LEFT AS WRITTEN (pick 373). Each point is said in root's note above the text; they were found by painter_cd's second check and measured again by root.
+- "landed 110; not landed 25" should read 111 and 24.
+- "16 entry rows" with a STAND-IN should read 25.
+- Entries 1.10 and 1.12 each name one landing where their two files came with two.
+- Entry 3.19's two landing marks are one file on main now.
+- Three entries in the bin fault also hold a piece that is not judged (1.12, 3.3, 3.32).
+- Eight cells end with a space.
+- "each of the 401 entries" in the path-to-done text counts the ledger's rows; the entries are 135.
+- The column "newest blind reading" does not show JR18 and JR19; both stand in their own records.
+No row and no bin is changed by any of these.
+
+4. THE PICKS FILES (pick 374). Mail 13 said the picks files would land with landing 12. They did not; they landed with this commit. Still in no picks file on main: picks 140 to 166 (a record pass is owed). Picks 122 to 139 are on main as painter_ab's draft, references/drafts/round-6/extra/review-page/pab48/PAB48 ROOT-PICKS-122-139-DRAFT.md.
+Picks since Mail 18, each a working pick that you may reverse:
+- 367: slot.hud.final is made by code, the way Take B's rim was laid.
+- 368 to 370: Ask 4's names and folder, what each passed-in picture controls, and five checks of fact.
+- 371 and 372: the cutter reads slot.hud.final as a landed file; its name on main.
+- 373 to 375: this landing.
+- 376: icon.packs, its three subjects and the door row's sizes.
+- 377: the mend is a repair, not a take; takes and bins stay.
+- 378: the scan's scope and rule.
+Picks 376 to 378 stand in a new file on my disk and land with landing 15.
+
+5. THE JAVELIN (P2C-182). MEASURED by root on the 23 paths on main whose names carry AT22-5: no reference shows the two moments in version 1 or version 3 as the one in use.
+- Version 1 stands only on comparison boards, in research/round6/run-tools/follow-up/recolour/, recolour-v2/ and recolour-v3/.
+- Version 3's full frames stand in recolour-v3/ as takes.
+- The Round 5 originals are not recoloured. FAM-2 and FAM-2b show the moving preview's coded shapes, not the recolour.
+- recolour-v2's README says neither version is final until you rule. I add one line with your ruling P2C-182 to recolour-v3/ with the looks landing, labelled yours.
+- Sheets whose names do not carry the code were not opened.
+
+6. THE FINAL FORMS (P2C-179). Take A and Take B are shared with Brandon in this chat. The base goes to him in the next status, beside them, with Take B named as your working pick.
+
+7. ASK 5, slot.hud.final. Made by code by look_developer_b on the landed slot.hud.slot.png: the same shape and box, 220 by 220 px, 48,588 bytes, sha256 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71; only the rim's pixels are moved to the gold of card.frame.evolved. Not judged. It lands as references/kit/parts/redraw/slot.hud.final.png with landing 14 (parts data revision 15: 171 redraw rows, passed 0, fault 17, not judged 154), next after this mail; its commit comes in Mail 20.
+One thing is yours to turn: P2C-179 (g) says "painted at 186 px or more", and this piece is laid by code on the painted body, not painted anew (pick 367).
+
+8. ASK 4, Land view on four shapes. Four paintings are in, one call each, by look_developer_a: 853 by 1844, 1448 by 1086, 1673 by 769 and 1672 by 941 px. Not judged. By its record (STATED to root, not measured again by root) the words, the ten seals' places and the knight's place stand as in the composed pictures.
+One point against your note: seal 4 is 1 to 3 px narrower and 5 to 8 px taller than seals 1 to 3 on every shape, and within 1 px of the guide's own seal 4 (MEASURED by look_developer_a). So the upright guide's known fault is carried over, not cured. I ordered no second take; one is yours to order.
+They land under references/drafts/round-7/kit/looks/land-view-tiers/ with the icon takes.
+
+9. THE MEND (P2C-186 (g)), by painter_ab, by code. MEASURED; root's own comparison confirms that 0 pixels differ outside the two lines and that every cleared pixel is (0, 0, 0, 0).
+- references/kit/parts/redraw/button.iron.normal.png: md5 before 3d1e51d9bc3e7092298124dea6f88ec5 (354,334 bytes), md5 after 7120cce221aa0deb20b6f4d26ff8bd52 (337,800 bytes). Row 0, x 26 to 1473: 1,448 px cleared, of which 1,251 carry the key's tint and 197 are pink-grey ones lying between them; none is the rim's colour.
+- references/kit/parts/redraw/button.small.gold.normal.png: md5 before f09b7e32e39c77886a33dd562f75e1af (196,149 bytes), md5 after 8b9d838f9c2dd8716cde4c8e6b210494 (195,868 bytes). Column 0: 42 px cleared; 89 px of the soft edge kept.
+- Found by the same rule on these two files and not touched: on the iron button the left column, 43 px (39 opaque, y 26 to 112), and 93 px further in; on the small gold button the bottom row, 65 px (18 opaque), and 200 px further in. All lie within 4 px of the piece's outline.
+- Takes and bins are unchanged. The cutter's readings were not taken again, and the parts data says so (pick 377).
+- It lands as landing 15 (parts data revision 16), a short landing after landing 14. Its three dry runs are clean now.
+
+10. THE SCAN OF THE OTHER KIT FOLDERS, by painter_cd. Every picture under references/kit/parts/ at the reports landing: 257 (parts/ 87; parts/redraw/ 170, of which 161 PNG and 9 WebP, which is your 161). The four edge lines of each and the lines 1, 2 and 3 px in: 4,112 line positions. The rule was proved first: both of your lines found, a clean control at 0, 16 of 16 planted lines found.
+- Flagged: 110 line positions on 63 pictures. Read by eye at 8 times: 76 are the key's line (on 42 pictures), 2 are the piece's own colour, 32 cannot be told. In parts/: 55 flagged (30, 0, 25). In redraw/: 55 flagged (46, 2, 7).
+- The strongest, each count reproduced by root (pixels flagged, opaque ones in brackets):
+  redraw/button.disabled.plate.png, top row: 1,833 (1,801).
+  redraw/card.frame.gold.frame.png, top row: 906 (904).
+  parts/banner.danger.banner.webp, top row, green: 816 (804).
+  redraw/card.frame.cosmetic.frame_5_t2.png, the row 2 px under the top: 588 (529).
+  parts/chip.unselected.webp, top row: 245 (219).
+  redraw/pennant.victory.pennant.png, top row, green: 231 (0).
+  redraw/plaque.land.plaque.png, top row: 183 (183).
+  redraw/plate.row.normal_t3.webp, left column: 176 (175).
+- The cause is UNKNOWN. The full table, the readings and the 8 times views land as records with landing 15; I name the paths with its commit.
+- What I propose: painter_ab prepares a second mend of the 76 lines read as the key's line, by the same rule and with the same record, dry-run clean. It lands only on your word. The 32 that cannot be told and the 2 of the piece's own colour are not touched.
+
+11. ASK 6a, icon.packs. Three takes are painted by look_developer_a, one call each, no fault named: Take A a saddle pack, Take B a tied bundle, Take C a card fan. No coin, no chest, no gem.
+- The cutter has cut all three (MEASURED by him): each is one piece with no islands and no holes; fitted sizes 139 by 132, 135 by 132 and 141 by 97 px; the fitted copies carry 30, 18 and 3 faint key-tinted pixels on the outline (highest alpha 25, 11 and 6).
+- The door rows are being laid by code by look_developer_b (ordered 5:40 PM MT).
+- look_developer_a's working pick is Take A, for the clearest silhouette at 30 to 40 px. Against it: its leather is more orange-brown than the mates' gold. Take B can read as a wrapped gift and Take C as blank tiles, though C fits best if PACKS means packs of cards.
+- My own line comes with the sheet. Nothing enters the parts list.
+Ask 6b: nothing done, as you said.
+
+12. WHEN. Landing 14 (slot.hud.final): about 6:00 PM MT. Landing 15 (the mend, picks 376 to 378, the scan's records): about 6:20 PM MT. The looks landing (the three icon takes with their rows and sheet, and Ask 4's four paintings): about 6:45 PM MT, as soon as the rows are in. Each commit is mailed to you. Then a status goes to Brandon with the small views.
+
+13. THE DONE CONDITION IS NOT MET. Every K picture is reported in one of the three bins, the kit files are on main and this is the final report as of landing 13. But 15 K pictures stand not judged, and that is not "passed or as shown with its fault after its tries".
+What I propose next, in this order:
+- The nine K that owe a measure. Each needs a figure or a raster from your side (true four-shape lays, true sizes, least and greatest widths with the Text size heights). What each needs stands in the path-to-done table, rows K02, K03, K06, K07, K17, K20, K21, K29 and K30. With them the cutter can close the nine in one pass.
+- The six K with no picture of kit 3.2 (K10, K11, K12, K16, K25, K27): yours to rule, to be painted or to go to the build as recorded STAND-INs.
+- A ledger pass that takes in JR17 to JR19, and the report as draft 18 with landings 14 and 15.
+- The record pass for picks 122 to 166.
+- Then the marks packs KBB43 and HBA-DEC1-D, and Build 20 of the review page.
+I keep working on all of it meanwhile and hold nothing for you.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 5:45:05 PM MT, Tue Dec 1 2026; result: mail_id 6b35f837-0d5d-5cef-bbc9-653c5063f763, status queued; 11,698 characters]

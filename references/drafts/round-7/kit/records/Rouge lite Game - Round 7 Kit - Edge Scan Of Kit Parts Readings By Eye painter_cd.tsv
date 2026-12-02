@@ -1,0 +1,114 @@
+id	sort	read
+F001	key line	Broken green strip above the gold rim, across the red banner.
+F002	cannot tell	Small pink patches on the curved gold notch end; too short to separate from edge shading.
+F003	key line	Purple strip outside the gray upper bevel, including the shoulder.
+F004	key line	Dull magenta strip outside the bright icon-box bevel.
+F005	key line	Same outside magenta strip, still visible on the next row.
+F006	key line	Short separated magenta runs above the old iron button's dark rim.
+F007	key line	Magenta fragments outside the old iron button's vertical rim.
+F008	cannot tell	Tiny pink flecks on the outer bumper-cap border, not a clear separate line.
+F009	cannot tell	Four violet pixels on the bumper's dark side rim.
+F010	cannot tell	Three violet pixels at the rounded bumper shoulder.
+F011	key line	Violet strip outside the left D-pad rim; multiple stretches.
+F012	cannot tell	Small burgundy fragments mixed into the round cap's top outline.
+F013	cannot tell	Three purple pixels at the end of the round cap's left bevel.
+F014	cannot tell	Three purple pixels at the outer right curve, no resolved strip.
+F015	cannot tell	Tiny bright pink fragments above the small cap; not a resolved separate strip.
+F016	cannot tell	Small burgundy pixels above the frame's top corners; no clear rail-length strip.
+F017	cannot tell	Tiny purple patch near the right upper ornament's bottom edge.
+F018	cannot tell	Four pinkish pixels near the old frame's gold corner shoulder.
+F019	key line	Broken purple-red seam outside the old cosmetic frame's top rail.
+F020	key line	Purple fringe outside the old cosmetic frame's right corner shoulders.
+F021	cannot tell	Purple-red patches touch the old frame's sloped corner tips; not clearly separate.
+F022	key line	Dark violet strip outside the pale gold left rail.
+F023	cannot tell	Small plum patches within the default frame's dark bottom outline.
+F024	cannot tell	Four plum pixels touching the default frame's dark outer left rail.
+F025	key line	Broken dark pink strip above the bright selected-chip rim.
+F026	key line	Selected chip's same dark pink fringe one row inside.
+F027	key line	Broken maroon-magenta strip outside the unselected chip's light rim.
+F028	key line	Same unselected-chip fringe at both shoulders one row inside.
+F029	cannot tell	Three violet pixels at the ready frame's curved outer corner.
+F030	cannot tell	Three dark violet pixels on the square key cap's outside rim.
+F031	cannot tell	Small pink/violet patches touch the top of the round gold knob.
+F032	cannot tell	Tiny violet flecks on the knob's right bevel; no resolved separate strip.
+F033	cannot tell	Three pink-purple pixels at the node badge's curved left rim.
+F034	key line	Green fringe outside the current node's upper gold lobes.
+F035	key line	Green fringe outside the red wax crest, including its upper recess.
+F036	key line	Purple strip outside the left frame rim near the bottom corner.
+F037	key line	Purple strip outside the right frame's dark outline and corners.
+F038	key line	Broken wine-magenta line outside the top of the gold dash.
+F039	key line	Violet line outside the gold dash's left shoulder.
+F040	cannot tell	Tiny pink patches on the dark pill's upper gold shoulders.
+F041	cannot tell	Three purple pixels at the pill's rounded right edge.
+F042	key line	Broken violet line outside the left row-plate bevel.
+F043	cannot tell	Green candidates at the red fabric boundary; median alpha 3 and no clearly separate visible line.
+F044	cannot tell	Three reddish-purple pixels along the boss track's cropped gold tip.
+F045	key line	Green residue outside the right danger-button rim, especially its cut corner.
+F046	key line	Long broken magenta line above the disabled button's silver highlight.
+F047	key line	Long magenta hairline above the iron button's pale bevel; Planner's find.
+F048	key line	Small semi-transparent extensions of the same magenta fringe at both shoulders.
+F049	key line	Dark broken plum on the outside of the iron left rim, separate from the brown plate.
+F050	key line	Same iron-left line as F049, measured with root's looser gate.
+F051	key line	Separated magenta dashes outside the lower orange-gold rim.
+F052	key line	Same gold-bottom line as F051, measured with root's looser gate.
+F053	key line	Pink-magenta strip and patches outside the small gold button's left bevel; Planner's find.
+F054	key line	Bright magenta fragments outside the upper-left gold corner.
+F055	key line	Broken plum-magenta fringe outside the right gold corners.
+F056	key line	Thin plum-magenta seam outside the silver left shoulders.
+F057	key line	Pink-magenta edge strip at both gold top corners.
+F058	key line	Pink-magenta repeats one pixel inside the top corners.
+F059	key line	Broken dark pink border above the copper top rail, with magenta at corners.
+F060	key line	Magenta strip outside the lower copper rail and at the corner wedges.
+F061	key line	Magenta fringe at the left outer rail and corners.
+F062	key line	Short fragments of the same left magenta fringe outside the gold shoulders.
+F063	key line	Short magenta segments within the sampled margin at the left corner wedges.
+F064	key line	Strong magenta strip at the right gold corners, beyond the bevel.
+F065	key line	Short magenta fragments on the next column beside the right bevel.
+F066	key line	Small visible extensions of the same right magenta fringe at the corners.
+F067	key line	Green fringe outside the gold top points of evolved take 6.
+F068	key line	Green fringe outside a gold point along the evolved left edge.
+F069	key line	Long dark magenta strip above the gold frame's orange bevel.
+F070	key line	Pale magenta fringe distinct from the white-gray upper field rim.
+F071	key line	Small green fringe outside the gold flourish's end cap.
+F072	key line	Dark purple strip outside the page rail's left bevel.
+F073	key line	Dull purple-pink hairline above the silver/copper header bevel.
+F074	cannot tell	Low-alpha pixels along the book's dark lower cover outline; no separate magenta line resolved.
+F075	cannot tell	Low-alpha continuation along the book's lower cover and spine.
+F076	cannot tell	Low-alpha tint along the dark outline of the first ivory Pause bar.
+F077	cannot tell	Low-alpha dark purple along the settings book's cover ornament, no separate line resolved.
+F078	cannot tell	Four faint green candidates at the dark settings book cover-to-gold boundary.
+F079	cannot tell	Low-alpha dark tint above the leaf tip; no separate magenta strip resolved.
+F080	piece colour	The leaf's painted green blade and contour near the upper left.
+F081	piece colour	The leaf's painted green tip on the right, not the blue drop or an outside line.
+F082	key line	Muted green fringe above the red pennant body, even though no hits are opaque.
+F083	key line	Broken dark magenta strip above the land plaque's light gold rail.
+F084	key line	Bright pink fragments outside the gold upper shoulder and top rim.
+F085	key line	Long dark-magenta strip beyond the gold left bevel.
+F086	key line	Short pink fringe outside the gold right shoulder.
+F087	key line	Broken pink-magenta fringe outside the plinth's rear gold lip.
+F088	key line	Same fringe on the rear lip one pixel farther in.
+F089	key line	Pink-magenta pixels beyond the curved rear lip, on the second inner row.
+F090	key line	Same curved rear-rim fringe intersecting the third inner row.
+F091	key line	Short magenta stretch beyond the left sloping bronze shoulder.
+F092	key line	Take 2's broken pink-magenta strip on the rear gold lip.
+F093	key line	Same take 2 rear-lip fringe on the first inner row.
+F094	key line	Same take 2 rear-lip fringe on the second inner row.
+F095	key line	Same take 2 rear-lip fringe on the third inner row.
+F096	key line	Bright pink patches beyond the gold rear lip of take 3.
+F097	key line	Take 3's broad broken pink rear-lip line one row inside.
+F098	key line	Take 3's pink fringe intersecting the second inner row.
+F099	key line	Take 3's pink fringe intersecting the third inner row.
+F100	key line	Dark purple broken fringe outside the selected tab's bottom bronze lip.
+F101	key line	Purple strip outside the caption ribbon's dark right rim.
+F102	cannot tell	Three violet pixels on the medallion's dark outer curve.
+F103	key line	Bright magenta sliver outside the gold thumb's upper rim.
+F104	cannot tell	Diffuse low-alpha violet at the silver scroll-track border; no separate strip resolved.
+F105	cannot tell	Diffuse muted violet and gray in the scroll-track top rim one row inside.
+F106	key line	Green specks forming a short fringe outside the red seal's upper curve.
+F107	key line	Green specks along the same outside boundary of the seal at left.
+F108	cannot tell	Five dark pink pixels mixed into the outer strip's dark edge at two points.
+F109	key line	Pink-magenta patch distinct from the dark metal slot's upper border.
+F110	key line	Dark magenta patches beyond the silver left stepper rim.
+F111	key line	Short wine-purple strip at the tooltip plate's outside left rim near the corner.
+F112	key line	Dark pink-purple strips above the pointer's pale and gold rail.
+F113	key line	Broad broken magenta fringe above the pale well-art bevel.

@@ -329,11 +329,23 @@ Prepared by painter_ab (PAB-REDRAW-28) for root. This revision sits on revision 
 
 MEASURED in this revision's kit_parts_status.json: 170 redraw rows; passed 0, fault 17, not judged 153.
 
-## Revision 15: the fourteenth redraw landing (`redraw/`)
+## Revision 15: the fourteenth redraw landing (`redraw/`, landing 14)
 
 Prepared by painter_ab (PAB-REDRAW-29) for root. This revision sits on revision 14 (landing 13). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. The bin is set from the cutter's tests by painter_ab's standing bin rule (pick 241); the cutter's readings and words are on the row as he wrote them.
 
 - `redraw/slot.hud.final.png` (ASK5 take 1, 220x220, not judged): the HUD slot with the gold rim, as Take B lays it, made by code by look_developer_b from `redraw/slot.hud.slot.png` (RO9 take 1); no model call, no raw. Alpha unchanged; 6,644 px of RGB changed, all within 8.0 px of the outer contour. It stands beside `redraw/slot.hud.slot.png`, which is not changed. Project Planner's side loads it as slot.hud.final (Ask 5, P2C-179 (g), 4:33 PM MT). Not in a blind reading.
 - The rim's colour, two readings side by side, no line set: look_developer_b's rim median RGB 246, 188, 62 beside card.frame.evolved's rail 249, 192, 65; the cutter's 244 / 186 / 59.5 beside 243 / 178 / 54, 7.45 dE.
+
+MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
+
+## Revision 16: the fifteenth redraw landing (`redraw/`, Redraw Mend 1)
+
+Prepared by painter_ab (PAB-REDRAW-31) for root. This revision sits on revision 15 (landing 14). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
+
+Two pictures are replaced at their own paths by their mended bytes, on Project Planner's ruling P2C-186 (g) (his working pick, not Brandon's; root's pick 377). By code: pixels carrying the key's tint (alpha above 0 and B - G at least 10, or B - G at least -5 with R - G at least 60; it flags 0 px of each piece's own opaque body) on one edge line were cleared to (0, 0, 0, 0); nothing was painted; 0 px differ outside that line (MEASURED). Take and bin are unchanged.
+
+- `redraw/button.iron.normal.png` (R2.2c take 2, not judged, 1500x156): row 0 (the top row of pixels, above the rim's light line), 1,448 px cleared. Was sha256 `4109f0d869da535539822290bcddf481ac2e54e823ef8efe9ac951f796b98a65`, 354,334 B, md5 `3d1e51d9bc3e7092298124dea6f88ec5`; now sha256 `b233528e28d3d8fcab14ba7bdf4a2e23fe2f403ce92be0bf1c4bf48e56d2c708`, 337,800 B, md5 `7120cce221aa0deb20b6f4d26ff8bd52`.
+- `redraw/button.small.gold.normal.png` (RA2g take 3, not judged, 1278x192): column 0 (the left column of pixels), 42 px cleared. Was sha256 `be0b1f2b9ee3d2b7f773e2397c964b5592a17ff7dd38506b2d07e486cff88ef3`, 196,149 B, md5 `f09b7e32e39c77886a33dd562f75e1af`; now sha256 `d4fec92dd4714945e9408370e619a146716167002bced0cbaefe657c8e927d2f`, 195,868 B, md5 `8b9d838f9c2dd8716cde4c8e6b210494`.
+- Other pixels with the key's tint on these two pictures (other edges, and the soft contour within) are named in the record, not changed.
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
