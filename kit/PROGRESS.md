@@ -4,12 +4,12 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- Build: not started
-- Phase: none
+- Build: in progress (started Dec 2, 2026, 4:48 PM MT, on the opener `BUILD MODE` in the build chat)
+- Phase: 0 (Ground truth)
 - Review: play review 1: not reached. Play review 2: not reached. Play review 3: not reached
 - Quality check: not reached
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit, less one paragraph and one sentence of `PERPLEXITY-FACTS.md` that were cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public; Phase 0 copies again, leaves both out as well and writes the commit here: `kit/08-BUILD-ORDER.md`, Phase 0, step 2)
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650, less the account lines (Phase 0, step 2, done Dec 2, 2026, 4:55 PM MT. MEASURED: `studio-workflow` HEAD is 7921650d2b5e2288accaab67160e6c841546b52b; `HOUSE-RULES.md`, `PERPLEXITY-FACTS.md` and the four files of `shared/` were fetched fresh; the paragraph that begins `What his account showed` and the sentence that begins `Why he upgraded:` were cut from the fetched file before it was written; the grep of step 2 prints 0; the fresh copy is byte for byte the copy the kit was laid with, so the commit holds no change to `kit/shared/`)
 - Kit: laid at commit 291981f5; the fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one `plan.commit` in the config names, and the mends after its second check (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`) are in the commit after that
 - Plan: `PLAN.md` and `game-plan/` in the commit that `plan.commit` in the config names; the kit's quotes and paths were checked at commit 5cf695e2
 - Review page: none (an address stands here only when the page is on his Vercel: `AGENTS.md`, Showing the work)
