@@ -1,0 +1,637 @@
+[
+  {
+    "piece": "card.frame.default",
+    "old_r5_take": "K06_take1_review",
+    "old_r5_size": [
+      721,
+      721
+    ],
+    "old_r5_sha256": "73c7d17b0b2c1c7588626a3314ee4c6b16266dd35034b23fbd0005f80305aa05",
+    "planner_bins": [
+      43,
+      30,
+      39,
+      33
+    ],
+    "planner_out_edge_pt": 11,
+    "stock_runs_by_rail_inward": {
+      "T": [
+        39,
+        40
+      ],
+      "B": [
+        47,
+        47
+      ],
+      "L": [
+        58,
+        60
+      ],
+      "R": [
+        60,
+        56
+      ]
+    },
+    "stock_shared_run_inward_LTRB": [
+      47,
+      60,
+      47,
+      60
+    ],
+    "stock_corner_inward_LTRB": [
+      232,
+      47,
+      49,
+      48
+    ],
+    "conditional_same_stock_pixels_delta_by_rail": {
+      "T": [
+        4,
+        -1
+      ],
+      "B": [
+        -4,
+        -8
+      ],
+      "L": [
+        -28,
+        -27
+      ],
+      "R": [
+        -30,
+        -23
+      ]
+    },
+    "conditional_same_stock_px_corner_delta_LTRB": [
+      -189,
+      -17,
+      -10,
+      -15
+    ],
+    "held_matching_redraw": {
+      "take": "R1.1_t3 Pick 221",
+      "source_size": [
+        1086,
+        378
+      ],
+      "sha256": "7547bfda636d11223209cd37d22dee4f088c4c9f755bdbc44368f9a6f0bc6098",
+      "own_binding_LTRB": [
+        43,
+        30,
+        39,
+        33
+      ],
+      "delta_LTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_paint_run_bounds": {
+        "T": [
+          25,
+          1050
+        ],
+        "B": [
+          30,
+          1045
+        ],
+        "L": [
+          30,
+          341
+        ],
+        "R": [
+          30,
+          345
+        ]
+      },
+      "basis": "B1 chosen source planes, not each old pooled rail endpoint"
+    }
+  },
+  {
+    "piece": "panel.parchment.frame",
+    "old_r5_take": "K06_take2_review",
+    "old_r5_size": [
+      721,
+      720
+    ],
+    "old_r5_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+    "planner_bins": [
+      30,
+      43,
+      29,
+      40
+    ],
+    "planner_out_edge_pt": 10,
+    "stock_runs_by_rail_inward": {
+      "T": [
+        29,
+        29
+      ],
+      "B": [
+        29,
+        29
+      ],
+      "L": [
+        350,
+        359
+      ],
+      "R": [
+        29,
+        30
+      ]
+    },
+    "stock_shared_run_inward_LTRB": [
+      29,
+      350,
+      29,
+      359
+    ],
+    "stock_corner_inward_LTRB": [
+      30,
+      43,
+      29,
+      40
+    ],
+    "conditional_same_stock_pixels_delta_by_rail": {
+      "T": [
+        1,
+        0
+      ],
+      "B": [
+        1,
+        0
+      ],
+      "L": [
+        -307,
+        -319
+      ],
+      "R": [
+        14,
+        10
+      ]
+    },
+    "conditional_same_stock_px_corner_delta_LTRB": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "piece": "card.frame.dark",
+    "old_r5_take": "K07_take1_review",
+    "old_r5_size": [
+      696,
+      696
+    ],
+    "old_r5_sha256": "6017573bea785f42d57af70ea2b437f4b24a83a689d4f969f367e99f70fab8b2",
+    "planner_bins": [
+      30,
+      30,
+      31,
+      30
+    ],
+    "planner_out_edge_pt": 5.04,
+    "stock_runs_by_rail_inward": {
+      "T": [
+        44,
+        43
+      ],
+      "B": [
+        44,
+        43
+      ],
+      "L": [
+        44,
+        44
+      ],
+      "R": [
+        44,
+        44
+      ]
+    },
+    "stock_shared_run_inward_LTRB": [
+      44,
+      44,
+      43,
+      44
+    ],
+    "stock_corner_inward_LTRB": [
+      49,
+      45,
+      44,
+      50
+    ],
+    "conditional_same_stock_pixels_delta_by_rail": {
+      "T": [
+        -14,
+        -12
+      ],
+      "B": [
+        -14,
+        -12
+      ],
+      "L": [
+        -14,
+        -14
+      ],
+      "R": [
+        -14,
+        -14
+      ]
+    },
+    "conditional_same_stock_px_corner_delta_LTRB": [
+      -19,
+      -15,
+      -13,
+      -20
+    ],
+    "held_matching_redraw": {
+      "take": "R1.2c_t2",
+      "source_size": [
+        1160,
+        447
+      ],
+      "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+      "own_binding_LTRB": [
+        30,
+        30,
+        31,
+        30
+      ],
+      "delta_LTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_rail_ends_inward": {
+        "T": [
+          43,
+          44
+        ],
+        "B": [
+          44,
+          44
+        ],
+        "L": [
+          41,
+          41
+        ],
+        "R": [
+          42,
+          41
+        ]
+      },
+      "projected_end_depths_by_rail": {
+        "T": [
+          30,
+          31
+        ],
+        "B": [
+          30,
+          31
+        ],
+        "L": [
+          28,
+          28
+        ],
+        "R": [
+          29,
+          28
+        ]
+      },
+      "planner_delta_vs_each_projected_rail": {
+        "T": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "L": [
+          2,
+          2
+        ],
+        "R": [
+          1,
+          2
+        ]
+      },
+      "basis": "Joined inner bevel and straight connected alpha band at both ends, confirmed at 200%; pooled rust responses kept separately.",
+      "pooled_tone_candidates_native": {
+        "T": [
+          354,
+          1011
+        ],
+        "B": [
+          256,
+          1013
+        ],
+        "L": [
+          57,
+          599
+        ],
+        "R": [
+          57,
+          599
+        ]
+      }
+    }
+  },
+  {
+    "piece": "card.frame.gold",
+    "old_r5_take": "K07_take2_review",
+    "old_r5_size": [
+      695,
+      697
+    ],
+    "old_r5_sha256": "80cb5af134c5506f41b89b1d80db800b86ebd32a02772c35459f731b887baef9",
+    "planner_bins": [
+      39,
+      38,
+      39,
+      37
+    ],
+    "planner_out_edge_pt": 9,
+    "stock_runs_by_rail_inward": {
+      "T": [
+        43,
+        43
+      ],
+      "B": [
+        43,
+        52
+      ],
+      "L": [
+        45,
+        45
+      ],
+      "R": [
+        45,
+        45
+      ]
+    },
+    "stock_shared_run_inward_LTRB": [
+      43,
+      45,
+      52,
+      45
+    ],
+    "stock_corner_inward_LTRB": [
+      43,
+      46,
+      44,
+      52
+    ],
+    "conditional_same_stock_pixels_delta_by_rail": {
+      "T": [
+        -4,
+        -4
+      ],
+      "B": [
+        -4,
+        -13
+      ],
+      "L": [
+        -7,
+        -8
+      ],
+      "R": [
+        -7,
+        -8
+      ]
+    },
+    "conditional_same_stock_px_corner_delta_LTRB": [
+      -4,
+      -8,
+      -5,
+      -15
+    ],
+    "held_matching_redraw": {
+      "take": "R1.3c_t1",
+      "source_size": [
+        1191,
+        531
+      ],
+      "sha256": "f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c",
+      "own_binding_LTRB": [
+        39,
+        38,
+        39,
+        37
+      ],
+      "delta_LTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_rail_ends_inward": {
+        "T": [
+          55,
+          54
+        ],
+        "B": [
+          55,
+          55
+        ],
+        "L": [
+          54,
+          53
+        ],
+        "R": [
+          54,
+          53
+        ]
+      },
+      "projected_end_depths_by_rail": {
+        "T": [
+          39,
+          38
+        ],
+        "B": [
+          39,
+          39
+        ],
+        "L": [
+          38,
+          37
+        ],
+        "R": [
+          38,
+          37
+        ]
+      },
+      "planner_delta_vs_each_projected_rail": {
+        "T": [
+          0,
+          1
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "L": [
+          0,
+          0
+        ],
+        "R": [
+          0,
+          0
+        ]
+      },
+      "basis": "Joined inner bevel and straight connected alpha band at both ends, confirmed at 200%; pooled rust responses kept separately.",
+      "pooled_tone_candidates_native": {
+        "T": [
+          122,
+          1572
+        ],
+        "B": [
+          43,
+          1660
+        ],
+        "L": [
+          178,
+          720
+        ],
+        "R": [
+          202,
+          498
+        ]
+      }
+    }
+  },
+  {
+    "piece": "card.frame.evolved",
+    "old_r5_take": "K20_take1_review",
+    "old_r5_size": [
+      720,
+      722
+    ],
+    "old_r5_sha256": "7846753fe4b16059a663ad72c6fc72bee623291715c9e9cfbc5eac576ee23abf",
+    "planner_bins": [
+      273,
+      273,
+      273,
+      273
+    ],
+    "planner_out_edge_pt": 11,
+    "stock_runs_by_rail_inward": {
+      "T": [
+        88,
+        88
+      ],
+      "B": [
+        88,
+        88
+      ],
+      "L": [
+        89,
+        88
+      ],
+      "R": [
+        89,
+        88
+      ]
+    },
+    "stock_shared_run_inward_LTRB": [
+      88,
+      89,
+      88,
+      88
+    ],
+    "stock_corner_inward_LTRB": null,
+    "conditional_same_stock_pixels_delta_by_rail": {
+      "T": [
+        185,
+        185
+      ],
+      "B": [
+        185,
+        185
+      ],
+      "L": [
+        184,
+        185
+      ],
+      "R": [
+        184,
+        185
+      ]
+    },
+    "held_matching_redraw": {
+      "take": "R1.4c_t5",
+      "source_size": [
+        2046,
+        602
+      ],
+      "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "own_binding_LTRB": [
+        125,
+        152,
+        124,
+        152
+      ],
+      "delta_LTRB": [
+        148,
+        121,
+        149,
+        121
+      ],
+      "basis": "Guarded alpha and opaque crimson rails; kept source caps, own row medians for laid rails"
+    }
+  },
+  {
+    "piece": "header.plate",
+    "old_r5_take": "K02A_take1_review",
+    "old_r5_size": [
+      2078,
+      213
+    ],
+    "old_r5_sha256": "5298d4eee71317f47427359fd530e3e70830515a3efbb4c23868918b07a3fe2b",
+    "planner_bins": [
+      120,
+      1150,
+      120
+    ],
+    "planner_out_edge_pt": null,
+    "stock_cap_widths": [
+      71,
+      71
+    ],
+    "stock_run": [
+      71,
+      2007
+    ],
+    "held_second_cap_widths": [
+      89,
+      89
+    ],
+    "planner_total_px": 1390,
+    "held_matching_redraw": {
+      "take": "R2.10c_t3",
+      "source_size": [
+        1390,
+        240
+      ],
+      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "own_binding_L_run_R": [
+        120,
+        1150,
+        120
+      ],
+      "delta_L_run_R": [
+        0,
+        0,
+        0
+      ],
+      "native_run_half_open": [
+        176,
+        1868
+      ]
+    }
+  }
+]

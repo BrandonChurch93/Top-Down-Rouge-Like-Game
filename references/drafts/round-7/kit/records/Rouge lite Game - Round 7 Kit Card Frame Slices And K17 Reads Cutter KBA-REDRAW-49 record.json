@@ -1,0 +1,264 @@
+{
+  "scope": "MEASURED unless marked PROPOSAL or UNKNOWN. No bins moved.",
+  "default": {
+    "landed_size": [
+      1075,
+      374
+    ],
+    "landed_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "landed_insets_LTRB": [
+      43,
+      30,
+      39,
+      33
+    ],
+    "landed_plane_xyxy": [
+      43,
+      30,
+      1036,
+      341
+    ],
+    "landed_measured_run_inward_LTRB": [
+      30,
+      30,
+      30,
+      33
+    ],
+    "landed_measured_corner_inward_LTRB": [
+      43,
+      30,
+      39,
+      30
+    ],
+    "pick221_size": [
+      1086,
+      378
+    ],
+    "pick221_sha256": "7547bfda636d11223209cd37d22dee4f088c4c9f755bdbc44368f9a6f0bc6098",
+    "pick221_insets_LTRB": [
+      43,
+      30,
+      39,
+      33
+    ],
+    "pick221_plane_xyxy": [
+      43,
+      30,
+      1047,
+      345
+    ],
+    "exact_regeneration": true,
+    "scale": "378/374 on both axes with integer raster rounding",
+    "take": "R1.1 take 3 on both, no second paint",
+    "maker": "The cutter (knight_builder_a) made the Pick 221 desk derivative from the exact 1075\u00d7374 PNG, using whole-raster Lanczos. It added four pixels of side-run length (311 to 315) for the held 934\u00d7378 comparison. The derivative is not the landed file."
+  },
+  "escape": {
+    "rule": "PROPOSAL only: D/G95 >1.000, same held 6 px Gaussian radius parameter (sigma), fully opaque at alpha>=250, same-row Lab residual p95. This is native source raster drift, not real layout, perceptual equality across scales, cap step, or a verdict.",
+    "boundary": "Landings match exact pixels. R3.24 t2 shared measured top and bottom run is [60,638) (60/60), the B1 span. Old generic comparison recorded 44/44 and is shown only as sensitivity; actual layout binding is UNKNOWN.",
+    "numbers": {
+      "landed R3.24 t2 native measured run": {
+        "source_size": [
+          698,
+          44
+        ],
+        "source_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+        "run_half_open": [
+          60,
+          638
+        ],
+        "trace_sha256": "76c27a24bf68e412839139ae4a484b5787af77a7e665a6a7fafd279226120d18",
+        "total_rows": 44,
+        "fully_opaque_rows": 44,
+        "spread_over_grain_rows": 34,
+        "end_over_grain_rows": 3,
+        "max_slow_spread_row": {
+          "depth_y": 0,
+          "slow_spread_dE": 13.094761639990045,
+          "its_grain_p95_dE": 20.087849978015974,
+          "its_end_to_end_dE": 10.75931853903931,
+          "ratio": 0.651874722995287
+        }
+      },
+      "pilot K17C t2 native measured run": {
+        "source_size": [
+          1523,
+          227
+        ],
+        "source_sha256": "ffde185ef39d36f8d8870625f46873295646944d3a7c741b98b66eac3040c2ae",
+        "run_half_open": [
+          137,
+          1386
+        ],
+        "trace_sha256": "76d713e9ebf2292724ebf326334cd891b7961318e92892b01089b763db1736e3",
+        "total_rows": 227,
+        "fully_opaque_rows": 134,
+        "spread_over_grain_rows": 134,
+        "end_over_grain_rows": 35,
+        "max_slow_spread_row": {
+          "depth_y": 66,
+          "slow_spread_dE": 36.939067829906996,
+          "its_grain_p95_dE": 11.74984725117398,
+          "its_end_to_end_dE": 6.980864445189076,
+          "ratio": 3.143791322582193
+        }
+      },
+      "landed R3.24 t2 old generic caps sensitivity only": {
+        "source_size": [
+          698,
+          44
+        ],
+        "source_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+        "run_half_open": [
+          44,
+          654
+        ],
+        "trace_sha256": "8e3f86b0506c3d54b3905012ba346bdbfa1703eb2da244fc093e316347eb5cea",
+        "total_rows": 44,
+        "fully_opaque_rows": 44,
+        "spread_over_grain_rows": 38,
+        "end_over_grain_rows": 2,
+        "max_slow_spread_row": {
+          "depth_y": 0,
+          "slow_spread_dE": 13.214178906264914,
+          "its_grain_p95_dE": 20.196554326452283,
+          "its_end_to_end_dE": 3.9568830915518114,
+          "ratio": 0.6542788781033676
+        }
+      }
+    }
+  },
+  "identity": [
+    {
+      "piece": "card.frame.default",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "held_size": [
+        1075,
+        374
+      ],
+      "expected_landed_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578"
+    },
+    {
+      "piece": "card.frame.dark",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+      "held_size": [
+        1160,
+        447
+      ],
+      "expected_landed_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a"
+    },
+    {
+      "piece": "card.frame.gold",
+      "status": "held, other sha256",
+      "exact_landed_bytes_held": false,
+      "held_sha256": "f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c",
+      "held_size": [
+        1191,
+        531
+      ],
+      "expected_landed_sha256": "ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909"
+    },
+    {
+      "piece": "card.frame.evolved take 5",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "held_size": [
+        2046,
+        602
+      ],
+      "expected_landed_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06"
+    },
+    {
+      "piece": "header.plate",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "held_size": [
+        1390,
+        240
+      ],
+      "expected_landed_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2"
+    },
+    {
+      "piece": "bar.escape.track",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "held_size": [
+        698,
+        44
+      ],
+      "expected_landed_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f"
+    },
+    {
+      "piece": "bar.boss dread",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+      "held_size": [
+        1875,
+        152
+      ],
+      "expected_landed_sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681"
+    },
+    {
+      "piece": "panel.parchment.frame (pilot)",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "held_size": [
+        721,
+        720
+      ],
+      "expected_landed_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c"
+    },
+    {
+      "piece": "tooltip plate (pilot)",
+      "status": "held, other sha256",
+      "exact_landed_bytes_held": false,
+      "held_sha256": "69255fefebdb01e2360eafffee7b2f95e61216377f0d4289d8762dc671965b79",
+      "held_size": [
+        759,
+        314
+      ],
+      "expected_landed_sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80"
+    },
+    {
+      "piece": "tooltip pointer (pilot)",
+      "status": "held, other sha256",
+      "exact_landed_bytes_held": false,
+      "held_sha256": "ef15ee4a0123ffebfef3c78b71803403e47af8ae61cf223740ce7a8c7f9fd968",
+      "held_size": [
+        239,
+        217
+      ],
+      "expected_landed_sha256": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f"
+    },
+    {
+      "piece": "divider (pilot)",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+      "held_size": [
+        1393,
+        211
+      ],
+      "expected_landed_sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79"
+    },
+    {
+      "piece": "seal",
+      "status": "held, same sha256",
+      "exact_landed_bytes_held": true,
+      "held_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+      "held_size": [
+        240,
+        240
+      ],
+      "expected_landed_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc"
+    }
+  ]
+}

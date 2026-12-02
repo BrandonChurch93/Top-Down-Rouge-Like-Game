@@ -1,0 +1,128 @@
+{
+  "number_PROPOSAL": "D(slow)/G95 <= 1.000 row by row, equivalently D(slow) <= G95.",
+  "guarded_native_span_half_open": [
+    137,
+    1386
+  ],
+  "art_sha256": "ffde185ef39d36f8d8870625f46873295646944d3a7c741b98b66eac3040c2ae",
+  "definition": "Held drift(): complete alpha >=250 row; 6 px Gaussian sigma with reflected ends in the measured raster, compare its slow Lab spread between principal-axis extrema to the 95th percentile residual Lab dE in that same row. Ends are a separate cross-check; neither count nor numeric screen judging cap joins.",
+  "both_zero": "Equal at zero. Positive slow spread against zero grain is over. Rows lacking full opacity are not judged.",
+  "made_up_cases": [
+    "flat",
+    "alternating grain",
+    "linear drift plus same grain",
+    "return-to-baseline hump plus same grain",
+    "alpha support gap"
+  ],
+  "made_up": [
+    {
+      "depth_row": "0",
+      "opaque_columns": "192",
+      "end_to_end_dE": "0.0",
+      "max_slow_spread_dE": "0.0",
+      "grain_p95_dE": "0.0"
+    },
+    {
+      "depth_row": "1",
+      "opaque_columns": "192",
+      "end_to_end_dE": "0.10958246192968228",
+      "max_slow_spread_dE": "0.10958246192968228",
+      "grain_p95_dE": "0.835770457335894"
+    },
+    {
+      "depth_row": "2",
+      "opaque_columns": "192",
+      "end_to_end_dE": "6.242018384708857",
+      "max_slow_spread_dE": "6.242018384708857",
+      "grain_p95_dE": "1.0246599544198662"
+    },
+    {
+      "depth_row": "3",
+      "opaque_columns": "192",
+      "end_to_end_dE": "0.10961730550597941",
+      "max_slow_spread_dE": "3.7282064381952384",
+      "grain_p95_dE": "1.0002395036116878"
+    },
+    {
+      "depth_row": "4",
+      "opaque_columns": "191",
+      "end_to_end_dE": "",
+      "max_slow_spread_dE": "",
+      "grain_p95_dE": ""
+    }
+  ],
+  "measured_history": {
+    "native stock [137,1386)": {
+      "trace_sha256": "76d713e9ebf2292724ebf326334cd891b7961318e92892b01089b763db1736e3",
+      "total_rows": 227,
+      "fully_opaque_rows": 134,
+      "spread_over_grain_rows": 134,
+      "end_over_grain_rows": 35,
+      "max_slow_spread_row": {
+        "depth_y": 66,
+        "slow_spread_dE": 36.939067829906996,
+        "its_grain_p95_dE": 11.74984725117398,
+        "its_end_to_end_dE": 6.980864445189076,
+        "ratio": 3.143791322582193
+      }
+    },
+    "Computer": {
+      "trace_sha256": "9e37ad830bd9326a2a5695061386a9c6b2fd9f700769c226257fc98e87d3a763",
+      "total_rows": 36,
+      "fully_opaque_rows": 20,
+      "spread_over_grain_rows": 20,
+      "end_over_grain_rows": 4,
+      "max_slow_spread_row": {
+        "depth_y": 10,
+        "slow_spread_dE": 5.660428562592618,
+        "its_grain_p95_dE": 1.6229481011690243,
+        "its_end_to_end_dE": 2.1123595316478143,
+        "ratio": 3.487744653396717
+      }
+    },
+    "Sideways Phone": {
+      "trace_sha256": "b2c42429e8e376d6f19d06c1eaab150863224b4d6fbfec07b934ad1a42a18692",
+      "total_rows": 24,
+      "fully_opaque_rows": 14,
+      "spread_over_grain_rows": 14,
+      "end_over_grain_rows": 0,
+      "max_slow_spread_row": {
+        "depth_y": 17,
+        "slow_spread_dE": 4.32961108944904,
+        "its_grain_p95_dE": 1.6151819713524704,
+        "its_end_to_end_dE": 0.739456036158419,
+        "ratio": 2.680571704142813
+      }
+    },
+    "Upright Phone": {
+      "trace_sha256": "6ccf7e7aa38dd2a7e13bb673cd345d35b5f9f6375568bfa26a61bf7d49d264e8",
+      "total_rows": 24,
+      "fully_opaque_rows": 14,
+      "spread_over_grain_rows": 14,
+      "end_over_grain_rows": 1,
+      "max_slow_spread_row": {
+        "depth_y": 17,
+        "slow_spread_dE": 4.335670258087404,
+        "its_grain_p95_dE": 1.7756330311453878,
+        "its_end_to_end_dE": 0.3343488740295034,
+        "ratio": 2.4417603085985857
+      }
+    },
+    "iPad": {
+      "trace_sha256": "eea858a6d9d4749b9e9d9ed444c1b2bf3b202be863362d0c47030c97ce1cd895",
+      "total_rows": 30,
+      "fully_opaque_rows": 16,
+      "spread_over_grain_rows": 16,
+      "end_over_grain_rows": 0,
+      "max_slow_spread_row": {
+        "depth_y": 21,
+        "slow_spread_dE": 4.385827882277805,
+        "its_grain_p95_dE": 2.046353788196665,
+        "its_end_to_end_dE": 1.1274950966737796,
+        "ratio": 2.143240287957629
+      }
+    }
+  },
+  "not_a_score": "Stock placeholder and true-use verdict both not judged. Named lays are old estimates and include prototype grain. Prove a matching grain-only negative on the implemented sampler before scoring the true lays; if it crosses the screen, that lay does not identify painted drift.",
+  "no_approval": true
+}
