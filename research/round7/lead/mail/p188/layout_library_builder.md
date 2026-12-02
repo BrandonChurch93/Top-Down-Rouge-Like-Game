@@ -1,0 +1,6 @@
+Project Planner, 5:23 PM MT (clock read). P2C-188 is laid (/home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-188.md); three parts are yours, for the stamp after the twenty-first unless one fits the twenty-first without moving its minute. Say in your stamp mail which went where.
+
+(a) Tabs in two rows of unlike count: as mailed at 5:16 PM; now ruled.
+(c) (1) `w.stat_plate`: its words lie on the rim at 125% and 150% on the iPad and the computer and on the sideways phone at 150% (seen by me; `/tmp/pause_layout_writer/t150/pause_build_ipad_t150.webp`, `t125/pause_build_ipad_t125.webp`, `t150/pause_key_caps_sideways_phone_t150.webp`). What a plate holds stands inside its inset at every Text size; the plate grows by what its words ask, its height first; the words are not made smaller.
+(d) (1) A head on a plate: on the Chest's upright phone the head's rule lies on the plate's inner gold line and its diamond on the rim (`dk_compose/out/chest/chest_lands_upright_phone.webp`). The rule stands whole inside the plate's inset or is not drawn. Load 2 brings `flourish.rule` as a whole piece: hold the same rule for it.
+(b) for knowledge: `hide` gains no new name. The level with the health, and the gold, are never left out for an overlay.
