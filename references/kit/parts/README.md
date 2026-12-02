@@ -317,7 +317,7 @@ Prepared by painter_ab (PAB-REDRAW-27) for root. Landing 11 carried report files
 
 MEASURED in this revision's kit_parts_status.json: 164 redraw rows; passed 0, fault 16, not judged 148.
 
-## Revision 14: the thirteenth redraw landing (`redraw/`)
+## Revision 14: the thirteenth redraw landing (`redraw/`, landing 13)
 
 Prepared by painter_ab (PAB-REDRAW-28) for root. This revision sits on revision 13 (landing 12). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Each bin is set from the cutter's tests by painter_ab's standing bin rule (pick 241), not by a blind reading; the cutter's status and words are on each row as he wrote them.
 
@@ -328,3 +328,12 @@ Prepared by painter_ab (PAB-REDRAW-28) for root. This revision sits on revision 
 - Words changed, picture unchanged: `redraw/icon.element.fire.png` now carries JR18 (JR18-002, Q1 no / no / no = clear) and the cutter's answer on its two islands (his job 2 mail).
 
 MEASURED in this revision's kit_parts_status.json: 170 redraw rows; passed 0, fault 17, not judged 153.
+
+## Revision 15: the fourteenth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-29) for root. This revision sits on revision 14 (landing 13). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. The bin is set from the cutter's tests by painter_ab's standing bin rule (pick 241); the cutter's readings and words are on the row as he wrote them.
+
+- `redraw/slot.hud.final.png` (ASK5 take 1, 220x220, not judged): the HUD slot with the gold rim, as Take B lays it, made by code by look_developer_b from `redraw/slot.hud.slot.png` (RO9 take 1); no model call, no raw. Alpha unchanged; 6,644 px of RGB changed, all within 8.0 px of the outer contour. It stands beside `redraw/slot.hud.slot.png`, which is not changed. Project Planner's side loads it as slot.hud.final (Ask 5, P2C-179 (g), 4:33 PM MT). Not in a blind reading.
+- The rim's colour, two readings side by side, no line set: look_developer_b's rim median RGB 246, 188, 62 beside card.frame.evolved's rail 249, 192, 65; the cutter's 244 / 186 / 59.5 beside 243 / 178 / 54, 7.45 dE.
+
+MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.

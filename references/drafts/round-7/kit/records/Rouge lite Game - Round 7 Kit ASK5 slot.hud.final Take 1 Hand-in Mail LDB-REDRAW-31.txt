@@ -1,0 +1,19 @@
+LDB-REDRAW-31 (Ask 5, slot.hud.final Take 1) hand-in at 2026-12-01 16:46 MST (MEASURED).
+
+Attached 4 files (all well below the 3,400,000 B cap, MEASURED):
+- slot.hud.final_t1.png (48,588 B, 220 x 220 px RGBA PNG, sha256 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71)
+- Rouge lite Game - Round 7 Kit Slot Hud Final Take 1 Beside Slot Hud - 1096x397.png (83,997 B, 1096 x 397 px RGB PNG, sha256 f3da51ab281270a693fd2471a3c193d89f4cbac8f46dd9d147ae2a667ad53e73)
+- make_slot_hud_final.py (8,665 B, sha256 cc9f9065e2ec0ed06d496fc1b2fdee0f3429211502985be3246c9aea3f713114)
+- ASK5 RECORD.md (4,667 B, sha256 b5d7c4ada8f579b38efd04a3f2cc3f3b856f983d4965337844c25a8613d6bf68)
+
+Checks 4a to 4e (all MEASURED on reloaded slot.hud.final_t1.png):
+- 4a: 220 x 220 px, RGBA, PNG (PASS).
+- 4b: 0 pixels differ in alpha vs file 1 (PASS).
+- 4c: 0 pixels differ in RGB outside the rim band (alpha &gt; 20 and padded dist_edge &lt;= 8.5 px, linear feather 6.7..8.5 px; 6,664 px in band, 6,644 px changed inside band; 32 outer corner pixels with 1 &lt;= alpha &lt;= 20 left untouched as in ASK 3 Take B) (PASS).
+- 4d: rim median RGB (246, 188, 62) over 3,665 px (1.5..6.2 px from outer contour, source luma &gt; 50), beside file 2 card.frame.evolved.frame_t5.webp straight gold rail median RGB (249, 192, 65) over 17,661 px (PASS).
+- 4e: no red heart vial, no word, and no number on the piece or proof view (PASS).
+- Cross-check: 0 model calls; 0 differing pixels vs ASK 3 Take B's gold-rimmed slot; 0 faults logged.
+- Working picks (where brief was silent): dark ground RGB(24, 20, 18) and parchment ground RGB(236, 222, 192) on the proof view match Dusk Knight's panel and card grounds; proof view uses clean side-by-side 220 px and 73 px rows with no added labels.
+- Free disk: 4.1G available of 25G on / (84% used, MEASURED). State updated in r6/state/look_developer_b.md. Standing by.
+
+[root: saved word for word as delivered (the escaped "&gt;" and "&lt;" are kept as they came and read > and <); from /root/look_developer_b at priority high, with four attachments under /home/user/.perplexity/attachments/50b98367f0544fe282e707cdd31b4f32/; saved at 4:48:21 PM MT, Tue Dec 1 (clock read).]

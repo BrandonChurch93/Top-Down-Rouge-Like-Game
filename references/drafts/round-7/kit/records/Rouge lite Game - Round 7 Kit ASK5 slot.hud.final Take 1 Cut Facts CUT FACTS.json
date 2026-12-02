@@ -1,0 +1,1509 @@
+{
+  "take": "slot.hud.final_t1",
+  "piece": "slot.hud.final_t1.png",
+  "method_requested_STATED": "Existing landed slot used; only rim colour mapped in code. No new raw and no model call.",
+  "source_verification": {
+    "slot.hud.final_t1.png": {
+      "bytes": 48588,
+      "sha256": "5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71",
+      "px": [
+        220,
+        220
+      ]
+    },
+    "slot.hud.slot.png": {
+      "bytes": 50656,
+      "sha256": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
+      "px": [
+        220,
+        220
+      ]
+    },
+    "card.frame.evolved.frame_t5.webp": {
+      "bytes": 243314,
+      "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "px": [
+        2046,
+        602
+      ]
+    }
+  },
+  "previous_RO9_source_tar_sha256": "05907d798d8bff719cd6f8c33832594f93d718abb4bdd71a19b181479270ee33",
+  "evolved_frame_reference_tar_sha256": "6b1f1325fffeb5370d5e915e56858bca78c8e7bb3dd63b96918e9bffbc104cda",
+  "output_bytes": 48588,
+  "output_sha256": "5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71",
+  "output_is_original_input_bytes": true,
+  "pieces": [
+    {
+      "piece": "slot.hud.final_t1.png",
+      "checks": {
+        "T1": {
+          "verdict": "one intact alpha component, no holes",
+          "reason": "Eight-connected alpha>=128 component areas and fully enclosed below-threshold holes. A dark opaque icon well is not an alpha hole.",
+          "final": {
+            "alpha128_components": [
+              48180
+            ],
+            "alpha_below128_enclosed_holes": []
+          },
+          "landed_RO9": {
+            "alpha128_components": [
+              48180
+            ],
+            "alpha_below128_enclosed_holes": []
+          }
+        },
+        "T2": {
+          "verdict": "no key-hue pixels found at landed size",
+          "reason": "Both literal hue bands use the frozen HSV thresholds: hue within 18 degrees, saturation at least 0.55 and value at least 0.30. Counts cover every pixel including alpha zero. Raw key ground and matte solve are not judged: there is no new raw or key ground.",
+          "final": {
+            "green": {
+              "any_alpha_px": 0,
+              "alpha_zero_px": 0,
+              "alpha_1_to_127_px": 0,
+              "alpha_128_to_254_px": 0,
+              "opaque_px": 0
+            },
+            "magenta": {
+              "any_alpha_px": 0,
+              "alpha_zero_px": 0,
+              "alpha_1_to_127_px": 0,
+              "alpha_128_to_254_px": 0,
+              "opaque_px": 0
+            }
+          },
+          "landed_RO9": {
+            "green": {
+              "any_alpha_px": 0,
+              "alpha_zero_px": 0,
+              "alpha_1_to_127_px": 0,
+              "alpha_128_to_254_px": 0,
+              "opaque_px": 0
+            },
+            "magenta": {
+              "any_alpha_px": 0,
+              "alpha_zero_px": 0,
+              "alpha_1_to_127_px": 0,
+              "alpha_128_to_254_px": 0,
+              "opaque_px": 0
+            }
+          },
+          "raw_sheet_key_ground_and_solve": "not judged"
+        },
+        "T3": {
+          "verdict": "same shape and corner clips; the bright rim probe spans differ",
+          "reason": "The original RO9 function is used unmodified on both at 220 and on matching in-memory 72 px premultiplied RGBA Lanczos reductions. It reads a central-half span at least 10 L* above the well with alpha>=128, so recolouring can move a probe endpoint without moving the alpha or changing the well. No new rim-width tolerance was ordered.",
+          "unchanged_RO9_native_511": {
+            "rim_TBLR": {
+              "T": {
+                "native_probe_first_last_px": [
+                  2,
+                  12
+                ],
+                "native_rim_span_px": 11,
+                "same_scale_rim_at_72_px": 1.5499,
+                "central_face_Lstar": 7.4402
+              },
+              "B": {
+                "native_probe_first_last_px": [
+                  5,
+                  14
+                ],
+                "native_rim_span_px": 10,
+                "same_scale_rim_at_72_px": 1.409,
+                "central_face_Lstar": 7.5378
+              },
+              "L": {
+                "native_probe_first_last_px": [
+                  3,
+                  14
+                ],
+                "native_rim_span_px": 12,
+                "same_scale_rim_at_72_px": 1.6908,
+                "central_face_Lstar": 8.0078
+              },
+              "R": {
+                "native_probe_first_last_px": [
+                  4,
+                  14
+                ],
+                "native_rim_span_px": 11,
+                "same_scale_rim_at_72_px": 1.5499,
+                "central_face_Lstar": 8.0078
+              }
+            },
+            "corner_clip_legs_px_TL_TR_BL_BR": [
+              [
+                22,
+                22
+              ],
+              [
+                22,
+                22
+              ],
+              [
+                22,
+                23
+              ],
+              [
+                23,
+                23
+              ]
+            ],
+            "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+          },
+          "final": {
+            "actual_220": {
+              "rim_TBLR": {
+                "T": {
+                  "native_probe_first_last_px": [
+                    1,
+                    5
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                },
+                "B": {
+                  "native_probe_first_last_px": [
+                    2,
+                    6
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                },
+                "L": {
+                  "native_probe_first_last_px": [
+                    1,
+                    6
+                  ],
+                  "native_rim_span_px": 6,
+                  "same_scale_rim_at_72_px": 1.9636,
+                  "central_face_Lstar": 9.0027
+                },
+                "R": {
+                  "native_probe_first_last_px": [
+                    1,
+                    6
+                  ],
+                  "native_rim_span_px": 6,
+                  "same_scale_rim_at_72_px": 1.9636,
+                  "central_face_Lstar": 9.0027
+                }
+              },
+              "corner_clip_legs_px_TL_TR_BL_BR": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+            },
+            "actual_72": {
+              "rim_TBLR": {
+                "T": {
+                  "native_probe_first_last_px": [
+                    0,
+                    1
+                  ],
+                  "native_rim_span_px": 2,
+                  "same_scale_rim_at_72_px": 2.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "B": {
+                  "native_probe_first_last_px": [
+                    0,
+                    2
+                  ],
+                  "native_rim_span_px": 3,
+                  "same_scale_rim_at_72_px": 3.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "L": {
+                  "native_probe_first_last_px": [
+                    0,
+                    1
+                  ],
+                  "native_rim_span_px": 2,
+                  "same_scale_rim_at_72_px": 2.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "R": {
+                  "native_probe_first_last_px": [
+                    0,
+                    2
+                  ],
+                  "native_rim_span_px": 3,
+                  "same_scale_rim_at_72_px": 3.0,
+                  "central_face_Lstar": 9.0027
+                }
+              },
+              "corner_clip_legs_px_TL_TR_BL_BR": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+            }
+          },
+          "landed_RO9": {
+            "actual_220": {
+              "rim_TBLR": {
+                "T": {
+                  "native_probe_first_last_px": [
+                    1,
+                    5
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                },
+                "B": {
+                  "native_probe_first_last_px": [
+                    2,
+                    6
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                },
+                "L": {
+                  "native_probe_first_last_px": [
+                    1,
+                    5
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                },
+                "R": {
+                  "native_probe_first_last_px": [
+                    2,
+                    6
+                  ],
+                  "native_rim_span_px": 5,
+                  "same_scale_rim_at_72_px": 1.6364,
+                  "central_face_Lstar": 9.0027
+                }
+              },
+              "corner_clip_legs_px_TL_TR_BL_BR": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+            },
+            "actual_72": {
+              "rim_TBLR": {
+                "T": {
+                  "native_probe_first_last_px": [
+                    0,
+                    1
+                  ],
+                  "native_rim_span_px": 2,
+                  "same_scale_rim_at_72_px": 2.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "B": {
+                  "native_probe_first_last_px": [
+                    1,
+                    1
+                  ],
+                  "native_rim_span_px": 1,
+                  "same_scale_rim_at_72_px": 1.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "L": {
+                  "native_probe_first_last_px": [
+                    0,
+                    1
+                  ],
+                  "native_rim_span_px": 2,
+                  "same_scale_rim_at_72_px": 2.0,
+                  "central_face_Lstar": 9.0027
+                },
+                "R": {
+                  "native_probe_first_last_px": [
+                    0,
+                    1
+                  ],
+                  "native_rim_span_px": 2,
+                  "same_scale_rim_at_72_px": 2.0,
+                  "central_face_Lstar": 9.0027
+                }
+              },
+              "corner_clip_legs_px_TL_TR_BL_BR": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+            }
+          }
+        },
+        "T4": {
+          "verdict": "not judged",
+          "reason": "One fixed artwork, no fitted run, repeated segment or cap join to check.",
+          "joins_to_read": 0
+        },
+        "T5": {
+          "verdict": "same alpha mirror and straight-edge slopes as the landed source",
+          "reason": "Used the original RO9 left-right alpha128 mirror overlap and slope by fitted first solid row at the central half of each side. No separate mirror or slope tolerance was ordered.",
+          "final": {
+            "alpha128_mirror_IoU_x": 1.0,
+            "alpha128_mirror_xor_px": 0,
+            "slope_deg_TBLR": {
+              "T": 0.0,
+              "B": 0.0,
+              "L": 0.0,
+              "R": 0.0
+            }
+          },
+          "landed_RO9": {
+            "alpha128_mirror_IoU_x": 1.0,
+            "alpha128_mirror_xor_px": 0,
+            "slope_deg_TBLR": {
+              "T": 0.0,
+              "B": 0.0,
+              "L": 0.0,
+              "R": 0.0
+            }
+          },
+          "RO9_native_511": {
+            "alpha128_mirror_IoU_x": 0.9997,
+            "slope_deg": {
+              "T": 0.0,
+              "B": 0.008708624007761177,
+              "L": 0.0,
+              "R": 0.0
+            }
+          }
+        },
+        "T6": {
+          "verdict": "no confirmed machine reading",
+          "reason": "Three 220 px OCR inputs, nothing worded or labelled: uncomposited RGBA, then source-over onto dark and pale. Native key margin is not judged because there is no keyed raw. An OCR non-hit is not an eye verdict.",
+          "final": {
+            "alone_RGBA": {
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": []
+            },
+            "dark": {
+              "ground_RGB": [
+                23,
+                19,
+                17
+              ],
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": []
+            },
+            "pale": {
+              "ground_RGB": [
+                230,
+                177,
+                106
+              ],
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": []
+            }
+          },
+          "landed_RO9": {
+            "alone_RGBA": {
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": [
+                {
+                  "probe": "block",
+                  "text": "be",
+                  "confidence": 49.3,
+                  "contrast": 115.1,
+                  "box": [
+                    210,
+                    210,
+                    10,
+                    10
+                  ]
+                }
+              ]
+            },
+            "dark": {
+              "ground_RGB": [
+                23,
+                19,
+                17
+              ],
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": []
+            },
+            "pale": {
+              "ground_RGB": [
+                230,
+                177,
+                106
+              ],
+              "dim": [
+                220,
+                220
+              ],
+              "verdict": "pass",
+              "count": 0,
+              "confirmed_compact": [],
+              "confirmed_recurrences": [],
+              "all_confirmed_dedup_text_box": [],
+              "unconfirmed_probes": [
+                {
+                  "probe": "block",
+                  "text": "ha",
+                  "confidence": 37.2,
+                  "contrast": 173.1,
+                  "box": [
+                    210,
+                    210,
+                    10,
+                    10
+                  ]
+                }
+              ]
+            }
+          },
+          "RO9_native_511": {
+            "locked_verdict": "pass",
+            "locked_confirmed_count": 0,
+            "confirmed_compact": [],
+            "confirmed_recurrences": [],
+            "unconfirmed_raw_probes": [
+              {
+                "probe": "gray",
+                "text": "No",
+                "confidence": 46.0,
+                "contrast": 141.14999999999986,
+                "box": [
+                  0,
+                  485,
+                  43,
+                  26
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "4",
+                "confidence": 82.4,
+                "contrast": 120.55,
+                "box": [
+                  500,
+                  482,
+                  10,
+                  29
+                ]
+              }
+            ],
+            "interpretation": "Locked machine tokens are recorded as T6 findings. A hit on an illustration is not proof of intentional text."
+          },
+          "new_raw_key_margin": "not judged"
+        }
+      }
+    }
+  ],
+  "T1_to_T6": {
+    "T1": {
+      "verdict": "one intact alpha component, no holes",
+      "reason": "Eight-connected alpha>=128 component areas and fully enclosed below-threshold holes. A dark opaque icon well is not an alpha hole.",
+      "final": {
+        "alpha128_components": [
+          48180
+        ],
+        "alpha_below128_enclosed_holes": []
+      },
+      "landed_RO9": {
+        "alpha128_components": [
+          48180
+        ],
+        "alpha_below128_enclosed_holes": []
+      }
+    },
+    "T2": {
+      "verdict": "no key-hue pixels found at landed size",
+      "reason": "Both literal hue bands use the frozen HSV thresholds: hue within 18 degrees, saturation at least 0.55 and value at least 0.30. Counts cover every pixel including alpha zero. Raw key ground and matte solve are not judged: there is no new raw or key ground.",
+      "final": {
+        "green": {
+          "any_alpha_px": 0,
+          "alpha_zero_px": 0,
+          "alpha_1_to_127_px": 0,
+          "alpha_128_to_254_px": 0,
+          "opaque_px": 0
+        },
+        "magenta": {
+          "any_alpha_px": 0,
+          "alpha_zero_px": 0,
+          "alpha_1_to_127_px": 0,
+          "alpha_128_to_254_px": 0,
+          "opaque_px": 0
+        }
+      },
+      "landed_RO9": {
+        "green": {
+          "any_alpha_px": 0,
+          "alpha_zero_px": 0,
+          "alpha_1_to_127_px": 0,
+          "alpha_128_to_254_px": 0,
+          "opaque_px": 0
+        },
+        "magenta": {
+          "any_alpha_px": 0,
+          "alpha_zero_px": 0,
+          "alpha_1_to_127_px": 0,
+          "alpha_128_to_254_px": 0,
+          "opaque_px": 0
+        }
+      },
+      "raw_sheet_key_ground_and_solve": "not judged"
+    },
+    "T3": {
+      "verdict": "same shape and corner clips; the bright rim probe spans differ",
+      "reason": "The original RO9 function is used unmodified on both at 220 and on matching in-memory 72 px premultiplied RGBA Lanczos reductions. It reads a central-half span at least 10 L* above the well with alpha>=128, so recolouring can move a probe endpoint without moving the alpha or changing the well. No new rim-width tolerance was ordered.",
+      "unchanged_RO9_native_511": {
+        "rim_TBLR": {
+          "T": {
+            "native_probe_first_last_px": [
+              2,
+              12
+            ],
+            "native_rim_span_px": 11,
+            "same_scale_rim_at_72_px": 1.5499,
+            "central_face_Lstar": 7.4402
+          },
+          "B": {
+            "native_probe_first_last_px": [
+              5,
+              14
+            ],
+            "native_rim_span_px": 10,
+            "same_scale_rim_at_72_px": 1.409,
+            "central_face_Lstar": 7.5378
+          },
+          "L": {
+            "native_probe_first_last_px": [
+              3,
+              14
+            ],
+            "native_rim_span_px": 12,
+            "same_scale_rim_at_72_px": 1.6908,
+            "central_face_Lstar": 8.0078
+          },
+          "R": {
+            "native_probe_first_last_px": [
+              4,
+              14
+            ],
+            "native_rim_span_px": 11,
+            "same_scale_rim_at_72_px": 1.5499,
+            "central_face_Lstar": 8.0078
+          }
+        },
+        "corner_clip_legs_px_TL_TR_BL_BR": [
+          [
+            22,
+            22
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            22,
+            23
+          ],
+          [
+            23,
+            23
+          ]
+        ],
+        "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+      },
+      "final": {
+        "actual_220": {
+          "rim_TBLR": {
+            "T": {
+              "native_probe_first_last_px": [
+                1,
+                5
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            },
+            "B": {
+              "native_probe_first_last_px": [
+                2,
+                6
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            },
+            "L": {
+              "native_probe_first_last_px": [
+                1,
+                6
+              ],
+              "native_rim_span_px": 6,
+              "same_scale_rim_at_72_px": 1.9636,
+              "central_face_Lstar": 9.0027
+            },
+            "R": {
+              "native_probe_first_last_px": [
+                1,
+                6
+              ],
+              "native_rim_span_px": 6,
+              "same_scale_rim_at_72_px": 1.9636,
+              "central_face_Lstar": 9.0027
+            }
+          },
+          "corner_clip_legs_px_TL_TR_BL_BR": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+        },
+        "actual_72": {
+          "rim_TBLR": {
+            "T": {
+              "native_probe_first_last_px": [
+                0,
+                1
+              ],
+              "native_rim_span_px": 2,
+              "same_scale_rim_at_72_px": 2.0,
+              "central_face_Lstar": 9.0027
+            },
+            "B": {
+              "native_probe_first_last_px": [
+                0,
+                2
+              ],
+              "native_rim_span_px": 3,
+              "same_scale_rim_at_72_px": 3.0,
+              "central_face_Lstar": 9.0027
+            },
+            "L": {
+              "native_probe_first_last_px": [
+                0,
+                1
+              ],
+              "native_rim_span_px": 2,
+              "same_scale_rim_at_72_px": 2.0,
+              "central_face_Lstar": 9.0027
+            },
+            "R": {
+              "native_probe_first_last_px": [
+                0,
+                2
+              ],
+              "native_rim_span_px": 3,
+              "same_scale_rim_at_72_px": 3.0,
+              "central_face_Lstar": 9.0027
+            }
+          },
+          "corner_clip_legs_px_TL_TR_BL_BR": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+        }
+      },
+      "landed_RO9": {
+        "actual_220": {
+          "rim_TBLR": {
+            "T": {
+              "native_probe_first_last_px": [
+                1,
+                5
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            },
+            "B": {
+              "native_probe_first_last_px": [
+                2,
+                6
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            },
+            "L": {
+              "native_probe_first_last_px": [
+                1,
+                5
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            },
+            "R": {
+              "native_probe_first_last_px": [
+                2,
+                6
+              ],
+              "native_rim_span_px": 5,
+              "same_scale_rim_at_72_px": 1.6364,
+              "central_face_Lstar": 9.0027
+            }
+          },
+          "corner_clip_legs_px_TL_TR_BL_BR": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+        },
+        "actual_72": {
+          "rim_TBLR": {
+            "T": {
+              "native_probe_first_last_px": [
+                0,
+                1
+              ],
+              "native_rim_span_px": 2,
+              "same_scale_rim_at_72_px": 2.0,
+              "central_face_Lstar": 9.0027
+            },
+            "B": {
+              "native_probe_first_last_px": [
+                1,
+                1
+              ],
+              "native_rim_span_px": 1,
+              "same_scale_rim_at_72_px": 1.0,
+              "central_face_Lstar": 9.0027
+            },
+            "L": {
+              "native_probe_first_last_px": [
+                0,
+                1
+              ],
+              "native_rim_span_px": 2,
+              "same_scale_rim_at_72_px": 2.0,
+              "central_face_Lstar": 9.0027
+            },
+            "R": {
+              "native_probe_first_last_px": [
+                0,
+                1
+              ],
+              "native_rim_span_px": 2,
+              "same_scale_rim_at_72_px": 2.0,
+              "central_face_Lstar": 9.0027
+            }
+          },
+          "corner_clip_legs_px_TL_TR_BL_BR": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "note": "Rim probe inclusive span of central rail at least 10 L* above inner dark well, and alpha>=128; no visual approximation from maker spread."
+        }
+      }
+    },
+    "T4": {
+      "verdict": "not judged",
+      "reason": "One fixed artwork, no fitted run, repeated segment or cap join to check.",
+      "joins_to_read": 0
+    },
+    "T5": {
+      "verdict": "same alpha mirror and straight-edge slopes as the landed source",
+      "reason": "Used the original RO9 left-right alpha128 mirror overlap and slope by fitted first solid row at the central half of each side. No separate mirror or slope tolerance was ordered.",
+      "final": {
+        "alpha128_mirror_IoU_x": 1.0,
+        "alpha128_mirror_xor_px": 0,
+        "slope_deg_TBLR": {
+          "T": 0.0,
+          "B": 0.0,
+          "L": 0.0,
+          "R": 0.0
+        }
+      },
+      "landed_RO9": {
+        "alpha128_mirror_IoU_x": 1.0,
+        "alpha128_mirror_xor_px": 0,
+        "slope_deg_TBLR": {
+          "T": 0.0,
+          "B": 0.0,
+          "L": 0.0,
+          "R": 0.0
+        }
+      },
+      "RO9_native_511": {
+        "alpha128_mirror_IoU_x": 0.9997,
+        "slope_deg": {
+          "T": 0.0,
+          "B": 0.008708624007761177,
+          "L": 0.0,
+          "R": 0.0
+        }
+      }
+    },
+    "T6": {
+      "verdict": "no confirmed machine reading",
+      "reason": "Three 220 px OCR inputs, nothing worded or labelled: uncomposited RGBA, then source-over onto dark and pale. Native key margin is not judged because there is no keyed raw. An OCR non-hit is not an eye verdict.",
+      "final": {
+        "alone_RGBA": {
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": []
+        },
+        "dark": {
+          "ground_RGB": [
+            23,
+            19,
+            17
+          ],
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": []
+        },
+        "pale": {
+          "ground_RGB": [
+            230,
+            177,
+            106
+          ],
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": []
+        }
+      },
+      "landed_RO9": {
+        "alone_RGBA": {
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": [
+            {
+              "probe": "block",
+              "text": "be",
+              "confidence": 49.3,
+              "contrast": 115.1,
+              "box": [
+                210,
+                210,
+                10,
+                10
+              ]
+            }
+          ]
+        },
+        "dark": {
+          "ground_RGB": [
+            23,
+            19,
+            17
+          ],
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": []
+        },
+        "pale": {
+          "ground_RGB": [
+            230,
+            177,
+            106
+          ],
+          "dim": [
+            220,
+            220
+          ],
+          "verdict": "pass",
+          "count": 0,
+          "confirmed_compact": [],
+          "confirmed_recurrences": [],
+          "all_confirmed_dedup_text_box": [],
+          "unconfirmed_probes": [
+            {
+              "probe": "block",
+              "text": "ha",
+              "confidence": 37.2,
+              "contrast": 173.1,
+              "box": [
+                210,
+                210,
+                10,
+                10
+              ]
+            }
+          ]
+        }
+      },
+      "RO9_native_511": {
+        "locked_verdict": "pass",
+        "locked_confirmed_count": 0,
+        "confirmed_compact": [],
+        "confirmed_recurrences": [],
+        "unconfirmed_raw_probes": [
+          {
+            "probe": "gray",
+            "text": "No",
+            "confidence": 46.0,
+            "contrast": 141.14999999999986,
+            "box": [
+              0,
+              485,
+              43,
+              26
+            ]
+          },
+          {
+            "probe": "block",
+            "text": "4",
+            "confidence": 82.4,
+            "contrast": 120.55,
+            "box": [
+              500,
+              482,
+              10,
+              29
+            ]
+          }
+        ],
+        "interpretation": "Locked machine tokens are recorded as T6 findings. A hit on an illustration is not proof of intentional text."
+      },
+      "new_raw_key_margin": "not judged"
+    }
+  },
+  "point_7_source_diff": {
+    "verdict": "alpha and the measured well are unchanged",
+    "reason": "The outer contour is the alpha>=128 pixels next to exterior clear in 4-neighbour geometry, including the frame outside the canvas. Distances are Euclidean pixel-centre distances from that contour. The dark well test uses the same silhouette and excludes the outer 8-pixel rim/bevel zone (contour depth zero through seven), consistent with the shallow bright rim probe and its dark backing.",
+    "changed_alpha_px": 0,
+    "changed_RGB_px": 6644,
+    "changed_RGBA_px": 6644,
+    "changed_RGB_in_alpha128_px": 6604,
+    "changed_RGB_alpha_zero_px": 0,
+    "changed_RGB_at_positive_alpha_below128_px": 40,
+    "changed_RGB_box_xyxy": [
+      0,
+      0,
+      220,
+      220
+    ],
+    "greatest_changed_distance_px": 7.0,
+    "farthest_changed_xy_px": [
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        18,
+        7
+      ],
+      [
+        19,
+        7
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        23,
+        7
+      ],
+      [
+        24,
+        7
+      ]
+    ],
+    "well_min_depth_px_exclusive": 7,
+    "well_px": 41576,
+    "well_RGBA_changed_px": 0,
+    "changed_RGB_counts_by_interior_depth": [
+      {
+        "depth_px": 0,
+        "count": 836
+      },
+      {
+        "depth_px": 1,
+        "count": 832
+      },
+      {
+        "depth_px": 2,
+        "count": 828
+      },
+      {
+        "depth_px": 3,
+        "count": 852
+      },
+      {
+        "depth_px": 4,
+        "count": 816
+      },
+      {
+        "depth_px": 5,
+        "count": 836
+      },
+      {
+        "depth_px": 6,
+        "count": 804
+      },
+      {
+        "depth_px": 7,
+        "count": 800
+      },
+      {
+        "depth_px": 8,
+        "count": 0
+      }
+    ]
+  },
+  "point_8_gold_colour": {
+    "verdict": "reading only, no line is set",
+    "reason": "Slot: straight central half of each side within the RO9 contrast probe. Frame: the original four guarded straight spans from the R1.4c take 5 cut facts. Both: opaque pixels with Lab L* >=35, chroma >=24 and Lab hue 55 through 105 degrees to select warm gold rather than the crimson inlay or dark body. Medians are channelwise; the pooled values weight each eligible pixel equally.",
+    "slot_side_boxes_outside_in_xyxy": {
+      "T": [
+        55,
+        1,
+        165,
+        6
+      ],
+      "B": [
+        55,
+        2,
+        165,
+        7
+      ],
+      "L": [
+        55,
+        1,
+        165,
+        7
+      ],
+      "R": [
+        55,
+        1,
+        165,
+        7
+      ]
+    },
+    "frame_source_boxes_xyxy": {
+      "T": [
+        195,
+        0,
+        1852,
+        152
+      ],
+      "B": [
+        195,
+        450,
+        1852,
+        602
+      ],
+      "L": [
+        0,
+        222,
+        125,
+        380
+      ],
+      "R": [
+        1922,
+        222,
+        2046,
+        380
+      ]
+    },
+    "slot_by_side": {
+      "T": {
+        "pixels": 550,
+        "median_RGB": [
+          249.0,
+          196.0,
+          72.0
+        ],
+        "median_CIE_Lab": [
+          81.77490234375,
+          7.132800102233887,
+          59.39059829711914
+        ],
+        "Lab_bstar_quartiles": [
+          48.625,
+          67.7812
+        ]
+      },
+      "B": {
+        "pixels": 440,
+        "median_RGB": [
+          243.0,
+          184.0,
+          58.0
+        ],
+        "median_CIE_Lab": [
+          78.15550231933594,
+          9.968799591064453,
+          60.210899353027344
+        ],
+        "Lab_bstar_quartiles": [
+          46.6484,
+          67.8906
+        ]
+      },
+      "L": {
+        "pixels": 512,
+        "median_RGB": [
+          244.0,
+          185.0,
+          59.0
+        ],
+        "median_CIE_Lab": [
+          78.5094985961914,
+          9.5,
+          67.4843978881836
+        ],
+        "Lab_bstar_quartiles": [
+          61.1367,
+          68.0
+        ]
+      },
+      "R": {
+        "pixels": 446,
+        "median_RGB": [
+          242.0,
+          183.0,
+          57.0
+        ],
+        "median_CIE_Lab": [
+          77.80149841308594,
+          10.031200408935547,
+          67.6406021118164
+        ],
+        "Lab_bstar_quartiles": [
+          52.2969,
+          67.9531
+        ]
+      }
+    },
+    "frame_by_side": {
+      "T": {
+        "pixels": 31292,
+        "median_RGB": [
+          245.0,
+          181.0,
+          56.0
+        ],
+        "median_CIE_Lab": [
+          77.96330261230469,
+          12.703100204467773,
+          55.34379959106445
+        ],
+        "Lab_bstar_quartiles": [
+          45.5938,
+          69.4062
+        ]
+      },
+      "B": {
+        "pixels": 30882,
+        "median_RGB": [
+          244.0,
+          182.0,
+          55.0
+        ],
+        "median_CIE_Lab": [
+          77.70999908447266,
+          10.281200408935547,
+          53.5703010559082
+        ],
+        "Lab_bstar_quartiles": [
+          43.7656,
+          69.4219
+        ]
+      },
+      "L": {
+        "pixels": 3555,
+        "median_RGB": [
+          228.0,
+          149.0,
+          42.0
+        ],
+        "median_CIE_Lab": [
+          68.32890319824219,
+          22.875,
+          60.54690170288086
+        ],
+        "Lab_bstar_quartiles": [
+          54.6406,
+          64.3281
+        ]
+      },
+      "R": {
+        "pixels": 3565,
+        "median_RGB": [
+          223.0,
+          141.0,
+          38.0
+        ],
+        "median_CIE_Lab": [
+          65.6677017211914,
+          22.765600204467773,
+          62.0625
+        ],
+        "Lab_bstar_quartiles": [
+          56.2812,
+          64.7031
+        ]
+      }
+    },
+    "slot_pooled": {
+      "pixels": 1948,
+      "median_RGB": [
+        244.0,
+        186.0,
+        59.5
+      ],
+      "median_CIE_Lab": [
+        78.75669860839844,
+        9.4375,
+        64.15619659423828
+      ],
+      "Lab_bstar_quartiles": [
+        52.7773,
+        67.8906
+      ]
+    },
+    "frame_pooled": {
+      "pixels": 69294,
+      "median_RGB": [
+        243.0,
+        178.0,
+        54.0
+      ],
+      "median_CIE_Lab": [
+        76.7699966430664,
+        12.953100204467773,
+        57.89059829711914
+      ],
+      "Lab_bstar_quartiles": [
+        45.1445,
+        69.0312
+      ]
+    },
+    "pooled_median_CIE76_dE": 7.4541
+  },
+  "point_9_G21": {
+    "verdict": "none seen by the cutter",
+    "reason": "Nonblind read of the filed 220 px piece; machine OCR is reported separately.",
+    "red_heart_vials_seen": 0,
+    "words_seen": 0,
+    "numbers_seen": 0
+  },
+  "comparison_one_line": "Other than the recoloured rim, no change measured in alpha, corner clips, slope, key-hue counts or the dark well. The colour-sensitive rim probe moves at 220 ([5, 5, 5, 5] to [5, 5, 6, 6]) and 72 px ([2, 1, 2, 2] to [2, 3, 2, 3]); OCR results are recorded separately.",
+  "no_approval": true,
+  "not_blind": "Cutter knows the landed RO9 take and the final look.",
+  "payload": [
+    {
+      "file": "slot.hud.final_t1.png",
+      "bytes": 48588,
+      "sha256": "5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71"
+    }
+  ]
+}
