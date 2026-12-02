@@ -1,0 +1,5 @@
+JR17 RULE, ADDENDUM 1 (root; clock read 12:52:45 PM MT, Tue Dec 1). RULE.txt is closed and is not changed by this file.
+
+Pick 322 (root's working pick, not Brandon's rule and not Project Planner's): the cut between a card's two copies is placed by code that only finds which columns are plain ground (every pixel equal to the corner grey) and cuts in the middle of the widest gap between the copies. It counts as cutting (pick 320 allows cutting only). No seat opens a whole card by eye before its Q1 is written. A seat that had already opened whole cards carries on by this rule and names those cards; those cards' Q1 answers are then marked in SEAT-NOTES.txt as "larger copy seen first" and are reported apart (they are not thrown away and not counted silently).
+Why: knight_builder_b asked by a mail that root filed at 12:52:30 PM MT (MAIL-IN_kbb_JR17_cut_question.txt; the time he wrote it is UNKNOWN to root); the seat brief said to cut each card in two and to read the smaller copy first, and did not say how the cut is found.
+Sent to all three seats (SEAT-NOTE-1_JR17_sent_<seat>.txt).
