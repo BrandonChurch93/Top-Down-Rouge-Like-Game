@@ -1,0 +1,97 @@
+n	land	section	plan_key	name	behaviour	roster_line	rows	note
+1	LA1	regular	EN1-1	Boar Raider	Swarmer	42	1; 2; 39; 41	
+2	LA1	regular	EN1-2	Gargoyle Hound	Pack Flanker	50	7; 8; 45; 48	
+3	LA1	regular	EN1-3	Ogre-Knight	Heavy Shieldbearer	58	3; 4; 29; 49; 52; 54	
+4	LA1	regular	EN1-4	Brigand Crossbowman	Skirmisher	66	1; 2; 59; 60; 70	
+5	LA1	regular	EN1-5	Siege Sapper	Sapper	74	1; 2; 71; 74; 77	
+6	LA1	regular	EN2-1	Warhorn Herald	War Banner	82	1; 2; 86; 90; 91	
+7	LA1	regular	EN2-2	Battering Rammer	Telegraphed Charger	90	3; 4; 56; 58	
+8	LA1	regular	EN2-3	Rookery Gargoyle	Flier	98	7; 8; 30; 92; 93	
+9	LA1	regular	EN2-4	Carrion Crow-Swarm	Swarmer (event)	106	5; 6; 43; 44	
+10	LA1	regular	EN2-5	Camp Looter	Plunderer	114	1; 2; 37; 38; 102; 103	
+11	LA1	elite	EN3-1	Ironclad Captain	Heavy Shieldbearer + Aura	126	3; 4	
+12	LA1	elite	EN3-2	Houndmaster	Summoner + Flanker	134	1; 2	
+13	LA2	regular	EN12-1	Briar Thrall	Swarmer	154	9; 10; 40; 42; 104	
+14	LA2	regular	EN12-2	Dire Wolf	Pack Flanker	162	5; 6; 45; 48	
+15	LA2	regular	EN12-3	Barkskin Treant	Heavy Shieldbearer	170	9; 10; 29; 50; 53; 55	
+16	LA2	regular	EN12-4	Thorn Archer	Skirmisher	178	9; 10; 59; 60; 70; 104	
+17	LA2	regular	EN12-5	Spore Puff	Sapper	186	9; 10; 72; 75; 77	
+18	LA2	regular	EN13-1	Bramble Pod	Splitter	194	9; 10; 78; 79; 80; 104	
+19	LA2	regular	EN13-2	Coven Hexer	Summoner	202	1; 2; 82; 83; 84	
+20	LA2	regular	EN13-3	Night Owlkin	Flier	210	5; 6; 30; 92	No strike sound: the plan says `silent` (ENEMIES-rosters.md lines 212 to 214). The wind-up sound stays; it is the warning. Lead ruling 8 (PROPOSAL).
+21	LA2	regular	EN13-4	Root Creeper	Burrower	218	9; 10; 32; 33; 94; 98	
+22	LA2	regular	EN13-5	Relic Stag	Plunderer	226	5; 6; 37; 38; 102; 103	
+23	LA2	elite	EN22-1	Alpha Dire Wolf	Charger + Flanker	238	5; 6	
+24	LA2	elite	EN22-2	Elder Briar Witch	Summoner + Skirmisher	246	1; 2	
+25	LA3	regular	EN14-1	Bog Drowned	Swarmer	266	11; 12; 39; 41	
+26	LA3	regular	EN14-2	Marsh Leech	Pack Flanker	274	11; 12; 46; 48; 105; 106	
+27	LA3	regular	EN14-3	Mire Troll	Heavy Shieldbearer	282	5; 6; 29; 50; 53; 55	
+28	LA3	regular	EN14-4	Venom Toad	Skirmisher	290	11; 12; 68; 69; 70; 105; 106	
+29	LA3	regular	EN14-5	Bloat Corpse	Sapper	298	11; 12; 72; 75; 77; 105; 106	
+30	LA3	regular	EN15-1	Leech Broodmother	Splitter	306	11; 12; 78; 79; 81	
+31	LA3	regular	EN15-2	Swamp Hag	War Banner	314	1; 2; 87; 90; 91	
+32	LA3	regular	EN15-3	Plague Mosquito	Flier	322	13; 14; 31; 92; 93	
+33	LA3	regular	EN15-4	Mud Lurker	Burrower	330	11; 12; 32; 34; 95; 99	
+34	LA3	regular	EN15-5	Sunken Peddler	Plunderer	338	1; 2; 37; 38; 102; 103	
+35	LA3	elite	EN23-1	Bile-Belly Troll	Charger + Sapper	350	5; 6	
+36	LA3	elite	EN23-2	Coven Mire-Witch	Summoner + Buffer	358	1; 2	
+37	LA4	regular	EN16-1	Sand Skitterer	Swarmer	378	13; 14; 40; 42	
+38	LA4	regular	EN16-2	Jackal Raider	Pack Flanker	386	1; 2; 45; 48; 107; 108	
+39	LA4	regular	EN16-3	Sandstone Golem	Heavy Shieldbearer	394	7; 8; 29; 51; 53; 55; 107; 108	
+40	LA4	regular	EN16-4	Sun-Cult Archer	Skirmisher	402	1; 2; 59; 60; 70	
+41	LA4	regular	EN16-5	Cinder Scarab	Sapper	410	13; 14; 71; 74; 77	
+42	LA4	regular	EN17-1	Dune Scorpion	Telegraphed Charger	418	13; 14; 57; 58; 107; 108	
+43	LA4	regular	EN17-2	Sand Wraith	Splitter	426	19; 20; 78; 79; 80	
+44	LA4	regular	EN17-3	Mirage Priest	Summoner	434	1; 2; 82; 83; 84	
+45	LA4	regular	EN17-4	Desert Roc-Chick	Flier	442	5; 6; 30; 92; 93	
+46	LA4	regular	EN17-5	Dune Wyrmling	Burrower	450	13; 14; 32; 35; 96; 100	
+47	LA4	elite	EN24-1	Obsidian Scarab-Guard	Heavy + Charger	462	13; 14	
+48	LA4	elite	EN24-2	Sun-Priestess	War Banner + Skirmisher	470	1; 2	
+49	LA5	regular	EN18-1	Frost Draugr	Swarmer	490	1; 2; 39; 41	
+50	LA5	regular	EN18-2	Snow Stalker	Pack Flanker	498	5; 6; 45; 48; 109; 110	
+51	LA5	regular	EN18-3	Icebound Huskarl	Heavy Shieldbearer	506	3; 4; 29; 49; 52; 54	
+52	LA5	regular	EN18-4	Rime Javelineer	Skirmisher	514	1; 2; 61; 62; 70; 109; 110	
+53	LA5	regular	EN18-5	Shatter Wisp	Sapper	522	17; 18; 73; 76; 77; 109; 110	
+54	LA5	regular	EN19-1	Glacial Ram	Telegraphed Charger	530	5; 6; 57; 58	
+55	LA5	regular	EN19-2	Frost Revenant	Splitter	538	17; 18; 78; 79; 80	
+56	LA5	regular	EN19-3	Runecarver	War Banner	546	1; 2; 88; 90; 91	
+57	LA5	regular	EN19-4	Crag Wyvern	Flier	554	13; 14; 30; 92; 93	
+58	LA5	regular	EN19-5	Ice Burrower	Burrower	562	17; 18; 32; 36; 97; 101	
+59	LA5	elite	EN25-1	Frost Giant Jarl	Heavy + Shockwave	574	3; 4	
+60	LA5	elite	EN25-2	Blizzard Caller	Summoner + Skirmisher	582	1; 2	
+61	LA6	regular	EN20-1	Ash Thrall	Swarmer	602	15; 16; 39; 41	
+62	LA6	regular	EN20-2	Hellhound	Pack Flanker	610	15; 16; 45; 48; 111; 112	
+63	LA6	regular	EN20-3	Obsidian Knight	Heavy Shieldbearer	618	3; 4; 29; 49; 52; 54; 111; 112	
+64	LA6	regular	EN20-4	Cinder Acolyte	Skirmisher	626	1; 2; 63; 64; 70	
+65	LA6	regular	EN20-5	Magma Imp	Sapper	634	15; 16; 71; 74; 77	
+66	LA6	regular	EN21-1	Iron Juggernaut	Telegraphed Charger	642	3; 4; 56; 58; 111; 112	
+67	LA6	regular	EN21-2	Ember Husk	Splitter	650	15; 16; 78; 79; 80	
+68	LA6	regular	EN21-3	Dread Herald	Summoner	658	1; 2; 82; 83; 84	
+69	LA6	regular	EN21-4	Banner of Ruin	War Banner	666	3; 4; 87; 90; 91	
+70	LA6	regular	EN21-5	Ash Drake	Flier	674	15; 16; 30; 92; 93	
+71	LA6	elite	EN26-1	Dread Champion	Heavy + Charger	686	3; 4	
+72	LA6	elite	EN26-2	Brimstone Warlock	Summoner + Skirmisher	694	1; 2	
+73	LA7	regular	(to be drawn, no key)	Redcap Cutthroat	Swarmer	716	1; 2; 39; 41	
+74	LA7	regular	(to be drawn, no key)	Gloam Hound	Pack Flanker	724	5; 6; 45; 113; 114; 115	No strike sound: the plan says `silent` (ENEMIES-rosters.md line 727). The wind-up sound stays; it is the warning. Lead ruling 8 (PROPOSAL).
+75	LA7	regular	(to be drawn, no key)	Blackthorn Knight	Heavy Shieldbearer	732	3; 4; 29; 49; 52; 54	
+76	LA7	regular	(to be drawn, no key)	Will-o'-Wisp	Skirmisher	740	19; 20; 65; 67; 70; 113; 114; 115	
+77	LA7	regular	(to be drawn, no key)	Cap-Blight Toadstool	Sapper	748	9; 10; 72; 75; 77	
+78	LA7	regular	(to be drawn, no key)	Glamour Changeling	Splitter	756	19; 20; 78; 79; 80; 113; 114; 115	
+79	LA7	regular	(to be drawn, no key)	Ring-Weaver	Summoner	764	1; 2; 84; 85	
+80	LA7	regular	(to be drawn, no key)	Gloom Piper	War Banner	772	1; 2; 89; 90; 91	
+81	LA7	regular	(to be drawn, no key)	Gorget Moth	Flier	780	13; 14; 31; 92; 93	
+82	LA7	regular	(to be drawn, no key)	Gilded Hob	Plunderer	788	1; 2; 37; 38; 102; 103	
+83	LA7	elite	(to be drawn, no key)	Huntsman of the Glade	Charger + Flanker	800	1; 2	
+84	LA7	elite	(to be drawn, no key)	Armillary Countess	Summoner + Skirmisher	808	1; 2	
+85	LA8	regular	(to be drawn, no key)	Marble Acolyte	Swarmer	830	7; 8; 39; 41; 116	
+86	LA8	regular	(to be drawn, no key)	Brazen Eye-Wheel	Pack Flanker	838	7; 8; 47; 48	
+87	LA8	regular	(to be drawn, no key)	Marble Praetor	Heavy Shieldbearer	846	7; 8; 29; 49; 52; 54	
+88	LA8	regular	(to be drawn, no key)	Choir Cantor	Skirmisher	854	7; 8; 66; 67; 70	
+89	LA8	regular	(to be drawn, no key)	Votive Censer	Sapper	862	7; 8; 71; 74; 77	
+90	LA8	regular	(to be drawn, no key)	Dawn Lancer	Telegraphed Charger	870	7; 8; 56; 58	
+91	LA8	regular	(to be drawn, no key)	Shattered Idol	Splitter	878	7; 8; 78; 79; 80	
+92	LA8	regular	(to be drawn, no key)	Gate Prelate	Summoner	886	7; 8; 82; 83; 84	
+93	LA8	regular	(to be drawn, no key)	Standard of Dawn	War Banner	894	7; 8; 88; 90; 91	
+94	LA8	regular	(to be drawn, no key)	Winged Sentinel	Flier	902	7; 8; 30; 92; 93	
+95	LA8	elite	(to be drawn, no key)	Judicator of the Gate	Heavy Shieldbearer + Telegraphed Charger	914	7; 8	
+96	LA8	elite	(to be drawn, no key)	Chime Caller	War Banner + Skirmisher	922	7; 8	

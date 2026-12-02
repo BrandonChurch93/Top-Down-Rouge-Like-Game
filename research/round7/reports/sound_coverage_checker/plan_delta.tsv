@@ -1,0 +1,30 @@
+what	category	thing	plan_file	line_old_copy	line_at_commit
+line moved	store	STORES 11: the FALLEN prompt with the ad way on it	game-plan/STORES.md	585	612
+line moved	store	STORES 11: the ad button is pressed, the prompt waits	game-plan/STORES.md	585	612
+line moved	store	STORES 11: no ad is ready	game-plan/STORES.md	585	612
+line moved	store	STORES 11: the ad covers the screen, the game is silent	game-plan/STORES.md	585	612
+line moved	store	STORES 11: the ad ends, the sound returns	game-plan/STORES.md	585	612
+line moved	store	STORES 11: the knight rises after the ad	game-plan/STORES.md	585	612
+line moved	store	STORES 11: the ad was not watched to its end, no rise	game-plan/STORES.md	585	612
+line moved	store	STORES 13: packs (the door is on Main, PACKS.md section 3)	game-plan/STORES.md	710	740
+line moved	notice	Text key `run.teach.ride` `Hold to ride`	game-plan/GAME-PLAN-text.md	113	114
+line moved	notice	Text key `run.teach.first_card` `Choose a weapon or relic`	game-plan/GAME-PLAN-text.md	114	116
+line moved	notice	Text key `run.teach.first_chest` `Skip the show any time. The reward is the same.`	game-plan/GAME-PLAN-text.md	116	118
+line moved	notice	Text key `run.teach.first_boss` `A boss is coming. Red marks show where and when it will strike.`	game-plan/GAME-PLAN-text.md	118	120
+line moved	notice	Text key `run.found.banner` `A weapon can be found on this level: {weapon}`	game-plan/GAME-PLAN-text.md	120	122
+line moved	notice	Text key `run.hud.land_rule_la2` `Root patches slow your horse. They do not hurt. Ride a clean path.`	game-plan/GAME-PLAN-text.md	121	123
+line moved	notice	Text key `run.hud.levelups_waiting` `+{n}`	game-plan/GAME-PLAN-text.md	111	112
+line moved	notice	Text key `run.hud.ready` `READY`	game-plan/GAME-PLAN-text.md	112	113
+line moved	notice	Text key `run.boss.name_banner` `{boss}`	game-plan/GAME-PLAN-text.md	185	191
+line moved	notice	Text key `run.ctrl.lost_title` `CONTROLLER LOST`	game-plan/GAME-PLAN-text.md	280	288
+line moved	notice	Text key `menu.abandon.receipt` `Run abandoned. {amount} gold kept.`	game-plan/GAME-PLAN-text.md	361	370
+line moved	notice	Text key `menu.save.import_invalid` `This code could not be read. Your save has not changed.`	game-plan/GAME-PLAN-text.md	370	379
+line moved	notice	Text key `menu.save.export_done` `Save code copied.`	game-plan/GAME-PLAN-text.md	374	383
+line moved	notice	Text key `menu.save.cannot_save` `Progress cannot be saved`	game-plan/GAME-PLAN-text.md	380	389
+line moved	notice	Text key `menu.save.other_tab` `Dusk Knight is open in another tab`	game-plan/GAME-PLAN-text.md	384	393
+line moved	notice	Text key `menu.save.unreadable` `This save is damaged and cannot be read. Export the code to keep what is left, or play without saving.`	game-plan/GAME-PLAN-text.md	388	397
+line moved	notice	Text key `menu.save.delete2_title` `DELETE THIS SAVE FOR GOOD?`	game-plan/GAME-PLAN-text.md	377	386
+line moved	notice	Text key `menu.resume.title` `RESUME RUN`	game-plan/GAME-PLAN-text.md	340	349
+line moved	notice	Text key `menu.resume.discard_title` `DISCARD THIS RUN?`	game-plan/GAME-PLAN-text.md	349	358
+line moved	notice	Text key `menu.mount_won.title` `MOUNT WON`	game-plan/GAME-PLAN-text.md	390	399
+line moved	notice	Text key `menu.main.new` `NEW`	game-plan/GAME-PLAN-text.md	334	343

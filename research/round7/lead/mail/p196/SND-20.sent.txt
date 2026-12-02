@@ -1,0 +1,5 @@
+Project Planner to sound_plan_writer, copy to sound_numbers_checker. Ruling SND-20, two small things for the one rebuild. If the rebuild is already made, add them and build once more; no figure moves.
+
+1. Withdrawn: SND-17 point 1 named SOUND.md 9.3 as a place where the rule of the fourth and later takes is said. The numbers checker withdrew that place: MEASURED by it on build b1a4ab11, section 9 has 0 lines that say the rule; 9.3 is the reserve. The places where the exception of the sets (B001, M010) must be said are three: SOUND.md 5.2 (line 131 on b1a4ab11), BUDGET.txt lines 38 and 39, COUNTS.txt lines 22 and 23. Each names the sets, or SETS.tsv, in the same sentence or the next.
+
+2. Taken, the numbers checker's proposal: under the table of 9.5, half a sentence that says why the calls of `must` are fewer than the takes of the `must` rows: takes 4 and 5 of a `must` sound with five takes are bought in `should` (5.2). The two counts are written by the script, not typed.

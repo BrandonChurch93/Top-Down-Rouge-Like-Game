@@ -1,0 +1,20 @@
+{
+ "Giant Briar Thrall (LA2): sap hiss": {
+  "when": "the body dies, after the shared 0.12 s hitstop: the fall and fade of 1.0 s, the sap hiss on the last key",
+  "sounds_like": "A tall husk of dry roots sinks down whole: the twig crown drops with a dry rustle, the root claws flatten on soil, loose leaves sift down, and on the last key one brief thin hiss of sap sprays out and fades. No snapping. No voice, no music.",
+  "length_s": "1.0", "tier": "must", "variants": "1",
+  "drop": "Giant Briar Thrall (LA2): death (added row)",
+  "note": " Lead ruling 1 of 11:59 AM (PROPOSAL): the only sap on the card is in its Death keys (boss-cards/LA2-blackwood-weald.md line 188), so this item is the card's own death sound, written from the Death keys with the hiss on the last key; the death row I had added for this card is removed. Tier must: the body death (floor)."
+ },
+ "Reliquary Hart (LA2): chest thump": {
+  "when": "the body dies, after the shared 0.12 s hitstop: the fall and fade of 1.0 s, the thump on the key where the chest settles",
+  "sounds_like": "A stag's legs gather and fold onto forest floor and its neck stretches out, then a flat hammered-gold chest lashed between its antlers comes down with one dull heavy thump and a short rattle of coins inside, and moss and leaf dust drift after it. No voice, no music.",
+  "length_s": "1.0", "tier": "must", "variants": "1",
+  "note": " Lead ruling 2 of 11:59 AM (PROPOSAL): the thump is the death (boss-cards/LA2-blackwood-weald.md line 157, `chest settles as loot`), one heavy landing, the moment the rider hears the prize come down. The lighter `chest knocks` of the Flinch line (line 156) has a row of its own."
+ },
+ "Skull-Banner Warchief (LA1): warchief_horn_blast": {
+  "sounds_like": "Three short blasts of a small rough animal horn inside one second, each under a third of a second, evenly spaced, cracked and thin, pitched well above a great war horn, heard from beyond a wooden wall, with no breath or lip sound close to the ear. No voice, no music.",
+  "length_s": "1.0", "tier": "must", "variants": "1",
+  "note": " Lead ruling 3 of 11:59 AM (PROPOSAL): UNKNOWN on the card who blows; the picture has no horn (boss-cards/LA1-borderland-keep.md line 131, his hands hold the standard and the scimitar) and the tell pose has his mouth open on the first blast (line 142). The kit gives the sound and its count (ENEMIES-bosses.md line 490, `Sound: three short horn blasts.`), inside the 1.0 s tell. So the blasts are the muster horn of the guards he calls, heard from beyond the ring as he shouts, and nothing new is drawn. Its shape (three short notes in a second, against one steady note of about 2.5 s) keeps it apart from the boss cue (ENEMIES-bosses.md line 59). The same reading holds for every card of the Warlord kit whose body carries no horn; a body that carries one (the Hollow Herald) blows its own."
+ }
+}

@@ -1,0 +1,8 @@
+sha256 = be8eca5c4251c84942adbce6ba7cc36eff1cd2028045f43661521267aa5fd038
+lines = 2569
+bytes = 633100
+lay_files = 95
+when = Dec 2, 2026, 3:00 PM MT (its mail to Project Planner, copy to me; its clock read at 3:00 PM MT)
+removed = 1672
+mended = 1677 > 1676
+added = 0

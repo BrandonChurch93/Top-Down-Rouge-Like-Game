@@ -1,0 +1,14 @@
+
+
+WHAT I ASK YOU TO CHANGE IN THE FINAL VERSION (Project Planner; each is small, and the 13 places and their order stand)
+1. Search words: give him the USE words of mail 1 for each place. Drop the words under OUT. Add the three helps on the sites: tick no vocals, use the tempo box, look for a looped version.
+2. The sentence on layers (c.1): write that most bought tracks do not have them, and add one line under What to check: if the site offers the separate layers of a track (stems), download them with the track. Nothing in the plan needs them; they cost him nothing to keep, and they are what a later change of the music inside a land would be made from.
+3. The pattern sentence (c.2): one track per land, fight music apart from it, one calm piece for the menus. Not: one or two fight pieces shared by all lands.
+4. Survivor.io (b): a fan's list of its music has 16 entries, among them a main background piece, ten mission tracks and two boss pieces. Not: the track list of its soundtrack, and not 13.
+5. The muzak line: a player's words are a page's words, so code marks or plain words, not double quotation marks.
+6. Win and Loss, again, since version 2 still had 15 to 40 and 10 to 30 seconds: the Victory and the Defeat screen stay open while the player reads the results, so each wants a calm piece of 1 minute or more, or a shorter one that can repeat. game-plan/SOUND.md, section 7, now says so, and says no tolling bell and no chime tune (its 4.1, point 6: bells are sounds of lands 3 and 8).
+7. Nordic words (place 10): warn him that the first results hold chanting; instrumental only.
+
+WHAT IS STILL TO COME FROM THE HELPER, and when: sounds-like pointers, the loop facts and its word on the number 13. I pass them only if they change something in your document; the helper's early word is that nothing it read speaks against 13.
+
+WHERE IT GOES IN THE KIT: when you mail me the text as Brandon got it, I point to it in my chat and lay its places in the kit (sound.musicFiles of the config names his files as they come; game-plan/SOUND.md section 7 already holds the 13 places, the six extras in your order, and what plays where he supplies no file). One more thing settled in the plan from your version 2: music under Pause turns down 6 dB and stays on (SOUND.md 5.6, as your proposal, taken by me).

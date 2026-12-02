@@ -82,5 +82,17 @@
   "row": "LR513",
   "string": "Survivor.io shows ad and paid choices together",
   "why": "a line of the ads researcher's file; his words follow it on the line"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR498",
+  "string": "made for Brandon and his to turn",
+  "why": "the words of a ruling of Project Planner, P2C-179 (a), which the row names; they speak of Brandon and are not his"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR508",
+  "string": "a foot that cuts letters is seen as a fault at once; a row that shows a little less than a third is still read as a row",
+  "why": "the words of a ruling of Project Planner, P2C-193 (ab), which the row names; his own words follow in the next sentence and are found"
  }
 ]

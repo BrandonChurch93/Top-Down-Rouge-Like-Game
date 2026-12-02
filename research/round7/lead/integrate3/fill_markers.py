@@ -14,7 +14,7 @@ LIVE = R7 + '/plan_record_integrator/close/edits.json'
 KEEP = R7 + '/lead/integrate3/record/edits.unfilled.json'
 VALS = R7 + '/lead/integrate3/MARKERS.json'
 LOG = R7 + '/lead/integrate3/record/FILLED.md'
-UNFILLED_MD5 = '90d5dec173f9f03bdb2270f1fbf9548c'
+UNFILLED_MD5 = '04d083099a428e7874ddfcd7dbb18a21'  # with his words of 10:48 and 10:49 AM MT, Dec 2 (record/add_dec2_words.py); before them 90d5dec173f9f03bdb2270f1fbf9548c
 # how often each marker stands in a field `new`, by edit id (plan_record_integrator/close/READING.md)
 EXPECT = {
     'P15': {'KIT-ANSWER': 1, 'P2C-LAST-TIME': 1, 'R4-PICTURES': 1, 'R4-MODULES': 1, 'R4-TIME': 1, 'R4-READ': 1,
@@ -54,7 +54,7 @@ def main():
         assert all(ord(c) < 128 for c in V[k]), 'not ASCII: %s' % k
         assert not re.search(r'\{[A-Z0-9-]+\}', V[k]), 'a marker inside the value of %s' % k
     E = json.load(open(KEEP))
-    assert len(E) == 32, len(E)
+    assert len(E) == 39, len(E)
     filled, left = {}, {}
     for e in E:
         assert not re.search(r'\{[A-Z][A-Z0-9-]+\}', e.get('old') or ''), 'a marker in old: %s' % e['id']

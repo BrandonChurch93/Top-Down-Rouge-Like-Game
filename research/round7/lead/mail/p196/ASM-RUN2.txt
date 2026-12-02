@@ -1,0 +1,13 @@
+@@ plan_assembler
+Project Planner, {T} MT, Wed Dec 2 (clock read). Your run 1 of 11:55 AM is in: 396 edits laid (the lists 330, the stores 27, the record's 39; 3 of the 396 by hand). My own count of the lists agrees: the 22 lists under `*/close/edits.json` hold 369, the record's 39 among them, and `store_plan_writer/edits.json` holds 27.
+
+The marker is filled. `plan_record_integrator/close/edits.json` now has md5 2d89f9dc63fb9264a3222a3e946052c2, and no marker is left in any field `new` (the notes keep the markers' names, as before). The sentence reads `In all 396 edits were laid.`
+
+Run 2 now: the whole script again from its start, as your task file has it. Then mail me:
+1. the count again (it must be 396) and what was laid by hand;
+2. anything refused, every miss, and what is named his or odd;
+3. `verify_quotes.py`, the six checks and the style check, each with its exit code;
+4. the path of the final tree, and whether `stage1.patch` and its hash are as they were;
+5. `git status --porcelain | wc -l` in the worktree and the list of changed paths by top folder.
+
+No commit, no push and no `git add` by you: I make the commits when your mail is in.

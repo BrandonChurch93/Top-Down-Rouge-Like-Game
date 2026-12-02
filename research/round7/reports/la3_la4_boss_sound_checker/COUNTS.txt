@@ -1,0 +1,51 @@
+COUNTS of slots.tsv, made by build_slots.py at 11:51 AM MT, Dec 2, 2026 (clock read). All figures MEASURED by this script.
+Sheet checked: events.at-start.tsv, 589 data rows, 502 of group B (copy of the reader's sheet taken at the start).
+Lands done: LA3, LA4
+
+LA3, LA3-blighted-mire.md: cards read 9; reader rows of these cards on the sheet 59 (own 50, family members 9); checked 59; gap rows 13
+  Drowned Colossus                   on the sheet  7; checked  7 (own  6, family  1); gap rows 2
+  Fen Hydra-Spawn                    on the sheet  7; checked  7 (own  6, family  1); gap rows 0
+  Marsh-Gas Ferryman                 on the sheet  7; checked  7 (own  6, family  1); gap rows 3
+  Bloodfen Mosquito Queen            on the sheet  8; checked  8 (own  8, family  0); gap rows 2
+  Drowned Bell-Captain               on the sheet  7; checked  7 (own  6, family  1); gap rows 2
+  Toadback Smuggler                  on the sheet  7; checked  7 (own  6, family  1); gap rows 4
+  Giant Bog Drowned                  on the sheet  5; checked  5 (own  4, family  1); gap rows 0
+  Giant Marsh Leech                  on the sheet  6; checked  6 (own  4, family  2); gap rows 0
+  Giant Mire Troll                   on the sheet  5; checked  5 (own  4, family  1); gap rows 0
+  missing from slots.tsv: 0 
+  checked twice: 0 
+LA4, LA4-scorched-wastes.md: cards read 9; reader rows of these cards on the sheet 85 (own 56, family members 29); checked 85; gap rows 14
+  Giant Dune Scorpion                on the sheet 10; checked 10 (own  6, family  4); gap rows 3
+  Jackal Sun-Archer                  on the sheet 10; checked 10 (own  6, family  4); gap rows 0
+  Cinder Dung-Roller                 on the sheet 10; checked 10 (own  4, family  6); gap rows 1
+  Great Roc                          on the sheet 10; checked 10 (own  9, family  1); gap rows 2
+  Sand-Khan of the Jackals           on the sheet 10; checked 10 (own  8, family  2); gap rows 0
+  Gold-Thief on a Sand Strider       on the sheet 11; checked 11 (own  7, family  4); gap rows 5
+  Giant Sand Skitterer               on the sheet  7; checked  7 (own  4, family  3); gap rows 1
+  Giant Jackal Raider                on the sheet  8; checked  8 (own  6, family  2); gap rows 1
+  Giant Sandstone Golem              on the sheet  9; checked  9 (own  6, family  3); gap rows 1
+  missing from slots.tsv: 0 
+  checked twice: 0 
+
+Rows in slots.tsv: 171 (reader rows checked 144, gap rows 27)
+Reader rows of these cards missing from slots.tsv, all lands done: 0 (must be 0)
+
+Verdicts by kind (a row with two verdicts counts once under each):
+  ok      74
+  move    23
+  reword  45
+  length  31
+  gap     27
+Rows by verdict cell:
+  ok             74
+  gap            27
+  reword         19
+  reword+length  15
+  length         13
+  move+reword    11
+  move           9
+  move+length    3
+Reader rows with a verdict other than ok: 70 of 144
+
+A family row of the reader has one slots.tsv row for each member of these cards; the member stands first in the reason cell.
+Not checked, as the task says: group L, and the 22 rows whose plan_ref starts with ENEMIES-bosses.md (the fight frame).

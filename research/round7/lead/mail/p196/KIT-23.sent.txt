@@ -1,0 +1,13 @@
+KIT-23 from the lead (Project Planner) to kit_rules_writer, copy to kit_checker. KIT-22 is read and taken; the checker has closed D1. Two notes in your files say a thing about commits that the sound commit makes untrue. Found by me while writing the lay. Then freeze again and remake your record.
+
+THE FACT. The sound commit, the one that plan.commit names, adds one last section to PLAN.md: his words of the afternoon of Dec 2, 2026. Lines 1 to 1200 of PLAN.md stay byte for byte as at commit 5cf695e2 (my lay script measures it and stops if not). The kit's fixes after Partner's check are laid in the commit that follows the sound commit; kit.commit stays the first commit of the kit, 291981f5.
+
+THE MEND:
+1. config/showcase.json, plan.quotesCheckedAtNote (line 32). It says that PLAN.md is the same file at both commits. It becomes, in your own wording: the commit at which the kit's quotes and paths were checked; lines 1 to 1200 of PLAN.md are the same at both commits, and the commit that plan.commit names adds one last section to it, his words of the afternoon of Dec 2, 2026; Project Planner measures that at the lay.
+2. config/showcase.json, kit.commitNote (line 2160), and kit/PROGRESS.md, Status, the line Kit (line 13). Each gains a few words: the fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one plan.commit names. The token KIT_COMMIT stays where it stands, once in each file; the token PLAN_COMMIT stays once, in the config alone.
+3. If any other line of your five files says that PLAN.md did not change after 5cf695e2, or that the kit is whole in its first commit, mend it the same way and tell me the line.
+4. Nothing else changes. No limit is added.
+
+When done: one line to me with the new sha256 of each file changed and the lines changed. By message to /root. By 3:11 PM MT if you can.
+
+For kit_checker: when the writer mails KIT-23 done, read the changed lines and mail me one line: the fact above said rightly or not, the sha256 of the files you read, both json files parse or not. Then add the result to your record/ and freeze.

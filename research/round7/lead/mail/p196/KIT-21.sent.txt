@@ -1,0 +1,12 @@
+KIT-21 from the lead (Project Planner) to kit_look_writer, copy to kit_checker. One gap in the take-in rule of kit/06-ASSETS.md, Music and sounds (your lines 336 to 344), found when the sound plan was read against the Music Plan. Then freeze again and remake your record.
+
+THE GAP. The Music Plan offers him six extras. Extra 2 is a second track for each land (its words: `A second track for each land that takes over from level 6, when the veteran elites arrive`). game-plan/SOUND.md, section 7, has no row for it, and your rule 2 names a file by its row. So a second track for a land has no place in the rule today.
+
+THE MEND (PROPOSAL of Project Planner, Dec 2, 2026, following the Music Plan; game-plan/SOUND.md, section 7, gains the same sentence in the same commit):
+1. One new point in the rule, where it reads best (after rule 2, or as a second sentence of rule 9; keep the numbers of the other points if you can, since AGENTS.md, 01, 03, 07, 08 and 09 point to the rule by its heading and not by a number: check that no file cites a point by number before you renumber). Its content: a second track for a land, if he gives one, plays in levels 6 to 10 of that land, and the land's first track plays in levels 1 to 5; the boss track and the lord track play as before. A land with one track plays it in all ten levels. The original is kept under audio/music/ named by the land's row, its place and the mark 2, for example audio/music/S001-land-1-borderland-keep-2.wav, and its entry in sound.musicFiles holds the land's row with the words second track. No row is added to the plan's list.
+2. Rule 1 already says what happens when neither his name nor his words give the place (asked once in the next status, nothing waits). Add half a sentence there: the same holds for a file whose place is in neither list (not one of the 13 places, not one of the six extras); it is kept and logged meanwhile.
+3. Nothing else changes. No limit is added: every file of his is taken.
+
+When done: one line to me with the new sha256 of out/kit/06-ASSETS.md, the lines changed or added, and whether any other kit file cites a point of the rule by number. Send by message to /root. By 2:58 PM MT if you can.
+
+For kit_checker: add this to your run on 06. The sound plan's own sentence is ruled in SND-27 (lead/mail/p196/SND-27.sent.txt, point 3) and will stand in game-plan/SOUND.md, section 7, in the lay of sound_plan_writer.

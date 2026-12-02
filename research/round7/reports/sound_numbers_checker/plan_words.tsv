@@ -1,0 +1,243 @@
+section	line	verdict	file_named	lines_named	found_at	note	passage_first_300
+1	13	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 1	a file of the build itself, read in my copy, letter for letter	Dusk Knight - Music Plan
+2	27	stands in the file named	studio-workflow/HOUSE-RULES.md		/home/user/workspace/studio-workflow/HOUSE-RULES.md line 103	no line named; stands at 103; not in the plan copy; read at /home/user/workspace/studio-workflow/HOUSE-RULES.md	No ElevenLabs credits are spent on a project until Brandon has given that project a direct budget. No budget means no calls, not even tests. Stay inside the budget, do not regenerate the same audio over and over, and report credits used.
+2	29	stands in the file named	PLAN.md		PLAN.md line 1186	no line named; stands at 1186	Needed before the build kit is written:
+2	29	stands in the file named	PLAN.md		PLAN.md line 1191	no line named; stands at 1191	The ElevenLabs credit budget as a number.
+2	29	stands in the file named	PLAN.md		PLAN.md line 1191	no line named; stands at 1191	The number is his to state after he has read it; until then no credit is spent, not even for a test.
+3	46	heading stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 27	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	## Source split
+3	46	stands at the line named	research/round2/sound_asset_list.md	31, 154, 155, 156, 157, 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	free-library cues or local recipes
+4.1	63	words of a page			https://www.oliversmithsound.com/blog/how-to-make-your-mobile-game-sound-better		Mobile speakers tend to drop off at around 800Hz
+4.1	64	words of a page			https://hardcoreios.com/super-ninja-survivor-io-review/		the beeping of landmines three times every second
+4.1	65	heading stands in the file named	ENEMIES-bosses.md		game-plan/ENEMIES-bosses.md line 53		### The 3 second warning
+4.1	65	stands at the line named	ENEMIES-bosses.md	59	game-plan/ENEMIES-bosses.md line 59		The horn is the boss cue; no attack uses it.
+4.1	65	stands at the line named	ENEMIES-behaviours.md	38	game-plan/ENEMIES-behaviours.md line 38		None reuses the distinctive boss arrival horn
+4.1	65	stands at the line named	ENEMIES-bosses.md	490	game-plan/ENEMIES-bosses.md line 490		Sound: three short horn blasts.
+4.1	72	stands at the line named	ENEMIES-behaviours.md	140	game-plan/boss-cards/LA3-blighted-mire.md line 140	the line names no file by its name; file found by search	A low toll
+4.1	72	stands at the line named	ENEMIES-behaviours.md	140, 122	game-plan/boss-cards/LA3-blighted-mire.md line 122	the line names no file by its name; file found by search	Two fixed shore bells are squat markers, not worn by the boss
+4.2	97	words of a page			https://teemo.dev/game-design/brotato/systems/content-inventory-and-unused-data/		usually three to five variants played at random
+4.2	97	words of a page			https://teemo.dev/game-design/brotato/systems/content-inventory-and-unused-data/		Not publicly documented
+4.2	100	words of a page			https://www.androidpolice.com/vampire-survivors-developer-interview/		I put a lot of work into making a super rewarding and over-the-top treasure chest animation that matches a catchy little sound.
+4.3	115	words of a page			https://freegamedesigntools.com/sfx-prompt-builder/		A full-length action or RPG indie game
+4.3	115	words of a page			https://freegamedesigntools.com/sfx-prompt-builder/		once you account for variations
+5.1	126	stands in the file named	STORES.md		game-plan/STORES.md line 180	no line named; stands at 180	A ledger names every picture and every sound with its tool, account, plan and date.
+5.2	134	words of a page			https://comfyengine.org/blog/game-audio-basics/		record or generate three to five versions of a frequent sound and pick a different one each time, never the same one twice in a row
+5.2	139	stands in the file named	research/round7/lead/sound/CHECK-TASK.md		/home/user/workspace/dk_decisions/round7/lead/sound/CHECK-TASK.md line 32	no line named; stands at 32; not a file of the plan as pushed; read where it lies now, at /home/user/workspace/dk_decisions/round7/lead/sound/CHECK-TASK.md	every loop is marked as a loop and is at least 4 s long
+5.3	150	stands at the line named	ENEMIES-bosses.md	99	game-plan/ENEMIES-bosses.md line 99		the marks and sounds say it
+5.3	151	stands at the line named	ENEMIES-bosses.md	231	game-plan/ENEMIES-bosses.md line 231		the 1.0 s fall and fade
+5.4	163	words of a page			https://www.audiokinetic.com/en/blog/mobile-audio-challenges-and-solutions/		We consider the risk zone to be in the range of 20 to 30 simultaneous voices.
+5.4	163	words of a page			https://comfyengine.org/blog/game-audio-basics/		Cap it at two or three and drop the rest, or let a new one cut off the oldest.
+5.4	167	stands at the line named	ENEMIES-bosses.md	228	game-plan/ENEMIES-bosses.md line 228		A flinch never moves the body and never restarts, retargets or delays a tell, a strike or a recovery.
+5.5	176	words of a page			https://www.audiokinetic.com/en/blog/mobile-audio-challenges-and-solutions/		Follow the Sony (-18 LUFS) and Google Developers (-16 LUFS) recommendations for the mix level.
+5.5	176	words of a page			https://tim-reichert.com/your-game-is-too-loud/		should not not be higher than -1 dB
+5.6	185	heading stands in the file named	ENEMIES-bosses.md		game-plan/ENEMIES-bosses.md line 53		### The 3 second warning
+5.6	185	stands at the line named	ENEMIES-bosses.md	59	game-plan/ENEMIES-bosses.md line 59		What the rider hears: one war horn of the land, low and long, then two drum beats at 1.0 s and 2.0 s.
+5.6	188	words of a list of the build itself: stand in coverage.tsv	ENEMIES-bosses.md		coverage.tsv	the line names ENEMIES-bosses.md	Music change: Pause, and the app in the background
+5.6	188	words of a list of the build itself: stand in coverage.tsv	ENEMIES-bosses.md		coverage.tsv	the line names ENEMIES-bosses.md	Code lowers and dulls the music on Pause
+5.6	189	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	ENEMIES-bosses.md		MUSIC-PLAN.md line 57	a file of the build itself, read in my copy, letter for letter; the line also names ENEMIES-bosses.md	The win and loss pieces keep playing while the screen is up
+5.6	192	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 29	no line named; stands at 29	so boss tells and hits stay clear
+5.7	200	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 28	file named 4 lines above; no line named; stands at 28	Scales all game audio together.
+5.7	201	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 29	file named 5 lines above; no line named; stands at 29	Scales background music; starts below 100 so boss tells and hits stay clear.
+5.7	202	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 30	file named 6 lines above; no line named; stands at 30	Scales weapon hits, enemy tells, pickups, chests and menu cues.
+5.7	203	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 31	file named 7 lines above; no line named; stands at 31	Silences all game audio when the tab or app moves to the background.
+5.7	204	stands in the file named	GAME-PLAN-settings.md		game-plan/GAME-PLAN-settings.md line 53	file named 8 lines above; no line named; stands at 53	Enables controller rumble on hits, boss slams, chest opens and evolutions; inactive when hardware has no haptics.
+5.7	206	stands in the file named	GAME-PLAN-systems.md		game-plan/GAME-PLAN-systems.md line 63	no line named; stands at 63	so sound, flashing and controls can be set before any fight
+5.7	207	stands at the line named	PRACTICE.md	207	/home/user/workspace/dk_decisions/round7/sound_practice_researcher/PRACTICE.md line 207	not in the plan copy; a helper file of round 7	Background music off, sound effects on.
+5.8	213	words of a page			https://developer.apple.com/design/human-interface-guidelines/playing-audio		also want to silence nonessential sounds, such as keyboard clicks, sound effects, game soundtracks
+5.8	214	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	PRACTICE.md		MUSIC-PLAN.md line 101	a file of the build itself, read in my copy, letter for letter; the line also names PRACTICE.md	The Builder makes the small web copies.
+5.8	215	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	PRACTICE.md		MUSIC-PLAN.md line 98	a file of the build itself, read in my copy, letter for letter; the line also names PRACTICE.md	2 minutes at least for a land, longer is better
+5.8	218	words of a page			https://developers.google.com/admob/ios/interstitial		be sure to pause any audio output being produced by your app
+5.8	218	stands at the line named	STORES.md	176	game-plan/STORES.md line 176		silences and restores the game's sound round anything that covers the whole screen
+5.9	233	stands in the file named	GAME-PLAN-systems.md		game-plan/GAME-PLAN-systems.md line 608	no line named; stands at 608	The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner, an outline pulse, the save banner, the summary. Nothing a player needs is in sound alone, and with flashing Off no cue is a bright flash.
+5.9	234	stands in the file named	GAME-PLAN-systems.md		game-plan/GAME-PLAN-systems.md line 608	file named 1 lines above; no line named; stands at 608	so the sound is never heard without its picture
+5.9	235	stands in the file named	GAME-PLAN-systems.md		game-plan/GAME-PLAN-systems.md line 608	file named 2 lines above; no line named; stands at 608	the same every time
+6.1	260	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 115		a short death moment (the knight falls, the mount rears), then the defeat screen
+6.2	317	a row of the list: stands in the plan copy			game-plan/BALANCE-weapons.md line 782		holds circling when empty
+6.3	359	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.3	360	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.3	361	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.3	362	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.3	363	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.3	364	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 321		A new stage shows with a short glow on the mount and a line on the card.
+6.6	606	stands at the line named		59	game-plan/boss-cards/LA1-borderland-keep.md line 59	the line names no file by its name; file found by search	bow lowered with the crank spinning (signature window)
+6.6	733	a row of the list: stands in the plan copy			game-plan/boss-cards/LA3-blighted-mire.md line 155		front toes tap with throat pulse
+6.6	802	a row of the list: stands in the plan copy			game-plan/boss-cards/LA5-frostpeak-pass.md line 14		both heads roaring
+6.6	864	a row of the list: stands in the plan copy			game-plan/boss-cards/LA7-gloaming-glade.md line 47		feet dig in
+6.6	898	stands at the line named		123	game-plan/boss-cards/LA7-gloaming-glade.md line 123	the line names no file by its name; file found by search	a dry squeak
+6.6	1004	a row of the list: stands in the plan copy			game-plan/boss-cards/LA8-dawnreach-terrace.md line 246		full 0.90 s sweeping lane with rasp and snort
+6.6	1186	a row of the list: stands in the plan copy			game-plan/boss-cards/LA7-gloaming-glade.md line 235		it raises the glaive upright
+6.6	1186	a row of the list: stands in the plan copy			game-plan/boss-cards/LA7-gloaming-glade.md line 239		the glaive drops
+6.9	1483	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 197; game-plan/LEAD-RULINGS.md line 469; game-plan/SCREENS-run.md line 89		{boss} got away.
+6.10	1520	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 248; game-plan/GAME-PLAN-text.md line 138; game-plan/LEAD-RULINGS.md line 196		1 of 3
+6.11	1610	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1611	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1612	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1613	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1614	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1615	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1616	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+6.11	1617	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 521		### Land rule caps and frequency (D36)
+7	1641	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 1	a file of the build itself, read in my copy, letter for letter	Dusk Knight - Music Plan
+7	1642	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 131	a file of the build itself, read in my copy, letter for letter	How to hand them over
+7	1642	stands in the file named	kit/06-ASSETS.md		/tmp/dk_integrate/kit/06-ASSETS.md line 331	no line named; stands at 331; not in the plan copy; read at /tmp/dk_integrate/kit/06-ASSETS.md	Music and sounds
+7	1643	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 39	a file of the build itself, read in my copy, letter for letter	The 13 tracks
+7	1660	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build			MUSIC-PLAN.md line 110	a file of the build itself, read in my copy, letter for letter	A track of its own for the Dawn Archon
+7	1661	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build			MUSIC-PLAN.md line 111	a file of the build itself, read in my copy, letter for letter	A second track for each land that takes over from level 6
+7	1662	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build			MUSIC-PLAN.md line 112	a file of the build itself, read in my copy, letter for letter	The ending of the campaign
+7	1664	stands in the plan copy; the line names no file			PLAN.md line 307; game-plan/GAME-PLAN-systems.md line 425; game-plan/README.md line 59		The world map
+7	1667	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build			MUSIC-PLAN.md line 134	a file of the build itself, read in my copy, letter for letter	Dusk Knight - Music - Land 1 Borderland Keep
+7	1669	words of a list of the build itself: stand in music.tsv			music.tsv	no file named beside it; the row that holds the words: S027; the sound named just before the words: S027	every menu that has no track of its own
+7	1670	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build			MUSIC-PLAN.md line 111	a file of the build itself, read in my copy, letter for letter	A second track for each land that takes over from level 6, when the veteran elites arrive
+7	1670	stands at the line named	ENEMIES-rosters.md	23	game-plan/ENEMIES-rosters.md line 23		Tougher tier from level 6
+7	1670	stands at the line named	ENEMIES-rosters.md	23	game-plan/ENEMIES-rosters.md line 23		Every regular enemy gains a tougher tier starting on level 6 of its land
+7	1670	stands at the line named	ENEMIES-elites.md	24	game-plan/ENEMIES-elites.md line 24		Level 6 veteran trim
+7	1670	stands at the line named	ENEMIES-elites.md	24	game-plan/ENEMIES-elites.md line 24		Starting on Level 6 of each land, named elites appear in veteran trim
+7	1670	stands at the line named	ENEMIES-elites.md	24	game-plan/ENEMIES-elites.md line 24		Veteran trim from Level 6
+7	1672	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 39	a file of the build itself, read in my copy, letter for letter	The 13 tracks
+7	1672	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 43	a file of the build itself, read in my copy, letter for letter	2 minutes or more, loops
+7	1672	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 45	a file of the build itself, read in my copy, letter for letter	2 to 3 minutes, loops
+7	1672	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	MUSIC-PLAN.md		MUSIC-PLAN.md line 46	a file of the build itself, read in my copy, letter for letter	3 minutes or more
+7	1675	words of the Music Plan as he got it: stand in MUSIC-PLAN.md of the build	kit/06-ASSETS.md		MUSIC-PLAN.md line 92	a file of the build itself, read in my copy, letter for letter; the line also names kit/06-ASSETS.md	No singing, with or without words.
+7	1675	stands in the file named	kit/06-ASSETS.md		/tmp/dk_integrate/kit/06-ASSETS.md line 331	no line named; stands at 331; not in the plan copy; read at /tmp/dk_integrate/kit/06-ASSETS.md	Music and sounds
+7	1676	words of a page			https://developer.apple.com/app-store/app-previews/		By default, app previews play with the sound muted
+7	1676	words of a page			https://support.google.com/googleplay/android-developer/answer/9866151		Your preview video may autoplay inline with muted audio up to 30 seconds
+8	2009	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 552; game-plan/GAME-PLAN-text.md line 114; game-plan/LEAD-RULINGS.md line 464		Hold to ride
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 115; game-plan/LEAD-RULINGS.md line 464; game-plan/SCREENS-run.md line 889		Point to ride
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 116; game-plan/LEAD-RULINGS.md line 655; game-plan/SCREENS-run.md line 12		Choose a weapon or relic
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 118; game-plan/LEAD-RULINGS.md line 400; game-plan/SCREENS-run.md line 894		Skip the show any time. The reward is the same.
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 23; game-plan/LEAD-RULINGS.md line 400; game-plan/SCREENS-run.md line 894		Press Collect to take it.
+8	2196	a row of the list: stands in the plan copy			game-plan/ENEMIES-behaviours.md line 716; game-plan/GAME-PLAN-text.md line 120; game-plan/LEAD-RULINGS.md line 590		A boss is coming. Red marks show where and when it will strike.
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 122; game-plan/SCREENS-run.md line 13		A weapon can be found on this level: {weapon}
+8	2196	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 282; game-plan/LEAD-RULINGS.md line 490; game-plan/SCREENS-run.md line 89		Kept {amount} gold from the last run.
+8	2196	a row of the list: stands in the plan copy			game-plan/LEAD-RULINGS.md line 405; game-plan/SCREENS-run.md line 859		Your gold can buy MIGHT.
+8	2198	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 197; game-plan/LEAD-RULINGS.md line 469; game-plan/SCREENS-run.md line 89		{boss} got away.
+8	2199	a row of the list: stands in the plan copy			game-plan/STORES.md line 637		The ad alone
+8	2199	a row of the list: stands in the plan copy			game-plan/STORES.md line 638		The Revive alone
+8	2202	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 274; game-plan/LEAD-RULINGS.md line 488; game-plan/SCREENS-run.md line 24		SAVE AND LEAVE
+8	2202	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 392; game-plan/LEAD-RULINGS.md line 532; game-plan/SCREENS-menus.md line 550		PLAY WITHOUT SAVING
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 276; game-plan/LEAD-RULINGS.md line 334; game-plan/SCREENS-run.md line 24		END THE RUN
+8	2203	stands in the file named	STORES.md		game-plan/STORES.md line 661	no line named; stands at 661	WATCH AN AD TO RISE
+8	2203	stands in the file named	STORES.md		game-plan/STORES.md line 664	no line named; stands at 664	Getting an ad ready
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-settings.md line 68; game-plan/LEAD-RULINGS.md line 521		Export save code
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-settings.md line 69; game-plan/LEAD-RULINGS.md line 185		Import save code
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 658; game-plan/GAME-PLAN-settings.md line 43; game-plan/SCREENS-menus.md line 542		Danger mark colour
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 660; game-plan/GAME-PLAN-settings.md line 45; game-plan/SCREENS-menus.md line 542		Touch stick placement
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 661; game-plan/GAME-PLAN-settings.md line 7; game-plan/BALANCE-feel.md line 267		Touch stick size
+8	2203	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 674; game-plan/GAME-PLAN-settings.md line 58; game-plan/LEAD-RULINGS.md line 518		Card input delay
+8	2205	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 644; game-plan/GAME-PLAN-settings.md line 31; game-plan/SCREENS-menus.md line 541		Mute in background
+8	2205	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 645; game-plan/GAME-PLAN-settings.md line 32; game-plan/SCREENS-menus.md line 541		Health bar under mount
+8	2205	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 659; game-plan/GAME-PLAN-settings.md line 44; game-plan/LEAD-RULINGS.md line 587		Highlight enemy attacks
+8	2205	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 115; game-plan/GAME-PLAN-settings.md line 50; game-plan/LEAD-RULINGS.md line 464		Hold click to steer
+8	2205	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 672; game-plan/GAME-PLAN-settings.md line 56; game-plan/SCREENS-menus.md line 543		Pause on focus loss
+8	2206	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 644; game-plan/GAME-PLAN-settings.md line 31; game-plan/SCREENS-menus.md line 541		Mute in background
+8	2206	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 645; game-plan/GAME-PLAN-settings.md line 32; game-plan/SCREENS-menus.md line 541		Health bar under mount
+8	2206	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 659; game-plan/GAME-PLAN-settings.md line 44; game-plan/LEAD-RULINGS.md line 587		Highlight enemy attacks
+8	2206	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 115; game-plan/GAME-PLAN-settings.md line 50; game-plan/LEAD-RULINGS.md line 464		Hold click to steer
+8	2206	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 672; game-plan/GAME-PLAN-settings.md line 56; game-plan/SCREENS-menus.md line 543		Pause on focus loss
+8	2207	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 662; game-plan/GAME-PLAN-settings.md line 47; game-plan/SCREENS-menus.md line 542		Touch stick dead zone
+8	2207	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 663; game-plan/GAME-PLAN-settings.md line 48; game-plan/SCREENS-menus.md line 542		Touch stick sensitivity
+8	2207	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 668; game-plan/GAME-PLAN-settings.md line 52; game-plan/SCREENS-menus.md line 542		Controller dead zone
+8	2208	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 273; game-plan/SCREENS-run.md line 84		LEAVE THE RUN?
+8	2208	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 283; game-plan/SCREENS-run.md line 26		END THE RUN?
+8	2208	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 279; game-plan/SCREENS-run.md line 756		RESTART THE LEVEL?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 273; game-plan/SCREENS-run.md line 84		LEAVE THE RUN?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 283; game-plan/SCREENS-run.md line 26		END THE RUN?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 279; game-plan/SCREENS-run.md line 756		RESTART THE LEVEL?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 366; game-plan/SCREENS-menus.md line 546		ABANDON THIS RUN?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 367; game-plan/LEAD-RULINGS.md line 514; game-plan/SCREENS-menus.md line 546		ABANDON AND RIDE?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 358; game-plan/LEAD-RULINGS.md line 513; game-plan/SCREENS-menus.md line 578		DISCARD THIS RUN?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 384; game-plan/SCREENS-menus.md line 548		DELETE LOCAL SAVE?
+8	2209	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 386; game-plan/SCREENS-menus.md line 549; game-plan/rulings/LR487.md line 27		DELETE THIS SAVE FOR GOOD?
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 168; game-plan/LEAD-RULINGS.md line 478; game-plan/SCREENS-run.md line 464		Used this run
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 212; game-plan/LEAD-RULINGS.md line 478; game-plan/SCREENS-run.md line 464		Nothing to redraw in this chest
+8	2210	a row of the list: stands in the plan copy			game-plan/STORES.md line 640; game-plan/rulings/LR513.md line 165		No ad is ready right now.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 347; game-plan/SCREENS-menus.md line 497		Defeat your first boss
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 348; game-plan/SCREENS-menus.md line 497		Trigger your first mutation
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 429; game-plan/GAME-PLAN-text.md line 429; game-plan/LEAD-RULINGS.md line 540		Win the level before
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 557; game-plan/LEAD-RULINGS.md line 184; game-plan/SCREENS-menus.md line 506		Buy this look in the Store.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 491; game-plan/LEAD-RULINGS.md line 330; game-plan/SCREENS-menus.md line 544		Need {amount} more gold.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 491; game-plan/LEAD-RULINGS.md line 330; game-plan/SCREENS-menus.md line 544		Need {amount} more gold.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 493; game-plan/SCREENS-menus.md line 544		No upgrades to refund.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 480; game-plan/LEAD-RULINGS.md line 187; game-plan/SCREENS-menus.md line 489		All ranks bought
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 518; game-plan/SCREENS-menus.md line 544		No weapons revealed yet.
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 594		Not yet found
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 115; game-plan/GAME-PLAN-settings.md line 50; game-plan/LEAD-RULINGS.md line 464		Hold click to steer
+8	2210	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 171; game-plan/rulings/LR511.md line 214		No item to skip
+8	2211	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-systems.md line 576; game-plan/GAME-PLAN-text.md line 389; game-plan/GAME-PLAN-settings.md line 67		Progress cannot be saved
+8	2212	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 383; game-plan/PACKS.md line 183; game-plan/rulings/LR516.md line 29		Save code copied.
+8	2212	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 722; game-plan/GAME-PLAN-settings.md line 303; game-plan/LEAD-RULINGS.md line 523		RESET TO DEFAULTS
+8	2213	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 276; game-plan/LEAD-RULINGS.md line 334; game-plan/SCREENS-run.md line 24		END THE RUN
+8	2213	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 283; game-plan/SCREENS-run.md line 26		END THE RUN?
+8	2213	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 279; game-plan/SCREENS-run.md line 756		RESTART THE LEVEL?
+8	2213	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 370; game-plan/LEAD-RULINGS.md line 508		Run abandoned. {amount} gold kept.
+8	2221	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 431; game-plan/LEAD-RULINGS.md line 541; game-plan/SCREENS-menus.md line 500		Found here: {weapon}
+8	2225	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 428; game-plan/SCREENS-menus.md line 487		Best lord fight
+8	2236	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 138; game-plan/LEAD-RULINGS.md line 458		{from} of {to}
+8	2244	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 207; game-plan/LEAD-RULINGS.md line 479; game-plan/SCREENS-run.md line 590		War chest: +{amount}
+8	2244	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 308; game-plan/SCREENS-run.md line 28; game-plan/rulings/LR511.md line 214		First clear bonus
+8	2245	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 312; game-plan/LEAD-RULINGS.md line 657; game-plan/SCREENS-run.md line 28		Already in your purse
+8	2252	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 234; game-plan/LEAD-RULINGS.md line 653; game-plan/SCREENS-run.md line 22		One weapon slot freed
+8	2256	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 315; game-plan/LEAD-RULINGS.md line 168; game-plan/SCREENS-run.md line 822		Mount won: {mount}
+8	2256	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 316; game-plan/LEAD-RULINGS.md line 494; game-plan/SCREENS-run.md line 822		{land} is open.
+8	2256	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 313; game-plan/LEAD-RULINGS.md line 494; game-plan/SCREENS-run.md line 28		Weapon revealed: {weapon}
+8	2256	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 317; game-plan/LEAD-RULINGS.md line 494; game-plan/SCREENS-run.md line 822		Look won: {look}
+8	2256	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 318; game-plan/LEAD-RULINGS.md line 495; game-plan/SCREENS-run.md line 822		{achievement}: {done} of {count}
+8	2257	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 302; game-plan/BALANCE.md line 707; game-plan/SCREENS-run.md line 28		Damage by weapon
+8	2263	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2263	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2266	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2266	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2269	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2269	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2272	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2272	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2275	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2275	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2278	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2278	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2281	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2281	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2284	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 194; game-plan/SCREENS-run.md line 860		Phase {phase} of {phases}
+8	2284	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 198; game-plan/SCREENS-run.md line 18; game-plan/rulings/LR496.md line 11		One health for both
+8	2318	a row of the list: stands in the plan copy			game-plan/GAME-PLAN-text.md line 276; game-plan/LEAD-RULINGS.md line 334; game-plan/SCREENS-run.md line 24		END THE RUN
+9.1	2335	words of a page			https://elevenlabs.io/pricing		Sound Effects use 200 per generation or 40 per second with manual duration.
+9.1	2336	words of a page			https://elevenlabs.io/pricing		Sound Effects use 200 per generation or 40 per second with manual duration.
+9.1	2337	words of a page			https://ranthis.com/guides/elevenlabs-sound-effects		Fixed length: 10 credits per second. 1 second cost 10 credits, 5 seconds 50, 10 seconds 100.
+9.1	2338	words of a page			https://elevenlabs.io/pricing		Eleven Music uses about 900 per minute, and the exact cost varies by plan and is shown before you generate.
+9.3	2380	words of a page			https://elevenlabs.io/pricing		Credits are charged per generation and not per download
+9.3	2380	words of a page			https://elevenlabs.io/terms-of-use		All sales are final
+9.4	2386	words of a page			https://elevenlabs.io/pricing		about 900 per minute
+9.4	2397	words of a page			https://elevenlabs.io/docs/api-reference/music/compose		Must be between 3000ms and 600000ms
+9.5	2416	heading stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 27	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	## Source split
+9.5	2416	stands at the line named	research/round2/sound_asset_list.md	31, 154, 155, 156, 157, 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	free-library cues or local recipes
+10	2458	stands in the file named	/home/user/.perplexity/skills/user/film-sound/SKILL.md		/home/user/.perplexity/skills/user/film-sound/SKILL.md line 10	his film-sound skill, read where it is kept on this machine; no line named; stands at 10; not in the plan copy; read at /home/user/.perplexity/skills/user/film-sound/SKILL.md	ElevenLabs Budget Gate
+10	2458	stands in the file named	studio-workflow/PERPLEXITY-FACTS.md		/home/user/workspace/studio-workflow/PERPLEXITY-FACTS.md line 78	no line named; stands at 78; not in the plan copy; read at /home/user/workspace/studio-workflow/PERPLEXITY-FACTS.md	ElevenLabs credits are shared across the whole account. One build used about a month of credits by regenerating audio.
+10.1	2463	words of a page			https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/update		Requests that incur charges will fail after reaching this monthly limit.
+10.2	2493	stands in the file named	/home/user/.perplexity/skills/user/film-sound/SKILL.md		/home/user/.perplexity/skills/user/film-sound/SKILL.md line 56	his film-sound skill, read where it is kept on this machine; no line named; stands at 56; not in the plan copy; read at /home/user/.perplexity/skills/user/film-sound/SKILL.md	Generate sound effects in priority order so a cap cuts the least critical items first
+10.2	2493	stands in the file named	/home/user/.perplexity/skills/user/film-sound/SKILL.md		/home/user/.perplexity/skills/user/film-sound/SKILL.md line 61	his film-sound skill, read where it is kept on this machine; no line named; stands at 61; not in the plan copy; read at /home/user/.perplexity/skills/user/film-sound/SKILL.md	Second takes of failed items only after the full first pass, within the remaining cap.
+10.3	2499	words of a page			https://elevenlabs.io/pricing		Credits are charged per generation and not per download
+11.1	2532	heading stands in the file named	ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 592		#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter
+11.1	2533	heading stands in the file named	game-plan/ENEMIES-behaviours.md		game-plan/ENEMIES-behaviours.md line 592		#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter
+11.2	2546	stands in the file named	ENEMIES-bosses.md		game-plan/ENEMIES-bosses.md line 59	file named 1 lines above; no line named; stands at 59	one war horn of the land
+11.2	2550	stands in the file named	ENEMIES-rosters.md		game-plan/ENEMIES-rosters.md line 718	no line named; stands at 718, 726, 734, 742, 750, 758	PROPOSAL, to be drawn
+11.2	2553	words of a list of the build itself: stand in coverage.tsv	src/things.txt	465	coverage.tsv	the line names src/things.txt lines 465	added by the writer, no new sound
+11.2	2553	stands at the line named	ENEMIES-bosses.md	465	game-plan/ENEMIES-bosses.md line 465		as S1, twice
+11.2	2553	stands at the line named	boss-cards/LA4-scorched-wastes.md	124	game-plan/boss-cards/LA4-scorched-wastes.md line 124		piercing scream pose as the 3 L shockwave band starts
+11.2	2554	stands at the line named	GAME-PLAN-systems.md	57	game-plan/GAME-PLAN-systems.md line 57		No ads, energy, daily rewards, mail, events or second currency
+11.2	2555	stands in the file named	PACKS.md		game-plan/PACKS.md line 396	no line named; stands at 396	How a pack is added later
+11.2	2556	stands at the line named	SCREENS-run.md	633, 677	game-plan/SCREENS-run.md line 633		lands on the card at rest (Moment 4)
+1	8	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	193 cue IDs
+3	46	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	193 cue IDs
+3	46	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	49 paid candidates
+3	46	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 150	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	67.0 seconds
+3	46	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	144 free
+3	46	figure stands at the lines named	research/round2/sound_asset_list.md	154 to 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 158	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	3,216 credits with reserve at the set-length rate
+3	46	figure stands at the lines named	research/round2/sound_asset_list.md	154 to 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 158	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	11,760 credits with reserve at 200 a call
+3	46	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 152	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	reserve of one fifth
+9.5	2416	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	193 cue IDs
+9.5	2416	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	49 paid candidates
+9.5	2416	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 150	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	67.0 seconds
+9.5	2416	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 31	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	144 free
+9.5	2416	figure stands at the lines named	research/round2/sound_asset_list.md	154 to 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 158	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	3,216 credits with reserve at the set-length rate
+9.5	2416	figure stands at the lines named	research/round2/sound_asset_list.md	154 to 158	/tmp/dk_integrate/research/round2/sound_asset_list.md line 158	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	11,760 credits with reserve at 200 a call
+9.5	2416	figure stands in the file named	research/round2/sound_asset_list.md		/tmp/dk_integrate/research/round2/sound_asset_list.md line 152	not in the plan copy; read at /tmp/dk_integrate/research/round2/sound_asset_list.md	reserve of one fifth

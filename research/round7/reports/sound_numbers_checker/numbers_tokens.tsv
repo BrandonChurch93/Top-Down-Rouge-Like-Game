@@ -1,0 +1,1062 @@
+section	line	token	how_handled	context
+1	3	1	heading	## 1. What this file is
+1	5	2	date	uld sound like. Written by Project Planner on Dec 2, 2026 (Mountain Time).
+1	5	2026	date	 sound like. Written by Project Planner on Dec 2, 2026 (Mountain Time).
+1	8	2	words of a page or a file, in code marks	- It replaces `research/round2/sound_asset_list.md` (Nov 27,
+1	8	27	date	places `research/round2/sound_asset_list.md` (Nov 27, 2026, 193 cues) as the plan'
+1	8	2026	date	es `research/round2/sound_asset_list.md` (Nov 27, 2026, 193 cues) as the plan's soun
+1	8	193	checked	search/round2/sound_asset_list.md` (Nov 27, 2026, 193 cues) as the plan's sound lis
+1	8	7	reference to a place	's sound list. That list was written before lands 7 and 8 and before the store pl
+1	8	8	reference to a place	nd list. That list was written before lands 7 and 8 and before the store plan.
+1	13	8	reference to a place	the stingers), `coverage.tsv` (the map of section 8), `SETS.tsv` (the takes of th
+1	13	10.4	reference to a place	 uses), `src/first_batch.txt` (the first batch of 10.4) and `src/things.txt` (the th
+1	13	2	date	AN.md` is the Music Plan as Brandon got it on Dec 2, 2026, at 2:30 PM MT (version
+1	13	2026	date	md` is the Music Plan as Brandon got it on Dec 2, 2026, at 2:30 PM MT (version 2, by
+1	13	2	time of day	e Music Plan as Brandon got it on Dec 2, 2026, at 2:30 PM MT (version 2, by Partn
+1	13	30	time of day	Music Plan as Brandon got it on Dec 2, 2026, at 2:30 PM MT (version 2, by Partner 
+1	13	2	checked	don got it on Dec 2, 2026, at 2:30 PM MT (version 2, by Partner with Project Plan
+1	13	7	reference to a place	where it and this file differ in wording, section 7 of this file says what the bu
+1	13	7	words of a page or a file, in code marks	elpers that this file cites are in `research/round7/reports/`, each in the folder
+1	13	7	words of a page or a file, in code marks	d of how this list was built is in `research/round7/reports/sound_plan_writer/`. 
+1	13	5	the name of a commit	this file were checked against the plan at commit 5cf695e2.
+1	13	695	the name of a commit	s file were checked against the plan at commit 5cf695e2.
+1	13	2	the name of a commit	le were checked against the plan at commit 5cf695e2.
+1	15	5.2	reference to a place	rfaces under one name have six and seven, section 5.2). A one-shot plays once; a lo
+1	15	7	reference to a place	marks a moment; it stands with the music (section 7). A tier says how much a soun
+3	37	3	heading	## 3. For Brandon
+3	39	2	date	- What you asked for (HIS, Dec 2, 2026): "put together a list 
+3	39	2026	date	- What you asked for (HIS, Dec 2, 2026): "put together a list of all
+3	40	1,332	checked	- The list (MEASURED by script): 1,332 sounds in 1,966 takes, and 18
+3	40	1,966	checked	- The list (MEASURED by script): 1,332 sounds in 1,966 takes, and 18 music tracks wi
+3	40	18	checked	URED by script): 1,332 sounds in 1,966 takes, and 18 music tracks with 6 stingers 
+3	40	6	checked	2 sounds in 1,966 takes, and 18 music tracks with 6 stingers (short musical marks
+3	40	4,248	checked	d land of the plan is tied to the sounds it uses: 4,248 things; 4,095 use a sound, 12
+3	40	4,095	checked	plan is tied to the sounds it uses: 4,248 things; 4,095 use a sound, 124 are answered
+3	40	124	checked	 sounds it uses: 4,248 things; 4,095 use a sound, 124 are answered by a rule of pla
+3	40	29	checked	re answered by a rule of play with no sound file, 29 are left out on purpose and 0
+3	40	0	checked	ith no sound file, 29 are left out on purpose and 0 have no answer (section 8).
+3	40	8	reference to a place	left out on purpose and 0 have no answer (section 8).
+3	41	726	checked	, a length, a number of takes and a tier: `must` (726 sounds), `should` or `could`.
+3	41	10.2	reference to a place	he number pays for before the first call (section 10.2).
+3	42	1	reference to a place	- The proposed budget is two lines. Line 1 is a PROPOSAL and its number 
+3	42	2	reference to a place	s a PROPOSAL and its number is yours to set; line 2 is decided by you.
+3	43	1	reference to a place	- Line 1, effects and ambience, with a
+3	43	146,500	checked	ce, with a reserve of a quarter for second tries: 146,500 credits for everything; 133,5
+3	43	133,500	checked	for second tries: 146,500 credits for everything; 133,500 for `must` and `should`; 71,5
+3	43	71,500	checked	 for everything; 133,500 for `must` and `should`; 71,500 for `must` alone.
+3	44	2	reference to a place	- Line 2, music: decided by you on Dec
+3	44	2	date	- Line 2, music: decided by you on Dec 2, 2026: supplied, 0 credits, n
+3	44	2026	date	- Line 2, music: decided by you on Dec 2, 2026: supplied, 0 credits, no musi
+3	44	0	checked	, music: decided by you on Dec 2, 2026: supplied, 0 credits, no music is generate
+3	44	2	date	plied, 0 credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be s
+3	44	2026	date	ed, 0 credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplyi
+3	44	2	time of day	credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplying 
+3	44	03	time of day	edits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplying roy
+3	44	2	reference to a place	 is completely allowed for this product"; section 2). You pick the tracks; the li
+3	44	7	reference to a place	racks; the list that was put to you is in section 7. For the record only, the lin
+3	44	29,500	checked	For the record only, the line you did not choose: 29,500 credits for one take of every
+3	44	59,000	checked	oose: 29,500 credits for one take of every track, 59,000 for two (9.4). The 6 stingers
+3	44	9.4	reference to a place	dits for one take of every track, 59,000 for two (9.4). The 6 stingers come with yo
+3	44	6	checked	ne take of every track, 59,000 for two (9.4). The 6 stingers come with your track
+3	45	2	date	- The test first (HIS, Dec 2, 2026, 2:00 PM MT; section 2)
+3	45	2026	date	- The test first (HIS, Dec 2, 2026, 2:00 PM MT; section 2): the 
+3	45	2	time of day	- The test first (HIS, Dec 2, 2026, 2:00 PM MT; section 2): the fir
+3	45	00	time of day	- The test first (HIS, Dec 2, 2026, 2:00 PM MT; section 2): the first 
+3	45	2	reference to a place	test first (HIS, Dec 2, 2026, 2:00 PM MT; section 2): the first batch is the test
+3	45	3,000	checked	ou asked for; the first number proposed for it is 3,000 credits; nothing more is made
+3	45	3,000	checked	OSAL of Project Planner; yours to take or leave): 3,000 credits pays for the 28 calls
+3	45	28	checked	urs to take or leave): 3,000 credits pays for the 28 calls of the first minute of 
+3	45	2,560	checked	ays for the 28 calls of the first minute of play (2,560 credits, MEASURED: computed) 
+3	46	27	date	- The list of Nov 27 beside this one. STATED (`res
+3	46	2	words of a page or a file, in code marks	of Nov 27 beside this one. STATED (`research/round2/sound_asset_list.md`, `## Sou
+3	46	31	reference to a place	nd2/sound_asset_list.md`, `## Source split`, line 31, and the totals table, lines 
+3	46	154	reference to a place	urce split`, line 31, and the totals table, lines 154 to 158): that list had 193 cu
+3	46	158	reference to a place	lit`, line 31, and the totals table, lines 154 to 158): that list had 193 cue IDs, 
+3	46	193	checked	he totals table, lines 154 to 158): that list had 193 cue IDs, of which 49 were pai
+3	46	49	checked	 154 to 158): that list had 193 cue IDs, of which 49 were paid candidates to be ge
+3	46	67.0	checked	of which 49 were paid candidates to be generated (67.0 seconds) and 144 were `free-l
+3	46	144	checked	aid candidates to be generated (67.0 seconds) and 144 were `free-library cues or lo
+3	46	31	reference to a place	4 were `free-library cues or local recipes` (line 31); its totals with a reserve o
+3	46	3,216	checked	 31); its totals with a reserve of one fifth were 3,216 credits at the set-length rat
+3	46	11,760	checked	fth were 3,216 credits at the set-length rate and 11,760 at 200 a call. This list gene
+3	46	200	checked	,216 credits at the set-length rate and 11,760 at 200 a call. This list generates e
+3	46	1,332	checked	0 at 200 a call. This list generates every sound, 1,332 of them, because one source g
+3	46	5.1	reference to a place	mple by ear, and the rights are then one licence (5.1). That is why the number is l
+3	47	1	reference to a place	- Where line 1 goes: the bosses and giants a
+3	47	696	checked	goes: the bosses and giants are the largest part, 696 sounds and 47,960 credits bef
+3	47	47,960	checked	s and giants are the largest part, 696 sounds and 47,960 credits before the reserve, b
+3	47	72	checked	 47,960 credits before the reserve, because their 72 cards name 545 sounds. A soun
+3	47	545	checked	s before the reserve, because their 72 cards name 545 sounds. A sound is its own wh
+3	47	545	checked	s it and shared where many bodies make it. If all 545 were their own, those items w
+3	47	43,680	checked	If all 545 were their own, those items would cost 43,680 credits in place of 34,600 (M
+3	47	34,600	checked	those items would cost 43,680 credits in place of 34,600 (MEASURED: computed; section 
+3	47	9.2	reference to a place	s in place of 34,600 (MEASURED: computed; section 9.2).
+3	48	40	checked	- What the numbers rest on: the published rate of 40 credits for a second of sound
+3	48	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026). The real charge on yo
+3	48	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026). The real charge on your acc
+3	48	1	reference to a place	reports a quarter of that rate; if it holds, line 1 costs near a quarter. The fir
+3	48	10.1	reference to a place	arithmetic is run again before the third (section 10.1).
+3	49	7	reference to a place	nd none is generated. STATED (`STORES.md` section 7): the sound must be made on a
+3	50	1	reference to a place	e first batch is the first minute of play in land 1: 28 calls, 2,560 credits (MEA
+3	50	28	checked	irst batch is the first minute of play in land 1: 28 calls, 2,560 credits (MEASURE
+3	50	2,560	checked	 is the first minute of play in land 1: 28 calls, 2,560 credits (MEASURED: computed).
+3	50	10.4	reference to a place	nly a sound you reject gets a second try (section 10.4).
+3	51	4	checked	`, keys `checkers_total` and `checkers_by_land`): 4 checkers read the 72 boss and
+3	51	72	checked	tal` and `checkers_by_land`): 4 checkers read the 72 boss and giant cards of all 8
+3	51	8	checked	 checkers read the 72 boss and giant cards of all 8 lands whole and wrote 715 row
+3	51	715	checked	ss and giant cards of all 8 lands whole and wrote 715 rows of findings. 579 of the 
+3	51	579	checked	all 8 lands whole and wrote 715 rows of findings. 579 of the reader's rows were che
+3	51	280	checked	 findings. 579 of the reader's rows were checked: 280 stood as written and 299 did 
+3	51	299	checked	der's rows were checked: 280 stood as written and 299 did not (142 moved to another
+3	51	142	checked	re checked: 280 stood as written and 299 did not (142 moved to another moment, 156 
+3	51	156	checked	ten and 299 did not (142 moved to another moment, 156 reworded, 126 given another l
+3	51	126	checked	d not (142 moved to another moment, 156 reworded, 126 given another length; a row c
+3	51	136	checked	en another length; a row can have more than one). 136 moments that the cards call f
+3	51	545	checked	 and the first reading had missed were added. All 545 sounds that the cards name ar
+3	51	545	checked	l 545 sounds that the cards name are in the list (545 of 545).
+3	51	545	checked	ounds that the cards name are in the list (545 of 545).
+3	52	11	reference to a place	d missing in the plan, for you to decide (section 11): a warning sound for low hea
+4.3	111	4.3	heading	### 4.3 The size of the list beside o
+4.3	113	1,332	checked	- MEASURED: this list holds 1,332 sounds, 1,966 files once the 
+4.3	113	1,966	checked	- MEASURED: this list holds 1,332 sounds, 1,966 files once the takes are coun
+4.3	113	466	checked	unted. Without the bosses, giants and lords it is 466 sounds.
+4.3	114	168	checked	TED: one shipped game of the kind, Brotato, holds 168 effect files ([a count of the
+4.3	114	2	date	ems/content-inventory-and-unused-data/), read Dec 2, 2026).
+4.3	114	2026	date	/content-inventory-and-unused-data/), read Dec 2, 2026).
+4.3	115	400	checked	 puts `A full-length action or RPG indie game` at 400 to 800 files `once you accoun
+4.3	115	800	checked	A full-length action or RPG indie game` at 400 to 800 files `once you account for v
+4.3	115	2	date	amedesigntools.com/sfx-prompt-builder/), read Dec 2, 2026; an advice page that na
+4.3	115	2026	date	designtools.com/sfx-prompt-builder/), read Dec 2, 2026; an advice page that names no
+4.3	116	72	checked	 Why this list is larger (MEASURED): the plan has 72 boss and giant cards that nam
+4.3	116	545	checked	): the plan has 72 boss and giant cards that name 545 sounds between them, and 8 lo
+4.3	116	8	checked	iant cards that name 545 sounds between them, and 8 lords with 55 attack cards (M
+4.3	116	55	checked	at name 545 sounds between them, and 8 lords with 55 attack cards (MEASURED by the
+4.3	116	866	checked	 by the lord reader's script). Groups B and D are 866 of the 1,332 sounds. The tier
+4.3	116	1,332	checked	d reader's script). Groups B and D are 866 of the 1,332 sounds. The tiers are how the
+4.3	116	726	checked	he list is cut to a smaller size: `must` alone is 726 sounds.
+5.1	122	5.1	heading	### 5.1 The source
+5.1	125	7	reference to a place	an lasts after the plan ends (`STORES.md` section 7, Sound (S16); [ElevenLabs, So
+5.1	125	16	reference to a place	ter the plan ends (`STORES.md` section 7, Sound (S16); [ElevenLabs, Sound Effects]
+5.1	125	2	date	se](https://elevenlabs.io/terms-of-use), read Dec 2, 2026).
+5.1	125	2026	date	(https://elevenlabs.io/terms-of-use), read Dec 2, 2026).
+5.1	126	4	reference to a place	ol, account, plan and date.` (`STORES.md` section 4, Rights). Section 10 of this 
+5.1	126	10	reference to a place	d date.` (`STORES.md` section 4, Rights). Section 10 of this file is that ledger f
+5.1	127	3	words of a page or a file, in code marks	ps, and the model named as `eleven_text_to_sound_v3`. STATED: the older model is 
+5.1	127	1	checked	s still the API's default and is removed on March 1, 2027 ([ElevenLabs, sound eff
+5.1	127	2027	checked	till the API's default and is removed on March 1, 2027 ([ElevenLabs, sound effects c
+5.1	127	2	date	cs/overview/capabilities/sound-effects), read Dec 2, 2026).
+5.1	127	2026	date	overview/capabilities/sound-effects), read Dec 2, 2026).
+5.1	128	30	checked	- STATED: a generated sound is at most 30 seconds long and, by the API 
+5.1	128	0.5	checked	st 30 seconds long and, by the API page, at least 0.5 seconds; a description is at 
+5.1	128	450	checked	e, at least 0.5 seconds; a description is at most 450 characters in the web app; th
+5.1	128	2	date	even-creative/playground/sound-effects), read Dec 2, 2026). MEASURED: the longest
+5.1	128	2026	date	n-creative/playground/sound-effects), read Dec 2, 2026). MEASURED: the longest descr
+5.1	128	318	checked	 MEASURED: the longest description in the list is 318 characters and the longest so
+5.1	128	30	checked	is 318 characters and the longest sound effect is 30 seconds.
+5.1	129	0.5	checked	- PROPOSAL: a cue shorter than 0.5 seconds is generated at 0.5 s
+5.1	129	0.5	checked	L: a cue shorter than 0.5 seconds is generated at 0.5 seconds and trimmed on the ma
+5.2	131	5.2	heading	### 5.2 Takes and variation
+5.2	133	5	checked	ner): a sound heard many times a second has up to 5 takes; the fourth and fifth a
+5.2	133	001	the ID of a sound	at is a set of surfaces (the rows of `SETS.tsv`: B001, seven walls; M010, six groun
+5.2	133	010	the ID of a sound	aces (the rows of `SETS.tsv`: B001, seven walls; M010, six grounds) is bought whole
+5.2	133	2	date	oes not reach it (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM): the s
+5.2	133	12	date	 not reach it (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM): the seven
+5.2	133	52	time of day	t reach it (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM): the seven wa
+5.2	133	1	time of day	 (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM): the seven walls of B0
+5.2	133	07	time of day	rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM): the seven walls of B001 
+5.2	133	001	the ID of a sound	Dec 2, 12:52 PM and 1:07 PM): the seven walls of B001 are bought in `must` and the 
+5.2	133	010	the ID of a sound	B001 are bought in `must` and the six grounds of M010 in `could`. A sound heard abo
+5.2	133	3	checked	uld`. A sound heard about once a second has up to 3. A rare sound has 1. The two 
+5.2	133	1	checked	about once a second has up to 3. A rare sound has 1. The two rows with more takes
+5.2	133	1,332	checked	akes are the two sets (below). MEASURED among the 1,332 sound effects (the 24 rows of
+5.2	133	24	checked	low). MEASURED among the 1,332 sound effects (the 24 rows of the music list, 18 tr
+5.2	133	18	checked	332 sound effects (the 24 rows of the music list, 18 tracks and 6 stingers, one ta
+5.2	133	6	checked	cts (the 24 rows of the music list, 18 tracks and 6 stingers, one take each, are 
+5.2	133	908	checked	rows of `cues.tsv` too and are not counted here): 908 with 1 take; 297 with 2 takes
+5.2	133	1	checked	cues.tsv` too and are not counted here): 908 with 1 take; 297 with 2 takes; 87 wi
+5.2	133	297	checked	` too and are not counted here): 908 with 1 take; 297 with 2 takes; 87 with 3 takes
+5.2	133	2	checked	 are not counted here): 908 with 1 take; 297 with 2 takes; 87 with 3 takes; 38 wi
+5.2	133	87	checked	counted here): 908 with 1 take; 297 with 2 takes; 87 with 3 takes; 38 with 5 takes
+5.2	133	3	checked	here): 908 with 1 take; 297 with 2 takes; 87 with 3 takes; 38 with 5 takes; 1 wit
+5.2	133	38	checked	8 with 1 take; 297 with 2 takes; 87 with 3 takes; 38 with 5 takes; 1 with 6 takes;
+5.2	133	5	checked	 take; 297 with 2 takes; 87 with 3 takes; 38 with 5 takes; 1 with 6 takes; 1 with
+5.2	133	1	checked	7 with 2 takes; 87 with 3 takes; 38 with 5 takes; 1 with 6 takes; 1 with 7 takes.
+5.2	133	6	checked	2 takes; 87 with 3 takes; 38 with 5 takes; 1 with 6 takes; 1 with 7 takes.
+5.2	133	1	checked	87 with 3 takes; 38 with 5 takes; 1 with 6 takes; 1 with 7 takes.
+5.2	133	7	checked	 3 takes; 38 with 5 takes; 1 with 6 takes; 1 with 7 takes.
+5.2	134	3	checked	- STATED: the published advice is 3 to 5 takes of a frequent soun
+5.2	134	5	checked	- STATED: the published advice is 3 to 5 takes of a frequent sound (`r
+5.2	134	2	date	omfyengine.org/blog/game-audio-basics/), read Dec 2, 2026), and Brotato ships 3 t
+5.2	134	2026	date	yengine.org/blog/game-audio-basics/), read Dec 2, 2026), and Brotato ships 3 to 5 fo
+5.2	134	3	checked	io-basics/), read Dec 2, 2026), and Brotato ships 3 to 5 for each weapon (section
+5.2	134	5	checked	sics/), read Dec 2, 2026), and Brotato ships 3 to 5 for each weapon (section 4.2)
+5.2	134	4.2	reference to a place	and Brotato ships 3 to 5 for each weapon (section 4.2). UNKNOWN: any study that com
+5.2	134	3	checked	n (section 4.2). UNKNOWN: any study that compares 3 takes with 5.
+5.2	134	5	checked	2). UNKNOWN: any study that compares 3 takes with 5.
+5.2	135	10	reference to a place	is not a take; it comes from the reserve (section 10).
+5.2	136	0.94	checked	shots and footfalls play at a random rate between 0.94 and 1.06 (STATED range, the s
+5.2	136	1.06	checked	 footfalls play at a random rate between 0.94 and 1.06 (STATED range, the same page)
+5.2	136	2	checked	06 (STATED range, the same page) and within about 2 dB of loudness; pickups that 
+5.2	137	5.9	reference to a place	 has one take and no change of pitch or loudness (5.9).
+5.2	138	5	checked	- A row with more than 5 takes in the list is a set of
+5.2	138	2	checked	und heard more often; its name says so. MEASURED: 2 such: M010, 6 takes, Ground u
+5.2	138	010	the ID of a sound	 more often; its name says so. MEASURED: 2 such: M010, 6 takes, Ground under the fe
+5.2	138	6	checked	 often; its name says so. MEASURED: 2 such: M010, 6 takes, Ground under the feet,
+5.2	138	001	the ID of a sound	 land (six thin loops, one a ground, made last); B001, 7 takes, Boss or giant enter
+5.2	138	7	checked	 (six thin loops, one a ground, made last); B001, 7 takes, Boss or giant enters t
+5.2	138	13	checked	ords of every take stand in `SETS.tsv` (MEASURED: 13 lines).
+5.2	139	2	date	- PROPOSAL of Project Planner (Dec 2, 2026; `research/round7/lead/
+5.2	139	2026	date	- PROPOSAL of Project Planner (Dec 2, 2026; `research/round7/lead/sound/
+5.2	139	7	words of a page or a file, in code marks	L of Project Planner (Dec 2, 2026; `research/round7/lead/sound/CHECK-TASK.md`, po
+5.2	139	7	reference to a place	`research/round7/lead/sound/CHECK-TASK.md`, point 7: `every loop is marked as a l
+5.2	139	4	words of a page or a file, in code marks	: `every loop is marked as a loop and is at least 4 s long`): every loop is gener
+5.2	139	4	checked	s at least 4 s long`): every loop is generated at 4 s or longer, so that it is no
+5.2	139	66	checked	s round (a creak, a pop, a spark tick). MEASURED: 66 loops among the effects, the 
+5.2	139	4	checked	EASURED: 66 loops among the effects, the shortest 4 s.
+5.2	140	0.1	checked	- No length in the list is under 0.1 s. A sound shorter than the g
+5.2	140	0.5	checked	und shorter than the generator's shortest length (0.5 s, section 5.1) is generated 
+5.2	140	5.1	reference to a place	n the generator's shortest length (0.5 s, section 5.1) is generated at that length 
+5.3	142	5.3	heading	### 5.3 Families for the horde
+5.3	144	8	reference to a place	 attacks. An enemy is named in the map of section 8 with the family sounds it use
+5.3	145	20	checked	rted to keep regular enemies silent on death, and 20 Minutes Till Dawn is faulted 
+5.3	145	4.2	reference to a place	 faulted for a kill sound on every enemy (section 4.2).
+5.3	148	2	date	bosses and giants (ruling of Project Planner, Dec 2): a sound is its own where on
+5.3	149	545	checked	- MEASURED: of the 545 sounds the 72 cards name, 439
+5.3	149	72	checked	- MEASURED: of the 545 sounds the 72 cards name, 439 have a sound 
+5.3	149	439	checked	- MEASURED: of the 545 sounds the 72 cards name, 439 have a sound of their own and
+5.3	149	106	checked	 72 cards name, 439 have a sound of their own and 106 share a family sound; 0 have 
+5.3	149	0	checked	 sound of their own and 106 share a family sound; 0 have none. The two readings s
+5.3	149	9.2	reference to a place	one. The two readings side by side are in section 9.2.
+5.3	150	2	date	- PROPOSAL (rulings of Project Planner, Dec 2), the entry of a boss or gian
+5.3	150	72	checked	giant. The elite and boss reader read each of the 72 Entry lines and classed it (M
+5.3	150	46	checked	D, its `build_report.json`, key `entry_classes`): 46 come through the ring wall, 8
+5.3	150	8	checked	 `entry_classes`): 46 come through the ring wall, 8 from above, 8 out of the grou
+5.3	150	8	checked	s`): 46 come through the ring wall, 8 from above, 8 out of the ground, 10 in a wa
+5.3	150	10	checked	the ring wall, 8 from above, 8 out of the ground, 10 in a way of their own. Throug
+5.3	150	7	checked	 their own. Through the wall: one shared sound of 7 takes (B001), one for each wa
+5.3	150	001	the ID of a sound	. Through the wall: one shared sound of 7 takes (B001), one for each wall outside l
+5.3	150	4	reference to a place	of 7 takes (B001), one for each wall outside land 4, each take with its wall name
+5.3	150	4	reference to a place	h take with its wall named (`SETS.tsv`); the land 4 cards have a family sound of 
+5.3	150	3	reference to a place	t of the ground: one sound, and a second for land 3, where the ground is mud and 
+5.3	150	99	reference to a place	 STATED for the reason (`ENEMIES-bosses.md`, line 99): `the marks and sounds say i
+5.3	151	2	date	- PROPOSAL (ruling of Project Planner, Dec 2), the death of a boss or gian
+5.3	151	1.0	checked	s or giant: every card has its own death sound of 1.0 s. STATED (`ENEMIES-bosses.md
+5.3	151	231	reference to a place	sound of 1.0 s. STATED (`ENEMIES-bosses.md`, line 231): `the 1.0 s fall and fade`. 
+5.3	151	1.0	words of a page or a file, in code marks	0 s. STATED (`ENEMIES-bosses.md`, line 231): `the 1.0 s fall and fade`. The tail th
+5.3	151	005	the ID of a sound	 to the one shared layer under every boss death (B005, 1.2 s), not to the card's ow
+5.3	151	1.2	checked	he one shared layer under every boss death (B005, 1.2 s), not to the card's own sou
+5.3	152	2	date	- PROPOSAL (ruling of Project Planner, Dec 2), the flinch: three shared so
+5.3	152	0.3	checked	 of the card, and has a row of its own (`should`, 0.3 s, 2 takes) where it is not. 
+5.3	152	2	checked	 card, and has a row of its own (`should`, 0.3 s, 2 takes) where it is not. It do
+5.3	153	2	date	- PROPOSAL (ruling of Project Planner, Dec 2): an attack that a card inher
+5.3	154	12	time of day	- PROPOSAL (ruling of Project Planner, 12:08 PM): the strike of a boss 
+5.3	154	08	time of day	- PROPOSAL (ruling of Project Planner, 12:08 PM): the strike of a boss att
+5.3	154	192	checked	ader (`build_report.json`, key `strikes`): of the 192 attacks of the 48 boss cards,
+5.3	154	48	checked	.json`, key `strikes`): of the 192 attacks of the 48 boss cards, 65 had no strike 
+5.3	154	65	checked	rikes`): of the 192 attacks of the 48 boss cards, 65 had no strike sound; 9 shared
+5.3	154	9	checked	cks of the 48 boss cards, 65 had no strike sound; 9 shared strike rows were added
+5.3	154	2	checked	sound; 9 shared strike rows were added (`should`, 2 takes each), which serve 40 o
+5.3	154	40	checked	 were added (`should`, 2 takes each), which serve 40 of them; 10 play the strike o
+5.3	154	10	checked	(`should`, 2 takes each), which serve 40 of them; 10 play the strike of the same c
+5.3	154	15	checked	 the same card's first attack once for each lane; 15 only call helpers and have no
+5.3	154	8	reference to a place	and have no strike sound (a rule of play, section 8). The words of the strike row
+5.3	155	8	checked	- PROPOSAL for lords: each of the 8 lords has its own entrance an
+5.3	156	3	checked	- PROPOSAL: the bells of lands 3 and 8 follow the order of siz
+5.3	156	8	checked	- PROPOSAL: the bells of lands 3 and 8 follow the order of size and 
+5.3	156	4.1	reference to a place	d 8 follow the order of size and pitch in section 4.1, rule 6. Whether the order ho
+5.3	156	6	reference to a place	 the order of size and pitch in section 4.1, rule 6. Whether the order holds by e
+5.3	157	2	date	- PROPOSAL (ruling of Project Planner, Dec 2): the elite form of a regular
+5.3	157	0.89	checked	xed step lower, set once here: a playback rate of 0.89, about two semitones down (th
+5.3	157	15	checked	he number is a PROPOSAL of the writer). MEASURED: 15 of the 17 elite and giant car
+5.3	157	17	checked	is a PROPOSAL of the writer). MEASURED: 15 of the 17 elite and giant cards of the 
+5.3	157	2	checked	nd giant cards of the behaviours file do this and 2 add a short sound of their ow
+6	238	6	heading	## 6. The list
+6	242	1332	checked	MEASURED: 1332 sounds, 1966 takes; 66 loops 
+6	242	1966	checked	MEASURED: 1332 sounds, 1966 takes; 66 loops and 1266 one-
+6	242	66	checked	MEASURED: 1332 sounds, 1966 takes; 66 loops and 1266 one-shots.
+6	242	1266	checked	MEASURED: 1332 sounds, 1966 takes; 66 loops and 1266 one-shots.
+7	1638	7	heading	## 7. The music list
+7	1640	2	date	- Decided by him on Dec 2, 2026: supplied, 0 credits, n
+7	1640	2026	date	- Decided by him on Dec 2, 2026: supplied, 0 credits, no musi
+7	1640	0	checked	- Decided by him on Dec 2, 2026: supplied, 0 credits, no music is generate
+7	1640	2	date	plied, 0 credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be s
+7	1640	2026	date	ed, 0 credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplyi
+7	1640	2	time of day	credits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplying 
+7	1640	03	time of day	edits, no music is generated (HIS, Dec 2, 2026, 2:03 PM MT: "I'll be supplying roy
+7	1640	2	reference to a place	 is completely allowed for this product"; section 2). PROPOSAL: all of it from on
+7	1640	9.4	reference to a place	ound like one game. The generated line is kept in 9.4 as a record of what he did no
+7	1641	2	date	- Which tracks: he picks them himself (HIS, Dec 2, 2026, 2:07 PM MT: "I'll go t
+7	1641	2026	date	 Which tracks: he picks them himself (HIS, Dec 2, 2026, 2:07 PM MT: "I'll go through
+7	1641	2	time of day	 tracks: he picks them himself (HIS, Dec 2, 2026, 2:07 PM MT: "I'll go through th
+7	1641	07	time of day	racks: he picks them himself (HIS, Dec 2, 2026, 2:07 PM MT: "I'll go through the r
+7	1641	2	reference to a place	y, free music and pick out some tracks."; section 2). PROPOSAL: a list was put to
+7	1641	2	date	ection 2). PROPOSAL: a list was put to him on Dec 2, 2026 by Partner with Project
+7	1641	2026	date	ion 2). PROPOSAL: a list was put to him on Dec 2, 2026 by Partner with Project Plann
+7	1641	2	date	ct Planner (the Music Plan; it went to him on Dec 2, 2026, at 2:30 PM MT as versi
+7	1641	2026	date	Planner (the Music Plan; it went to him on Dec 2, 2026, at 2:30 PM MT as version 2, 
+7	1641	2	time of day	the Music Plan; it went to him on Dec 2, 2026, at 2:30 PM MT as version 2, the do
+7	1641	30	time of day	e Music Plan; it went to him on Dec 2, 2026, at 2:30 PM MT as version 2, the docum
+7	1641	2	checked	t to him on Dec 2, 2026, at 2:30 PM MT as version 2, the document `Dusk Knight - 
+7	1641	13	checked	oject Planner), and the copy is `MUSIC-PLAN.md`): 13 places, which are this file's
+7	1641	11	checked	MUSIC-PLAN.md`): 13 places, which are this file's 11 `must` tracks with the Victor
+7	1641	024	the ID of a sound	file's 11 `must` tracks with the Victory screen (S024) and the Defeat screen (S026)
+7	1641	026	the ID of a sound	the Victory screen (S024) and the Defeat screen (S026), and six extras in this orde
+7	1641	021	the ID of a sound	, and six extras in this order: the Dawn Archon (S021), a second track for each lan
+7	1641	6	reference to a place	n (S021), a second track for each land from level 6 (not in this list and no row 
+7	1641	032	the ID of a sound	 build does with one is said below), the ending (S032), the credits (S033), the Wor
+7	1641	033	the ID of a sound	 is said below), the ending (S032), the credits (S033), the World Map (S028), the S
+7	1641	028	the ID of a sound	nding (S032), the credits (S033), the World Map (S028), the Store (S029). The first
+7	1641	029	the ID of a sound	credits (S033), the World Map (S028), the Store (S029). The first six to find: home
+7	1641	1	reference to a place	e Store (S029). The first six to find: home, land 1, boss, lord, Victory, Defeat.
+7	1642	06	words of a page or a file, in code marks	the Builder takes each in by the kit's rule (`kit/06-ASSETS.md`, `Music and sounds
+7	1642	18	checked	m is needed for a music file. This list keeps its 18 rows; the tiers of the table 
+7	1643	13	words of a page or a file, in code marks	ts row (MEASURED: `MUSIC-PLAN.md`, its table `The 13 tracks` and its list of extra
+7	1647	1	checked	| 1 | `Menu` | S027 |
+7	1647	027	checked	| 1 | `Menu` | S027 |
+7	1648	2	checked	| 2 | `Borderland Keep` | S001 |
+7	1648	001	checked	| 2 | `Borderland Keep` | S001 |
+7	1649	3	checked	| 3 | `Boss` | S018 |
+7	1649	018	checked	| 3 | `Boss` | S018 |
+7	1650	4	checked	| 4 | `Lord` | S020 |
+7	1650	020	checked	| 4 | `Lord` | S020 |
+7	1651	5	checked	| 5 | `Win` | S024 |
+7	1651	024	checked	| 5 | `Win` | S024 |
+7	1652	6	checked	| 6 | `Loss` | S026 |
+7	1652	026	checked	| 6 | `Loss` | S026 |
+7	1653	7	checked	| 7 | `Blackwood Weald` | S002 |
+7	1653	002	checked	| 7 | `Blackwood Weald` | S002 |
+7	1654	8	checked	| 8 | `Blighted Mire` | S003 |
+7	1654	003	checked	| 8 | `Blighted Mire` | S003 |
+7	1655	9	checked	| 9 | `Scorched Wastes` | S004 |
+7	1655	004	checked	| 9 | `Scorched Wastes` | S004 |
+7	1656	10	checked	| 10 | `Frostpeak Pass` | S005 |
+7	1656	005	checked	| 10 | `Frostpeak Pass` | S005 |
+7	1657	11	checked	| 11 | `Ashen Citadel` | S006 |
+7	1657	006	checked	| 11 | `Ashen Citadel` | S006 |
+7	1658	12	checked	| 12 | `Gloaming Glade` | S007 |
+7	1658	007	checked	| 12 | `Gloaming Glade` | S007 |
+7	1659	13	checked	| 13 | `Highdawn Terrace` | S008 |
+7	1659	008	checked	| 13 | `Highdawn Terrace` | S008 |
+7	1660	1	checked	| extra 1 | `A track of its own for the
+7	1660	021	checked	a 1 | `A track of its own for the Dawn Archon` | S021 |
+7	1661	2	checked	| extra 2 | `A second track for each la
+7	1661	6	checked	nd track for each land that takes over from level 6` | no row; plays in levels 6 
+7	1661	6	checked	akes over from level 6` | no row; plays in levels 6 to 10 of its land if he suppl
+7	1661	10	checked	over from level 6` | no row; plays in levels 6 to 10 of its land if he supplies it
+7	1662	3	checked	| extra 3 | `The ending of the campaign
+7	1662	032	checked	| extra 3 | `The ending of the campaign` | S032 |
+7	1663	4	checked	| extra 4 | `The credits` | S033 |
+7	1663	033	checked	| extra 4 | `The credits` | S033 |
+7	1664	5	checked	| extra 5 | `The world map` | S028 |
+7	1664	028	checked	| extra 5 | `The world map` | S028 |
+7	1665	6	checked	| extra 6 | `The store` | S029 |
+7	1665	029	checked	| extra 6 | `The store` | S029 |
+7	1667	1	words of a page or a file, in code marks	e document's example: `Dusk Knight - Music - Land 1 Borderland Keep`.
+7	1669	027	the ID of a sound	, the Store and the credits play the home track (S027 already says `every menu that
+7	1669	020	the ID of a sound	); the Dawn Archon's fight plays the lord track (S020); the ending plays the Victor
+7	1669	024	the ID of a sound	rack (S020); the ending plays the Victory piece (S024) once. A place of the 13 with
+7	1669	13	checked	ays the Victory piece (S024) once. A place of the 13 with no file yet is silent, t
+7	1670	2	date	- PROPOSAL of Project Planner (Dec 2, 2026), following the Music P
+7	1670	2026	date	- PROPOSAL of Project Planner (Dec 2, 2026), following the Music Plan (`
+7	1670	6	words of a page or a file, in code marks	nd track for each land that takes over from level 6, when the veteran elites arri
+7	1670	6	checked	ies a second track for a land, it plays in levels 6 to 10 of that land and the la
+7	1670	10	checked	 second track for a land, it plays in levels 6 to 10 of that land and the land's f
+7	1670	1	checked	t land and the land's first track plays in levels 1 to 5; the boss track and the 
+7	1670	5	checked	d and the land's first track plays in levels 1 to 5; the boss track and the lord 
+7	1670	6	checked	 veteran trim of every named elite start on level 6 of a land (`ENEMIES-rosters.m
+7	1670	23	reference to a place	 on level 6 of a land (`ENEMIES-rosters.md`, line 23, the bullet `Tougher tier fro
+7	1670	6	words of a page or a file, in code marks	md`, line 23, the bullet `Tougher tier from level 6`: `Every regular enemy gains 
+7	1670	6	words of a page or a file, in code marks	ular enemy gains a tougher tier starting on level 6 of its land`; `ENEMIES-elites
+7	1670	24	reference to a place	n level 6 of its land`; `ENEMIES-elites.md`, line 24, the bullet `Level 6 veteran 
+7	1670	6	words of a page or a file, in code marks	; `ENEMIES-elites.md`, line 24, the bullet `Level 6 veteran trim`: `Starting on L
+7	1670	6	words of a page or a file, in code marks	bullet `Level 6 veteran trim`: `Starting on Level 6 of each land, named elites ap
+7	1670	16	checked	nd, named elites appear in veteran trim`, and the 16 lines `Veteran trim from Leve
+7	1670	6	words of a page or a file, in code marks	 trim`, and the 16 lines `Veteran trim from Level 6` under it). The file is named
+7	1671	5.6	reference to a place	the Music Plan): instrumental only; no horn call (5.6); no tolling bell and no chim
+7	1671	4.1	reference to a place	rn call (5.6); no tolling bell and no chime tune (4.1, point 6); it starts at once;
+7	1671	6	reference to a place	6); no tolling bell and no chime tune (4.1, point 6); it starts at once; it holds
+7	1671	2	checked	arts at once; it holds its energy; it can repeat; 2 minutes at least for a land a
+7	1671	1	checked	 is better; Victory and Defeat as a calm piece of 1 minute or more, or a shorter 
+7	1671	3	the name of a file format	re the site offers it, else the highest quality MP3); the separate layers of a tr
+7	1672	13	words of a page or a file, in code marks	n length. STATED (`MUSIC-PLAN.md`, the table `The 13 tracks`): what he was asked f
+7	1672	2	checked	was asked for is longer than the generated line: `2 minutes or more, loops` for t
+7	1672	2	checked	d line: `2 minutes or more, loops` for the menu, `2 to 3 minutes, loops` for the 
+7	1672	3	checked	e: `2 minutes or more, loops` for the menu, `2 to 3 minutes, loops` for the boss 
+7	1672	3	checked	e menu, `2 to 3 minutes, loops` for the boss and `3 minutes or more` for the lord
+7	1672	120	checked	the generated line only, a record now (PROPOSAL): 120 seconds for each land track a
+7	1672	90	checked	0 seconds for each land track and the lord track, 90 for the boss track and the ho
+7	1672	15	checked	k and the home track. Reasons: a level runs up to 15:00; 120 seconds is above the 
+7	1672	00	checked	nd the home track. Reasons: a level runs up to 15:00; 120 seconds is above the lon
+7	1672	120	checked	he home track. Reasons: a level runs up to 15:00; 120 seconds is above the longest 
+7	1672	102	checked	 is above the longest Survivor.io track measured (102 seconds); and a lord fight ru
+7	1672	132.3	checked	ack measured (102 seconds); and a lord fight runs 132.3 to 179.8 seconds (STATED, `EN
+7	1672	179.8	checked	red (102 seconds); and a lord fight runs 132.3 to 179.8 seconds (STATED, `ENEMIES-lor
+7	1672	763	checked	s (STATED, `ENEMIES-lords.md`, Fight tempo, lines 763 to 778), so the lord track co
+7	1672	778	checked	ED, `ENEMIES-lords.md`, Fight tempo, lines 763 to 778), so the lord track comes rou
+7	1673	11	checked	he boss track, the lord track and the home track, 11 tracks and 1,260 seconds. `sh
+7	1673	1,260	checked	 the lord track and the home track, 11 tracks and 1,260 seconds. `should` adds 3 trac
+7	1673	3	checked	track, 11 tracks and 1,260 seconds. `should` adds 3 tracks, `could` 4.
+7	1673	4	checked	nd 1,260 seconds. `should` adds 3 tracks, `could` 4.
+7	1674	45	checked	- The ending (45 seconds) and the credits (75 
+7	1674	75	checked	- The ending (45 seconds) and the credits (75 seconds) are placeholders of 
+7	1675	5.6	reference to a place	poken word and no singing, with or without words (5.6; the Music Plan: `No singing,
+7	1675	06	words of a page or a file, in code marks	words.`). What he supplies is used as it is (`kit/06-ASSETS.md`, `Music and sounds
+7	1676	12	reference to a place	sound reader, `store_sound_reader/NOTES.md` rows W12 and W13): both stores play th
+7	1676	13	reference to a place	ader, `store_sound_reader/NOTES.md` rows W12 and W13): both stores play the previe
+7	1676	30	checked	 video may autoplay inline with muted audio up to 30 seconds`, [Google Play, previ
+7	1676	9866151	url	rt.google.com/googleplay/android-developer/answer/9866151)). So the store film has to r
+7	1677	1	reference to a place	w land) stand here with the music and not in line 1 of the budget (PROPOSAL of Pr
+7	1677	2	date	1 of the budget (PROPOSAL of Project Planner, Dec 2; the reason is in 5.6). They 
+7	1677	5.6	reference to a place	POSAL of Project Planner, Dec 2; the reason is in 5.6). They are supplied with his 
+7	1677	5.6	reference to a place	uild machine from the head or the end of a track (5.6); the third way, generated, f
+7	1677	9.4	reference to a place	y, generated, fell away with the generated music (9.4). They follow Music volume. T
+7	1700	6	checked	The stingers (MEASURED: 6 rows; the IDs are the ones th
+8	1711	8	heading	## 8. The map: what uses which sou
+8	1713	4,248	checked	s it and the IDs of the sounds it uses. MEASURED: 4,248 things (1,598 events and 2,65
+8	1713	1,598	checked	Ds of the sounds it uses. MEASURED: 4,248 things (1,598 events and 2,650 named member
+8	1713	2,650	checked	it uses. MEASURED: 4,248 things (1,598 events and 2,650 named members of families); 4
+8	1713	4,095	checked	,598 events and 2,650 named members of families); 4,095 use a sound, 124 are answered
+8	1713	124	checked	50 named members of families); 4,095 use a sound, 124 are answered by a rule of pla
+8	1713	29	checked	re answered by a rule of play with no sound file, 29 are left out on purpose and 0
+8	1713	0	checked	ith no sound file, 29 are left out on purpose and 0 have no answer. The things le
+8	1713	11.1	reference to a place	ave no answer. The things left out are in section 11.1.
+9	2327	9	heading	## 9. The proposed budget
+9	2329	6	reference to a place	thmetic on those rates and on the list in section 6 (MEASURED: computed by `budge
+9.1	2331	9.1	heading	### 9.1 The rate facts
+9.1	2335	40	checked	| sfx_credits_per_second_set_length | 40 | STATED | https://elevenlabs
+9.1	2335	2026	date	h | 40 | STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 20
+9.1	2335	12	date	0 | STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 200 p
+9.1	2335	02	date	 STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 200 per 
+9.1	2335	200	words of a page or a file, in code marks	labs.io/pricing | 2026-12-02 | `Sound Effects use 200 per generation or 40 per seco
+9.1	2335	40	checked	-12-02 | `Sound Effects use 200 per generation or 40 per second with manual durati
+9.1	2336	200	checked	| sfx_credits_per_generation_auto_length | 200 | STATED | https://elevenlabs
+9.1	2336	2026	date	 | 200 | STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 20
+9.1	2336	12	date	0 | STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 200 p
+9.1	2336	02	date	 STATED | https://elevenlabs.io/pricing | 2026-12-02 | `Sound Effects use 200 per 
+9.1	2336	200	checked	labs.io/pricing | 2026-12-02 | `Sound Effects use 200 per generation or 40 per seco
+9.1	2336	40	words of a page or a file, in code marks	-12-02 | `Sound Effects use 200 per generation or 40 per second with manual durati
+9.1	2337	10	checked	| sfx_reported_api_credits_per_second | 10 | STATED report, not official
+9.1	2337	2026	date	s://ranthis.com/guides/elevenlabs-sound-effects | 2026-12-02 | `Fixed length: 10 cre
+9.1	2337	12	date	anthis.com/guides/elevenlabs-sound-effects | 2026-12-02 | `Fixed length: 10 credit
+9.1	2337	02	date	his.com/guides/elevenlabs-sound-effects | 2026-12-02 | `Fixed length: 10 credits p
+9.1	2337	10	checked	nlabs-sound-effects | 2026-12-02 | `Fixed length: 10 credits per second. 1 second 
+9.1	2337	1	words of a page or a file, in code marks	026-12-02 | `Fixed length: 10 credits per second. 1 second cost 10 credits, 5 sec
+9.1	2337	10	checked	ixed length: 10 credits per second. 1 second cost 10 credits, 5 seconds 50, 10 sec
+9.1	2337	5	words of a page or a file, in code marks	 10 credits per second. 1 second cost 10 credits, 5 seconds 50, 10 seconds 100.` 
+9.1	2337	50	words of a page or a file, in code marks	s per second. 1 second cost 10 credits, 5 seconds 50, 10 seconds 100.` |
+9.1	2337	10	checked	r second. 1 second cost 10 credits, 5 seconds 50, 10 seconds 100.` |
+9.1	2337	100	words of a page or a file, in code marks	 second cost 10 credits, 5 seconds 50, 10 seconds 100.` |
+9.1	2338	1000	checked	| music_credits_per_minute | 1000 | PROPOSAL on STATED pages | 
+9.1	2338	2026	date	on STATED pages | https://elevenlabs.io/pricing | 2026-12-02 | `Eleven Music uses ab
+9.1	2338	12	date	ATED pages | https://elevenlabs.io/pricing | 2026-12-02 | `Eleven Music uses about
+9.1	2338	02	date	D pages | https://elevenlabs.io/pricing | 2026-12-02 | `Eleven Music uses about 90
+9.1	2338	900	words of a page or a file, in code marks	o/pricing | 2026-12-02 | `Eleven Music uses about 900 per minute, and the exact cos
+9.1	2340	2	date	eference/text-to-sound-effects/convert), read Dec 2, 2026). UNKNOWN from the offi
+9.1	2340	2026	date	rence/text-to-sound-effects/convert), read Dec 2, 2026). UNKNOWN from the official p
+9.1	2340	40	checked	WN from the official pages: whether the published 40 and 200 are the price of the 
+9.1	2340	200	checked	 the official pages: whether the published 40 and 200 are the price of the web app'
+9.1	2341	0.12	checked	gree. Its API price page lists sound effects at `$0.12` for a minute, which works ou
+9.1	2341	10	checked	at `$0.12` for a minute, which works out to about 10 to 12 credits a second, a qua
+9.1	2341	12	checked	.12` for a minute, which works out to about 10 to 12 credits a second, a quarter o
+9.1	2341	40	checked	about 10 to 12 credits a second, a quarter of the 40 on its pricing page ([ElevenL
+9.1	2341	2	date	ing](https://elevenlabs.io/pricing/api), read Dec 2, 2026; MEASURED by the resear
+9.1	2341	2026	date	](https://elevenlabs.io/pricing/api), read Dec 2, 2026; MEASURED by the researcher's
+9.1	2341	1.1	reference to a place	by the researcher's script, `PRACTICE.md` section 1.1). One outside test of the API
+9.1	2341	10	checked	de test of the API on another account was charged 10 credits a second ([Ran This](
+9.1	2341	2	date	is.com/guides/elevenlabs-sound-effects), read Dec 2, 2026). The budget uses 40, t
+9.1	2341	2026	date	com/guides/elevenlabs-sound-effects), read Dec 2, 2026). The budget uses 40, the hig
+9.1	2341	40	checked	ound-effects), read Dec 2, 2026). The budget uses 40, the highest figure stated an
+9.1	2342	2	date	se](https://elevenlabs.io/terms-of-use), read Dec 2, 2026).
+9.1	2342	2026	date	(https://elevenlabs.io/terms-of-use), read Dec 2, 2026).
+9.1	2343	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026; `studio-workflow/PERPL
+9.1	2343	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026; `studio-workflow/PERPLEXITY-
+9.2	2345	9.2	heading	### 9.2 The arithmetic for the sound 
+9.2	2347	40	checked	- One take costs its length in seconds times 40 credits. Every take is one pa
+9.2	2349	1332	checked	- MEASURED: 1332 sounds and 1966 takes; 2259.4
+9.2	2349	1966	checked	- MEASURED: 1332 sounds and 1966 takes; 2259.49 seconds of sou
+9.2	2349	2259.49	checked	- MEASURED: 1332 sounds and 1966 takes; 2259.49 seconds of sound are generate
+9.2	2349	2925	checked	259.49 seconds of sound are generated, counted as 2925 seconds. One take of every so
+9.2	2349	87,040	checked	unted as 2925 seconds. One take of every sound is 87,040 credits; the further takes of
+9.2	2349	5	checked	he sounds heard most often (the second up to take 5, and the takes of the two set
+9.2	2349	29,960	checked	f the two sets of surfaces after their first) are 29,960 more; together 117,000 credit
+9.2	2349	117,000	checked	aces after their first) are 29,960 more; together 117,000 credits before the reserve.
+9.2	2353	22	checked	| Knight and mount (M) | 22 | 35 | 56.8 | 2,600 |
+9.2	2353	35	checked	| Knight and mount (M) | 22 | 35 | 56.8 | 2,600 |
+9.2	2353	56.8	checked	| Knight and mount (M) | 22 | 35 | 56.8 | 2,600 |
+9.2	2353	2,600	checked	| Knight and mount (M) | 22 | 35 | 56.8 | 2,600 |
+9.2	2354	79	checked	| Weapons (W) | 79 | 198 | 131.9 | 8,720 |
+9.2	2354	198	checked	| Weapons (W) | 79 | 198 | 131.9 | 8,720 |
+9.2	2354	131.9	checked	| Weapons (W) | 79 | 198 | 131.9 | 8,720 |
+9.2	2354	8,720	checked	| Weapons (W) | 79 | 198 | 131.9 | 8,720 |
+9.2	2355	24	checked	ions, relics and other effects on the rider (X) | 24 | 46 | 39.1 | 2,200 |
+9.2	2355	46	checked	 relics and other effects on the rider (X) | 24 | 46 | 39.1 | 2,200 |
+9.2	2355	39.1	checked	cs and other effects on the rider (X) | 24 | 46 | 39.1 | 2,200 |
+9.2	2355	2,200	checked	other effects on the rider (X) | 24 | 46 | 39.1 | 2,200 |
+9.2	2356	105	checked	| Regular enemies (E) | 105 | 260 | 211.74 | 12,040 |
+9.2	2356	260	checked	| Regular enemies (E) | 105 | 260 | 211.74 | 12,040 |
+9.2	2356	211.74	checked	| Regular enemies (E) | 105 | 260 | 211.74 | 12,040 |
+9.2	2356	12,040	checked	| Regular enemies (E) | 105 | 260 | 211.74 | 12,040 |
+9.2	2357	81	checked	| Elites (L) | 81 | 122 | 98.35 | 5,560 |
+9.2	2357	122	checked	| Elites (L) | 81 | 122 | 98.35 | 5,560 |
+9.2	2357	98.35	checked	| Elites (L) | 81 | 122 | 98.35 | 5,560 |
+9.2	2357	5,560	checked	| Elites (L) | 81 | 122 | 98.35 | 5,560 |
+9.2	2358	696	checked	| Bosses and giants (B) | 696 | 867 | 928.7 | 47,960 |
+9.2	2358	867	checked	| Bosses and giants (B) | 696 | 867 | 928.7 | 47,960 |
+9.2	2358	928.7	checked	| Bosses and giants (B) | 696 | 867 | 928.7 | 47,960 |
+9.2	2358	47,960	checked	| Bosses and giants (B) | 696 | 867 | 928.7 | 47,960 |
+9.2	2359	170	checked	| Lords (D) | 170 | 207 | 230.4 | 12,200 |
+9.2	2359	207	checked	| Lords (D) | 170 | 207 | 230.4 | 12,200 |
+9.2	2359	230.4	checked	| Lords (D) | 170 | 207 | 230.4 | 12,200 |
+9.2	2359	12,200	checked	| Lords (D) | 170 | 207 | 230.4 | 12,200 |
+9.2	2360	14	checked	| Pickups (P) | 14 | 25 | 16.3 | 1,120 |
+9.2	2360	25	checked	| Pickups (P) | 14 | 25 | 16.3 | 1,120 |
+9.2	2360	16.3	checked	| Pickups (P) | 14 | 25 | 16.3 | 1,120 |
+9.2	2360	1,120	checked	| Pickups (P) | 14 | 25 | 16.3 | 1,120 |
+9.2	2361	35	checked	| Interface (U) | 35 | 58 | 37.7 | 2,520 |
+9.2	2361	58	checked	| Interface (U) | 35 | 58 | 37.7 | 2,520 |
+9.2	2361	37.7	checked	| Interface (U) | 35 | 58 | 37.7 | 2,520 |
+9.2	2361	2,520	checked	| Interface (U) | 35 | 58 | 37.7 | 2,520 |
+9.2	2362	32	checked	| Cards, chests, rewards and milestones (R) | 32 | 35 | 33.2 | 1,880 |
+9.2	2362	35	checked	 Cards, chests, rewards and milestones (R) | 32 | 35 | 33.2 | 1,880 |
+9.2	2362	33.2	checked	s, chests, rewards and milestones (R) | 32 | 35 | 33.2 | 1,880 |
+9.2	2362	1,880	checked	ts, rewards and milestones (R) | 32 | 35 | 33.2 | 1,880 |
+9.2	2363	65	checked	| Ambience of a place (A) | 65 | 104 | 454.3 | 19,200 |
+9.2	2363	104	checked	| Ambience of a place (A) | 65 | 104 | 454.3 | 19,200 |
+9.2	2363	454.3	checked	| Ambience of a place (A) | 65 | 104 | 454.3 | 19,200 |
+9.2	2363	19,200	checked	| Ambience of a place (A) | 65 | 104 | 454.3 | 19,200 |
+9.2	2364	9	checked	| The boss warning: war horns and drum (S) | 9 | 9 | 21 | 1,000 |
+9.2	2364	9	checked	| The boss warning: war horns and drum (S) | 9 | 9 | 21 | 1,000 |
+9.2	2364	21	checked	he boss warning: war horns and drum (S) | 9 | 9 | 21 | 1,000 |
+9.2	2364	1,000	checked	ss warning: war horns and drum (S) | 9 | 9 | 21 | 1,000 |
+9.2	2365	1332	checked	| All sound effects, before the reserve | 1332 | 1966 | 2259.49 | 117,000 |
+9.2	2365	1966	checked	| All sound effects, before the reserve | 1332 | 1966 | 2259.49 | 117,000 |
+9.2	2365	2259.49	checked	sound effects, before the reserve | 1332 | 1966 | 2259.49 | 117,000 |
+9.2	2365	117,000	checked	cts, before the reserve | 1332 | 1966 | 2259.49 | 117,000 |
+9.2	2367	5.3	reference to a place	he rule is a PROPOSAL of Project Planner, section 5.3). The 72 boss and giant cards
+9.2	2367	72	checked	 a PROPOSAL of Project Planner, section 5.3). The 72 boss and giant cards name 545
+9.2	2367	545	checked	r, section 5.3). The 72 boss and giant cards name 545 items on their `Sounds needed
+9.2	2371	471	checked	n where one body makes it, shared where many do | 471 | 609 | 34,600 |
+9.2	2371	609	checked	e one body makes it, shared where many do | 471 | 609 | 34,600 |
+9.2	2371	34,600	checked	body makes it, shared where many do | 471 | 609 | 34,600 |
+9.2	2372	545	checked	| The same 545 items if each had a sound of 
+9.2	2372	545	checked	e same 545 items if each had a sound of its own | 545 | 803 | 43,680 |
+9.2	2372	803	checked	 545 items if each had a sound of its own | 545 | 803 | 43,680 |
+9.2	2372	43,680	checked	tems if each had a sound of its own | 545 | 803 | 43,680 |
+9.2	2373	696	checked	deaths the cards leave out, and the fight frame | 696 | 867 | 47,960 |
+9.2	2373	867	checked	 the cards leave out, and the fight frame | 696 | 867 | 47,960 |
+9.2	2373	47,960	checked	ards leave out, and the fight frame | 696 | 867 | 47,960 |
+9.3	2377	9.3	heading	### 9.3 The reserve for second tries
+9.3	2379	25	checked	- PROPOSAL: 25 of every 100 credits of sound
+9.3	2379	100	checked	- PROPOSAL: 25 of every 100 credits of sound effects are 
+9.3	2380	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026) and `All sales are fin
+9.3	2380	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026) and `All sales are final` (S
+9.3	2380	2	date	se](https://elevenlabs.io/terms-of-use), read Dec 2, 2026). The animal voices of 
+9.3	2380	2026	date	(https://elevenlabs.io/terms-of-use), read Dec 2, 2026). The animal voices of the ni
+9.3	2381	001	the ID of a sound	- A row that is a set of surfaces (B001, M010; `SETS.tsv`) is bought 
+9.3	2381	010	the ID of a sound	- A row that is a set of surfaces (B001, M010; `SETS.tsv`) is bought whole 
+9.3	2381	2	date	d not a variation (ruling of Project Planner, Dec 2, 12:52 PM). So the figures of
+9.3	2381	12	date	ot a variation (ruling of Project Planner, Dec 2, 12:52 PM). So the figures of 9.5
+9.3	2381	52	time of day	a variation (ruling of Project Planner, Dec 2, 12:52 PM). So the figures of 9.5 co
+9.3	2381	9.5	reference to a place	ject Planner, Dec 2, 12:52 PM). So the figures of 9.5 count all seven takes of B001
+9.3	2381	001	the ID of a sound	. So the figures of 9.5 count all seven takes of B001 in `must`; for every other `m
+9.3	2381	4	checked	01 in `must`; for every other `must` sound, takes 4 and up are bought in `should`
+9.3	2381	5.2	reference to a place	st` sound, takes 4 and up are bought in `should` (5.2).
+9.3	2382	10	reference to a place	ost, and only on a sound he has rejected (section 10). A voice that fails twice go
+9.4	2384	9.4	heading	### 9.4 The music line, both ways
+9.4	2386	2	date	id not choose: the music is decided by him on Dec 2, 2026: supplied, 0 credits, n
+9.4	2386	2026	date	not choose: the music is decided by him on Dec 2, 2026: supplied, 0 credits, no musi
+9.4	2386	0	checked	music is decided by him on Dec 2, 2026: supplied, 0 credits, no music is generate
+9.4	2386	1,000	checked	can be read. MEASURED (computed by `budget.py` at 1,000 credits a minute, a PROPOSAL 
+9.4	2386	900	words of a page or a file, in code marks	SAL on the STATED pages; ElevenLabs states `about 900 per minute`, [ElevenLabs, pri
+9.4	2386	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026):
+9.4	2386	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026):
+9.4	2390	11	checked	| must | 11 | 1,260 | 21,000 |
+9.4	2390	1,260	checked	| must | 11 | 1,260 | 21,000 |
+9.4	2390	21,000	checked	| must | 11 | 1,260 | 21,000 |
+9.4	2391	3	checked	| should | 3 | 195 | 3,250 |
+9.4	2391	195	checked	| should | 3 | 195 | 3,250 |
+9.4	2391	3,250	checked	| should | 3 | 195 | 3,250 |
+9.4	2392	4	checked	| could | 4 | 315 | 5,250 |
+9.4	2392	315	checked	| could | 4 | 315 | 5,250 |
+9.4	2392	5,250	checked	| could | 4 | 315 | 5,250 |
+9.4	2393	18	checked	| all | 18 | 1,770 | 29,500 |
+9.4	2393	1,770	checked	| all | 18 | 1,770 | 29,500 |
+9.4	2393	29,500	checked	| all | 18 | 1,770 | 29,500 |
+9.4	2395	2	date	- Supplied by Brandon (decided by him on Dec 2, 2026): 0 credits. No music i
+9.4	2395	2026	date	- Supplied by Brandon (decided by him on Dec 2, 2026): 0 credits. No music is gene
+9.4	2395	0	checked	plied by Brandon (decided by him on Dec 2, 2026): 0 credits. No music is generate
+9.4	2396	29,500	checked	en, a record: generated, one take of every track: 29,500 credits. Two takes of every t
+9.4	2396	59,000	checked	 track: 29,500 credits. Two takes of every track: 59,000 credits. Music has no share h
+9.4	2397	6	checked	- The 6 stingers (S019, S022, S023, S
+9.4	2397	019	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031
+9.4	2397	022	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031): 21 
+9.4	2397	023	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031): 21 second
+9.4	2397	025	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031): 21 seconds toge
+9.4	2397	030	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031): 21 seconds together. 
+9.4	2397	031	the ID of a sound	- The 6 stingers (S019, S022, S023, S025, S030, S031): 21 seconds together. Suppli
+9.4	2397	21	checked	 6 stingers (S019, S022, S023, S025, S030, S031): 21 seconds together. Supplied wi
+9.4	2397	0	checked	is tracks, or cut from them on the build machine: 0 credits. The third way fell a
+9.4	2397	367	checked	d with the music at the same rate, one take each: 367 credits; two takes each: 734 
+9.4	2397	734	checked	rate, one take each: 367 credits; two takes each: 734 (MEASURED: computed by `budge
+9.4	2397	1	reference to a place	gures above). As sound effects they stood in line 1 at 840 credits before the res
+9.4	2397	840	checked	 above). As sound effects they stood in line 1 at 840 credits before the reserve; l
+9.4	2397	1	reference to a place	in line 1 at 840 credits before the reserve; line 1 no longer holds them. STATED:
+9.4	2397	3000	words of a page or a file, in code marks	ATED: a generated piece of music `Must be between 3000ms and 600000ms` ([ElevenLabs,
+9.4	2397	600000	words of a page or a file, in code marks	erated piece of music `Must be between 3000ms and 600000ms` ([ElevenLabs, compose musi
+9.4	2397	2	date	bs.io/docs/api-reference/music/compose), read Dec 2, 2026), so a stinger under 3 
+9.4	2397	2026	date	io/docs/api-reference/music/compose), read Dec 2, 2026), so a stinger under 3 second
+9.4	2397	3	checked	c/compose), read Dec 2, 2026), so a stinger under 3 seconds (S019) is generated a
+9.4	2397	019	the ID of a sound	read Dec 2, 2026), so a stinger under 3 seconds (S019) is generated at 3 seconds an
+9.4	2397	3	checked	 a stinger under 3 seconds (S019) is generated at 3 seconds and cut, and is price
+9.4	2397	22	checked	ated at 3 seconds and cut, and is priced so here (22 seconds generated).
+9.4	2399	2	date	rms](https://elevenlabs.io/music-terms), read Dec 2, 2026):
+9.4	2399	2026	date	](https://elevenlabs.io/music-terms), read Dec 2, 2026):
+9.4	2401	1	list number	1. Music minutes a month, by pl
+9.4	2401	29.5	checked	y plan; a take thrown away counts. The tracks are 29.5 minutes in one take and 59 in
+9.4	2401	59	checked	unts. The tracks are 29.5 minutes in one take and 59 in two. Starter allows 17 min
+9.4	2401	17	checked	minutes in one take and 59 in two. Starter allows 17 minutes a month, Creator 62, 
+9.4	2401	62	checked	n two. Starter allows 17 minutes a month, Creator 62, Pro 304.
+9.4	2401	304	checked	tarter allows 17 minutes a month, Creator 62, Pro 304.
+9.4	2402	2	list number	2. The licence. Generated music
+9.4	2402	500,000	checked	 stay in an Indie Game: one that has earned under 500,000 dollars since release, from a
+9.4	2402	1,000,000	checked	000 dollars since release, from a publisher under 1,000,000 dollars a year. The music pla
+9.4	2402	7	reference to a place	 are for individual use only (`STORES.md` section 7).
+9.5	2404	9.5	heading	### 9.5 The totals and the proposed n
+9.5	2408	726	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,
+9.5	2408	968	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,400 | 
+9.5	2408	57,120	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 
+9.5	2408	14,280	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,0
+9.5	2408	71,400	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,000 | 92,5
+9.5	2408	71,500	checked	| must | 726 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,000 | 92,500 |
+9.5	2408	11	checked	| 726 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,000 | 92,500 |
+9.5	2408	21,000	checked	 | 968 | 57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,000 | 92,500 |
+9.5	2408	92,500	checked	57,120 | 14,280 | 71,400 | 71,500 | 11 | 21,000 | 92,500 |
+9.5	2409	1261	checked	| must and should | 1261 | 1851 | 106,640 | 26,660 | 1
+9.5	2409	1851	checked	| must and should | 1261 | 1851 | 106,640 | 26,660 | 133,300 
+9.5	2409	106,640	checked	| must and should | 1261 | 1851 | 106,640 | 26,660 | 133,300 | 133,500 
+9.5	2409	26,660	checked	| must and should | 1261 | 1851 | 106,640 | 26,660 | 133,300 | 133,500 | 14 | 24
+9.5	2409	133,300	checked	ust and should | 1261 | 1851 | 106,640 | 26,660 | 133,300 | 133,500 | 14 | 24,250 | 158
+9.5	2409	133,500	checked	ould | 1261 | 1851 | 106,640 | 26,660 | 133,300 | 133,500 | 14 | 24,250 | 158,000 |
+9.5	2409	14	checked	1 | 1851 | 106,640 | 26,660 | 133,300 | 133,500 | 14 | 24,250 | 158,000 |
+9.5	2409	24,250	checked	851 | 106,640 | 26,660 | 133,300 | 133,500 | 14 | 24,250 | 158,000 |
+9.5	2409	158,000	checked	,640 | 26,660 | 133,300 | 133,500 | 14 | 24,250 | 158,000 |
+9.5	2410	1332	checked	| all three tiers | 1332 | 1966 | 117,000 | 29,250 | 1
+9.5	2410	1966	checked	| all three tiers | 1332 | 1966 | 117,000 | 29,250 | 146,250 
+9.5	2410	117,000	checked	| all three tiers | 1332 | 1966 | 117,000 | 29,250 | 146,250 | 146,500 
+9.5	2410	29,250	checked	| all three tiers | 1332 | 1966 | 117,000 | 29,250 | 146,250 | 146,500 | 18 | 29
+9.5	2410	146,250	checked	ll three tiers | 1332 | 1966 | 117,000 | 29,250 | 146,250 | 146,500 | 18 | 29,500 | 176
+9.5	2410	146,500	checked	iers | 1332 | 1966 | 117,000 | 29,250 | 146,250 | 146,500 | 18 | 29,500 | 176,000 |
+9.5	2410	18	checked	2 | 1966 | 117,000 | 29,250 | 146,250 | 146,500 | 18 | 29,500 | 176,000 |
+9.5	2410	29,500	checked	966 | 117,000 | 29,250 | 146,250 | 146,500 | 18 | 29,500 | 176,000 |
+9.5	2410	176,000	checked	,000 | 29,250 | 146,250 | 146,500 | 18 | 29,500 | 176,000 |
+9.5	2412	968	checked	The calls of `must` (968) are fewer than the takes of 
+9.5	2412	1,000	checked	968) are fewer than the takes of the `must` rows (1,000): takes 4 and 5 of a `must` s
+9.5	2412	4	checked	 than the takes of the `must` rows (1,000): takes 4 and 5 of a `must` sound with 
+9.5	2412	5	checked	the takes of the `must` rows (1,000): takes 4 and 5 of a `must` sound with five t
+9.5	2412	5.2	reference to a place	st` sound with five takes are bought in `should` (5.2).
+9.5	2414	86	checked	e sound only. MEASURED (computed by `budget.py`): 86 sounds, 109 takes, 5,400 cred
+9.5	2414	109	checked	y. MEASURED (computed by `budget.py`): 86 sounds, 109 takes, 5,400 credits before t
+9.5	2414	5,400	checked	 (computed by `budget.py`): 86 sounds, 109 takes, 5,400 credits before the reserve.
+9.5	2416	27	date	The list of Nov 27 beside this one. STATED (`res
+9.5	2416	2	words of a page or a file, in code marks	of Nov 27 beside this one. STATED (`research/round2/sound_asset_list.md`, `## Sou
+9.5	2416	31	reference to a place	nd2/sound_asset_list.md`, `## Source split`, line 31, and the totals table, lines 
+9.5	2416	154	reference to a place	urce split`, line 31, and the totals table, lines 154 to 158): that list had 193 cu
+9.5	2416	158	reference to a place	lit`, line 31, and the totals table, lines 154 to 158): that list had 193 cue IDs, 
+9.5	2416	193	checked	he totals table, lines 154 to 158): that list had 193 cue IDs, of which 49 were pai
+9.5	2416	49	checked	 154 to 158): that list had 193 cue IDs, of which 49 were paid candidates to be ge
+9.5	2416	67.0	checked	of which 49 were paid candidates to be generated (67.0 seconds) and 144 were `free-l
+9.5	2416	144	checked	aid candidates to be generated (67.0 seconds) and 144 were `free-library cues or lo
+9.5	2416	31	reference to a place	4 were `free-library cues or local recipes` (line 31); its totals with a reserve o
+9.5	2416	3,216	checked	 31); its totals with a reserve of one fifth were 3,216 credits at the set-length rat
+9.5	2416	11,760	checked	fth were 3,216 credits at the set-length rate and 11,760 at 200 a call. This list gene
+9.5	2416	200	checked	,216 credits at the set-length rate and 11,760 at 200 a call. This list generates e
+9.5	2416	1,332	checked	0 at 200 a call. This list generates every sound, 1,332 of them, because one source g
+9.5	2416	5.1	reference to a place	mple by ear, and the rights are then one licence (5.1). That is why the number is l
+9.5	2418	500	checked	Rounded up means to the next 500 credits, so that the number i
+9.5	2420	146,500	checked	PROPOSAL, one number: 146,500 credits for the sound effects
+9.5	2420	71,500	checked	s, with the reserve. The same for `must` alone is 71,500, and for `must` and `should` 
+9.5	2420	133,500	checked	ust` alone is 71,500, and for `must` and `should` 133,500. The music is supplied and ad
+9.5	2420	0	checked	 `should` 133,500. The music is supplied and adds 0 (decided by him on Dec 2, 202
+9.5	2420	2	date	sic is supplied and adds 0 (decided by him on Dec 2, 2026). For the record, had i
+9.5	2420	2026	date	 is supplied and adds 0 (decided by him on Dec 2, 2026). For the record, had it been
+9.5	2420	176,000	checked	it been generated too, the number would have been 176,000.
+9.5	2422	3,000	checked	OPOSAL of Project Planner; his to take or leave): 3,000 credits pays for the 28 calls
+9.5	2422	28	checked	his to take or leave): 3,000 credits pays for the 28 calls of the first minute of 
+9.5	2422	2,560	checked	ays for the 28 calls of the first minute of play (2,560 credits, MEASURED: computed) 
+9.5	2422	5	checked	g gate. Under a number that pays for `must` only, 5 of its calls are `should` sou
+9.5	2422	200	checked	 `must` only, 5 of its calls are `should` sounds (200 credits, MEASURED: computed) 
+9.5	2424	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026; Brandon's own plan is 
+9.5	2424	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026; Brandon's own plan is UNKNOW
+9.5	2428	6	checked	| Starter | $6 | 30,000 | 488% | 587% |
+9.5	2428	30,000	checked	| Starter | $6 | 30,000 | 488% | 587% |
+9.5	2428	488	checked	| Starter | $6 | 30,000 | 488% | 587% |
+9.5	2428	587	checked	| Starter | $6 | 30,000 | 488% | 587% |
+9.5	2429	22	checked	| Creator | $22 | 121,000 | 121% | 145% |
+9.5	2429	121,000	checked	| Creator | $22 | 121,000 | 121% | 145% |
+9.5	2429	121	checked	| Creator | $22 | 121,000 | 121% | 145% |
+9.5	2429	145	checked	| Creator | $22 | 121,000 | 121% | 145% |
+9.5	2430	99	checked	| Pro | $99 | 600,000 | 24% | 29% |
+9.5	2430	600,000	checked	| Pro | $99 | 600,000 | 24% | 29% |
+9.5	2430	24	checked	| Pro | $99 | 600,000 | 24% | 29% |
+9.5	2430	29	checked	| Pro | $99 | 600,000 | 24% | 29% |
+9.5	2431	299	checked	| Scale | $299 | 1,800,000 | 8% | 10% |
+9.5	2431	1,800,000	checked	| Scale | $299 | 1,800,000 | 8% | 10% |
+9.5	2431	8	checked	| Scale | $299 | 1,800,000 | 8% | 10% |
+9.5	2431	10	checked	| Scale | $299 | 1,800,000 | 8% | 10% |
+9.6	2433	9.6	heading	### 9.6 What the same list costs if t
+9.6	2439	57,120	checked	| must | 57,120 | 45,232 | 11,308 |
+9.6	2439	45,232	checked	| must | 57,120 | 45,232 | 11,308 |
+9.6	2439	11,308	checked	| must | 57,120 | 45,232 | 11,308 |
+9.6	2440	106,640	checked	| must and should | 106,640 | 81,572 | 20,393 |
+9.6	2440	81,572	checked	| must and should | 106,640 | 81,572 | 20,393 |
+9.6	2440	20,393	checked	| must and should | 106,640 | 81,572 | 20,393 |
+9.6	2441	117,000	checked	| all three tiers | 117,000 | 90,380 | 22,595 |
+9.6	2441	90,380	checked	| all three tiers | 117,000 | 90,380 | 22,595 |
+9.6	2441	22,595	checked	| all three tiers | 117,000 | 90,380 | 22,595 |
+9.6	2443	9.1	reference to a place	The last column is the one outside test named in 9.1. It is shown so that the size
+9.7	2445	9.7	heading	### 9.7 What is UNKNOWN until the fir
+9.7	2447	1	list number	1. His plan. It decides whether
+9.7	2448	2	list number	2. The real charge for a second
+9.7	2448	40	checked	n his account, by the API, with the newest model: 40 as published, about 10 as rep
+9.7	2448	10	checked	PI, with the newest model: 40 as published, about 10 as reported, or another numbe
+9.7	2449	3	list number	3. How a part of a second is ch
+9.7	2450	4	list number	4. Whether a loop costs more (o
+9.7	2451	5	list number	5. The real charge for a minute
+9.7	2451	2	date	ded: no music is generated (decided by him on Dec 2, 2026).
+9.7	2451	2026	date	: no music is generated (decided by him on Dec 2, 2026).
+9.7	2452	6	list number	6. How any sound sounds. A mode
+9.7	2454	10.1	reference to a place	 the measured rate before the third call (section 10.1, point 3). One measured call 
+9.7	2454	3	reference to a place	d rate before the third call (section 10.1, point 3). One measured call proves th
+10	2456	10	heading	## 10. How the credits are spent
+10	2458	17	reference to a place	Budget Gate` and `Sound-Effect Order`; house rule 17). What is added to them here 
+10.1	2460	10.1	heading	### 10.1 The gate
+10.1	2462	1	list number	1. No call before his number. U
+10.1	2462	17	reference to a place	ame, no call is made, not even a test (house rule 17). His number, his words and t
+10.1	2462	2	date	he first batch is the test he asked for (HIS, Dec 2, 2026, 2:00 PM MT; section 2)
+10.1	2462	2026	date	first batch is the test he asked for (HIS, Dec 2, 2026, 2:00 PM MT; section 2); the 
+10.1	2462	2	time of day	batch is the test he asked for (HIS, Dec 2, 2026, 2:00 PM MT; section 2); the fir
+10.1	2462	00	time of day	tch is the test he asked for (HIS, Dec 2, 2026, 2:00 PM MT; section 2); the first 
+10.1	2462	2	reference to a place	 asked for (HIS, Dec 2, 2026, 2:00 PM MT; section 2); the first number proposed f
+10.1	2462	3,000	checked	; section 2); the first number proposed for it is 3,000 credits (PROPOSAL of Project 
+10.1	2463	2	list number	2. A key for this game alone, w
+10.1	2463	2	date	t music: none is generated, decided by him on Dec 2, 2026), with its own credit l
+10.1	2463	2026	date	usic: none is generated, decided by him on Dec 2, 2026), with its own credit limit s
+10.1	2463	2	date	rence/service-accounts/api-keys/update), read Dec 2, 2026). So the cap holds even
+10.1	2463	2026	date	ce/service-accounts/api-keys/update), read Dec 2, 2026). So the cap holds even if a 
+10.1	2464	3	list number	3. The first two calls are meas
+10.1	2464	2	date	eference/text-to-sound-effects/convert), read Dec 2, 2026) and from the account's
+10.1	2464	2026	date	rence/text-to-sound-effects/convert), read Dec 2, 2026) and from the account's used 
+10.1	2465	4	list number	4. A fixed list. The script gen
+10.2	2467	10.2	heading	### 10.2 The order
+10.2	2469	2	date	s spent like this (ruling of Project Planner, Dec 2, 12:40 PM): the list is first
+10.2	2469	12	date	pent like this (ruling of Project Planner, Dec 2, 12:40 PM): the list is first cut
+10.2	2469	40	time of day	t like this (ruling of Project Planner, Dec 2, 12:40 PM): the list is first cut to
+10.2	2475	1	checked	| first batch: the first minute of play in land 1 | 28 | 2,560 | 2,560 |
+10.2	2475	28	checked	first batch: the first minute of play in land 1 | 28 | 2,560 | 2,560 |
+10.2	2475	2,560	checked	 batch: the first minute of play in land 1 | 28 | 2,560 | 2,560 |
+10.2	2475	2,560	checked	the first minute of play in land 1 | 28 | 2,560 | 2,560 |
+10.2	2476	709	checked	| first take, must | 709 | 44,480 | 47,040 |
+10.2	2476	44,480	checked	| first take, must | 709 | 44,480 | 47,040 |
+10.2	2476	47,040	checked	| first take, must | 709 | 44,480 | 47,040 |
+10.2	2477	530	checked	| first take, should | 530 | 32,560 | 79,600 |
+10.2	2477	32,560	checked	| first take, should | 530 | 32,560 | 79,600 |
+10.2	2477	79,600	checked	| first take, should | 530 | 32,560 | 79,600 |
+10.2	2478	76	checked	| first take, could | 76 | 8,480 | 88,080 |
+10.2	2478	8,480	checked	| first take, could | 76 | 8,480 | 88,080 |
+10.2	2478	88,080	checked	| first take, could | 76 | 8,480 | 88,080 |
+10.2	2479	2	checked	| take 2, must | 176 | 7,880 | 95,960 
+10.2	2479	176	checked	| take 2, must | 176 | 7,880 | 95,960 |
+10.2	2479	7,880	checked	| take 2, must | 176 | 7,880 | 95,960 |
+10.2	2479	95,960	checked	| take 2, must | 176 | 7,880 | 95,960 |
+10.2	2480	2	checked	| take 2, should | 213 | 11,280 | 107,
+10.2	2480	213	checked	| take 2, should | 213 | 11,280 | 107,240 |
+10.2	2480	11,280	checked	| take 2, should | 213 | 11,280 | 107,240 |
+10.2	2480	107,240	checked	| take 2, should | 213 | 11,280 | 107,240 |
+10.2	2481	2	checked	| take 2, could | 33 | 1,640 | 108,880
+10.2	2481	33	checked	| take 2, could | 33 | 1,640 | 108,880 |
+10.2	2481	1,640	checked	| take 2, could | 33 | 1,640 | 108,880 |
+10.2	2481	108,880	checked	| take 2, could | 33 | 1,640 | 108,880 |
+10.2	2482	3	checked	| take 3, must | 60 | 2,400 | 111,280 
+10.2	2482	60	checked	| take 3, must | 60 | 2,400 | 111,280 |
+10.2	2482	2,400	checked	| take 3, must | 60 | 2,400 | 111,280 |
+10.2	2482	111,280	checked	| take 3, must | 60 | 2,400 | 111,280 |
+10.2	2483	3	checked	| take 3, should | 59 | 2,440 | 113,72
+10.2	2483	59	checked	| take 3, should | 59 | 2,440 | 113,720 |
+10.2	2483	2,440	checked	| take 3, should | 59 | 2,440 | 113,720 |
+10.2	2483	113,720	checked	| take 3, should | 59 | 2,440 | 113,720 |
+10.2	2484	3	checked	| take 3, could | 6 | 240 | 113,960 |
+10.2	2484	6	checked	| take 3, could | 6 | 240 | 113,960 |
+10.2	2484	240	checked	| take 3, could | 6 | 240 | 113,960 |
+10.2	2484	113,960	checked	| take 3, could | 6 | 240 | 113,960 |
+10.2	2485	4	checked	| take 4, should | 38 | 1,520 | 115,48
+10.2	2485	38	checked	| take 4, should | 38 | 1,520 | 115,480 |
+10.2	2485	1,520	checked	| take 4, should | 38 | 1,520 | 115,480 |
+10.2	2485	115,480	checked	| take 4, should | 38 | 1,520 | 115,480 |
+10.2	2486	5	checked	| take 5, should | 38 | 1,520 | 117,00
+10.2	2486	38	checked	| take 5, should | 38 | 1,520 | 117,000 |
+10.2	2486	1,520	checked	| take 5, should | 38 | 1,520 | 117,000 |
+10.2	2486	117,000	checked	| take 5, should | 38 | 1,520 | 117,000 |
+10.2	2489	001	the ID of a sound	- A set of surfaces (the rows of `SETS.tsv`: B001, seven walls; M010, six groun
+10.2	2489	010	the ID of a sound	aces (the rows of `SETS.tsv`: B001, seven walls; M010, six grounds) is bought whole
+10.2	2489	2	date	ter its first one (ruling of Project Planner, Dec 2, 1:07 PM, on a PROPOSAL of th
+10.2	2489	1	date	 its first one (ruling of Project Planner, Dec 2, 1:07 PM, on a PROPOSAL of the n
+10.2	2489	07	time of day	ts first one (ruling of Project Planner, Dec 2, 1:07 PM, on a PROPOSAL of the numb
+10.2	2491	10.4	reference to a place	the reserve, and only after Brandon has listened (10.4).
+10.2	2492	10.4	reference to a place	- The first batch stands before all of it (10.4), as a stage of its own, the 
+10.2	2492	5	checked	istening gate. It is the first minute of play, so 5 of its 28 calls are `should` 
+10.2	2492	28	checked	gate. It is the first minute of play, so 5 of its 28 calls are `should` sounds tha
+10.2	2493	9.5	reference to a place	 first cut to the tiers that the number pays for (9.5), `could` first and then `sho
+10.2	2493	4	reference to a place	 first take of a `should` sound. The skill's step 4, `Second takes of failed item
+10.2	2493	9	reference to a place	SURED (computed by `budget.py`, `BUDGET.txt` part 9): a number for must buys 968 
+10.2	2493	968	checked	py`, `BUDGET.txt` part 9): a number for must buys 968 calls, 57,120 credits, and a 
+10.2	2493	57,120	checked	T.txt` part 9): a number for must buys 968 calls, 57,120 credits, and a reserve of 14,
+10.2	2493	14,280	checked	 buys 968 calls, 57,120 credits, and a reserve of 14,280; a number for must and should
+10.2	2493	1,851	checked	erve of 14,280; a number for must and should buys 1,851 calls, 106,640 credits, and a
+10.2	2493	106,640	checked	0; a number for must and should buys 1,851 calls, 106,640 credits, and a reserve of 26,
+10.2	2493	26,660	checked	ys 1,851 calls, 106,640 credits, and a reserve of 26,660; a number for all three tiers
+10.2	2493	1,966	checked	erve of 26,660; a number for all three tiers buys 1,966 calls, 117,000 credits, and a
+10.2	2493	117,000	checked	0; a number for all three tiers buys 1,966 calls, 117,000 credits, and a reserve of 29,
+10.2	2493	29,250	checked	ys 1,966 calls, 117,000 credits, and a reserve of 29,250. The first batch is made whol
+10.2	2493	5	checked	a tier whole: under a number for `must` alone its 5 calls of tier `should` (200 c
+10.2	2493	200	checked	er for `must` alone its 5 calls of tier `should` (200 credits) come out of the rese
+10.2	2494	2	date	between two tiers (ruling of Project Planner, Dec 2, 12:40 PM): what is left afte
+10.2	2494	12	date	ween two tiers (ruling of Project Planner, Dec 2, 12:40 PM): what is left after th
+10.2	2494	40	time of day	n two tiers (ruling of Project Planner, Dec 2, 12:40 PM): what is left after the w
+10.2	2494	9.3	reference to a place	ith their reserve at the same share of a quarter (9.3). A number that pays for no t
+10.2	2494	28	checked	 the first batch first, out of the number itself (28 calls, 2,560 credits), and wh
+10.2	2494	2,560	checked	 batch first, out of the number itself (28 calls, 2,560 credits), and what is left bu
+10.2	2494	2	date	serve (PROPOSAL of Project Planner, ruling of Dec 2, 1:51 PM). A set of surfaces 
+10.2	2494	1	date	ve (PROPOSAL of Project Planner, ruling of Dec 2, 1:51 PM). A set of surfaces is 
+10.2	2494	51	time of day	 (PROPOSAL of Project Planner, ruling of Dec 2, 1:51 PM). A set of surfaces is nev
+10.2	2494	100,000	checked	ample only and not a proposed number: a number of 100,000 credits pays for must whole (
+10.2	2494	968	checked	 a number of 100,000 credits pays for must whole (968 calls, 57,120 credits, reserv
+10.2	2494	57,120	checked	f 100,000 credits pays for must whole (968 calls, 57,120 credits, reserve 14,280); the
+10.2	2494	14,280	checked	or must whole (968 calls, 57,120 credits, reserve 14,280); the 28,600 left buy the fir
+10.2	2494	28,600	checked	 (968 calls, 57,120 credits, reserve 14,280); the 28,600 left buy the first takes of 3
+10.2	2494	354	checked	e 14,280); the 28,600 left buy the first takes of 354 `should` sounds in the order 
+10.2	2494	22,800	checked	 of 354 `should` sounds in the order of the list (22,800 credits, reserve 5,700); 100 
+10.2	2494	5,700	checked	in the order of the list (22,800 credits, reserve 5,700); 100 credits stay unspent; 5
+10.2	2494	100	checked	rder of the list (22,800 credits, reserve 5,700); 100 credits stay unspent; 5 calls
+10.2	2494	5	checked	redits, reserve 5,700); 100 credits stay unspent; 5 calls of the first batch (200
+10.2	2494	200	checked	credits stay unspent; 5 calls of the first batch (200 credits) are outside the tier
+10.3	2496	10.3	heading	### 10.3 The rules while spending
+10.3	2498	1	list number	1. One call at a time, and no a
+10.3	2499	2	list number	2. No sound is generated twice 
+10.3	2499	2	date	pricing](https://elevenlabs.io/pricing), read Dec 2, 2026): a take that is thrown
+10.3	2499	2026	date	cing](https://elevenlabs.io/pricing), read Dec 2, 2026): a take that is thrown away 
+10.3	2500	3	list number	3. A ceiling for every sound: i
+10.3	2501	4	list number	4. Free fixes first. A sound th
+10.3	2502	5	list number	5. A second try changes the des
+10.3	2502	2	date	eference/text-to-sound-effects/convert), read Dec 2, 2026).
+10.3	2502	2026	date	rence/text-to-sound-effects/convert), read Dec 2, 2026).
+10.3	2503	6	list number	6. The ledger has one line for 
+10.3	2503	4	reference to a place	he tool are on every line, as `STORES.md` section 4 asks. The budget is never jud
+10.3	2503	2	reference to a place	h his films share (STATED, film-sound skill, rule 2).
+10.3	2504	7	list number	7. Every status message says th
+10.3	2504	17	reference to a place	 says the credits used out of the cap (house rule 17).
+10.3	2505	8	list number	8. If the next call would pass 
+10.3	2505	5	reference to a place	ce without asking (STATED, film-sound skill, rule 5).
+10.4	2507	10.4	heading	### 10.4 When Brandon listens
+10.4	2513	1	list number	1. The first minute of play. Th
+10.4	2513	1	reference to a place	player hears in the first minute of a run in land 1 (the gallop, the Greatsword a
+10.4	2513	1	reference to a place	(the gallop, the Greatsword and its hit, the land 1 bodies struck and falling, th
+10.4	2513	28	checked	ls are marked in `ORDER.tsv` as the first batch): 28 calls, 2,560 credits. He hear
+10.4	2513	2,560	checked	ked in `ORDER.tsv` as the first batch): 28 calls, 2,560 credits. He hears them on a p
+10.4	2514	2	list number	2. The first finished land: eve
+10.4	2514	1	reference to a place	d: every `must` sound, and all the sounds of land 1.
+10.4	2515	3	list number	3. The whole game before the fi
+11	2519	11	heading	## 11. What is cut, and what is sti
+11.1	2521	11.1	heading	### 11.1 What has no sound, on purpose
+11.1	2523	4.1	reference to a place	- No spoken words (section 4.1).
+11.1	2524	5.4	reference to a place	age, for the counters of the HUD, or under an ad (5.4, 5.8).
+11.1	2524	5.8	reference to a place	for the counters of the HUD, or under an ad (5.4, 5.8).
+11.1	2525	5.8	reference to a place	- No touch feedback of the phone in this list (5.8).
+11.1	2526	20	checked	 for two regular enemies: the Night Owlkin (entry 20) and the Gloam Hound (entry 7
+11.1	2526	74	checked	ight Owlkin (entry 20) and the Gloam Hound (entry 74). STATED (`ENEMIES-rosters.md
+11.1	2526	213	checked	d (entry 74). STATED (`ENEMIES-rosters.md`, lines 213 and 727): their strike is `si
+11.1	2526	727	checked	 74). STATED (`ENEMIES-rosters.md`, lines 213 and 727): their strike is `silent`. T
+11.1	2527	29	checked	ch with its reason (MEASURED from `coverage.tsv`: 29 things are left out, the 5 ev
+11.1	2527	5	checked	 from `coverage.tsv`: 29 things are left out, the 5 events of this table and the 
+11.1	2527	24	checked	 are left out, the 5 events of this table and the 24 named members that stand unde
+11.1	2531	6	reference to a place	n its moving frame | GAME-PLAN-systems.md section 6 Evolution and fusion (line 31
+11.1	2531	310	reference to a place	N-systems.md section 6 Evolution and fusion (line 310) | the readers propose silenc
+11.1	2532	7	words of a page or a file, in code marks	 in | ENEMIES-behaviours.md, `#### Fae Glamour, LA7 Flanker, Skirmisher and Split
+11.1	2532	595	reference to a place	LA7 Flanker, Skirmisher and Splitter`, Tell (line 595): `GlamourAppear` 0.25 s | th
+11.1	2532	0.25	checked	r and Splitter`, Tell (line 595): `GlamourAppear` 0.25 s | the false copy appears in
+11.1	2532	11	time of day	0.25 s | the false copy appears in silence (lead, 11:18 AM); its pop has a sound |
+11.1	2532	18	time of day	5 s | the false copy appears in silence (lead, 11:18 AM); its pop has a sound |
+11.1	2533	7	reference to a place	| LA7 Gloaming Glade land rule, Fae
+11.1	2533	0.25	checked	 land rule, Fae Glamour: a false copy threads in (0.25 s) | game-plan/ENEMIES-behavi
+11.1	2533	7	words of a page or a file, in code marks	e-plan/ENEMIES-behaviours.md `#### Fae Glamour, LA7 Flanker, Skirmisher and Split
+11.1	2533	592	reference to a place	amour, LA7 Flanker, Skirmisher and Splitter` line 592 (`GlamourAppear` 0.25 s) | th
+11.1	2533	0.25	checked	kirmisher and Splitter` line 592 (`GlamourAppear` 0.25 s) | the false copy appears i
+11.1	2533	11	time of day	.25 s) | the false copy appears in silence (lead, 11:18 AM); its pop has a sound |
+11.1	2533	18	time of day	 s) | the false copy appears in silence (lead, 11:18 AM); its pop has a sound |
+11.1	2534	1	reference to a place	rkers change during play | SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), S
+11.1	2534	2	reference to a place	 change during play | SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen
+11.1	2534	1	reference to a place	hange during play | SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3
+11.1	2534	2	reference to a place	g play | SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), 
+11.1	2534	18	reference to a place	y | SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), Compar
+11.1	2534	1	reference to a place	 SCREENS-run.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), Comparis
+11.1	2534	3	reference to a place	n.md, Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), Comparison across t
+11.1	2534	18	reference to a place	 Screen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), Comparison across the thr
+11.1	2534	2	reference to a place	reen 1 (UI2-1), Screen 2 (UI18-1), Screen 3 (UI18-2), Comparison across the three
+11.1	2534	25	reference to a place	I18-2), Comparison across the three HUDs, Screens 25 and 26 | the counters of the 
+11.1	2534	26	reference to a place	 Comparison across the three HUDs, Screens 25 and 26 | the counters of the HUD are
+11.1	2534	11	time of day	nd 26 | the counters of the HUD are silent (lead, 11:18 AM); the pickup and hurt s
+11.1	2534	18	time of day	26 | the counters of the HUD are silent (lead, 11:18 AM); the pickup and hurt soun
+11.1	2535	11	reference to a place	 travels round its frame | SCREENS-run.md, Screen 11 (UI14-3) | the run reader pro
+11.1	2535	14	reference to a place	ls round its frame | SCREENS-run.md, Screen 11 (UI14-3) | the run reader proposes 
+11.1	2535	3	reference to a place	round its frame | SCREENS-run.md, Screen 11 (UI14-3) | the run reader proposes si
+11.2	2537	11.2	heading	### 11.2 What the plan does not yet sa
+11.2	2541	1	list number	1. A warning sound for low heal
+11.2	2542	2	list number	2. The death of a boss that is 
+11.2	2543	3	list number	3. Where the player sees the la
+11.2	2543	5.9	reference to a place	ds are in group W; a sound with no picture breaks 5.9 until the picture exists. The
+11.2	2543	026	the ID of a sound	 breaks 5.9 until the picture exists. The block (W026, `must`) and the shield ready
+11.2	2543	027	the ID of a sound	block (W026, `must`) and the shield ready again (W027, `should`) keep their tiers (
+11.2	2543	2	date	 keep their tiers (ruling of Project Planner, Dec 2, 12:40 PM): this is a gap of 
+11.2	2543	12	date	ep their tiers (ruling of Project Planner, Dec 2, 12:40 PM): this is a gap of the 
+11.2	2543	40	time of day	their tiers (ruling of Project Planner, Dec 2, 12:40 PM): this is a gap of the pla
+11.2	2544	4	list number	4. The text of the ending and o
+11.2	2544	7	reference to a place	 lengths of their music are placeholders (section 7).
+11.2	2545	5	list number	5. The horn: line 59 of `ENEMIE
+11.2	2545	59	reference to a place	5. The horn: line 59 of `ENEMIES-bosses.md` keeps 
+11.2	2545	490	reference to a place	sses.md` keeps the horn for the warning, yet line 490 gives the Warlord three short
+11.2	2545	4.1	reference to a place	s. The list reads the two lines together (section 4.1, rule 4): the low, long war h
+11.2	2545	4	reference to a place	t reads the two lines together (section 4.1, rule 4): the low, long war horn is t
+11.2	2546	6	list number	6. One horn for each land (the 
+11.2	2547	7	list number	7. Touch feedback on a phone. S
+11.2	2547	513	words of a page or a file, in code marks	ong what the phone's one doorway does (`rulings/LR513.md`, line 103; `STORES.md`, l
+11.2	2547	103	reference to a place	hone's one doorway does (`rulings/LR513.md`, line 103; `STORES.md`, lines 171 and 3
+11.2	2547	171	reference to a place	(`rulings/LR513.md`, line 103; `STORES.md`, lines 171 and 359), and `vibration` amo
+11.2	2547	359	reference to a place	s/LR513.md`, line 103; `STORES.md`, lines 171 and 359), and `vibration` among the s
+11.2	2547	777	reference to a place	een in another game (`GAME-PLAN-systems.md`, line 777, row D49). Its own setting, `
+11.2	2547	49	checked	ther game (`GAME-PLAN-systems.md`, line 777, row D49). Its own setting, `gamepad_v
+11.2	2547	53	reference to a place	s the controller's (`GAME-PLAN-settings.md`, line 53). MEASURED by a search of the
+11.2	2547	5.8	reference to a place	n a phone. It is not a sound and has no row here (5.8).
+11.2	2548	8	list number	8. The labels of the two slider
+11.2	2548	541	reference to a place	 the two sliders. STATED: `SCREENS-menus.md` line 541 has `Music` and `Effects`; th
+11.2	2548	642	reference to a place	 and `Effects volume` (`GAME-PLAN-text.md`, lines 642 and 643; `GAME-PLAN-settings.
+11.2	2548	643	reference to a place	fects volume` (`GAME-PLAN-text.md`, lines 642 and 643; `GAME-PLAN-settings.md`, lin
+11.2	2548	29	reference to a place	lines 642 and 643; `GAME-PLAN-settings.md`, lines 29 and 30). The text keys hold; 
+11.2	2548	30	reference to a place	42 and 643; `GAME-PLAN-settings.md`, lines 29 and 30). The text keys hold; this fi
+11.2	2549	9	list number	9. The file `boss-cards/LA8-daw
+11.2	2549	8	words of a page or a file, in code marks	9. The file `boss-cards/LA8-dawnreach-terrace.md` carries
+11.2	2549	5	checked	d that the plan calls Highdawn Terrace. MEASURED: 5 files of the plan at commit 5
+11.2	2549	5	the name of a commit	 Terrace. MEASURED: 5 files of the plan at commit 5cf695e2 (`PLAN.md`, `README.md
+11.2	2549	695	the name of a commit	rrace. MEASURED: 5 files of the plan at commit 5cf695e2 (`PLAN.md`, `README.md` and
+11.2	2549	2	the name of a commit	e. MEASURED: 5 files of the plan at commit 5cf695e2 (`PLAN.md`, `README.md` and t
+11.2	2550	10	list number	10. The 24 regular enemies of la
+11.2	2550	24	checked	10. The 24 regular enemies of lands 7 an
+11.2	2550	7	reference to a place	10. The 24 regular enemies of lands 7 and 8 are not drawn yet (`PRO
+11.2	2550	8	reference to a place	10. The 24 regular enemies of lands 7 and 8 are not drawn yet (`PROPOSAL,
+11.2	2551	11	list number	11. Known limits of the boss and
+11.2	2551	10	reference to a place	ader, `elite_boss_sound_reader/NOTES.md`, section 10, point 8; none holds the list
+11.2	2551	8	reference to a place	te_boss_sound_reader/NOTES.md`, section 10, point 8; none holds the list). (a) ST
+11.2	2551	524	reference to a place	 the list). (a) STATED (`ENEMIES-bosses.md`, line 524 and line 455): the row of gua
+11.2	2551	455	reference to a place	a) STATED (`ENEMIES-bosses.md`, line 524 and line 455): the row of guards of W4 doe
+11.2	2551	4	the kit code of an attack	d`, line 524 and line 455): the row of guards of W4 does hurt along the row, and 
+11.2	2551	3	the kit code of an attack	s of W4 does hurt along the row, and the band of S3 gives a Graze, so W4 and S3 a
+11.2	2551	4	the kit code of an attack	ng the row, and the band of S3 gives a Graze, so W4 and S3 are more than calls fo
+11.2	2551	3	the kit code of an attack	row, and the band of S3 gives a Graze, so W4 and S3 are more than calls for helpe
+11.2	2551	4	the kit code of an attack	y have no strike sound, and what is heard is the W4 tell and the S3 shriek. MEASU
+11.2	2551	3	the kit code of an attack	 sound, and what is heard is the W4 tell and the S3 shriek. MEASURED by the reade
+11.2	2551	9	checked	4 tell and the S3 shriek. MEASURED by the reader: 9 of the 15 helper-call attacks
+11.2	2551	15	checked	d the S3 shriek. MEASURED by the reader: 9 of the 15 helper-call attacks are W4 or
+11.2	2551	4	the kit code of an attack	 the reader: 9 of the 15 helper-call attacks are W4 or S3. (b) The kit attack M3 
+11.2	2551	3	the kit code of an attack	eader: 9 of the 15 helper-call attacks are W4 or S3. (b) The kit attack M3 stands
+11.2	2551	3	the kit code of an attack	er-call attacks are W4 or S3. (b) The kit attack M3 stands in two shared strike r
+11.2	2551	3	checked	tands in two shared strike rows (leap and spill), 3 attacks. (c) The match of a s
+11.2	2551	24	checked	rike pose asks for a sound unlike its kind's. The 24 giants are outside the measur
+11.2	2551	192	checked	ts kind's. The 24 giants are outside the measured 192 attacks. (d) The words of the
+11.2	2552	12	list number	12. A tell sound that is shorter
+11.2	2552	5.4	reference to a place	shorter than its tell: closed by the tell rule of 5.4 (ruling of Project Planner, D
+11.2	2552	2	date	 tell rule of 5.4 (ruling of Project Planner, Dec 2, 12:40 PM). MEASURED by the c
+11.2	2552	12	date	ll rule of 5.4 (ruling of Project Planner, Dec 2, 12:40 PM). MEASURED by the cover
+11.2	2552	40	time of day	rule of 5.4 (ruling of Project Planner, Dec 2, 12:40 PM). MEASURED by the coverage
+11.2	2552	12	time of day	c 2, 12:40 PM). MEASURED by the coverage checker (12:10 PM, `sound_coverage_checke
+11.2	2552	10	time of day	, 12:40 PM). MEASURED by the coverage checker (12:10 PM, `sound_coverage_checker/f
+11.2	2552	12	checked	r (12:10 PM, `sound_coverage_checker/flags.tsv`): 12 tell sounds are under 0.6 of 
+11.2	2552	0.6	checked	age_checker/flags.tsv`): 12 tell sounds are under 0.6 of the tell time their own mo
+11.2	2552	11	checked	f the tell time their own moment gives. MEASURED: 11 of them say in their own mome
+11.2	2552	308	the ID of a sound	of the tell is silent on purpose; the other one (B308) fills its tell in three play
+11.2	2553	13	list number	13. Moments of boss attacks that
+11.2	2553	12	time of day	ader row names. MEASURED by the coverage checker (12:31 PM, fault 21): 4 moments o
+11.2	2553	31	time of day	r row names. MEASURED by the coverage checker (12:31 PM, fault 21): 4 moments of b
+11.2	2553	21	reference to a place	MEASURED by the coverage checker (12:31 PM, fault 21): 4 moments of boss attacks h
+11.2	2553	4	checked	RED by the coverage checker (12:31 PM, fault 21): 4 moments of boss attacks had n
+11.2	2553	4	the kit code of an attack	s attacks had no row on the readers' sheets: the S4 tell of the Crag Wyvern Matri
+11.2	2553	4	the kit code of an attack	Crag Wyvern Matriarch and of the Ember Wyrm, the S4 strike of the Bloodfen Mosqui
+11.2	2553	3	the kit code of an attack	S4 strike of the Bloodfen Mosquito Queen and the S3 strike of the Great Roc. PROP
+11.2	2553	1	the kit code of an attack	txt`) and uses a sound its body already has: the S1 tell or the S1 dive, once for
+11.2	2553	1	the kit code of an attack	a sound its body already has: the S1 tell or the S1 dive, once for each lane, as 
+11.2	2553	4	the kit code of an attack	S1 dive, once for each lane, as the kit says for S4 (STATED, `ENEMIES-bosses.md`,
+11.2	2553	465	reference to a place	it says for S4 (STATED, `ENEMIES-bosses.md`, line 465: `as S1, twice`), and for the
+11.2	2553	1	the kit code of an attack	r S4 (STATED, `ENEMIES-bosses.md`, line 465: `as S1, twice`), and for the Great R
+11.2	2553	3	the kit code of an attack	twice`), and for the Great Roc the scream of the S3 tell, which is longer than th
+11.2	2553	2	date	 For the Great Roc, ruled by Project Planner, Dec 2: it stands under the exceptio
+11.2	2553	5.4	reference to a place	 Planner, Dec 2: it stands under the exception of 5.4. B185 stays at its length (1.
+11.2	2553	185	the ID of a sound	er, Dec 2: it stands under the exception of 5.4. B185 stays at its length (1.2 s on
+11.2	2553	1.2	checked	r the exception of 5.4. B185 stays at its length (1.2 s on a tell of 0.9 s) as one 
+11.2	2553	0.9	checked	5.4. B185 stays at its length (1.2 s on a tell of 0.9 s) as one of the four rows th
+11.2	2553	4	words of a page or a file, in code marks	e at the start of the band (STATED, `boss-cards/LA4-scorched-wastes.md`, line 124
+11.2	2553	124	reference to a place	STATED, `boss-cards/LA4-scorched-wastes.md`, line 124: `piercing scream pose as the
+11.2	2553	3	words of a page or a file, in code marks	astes.md`, line 124: `piercing scream pose as the 3 L shockwave band starts`), so
+11.2	2553	134	reference to a place	her sound for the band (its `Sounds needed`, line 134); none is added and no credit
+11.2	2553	183	the ID of a sound	; none is added and no credit. The takeoff sound B183 follows when the band has fin
+11.2	2554	14	list number	14. Kinds of sound that a game o
+11.2	2554	7	words of a page or a file, in code marks	r (STATED by the coverage checker, `research/round7/reports/sound_coverage_checke
+11.2	2554	4	reference to a place	reports/sound_coverage_checker/CHECK.md`, section 4; Project Planner puts them to
+11.2	2554	1	reference to a place	 for any of them and no credit. Low health: point 1 above. A mark on the clock or
+11.2	2554	57	reference to a place	one rewards: STATED (`GAME-PLAN-systems.md`, line 57): `No ads, energy, daily rewa
+11.2	2554	7	reference to a place	es this one out. Touch feedback on a phone: point 7 above; it is not a sound.
+11.2	2555	15	list number	15. A pack thing that is heard i
+11.2	2555	2	date	figure). PROPOSAL (ruling of Project Planner, Dec 2, 1:22 PM, on a PROPOSAL of th
+11.2	2555	1	date	ure). PROPOSAL (ruling of Project Planner, Dec 2, 1:22 PM, on a PROPOSAL of the c
+11.2	2555	22	time of day	e). PROPOSAL (ruling of Project Planner, Dec 2, 1:22 PM, on a PROPOSAL of the cove
+11.2	2555	14	reference to a place	umber he states then. STATED: `PACKS.md`, section 14, `How a pack is added later`,
+11.2	2555	0	checked	erage checker: the words sound and audio stand on 0 lines of that file). No pack 
+11.2	2556	16	list number	16. What the plan as pushed hold
+11.2	2556	1	time of day	eaders' sheets do not name (the coverage checker, 1:18 PM; ruling of Project Plan
+11.2	2556	18	time of day	ders' sheets do not name (the coverage checker, 1:18 PM; ruling of Project Planner
+11.2	2556	2	date	 checker, 1:18 PM; ruling of Project Planner, Dec 2, 1:22 PM). MEASURED by the co
+11.2	2556	1	date	ecker, 1:18 PM; ruling of Project Planner, Dec 2, 1:22 PM). MEASURED by the cover
+11.2	2556	22	time of day	ker, 1:18 PM; ruling of Project Planner, Dec 2, 1:22 PM). MEASURED by the coverage
+11.2	2556	7	checked	overage.tsv` (the lines are in `src/things.txt`): 7 members are on the map with a
+11.2	2556	017	the ID of a sound	hat stands: `Skip` dimmed on a hand of supplies (U017); the scroll of the list of p
+11.2	2556	008	the ID of a sound	of pack cards and of the tiles of a pack's page (U008); an owned pack thing worn in
+11.2	2556	024	the ID of a sound	worn in the Outfitter and chosen in the Loadout (U024, U025); and `Skip` landing on
+11.2	2556	025	the ID of a sound	n the Outfitter and chosen in the Loadout (U024, U025); and `Skip` landing on the c
+11.2	2556	025	the ID of a sound	t on the reveal of an evolution and of a fusion (R025; STATED, `SCREENS-run.md`, li
+11.2	2556	633	reference to a place	f a fusion (R025; STATED, `SCREENS-run.md`, lines 633 and 677, LR495: `lands on the
+11.2	2556	677	reference to a place	on (R025; STATED, `SCREENS-run.md`, lines 633 and 677, LR495: `lands on the card at
+11.2	2556	495	reference to a place	5; STATED, `SCREENS-run.md`, lines 633 and 677, LR495: `lands on the card at rest (
+11.2	2556	4	words of a page or a file, in code marks	nd 677, LR495: `lands on the card at rest (Moment 4)`). One rule of play stands o
+11.2	2556	6	checked	ment 4)`). One rule of play stands on the map for 6 silent things of `PACKS.md` (
+11.2	2556	6	reference to a place	he map for 6 silent things of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, 
+11.2	2556	2	reference to a place	 6 silent things of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, and the st
+11.2	2556	9	reference to a place	silent things of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, and the store
+11.2	2556	10	reference to a place	ent things of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, and the store's o
+11.2	2556	11	reference to a place	things of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, and the store's own s
+11.2	2556	12	reference to a place	of `PACKS.md` (section 6, states 2, 9, 10, 11 and 12, and the store's own sign-in 
+11.2	2556	7	reference to a place	 12, and the store's own sign-in sheet of section 7): the game makes no sound for
+11.2	2556	010	the ID of a sound	 cloth is stepped to, the stepper is on the map (U010), and no kind of pack thing i
+11.2	2556	2	date	 thing is a mount (ruling of Project Planner, Dec 2, 1:32 PM; STATED, `PACKS.md`,
+11.2	2556	1	date	ing is a mount (ruling of Project Planner, Dec 2, 1:32 PM; STATED, `PACKS.md`, li
+11.2	2556	32	time of day	g is a mount (ruling of Project Planner, Dec 2, 1:32 PM; STATED, `PACKS.md`, line 
+11.2	2556	128	reference to a place	Planner, Dec 2, 1:32 PM; STATED, `PACKS.md`, line 128, the six kinds; `GAME-PLAN-sy
+11.2	2556	400	reference to a place	 128, the six kinds; `GAME-PLAN-systems.md`, line 400). No sound is added and no cr
+11.3	2558	11.3	heading	### 11.3 Still his
+11.3	2560	1	list number	1. The number for the test (the
+11.3	2560	3,000	checked	 first batch; the first number proposed for it is 3,000 credits), and after he has li
+11.3	2560	1	reference to a place	r he has listened the number for the rest of line 1, effects and ambience; or non
+11.3	2561	2	list number	2. The picks of the music track
+11.3	2561	7	reference to a place	2. The picks of the music tracks (section 7). The source of the music is 
+11.3	2561	2	date	he music is no longer here: decided by him on Dec 2, 2026: supplied, 0 credits, n
+11.3	2561	2026	date	music is no longer here: decided by him on Dec 2, 2026: supplied, 0 credits, no musi
+11.3	2561	0	checked	er here: decided by him on Dec 2, 2026: supplied, 0 credits, no music is generate
+11.3	2562	3	list number	3. Whose ElevenLabs account and
+11.3	2563	4	list number	4. Whether a free sound library
+11.3	2564	5	list number	5. The gaps of 11.2.
+11.3	2564	11.2	reference to a place	5. The gaps of 11.2.

@@ -1,0 +1,98 @@
+rule	id	group	tier	takes	length_s	loop	stands	right	weight
+a word with a capital inside a sentence (to be read: is it a name)	L021	L	must	2	0.5	one-shot	X		note
+asks for a voice without words (for the record; not spoken words)	W052	W	could	1	0.3	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	X015	X	should	1	0.6	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	E007	E	should	5	0.25	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	E061	E	must	2	0.75	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	E062	E	must	2	0.75	one-shot	sung; voice		note
+asks for a voice without words (for the record; not spoken words)	E083	E	must	2	0.7	one-shot	chanted; voice		note
+asks for a voice without words (for the record; not spoken words)	E084	E	must	2	0.7	one-shot	hums		note
+asks for a voice without words (for the record; not spoken words)	L038	L	must	1	0.9	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	L040	L	must	1	1	one-shot	voice		note
+asks for a voice without words (for the record; not spoken words)	L054	L	must	1	1	one-shot	whisper		note
+asks for a voice without words (for the record; not spoken words)	L070	L	must	1	1.2	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	B060	B	should	1	1.5	one-shot	laugh		note
+asks for a voice without words (for the record; not spoken words)	B145	B	must	2	1.2	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	B219	B	should	1	1	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	B291	B	should	2	0.3	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	B329	B	must	1	0.6	one-shot	cackles		note
+asks for a voice without words (for the record; not spoken words)	B339	B	should	1	1	one-shot	cackle; laughter		note
+asks for a voice without words (for the record; not spoken words)	B343	B	must	1	1	one-shot	laugh		note
+asks for a voice without words (for the record; not spoken words)	B347	B	must	1	0.3	one-shot	whisper		note
+asks for a voice without words (for the record; not spoken words)	B354	B	should	2	4	loop	hum		note
+asks for a voice without words (for the record; not spoken words)	B364	B	must	1	0.9	one-shot	hums		note
+asks for a voice without words (for the record; not spoken words)	B388	B	should	1	2	one-shot	hums		note
+asks for a voice without words (for the record; not spoken words)	B409	B	must	1	1.2	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	B410	B	must	1	1.2	one-shot	chant		note
+asks for a voice without words (for the record; not spoken words)	B566	B	must	1	0.8	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	B667	B	must	1	0.9	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	D037	D	must	1	1	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	D053	D	must	1	1.1	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	D061	D	should	1	4	loop	hum		note
+asks for a voice without words (for the record; not spoken words)	D093	D	must	1	1.4	one-shot	singing		note
+asks for a voice without words (for the record; not spoken words)	D110	D	must	1	1.3	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	D125	D	should	1	1.8	one-shot	whisper		note
+asks for a voice without words (for the record; not spoken words)	D129	D	should	1	1.6	one-shot	whisper		note
+asks for a voice without words (for the record; not spoken words)	D142	D	must	1	3	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	D145	D	should	1	1.8	one-shot	hum		note
+asks for a voice without words (for the record; not spoken words)	D149	D	must	1	1.3	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	D155	D	must	1	1.4	one-shot	choir; sung		note
+asks for a voice without words (for the record; not spoken words)	D156	D	must	1	1.8	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	D160	D	must	1	1.3	one-shot	voices		note
+asks for a voice without words (for the record; not spoken words)	R027	R	must	1	1.8	one-shot	hum		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W010	W	must	3	0.5	one-shot	Longbow: draw and loose | Every cooldown (0.85 to 0.65 s) while a foe is within 7 L: draw 0.15 s, then the arrow leaves and flies at 14 to 16 L/s. Holds when nothing is in reach.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W012	W	must	2	0.7	one-shot	Fireball: cast and lob | Every cooldown (1.60 to 1.30 s) while a group is within 6 L: cast 0.20 s, then the ball arcs for 0.50 s to the densest group.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W021	W	must	2	0.3	one-shot	Rime Glaive: the throw | Every cooldown (1.80 to 1.35 s) while a foe is within 7 L: thrown at 0.10 s toward the nearest foe.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W034	W	must	2	0.4	one-shot	Thunder Bell: the bell tolls | Every cooldown (1.3 to 1.6 s) while a foe is within 7 L: a bell tolls over the knight for 0.25 s before the bolts land.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W054	W	must	3	0.4	one-shot	Blight Curse: the curse is cast and strikes | Every cooldown (1.65 to 1.25 s) while a foe is within 7 L: cast 0.20 s, then the curse strikes the nearest foe.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	W057	W	must	2	0.6	one-shot	Plague Mire: a pool opens | Every 3.0 s while a group is within 6 L: 1 to 3 pools open under the densest groups, bubbling for 0.30 s before the first tick.		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	X010	X	should	5	0.15	one-shot	Static Charge: sparks jump to near foes | While galloping at 3.2 L/s or more for 0.35 s: each 0.25 s scan, Shock is put on near foes (each foe again after 2.0 s)		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	E083	E	must	2	0.7	one-shot	Rally, wind-up: a low chant | A broken warm outline unfolds from the bearer's feet for 0.70 s while a lantern or a standard is raised		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	L080	L	should	2	0.4	one-shot	Chime Caller: Harmonic Cadence refresh pulse | every 1.50 s while the rally holds		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B056	B	must	1	0.8	one-shot	Fox Plunder-Rider (LA1): boar_squeal | tell of R3 Wheel and Gore (0.9 s), with `boar_hoof_skid`, every loop; also the Head Off shy (the boar rears and squeals)		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B105	B	must	1	0.8	one-shot	Reliquary Hart (LA2): dry pods | tell of R1 Scatter Briar Seeds (0.9 s), every loop; the same take when the R1 is a Bramble Cutoff link		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B123	B	must	1	1.2	one-shot	Drowned Colossus (LA3): low suction | tell of B2 Sunken Bell Fall, from the lock, only when the dashed sinkhole rim shows: it runs under the whole 1.0 s tell (1.2 s in the first loop) and is cut by th		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B134	B	must	1	0.9	one-shot	Marsh-Gas Ferryman (LA3): gas gulp | tell of a gas pocket of the signature False Moorings: from the moment a blast first touches the pocket, for 1.0 s (1.2 s in the first loop)		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B141	B	should	1	1.5	one-shot	Bloodfen Mosquito Queen (LA3): abdomen deflate hiss | the earned opening of Feeding Reach only (the rider stayed beyond the tasting rim through the strike): start of the 2.0 s open hold. Not the plain		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B145	B	must	2	1.2	one-shot	Drowned Bell-Captain (LA3): different bank tolls | tell of the signature Empty-Bank Clapper, after W2: the bell of the chosen bank tolls for 1.2 s (1.4 s in the first loop); one take for each of the T		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B189	B	must	1	1.6	one-shot	Sand-Khan of the Jackals (LA4): la4_sandkhan_sand_ripples | tell of W1 Outrider Summons: the two trails run in from the ring wall to the entry marks for 1.6 s (1.8 s in the first loop)		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B193	B	must	1	1.2	one-shot	Sand-Khan of the Jackals (LA4): la4_sandkhan_phalanx_drums | tell of W4 Dune Phalanx (1.2 s; 1.4 s in the first loop): six beats, the last as the row starts its march		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B220	B	should	1	1.5	one-shot	Avalanche Ettin (LA5): winded double-head groan | every hold of the Opening pose: the loop opening, the 1.2 s B2 recovery, the 1.8 s Wall Stun and the 1.8 s quarrel stagger; not the quarrel alone		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B228	B	must	1	1	one-shot	Icebound Mortarman (LA5): ice-spike crackle | each time a spike cluster rises at the centre of a blast ring of Bo1, Bo2 or Bo3, right after the burst (many times a loop); not the box-in moment alone		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B239	B	must	1	0.6	one-shot	Draugr Sled-Robber (LA5): wolf-team panting and trace-snap | two moments: the panting is a loop while the two wolves are hitched (rest and run, before Cut Loose only); the trace-snap is one shot at th		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B302	B	should	1	2	one-shot	Spore Duchess (LA7): bud_creak_grow | from the burst of a Cap Lob ring that missed, while the bud swells (2.0 s); stopped at once if the bud is crushed		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B393	B	should	1	1	one-shot	Hierarch of the Host (LA8): astrolabe_tick | while it stands or paces between alignments: the three rings turning, the clock of Break the Square. PROPOSAL: a loop		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B544	B	should	1	1	one-shot	Battlement Gargoyle (LA1): the rest after S2 Block Drop (added row, checker) | the rest after S2 Block Drop (1.2 s, every loop): it flies to the ring wall and tears a new block free		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B610	B	must	1	0.7	one-shot	Giant Redcap Cutthroat (LA7): tell of the inherited Hook (added row, checker) | tell of the inherited Hook (0.9 s), its plain attack, twice in each loop		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B632	B	must	1	1.4	one-shot	Hollow Sentinel (LA2): tell of the signature Crossed Graft (added row, checker) | tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery): a root shoot creeps over the floor from ea		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	B642	B	should	1	1	one-shot	Hollowmoon Owl (LA2): the rest after S2 Deadfall Drop (added row, checker) | the rest after S2 Deadfall Drop (1.2 s, every loop): it strips a new log free		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D015	D	must	1	0.6	one-shot	V2 Gate Thrust: tell | Phase I, II, III and the plain fallback. Charge lane shown for 1.05 s while Castellan Vane winds up. The sound marks the start of the tell; the rest of the tell is silent on pur		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D022	D	must	1	0.7	one-shot	V5 Banner Reversal: tell | Phase III. Cone shown for 1.25 s while Castellan Vane winds up. The sound marks the start of the tell; the rest of the tell is silent on purpose		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D030	D	must	1	0.7	one-shot	W1 Antler Rush: tell | Phase I, III and the plain fallback. Charge lane shown for 1.30 s while The Horned Warden winds up. The sound marks the start of the tell; the rest of the tell is silent on purp		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D032	D	must	1	0.5	one-shot	W2 Crooked Axe: tell | Phase I, II. Cone shown for 1.05 s while The Horned Warden winds up. The sound marks the start of the tell; the rest of the tell is silent on purpose		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D074	D	must	1	0.6	one-shot	D6 The Two Sand Glasses: tell | Phase II, III. Landing ring or patch shown for 1.40 s while Pharaoh of Dust winds up. The sound marks the start of the tell; the rest of the tell is silent on purpose		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D137	D	must	1	0.6	one-shot	G7 Silver Footfall: tell | Phase III. Landing ring or patch shown for 1.55 s while The Gloaming Queen winds up. The sound marks the start of the tell; the rest of the tell is silent on purpose		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	D158	D	must	1	0.5	one-shot	R7 Hinge Line: tell | Phase I, II, III and the plain fallback. Bolt line or fissure shown for 0.90 s while The Dawn Archon winds up. The sound marks the start of the tell; the rest of the tell is sile		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	U003	U	must	1	0.5	one-shot	A plain notice arrives (in a run, in the menus and on the pack pages) | As the notice plate appears; never while another is up		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	R005	R	could	1	0.5	one-shot	A ready change is offered at a chest | The chest opens while an evolution or fusion is ready: each is shown as a choice, with Not now		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A009	A	should	2	2	one-shot	LA1 Borderland Keep: a leaning cloth banner flaps in a gust | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A010	A	could	2	1.5	one-shot	LA1 Borderland Keep: grit and small stones fall from a ruined wall | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A012	A	should	2	3	one-shot	LA2 Blackwood Weald: a gust passes through the canopy | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A013	A	could	2	1	one-shot	LA2 Blackwood Weald: a twig snaps off among the trees | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A014	A	should	3	1.5	one-shot	LA3 Blighted Mire: bog bubbles rise and break | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A015	A	could	2	2	one-shot	LA3 Blighted Mire: a reed clump rustles | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A016	A	could	2	1.2	one-shot	LA3 Blighted Mire: a rotten boardwalk plank shifts in the water | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A017	A	should	2	2	one-shot	LA4 Scorched Wastes: fine sand slides off a dune crest | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A018	A	could	2	1.5	one-shot	LA4 Scorched Wastes: pebbles roll off a broken sandstone column | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A019	A	should	2	1.2	one-shot	LA5 Frostpeak Pass: a frozen banner knocks in the wind | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A020	A	could	2	2	one-shot	LA5 Frostpeak Pass: snow slides off a ledge | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A021	A	should	3	2	one-shot	LA6 Ashen Citadel: lava bubbles in a glowing crack | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A023	A	could	2	1.5	one-shot	LA6 Ashen Citadel: an iron chain sways and knocks | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A025	A	could	2	0.8	one-shot	LA7 Gloaming Glade: a drop falls into the still lily pool | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A026	A	could	2	2	one-shot	LA7 Gloaming Glade: ferns and bluebell stems stir | While the drawn prop is in view, at gaps set by the build		note
+a one-shot whose moment reads like a lasting state (to be read: should it be a loop)	A027	A	should	2	3	one-shot	LA8 Highdawn Terrace: a gust stirs the gold-leaved birches | While the drawn prop is in view, at gaps set by the build		note
+a loop whose description does not say it is even or repeats (a generator is not told to make a loop)	W008	W	could	1	4	loop	An iron chain turning steadily overhead: a soft even run of small link clinks with no beat, low in level. Close and dry. No voice, no music.		note
+a loop whose description does not say it is even or repeats (a generator is not told to make a loop)	W043	W	could	1	4	loop	Hawks wheeling close overhead: slow soft wingbeats and the hush of air over feathers, with no beat that stands out. Open air, low in level. 		note
+a loop whose description does not say it is even or repeats (a generator is not told to make a loop)	W047	W	should	1	4	loop	A bronze censer swinging slowly on its chain: a soft regular clink of fine chain far back and a steady low breath of smoke passing through p		note
+a loop whose description does not say it is even or repeats (a generator is not told to make a loop)	W058	W	should	1	4	loop	A stagnant bog pool seething: slow thick bubbling, low and even. Wet, close to the ground, low in level. No voice, no music.		note
+a loop whose description does not say it is even or repeats (a generator is not told to make a loop)	B235	B	should	2	4	loop	A timber fighting platform creaks on a huge back, slow strained wood and rope, close. No voice, no music.		note

@@ -1,0 +1,19 @@
+Project Planner to kit_rules_writer, kit_subject_writer, kit_method_writer, kit_look_writer, kit_order_writer and kit_checker. Ruling KIT-16, Dec 2, 2026: who decides and who is asked while the build runs. It completes point R3 of KIT-15. Work it in with KIT-15; one list of changed lines for both.
+
+THE GROUND
+His words, message 5 of /home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt (Dec 2, 2026, 2:07 PM MT), first paragraph, from `once we start building` to `need my eyes.` He gave the same sentence to Partner's chat and to Project Planner's chat. The route below is Partner's ruling of Dec 2, 2026, 2:14 PM MT, under HOUSE-RULES rule 23, on a proposal of Project Planner. If he says otherwise, his word replaces it.
+
+THE ROUTE
+S1. The Builder decides what the kit and the plan settle, logs the decision in kit/PROGRESS.md and works on. It asks nobody. This is nearly all of it.
+S2. A question that the plan or the kit leaves open about the game itself (what a thing is, how it behaves, how it looks, two files of the plan that disagree): one line by mail to Project Planner (https://www.perplexity.ai/computer/tasks/145f5686-3531-413b-a454-e636ea548c81). The Builder makes its own pick, logs it as open with the question, and keeps working. Project Planner answers in one line or by an addendum in kit/addenda/. If the answer differs from the pick, the pick is changed and the change is logged.
+S3. A question about a house rule, another chat, an account, the host or a spend: one line by mail to Partner (https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1). The Builder keeps working.
+S4. A thing that would change the application itself (what the game is, what he receives at the end, cutting something the plan holds, adding something it does not hold): to Brandon, once, with a recommendation, through Partner. The Builder mails Partner the one line with its recommendation and keeps working on everything the question does not touch.
+S5. No question of S2 to S4 stops the build and none is put to Brandon in the chat.
+S6. What stays with Brandon, asked of him in a status as the kit already says, because only he can give it: an account action of his (HOUSE-RULES rule 22), a number of ElevenLabs credits (rule 17), his music files, the approval of a play review, the final resolution and the render host, the choices of the film. Each is asked once and holds only what the kit names.
+S7. The statuses go to Brandon in the build chat as before. A status lists the picks of S2 that are still open, one line each.
+
+WHAT CHANGES
+- kit_rules_writer: AGENTS.md says S1 to S7 once, in the part on how the Builder works, with his words (R1 of KIT-15 is the same quote: one quote serves both). 10-KICKOFF tells Brandon in plain words what S1 to S6 mean for him: he is asked for a play review and for the few things only he can give, and for nothing else unless it would change the game. The config holds the two addresses if it holds addresses at all (say which keys).
+- kit_order_writer: wherever 07, 08 or 09 send a question about the game to Brandon, or say ask him, apply S1 to S5. Where they ask him for one of the things of S6, leave it.
+- kit_subject_writer, kit_method_writer, kit_look_writer: the same in your files. A line that says a thing is `his to decide in the chat` about the game's content is checked: if the plan leaves it open and it would change the game, it is S4; if it is a detail, it is S2. Do not change a line that records an open choice of his in the plan (his word is awaited there and the plan says so).
+- kit_checker: one more test: no line of the kit sends the Builder to Brandon with a question that S1 to S4 cover, and the two addresses are the same in every file that names them.

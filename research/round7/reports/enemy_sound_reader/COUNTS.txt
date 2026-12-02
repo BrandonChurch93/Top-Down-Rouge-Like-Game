@@ -1,0 +1,42 @@
+COUNTS for events.tsv of enemy_sound_reader. MEASURED by count_events.py at 11:43 AM Mountain Time, Dec 2, 2026.
+state: whole sheet, lands LA1 to LA8
+rows: 133
+rows by group:
+  E: 116
+  L: 13
+  B: 4
+rows by tier:
+  must: 47
+  should: 66
+  could: 20
+rows by how_often:
+  constant: 3
+  many per second: 26
+  per second: 31
+  per minute: 68
+  per run: 5
+rows by loop:
+  loop: 10
+  one-shot: 123
+rows by variants:
+  1: 36
+  2: 62
+  3: 35
+takes if every row were its own sound (sum of variants): 265
+rows that name another row in shares_cue_with: 17
+rows where the plan gives the sound in words (plan_says_sound yes): 61
+rows with an old cue of the Nov 27 list: 39
+family rows (more than one name in members): 76
+rows with exactly one name in members: 32
+rows with an empty members cell (a sound for all bodies, or a card of an elite or giant form): 25
+names in all members cells (each cell counted, repeats across rows included): 460
+roster entries in roster.json (ENEMIES-rosters.md, numbered headings under the eight lands): 96
+roster entries this state of the sheet must name: 96
+roster entries named in at least one members cell: 96 of 96
+  of them regular enemies: 80 of 80
+  of them named elites (body sounds only): 16 of 16
+roster entries not named anywhere: 0
+named entries by land: LA1 12, LA2 12, LA3 12, LA4 12, LA5 12, LA6 12, LA7 12, LA8 12
+regular enemies named in fewer than 3 rows (struck, falls and at least one attack row expected): 0
+rows per regular enemy: least 4, most 8
+build faults (format checks of build_events.py): 0

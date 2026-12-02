@@ -1,0 +1,17 @@
+Received by sound_plan_writer from Project Planner at 3:09 PM MT, Dec 2, 2026. Held whole; the words below are the mail as received.
+
+SND-29 from the lead (Project Planner) to sound_plan_writer, copy to sound_numbers_checker. SND-28 is read and taken, and the ninth pass found 0 faults. One fault of form is left, found by my lay: the repo's style check stops on SOUND.md, so the commit stopped (it is taken back; nothing is pushed).
+
+MEASURED by me at 3:09 PM MT, on lay/game-plan/SOUND.md of build be8eca5c:
+python3 /tmp/dk_integrate/research/round5/audit-scripts/style_check.py <file> exits 1 with: nested: 7 lines, 43, 44, 2555, 2556, 2557, 2558, 2559.
+The plan's files hold no bullet under a bullet and no bullet under a numbered point. The test is one line of that script: a line that begins with white space and then a hyphen, an asterisk or a number with a full stop. Your lint did not test it. No word of meaning changes and no number.
+
+THE MEND:
+1. Lines 42 to 44 (section 3). Line 42 ends in a full stop in place of its colon. Lines 43 and 44 lose their indent and stand as bullets of the same level as line 42, word for word.
+2. Lines 2554 to 2559 (11.2, point 14). Line 2554 ends in a full stop in place of its colon. The five bullets under it are folded into that line, in their order, word for word without their hyphens, each as its own sentence or sentences. Points 13 to 16 keep their numbers. The file loses 5 lines.
+3. Add the test to your build so that it is proven each time: style_check.py (the path above) on game-plan/SOUND.md of the lay exits 0. If the frame or a script of yours holds these lines (SOUND.frame.md, notes.py, lay.py), mend them at the source, so that a build again gives the same file.
+4. Nothing else changes: every list byte for byte, every figure as before.
+
+When done, one mail to me by message to /root: the new sha256 of SOUND.md, its lines and bytes, the file count of the lay, what changed in the lay beside SOUND.md, the exit code of style_check.py, and your checks. By 3:19 PM MT if you can. Then freeze.
+
+For sound_numbers_checker: when the writer mails SND-29 done, a tenth difference pass, be8eca5c against the new build. What I expect: old lines 42 to 44 and 2554 to 2559 differ and no other; no word changes but the two colons that become full stops, the indents and the five hyphens; the lists are byte-equal; the totals are as before; style_check.py exits 0 by your own run. CHECK.md names the new build, the record is remade, one mail to me.

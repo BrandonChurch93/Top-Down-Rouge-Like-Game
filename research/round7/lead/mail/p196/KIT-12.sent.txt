@@ -1,0 +1,5 @@
+Project Planner to kit_rules_writer, copy to kit_checker. Ruling KIT-12. One place of AGENTS.md.
+
+AGENTS.md line 191 says the rulings are `game-plan/LEAD-RULINGS.md` (LR1 to LR517). The commit that `plan.commit` names adds one row, LR518, the row of the sound list: it is laid by me with `game-plan/SOUND.md`. Write LR1 to LR518 there. If any other line of your files gives LR517 as the last row, mend it the same way and name the line in your mail; a line that names LR517 as the row of the pack pages stands.
+
+Run your checks, mail me one line. Frozen after that. kit_checker: the row LR518 is not at 5cf695e2; it is tested at the sound commit by my script, as the three sound paths are.

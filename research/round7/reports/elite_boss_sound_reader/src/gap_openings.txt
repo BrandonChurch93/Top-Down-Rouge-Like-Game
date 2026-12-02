@@ -1,0 +1,44 @@
+LA1|Battlement Gargoyle|109|A stone-winged beast lies winded on flagstones, slow rasping breaths with stone wings twitching and grit puffing.
+LA1|Fox Plunder-Rider|163|A boar blows hard after a skid, wet snorting breaths with flanks heaving and a coin sack jingling faintly.
+LA1|Giant Boar Raider|191|A huge boar-man leans winded on a cleaver, deep snuffling breaths with a shield edge dragging on stone.
+LA1|Giant Gargoyle Hound|204|A great hound sits back panting, fast rough pants with a slack chain collar clinking.
+LA2|Briar Huntmistress|47|An archer down on one knee catches her breath, short dry breaths with a loose bowstring ticking and leaves stirring.
+LA2|Wolfmother Thane|128|A figure in a wolf pelt sags against a staff, low slow breaths with a soft wooden creak.
+LA2|Reliquary Hart|155|A great stag blows winded with ribs heaving, quick wet snorts and a hung shrine box knocking softly.
+LA2|Giant Dire Wolf|198|A giant wolf sits back with ribs pumping, fast deep pants, close.
+LA2|Giant Barkskin Treant|207|A bark giant leans over a planted slab, slow creaking breaths of strained wood with sap ticking in the seams.
+LA3|Drowned Colossus|20|A drowned stone giant rests a bell mouth in mud, slow wet breaths with a clapper quivering in faint dull ticks on bronze.
+LA3|Fen Hydra-Spawn|46|Several serpent throats breathe out of step, soft overlapping wet hisses of breath, slow.
+LA3|Marsh-Gas Ferryman|73|A ferryman sags on a pole with harness slack, wheezing breaths with glass jar lids trembling in tiny clinks.
+LA3|Drowned Bell-Captain|128|A drowned captain sinks against a planted hook, slow bubbling breaths with a lantern creaking as it rocks.
+LA3|Toadback Smuggler|156|A great toad lands wide and pumps its throat, deep wet throat pulses with a box strap creaking.
+LA3|Giant Bog Drowned|189|A drowned giant leans on the heel of a pole with shoulders shaking, wet rattling breaths with a chain ticking.
+LA3|Giant Marsh Leech|198|A giant leech lies flattened with its mouth slowly widening, one slow wet sucking breath in and out.
+LA3|Giant Mire Troll|208|A troll slumps over planted planks, low slow breaths with wet ropes quivering and a club dripping.
+LA4|Giant Dune Scorpion|29|A giant scorpion slumped on its belly plates, a carapace heaving in slow dry creaks with sand puffing at each breath.
+LA4|Jackal Sun-Archer|58|A jackal archer on one knee, heavy panting with arrows rattling as they are bundled from a quiver.
+LA4|Cinder Dung-Roller|87|A great beetle pats loose cinder onto a ball, soft gritty pats with slow hissing vents of smoke.
+LA4|Great Roc|116|A huge bird settled on sand with beak parted, slow hoarse pants with slack feathers rustling.
+LA4|Sand-Khan of the Jackals|145|A jackal lord leans on a planted standard, heavy panting with slack ribbons stirring and a blade tip scraping sand.
+LA4|Gold-Thief on a Sand Strider|174|A lizard mount skids to a splayed halt, quick dry reptile pants with claws dug in sand and a coin bag jingling.
+LA4|Giant Sand Skitterer|208|A giant insect belly-down on sand, an abdomen heaving in slow dry clicks with wing-cases steaming in a faint hiss.
+LA4|Giant Jackal Raider|229|A giant jackal on its haunches with jaws wide, fast heavy pants with two blade tips dragging in sand.
+LA5|Crag Wyvern Matriarch|94|A wyvern grounded on snow with jaws open, slow rasping pants with cold mist hissing out.
+LA5|Mammoth Bull|120|A mammoth with its head hung low, deep slow chest breaths, a limp trunk blowing soft wet puffs and iron bands creaking.
+LA5|Draugr Sled-Robber|147|A sled stuck sideways in a snowbank, a dead raider heaving hollow dry breaths with wood creaking and an axe knocking on a rail.
+LA5|Giant Frost Draugr|177|A dead armoured giant bent over a sword wedged in snow, hollow slow breaths inside a helm with rusted plate creaking.
+LA5|Giant Glacial Ram|205|A giant ram shakes its head slowly after an impact, heavy steaming snorts with horn tips scraping snow.
+LA6|Basalt Behemoth|16|A stone giant hunched on a jammed column, slow grinding breaths like stone shifting with smoke hissing from cracks.
+LA6|Twin Forge-Wardens|68|Two furnace-chested giants winded, two bellows-like pants out of step with soot puffing and hot metal ticking as it cools.
+LA6|Ember Wyrm|94|A wyrm sprawled on stone with jaws open, slow crackling pants of sparks with an iron collar settling.
+LA6|Marshal of Ruin|120|An armoured lord on one knee fans a doused banner, heavy breaths inside a helm with cloth flapping and smoke hissing.
+LA6|Ashen Tithe-Rider|146|A hellhound skids and pants sparks, fast crackling pants with claws on stone and coin spilling from a chest in small clinks.
+LA6|Giant Ash Thrall|176|A charred giant slumps on a propped cleaver, dry rattling breaths with ash sifting down.
+LA6|Giant Iron Juggernaut|204|An iron giant drops onto its knuckles, soot puffing through helm bars in slow heavy chuffs like a banked furnace.
+LA7|Giant Redcap Cutthroat|210|A giant goblin sits on its heels, quick hoarse pants with small cap bells trembling.
+LA7|Giant Gloam Hound|223|A giant hound flat on its belly, long slow pants, close and soft.
+LA7|Giant Blackthorn Knight|237|A knight in bark armour kneels behind a slab, slow breaths inside a visor with split bark creaking.
+LA8|Arbiter of Rays|72|A halo of blades spins fast above a kneeling figure, quick metal clicks rising in pitch over a soft charging ring.
+LA8|Seraph of the Long Watch|129|Six great wings lift and settle in turn on marble, slow soft sweeps of feathers, calm and tired.
+LA8|Treasury Chariot|186|A chariot stopped and tilted with one wheel turning slowly in the air, a horse blowing hard and the wheel ticking round.
+LA8|Giant Marble Acolyte|215|A marble giant kneels on a planted sword, slow stony breaths under a hood with a faint grind of stone.

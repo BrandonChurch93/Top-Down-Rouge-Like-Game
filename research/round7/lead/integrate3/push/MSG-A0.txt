@@ -1,0 +1,14 @@
+Plan: the rulings LR333 to LR477 written into the plan files
+
+The 614 edits of the fourteen integrators, each list checked by a
+second helper, assembled on one copy: 30 files of game-plan/,
+references/, PLAN.md and README.md.
+
+The rows LR478 to LR517 of game-plan/LEAD-RULINGS.md, which follow two
+commits on, cite plan lines as they stand in this commit.
+
+The rows LR333 to LR477 themselves, the cures and section 12 of
+references/SHEETS-PLAN.md follow in the next commit. The record is
+research/round7/reports/plan_assembler/REPORT.md.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

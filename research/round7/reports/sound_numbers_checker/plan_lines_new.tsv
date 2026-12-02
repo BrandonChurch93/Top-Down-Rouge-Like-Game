@@ -1,0 +1,848 @@
+where	place	file	line	verdict	note	words_of_the_line_in_the_new_copy
+SOUND.md	line 46	research/round2/sound_asset_list.md	31	not a file of the plan as pushed		
+SOUND.md	line 46	research/round2/sound_asset_list.md	154	not a file of the plan as pushed		
+SOUND.md	line 46	research/round2/sound_asset_list.md	158	not a file of the plan as pushed		
+SOUND.md	line 46	research/round2/sound_asset_list.md	31	not a file of the plan as pushed		
+SOUND.md	line 65	game-plan/ENEMIES-bosses.md	59	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-behaviours.md	38	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-bosses.md	490	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-behaviours.md	415	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-behaviours.md	426	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-behaviours.md	59	file the same in both copies, number as in the base build		
+SOUND.md	line 65	game-plan/ENEMIES-behaviours.md	490	file the same in both copies, number as in the base build		
+SOUND.md	line 150	game-plan/ENEMIES-bosses.md	99	file the same in both copies, number as in the base build		
+SOUND.md	line 151	game-plan/ENEMIES-bosses.md	231	file the same in both copies, number as in the base build		
+SOUND.md	line 167	game-plan/ENEMIES-bosses.md	228	file the same in both copies, number as in the base build		
+SOUND.md	line 185	game-plan/ENEMIES-bosses.md	59	file the same in both copies, number as in the base build		
+SOUND.md	line 207	PRACTICE.md	207	not a file of the plan as pushed		
+SOUND.md	line 218	game-plan/STORES.md	176	other words than the line the base build named	the base build named lines 161, 348 of the older copy	- [ ] Sound: Web Audio buffers only, a tap to start, and a gate that silences and restores the game's sound round anything that covers the whole screen. Why: sound staying silent after a full screen ad is on the ad plugin's own fault list (
+SOUND.md	line 1670	game-plan/ENEMIES-rosters.md	23	file the same in both copies, number not in the base build		- Tougher tier from level 6 (DR-4, PROPOSAL): Every regular enemy gains a tougher tier starting on level 6 of its land (drawn for Borderland Keep on `EN7` and `EN8`; 70 regular tougher tiers for lands 2 to 8). Replacing `blacken the body an
+SOUND.md	line 1670	game-plan/ENEMIES-elites.md	24	file the same in both copies, number not in the base build		- **Level 6 veteran trim (PROPOSAL, E2, LR54)**: Starting on Level 6 of each land, named elites appear in veteran trim: exactly one added physical part that changes the outline (LR201, named on each elite's `Veteran trim from Level 6` line 
+SOUND.md	line 1672	game-plan/ENEMIES-lords.md	763	file the same in both copies, number as in the base build		
+SOUND.md	line 1672	game-plan/ENEMIES-lords.md	778	file the same in both copies, number as in the base build		
+SOUND.md	line 2397	budget.py	1	not a file of the plan as pushed		
+SOUND.md	line 2397	budget.py	1	not a file of the plan as pushed		
+SOUND.md	line 2416	research/round2/sound_asset_list.md	31	not a file of the plan as pushed		
+SOUND.md	line 2416	research/round2/sound_asset_list.md	154	not a file of the plan as pushed		
+SOUND.md	line 2416	research/round2/sound_asset_list.md	158	not a file of the plan as pushed		
+SOUND.md	line 2416	research/round2/sound_asset_list.md	31	not a file of the plan as pushed		
+SOUND.md	line 2526	game-plan/ENEMIES-rosters.md	213	file the same in both copies, number as in the base build		
+SOUND.md	line 2526	game-plan/ENEMIES-rosters.md	727	file the same in both copies, number as in the base build		
+SOUND.md	line 2531	game-plan/GAME-PLAN-systems.md	310	holds the words of the line the base build named	line 310 of the older copy	
+SOUND.md	line 2532	game-plan/ENEMIES-behaviours.md	595	file the same in both copies, number as in the base build		
+SOUND.md	line 2533	game-plan/ENEMIES-behaviours.md	592	file the same in both copies, number as in the base build		
+SOUND.md	line 2545	game-plan/ENEMIES-bosses.md	490	file the same in both copies, number as in the base build		
+SOUND.md	line 2547	game-plan/rulings/LR513.md	103	holds the words of the line the base build named	line 93 of the older copy	
+SOUND.md	line 2547	game-plan/STORES.md	171	holds the changed words of the line the base build named	line 161 of the older copy begins with the same 40 characters	- [ ] One doorway for the phone: Back, pause and resume, haptics, keep awake, orientation, open a link, the extra try, purchases (for purchases the doorway is `PurchaseService`, `PACKS.md` section 10). In the browser each does nothing or an
+SOUND.md	line 2547	game-plan/STORES.md	359	holds the words of the line the base build named	line 348 of the older copy	
+SOUND.md	line 2547	game-plan/GAME-PLAN-systems.md	777	holds the words of the line the base build named	line 758 of the older copy	
+SOUND.md	line 2547	game-plan/GAME-PLAN-settings.md	53	holds the words of the line the base build named	line 53 of the older copy	
+SOUND.md	line 2548	game-plan/SCREENS-menus.md	541	holds the words of the line the base build named	line 541 of the older copy	
+SOUND.md	line 2548	game-plan/GAME-PLAN-text.md	642	holds the words of the line the base build named	line 612 of the older copy	
+SOUND.md	line 2548	game-plan/GAME-PLAN-text.md	643	holds the words of the line the base build named	line 613 of the older copy	
+SOUND.md	line 2548	game-plan/GAME-PLAN-settings.md	29	holds the words of the line the base build named	line 29 of the older copy	
+SOUND.md	line 2548	game-plan/GAME-PLAN-settings.md	30	holds the words of the line the base build named	line 30 of the older copy	
+SOUND.md	line 2551	game-plan/ENEMIES-bosses.md	524	file the same in both copies, number as in the base build		
+SOUND.md	line 2551	game-plan/ENEMIES-bosses.md	455	file the same in both copies, number as in the base build		
+SOUND.md	line 2553	game-plan/ENEMIES-bosses.md	465	file the same in both copies, number as in the base build		
+SOUND.md	line 2553	game-plan/boss-cards/LA4-scorched-wastes.md	124	file the same in both copies, number as in the base build		
+SOUND.md	line 2553	game-plan/boss-cards/LA4-scorched-wastes.md	134	file the same in both copies, number not in the base build		- Sounds needed: `la4_roc_entry_scream`, `la4_roc_wingbeat_loop`, `la4_roc_dive_whistle`, `la4_roc_drum_grind`, `la4_roc_drum_roll`, `la4_roc_downdraft_boom`, `la4_roc_wing_stall`, `la4_roc_eyrie_shriek`, `la4_roc_flinch_cry`, `la4_roc_deat
+SOUND.md	line 2554	game-plan/GAME-PLAN-systems.md	57	holds the changed words of the line the base build named	line 57 of the older copy begins with the same 40 characters	- Gold is the only currency. It buys permanent upgrades, starter weapons, found weapons once revealed, armour, dyes and other looks. No ads, energy, daily rewards, mail, events or second currency (D41). For the stores, see `STORES.md` secti
+SOUND.md	line 2556	game-plan/SCREENS-run.md	633	new reference in a file that differs or is new		- Back and Skip rules (`LR28`, `LR60`, `game-plan/GAME-PLAN-exact-rules.md` D7, I4): Back does **nothing** on the evolution screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the re
+SOUND.md	line 2556	game-plan/SCREENS-run.md	677	new reference in a file that differs or is new		- Back and Skip rules (`LR28`, `LR60`, `game-plan/GAME-PLAN-exact-rules.md` D7, I4): Back does **nothing** on the fusion screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the revea
+SOUND.md	line 2556	game-plan/PACKS.md	128	new reference in a file that differs or is new		- Under `IN THIS PACK`, every thing the pack gives, as a tile with its name and its kind. A tile names its thing's kind in the singular, by six keys of its own: `WEAPON`, `ARMOUR`, `DYE`, `BANNER`, `CARD FRAME`, `HORSE CLOTH`. This changes 
+SOUND.md	line 2556	game-plan/GAME-PLAN-systems.md	400	other words than the line the base build named	the base build named lines 57, 310, 758 of the older copy	- Pick a horse cloth colour (CO8).
+coverage.tsv	row 180	game-plan/BALANCE-weapons.md	1240	file the same in both copies, number as in the base build	in 25 rows of coverage.tsv; first row given	
+coverage.tsv	row 697	game-plan/GAME-PLAN-systems.md	382	holds the words of the line the base build named	line 382 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 697	game-plan/GAME-PLAN-systems.md	389	holds the words of the line the base build named	line 389 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 697	game-plan/BALANCE-feel.md	262	file the same in both copies, number as in the base build	in 25 rows of coverage.tsv; first row given	
+coverage.tsv	row 702	game-plan/GAME-PLAN-systems.md	384	holds the words of the line the base build named	line 384 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 702	game-plan/GAME-PLAN-systems.md	386	holds the words of the line the base build named	line 386 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 702	game-plan/GAME-PLAN-systems.md	387	holds the words of the line the base build named	line 387 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 706	game-plan/GAME-PLAN-systems.md	388	holds the words of the line the base build named	line 388 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 706	game-plan/GAME-PLAN-systems.md	392	holds the words of the line the base build named	line 392 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 709	game-plan/GAME-PLAN-systems.md	91	holds the words of the line the base build named	line 91 of the older copy; in 21 rows of coverage.tsv; first row given	
+coverage.tsv	row 719	game-plan/SPINE.md	57	holds the words of the line the base build named	line 57 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 729	game-plan/BALANCE-feel.md	258	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 730	game-plan/BALANCE-feel.md	263	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 732	game-plan/BALANCE-feel.md	246	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 732	game-plan/GAME-PLAN-systems.md	105	holds the words of the line the base build named	line 105 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 734	game-plan/SPINE.md	63	holds the words of the line the base build named	line 63 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 734	game-plan/SPINE.md	70	holds the words of the line the base build named	line 70 of the older copy; in 13 rows of coverage.tsv; first row given	
+coverage.tsv	row 743	game-plan/GAME-PLAN-systems.md	106	holds the words of the line the base build named	line 106 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 743	game-plan/GAME-PLAN-systems.md	608	holds the words of the line the base build named	line 608 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 743	game-plan/GAME-PLAN-exact-rules.md	93	holds the words of the line the base build named	line 93 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 743	game-plan/BALANCE-feel.md	252	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 743	game-plan/BALANCE-feel.md	177	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 744	game-plan/SPINE.md	123	holds the words of the line the base build named	line 123 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 745	game-plan/GAME-PLAN-systems.md	113	holds the words of the line the base build named	line 113 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 746	game-plan/GAME-PLAN-systems.md	114	holds the words of the line the base build named	line 114 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 746	game-plan/GAME-PLAN-exact-rules.md	95	holds the words of the line the base build named	line 95 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 747	game-plan/GAME-PLAN-systems.md	116	holds the words of the line the base build named	line 116 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 747	game-plan/GAME-PLAN-exact-rules.md	119	holds the words of the line the base build named	line 119 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 748	game-plan/GAME-PLAN-systems.md	115	holds the words of the line the base build named	line 115 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 749	game-plan/GAME-PLAN-systems.md	564	holds the words of the line the base build named	line 564 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 750	game-plan/GAME-PLAN-systems.md	383	holds the words of the line the base build named	line 383 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 752	game-plan/GAME-PLAN-systems.md	385	holds the words of the line the base build named	line 385 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 757	game-plan/GAME-PLAN-systems.md	390	holds the words of the line the base build named	line 390 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 758	game-plan/GAME-PLAN-systems.md	321	holds the words of the line the base build named	line 321 of the older copy; in 24 rows of coverage.tsv; first row given	
+coverage.tsv	row 758	game-plan/GAME-PLAN-systems.md	329	holds the words of the line the base build named	line 329 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 758	game-plan/GAME-PLAN-systems.md	607	holds the words of the line the base build named	line 607 of the older copy; in 48 rows of coverage.tsv; first row given	
+coverage.tsv	row 762	game-plan/GAME-PLAN-systems.md	330	holds the words of the line the base build named	line 330 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 766	game-plan/GAME-PLAN-systems.md	331	holds the words of the line the base build named	line 331 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 770	game-plan/GAME-PLAN-systems.md	332	holds the words of the line the base build named	line 332 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 774	game-plan/GAME-PLAN-systems.md	333	holds the words of the line the base build named	line 333 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 778	game-plan/GAME-PLAN-systems.md	334	holds the words of the line the base build named	line 334 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 782	game-plan/BALANCE-build.md	149	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 783	game-plan/BALANCE-build.md	150	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 784	game-plan/BALANCE-build.md	151	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 785	game-plan/BALANCE-build.md	152	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 786	game-plan/BALANCE-build.md	153	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 787	game-plan/BALANCE-build.md	154	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 788	game-plan/BALANCE-build.md	146	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 789	game-plan/BALANCE-build.md	147	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 790	game-plan/BALANCE-build.md	148	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 791	game-plan/BALANCE-build.md	161	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 792	game-plan/BALANCE-build.md	162	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 793	game-plan/BALANCE-build.md	163	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 794	game-plan/BALANCE-build.md	155	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 795	game-plan/BALANCE-build.md	156	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 796	game-plan/BALANCE-build.md	157	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 797	game-plan/BALANCE-build.md	158	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 798	game-plan/BALANCE-build.md	159	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 799	game-plan/BALANCE-build.md	160	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 800	game-plan/GAME-PLAN-systems.md	175	holds the words of the line the base build named	line 175 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 800	game-plan/BALANCE-build.md	87	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 800	game-plan/BALANCE-build.md	125	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 801	game-plan/BALANCE-build.md	53	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 801	game-plan/GAME-PLAN-systems.md	160	holds the words of the line the base build named	line 160 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 802	game-plan/GAME-PLAN-systems.md	195	holds the words of the line the base build named	line 195 of the older copy; in 13 rows of coverage.tsv; first row given	
+coverage.tsv	row 802	game-plan/BALANCE-build.md	5	file the same in both copies, number as in the base build	in 13 rows of coverage.tsv; first row given	
+coverage.tsv	row 815	game-plan/GAME-PLAN-systems.md	122	holds the words of the line the base build named	line 122 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 815	game-plan/BALANCE-build.md	126	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 815	game-plan/BALANCE-feel.md	193	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 818	game-plan/BALANCE-build.md	134	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 821	game-plan/GAME-PLAN-systems.md	125	holds the words of the line the base build named	line 125 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 821	game-plan/BALANCE-build.md	123	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 821	game-plan/GAME-PLAN-exact-rules.md	85	holds the words of the line the base build named	line 85 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 822	game-plan/GAME-PLAN-systems.md	123	holds the words of the line the base build named	line 123 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 822	game-plan/BALANCE-build.md	127	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 826	game-plan/GAME-PLAN-systems.md	474	holds the words of the line the base build named	line 474 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 827	game-plan/GAME-PLAN-systems.md	124	holds the words of the line the base build named	line 124 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 827	game-plan/BALANCE-build.md	122	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 829	game-plan/GAME-PLAN-systems.md	126	holds the words of the line the base build named	line 126 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 829	game-plan/BALANCE-build.md	124	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 830	game-plan/GAME-PLAN-systems.md	127	holds the words of the line the base build named	line 127 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 832	game-plan/BALANCE-build.md	128	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 832	game-plan/GAME-PLAN-systems.md	276	holds the words of the line the base build named	line 276 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 835	game-plan/BALANCE-build.md	130	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 835	game-plan/GAME-PLAN-systems.md	131	holds the words of the line the base build named	line 131 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 841	game-plan/GAME-PLAN-systems.md	233	holds the words of the line the base build named	line 233 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 841	game-plan/GAME-PLAN-exact-rules.md	29	holds the words of the line the base build named	line 29 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 842	game-plan/GAME-PLAN-systems.md	248	holds the words of the line the base build named	line 248 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 843	game-plan/GAME-PLAN-systems.md	240	holds the words of the line the base build named	line 240 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 843	game-plan/GAME-PLAN-systems.md	107	holds the words of the line the base build named	line 107 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 844	game-plan/GAME-PLAN-systems.md	257	holds the words of the line the base build named	line 257 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 845	game-plan/GAME-PLAN-systems.md	258	holds the words of the line the base build named	line 258 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 846	game-plan/GAME-PLAN-systems.md	259	holds the words of the line the base build named	line 259 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 847	game-plan/GAME-PLAN-systems.md	260	holds the words of the line the base build named	line 260 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 848	game-plan/GAME-PLAN-systems.md	272	holds the words of the line the base build named	line 272 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 850	game-plan/GAME-PLAN-systems.md	553	holds the words of the line the base build named	line 553 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 851	game-plan/GAME-PLAN-systems.md	551	holds the words of the line the base build named	line 551 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 852	game-plan/GAME-PLAN-systems.md	293	holds the words of the line the base build named	line 293 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 852	game-plan/GAME-PLAN-exact-rules.md	47	holds the words of the line the base build named	line 47 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 853	game-plan/GAME-PLAN-systems.md	294	holds the words of the line the base build named	line 294 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 854	game-plan/GAME-PLAN-systems.md	295	holds the words of the line the base build named	line 295 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 854	game-plan/GAME-PLAN-exact-rules.md	55	holds the words of the line the base build named	line 55 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 855	game-plan/GAME-PLAN-exact-rules.md	63	holds the words of the line the base build named	line 63 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 856	game-plan/GAME-PLAN-systems.md	296	holds the words of the line the base build named	line 296 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 856	game-plan/GAME-PLAN-exact-rules.md	59	holds the words of the line the base build named	line 59 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 857	game-plan/GAME-PLAN-systems.md	298	holds the words of the line the base build named	line 298 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 860	game-plan/GAME-PLAN-systems.md	300	holds the words of the line the base build named	line 300 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 861	game-plan/GAME-PLAN-systems.md	303	holds the words of the line the base build named	line 303 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 861	game-plan/GAME-PLAN-exact-rules.md	57	holds the words of the line the base build named	line 57 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 862	game-plan/GAME-PLAN-systems.md	310	holds the words of the line the base build named	line 310 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 864	game-plan/GAME-PLAN-systems.md	311	holds the words of the line the base build named	line 311 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 865	game-plan/GAME-PLAN-systems.md	288	holds the words of the line the base build named	line 288 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 866	game-plan/GAME-PLAN-systems.md	69	holds the words of the line the base build named	line 69 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 868	game-plan/GAME-PLAN-systems.md	563	holds the words of the line the base build named	line 563 of the older copy; in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 868	game-plan/GAME-PLAN-systems.md	459	holds the words of the line the base build named	line 459 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 869	game-plan/GAME-PLAN-systems.md	566	holds the words of the line the base build named	line 566 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 870	game-plan/GAME-PLAN-systems.md	478	holds the words of the line the base build named	line 478 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 871	game-plan/GAME-PLAN-systems.md	460	holds the words of the line the base build named	line 460 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 879	game-plan/GAME-PLAN-systems.md	376	holds the words of the line the base build named	line 376 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 879	game-plan/GAME-PLAN-exact-rules.md	89	holds the words of the line the base build named	line 89 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 880	game-plan/GAME-PLAN-systems.md	425	holds the words of the line the base build named	line 425 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 881	game-plan/GAME-PLAN-systems.md	576	holds the words of the line the base build named	line 576 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 881	game-plan/GAME-PLAN-exact-rules.md	131	holds the words of the line the base build named	line 131 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 883	game-plan/GAME-PLAN-exact-rules.md	129	holds the words of the line the base build named	line 129 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 883	game-plan/GAME-PLAN-systems.md	577	holds the words of the line the base build named	line 577 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 886	game-plan/GAME-PLAN-systems.md	575	holds the words of the line the base build named	line 575 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 887	game-plan/ENEMIES-behaviours.md	628	file the same in both copies, number as in the base build	in 106 rows of coverage.tsv; first row given	
+coverage.tsv	row 916	game-plan/ENEMIES-behaviours.md	57	file the same in both copies, number as in the base build	in 106 rows of coverage.tsv; first row given	
+coverage.tsv	row 1099	game-plan/ENEMIES-behaviours.md	63	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1100	game-plan/ENEMIES-behaviours.md	64	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1101	game-plan/ENEMIES-behaviours.md	65	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1102	game-plan/ENEMIES-behaviours.md	66	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1103	game-plan/ENEMIES-behaviours.md	67	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1104	game-plan/ENEMIES-behaviours.md	68	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1105	game-plan/ENEMIES-behaviours.md	59	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1106	game-plan/ENEMIES-behaviours.md	76	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1106	game-plan/ENEMIES-behaviours.md	29	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1107	game-plan/ENEMIES-behaviours.md	163	file the same in both copies, number as in the base build	in 19 rows of coverage.tsv; first row given	
+coverage.tsv	row 1107	game-plan/ENEMIES-behaviours.md	632	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1116	game-plan/ENEMIES-behaviours.md	436	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1126	game-plan/ENEMIES-behaviours.md	462	file the same in both copies, number as in the base build	in 13 rows of coverage.tsv; first row given	
+coverage.tsv	row 1139	game-plan/ENEMIES-behaviours.md	488	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1149	game-plan/ENEMIES-behaviours.md	81	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1159	game-plan/ENEMIES-behaviours.md	84	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1169	game-plan/ENEMIES-behaviours.md	115	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1171	game-plan/ENEMIES-behaviours.md	117	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1173	game-plan/ENEMIES-behaviours.md	130	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1184	game-plan/ENEMIES-behaviours.md	133	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1184	game-plan/ENEMIES-behaviours.md	134	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1192	game-plan/ENEMIES-behaviours.md	168	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1198	game-plan/ENEMIES-behaviours.md	191	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1203	game-plan/ENEMIES-behaviours.md	171	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1223	game-plan/ENEMIES-behaviours.md	206	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 1230	game-plan/ENEMIES-behaviours.md	208	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1230	game-plan/ENEMIES-behaviours.md	209	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1236	game-plan/ENEMIES-behaviours.md	243	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1240	game-plan/ENEMIES-behaviours.md	246	file the same in both copies, number as in the base build	in 20 rows of coverage.tsv; first row given	
+coverage.tsv	row 1254	game-plan/ENEMIES-behaviours.md	606	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1259	game-plan/ENEMIES-behaviours.md	266	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1261	game-plan/ENEMIES-behaviours.md	268	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1272	game-plan/ENEMIES-behaviours.md	281	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1277	game-plan/ENEMIES-behaviours.md	276	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1283	game-plan/ENEMIES-behaviours.md	283	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1283	game-plan/ENEMIES-behaviours.md	284	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1294	game-plan/ENEMIES-behaviours.md	303	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1303	game-plan/ENEMIES-behaviours.md	318	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1311	game-plan/ENEMIES-behaviours.md	321	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1319	game-plan/ENEMIES-behaviours.md	341	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1319	game-plan/ENEMIES-behaviours.md	343	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1326	game-plan/ENEMIES-behaviours.md	313	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1328	game-plan/ENEMIES-behaviours.md	367	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1338	game-plan/ENEMIES-behaviours.md	369	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1344	game-plan/ENEMIES-behaviours.md	389	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1344	game-plan/ENEMIES-behaviours.md	391	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1346	game-plan/ENEMIES-behaviours.md	415	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1356	game-plan/ENEMIES-behaviours.md	417	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 1363	game-plan/ENEMIES-behaviours.md	418	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 1370	game-plan/ENEMIES-behaviours.md	441	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1379	game-plan/ENEMIES-behaviours.md	443	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1387	game-plan/ENEMIES-behaviours.md	467	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1395	game-plan/ENEMIES-behaviours.md	469	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1403	game-plan/ENEMIES-behaviours.md	493	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1408	game-plan/ENEMIES-behaviours.md	496	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1413	game-plan/ENEMIES-behaviours.md	540	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1417	game-plan/ENEMIES-behaviours.md	551	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1421	game-plan/ENEMIES-behaviours.md	553	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1425	game-plan/ENEMIES-behaviours.md	562	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1425	game-plan/ENEMIES-behaviours.md	564	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1429	game-plan/ENEMIES-behaviours.md	565	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1433	game-plan/ENEMIES-behaviours.md	573	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1437	game-plan/ENEMIES-behaviours.md	575	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1437	game-plan/ENEMIES-behaviours.md	576	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1441	game-plan/ENEMIES-behaviours.md	584	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1445	game-plan/ENEMIES-behaviours.md	586	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1449	game-plan/ENEMIES-behaviours.md	595	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1457	game-plan/ENEMIES-behaviours.md	597	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1457	game-plan/ENEMIES-behaviours.md	598	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1461	game-plan/ENEMIES-behaviours.md	605	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1461	game-plan/ENEMIES-behaviours.md	607	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1461	game-plan/ENEMIES-behaviours.md	608	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1463	game-plan/ENEMIES-behaviours.md	93	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1464	game-plan/ENEMIES-behaviours.md	142	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1465	game-plan/ENEMIES-behaviours.md	180	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1466	game-plan/ENEMIES-behaviours.md	217	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1467	game-plan/ENEMIES-behaviours.md	255	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1468	game-plan/ENEMIES-behaviours.md	292	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1469	game-plan/ENEMIES-behaviours.md	330	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1470	game-plan/ENEMIES-behaviours.md	352	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1471	game-plan/ENEMIES-behaviours.md	378	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1472	game-plan/ENEMIES-behaviours.md	400	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1473	game-plan/ENEMIES-behaviours.md	426	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1474	game-plan/ENEMIES-behaviours.md	452	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1475	game-plan/ENEMIES-behaviours.md	478	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1476	game-plan/ENEMIES-behaviours.md	104	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1477	game-plan/ENEMIES-behaviours.md	153	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 1479	game-plan/ENEMIES-behaviours.md	228	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1480	game-plan/ENEMIES-elites.md	18	file the same in both copies, number as in the base build	in 17 rows of coverage.tsv; first row given	
+coverage.tsv	row 1497	game-plan/ENEMIES-elites.md	19	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1499	game-plan/ENEMIES-elites.md	20	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1500	game-plan/ENEMIES-elites.md	21	file the same in both copies, number as in the base build	in 25 rows of coverage.tsv; first row given	
+coverage.tsv	row 1525	game-plan/ENEMIES-elites.md	25	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1525	game-plan/ENEMIES-elites.md	47	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1530	game-plan/ENEMIES-elites.md	37	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1530	game-plan/ENEMIES-elites.md	57	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1535	game-plan/ENEMIES-elites.md	24	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1536	game-plan/ENEMIES-elites.md	43	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1537	game-plan/ENEMIES-elites.md	45	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1538	game-plan/ENEMIES-elites.md	54	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1539	game-plan/ENEMIES-elites.md	56	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1540	game-plan/ENEMIES-elites.md	75	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1541	game-plan/ENEMIES-elites.md	77	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1542	game-plan/ENEMIES-elites.md	86	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1543	game-plan/ENEMIES-elites.md	88	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1544	game-plan/ENEMIES-elites.md	109	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1545	game-plan/ENEMIES-elites.md	111	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1546	game-plan/ENEMIES-elites.md	120	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1547	game-plan/ENEMIES-elites.md	122	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1548	game-plan/ENEMIES-elites.md	141	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1549	game-plan/ENEMIES-elites.md	143	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 1550	game-plan/ENEMIES-elites.md	152	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1551	game-plan/ENEMIES-elites.md	154	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1552	game-plan/ENEMIES-elites.md	175	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1553	game-plan/ENEMIES-elites.md	177	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1554	game-plan/ENEMIES-elites.md	186	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1555	game-plan/ENEMIES-elites.md	188	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1556	game-plan/ENEMIES-elites.md	207	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1557	game-plan/ENEMIES-elites.md	209	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1558	game-plan/ENEMIES-elites.md	218	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1559	game-plan/ENEMIES-elites.md	220	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1560	game-plan/ENEMIES-elites.md	241	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1561	game-plan/ENEMIES-elites.md	243	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1562	game-plan/ENEMIES-elites.md	252	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1563	game-plan/ENEMIES-elites.md	254	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1564	game-plan/ENEMIES-elites.md	273	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1565	game-plan/ENEMIES-elites.md	275	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1566	game-plan/ENEMIES-elites.md	284	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1567	game-plan/ENEMIES-elites.md	286	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1568	game-plan/ENEMIES-elites.md	307	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1569	game-plan/ENEMIES-elites.md	309	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1570	game-plan/ENEMIES-elites.md	318	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1571	game-plan/ENEMIES-elites.md	320	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1572	game-plan/ENEMIES-elites.md	339	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1573	game-plan/ENEMIES-elites.md	341	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1574	game-plan/ENEMIES-elites.md	350	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1575	game-plan/ENEMIES-elites.md	352	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1576	game-plan/ENEMIES-elites.md	373	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1577	game-plan/ENEMIES-elites.md	375	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1578	game-plan/ENEMIES-elites.md	384	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1579	game-plan/ENEMIES-elites.md	386	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1580	game-plan/ENEMIES-elites.md	405	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1581	game-plan/ENEMIES-elites.md	407	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1582	game-plan/ENEMIES-elites.md	416	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1583	game-plan/ENEMIES-elites.md	418	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1584	game-plan/ENEMIES-elites.md	440	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 1585	game-plan/ENEMIES-elites.md	442	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1586	game-plan/ENEMIES-elites.md	451	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1587	game-plan/ENEMIES-elites.md	453	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1588	game-plan/ENEMIES-elites.md	473	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1589	game-plan/ENEMIES-elites.md	475	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1590	game-plan/ENEMIES-elites.md	484	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1591	game-plan/ENEMIES-elites.md	486	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1592	game-plan/ENEMIES-elites.md	508	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1593	game-plan/ENEMIES-elites.md	510	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1594	game-plan/ENEMIES-elites.md	519	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1595	game-plan/ENEMIES-elites.md	521	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1596	game-plan/ENEMIES-elites.md	541	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1597	game-plan/ENEMIES-elites.md	543	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 1598	game-plan/ENEMIES-elites.md	552	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1599	game-plan/ENEMIES-elites.md	554	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1600	game-plan/ENEMIES-elites.md	69	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1601	game-plan/ENEMIES-elites.md	103	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1602	game-plan/ENEMIES-elites.md	201	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1603	game-plan/ENEMIES-elites.md	147	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1604	game-plan/ENEMIES-elites.md	172	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1604	game-plan/ENEMIES-elites.md	180	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1605	game-plan/ENEMIES-elites.md	238	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1605	game-plan/ENEMIES-elites.md	246	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1606	game-plan/ENEMIES-elites.md	106	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1606	game-plan/ENEMIES-elites.md	114	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1607	game-plan/ENEMIES-elites.md	390	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1609	game-plan/ENEMIES-elites.md	434	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1611	game-plan/ENEMIES-elites.md	547	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1612	game-plan/ENEMIES-elites.md	549	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1612	game-plan/ENEMIES-elites.md	556	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1613	game-plan/ENEMIES-bosses.md	59	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 1623	game-plan/ENEMIES-bosses.md	58	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1624	game-plan/ENEMIES-bosses.md	67	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1625	game-plan/ENEMIES-bosses.md	83	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1625	game-plan/ENEMIES-bosses.md	60	file the same in both copies, number as in the base build	in 76 rows of coverage.tsv; first row given	
+coverage.tsv	row 1634	game-plan/ENEMIES-bosses.md	84	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1711	game-plan/ENEMIES-bosses.md	228	file the same in both copies, number as in the base build	in 79 rows of coverage.tsv; first row given	
+coverage.tsv	row 1790	game-plan/ENEMIES-bosses.md	142	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1791	game-plan/ENEMIES-bosses.md	128	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1792	game-plan/ENEMIES-bosses.md	223	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1792	game-plan/ENEMIES-bosses.md	231	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1793	game-plan/ENEMIES-bosses.md	86	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1794	game-plan/ENEMIES-bosses.md	543	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1795	game-plan/ENEMIES-bosses.md	184	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1796	game-plan/ENEMIES-bosses.md	185	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1798	game-plan/ENEMIES-bosses.md	542	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1798	game-plan/ENEMIES-bosses.md	119	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1799	game-plan/ENEMIES-bosses.md	541	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1800	game-plan/ENEMIES-bosses.md	544	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1800	game-plan/ENEMIES-bosses.md	186	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1801	game-plan/ENEMIES-bosses.md	196	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1802	game-plan/ENEMIES-bosses.md	370	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 1803	game-plan/boss-cards/LA1-borderland-keep.md	44	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1812	game-plan/boss-cards/LA1-borderland-keep.md	71	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1820	game-plan/boss-cards/LA1-borderland-keep.md	100	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 1830	game-plan/boss-cards/LA1-borderland-keep.md	127	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1838	game-plan/boss-cards/LA1-borderland-keep.md	154	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1847	game-plan/boss-cards/LA1-borderland-keep.md	183	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1856	game-plan/boss-cards/LA1-borderland-keep.md	196	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1861	game-plan/boss-cards/LA1-borderland-keep.md	209	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1865	game-plan/boss-cards/LA1-borderland-keep.md	222	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 1872	game-plan/boss-cards/LA2-blackwood-weald.md	38	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1877	game-plan/boss-cards/LA2-blackwood-weald.md	64	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1881	game-plan/boss-cards/LA2-blackwood-weald.md	91	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1887	game-plan/boss-cards/LA2-blackwood-weald.md	118	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1892	game-plan/boss-cards/LA2-blackwood-weald.md	145	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1897	game-plan/boss-cards/LA2-blackwood-weald.md	173	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1903	game-plan/boss-cards/LA2-blackwood-weald.md	192	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1907	game-plan/boss-cards/LA2-blackwood-weald.md	201	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 1910	game-plan/boss-cards/LA2-blackwood-weald.md	210	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1914	game-plan/boss-cards/LA3-blighted-mire.md	37	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1919	game-plan/boss-cards/LA3-blighted-mire.md	63	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1924	game-plan/boss-cards/LA3-blighted-mire.md	90	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1929	game-plan/boss-cards/LA3-blighted-mire.md	118	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 1936	game-plan/boss-cards/LA3-blighted-mire.md	146	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1941	game-plan/boss-cards/LA3-blighted-mire.md	174	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1946	game-plan/boss-cards/LA3-blighted-mire.md	192	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1949	game-plan/boss-cards/LA3-blighted-mire.md	202	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1952	game-plan/boss-cards/LA3-blighted-mire.md	211	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 1955	game-plan/boss-cards/LA4-scorched-wastes.md	47	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1961	game-plan/boss-cards/LA4-scorched-wastes.md	76	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 1967	game-plan/boss-cards/LA4-scorched-wastes.md	105	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 1971	game-plan/boss-cards/LA4-scorched-wastes.md	134	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 1980	game-plan/boss-cards/LA4-scorched-wastes.md	163	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1988	game-plan/boss-cards/LA4-scorched-wastes.md	195	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 1995	game-plan/boss-cards/LA4-scorched-wastes.md	218	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 1999	game-plan/boss-cards/LA4-scorched-wastes.md	239	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2005	game-plan/boss-cards/LA4-scorched-wastes.md	260	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 2011	game-plan/boss-cards/LA5-frostpeak-pass.md	33	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2014	game-plan/boss-cards/LA5-frostpeak-pass.md	59	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2018	game-plan/boss-cards/LA5-frostpeak-pass.md	85	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2022	game-plan/boss-cards/LA5-frostpeak-pass.md	111	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2025	game-plan/boss-cards/LA5-frostpeak-pass.md	138	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2030	game-plan/boss-cards/LA5-frostpeak-pass.md	166	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2033	game-plan/boss-cards/LA5-frostpeak-pass.md	182	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2036	game-plan/boss-cards/LA5-frostpeak-pass.md	196	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2038	game-plan/boss-cards/LA5-frostpeak-pass.md	210	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2043	game-plan/boss-cards/LA6-ashen-citadel.md	33	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2045	game-plan/boss-cards/LA6-ashen-citadel.md	59	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2048	game-plan/boss-cards/LA6-ashen-citadel.md	85	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2052	game-plan/boss-cards/LA6-ashen-citadel.md	111	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2054	game-plan/boss-cards/LA6-ashen-citadel.md	137	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2057	game-plan/boss-cards/LA6-ashen-citadel.md	165	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2061	game-plan/boss-cards/LA6-ashen-citadel.md	181	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2063	game-plan/boss-cards/LA6-ashen-citadel.md	195	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2067	game-plan/boss-cards/LA6-ashen-citadel.md	209	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2071	game-plan/boss-cards/LA7-gloaming-glade.md	59	file the same in both copies, number as in the base build	in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 2081	game-plan/boss-cards/LA7-gloaming-glade.md	87	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 2091	game-plan/boss-cards/LA7-gloaming-glade.md	115	file the same in both copies, number as in the base build	in 12 rows of coverage.tsv; first row given	
+coverage.tsv	row 2102	game-plan/boss-cards/LA7-gloaming-glade.md	143	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 2112	game-plan/boss-cards/LA7-gloaming-glade.md	171	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 2121	game-plan/boss-cards/LA7-gloaming-glade.md	202	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 2131	game-plan/boss-cards/LA7-gloaming-glade.md	215	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2136	game-plan/boss-cards/LA7-gloaming-glade.md	229	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2141	game-plan/boss-cards/LA7-gloaming-glade.md	242	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2145	game-plan/boss-cards/LA8-dawnreach-terrace.md	62	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 2155	game-plan/boss-cards/LA8-dawnreach-terrace.md	90	file the same in both copies, number as in the base build	in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 2165	game-plan/boss-cards/LA8-dawnreach-terrace.md	119	file the same in both copies, number as in the base build	in 14 rows of coverage.tsv; first row given	
+coverage.tsv	row 2176	game-plan/boss-cards/LA8-dawnreach-terrace.md	148	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2184	game-plan/boss-cards/LA8-dawnreach-terrace.md	176	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 2193	game-plan/boss-cards/LA8-dawnreach-terrace.md	207	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 2202	game-plan/boss-cards/LA8-dawnreach-terrace.md	221	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2206	game-plan/boss-cards/LA8-dawnreach-terrace.md	234	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2212	game-plan/boss-cards/LA8-dawnreach-terrace.md	249	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2349	game-plan/boss-cards/LA2-blackwood-weald.md	13	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2350	game-plan/boss-cards/LA2-blackwood-weald.md	40	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2351	game-plan/boss-cards/LA2-blackwood-weald.md	66	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2352	game-plan/boss-cards/LA2-blackwood-weald.md	93	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2353	game-plan/boss-cards/LA2-blackwood-weald.md	120	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2354	game-plan/boss-cards/LA2-blackwood-weald.md	194	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2355	game-plan/boss-cards/LA2-blackwood-weald.md	203	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2356	game-plan/boss-cards/LA3-blighted-mire.md	13	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2357	game-plan/boss-cards/LA3-blighted-mire.md	39	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2358	game-plan/boss-cards/LA3-blighted-mire.md	65	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2359	game-plan/boss-cards/LA3-blighted-mire.md	92	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2360	game-plan/boss-cards/LA3-blighted-mire.md	120	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2361	game-plan/boss-cards/LA3-blighted-mire.md	148	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2362	game-plan/boss-cards/LA3-blighted-mire.md	185	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2363	game-plan/boss-cards/LA3-blighted-mire.md	194	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2364	game-plan/boss-cards/LA3-blighted-mire.md	204	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2365	game-plan/boss-cards/LA5-frostpeak-pass.md	9	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2366	game-plan/boss-cards/LA5-frostpeak-pass.md	35	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2367	game-plan/boss-cards/LA5-frostpeak-pass.md	61	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2368	game-plan/boss-cards/LA5-frostpeak-pass.md	87	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2369	game-plan/boss-cards/LA5-frostpeak-pass.md	113	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2370	game-plan/boss-cards/LA5-frostpeak-pass.md	140	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2371	game-plan/boss-cards/LA5-frostpeak-pass.md	184	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2372	game-plan/boss-cards/LA5-frostpeak-pass.md	198	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2373	game-plan/boss-cards/LA6-ashen-citadel.md	9	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2374	game-plan/boss-cards/LA6-ashen-citadel.md	35	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2375	game-plan/boss-cards/LA6-ashen-citadel.md	61	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2376	game-plan/boss-cards/LA6-ashen-citadel.md	87	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2377	game-plan/boss-cards/LA6-ashen-citadel.md	113	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2378	game-plan/boss-cards/LA6-ashen-citadel.md	139	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2379	game-plan/boss-cards/LA6-ashen-citadel.md	183	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2380	game-plan/boss-cards/LA6-ashen-citadel.md	197	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2381	game-plan/boss-cards/LA2-blackwood-weald.md	114	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2382	game-plan/boss-cards/LA1-borderland-keep.md	109	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2383	game-plan/boss-cards/LA1-borderland-keep.md	163	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2384	game-plan/boss-cards/LA1-borderland-keep.md	191	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2385	game-plan/boss-cards/LA1-borderland-keep.md	204	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2386	game-plan/boss-cards/LA2-blackwood-weald.md	47	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2387	game-plan/boss-cards/LA2-blackwood-weald.md	128	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2388	game-plan/boss-cards/LA2-blackwood-weald.md	155	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2389	game-plan/boss-cards/LA2-blackwood-weald.md	198	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2390	game-plan/boss-cards/LA2-blackwood-weald.md	207	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2391	game-plan/boss-cards/LA3-blighted-mire.md	46	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2392	game-plan/boss-cards/LA3-blighted-mire.md	73	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2393	game-plan/boss-cards/LA3-blighted-mire.md	128	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2394	game-plan/boss-cards/LA3-blighted-mire.md	189	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2395	game-plan/boss-cards/LA3-blighted-mire.md	198	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2396	game-plan/boss-cards/LA3-blighted-mire.md	208	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2397	game-plan/boss-cards/LA4-scorched-wastes.md	29	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2398	game-plan/boss-cards/LA4-scorched-wastes.md	58	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2399	game-plan/boss-cards/LA4-scorched-wastes.md	87	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2400	game-plan/boss-cards/LA4-scorched-wastes.md	116	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2401	game-plan/boss-cards/LA4-scorched-wastes.md	145	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2402	game-plan/boss-cards/LA4-scorched-wastes.md	174	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2403	game-plan/boss-cards/LA4-scorched-wastes.md	208	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2404	game-plan/boss-cards/LA4-scorched-wastes.md	229	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2405	game-plan/boss-cards/LA5-frostpeak-pass.md	94	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2406	game-plan/boss-cards/LA5-frostpeak-pass.md	120	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2407	game-plan/boss-cards/LA5-frostpeak-pass.md	177	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2408	game-plan/boss-cards/LA5-frostpeak-pass.md	205	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2409	game-plan/boss-cards/LA6-ashen-citadel.md	16	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2410	game-plan/boss-cards/LA6-ashen-citadel.md	94	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2411	game-plan/boss-cards/LA6-ashen-citadel.md	120	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2412	game-plan/boss-cards/LA6-ashen-citadel.md	146	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2413	game-plan/boss-cards/LA6-ashen-citadel.md	176	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2414	game-plan/boss-cards/LA6-ashen-citadel.md	204	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2415	game-plan/boss-cards/LA7-gloaming-glade.md	210	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2416	game-plan/boss-cards/LA7-gloaming-glade.md	223	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2417	game-plan/boss-cards/LA7-gloaming-glade.md	237	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2418	game-plan/boss-cards/LA8-dawnreach-terrace.md	72	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2419	game-plan/boss-cards/LA8-dawnreach-terrace.md	129	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2420	game-plan/boss-cards/LA8-dawnreach-terrace.md	186	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2421	game-plan/boss-cards/LA8-dawnreach-terrace.md	215	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2422	game-plan/boss-cards/LA2-blackwood-weald.md	18	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2423	game-plan/boss-cards/LA5-frostpeak-pass.md	189	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2424	game-plan/boss-cards/LA1-borderland-keep.md	82	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2425	game-plan/boss-cards/LA1-borderland-keep.md	205	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2426	game-plan/boss-cards/LA1-borderland-keep.md	218	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2427	game-plan/boss-cards/LA5-frostpeak-pass.md	95	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2428	game-plan/boss-cards/LA5-frostpeak-pass.md	206	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2429	game-plan/boss-cards/LA6-ashen-citadel.md	17	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2430	game-plan/boss-cards/LA7-gloaming-glade.md	42	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2431	game-plan/boss-cards/LA7-gloaming-glade.md	98	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2432	game-plan/boss-cards/LA8-dawnreach-terrace.md	243	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2433	game-plan/boss-cards/LA2-blackwood-weald.md	156	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2436	game-plan/boss-cards/LA1-borderland-keep.md	31	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2436	game-plan/boss-cards/LA1-borderland-keep.md	34	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2437	game-plan/boss-cards/LA1-borderland-keep.md	33	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2439	game-plan/boss-cards/LA1-borderland-keep.md	60	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2440	game-plan/boss-cards/LA1-borderland-keep.md	62	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2442	game-plan/boss-cards/LA1-borderland-keep.md	88	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2443	game-plan/boss-cards/LA1-borderland-keep.md	89	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2445	game-plan/boss-cards/LA1-borderland-keep.md	116	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2446	game-plan/boss-cards/LA1-borderland-keep.md	144	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2447	game-plan/boss-cards/LA1-borderland-keep.md	145	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2448	game-plan/boss-cards/LA1-borderland-keep.md	172	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2449	game-plan/boss-cards/LA1-borderland-keep.md	159	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2449	game-plan/boss-cards/LA1-borderland-keep.md	162	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2450	game-plan/boss-cards/LA1-borderland-keep.md	194	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2451	game-plan/boss-cards/LA1-borderland-keep.md	207	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2452	game-plan/boss-cards/LA1-borderland-keep.md	220	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2454	game-plan/boss-cards/LA2-blackwood-weald.md	26	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2454	game-plan/boss-cards/LA2-blackwood-weald.md	29	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2455	game-plan/boss-cards/LA2-blackwood-weald.md	28	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2456	game-plan/boss-cards/LA2-blackwood-weald.md	32	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2457	game-plan/boss-cards/LA2-blackwood-weald.md	34	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2458	game-plan/boss-cards/LA2-blackwood-weald.md	54	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2460	game-plan/boss-cards/LA2-blackwood-weald.md	55	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2461	game-plan/boss-cards/LA2-blackwood-weald.md	56	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2462	game-plan/boss-cards/LA2-blackwood-weald.md	81	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2464	game-plan/boss-cards/LA2-blackwood-weald.md	82	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2466	game-plan/boss-cards/LA2-blackwood-weald.md	83	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2468	game-plan/boss-cards/LA2-blackwood-weald.md	96	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2469	game-plan/boss-cards/LA2-blackwood-weald.md	108	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2471	game-plan/boss-cards/LA2-blackwood-weald.md	110	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2472	game-plan/boss-cards/LA2-blackwood-weald.md	136	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2473	game-plan/boss-cards/LA2-blackwood-weald.md	167	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2474	game-plan/boss-cards/LA2-blackwood-weald.md	169	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2475	game-plan/boss-cards/LA2-blackwood-weald.md	162	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2476	game-plan/boss-cards/LA2-blackwood-weald.md	164	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2477	game-plan/boss-cards/LA2-blackwood-weald.md	172	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2478	game-plan/boss-cards/LA2-blackwood-weald.md	191	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2479	game-plan/boss-cards/LA2-blackwood-weald.md	189	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2480	game-plan/boss-cards/LA2-blackwood-weald.md	200	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2481	game-plan/boss-cards/LA2-blackwood-weald.md	199	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2482	game-plan/boss-cards/LA2-blackwood-weald.md	208	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2483	game-plan/boss-cards/LA3-blighted-mire.md	28	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2484	game-plan/boss-cards/LA3-blighted-mire.md	26	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2485	game-plan/boss-cards/LA3-blighted-mire.md	79	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2486	game-plan/boss-cards/LA3-blighted-mire.md	80	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2487	game-plan/boss-cards/LA3-blighted-mire.md	86	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2488	game-plan/boss-cards/LA3-blighted-mire.md	107	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2489	game-plan/boss-cards/LA3-blighted-mire.md	106	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2490	game-plan/boss-cards/LA3-blighted-mire.md	135	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2491	game-plan/boss-cards/LA3-blighted-mire.md	136	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2492	game-plan/boss-cards/LA3-blighted-mire.md	173	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2493	game-plan/boss-cards/LA3-blighted-mire.md	164	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2494	game-plan/boss-cards/LA3-blighted-mire.md	163	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2498	game-plan/boss-cards/LA4-scorched-wastes.md	36	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2499	game-plan/boss-cards/LA4-scorched-wastes.md	37	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2500	game-plan/boss-cards/LA4-scorched-wastes.md	43	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2502	game-plan/boss-cards/LA4-scorched-wastes.md	99	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2503	game-plan/boss-cards/LA4-scorched-wastes.md	122	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2504	game-plan/boss-cards/LA4-scorched-wastes.md	123	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2506	game-plan/boss-cards/LA4-scorched-wastes.md	186	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2507	game-plan/boss-cards/LA4-scorched-wastes.md	182	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2509	game-plan/boss-cards/LA4-scorched-wastes.md	183	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2510	game-plan/boss-cards/LA4-scorched-wastes.md	171	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2511	game-plan/boss-cards/LA4-scorched-wastes.md	212	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2512	game-plan/boss-cards/LA4-scorched-wastes.md	237	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2514	game-plan/boss-cards/LA4-scorched-wastes.md	254	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2515	game-plan/boss-cards/LA5-frostpeak-pass.md	22	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2516	game-plan/boss-cards/LA5-frostpeak-pass.md	24	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2517	game-plan/boss-cards/LA5-frostpeak-pass.md	29	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2518	game-plan/boss-cards/LA5-frostpeak-pass.md	50	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2519	game-plan/boss-cards/LA5-frostpeak-pass.md	76	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2520	game-plan/boss-cards/LA5-frostpeak-pass.md	77	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2521	game-plan/boss-cards/LA5-frostpeak-pass.md	75	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2522	game-plan/boss-cards/LA5-frostpeak-pass.md	81	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2524	game-plan/boss-cards/LA5-frostpeak-pass.md	102	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2525	game-plan/boss-cards/LA5-frostpeak-pass.md	100	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2527	game-plan/boss-cards/LA5-frostpeak-pass.md	127	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2528	game-plan/boss-cards/LA5-frostpeak-pass.md	128	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2529	game-plan/boss-cards/LA5-frostpeak-pass.md	129	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2530	game-plan/boss-cards/LA5-frostpeak-pass.md	155	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2531	game-plan/boss-cards/LA5-frostpeak-pass.md	154	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2532	game-plan/boss-cards/LA5-frostpeak-pass.md	156	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2533	game-plan/boss-cards/LA5-frostpeak-pass.md	181	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2535	game-plan/boss-cards/LA5-frostpeak-pass.md	194	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2536	game-plan/boss-cards/LA5-frostpeak-pass.md	23	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2538	game-plan/boss-cards/LA5-frostpeak-pass.md	126	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2539	game-plan/boss-cards/LA5-frostpeak-pass.md	153	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2540	game-plan/boss-cards/LA6-ashen-citadel.md	22	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2541	game-plan/boss-cards/LA6-ashen-citadel.md	23	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2542	game-plan/boss-cards/LA6-ashen-citadel.md	24	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2543	game-plan/boss-cards/LA6-ashen-citadel.md	50	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2545	game-plan/boss-cards/LA6-ashen-citadel.md	74	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2546	game-plan/boss-cards/LA6-ashen-citadel.md	75	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2547	game-plan/boss-cards/LA6-ashen-citadel.md	76	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2548	game-plan/boss-cards/LA6-ashen-citadel.md	77	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2549	game-plan/boss-cards/LA6-ashen-citadel.md	100	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2550	game-plan/boss-cards/LA6-ashen-citadel.md	101	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2551	game-plan/boss-cards/LA6-ashen-citadel.md	102	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2552	game-plan/boss-cards/LA6-ashen-citadel.md	107	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2553	game-plan/boss-cards/LA6-ashen-citadel.md	126	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2554	game-plan/boss-cards/LA6-ashen-citadel.md	127	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2555	game-plan/boss-cards/LA6-ashen-citadel.md	128	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2556	game-plan/boss-cards/LA6-ashen-citadel.md	129	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2558	game-plan/boss-cards/LA6-ashen-citadel.md	163	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2559	game-plan/boss-cards/LA6-ashen-citadel.md	153	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2560	game-plan/boss-cards/LA6-ashen-citadel.md	154	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2561	game-plan/boss-cards/LA6-ashen-citadel.md	155	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2562	game-plan/boss-cards/LA6-ashen-citadel.md	152	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2564	game-plan/boss-cards/LA6-ashen-citadel.md	179	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2566	game-plan/boss-cards/LA7-gloaming-glade.md	48	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2567	game-plan/boss-cards/LA7-gloaming-glade.md	49	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2568	game-plan/boss-cards/LA7-gloaming-glade.md	47	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2570	game-plan/boss-cards/LA7-gloaming-glade.md	104	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2572	game-plan/boss-cards/LA7-gloaming-glade.md	133	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2573	game-plan/boss-cards/LA7-gloaming-glade.md	165	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2574	game-plan/boss-cards/LA7-gloaming-glade.md	161	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2575	game-plan/boss-cards/LA7-gloaming-glade.md	187	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2576	game-plan/boss-cards/LA7-gloaming-glade.md	213	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2577	game-plan/boss-cards/LA7-gloaming-glade.md	227	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2580	game-plan/boss-cards/LA8-dawnreach-terrace.md	51	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2581	game-plan/boss-cards/LA8-dawnreach-terrace.md	52	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2582	game-plan/boss-cards/LA8-dawnreach-terrace.md	50	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2583	game-plan/boss-cards/LA8-dawnreach-terrace.md	57	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2584	game-plan/boss-cards/LA8-dawnreach-terrace.md	80	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2588	game-plan/boss-cards/LA8-dawnreach-terrace.md	107	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2589	game-plan/boss-cards/LA8-dawnreach-terrace.md	137	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2590	game-plan/boss-cards/LA8-dawnreach-terrace.md	165	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2591	game-plan/boss-cards/LA8-dawnreach-terrace.md	166	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2592	game-plan/boss-cards/LA8-dawnreach-terrace.md	192	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2593	game-plan/boss-cards/LA8-dawnreach-terrace.md	218	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 2594	game-plan/ENEMIES-bosses.md	270	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2596	game-plan/ENEMIES-bosses.md	292	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2599	game-plan/ENEMIES-bosses.md	326	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2603	game-plan/ENEMIES-bosses.md	336	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2606	game-plan/ENEMIES-bosses.md	349	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2610	game-plan/ENEMIES-bosses.md	375	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2613	game-plan/ENEMIES-bosses.md	397	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2615	game-plan/ENEMIES-bosses.md	409	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2618	game-plan/ENEMIES-bosses.md	442	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2620	game-plan/ENEMIES-bosses.md	453	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2622	game-plan/ENEMIES-bosses.md	465	file the same in both copies, number as in the base build	in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 2625	game-plan/ENEMIES-bosses.md	522	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2629	game-plan/ENEMIES-bosses.md	557	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2632	game-plan/ENEMIES-bosses.md	568	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2634	game-plan/ENEMIES-bosses.md	590	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 2640	game-plan/ENEMIES-bosses.md	262	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2640	game-plan/ENEMIES-bosses.md	580	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2648	game-plan/ENEMIES-bosses.md	282	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2651	game-plan/ENEMIES-bosses.md	317	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2651	game-plan/ENEMIES-bosses.md	328	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2651	game-plan/ENEMIES-bosses.md	351	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2651	game-plan/ENEMIES-bosses.md	570	file the same in both copies, number as in the base build	in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 2659	game-plan/ENEMIES-bosses.md	338	file the same in both copies, number as in the base build	in 13 rows of coverage.tsv; first row given	
+coverage.tsv	row 2663	game-plan/ENEMIES-bosses.md	559	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 2672	game-plan/ENEMIES-bosses.md	377	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 2672	game-plan/ENEMIES-bosses.md	388	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 2672	game-plan/ENEMIES-bosses.md	399	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 2672	game-plan/ENEMIES-bosses.md	411	file the same in both copies, number as in the base build	in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 2679	game-plan/ENEMIES-bosses.md	512	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2679	game-plan/ENEMIES-bosses.md	592	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2685	game-plan/ENEMIES-bosses.md	434	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 2688	game-plan/ENEMIES-bosses.md	502	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 2692	game-plan/ENEMIES-bosses.md	294	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2698	game-plan/ENEMIES-bosses.md	467	file the same in both copies, number as in the base build	in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 2704	game-plan/ENEMIES-bosses.md	492	file the same in both copies, number as in the base build	in 16 rows of coverage.tsv; first row given	
+coverage.tsv	row 2704	game-plan/ENEMIES-bosses.md	524	file the same in both copies, number as in the base build	in 16 rows of coverage.tsv; first row given	
+coverage.tsv	row 2704	game-plan/ENEMIES-bosses.md	455	file the same in both copies, number as in the base build	in 16 rows of coverage.tsv; first row given	
+coverage.tsv	row 3184	references/SHEETS-PLAN.md	90	not a file of the plan as pushed	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3185	references/SHEETS-PLAN.md	91	not a file of the plan as pushed	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3186	references/SHEETS-PLAN.md	92	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3187	references/SHEETS-PLAN.md	93	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3188	references/SHEETS-PLAN.md	94	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3188	game-plan/boss-cards/LA5-frostpeak-pass.md	5	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3189	references/SHEETS-PLAN.md	95	not a file of the plan as pushed	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3189	game-plan/boss-cards/LA6-ashen-citadel.md	5	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3190	game-plan/SPINE.md	69	holds the words of the line the base build named	line 69 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3190	game-plan/boss-cards/LA7-gloaming-glade.md	9	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3191	game-plan/boss-cards/LA8-dawnreach-terrace.md	9	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3192	references/SHEETS-PLAN.md	188	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3192	game-plan/ENEMIES-bosses.md	688	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3196	references/SHEETS-PLAN.md	189	not a file of the plan as pushed	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3197	references/SHEETS-PLAN.md	190	not a file of the plan as pushed	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3200	references/SHEETS-PLAN.md	191	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3202	references/SHEETS-PLAN.md	192	not a file of the plan as pushed	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3205	references/SHEETS-PLAN.md	193	not a file of the plan as pushed	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3212	game-plan/boss-cards/LA8-dawnreach-terrace.md	11	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3216	game-plan/ENEMIES-bosses.md	703	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3219	game-plan/ENEMIES-bosses.md	720	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3222	game-plan/ENEMIES-bosses.md	737	file the same in both copies, number as in the base build	in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3225	game-plan/ENEMIES-bosses.md	754	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3228	game-plan/ENEMIES-bosses.md	771	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3231	game-plan/ENEMIES-bosses.md	788	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3234	game-plan/ENEMIES-bosses.md	807	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3238	game-plan/ENEMIES-behaviours.md	537	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3239	game-plan/ENEMIES-behaviours.md	548	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3241	game-plan/ENEMIES-behaviours.md	559	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3243	game-plan/ENEMIES-behaviours.md	570	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3244	game-plan/ENEMIES-behaviours.md	581	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3245	game-plan/ENEMIES-behaviours.md	592	file the same in both copies, number as in the base build	in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3247	game-plan/GAME-PLAN-settings.md	29	holds the words of the line the base build named	line 29 of the older copy; in 38 rows of coverage.tsv; first row given	
+coverage.tsv	row 3308	game-plan/ENEMIES-lords.md	53	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3309	game-plan/ENEMIES-lords.md	132	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3310	game-plan/ENEMIES-lords.md	210	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3311	game-plan/ENEMIES-lords.md	288	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3312	game-plan/ENEMIES-lords.md	377	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3313	game-plan/ENEMIES-lords.md	466	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3314	game-plan/ENEMIES-lords.md	555	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3315	game-plan/ENEMIES-lords.md	655	file the same in both copies, number as in the base build	in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3336	game-plan/SCREENS-run.md	983	holds the words of the line the base build named	line 983 of the older copy; in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 3345	game-plan/ENEMIES-lords.md	43	file the same in both copies, number as in the base build	in 18 rows of coverage.tsv; first row given	
+coverage.tsv	row 3354	game-plan/ENEMIES-lords.md	847	file the same in both copies, number as in the base build	in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 3364	game-plan/SCREENS-run.md	777	holds the words of the line the base build named	line 777 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3365	game-plan/SCREENS-run.md	1121	holds the words of the line the base build named	line 1121 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3366	game-plan/SCREENS-run.md	1130	holds the words of the line the base build named	line 1130 of the older copy; in 8 rows of coverage.tsv; first row given	
+coverage.tsv	row 3367	game-plan/SCREENS-run.md	831	holds the words of the line the base build named	line 831 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3369	game-plan/SCREENS-run.md	373	holds the words of the line the base build named	line 373 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3370	game-plan/GAME-PLAN-settings.md	98	holds the words of the line the base build named	line 98 of the older copy; in 2 rows of coverage.tsv; first row given	
+coverage.tsv	row 3371	game-plan/SCREENS-run.md	433	holds the words of the line the base build named	line 433 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3372	game-plan/GAME-PLAN-settings.md	28	holds the words of the line the base build named	line 28 of the older copy; in 50 rows of coverage.tsv; first row given	
+coverage.tsv	row 3372	game-plan/GAME-PLAN-settings.md	31	holds the words of the line the base build named	line 31 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3374	game-plan/SCREENS-menus.md	40	holds the words of the line the base build named	line 40 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3375	game-plan/SCREENS-menus.md	41	holds the words of the line the base build named	line 41 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3487	game-plan/SCREENS-run.md	275	holds the words of the line the base build named	line 275 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3507	game-plan/SCREENS-run.md	1014	holds the words of the line the base build named	line 1014 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3517	game-plan/SCREENS-run.md	943	holds the words of the line the base build named	line 943 of the older copy; in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 3533	game-plan/SCREENS-run.md	975	holds the words of the line the base build named	line 975 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3672	game-plan/GAME-PLAN-settings.md	311	holds the words of the line the base build named	line 311 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 3672	game-plan/GAME-PLAN-settings.md	270	holds the words of the line the base build named	line 270 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 3677	game-plan/SCREENS-menus.md	68	holds the words of the line the base build named	line 68 of the older copy; in 76 rows of coverage.tsv; first row given	
+coverage.tsv	row 3677	game-plan/SCREENS-menus.md	531	holds the words of the line the base build named	line 531 of the older copy; in 48 rows of coverage.tsv; first row given	
+coverage.tsv	row 3677	game-plan/GAME-PLAN-text.md	328	holds the words of the line the base build named	line 320 of the older copy; in 19 rows of coverage.tsv; first row given	
+coverage.tsv	row 3677	game-plan/GAME-PLAN-text.md	408	holds the words of the line the base build named	line 399 of the older copy; in 33 rows of coverage.tsv; first row given	
+coverage.tsv	row 3696	game-plan/SCREENS-menus.md	466	holds the words of the line the base build named	line 466 of the older copy; in 39 rows of coverage.tsv; first row given	
+coverage.tsv	row 3696	game-plan/GAME-PLAN-settings.md	61	holds the words of the line the base build named	line 61 of the older copy; in 69 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/SCREENS-menus.md	387	holds the words of the line the base build named	line 387 of the older copy; in 42 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/SCREENS-menus.md	350	holds the words of the line the base build named	line 350 of the older copy; in 36 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/SCREENS-menus.md	293	holds the words of the line the base build named	line 293 of the older copy; in 37 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/SCREENS-menus.md	509	holds the words of the line the base build named	line 509 of the older copy; in 22 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/GAME-PLAN-text.md	506	holds the words of the line the base build named	line 497 of the older copy; in 22 rows of coverage.tsv; first row given	
+coverage.tsv	row 3735	game-plan/GAME-PLAN-text.md	635	holds the words of the line the base build named	line 605 of the older copy; in 22 rows of coverage.tsv; first row given	
+coverage.tsv	row 3757	game-plan/GAME-PLAN-settings.md	58	holds the words of the line the base build named	line 58 of the older copy; in 46 rows of coverage.tsv; first row given	
+coverage.tsv	row 3788	game-plan/GAME-PLAN-settings.md	18	holds the words of the line the base build named	line 18 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 3788	game-plan/GAME-PLAN-settings.md	30	holds the words of the line the base build named	line 30 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3791	game-plan/SCREENS-menus.md	328	holds the words of the line the base build named	line 328 of the older copy; in 33 rows of coverage.tsv; first row given	
+coverage.tsv	row 3806	game-plan/SCREENS-menus.md	138	holds the words of the line the base build named	line 138 of the older copy; in 27 rows of coverage.tsv; first row given	
+coverage.tsv	row 3806	game-plan/SCREENS-menus.md	218	holds the words of the line the base build named	line 218 of the older copy; in 22 rows of coverage.tsv; first row given	
+coverage.tsv	row 3806	game-plan/SCREENS-menus.md	266	holds the words of the line the base build named	line 266 of the older copy; in 21 rows of coverage.tsv; first row given	
+coverage.tsv	row 3816	game-plan/SCREENS-menus.md	569	holds the words of the line the base build named	line 569 of the older copy; in 26 rows of coverage.tsv; first row given	
+coverage.tsv	row 3816	game-plan/GAME-PLAN-text.md	361	holds the words of the line the base build named	line 352 of the older copy; in 16 rows of coverage.tsv; first row given	
+coverage.tsv	row 3832	game-plan/SCREENS-menus.md	557	holds the words of the line the base build named	line 557 of the older copy; in 19 rows of coverage.tsv; first row given	
+coverage.tsv	row 3832	game-plan/SCREENS-menus.md	592	holds the words of the line the base build named	line 592 of the older copy; in 17 rows of coverage.tsv; first row given	
+coverage.tsv	row 3845	game-plan/GAME-PLAN-text.md	362	holds the words of the line the base build named	line 353 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 3871	game-plan/GAME-PLAN-systems.md	604	holds the words of the line the base build named	line 604 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3879	game-plan/GAME-PLAN-settings.md	329	holds the words of the line the base build named	line 329 of the older copy; in 12 rows of coverage.tsv; first row given	
+coverage.tsv	row 3885	game-plan/GAME-PLAN-text.md	393	holds the changed words of the line the base build named	line 384 of the older copy begins with the same 40 characters; in 3 rows of coverage.tsv; first row given	| `menu.save.other_tab` | `Dusk Knight is open in another tab` | PROPOSAL (exact rules H6) | 312/16/2 | Read-only notice. On a view where the banner of rule BN stands, the banner is rule DR's one reason line for everything its condition dim
+coverage.tsv	row 3888	game-plan/GAME-PLAN-text.md	383	holds the words of the line the base build named	line 374 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 3888	game-plan/GAME-PLAN-text.md	722	holds the words of the line the base build named	line 691 of the older copy; in 7 rows of coverage.tsv; first row given	
+coverage.tsv	row 3888	game-plan/GAME-PLAN-settings.md	299	holds the words of the line the base build named	line 299 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 3895	game-plan/SCREENS-menus.md	658	holds the words of the line the base build named	line 658 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3895	game-plan/SCREENS-menus.md	660	holds the words of the line the base build named	line 660 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3895	game-plan/GAME-PLAN-text.md	719	holds the words of the line the base build named	line 688 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 3905	game-plan/LEAD-RULINGS.md	334	holds the words of the line the base build named	line 334 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 3917	game-plan/GAME-PLAN-text.md	448	holds the words of the line the base build named	line 439 of the older copy; in 15 rows of coverage.tsv; first row given	
+coverage.tsv	row 3935	game-plan/SCREENS-menus.md	311	holds the words of the line the base build named	line 311 of the older copy; in 36 rows of coverage.tsv; first row given	
+coverage.tsv	row 3944	game-plan/GAME-PLAN-catalogue.md	15	holds the words of the line the base build named	line 15 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 3949	game-plan/GAME-PLAN-catalogue.md	134	holds the words of the line the base build named	line 134 of the older copy; in 20 rows of coverage.tsv; first row given	
+coverage.tsv	row 3960	game-plan/GAME-PLAN-settings.md	91	holds the words of the line the base build named	line 91 of the older copy; in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 3965	game-plan/LEAD-RULINGS.md	395	holds the words of the line the base build named	line 395 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 3965	game-plan/SCREENS-menus.md	195	holds the words of the line the base build named	line 195 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 3975	game-plan/GAME-PLAN-text.md	1023	holds the words of the line the base build named	line 992 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 3975	game-plan/GAME-PLAN-catalogue.md	163	holds the words of the line the base build named	line 163 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 3986	game-plan/SCREENS-menus.md	212	holds the words of the line the base build named	line 212 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 3986	game-plan/GAME-PLAN-text.md	581	holds the words of the line the base build named	line 551 of the older copy; in 15 rows of coverage.tsv; first row given	
+coverage.tsv	row 3989	game-plan/SCREENS-menus.md	231	holds the words of the line the base build named	line 231 of the older copy; in 12 rows of coverage.tsv; first row given	
+coverage.tsv	row 3989	game-plan/SCREENS-menus.md	244	holds the words of the line the base build named	line 244 of the older copy; in 12 rows of coverage.tsv; first row given	
+coverage.tsv	row 3989	game-plan/GAME-PLAN-text.md	1040	holds the words of the line the base build named	line 1009 of the older copy; in 12 rows of coverage.tsv; first row given	
+coverage.tsv	row 4001	game-plan/SCREENS-menus.md	157	holds the words of the line the base build named	line 157 of the older copy; in 16 rows of coverage.tsv; first row given	
+coverage.tsv	row 4015	game-plan/SCREENS-menus.md	175	holds the words of the line the base build named	line 175 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 4026	game-plan/SCREENS-menus.md	575	holds the words of the line the base build named	line 575 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 4032	game-plan/SCREENS-menus.md	727	holds the words of the line the base build named	line 727 of the older copy; in 26 rows of coverage.tsv; first row given	
+coverage.tsv	row 4032	game-plan/GAME-PLAN-text.md	399	holds the words of the line the base build named	line 390 of the older copy; in 11 rows of coverage.tsv; first row given	
+coverage.tsv	row 4032	game-plan/GAME-PLAN-text.md	401	holds the words of the line the base build named	line 392 of the older copy; in 9 rows of coverage.tsv; first row given	
+coverage.tsv	row 4041	game-plan/SCREENS-menus.md	39	holds the words of the line the base build named	line 39 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 4041	game-plan/SCREENS-menus.md	488	holds the words of the line the base build named	line 488 of the older copy; in 10 rows of coverage.tsv; first row given	
+coverage.tsv	row 4051	game-plan/SCREENS-menus.md	710	holds the words of the line the base build named	line 710 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 4051	game-plan/GAME-PLAN-text.md	402	holds the words of the line the base build named	line 393 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 4051	game-plan/GAME-PLAN-text.md	1187	holds the words of the line the base build named	line 1156 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 4054	game-plan/SCREENS-menus.md	712	holds the words of the line the base build named	line 712 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 4054	game-plan/SCREENS-menus.md	713	holds the words of the line the base build named	line 713 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 4054	game-plan/SCREENS-menus.md	714	holds the words of the line the base build named	line 714 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 4054	game-plan/GAME-PLAN-text.md	403	holds the words of the line the base build named	line 394 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 4054	game-plan/GAME-PLAN-text.md	404	holds the words of the line the base build named	line 395 of the older copy; in 3 rows of coverage.tsv; first row given	
+coverage.tsv	row 4057	game-plan/SCREENS-menus.md	104	holds the words of the line the base build named	line 104 of the older copy; in 4 rows of coverage.tsv; first row given	
+coverage.tsv	row 4084	game-plan/SCREENS-menus.md	151	holds the words of the line the base build named	line 151 of the older copy; in 6 rows of coverage.tsv; first row given	
+coverage.tsv	row 4090	game-plan/SCREENS-menus.md	346	holds the words of the line the base build named	line 346 of the older copy; in 5 rows of coverage.tsv; first row given	
+coverage.tsv	row 4232	game-plan/boss-cards/LA5-frostpeak-pass.md	103	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 4233	game-plan/boss-cards/LA6-ashen-citadel.md	103	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 4234	game-plan/boss-cards/LA3-blighted-mire.md	109	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 4235	game-plan/boss-cards/LA4-scorched-wastes.md	124	file the same in both copies, number as in the base build	in 1 rows of coverage.tsv; first row given	
+coverage.tsv	row 4236	game-plan/GAME-PLAN-text.md	171	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	| `run.card.tool_dim_skip` | `No item to skip` | PROPOSAL (LR493 P2C-194 (i)) | 340/11/2 | Skip on a hand of supplies alone |
+coverage.tsv	row 4237	game-plan/PACKS.md	251	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	| `Sample pack of 25 letters` | `Sample line at the longest a line may be: 45.` | Twelve things, two of each kind | `Rp 249.000,00` | no | The longest name, the longest line, a long price and a list that scrolls |
+coverage.tsv	row 4238	game-plan/PACKS.md	128	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	- Under `IN THIS PACK`, every thing the pack gives, as a tile with its name and its kind. A tile names its thing's kind in the singular, by six keys of its own: `WEAPON`, `ARMOUR`, `DYE`, `BANNER`, `CARD FRAME`, `HORSE CLOTH`. This changes 
+coverage.tsv	row 4239	game-plan/PACKS.md	196	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	- Owned: each thing stands with its kind, after the base things. A pack granted while a run is in flight shows in the menus at once and in a run from the next one (P2C-189 c).
+coverage.tsv	row 4241	game-plan/SCREENS-run.md	633	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	- Back and Skip rules (`LR28`, `LR60`, `game-plan/GAME-PLAN-exact-rules.md` D7, I4): Back does **nothing** on the evolution screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the re
+coverage.tsv	row 4242	game-plan/SCREENS-run.md	677	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	- Back and Skip rules (`LR28`, `LR60`, `game-plan/GAME-PLAN-exact-rules.md` D7, I4): Back does **nothing** on the fusion screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the revea
+coverage.tsv	row 4243	game-plan/PACKS.md	151	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	| 2. The store cannot be reached, or returns no product | `Cannot reach the store.` and `TRY AGAIN`. The cards, the pictures and the contents still show, from the game's own pack list. An owned pack still reads `Owned` | Asks the store agai
+coverage.tsv	row 4243	game-plan/PACKS.md	158	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	| 9. Already owned by the account | The page reads `Owned` | Reads what the account owns at launch and at every return to the game, during a run too, with no press | Apple's list of what is owned holds `A transaction for each non-consumable
+coverage.tsv	row 4243	game-plan/PACKS.md	161	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	| 12. No network | What the last read showed as owned still reads `Owned`, and its things are there | Keeps the last owned set that was read on the phone, and uses it | UNKNOWN: not on the pages read, for either store (`PACKS-STORE-RULES.md
+coverage.tsv	row 4243	game-plan/PACKS.md	185	new reference in a file that differs or is new	in 2 rows of coverage.tsv; first row given	- When Settings is opened from Pause, the row is dimmed with `IMPORT SAVE CODE` and `DELETE SAVE`. The one reason line stands under the last of the dimmed rows, which is now this one. Nothing a restore brings changes the run in flight, and 
+coverage.tsv	row 4246	game-plan/PACKS.md	160	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	| 11. A new phone or a reinstall | As state 9 | As state 9 | Apple: `When users reinstall your app or download it on a new device, the app automatically has all transactions available to it upon initial launch.` (STATED, read by me, [Apple 
+coverage.tsv	row 4248	game-plan/PACKS.md	159	new reference in a file that differs or is new	in 1 rows of coverage.tsv; first row given	| 10. Refunded or revoked | One notice: `{pack} is no longer owned and was removed.` The pack's things leave. What was worn falls back to the base thing | Takes the pack out of the owned set at the next read | Apple: `Products that the App 

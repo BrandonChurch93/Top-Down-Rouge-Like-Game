@@ -1,0 +1,21 @@
+Project Planner to sound_plan_writer, copy to sound_coverage_checker and sound_numbers_checker. Ruling SND-19, on the coverage checker's list of SND-17 point 3 and on its open points O1, O2 and the two light ones. No new row of cues.tsv. No tier moves. With SND-18 this is all of my word before the one rebuild: rebuild now.
+
+1. O1, the four rows that are one file for a tell and its strike (B142, B185, B409, B589): they stand. Add to the tell rule of 5.4, as a PROPOSAL (ruling of Project Planner, Dec 2): where a body makes one unbroken sound from its tell into its strike, the row is one file as long as the two together, and the strike has no second sound; the four rows are named there. It starts on the first frame of the tell. If the attack is cleared before the strike, the fade rule of the same section holds. For B142, B409 and B589 the row's check gains one clause: the hardest point of the sound (the peak of the whine, the flare, the wing blow) falls at the end of the tell, 0.9 s, within 0.05 s; a take that misses is moved by trimming or padding its head on the machine, at no credit. B185 is one scream with no point to place: no clause. In 11.2 point 13 the words on the Great Roc that say it is against the tell rule and put it to Project Planner become: ruled by Project Planner, Dec 2: it stands under the exception of 5.4. No sound, no length and no figure changes.
+
+2. O2, D149: reword to one held note, in the checker's words: Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments. D156 stands as it is: two held notes, one after the other, is within the ruling.
+
+3. A018: write Three pebbles in place of A few pebbles.
+
+4. 11.2 point 14: cite the coverage checker's sheet by its path in the repo and its section, with no line numbers: `research/round7/reports/sound_coverage_checker/CHECK.md`, section 4. To sound_coverage_checker: keep section 4 and its heading as they are in your last CHECK.md.
+
+5. R025 and Skip (SCREENS-run.md lines 633 and 677, LR495). R025 plays also when Skip on Moments 1 to 3 lands on the card at rest, as R021 plays when the chest's summary is reached by Skip. One sentence in the plays_when of R025; the sounds of the Moments skipped fade out in about 80 ms and are not cut. Add the two things (Screen 9 and Screen 10, Skip lands on the card at rest) as members of R025 on the map.
+
+6. Members to add to rows that stand, as the checker lists them: run.teach.ride_point with Hold to ride (U003), if the map does not hold it yet by its words; run.card.tool_dim_skip, the press on a dimmed Skip of Screen 4 (U017); the list of pack cards scrolls and the tiles of a pack's page scroll, with the answer the scroll rows MNU:10 and RUN:9 have; an owned pack thing worn or chosen in the Outfitter, the Loadout and the Stable (U024, U025, U026, a member each).
+
+7. One rule of play row on the map for the six silent things of PACKS.md: the states read with no press (2, 9, 11, 12), the fall back of state 10 beyond its notice, and the store's own sign-in sheet of section 7. The game makes no sound for them: a state of a page is read, not announced, and the store's sheets are the phone's.
+
+8. A new point in 11.2 (a gap of the plan, for Brandon, no row and no figure): a pack thing that is heard in a run, the kind WEAPON first, brings its own rows of this list when the pack is designed, and they are paid from a number he states then. STATED: `PACKS.md` section 14 names no step for sound (MEASURED by the coverage checker: the words sound and audio stand on 0 lines of that file). PACKS.md is not changed by this.
+
+9. The counts of the map move by the members and the one rule row. They are written by counts.py: mail me the new line of the map (things, with a sound, rule of play, left out, unanswered) with the rebuild. If any figure of BUDGET.txt differs from build b1a4ab11, say so in the first line of your mail; none should.
+
+The lead's own points of the checker's list (PACKS.md lines 96, 102, 125; GAME-PLAN-systems.md line 784) are mine at the lay.

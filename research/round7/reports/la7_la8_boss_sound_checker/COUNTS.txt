@@ -1,0 +1,50 @@
+COUNTS of slots.tsv, made by build_slots.py at 11:50 AM MT, Wed Dec 2, 2026 (MEASURED: every number below is counted by the script)
+Checked against events.at-start.tsv: 589 rows, 502 of group B.
+
+LA7  card file boss-cards/LA7-gloaming-glade.md: 9 cards read whole
+  Briar Boggart              reader rows checked 11 (own 10, family items 1) of 11 the reader has; gap rows 3
+  Lantern Courtier           reader rows checked 12 (own 10, family items 2) of 12 the reader has; gap rows 0
+  Spore Duchess              reader rows checked 13 (own 11, family items 2) of 13 the reader has; gap rows 2
+  Death's-Head Moth          reader rows checked 11 (own 10, family items 1) of 11 the reader has; gap rows 1
+  Hollow Herald              reader rows checked 10 (own  9, family items 1) of 10 the reader has; gap rows 2
+  Hob Horse-Thief            reader rows checked 15 (own 10, family items 5) of 15 the reader has; gap rows 1
+  Giant Redcap Cutthroat     reader rows checked  6 (own  5, family items 1) of  6 the reader has; gap rows 1
+  Giant Gloam Hound          reader rows checked  6 (own  5, family items 1) of  6 the reader has; gap rows 1
+  Giant Blackthorn Knight    reader rows checked  6 (own  4, family items 2) of  6 the reader has; gap rows 0
+  land total                 reader rows checked 90; gap rows 11
+
+LA8  card file boss-cards/LA8-dawnreach-terrace.md: 9 cards read whole
+  Gold-Seam Titan            reader rows checked 12 (own 10, family items 2) of 12 the reader has; gap rows 4
+  Arbiter of Rays            reader rows checked 10 (own 10, family items 0) of 10 the reader has; gap rows 1
+  Smoke-Chain Bearer         reader rows checked 14 (own 11, family items 3) of 14 the reader has; gap rows 1
+  Seraph of the Long Watch   reader rows checked 11 (own  8, family items 3) of 11 the reader has; gap rows 1
+  Hierarch of the Host       reader rows checked 10 (own  9, family items 1) of 10 the reader has; gap rows 2
+  Treasury Chariot           reader rows checked 14 (own  9, family items 5) of 14 the reader has; gap rows 1
+  Giant Marble Acolyte       reader rows checked  5 (own  4, family items 1) of  5 the reader has; gap rows 1
+  Giant Brazen Eye-Wheel     reader rows checked  6 (own  6, family items 0) of  6 the reader has; gap rows 0
+  Giant Dawn Lancer          reader rows checked  6 (own  6, family items 0) of  6 the reader has; gap rows 0
+  land total                 reader rows checked 88; gap rows 11
+
+Verdicts, LA7 (101 rows of slots.tsv: 90 reader rows and 11 gap rows)
+  by cell as written: ok 43, move 13, gap 11, length 11, move+reword 8, reword 7, move+reword+length 4, reword+length 3, move+length 1
+  by kind (a joined verdict counts once for each kind): ok 43, move 26, reword 22, length 19, gap 11
+  ok rows that also carry an exact or added moment in right_when: 16
+  of the length verdicts, death rows (one ruling settles them all): 9
+
+Verdicts, LA8 (99 rows of slots.tsv: 88 reader rows and 11 gap rows)
+  by cell as written: ok 46, gap 11, length 9, move 9, reword 9, move+reword 5, reword+length 5, move+length 3, move+reword+length 2
+  by kind (a joined verdict counts once for each kind): ok 46, move 19, reword 21, length 19, gap 11
+  ok rows that also carry an exact or added moment in right_when: 25
+  of the length verdicts, death rows (one ruling settles them all): 9
+
+Verdicts, both lands (200 rows of slots.tsv: 178 reader rows and 22 gap rows)
+  by cell as written: ok 89, gap 22, move 22, length 20, reword 16, move+reword 13, reword+length 8, move+reword+length 6, move+length 4
+  by kind (a joined verdict counts once for each kind): ok 89, move 45, reword 43, length 38, gap 22
+  ok rows that also carry an exact or added moment in right_when: 41
+  of the length verdicts, death rows (one ruling settles them all): 18
+
+Reader rows of my cards that are missing from slots.tsv (must be 0): 0
+Problems found by the checks of the script (must be 0): 0
+
+Notes: slots.tsv has the eight columns of the task and a ninth, `member`, which names the cue of a family row (blank for an own row and for a gap row).
+The fight frame rows (warning horn, ring wall, wall rasp, entry, flinch) were not checked, as the task says. No ElevenLabs call was made.

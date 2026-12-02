@@ -1,0 +1,181 @@
+BUDGET.txt: the proposed ElevenLabs credit budget of Dusk Knight. Made by budget.py from
+cues.tsv, music.tsv and rates.json. Every number below is arithmetic on published rates
+(MEASURED: computed), not a charge measured on Brandon's account (UNKNOWN until the first
+authorized call). No call was made and no credit was spent to make this file.
+
+rates.json status: From PRACTICE.md part 1 of sound_practice_researcher (research/round7/reports/sound_practice_researcher/PRACTICE.md), pages read Dec 2, 2026. Published rates only: no number here is measured on Brandon's account.
+
+0. Conditions for every sound of the list, before any credit is spent
+   a. House rule 17 (STATED, studio-workflow/HOUSE-RULES.md): `No ElevenLabs credits are spent on a project
+      until Brandon has given that project a direct budget.` This file is a PROPOSAL. It is not a budget.
+   b. Three rules of the store plan (STATED, STORES.md section 7 Rights, Sound (S16), lines 308 to 312):
+      1. every sound is made on a paid plan of the account that publishes the game;
+      2. no sound is made with a beta service or model;
+      3. every sound is named in a ledger (STORES.md section 4), with the account, the plan and the day.
+   c. OPEN, his to say: whose ElevenLabs account makes the sound and on which plan
+      (UNKNOWN, STORES.md line 313). No call is made before he has said it.
+
+1. Rate facts used (STATED, each with its page and the day it was read)
+   sfx_credits_per_second_set_length          40       STATED  (https://elevenlabs.io/pricing, read 2026-12-02)
+   sfx_credits_per_generation_auto_length     200      STATED  (https://elevenlabs.io/pricing, read 2026-12-02)
+   sfx_reported_api_credits_per_second        10       STATED report, not official, not Brandon's account  (https://ranthis.com/guides/elevenlabs-sound-effects, read 2026-12-02)
+   music_credits_per_minute                   1000     PROPOSAL on STATED pages  (https://elevenlabs.io/pricing, read 2026-12-02)
+   shortest generated sound effect: 0.5 s; longest: 30 s (STATED: API page https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert (Must be at least 0.5 and at most 30); 450 characters: product guide https://elevenlabs.io/docs/eleven-creative/playground/sound-effects ; music 3 s to 5 minutes: https://elevenlabs.io/docs/overview/capabilities/music (another page says 10 minutes; the lower is used); all read Dec 2, 2026, PRACTICE.md 1.2 and 1.5)
+
+   How one call is priced here: PROPOSAL: every call sets its length, by the API, one sound a request, model eleven_text_to_sound_v3. A sound's length is part of its design, and the charge of a set length is known before the call (PRACTICE.md 1.7).
+   credits of one take = billed seconds x 40. A cue shorter than 0.5 s is generated at 0.5 s
+   and trimmed on the machine at no cost. Every take is counted as one paid call.
+   Billed seconds (rule ceil_whole_second): PROPOSAL: how a part of a second is billed is UNKNOWN on every official page (PRACTICE.md 1.3). The budget counts every take up to the next whole second, so that it is a ceiling under any rounding. The figure without rounding is shown beside it.
+
+2. Sound effects by tier (set length, 40 credits a second)
+   tier       cues  takes    seconds  first takes   more takes      credits
+   must        726    968    1130.79        46600        10520        57120
+   should      535    883      908.5        32760        16760        49520
+   could        71    115      220.2         7680         2680        10360
+   all        1332   1966    2259.49        87040        29960       117000
+   first takes = one take of every cue; more takes = every further take, from the second to the last,
+   of the sounds heard most often (the takes column of cues.tsv).
+   Takes are counted here in the tier in which a take is bought: takes 4 and up of a must cue are bought
+   in should. Not so a set of surfaces (the rows of SETS.tsv: B001, seven walls; M010, six grounds): it is
+   bought whole in the tier of its row. Each take is the only take of its surface, so it is a first take and
+   not a further take (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM). In the order of part 9 every
+   take of a set stands with the first takes of its tier, straight after its first one. A set is never
+   bought in part. COUNTS.txt table 1 counts every take in the tier of its cue. Both are right.
+
+3. Sound effects by group
+       group                                                cues  takes    seconds    credits
+   M   Knight and mount                                       22     35       56.8       2600
+   W   Weapons                                                79    198      131.9       8720
+   X   Mutations, relics and other effects on the rider       24     46       39.1       2200
+   E   Regular enemies                                       105    260     211.74      12040
+   L   Elites                                                 81    122      98.35       5560
+   B   Bosses and giants                                     696    867      928.7      47960
+   D   Lords                                                 170    207      230.4      12200
+   P   Pickups                                                14     25       16.3       1120
+   U   Interface                                              35     58       37.7       2520
+   R   Cards, chests, rewards and milestones                  32     35       33.2       1880
+   A   Ambience of a place                                    65    104      454.3      19200
+   S   The boss warning: war horns and drum                    9      9         21       1000
+
+3b. Group B beside its other reading (ruling of Project Planner, 11:12 AM; a PROPOSAL until Brandon reads it)
+   The 72 boss and giant cards name 545 items on their `Sounds needed` lines (MEASURED by this script
+   on the sheet of elite_boss_sound_reader): 439 have a sound of their own, 106 share a family sound, 0 have no cue.
+                                                                cues  takes    credits
+   the card items under the ruling (own where one body makes it)    471    609      34600
+   the same 545 items if each had a sound of its own             545    803      43680
+   all of group B (with the deaths added and the fight frame)    696    867      47960
+   Same rate, same lengths, same takes in both lines; before the reserve.
+
+3c. The first thing to drop if the number must be smaller than the list (named, not applied; the cues are listed in SECOND-CUT.tsv:
+   ruling of Project Planner, 11:33 AM, no cut of giants or Dread forms is made in the list)
+   The second cut of the elite and boss reader (its NOTES.md, section 9, question 3): a giant uses the
+   family sounds of the regular enemy it is made from, lower in code, and keeps a sound of its own only for
+   its giant-only move; a Dread form adds one sound only.
+   MEASURED by this script: 24 giant cards; 82 cues of giants outside their giant-only move, 4 cues of
+   Dread forms beyond the first: 86 cues, 109 takes, 5400 credits before the reserve (2120 of them in tier must).
+
+4. The reserve for second tries (PROPOSAL)
+   share of the sound-effect credits held back: 0.25
+   reason: PROPOSAL: no failure rate has been measured on this project (UNKNOWN). One second try for one take in four is held back. A failed take is paid: `Credits are charged per generation and not per download` (STATED, https://elevenlabs.io/pricing) and `All sales are final` (STATED, https://elevenlabs.io/terms-of-use). The share is corrected from the first batch Brandon hears.
+
+5. Music (decided by Brandon on Dec 2, 2026: supplied, 0 credits, no music is generated; what follows is a record of the line he did not choose)
+   tracks: 18, 1770 s together (29.5 minutes), at 1000 credits a minute
+   tier     tracks    seconds    credits
+   must         11       1260      21000
+   should        3        195       3250
+   could         4        315       5250
+   all          18       1770      29500
+   a. supplied by Brandon (decided by him on Dec 2, 2026): 0 credits; a supplied track is used at its own length
+   b. generated with ElevenLabs, one take of every track: 29500 credits
+   c. generated with ElevenLabs, two takes of every track: 59000 credits
+      PROPOSAL: music has no share held back; the second take is the reserve, and it is priced whole on its own line (ruling of Project Planner, 11:21 AM: one take and two).
+   Two limits on generated music that are not credits (STATED, https://elevenlabs.io/music-terms, read 2026-12-02):
+   1. music minutes a month by plan (takes thrown away count): the tracks are 29.5 minutes in one take, 59 in two
+      Starter     17 minutes a month: one take does not fit, two takes does not fit in one month
+      Creator     62 minutes a month: one take fits, two takes fits in one month
+      Pro        304 minutes a month: one take fits, two takes fits in one month
+   2. the licence: the Indie Game line: a game that has earned under 500,000 dollars since release, by a publisher under 1,000,000 dollars a year (STATED, https://elevenlabs.io/music-terms, read 2026-12-02; PRACTICE.md 1.5). Above the line the music of these plans may not stay in the game. The music plans Free to Pro are for individual use only (STATED, same page; STORES.md line 310).
+   The stingers (music, not effects; Project Planner, Dec 2): 6, 21 s together: S019, S022, S023, S025, S030, S031
+      supplied with the tracks, or cut on the machine from the head or the end of a track: 0 credits
+      not chosen, a record: generated with the music, one take each: 367 credits; two takes: 734 (not in the track figures above)
+      generated music is 3 s or longer (STATED, https://elevenlabs.io/docs/api-reference/music/compose , read 2026-12-02):
+      a shorter stinger is generated at that length and cut: S019
+
+6. The totals (credits)
+   what is made         cues  takes    effects   reserve  effects+res     rounded up |   tracks  music, 1 take  all, rounded up
+   must                  726    968      57120     14280        71400          71500 |       11          21000            92500
+   must and should      1261   1851     106640     26660       133300         133500 |       14          24250           158000
+   all three tiers      1332   1966     117000     29250       146250         146500 |       18          29500           176000
+   rounded up = to the next 500. PROPOSAL: the proposed number is the computed total rounded up to the next 500, so that it is easy to say and to check.
+   The music columns are a record: the music is supplied (decided by Brandon on Dec 2, 2026) and adds 0.
+
+7. The proposed numbers (PROPOSAL of Project Planner; the number of line 1 is Brandon's to set; line 2 is decided by him)
+   Line 1, effects and ambience (every cue that is not a music track or a stinger), with the reserve:
+      must alone:          71500 credits
+      must and should:    133500 credits
+      all three tiers:    146500 credits
+   Line 2, music:
+      supplied by Brandon (decided by him on Dec 2, 2026): 0 credits; the two lines below are a record
+      generated, one take of every track:   29500 credits
+      generated, two takes of every track:  59000 credits
+
+8. For comparison only: the same calls with the length left to the generator
+   (200 credits a call whatever the length; the length is then not ours to set)
+   must                  968 calls x 200 = 193600 credits before the reserve
+   must and should      1851 calls x 200 = 370200 credits before the reserve
+   all three tiers      1966 calls x 200 = 393200 credits before the reserve
+   cues whose set-length take costs more than one open-length call: 17 of 1332
+
+8b. Beside the budget, not the budget: the same list under other readings of the charge
+   what is made        the budget rule    no rounding, 40 a s  reported API rate, 10 a s
+   must                          57120                  45232                      11308
+   must and should              106640                  81572                      20393
+   all three tiers              117000                  90380                      22595
+   All three columns are before the reserve. The reported rate is one test on another account
+   (https://ranthis.com/guides/elevenlabs-sound-effects); it is shown so that the size of what is UNKNOWN can be seen.
+
+9. The order of spending (sound effects; the whole list call by call is ORDER.tsv)
+   A stated number is spent like this: the list is first cut to the tiers the number pays for, and inside that
+   cut every sound gets its first take before any sound gets a further take.
+   stage                                         calls    credits  running total
+   first batch: the first minute of play in land 1     28       2560           2560
+   first take, must                                709      44480          47040
+   first take, should                              530      32560          79600
+   first take, could                                76       8480          88080
+   take 2, must                                    176       7880          95960
+   take 2, should                                  213      11280         107240
+   take 2, could                                    33       1640         108880
+   take 3, must                                     60       2400         111280
+   take 3, should                                   59       2440         113720
+   take 3, could                                     6        240         113960
+   take 4, should                                   38       1520         115480
+   take 5, should                                   38       1520         117000
+   reserve: second tries of failed sounds, last             29250         146250
+   The first batch is 28 calls and 2560 credits: every sound of the first minute of a run in land 1 and one
+   sound of each group that has none among them. Nothing else is made until Brandon has said that the character is right.
+   Inside every stage the ambience beds come first, then the groups in the order of the list.
+   A number below the whole list is not spent by running down ORDER.tsv until it is used up. The list is
+   first cut to the tiers that the number pays for (part 6): the calls whose tier column is in those tiers, in
+   the same order, with their reserve. Where a tier is paid whole the first batch is made whole; its calls
+   outside the tiers paid for come out of the reserve.
+   the number pays for     calls    credits   reserve   rounded up | first-batch calls outside these tiers
+   must                      968      57120     14280        71500 | 5 calls, 200 credits
+   must and should          1851     106640     26660       133500 | 0 calls, 0 credits
+   all three tiers          1966     117000     29250       146500 | 0 calls, 0 credits
+   A number between two tiers: what is left after the whole tiers buys first takes of the next tier in the
+   order of the list, with their reserve at the same share. cut.py computes the cut from a stated number; the
+   generating script prints it before the first call. Further takes are bought after Brandon has heard first takes.
+   A number that pays for no tier whole buys the first batch first, out of the number itself (28 calls, 2560 credits);
+   what is left buys first takes of must in the order of the list, with their reserve at the same share. A number
+   under the credits of the first batch buys nothing, and the generating script makes no call (PROPOSAL of Project
+   Planner, ruling of Dec 2, 1:51 PM).
+   An example only, not a proposed number: a number of 100,000 credits pays for must whole (968 calls, 57,120 credits, reserve 14,280); the 28,600 left buy the first takes of 354 `should` sounds in the order of the list (22,800 credits, reserve 5,700); 100 credits stay unspent; 5 calls of the first batch (200 credits) are outside the tiers paid whole and come out of the reserve.
+   The first batch is a stage of its own, the listening gate.
+   PROPOSAL of Project Planner: a first number for the first batch alone, 3000 credits (its 2560 credits rounded up),
+   so that the character is heard and the real charge is measured before the number for the rest is set.
+
+10. What stays UNKNOWN until the first authorized call is measured
+   The real charge of a call on Brandon's account, plan and tool; whether a set length is
+   charged by the second or rounded; whether one request returns more than one sound and how
+   that is charged. PROPOSAL: the first two paid calls are measured (one must sound of one second and one
+   ambience bed), rates.json is corrected and this script is run again before the third call.

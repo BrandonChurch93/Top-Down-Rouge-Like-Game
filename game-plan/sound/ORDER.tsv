@@ -1,0 +1,1967 @@
+call	stage	id	name	tier	take	seconds	billed_seconds	credits	running_total
+1	first batch: the first minute of play in land 1	A001	LA1 Borderland Keep: the air of the land (ambience bed)	must	1	30	30	1200	1200
+2	first batch: the first minute of play in land 1	M001	Gallop, hoofed mounts	must	1	4	4	160	1360
+3	first batch: the first minute of play in land 1	M011	The knight is hit	must	1	0.5	1	40	1400
+4	first batch: the first minute of play in land 1	W001	Greatsword: the two side cuts	must	1	0.7	1	40	1440
+5	first batch: the first minute of play in land 1	W061	A blade lands on a body	must	1	0.5	1	40	1480
+6	first batch: the first minute of play in land 1	X001	Fire line: a new stage shows on the mount	should	1	0.9	1	40	1520
+7	first batch: the first minute of play in land 1	E001	A body of leather, cloth and light iron is struck	should	1	0.5	1	40	1560
+8	first batch: the first minute of play in land 1	E002	A body of leather, cloth and light iron falls	must	1	0.8	1	40	1600
+9	first batch: the first minute of play in land 1	E003	A body of plate and heavy iron is struck	should	1	0.5	1	40	1640
+10	first batch: the first minute of play in land 1	E004	A body of plate and heavy iron falls	must	1	0.8	1	40	1680
+11	first batch: the first minute of play in land 1	E005	A body of fur, feather and hide is struck	should	1	0.5	1	40	1720
+12	first batch: the first minute of play in land 1	E006	A body of fur, feather and hide falls	must	1	0.8	1	40	1760
+13	first batch: the first minute of play in land 1	E007	A body of stone, marble and bronze is struck	should	1	0.5	1	40	1800
+14	first batch: the first minute of play in land 1	E008	A body of stone, marble and bronze falls	must	1	0.8	1	40	1840
+15	first batch: the first minute of play in land 1	L003	elite arrival: gold edge arrow and 0.40 s entry clip	must	1	0.8	1	40	1880
+16	first batch: the first minute of play in land 1	B011	Siege-Breaker Ogre (LA1): ogre_snort	must	1	0.8	1	40	1920
+17	first batch: the first minute of play in land 1	D008	Castellan Vane: entrance	must	1	1.2	2	80	2000
+18	first batch: the first minute of play in land 1	P001	Experience gem taken, small or middle	must	1	0.5	1	40	2040
+19	first batch: the first minute of play in land 1	U001	Pause opens and the fight freezes	must	1	0.7	1	40	2080
+20	first batch: the first minute of play in land 1	U002	Resume: the fight goes on	must	1	0.6	1	40	2120
+21	first batch: the first minute of play in land 1	U007	A run begins: the ride out	must	1	1	1	40	2160
+22	first batch: the first minute of play in land 1	U009	Gold primary button pressed	must	1	0.5	1	40	2200
+23	first batch: the first minute of play in land 1	U010	Iron button, small button, icon box or tapped row pressed	must	1	0.5	1	40	2240
+24	first batch: the first minute of play in land 1	U015	Back pressed	must	1	0.5	1	40	2280
+25	first batch: the first minute of play in land 1	R007	Level-up hand opens	must	1	1.2	2	80	2360
+26	first batch: the first minute of play in land 1	R008	A card is chosen	must	1	0.6	1	40	2400
+27	first batch: the first minute of play in land 1	S009	LA1 Borderland Keep: boss warning, the war horn of the land	must	1	2.5	3	120	2520
+28	first batch: the first minute of play in land 1	S017	Warning drum beat (two beats, at 1.0 s and 2.0 s; before a boss, a giant and a lord)	must	1	1	1	40	2560
+29	first take, must	A002	LA2 Blackwood Weald: the air of the land (ambience bed)	must	1	30	30	1200	3760
+30	first take, must	A003	LA3 Blighted Mire: the air of the land (ambience bed)	must	1	30	30	1200	4960
+31	first take, must	A004	LA4 Scorched Wastes: the air of the land (ambience bed)	must	1	30	30	1200	6160
+32	first take, must	A005	LA5 Frostpeak Pass: the air of the land (ambience bed)	must	1	30	30	1200	7360
+33	first take, must	A006	LA6 Ashen Citadel: the air of the land (ambience bed)	must	1	30	30	1200	8560
+34	first take, must	A007	LA7 Gloaming Glade: the air of the land (ambience bed)	must	1	30	30	1200	9760
+35	first take, must	A008	LA8 Highdawn Terrace: the air of the land (ambience bed)	must	1	30	30	1200	10960
+36	first take, must	M012	A heavy or crushing hit, added weight	must	1	0.5	1	40	11000
+37	first take, must	M013	Death moment	must	1	1.8	2	80	11080
+38	first take, must	W003	Knight's Lance: jab	must	1	0.5	1	40	11120
+39	first take, must	W005	Knight's Lance: couched thrust	must	1	0.5	1	40	11160
+40	first take, must	W007	Spiked Flail: the ball passes	must	1	0.5	1	40	11200
+41	first take, must	W010	Longbow: draw and loose	must	1	0.5	1	40	11240
+42	first take, must	W012	Fireball: cast and lob	must	1	0.7	1	40	11280
+43	first take, must	W013	Fireball: the blast	must	1	0.8	1	40	11320
+44	first take, must	W015	Cinder Hatchets: the fan is thrown	must	1	0.6	1	40	11360
+45	first take, must	W017	Pyre Nova: the ring of flame	must	1	1	1	40	11400
+46	first take, must	W019	Frost Horn: the horn and the gust	must	1	0.7	1	40	11440
+47	first take, must	W021	Rime Glaive: the throw	must	1	0.5	1	40	11480
+48	first take, must	W025	Iron Bulwark: the shockwave	must	1	0.6	1	40	11520
+49	first take, must	W026	Iron Bulwark: the shield blocks a hit	must	1	0.5	1	40	11560
+50	first take, must	W030	Iron Snares: a snare snaps shut	must	1	0.5	1	40	11600
+51	first take, must	W034	Thunder Bell: the bell tolls	must	1	0.5	1	40	11640
+52	first take, must	W035	Thunder Bell: the bolts land	must	1	0.6	1	40	11680
+53	first take, must	W038	Rune Stones: the stones are thrown	must	1	0.5	1	40	11720
+54	first take, must	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	must	1	0.5	1	40	11760
+55	first take, must	W044	Storm Falcons: a falcon dives	must	1	0.6	1	40	11800
+56	first take, must	W045	Storm Falcons: the strike	must	1	0.5	1	40	11840
+57	first take, must	W048	Censer: the smoke burns	must	1	0.5	1	40	11880
+58	first take, must	W050	Saint's Ray: the beam appears	must	1	0.5	1	40	11920
+59	first take, must	W051	Saint's Ray: the beam sweeps round the rider	must	1	4	4	160	12080
+60	first take, must	W054	Blight Curse: the curse is cast and strikes	must	1	0.5	1	40	12120
+61	first take, must	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	must	1	0.5	1	40	12160
+62	first take, must	W057	Plague Mire: a pool opens	must	1	0.6	1	40	12200
+63	first take, must	W062	A point lands on a body	must	1	0.5	1	40	12240
+64	first take, must	W063	The flail ball lands on a body	must	1	0.5	1	40	12280
+65	first take, must	E010	A body of wood, bark, root and fungus falls	must	1	0.8	1	40	12320
+66	first take, must	E012	A body of wet and soft matter falls	must	1	0.8	1	40	12360
+67	first take, must	E014	A body of shell, chitin and scale falls	must	1	0.8	1	40	12400
+68	first take, must	E016	A body of ash, ember and cooled lava falls	must	1	0.8	1	40	12440
+69	first take, must	E018	A body of ice and frost falls	must	1	0.8	1	40	12480
+70	first take, must	E020	A body of cloth, sand and light with no weight falls	must	1	0.8	1	40	12520
+71	first take, must	E035	Hook, wind-up: a body with an iron blade	must	1	0.7	1	40	12560
+72	first take, must	E036	Hook, wind-up: a body with claws or mouthparts	must	1	0.7	1	40	12600
+73	first take, must	E039	Crow Sweep, warning from the screen edge	must	1	1.5	2	80	12680
+74	first take, must	E041	Cut-in, wind-up: a hound or wolf body	must	1	0.72	1	40	12720
+75	first take, must	E042	Cut-in, wind-up: a soft wet body	must	1	0.72	1	40	12760
+76	first take, must	E043	Cut-in, wind-up: a bladed bronze wheel	must	1	0.72	1	40	12800
+77	first take, must	E045	Shield Shove, wind-up: a metal shield	must	1	0.85	1	40	12840
+78	first take, must	E046	Shield Shove, wind-up: a shield of bark or wood	must	1	0.85	1	40	12880
+79	first take, must	E047	Shield Shove, wind-up: a body of stone	must	1	0.85	1	40	12920
+80	first take, must	E052	Ram, wind-up: an armoured body	must	1	0.9	1	40	12960
+81	first take, must	E053	Ram, wind-up: a body on hooves or hard claws	must	1	0.9	1	40	13000
+82	first take, must	E055	Single Bolt, wind-up: bow or crossbow	must	1	0.75	1	40	13040
+83	first take, must	E057	Single Bolt, wind-up: a thrown javelin	must	1	0.75	1	40	13080
+84	first take, must	E059	Single Bolt, wind-up: embers in an iron cage	must	1	0.75	1	40	13120
+85	first take, must	E061	Single Bolt, wind-up: a lantern light	must	1	0.75	1	40	13160
+86	first take, must	E062	Single Bolt, wind-up: one sung note and a chime	must	1	0.75	1	40	13200
+87	first take, must	E064	Acid Glob, wind-up	must	1	0.75	1	40	13240
+88	first take, must	E067	Lit Fuse, wind-up: powder or fire in a vessel	must	1	1.05	2	80	13320
+89	first take, must	E068	Lit Fuse, wind-up: a sac of spores or gas	must	1	1.05	2	80	13400
+90	first take, must	E069	Lit Fuse, wind-up: ice under strain	must	1	1.05	2	80	13480
+91	first take, must	E070	Lit Fuse, blast: powder or fire	must	1	1	1	40	13520
+92	first take, must	E071	Lit Fuse, blast: spores or gas	must	1	1	1	40	13560
+93	first take, must	E072	Lit Fuse, blast: ice	must	1	1	1	40	13600
+94	first take, must	E074	Shell Snap, wind-up	must	1	0.75	1	40	13640
+95	first take, must	E076	Split on a fall: a hard shell breaks open	must	1	0.8	1	40	13680
+96	first take, must	E078	Raise, wind-up: the call	must	1	1	1	40	13720
+97	first take, must	E081	Fairy-ring Raise, wind-up and snap	must	1	1.15	2	80	13800
+98	first take, must	E082	Rally, wind-up: a small hand horn	must	1	0.7	1	40	13840
+99	first take, must	E083	Rally, wind-up: a low chant	must	1	0.7	1	40	13880
+100	first take, must	E084	Rally, wind-up: a struck chime of stone or bronze	must	1	0.7	1	40	13920
+101	first take, must	E085	Rally, wind-up: bone pipes	must	1	0.7	1	40	13960
+102	first take, must	E088	Dive, wind-up	must	1	0.95	1	40	14000
+103	first take, must	E090	Erupt, wind-up: earth and root	must	1	0.95	1	40	14040
+104	first take, must	E091	Erupt, wind-up: mud	must	1	0.95	1	40	14080
+105	first take, must	E092	Back Kick, wind-up	must	1	0.7	1	40	14120
+106	first take, must	E100	Erupt, wind-up: sand	must	1	0.95	1	40	14160
+107	first take, must	E101	Erupt, wind-up: ice	must	1	0.95	1	40	14200
+108	first take, must	L006	elite dies	must	1	1.5	2	80	14280
+109	first take, must	L008	Ironclad Captain (LA1, EN3-1): Shield-Wall Rally, tell	must	1	0.9	1	40	14320
+110	first take, must	L009	Ironclad Captain (LA1, EN3-1): Shield-Wall Rally, strike	must	1	0.5	1	40	14360
+111	first take, must	L010	Ironclad Captain (LA1, EN3-1): Heavy Cleave, tell	must	1	0.95	1	40	14400
+112	first take, must	L011	Ironclad Captain (LA1, EN3-1): Heavy Cleave, strike	must	1	0.5	1	40	14440
+113	first take, must	L012	Houndmaster (LA1, EN3-2): Kennel Call, tell	must	1	0.9	1	40	14480
+114	first take, must	L013	Houndmaster (LA1, EN3-2): Kennel Call, strike	must	1	0.8	1	40	14520
+115	first take, must	L014	Houndmaster (LA1, EN3-2): Chain-Collar Lash, tell	must	1	0.9	1	40	14560
+116	first take, must	L015	Houndmaster (LA1, EN3-2): Chain-Collar Lash, strike	must	1	0.5	1	40	14600
+117	first take, must	L016	Alpha Dire Wolf (LA2, EN22-1): Triple Briar Lunge, tell	must	1	1	1	40	14640
+118	first take, must	L017	Alpha Dire Wolf (LA2, EN22-1): Triple Briar Lunge, strike	must	1	0.5	1	40	14680
+119	first take, must	L018	Alpha Dire Wolf (LA2, EN22-1): Pack Snarl, tell	must	1	1.4	2	80	14760
+120	first take, must	L019	Alpha Dire Wolf (LA2, EN22-1): Pack Snarl, strike	must	1	1	1	40	14800
+121	first take, must	L020	Elder Briar Witch (LA2, EN22-2): Crossed Hex-Wands, tell	must	1	0.9	1	40	14840
+122	first take, must	L021	Elder Briar Witch (LA2, EN22-2): Crossed Hex-Wands, strike	must	1	0.5	1	40	14880
+123	first take, must	L022	Elder Briar Witch (LA2, EN22-2): Briar Ring Call, tell	must	1	1	1	40	14920
+124	first take, must	L023	Elder Briar Witch (LA2, EN22-2): Briar Ring Call, strike	must	1	0.7	1	40	14960
+125	first take, must	L024	Bile-Belly Troll (LA3, EN23-1): Acid Stampede, tell	must	1	1	1	40	15000
+126	first take, must	L025	Bile-Belly Troll (LA3, EN23-1): Acid Stampede, strike	must	1	1.2	2	80	15080
+127	first take, must	L026	Bile-Belly Troll (LA3, EN23-1): Belly Belch, tell	must	1	1	1	40	15120
+128	first take, must	L027	Bile-Belly Troll (LA3, EN23-1): Belly Belch, strike	must	1	0.8	1	40	15160
+129	first take, must	L028	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, tell	must	1	2	2	80	15240
+130	first take, must	L029	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, strike	must	1	0.5	1	40	15280
+131	first take, must	L030	Coven Mire-Witch (LA3, EN23-2): Mire Grasp, tell	must	1	1	1	40	15320
+132	first take, must	L031	Coven Mire-Witch (LA3, EN23-2): Mire Grasp, strike	must	1	0.6	1	40	15360
+133	first take, must	L032	Obsidian Scarab-Guard (LA4, EN24-1): Lance-Charge, tell	must	1	1	1	40	15400
+134	first take, must	L033	Obsidian Scarab-Guard (LA4, EN24-1): Lance-Charge, strike	must	1	0.9	1	40	15440
+135	first take, must	L034	Obsidian Scarab-Guard (LA4, EN24-1): Horn-Toss Fissure, tell	must	1	0.9	1	40	15480
+136	first take, must	L035	Obsidian Scarab-Guard (LA4, EN24-1): Horn-Toss Fissure, strike	must	1	0.8	1	40	15520
+137	first take, must	L036	Sun-Priestess (LA4, EN24-2): Solar Standard, tell	must	1	0.9	1	40	15560
+138	first take, must	L037	Sun-Priestess (LA4, EN24-2): Solar Standard, strike	must	1	0.6	1	40	15600
+139	first take, must	L038	Sun-Priestess (LA4, EN24-2): Sunburst Split-Orb, tell	must	1	0.9	1	40	15640
+140	first take, must	L039	Sun-Priestess (LA4, EN24-2): Sunburst Split-Orb, strike	must	1	0.6	1	40	15680
+141	first take, must	L040	Frost Giant Jarl (LA5, EN25-1): Glacial Cleave, tell	must	1	1	1	40	15720
+142	first take, must	L041	Frost Giant Jarl (LA5, EN25-1): Glacial Cleave, strike	must	1	1.2	2	80	15800
+143	first take, must	L042	Frost Giant Jarl (LA5, EN25-1): Frost-Wake Drag, tell	must	1	1	1	40	15840
+144	first take, must	L043	Frost Giant Jarl (LA5, EN25-1): Frost-Wake Drag, strike	must	1	1.2	2	80	15920
+145	first take, must	L044	Blizzard Caller (LA5, EN25-2): Crystal Hail Fan, tell	must	1	0.9	1	40	15960
+146	first take, must	L045	Blizzard Caller (LA5, EN25-2): Crystal Hail Fan, strike	must	1	0.6	1	40	16000
+147	first take, must	L046	Blizzard Caller (LA5, EN25-2): Drift Summon, tell	must	1	1	1	40	16040
+148	first take, must	L047	Blizzard Caller (LA5, EN25-2): Drift Summon, strike	must	1	0.8	1	40	16080
+149	first take, must	L048	Dread Champion (LA6, EN26-1): Twin-Blade Rush, tell	must	1	0.9	1	40	16120
+150	first take, must	L049	Dread Champion (LA6, EN26-1): Twin-Blade Rush, strike	must	1	0.8	1	40	16160
+151	first take, must	L050	Dread Champion (LA6, EN26-1): X-Cleave Finish, tell	must	1	0.9	1	40	16200
+152	first take, must	L051	Dread Champion (LA6, EN26-1): X-Cleave Finish, strike	must	1	0.6	1	40	16240
+153	first take, must	L052	Brimstone Warlock (LA6, EN26-2): Tri-Orb Barrage, tell	must	1	0.9	1	40	16280
+154	first take, must	L053	Brimstone Warlock (LA6, EN26-2): Tri-Orb Barrage, strike	must	1	0.7	1	40	16320
+155	first take, must	L054	Brimstone Warlock (LA6, EN26-2): Cinder Muster, tell	must	1	1	1	40	16360
+156	first take, must	L055	Brimstone Warlock (LA6, EN26-2): Cinder Muster, strike	must	1	0.8	1	40	16400
+157	first take, must	L056	Huntsman of the Glade (LA7, to be drawn): Glamour Spear-Vault, tell	must	1	0.9	1	40	16440
+158	first take, must	L057	Huntsman of the Glade (LA7, to be drawn): Glamour Spear-Vault, strike	must	1	0.7	1	40	16480
+159	first take, must	L058	Huntsman of the Glade (LA7, to be drawn): Chain-Snare Orbit, tell	must	1	1	1	40	16520
+160	first take, must	L059	Huntsman of the Glade (LA7, to be drawn): Chain-Snare Orbit, strike	must	1	0.7	1	40	16560
+161	first take, must	L060	Armillary Countess (LA7, to be drawn): Fairy Ring Snare, tell	must	1	0.9	1	40	16600
+162	first take, must	L061	Armillary Countess (LA7, to be drawn): Fairy Ring Snare, strike	must	1	0.7	1	40	16640
+163	first take, must	L062	Armillary Countess (LA7, to be drawn): Armillary Ring-Volley, tell	must	1	0.9	1	40	16680
+164	first take, must	L063	Armillary Countess (LA7, to be drawn): Armillary Ring-Volley, strike	must	1	0.5	1	40	16720
+165	first take, must	L064	Judicator of the Gate (LA8, to be drawn): Cardinal Bastion March, tell	must	1	1	1	40	16760
+166	first take, must	L065	Judicator of the Gate (LA8, to be drawn): Cardinal Bastion March, strike	must	1	1.2	2	80	16840
+167	first take, must	L066	Judicator of the Gate (LA8, to be drawn): Judgement Halberd-Cross, tell	must	1	1.2	2	80	16920
+168	first take, must	L067	Judicator of the Gate (LA8, to be drawn): Judgement Halberd-Cross, strike	must	1	0.8	1	40	16960
+169	first take, must	L068	Chime Caller (LA8, to be drawn): Resonant Chime-Staff, tell	must	1	1.2	2	80	17040
+170	first take, must	L069	Chime Caller (LA8, to be drawn): Resonant Chime-Staff, strike	must	1	0.6	1	40	17080
+171	first take, must	L070	Chime Caller (LA8, to be drawn): Harmonic Cadence, tell	must	1	1.2	2	80	17160
+172	first take, must	L071	Chime Caller (LA8, to be drawn): Harmonic Cadence, strike	must	1	0.5	1	40	17200
+173	first take, must	L077	Dread Champion: Ashen Finality on death (Level 6 on)	must	1	1.4	2	80	17280
+174	first take, must	L078	Huntsman of the Glade: Glamour copy steps (thread-snap)	must	1	0.5	1	40	17320
+175	first take, must	L079	Chime Caller: planted chime-staff is broken	must	1	0.8	1	40	17360
+176	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	1	1	1	40	17400
+177	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	2	1	1	40	17440
+178	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	3	1	1	40	17480
+179	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	4	1	1	40	17520
+180	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	5	1	1	40	17560
+181	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	6	1	1	40	17600
+182	first take, must	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	7	1	1	40	17640
+183	first take, must	B005	boss dies: hitstop and dust shockwave	must	1	1.2	2	80	17720
+184	first take, must	B009	Runner caught: war chest drops	must	1	1.5	2	80	17800
+185	first take, must	B012	Siege-Breaker Ogre (LA1): ogre_boot_scrape	must	1	1	1	40	17840
+186	first take, must	B013	Siege-Breaker Ogre (LA1): ogre_timber_creak	must	1	1	1	40	17880
+187	first take, must	B014	Siege-Breaker Ogre (LA1): ogre_grunt_inhale	must	1	0.9	1	40	17920
+188	first take, must	B017	Siege-Breaker Ogre (LA1): ogre_stumble_thud	must	1	1.2	2	80	18000
+189	first take, must	B018	Siege-Breaker Ogre (LA1): ogre_death_fall	must	1	1	1	40	18040
+190	first take, must	B020	Brigand Quarrelmaster (LA1): quarrel_click	must	1	0.5	1	40	18080
+191	first take, must	B021	Brigand Quarrelmaster (LA1): quarrel_bow_creak	must	1	0.9	1	40	18120
+192	first take, must	B023	Brigand Quarrelmaster (LA1): quarrel_crank_clatter	must	1	1	1	40	18160
+193	first take, must	B024	Brigand Quarrelmaster (LA1): quarrel_fumble	must	1	1	1	40	18200
+194	first take, must	B026	Brigand Quarrelmaster (LA1): quarrel_death	must	1	1	1	40	18240
+195	first take, must	B028	Powder-Badger (LA1): badger_throw_grunt	must	1	0.5	1	40	18280
+196	first take, must	B030	Powder-Badger (LA1): badger_four_fuses	must	1	2	2	80	18360
+197	first take, must	B033	Powder-Badger (LA1): badger_sniff	must	1	1	1	40	18400
+198	first take, must	B034	Powder-Badger (LA1): badger_yelp	must	1	0.6	1	40	18440
+199	first take, must	B035	Powder-Badger (LA1): badger_death	must	1	1	1	40	18480
+200	first take, must	B039	Battlement Gargoyle (LA1): gargoyle_climb_whistle	must	1	1.2	2	80	18560
+201	first take, must	B041	Battlement Gargoyle (LA1): stone_grind_claws	must	1	1	1	40	18600
+202	first take, must	B042	Battlement Gargoyle (LA1): gargoyle_shriek	must	1	1.2	2	80	18680
+203	first take, must	B043	Battlement Gargoyle (LA1): gargoyle_crash	must	1	1.4	2	80	18760
+204	first take, must	B044	Battlement Gargoyle (LA1): gargoyle_death_crumble	must	1	1	1	40	18800
+205	first take, must	B046	Skull-Banner Warchief (LA1): warchief_horn_blast	must	1	1	1	40	18840
+206	first take, must	B047	Skull-Banner Warchief (LA1): warchief_stamp	must	1	0.7	1	40	18880
+207	first take, must	B048	Skull-Banner Warchief (LA1): warchief_war_cry	must	1	1.4	2	80	18960
+208	first take, must	B049	Skull-Banner Warchief (LA1): warchief_blade_scrape	must	1	0.6	1	40	19000
+209	first take, must	B050	Skull-Banner Warchief (LA1): warchief_snarl	must	1	0.5	1	40	19040
+210	first take, must	B051	Skull-Banner Warchief (LA1): standard_topple	must	1	1.8	2	80	19120
+211	first take, must	B052	Skull-Banner Warchief (LA1): warchief_heave	must	1	2	2	80	19200
+212	first take, must	B053	Skull-Banner Warchief (LA1): warchief_death	must	1	1	1	40	19240
+213	first take, must	B055	Fox Plunder-Rider (LA1): fox_yip	must	1	0.5	1	40	19280
+214	first take, must	B056	Fox Plunder-Rider (LA1): boar_squeal	must	1	0.8	1	40	19320
+215	first take, must	B057	Fox Plunder-Rider (LA1): boar_hoof_skid	must	1	0.7	1	40	19360
+216	first take, must	B061	Fox Plunder-Rider (LA1): fox_death	must	1	1	1	40	19400
+217	first take, must	B065	Giant Boar Raider (LA1): cleaver_on_shield	must	1	0.8	1	40	19440
+218	first take, must	B067	Giant Boar Raider (LA1): distant_squeals	must	1	1.2	2	80	19520
+219	first take, must	B068	Giant Boar Raider (LA1): giant_boar_death	must	1	1	1	40	19560
+220	first take, must	B069	Giant Gargoyle Hound (LA1): hound_snarl	must	1	0.9	1	40	19600
+221	first take, must	B070	Giant Gargoyle Hound (LA1): hound_lunge	must	1	0.5	1	40	19640
+222	first take, must	B071	Giant Gargoyle Hound (LA1): hound_land	must	1	0.5	1	40	19680
+223	first take, must	B072	Giant Gargoyle Hound (LA1): hound_death_crumble	must	1	1	1	40	19720
+224	first take, must	B073	Giant Battering Rammer (LA1): rammer_growl	must	1	0.9	1	40	19760
+225	first take, must	B074	Giant Battering Rammer (LA1): rammer_stamp	must	1	1	1	40	19800
+226	first take, must	B075	Giant Battering Rammer (LA1): ram_iron_scrape	must	1	0.8	1	40	19840
+227	first take, must	B076	Giant Battering Rammer (LA1): ram_run	must	1	0.8	1	40	19880
+228	first take, must	B077	Giant Battering Rammer (LA1): ram_ground_impact	must	1	1.2	2	80	19960
+229	first take, must	B079	Giant Battering Rammer (LA1): rammer_death	must	1	1	1	40	20000
+230	first take, must	B080	Hollow Sentinel (LA2): root tear	must	1	1	1	40	20040
+231	first take, must	B081	Hollow Sentinel (LA2): claw rake	must	1	0.8	1	40	20080
+232	first take, must	B085	Briar Huntmistress (LA2): vine pull	must	1	0.9	1	40	20120
+233	first take, must	B086	Briar Huntmistress (LA2): stretched stake	must	1	1	1	40	20160
+234	first take, must	B087	Briar Huntmistress (LA2): taut vine snap	must	1	0.6	1	40	20200
+235	first take, must	B089	Rotcap Sporemother (LA2): bulb hiss	must	1	1	1	40	20240
+236	first take, must	B090	Rotcap Sporemother (LA2): soft throw	must	1	0.5	1	40	20280
+237	first take, must	B091	Rotcap Sporemother (LA2): puffball thump	must	1	0.5	1	40	20320
+238	first take, must	B093	Rotcap Sporemother (LA2): cloud sigh	must	1	1	1	40	20360
+239	first take, must	B095	Hollowmoon Owl (LA2): disappearing wingbeats	must	1	1.2	2	80	20440
+240	first take, must	B097	Hollowmoon Owl (LA2): owl shriek	must	1	1.2	2	80	20520
+241	first take, must	B098	Hollowmoon Owl (LA2): quill rattle	must	1	0.8	1	40	20560
+242	first take, must	B100	Wolfmother Thane (LA2): skull clack	must	1	0.6	1	40	20600
+243	first take, must	B101	Wolfmother Thane (LA2): hunting howl	must	1	1.6	2	80	20680
+244	first take, must	B102	Wolfmother Thane (LA2): ordered barks	must	1	1	1	40	20720
+245	first take, must	B103	Wolfmother Thane (LA2): hook rasp	must	1	0.6	1	40	20760
+246	first take, must	B105	Reliquary Hart (LA2): dry pods	must	1	0.8	1	40	20800
+247	first take, must	B106	Reliquary Hart (LA2): flint tick	must	1	0.5	1	40	20840
+248	first take, must	B107	Reliquary Hart (LA2): antler strain	must	1	0.8	1	40	20880
+249	first take, must	B109	Reliquary Hart (LA2): chest thump	must	1	1	1	40	20920
+250	first take, must	B111	Giant Briar Thrall (LA2): dry rib grate	must	1	0.8	1	40	20960
+251	first take, must	B112	Giant Briar Thrall (LA2): answering root groans	must	1	1.2	2	80	21040
+252	first take, must	B113	Giant Briar Thrall (LA2): sap hiss	must	1	1	1	40	21080
+253	first take, must	B114	Giant Briar Thrall (LA2): light snag creak	must	1	0.5	1	40	21120
+254	first take, must	B115	Giant Dire Wolf (LA2): claw rasp	must	1	0.6	1	40	21160
+255	first take, must	B116	Giant Dire Wolf (LA2): one compressed howl	must	1	0.8	1	40	21200
+256	first take, must	B117	Giant Dire Wolf (LA2): dirt skid	must	1	0.5	1	40	21240
+257	first take, must	B118	Giant Barkskin Treant (LA2): bark grind	must	1	1	1	40	21280
+258	first take, must	B119	Giant Barkskin Treant (LA2): orange caps rustle	must	1	0.7	1	40	21320
+259	first take, must	B121	Giant Barkskin Treant (LA2): buried slab thud	must	1	1.2	2	80	21400
+260	first take, must	B122	Drowned Colossus (LA3): bell lip rasp	must	1	1.1	2	80	21480
+261	first take, must	B123	Drowned Colossus (LA3): low suction	must	1	1.2	2	80	21560
+262	first take, must	B124	Drowned Colossus (LA3): clapper rattle	must	1	1.8	2	80	21640
+263	first take, must	B125	Drowned Colossus (LA3): water tread	must	1	0.8	1	40	21680
+264	first take, must	B127	Fen Hydra-Spawn (LA3): six different throat draws	must	1	0.9	1	40	21720
+265	first take, must	B129	Fen Hydra-Spawn (LA3): submerged pull	must	1	0.9	1	40	21760
+266	first take, must	B130	Fen Hydra-Spawn (LA3): backwash cough	must	1	1	1	40	21800
+267	first take, must	B134	Marsh-Gas Ferryman (LA3): gas gulp	must	1	0.9	1	40	21840
+268	first take, must	B135	Marsh-Gas Ferryman (LA3): pole crack	must	1	0.5	1	40	21880
+269	first take, must	B138	Bloodfen Mosquito Queen (LA3): lance whistle	must	1	1.2	2	80	21960
+270	first take, must	B139	Bloodfen Mosquito Queen (LA3): blood pump	must	1	1.2	2	80	22040
+271	first take, must	B140	Bloodfen Mosquito Queen (LA3): needle thrust	must	1	0.5	1	40	22080
+272	first take, must	B142	Bloodfen Mosquito Queen (LA3): swarm whine	must	1	1.5	2	80	22160
+273	first take, must	B144	Drowned Bell-Captain (LA3): cage hinge	must	1	0.7	1	40	22200
+274	first take, must	B145	Drowned Bell-Captain (LA3): different bank tolls	must	1	1.2	2	80	22280
+275	first take, must	B146	Drowned Bell-Captain (LA3): hanging clapper snap	must	1	0.8	1	40	22320
+276	first take, must	B147	Drowned Bell-Captain (LA3): hook rasp	must	1	0.6	1	40	22360
+277	first take, must	B149	Toadback Smuggler (LA3): wet pouch	must	1	0.6	1	40	22400
+278	first take, must	B151	Toadback Smuggler (LA3): double croak	must	1	0.8	1	40	22440
+279	first take, must	B152	Toadback Smuggler (LA3): belly slap	must	1	0.7	1	40	22480
+280	first take, must	B154	Giant Bog Drowned (LA3): shackle knock	must	1	0.5	1	40	22520
+281	first take, must	B156	Giant Bog Drowned (LA3): distant boots	must	1	1.2	2	80	22600
+282	first take, must	B157	Giant Marsh Leech (LA3): mud draw	must	1	0.8	1	40	22640
+283	first take, must	B159	Giant Marsh Leech (LA3): slurp skid	must	1	0.5	1	40	22680
+284	first take, must	B160	Giant Mire Troll (LA3): soggy plank flex	must	1	0.8	1	40	22720
+285	first take, must	B161	Giant Mire Troll (LA3): board slap	must	1	0.8	1	40	22760
+286	first take, must	B162	Giant Mire Troll (LA3): wet rope strain	must	1	0.8	1	40	22800
+287	first take, must	B163	Giant Dune Scorpion (LA4): la4_scorpion_charge_scrape	must	1	1.1	2	80	22880
+288	first take, must	B165	Giant Dune Scorpion (LA4): la4_scorpion_venom_hiss	must	1	0.9	1	40	22920
+289	first take, must	B166	Giant Dune Scorpion (LA4): la4_scorpion_venom_spit	must	1	0.5	1	40	22960
+290	first take, must	B167	Giant Dune Scorpion (LA4): la4_scorpion_death_crumble	must	1	1	1	40	23000
+291	first take, must	B169	Jackal Sun-Archer (LA4): la4_sunarcher_bow_draw	must	1	0.9	1	40	23040
+292	first take, must	B170	Jackal Sun-Archer (LA4): la4_sunarcher_mirror_charge	must	1	1	1	40	23080
+293	first take, must	B171	Jackal Sun-Archer (LA4): la4_sunarcher_mirror_ping	must	1	0.5	1	40	23120
+294	first take, must	B172	Jackal Sun-Archer (LA4): la4_sunarcher_mirror_disrupt	must	1	0.8	1	40	23160
+295	first take, must	B174	Jackal Sun-Archer (LA4): la4_sunarcher_death_fade	must	1	1	1	40	23200
+296	first take, must	B175	Cinder Dung-Roller (LA4): la4_dungroller_clod_kick	must	1	0.5	1	40	23240
+297	first take, must	B177	Cinder Dung-Roller (LA4): la4_dungroller_overturn_clatter	must	1	1.4	2	80	23320
+298	first take, must	B178	Cinder Dung-Roller (LA4): la4_dungroller_death_soot	must	1	1	1	40	23360
+299	first take, must	B181	Great Roc (LA4): la4_roc_drum_grind	must	1	1	1	40	23400
+300	first take, must	B183	Great Roc (LA4): la4_roc_downdraft_boom	must	1	1.2	2	80	23480
+301	first take, must	B184	Great Roc (LA4): la4_roc_wing_stall	must	1	1	1	40	23520
+302	first take, must	B185	Great Roc (LA4): la4_roc_eyrie_shriek	must	1	1.2	2	80	23600
+303	first take, must	B187	Great Roc (LA4): la4_roc_death_fall	must	1	1	1	40	23640
+304	first take, must	B189	Sand-Khan of the Jackals (LA4): la4_sandkhan_sand_ripples	must	1	1.6	2	80	23720
+305	first take, must	B190	Sand-Khan of the Jackals (LA4): la4_sandkhan_tether_snap	must	1	0.5	1	40	23760
+306	first take, must	B191	Sand-Khan of the Jackals (LA4): la4_sandkhan_roar_flare	must	1	0.9	1	40	23800
+307	first take, must	B192	Sand-Khan of the Jackals (LA4): la4_sandkhan_khopesh_scrape	must	1	0.6	1	40	23840
+308	first take, must	B193	Sand-Khan of the Jackals (LA4): la4_sandkhan_phalanx_drums	must	1	1.2	2	80	23920
+309	first take, must	B195	Sand-Khan of the Jackals (LA4): la4_sandkhan_death_fall	must	1	1	1	40	23960
+310	first take, must	B197	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sand_dig	must	1	1	1	40	24000
+311	first take, must	B198	Gold-Thief on a Sand Strider (LA4): la4_goldthief_burrow_collapse	must	1	1	1	40	24040
+312	first take, must	B199	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sand_breach	must	1	0.8	1	40	24080
+313	first take, must	B200	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sledge_grind	must	1	0.9	1	40	24120
+314	first take, must	B202	Gold-Thief on a Sand Strider (LA4): la4_goldthief_death_chest	must	1	1	1	40	24160
+315	first take, must	B204	Giant Sand Skitterer (LA4): la4_gskitterer_chitter_drum	must	1	1	1	40	24200
+316	first take, must	B205	Giant Sand Skitterer (LA4): la4_gskitterer_tremor_wave	must	1	1.2	2	80	24280
+317	first take, must	B206	Giant Sand Skitterer (LA4): la4_gskitterer_death_crack	must	1	1	1	40	24320
+318	first take, must	B208	Giant Jackal Raider (LA4): la4_gjackal_blade_rasp	must	1	0.6	1	40	24360
+319	first take, must	B209	Giant Jackal Raider (LA4): la4_gjackal_lunge_bark	must	1	0.5	1	40	24400
+320	first take, must	B210	Giant Jackal Raider (LA4): la4_gjackal_skid_sand	must	1	0.5	1	40	24440
+321	first take, must	B212	Giant Jackal Raider (LA4): la4_gjackal_death_fall	must	1	1	1	40	24480
+322	first take, must	B214	Giant Sandstone Golem (LA4): la4_ggolem_monolith_lift	must	1	1	1	40	24520
+323	first take, must	B215	Giant Sandstone Golem (LA4): la4_ggolem_monolith_slam	must	1	1.4	2	80	24600
+324	first take, must	B217	Giant Sandstone Golem (LA4): la4_ggolem_death_collapse	must	1	1	1	40	24640
+325	first take, must	B218	Giant Sandstone Golem (LA4): la4_ggolem_shove_scrape	must	1	0.9	1	40	24680
+326	first take, must	B223	Frostbow Draugr (LA5): crystal wall impact	must	1	0.6	1	40	24720
+327	first take, must	B224	Frostbow Draugr (LA5): twin shard chime	must	1	0.6	1	40	24760
+328	first take, must	B225	Frostbow Draugr (LA5): bowstring snap and dry rasp	must	1	1.2	2	80	24840
+329	first take, must	B228	Icebound Mortarman (LA5): ice-spike crackle	must	1	1	1	40	24880
+330	first take, must	B230	Crag Wyvern Matriarch (LA5): deep frosty inhale	must	1	1.2	2	80	24960
+331	first take, must	B231	Crag Wyvern Matriarch (LA5): roaring frost-breath cone	must	1	0.6	1	40	25000
+332	first take, must	B232	Crag Wyvern Matriarch (LA5): choked wyvern hiss and screech	must	1	0.6	1	40	25040
+333	first take, must	B233	Mammoth Bull (LA5): Deep mammoth trumpet	must	1	1	1	40	25080
+334	first take, must	B236	Mammoth Bull (LA5): javelin whistle	must	1	0.6	1	40	25120
+335	first take, must	B237	Mammoth Bull (LA5): rattled wood clatter	must	1	1	1	40	25160
+336	first take, must	B239	Draugr Sled-Robber (LA5): wolf-team panting and trace-snap	must	1	0.6	1	40	25200
+337	first take, must	B240	Draugr Sled-Robber (LA5): heavy snow skid	must	1	0.9	1	40	25240
+338	first take, must	B243	Giant Frost Draugr (LA5): brittle ice shatter	must	1	1	1	40	25280
+339	first take, must	B245	Giant Snow Stalker (LA5): snapping fangs	must	1	0.5	1	40	25320
+340	first take, must	B246	Giant Glacial Ram (LA5): Heavy cloven-hoof stomp	must	1	1	1	40	25360
+341	first take, must	B248	Giant Glacial Ram (LA5): deep ram snort	must	1	0.6	1	40	25400
+342	first take, must	B249	Giant Glacial Ram (LA5): thundering charge hooves	must	1	0.9	1	40	25440
+343	first take, must	B250	Giant Glacial Ram (LA5): horn-slam ice crunch	must	1	1.2	2	80	25520
+344	first take, must	B251	Basalt Behemoth (LA6): hissing magma crack cooling to rock	must	1	4	4	160	25680
+345	first take, must	B252	Basalt Behemoth (LA6): loud stone armour crack	must	1	1	1	40	25720
+346	first take, must	B254	Ruin Arbalester (LA6): sizzling cinder flash	must	1	0.6	1	40	25760
+347	first take, must	B258	Twin Forge-Wardens (LA6): furnace roar	must	1	2	2	80	25840
+348	first take, must	B259	Twin Forge-Wardens (LA6): double iron stagger groan	must	1	1.5	2	80	25920
+349	first take, must	B260	Ember Wyrm (LA6): four sharp shard whistles	must	1	0.6	1	40	25960
+350	first take, must	B261	Ember Wyrm (LA6): rushing cinder updraft and choking wyrm screech	must	1	1.6	2	80	26040
+351	first take, must	B264	Marshal of Ruin (LA6): sharp flame-snuff recoil hiss	must	1	0.8	1	40	26080
+352	first take, must	B267	Ashen Tithe-Rider (LA6): bright coin-cooling chime	must	1	1	1	40	26120
+353	first take, must	B268	Ashen Tithe-Rider (LA6): angry rein yank and skid	must	1	0.9	1	40	26160
+354	first take, must	B270	Giant Ash Thrall (LA6): dry cinder crumble	must	1	1	1	40	26200
+355	first take, must	B273	Giant Hellhound (LA6): snapping jaws	must	1	0.5	1	40	26240
+356	first take, must	B276	Giant Iron Juggernaut (LA6): roaring helm furnace	must	1	0.8	1	40	26280
+357	first take, must	B277	Giant Iron Juggernaut (LA6): thundering bull-charge hooves-and-iron	must	1	0.9	1	40	26320
+358	first take, must	B278	Giant Iron Juggernaut (LA6): twin spiked-gauntlet slam boom	must	1	1.2	2	80	26400
+359	first take, must	B279	Briar Boggart (LA7): boggart_snort	must	1	0.6	1	40	26440
+360	first take, must	B280	Briar Boggart (LA7): boggart_knuckle_thump	must	1	0.7	1	40	26480
+361	first take, must	B281	Briar Boggart (LA7): boggart_moss_tear	must	1	0.5	1	40	26520
+362	first take, must	B284	Briar Boggart (LA7): stone_spiral_glint	must	1	0.6	1	40	26560
+363	first take, must	B285	Briar Boggart (LA7): boggart_tantrum_pound	must	1	1.4	2	80	26640
+364	first take, must	B287	Briar Boggart (LA7): boggart_death_crumble	must	1	1	1	40	26680
+365	first take, must	B289	Lantern Courtier (LA7): courtier_bowstring_creak	must	1	0.9	1	40	26720
+366	first take, must	B292	Lantern Courtier (LA7): vine_arch_grow	must	1	1	1	40	26760
+367	first take, must	B293	Lantern Courtier (LA7): vine_arch_step	must	1	0.5	1	40	26800
+368	first take, must	B294	Lantern Courtier (LA7): vine_arch_wilt	must	1	0.5	1	40	26840
+369	first take, must	B295	Lantern Courtier (LA7): courtier_caught_gasp	must	1	0.5	1	40	26880
+370	first take, must	B296	Lantern Courtier (LA7): mask_slip_clink	must	1	0.5	1	40	26920
+371	first take, must	B297	Lantern Courtier (LA7): courtier_death_flutter	must	1	1	1	40	26960
+372	first take, must	B299	Spore Duchess (LA7): duchess_cap_pluck	must	1	0.5	1	40	27000
+373	first take, must	B300	Spore Duchess (LA7): duchess_blow	must	1	0.5	1	40	27040
+374	first take, must	B303	Spore Duchess (LA7): bud_crush_puff	must	1	0.5	1	40	27080
+375	first take, must	B304	Spore Duchess (LA7): duchess_curtsey_rustle	must	1	0.9	1	40	27120
+376	first take, must	B305	Spore Duchess (LA7): duchess_wilt_sigh	must	1	1.5	2	80	27200
+377	first take, must	B306	Spore Duchess (LA7): duchess_sneeze	must	1	0.5	1	40	27240
+378	first take, must	B307	Spore Duchess (LA7): duchess_death_collapse	must	1	1	1	40	27280
+379	first take, must	B311	Death's-Head Moth (LA7): moth_climb_rise	must	1	1.2	2	80	27360
+380	first take, must	B312	Death's-Head Moth (LA7): dust_ball_gather	must	1	1	1	40	27400
+381	first take, must	B314	Death's-Head Moth (LA7): dust_cloud_hush	must	1	4	4	160	27560
+382	first take, must	B316	Death's-Head Moth (LA7): moth_search_click	must	1	1.2	2	80	27640
+383	first take, must	B318	Death's-Head Moth (LA7): moth_death_flutter	must	1	1	1	40	27680
+384	first take, must	B320	Hollow Herald (LA7): herald_horn_call	must	1	1	1	40	27720
+385	first take, must	B324	Hollow Herald (LA7): toadstool_ring_pop	must	1	0.9	1	40	27760
+386	first take, must	B325	Hollow Herald (LA7): herald_topple_clatter	must	1	1.6	2	80	27840
+387	first take, must	B327	Hollow Herald (LA7): herald_death_fall	must	1	1	1	40	27880
+388	first take, must	B329	Hob Horse-Thief (LA7): hob_cackle	must	1	0.6	1	40	27920
+389	first take, must	B330	Hob Horse-Thief (LA7): waterhorse_whinny	must	1	0.9	1	40	27960
+390	first take, must	B333	Hob Horse-Thief (LA7): hob_shadow_stretch	must	1	0.9	1	40	28000
+391	first take, must	B334	Hob Horse-Thief (LA7): hob_shadow_pinned	must	1	0.8	1	40	28040
+392	first take, must	B337	Hob Horse-Thief (LA7): hob_death	must	1	1	1	40	28080
+393	first take, must	B341	Giant Redcap Cutthroat (LA7): belt_bells_rattle	must	1	0.7	1	40	28120
+394	first take, must	B342	Giant Redcap Cutthroat (LA7): distant_cackles	must	1	1.2	2	80	28200
+395	first take, must	B343	Giant Redcap Cutthroat (LA7): giant_redcap_death	must	1	1	1	40	28240
+396	first take, must	B344	Giant Gloam Hound (LA7): gloamhound_growl	must	1	0.9	1	40	28280
+397	first take, must	B345	Giant Gloam Hound (LA7): gloamhound_bound	must	1	0.5	1	40	28320
+398	first take, must	B346	Giant Gloam Hound (LA7): gloamhound_land	must	1	0.5	1	40	28360
+399	first take, must	B347	Giant Gloam Hound (LA7): glamour_thread_fade	must	1	0.5	1	40	28400
+400	first take, must	B348	Giant Gloam Hound (LA7): gloamhound_death	must	1	1	1	40	28440
+401	first take, must	B349	Giant Blackthorn Knight (LA7): blackthorn_bark_creak	must	1	0.8	1	40	28480
+402	first take, must	B350	Giant Blackthorn Knight (LA7): slab_slam_quake	must	1	1.2	2	80	28560
+403	first take, must	B352	Giant Blackthorn Knight (LA7): blackthorn_death	must	1	1	1	40	28600
+404	first take, must	B355	Gold-Seam Titan (LA8): capital_scrape	must	1	0.6	1	40	28640
+405	first take, must	B357	Gold-Seam Titan (LA8): drum_crack_off	must	1	0.8	1	40	28680
+406	first take, must	B358	Gold-Seam Titan (LA8): drum_roll_rumble	must	1	4	4	160	28840
+407	first take, must	B359	Gold-Seam Titan (LA8): drum_hit_shins	must	1	0.8	1	40	28880
+408	first take, must	B361	Gold-Seam Titan (LA8): titan_death_crack	must	1	1	1	40	28920
+409	first take, must	B362	Gold-Seam Titan (LA8): twin_column_swing	must	1	0.5	1	40	28960
+410	first take, must	B363	Arbiter of Rays (LA8): arbiter_halo_click	must	1	0.5	1	40	29000
+411	first take, must	B364	Arbiter of Rays (LA8): arbiter_sceptre_hum	must	1	0.9	1	40	29040
+412	first take, must	B369	Arbiter of Rays (LA8): arbiter_sidestep_grind	must	1	0.9	1	40	29080
+413	first take, must	B370	Arbiter of Rays (LA8): halo_jam_screech	must	1	1	1	40	29120
+414	first take, must	B371	Arbiter of Rays (LA8): arbiter_death_ring	must	1	1	1	40	29160
+415	first take, must	B372	Arbiter of Rays (LA8): twin_halo_whir	must	1	1	1	40	29200
+416	first take, must	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	must	1	0.5	1	40	29240
+417	first take, must	B376	Smoke-Chain Bearer (LA8): chain_haul_creak	must	1	1	1	40	29280
+418	first take, must	B377	Smoke-Chain Bearer (LA8): chain_snag_clank	must	1	0.6	1	40	29320
+419	first take, must	B378	Smoke-Chain Bearer (LA8): chainbearer_fall_grunt	must	1	0.8	1	40	29360
+420	first take, must	B379	Smoke-Chain Bearer (LA8): lattice_four_coals	must	1	2	2	80	29440
+421	first take, must	B381	Smoke-Chain Bearer (LA8): chainbearer_death	must	1	1	1	40	29480
+422	first take, must	B382	Smoke-Chain Bearer (LA8): great_censer_hole_light	must	1	0.8	1	40	29520
+423	first take, must	B385	Seraph of the Long Watch (LA8): seraph_climb_chime	must	1	1.2	2	80	29600
+424	first take, must	B389	Seraph of the Long Watch (LA8): head_reform_shimmer	must	1	1.2	2	80	29680
+425	first take, must	B390	Seraph of the Long Watch (LA8): seraph_death_feathers	must	1	1	1	40	29720
+426	first take, must	B392	Hierarch of the Host (LA8): hierarch_bronze_ring	must	1	1.2	2	80	29800
+427	first take, must	B394	Hierarch of the Host (LA8): astrolabe_align_chime	must	1	0.8	1	40	29840
+428	first take, must	B395	Hierarch of the Host (LA8): square_reform_stamp	must	1	0.6	1	40	29880
+429	first take, must	B397	Hierarch of the Host (LA8): square_break_clatter	must	1	1	1	40	29920
+430	first take, must	B399	Hierarch of the Host (LA8): hierarch_death	must	1	1	1	40	29960
+431	first take, must	B400	Hierarch of the Host (LA8): muster_bell_strokes	must	1	1.2	2	80	30040
+432	first take, must	B402	Treasury Chariot (LA8): marble_horse_whinny	must	1	0.9	1	40	30080
+433	first take, must	B404	Treasury Chariot (LA8): junction_glint	must	1	0.5	1	40	30120
+434	first take, must	B406	Treasury Chariot (LA8): chariot_tilt_screech	must	1	1	1	40	30160
+435	first take, must	B408	Treasury Chariot (LA8): chariot_death_crack	must	1	1	1	40	30200
+436	first take, must	B409	Treasury Chariot (LA8): coffer_flare_blaze	must	1	1.2	2	80	30280
+437	first take, must	B410	Giant Marble Acolyte (LA8): giant_acolyte_chant	must	1	1.2	2	80	30360
+438	first take, must	B411	Giant Marble Acolyte (LA8): sword_on_hood	must	1	0.6	1	40	30400
+439	first take, must	B412	Giant Marble Acolyte (LA8): acolyte_file_steps	must	1	1.2	2	80	30480
+440	first take, must	B413	Giant Marble Acolyte (LA8): giant_acolyte_death	must	1	1	1	40	30520
+441	first take, must	B414	Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up	must	1	0.9	1	40	30560
+442	first take, must	B416	Giant Brazen Eye-Wheel (LA8): eyewheel_skid	must	1	0.5	1	40	30600
+443	first take, must	B417	Giant Brazen Eye-Wheel (LA8): rim_sparks	must	1	0.5	1	40	30640
+444	first take, must	B419	Giant Brazen Eye-Wheel (LA8): eyewheel_death	must	1	1	1	40	30680
+445	first take, must	B421	Giant Dawn Lancer (LA8): lance_couch_scrape	must	1	0.7	1	40	30720
+446	first take, must	B422	Giant Dawn Lancer (LA8): lancer_run	must	1	0.8	1	40	30760
+447	first take, must	B423	Giant Dawn Lancer (LA8): lance_ground_impact	must	1	1	1	40	30800
+448	first take, must	B425	Giant Dawn Lancer (LA8): lancer_death	must	1	1	1	40	30840
+449	first take, must	B426	family block_impact: a dropped block of stone lands (Skylord Block Drop)	must	1	1	1	40	30880
+450	first take, must	B427	family bow_release: a bow or crossbow volley leaves (Marksman Fan Volley)	must	1	0.6	1	40	30920
+451	first take, must	B428	family caltrop: small spikes scattered on the ground (Marksman Fall Back, Runner Caltrop Spill)	must	1	0.8	1	40	30960
+452	first take, must	B430	family coin_spill: the Runner spills coins at each fifth of health	must	1	1	1	40	31000
+453	first take, must	B431	family crank: a crossbow or arbalest cranked (Marksman draw)	must	1	0.9	1	40	31040
+454	first take, must	B432	family dive_pass: a Skylord dives past (Swoop)	must	1	1	1	40	31080
+455	first take, must	B433	family drop_land_stone: a dropped slab or boulder lands (Skylord Block Drop, lands 5 and 6)	must	1	1.1	2	80	31160
+456	first take, must	B437	family falling_whistle: a thrown or dropped thing falls toward its mark	must	1	0.8	1	40	31200
+457	first take, must	B438	family fuse_hiss: a fuse or ember burns down (Bombardier tell)	must	1	1	1	40	31240
+458	first take, must	B439	family gate_unbar: the Runner gate unbars	must	1	1.2	2	80	31320
+459	first take, must	B440	family ground_rumble: the ground shakes outward (Breaker Quake Stomp)	must	1	1.4	2	80	31400
+460	first take, must	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	must	1	1	1	40	31440
+461	first take, must	B442	family pounce_snarl3: three snarls count three pounces (giants of lands 5 and 6)	must	1	1	1	40	31480
+462	first take, must	B444	family slam_stone: a stone column smashed down (Breaker Overhead Smash, lands 6 and 8)	must	1	1.4	2	80	31560
+463	first take, must	B445	family slam_wood: a great wooden weight or fists slammed down (Breaker Overhead Smash)	must	1	1.2	2	80	31640
+464	first take, must	B446	family small_blade_draw: a small blade drawn before a throw (Runner Knife Flick tell)	must	1	0.5	1	40	31680
+465	first take, must	B451	family swing_metal: a plain swing of a metal weapon	must	1	0.5	1	40	31720
+466	first take, must	B452	family swing_wood: a plain swing or shove of a wooden weapon or root	must	1	0.5	1	40	31760
+467	first take, must	B453	family thrown_small_blade: small blades thrown (Runner Knife Flick release)	must	1	0.5	1	40	31800
+468	first take, must	B454	family wall_crack: a charge ends in the ring wall (Breaker Wall Stun)	must	1	0.9	1	40	31840
+469	first take, must	B456	Hollow Sentinel (LA2): death (added row)	must	1	1	1	40	31880
+470	first take, must	B457	Briar Huntmistress (LA2): death (added row)	must	1	1	1	40	31920
+471	first take, must	B458	Rotcap Sporemother (LA2): death (added row)	must	1	1	1	40	31960
+472	first take, must	B459	Hollowmoon Owl (LA2): death (added row)	must	1	1	1	40	32000
+473	first take, must	B460	Wolfmother Thane (LA2): death (added row)	must	1	1	1	40	32040
+474	first take, must	B462	Giant Dire Wolf (LA2): death (added row)	must	1	1	1	40	32080
+475	first take, must	B463	Giant Barkskin Treant (LA2): death (added row)	must	1	1	1	40	32120
+476	first take, must	B464	Drowned Colossus (LA3): death (added row)	must	1	1	1	40	32160
+477	first take, must	B465	Fen Hydra-Spawn (LA3): death (added row)	must	1	1	1	40	32200
+478	first take, must	B466	Marsh-Gas Ferryman (LA3): death (added row)	must	1	1	1	40	32240
+479	first take, must	B467	Bloodfen Mosquito Queen (LA3): death (added row)	must	1	1	1	40	32280
+480	first take, must	B468	Drowned Bell-Captain (LA3): death (added row)	must	1	1	1	40	32320
+481	first take, must	B469	Toadback Smuggler (LA3): death (added row)	must	1	1	1	40	32360
+482	first take, must	B470	Giant Bog Drowned (LA3): death (added row)	must	1	1	1	40	32400
+483	first take, must	B471	Giant Marsh Leech (LA3): death (added row)	must	1	1	1	40	32440
+484	first take, must	B472	Giant Mire Troll (LA3): death (added row)	must	1	1	1	40	32480
+485	first take, must	B473	Avalanche Ettin (LA5): death (added row)	must	1	1	1	40	32520
+486	first take, must	B474	Frostbow Draugr (LA5): death (added row)	must	1	1	1	40	32560
+487	first take, must	B475	Icebound Mortarman (LA5): death (added row)	must	1	1	1	40	32600
+488	first take, must	B476	Crag Wyvern Matriarch (LA5): death (added row)	must	1	1	1	40	32640
+489	first take, must	B477	Mammoth Bull (LA5): death (added row)	must	1	1	1	40	32680
+490	first take, must	B478	Draugr Sled-Robber (LA5): death (added row)	must	1	1	1	40	32720
+491	first take, must	B479	Giant Snow Stalker (LA5): death (added row)	must	1	1	1	40	32760
+492	first take, must	B480	Giant Glacial Ram (LA5): death (added row)	must	1	1	1	40	32800
+493	first take, must	B481	Basalt Behemoth (LA6): death (added row)	must	1	1	1	40	32840
+494	first take, must	B482	Ruin Arbalester (LA6): death (added row)	must	1	1	1	40	32880
+495	first take, must	B483	Twin Forge-Wardens (LA6): death (added row)	must	1	1	1	40	32920
+496	first take, must	B484	Ember Wyrm (LA6): death (added row)	must	1	1	1	40	32960
+497	first take, must	B485	Marshal of Ruin (LA6): death (added row)	must	1	1	1	40	33000
+498	first take, must	B486	Ashen Tithe-Rider (LA6): death (added row)	must	1	1	1	40	33040
+499	first take, must	B487	Giant Hellhound (LA6): death (added row)	must	1	1	1	40	33080
+500	first take, must	B488	Giant Iron Juggernaut (LA6): death (added row)	must	1	1	1	40	33120
+501	first take, must	B489	Hollowmoon Owl (LA2): Bare-Wing Volley, the quills fly (added row)	must	1	0.5	1	40	33160
+502	first take, must	B503	Siege-Breaker Ogre (LA1): ogre_quake_rumble	must	1	1	1	40	33200
+503	first take, must	B507	Siege-Breaker Ogre (LA1): ogre_wall_crack	must	1	0.9	1	40	33240
+504	first take, must	B538	Brigand Quarrelmaster (LA1): quarrel_caltrop_bag	must	1	0.5	1	40	33280
+505	first take, must	B540	Powder-Badger (LA1): fuse_sputter	must	1	0.8	1	40	33320
+506	first take, must	B555	Marsh-Gas Ferryman (LA3): tell and roll of Bo2 Bladder Punt (added row, checker)	must	1	1	1	40	33360
+507	first take, must	B556	Marsh-Gas Ferryman (LA3): signature False Moorings (added row, checker)	must	1	0.8	1	40	33400
+508	first take, must	B557	Drowned Bell-Captain (LA3): W2 Bank-Turn Toll (added row, checker)	must	1	1	1	40	33440
+509	first take, must	B560	Toadback Smuggler (LA3): plain R3 Toad Wheel Leap (added row, checker)	must	1	0.9	1	40	33480
+510	first take, must	B563	Giant Bog Drowned (LA3): wet hook rasp	must	1	0.9	1	40	33520
+511	first take, must	B564	Giant Marsh Leech (LA3): three wet breaths	must	1	1	1	40	33560
+512	first take, must	B565	Avalanche Ettin (LA5): tell of B1 Glacier Rush (added row, checker)	must	1	1.1	2	80	33640
+513	first take, must	B566	Avalanche Ettin (LA5): signature Two-Head Quarrel (added row, checker)	must	1	0.8	1	40	33680
+514	first take, must	B567	Icebound Mortarman (LA5): tell of Bo4 Glacial Keg (added row, checker)	must	1	2.4	3	120	33800
+515	first take, must	B569	Icebound Mortarman (LA5): signature Ice-Spike Box-In (added row, checker)	must	1	0.6	1	40	33840
+516	first take, must	B570	Crag Wyvern Matriarch (LA5): boulder thud	must	1	1.1	2	80	33920
+517	first take, must	B572	Mammoth Bull (LA5): spiked-tusk sweep swoosh	must	1	0.5	1	40	33960
+518	first take, must	B573	Mammoth Bull (LA5): W2 Bull's Trumpet (added row, checker)	must	1	1.9	2	80	34040
+519	first take, must	B574	Mammoth Bull (LA5): tell of W3 Iron-Tusk Sweep (added row, checker)	must	1	0.9	1	40	34080
+520	first take, must	B575	Mammoth Bull (LA5): W4 Shieldwall March (added row, checker)	must	1	1.2	2	80	34160
+521	first take, must	B576	Draugr Sled-Robber (LA5): R3 Sled-Horn Ram (added row, checker)	must	1	0.9	1	40	34200
+522	first take, must	B577	Draugr Sled-Robber (LA5): R4 Runner Fishtail (added row, checker)	must	1	1.2	2	80	34280
+523	first take, must	B578	Giant Frost Draugr (LA5): tell of G1 Warcry Rally (added row, checker)	must	1	0.9	1	40	34320
+524	first take, must	B580	Giant Snow Stalker (LA5): tell of the inherited Giant Cut-in (added row, checker)	must	1	0.9	1	40	34360
+525	first take, must	B581	Basalt Behemoth (LA6): tell of B1 Magma Rush (added row, checker)	must	1	1.1	2	80	34440
+526	first take, must	B582	Basalt Behemoth (LA6): tell of B2 Column Crush (added row, checker)	must	1	1	1	40	34480
+527	first take, must	B583	Basalt Behemoth (LA6): tell of B3 Rift Stomp (added row, checker)	must	1	1	1	40	34520
+528	first take, must	B586	Twin Forge-Wardens (LA6): tell of Bo2 Ingot Bowl (added row, checker)	must	1	0.5	1	40	34560
+529	first take, must	B588	Twin Forge-Wardens (LA6): Bo4 Molten Crucible (added row, checker)	must	1	2.4	3	120	34680
+530	first take, must	B589	Ember Wyrm (LA6): S3 Ash-Roost Call (added row, checker)	must	1	1.5	2	80	34760
+531	first take, must	B591	Marshal of Ruin (LA6): tell of W1 Rift Muster (added row, checker)	must	1	1	1	40	34800
+532	first take, must	B592	Marshal of Ruin (LA6): W2 Citadel Warcry (added row, checker)	must	1	1.9	2	80	34880
+533	first take, must	B593	Marshal of Ruin (LA6): tell of W3 Ruin Cleave (added row, checker)	must	1	0.9	1	40	34920
+534	first take, must	B594	Marshal of Ruin (LA6): W4 Ash-Guard Line (added row, checker)	must	1	1.4	2	80	35000
+535	first take, must	B596	Ashen Tithe-Rider (LA6): R3 Hound Gore (added row, checker)	must	1	0.9	1	40	35040
+536	first take, must	B597	Ashen Tithe-Rider (LA6): R4 Chest-Chain Whip (added row, checker)	must	1	1.2	2	80	35120
+537	first take, must	B598	Ashen Tithe-Rider (LA6): tell of R1 Molten Tithe Spill (added row, checker)	must	1	0.6	1	40	35160
+538	first take, must	B599	Giant Ash Thrall (LA6): iron blade clang	must	1	0.5	1	40	35200
+539	first take, must	B600	Giant Ash Thrall (LA6): tell of the inherited Giant Hook (added row, checker)	must	1	0.9	1	40	35240
+540	first take, must	B601	Briar Boggart (LA7): boggart_fists_slam	must	1	1.2	2	80	35320
+541	first take, must	B602	Briar Boggart (LA7): tell of B2 Overhead Smash (added row, checker)	must	1	1	1	40	35360
+542	first take, must	B604	Spore Duchess (LA7): tell of Bo2 Puffball Bowl (added row, checker)	must	1	0.8	1	40	35400
+543	first take, must	B606	Death's-Head Moth (LA7): tell of S3 Rookery Call (added row, checker)	must	1	0.9	1	40	35440
+544	first take, must	B607	Hollow Herald (LA7): the signature tell (added row, checker)	must	1	0.7	1	40	35480
+545	first take, must	B608	Hollow Herald (LA7): tell of W3 Standard Reave (added row, checker)	must	1	0.9	1	40	35520
+546	first take, must	B609	Hob Horse-Thief (LA7): tell of R1 Burr Spill (added row, checker)	must	1	0.5	1	40	35560
+547	first take, must	B610	Giant Redcap Cutthroat (LA7): tell of the inherited Hook (added row, checker)	must	1	0.7	1	40	35600
+548	first take, must	B612	Giant Blackthorn Knight (LA7): slab_shield_thud	must	1	0.5	1	40	35640
+549	first take, must	B613	Giant Blackthorn Knight (LA7): glaive_swing	must	1	0.5	1	40	35680
+550	first take, must	B614	Avalanche Ettin (LA5): tell of B2 Pine-Trunk Slam (added row, checker)	must	1	1	1	40	35720
+551	first take, must	B615	Icebound Mortarman (LA5): tell of Bo2 Glacier Bowl (added row, checker)	must	1	1	1	40	35760
+552	first take, must	B616	Mammoth Bull (LA5): tell of W1 Frost-Horn Muster (added row, checker)	must	1	1	1	40	35800
+553	first take, must	B617	Draugr Sled-Robber (LA5): tell of R1 Ice-Caltrop Toss (added row, checker)	must	1	0.9	1	40	35840
+554	first take, must	B629	Hollow Sentinel (LA2): ground rumble	must	1	1	1	40	35880
+555	first take, must	B632	Hollow Sentinel (LA2): tell of the signature Crossed Graft (added row, checker)	must	1	1.4	2	80	35960
+556	first take, must	B634	Briar Huntmistress (LA2): tell of M2 Drawn Thorn Burst (added row, checker)	must	1	0.5	1	40	36000
+557	first take, must	B635	Briar Huntmistress (LA2): tell of M3 Burr Leap (added row, checker)	must	1	0.6	1	40	36040
+558	first take, must	B636	Rotcap Sporemother (LA2): tell of Bo3 Four-Cap Plot (added row, checker)	must	1	2	2	80	36120
+559	first take, must	B638	Rotcap Sporemother (LA2): Dread form (added row, checker)	must	1	2.4	3	120	36240
+560	first take, must	B641	Hollowmoon Owl (LA2): tell of S2 Deadfall Drop (added row, checker)	must	1	1	1	40	36280
+561	first take, must	B643	Reliquary Hart (LA2): Bramble Cutoff (added row, checker)	must	1	0.5	1	40	36320
+562	first take, must	B648	Giant Dune Scorpion (LA4): tell of B2 Stinger Drop (added row, checker)	must	1	1	1	40	36360
+563	first take, must	B649	Giant Dune Scorpion (LA4): tell of B3 Carapace Quake (added row, checker)	must	1	1	1	40	36400
+564	first take, must	B651	Cinder Dung-Roller (LA4): la4_dungroller_chain_hiss	must	1	0.9	1	40	36440
+565	first take, must	B653	Great Roc (LA4): tell of S1 Desert Talon Dive (added row, checker)	must	1	1.2	2	80	36520
+566	first take, must	B657	Gold-Thief on a Sand Strider (LA4): tell of R3 Strider Snap-Charge (added row, checker)	must	1	0.9	1	40	36560
+567	first take, must	B661	Giant Sand Skitterer (LA4): tell of the inherited Giant Hook (added row, checker)	must	1	0.9	1	40	36600
+568	first take, must	B664	Gold-Seam Titan (LA8): tell of B2 Overhead Smash (added row, checker)	must	1	1	1	40	36640
+569	first take, must	B665	Gold-Seam Titan (LA8): tell of B3 Quake Stomp (added row, checker)	must	1	1	1	40	36680
+570	first take, must	B667	Arbiter of Rays (LA8): tell of M3 Fall Back (added row, checker)	must	1	0.9	1	40	36720
+571	first take, must	B671	Smoke-Chain Bearer (LA8): tell of Bo2 Censer Bowl (added row, checker)	must	1	1	1	40	36760
+572	first take, must	B672	Seraph of the Long Watch (LA8): tell of S3 Rookery Call (added row, checker)	must	1	0.9	1	40	36800
+573	first take, must	B673	Hierarch of the Host (LA8): tell of W2 Rallying Roar (added row, checker)	must	1	0.9	1	40	36840
+574	first take, must	B674	Hierarch of the Host (LA8): tell of W3 Mace Reave (added row, checker)	must	1	0.9	1	40	36880
+575	first take, must	B675	Treasury Chariot (LA8): tell of R1 Nail Spill (added row, checker)	must	1	0.9	1	40	36920
+576	first take, must	B676	Giant Marble Acolyte (LA8): tell of the inherited Hook (added row, checker)	must	1	0.9	1	40	36960
+577	first take, must	B677	kit B2 Overhead Smash: the tell sounds as the kit says (family row)	must	1	1	1	40	37000
+578	first take, must	B678	kit B4 Twin Charge: the tell sounds as the kit says (family row)	must	1	1.1	2	80	37080
+579	first take, must	B679	kit M2 Tracking Burst: the tell sounds as the kit says (family row)	must	1	0.5	1	40	37120
+580	first take, must	B680	kit M3 Fall Back: the tell sounds as the kit says (family row)	must	1	0.9	1	40	37160
+581	first take, must	B681	kit M4 Bolt Wall: the tell sounds as the kit says (family row)	must	1	1.2	2	80	37240
+582	first take, must	B682	kit Bo1 Keg Lob: the tell sounds as the kit says (family row)	must	1	0.6	1	40	37280
+583	first take, must	B683	kit Bo3 Powder Ring: the tell sounds as the kit says (family row)	must	1	0.8	1	40	37320
+584	first take, must	B684	kit Bo4 Great Barrel: the tell sounds as the kit says (family row)	must	1	0.8	1	40	37360
+585	first take, must	B685	kit S2 Block Drop: the tell sounds as the kit says (family row)	must	1	1	1	40	37400
+586	first take, must	B686	kit S3 Rookery Call: the tell sounds as the kit says (family row)	must	1	0.9	1	40	37440
+587	first take, must	B687	kit S4 Cross Swoop: the tell sounds as the kit says (family row)	must	1	1.2	2	80	37520
+588	first take, must	B688	kit W4 Muster Line: the tell sounds as the kit says (family row)	must	1	1.2	2	80	37600
+589	first take, must	B689	kit R1 Caltrop Spill: the tell sounds as the kit says (family row)	must	1	0.9	1	40	37640
+590	first take, must	B690	kit R2 Knife Flick: the tell sounds as the kit says (family row)	must	1	0.9	1	40	37680
+591	first take, must	B691	kit R4 Cart Fishtail: the tell sounds as the kit says (family row)	must	1	0.9	1	40	37720
+592	first take, must	B692	kit Cut-in Giant Cut-in (inherited): the tell sounds as the kit says (family row)	must	1	0.9	1	40	37760
+593	first take, must	B693	kit Shield Shove Giant Shield Shove (inherited): the tell sounds as the kit says (family row)	must	1	0.9	1	40	37800
+594	first take, must	B706	Crag Wyvern Matriarch (LA5): ice-wall crack	must	1	0.8	1	40	37840
+595	first take, must	D001	A phase gate is reached	must	1	1.2	2	80	37920
+596	first take, must	D002	The opening begins: strike now (bosses, giants and lords)	must	1	0.8	1	40	37960
+597	first take, must	D007	The final blow lands	must	1	2	2	80	38040
+598	first take, must	D013	V1 Gate Sweep: tell	must	1	1	1	40	38080
+599	first take, must	D015	V2 Gate Thrust: tell	must	1	0.6	1	40	38120
+600	first take, must	D017	V3 Pike Wall: tell	must	1	1.1	2	80	38200
+601	first take, must	D020	V4 Last Gate: tell	must	1	1.2	2	80	38280
+602	first take, must	D021	V4 Last Gate: strike	must	1	1	1	40	38320
+603	first take, must	D022	V5 Banner Reversal: tell	must	1	0.7	1	40	38360
+604	first take, must	D023	V6 To the Gate: tell	must	1	0.9	1	40	38400
+605	first take, must	D024	Castellan Vane: death	must	1	3	3	120	38520
+606	first take, must	D025	The Horned Warden: entrance	must	1	2	2	80	38600
+607	first take, must	D030	W1 Antler Rush: tell	must	1	0.7	1	40	38640
+608	first take, must	D032	W2 Crooked Axe: tell	must	1	0.5	1	40	38680
+609	first take, must	D034	W3 Root Snare: tell	must	1	0.9	1	40	38720
+610	first take, must	D036	W4 Call the Hunt: tell	must	1	1.1	2	80	38800
+611	first take, must	D037	W5 Cut Down the Trail: tell	must	1	1	1	40	38840
+612	first take, must	D039	W6 Crown in the Oak: tell	must	1	1.4	2	80	38920
+613	first take, must	D040	W6 Crown in the Oak: strike	must	1	1.2	2	80	39000
+614	first take, must	D041	The Horned Warden: death	must	1	3	3	120	39120
+615	first take, must	D042	The Drowned Baron: entrance	must	1	1.6	2	80	39200
+616	first take, must	D047	B1 Anchor Fall: tell	must	1	1.1	2	80	39280
+617	first take, must	D049	B2 Bog Gates: tell	must	1	1.1	2	80	39360
+618	first take, must	D051	B3 Mire Breath: tell	must	1	0.8	1	40	39400
+619	first take, must	D053	B4 Undertow Mooring: tell	must	1	1.1	2	80	39480
+620	first take, must	D055	B5 The Toll Returns: tell	must	1	1.3	2	80	39560
+621	first take, must	D056	B5 The Toll Returns: strike	must	1	1.6	2	80	39640
+622	first take, must	D057	B6 Empty Basin: tell	must	1	1.1	2	80	39720
+623	first take, must	D059	The Drowned Baron: death	must	1	3	3	120	39840
+624	first take, must	D060	Pharaoh of Dust: entrance	must	1	2	2	80	39920
+625	first take, must	D065	D1 Twin Pillar Sight: tell	must	1	1	1	40	39960
+626	first take, must	D067	D2 Sandstorm Wall: tell	must	1	1.2	2	80	40040
+627	first take, must	D069	D3 Beneath the Crown: tell	must	1	1.2	2	80	40120
+628	first take, must	D071	D4 Sarcophagus Mouth: tell	must	1	0.8	1	40	40160
+629	first take, must	D073	D5 Crossed Horizons: tell	must	1	1.3	2	80	40240
+630	first take, must	D074	D6 The Two Sand Glasses: tell	must	1	0.6	1	40	40280
+631	first take, must	D076	D7 Pillars of the Last Door: tell	must	1	1.5	2	80	40360
+632	first take, must	D077	D7 Pillars of the Last Door: strike	must	1	0.8	1	40	40400
+633	first take, must	D079	Pharaoh of Dust: death	must	1	3	3	120	40520
+634	first take, must	D080	The Winter Sovereign: entrance	must	1	1.5	2	80	40600
+635	first take, must	D085	F1 Boreal Sweep: tell	must	1	1.2	2	80	40680
+636	first take, must	D087	F2 Needles in the Snow: tell	must	1	0.8	1	40	40720
+637	first take, must	D089	F3 Glacier Draws In: tell	must	1	1.8	2	80	40800
+638	first take, must	D091	F4 Low Diamonds: tell	must	1	0.6	1	40	40840
+639	first take, must	D093	F5 Glass Faults: tell	must	1	1.4	2	80	40920
+640	first take, must	D095	F6 Avalanche Gate: tell	must	1	1.2	2	80	41000
+641	first take, must	D097	F7 Crown of Rime: tell	must	1	1.3	2	80	41080
+642	first take, must	D098	F7 Crown of Rime: strike	must	1	1	1	40	41120
+643	first take, must	D099	The Winter Sovereign: death	must	1	3	3	120	41240
+644	first take, must	D101	The Ashen Monarch: entrance	must	1	2.5	3	120	41360
+645	first take, must	D106	A1 Furnace Lance: tell	must	1	1.4	2	80	41440
+646	first take, must	D108	A2 Iron Thurible: tell	must	1	1	1	40	41480
+647	first take, must	D110	A3 Bellows Close: tell	must	1	1.3	2	80	41560
+648	first take, must	D112	A4 Rake the Furnace: tell	must	1	0.6	1	40	41600
+649	first take, must	D114	A5 Ember Litany: tell	must	1	1.4	2	80	41680
+650	first take, must	D116	A6 Hung Chain: tell	must	1	1.2	2	80	41760
+651	first take, must	D118	A7 Last Draught: tell	must	1	1.5	2	80	41840
+652	first take, must	D119	A7 Last Draught: strike	must	1	1	1	40	41880
+653	first take, must	D120	The Ashen Monarch: death	must	1	3	3	120	42000
+654	first take, must	D121	The Gloaming Queen: entrance	must	1	2	2	80	42080
+655	first take, must	D126	G1 Thorn Courtesy: tell	must	1	0.7	1	40	42120
+656	first take, must	D128	G2 Mirror Court: tell	must	1	1.2	2	80	42200
+657	first take, must	D130	G3 Bad Ground for Dancing: tell	must	1	0.8	1	40	42240
+658	first take, must	D132	G4 Loose the Pale Hunt: tell	must	1	1	1	40	42280
+659	first take, must	D133	G5 Kindly Lie: tell	must	1	1.5	2	80	42360
+660	first take, must	D135	G6 Thorn Through Glass: tell	must	1	1.2	2	80	42440
+661	first take, must	D137	G7 Silver Footfall: tell	must	1	0.6	1	40	42480
+662	first take, must	D139	G8 Last Court: tell	must	1	1.5	2	80	42560
+663	first take, must	D140	G8 Last Court: strike	must	1	0.9	1	40	42600
+664	first take, must	D141	The Gloaming Queen: death	must	1	3	3	120	42720
+665	first take, must	D142	The Dawn Archon: entrance	must	1	3	3	120	42840
+666	first take, must	D147	R1 Justiciar Point: tell	must	1	1.2	2	80	42920
+667	first take, must	D149	R2 Divide the Terrace: tell	must	1	1.3	2	80	43000
+668	first take, must	D151	R3 Procession of Blades: tell	must	1	1.2	2	80	43080
+669	first take, must	D153	R4 Marble Sentence: tell	must	1	1.2	2	80	43160
+670	first take, must	D155	R5 The Three Edicts: tell	must	1	1.4	2	80	43240
+671	first take, must	D156	R6 First Light: tell	must	1	1.8	2	80	43320
+672	first take, must	D157	R6 First Light: strike	must	1	0.9	1	40	43360
+673	first take, must	D158	R7 Hinge Line: tell	must	1	0.5	1	40	43400
+674	first take, must	D160	R8 A Terrace Apart: tell	must	1	1.3	2	80	43480
+675	first take, must	D162	The Dawn Archon: death	must	1	3	3	120	43600
+676	first take, must	D163	Lord strike, steel (fallback)	must	1	0.7	1	40	43640
+677	first take, must	D164	Lord strike, wood and root (fallback)	must	1	0.8	1	40	43680
+678	first take, must	D165	Lord strike, water and mud (fallback)	must	1	0.9	1	40	43720
+679	first take, must	D166	Lord strike, sand and stone (fallback)	must	1	0.8	1	40	43760
+680	first take, must	D167	Lord strike, ice (fallback)	must	1	0.7	1	40	43800
+681	first take, must	D168	Lord strike, fire (fallback)	must	1	0.8	1	40	43840
+682	first take, must	D169	Lord strike, thorn and vine (fallback)	must	1	0.6	1	40	43880
+683	first take, must	D170	Lord strike, light (fallback)	must	1	0.9	1	40	43920
+684	first take, must	P004	Gold coin taken	must	1	0.5	1	40	43960
+685	first take, must	P007	Roast Haunch taken: health returns	must	1	0.6	1	40	44000
+686	first take, must	P012	A chest drops	must	1	0.6	1	40	44040
+687	first take, must	U003	A plain notice arrives (in a run, in the menus and on the pack pages)	must	1	0.5	1	40	44080
+688	first take, must	U006	The Fallen prompt opens on the lethal frame	must	1	1.5	2	80	44160
+689	first take, must	U008	Focus moves to another control	must	1	0.5	1	40	44200
+690	first take, must	U011	Tab changed	must	1	0.5	1	40	44240
+691	first take, must	U017	Locked or disabled control pressed	must	1	0.5	1	40	44280
+692	first take, must	U018	Save failed: the banner appears	must	1	0.8	1	40	44320
+693	first take, must	U021	Purchase confirmed: gold leaves the wallet	must	1	0.6	1	40	44360
+694	first take, must	U024	Look equipped	must	1	0.5	1	40	44400
+695	first take, must	U033	Mount won: the reveal view opens	must	1	1.8	2	80	44480
+696	first take, must	U034	Map opening: the fog lifts off the next land	must	1	2.5	3	120	44600
+697	first take, must	U035	Pack bought	must	1	1.2	2	80	44680
+698	first take, must	R009	Hand rerolled or chest redrawn	must	1	0.9	1	40	44720
+699	first take, must	R013	Chest moment 1: the chest lands	must	1	0.8	1	40	44760
+700	first take, must	R014	Chest moment 2: the lid bursts open	must	1	1	1	40	44800
+701	first take, must	R015	Chest moment 3: pillar of light, coins and items rise	must	1	1.5	2	80	44880
+702	first take, must	R016	Chest moment 4: an item locks in	must	1	0.5	1	40	44920
+703	first take, must	R021	Chest moment 5: the summary stands	must	1	0.7	1	40	44960
+704	first take, must	R022	`COLLECT` pressed	must	1	0.8	1	40	45000
+705	first take, must	R024	Evolution moment 2: the relic sends a beam of gold light into the weapon	must	1	1.2	2	80	45080
+706	first take, must	R025	The new card springs out and rests in its frame	must	1	1	1	40	45120
+707	first take, must	R026	Fusion moment 2: both weapons crack and shatter in a white-orange burst	must	1	1.2	2	80	45200
+708	first take, must	R027	The knight rises again	must	1	1.8	2	80	45280
+709	first take, must	R029	End of the level: gems and coins fly in	must	1	1.2	2	80	45360
+710	first take, must	A030	LA1 Borderland Keep: the ring wall rises when the arena locks	must	1	1	1	40	45400
+711	first take, must	A032	LA1 Borderland Keep: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45440
+712	first take, must	A033	LA2 Blackwood Weald: the ring wall rises when the arena locks	must	1	1	1	40	45480
+713	first take, must	A035	LA2 Blackwood Weald: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45520
+714	first take, must	A036	LA3 Blighted Mire: the ring wall rises when the arena locks	must	1	1	1	40	45560
+715	first take, must	A038	LA3 Blighted Mire: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45600
+716	first take, must	A039	LA4 Scorched Wastes: the ring wall rises when the arena locks	must	1	1	1	40	45640
+717	first take, must	A041	LA4 Scorched Wastes: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45680
+718	first take, must	A042	LA5 Frostpeak Pass: the ring wall rises when the arena locks	must	1	1	1	40	45720
+719	first take, must	A044	LA5 Frostpeak Pass: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45760
+720	first take, must	A045	LA6 Ashen Citadel: the ring wall rises when the arena locks	must	1	1	1	40	45800
+721	first take, must	A047	LA6 Ashen Citadel: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45840
+722	first take, must	A048	LA7 Gloaming Glade: the ring wall rises when the arena locks	must	1	1	1	40	45880
+723	first take, must	A050	LA7 Gloaming Glade: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	45920
+724	first take, must	A051	LA8 Highdawn Terrace: the ring wall rises when the arena locks	must	1	1	1	40	45960
+725	first take, must	A053	LA8 Highdawn Terrace: the ring wall breaks apart when the boss dies	must	1	0.8	1	40	46000
+726	first take, must	A055	LA2 Blackwood Weald land rule, Briar Snags: a snag starts (0.60 s warning)	must	1	0.6	1	40	46040
+727	first take, must	A056	LA3 Blighted Mire land rule, Lingering Bile: a pool starts (0.60 s warning)	must	1	0.6	1	40	46080
+728	first take, must	A058	LA4 Scorched Wastes land rule, Sand Ridges: a ridge starts (0.70 s warning)	must	1	0.7	1	40	46120
+729	first take, must	A060	LA5 Frostpeak Pass land rule, Shatter Shards: shard lines start (0.75 s warning)	must	1	0.75	1	40	46160
+730	first take, must	A061	LA6 Ashen Citadel land rule, Cinder Fall: cinders start to fall (0.85 s warning)	must	1	0.85	1	40	46200
+731	first take, must	S010	LA2 Blackwood Weald: boss warning, the war horn of the land	must	1	2.5	3	120	46320
+732	first take, must	S011	LA3 Blighted Mire: boss warning, the war horn of the land	must	1	2.5	3	120	46440
+733	first take, must	S012	LA4 Scorched Wastes: boss warning, the war horn of the land	must	1	2.5	3	120	46560
+734	first take, must	S013	LA5 Frostpeak Pass: boss warning, the war horn of the land	must	1	2.5	3	120	46680
+735	first take, must	S014	LA6 Ashen Citadel: boss warning, the war horn of the land	must	1	2.5	3	120	46800
+736	first take, must	S015	LA7 Gloaming Glade: boss warning, the war horn of the land	must	1	2.5	3	120	46920
+737	first take, must	S016	LA8 Highdawn Terrace: boss warning, the war horn of the land	must	1	2.5	3	120	47040
+738	first take, should	A024	LA7 Gloaming Glade: the small waterfall into the lily pool	should	1	15	15	600	47640
+739	first take, should	M002	Run, pawed mounts	should	1	4	4	160	47800
+740	first take, should	M003	Run, clawed mounts	should	1	4	4	160	47960
+741	first take, should	M004	Push off from a standstill	should	1	0.5	1	40	48000
+742	first take, should	M005	Stop and settle	should	1	0.5	1	40	48040
+743	first take, should	M014	Voice of the Destrier	should	1	1	1	40	48080
+744	first take, should	M015	Voice of the Giant Boar	should	1	1	1	40	48120
+745	first take, should	M016	Voice of the War Wolf	should	1	1	1	40	48160
+746	first take, should	M017	Voice of the Aurochs	should	1	1	1	40	48200
+747	first take, should	M018	Voice of the Sabre Cat	should	1	1	1	40	48240
+748	first take, should	M019	Voice of the War Bear	should	1	1	1	40	48280
+749	first take, should	M020	Voice of the Wingless Drake	should	1	1	1	40	48320
+750	first take, should	M021	Voice of the White Hart	should	1	1	1	40	48360
+751	first take, should	M022	Voice of the Gryphon	should	1	1	1	40	48400
+752	first take, should	W002	Crimson Oath: the full-circle third cut	should	1	0.5	1	40	48440
+753	first take, should	W006	Sunderlance: the line across the screen and the light burst	should	1	0.9	1	40	48480
+754	first take, should	W009	Morning Star of Ruin: the two balls pass	should	1	0.5	1	40	48520
+755	first take, should	W011	Bow of the Long Winter: three arrows	should	1	0.6	1	40	48560
+756	first take, should	W014	Hellfire Barrage: five blasts at once	should	1	1.1	2	80	48640
+757	first take, should	W016	Wildfire Volley: a hatchet bursts at its last hit	should	1	0.5	1	40	48680
+758	first take, should	W018	Pyre of Kings: the second ring	should	1	1	1	40	48720
+759	first take, should	W020	Horn of the Long Winter: the wide freezing blast	should	1	0.8	1	40	48760
+760	first take, should	W022	Rime Glaive: the blade spins out and back	should	1	4	4	160	48920
+761	first take, should	W024	Winter's Crescent: two glaives, front and back	should	1	0.5	1	40	48960
+762	first take, should	W027	Iron Bulwark: the shield is ready again	should	1	0.5	1	40	49000
+763	first take, should	W028	Aegis of the Last Keep: the bleeding wave	should	1	0.7	1	40	49040
+764	first take, should	W029	Iron Snares: a snare is dropped and arms	should	1	0.6	1	40	49080
+765	first take, should	W032	Maw of the Pit: the jaws pull foes in	should	1	0.5	1	40	49120
+766	first take, should	W033	Maw of the Pit: a bite	should	1	0.5	1	40	49160
+767	first take, should	W036	Doom Bell: the great bell tolls	should	1	0.5	1	40	49200
+768	first take, should	W037	Lightning jumps from one foe to the next (and returns on a lone target)	should	1	0.5	1	40	49240
+769	first take, should	W041	Wyrd Stones: three charged stones are thrown	should	1	0.5	1	40	49280
+770	first take, should	W046	Storm Eagles: the dive calls lightning	should	1	0.6	1	40	49320
+771	first take, should	W047	Censer: the smoke round the knight	should	1	4	4	160	49480
+772	first take, should	W049	Thurible of Judgement: a kill gives health back	should	1	0.5	1	40	49520
+773	first take, should	W053	Eye of Dawn: two beams appear	should	1	0.5	1	40	49560
+774	first take, should	W056	Pestilence: a cursed foe dies and bursts into a new curse	should	1	0.5	1	40	49600
+775	first take, should	W058	Plague Mire: the pools seethe	should	1	4	4	160	49760
+776	first take, should	W060	Drowned Fen: the pools spread and join	should	1	0.9	1	40	49800
+777	first take, should	W064	A critical hit	should	1	0.5	1	40	49840
+778	first take, should	W066	Fire hit: Burn takes hold	should	1	0.5	1	40	49880
+779	first take, should	W067	Frost hit: Chill takes hold	should	1	0.5	1	40	49920
+780	first take, should	W068	A foe Freezes	should	1	0.5	1	40	49960
+781	first take, should	W069	Storm hit: Shock is set, then spent on the next hit	should	1	0.5	1	40	50000
+782	first take, should	W070	Holy hit: Smite on an elite, giant, boss or lord	should	1	0.5	1	40	50040
+783	first take, should	W072	Unbroken Charge: the lance lands and the shield answers	should	1	0.7	1	40	50080
+784	first take, should	W073	Stormward Snares: a snap calls a bolt	should	1	0.6	1	40	50120
+785	first take, should	W074	Frostfire Maelstrom: the ice ring	should	1	0.8	1	40	50160
+786	first take, should	W075	Frostfire Maelstrom: a Frozen foe shatters	should	1	0.5	1	40	50200
+787	first take, should	W076	The Wild Hunt: two homing arrows	should	1	0.5	1	40	50240
+788	first take, should	W078	Cathedral of Dawn: the star of six beams flashes	should	1	0.5	1	40	50280
+789	first take, should	W079	Comet Flail: the burning comet passes	should	1	0.5	1	40	50320
+790	first take, should	X002	Storm line: a new stage shows on the mount	should	1	0.9	1	40	50360
+791	first take, should	X003	Steel line: a new stage shows on the mount	should	1	0.9	1	40	50400
+792	first take, should	X004	Blight line: a new stage shows on the mount	should	1	0.9	1	40	50440
+793	first take, should	X005	Frost line: a new stage shows on the mount	should	1	0.9	1	40	50480
+794	first take, should	X006	Holy line: a new stage shows on the mount	should	1	0.9	1	40	50520
+795	first take, should	X007	Ember Hooves: flame trail behind the mount	should	1	4	4	160	50680
+796	first take, should	X008	Blazing Hooves: wider flame trail	should	1	4	4	160	50840
+797	first take, should	X009	Scorched Earth: broad lasting flame trail	should	1	4	4	160	51000
+798	first take, should	X010	Static Charge: sparks jump to near foes	should	1	0.5	1	40	51040
+799	first take, should	X011	Stormcrest: an arc strikes the nearest foe	should	1	0.5	1	40	51080
+800	first take, should	X012	Living Lightning: the arc chains to two more foes	should	1	0.7	1	40	51120
+801	first take, should	X013	Forged Plate: the ram draws blood	should	1	0.5	1	40	51160
+802	first take, should	X014	War Barding: contact strikes the foe	should	1	0.5	1	40	51200
+803	first take, should	X015	Ironclad: a push pulse when the knight is hit	should	1	0.6	1	40	51240
+804	first take, should	X017	Plague Hide: a rot puff when the knight is hit	should	1	0.6	1	40	51280
+805	first take, should	X018	Blightborn: a rotted foe bursts as it dies	should	1	0.5	1	40	51320
+806	first take, should	X019	Frost Breath: a cone of cold from the mount	should	1	0.6	1	40	51360
+807	first take, should	X020	Rime Horns: a longer cone of cold	should	1	0.8	1	40	51400
+808	first take, should	X021	Winter Crown: the breath that freezes	should	1	1	1	40	51440
+809	first take, should	X023	Wings of Light: a wing sweep pushes small foes	should	1	0.7	1	40	51480
+810	first take, should	X024	Radiant Glory: a flash smites the strongest foes	should	1	0.9	1	40	51520
+811	first take, should	E009	A body of wood, bark, root and fungus is struck	should	1	0.5	1	40	51560
+812	first take, should	E011	A body of wet and soft matter is struck	should	1	0.5	1	40	51600
+813	first take, should	E013	A body of shell, chitin and scale is struck	should	1	0.5	1	40	51640
+814	first take, should	E015	A body of ash, ember and cooled lava is struck	should	1	0.5	1	40	51680
+815	first take, should	E017	A body of ice and frost is struck	should	1	0.5	1	40	51720
+816	first take, should	E019	A body of cloth, sand and light with no weight is struck	should	1	0.5	1	40	51760
+817	first take, should	E022	Finish of a fall: Fire	should	1	0.6	1	40	51800
+818	first take, should	E023	Finish of a fall: Frost	should	1	0.6	1	40	51840
+819	first take, should	E024	Finish of a fall: Storm	should	1	0.6	1	40	51880
+820	first take, should	E025	Finish of a fall: Holy	should	1	0.6	1	40	51920
+821	first take, should	E026	Finish of a fall: Blight	should	1	0.6	1	40	51960
+822	first take, should	E027	The horde on the move, heard as one mass	should	1	6	6	240	52200
+823	first take, should	E029	Wings of a circling flier, feather or membrane	should	1	4	4	160	52360
+824	first take, should	E030	Wings of a circling flier, insect	should	1	4	4	160	52520
+825	first take, should	E031	A burrower digs under	should	1	0.5	1	40	52560
+826	first take, should	E032	A burrower travels under the ground: earth and root	should	1	4	4	160	52720
+827	first take, should	E033	A plunderer runs with its loot	should	1	4	4	160	52880
+828	first take, should	E037	Hook, strike: the blade swings	should	1	0.5	1	40	52920
+829	first take, should	E038	Hook, strike: the claws swipe	should	1	0.5	1	40	52960
+830	first take, should	E040	Crow Sweep, the flock crosses	should	1	1.4	2	80	53040
+831	first take, should	E044	Cut-in, strike: the rush and the skid	should	1	0.7	1	40	53080
+832	first take, should	E048	Shield Shove, strike: the metal shield punches out	should	1	0.5	1	40	53120
+833	first take, should	E049	Shield Shove, strike: a slab of wood or stone punches out	should	1	0.5	1	40	53160
+834	first take, should	E050	A blow is turned by a raised metal shield	should	1	0.5	1	40	53200
+835	first take, should	E051	A blow is turned by a raised slab of wood or stone	should	1	0.5	1	40	53240
+836	first take, should	E054	Ram, strike: the charge and the skid	should	1	1.2	2	80	53320
+837	first take, should	E056	Single Bolt, release: bow or crossbow	should	1	0.5	1	40	53360
+838	first take, should	E058	Single Bolt, release: a thrown javelin	should	1	0.5	1	40	53400
+839	first take, should	E060	Single Bolt, release: a bolt of fire	should	1	0.5	1	40	53440
+840	first take, should	E063	Single Bolt, release: a bolt of light	should	1	0.5	1	40	53480
+841	first take, should	E065	Acid Glob, release	should	1	0.5	1	40	53520
+842	first take, should	E073	Dead Fuse: a sapper is felled before its blast	should	1	0.5	1	40	53560
+843	first take, should	E075	Shell Snap, strike: the halves clap shut	should	1	0.5	1	40	53600
+844	first take, should	E077	Split on a fall: a brood comes out	should	1	0.8	1	40	53640
+845	first take, should	E079	Raise, wind-up: the answering tap at each spot	should	1	0.5	1	40	53680
+846	first take, should	E080	Raise, strike: the raised bodies break ground	should	1	0.5	1	40	53720
+847	first take, should	E086	Rally, strike: the boon takes hold on the pack	should	1	0.5	1	40	53760
+848	first take, should	E087	A banner bearer falls and its links snap	should	1	0.5	1	40	53800
+849	first take, should	E089	Dive, strike: the landing	should	1	0.5	1	40	53840
+850	first take, should	E094	Shatter Shards: three shards fly	should	1	0.6	1	40	53880
+851	first take, should	E095	Cinder Fall: the heat spills	should	1	0.5	1	40	53920
+852	first take, should	E097	A burrower travels under the ground: mud	should	1	4	4	160	54080
+853	first take, should	E098	A burrower travels under the ground: sand	should	1	4	4	160	54240
+854	first take, should	E099	A burrower travels under the ground: ice	should	1	4	4	160	54400
+855	first take, should	E102	Erupt, strike: the body breaks out of earth and root	should	1	0.6	1	40	54440
+856	first take, should	E103	Erupt, strike: the body breaks out of mud	should	1	0.6	1	40	54480
+857	first take, should	E104	Erupt, strike: the body breaks out of sand	should	1	0.6	1	40	54520
+858	first take, should	E105	Erupt, strike: the body breaks out of ice	should	1	0.6	1	40	54560
+859	first take, should	L001	Turnback Ram, elite Telegraphed Charger	should	1	0.5	1	40	54600
+860	first take, should	L002	Marching Rally, elite War Banner	should	1	1.1	2	80	54680
+861	first take, should	L004	elite withdraws on a boss warning: gold departure cue	should	1	0.8	1	40	54720
+862	first take, should	L005	elite takes a hit	should	1	0.5	1	40	54760
+863	first take, should	L007	elite summon: adds arrive on neutral circles	should	1	0.7	1	40	54800
+864	first take, should	L072	Houndmaster (LA1, EN3-2) arrival: chains clinking	should	1	0.6	1	40	54840
+865	first take, should	L073	Alpha Dire Wolf (LA2, EN22-1) arrival: broken chain clattering	should	1	0.6	1	40	54880
+866	first take, should	L074	Coven Mire-Witch (LA3, EN23-2) arrival: one soft bell toll	should	1	1	1	40	54920
+867	first take, should	L075	Elder Briar Witch: Hex-Cross Root Glyph	should	1	0.6	1	40	54960
+868	first take, should	L076	Alpha Dire Wolf: Briar Snag catches	should	1	0.5	1	40	55000
+869	first take, should	L080	Chime Caller: Harmonic Cadence refresh pulse	should	1	0.5	1	40	55040
+870	first take, should	B002	helpers enter through the wall	should	1	0.7	1	40	55080
+871	first take, should	B003	boss flinch: flesh and hide	should	1	0.5	1	40	55120
+872	first take, should	B007	Runner: escape bar, last five seconds, one tick	should	1	0.5	1	40	55160
+873	first take, should	B008	Runner: Sprint burst	should	1	0.7	1	40	55200
+874	first take, should	B010	Bombardier re-supply	should	1	0.5	1	40	55240
+875	first take, should	B015	Siege-Breaker Ogre (LA1): ogre_dazed_groan	should	1	1.5	2	80	55320
+876	first take, should	B016	Siege-Breaker Ogre (LA1): ogre_shuffle_step	should	1	0.5	1	40	55360
+877	first take, should	B019	Siege-Breaker Ogre (LA1): ogre_maul_whirl	should	1	1.1	2	80	55440
+878	first take, should	B022	Brigand Quarrelmaster (LA1): quarrel_leap	should	1	0.5	1	40	55480
+879	first take, should	B025	Brigand Quarrelmaster (LA1): quarrel_reload_click	should	1	2	2	80	55560
+880	first take, should	B027	Brigand Quarrelmaster (LA1): quarrel_double_release	should	1	0.7	1	40	55600
+881	first take, should	B029	Powder-Badger (LA1): keg_burst	should	1	1.2	2	80	55680
+882	first take, should	B031	Powder-Badger (LA1): badger_cough	should	1	1.2	2	80	55760
+883	first take, should	B032	Powder-Badger (LA1): badger_match_strike	should	1	0.5	1	40	55800
+884	first take, should	B036	Powder-Badger (LA1): barrel_slosh	should	1	0.9	1	40	55840
+885	first take, should	B037	Powder-Badger (LA1): barrel_burst	should	1	2	2	80	55920
+886	first take, should	B038	Battlement Gargoyle (LA1): gargoyle_wingbeat	should	1	4	4	160	56080
+887	first take, should	B040	Battlement Gargoyle (LA1): gargoyle_dive	should	1	1.2	2	80	56160
+888	first take, should	B045	Battlement Gargoyle (LA1): gargoyle_second_wings	should	1	4	4	160	56320
+889	first take, should	B054	Skull-Banner Warchief (LA1): muster_drum	should	1	1.2	2	80	56400
+890	first take, should	B058	Fox Plunder-Rider (LA1): sack_tear	should	1	0.5	1	40	56440
+891	first take, should	B059	Fox Plunder-Rider (LA1): boar_charge	should	1	0.8	1	40	56480
+892	first take, should	B060	Fox Plunder-Rider (LA1): fox_escape_laugh	should	1	1.5	2	80	56560
+893	first take, should	B062	Fox Plunder-Rider (LA1): cart_wheel_grind	should	1	0.9	1	40	56600
+894	first take, should	B063	Fox Plunder-Rider (LA1): cart_thump	should	1	0.6	1	40	56640
+895	first take, should	B064	Giant Boar Raider (LA1): giant_boar_snort	should	1	0.5	1	40	56680
+896	first take, should	B066	Giant Boar Raider (LA1): giant_boar_warcry	should	1	1.2	2	80	56760
+897	first take, should	B078	Giant Battering Rammer (LA1): rammer_heave	should	1	1.2	2	80	56840
+898	first take, should	B082	Hollow Sentinel (LA2): twin timber hit	should	1	1.2	2	80	56920
+899	first take, should	B083	Hollow Sentinel (LA2): hedge creak	should	1	1	1	40	56960
+900	first take, should	B084	Hollow Sentinel (LA2): heart hush	should	1	1.5	2	80	57040
+901	first take, should	B088	Briar Huntmistress (LA2): double-limb clap	should	1	0.7	1	40	57080
+902	first take, should	B092	Rotcap Sporemother (LA2): cap pop	should	1	0.7	1	40	57120
+903	first take, should	B094	Rotcap Sporemother (LA2): sack deflate	should	1	1.5	2	80	57200
+904	first take, should	B096	Hollowmoon Owl (LA2): riven log	should	1	1	1	40	57240
+905	first take, should	B099	Hollowmoon Owl (LA2): claws settling	should	1	0.8	1	40	57280
+906	first take, should	B104	Wolfmother Thane (LA2): muffled procession beats	should	1	1.2	2	80	57360
+907	first take, should	B108	Reliquary Hart (LA2): shrine straps	should	1	0.9	1	40	57400
+908	first take, should	B110	Reliquary Hart (LA2): hoofbeats	should	1	4	4	160	57560
+909	first take, should	B120	Giant Barkskin Treant (LA2): root backhand	should	1	0.6	1	40	57600
+910	first take, should	B126	Drowned Colossus (LA3): drowned strike	should	1	1.4	2	80	57680
+911	first take, should	B128	Fen Hydra-Spawn (LA3): spat glob	should	1	0.5	1	40	57720
+912	first take, should	B131	Fen Hydra-Spawn (LA3): paired wall hit	should	1	0.6	1	40	57760
+913	first take, should	B132	Marsh-Gas Ferryman (LA3): jar tick	should	1	0.5	1	40	57800
+914	first take, should	B133	Marsh-Gas Ferryman (LA3): punctured bladder	should	1	0.9	1	40	57840
+915	first take, should	B136	Marsh-Gas Ferryman (LA3): cage rattle	should	1	1	1	40	57880
+916	first take, should	B137	Bloodfen Mosquito Queen (LA3): wing buzz cut	should	1	4	4	160	58040
+917	first take, should	B141	Bloodfen Mosquito Queen (LA3): abdomen deflate hiss	should	1	1.5	2	80	58120
+918	first take, should	B143	Bloodfen Mosquito Queen (LA3): mud thud	should	1	0.8	1	40	58160
+919	first take, should	B148	Drowned Bell-Captain (LA3): marching splashes	should	1	1.8	2	80	58240
+920	first take, should	B150	Toadback Smuggler (LA3): throat pulse	should	1	0.8	1	40	58280
+921	first take, should	B153	Toadback Smuggler (LA3): box chain	should	1	0.9	1	40	58320
+922	first take, should	B155	Giant Bog Drowned (LA3): drowned bellow	should	1	0.8	1	40	58360
+923	first take, should	B158	Giant Marsh Leech (LA3): jaw pop	should	1	0.5	1	40	58400
+924	first take, should	B164	Giant Dune Scorpion (LA4): la4_scorpion_stinger_whip	should	1	0.8	1	40	58440
+925	first take, should	B168	Giant Dune Scorpion (LA4): la4_scorpion_quake_slam	should	1	1.4	2	80	58520
+926	first take, should	B173	Jackal Sun-Archer (LA4): la4_sunarcher_flinch_bark	should	1	0.5	1	40	58560
+927	first take, should	B176	Cinder Dung-Roller (LA4): la4_dungroller_blast_boom	should	1	1.2	2	80	58640
+928	first take, should	B179	Great Roc (LA4): la4_roc_entry_scream	should	1	1	1	40	58680
+929	first take, should	B180	Great Roc (LA4): la4_roc_wingbeat_loop	should	1	4	4	160	58840
+930	first take, should	B182	Great Roc (LA4): la4_roc_drum_roll	should	1	0.6	1	40	58880
+931	first take, should	B186	Great Roc (LA4): la4_roc_flinch_cry	should	1	0.5	1	40	58920
+932	first take, should	B188	Sand-Khan of the Jackals (LA4): la4_sandkhan_entry_horn	should	1	0.8	1	40	58960
+933	first take, should	B194	Sand-Khan of the Jackals (LA4): la4_sandkhan_flinch_snarl	should	1	0.5	1	40	59000
+934	first take, should	B196	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sprint_hiss	should	1	0.7	1	40	59040
+935	first take, should	B201	Gold-Thief on a Sand Strider (LA4): la4_goldthief_gate_escape	should	1	1.5	2	80	59120
+936	first take, should	B203	Giant Sand Skitterer (LA4): la4_gskitterer_mandible_snap	should	1	0.5	1	40	59160
+937	first take, should	B207	Giant Jackal Raider (LA4): la4_gjackal_entry_snarl	should	1	1	1	40	59200
+938	first take, should	B211	Giant Jackal Raider (LA4): la4_gjackal_flinch_yelp	should	1	0.5	1	40	59240
+939	first take, should	B213	Giant Sandstone Golem (LA4): la4_ggolem_shield_block	should	1	0.5	1	40	59280
+940	first take, should	B216	Giant Sandstone Golem (LA4): la4_ggolem_back_vent	should	1	1.5	2	80	59360
+941	first take, should	B219	Avalanche Ettin (LA5): twin-voice frost roar	should	1	1	1	40	59400
+942	first take, should	B220	Avalanche Ettin (LA5): winded double-head groan	should	1	1.5	2	80	59480
+943	first take, should	B221	Avalanche Ettin (LA5): ice-chunk crack and shatter	should	1	1	1	40	59520
+944	first take, should	B222	Frostbow Draugr (LA5): Brittle ice-bow creak	should	1	0.9	1	40	59560
+945	first take, should	B226	Icebound Mortarman (LA5): stone mortar thump	should	1	0.5	1	40	59600
+946	first take, should	B227	Icebound Mortarman (LA5): muffled frost-shell boom	should	1	1.2	2	80	59680
+947	first take, should	B229	Icebound Mortarman (LA5): dwarf cough and fizz	should	1	1.2	2	80	59760
+948	first take, should	B234	Mammoth Bull (LA5): earth-shaking four-legged footsteps	should	1	4	4	160	59920
+949	first take, should	B235	Mammoth Bull (LA5): timber platform creak	should	1	4	4	160	60080
+950	first take, should	B238	Draugr Sled-Robber (LA5): Sled runner hiss on snow	should	1	4	4	160	60240
+951	first take, should	B241	Giant Frost Draugr (LA5): Hollow frozen groan	should	1	1	1	40	60280
+952	first take, should	B242	Giant Frost Draugr (LA5): booming undead warcry	should	1	0.7	1	40	60320
+953	first take, should	B244	Giant Snow Stalker (LA5): Low wolf growl	should	1	0.9	1	40	60360
+954	first take, should	B247	Giant Glacial Ram (LA5): iron fetlock clank	should	1	0.5	1	40	60400
+955	first take, should	B253	Ruin Arbalester (LA6): five soft slag pops	should	1	0.5	1	40	60440
+956	first take, should	B255	Ruin Arbalester (LA6): visor-rasp grunt	should	1	0.8	1	40	60480
+957	first take, should	B256	Twin Forge-Wardens (LA6): brass quad-barrel clack and boom	should	1	0.5	1	40	60520
+958	first take, should	B257	Twin Forge-Wardens (LA6): molten forge-hammer clang	should	1	0.8	1	40	60560
+959	first take, should	B262	Marshal of Ruin (LA6): iron banner shaft slam	should	1	0.6	1	40	60600
+960	first take, should	B263	Marshal of Ruin (LA6): roaring rift flame	should	1	3	3	120	60720
+961	first take, should	B265	Ashen Tithe-Rider (LA6): rattling brass coin chests	should	1	4	4	160	60880
+962	first take, should	B266	Ashen Tithe-Rider (LA6): sizzling molten gold spill	should	1	1.2	2	80	60960
+963	first take, should	B269	Giant Ash Thrall (LA6): rasping ash warcry	should	1	0.7	1	40	61000
+964	first take, should	B271	Giant Hellhound (LA6): Deep furnace-throat growl	should	1	0.9	1	40	61040
+965	first take, should	B272	Giant Hellhound (LA6): claws rasping basalt	should	1	0.6	1	40	61080
+966	first take, should	B274	Giant Hellhound (LA6): panting ember hiss	should	1	1.5	2	80	61160
+967	first take, should	B275	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	should	1	0.5	1	40	61200
+968	first take, should	B282	Briar Boggart (LA7): boggart_gallop	should	1	1	1	40	61240
+969	first take, should	B283	Briar Boggart (LA7): stone_plant_thud	should	1	0.8	1	40	61280
+970	first take, should	B286	Briar Boggart (LA7): boggart_haul_grunt	should	1	1.2	2	80	61360
+971	first take, should	B288	Briar Boggart (LA7): flail_chain_whirl	should	1	1.1	2	80	61440
+972	first take, should	B290	Lantern Courtier (LA7): wisp_flame_catch	should	1	0.5	1	40	61480
+973	first take, should	B291	Lantern Courtier (LA7): lure_bolt_hum	should	1	0.5	1	40	61520
+974	first take, should	B298	Lantern Courtier (LA7): double_string_release	should	1	0.6	1	40	61560
+975	first take, should	B301	Spore Duchess (LA7): cap_burst_puff	should	1	0.7	1	40	61600
+976	first take, should	B302	Spore Duchess (LA7): bud_creak_grow	should	1	2	2	80	61680
+977	first take, should	B308	Spore Duchess (LA7): great_cap_fissure	should	1	0.8	1	40	61720
+978	first take, should	B309	Spore Duchess (LA7): great_cap_burst	should	1	1.8	2	80	61800
+979	first take, should	B310	Death's-Head Moth (LA7): moth_wing_drone	should	1	4	4	160	61960
+980	first take, should	B313	Death's-Head Moth (LA7): dust_ball_burst	should	1	0.7	1	40	62000
+981	first take, should	B315	Death's-Head Moth (LA7): moth_squeak	should	1	0.6	1	40	62040
+982	first take, should	B317	Death's-Head Moth (LA7): moth_wings_fan	should	1	1.5	2	80	62120
+983	first take, should	B319	Death's-Head Moth (LA7): moth_eyes_blink	should	1	0.5	1	40	62160
+984	first take, should	B321	Hollow Herald (LA7): herald_horn_long	should	1	1.4	2	80	62240
+985	first take, should	B322	Hollow Herald (LA7): herald_stilt_step	should	1	0.6	1	40	62280
+986	first take, should	B323	Hollow Herald (LA7): herald_standard_crack	should	1	0.5	1	40	62320
+987	first take, should	B326	Hollow Herald (LA7): herald_rise_creak	should	1	1.4	2	80	62400
+988	first take, should	B328	Hollow Herald (LA7): herald_muster_pulse	should	1	1.2	2	80	62480
+989	first take, should	B331	Hob Horse-Thief (LA7): waterhorse_splash_stride	should	1	4	4	160	62640
+990	first take, should	B332	Hob Horse-Thief (LA7): waterhorse_charge	should	1	0.8	1	40	62680
+991	first take, should	B335	Hob Horse-Thief (LA7): coffer_lid_clack	should	1	0.5	1	40	62720
+992	first take, should	B336	Hob Horse-Thief (LA7): hob_escape_splash	should	1	1.5	2	80	62800
+993	first take, should	B338	Hob Horse-Thief (LA7): coffer_chain_swing	should	1	0.9	1	40	62840
+994	first take, should	B339	Giant Redcap Cutthroat (LA7): giant_redcap_cackle	should	1	1	1	40	62880
+995	first take, should	B340	Giant Redcap Cutthroat (LA7): sickle_whet	should	1	0.5	1	40	62920
+996	first take, should	B351	Giant Blackthorn Knight (LA7): vine_rustle	should	1	0.5	1	40	62960
+997	first take, should	B353	Gold-Seam Titan (LA8): titan_grind_step	should	1	0.7	1	40	63000
+998	first take, should	B354	Gold-Seam Titan (LA8): titan_seam_hum	should	1	4	4	160	63160
+999	first take, should	B356	Gold-Seam Titan (LA8): titan_run_quake	should	1	1	1	40	63200
+1000	first take, should	B360	Gold-Seam Titan (LA8): titan_stagger_grind	should	1	1.5	2	80	63280
+1001	first take, should	B365	Arbiter of Rays (LA8): ray_release	should	1	0.6	1	40	63320
+1002	first take, should	B366	Arbiter of Rays (LA8): bearing_shot_flash	should	1	0.5	1	40	63360
+1003	first take, should	B367	Arbiter of Rays (LA8): arbiter_fallback_streak	should	1	0.5	1	40	63400
+1004	first take, should	B374	Smoke-Chain Bearer (LA8): coal_burst	should	1	0.9	1	40	63440
+1005	first take, should	B375	Smoke-Chain Bearer (LA8): censer_burst	should	1	1.2	2	80	63520
+1006	first take, should	B380	Smoke-Chain Bearer (LA8): chainbearer_cough	should	1	1.2	2	80	63600
+1007	first take, should	B383	Smoke-Chain Bearer (LA8): great_censer_burst	should	1	2	2	80	63680
+1008	first take, should	B384	Seraph of the Long Watch (LA8): seraph_wingbeat_turn	should	1	4	4	160	63840
+1009	first take, should	B386	Seraph of the Long Watch (LA8): watch_hand_tick	should	1	0.5	1	40	63880
+1010	first take, should	B387	Seraph of the Long Watch (LA8): seraph_toll	should	1	2	2	80	63960
+1011	first take, should	B388	Seraph of the Long Watch (LA8): seraph_reach_hum	should	1	2	2	80	64040
+1012	first take, should	B391	Seraph of the Long Watch (LA8): seraph_eight_wings	should	1	4	4	160	64200
+1013	first take, should	B393	Hierarch of the Host (LA8): astrolabe_tick	should	1	1	1	40	64240
+1014	first take, should	B396	Hierarch of the Host (LA8): hierarch_bell_note	should	1	1.4	2	80	64320
+1015	first take, should	B398	Hierarch of the Host (LA8): rings_spin_loose	should	1	1.5	2	80	64400
+1016	first take, should	B401	Treasury Chariot (LA8): chariot_wheel_rattle	should	1	4	4	160	64560
+1017	first take, should	B403	Treasury Chariot (LA8): rail_clank	should	1	0.5	1	40	64600
+1018	first take, should	B405	Treasury Chariot (LA8): chariot_leap	should	1	0.6	1	40	64640
+1019	first take, should	B407	Treasury Chariot (LA8): chariot_escape_streak	should	1	1.5	2	80	64720
+1020	first take, should	B415	Giant Brazen Eye-Wheel (LA8): eyewheel_roll	should	1	4	4	160	64880
+1021	first take, should	B418	Giant Brazen Eye-Wheel (LA8): eyewheel_topple	should	1	1	1	40	64920
+1022	first take, should	B420	Giant Dawn Lancer (LA8): lancer_stamp	should	1	0.6	1	40	64960
+1023	first take, should	B424	Giant Dawn Lancer (LA8): lancer_heave	should	1	1.2	2	80	65040
+1024	first take, should	B434	boss flinch: shell, bone and wood	should	1	0.5	1	40	65080
+1025	first take, should	B435	boss flinch: stone and metal	should	1	0.5	1	40	65120
+1026	first take, should	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	should	1	1.2	2	80	65200
+1027	first take, should	B443	family roll_loop: a round thing rolls along its lane (Bombardier Fuse Roll)	should	1	4	4	160	65360
+1028	first take, should	B447	family steps_LA3: heavy steps in the Mire	should	1	0.6	1	40	65400
+1029	first take, should	B448	family steps_LA4: steps on Wastes sand	should	1	0.5	1	40	65440
+1030	first take, should	B449	family steps_LA5: heavy steps in Frostpeak snow	should	1	0.5	1	40	65480
+1031	first take, should	B450	family steps_LA6: heavy steps on Citadel basalt	should	1	0.5	1	40	65520
+1032	first take, should	B455	family wing_leather: leathery wings beat (wyvern and wyrm)	should	1	4	4	160	65680
+1033	first take, should	B461	boss enters from above (a take of the entry cue)	should	1	1	1	40	65720
+1034	first take, should	B490	Ordinary enemies fade to ash at the boss warning	should	1	0.8	1	40	65760
+1035	first take, should	B494	Battlement Gargoyle (LA1): opening, its own winded sound (added row)	should	1	1.5	2	80	65840
+1036	first take, should	B495	Fox Plunder-Rider (LA1): opening, its own winded sound (added row)	should	1	1.5	2	80	65920
+1037	first take, should	B496	Giant Boar Raider (LA1): opening, its own winded sound (added row)	should	1	1.5	2	80	66000
+1038	first take, should	B497	Giant Gargoyle Hound (LA1): opening, its own winded sound (added row)	should	1	1.5	2	80	66080
+1039	first take, should	B498	Briar Huntmistress (LA2): opening, its own winded sound (added row)	should	1	1.5	2	80	66160
+1040	first take, should	B499	Wolfmother Thane (LA2): opening, its own winded sound (added row)	should	1	1.5	2	80	66240
+1041	first take, should	B500	Reliquary Hart (LA2): opening, its own winded sound (added row)	should	1	1.5	2	80	66320
+1042	first take, should	B501	Giant Dire Wolf (LA2): opening, its own winded sound (added row)	should	1	1.5	2	80	66400
+1043	first take, should	B502	Giant Barkskin Treant (LA2): opening, its own winded sound (added row)	should	1	1.5	2	80	66480
+1044	first take, should	B504	Fen Hydra-Spawn (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66560
+1045	first take, should	B505	Marsh-Gas Ferryman (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66640
+1046	first take, should	B506	Drowned Bell-Captain (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66720
+1047	first take, should	B508	Giant Bog Drowned (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66800
+1048	first take, should	B509	Giant Marsh Leech (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66880
+1049	first take, should	B510	Giant Mire Troll (LA3): opening, its own winded sound (added row)	should	1	1.5	2	80	66960
+1050	first take, should	B511	Giant Dune Scorpion (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67040
+1051	first take, should	B512	Jackal Sun-Archer (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67120
+1052	first take, should	B513	Cinder Dung-Roller (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67200
+1053	first take, should	B514	Great Roc (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67280
+1054	first take, should	B515	Sand-Khan of the Jackals (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67360
+1055	first take, should	B516	Gold-Thief on a Sand Strider (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67440
+1056	first take, should	B517	Giant Sand Skitterer (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67520
+1057	first take, should	B518	Giant Jackal Raider (LA4): opening, its own winded sound (added row)	should	1	1.5	2	80	67600
+1058	first take, should	B519	Crag Wyvern Matriarch (LA5): opening, its own winded sound (added row)	should	1	1.5	2	80	67680
+1059	first take, should	B520	Mammoth Bull (LA5): opening, its own winded sound (added row)	should	1	1.5	2	80	67760
+1060	first take, should	B521	Siege-Breaker Ogre (LA1): release and travel of B1 Breaker Charge and of each run of B4 (added row, checker)	should	1	1	1	40	67800
+1061	first take, should	B522	Giant Frost Draugr (LA5): opening, its own winded sound (added row)	should	1	1.5	2	80	67880
+1062	first take, should	B523	Giant Glacial Ram (LA5): opening, its own winded sound (added row)	should	1	1.5	2	80	67960
+1063	first take, should	B524	Basalt Behemoth (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68040
+1064	first take, should	B525	Siege-Breaker Ogre (LA1): strike of B3 Quake Stomp (added row, checker)	should	1	1	1	40	68080
+1065	first take, should	B526	Ember Wyrm (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68160
+1066	first take, should	B527	Marshal of Ruin (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68240
+1067	first take, should	B528	Ashen Tithe-Rider (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68320
+1068	first take, should	B529	Giant Ash Thrall (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68400
+1069	first take, should	B530	Giant Iron Juggernaut (LA6): opening, its own winded sound (added row)	should	1	1.5	2	80	68480
+1070	first take, should	B531	Giant Redcap Cutthroat (LA7): opening, its own winded sound (added row)	should	1	1.5	2	80	68560
+1071	first take, should	B532	Giant Gloam Hound (LA7): opening, its own winded sound (added row)	should	1	1.5	2	80	68640
+1072	first take, should	B533	Giant Blackthorn Knight (LA7): opening, its own winded sound (added row)	should	1	1.5	2	80	68720
+1073	first take, should	B534	Arbiter of Rays (LA8): opening, its own winded sound (added row)	should	1	1.5	2	80	68800
+1074	first take, should	B535	Seraph of the Long Watch (LA8): opening, its own winded sound (added row)	should	1	1.5	2	80	68880
+1075	first take, should	B536	Treasury Chariot (LA8): opening, its own winded sound (added row)	should	1	1.5	2	80	68960
+1076	first take, should	B537	Giant Marble Acolyte (LA8): opening, its own winded sound (added row)	should	1	1.5	2	80	69040
+1077	first take, should	B539	Brigand Quarrelmaster (LA1): strike of M2 Tracking Burst (added row, checker)	should	1	0.5	1	40	69080
+1078	first take, should	B542	Powder-Badger (LA1): strike of Bo3 Powder Ring (added row, checker)	should	1	1.5	2	80	69160
+1079	first take, should	B543	Battlement Gargoyle (LA1): block_fall_whoosh	should	1	0.5	1	40	69200
+1080	first take, should	B544	Battlement Gargoyle (LA1): the rest after S2 Block Drop (added row, checker)	should	1	1	1	40	69240
+1081	first take, should	B547	Fox Plunder-Rider (LA1): Dread form (added row, checker)	should	1	0.5	1	40	69280
+1082	first take, should	B548	Fox Plunder-Rider (LA1): while the Fox runs (added row, checker)	should	1	4	4	160	69440
+1083	first take, should	B552	Drowned Colossus (LA3): strike of B3 Deadwater Stamp (added row, checker)	should	1	1	1	40	69480
+1084	first take, should	B553	Drowned Colossus (LA3): B1 or B4 ends in the ring wall (added row, checker)	should	1	0.9	1	40	69520
+1085	first take, should	B554	Marsh-Gas Ferryman (LA3): landing of every jar (added row, checker)	should	1	0.8	1	40	69560
+1086	first take, should	B558	Drowned Bell-Captain (LA3): strike of W3 Rust Hook Sweep (added row, checker)	should	1	0.5	1	40	69600
+1087	first take, should	B559	Toadback Smuggler (LA3): each fifth of health lost (added row, checker)	should	1	0.6	1	40	69640
+1088	first take, should	B561	Toadback Smuggler (LA3): release of R2 Hook-Knife Flick (added row, checker)	should	1	0.5	1	40	69680
+1089	first take, should	B568	Icebound Mortarman (LA5): the bursts of Bo2 (added row, checker)	should	1	1.4	2	80	69760
+1090	first take, should	B571	Crag Wyvern Matriarch (LA5): strike of S3 Glacial Breath and Call (added row, checker)	should	1	0.6	1	40	69800
+1091	first take, should	B579	Giant Snow Stalker (LA5): soft snow-paw lope	should	1	0.5	1	40	69840
+1092	first take, should	B584	Twin Forge-Wardens (LA6): rolling ingot hiss	should	1	4	4	160	70000
+1093	first take, should	B585	Twin Forge-Wardens (LA6): the landing of each of the three Bo1 shells (added row, checker)	should	1	0.8	1	40	70040
+1094	first take, should	B587	Twin Forge-Wardens (LA6): strike of Bo3 Slag-Vent Slam (added row, checker)	should	1	1.2	2	80	70120
+1095	first take, should	B590	Ember Wyrm (LA6): the cracked slab breaks after 3 hits from the rider's weapons (added row, checker)	should	1	0.7	1	40	70160
+1096	first take, should	B595	Ashen Tithe-Rider (LA6): Clattering Hellhound claws on basalt	should	1	0.5	1	40	70200
+1097	first take, should	B603	Spore Duchess (LA7): puffball_roll	should	1	4	4	160	70360
+1098	first take, should	B605	Spore Duchess (LA7): landing of Bo2 (added row, checker)	should	1	0.9	1	40	70400
+1099	first take, should	B611	Giant Gloam Hound (LA7): land rule Fae Glamour (added row, checker)	should	1	0.5	1	40	70440
+1100	first take, should	B618	boss enters out of the ground (a take of the entry cue)	should	1	1	1	40	70480
+1101	first take, should	B619	Powder-Badger (LA1): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70520
+1102	first take, should	B620	Giant Gargoyle Hound (LA1): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70560
+1103	first take, should	B621	Giant Battering Rammer (LA1): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70600
+1104	first take, should	B622	Crag Wyvern Matriarch (LA5): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70640
+1105	first take, should	B623	Giant Glacial Ram (LA5): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70680
+1106	first take, should	B624	Basalt Behemoth (LA6): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70720
+1107	first take, should	B625	Briar Boggart (LA7): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70760
+1108	first take, should	B626	Spore Duchess (LA7): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70800
+1109	first take, should	B627	Giant Dawn Lancer (LA8): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70840
+1110	first take, should	B628	Reliquary Hart (LA2): flinch, the sound its Flinch pose names (added row)	should	1	0.5	1	40	70880
+1111	first take, should	B630	Hollow Sentinel (LA2): release and travel of B1 Uproot Rush and of each run of B4 (added row, checker)	should	1	1	1	40	70920
+1112	first take, should	B631	Hollow Sentinel (LA2): strike of B3 Underroot Pulse (added row, checker)	should	1	1	1	40	70960
+1113	first take, should	B633	Hollow Sentinel (LA2): end of the Crossed Graft opening (added row, checker)	should	1	0.5	1	40	71000
+1114	first take, should	B637	Rotcap Sporemother (LA2): strike of Bo3 Four-Cap Plot (added row, checker)	should	1	1	1	40	71040
+1115	first take, should	B639	Rotcap Sporemother (LA2): Dread form 2 (added row, checker)	should	1	1.5	2	80	71120
+1116	first take, should	B640	Hollowmoon Owl (LA2): while the Owl flies at role pace (added row, checker)	should	1	4	4	160	71280
+1117	first take, should	B642	Hollowmoon Owl (LA2): the rest after S2 Deadfall Drop (added row, checker)	should	1	1	1	40	71320
+1118	first take, should	B644	Reliquary Hart (LA2): Bramble Cutoff earned (added row, checker)	should	1	0.6	1	40	71360
+1119	first take, should	B645	Reliquary Hart (LA2): Dread form (added row, checker)	should	1	0.8	1	40	71400
+1120	first take, should	B646	Giant Briar Thrall (LA2): strike of G1 Warcry Rally (added row, checker)	should	1	0.8	1	40	71440
+1121	first take, should	B647	Giant Dire Wolf (LA2): strike of G2 Pounce Chain (added row, checker)	should	1	0.5	1	40	71480
+1122	first take, should	B650	Giant Dune Scorpion (LA4): the earned opening of Venom Spray (added row, checker)	should	1	0.9	1	40	71520
+1123	first take, should	B652	Cinder Dung-Roller (LA4): the Cinder Husk bursts at 0.9 s (added row, checker)	should	1	0.5	1	40	71560
+1124	first take, should	B654	Great Roc (LA4): strike of S2 Column Drum Drop (added row, checker)	should	1	0.8	1	40	71600
+1125	first take, should	B655	Gold-Thief on a Sand Strider (LA4): la4_goldthief_entry_gallop	should	1	1.2	2	80	71680
+1126	first take, should	B656	Gold-Thief on a Sand Strider (LA4): the Strider gets under (added row, checker)	should	1	1.5	2	80	71760
+1127	first take, should	B658	Gold-Thief on a Sand Strider (LA4): strike of R3 (added row, checker)	should	1	0.7	1	40	71800
+1128	first take, should	B659	Gold-Thief on a Sand Strider (LA4): strike of R4 Sledge Tail-Whip (added row, checker)	should	1	0.8	1	40	71840
+1129	first take, should	B660	Gold-Thief on a Sand Strider (LA4): each fifth of health lost (added row, checker)	should	1	0.6	1	40	71880
+1130	first take, should	B662	Giant Sandstone Golem (LA4): la4_ggolem_walk_grind	should	1	0.5	1	40	71920
+1131	first take, should	B663	Giant Sandstone Golem (LA4): strike of the inherited Shield Shove (added row, checker)	should	1	0.5	1	40	71960
+1132	first take, should	B666	Gold-Seam Titan (LA8): the rolling drum reaches the ring of light or a helper and breaks (added row, checker)	should	1	0.6	1	40	72000
+1133	first take, should	B669	Smoke-Chain Bearer (LA8): coal_cast_hiss	should	1	0.8	1	40	72040
+1134	first take, should	B670	Smoke-Chain Bearer (LA8): censer_bowl_roll	should	1	4	4	160	72200
+1135	first take, should	B694	boss enters out of the mire (the land 3 take of the entry cue)	should	1	1	1	40	72240
+1136	first take, should	B695	Hollow Sentinel (LA2): entry, its own sound (added row)	should	1	1	1	40	72280
+1137	first take, should	B696	Giant Snow Stalker (LA5): entry, its own sound (added row)	should	1	0.5	1	40	72320
+1138	first take, should	B697	kit strike charge: a charge runs its lane (shared strike row)	should	1	1	1	40	72360
+1139	first take, should	B698	kit strike stomp: a stomp sends a band across the ground (shared strike row)	should	1	1	1	40	72400
+1140	first take, should	B699	kit strike volley: shots or thrown blades are let go (shared strike row)	should	1	0.5	1	40	72440
+1141	first take, should	B700	kit strike leap: the body leaps back and lands (shared strike row)	should	1	0.5	1	40	72480
+1142	first take, should	B701	kit strike spill: small sharp things land and scatter on the ground (shared strike row)	should	1	0.6	1	40	72520
+1143	first take, should	B702	kit strike burst: a keg or mine bursts (shared strike row)	should	1	0.6	1	40	72560
+1144	first take, should	B703	kit strike swing: a wide swing sweeps a cone (shared strike row)	should	1	0.5	1	40	72600
+1145	first take, should	B704	kit strike swoop: a dive passes down its lane (shared strike row)	should	1	1.2	2	80	72680
+1146	first take, should	B705	kit strike gust: a gust spreads from the body to the ring wall (shared strike row)	should	1	1	1	40	72720
+1147	first take, should	D003	A weapon hits a lord in plate	should	1	0.5	1	40	72760
+1148	first take, should	D004	A weapon hits a lord of bone, bark and cloth	should	1	0.5	1	40	72800
+1149	first take, should	D005	A weapon hits a lord of stone	should	1	0.5	1	40	72840
+1150	first take, should	D009	Castellan Vane: march between attacks	should	1	0.5	1	40	72880
+1151	first take, should	D011	Castellan Vane: first gate, Phase I to II	should	1	1.8	2	80	72960
+1152	first take, should	D012	Castellan Vane: second gate, Phase II to III	should	1	1.8	2	80	73040
+1153	first take, should	D014	V1 Gate Sweep: strike	should	1	0.7	1	40	73080
+1154	first take, should	D016	V2 Gate Thrust: strike	should	1	0.5	1	40	73120
+1155	first take, should	D018	V3 Pike Wall: strike	should	1	0.9	1	40	73160
+1156	first take, should	D026	The Horned Warden: march between attacks	should	1	0.5	1	40	73200
+1157	first take, should	D028	The Horned Warden: first gate, Phase I to II	should	1	1.8	2	80	73280
+1158	first take, should	D029	The Horned Warden: second gate, Phase II to III	should	1	1.8	2	80	73360
+1159	first take, should	D031	W1 Antler Rush: strike	should	1	0.9	1	40	73400
+1160	first take, should	D033	W2 Crooked Axe: strike	should	1	0.6	1	40	73440
+1161	first take, should	D035	W3 Root Snare: strike	should	1	0.8	1	40	73480
+1162	first take, should	D038	W5 Cut Down the Trail: strike	should	1	0.8	1	40	73520
+1163	first take, should	D043	The Drowned Baron: march between attacks	should	1	0.7	1	40	73560
+1164	first take, should	D045	The Drowned Baron: first gate, Phase I to II	should	1	1.8	2	80	73640
+1165	first take, should	D046	The Drowned Baron: second gate, Phase II to III	should	1	1.8	2	80	73720
+1166	first take, should	D048	B1 Anchor Fall: strike	should	1	1	1	40	73760
+1167	first take, should	D050	B2 Bog Gates: strike	should	1	1.4	2	80	73840
+1168	first take, should	D052	B3 Mire Breath: strike	should	1	0.7	1	40	73880
+1169	first take, should	D054	B4 Undertow Mooring: strike	should	1	1.2	2	80	73960
+1170	first take, should	D058	B6 Empty Basin: strike	should	1	1.5	2	80	74040
+1171	first take, should	D061	Pharaoh of Dust: march between attacks (it floats on a sand vortex)	should	1	4	4	160	74200
+1172	first take, should	D063	Pharaoh of Dust: first gate, Phase I to II	should	1	1.8	2	80	74280
+1173	first take, should	D064	Pharaoh of Dust: second gate, Phase II to III	should	1	1.8	2	80	74360
+1174	first take, should	D066	D1 Twin Pillar Sight: strike	should	1	0.7	1	40	74400
+1175	first take, should	D068	D2 Sandstorm Wall: strike	should	1	1.6	2	80	74480
+1176	first take, should	D070	D3 Beneath the Crown: strike	should	1	0.9	1	40	74520
+1177	first take, should	D072	D4 Sarcophagus Mouth: strike	should	1	0.7	1	40	74560
+1178	first take, should	D075	D6 The Two Sand Glasses: strike	should	1	0.8	1	40	74600
+1179	first take, should	D078	D7 Pillars of the Last Door: the pillars pivot	should	1	0.7	1	40	74640
+1180	first take, should	D081	The Winter Sovereign: march between attacks	should	1	0.6	1	40	74680
+1181	first take, should	D083	The Winter Sovereign: first gate, Phase I to II	should	1	1.8	2	80	74760
+1182	first take, should	D084	The Winter Sovereign: second gate, Phase II to III	should	1	1.8	2	80	74840
+1183	first take, should	D086	F1 Boreal Sweep: strike	should	1	1	1	40	74880
+1184	first take, should	D088	F2 Needles in the Snow: strike	should	1	0.9	1	40	74920
+1185	first take, should	D090	F3 Glacier Draws In: the rim closes	should	1	1.2	2	80	75000
+1186	first take, should	D092	F4 Low Diamonds: strike	should	1	0.9	1	40	75040
+1187	first take, should	D094	F5 Glass Faults: strike	should	1	1	1	40	75080
+1188	first take, should	D096	F6 Avalanche Gate: strike	should	1	1.7	2	80	75160
+1189	first take, should	D102	The Ashen Monarch: march between attacks	should	1	0.7	1	40	75200
+1190	first take, should	D104	The Ashen Monarch: first gate, Phase I to II	should	1	1.8	2	80	75280
+1191	first take, should	D105	The Ashen Monarch: second gate, Phase II to III	should	1	1.8	2	80	75360
+1192	first take, should	D107	A1 Furnace Lance: strike	should	1	1.1	2	80	75440
+1193	first take, should	D109	A2 Iron Thurible: strike	should	1	0.7	1	40	75480
+1194	first take, should	D111	A3 Bellows Close: strike	should	1	0.7	1	40	75520
+1195	first take, should	D113	A4 Rake the Furnace: strike	should	1	0.8	1	40	75560
+1196	first take, should	D115	A5 Ember Litany: strike	should	1	0.8	1	40	75600
+1197	first take, should	D117	A6 Hung Chain: strike	should	1	1.5	2	80	75680
+1198	first take, should	D122	The Gloaming Queen: march between attacks	should	1	0.7	1	40	75720
+1199	first take, should	D124	The Gloaming Queen: first gate, Phase I to II	should	1	1.8	2	80	75800
+1200	first take, should	D125	The Gloaming Queen: second gate, Phase II to III	should	1	1.8	2	80	75880
+1201	first take, should	D127	G1 Thorn Courtesy: strike	should	1	0.9	1	40	75920
+1202	first take, should	D129	G2 Mirror Court: strike	should	1	1.6	2	80	76000
+1203	first take, should	D131	G3 Bad Ground for Dancing: strike	should	1	0.9	1	40	76040
+1204	first take, should	D134	G5 Kindly Lie: strike	should	1	1.1	2	80	76120
+1205	first take, should	D136	G6 Thorn Through Glass: strike	should	1	1.5	2	80	76200
+1206	first take, should	D138	G7 Silver Footfall: strike	should	1	1.3	2	80	76280
+1207	first take, should	D143	The Dawn Archon: march between attacks	should	1	0.7	1	40	76320
+1208	first take, should	D145	The Dawn Archon: first gate, Phase I to II	should	1	1.8	2	80	76400
+1209	first take, should	D146	The Dawn Archon: second gate, Phase II to III	should	1	1.8	2	80	76480
+1210	first take, should	D148	R1 Justiciar Point: strike	should	1	0.7	1	40	76520
+1211	first take, should	D150	R2 Divide the Terrace: strike	should	1	0.7	1	40	76560
+1212	first take, should	D152	R3 Procession of Blades: strike	should	1	1.3	2	80	76640
+1213	first take, should	D154	R4 Marble Sentence: strike	should	1	0.9	1	40	76680
+1214	first take, should	D159	R7 Hinge Line: strike	should	1	1	1	40	76720
+1215	first take, should	D161	R8 A Terrace Apart: strike	should	1	1.5	2	80	76800
+1216	first take, should	P002	Experience gem taken, large or merged	should	1	0.5	1	40	76840
+1217	first take, should	P003	A flood of gems arrives at once	should	1	1	1	40	76880
+1218	first take, should	P005	Gold pouch or purse taken	should	1	0.5	1	40	76920
+1219	first take, should	P006	Boss gold pile taken	should	1	0.8	1	40	76960
+1220	first take, should	P008	Rallying Horn taken	should	1	1.2	2	80	77040
+1221	first take, should	P009	Powder Keg taken	should	1	1.4	2	80	77120
+1222	first take, should	P010	Stillwater Phial taken	should	1	1.2	2	80	77200
+1223	first take, should	P013	A breakable prop breaks	should	1	0.5	1	40	77240
+1224	first take, should	U004	Runner bar switches to `Escaping`	should	1	1	1	40	77280
+1225	first take, should	U005	Runner escapes: the bar empties	should	1	1	1	40	77320
+1226	first take, should	U012	Toggle switched on	should	1	0.5	1	40	77360
+1227	first take, should	U013	Toggle switched off	should	1	0.5	1	40	77400
+1228	first take, should	U014	Slider moves one step	should	1	0.5	1	40	77440
+1229	first take, should	U016	Panel or prompt opens	should	1	0.5	1	40	77480
+1230	first take, should	U019	Small task done	should	1	0.5	1	40	77520
+1231	first take, should	U020	Destructive confirm pressed	should	1	0.5	1	40	77560
+1232	first take, should	U022	Upgrade rank bought at the forge	should	1	0.8	1	40	77600
+1233	first take, should	U023	Refund confirmed: gold returns	should	1	1	1	40	77640
+1234	first take, should	U025	Starter weapon chosen in the Loadout	should	1	0.5	1	40	77680
+1235	first take, should	U026	Mount equipped	should	1	0.6	1	40	77720
+1236	first take, should	U027	Plinth turns one step	should	1	0.5	1	40	77760
+1237	first take, should	U028	Something new is marked	should	1	0.9	1	40	77800
+1238	first take, should	U030	Codex entry opened or page turned	should	1	0.5	1	40	77840
+1239	first take, should	U031	Land selected on the World Map	should	1	0.5	1	40	77880
+1240	first take, should	U032	Level seal selected	should	1	0.5	1	40	77920
+1241	first take, should	R003	Weapon revealed banner	should	1	0.8	1	40	77960
+1242	first take, should	R006	Ready mark appears on a weapon slot (`run.hud.ready`)	should	1	0.7	1	40	78000
+1243	first take, should	R010	A card is held	should	1	0.5	1	40	78040
+1244	first take, should	R011	A card is banished and replaced	should	1	0.9	1	40	78080
+1245	first take, should	R017	Gold counts up	should	1	4	4	160	78240
+1246	first take, should	R018	A gold count ends on its total	should	1	0.5	1	40	78280
+1247	first take, should	R019	Chest peak, three items: golden burst	should	1	1.2	2	80	78360
+1248	first take, should	R020	Chest peak, five items: jackpot	should	1	2	2	80	78440
+1249	first take, should	R023	Evolution moment 1: two cards pulled into a golden vortex	should	1	1.2	2	80	78520
+1250	first take, should	R030	A thing won is named on the results	should	1	0.6	1	40	78560
+1251	first take, should	R032	`Gold lost` is shown	should	1	0.8	1	40	78600
+1252	first take, should	A009	LA1 Borderland Keep: a leaning cloth banner flaps in a gust	should	1	2	2	80	78680
+1253	first take, should	A012	LA2 Blackwood Weald: a gust passes through the canopy	should	1	3	3	120	78800
+1254	first take, should	A014	LA3 Blighted Mire: bog bubbles rise and break	should	1	1.5	2	80	78880
+1255	first take, should	A017	LA4 Scorched Wastes: fine sand slides off a dune crest	should	1	2	2	80	78960
+1256	first take, should	A019	LA5 Frostpeak Pass: a frozen banner knocks in the wind	should	1	1.2	2	80	79040
+1257	first take, should	A021	LA6 Ashen Citadel: lava bubbles in a glowing crack	should	1	2	2	80	79120
+1258	first take, should	A027	LA8 Highdawn Terrace: a gust stirs the gold-leaved birches	should	1	3	3	120	79240
+1259	first take, should	A031	LA1 Borderland Keep: the rider rides into the ring wall	should	1	0.5	1	40	79280
+1260	first take, should	A034	LA2 Blackwood Weald: the rider rides into the ring wall	should	1	0.5	1	40	79320
+1261	first take, should	A037	LA3 Blighted Mire: the rider rides into the ring wall	should	1	0.5	1	40	79360
+1262	first take, should	A040	LA4 Scorched Wastes: the rider rides into the ring wall	should	1	0.5	1	40	79400
+1263	first take, should	A043	LA5 Frostpeak Pass: the rider rides into the ring wall	should	1	0.5	1	40	79440
+1264	first take, should	A046	LA6 Ashen Citadel: the rider rides into the ring wall	should	1	0.5	1	40	79480
+1265	first take, should	A049	LA7 Gloaming Glade: the rider rides into the ring wall	should	1	0.5	1	40	79520
+1266	first take, should	A052	LA8 Highdawn Terrace: the rider rides into the ring wall	should	1	0.5	1	40	79560
+1267	first take, should	A062	LA7 Gloaming Glade land rule, Fae Glamour: a false copy pops	should	1	0.5	1	40	79600
+1268	first take, could	A011	LA1 Borderland Keep: the stream under the stream bridge	could	1	15	15	600	80200
+1269	first take, could	A022	LA6 Ashen Citadel: a blackened iron brazier burns	could	1	10	10	400	80600
+1270	first take, could	A028	LA8 Highdawn Terrace: water in the azure pools and channels	could	1	15	15	600	81200
+1271	first take, could	A054	LA4 Scorched Wastes: the whirling wall of sand while a ring stands	could	1	10	10	400	81600
+1272	first take, could	A063	Title and Main: evening air at the keep (bed under the music)	could	1	20	20	800	82400
+1273	first take, could	A064	Upgrades: forge fire (bed under the music)	could	1	15	15	600	83000
+1274	first take, could	A065	Stable: stall at night (bed under the music)	could	1	15	15	600	83600
+1275	first take, could	M006	Sharp turn or facing flip	could	1	0.5	1	40	83640
+1276	first take, could	M007	Standing still	could	1	1.5	2	80	83720
+1277	first take, could	M008	The mount pushes through small enemies	could	1	0.5	1	40	83760
+1278	first take, could	M009	A heavy enemy blocks the mount	could	1	0.5	1	40	83800
+1279	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	1	4	4	160	83960
+1280	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	2	4	4	160	84120
+1281	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	3	4	4	160	84280
+1282	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	4	4	4	160	84440
+1283	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	5	4	4	160	84600
+1284	first take, could	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	could	6	4	4	160	84760
+1285	first take, could	W004	Knight's Lance: the lance is couched	could	1	0.5	1	40	84800
+1286	first take, could	W008	Spiked Flail: the chain turns	could	1	4	4	160	84960
+1287	first take, could	W023	Rime Glaive: the catch	could	1	0.5	1	40	85000
+1288	first take, could	W031	Iron Snares: an unsprung snare goes	could	1	0.5	1	40	85040
+1289	first take, could	W040	Rune Stones: a stone is spent	could	1	0.5	1	40	85080
+1290	first take, could	W042	Storm Falcons: a falcon is summoned	could	1	0.9	1	40	85120
+1291	first take, could	W043	Storm Falcons: the birds circle	could	1	4	4	160	85280
+1292	first take, could	W052	Saint's Ray: the beam goes out	could	1	0.5	1	40	85320
+1293	first take, could	W059	Plague Mire: a pool closes	could	1	0.5	1	40	85360
+1294	first take, could	W065	Steel hit: Bleed takes hold	could	1	0.5	1	40	85400
+1295	first take, could	W071	Blight hit: Rot takes hold	could	1	0.5	1	40	85440
+1296	first take, could	W077	The Wild Hunt: a dive marks its target	could	1	0.5	1	40	85480
+1297	first take, could	X016	Blight Veins: contact rots the foe	could	1	0.5	1	40	85520
+1298	first take, could	X022	Halo: a kill heals the knight	could	1	0.5	1	40	85560
+1299	first take, could	E021	Finish of a fall: Steel	could	1	0.6	1	40	85600
+1300	first take, could	E028	Step of a heavy shield body	could	1	0.5	1	40	85640
+1301	first take, could	E034	A plunderer gets away	could	1	1	1	40	85680
+1302	first take, could	E066	A shot stops on the ground or a wall	could	1	0.5	1	40	85720
+1303	first take, could	E093	Back Kick, strike	could	1	0.5	1	40	85760
+1304	first take, could	E096	Geometric Formation: a file marches in step	could	1	4	4	160	85920
+1305	first take, could	L081	veteran trim elite arrives (Level 6 on)	could	1	0.9	1	40	85960
+1306	first take, could	B004	soft shove off a resting boss	could	1	0.5	1	40	86000
+1307	first take, could	B006	Dread form is named: second horn layer	could	1	2	2	80	86080
+1308	first take, could	B368	Arbiter of Rays (LA8): spark_patch_fizz	could	1	4	4	160	86240
+1309	first take, could	B429	family chain_body: loose chain worn on a body	could	1	0.8	1	40	86280
+1310	first take, could	B668	Smoke-Chain Bearer (LA8): chainbearer_chain_rattle	could	1	0.8	1	40	86320
+1311	first take, could	D006	A called helper is removed	could	1	0.5	1	40	86360
+1312	first take, could	D010	Castellan Vane: effort and flinch	could	1	0.6	1	40	86400
+1313	first take, could	D019	V3 Pike Wall: the pikes sink	could	1	0.7	1	40	86440
+1314	first take, could	D027	The Horned Warden: effort and flinch	could	1	0.6	1	40	86480
+1315	first take, could	D044	The Drowned Baron: effort and flinch	could	1	0.6	1	40	86520
+1316	first take, could	D062	Pharaoh of Dust: effort and flinch	could	1	0.6	1	40	86560
+1317	first take, could	D082	The Winter Sovereign: effort and flinch	could	1	0.6	1	40	86600
+1318	first take, could	D100	F3 ice wall melts after the fight	could	1	1.5	2	80	86680
+1319	first take, could	D103	The Ashen Monarch: effort and flinch	could	1	0.6	1	40	86720
+1320	first take, could	D123	The Gloaming Queen: effort and flinch	could	1	0.6	1	40	86760
+1321	first take, could	D144	The Dawn Archon: effort and flinch	could	1	0.6	1	40	86800
+1322	first take, could	P011	The Phial freeze ends	could	1	0.5	1	40	86840
+1323	first take, could	P014	A tactical item or food drops to the ground	could	1	0.5	1	40	86880
+1324	first take, could	U029	Codex opens	could	1	0.6	1	40	86920
+1325	first take, could	R001	A Bestiary entry is revealed	could	1	0.8	1	40	86960
+1326	first take, could	R002	The next hand in a chain	could	1	0.5	1	40	87000
+1327	first take, could	R004	The chest show is skipped	could	1	0.5	1	40	87040
+1328	first take, could	R005	A ready change is offered at a chest	could	1	0.5	1	40	87080
+1329	first take, could	R012	Hand skipped for XP	could	1	0.6	1	40	87120
+1330	first take, could	R028	The safety aura ends	could	1	0.6	1	40	87160
+1331	first take, could	R031	A result line lands	could	1	0.5	1	40	87200
+1332	first take, could	A010	LA1 Borderland Keep: grit and small stones fall from a ruined wall	could	1	1.5	2	80	87280
+1333	first take, could	A013	LA2 Blackwood Weald: a twig snaps off among the trees	could	1	1	1	40	87320
+1334	first take, could	A015	LA3 Blighted Mire: a reed clump rustles	could	1	2	2	80	87400
+1335	first take, could	A016	LA3 Blighted Mire: a rotten boardwalk plank shifts in the water	could	1	1.2	2	80	87480
+1336	first take, could	A018	LA4 Scorched Wastes: pebbles roll off a broken sandstone column	could	1	1.5	2	80	87560
+1337	first take, could	A020	LA5 Frostpeak Pass: snow slides off a ledge	could	1	2	2	80	87640
+1338	first take, could	A023	LA6 Ashen Citadel: an iron chain sways and knocks	could	1	1.5	2	80	87720
+1339	first take, could	A025	LA7 Gloaming Glade: a drop falls into the still lily pool	could	1	0.8	1	40	87760
+1340	first take, could	A026	LA7 Gloaming Glade: ferns and bluebell stems stir	could	1	2	2	80	87840
+1341	first take, could	A029	LA8 Highdawn Terrace: the Dawn Compass inlay brightens when a ring locks	could	1	1.5	2	80	87920
+1342	first take, could	A057	LA3 Blighted Mire land rule, Lingering Bile: the pool bubbles while live (2.50 s), then fades	could	1	2.5	3	120	88040
+1343	first take, could	A059	LA4 Scorched Wastes land rule, Sand Ridges: the ridge crumbles after 2.00 s	could	1	0.5	1	40	88080
+1344	take 2, must	W001	Greatsword: the two side cuts	must	2	0.7	1	40	88120
+1345	take 2, must	W003	Knight's Lance: jab	must	2	0.5	1	40	88160
+1346	take 2, must	W005	Knight's Lance: couched thrust	must	2	0.5	1	40	88200
+1347	take 2, must	W007	Spiked Flail: the ball passes	must	2	0.5	1	40	88240
+1348	take 2, must	W010	Longbow: draw and loose	must	2	0.5	1	40	88280
+1349	take 2, must	W012	Fireball: cast and lob	must	2	0.7	1	40	88320
+1350	take 2, must	W013	Fireball: the blast	must	2	0.8	1	40	88360
+1351	take 2, must	W015	Cinder Hatchets: the fan is thrown	must	2	0.6	1	40	88400
+1352	take 2, must	W017	Pyre Nova: the ring of flame	must	2	1	1	40	88440
+1353	take 2, must	W019	Frost Horn: the horn and the gust	must	2	0.7	1	40	88480
+1354	take 2, must	W021	Rime Glaive: the throw	must	2	0.5	1	40	88520
+1355	take 2, must	W025	Iron Bulwark: the shockwave	must	2	0.6	1	40	88560
+1356	take 2, must	W026	Iron Bulwark: the shield blocks a hit	must	2	0.5	1	40	88600
+1357	take 2, must	W030	Iron Snares: a snare snaps shut	must	2	0.5	1	40	88640
+1358	take 2, must	W034	Thunder Bell: the bell tolls	must	2	0.5	1	40	88680
+1359	take 2, must	W035	Thunder Bell: the bolts land	must	2	0.6	1	40	88720
+1360	take 2, must	W038	Rune Stones: the stones are thrown	must	2	0.5	1	40	88760
+1361	take 2, must	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	must	2	0.5	1	40	88800
+1362	take 2, must	W044	Storm Falcons: a falcon dives	must	2	0.6	1	40	88840
+1363	take 2, must	W045	Storm Falcons: the strike	must	2	0.5	1	40	88880
+1364	take 2, must	W048	Censer: the smoke burns	must	2	0.5	1	40	88920
+1365	take 2, must	W050	Saint's Ray: the beam appears	must	2	0.5	1	40	88960
+1366	take 2, must	W054	Blight Curse: the curse is cast and strikes	must	2	0.5	1	40	89000
+1367	take 2, must	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	must	2	0.5	1	40	89040
+1368	take 2, must	W057	Plague Mire: a pool opens	must	2	0.6	1	40	89080
+1369	take 2, must	W061	A blade lands on a body	must	2	0.5	1	40	89120
+1370	take 2, must	W062	A point lands on a body	must	2	0.5	1	40	89160
+1371	take 2, must	W063	The flail ball lands on a body	must	2	0.5	1	40	89200
+1372	take 2, must	E002	A body of leather, cloth and light iron falls	must	2	0.8	1	40	89240
+1373	take 2, must	E004	A body of plate and heavy iron falls	must	2	0.8	1	40	89280
+1374	take 2, must	E006	A body of fur, feather and hide falls	must	2	0.8	1	40	89320
+1375	take 2, must	E008	A body of stone, marble and bronze falls	must	2	0.8	1	40	89360
+1376	take 2, must	E010	A body of wood, bark, root and fungus falls	must	2	0.8	1	40	89400
+1377	take 2, must	E012	A body of wet and soft matter falls	must	2	0.8	1	40	89440
+1378	take 2, must	E014	A body of shell, chitin and scale falls	must	2	0.8	1	40	89480
+1379	take 2, must	E016	A body of ash, ember and cooled lava falls	must	2	0.8	1	40	89520
+1380	take 2, must	E018	A body of ice and frost falls	must	2	0.8	1	40	89560
+1381	take 2, must	E020	A body of cloth, sand and light with no weight falls	must	2	0.8	1	40	89600
+1382	take 2, must	E035	Hook, wind-up: a body with an iron blade	must	2	0.7	1	40	89640
+1383	take 2, must	E036	Hook, wind-up: a body with claws or mouthparts	must	2	0.7	1	40	89680
+1384	take 2, must	E041	Cut-in, wind-up: a hound or wolf body	must	2	0.72	1	40	89720
+1385	take 2, must	E042	Cut-in, wind-up: a soft wet body	must	2	0.72	1	40	89760
+1386	take 2, must	E043	Cut-in, wind-up: a bladed bronze wheel	must	2	0.72	1	40	89800
+1387	take 2, must	E045	Shield Shove, wind-up: a metal shield	must	2	0.85	1	40	89840
+1388	take 2, must	E046	Shield Shove, wind-up: a shield of bark or wood	must	2	0.85	1	40	89880
+1389	take 2, must	E047	Shield Shove, wind-up: a body of stone	must	2	0.85	1	40	89920
+1390	take 2, must	E052	Ram, wind-up: an armoured body	must	2	0.9	1	40	89960
+1391	take 2, must	E053	Ram, wind-up: a body on hooves or hard claws	must	2	0.9	1	40	90000
+1392	take 2, must	E055	Single Bolt, wind-up: bow or crossbow	must	2	0.75	1	40	90040
+1393	take 2, must	E057	Single Bolt, wind-up: a thrown javelin	must	2	0.75	1	40	90080
+1394	take 2, must	E059	Single Bolt, wind-up: embers in an iron cage	must	2	0.75	1	40	90120
+1395	take 2, must	E061	Single Bolt, wind-up: a lantern light	must	2	0.75	1	40	90160
+1396	take 2, must	E062	Single Bolt, wind-up: one sung note and a chime	must	2	0.75	1	40	90200
+1397	take 2, must	E064	Acid Glob, wind-up	must	2	0.75	1	40	90240
+1398	take 2, must	E067	Lit Fuse, wind-up: powder or fire in a vessel	must	2	1.05	2	80	90320
+1399	take 2, must	E068	Lit Fuse, wind-up: a sac of spores or gas	must	2	1.05	2	80	90400
+1400	take 2, must	E069	Lit Fuse, wind-up: ice under strain	must	2	1.05	2	80	90480
+1401	take 2, must	E070	Lit Fuse, blast: powder or fire	must	2	1	1	40	90520
+1402	take 2, must	E071	Lit Fuse, blast: spores or gas	must	2	1	1	40	90560
+1403	take 2, must	E072	Lit Fuse, blast: ice	must	2	1	1	40	90600
+1404	take 2, must	E074	Shell Snap, wind-up	must	2	0.75	1	40	90640
+1405	take 2, must	E076	Split on a fall: a hard shell breaks open	must	2	0.8	1	40	90680
+1406	take 2, must	E078	Raise, wind-up: the call	must	2	1	1	40	90720
+1407	take 2, must	E081	Fairy-ring Raise, wind-up and snap	must	2	1.15	2	80	90800
+1408	take 2, must	E082	Rally, wind-up: a small hand horn	must	2	0.7	1	40	90840
+1409	take 2, must	E083	Rally, wind-up: a low chant	must	2	0.7	1	40	90880
+1410	take 2, must	E084	Rally, wind-up: a struck chime of stone or bronze	must	2	0.7	1	40	90920
+1411	take 2, must	E085	Rally, wind-up: bone pipes	must	2	0.7	1	40	90960
+1412	take 2, must	E088	Dive, wind-up	must	2	0.95	1	40	91000
+1413	take 2, must	L006	elite dies	must	2	1.5	2	80	91080
+1414	take 2, must	L009	Ironclad Captain (LA1, EN3-1): Shield-Wall Rally, strike	must	2	0.5	1	40	91120
+1415	take 2, must	L011	Ironclad Captain (LA1, EN3-1): Heavy Cleave, strike	must	2	0.5	1	40	91160
+1416	take 2, must	L013	Houndmaster (LA1, EN3-2): Kennel Call, strike	must	2	0.8	1	40	91200
+1417	take 2, must	L015	Houndmaster (LA1, EN3-2): Chain-Collar Lash, strike	must	2	0.5	1	40	91240
+1418	take 2, must	L017	Alpha Dire Wolf (LA2, EN22-1): Triple Briar Lunge, strike	must	2	0.5	1	40	91280
+1419	take 2, must	L019	Alpha Dire Wolf (LA2, EN22-1): Pack Snarl, strike	must	2	1	1	40	91320
+1420	take 2, must	L021	Elder Briar Witch (LA2, EN22-2): Crossed Hex-Wands, strike	must	2	0.5	1	40	91360
+1421	take 2, must	L023	Elder Briar Witch (LA2, EN22-2): Briar Ring Call, strike	must	2	0.7	1	40	91400
+1422	take 2, must	L025	Bile-Belly Troll (LA3, EN23-1): Acid Stampede, strike	must	2	1.2	2	80	91480
+1423	take 2, must	L027	Bile-Belly Troll (LA3, EN23-1): Belly Belch, strike	must	2	0.8	1	40	91520
+1424	take 2, must	L029	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, strike	must	2	0.5	1	40	91560
+1425	take 2, must	L031	Coven Mire-Witch (LA3, EN23-2): Mire Grasp, strike	must	2	0.6	1	40	91600
+1426	take 2, must	L033	Obsidian Scarab-Guard (LA4, EN24-1): Lance-Charge, strike	must	2	0.9	1	40	91640
+1427	take 2, must	L035	Obsidian Scarab-Guard (LA4, EN24-1): Horn-Toss Fissure, strike	must	2	0.8	1	40	91680
+1428	take 2, must	L037	Sun-Priestess (LA4, EN24-2): Solar Standard, strike	must	2	0.6	1	40	91720
+1429	take 2, must	L039	Sun-Priestess (LA4, EN24-2): Sunburst Split-Orb, strike	must	2	0.6	1	40	91760
+1430	take 2, must	L041	Frost Giant Jarl (LA5, EN25-1): Glacial Cleave, strike	must	2	1.2	2	80	91840
+1431	take 2, must	L043	Frost Giant Jarl (LA5, EN25-1): Frost-Wake Drag, strike	must	2	1.2	2	80	91920
+1432	take 2, must	L045	Blizzard Caller (LA5, EN25-2): Crystal Hail Fan, strike	must	2	0.6	1	40	91960
+1433	take 2, must	L047	Blizzard Caller (LA5, EN25-2): Drift Summon, strike	must	2	0.8	1	40	92000
+1434	take 2, must	L049	Dread Champion (LA6, EN26-1): Twin-Blade Rush, strike	must	2	0.8	1	40	92040
+1435	take 2, must	L051	Dread Champion (LA6, EN26-1): X-Cleave Finish, strike	must	2	0.6	1	40	92080
+1436	take 2, must	L053	Brimstone Warlock (LA6, EN26-2): Tri-Orb Barrage, strike	must	2	0.7	1	40	92120
+1437	take 2, must	L055	Brimstone Warlock (LA6, EN26-2): Cinder Muster, strike	must	2	0.8	1	40	92160
+1438	take 2, must	L057	Huntsman of the Glade (LA7, to be drawn): Glamour Spear-Vault, strike	must	2	0.7	1	40	92200
+1439	take 2, must	L059	Huntsman of the Glade (LA7, to be drawn): Chain-Snare Orbit, strike	must	2	0.7	1	40	92240
+1440	take 2, must	L061	Armillary Countess (LA7, to be drawn): Fairy Ring Snare, strike	must	2	0.7	1	40	92280
+1441	take 2, must	L063	Armillary Countess (LA7, to be drawn): Armillary Ring-Volley, strike	must	2	0.5	1	40	92320
+1442	take 2, must	L065	Judicator of the Gate (LA8, to be drawn): Cardinal Bastion March, strike	must	2	1.2	2	80	92400
+1443	take 2, must	L067	Judicator of the Gate (LA8, to be drawn): Judgement Halberd-Cross, strike	must	2	0.8	1	40	92440
+1444	take 2, must	L069	Chime Caller (LA8, to be drawn): Resonant Chime-Staff, strike	must	2	0.6	1	40	92480
+1445	take 2, must	L071	Chime Caller (LA8, to be drawn): Harmonic Cadence, strike	must	2	0.5	1	40	92520
+1446	take 2, must	L078	Huntsman of the Glade: Glamour copy steps (thread-snap)	must	2	0.5	1	40	92560
+1447	take 2, must	B070	Giant Gargoyle Hound (LA1): hound_lunge	must	2	0.5	1	40	92600
+1448	take 2, must	B076	Giant Battering Rammer (LA1): ram_run	must	2	0.8	1	40	92640
+1449	take 2, must	B118	Giant Barkskin Treant (LA2): bark grind	must	2	1	1	40	92680
+1450	take 2, must	B138	Bloodfen Mosquito Queen (LA3): lance whistle	must	2	1.2	2	80	92760
+1451	take 2, must	B140	Bloodfen Mosquito Queen (LA3): needle thrust	must	2	0.5	1	40	92800
+1452	take 2, must	B145	Drowned Bell-Captain (LA3): different bank tolls	must	2	1.2	2	80	92880
+1453	take 2, must	B163	Giant Dune Scorpion (LA4): la4_scorpion_charge_scrape	must	2	1.1	2	80	92960
+1454	take 2, must	B166	Giant Dune Scorpion (LA4): la4_scorpion_venom_spit	must	2	0.5	1	40	93000
+1455	take 2, must	B171	Jackal Sun-Archer (LA4): la4_sunarcher_mirror_ping	must	2	0.5	1	40	93040
+1456	take 2, must	B199	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sand_breach	must	2	0.8	1	40	93080
+1457	take 2, must	B209	Giant Jackal Raider (LA4): la4_gjackal_lunge_bark	must	2	0.5	1	40	93120
+1458	take 2, must	B224	Frostbow Draugr (LA5): twin shard chime	must	2	0.6	1	40	93160
+1459	take 2, must	B231	Crag Wyvern Matriarch (LA5): roaring frost-breath cone	must	2	0.6	1	40	93200
+1460	take 2, must	B236	Mammoth Bull (LA5): javelin whistle	must	2	0.6	1	40	93240
+1461	take 2, must	B249	Giant Glacial Ram (LA5): thundering charge hooves	must	2	0.9	1	40	93280
+1462	take 2, must	B260	Ember Wyrm (LA6): four sharp shard whistles	must	2	0.6	1	40	93320
+1463	take 2, must	B277	Giant Iron Juggernaut (LA6): thundering bull-charge hooves-and-iron	must	2	0.9	1	40	93360
+1464	take 2, must	B293	Lantern Courtier (LA7): vine_arch_step	must	2	0.5	1	40	93400
+1465	take 2, must	B345	Giant Gloam Hound (LA7): gloamhound_bound	must	2	0.5	1	40	93440
+1466	take 2, must	B358	Gold-Seam Titan (LA8): drum_roll_rumble	must	2	4	4	160	93600
+1467	take 2, must	B369	Arbiter of Rays (LA8): arbiter_sidestep_grind	must	2	0.9	1	40	93640
+1468	take 2, must	B417	Giant Brazen Eye-Wheel (LA8): rim_sparks	must	2	0.5	1	40	93680
+1469	take 2, must	B422	Giant Dawn Lancer (LA8): lancer_run	must	2	0.8	1	40	93720
+1470	take 2, must	B426	family block_impact: a dropped block of stone lands (Skylord Block Drop)	must	2	1	1	40	93760
+1471	take 2, must	B427	family bow_release: a bow or crossbow volley leaves (Marksman Fan Volley)	must	2	0.6	1	40	93800
+1472	take 2, must	B428	family caltrop: small spikes scattered on the ground (Marksman Fall Back, Runner Caltrop Spill)	must	2	0.8	1	40	93840
+1473	take 2, must	B430	family coin_spill: the Runner spills coins at each fifth of health	must	2	1	1	40	93880
+1474	take 2, must	B431	family crank: a crossbow or arbalest cranked (Marksman draw)	must	2	0.9	1	40	93920
+1475	take 2, must	B432	family dive_pass: a Skylord dives past (Swoop)	must	2	1	1	40	93960
+1476	take 2, must	B433	family drop_land_stone: a dropped slab or boulder lands (Skylord Block Drop, lands 5 and 6)	must	2	1.1	2	80	94040
+1477	take 2, must	B437	family falling_whistle: a thrown or dropped thing falls toward its mark	must	2	0.8	1	40	94080
+1478	take 2, must	B438	family fuse_hiss: a fuse or ember burns down (Bombardier tell)	must	2	1	1	40	94120
+1479	take 2, must	B440	family ground_rumble: the ground shakes outward (Breaker Quake Stomp)	must	2	1.4	2	80	94200
+1480	take 2, must	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	must	2	1	1	40	94240
+1481	take 2, must	B442	family pounce_snarl3: three snarls count three pounces (giants of lands 5 and 6)	must	2	1	1	40	94280
+1482	take 2, must	B444	family slam_stone: a stone column smashed down (Breaker Overhead Smash, lands 6 and 8)	must	2	1.4	2	80	94360
+1483	take 2, must	B445	family slam_wood: a great wooden weight or fists slammed down (Breaker Overhead Smash)	must	2	1.2	2	80	94440
+1484	take 2, must	B446	family small_blade_draw: a small blade drawn before a throw (Runner Knife Flick tell)	must	2	0.5	1	40	94480
+1485	take 2, must	B451	family swing_metal: a plain swing of a metal weapon	must	2	0.5	1	40	94520
+1486	take 2, must	B452	family swing_wood: a plain swing or shove of a wooden weapon or root	must	2	0.5	1	40	94560
+1487	take 2, must	B453	family thrown_small_blade: small blades thrown (Runner Knife Flick release)	must	2	0.5	1	40	94600
+1488	take 2, must	B454	family wall_crack: a charge ends in the ring wall (Breaker Wall Stun)	must	2	0.9	1	40	94640
+1489	take 2, must	B503	Siege-Breaker Ogre (LA1): ogre_quake_rumble	must	2	1	1	40	94680
+1490	take 2, must	B507	Siege-Breaker Ogre (LA1): ogre_wall_crack	must	2	0.9	1	40	94720
+1491	take 2, must	B538	Brigand Quarrelmaster (LA1): quarrel_caltrop_bag	must	2	0.5	1	40	94760
+1492	take 2, must	B540	Powder-Badger (LA1): fuse_sputter	must	2	0.8	1	40	94800
+1493	take 2, must	B563	Giant Bog Drowned (LA3): wet hook rasp	must	2	0.9	1	40	94840
+1494	take 2, must	B564	Giant Marsh Leech (LA3): three wet breaths	must	2	1	1	40	94880
+1495	take 2, must	B570	Crag Wyvern Matriarch (LA5): boulder thud	must	2	1.1	2	80	94960
+1496	take 2, must	B572	Mammoth Bull (LA5): spiked-tusk sweep swoosh	must	2	0.5	1	40	95000
+1497	take 2, must	B599	Giant Ash Thrall (LA6): iron blade clang	must	2	0.5	1	40	95040
+1498	take 2, must	B601	Briar Boggart (LA7): boggart_fists_slam	must	2	1.2	2	80	95120
+1499	take 2, must	B612	Giant Blackthorn Knight (LA7): slab_shield_thud	must	2	0.5	1	40	95160
+1500	take 2, must	B613	Giant Blackthorn Knight (LA7): glaive_swing	must	2	0.5	1	40	95200
+1501	take 2, must	B629	Hollow Sentinel (LA2): ground rumble	must	2	1	1	40	95240
+1502	take 2, must	B651	Cinder Dung-Roller (LA4): la4_dungroller_chain_hiss	must	2	0.9	1	40	95280
+1503	take 2, must	B679	kit M2 Tracking Burst: the tell sounds as the kit says (family row)	must	2	0.5	1	40	95320
+1504	take 2, must	P001	Experience gem taken, small or middle	must	2	0.5	1	40	95360
+1505	take 2, must	P004	Gold coin taken	must	2	0.5	1	40	95400
+1506	take 2, must	U008	Focus moves to another control	must	2	0.5	1	40	95440
+1507	take 2, must	U009	Gold primary button pressed	must	2	0.5	1	40	95480
+1508	take 2, must	U010	Iron button, small button, icon box or tapped row pressed	must	2	0.5	1	40	95520
+1509	take 2, must	U011	Tab changed	must	2	0.5	1	40	95560
+1510	take 2, must	U015	Back pressed	must	2	0.5	1	40	95600
+1511	take 2, must	U017	Locked or disabled control pressed	must	2	0.5	1	40	95640
+1512	take 2, must	U024	Look equipped	must	2	0.5	1	40	95680
+1513	take 2, must	R008	A card is chosen	must	2	0.6	1	40	95720
+1514	take 2, must	R016	Chest moment 4: an item locks in	must	2	0.5	1	40	95760
+1515	take 2, must	A055	LA2 Blackwood Weald land rule, Briar Snags: a snag starts (0.60 s warning)	must	2	0.6	1	40	95800
+1516	take 2, must	A056	LA3 Blighted Mire land rule, Lingering Bile: a pool starts (0.60 s warning)	must	2	0.6	1	40	95840
+1517	take 2, must	A058	LA4 Scorched Wastes land rule, Sand Ridges: a ridge starts (0.70 s warning)	must	2	0.7	1	40	95880
+1518	take 2, must	A060	LA5 Frostpeak Pass land rule, Shatter Shards: shard lines start (0.75 s warning)	must	2	0.75	1	40	95920
+1519	take 2, must	A061	LA6 Ashen Citadel land rule, Cinder Fall: cinders start to fall (0.85 s warning)	must	2	0.85	1	40	95960
+1520	take 2, should	M004	Push off from a standstill	should	2	0.5	1	40	96000
+1521	take 2, should	M005	Stop and settle	should	2	0.5	1	40	96040
+1522	take 2, should	W002	Crimson Oath: the full-circle third cut	should	2	0.5	1	40	96080
+1523	take 2, should	W006	Sunderlance: the line across the screen and the light burst	should	2	0.9	1	40	96120
+1524	take 2, should	W009	Morning Star of Ruin: the two balls pass	should	2	0.5	1	40	96160
+1525	take 2, should	W011	Bow of the Long Winter: three arrows	should	2	0.6	1	40	96200
+1526	take 2, should	W014	Hellfire Barrage: five blasts at once	should	2	1.1	2	80	96280
+1527	take 2, should	W016	Wildfire Volley: a hatchet bursts at its last hit	should	2	0.5	1	40	96320
+1528	take 2, should	W018	Pyre of Kings: the second ring	should	2	1	1	40	96360
+1529	take 2, should	W020	Horn of the Long Winter: the wide freezing blast	should	2	0.8	1	40	96400
+1530	take 2, should	W024	Winter's Crescent: two glaives, front and back	should	2	0.5	1	40	96440
+1531	take 2, should	W028	Aegis of the Last Keep: the bleeding wave	should	2	0.7	1	40	96480
+1532	take 2, should	W029	Iron Snares: a snare is dropped and arms	should	2	0.6	1	40	96520
+1533	take 2, should	W032	Maw of the Pit: the jaws pull foes in	should	2	0.5	1	40	96560
+1534	take 2, should	W033	Maw of the Pit: a bite	should	2	0.5	1	40	96600
+1535	take 2, should	W036	Doom Bell: the great bell tolls	should	2	0.5	1	40	96640
+1536	take 2, should	W037	Lightning jumps from one foe to the next (and returns on a lone target)	should	2	0.5	1	40	96680
+1537	take 2, should	W041	Wyrd Stones: three charged stones are thrown	should	2	0.5	1	40	96720
+1538	take 2, should	W046	Storm Eagles: the dive calls lightning	should	2	0.6	1	40	96760
+1539	take 2, should	W049	Thurible of Judgement: a kill gives health back	should	2	0.5	1	40	96800
+1540	take 2, should	W053	Eye of Dawn: two beams appear	should	2	0.5	1	40	96840
+1541	take 2, should	W056	Pestilence: a cursed foe dies and bursts into a new curse	should	2	0.5	1	40	96880
+1542	take 2, should	W060	Drowned Fen: the pools spread and join	should	2	0.9	1	40	96920
+1543	take 2, should	W064	A critical hit	should	2	0.5	1	40	96960
+1544	take 2, should	W066	Fire hit: Burn takes hold	should	2	0.5	1	40	97000
+1545	take 2, should	W067	Frost hit: Chill takes hold	should	2	0.5	1	40	97040
+1546	take 2, should	W068	A foe Freezes	should	2	0.5	1	40	97080
+1547	take 2, should	W069	Storm hit: Shock is set, then spent on the next hit	should	2	0.5	1	40	97120
+1548	take 2, should	W070	Holy hit: Smite on an elite, giant, boss or lord	should	2	0.5	1	40	97160
+1549	take 2, should	W072	Unbroken Charge: the lance lands and the shield answers	should	2	0.7	1	40	97200
+1550	take 2, should	W073	Stormward Snares: a snap calls a bolt	should	2	0.6	1	40	97240
+1551	take 2, should	W074	Frostfire Maelstrom: the ice ring	should	2	0.8	1	40	97280
+1552	take 2, should	W075	Frostfire Maelstrom: a Frozen foe shatters	should	2	0.5	1	40	97320
+1553	take 2, should	W076	The Wild Hunt: two homing arrows	should	2	0.5	1	40	97360
+1554	take 2, should	W078	Cathedral of Dawn: the star of six beams flashes	should	2	0.5	1	40	97400
+1555	take 2, should	W079	Comet Flail: the burning comet passes	should	2	0.5	1	40	97440
+1556	take 2, should	X010	Static Charge: sparks jump to near foes	should	2	0.5	1	40	97480
+1557	take 2, should	X011	Stormcrest: an arc strikes the nearest foe	should	2	0.5	1	40	97520
+1558	take 2, should	X012	Living Lightning: the arc chains to two more foes	should	2	0.7	1	40	97560
+1559	take 2, should	X013	Forged Plate: the ram draws blood	should	2	0.5	1	40	97600
+1560	take 2, should	X014	War Barding: contact strikes the foe	should	2	0.5	1	40	97640
+1561	take 2, should	X018	Blightborn: a rotted foe bursts as it dies	should	2	0.5	1	40	97680
+1562	take 2, should	X019	Frost Breath: a cone of cold from the mount	should	2	0.6	1	40	97720
+1563	take 2, should	X020	Rime Horns: a longer cone of cold	should	2	0.8	1	40	97760
+1564	take 2, should	X021	Winter Crown: the breath that freezes	should	2	1	1	40	97800
+1565	take 2, should	X023	Wings of Light: a wing sweep pushes small foes	should	2	0.7	1	40	97840
+1566	take 2, should	E001	A body of leather, cloth and light iron is struck	should	2	0.5	1	40	97880
+1567	take 2, should	E003	A body of plate and heavy iron is struck	should	2	0.5	1	40	97920
+1568	take 2, should	E005	A body of fur, feather and hide is struck	should	2	0.5	1	40	97960
+1569	take 2, should	E007	A body of stone, marble and bronze is struck	should	2	0.5	1	40	98000
+1570	take 2, should	E009	A body of wood, bark, root and fungus is struck	should	2	0.5	1	40	98040
+1571	take 2, should	E011	A body of wet and soft matter is struck	should	2	0.5	1	40	98080
+1572	take 2, should	E013	A body of shell, chitin and scale is struck	should	2	0.5	1	40	98120
+1573	take 2, should	E015	A body of ash, ember and cooled lava is struck	should	2	0.5	1	40	98160
+1574	take 2, should	E017	A body of ice and frost is struck	should	2	0.5	1	40	98200
+1575	take 2, should	E019	A body of cloth, sand and light with no weight is struck	should	2	0.5	1	40	98240
+1576	take 2, should	E022	Finish of a fall: Fire	should	2	0.6	1	40	98280
+1577	take 2, should	E023	Finish of a fall: Frost	should	2	0.6	1	40	98320
+1578	take 2, should	E024	Finish of a fall: Storm	should	2	0.6	1	40	98360
+1579	take 2, should	E025	Finish of a fall: Holy	should	2	0.6	1	40	98400
+1580	take 2, should	E026	Finish of a fall: Blight	should	2	0.6	1	40	98440
+1581	take 2, should	E031	A burrower digs under	should	2	0.5	1	40	98480
+1582	take 2, should	E037	Hook, strike: the blade swings	should	2	0.5	1	40	98520
+1583	take 2, should	E038	Hook, strike: the claws swipe	should	2	0.5	1	40	98560
+1584	take 2, should	E044	Cut-in, strike: the rush and the skid	should	2	0.7	1	40	98600
+1585	take 2, should	E048	Shield Shove, strike: the metal shield punches out	should	2	0.5	1	40	98640
+1586	take 2, should	E049	Shield Shove, strike: a slab of wood or stone punches out	should	2	0.5	1	40	98680
+1587	take 2, should	E050	A blow is turned by a raised metal shield	should	2	0.5	1	40	98720
+1588	take 2, should	E051	A blow is turned by a raised slab of wood or stone	should	2	0.5	1	40	98760
+1589	take 2, should	E054	Ram, strike: the charge and the skid	should	2	1.2	2	80	98840
+1590	take 2, should	E056	Single Bolt, release: bow or crossbow	should	2	0.5	1	40	98880
+1591	take 2, should	E058	Single Bolt, release: a thrown javelin	should	2	0.5	1	40	98920
+1592	take 2, should	E060	Single Bolt, release: a bolt of fire	should	2	0.5	1	40	98960
+1593	take 2, should	E063	Single Bolt, release: a bolt of light	should	2	0.5	1	40	99000
+1594	take 2, should	E065	Acid Glob, release	should	2	0.5	1	40	99040
+1595	take 2, should	E073	Dead Fuse: a sapper is felled before its blast	should	2	0.5	1	40	99080
+1596	take 2, should	E075	Shell Snap, strike: the halves clap shut	should	2	0.5	1	40	99120
+1597	take 2, should	E077	Split on a fall: a brood comes out	should	2	0.8	1	40	99160
+1598	take 2, should	E079	Raise, wind-up: the answering tap at each spot	should	2	0.5	1	40	99200
+1599	take 2, should	E080	Raise, strike: the raised bodies break ground	should	2	0.5	1	40	99240
+1600	take 2, should	E086	Rally, strike: the boon takes hold on the pack	should	2	0.5	1	40	99280
+1601	take 2, should	E089	Dive, strike: the landing	should	2	0.5	1	40	99320
+1602	take 2, should	E094	Shatter Shards: three shards fly	should	2	0.6	1	40	99360
+1603	take 2, should	E095	Cinder Fall: the heat spills	should	2	0.5	1	40	99400
+1604	take 2, should	L005	elite takes a hit	should	2	0.5	1	40	99440
+1605	take 2, should	L007	elite summon: adds arrive on neutral circles	should	2	0.7	1	40	99480
+1606	take 2, should	L076	Alpha Dire Wolf: Briar Snag catches	should	2	0.5	1	40	99520
+1607	take 2, should	L080	Chime Caller: Harmonic Cadence refresh pulse	should	2	0.5	1	40	99560
+1608	take 2, should	B002	helpers enter through the wall	should	2	0.7	1	40	99600
+1609	take 2, should	B003	boss flinch: flesh and hide	should	2	0.5	1	40	99640
+1610	take 2, should	B007	Runner: escape bar, last five seconds, one tick	should	2	0.5	1	40	99680
+1611	take 2, should	B008	Runner: Sprint burst	should	2	0.7	1	40	99720
+1612	take 2, should	B010	Bombardier re-supply	should	2	0.5	1	40	99760
+1613	take 2, should	B016	Siege-Breaker Ogre (LA1): ogre_shuffle_step	should	2	0.5	1	40	99800
+1614	take 2, should	B022	Brigand Quarrelmaster (LA1): quarrel_leap	should	2	0.5	1	40	99840
+1615	take 2, should	B038	Battlement Gargoyle (LA1): gargoyle_wingbeat	should	2	4	4	160	100000
+1616	take 2, should	B040	Battlement Gargoyle (LA1): gargoyle_dive	should	2	1.2	2	80	100080
+1617	take 2, should	B059	Fox Plunder-Rider (LA1): boar_charge	should	2	0.8	1	40	100120
+1618	take 2, should	B110	Reliquary Hart (LA2): hoofbeats	should	2	4	4	160	100280
+1619	take 2, should	B128	Fen Hydra-Spawn (LA3): spat glob	should	2	0.5	1	40	100320
+1620	take 2, should	B137	Bloodfen Mosquito Queen (LA3): wing buzz cut	should	2	4	4	160	100480
+1621	take 2, should	B173	Jackal Sun-Archer (LA4): la4_sunarcher_flinch_bark	should	2	0.5	1	40	100520
+1622	take 2, should	B180	Great Roc (LA4): la4_roc_wingbeat_loop	should	2	4	4	160	100680
+1623	take 2, should	B182	Great Roc (LA4): la4_roc_drum_roll	should	2	0.6	1	40	100720
+1624	take 2, should	B186	Great Roc (LA4): la4_roc_flinch_cry	should	2	0.5	1	40	100760
+1625	take 2, should	B194	Sand-Khan of the Jackals (LA4): la4_sandkhan_flinch_snarl	should	2	0.5	1	40	100800
+1626	take 2, should	B196	Gold-Thief on a Sand Strider (LA4): la4_goldthief_sprint_hiss	should	2	0.7	1	40	100840
+1627	take 2, should	B211	Giant Jackal Raider (LA4): la4_gjackal_flinch_yelp	should	2	0.5	1	40	100880
+1628	take 2, should	B234	Mammoth Bull (LA5): earth-shaking four-legged footsteps	should	2	4	4	160	101040
+1629	take 2, should	B235	Mammoth Bull (LA5): timber platform creak	should	2	4	4	160	101200
+1630	take 2, should	B238	Draugr Sled-Robber (LA5): Sled runner hiss on snow	should	2	4	4	160	101360
+1631	take 2, should	B256	Twin Forge-Wardens (LA6): brass quad-barrel clack and boom	should	2	0.5	1	40	101400
+1632	take 2, should	B265	Ashen Tithe-Rider (LA6): rattling brass coin chests	should	2	4	4	160	101560
+1633	take 2, should	B282	Briar Boggart (LA7): boggart_gallop	should	2	1	1	40	101600
+1634	take 2, should	B291	Lantern Courtier (LA7): lure_bolt_hum	should	2	0.5	1	40	101640
+1635	take 2, should	B310	Death's-Head Moth (LA7): moth_wing_drone	should	2	4	4	160	101800
+1636	take 2, should	B322	Hollow Herald (LA7): herald_stilt_step	should	2	0.6	1	40	101840
+1637	take 2, should	B331	Hob Horse-Thief (LA7): waterhorse_splash_stride	should	2	4	4	160	102000
+1638	take 2, should	B332	Hob Horse-Thief (LA7): waterhorse_charge	should	2	0.8	1	40	102040
+1639	take 2, should	B351	Giant Blackthorn Knight (LA7): vine_rustle	should	2	0.5	1	40	102080
+1640	take 2, should	B353	Gold-Seam Titan (LA8): titan_grind_step	should	2	0.7	1	40	102120
+1641	take 2, should	B354	Gold-Seam Titan (LA8): titan_seam_hum	should	2	4	4	160	102280
+1642	take 2, should	B356	Gold-Seam Titan (LA8): titan_run_quake	should	2	1	1	40	102320
+1643	take 2, should	B365	Arbiter of Rays (LA8): ray_release	should	2	0.6	1	40	102360
+1644	take 2, should	B366	Arbiter of Rays (LA8): bearing_shot_flash	should	2	0.5	1	40	102400
+1645	take 2, should	B367	Arbiter of Rays (LA8): arbiter_fallback_streak	should	2	0.5	1	40	102440
+1646	take 2, should	B384	Seraph of the Long Watch (LA8): seraph_wingbeat_turn	should	2	4	4	160	102600
+1647	take 2, should	B401	Treasury Chariot (LA8): chariot_wheel_rattle	should	2	4	4	160	102760
+1648	take 2, should	B405	Treasury Chariot (LA8): chariot_leap	should	2	0.6	1	40	102800
+1649	take 2, should	B415	Giant Brazen Eye-Wheel (LA8): eyewheel_roll	should	2	4	4	160	102960
+1650	take 2, should	B434	boss flinch: shell, bone and wood	should	2	0.5	1	40	103000
+1651	take 2, should	B435	boss flinch: stone and metal	should	2	0.5	1	40	103040
+1652	take 2, should	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	should	2	1.2	2	80	103120
+1653	take 2, should	B443	family roll_loop: a round thing rolls along its lane (Bombardier Fuse Roll)	should	2	4	4	160	103280
+1654	take 2, should	B447	family steps_LA3: heavy steps in the Mire	should	2	0.6	1	40	103320
+1655	take 2, should	B448	family steps_LA4: steps on Wastes sand	should	2	0.5	1	40	103360
+1656	take 2, should	B449	family steps_LA5: heavy steps in Frostpeak snow	should	2	0.5	1	40	103400
+1657	take 2, should	B450	family steps_LA6: heavy steps on Citadel basalt	should	2	0.5	1	40	103440
+1658	take 2, should	B543	Battlement Gargoyle (LA1): block_fall_whoosh	should	2	0.5	1	40	103480
+1659	take 2, should	B579	Giant Snow Stalker (LA5): soft snow-paw lope	should	2	0.5	1	40	103520
+1660	take 2, should	B584	Twin Forge-Wardens (LA6): rolling ingot hiss	should	2	4	4	160	103680
+1661	take 2, should	B595	Ashen Tithe-Rider (LA6): Clattering Hellhound claws on basalt	should	2	0.5	1	40	103720
+1662	take 2, should	B603	Spore Duchess (LA7): puffball_roll	should	2	4	4	160	103880
+1663	take 2, should	B619	Powder-Badger (LA1): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	103920
+1664	take 2, should	B620	Giant Gargoyle Hound (LA1): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	103960
+1665	take 2, should	B621	Giant Battering Rammer (LA1): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104000
+1666	take 2, should	B622	Crag Wyvern Matriarch (LA5): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104040
+1667	take 2, should	B623	Giant Glacial Ram (LA5): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104080
+1668	take 2, should	B624	Basalt Behemoth (LA6): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104120
+1669	take 2, should	B625	Briar Boggart (LA7): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104160
+1670	take 2, should	B626	Spore Duchess (LA7): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104200
+1671	take 2, should	B627	Giant Dawn Lancer (LA8): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104240
+1672	take 2, should	B628	Reliquary Hart (LA2): flinch, the sound its Flinch pose names (added row)	should	2	0.5	1	40	104280
+1673	take 2, should	B655	Gold-Thief on a Sand Strider (LA4): la4_goldthief_entry_gallop	should	2	1.2	2	80	104360
+1674	take 2, should	B662	Giant Sandstone Golem (LA4): la4_ggolem_walk_grind	should	2	0.5	1	40	104400
+1675	take 2, should	B669	Smoke-Chain Bearer (LA8): coal_cast_hiss	should	2	0.8	1	40	104440
+1676	take 2, should	B670	Smoke-Chain Bearer (LA8): censer_bowl_roll	should	2	4	4	160	104600
+1677	take 2, should	B697	kit strike charge: a charge runs its lane (shared strike row)	should	2	1	1	40	104640
+1678	take 2, should	B698	kit strike stomp: a stomp sends a band across the ground (shared strike row)	should	2	1	1	40	104680
+1679	take 2, should	B699	kit strike volley: shots or thrown blades are let go (shared strike row)	should	2	0.5	1	40	104720
+1680	take 2, should	B700	kit strike leap: the body leaps back and lands (shared strike row)	should	2	0.5	1	40	104760
+1681	take 2, should	B701	kit strike spill: small sharp things land and scatter on the ground (shared strike row)	should	2	0.6	1	40	104800
+1682	take 2, should	B702	kit strike burst: a keg or mine bursts (shared strike row)	should	2	0.6	1	40	104840
+1683	take 2, should	B703	kit strike swing: a wide swing sweeps a cone (shared strike row)	should	2	0.5	1	40	104880
+1684	take 2, should	B704	kit strike swoop: a dive passes down its lane (shared strike row)	should	2	1.2	2	80	104960
+1685	take 2, should	B705	kit strike gust: a gust spreads from the body to the ring wall (shared strike row)	should	2	1	1	40	105000
+1686	take 2, should	D003	A weapon hits a lord in plate	should	2	0.5	1	40	105040
+1687	take 2, should	D004	A weapon hits a lord of bone, bark and cloth	should	2	0.5	1	40	105080
+1688	take 2, should	D005	A weapon hits a lord of stone	should	2	0.5	1	40	105120
+1689	take 2, should	D009	Castellan Vane: march between attacks	should	2	0.5	1	40	105160
+1690	take 2, should	D016	V2 Gate Thrust: strike	should	2	0.5	1	40	105200
+1691	take 2, should	D026	The Horned Warden: march between attacks	should	2	0.5	1	40	105240
+1692	take 2, should	D031	W1 Antler Rush: strike	should	2	0.9	1	40	105280
+1693	take 2, should	D043	The Drowned Baron: march between attacks	should	2	0.7	1	40	105320
+1694	take 2, should	D052	B3 Mire Breath: strike	should	2	0.7	1	40	105360
+1695	take 2, should	D072	D4 Sarcophagus Mouth: strike	should	2	0.7	1	40	105400
+1696	take 2, should	D081	The Winter Sovereign: march between attacks	should	2	0.6	1	40	105440
+1697	take 2, should	D088	F2 Needles in the Snow: strike	should	2	0.9	1	40	105480
+1698	take 2, should	D092	F4 Low Diamonds: strike	should	2	0.9	1	40	105520
+1699	take 2, should	D102	The Ashen Monarch: march between attacks	should	2	0.7	1	40	105560
+1700	take 2, should	D113	A4 Rake the Furnace: strike	should	2	0.8	1	40	105600
+1701	take 2, should	D122	The Gloaming Queen: march between attacks	should	2	0.7	1	40	105640
+1702	take 2, should	D127	G1 Thorn Courtesy: strike	should	2	0.9	1	40	105680
+1703	take 2, should	D131	G3 Bad Ground for Dancing: strike	should	2	0.9	1	40	105720
+1704	take 2, should	D143	The Dawn Archon: march between attacks	should	2	0.7	1	40	105760
+1705	take 2, should	D159	R7 Hinge Line: strike	should	2	1	1	40	105800
+1706	take 2, should	P002	Experience gem taken, large or merged	should	2	0.5	1	40	105840
+1707	take 2, should	P003	A flood of gems arrives at once	should	2	1	1	40	105880
+1708	take 2, should	P005	Gold pouch or purse taken	should	2	0.5	1	40	105920
+1709	take 2, should	P013	A breakable prop breaks	should	2	0.5	1	40	105960
+1710	take 2, should	U014	Slider moves one step	should	2	0.5	1	40	106000
+1711	take 2, should	U016	Panel or prompt opens	should	2	0.5	1	40	106040
+1712	take 2, should	U026	Mount equipped	should	2	0.6	1	40	106080
+1713	take 2, should	U027	Plinth turns one step	should	2	0.5	1	40	106120
+1714	take 2, should	U030	Codex entry opened or page turned	should	2	0.5	1	40	106160
+1715	take 2, should	U031	Land selected on the World Map	should	2	0.5	1	40	106200
+1716	take 2, should	U032	Level seal selected	should	2	0.5	1	40	106240
+1717	take 2, should	A009	LA1 Borderland Keep: a leaning cloth banner flaps in a gust	should	2	2	2	80	106320
+1718	take 2, should	A012	LA2 Blackwood Weald: a gust passes through the canopy	should	2	3	3	120	106440
+1719	take 2, should	A014	LA3 Blighted Mire: bog bubbles rise and break	should	2	1.5	2	80	106520
+1720	take 2, should	A017	LA4 Scorched Wastes: fine sand slides off a dune crest	should	2	2	2	80	106600
+1721	take 2, should	A019	LA5 Frostpeak Pass: a frozen banner knocks in the wind	should	2	1.2	2	80	106680
+1722	take 2, should	A021	LA6 Ashen Citadel: lava bubbles in a glowing crack	should	2	2	2	80	106760
+1723	take 2, should	A027	LA8 Highdawn Terrace: a gust stirs the gold-leaved birches	should	2	3	3	120	106880
+1724	take 2, should	A031	LA1 Borderland Keep: the rider rides into the ring wall	should	2	0.5	1	40	106920
+1725	take 2, should	A034	LA2 Blackwood Weald: the rider rides into the ring wall	should	2	0.5	1	40	106960
+1726	take 2, should	A037	LA3 Blighted Mire: the rider rides into the ring wall	should	2	0.5	1	40	107000
+1727	take 2, should	A040	LA4 Scorched Wastes: the rider rides into the ring wall	should	2	0.5	1	40	107040
+1728	take 2, should	A043	LA5 Frostpeak Pass: the rider rides into the ring wall	should	2	0.5	1	40	107080
+1729	take 2, should	A046	LA6 Ashen Citadel: the rider rides into the ring wall	should	2	0.5	1	40	107120
+1730	take 2, should	A049	LA7 Gloaming Glade: the rider rides into the ring wall	should	2	0.5	1	40	107160
+1731	take 2, should	A052	LA8 Highdawn Terrace: the rider rides into the ring wall	should	2	0.5	1	40	107200
+1732	take 2, should	A062	LA7 Gloaming Glade land rule, Fae Glamour: a false copy pops	should	2	0.5	1	40	107240
+1733	take 2, could	M006	Sharp turn or facing flip	could	2	0.5	1	40	107280
+1734	take 2, could	M007	Standing still	could	2	1.5	2	80	107360
+1735	take 2, could	M008	The mount pushes through small enemies	could	2	0.5	1	40	107400
+1736	take 2, could	M009	A heavy enemy blocks the mount	could	2	0.5	1	40	107440
+1737	take 2, could	W023	Rime Glaive: the catch	could	2	0.5	1	40	107480
+1738	take 2, could	W065	Steel hit: Bleed takes hold	could	2	0.5	1	40	107520
+1739	take 2, could	W071	Blight hit: Rot takes hold	could	2	0.5	1	40	107560
+1740	take 2, could	X016	Blight Veins: contact rots the foe	could	2	0.5	1	40	107600
+1741	take 2, could	X022	Halo: a kill heals the knight	could	2	0.5	1	40	107640
+1742	take 2, could	E021	Finish of a fall: Steel	could	2	0.6	1	40	107680
+1743	take 2, could	E028	Step of a heavy shield body	could	2	0.5	1	40	107720
+1744	take 2, could	E066	A shot stops on the ground or a wall	could	2	0.5	1	40	107760
+1745	take 2, could	B004	soft shove off a resting boss	could	2	0.5	1	40	107800
+1746	take 2, could	B429	family chain_body: loose chain worn on a body	could	2	0.8	1	40	107840
+1747	take 2, could	B668	Smoke-Chain Bearer (LA8): chainbearer_chain_rattle	could	2	0.8	1	40	107880
+1748	take 2, could	D010	Castellan Vane: effort and flinch	could	2	0.6	1	40	107920
+1749	take 2, could	D027	The Horned Warden: effort and flinch	could	2	0.6	1	40	107960
+1750	take 2, could	D044	The Drowned Baron: effort and flinch	could	2	0.6	1	40	108000
+1751	take 2, could	D062	Pharaoh of Dust: effort and flinch	could	2	0.6	1	40	108040
+1752	take 2, could	D082	The Winter Sovereign: effort and flinch	could	2	0.6	1	40	108080
+1753	take 2, could	D103	The Ashen Monarch: effort and flinch	could	2	0.6	1	40	108120
+1754	take 2, could	D123	The Gloaming Queen: effort and flinch	could	2	0.6	1	40	108160
+1755	take 2, could	D144	The Dawn Archon: effort and flinch	could	2	0.6	1	40	108200
+1756	take 2, could	A010	LA1 Borderland Keep: grit and small stones fall from a ruined wall	could	2	1.5	2	80	108280
+1757	take 2, could	A013	LA2 Blackwood Weald: a twig snaps off among the trees	could	2	1	1	40	108320
+1758	take 2, could	A015	LA3 Blighted Mire: a reed clump rustles	could	2	2	2	80	108400
+1759	take 2, could	A016	LA3 Blighted Mire: a rotten boardwalk plank shifts in the water	could	2	1.2	2	80	108480
+1760	take 2, could	A018	LA4 Scorched Wastes: pebbles roll off a broken sandstone column	could	2	1.5	2	80	108560
+1761	take 2, could	A020	LA5 Frostpeak Pass: snow slides off a ledge	could	2	2	2	80	108640
+1762	take 2, could	A023	LA6 Ashen Citadel: an iron chain sways and knocks	could	2	1.5	2	80	108720
+1763	take 2, could	A025	LA7 Gloaming Glade: a drop falls into the still lily pool	could	2	0.8	1	40	108760
+1764	take 2, could	A026	LA7 Gloaming Glade: ferns and bluebell stems stir	could	2	2	2	80	108840
+1765	take 2, could	A059	LA4 Scorched Wastes land rule, Sand Ridges: the ridge crumbles after 2.00 s	could	2	0.5	1	40	108880
+1766	take 3, must	W001	Greatsword: the two side cuts	must	3	0.7	1	40	108920
+1767	take 3, must	W003	Knight's Lance: jab	must	3	0.5	1	40	108960
+1768	take 3, must	W005	Knight's Lance: couched thrust	must	3	0.5	1	40	109000
+1769	take 3, must	W007	Spiked Flail: the ball passes	must	3	0.5	1	40	109040
+1770	take 3, must	W010	Longbow: draw and loose	must	3	0.5	1	40	109080
+1771	take 3, must	W013	Fireball: the blast	must	3	0.8	1	40	109120
+1772	take 3, must	W015	Cinder Hatchets: the fan is thrown	must	3	0.6	1	40	109160
+1773	take 3, must	W030	Iron Snares: a snare snaps shut	must	3	0.5	1	40	109200
+1774	take 3, must	W035	Thunder Bell: the bolts land	must	3	0.6	1	40	109240
+1775	take 3, must	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	must	3	0.5	1	40	109280
+1776	take 3, must	W044	Storm Falcons: a falcon dives	must	3	0.6	1	40	109320
+1777	take 3, must	W045	Storm Falcons: the strike	must	3	0.5	1	40	109360
+1778	take 3, must	W048	Censer: the smoke burns	must	3	0.5	1	40	109400
+1779	take 3, must	W054	Blight Curse: the curse is cast and strikes	must	3	0.5	1	40	109440
+1780	take 3, must	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	must	3	0.5	1	40	109480
+1781	take 3, must	W061	A blade lands on a body	must	3	0.5	1	40	109520
+1782	take 3, must	W062	A point lands on a body	must	3	0.5	1	40	109560
+1783	take 3, must	W063	The flail ball lands on a body	must	3	0.5	1	40	109600
+1784	take 3, must	E002	A body of leather, cloth and light iron falls	must	3	0.8	1	40	109640
+1785	take 3, must	E004	A body of plate and heavy iron falls	must	3	0.8	1	40	109680
+1786	take 3, must	E006	A body of fur, feather and hide falls	must	3	0.8	1	40	109720
+1787	take 3, must	E008	A body of stone, marble and bronze falls	must	3	0.8	1	40	109760
+1788	take 3, must	E010	A body of wood, bark, root and fungus falls	must	3	0.8	1	40	109800
+1789	take 3, must	E012	A body of wet and soft matter falls	must	3	0.8	1	40	109840
+1790	take 3, must	E014	A body of shell, chitin and scale falls	must	3	0.8	1	40	109880
+1791	take 3, must	E016	A body of ash, ember and cooled lava falls	must	3	0.8	1	40	109920
+1792	take 3, must	E018	A body of ice and frost falls	must	3	0.8	1	40	109960
+1793	take 3, must	E020	A body of cloth, sand and light with no weight falls	must	3	0.8	1	40	110000
+1794	take 3, must	E035	Hook, wind-up: a body with an iron blade	must	3	0.7	1	40	110040
+1795	take 3, must	E036	Hook, wind-up: a body with claws or mouthparts	must	3	0.7	1	40	110080
+1796	take 3, must	E041	Cut-in, wind-up: a hound or wolf body	must	3	0.72	1	40	110120
+1797	take 3, must	E045	Shield Shove, wind-up: a metal shield	must	3	0.85	1	40	110160
+1798	take 3, must	E055	Single Bolt, wind-up: bow or crossbow	must	3	0.75	1	40	110200
+1799	take 3, must	E074	Shell Snap, wind-up	must	3	0.75	1	40	110240
+1800	take 3, must	E088	Dive, wind-up	must	3	0.95	1	40	110280
+1801	take 3, must	B427	family bow_release: a bow or crossbow volley leaves (Marksman Fan Volley)	must	3	0.6	1	40	110320
+1802	take 3, must	B428	family caltrop: small spikes scattered on the ground (Marksman Fall Back, Runner Caltrop Spill)	must	3	0.8	1	40	110360
+1803	take 3, must	B430	family coin_spill: the Runner spills coins at each fifth of health	must	3	1	1	40	110400
+1804	take 3, must	B437	family falling_whistle: a thrown or dropped thing falls toward its mark	must	3	0.8	1	40	110440
+1805	take 3, must	B451	family swing_metal: a plain swing of a metal weapon	must	3	0.5	1	40	110480
+1806	take 3, must	B452	family swing_wood: a plain swing or shove of a wooden weapon or root	must	3	0.5	1	40	110520
+1807	take 3, must	B453	family thrown_small_blade: small blades thrown (Runner Knife Flick release)	must	3	0.5	1	40	110560
+1808	take 3, must	B538	Brigand Quarrelmaster (LA1): quarrel_caltrop_bag	must	3	0.5	1	40	110600
+1809	take 3, must	B563	Giant Bog Drowned (LA3): wet hook rasp	must	3	0.9	1	40	110640
+1810	take 3, must	B572	Mammoth Bull (LA5): spiked-tusk sweep swoosh	must	3	0.5	1	40	110680
+1811	take 3, must	B599	Giant Ash Thrall (LA6): iron blade clang	must	3	0.5	1	40	110720
+1812	take 3, must	B612	Giant Blackthorn Knight (LA7): slab_shield_thud	must	3	0.5	1	40	110760
+1813	take 3, must	B613	Giant Blackthorn Knight (LA7): glaive_swing	must	3	0.5	1	40	110800
+1814	take 3, must	P001	Experience gem taken, small or middle	must	3	0.5	1	40	110840
+1815	take 3, must	P004	Gold coin taken	must	3	0.5	1	40	110880
+1816	take 3, must	U008	Focus moves to another control	must	3	0.5	1	40	110920
+1817	take 3, must	U010	Iron button, small button, icon box or tapped row pressed	must	3	0.5	1	40	110960
+1818	take 3, must	U011	Tab changed	must	3	0.5	1	40	111000
+1819	take 3, must	U024	Look equipped	must	3	0.5	1	40	111040
+1820	take 3, must	R016	Chest moment 4: an item locks in	must	3	0.5	1	40	111080
+1821	take 3, must	A055	LA2 Blackwood Weald land rule, Briar Snags: a snag starts (0.60 s warning)	must	3	0.6	1	40	111120
+1822	take 3, must	A056	LA3 Blighted Mire land rule, Lingering Bile: a pool starts (0.60 s warning)	must	3	0.6	1	40	111160
+1823	take 3, must	A058	LA4 Scorched Wastes land rule, Sand Ridges: a ridge starts (0.70 s warning)	must	3	0.7	1	40	111200
+1824	take 3, must	A060	LA5 Frostpeak Pass land rule, Shatter Shards: shard lines start (0.75 s warning)	must	3	0.75	1	40	111240
+1825	take 3, must	A061	LA6 Ashen Citadel land rule, Cinder Fall: cinders start to fall (0.85 s warning)	must	3	0.85	1	40	111280
+1826	take 3, should	W009	Morning Star of Ruin: the two balls pass	should	3	0.5	1	40	111320
+1827	take 3, should	W011	Bow of the Long Winter: three arrows	should	3	0.6	1	40	111360
+1828	take 3, should	W016	Wildfire Volley: a hatchet bursts at its last hit	should	3	0.5	1	40	111400
+1829	take 3, should	W033	Maw of the Pit: a bite	should	3	0.5	1	40	111440
+1830	take 3, should	W037	Lightning jumps from one foe to the next (and returns on a lone target)	should	3	0.5	1	40	111480
+1831	take 3, should	W046	Storm Eagles: the dive calls lightning	should	3	0.6	1	40	111520
+1832	take 3, should	W056	Pestilence: a cursed foe dies and bursts into a new curse	should	3	0.5	1	40	111560
+1833	take 3, should	W068	A foe Freezes	should	3	0.5	1	40	111600
+1834	take 3, should	W069	Storm hit: Shock is set, then spent on the next hit	should	3	0.5	1	40	111640
+1835	take 3, should	W073	Stormward Snares: a snap calls a bolt	should	3	0.6	1	40	111680
+1836	take 3, should	W075	Frostfire Maelstrom: a Frozen foe shatters	should	3	0.5	1	40	111720
+1837	take 3, should	W076	The Wild Hunt: two homing arrows	should	3	0.5	1	40	111760
+1838	take 3, should	W078	Cathedral of Dawn: the star of six beams flashes	should	3	0.5	1	40	111800
+1839	take 3, should	W079	Comet Flail: the burning comet passes	should	3	0.5	1	40	111840
+1840	take 3, should	X010	Static Charge: sparks jump to near foes	should	3	0.5	1	40	111880
+1841	take 3, should	X013	Forged Plate: the ram draws blood	should	3	0.5	1	40	111920
+1842	take 3, should	X014	War Barding: contact strikes the foe	should	3	0.5	1	40	111960
+1843	take 3, should	X018	Blightborn: a rotted foe bursts as it dies	should	3	0.5	1	40	112000
+1844	take 3, should	E001	A body of leather, cloth and light iron is struck	should	3	0.5	1	40	112040
+1845	take 3, should	E003	A body of plate and heavy iron is struck	should	3	0.5	1	40	112080
+1846	take 3, should	E005	A body of fur, feather and hide is struck	should	3	0.5	1	40	112120
+1847	take 3, should	E007	A body of stone, marble and bronze is struck	should	3	0.5	1	40	112160
+1848	take 3, should	E022	Finish of a fall: Fire	should	3	0.6	1	40	112200
+1849	take 3, should	E023	Finish of a fall: Frost	should	3	0.6	1	40	112240
+1850	take 3, should	E024	Finish of a fall: Storm	should	3	0.6	1	40	112280
+1851	take 3, should	E025	Finish of a fall: Holy	should	3	0.6	1	40	112320
+1852	take 3, should	E026	Finish of a fall: Blight	should	3	0.6	1	40	112360
+1853	take 3, should	E037	Hook, strike: the blade swings	should	3	0.5	1	40	112400
+1854	take 3, should	E044	Cut-in, strike: the rush and the skid	should	3	0.7	1	40	112440
+1855	take 3, should	E050	A blow is turned by a raised metal shield	should	3	0.5	1	40	112480
+1856	take 3, should	E056	Single Bolt, release: bow or crossbow	should	3	0.5	1	40	112520
+1857	take 3, should	E073	Dead Fuse: a sapper is felled before its blast	should	3	0.5	1	40	112560
+1858	take 3, should	E079	Raise, wind-up: the answering tap at each spot	should	3	0.5	1	40	112600
+1859	take 3, should	E089	Dive, strike: the landing	should	3	0.5	1	40	112640
+1860	take 3, should	L005	elite takes a hit	should	3	0.5	1	40	112680
+1861	take 3, should	B003	boss flinch: flesh and hide	should	3	0.5	1	40	112720
+1862	take 3, should	B434	boss flinch: shell, bone and wood	should	3	0.5	1	40	112760
+1863	take 3, should	B435	boss flinch: stone and metal	should	3	0.5	1	40	112800
+1864	take 3, should	B447	family steps_LA3: heavy steps in the Mire	should	3	0.6	1	40	112840
+1865	take 3, should	B448	family steps_LA4: steps on Wastes sand	should	3	0.5	1	40	112880
+1866	take 3, should	B449	family steps_LA5: heavy steps in Frostpeak snow	should	3	0.5	1	40	112920
+1867	take 3, should	B450	family steps_LA6: heavy steps on Citadel basalt	should	3	0.5	1	40	112960
+1868	take 3, should	B543	Battlement Gargoyle (LA1): block_fall_whoosh	should	3	0.5	1	40	113000
+1869	take 3, should	B579	Giant Snow Stalker (LA5): soft snow-paw lope	should	3	0.5	1	40	113040
+1870	take 3, should	B595	Ashen Tithe-Rider (LA6): Clattering Hellhound claws on basalt	should	3	0.5	1	40	113080
+1871	take 3, should	B662	Giant Sandstone Golem (LA4): la4_ggolem_walk_grind	should	3	0.5	1	40	113120
+1872	take 3, should	B669	Smoke-Chain Bearer (LA8): coal_cast_hiss	should	3	0.8	1	40	113160
+1873	take 3, should	D003	A weapon hits a lord in plate	should	3	0.5	1	40	113200
+1874	take 3, should	D004	A weapon hits a lord of bone, bark and cloth	should	3	0.5	1	40	113240
+1875	take 3, should	D005	A weapon hits a lord of stone	should	3	0.5	1	40	113280
+1876	take 3, should	P013	A breakable prop breaks	should	3	0.5	1	40	113320
+1877	take 3, should	U014	Slider moves one step	should	3	0.5	1	40	113360
+1878	take 3, should	U027	Plinth turns one step	should	3	0.5	1	40	113400
+1879	take 3, should	U030	Codex entry opened or page turned	should	3	0.5	1	40	113440
+1880	take 3, should	U031	Land selected on the World Map	should	3	0.5	1	40	113480
+1881	take 3, should	U032	Level seal selected	should	3	0.5	1	40	113520
+1882	take 3, should	A014	LA3 Blighted Mire: bog bubbles rise and break	should	3	1.5	2	80	113600
+1883	take 3, should	A021	LA6 Ashen Citadel: lava bubbles in a glowing crack	should	3	2	2	80	113680
+1884	take 3, should	A062	LA7 Gloaming Glade land rule, Fae Glamour: a false copy pops	should	3	0.5	1	40	113720
+1885	take 3, could	M006	Sharp turn or facing flip	could	3	0.5	1	40	113760
+1886	take 3, could	M008	The mount pushes through small enemies	could	3	0.5	1	40	113800
+1887	take 3, could	E028	Step of a heavy shield body	could	3	0.5	1	40	113840
+1888	take 3, could	E066	A shot stops on the ground or a wall	could	3	0.5	1	40	113880
+1889	take 3, could	B429	family chain_body: loose chain worn on a body	could	3	0.8	1	40	113920
+1890	take 3, could	B668	Smoke-Chain Bearer (LA8): chainbearer_chain_rattle	could	3	0.8	1	40	113960
+1891	take 4, should	W016	Wildfire Volley: a hatchet bursts at its last hit	should	4	0.5	1	40	114000
+1892	take 4, should	W033	Maw of the Pit: a bite	should	4	0.5	1	40	114040
+1893	take 4, should	W037	Lightning jumps from one foe to the next (and returns on a lone target)	should	4	0.5	1	40	114080
+1894	take 4, should	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	should	4	0.5	1	40	114120
+1895	take 4, should	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	should	4	0.5	1	40	114160
+1896	take 4, should	W061	A blade lands on a body	should	4	0.5	1	40	114200
+1897	take 4, should	W062	A point lands on a body	should	4	0.5	1	40	114240
+1898	take 4, should	W063	The flail ball lands on a body	should	4	0.5	1	40	114280
+1899	take 4, should	W068	A foe Freezes	should	4	0.5	1	40	114320
+1900	take 4, should	W069	Storm hit: Shock is set, then spent on the next hit	should	4	0.5	1	40	114360
+1901	take 4, should	W075	Frostfire Maelstrom: a Frozen foe shatters	should	4	0.5	1	40	114400
+1902	take 4, should	X010	Static Charge: sparks jump to near foes	should	4	0.5	1	40	114440
+1903	take 4, should	X013	Forged Plate: the ram draws blood	should	4	0.5	1	40	114480
+1904	take 4, should	X014	War Barding: contact strikes the foe	should	4	0.5	1	40	114520
+1905	take 4, should	E001	A body of leather, cloth and light iron is struck	should	4	0.5	1	40	114560
+1906	take 4, should	E002	A body of leather, cloth and light iron falls	should	4	0.8	1	40	114600
+1907	take 4, should	E003	A body of plate and heavy iron is struck	should	4	0.5	1	40	114640
+1908	take 4, should	E004	A body of plate and heavy iron falls	should	4	0.8	1	40	114680
+1909	take 4, should	E005	A body of fur, feather and hide is struck	should	4	0.5	1	40	114720
+1910	take 4, should	E006	A body of fur, feather and hide falls	should	4	0.8	1	40	114760
+1911	take 4, should	E007	A body of stone, marble and bronze is struck	should	4	0.5	1	40	114800
+1912	take 4, should	E008	A body of stone, marble and bronze falls	should	4	0.8	1	40	114840
+1913	take 4, should	E010	A body of wood, bark, root and fungus falls	should	4	0.8	1	40	114880
+1914	take 4, should	E012	A body of wet and soft matter falls	should	4	0.8	1	40	114920
+1915	take 4, should	E014	A body of shell, chitin and scale falls	should	4	0.8	1	40	114960
+1916	take 4, should	E016	A body of ash, ember and cooled lava falls	should	4	0.8	1	40	115000
+1917	take 4, should	E018	A body of ice and frost falls	should	4	0.8	1	40	115040
+1918	take 4, should	E020	A body of cloth, sand and light with no weight falls	should	4	0.8	1	40	115080
+1919	take 4, should	E022	Finish of a fall: Fire	should	4	0.6	1	40	115120
+1920	take 4, should	E023	Finish of a fall: Frost	should	4	0.6	1	40	115160
+1921	take 4, should	E024	Finish of a fall: Storm	should	4	0.6	1	40	115200
+1922	take 4, should	E025	Finish of a fall: Holy	should	4	0.6	1	40	115240
+1923	take 4, should	E026	Finish of a fall: Blight	should	4	0.6	1	40	115280
+1924	take 4, should	L005	elite takes a hit	should	4	0.5	1	40	115320
+1925	take 4, should	D003	A weapon hits a lord in plate	should	4	0.5	1	40	115360
+1926	take 4, should	D004	A weapon hits a lord of bone, bark and cloth	should	4	0.5	1	40	115400
+1927	take 4, should	D005	A weapon hits a lord of stone	should	4	0.5	1	40	115440
+1928	take 4, should	P001	Experience gem taken, small or middle	should	4	0.5	1	40	115480
+1929	take 5, should	W016	Wildfire Volley: a hatchet bursts at its last hit	should	5	0.5	1	40	115520
+1930	take 5, should	W033	Maw of the Pit: a bite	should	5	0.5	1	40	115560
+1931	take 5, should	W037	Lightning jumps from one foe to the next (and returns on a lone target)	should	5	0.5	1	40	115600
+1932	take 5, should	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	should	5	0.5	1	40	115640
+1933	take 5, should	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	should	5	0.5	1	40	115680
+1934	take 5, should	W061	A blade lands on a body	should	5	0.5	1	40	115720
+1935	take 5, should	W062	A point lands on a body	should	5	0.5	1	40	115760
+1936	take 5, should	W063	The flail ball lands on a body	should	5	0.5	1	40	115800
+1937	take 5, should	W068	A foe Freezes	should	5	0.5	1	40	115840
+1938	take 5, should	W069	Storm hit: Shock is set, then spent on the next hit	should	5	0.5	1	40	115880
+1939	take 5, should	W075	Frostfire Maelstrom: a Frozen foe shatters	should	5	0.5	1	40	115920
+1940	take 5, should	X010	Static Charge: sparks jump to near foes	should	5	0.5	1	40	115960
+1941	take 5, should	X013	Forged Plate: the ram draws blood	should	5	0.5	1	40	116000
+1942	take 5, should	X014	War Barding: contact strikes the foe	should	5	0.5	1	40	116040
+1943	take 5, should	E001	A body of leather, cloth and light iron is struck	should	5	0.5	1	40	116080
+1944	take 5, should	E002	A body of leather, cloth and light iron falls	should	5	0.8	1	40	116120
+1945	take 5, should	E003	A body of plate and heavy iron is struck	should	5	0.5	1	40	116160
+1946	take 5, should	E004	A body of plate and heavy iron falls	should	5	0.8	1	40	116200
+1947	take 5, should	E005	A body of fur, feather and hide is struck	should	5	0.5	1	40	116240
+1948	take 5, should	E006	A body of fur, feather and hide falls	should	5	0.8	1	40	116280
+1949	take 5, should	E007	A body of stone, marble and bronze is struck	should	5	0.5	1	40	116320
+1950	take 5, should	E008	A body of stone, marble and bronze falls	should	5	0.8	1	40	116360
+1951	take 5, should	E010	A body of wood, bark, root and fungus falls	should	5	0.8	1	40	116400
+1952	take 5, should	E012	A body of wet and soft matter falls	should	5	0.8	1	40	116440
+1953	take 5, should	E014	A body of shell, chitin and scale falls	should	5	0.8	1	40	116480
+1954	take 5, should	E016	A body of ash, ember and cooled lava falls	should	5	0.8	1	40	116520
+1955	take 5, should	E018	A body of ice and frost falls	should	5	0.8	1	40	116560
+1956	take 5, should	E020	A body of cloth, sand and light with no weight falls	should	5	0.8	1	40	116600
+1957	take 5, should	E022	Finish of a fall: Fire	should	5	0.6	1	40	116640
+1958	take 5, should	E023	Finish of a fall: Frost	should	5	0.6	1	40	116680
+1959	take 5, should	E024	Finish of a fall: Storm	should	5	0.6	1	40	116720
+1960	take 5, should	E025	Finish of a fall: Holy	should	5	0.6	1	40	116760
+1961	take 5, should	E026	Finish of a fall: Blight	should	5	0.6	1	40	116800
+1962	take 5, should	L005	elite takes a hit	should	5	0.5	1	40	116840
+1963	take 5, should	D003	A weapon hits a lord in plate	should	5	0.5	1	40	116880
+1964	take 5, should	D004	A weapon hits a lord of bone, bark and cloth	should	5	0.5	1	40	116920
+1965	take 5, should	D005	A weapon hits a lord of stone	should	5	0.5	1	40	116960
+1966	take 5, should	P001	Experience gem taken, small or middle	should	5	0.5	1	40	117000

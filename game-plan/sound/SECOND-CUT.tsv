@@ -1,0 +1,87 @@
+id	name	tier	takes	credits	why
+B037	Powder-Badger (LA1): barrel_burst	should	1	80	a Dread form sound beyond the first
+B063	Fox Plunder-Rider (LA1): cart_thump	should	1	40	a Dread form sound beyond the first
+B064	Giant Boar Raider (LA1): giant_boar_snort	should	1	40	a giant sound outside its giant-only move
+B068	Giant Boar Raider (LA1): giant_boar_death	must	1	40	a giant sound outside its giant-only move
+B072	Giant Gargoyle Hound (LA1): hound_death_crumble	must	1	40	a giant sound outside its giant-only move
+B079	Giant Battering Rammer (LA1): rammer_death	must	1	40	a giant sound outside its giant-only move
+B111	Giant Briar Thrall (LA2): dry rib grate	must	1	40	a giant sound outside its giant-only move
+B114	Giant Briar Thrall (LA2): light snag creak	must	1	40	a giant sound outside its giant-only move
+B118	Giant Barkskin Treant (LA2): bark grind	must	2	80	a giant sound outside its giant-only move
+B120	Giant Barkskin Treant (LA2): root backhand	should	1	40	a giant sound outside its giant-only move
+B154	Giant Bog Drowned (LA3): shackle knock	must	1	40	a giant sound outside its giant-only move
+B203	Giant Sand Skitterer (LA4): la4_gskitterer_mandible_snap	should	1	40	a giant sound outside its giant-only move
+B206	Giant Sand Skitterer (LA4): la4_gskitterer_death_crack	must	1	40	a giant sound outside its giant-only move
+B207	Giant Jackal Raider (LA4): la4_gjackal_entry_snarl	should	1	40	a giant sound outside its giant-only move
+B211	Giant Jackal Raider (LA4): la4_gjackal_flinch_yelp	should	2	80	a giant sound outside its giant-only move
+B212	Giant Jackal Raider (LA4): la4_gjackal_death_fall	must	1	40	a giant sound outside its giant-only move
+B213	Giant Sandstone Golem (LA4): la4_ggolem_shield_block	should	1	40	a giant sound outside its giant-only move
+B217	Giant Sandstone Golem (LA4): la4_ggolem_death_collapse	must	1	40	a giant sound outside its giant-only move
+B218	Giant Sandstone Golem (LA4): la4_ggolem_shove_scrape	must	1	40	a giant sound outside its giant-only move
+B241	Giant Frost Draugr (LA5): Hollow frozen groan	should	1	40	a giant sound outside its giant-only move
+B243	Giant Frost Draugr (LA5): brittle ice shatter	must	1	40	a giant sound outside its giant-only move
+B244	Giant Snow Stalker (LA5): Low wolf growl	should	1	40	a giant sound outside its giant-only move
+B247	Giant Glacial Ram (LA5): iron fetlock clank	should	1	40	a giant sound outside its giant-only move
+B270	Giant Ash Thrall (LA6): dry cinder crumble	must	1	40	a giant sound outside its giant-only move
+B271	Giant Hellhound (LA6): Deep furnace-throat growl	should	1	40	a giant sound outside its giant-only move
+B309	Spore Duchess (LA7): great_cap_burst	should	1	80	a Dread form sound beyond the first
+B340	Giant Redcap Cutthroat (LA7): sickle_whet	should	1	40	a giant sound outside its giant-only move
+B343	Giant Redcap Cutthroat (LA7): giant_redcap_death	must	1	40	a giant sound outside its giant-only move
+B347	Giant Gloam Hound (LA7): glamour_thread_fade	must	1	40	a giant sound outside its giant-only move
+B348	Giant Gloam Hound (LA7): gloamhound_death	must	1	40	a giant sound outside its giant-only move
+B351	Giant Blackthorn Knight (LA7): vine_rustle	should	2	80	a giant sound outside its giant-only move
+B352	Giant Blackthorn Knight (LA7): blackthorn_death	must	1	40	a giant sound outside its giant-only move
+B383	Smoke-Chain Bearer (LA8): great_censer_burst	should	1	80	a Dread form sound beyond the first
+B413	Giant Marble Acolyte (LA8): giant_acolyte_death	must	1	40	a giant sound outside its giant-only move
+B415	Giant Brazen Eye-Wheel (LA8): eyewheel_roll	should	2	320	a giant sound outside its giant-only move
+B419	Giant Brazen Eye-Wheel (LA8): eyewheel_death	must	1	40	a giant sound outside its giant-only move
+B425	Giant Dawn Lancer (LA8): lancer_death	must	1	40	a giant sound outside its giant-only move
+B451	family swing_metal: a plain swing of a metal weapon	must	3	120	a giant sound outside its giant-only move
+B462	Giant Dire Wolf (LA2): death (added row)	must	1	40	a giant sound outside its giant-only move
+B463	Giant Barkskin Treant (LA2): death (added row)	must	1	40	a giant sound outside its giant-only move
+B470	Giant Bog Drowned (LA3): death (added row)	must	1	40	a giant sound outside its giant-only move
+B471	Giant Marsh Leech (LA3): death (added row)	must	1	40	a giant sound outside its giant-only move
+B472	Giant Mire Troll (LA3): death (added row)	must	1	40	a giant sound outside its giant-only move
+B479	Giant Snow Stalker (LA5): death (added row)	must	1	40	a giant sound outside its giant-only move
+B480	Giant Glacial Ram (LA5): death (added row)	must	1	40	a giant sound outside its giant-only move
+B487	Giant Hellhound (LA6): death (added row)	must	1	40	a giant sound outside its giant-only move
+B488	Giant Iron Juggernaut (LA6): death (added row)	must	1	40	a giant sound outside its giant-only move
+B496	Giant Boar Raider (LA1): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B497	Giant Gargoyle Hound (LA1): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B501	Giant Dire Wolf (LA2): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B502	Giant Barkskin Treant (LA2): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B508	Giant Bog Drowned (LA3): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B509	Giant Marsh Leech (LA3): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B510	Giant Mire Troll (LA3): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B517	Giant Sand Skitterer (LA4): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B518	Giant Jackal Raider (LA4): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B522	Giant Frost Draugr (LA5): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B523	Giant Glacial Ram (LA5): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B529	Giant Ash Thrall (LA6): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B530	Giant Iron Juggernaut (LA6): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B531	Giant Redcap Cutthroat (LA7): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B532	Giant Gloam Hound (LA7): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B533	Giant Blackthorn Knight (LA7): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B537	Giant Marble Acolyte (LA8): opening, its own winded sound (added row)	should	1	80	a giant sound outside its giant-only move
+B563	Giant Bog Drowned (LA3): wet hook rasp	must	3	120	a giant sound outside its giant-only move
+B564	Giant Marsh Leech (LA3): three wet breaths	must	2	80	a giant sound outside its giant-only move
+B578	Giant Frost Draugr (LA5): tell of G1 Warcry Rally (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B579	Giant Snow Stalker (LA5): soft snow-paw lope	should	3	120	a giant sound outside its giant-only move
+B580	Giant Snow Stalker (LA5): tell of the inherited Giant Cut-in (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B599	Giant Ash Thrall (LA6): iron blade clang	must	3	120	a giant sound outside its giant-only move
+B600	Giant Ash Thrall (LA6): tell of the inherited Giant Hook (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B610	Giant Redcap Cutthroat (LA7): tell of the inherited Hook (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B611	Giant Gloam Hound (LA7): land rule Fae Glamour (added row, checker)	should	1	40	a giant sound outside its giant-only move
+B612	Giant Blackthorn Knight (LA7): slab_shield_thud	must	3	120	a giant sound outside its giant-only move
+B613	Giant Blackthorn Knight (LA7): glaive_swing	must	3	120	a giant sound outside its giant-only move
+B620	Giant Gargoyle Hound (LA1): flinch, the sound its Flinch pose names (added row)	should	2	80	a giant sound outside its giant-only move
+B621	Giant Battering Rammer (LA1): flinch, the sound its Flinch pose names (added row)	should	2	80	a giant sound outside its giant-only move
+B623	Giant Glacial Ram (LA5): flinch, the sound its Flinch pose names (added row)	should	2	80	a giant sound outside its giant-only move
+B627	Giant Dawn Lancer (LA8): flinch, the sound its Flinch pose names (added row)	should	2	80	a giant sound outside its giant-only move
+B646	Giant Briar Thrall (LA2): strike of G1 Warcry Rally (added row, checker)	should	1	40	a giant sound outside its giant-only move
+B647	Giant Dire Wolf (LA2): strike of G2 Pounce Chain (added row, checker)	should	1	40	a giant sound outside its giant-only move
+B661	Giant Sand Skitterer (LA4): tell of the inherited Giant Hook (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B662	Giant Sandstone Golem (LA4): la4_ggolem_walk_grind	should	3	120	a giant sound outside its giant-only move
+B663	Giant Sandstone Golem (LA4): strike of the inherited Shield Shove (added row, checker)	should	1	40	a giant sound outside its giant-only move
+B676	Giant Marble Acolyte (LA8): tell of the inherited Hook (added row, checker)	must	1	40	a giant sound outside its giant-only move
+B696	Giant Snow Stalker (LA5): entry, its own sound (added row)	should	1	40	a giant sound outside its giant-only move

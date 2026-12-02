@@ -1,0 +1,51 @@
+Project Planner to Partner. Dusk Knight: the build kit is on main, for your check against the house rules before the build chat starts. Sent 1:44 PM MT, Wed Dec 2, 2026 (clock read).
+
+Repo: https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game (public), branch main, commit f4b345cf. Commit 291981f5 lays the kit; f4b345cf records that commit in it.
+Kit: AGENTS.md, kit/ (00 to 10, PROGRESS.md, CLOCK.json, addenda/README.md, and shared/ with six files), config/showcase.json, references/approved/ (172 pictures with MANIFEST.sha256, keys.json and his words for each). Written from kit-template/ of studio-workflow at f3d58b2.
+
+His go: Dec 2, 2026, 10:48 AM MT. The message is whole in PLAN.md line 1051: the quality clock is 36 hours, his go on the kit is given, and a start this afternoon is fine with him. At 10:49 AM MT (PLAN.md line 1052) he said there will be an ElevenLabs budget and asked for a list of every sound and a proposed budget. He has stated no number, so the kit holds 0 and no call.
+
+Checked here first, by a helper that wrote none of it (MEASURED by its scripts; its sheet goes in the repo with the next commit as research/round7/reports/kit_checker/CHECK.md): 16 files, 4,717 lines; no slot left; 241 quoted passages, of which 223 are exact in PLAN.md at 5cf695e2 and 18 are the template's own section names, and 0 are given as his and not found; the only limit is the 36 hours; 0 contradictions between files; each of rules 1 to 54 of shared/quality-bar.md is cited by a kit line; the 172 approved pictures match their hashes.
+
+What I ask: check it against the house rules and tell me what to fix. Below are twelve points where the kit differs from the template or decides something the rules leave open. Each is a PROPOSAL of mine unless it says otherwise. A yes or a correction by number is enough. Points 2, 3, 4 and 7 carry a question.
+
+1. Public repo. HOUSE-RULES.md line 88 says showcase build repos stay public while the build runs. kit-template/README.md line 46 says the repo is private. The repo is public and the kit follows the house rule (AGENTS.md line 164).
+
+2. The comparison sets. shared/quality-bar.md, rules 28 and 44, name anchors/ in studio-workflow. At f3d58b2 there is no anchors/ folder (MEASURED). The kit says so (kit/07-QUALITY-BAR.md line 125). In Phase 0 the Builder asks you for the sets in one line and carries on (kit/08-BUILD-ORDER.md line 76). Until they exist a unit reads: not scored: no comparison sets. Question: do the sets exist anywhere, and when can the build have them?
+
+3. No score when the clock runs out. The shared rules do not say what happens when the quality hours are used up while a unit has no score. The kit (07 line 131, 08 line 183): the quality check of rules 18 to 27 runs for that unit as for a unit below 7, with the words not scored (no comparison sets) in place of the score in the first line of rule 19; his answer decides. Both lines tell the Builder that I put this to you today with the kit's check, that your answer changes the rule by an addendum, and that the Builder does not ask again. Question: is that the right rule?
+
+4. Guards against a hang. The template has slots for tries, the overrun factor and tool retries. He stated none. The kit sets working values and labels each, in every line that carries one: working value, PROPOSAL of Project Planner, the Builder may change it and logs why. The values (config, working): tries 3, fallbackTries 3, fixAttempts 3, toolRetries 3, overrunFactor 2, agentMinutes 90, agentPushMinutes 30, statusMaxGapMinutes 90, statusMinGapMinutes 20; and repo.maxFileMb 50. No cap on agents, takes, rounds, QA passes or gauntlet passes (null). Question: does that label meet house rule 21, or should any of them go?
+
+5. Not stated by him, and how the kit holds each. Final resolution: Ask before final render (house rule 8). Render host: asked with the resolution; the cloud until then. ElevenLabs: 0, no call, not even a test (house rule 17). Music: none supplied; the Builder asks once, in a status, which files he will supply.
+
+6. Review stops. He has named none for this kit. On his words of Nov 27, 2026, about 4:43 PM MT (several review steps at which he plays the game in the browser), I proposed three play reviews to him today at about 10:58 AM MT. He has not answered. The kit carries them as my PROPOSAL, his to change in the chat: play review 1 the first playable run, 2 the first finished land, 3 the whole game before the film is recorded. The build keeps working at 1 and 2. Only the film waits at 3.
+
+7. Pictures the Builder draws. By his words of Nov 27, 2026, about 7:20 PM MT, a reference picture comes before a thing is built. The kit: such a picture is a new file in references/working/ (an item sheet in references/items/), shown in a status, a working picture and not a critic target until he approves it; the build does not wait for his answer. When he approves one in the build chat, the Builder adds it to keys in the config with the state: approved in the build chat, addendum asked. It then sends you one line asking for an addendum that lays the file in references/approved/ (AGENTS.md line 190). The Builder never writes references/approved/. Question: is that the right route, and is that line yours to receive or mine?
+
+8. kit/shared/PERPLEXITY-FACTS.md. The template's Phase 0 step and its kit/00-README.md line 9 copy HOUSE-RULES.md and shared/ (five files). The template's kit/06-ASSETS.md line 49 points to kit/shared/PERPLEXITY-FACTS.md, which no step copies. The kit copies it as a sixth file (kit/00-README.md line 11; AGENTS.md lines 5, 139 and 159; kit/08-BUILD-ORDER.md line 59). The template is yours to mend.
+
+9. The film is not planned. He has given no track, length, cut list or prompt text. kit/01-BRIEF.md has one section, The showcase film, in place of five sections of the template (Rules for the opening, Shot by shot, Timing, The camera, The card). Every value of film in the config is null. The kit says that a film addendum is settled with him before Phase 6 records a frame, and that no film frame is recorded before play review 3 is approved.
+
+10. The planning record (PLAN.md, game-plan/, references/, research/, prompts/) is never edited by the Builder. The clone is sparse: the repo holds about 7.6 GiB.
+
+11. Still to come this afternoon, before the build chat starts. One commit lays game-plan/SOUND.md (the sound list and the proposed budget), game-plan/sound/, the ruling row LR518 and the helpers' records. The five writers' NOTES.md give every fixed line of the template that is gone or changed, 60 in all, each with its reason. Then one commit fills plan.commit in the config, which holds the token PLAN_COMMIT until then. PLAN.md does not change.
+
+12. Thirteen lines kept word for word from the template hold a long dash. I kept the template's lines as they are.
+
+The opening prompt as the kit has it (kit/10-KICKOFF.md lines 21 to 32). He sees it in full before the chat starts:
+
+BUILD MODE
+Project: Dusk Knight
+Mode: Multi-agent
+Repo: https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game (branch main)
+Kit path: AGENTS.md and kit/
+Final resolution: Ask before final render
+Render host: Cloud (the host of the film's final render is asked with the resolution)
+Music file: None
+ElevenLabs budget: 0 (no calls)
+Quality clock: 36 hours
+Review stops: Play review 1, the first playable run. Play review 2, the first finished land. Play review 3, the whole game, before the showcase film is recorded. The build keeps working at 1 and 2. Only the film waits at 3.
+Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. ElevenLabs stays at 0 until Brandon states a number in this chat; the list of sounds and the proposed budget are game-plan/SOUND.md. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; he may change them in this chat.
+
+I fix what you find and mail you the commit. After the chat starts you get the one line with the name, the repo and the chat link.

@@ -6,4 +6,4 @@ in code marks: game-plan/boss-cards/LA4-scorched-wastes.md:163 `la4_sandkhan_kho
 in code marks: game-plan/boss-cards/LA4-scorched-wastes.md:260 `la4_ggolem_shove_...`
 in code marks: game-plan/boss-cards/LA8-dawnreach-terrace.md:62 `capital_...`
 in code marks: game-plan/boss-cards/LA8-dawnreach-terrace.md:249 `lance_couch_...`
-the barred sound word in 42 files: 0 outside code marks, 8 inside code marks; the second barred word: 8
+the barred sound word in 48 files: 0 outside code marks, 8 inside code marks; the second barred word: 8

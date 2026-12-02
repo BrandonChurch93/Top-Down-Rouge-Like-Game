@@ -1,0 +1,50 @@
+sound_coverage_checker, 1:18 PM MT, Wed Dec 2, 2026 (clock read). The one list of SND-17 point 3. Same text to /root and to /root/sound_plan_writer. Build read: the 12:49 PM build (SOUND.md sha256 b1a4ab11). Plan: /tmp/plan_5cf695e2 against the older trial copy /tmp/lead_cite/tree. Every count is MEASURED by my own scripts in my folder (plan_delta.py, packs_check.py, linecites.py, pdiff.py); each takes the build folder and runs again on the rebuild. Nothing of the writer's was run. No ElevenLabs call.
+
+RESULT IN ONE LINE: nothing of the new copy asks for a new row of the list. It asks for 22 moved line cites, 7 members to add to rows that stand, 1 sentence on Skip, and 6 silent states to be said as a rule of play.
+
+1. THINGS OF MY MAP, BY FILE OF /tmp/plan_5cf695e2.DIFF.txt
+MEASURED: 2,482 things on the old copy, 2,482 at the commit. Gone 0. New 0. Renamed 1. Line moved 29. Same thing at the same line 2,453.
+- GAME-PLAN-text.md (1,179 to 1,210 lines): gone 0, new 0, 21 things moved line. Keys: point 3.
+- STORES.md (855 to 946): gone 0, new 0, 8 moved line (7 of section 11, line 585 to 612; section 13, line 710 to 740). Renamed 1: `## 13. Later, packs` is now `## 13. Packs: the stores' side`; the pack pages went to PACKS.md. The map cites STORES sections 4, 8, 11, 12, 16 and never 13 (MEASURED); those five headings keep their numbers. New words of section 8 (the edges of the screen in a run) and the capitals of `PRIVACY CHOICES`, `REPORT AN AD`: nothing new to hear.
+- GAME-PLAN-systems.md (766 to 785): 0 gone, 0 new, 0 moved. The new lines 619, 639, 640, 645 to 650, 660 to 668 all stand in section 14 (what waits for Brandon): no moment to hear. Section 13, line 606, now names `SOUND.md`.
+- SCREENS-run.md: 0, 0, 0. ONE CHANGE THAT TOUCHES A SOUND, lines 633 and 677 (LR495): `Skip` on Moments 1 to 3 of the evolution and the fusion reveal now `lands on the card at rest (Moment 4), and CONTINUE there leaves the reveal`; it was: Skip goes to the chest summary. The map's members `Screen 9 Skip on moments 1 to 3`, `Screen 10 Skip on moments 1 to 3` (U010) and `Screen 9 CONTINUE`, `Screen 10 CONTINUE` (U008, U009) still fit. UNKNOWN from the list: whether R025 `The new card springs out and rests in its frame` plays when Skip lands on the card at rest. PROPOSAL: one sentence in the plays_when of R025 (it plays on Skip too, or the card stands silent). No new row.
+- SCREENS-menus.md: 0, 0, 0. Layout only (World map route, Codex tabs on two rows, the cut row rule, the lock line as a notice plate, LR500). For the lead, MEASURED: PACKS.md lines 96, 102 and 125 say the layouts of Main with four doors and of the pack pages are in `game-plan/SCREENS-menus.md`; the word PACKS stands on 0 lines of that file at the commit.
+- GAME-PLAN-settings.md: 0, 0, 0. New row `RESTORE PURCHASES` (`menu.settings.restore`): answered (U010 pressed, U017 when dimmed; map rows STO:15, STO:5).
+- GAME-PLAN-exact-rules.md, GAME-PLAN-catalogue.md, SPINE.md, both README.md: 0, 0, 0; nothing to hear.
+- LEAD-RULINGS.md (672 to 675): new rows LR516, LR517 (the pack pages), LR515 reworded. PLAN.md (834 to 1,200; 370 new lines by my diff): records of Brandon's words and of what is open. Both read by diff and searched for sound words: no new moment to hear.
+- rulings/: the changed parts of LR487, LR489, LR491, LR511, LR512, LR513, LR515 hold 0 lines with sound, haptic, music, audio, chime, buzz or vibrat; the new LR496, LR500, LR504, LR508, LR516 hold 2 such lines, neither a moment to hear. NOT READ WHOLE: these twelve files and model/check_text_output.txt.
+
+2. LINE CITES OF THE MAP (moved lines, the writer's to mend)
+MEASURED (out_last2/linecites.tsv): coverage.tsv gives 303 distinct line cites. For 22 the words on the cited line differ between the two copies: every line cite of GAME-PLAN-text.md, and no other file. Old line to line at the commit: 320 to 328 (heading 10); 352 to 361 (menu.common.back); 353 to 362 (menu.common.close); 374 to 383 (menu.save.export_done); 384 to 393 (menu.save.other_tab); 390 to 399 (menu.mount_won.title); 393 to 402 (menu.ending.title); 394 to 403 (menu.credits.title); 399 to 408 (heading 11a); 439 to 448 (heading 11b); 497 to 506 (menu.store.tab_); 551 to 581 (heading 11d); 605 to 635 (menu.settings.group_); 688 to 719 (menu.remap.); 691 to 722 (menu.remap.reset); 992 to 1023 (heading 15); 1009 to 1040 (heading 16); 1156 to 1187 (heading 18). The other 281 cites: the same words on the same line in both copies. I did not test the line cites of SOUND.md's own prose (the numbers checker's).
+
+3. TEXT KEYS
+MEASURED: 836 keys in the old copy, 864 at the commit, 835 in both; all 835 moved line.
+- New 29. Named on the map 22, each with an answer (U003, U008, U010, U017 or U035): `menu.main.packs`, `menu.settings.restore`, the six `menu.packs.kind_*` and 14 more `menu.packs.*`.
+- New and not named 7:
+  a. `run.teach.ride_point` `Point to ride` (line 115): the ride lesson's caption where the mouse steers, in the place of `run.teach.ride`. Same moment as `Hold to ride` (U003, RUN:16). A member to add.
+  b, c. `run.card.tool_dim_hold` `No item to hold` (169), `run.card.tool_dim_banish` `No item to banish` (170): reason lines; the press on dimmed `Hold` and `Banish` is answered (U017, RUN:5). Nothing to add.
+  d. `run.card.tool_dim_skip` `No item to skip` (171): `Skip` is dimmed on a hand of supplies alone (LR493). The map has dimmed `Reroll`, `Hold`, `Banish` under U017 and no dimmed `Skip` on Screen 4 (MEASURED 0 rows). U017 fits: a member to add.
+  e, f. `run.pause.item_evolved` `Evolved` (271), `run.pause.item_fused` `Fused` (272): labels on the Pause. No moment to hear.
+  g. `menu.packs.contents` `IN THIS PACK` (524): a heading. No moment to hear.
+- Gone 1: `run.card.partner_none` `Does not evolve`, struck at line 180; not named on the map.
+- Words changed 2: `run.card.banish_new`, `run.card.banish_carried` gained a full stop; not named on the map.
+- 58 keys differ only by a no-break space that came into their words (`Dusk Knight`, `Level {run_level}`); 8 are named on the map: run.hud.level, run.card.tool_skip_xp, menu.abandon.receipt, menu.save.import_newer, menu.save.other_tab, menu.land.level, menu.upgrades.rank, menu.upgrades.refund_body. The moment is the same; not a fault.
+
+4. PACKS.md SECTIONS 3 TO 8
+MEASURED (out_last2/packs.tsv): 56 things on my hand list, each checked to stand on its line at the commit; 55 rows of the map cite PACKS.md. Answered by a sound 35 (one of them by the general row `every screen outside a run`, U008, for focus on the door), by a rule of play 2, no moment to hear by my reading 10 (bans and labels), NOTHING 9. By section, things and nothing: s3 6 and 0; s4 8 and 1; s5 9 and 1; s6 20 and 5; s7 9 and 1; s8 4 and 1.
+The nine with no answer:
+  1. s4, lines 106 and 251: the list of cards scrolls. 2. s5, line 128: the tiles of a page scroll (a sample pack holds twelve). The scroll rows MNU:10 and RUN:9 name no pack page. U008 fits: two members.
+  3. s6 state 2, line 151: `Cannot reach the store.` shows when a page opens, with no press; the one member says `in answer to a press`.
+  4, 5, 6. s6 states 9, 11, 12 (lines 158, 160, 161): `Owned` read with no press. No row names them.
+  7. s6 state 10, line 159: `The pack's things leave. What was worn falls back to the base thing`: only the notice has an answer (U003).
+  8. s7, line 185: the store's sign-in that a restore may raise; the rule row STO:7 names states 4 and 6 only.
+  9. s8, line 196: `Owned: each thing stands with its kind`: an owned pack thing worn or chosen in the Outfitter, the Loadout or the Stable. 0 rows cite section 8. U024, U025 and U026 fit by kind: a member each.
+PROPOSAL: 3 to 8 are silent by my reading; one rule of play row that says so. None of the nine needs a new row of the list.
+For the lead, PROPOSAL: one of the six kinds is `WEAPON`. A pack weapon would need its own sounds in a run, as every weapon of the list has. PACKS.md section 14 `How a pack is added later` names no step for sound; MEASURED the words sound and audio stand on 0 lines of PACKS.md. One sentence in SOUND.md section 11 or one step in section 14. No pack is designed, so no row and no figure moves.
+
+5. WITHDRAWN, my fault
+My mail of 12:57 PM, point F: `GAME-PLAN-systems.md lines 606 and 765 still name research/round2/sound_asset_list.md; 2 lines at 5cf695e2`. Withdrawn: I counted it wrongly. At the commit line 606 names `SOUND.md` as the sound list and gives the older file only as the record it replaces. MEASURED 1 line still gives the older file alone: line 784, the D56 row of the table of decisions. The lead's, at the lay. My script is mended.
+
+6. STILL OPEN from my mails of 12:56 and 12:57 PM, unanswered: B142, B409, B589, B185 run past their tell (5.4); D149 `step it up four times`; the cite of CHECK.md lines 207 and 209 in 11.2 point 14; A018 `A few pebbles`.
+
+I wait for the writer's word of the rebuilt build, then run all of it once more against the new copy.

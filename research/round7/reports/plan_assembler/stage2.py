@@ -274,7 +274,25 @@ for w in ROWS_WRITERS:
 for w, n in LAYOUT:
     p = R7 / (w + '_layout_writer') / 'close' / 'row.md'
     k0 = set(rows)
-    take_rows(p, 'reports/%s_layout_writer/close/row.md' % w)
+    # P2C-132 (a) to (c): where a layout writer built both forms of a long row (the Title writer did, as the
+    # writers of the long rows do), the table takes close/row_summary.md and the file is close/rulings/LR<n>.md;
+    # the file is proved against close/row.md, cell by cell, no letter changed (white space apart).
+    ps = p.parent / 'row_summary.md'; pf = p.parent / 'rulings' / ('LR%d.md' % n)
+    if ps.is_file() and pf.is_file():
+        take_rows(ps, 'reports/%s_layout_writer/close/row_summary.md' % w, p.parent / 'rulings')
+        wc = cells_of(p.read_text(encoding='utf-8').rstrip('\n')); fl = pf.read_text(encoding='utf-8').split('\n')
+        sq = lambda s: re.sub(r'\s+', '', s)
+        try:
+            i, j = fl.index('## Ruling'), fl.index('## Why')
+            same = wc is not None and len(wc) == 4 and fl[0] == '# LR%d. %s' % (n, wc[1].strip()) and sq(' '.join(fl[i + 1:j])) == sq(wc[2]) and sq(' '.join(fl[j + 1:])) == sq(wc[3])
+        except ValueError:
+            same = False
+        if not same:
+            bad.append('LR%d: %s_layout_writer/close/rulings/LR%d.md is not close/row.md letter for letter' % (n, w, n))
+        else:
+            say('   LR%d: the layout writer built both forms; the file is close/row.md letter for letter (%d characters in the row), the table takes close/row_summary.md' % (n, len(p.read_text(encoding='utf-8').rstrip('\n'))))
+    else:
+        take_rows(p, 'reports/%s_layout_writer/close/row.md' % w)
     got = sorted(set(rows) - k0)
     if got != [n]:
         bad.append('%s_layout_writer/close/row.md holds %s, wanted LR%d' % (w, got, n))
@@ -283,7 +301,9 @@ want = list(range(FIRST, LAST + 1))
 if sorted(rows) != want:
     bad.append('rows missing %s, rows outside the range %s' % ([n for n in want if n not in rows], sorted(n for n in rows if n not in want)))
 long_no_file = [n for n in sorted(rows) if len(rows[n]) > 12000 and n not in files_of]
-if long_no_file:
+if long_no_file and __import__('os').environ.get('DK_PREVIEW'):
+    say('   PREVIEW ONLY, NOT A RUN: rows over 12,000 characters without a file are let through: %s' % ', '.join('LR%d (%d)' % (n, len(rows[n])) for n in long_no_file))
+elif long_no_file:
     bad.append('rows over 12,000 characters without a file: %s' % long_no_file)
 for n in sorted(rows):
     ptr = 'Whole in game-plan/rulings/LR%d.md.' % n
@@ -591,6 +611,22 @@ def by_hand_whole(e):
         return None
     return h['old_now'], e['new'] + h['tail'], h['why']
 
+# Two edits that fill one cell: the note cell of `run.ctrl.lost_body` in game-plan/GAME-PLAN-text.md, TX-175 of the
+# text tools builder and ST-019 of the store plan writer. The lead's answer of 11:53 AM MT, Dec 2, 2026 (point 2):
+# "both notes, TX-175's first". TX-175 is laid whole as its list has it; ST-019's note is set after TX-175's note
+# in the same cell, with a full stop and a blank between them (the join is the assembler's; the notes are the writers').
+RULED_PAIR = ('TX-175', 'ST-019')
+def ruled_pair():
+    a, b = BYID.get(RULED_PAIR[0]), BYID.get(RULED_PAIR[1])
+    want = ['overlaps in game-plan/GAME-PLAN-text.md: TX-175 and ST-019']
+    if not a or not b or failing.get(RULED_PAIR[0]) != want or failing.get(RULED_PAIR[1]) != want:
+        return None
+    if not (a['old'].endswith(b['old']) and b['old'].endswith(' | |') and b['new'].startswith(b['old'][:-1]) and b['new'].endswith(' |') and a['new'].endswith(' |')):
+        return None
+    note_b = b['new'][len(b['old']) - 1:-2].strip(); note_a_row = a['new'][:-2].rstrip()
+    if not note_b or note_a_row.endswith('.'):
+        return None
+    return a['new'], note_a_row + '. ' + note_b + ' |'
 good = [e for e in EDITS if e['id'] not in failing]
 good_store = [e for e in STORE if e['id'] not in failing]
 rc2, out2 = shared_check(good, 'edits_step4.json', apply=True)
@@ -602,7 +638,9 @@ for l in out2.split('\n'):
 for e in good:
     led('4 lists', e['id'], 'already true' if e.get('_already') else 'laid', e['file'], '', e['_src'])
 for e in EDITS:
-    if e['id'] in failing:
+    if e['id'] == RULED_PAIR[0] and ruled_pair():
+        lay('4 lists', e['id'], e['file'], e['old'], e['new'], src=e['_src'], why="laid whole as its list has it, by the lead's answer of 11:53 AM MT, Dec 2, 2026 (point 2): both notes stand in the note cell of `run.ctrl.lost_body`, TX-175's first; the shared check had named it for its overlap with ST-019")
+    elif e['id'] in failing:
         got, why = by_hand(e)
         if got:
             ok = lay('4 lists', e['id'], e['file'], got[0], got[1], src=e['_src'], why='laid by hand: the cure %s had changed the words it looks for, and both stand now' % why)
@@ -636,7 +674,10 @@ for l in out3.split('\n'):
     m = re.match(r'NOTE (\S+): counted as already in place', l)
     if m: BYID[m.group(1)]['_already'] = True
 for e in STORE:
-    if e['id'] in failing:
+    if e['id'] == RULED_PAIR[1] and ruled_pair():
+        o, n = ruled_pair()
+        lay('5 stores', e['id'], e['file'], o, n, src=e['_src'], why="laid by hand after TX-175, by the lead's answer of 11:53 AM MT, Dec 2, 2026 (point 2): its note stands in the same cell after TX-175's note, a full stop and a blank between them (the join is the assembler's)")
+    elif e['id'] in failing:
         got, why = by_hand(e)
         if got:
             lay('5 stores', e['id'], e['file'], got[0], got[1], src=e['_src'], why='laid by hand: the cure %s had changed the words it looks for, and both stand now' % why)

@@ -1,5 +1,5 @@
 @LA5:33
-M:walk|snow_step|Very heavy footsteps crunching deep packed snow, slow and wide, each a thick squeaking crunch.|0.6
+M:walk|steps_LA5|Very heavy footsteps crunching deep packed snow, slow and wide, each a thick squeaking crunch.|0.6
 T:B1|-|Two giant voices roar together, one deep and one hoarse, a ragged doubled bellow in cold air.|1.4
 I:B2|-|A whole pine trunk slammed down on frozen ground, a deep wooden thud with a dull crack and shaken snow.|1.2
 I:B3|ice_shatter|A chunk of ice cracks and shatters, a sharp splitting crack then bright shards skittering on hard snow.|1.0
@@ -11,7 +11,7 @@ I:Wall-Shatter Ricochet|-|An arrow strikes a crystal ice wall, a hard glassy cra
 P:Wall-Shatter Ricochet|-|Two ice shards chime as they split apart, a pair of clear glassy notes a hair apart.|0.6
 O:opening|-|A bowstring snaps and a dry throat rasps, one flat twang then a hoarse papery breath.|1.2
 @LA5:85
-M:walk|snow_step|Heavy boots crunching snow, short firm steps, each a thick crunch.|0.5
+M:walk|steps_LA5|Heavy boots crunching snow, short firm steps, each a thick crunch.|0.5
 T:Bo1|-|A stone mortar thumps as it fires, a deep hollow knock like a struck stone trough.|0.6
 I:Bo1|-|A frost shell bursts under snow, a muffled low boom with a puff of powder snow, short.|1.2
 I:Ice-Spike Box-In|-|Ice spikes crackle up out of the ground, a quick rising string of sharp cracks, bright and brittle.|1.0
@@ -24,7 +24,7 @@ T:Interruptible Frost Breath|-|A great beast draws a deep frosty breath, a long 
 P:Interruptible Frost Breath|-|A cone of freezing breath roars out, a long harsh rush of wind with fine ice crackling in it.|1.8
 S:Interruptible Frost Breath|-|A winged beast chokes on its own breath, a strangled hiss breaking into a cracked screech.|1.0
 @LA5:138
-H:W1|-|A mammoth trumpets, one deep brassy blast through a long trunk, falling at the end, wide and far-carrying.|1.6
+H:W1|-|A mammoth trumpets, one short full-throated animal blare through a long trunk that rises and breaks off in under a second, plainly a living beast and not a blown horn.|1.0
 M:walk|-|Four enormous feet walking on frozen ground, slow earth-shaking thuds in a rolling four-beat, made to loop.|3.0
 M:rest|-|A timber fighting platform creaks on a huge back, slow strained wood and rope, close.|1.5
 I:W3|-|Spiked tusks sweep low in an arc, a broad heavy whoosh with a rattle of iron spikes.|0.6
@@ -40,7 +40,7 @@ X:R4|-|A heavy sled skids sideways in snow, a long thick spraying scrape that en
 @LA5:182
 T:rest|-|A hollow frozen groan from a dead throat, low, dry and cracked, like wind through ice.|1.0
 I:Hook|-|A rusted blade cleaves in a short arc, a rough heavy swish with a dull iron ring.|0.5
-M:walk|snow_step|Heavy steps crunching snow, slow and wide, each a thick crunch.|0.6
+M:walk|steps_LA5|Heavy steps crunching snow, slow and wide, each a thick crunch.|0.6
 T:G1|-|A booming war cry from a giant dead warrior, hollow and cold, rising then breaking into a rattle.|1.2
 D:death|ice_shatter|Brittle ice shatters around a falling body, a burst of sharp cracks and shards scattering on snow.|1.6
 @LA5:196

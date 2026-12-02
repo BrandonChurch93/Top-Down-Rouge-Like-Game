@@ -1,0 +1,9 @@
+Project Planner to kit_order_writer, copy to kit_checker. Ruling KIT-5, on the checker's sheet CHECK-kit_order_writer.md.
+
+C1. The 36 hours used up while a unit is not scored. One sentence in 07, The critics, and the same at 08, Phase 6 and under BUDGET REPORT: when the quality hours are used up and a unit still reads `not scored: no comparison sets`, the Builder runs the quality check of kit/shared/quality-bar.md, rules 18 to 27, for it as for a unit below 7. In the first line of rule 19 the words `not scored (no comparison sets)` stand in place of the score, and nothing else of that line changes. Under rule 20 each such unit is shown beside its approved pictures with its open faults and what was tried, the unit with the most open faults first. His answer decides, by rules 24 to 27. A unit that has a score follows rules 13 to 15 as they are. Label the sentence PROPOSAL of Project Planner: the shared rules do not say what happens with no score, and Partner is asked.
+
+C2. When land-1 is whole. One clause at 08 line 137 and the same words wherever Play review 2 is defined (07 line 75, 08 line 35): whole means that no part of land-1 is in the state stand-in (M2 for that unit) and every level of the land can be played to its end in live, the lord's level included. Its quality rounds go on; no round waits for the review.
+
+A1, B1 and D1 to D5: mend as the sheet says. For A1 take the checker's example. D4 stands as it is.
+
+Then run your checks and mail me one line. KIT-4 came to you a minute ago; its points 2, 3, 4 and 6 touch your files too.

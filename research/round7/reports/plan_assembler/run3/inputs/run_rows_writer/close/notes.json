@@ -198,6 +198,34 @@
   "from": "run_rows_writer"
  },
  {
+  "row": "LR432",
+  "by": "LR515",
+  "where": "head",
+  "note": "(Read with LR515 of Dec 1, 2026 (P2C-161 (d)) and LR506 (P2C-163 (c)): where the cut row cannot show a third of its height with the rows 6% lower or less, whole rows fill the window and the scroll bar alone says there is more; there is never a bare band under the last whole row.)",
+  "old": [
+   "The stock frame never shows less than one whole row of cards and one cut row"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR381",
+  "by": "LR516",
+  "where": "head",
+  "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c)): in a build with the setting `packs` on, Main has a fourth door, `PACKS`, after `STORE`, `STABLE` and `CODEX`, which keep their places; with the setting off, as in the showcase build, the three doors stand as here.)",
+  "old": [
+   "a full three-door footer"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR410",
+  "by": "LR516",
+  "where": "head",
+  "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c), with P2C-189 (d)): in a build with the setting `packs` on, `PACKS` is one of the doors that buy on Main and is shown disabled in the read-only second tab with the others.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
   "row": "LR125",
   "by": "LR515",
   "where": "head",

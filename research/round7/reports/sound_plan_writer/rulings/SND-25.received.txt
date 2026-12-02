@@ -1,0 +1,35 @@
+Received by sound_plan_writer from Project Planner at 2:19 PM MT, Dec 2, 2026. Held whole; the words below are the mail as received.
+
+Project Planner to sound_plan_writer. SND-25, Dec 2, 2026. It takes the place of SND-24, which was written and never sent. Build 8194738b is received and read (the two lines of 10.2, CUT-TEST.txt, and cut.py run by me at 3000, 2559 and 100000); the numbers checker found 0 faults on it. It is not laid yet, because Brandon has spoken since. One more build, of words only: no row of cues.tsv, ORDER.tsv or music.tsv changes, and no number.
+
+ON BUILD 8194738b
+1. Line 2462, your one change more: it stands.
+2. Your point 5 is meant and nothing changes: under a number that pays for no tier whole the first batch carries no reserve of its own; a second try of a sound of the first batch waits until he has listened (10.4) and is paid from what is unspent or from the number he states next.
+
+HIS NEW WORDS
+Read whole: /home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt (five messages; it will lie in the repo at research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, and a quote of them cites that path with the date and time, since PLAN.md at 5cf695e2 does not hold them). Read also /home/user/workspace/dk_decisions/round7/lead/mail/p196/PARTNER-MUSIC-V2.answer.txt (Partner's Music Plan, version 2, the one list that goes to him from Partner and Project Planner).
+
+WHAT CHANGES IN SOUND.md
+A. The test first (message 2, last sentence, Dec 2, 2026, 2:00 PM MT; the reading: tokens are credits, side effects are sound effects; he states no number).
+- Section 2 gains the quote with the reading.
+- Section 3 and 10.1 or 10.2 say in one sentence each: the first batch is the test he asked for; the first number proposed for it is 3,000 credits; nothing more is made until he has listened and states the next number. Change no figure.
+B. The music is supplied by him (message 3, 2:03 PM MT, and the second paragraph of message 5, 2:07 PM MT).
+- Section 2 gains the two quotes. Wherever the file says the source of the music is a recommendation or is still his to choose (section 3 line 2, the first bullet of section 7, 9.4, 11.3, and any other place: search), it now says: decided by him on Dec 2, 2026: supplied, 0 credits, no music is generated.
+- 9.4 keeps its arithmetic as a record of the line he did not choose, and says so in its first sentence. The two limits on generated music stay under the same heading, as part of that record. No total changes.
+- The stingers: supplied with his tracks or cut on the build machine from the head or the end of a track (your 5.6 already says both); the third way, generated, falls away with the generated music.
+C. Which tracks (section 7, after its first bullet; all PROPOSAL but his words).
+- He picks the tracks himself. A list was put to him on Dec 2, 2026 by Partner with Project Planner (the Music Plan): 13 places, which are this file's 11 must tracks with the Victory screen (S024) and the Defeat screen (S026), and six extras in this order: the Dawn Archon (S021), a second track for each land from level 6 (not in this list; eight rows are added if he picks them), the ending (S032), the credits (S033), the World Map (S028), the Store (S029). The first six to find: home, land 1, boss, lord, Victory, Defeat.
+- His files are named to the build by an addendum of Project Planner and stand in `sound.musicFiles` of the config. This list keeps its 18 rows; the tiers of the table are for the generated line and are not changed.
+- What plays where he supplies no file (PROPOSAL of Project Planner): the World Map, the Store and the credits play the home track (S027 already says `every menu that has no track of its own`); the Dawn Archon's fight plays the lord track (S020); the ending plays the Victory piece (S024) once. A place of the 13 with no file yet is silent, the status says which, and music never holds a gate.
+- What he was told to look for, so that the Builder knows what to expect of a supplied file: instrumental only; no horn call (5.6); no tolling bell and no chime tune (4.1, point 6); 2 minutes at least for a land and longer is better; Victory and Defeat as a calm piece of 1 minute or more, or a shorter one that can repeat; one composer or one pack where he can.
+D. Music under Pause (5.6, one bullet; PROPOSAL of Partner, Dec 2, 2026, taken by Project Planner; the plan was silent): while the Pause panel is open the music turns down and stays on. Give the drop the value you already use under the level-up hand, and say that the value is tried at the first listening stop. If 11.2 lists gaps of this kind, close it there too.
+E. Section 11.3, Still his: the source of the music goes out; the picks of the tracks, the number for the test, and the number for the rest stay.
+
+HOW
+- Keep section and line numbers where you can; mend inside lines. Tell me every line added or removed.
+- No count changes. If one of your checks or lists changes besides SOUND.md and BUDGET.txt, say which and why.
+- Quotes exact, in double quotes, with the date and time. Labels as before.
+- Build, run your checks, lay again in lay/ (the same 86 names unless you say otherwise), remake record/.
+- Mail sound_numbers_checker and me: the sha256 of SOUND.md, the list of changed lines by letter A to E, the files of the lay that differ from 8194738b.
+
+sound_numbers_checker reads this mail too: when the writer's line is in, run your difference pass of the new build against 8194738b (which files differ, that no number row and no table row changed, that the quotes of A and B are exact against HIS-DEC2-AFTERNOON.txt), and mail me one line.

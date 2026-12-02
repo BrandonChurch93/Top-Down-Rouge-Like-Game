@@ -1,0 +1,82 @@
+id	group	flag	words	name	tier	length_s
+M010	M	more than 5 takes under one description	6 takes	Ground under the feet, by land (six thin loops, one a ground, made last)	could	4
+W034	W	bell	a bronze hand bell struck once, hard: a bright, 	Thunder Bell: the bell tolls	must	0.4
+W036	W	bell	a large dark bronze bell struck once: a low, rough, he	Doom Bell: the great bell tolls	should	0.5
+W046	W	leans on another sound	the same spot	Storm Eagles: the dive calls lightning	should	0.6
+W051	W	loop with a single event in it	 bronze bowl rubbed round its rim gives one soft even ringing note with a slow waver and	Saint's Ray: the beam sweeps round the rider	must	4
+X024	X	bell	one large bronze bell struck once in a stone hall, 	Radiant Glory: a flash smites the strongest foes	should	0.9
+L005	L	leans on another sound	than a man	elite takes a hit	should	0.2
+L028	L	bell	three slow tolls of a ship's bell of middle size heard as if un	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, tell	must	2
+L029	L	bell	a last short damped bell note with a light snap like t	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, strike	must	0.5
+L030	L	leans on another sound	than the first	Coven Mire-Witch (LA3, EN23-2): Mire Grasp, tell	must	1
+L052	L	leans on another sound	than the last	Brimstone Warlock (LA6, EN26-2): Tri-Orb Barrage, tell	must	0.9
+L062	L	bell	four delicate silver bell notes in two close pairs, cle	Armillary Countess (LA7, to be drawn): Armillary Ring-Volley, tell	must	0.9
+L066	L	bell	 upright, then one slow toll of a large dark iron bell, low, flat and short, as it t	Judicator of the Gate (LA8, to be drawn): Judgement Halberd-Cross, tell	must	1.2
+L074	L	bell	one soft toll of a ship's bell of middle size heard as if un	Coven Mire-Witch (LA3, EN23-2) arrival: one soft bell toll	should	1
+B001	B	more than 5 takes under one description	7 takes	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	must	1
+B082	B	leans on another sound	the same instant	Hollow Sentinel (LA2): twin timber hit	should	1.2
+B122	B	bell	the lip of a great bronze bell rasped along stone, a slow gr	Drowned Colossus (LA3): bell lip rasp	must	1.1
+B124	B	bell	a loose iron clapper rattles inside a bell, dull knocks of metal on bron	Drowned Colossus (LA3): clapper rattle	must	1.8
+B126	B	bell	a great drowned bell strikes mud: one very deep du	Drowned Colossus (LA3): drowned strike	should	1.4
+B142	B	tell sound longer than the tell time	length 1.5 s, tell 0.9 s	Bloodfen Mosquito Queen (LA3): swarm whine	must	1.5
+B145	B	bell	a squat bronze shore bell on a post tolls once across s	Drowned Bell-Captain (LA3): different bank tolls	must	1.2
+B146	B	bell	a hanging iron bell clapper is struck and twists 	Drowned Bell-Captain (LA3): hanging clapper snap	must	0.8
+B154	B	tell sound under 0.6 of the tell time	length 0.5 s, tell 0.90 s	Giant Bog Drowned (LA3): shackle knock	must	0.5
+B260	B	leans on another sound	the same instant in four dire	Ember Wyrm (LA6): four sharp shard whistles	must	0.6
+B293	B	leans on another sound	the same brush again a little	Lantern Courtier (LA7): vine_arch_step	must	0.4
+B308	B	tell sound under 0.6 of the tell time	length 0.8 s, tell 2.4 s	Spore Duchess (LA7): great_cap_fissure	should	0.8
+B341	B	bell	small crude bells on a leather belt rattled twi	Giant Redcap Cutthroat (LA7): belt_bells_rattle	must	0.7
+B343	B	bell	eezing last laugh, a sickle dropping in grass and bells going still. no words, no mus	Giant Redcap Cutthroat (LA7): giant_redcap_death	must	1
+B365	B	bell	d, a bright quick shimmer like a handful of small bells struck once, gone at once. no	Arbiter of Rays (LA8): ray_release	should	0.6
+B385	B	bell	hime as a winged figure climbs, three small clear bell notes going up, thinning out.	Seraph of the Long Watch (LA8): seraph_climb_chime	must	1.2
+B387	B	bell	one toll of a clear silver-toned bell of middle size, mid-high, bri	Seraph of the Long Watch (LA8): seraph_toll	should	2
+B396	B	bell	one struck note of a very large bronze bell, the deepest of this land, sw	Hierarch of the Host (LA8): hierarch_bell_note	should	1.4
+B400	B	bell	six strokes of a very large bronze bell, the deepest of this land, sl	Hierarch of the Host (LA8): muster_bell_strokes	must	1.2
+B409	B	tell sound longer than the tell time	length 1.2 s, tell 0.9 s	Treasury Chariot (LA8): coffer_flare_blaze	must	1.2
+B441	B	leans on another sound	than the last	family pant3: a giant pack beast pants before or after its Pounce Chain	must	1
+B442	B	leans on another sound	than the last	family pounce_snarl3: three snarls count three pounces (giants of lands 5 and 6)	must	1
+B464	B	bell	o the marsh, grinding stone, a last choked bronze bell note and a heavy sucking spla	Drowned Colossus (LA3): death (added row)	must	1
+B483	B	leans on another sound	the same instant with a short	Twin Forge-Wardens (LA6): death (added row)	must	1
+B531	B	bell	s on its heels, quick hoarse pants with small cap bells trembling. no words, no music	Giant Redcap Cutthroat (LA7): opening, its own winded sound (added row)	should	1.5
+B538	B	tell sound under 0.6 of the tell time	length 0.5 s, tell 0.9 s	Brigand Quarrelmaster (LA1): quarrel_caltrop_bag	must	0.5
+B542	B	leans on another sound	the same instant on all sides	Powder-Badger (LA1): strike of Bo3 Powder Ring (added row, checker)	should	1.5
+B553	B	bell	a great bronze bell rams a wall of rotten wet tim	Drowned Colossus (LA3): B1 or B4 ends in the ring wall (added row, checker)	should	0.9
+B564	B	leans on another sound	than the last	Giant Marsh Leech (LA3): three wet breaths	must	1
+B586	B	tell sound under 0.6 of the tell time	length 0.5 s, tell 1.0 s	Twin Forge-Wardens (LA6): tell of Bo2 Ingot Bowl (added row, checker)	must	0.5
+B609	B	tell sound under 0.6 of the tell time	length 0.5 s, tell 0.9 s	Hob Horse-Thief (LA7): tell of R1 Burr Spill (added row, checker)	must	0.5
+B610	B	bell	ak of studded leather and a faint jingle of small bells, low and tense. no voice, no 	Giant Redcap Cutthroat (LA7): tell of the inherited Hook (added row, checker)	must	0.7
+B637	B	leans on another sound	the same instant on all sides	Rotcap Sporemother (LA2): strike of Bo3 Four-Cap Plot (added row, checker)	should	1
+B639	B	leans on another sound	than a small bulb	Rotcap Sporemother (LA2): Dread form 2 (added row, checker)	should	1.5
+B678	B	leans on another sound	than the first	kit B4 Twin Charge: the tell sounds as the kit says (family row)	must	1.1
+B681	B	leans on another sound	than a single draw	kit M4 Bolt Wall: the tell sounds as the kit says (family row)	must	1.2
+D015	D	tell sound under 0.6 of the tell time	length 0.6 s, tell 1.05 s	V2 Gate Thrust: tell	must	0.6
+D022	D	tell sound under 0.6 of the tell time	length 0.7 s, tell 1.25 s	V5 Banner Reversal: tell	must	0.7
+D030	D	tell sound under 0.6 of the tell time	length 0.7 s, tell 1.30 s	W1 Antler Rush: tell	must	0.7
+D032	D	tell sound under 0.6 of the tell time	length 0.5 s, tell 1.05 s	W2 Crooked Axe: tell	must	0.5
+D055	D	bell	ron anchor on stone heard through water, dull and bell-like, widely spaced, each sen	B5 The Toll Returns: tell	must	1.3
+D065	D	leans on another sound	the same pitch	D1 Twin Pillar Sight: tell	must	1
+D074	D	tell sound under 0.6 of the tell time	length 0.6 s, tell 1.40 s	D6 The Two Sand Glasses: tell	must	0.6
+D101	D	bell	one low stroke of a huge soot-blackened iron bell inside a furnace hall, a dull	The Ashen Monarch: entrance	must	2.5
+D110	D	bell	wo separate notes of a heavy cracked iron furnace bell, the first higher and the sec	A3 Bellows Close: tell	must	1.3
+D114	D	bell	one high note of a small iron bell, then one low note of a large	A5 Ember Litany: tell	must	1.4
+D130	D	bell	several tiny bells hanging from a wire shiver to	G3 Bad Ground for Dancing: tell	must	0.8
+D137	D	tell sound under 0.6 of the tell time	length 0.6 s, tell 1.55 s	G7 Silver Footfall: tell	must	0.6
+D141	D	bell	h drifts down empty like moth wings, and one tiny bell-like flower note ends it. no 	The Gloaming Queen: death	must	3
+D155	D	leans on another sound	than the last	R5 The Three Edicts: tell	must	1.4
+D156	D	leans on another sound	the same note one step higher	R6 First Light: tell	must	1.8
+D158	D	tell sound under 0.6 of the tell time	length 0.5 s, tell 0.90 s	R7 Hinge Line: tell	must	0.5
+U018	U	leans on another sound	than the first	Save failed: the banner appears	must	0.8
+U020	U	press sound over 0.3 s	0.5 s	Destructive confirm pressed	should	0.5
+U021	U	press sound over 0.3 s	0.6 s	Purchase confirmed: gold leaves the wallet	must	0.6
+U023	U	press sound over 0.3 s	1 s	Refund confirmed: gold returns	should	1
+U024	U	press sound over 0.3 s	0.4 s	Look equipped	must	0.4
+U026	U	press sound over 0.3 s	0.6 s	Mount equipped	should	0.6
+U028	U	bell	a small bronze hand bell struck once with a wooden str	Something new is marked	should	0.9
+U029	U	press sound over 0.3 s	0.6 s	Codex opens	could	0.6
+U030	U	press sound over 0.3 s	0.35 s	Codex entry opened or page turned	should	0.35
+R006	R	bell	a small bronze hand bell struck once with a cloth-wrap	Ready mark appears on a weapon slot (`run.hud.ready`)	should	0.7
+R008	R	press sound over 0.3 s	0.6 s	A card is chosen	must	0.6
+R009	R	press sound over 0.3 s	0.9 s	Hand rerolled or chest redrawn	must	0.9
+R022	R	press sound over 0.3 s	0.8 s	`COLLECT` pressed	must	0.8
+R024	R	bell	a large bronze bell struck once whose note swells	Evolution moment 2: the relic sends a beam of gold light into the weapon	must	1.2
+S001	S	loop with a single event in it	in tune, a hand drum keeps the step and one soft wooden block marks the turn of the phra	LA1 Borderland Keep: the music of a run in this land (land track)	must	120

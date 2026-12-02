@@ -69,16 +69,21 @@ game-plan/GAME-PLAN-systems.md	615	Looks great to me! Let's get to work on this	
 game-plan/GAME-PLAN-systems.md	617	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let’s go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality.	his	LR477. HIS (Nov 30, about 12:30 AM MT, to Project Planner): 
 game-plan/GAME-PLAN-systems.md	617	Keep working until this project is finished!	his	nce and the highest quality." [rogue light = roguelite] and 
 game-plan/GAME-PLAN-systems.md	617	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	change. HIS (Nov 30, about 2:15 PM MT, to Project Planner): 
-game-plan/GAME-PLAN-systems.md	622	playable characters I don't really have many in mind	his	le character. HIS (Nov 27, 2026, `PLAN.md`, What is built): 
-game-plan/GAME-PLAN-systems.md	623	I think we should have like four or five of those	his	re is a fifth starting weapon. HIS (Nov 27, about 4:43 PM): 
-game-plan/GAME-PLAN-systems.md	623	I actually don't think we should have a magic weapon to start with	his	five of those"; and it is not a spell, HIS (about 7:20 PM): 
-game-plan/GAME-PLAN-systems.md	628	UI9-4 is my pick for the icon	his	The export of the app icon. HIS (Nov 28, about 2:33 PM MT): 
-game-plan/GAME-PLAN-systems.md	645	Pick the Recommended view size for the Round 5 run screens	his	ew. HIS (Nov 29, about 12:24 PM MT, in the reference chat): 
-game-plan/GAME-PLAN-systems.md	739	mutations will stack	his	h | No match | All six at once, each on its own part | HIS: 
+game-plan/GAME-PLAN-systems.md	619	OK, well just keep working until you're finished and let me know when that is. You're doing great!	his	 LR517. HIS (Nov 30, about 8:35 PM MT, to Project Planner): 
+game-plan/GAME-PLAN-systems.md	619	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	es and on money. HIS (Dec 1, about 10:16 AM MT, read once): 
+game-plan/GAME-PLAN-systems.md	619	I don't want people to have to pay to play the game	his	and it be part of the plan" HIS (Dec 1, about 10:25 AM MT): 
+game-plan/GAME-PLAN-systems.md	619	I don't think buying a pack should turn ads off because ads just don't ever randomly happen.	his	ve to pay to play the game" HIS (Dec 1, about 10:29 AM MT): 
+game-plan/GAME-PLAN-systems.md	619	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	T, Dec 1, on the pack pages. HIS (Dec 1, about 3:58 PM MT): 
+game-plan/GAME-PLAN-systems.md	624	playable characters I don't really have many in mind	his	le character. HIS (Nov 27, 2026, `PLAN.md`, What is built): 
+game-plan/GAME-PLAN-systems.md	625	I think we should have like four or five of those	his	re is a fifth starting weapon. HIS (Nov 27, about 4:43 PM): 
+game-plan/GAME-PLAN-systems.md	625	I actually don't think we should have a magic weapon to start with	his	five of those"; and it is not a spell, HIS (about 7:20 PM): 
+game-plan/GAME-PLAN-systems.md	630	UI9-4 is my pick for the icon	his	The export of the app icon. HIS (Nov 28, about 2:33 PM MT): 
+game-plan/GAME-PLAN-systems.md	654	Pick the Recommended view size for the Round 5 run screens	his	ew. HIS (Nov 29, about 12:24 PM MT, in the reference chat): 
+game-plan/GAME-PLAN-systems.md	758	mutations will stack	his	h | No match | All six at once, each on its own part | HIS: 
 game-plan/GAME-PLAN-text.md	23	When a label is all uppercase, use sentence case	code marks	s://developers.google.com/style/ui-elements) says the same, 
-game-plan/GAME-PLAN-text.md	464	Worth of each permanent rank	code marks	lines 97 to 110 (Permanent upgrades) and line 1014 (the row 
-game-plan/LEAD-RULINGS.md	652	"their animation can be skipped by pressing ESC, right mouse button, or \"B\"/cancel on a gamepad"	odd, cured by hand: becomes `their animation can be skipped by pressing ESC, right mouse button, or "B"/cancel on a gamepad` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
-game-plan/LEAD-RULINGS.md	652	"The \"done\" button now rotates in instead of appearing."	odd, cured by hand: becomes `The "done" button now rotates in instead of appearing.` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
+game-plan/GAME-PLAN-text.md	473	Worth of each permanent rank	code marks	lines 97 to 110 (Permanent upgrades) and line 1014 (the row 
+game-plan/LEAD-RULINGS.md	653	"their animation can be skipped by pressing ESC, right mouse button, or \"B\"/cancel on a gamepad"	odd, cured by hand: becomes `their animation can be skipped by pressing ESC, right mouse button, or "B"/cancel on a gamepad` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
+game-plan/LEAD-RULINGS.md	653	"The \"done\" button now rotates in instead of appearing."	odd, cured by hand: becomes `The "done" button now rotates in instead of appearing.` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
 game-plan/LEAD-RULINGS.md	28	The	not his (the lead's list), code marks	| LR2 | 
 game-plan/LEAD-RULINGS.md	28	The	not his (the lead's list), code marks	 keep their titles as written. Bosses in every land have no 
 game-plan/LEAD-RULINGS.md	32	maybe that's a perk you can add in	his	esearch/round3/ROUND3-DECISIONS.md` line 67, from Brandon's 
@@ -110,7 +115,8 @@ game-plan/LEAD-RULINGS.md	312	Keep working until this project is finished!	his	r
 game-plan/LEAD-RULINGS.md	320	mutations will stack	his	at a time today. STATED: Brandon, Nov 28, 2026 (`PLAN.md`): 
 game-plan/LEAD-RULINGS.md	325	the weapons	short, found	Brandon, Nov 27, 2026: reference photos before approval for 
 game-plan/LEAD-RULINGS.md	397	In general, keep segment size consistent. When all segments have equal width, a segmented control feels balanced.	code marks	 are unequal, where Apple's page on segmented controls says 
-game-plan/LEAD-RULINGS.md	425	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality. Keep working until this project is finished!	named his, not found	s as the section above, of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	425	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	s as the section above, of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	425	Keep working until this project is finished!	his	r the funnest best experience and the highest quality." and 
 game-plan/LEAD-RULINGS.md	425	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	and LR467 on his message of about 2:15 PM MT, Nov 30, 2026: 
 game-plan/LEAD-RULINGS.md	462	Pick the Recommended view size for the Round 5 run screens	his	w size is picked. Brandon, about 12:24 PM MT, Nov 29, 2026: 
 game-plan/LEAD-RULINGS.md	462	Pick the Recommended view size for the Round 5 run screens	his	PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words:` 
@@ -126,97 +132,103 @@ game-plan/LEAD-RULINGS.md	590	things that happen fast you can't really predict	h
 game-plan/LEAD-RULINGS.md	590	just a swing in front of them	his	l Snap (0.80 L), Back Kick (0.75 L), Cut-in (1.50 L). (HIS: 
 game-plan/LEAD-RULINGS.md	590	aren't projectiles either	his	 with its dark edge and ground shadow (FX6-1 family). (HIS: 
 game-plan/LEAD-RULINGS.md	606	OK, well just keep working until you're finished and let me know when that is. You're doing great!	his	ve), and under his words of about 8:35 PM MT, Nov 30, 2026: 
-game-plan/LEAD-RULINGS.md	635	No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of two.	code marks	ne weapon is a parent of two fusions; its row's note gains: 
-game-plan/LEAD-RULINGS.md	635	reserve lines	code marks	 100%, 125% and 150% and prints the reading under a heading 
-game-plan/LEAD-RULINGS.md	635	A fusion needs both parents carried at cap; an evolved parent counts	code marks	ent of two. STATED `game-plan/GAME-PLAN-exact-rules.md` D3: 
-game-plan/LEAD-RULINGS.md	635	any recipe that needs a consumed parent is now unavailable	code marks	olved parent counts", so an evolution closes no fusion; D4: 
-game-plan/LEAD-RULINGS.md	635	Only if a recipe is actually closed; never merely because a parent evolved	code marks	`game-plan/GAME-PLAN-text.md` line 207, the key's own note: 
-game-plan/LEAD-RULINGS.md	636	frame read not yet run	code marks	as a kit fault to read (the kit lists `.1` as `not judged`, 
-game-plan/LEAD-RULINGS.md	636	All sides lack even length.	code marks	not judged`, "frame read not yet run", and `.4` as a fault, 
-game-plan/LEAD-RULINGS.md	636	The joins failed the phone-size test.	code marks	ictures. (b) `panel.frame` is listed by the kit as a fault, 
-game-plan/LEAD-RULINGS.md	637	the main button, which keeps its rivets	code marks	S-5 L15 (2) took them off the selected tab for that reason: 
-game-plan/LEAD-RULINGS.md	641	Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly	code marks	 move when a state changes are a known fault of interfaces: 
-game-plan/LEAD-RULINGS.md	641	Give the element a transparent border of the same width from the start and change only the color	code marks	v, the border property](https://css.dev/properties/border): 
-game-plan/LEAD-RULINGS.md	642	Detect the active device and swap glyphs live	code marks	and guidance (pages read through an extract, Nov 30, 2026): 
-game-plan/LEAD-RULINGS.md	642	Give glyphs their own sprite set with consistent optical size, so a round PlayStation glyph and a letter-based Xbox glyph do not change the width of the prompt bar	code marks	 2026): "Detect the active device and swap glyphs live" and 
-game-plan/LEAD-RULINGS.md	642	Clearly display corresponding gamepad button icons next to interactive UI elements	code marks	](https://h-idris.com/blog/controller-ui-navigation.html)); 
-game-plan/LEAD-RULINGS.md	642	keeping on-screen guide icons updated to match the reassigned inputs	code marks	g gamepad button icons next to interactive UI elements" and 
-game-plan/LEAD-RULINGS.md	643	Small points held for this stamp	code marks	2R-12; what was to be G2R-12 is section H of G2R-13 Part 1, 
-game-plan/LEAD-RULINGS.md	645	Set a look's name at 16 pt on up to two lines	code marks	he iPad (was 26), 42 on the computer. This is LR316's size (
-game-plan/LEAD-RULINGS.md	645	Part 1 against the paintings	code marks	eports/look_measurer_wide_phone_ipad/SUMMARY.md` (its table 
-game-plan/LEAD-RULINGS.md	645	Console: Font size should equal or exceed 26 px at 1080p	code marks	1; and it is the size asked for a screen read from a couch, 
-game-plan/LEAD-RULINGS.md	648	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	.md` (Dec 1, 2:28 AM MT). Brandon's words behind the order: 
-game-plan/LEAD-RULINGS.md	649	with no exception for the HUD	code marks	starts 5 pt from the screen's top; LR302 rules the safe box 
-game-plan/LEAD-RULINGS.md	650	The strip is what a choice is weighed against; the captions teach four words	code marks	heets the ruling names as opened by the lead. Helper lines: 
-game-plan/LEAD-RULINGS.md	650	Prioritize important content when responding to text-size changes	code marks	pple.com/design/human-interface-guidelines/typography) says 
-game-plan/LEAD-RULINGS.md	650	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
-game-plan/LEAD-RULINGS.md	651	The new treasure screens look great	his	 none; Brandon's words on these screens' paintings, Nov 28: 
-game-plan/LEAD-RULINGS.md	651	When a label is all uppercase, use sentence case	code marks	dark plate. The sentence that names a button (P2C-101 (e)): 
-game-plan/LEAD-RULINGS.md	652	it is the same act on the same shape, pick one card of a few. One form to learn.	code marks	d by the lead. The Level up's forms on the choice (P2C-22): 
-game-plan/LEAD-RULINGS.md	652	This card is the run's prize and the one moment the new weapon is shown before it is taken.	code marks	ne card of a few. One form to learn." The picture (P2C-49): 
-game-plan/LEAD-RULINGS.md	652	a card that stands alone has the screen's width free, and the weapon's picture is what the screen is for	code marks	is shown before it is taken." One card alone (P2C-115 (c)): 
-game-plan/LEAD-RULINGS.md	652	a card that changes form with the Text size is two designs to build and to keep right, for no gain to the player.	code marks	st, is 469 with 112. One form a shape at rest (P2C-84 (c)): 
-game-plan/LEAD-RULINGS.md	652	the prizes pop in, then DONE	code marks	utton now rotates in instead of appearing.`, the same page; 
-game-plan/LEAD-RULINGS.md	653	Bosses display their name then their title below that	code marks	pmwiki/pmwiki.php/Main/BossSubtitles) says of Torchlight II 
-game-plan/LEAD-RULINGS.md	653	a gray bar over their Health and shields	code marks	ss_warning 9`: Warframe marks a boss that cannot be hurt by 
-game-plan/LEAD-RULINGS.md	654	Place frequently used buttons near a player's thumb, avoiding the circular regions where players expect movement and camera input to happen	code marks	inted where LR338 sets the fixed ring on the upright phone; 
-game-plan/LEAD-RULINGS.md	654	The ideal line-break will be at a piece of punctuation like a full stop, comma or dash	code marks	sign/human-interface-guidelines/game-controls)). The break: 
-game-plan/LEAD-RULINGS.md	654	When a label is all uppercase, use sentence case	code marks	forproducts/guides/subtitles/)). `Collect` in the sentence: 
-game-plan/LEAD-RULINGS.md	655	the exact stat tags	code marks	-52 (a); P2C-68 (1)). Replaces the plan's words: line 740's 
-game-plan/LEAD-RULINGS.md	655	It goes on the list of decisions shown to him.	not his (read by the assembler), code marks	buttons change the paintings he has seen; STATED in P2C-88: 
-game-plan/LEAD-RULINGS.md	655	a list that scrolls beside 400 px of empty screen.	code marks	g names as opened by the lead. The panel's height (P2C-30): 
-game-plan/LEAD-RULINGS.md	655	The player who pauses wants the build at a glance.	code marks	de 400 px of empty screen." The Build row (P2C-52, P2C-59): 
-game-plan/LEAD-RULINGS.md	655	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	s wiki, Results](https://vampire.survivors.wiki/w/Results): 
-game-plan/LEAD-RULINGS.md	655	Total Damage	code marks	llclash.com/survivor-io-evo-skill-guide-tier-list/) names a 
-game-plan/LEAD-RULINGS.md	655	Cancel buttons are typically on the leading side of a row or at the bottom of a stack	code marks	 menu. The stacked pair (`pause 6`): MEASURED on the pages, 
-game-plan/LEAD-RULINGS.md	655	Confirming actions appear above dismissive actions	code marks	loper.apple.com/design/human-interface-guidelines/alerts)); 
-game-plan/LEAD-RULINGS.md	655	reads as a list that goes on	code marks	urvivor-io/)). The cut row (P2C-147 (j)): a row cut through 
-game-plan/LEAD-RULINGS.md	655	A control that shrinks when a player asks for larger text is a fault a player sees.	code marks	d the rider stays whole in view. A button's word (P2C-109): 
-game-plan/LEAD-RULINGS.md	656	it keeps R38's first clause, directly under the title and the header's values and never in the scrolling rows, better than a place inside the gold box	code marks	iew are those a player reads first (P2C-80 (b)). The strip: 
-game-plan/LEAD-RULINGS.md	656	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	 second step (P2C-100 (a), (b)). Vampire Survivors: STATED, 
-game-plan/LEAD-RULINGS.md	657	no peer's main menu hides a main button at the default size	code marks	ad. The doors move and the column does not scroll (P2C-81): 
-game-plan/LEAD-RULINGS.md	657	Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone	code marks	for this line). The doors keep their pictures (P2C-91 (a)): 
-game-plan/LEAD-RULINGS.md	657	the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons	code marks	and dock plate among them; Vampire Survivors does the same: 
-game-plan/LEAD-RULINGS.md	657	use them sparingly and not for labels of more than a few words	code marks	menu), read by the lead); capitals are not for long labels: 
-game-plan/LEAD-RULINGS.md	657	the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title	code marks, two	-2026-r1/typography.md)). `ABANDON` for `CONFIRM` (P2C-26): 
-game-plan/LEAD-RULINGS.md	657	a rule made for a stand-in would have to be unmade the day the piece lands	code marks	es). The stretched plate is not built around (P2C-125 (b)): 
-game-plan/LEAD-RULINGS.md	658	world map UI12-1 idea A with fog	named his, not found	 the writer's count). The map is the picture Brandon chose (
-game-plan/LEAD-RULINGS.md	658	never a centred lock panel, a hanging plaque or a parchment speech bubble	code marks	 one place (KIT-RULINGS LR-K6 point 4; the plan's line 479, 
-game-plan/LEAD-RULINGS.md	658	On the home screen, on the Battle tab, you will see the current chapter you are facing, and you can select previously beaten Chapters to replay	not his (read by the assembler), code marks	itors (STATED in `menus_b.md`, `world_map 8`): Survivor.io: 
-game-plan/LEAD-RULINGS.md	659	the found row under it	code marks	ENT on every level that holds both (P2C-112 (f), which ends 
-game-plan/LEAD-RULINGS.md	659	a small round token base	code marks	 68, taken by P2C-143 (c)). The base, as painted in UI71-1, 
-game-plan/LEAD-RULINGS.md	659	Every boss has a unique portrait shown at the top of the Spire map	code marks	. Slay the Spire shows where its boss waits from the start: 
-game-plan/LEAD-RULINGS.md	661	one active list at a time	code marks	e columns fall, and `game-plan/SCREENS-menus.md` line 502's 
-game-plan/LEAD-RULINGS.md	661	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward. Vampire Survivors does the same: 
-game-plan/LEAD-RULINGS.md	661	When you click on a locked character, it should say below whats needed to unlock them	code marks	w/Character), read by the menus_c drafter); `stable 1` adds 
-game-plan/LEAD-RULINGS.md	661	Nine mounts are a collection, and it reads as one only when all nine stand in view.	code marks	ideways phone, 3.5 on the iPad, under five on the computer; 
-game-plan/LEAD-RULINGS.md	661	what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.	code marks	en all nine stand in view." Why the foot bar (P2C-136 (b)): 
-game-plan/LEAD-RULINGS.md	661	the mount turns, and a figure that changed size with its facing would be wrong.	code marks	unt stood 359.5 px wide in a stall of 1,112; a box, because 
-game-plan/LEAD-RULINGS.md	661	the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.	code marks	s facing would be wrong." Mount won (`mount_won stable 8`): 
-game-plan/LEAD-RULINGS.md	662	There is no touch rectangle test on the computer	code marks	e 73 from the iPad's touch row of 52 pt times 1.40 and says 
-game-plan/LEAD-RULINGS.md	663	a button that vanishes makes the view jump and hides where the action is; a dead button with its reason beside it is the plainer pattern, and it is what the paintings show when gold is short	code marks	, P2C-147, P2C-151, P2C-153). The price on the plate (N11): 
-game-plan/LEAD-RULINGS.md	663	If a PowerUp is not bought or fully upgraded, then there will be an option to buy or upgrade it	code marks	mpetitors (`store 3`): the Vampire Survivors wiki says only 
-game-plan/LEAD-RULINGS.md	663	accompanied by explanations of why they are currently unavailable	code marks	ig_troubler/)); practice, disabled features are shown muted 
-game-plan/LEAD-RULINGS.md	663	where a camera hole can lie	code marks	tus-bar-dimensions)); P2C-141 (e) brings it inside the box, 
-game-plan/LEAD-RULINGS.md	663	don't make nonclickable items look like buttons	code marks	ing; STATED, a search excerpt, the page not opened in full: 
-game-plan/LEAD-RULINGS.md	664	Competitors: UNKNOWN, not fetched for this; nothing here rests on them.	code marks	is higher than the built one (mean 163.8 against 154.3 pt); 
-game-plan/LEAD-RULINGS.md	664	Items cut off by a fade read as 'more of the same'	code marks	b-guidance/guides/ui-atoms/scrollability-affordance-hints): 
-game-plan/LEAD-RULINGS.md	664	works on any background	code marks	Items cut off by a fade read as 'more of the same'"; a mask 
-game-plan/LEAD-RULINGS.md	664	a visual indicator that more tabs are available off screen	code marks	esign](https://m2.material.io/design/components/tabs.html): 
-game-plan/LEAD-RULINGS.md	664	include weapons, passive items, pickups, relics, and arcanas	code marks	rt 2 (`menus_c.md`): its Collection is one menu whose items 
-game-plan/LEAD-RULINGS.md	664	on the background of a stage that they are from	code marks	.survivors.wiki/w/Collection)); its Bestiary shows an enemy 
-game-plan/LEAD-RULINGS.md	664	persistently highlight the current selection	code marks	(https://vampire.survivors.wiki/w/Bestiary)). A split view: 
-game-plan/LEAD-RULINGS.md	665	No painting shows an off toggle on any shape in either round	code marks	ts, as the Codex paints it. The off switch (P2C-131 (a) 8): 
-game-plan/LEAD-RULINGS.md	665	opens a view	code marks	t open a view are painted as iron buttons, so one look says 
-game-plan/LEAD-RULINGS.md	665	Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)	code marks, two	rs the rulings say of this screen only, of the slider rows: 
-game-plan/LEAD-RULINGS.md	667	while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so	code marks, two	ays_phone`. The frame as a stand-in: STATED in P2C-147 (o), 
+game-plan/LEAD-RULINGS.md	636	No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of two.	code marks	ne weapon is a parent of two fusions; its row's note gains: 
+game-plan/LEAD-RULINGS.md	636	reserve lines	code marks	 100%, 125% and 150% and prints the reading under a heading 
+game-plan/LEAD-RULINGS.md	636	A fusion needs both parents carried at cap; an evolved parent counts	code marks	ent of two. STATED `game-plan/GAME-PLAN-exact-rules.md` D3: 
+game-plan/LEAD-RULINGS.md	636	any recipe that needs a consumed parent is now unavailable	code marks	olved parent counts", so an evolution closes no fusion; D4: 
+game-plan/LEAD-RULINGS.md	636	Only if a recipe is actually closed; never merely because a parent evolved	code marks	`game-plan/GAME-PLAN-text.md` line 207, the key's own note: 
+game-plan/LEAD-RULINGS.md	637	frame read not yet run	code marks	as a kit fault to read (the kit lists `.1` as `not judged`, 
+game-plan/LEAD-RULINGS.md	637	All sides lack even length.	code marks	not judged`, "frame read not yet run", and `.4` as a fault, 
+game-plan/LEAD-RULINGS.md	637	The joins failed the phone-size test.	code marks	ictures. (b) `panel.frame` is listed by the kit as a fault, 
+game-plan/LEAD-RULINGS.md	638	the main button, which keeps its rivets	code marks	S-5 L15 (2) took them off the selected tab for that reason: 
+game-plan/LEAD-RULINGS.md	642	Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly	code marks	 move when a state changes are a known fault of interfaces: 
+game-plan/LEAD-RULINGS.md	642	Give the element a transparent border of the same width from the start and change only the color	code marks	v, the border property](https://css.dev/properties/border): 
+game-plan/LEAD-RULINGS.md	643	Detect the active device and swap glyphs live	code marks	and guidance (pages read through an extract, Nov 30, 2026): 
+game-plan/LEAD-RULINGS.md	643	Give glyphs their own sprite set with consistent optical size, so a round PlayStation glyph and a letter-based Xbox glyph do not change the width of the prompt bar	code marks	 2026): "Detect the active device and swap glyphs live" and 
+game-plan/LEAD-RULINGS.md	643	Clearly display corresponding gamepad button icons next to interactive UI elements	code marks	](https://h-idris.com/blog/controller-ui-navigation.html)); 
+game-plan/LEAD-RULINGS.md	643	keeping on-screen guide icons updated to match the reassigned inputs	code marks	g gamepad button icons next to interactive UI elements" and 
+game-plan/LEAD-RULINGS.md	644	Small points held for this stamp	code marks	2R-12; what was to be G2R-12 is section H of G2R-13 Part 1, 
+game-plan/LEAD-RULINGS.md	646	Set a look's name at 16 pt on up to two lines	code marks	he iPad (was 26), 42 on the computer. This is LR316's size (
+game-plan/LEAD-RULINGS.md	646	Part 1 against the paintings	code marks	eports/look_measurer_wide_phone_ipad/SUMMARY.md` (its table 
+game-plan/LEAD-RULINGS.md	646	Console: Font size should equal or exceed 26 px at 1080p	code marks	1; and it is the size asked for a screen read from a couch, 
+game-plan/LEAD-RULINGS.md	649	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	.md` (Dec 1, 2:28 AM MT). Brandon's words behind the order: 
+game-plan/LEAD-RULINGS.md	650	with no exception for the HUD	code marks	starts 5 pt from the screen's top; LR302 rules the safe box 
+game-plan/LEAD-RULINGS.md	651	A number that stands beside a state tag reads as that tag's count	code marks	names as opened by the lead. The cap leaves the rim because 
+game-plan/LEAD-RULINGS.md	651	a hint that changes its place between hands has to be looked for each time	code marks	ves on every card and not only where a row is short because 
+game-plan/LEAD-RULINGS.md	651	so nothing is told less	code marks	 for `New`: the rank line under the name still reads `New`, 
+game-plan/LEAD-RULINGS.md	651	The strip is what a choice is weighed against; the captions teach four words	code marks	ew`, "so nothing is told less" (P2C-156 (b)). Helper lines: 
+game-plan/LEAD-RULINGS.md	651	Prioritize important content when responding to text-size changes	code marks	pple.com/design/human-interface-guidelines/typography) says 
+game-plan/LEAD-RULINGS.md	651	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
+game-plan/LEAD-RULINGS.md	652	The new treasure screens look great	his	 none; Brandon's words on these screens' paintings, Nov 28: 
+game-plan/LEAD-RULINGS.md	652	When a label is all uppercase, use sentence case	code marks	dark plate. The sentence that names a button (P2C-101 (e)): 
+game-plan/LEAD-RULINGS.md	653	Evolution and fusion reveal can likewise be skipped to summary. Continue from the reveal is visual only.	code marks	at rest and `CONTINUE` leaves; this changes exact rules D7 (
+game-plan/LEAD-RULINGS.md	653	Known items	code marks	, 1 on Fusion, none on Evolution (each screen's `RULES.md`, 
+game-plan/LEAD-RULINGS.md	653	it is the same act on the same shape, pick one card of a few. One form to learn.	code marks	d by the lead. The Level up's forms on the choice (P2C-22): 
+game-plan/LEAD-RULINGS.md	653	A step of 1.5 pt is not seen; a head that changes its height between two moments is.	code marks	 few. One form to learn." The head's fourth step (P2C-140): 
+game-plan/LEAD-RULINGS.md	653	the mount's own cut-out beside the line says which mount gains, which a wing does not	code marks	 its height between two moments is." No wing (P2C-131 (d)): 
+game-plan/LEAD-RULINGS.md	653	This card is the run's prize and the one moment the new weapon is shown before it is taken.	code marks	 mount gains, which a wing does not". The picture (P2C-49): 
+game-plan/LEAD-RULINGS.md	653	a card that stands alone has the screen's width free, and the weapon's picture is what the screen is for	code marks	is shown before it is taken." One card alone (P2C-115 (c)): 
+game-plan/LEAD-RULINGS.md	653	a card that changes form with the Text size is two designs to build and to keep right, for no gain to the player.	code marks	16 at the snapshot). One form a shape at rest (P2C-84 (c)): 
+game-plan/LEAD-RULINGS.md	653	the prizes pop in, then DONE	code marks	utton now rotates in instead of appearing.`, the same page; 
+game-plan/LEAD-RULINGS.md	655	Known items	code marks	d by the writer. What is wrong on them is each `RULES.md`'s 
+game-plan/LEAD-RULINGS.md	655	Place frequently used buttons near a player's thumb, avoiding the circular regions where players expect movement and camera input to happen	code marks	inted where LR338 sets the fixed ring on the upright phone; 
+game-plan/LEAD-RULINGS.md	655	The ideal line-break will be at a piece of punctuation like a full stop, comma or dash	code marks	sign/human-interface-guidelines/game-controls)). The break: 
+game-plan/LEAD-RULINGS.md	655	When a label is all uppercase, use sentence case	code marks	forproducts/guides/subtitles/)). `Collect` in the sentence: 
+game-plan/LEAD-RULINGS.md	656	the exact stat tags	code marks	), (g), P2C-190 (h)). Replaces the plan's words: line 740's 
+game-plan/LEAD-RULINGS.md	656	It goes on the list of decisions shown to him.	not his (read by the assembler), code marks	buttons change the paintings he has seen; STATED in P2C-88: 
+game-plan/LEAD-RULINGS.md	656	made for Brandon and his to turn	not his (read by the assembler), code marks	sions shown to him." The gold rim of a final form is a pick 
+game-plan/LEAD-RULINGS.md	656	The player who pauses wants the build at a glance.	code marks	rafts/P2C-194-LETTERS.md`). The Build row (P2C-52, P2C-59): 
+game-plan/LEAD-RULINGS.md	656	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	s wiki, Results](https://vampire.survivors.wiki/w/Results): 
+game-plan/LEAD-RULINGS.md	656	Total Damage	code marks	llclash.com/survivor-io-evo-skill-guide-tier-list/) names a 
+game-plan/LEAD-RULINGS.md	656	Cancel buttons are typically on the leading side of a row or at the bottom of a stack	code marks	 menu. The stacked pair (`pause 6`): MEASURED on the pages, 
+game-plan/LEAD-RULINGS.md	656	Confirming actions appear above dismissive actions	code marks	loper.apple.com/design/human-interface-guidelines/alerts)); 
+game-plan/LEAD-RULINGS.md	656	both swap the icon and one of them changes the rank marks to a single mark of another colour	code marks	anks and is never offered. STATED there of the competitors: 
+game-plan/LEAD-RULINGS.md	656	the player who stops wants to see what health is left, and the Pause's numbers plate does not carry it.	code marks	its list of rulings. The HUD under the panel (P2C-188 (b)): 
+game-plan/LEAD-RULINGS.md	657	it keeps R38's first clause, directly under the title and the header's values and never in the scrolling rows, better than a place inside the gold box	code marks	iew are those a player reads first (P2C-80 (b)). The strip: 
+game-plan/LEAD-RULINGS.md	657	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	 second step (P2C-100 (a), (b)). Vampire Survivors: STATED, 
+game-plan/LEAD-RULINGS.md	659	For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog	his	 the writer's count). The map is the picture Brandon chose (
+game-plan/LEAD-RULINGS.md	660	the found row under it	code marks	ENT on every level that holds both (P2C-112 (f), which ends 
+game-plan/LEAD-RULINGS.md	660	Every boss has a unique portrait shown at the top of the Spire map	code marks	. Slay the Spire shows where its boss waits from the start: 
+game-plan/LEAD-RULINGS.md	663	There is no touch rectangle test on the computer	code marks	e 73 from the iPad's touch row of 52 pt times 1.40 and says 
+game-plan/LEAD-RULINGS.md	664	a dead button with its reason beside it is the plainer pattern, and it is what the paintings show when gold is short	code marks	TES.md`), which P2C-194 lays. The price on the plate (N11): 
+game-plan/LEAD-RULINGS.md	664	If a PowerUp is not bought or fully upgraded, then there will be an option to buy or upgrade it	code marks	mpetitors (`store 3`): the Vampire Survivors wiki says only 
+game-plan/LEAD-RULINGS.md	664	accompanied by explanations of why they are currently unavailable	code marks	ig_troubler/)); practice, disabled features are shown muted 
+game-plan/LEAD-RULINGS.md	664	where a camera hole can lie	code marks	tus-bar-dimensions)); P2C-141 (e) brings it inside the box, 
+game-plan/LEAD-RULINGS.md	664	don't make nonclickable items look like buttons	code marks	ing; STATED, a search excerpt, the page not opened in full: 
+game-plan/LEAD-RULINGS.md	665	three tabs do not hold between their rivets in one row of 361 pt at the phones' floor of 15 pt	code marks	 the writer's mail and the pictures its ruling names. Tabs: 
+game-plan/LEAD-RULINGS.md	665	accepted	code marks	 pt"; the two rows, seen by the lead on the built Bestiary: 
+game-plan/LEAD-RULINGS.md	665	Items cut off by a fade read as 'more of the same'	code marks	b-guidance/guides/ui-atoms/scrollability-affordance-hints): 
+game-plan/LEAD-RULINGS.md	665	a visual indicator that more tabs are available off screen	code marks	esign](https://m2.material.io/design/components/tabs.html): 
+game-plan/LEAD-RULINGS.md	665	include weapons, passive items, pickups, relics, and arcanas	code marks	rt 2 (`menus_c.md`): its Collection is one menu whose items 
+game-plan/LEAD-RULINGS.md	665	on the background of a stage that they are from	code marks	.survivors.wiki/w/Collection)); its Bestiary shows an enemy 
+game-plan/LEAD-RULINGS.md	665	persistently highlight the current selection	code marks	(https://vampire.survivors.wiki/w/Bestiary)). A split view: 
+game-plan/LEAD-RULINGS.md	668	both stand at the foot	code marks	_phone`. No rise: STATED in P2C-162 (a), seen side by side, 
+game-plan/LEAD-RULINGS.md	668	while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so	code marks, two	 the foot". The frame as a stand-in: STATED in P2C-147 (o), 
+game-plan/LEAD-RULINGS.md	668	so that its words meet 4.5 to 1 by measure	code marks	N and says so". The legend's ground: STATED in P2C-183 (d), 
+game-plan/LEAD-RULINGS.md	668	since it lies on the dim	code marks	unds: STATED in the lead's mail of 7:45 PM MT, Dec 1, 2026, 
+game-plan/LEAD-RULINGS.md	674	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.	his	ules nothing by itself. HIS, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/LEAD-RULINGS.md	675	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.	his	gs carry no link. His words, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/PACKS.md	18	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	HIS, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/PACKS.md	24	after V one is finished and the showcase video has been approved in the Slack channel	his	content is thought up. HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/PACKS.md	25	I don't want people to have to pay to play the game	his	- Nobody pays to play. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/PACKS.md	26	They're a choice	his	packs too (P2C-184 c). HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/PACKS.md	27	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	- Pictures first. HIS, Nov 27, 2026: 
+game-plan/PACKS.md	33	already built and ready	his	es where a pack is bought are planned now, so that they are 
+game-plan/PACKS.md	34	We won't be including that in the showcase	his	| The pages are not in the showcase | HIS: 
+game-plan/PACKS.md	35	as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	e is approved, so that content can be made and added | HIS: 
+game-plan/PACKS.md	40	already built and ready	his	| How 
+game-plan/PACKS.md	73	already built and ready	his	What 
+game-plan/PACKS.md	94	They're a choice	his	 struck price. HIS, Dec 1, 2026, about 10:29 AM MT, of ads: 
+game-plan/PACKS.md	197	I don't want people to have to pay to play the game	his	is whole without them. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/PACKS.md	400	after V one is finished and the showcase video has been approved in the Slack channel	his	ce, at his brainstorm. HIS, Dec 1, 2026, about 10:29 AM MT: 
 game-plan/README.md	7	Looks great to me! Let's get to work on this	his	ISIONS.md`) and answered at about 3:48 PM MT, Nov 29, 2026: 
-game-plan/README.md	19	Do you have a plan for the game?	his	- 
-game-plan/README.md	20	if we don't have a finalized plan in place, I say we take the time right now and go ahead and get that done. Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	- 
-game-plan/README.md	21	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress.	his	- 
-game-plan/README.md	22	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- 
-game-plan/README.md	26	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- 
-game-plan/README.md	127	Pick the Recommended view size for the Round 5 run screens	his	 of about 12:24 PM MT, Nov 29, 2026, in the reference chat: 
+game-plan/README.md	11	OK, well just keep working until you're finished and let me know when that is. You're doing great!	his	about 12:30 AM MT, Nov 30, and of about 8:35 PM MT, Nov 30: 
+game-plan/README.md	21	Do you have a plan for the game?	his	- 
+game-plan/README.md	22	if we don't have a finalized plan in place, I say we take the time right now and go ahead and get that done. Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	- 
+game-plan/README.md	23	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress.	his	- 
+game-plan/README.md	24	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- 
+game-plan/README.md	28	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- 
+game-plan/README.md	136	Pick the Recommended view size for the Round 5 run screens	his	 of about 12:24 PM MT, Nov 29, 2026, in the reference chat: 
 game-plan/SCREENS-menus.md	48	Dusk Knight	short, found	STATED: Brandon picked 
 game-plan/SCREENS-menus.md	48	I like that the levels you haven't unlocked yet are in fog	his	 (PLAN.md, Name). Later that day, about 5:20 PM MT, he said 
 game-plan/SCREENS-menus.md	48	For the store, I might prefer a layout B	his	ke that the levels you haven't unlocked yet are in fog" and 
@@ -236,116 +248,19 @@ game-plan/SPINE.md	153	Everything is just something step and they don't all appl
 game-plan/SPINE.md	167	I might prefer a layout B	his	ution, fusion and the evolved card: UI14. Store: UI16; HIS: 
 game-plan/SPINE.md	168	look great	short, found	 red). Effects FX4 to FX7 and mutation pictures MU5 to MU10 
 game-plan/SPINE.md	180	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	
-game-plan/STORES.md	8	Read by me	code marks	- STATED: a page says it. The page is linked by its name. 
-game-plan/STORES.md	8	Read by the checker	code marks	e" means this file's writer opened the page on Dec 1, 2026. 
-game-plan/STORES.md	8	STATED by players	code marks	ned the page on Dec 1, 2026 and this file's writer did not. 
-game-plan/STORES.md	17	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	e it part of the plan. HIS, Dec 1, 2026, about 10:16 AM MT: 
-game-plan/STORES.md	22	No, I do not have paid developer account so I'd have to purchase one.	his	developer account yet. HIS, Dec 1, 2026, about 10:21 AM MT: 
-game-plan/STORES.md	23	I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route	his	ncluded, in his words. HIS, Dec 1, 2026, about 10:21 AM MT: 
-game-plan/STORES.md	24	I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs	his	ds and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: 
-game-plan/STORES.md	25	ads are completely optional if they die they don't have to watch it.	his	- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: 
-game-plan/STORES.md	26	I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.	his	does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: 
-game-plan/STORES.md	27	after V one is finished and the showcase video has been approved in the Slack channel	his	 are thought up later. HIS, Dec 1, 2026, about 10:29 AM MT: 
-game-plan/STORES.md	48	Perplexity AI	code marks	ount this work runs in is a member seat of the organisation 
-game-plan/STORES.md	52	Websites served in an iOS app	code marks	- Apple's guideline 4.2. Apple names 
-game-plan/STORES.md	80	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	- Google's page adds: 
-game-plan/STORES.md	81	If you monetize on Google Play, Google displays your full address.	code marks	ersonal account has one more line on Google's account page: 
-game-plan/STORES.md	100	Showcase chat	code marks	spent before the shell has been measured on his own phones. 
-game-plan/STORES.md	100	Store chat	not his (read by the assembler), code marks	"Showcase chat" is the build chat that builds the showcase. 
-game-plan/STORES.md	137	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks	 is signed (P2C-157 a). Android installs no unsigned build: 
-game-plan/STORES.md	138	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks	by nobody here). The debug key is no store key in any case: 
-game-plan/STORES.md	139	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two	l`, named in `signingConfigs {}` of `build.gradle.kts`, and 
-game-plan/STORES.md	140	Before you can run your app on a device, you must enable USB debugging on your device.	code marks	w it reaches his phone: by adb from a computer (P2C-157 b). 
-game-plan/STORES.md	140	macOS: No additional configuration required.	code marks	oper.android.com/build/building-cmdline)). On the computer: 
-game-plan/STORES.md	140	Windows: Install a USB driver for ADB (if applicable).	code marks	omputer: "macOS: No additional configuration required." and 
-game-plan/STORES.md	141	Apps installed using ADB won't require verification.	code marks	 when its developer verification reaches the United States. 
-game-plan/STORES.md	141	No, there are no changes to how ADB works.	code marks	 "Apps installed using ADB won't require verification." and 
-game-plan/STORES.md	141	will be in effect on March 1, 2027	code marks	id.com/blog/posts/android-developer-verification-2027)) and 
-game-plan/STORES.md	142	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks	e and open it. It works today after the phone's own opt-in: 
-game-plan/STORES.md	142	There is a one-time, one-day wait	code marks	less the phone's advanced flow was switched on a day ahead: 
-game-plan/STORES.md	177	Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.	code marks	line 2.5.19, read on the page by me with that number, says: 
-game-plan/STORES.md	177	not on offer	code marks	ot drawn. The one implementation behind the doorway answers 
-game-plan/STORES.md	215	both baselines	not his (read by the assembler), code marks	vorio/comments/1eacznl/which_engine_does_it_use/)). So S5's 
-game-plan/STORES.md	232	If you monetize on Google Play, Google displays your full address.	code marks	e, country and developer email; and Google's next sentence: 
-game-plan/STORES.md	233	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	| Google Play: changing later | Google's sentence 
-game-plan/STORES.md	237	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	A third way (P2C-146 b). Google's page says: 
-game-plan/STORES.md	240	If you monetize on Google Play, Google displays your full address.	code marks	still a personal one, and Google's account page says of it: 
-game-plan/STORES.md	249	If you monetize on Google Play, Google displays your full address.	code marks	- Google says it in two places. 
-game-plan/STORES.md	249	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks	/googleplay/android-developer/answer/13628312?hl=en)). And: 
-game-plan/STORES.md	250	if your app is paid or if you have in-app purchases or subscriptions	code marks	 on Google's forum answer both ways. One: the address shows 
-game-plan/STORES.md	250	Advertising will be counted as monetisation too	code marks	/googleplay/android-developer/thread/471006867/)). Another: 
-game-plan/STORES.md	251	ad-sponsored apps	code marks	 second road to a shown address. Google's trader page names 
-game-plan/STORES.md	251	may consider	code marks	 apps" as an example of being paid, in a list the developer 
-game-plan/STORES.md	251	Google cannot evaluate your business activities or provide legal determinations of your trader status.	code marks	e developer "may consider", and leaves the judgment to him: 
-game-plan/STORES.md	251	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	roid-developer/answer/17594752?hl=en)). The same page says: 
-game-plan/STORES.md	253	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks	shows what Google's sentence names, whatever the answer is: 
-game-plan/STORES.md	254	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	UNKNOWN for an account made today (P2C-158 b). The sentence 
-game-plan/STORES.md	254	Creating a new target account requires a US$25 registration fee.	code marks	loper/answer/14177239?hl=en)). Google's transfer page says: 
-game-plan/STORES.md	254	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks	 new target account requires a US$25 registration fee." and 
-game-plan/STORES.md	254	Test groups (open, closed, internal test, and internal sharing) do not transfer between accounts.	code marks	6230247?hl=en)). What the page also states of any transfer: 
-game-plan/STORES.md	254	After transferring your apps, update all ad SDK integrations in your APK files to make sure ad traffic attributes correctly to the target account.	code marks	, and internal sharing) do not transfer between accounts."; 
-game-plan/STORES.md	254	support can refund the registration fee for the original account	code marks	re ad traffic attributes correctly to the target account."; 
-game-plan/STORES.md	254	support reviews and responds to transfer requests within two business days	code marks	 refund the registration fee for the original account"; and 
-game-plan/STORES.md	259	To monetize apps on Google Play, you must create a merchant account.	code marks	he lead's inference, P2C-158 f). The account page also says 
-game-plan/STORES.md	259	paid apps or in-app purchases	code marks	eveloper/answer/13628312?hl=en)), and the second page names 
-game-plan/STORES.md	261	acting for purposes relating to their trade, business, craft or profession	code marks	Is he a trader. Google's words: a trader is anyone 
-game-plan/STORES.md	269	Annual report ... No fee	code marks	 showed the legislature's own file of the same chapter with 
-game-plan/STORES.md	270	Use this tool to get an EIN directly from the IRS in minutes for free.	code marks	the company gets its tax number (EIN) from the IRS, online: 
-game-plan/STORES.md	270	If you are creating a corporation or LLC, form your entity through the secretary of state before you apply for an EIN.	code marks	y from the IRS in minutes for free." The state comes first: 
-game-plan/STORES.md	272	Consider consulting a legal or tax professional.	code marks	- The state itself says: 
-game-plan/STORES.md	278	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks	eed may not help with Apple. Apple's words on its own wait: 
-game-plan/STORES.md	287	As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains all ownership rights in Input and (ii) owns all Output.	code marks	- STATED, the ownership sentence whole: 
-game-plan/STORES.md	288	Images generated through our service by users in Free and individual Pro and Max plans are for personal, non-commercial use only.	code marks	- STATED, the pictures page, both sentences whole: 
-game-plan/STORES.md	288	Users on Enterprise Pro and Enterprise Max plans can use images generated with Perplexity for commercial purposes.	code marks	d Max plans are for personal, non-commercial use only." and 
-game-plan/STORES.md	328	you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.	code marks	- STATED, Apple: in those regions 
-game-plan/STORES.md	329	Google Play doesn't mandate the use of these features.	code marks	- STATED, Google: 
-game-plan/STORES.md	355	macOS Tahoe 26.6 or later	code marks	- Xcode 27 needs 
-game-plan/STORES.md	356	You need to configure your first Xcode Cloud workflow in Xcode.	code marks	oper.apple.com/xcode-cloud/)). Its start still needs Xcode: 
-game-plan/STORES.md	427	must lead to actual contact information (legal address, email address, telephone number), as may be required by local law	code marks	| Support | A support web address, required. It 
-game-plan/STORES.md	447	If your app’s user interface is consistent across multiple device sizes and localizations, you only need to provide screenshots for the highest required resolution.	code marks	- The page also says: 
-game-plan/STORES.md	448	2752 x 2064 pixels (landscape)	code marks	- The iPad's are captured sideways, at 2752 by 2064 px: 
-game-plan/STORES.md	456	Screenshots should match your game's primary supported orientation.	code marks	 on Google Play: Google says two things. Its Help page puts 
-game-plan/STORES.md	456	or both	code marks	) and lets a phone set hold upright pictures, sideways ones 
-game-plan/STORES.md	456	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks	oper/answer/9866151?hl=en)). Its blog of Nov 18, 2026 says: 
-game-plan/STORES.md	459	Depending on the orientation of your screenshots, the first one to three images will appear in search results when no app preview is available	code marks	t the orientation decides how many pictures show in search: 
-game-plan/STORES.md	463	Highly recommended	code marks	- Google's words, under 
-game-plan/STORES.md	463	To be eligible for recommendations in formats that use screenshots, the following guidelines are a requirement	code marks	- Google's words, under "Highly recommended": 
-game-plan/STORES.md	463	at least three 16:9 landscape screenshots (minimum 1920x1080px) or three 9:16 portrait screenshots (minimum 1080x1920px)	code marks	 the following guidelines are a requirement", and for games 
-game-plan/STORES.md	466	or	short, found	 withdrawn (P2C-157 c). Google's line joins the two sets by 
-game-plan/STORES.md	468	Use a 16:9 aspect ratio for landscape	code marks	e Google's form asks at that time. Today its Help page says 
-game-plan/STORES.md	474	for any app using the iOS 27.1 SDK or later	code marks	ey are required is worded in two ways. The screenshot page: 
-game-plan/STORES.md	475	Screenshots should match your game's primary supported orientation.	code marks	reen at 16:10 or 10:16; each side between 960 and 3,840 px; 
-game-plan/STORES.md	478	should	short, found	s. Whether Google's form does is UNKNOWN: its sentence says 
-game-plan/STORES.md	489	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks	- The doubt on GitHub. Its own page says GitHub Pages 
-game-plan/STORES.md	490	in our sole discretion	code marks	 pages do not do, and it lets Cloudflare end a free service 
-game-plan/STORES.md	490	For personal or hobby projects that aren't business-critical.	code marks	are.com/terms/)). Its plans page describes the Free plan as 
-game-plan/STORES.md	520	The first store release adds the optional ad.	not his (read by the assembler), code marks	randon on Dec 1, 2026, between about 10:25 and 10:29 AM MT: 
-game-plan/STORES.md	544	typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours	code marks	| Apple | A submission | 
-game-plan/STORES.md	546	Review usually takes seven days or less, but can occasionally take longer.	code marks	| Google | The request of a personal account to go public | 
-game-plan/STORES.md	547	review times of up to seven days or longer in exceptional cases	code marks	| Google | An app or update | 
-game-plan/STORES.md	548	Reviews typically take 2-3 days, but in some cases we may require more time	code marks	| The ad network | The published app | 
-game-plan/STORES.md	552	You can fix the issue and resubmit, or you can submit an appeal.	code marks	r an app or an update that is rejected, Google's page says: 
-game-plan/STORES.md	552	App rejected	code marks	le.com/googleplay/android-developer/answer/9859751?hl=en)). 
-game-plan/STORES.md	558	Your app should include features, content, and UI that elevate it beyond a repackaged website.	code marks	| Apple 4.2, Minimum Functionality | 
-game-plan/STORES.md	559	Apps should be self-contained in their bundles	code marks	| Apple 2.5.2 | 
-game-plan/STORES.md	561	Don’t include any hidden, dormant, or undocumented features in your app	code marks	| Apple 2.5.19 (the number as the page gives it) | 
-game-plan/STORES.md	564	Don’t simply copy the latest popular app on the App Store	code marks	| Apple 4.1, Copycats | 
-game-plan/STORES.md	565	Don’t submit apps that are indistinguishable from what's already widely available.	code marks	| Apple 4.3(b), Spam | 
-game-plan/STORES.md	566	owns or has licensed the intellectual property	code marks	| Apple 5.2.1 | Sent in by whoever 
-game-plan/STORES.md	587	ads are completely optional if they die they don't have to watch it.	his	HIS, Dec 1, 2026, about 10:25 AM MT: 
-game-plan/STORES.md	597	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	ir labels (P2C-142 e): HIS, Dec 1, 2026, about 10:29 AM MT: 
-game-plan/STORES.md	630	picture first	code marks	The words it adds. Every row is PROPOSAL and 
-game-plan/STORES.md	630	we have to get reference photos on the visuals before we approve them and that means the UI	his	 PROPOSAL and "picture first": by his rule of Nov 27, 2026 (
-game-plan/STORES.md	662	When your earnings reach the verification threshold, you are required to: Verify your identity. Verify your address.	code marks	- Proof of who he is. 
-game-plan/STORES.md	665	Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment that month.	code marks	- Tax. 
-game-plan/STORES.md	687	Cloud backup and restore can be performed using a single device	code marks	age was read for it). On Android the page for testing says: 
-game-plan/STORES.md	698	To express a preferred minimum size of your scene’s content, use `UISceneSizeRestrictions`.	code marks, two	erred least window of 400 by 820 pt (LR515). Apple's words: 
-game-plan/STORES.md	698	The `UISceneSizeRestrictions` object does not prohibit other resizing behavior like rotation.	code marks, two	f your scene’s content, use `UISceneSizeRestrictions`." and 
-game-plan/STORES.md	712	after V one is finished and the showcase video has been approved in the Slack channel	his	. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up 
-game-plan/STORES.md	733	nothing paid sells gold, strength or a shortcut	code marks	s starting line of this morning, his to change (P2C-146 h): 
-game-plan/STORES.md	744	read by me	code marks	Soonest first. Each is STATED on the page named; 
-game-plan/STORES.md	755	will be in effect	code marks	| March 1, 2027 | Android developer verification 
-game-plan/STORES.md	855	no ads	code marks	| `GAME-PLAN-systems.md`, 
+game-plan/STORES.md	18	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	e it part of the plan. HIS, Dec 1, 2026, about 10:16 AM MT: 
+game-plan/STORES.md	23	No, I do not have paid developer account so I'd have to purchase one.	his	developer account yet. HIS, Dec 1, 2026, about 10:21 AM MT: 
+game-plan/STORES.md	24	I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route	his	ncluded, in his words. HIS, Dec 1, 2026, about 10:21 AM MT: 
+game-plan/STORES.md	25	I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs	his	ds and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	26	ads are completely optional if they die they don't have to watch it.	his	- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	27	I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.	his	does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	28	after V one is finished and the showcase video has been approved in the Slack channel	his	 are thought up later. HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	29	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	re not in the showcase. HIS, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/STORES.md	614	ads are completely optional if they die they don't have to watch it.	his	HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	624	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	ir labels (P2C-142 e): HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	657	we have to get reference photos on the visuals before we approve them and that means the UI	his	 PROPOSAL and `picture first`: by his rule of Nov 27, 2026 (
+game-plan/STORES.md	744	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	HIS, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/STORES.md	749	after V one is finished and the showcase video has been approved in the Slack channel	his	it for his brainstorm. HIS, Dec 1, 2026, about 10:29 AM MT: 
 game-plan/boss-cards/LA7-gloaming-glade.md	7	of course we would have to make some new enemies/bosse for those areas	his	Brandon added this land on Nov 28, 2026 and wrote 
 game-plan/boss-cards/LA7-gloaming-glade.md	7	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	om it alone, because he asked for the attacks to be planned 
 game-plan/boss-cards/LA8-dawnreach-terrace.md	7	I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	Brandon set the bar for this work on Nov 28, 2026: 
@@ -382,33 +297,33 @@ game-plan/rulings/LR487.md	289	(LR488 (6): 26 px)	code marks	t step of LR493 (P2
 game-plan/rulings/LR487.md	289	11 pt	code marks	n the two phones, 16 pt on the iPad, 26 px on the computer; 
 game-plan/rulings/LR487.md	297	spare padding down to 8 pt	code marks	ction 11 and third list point 20 (e) quote G2R-6 point 3 as 
 game-plan/rulings/LR487.md	297	spare padding down to the frame's band plus 2 pt, never under 8 pt	code marks	3 as "spare padding down to 8 pt"; the amended words stand, 
-game-plan/rulings/LR487.md	305	one step or less	code marks	(Changed by LR489 (P2C-109 (a)): point 16's 
-game-plan/rulings/LR487.md	313	a group keeps its icons while the words step	code marks	xt size.) (P2C-134 (b): P2C-111 (g) quotes correction 15 as 
-game-plan/rulings/LR487.md	313	the cap to the seat first, then the word down to 0.72, the icons off only after that	code marks	ds step"; that is the lead's paraphrase, and answer 5 reads 
-game-plan/rulings/LR487.md	345	beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen	not his (read by the assembler), code marks	STATED: LR231's gate (
-game-plan/rulings/LR487.md	345	we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	are painted again, not the screen"). Brandon, Nov 27, 2026: 
-game-plan/rulings/LR487.md	345	that way… our agent isn't just guessing.	named his, not found	cosmetics, the mounts, the weapons." Brandon, Nov 28, 2026: 
-game-plan/rulings/LR487.md	359	Console: Font size should equal or exceed 26 px at 1080p	code marks	x also meets the size asked for a screen read from a couch: 
-game-plan/rulings/LR487.md	369	No banner plate anywhere: titles are gold words on the panel, seal lapping the top edge 17 to 27 pt	code marks	Point 20: MEASURED by the upright menus measurer: 
-game-plan/rulings/LR487.md	377	Characters that are locked have their selection icon entirely colored blue-gray	code marks	uettes (`UI78-3_m1 take 2`). Competitors: Vampire Survivors 
-game-plan/rulings/LR487.md	383	Reroll, Banish and Hold use charges. Skip is free.	code marks	our carries the rule the lesson line teaches word for word (
-game-plan/rulings/LR487.md	383	this spends a charge	code marks	his panel the cards are the choice, so gold is free to mean 
-game-plan/rulings/LR487.md	387	are the computer layout shrunk to 393 pt of height	code marks	ction 1: STATED, LR223 (5): the sideways screens as painted 
-game-plan/rulings/LR487.md	407	Prioritize important content when responding to text-size changes	code marks	ography) says what to do when the larger size does not fit: 
-game-plan/rulings/LR487.md	407	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
-game-plan/rulings/LR487.md	417	No painted pill has round ends	not his (read by the assembler), code marks	 has cut corners and none has round ones (the redraw order: 
-game-plan/rulings/LR489.md	438	Equal widths come first where that costs one step or less	code marks	t the price of one step, and point 16 buys them (its words: 
-game-plan/rulings/LR489.md	474	Cancel (gold default) and Restart (muted warning)	code marks	and Restart, and `game-plan/SCREENS-run.md` line 1053 reads 
-game-plan/rulings/LR489.md	485	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do.	his	bind it, as the file quotes them (Nov 28 and Nov 30, 2026): 
-game-plan/rulings/LR489.md	485	Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	 about it. You do research and do what our competitors do." 
-game-plan/rulings/LR489.md	496	Main and Upgrades do not throw away an unseen earned reveal or ending. Main shows View victory for an unfinished presentation	code marks	P2-26: exact rule F6 reads 
-game-plan/rulings/LR489.md	498	stacked single column + 2x2 button grid	code marks	2-44 (i): the plan's own brief for the upright Victory read 
-game-plan/rulings/LR489.md	504	Every boss has a unique portrait shown at the top of the Spire map	code marks	: Slay the Spire shows where its boss waits from the start: 
-game-plan/rulings/LR489.md	506	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward; Vampire Survivors does the same: 
-game-plan/rulings/LR489.md	523	Items cut off by a fade read as 'more of the same'	code marks	r goes sideways through a row of items (tabs, chips), since 
-game-plan/rulings/LR489.md	523	works on any background	code marks	ade read as 'more of the same'"; draw it with a mask, which 
-game-plan/rulings/LR489.md	523	a visual indicator that more tabs are available off screen	code marks	ponents/tabs.html) for tabs that scroll: on a computer give 
-game-plan/rulings/LR489.md	523	to become fully visible on screen	code marks	more tabs are available off screen", and a tapped tab moves 
+game-plan/rulings/LR487.md	309	one step or less	code marks	(Changed by LR489 (P2C-109 (a)): point 16's 
+game-plan/rulings/LR487.md	317	a group keeps its icons while the words step	code marks	xt size.) (P2C-134 (b): P2C-111 (g) quotes correction 15 as 
+game-plan/rulings/LR487.md	317	the cap to the seat first, then the word down to 0.72, the icons off only after that	code marks	ds step"; that is the lead's paraphrase, and answer 5 reads 
+game-plan/rulings/LR487.md	347	beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen	not his (read by the assembler), code marks	STATED: LR231's gate (
+game-plan/rulings/LR487.md	347	we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	are painted again, not the screen"). Brandon, Nov 27, 2026: 
+game-plan/rulings/LR487.md	347	that way we can go ahead and have all those defined and our agent isn't just guessing	his	cosmetics, the mounts, the weapons." Brandon, Nov 28, 2026: 
+game-plan/rulings/LR487.md	361	Console: Font size should equal or exceed 26 px at 1080p	code marks	x also meets the size asked for a screen read from a couch: 
+game-plan/rulings/LR487.md	371	No banner plate anywhere: titles are gold words on the panel, seal lapping the top edge 17 to 27 pt	code marks	Point 20: MEASURED by the upright menus measurer: 
+game-plan/rulings/LR487.md	379	Characters that are locked have their selection icon entirely colored blue-gray	code marks	uettes (`UI78-3_m1 take 2`). Competitors: Vampire Survivors 
+game-plan/rulings/LR487.md	385	Reroll, Banish and Hold use charges. Skip is free.	code marks	our carries the rule the lesson line teaches word for word (
+game-plan/rulings/LR487.md	385	this spends a charge	code marks	his panel the cards are the choice, so gold is free to mean 
+game-plan/rulings/LR487.md	389	are the computer layout shrunk to 393 pt of height	code marks	ction 1: STATED, LR223 (5): the sideways screens as painted 
+game-plan/rulings/LR487.md	409	Prioritize important content when responding to text-size changes	code marks	ography) says what to do when the larger size does not fit: 
+game-plan/rulings/LR487.md	409	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
+game-plan/rulings/LR487.md	419	No painted pill has round ends	not his (read by the assembler), code marks	 has cut corners and none has round ones (the redraw order: 
+game-plan/rulings/LR489.md	443	Equal widths come first where that costs one step or less	code marks	t the price of one step, and point 16 buys them (its words: 
+game-plan/rulings/LR489.md	512	Cancel (gold default) and Restart (muted warning)	code marks	and Restart, and `game-plan/SCREENS-run.md` line 1053 reads 
+game-plan/rulings/LR489.md	523	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do.	his	bind it, as the file quotes them (Nov 28 and Nov 30, 2026): 
+game-plan/rulings/LR489.md	523	Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	 about it. You do research and do what our competitors do." 
+game-plan/rulings/LR489.md	534	Main and Upgrades do not throw away an unseen earned reveal or ending. Main shows View victory for an unfinished presentation	code marks	P2-26: exact rule F6 reads 
+game-plan/rulings/LR489.md	536	stacked single column + 2x2 button grid	code marks	2-44 (i): the plan's own brief for the upright Victory read 
+game-plan/rulings/LR489.md	542	Every boss has a unique portrait shown at the top of the Spire map	code marks	: Slay the Spire shows where its boss waits from the start: 
+game-plan/rulings/LR489.md	544	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward; Vampire Survivors does the same: 
+game-plan/rulings/LR489.md	561	Items cut off by a fade read as 'more of the same'	code marks	r goes sideways through a row of items (tabs, chips), since 
+game-plan/rulings/LR489.md	561	works on any background	code marks	ade read as 'more of the same'"; draw it with a mask, which 
+game-plan/rulings/LR489.md	561	a visual indicator that more tabs are available off screen	code marks	ponents/tabs.html) for tabs that scroll: on a computer give 
+game-plan/rulings/LR489.md	561	to become fully visible on screen	code marks	more tabs are available off screen", and a tapped tab moves 
 game-plan/rulings/LR490.md	25	where a bright floor hides	code marks	 file, that a front is backed with up to 3 px of dark paint 
 game-plan/rulings/LR490.md	29	ticks, stripes	code marks	The settings file's sentence that `Core stroke` is kept for 
 game-plan/rulings/LR490.md	65	where it was	code marks	cannot read (hangs from LR390). LR390 keeps the Resume card 
@@ -424,103 +339,151 @@ game-plan/rulings/LR490.md	127	the ends are rounded	code marks	mage shapes). For
 game-plan/rulings/LR490.md	129	Align dashes to corners and path ends, adjusting lengths to fit: This makes the dashes at the corners and ends of the paths consistent and predictable	code marks	apply-and-edit-strokes/create-dotted-or-dashed-lines.html): 
 game-plan/rulings/LR490.md	133	the save format changed, so older runs cannot be continued. Achievements are kept.	code marks	ve in an update say so in plain words and say what is kept: 
 game-plan/rulings/LR490.md	133	current games will not be compatible with the new Update 1.3.0. This does not affect unlocks or game progress.	code marks	ple.com/ua/app/the-company-roguelike-tycoon/id6756307024)); 
-game-plan/rulings/LR491.md	471	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	 the order, Nov 28, as the mail of 11:57 PM MT quotes them: 
-game-plan/rulings/LR513.md	23	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	HIS, about 10:16 AM MT: 
-game-plan/rulings/LR513.md	25	pretty much all the content we've come up with up to this point should probably be free and included	his	HIS, about 10:21 and 10:25 AM: nobody pays to play; 
-game-plan/rulings/LR513.md	25	an extra try	his	obably be free and included"; ads are a choice at death for 
-game-plan/rulings/LR513.md	25	needs to be Crazy stuff! That we can plan later	his	asable cosmetic content or packs are fine; the paid content 
-game-plan/rulings/LR513.md	27	ads just don't ever randomly happen. They're a choice	his	HIS, about 10:29 AM: buying a pack does not turn ads off (
-game-plan/rulings/LR513.md	27	You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	st don't ever randomly happen. They're a choice"); at death 
-game-plan/rulings/LR513.md	27	after V one is finished and the showcase video has been approved in the Slack channel	his	io has that or you could watch an ad"; packs are thought up 
-game-plan/rulings/LR513.md	53	holding the signing keys	code marks	, and one script then makes both builds. `PLAN.md` line 99 (
-game-plan/rulings/LR513.md	61	a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine	code marks	. `PLAN.md` line 95 records, MEASURED on Nov 27, 2026, that 
-game-plan/rulings/LR513.md	61	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks	". It records no unsigned build, and Android installs none: 
-game-plan/rulings/LR513.md	63	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks	e and opening it, works today after the phone's own opt-in: 
-game-plan/rulings/LR513.md	63	There is a one-time, one-day wait	code marks	less the phone's advanced flow was switched on a day ahead (
-game-plan/rulings/LR513.md	83	both baselines	code marks	Added by P2C-146 (g), the differences. C5: S5's 
-game-plan/rulings/LR513.md	123	The first store release adds the optional ad	not his (read by the assembler), code marks	 the lead told Brandon between about 10:25 and 10:29 AM MT (
-game-plan/rulings/LR513.md	129	not on offer	code marks	rawn, and the one implementation behind the doorway answers 
-game-plan/rulings/LR513.md	131	The first store release adds the optional ad	not his (read by the assembler), code marks	.1 changes what the lead told Brandon at about 10:29 AM MT (
-game-plan/rulings/LR513.md	145	if you die to get like an extra try	his	very rider, whether or not the Revive is bought (HIS: an ad 
-game-plan/rulings/LR513.md	149	the choice to potentially use an item to continue the run ... or you could watch an ad	named his, not found	Both ways are shown together when both are on offer (HIS: 
-game-plan/rulings/LR513.md	169	up to 5 business days	code marks	ness days (Dun and Bradstreet's own page) and names Apple's 
-game-plan/rulings/LR513.md	171	an Apple Account with two-factor authentication turned on	code marks	 as the checker's file gives them under B14: Apple asks for 
-game-plan/rulings/LR513.md	171	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks	ation turned on" to enrol; and Apple on the D-U-N-S number: 
-game-plan/rulings/LR513.md	177	Xcode Cloud must first be set up from Xcode	code marks	 players' pages the checker could not open are labelled so. 
-game-plan/rulings/LR513.md	201	The window rule (the next ruling)	code marks	run; turning freely is not demanded) go to the window rule. 
-game-plan/rulings/LR513.md	221	Highly recommended	code marks	ortrait screenshots of at least 1080 by 1920 px stand under 
-game-plan/rulings/LR513.md	221	to be eligible for recommendations	code marks	 1920 px stand under "Highly recommended", as the condition 
-game-plan/rulings/LR513.md	227	2752 x 2064 pixels (landscape)	code marks	le's upright size. The iPad's pictures are 2752 by 2064 px: 
-game-plan/rulings/LR513.md	227	Use a 16:9 aspect ratio for landscape	code marks	the one Google's form asks at that time: its Help page says 
-game-plan/rulings/LR513.md	229	2752 x 2064 pixels (landscape)	code marks	 P2C-158 (i). A label. `game-plan/STORES.md` line 438 marks 
-game-plan/rulings/LR513.md	231	should	not his (the lead's list), code marks	.) Whether Google's form does is UNKNOWN: its sentence says 
-game-plan/rulings/LR513.md	231	Which direction is the game's primary one is not ruled	not his (read by the assembler), code marks	efore the listing goes up. `game-plan/STORES.md`'s sentence 
-game-plan/rulings/LR513.md	237	For personal or hobby projects that aren't business-critical	code marks	read them fresh: no ban and no permission; the free plan is 
-game-plan/rulings/LR513.md	239	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks	Pages. The writer then read GitHub's own page: GitHub Pages 
-game-plan/rulings/LR513.md	251	after V one is finished and the showcase video has been approved in the Slack channel	his	e game. HIS, Dec 1, 2026 (message 52): packs are thought up 
-game-plan/rulings/LR513.md	251	For the pack brainstorm	not his (read by the assembler), code marks	Slack channel". Both go on a list in `game-plan/STORES.md`, 
-game-plan/rulings/LR513.md	253	are edited	code marks	6 (g). C10: the writer's table (d) stands as written; S23's 
-game-plan/rulings/LR513.md	253	Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.	code marks, two	r LR499-10's words on `game-plan/SCREENS-run.md` line 1090, 
-game-plan/rulings/LR513.md	253	Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).	not his (read by the assembler), code marks, two	don first."; and in TX-049's note on `menu.save.other_tab`, 
-game-plan/rulings/LR513.md	255	Nothing paid sells gold, strength or a shortcut	code marks	 What the writer added beyond the ruling. C12: the sentence 
-game-plan/rulings/LR513.md	255	For the pack brainstorm	code marks	rtcut" leaves sections 1 and 13's rules and stands once, in 
-game-plan/rulings/LR513.md	259	we have to get reference photos on the visuals before we approve them and that means the UI	his	Under Brandon's rule of Nov 27, 2026 (
-game-plan/rulings/LR513.md	273	If you monetize on Google Play, Google displays your full address.	code marks	ATED by Google's account page as the checker read it fresh: 
-game-plan/rulings/LR513.md	279	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks	e developer's email address whatever the answer is. STATED: 
-game-plan/rulings/LR513.md	295	any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	, under Brandon's words of about 12:30 AM MT, Nov 30, 2026: 
-game-plan/rulings/LR513.md	315	Whether the store release belongs to this project or to a later one is open.	not his (read by the assembler), code marks	e outside the plan; they leave it open (`PLAN.md` line 101: 
-game-plan/rulings/LR513.md	315	Make sure we include the App Store plan as well.	his	r one is open."). HIS, Dec 1, 2026 (message 49) settles it: 
-game-plan/rulings/LR513.md	317	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks	ing). The same page says why the debug key is no store key: 
-game-plan/rulings/LR513.md	317	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two	s`, named in `signingConfigs {}` of `build.gradle.kts`, and 
-game-plan/rulings/LR513.md	319	Before you can run your app on a device, you must enable USB debugging on your device.	code marks	S2, by P2C-157 (b). On adb. STATED, read by the lead: 
-game-plan/rulings/LR513.md	319	macOS: No additional configuration required.	code marks	tall path/to/your_app.apk` (the same page); on the computer 
-game-plan/rulings/LR513.md	319	Windows: Install a USB driver for ADB (if applicable).	code marks	computer "macOS: No additional configuration required." and 
-game-plan/rulings/LR513.md	319	Apps installed using ADB won't require verification.	code marks	ED by the pages as the researcher read them on Dec 1, 2026: 
-game-plan/rulings/LR513.md	319	No, there are no changes to how ADB works.	code marks	 "Apps installed using ADB won't require verification." and 
-game-plan/rulings/LR513.md	319	will be in effect on March 1, 2027	code marks	per-verification/guides)); it spreads from January 2027 and 
-game-plan/rulings/LR513.md	321	macOS Tahoe 26.6 or later	code marks	e as the Apple researcher read it (line 64): Xcode 27 needs 
-game-plan/rulings/LR513.md	323	the mobile version was absolutely unplayable	code marks	phone version of Vampire Survivors, which was the web game: 
-game-plan/rulings/LR513.md	333	Your app must be published	code marks	l=en), Dec 1, 2026: the ad network reviews an app only when 
-game-plan/rulings/LR513.md	333	During the review, apps may experience limited ad serving. Reviews typically take 2-3 days	code marks	ed", listed in a supported store and linked to its listing; 
-game-plan/rulings/LR513.md	335	Don’t include any hidden, dormant, or undocumented features	code marks	STATED: Apple's guideline 2.5.19, new on Oct 16, 2026: 
-game-plan/rulings/LR513.md	335	new on	not his (the lead's list), code marks	 switched off in 1.0 and be turned on from afar. (The words 
-game-plan/rulings/LR513.md	337	Contains ads	code marks	ad code collects nothing, shows no consent form, carries no 
-game-plan/rulings/LR513.md	339	between about 10:25 and 10:29 AM MT	code marks	search/round7/lead/integrate3/BRANDON-STORES-WORDS.md` says 
-game-plan/rulings/LR513.md	339	started 11:35 AM MT	code marks	:25 and 10:29 AM MT" in both places. The Why of LR513 opens 
-game-plan/rulings/LR513.md	341	games must secure an approval number	code marks	S8. STATED: Apple, China mainland: 
-game-plan/rulings/LR513.md	341	be licensed	code marks	"games must secure an approval number"; Vietnam: games must 
-game-plan/rulings/LR513.md	345	half health	code marks	S9, by P2C-146 (g). C9: 
-game-plan/rulings/LR513.md	345	once	not his (the lead's list), code marks	 TheGamer's link as the ground of `revive_health` 0.50, and 
-game-plan/rulings/LR513.md	347	Survivor.io shows both	code marks	ays together: Survivor.io shows both. By P2C-142 (e), S10's 
-game-plan/rulings/LR513.md	347	Survivor.io shows ad and paid choices together	not his (read by the assembler), code marks	 48: an ad revives to 50%, coins or gems to 100%; line 197: 
-game-plan/rulings/LR513.md	347	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	paid choices together"); and HIS, Dec 1, 2026 (message 52): 
-game-plan/rulings/LR513.md	347	ads are completely optional if they die they don't have to watch it	his	 the ad button is iron and `Rise again` alone is gold: HIS, 
-game-plan/rulings/LR513.md	349	They're a choice	his	 known to the ad network, which is the plain meaning of his 
-game-plan/rulings/LR513.md	355	cannot be changed later	code marks	droid-developer/answer/14151465?hl=en)); the account's type 
-game-plan/rulings/LR513.md	355	ad-sponsored apps	code marks	ldwide from March 1, 2027, and the trader declaration names 
-game-plan/rulings/LR513.md	361	Perplexity AI	code marks	`: the pictures are made in a work seat of the organisation 
-game-plan/rulings/LR513.md	361	Customer (i) retains all ownership rights in Input and (ii) owns all Output	code marks	in a work seat of the organisation "Perplexity AI". STATED: 
-game-plan/rulings/LR513.md	361	should be submitted by the person or legal entity that owns or has licensed the intellectual property	code marks	 is the organisation. STATED: Apple's guideline 5.2.1: apps 
-game-plan/rulings/LR513.md	363	Content created outside of a paid subscription (before or after) cannot be used commercially	code marks	S16. STATED: 
-game-plan/rulings/LR513.md	367	Dungeons of DUSK	code marks	s not registered; the holder of the mark DUSK is publishing 
-game-plan/rulings/LR513.md	375	Screenshots should match your game's primary supported orientation.	code marks	57 (c). Why (c). Google says two things. Its Help page puts 
-game-plan/rulings/LR513.md	375	or both	code marks	y and lets a phone set hold upright pictures, sideways ones 
-game-plan/rulings/LR513.md	375	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks	res, sideways ones "or both"; its blog of Nov 18, 2026 says 
-game-plan/rulings/LR513.md	379	even if your app doesn't access personal or sensitive user data	code marks	S22. STATED: Google asks for the policy 
-game-plan/rulings/LR513.md	381	For questions about your compliance obligations, consult your legal counsel.	code marks	 Louisiana (July 1, 2026) (ads researcher, line 37); Apple: 
-game-plan/rulings/LR513.md	381	Google Play doesn't mandate the use of these features.	code marks	t your legal counsel." (Apple researcher, line 80); Google: 
-game-plan/rulings/LR513.md	383	If you monetize on Google Play, Google displays your full address.	code marks	by P2C-157 (g). STATED by Google as the researcher read it: 
-game-plan/rulings/LR513.md	383	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks	om/googleplay/android-developer/answer/13628312?hl=en)) and 
-game-plan/rulings/LR513.md	383	ad-sponsored apps	code marks	r declaration is a second road to a shown address: it names 
-game-plan/rulings/LR513.md	383	If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	 being paid, leaves the judgment to the developer, and says 
-game-plan/rulings/LR513.md	385	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	S24, by P2C-158 (b). The sentence 
-game-plan/rulings/LR513.md	385	Creating a new target account requires a US$25 registration fee.	code marks	/android-developer/answer/6230247?hl=en), read by the lead: 
-game-plan/rulings/LR513.md	385	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks	 new target account requires a US$25 registration fee." and 
-game-plan/rulings/LR513.md	387	To monetize apps on Google Play, you must create a merchant account.	code marks	tes above. A reading aid, not a finding. The same page says 
-game-plan/rulings/LR513.md	387	paid apps or in-app purchases	code marks	 must create a merchant account." and the second page names 
-game-plan/rulings/LR515.md	41	preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing	code marks	.md` part 2). Google Play asks from August 2027 that a game 
-game-plan/rulings/LR515.md	49	MEASURED by (f) as laid, on each family's reference window times s: no hit side under 44 pt. Upright phone 48.0 at 1.0, 0.916, 0.871, 0.836. Sideways phone 48.0 at 1.0 and 0.916, 47.0 at 0.871, 45.1 at 0.836. iPad family 48.0 at 1.0 and 0.90, 47.2 at 0.80, 44.2 at 0.75.	code marks	 which follows the rule as laid, in the mock maker's words: 
-game-plan/rulings/LR515.md	51	MEASURED by me (touch_p2c141.py, on the live layouts as they stood at 1:06 PM MT, by the hit rule as P2C-141 (f) lays it, a list's window being no stop), no hit side is under 44 pt on either real window of the iPhone SE 3 and iPhone 8: upright, 375 by 667 pt with a top inset of 20, gets the upright phone family at s 0.835 (0.8346), smallest text 10.02 pt, and a smallest hit side of 48.0 pt over all 293 layouts with touch things (none under 48; Pause and the other squares at the block's edge take the rest from the margin beside the block); sideways, 667 by 375 pt with no insets stated, gets the sideways phone family at s 0.871 (0.8708), smallest text 10.45 pt, and a smallest hit side of 47.0 pt over all 285 layouts, on the Touch stick size stepper's left arrow (drawn 40 by 40, hit 48.0 by 47.0) on settings/controls_touch_only_sideways_phone, stopped below by the Touch stick dead zone slider 12 pt away, the only thing under 48 pt there, on 2 layouts.	code marks	aker's words, from its mail with the clock read 1:06 PM MT: 
+game-plan/rulings/LR491.md	453	I prompted him. You should be good now.	his	on wrote to the lead at 1:28 AM MT, Dec 2, about that stop: 
+game-plan/rulings/LR491.md	915	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	 the order, Nov 28, as the mail of 11:57 PM MT quotes them: 
+game-plan/rulings/LR496.md	37	Bosses display their name then their title below that	code marks	pmwiki/pmwiki.php/Main/BossSubtitles) says of Torchlight II 
+game-plan/rulings/LR496.md	39	a gray bar over their Health and shields	code marks	ss_warning 9`: Warframe marks a boss that cannot be hurt by 
+game-plan/rulings/LR500.md	27	no peer's main menu hides a main button at the default size	code marks	The doors move and the column does not scroll (P2C-81): 
+game-plan/rulings/LR500.md	29	Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone	code marks	The doors keep their pictures (P2C-91 (a)): 
+game-plan/rulings/LR500.md	31	the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons	code marks	and dock plate among them; Vampire Survivors does the same: 
+game-plan/rulings/LR500.md	31	use them sparingly and not for labels of more than a few words	code marks	menu), read by the lead); capitals are not for long labels: 
+game-plan/rulings/LR500.md	33	the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title	code marks, two	`ABANDON` for `CONFIRM` (P2C-26): 
+game-plan/rulings/LR500.md	37	take the rider from the upright phone at 100% and leave a bare band under the name	code marks	2C-189 (a)): seen by the lead beside two rows of two, which 
+game-plan/rulings/LR500.md	39	a player sees one of the two states, never both side by side, and 26 px words on a computer are too small for the doors of the main menu	code marks	oors on the iPad and the computer (the mail of 7:58 PM MT): 
+game-plan/rulings/LR500.md	41	a rule made for a stand-in would have to be unmade the day the piece lands	code marks	The stretched plate is not built around (P2C-125 (b)): 
+game-plan/rulings/LR500.md	43	A player who has set a larger Text size has asked to read more easily, not to hunt for a button; the slots repeat what the next panel shows	code marks	The ways on stay in view (P2C-153 (b), (c)): 
+game-plan/rulings/LR500.md	45	a player who taps a locked door and gets a plate over the next button must tap twice to use that button	code marks	A locked door's reason as a notice (P2C-147 (g)): 
+game-plan/rulings/LR500.md	45	puts up a thin line of text over the lobby with the reason	code marks	com/ref/en/survivor-io/): a tap on a locked tab at the foot 
+game-plan/rulings/LR500.md	49	Don't assign the primary role to a button that performs a destructive action	code marks	loper.apple.com/design/human-interface-guidelines/buttons): 
+game-plan/rulings/LR504.md	11	one active list at a time	code marks	e columns fall, and `game-plan/SCREENS-menus.md` line 502's 
+game-plan/rulings/LR504.md	45	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward. Vampire Survivors does the same: 
+game-plan/rulings/LR504.md	45	When you click on a locked character, it should say below whats needed to unlock them	code marks	w/Character), read by the menus_c drafter); `stable 1` adds 
+game-plan/rulings/LR504.md	47	Nine mounts are a collection, and it reads as one only when all nine stand in view.	code marks	ideways phone, 3.5 on the iPad, under five on the computer; 
+game-plan/rulings/LR504.md	47	what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.	code marks	en all nine stand in view." Why the foot bar (P2C-136 (b)): 
+game-plan/rulings/LR504.md	49	the mount turns, and a figure that changed size with its facing would be wrong.	code marks	unt stood 359.5 px wide in a stall of 1,112; a box, because 
+game-plan/rulings/LR504.md	49	the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.	code marks	s facing would be wrong." Mount won (`mount_won stable 8`): 
+game-plan/rulings/LR508.md	45	No painting shows an off toggle on any shape in either round	code marks	The off switch (P2C-131 (a) 8): 
+game-plan/rulings/LR508.md	47	A bare band under a list reads as a list that has ended	code marks	nner at 125%, a list ends on a hairline of the next button; 
+game-plan/rulings/LR508.md	49	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	te3/rulings_out/`): Brandon, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/rulings/LR508.md	51	a foot that cuts letters is seen as a fault at once; a row that shows a little less than a third is still read as a row	code marks	A list's foot and top since stamp 23 (P2C-193 (ab)): 
+game-plan/rulings/LR508.md	53	We really need to think what's going to give the user the funnest best experience and the highest quality.	his	3 and 4 (the lead's mails of Dec 2), Brandon, Nov 30, 2026: 
+game-plan/rulings/LR508.md	55	opens a view	code marks	t open a view are painted as iron buttons, so one look says 
+game-plan/rulings/LR508.md	57	Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)	code marks, two	rs the rulings say of this screen only, of the slider rows: 
+game-plan/rulings/LR511.md	210	We really need to think what's going to give the user the funnest best experience and the highest quality.	his	ds my word, thinning nothing. The bar is Brandon's, Nov 30: 
+game-plan/rulings/LR511.md	215	I prompted him. You should be good now.	his	m.txt`). Brandon to me, 1:28 AM MT, Dec 2, about that stop: 
+game-plan/rulings/LR512.md	77	A base weapon a relic evolves	code marks	eapon_a}` and `{base_weapon_b}`, longest `Cinder Hatchets`, 
+game-plan/rulings/LR513.md	19	the researcher	code marks	e fault. By P2C-171 (e): Its point 4. Its reading is right: 
+game-plan/rulings/LR513.md	31	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	HIS, about 10:16 AM MT: 
+game-plan/rulings/LR513.md	33	pretty much all the content we've come up with up to this point should probably be free and included	his	HIS, about 10:21 and 10:25 AM: nobody pays to play; 
+game-plan/rulings/LR513.md	33	an extra try	his	obably be free and included"; ads are a choice at death for 
+game-plan/rulings/LR513.md	33	needs to be Crazy stuff! That we can plan later	his	asable cosmetic content or packs are fine; the paid content 
+game-plan/rulings/LR513.md	35	ads just don't ever randomly happen. They're a choice	his	HIS, about 10:29 AM: buying a pack does not turn ads off (
+game-plan/rulings/LR513.md	35	You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	st don't ever randomly happen. They're a choice"); at death 
+game-plan/rulings/LR513.md	35	after V one is finished and the showcase video has been approved in the Slack channel	his	io has that or you could watch an ad"; packs are thought up 
+game-plan/rulings/LR513.md	61	holding the signing keys	code marks	, and one script then makes both builds. `PLAN.md` line 99 (
+game-plan/rulings/LR513.md	67	makes only test builds, each signed with a key that is made for the measurement alone	code marks	7 (a) as its rulings, and its new text says a cloud machine 
+game-plan/rulings/LR513.md	67	unsigned test builds	code marks	is made for the measurement alone"; its note says the words 
+game-plan/rulings/LR513.md	71	a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine	code marks	. `PLAN.md` line 95 records, MEASURED on Nov 27, 2026, that 
+game-plan/rulings/LR513.md	71	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks	". It records no unsigned build, and Android installs none: 
+game-plan/rulings/LR513.md	73	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks	e and opening it, works today after the phone's own opt-in: 
+game-plan/rulings/LR513.md	73	There is a one-time, one-day wait	code marks	less the phone's advanced flow was switched on a day ahead (
+game-plan/rulings/LR513.md	93	both baselines	code marks	Added by P2C-146 (g), the differences. C5: S5's 
+game-plan/rulings/LR513.md	133	The first store release adds the optional ad	not his (read by the assembler), code marks	 the lead told Brandon between about 10:25 and 10:29 AM MT (
+game-plan/rulings/LR513.md	139	not on offer	code marks	rawn, and the one implementation behind the doorway answers 
+game-plan/rulings/LR513.md	141	The first store release adds the optional ad	not his (read by the assembler), code marks	.1 changes what the lead told Brandon at about 10:29 AM MT (
+game-plan/rulings/LR513.md	155	if you die to get like an extra try	his	very rider, whether or not the Revive is bought (HIS: an ad 
+game-plan/rulings/LR513.md	159	the choice to potentially use an item to continue the run	his	Both ways are shown together when both are on offer (HIS: 
+game-plan/rulings/LR513.md	159	or you could watch an ad	his	 choice to potentially use an item to continue the run" and 
+game-plan/rulings/LR513.md	179	up to 5 business days	code marks	ness days (Dun and Bradstreet's own page) and names Apple's 
+game-plan/rulings/LR513.md	181	an Apple Account with two-factor authentication turned on	code marks	 as the checker's file gives them under B14: Apple asks for 
+game-plan/rulings/LR513.md	181	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks	ation turned on" to enrol; and Apple on the D-U-N-S number: 
+game-plan/rulings/LR513.md	187	Xcode Cloud must first be set up from Xcode	code marks	 players' pages the checker could not open are labelled so. 
+game-plan/rulings/LR513.md	211	The window rule (the next ruling)	code marks	run; turning freely is not demanded) go to the window rule. 
+game-plan/rulings/LR513.md	231	Highly recommended	code marks	ortrait screenshots of at least 1080 by 1920 px stand under 
+game-plan/rulings/LR513.md	231	to be eligible for recommendations	code marks	 1920 px stand under "Highly recommended", as the condition 
+game-plan/rulings/LR513.md	235	2752 x 2064 pixels (landscape)	code marks	le's upright size. The iPad's pictures are 2752 by 2064 px: 
+game-plan/rulings/LR513.md	235	Use a 16:9 aspect ratio for landscape	code marks	the one Google's form asks at that time: its Help page says 
+game-plan/rulings/LR513.md	237	2752 x 2064 pixels (landscape)	code marks	 P2C-158 (i). A label. `game-plan/STORES.md` line 438 marks 
+game-plan/rulings/LR513.md	239	should	not his (the lead's list), code marks	.) Whether Google's form does is UNKNOWN: its sentence says 
+game-plan/rulings/LR513.md	239	Which direction is the game's primary one is not ruled	not his (read by the assembler), code marks	efore the listing goes up. `game-plan/STORES.md`'s sentence 
+game-plan/rulings/LR513.md	245	For personal or hobby projects that aren't business-critical	code marks	read them fresh: no ban and no permission; the free plan is 
+game-plan/rulings/LR513.md	247	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks	Pages. The writer then read GitHub's own page: GitHub Pages 
+game-plan/rulings/LR513.md	259	after V one is finished and the showcase video has been approved in the Slack channel	his	e game. HIS, Dec 1, 2026 (message 52): packs are thought up 
+game-plan/rulings/LR513.md	259	For the pack brainstorm	not his (read by the assembler), code marks	Slack channel". Both go on a list in `game-plan/STORES.md`, 
+game-plan/rulings/LR513.md	261	are edited	code marks	6 (g). C10: the writer's table (d) stands as written; S23's 
+game-plan/rulings/LR513.md	261	Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.	code marks, two	r LR499-10's words on `game-plan/SCREENS-run.md` line 1090, 
+game-plan/rulings/LR513.md	261	Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).	not his (read by the assembler), code marks, two	don first."; and in TX-049's note on `menu.save.other_tab`, 
+game-plan/rulings/LR513.md	263	Nothing paid sells gold, strength or a shortcut	code marks	 What the writer added beyond the ruling. C12: the sentence 
+game-plan/rulings/LR513.md	263	For the pack brainstorm	code marks	rtcut" leaves sections 1 and 13's rules and stands once, in 
+game-plan/rulings/LR513.md	267	we have to get reference photos on the visuals before we approve them and that means the UI	his	Under Brandon's rule of Nov 27, 2026 (
+game-plan/rulings/LR513.md	281	If you monetize on Google Play, Google displays your full address.	code marks	ATED by Google's account page as the checker read it fresh: 
+game-plan/rulings/LR513.md	287	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks	e developer's email address whatever the answer is. STATED: 
+game-plan/rulings/LR513.md	305	any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	, under Brandon's words of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/rulings/LR513.md	325	Corrections 6 and 7 laid in	code marks	`research/round7/reports/run_rows_writer/close/READING.md`, 
+game-plan/rulings/LR513.md	333	Whether the store release belongs to this project or to a later one is open.	not his (read by the assembler), code marks	e outside the plan; they leave it open (`PLAN.md` line 101: 
+game-plan/rulings/LR513.md	333	Make sure we include the App Store plan as well.	his	r one is open."). HIS, Dec 1, 2026 (message 49) settles it: 
+game-plan/rulings/LR513.md	335	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks	ing). The same page says why the debug key is no store key: 
+game-plan/rulings/LR513.md	335	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two	s`, named in `signingConfigs {}` of `build.gradle.kts`, and 
+game-plan/rulings/LR513.md	337	Before you can run your app on a device, you must enable USB debugging on your device.	code marks	S2, by P2C-157 (b). On adb. STATED, read by the lead: 
+game-plan/rulings/LR513.md	337	macOS: No additional configuration required.	code marks	tall path/to/your_app.apk` (the same page); on the computer 
+game-plan/rulings/LR513.md	337	Windows: Install a USB driver for ADB (if applicable).	code marks	computer "macOS: No additional configuration required." and 
+game-plan/rulings/LR513.md	337	Apps installed using ADB won't require verification.	code marks	ED by the pages as the researcher read them on Dec 1, 2026: 
+game-plan/rulings/LR513.md	337	No, there are no changes to how ADB works.	code marks	 "Apps installed using ADB won't require verification." and 
+game-plan/rulings/LR513.md	337	will be in effect on March 1, 2027	code marks	per-verification/guides)); it spreads from January 2027 and 
+game-plan/rulings/LR513.md	339	macOS Tahoe 26.6 or later	code marks	e as the Apple researcher read it (line 64): Xcode 27 needs 
+game-plan/rulings/LR513.md	341	the mobile version was absolutely unplayable	code marks	phone version of Vampire Survivors, which was the web game: 
+game-plan/rulings/LR513.md	351	Your app must be published	code marks	l=en), Dec 1, 2026: the ad network reviews an app only when 
+game-plan/rulings/LR513.md	351	During the review, apps may experience limited ad serving. Reviews typically take 2-3 days	code marks	ed", listed in a supported store and linked to its listing; 
+game-plan/rulings/LR513.md	353	Don’t include any hidden, dormant, or undocumented features	code marks	STATED: Apple's guideline 2.5.19, new on Oct 16, 2026: 
+game-plan/rulings/LR513.md	353	new on	not his (the lead's list), code marks	 switched off in 1.0 and be turned on from afar. (The words 
+game-plan/rulings/LR513.md	355	Contains ads	code marks	ad code collects nothing, shows no consent form, carries no 
+game-plan/rulings/LR513.md	357	between about 10:25 and 10:29 AM MT	code marks	search/round7/lead/integrate3/BRANDON-STORES-WORDS.md` says 
+game-plan/rulings/LR513.md	357	started 11:35 AM MT	code marks	:25 and 10:29 AM MT" in both places. The Why of LR513 opens 
+game-plan/rulings/LR513.md	359	games must secure an approval number	code marks	S8. STATED: Apple, China mainland: 
+game-plan/rulings/LR513.md	359	be licensed	code marks	"games must secure an approval number"; Vietnam: games must 
+game-plan/rulings/LR513.md	363	half health	code marks	S9, by P2C-146 (g). C9: 
+game-plan/rulings/LR513.md	363	once	not his (the lead's list), code marks	 TheGamer's link as the ground of `revive_health` 0.50, and 
+game-plan/rulings/LR513.md	365	Survivor.io shows both	code marks	ays together: Survivor.io shows both. By P2C-142 (e), S10's 
+game-plan/rulings/LR513.md	365	Survivor.io shows ad and paid choices together	not his (read by the assembler), code marks	 48: an ad revives to 50%, coins or gems to 100%; line 197: 
+game-plan/rulings/LR513.md	365	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	paid choices together"); and HIS, Dec 1, 2026 (message 52): 
+game-plan/rulings/LR513.md	365	ads are completely optional if they die they don't have to watch it	his	 the ad button is iron and `Rise again` alone is gold: HIS, 
+game-plan/rulings/LR513.md	369	They're a choice	his	 known to the ad network, which is the plain meaning of his 
+game-plan/rulings/LR513.md	375	cannot be changed later	code marks	droid-developer/answer/14151465?hl=en)); the account's type 
+game-plan/rulings/LR513.md	375	ad-sponsored apps	code marks	ldwide from March 1, 2027, and the trader declaration names 
+game-plan/rulings/LR513.md	381	Perplexity AI	code marks	`: the pictures are made in a work seat of the organisation 
+game-plan/rulings/LR513.md	381	Customer (i) retains all ownership rights in Input and (ii) owns all Output	code marks	in a work seat of the organisation "Perplexity AI". STATED: 
+game-plan/rulings/LR513.md	381	should be submitted by the person or legal entity that owns or has licensed the intellectual property	code marks	 is the organisation. STATED: Apple's guideline 5.2.1: apps 
+game-plan/rulings/LR513.md	383	Content created outside of a paid subscription (before or after) cannot be used commercially	code marks	S16. STATED: 
+game-plan/rulings/LR513.md	387	Dungeons of DUSK	code marks	s not registered; the holder of the mark DUSK is publishing 
+game-plan/rulings/LR513.md	395	Screenshots should match your game's primary supported orientation.	code marks	57 (c). Why (c). Google says two things. Its Help page puts 
+game-plan/rulings/LR513.md	395	or both	code marks	y and lets a phone set hold upright pictures, sideways ones 
+game-plan/rulings/LR513.md	395	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks	res, sideways ones "or both"; its blog of Nov 18, 2026 says 
+game-plan/rulings/LR513.md	401	even if your app doesn't access personal or sensitive user data	code marks	S22. STATED: Google asks for the policy 
+game-plan/rulings/LR513.md	403	For questions about your compliance obligations, consult your legal counsel.	code marks	 Louisiana (July 1, 2026) (ads researcher, line 37); Apple: 
+game-plan/rulings/LR513.md	403	Google Play doesn't mandate the use of these features.	code marks	t your legal counsel." (Apple researcher, line 80); Google: 
+game-plan/rulings/LR513.md	405	If you monetize on Google Play, Google displays your full address.	code marks	by P2C-157 (g). STATED by Google as the researcher read it: 
+game-plan/rulings/LR513.md	405	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks	om/googleplay/android-developer/answer/13628312?hl=en)) and 
+game-plan/rulings/LR513.md	405	ad-sponsored apps	code marks	r declaration is a second road to a shown address: it names 
+game-plan/rulings/LR513.md	405	If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	 being paid, leaves the judgment to the developer, and says 
+game-plan/rulings/LR513.md	407	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	S24, by P2C-158 (b). The sentence 
+game-plan/rulings/LR513.md	407	Creating a new target account requires a US$25 registration fee.	code marks	/android-developer/answer/6230247?hl=en), read by the lead: 
+game-plan/rulings/LR513.md	407	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks	 new target account requires a US$25 registration fee." and 
+game-plan/rulings/LR513.md	411	To monetize apps on Google Play, you must create a merchant account.	code marks	tes above. A reading aid, not a finding. The same page says 
+game-plan/rulings/LR513.md	411	paid apps or in-app purchases	code marks	 must create a merchant account." and the second page names 
+game-plan/rulings/LR515.md	15	7 pt, at most	code marks	 blurs of the effect `glow_gold_soft` itself. P2C-161 (a)'s 
+game-plan/rulings/LR515.md	29	7 pt	code marks	 class `light`; by more it is listed as a fault. The tool's 
+game-plan/rulings/LR515.md	49	preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing	code marks	.md` part 2). Google Play asks from August 2027 that a game 
+game-plan/rulings/LR515.md	53	72.9% of the window	code marks	 72.958%; of the whole window it is 65.7%. So P2C-141 (d)'s 
+game-plan/rulings/LR515.md	53	of the window less its insets	code marks	w it is 65.7%. So P2C-141 (d)'s "72.9% of the window" reads 
+game-plan/rulings/LR515.md	57	MEASURED by (f) as laid, on each family's reference window times s: no hit side under 44 pt. Upright phone 48.0 at 1.0, 0.916, 0.871, 0.836. Sideways phone 48.0 at 1.0 and 0.916, 47.0 at 0.871, 45.1 at 0.836. iPad family 48.0 at 1.0 and 0.90, 47.2 at 0.80, 44.2 at 0.75.	code marks	 which follows the rule as laid, in the mock maker's words: 
+game-plan/rulings/LR515.md	59	MEASURED by me (touch_p2c141.py, on the live layouts as they stood at 1:06 PM MT, by the hit rule as P2C-141 (f) lays it, a list's window being no stop), no hit side is under 44 pt on either real window of the iPhone SE 3 and iPhone 8: upright, 375 by 667 pt with a top inset of 20, gets the upright phone family at s 0.835 (0.8346), smallest text 10.02 pt, and a smallest hit side of 48.0 pt over all 293 layouts with touch things (none under 48; Pause and the other squares at the block's edge take the rest from the margin beside the block); sideways, 667 by 375 pt with no insets stated, gets the sideways phone family at s 0.871 (0.8708), smallest text 10.45 pt, and a smallest hit side of 47.0 pt over all 285 layouts, on the Touch stick size stepper's left arrow (drawn 40 by 40, hit 48.0 by 47.0) on settings/controls_touch_only_sideways_phone, stopped below by the Touch stick dead zone slider 12 pt away, the only thing under 48 pt there, on 2 layouts.	code marks	aker's words, from its mail with the clock read 1:06 PM MT: 
+game-plan/rulings/LR516.md	7	All right sounds good to me. Seems like you're on top of it. Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	HIS, Dec 1, 2026, about 3:58 PM MT (message 54), whole: 
+game-plan/rulings/LR516.md	17	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his	s and what they change. HIS, Dec 1, 2026, about 3:58 PM MT: 
+game-plan/rulings/LR516.md	17	after V one is finished and the showcase video has been approved in the Slack channel	his	it for his brainstorm (HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/rulings/LR516.md	19	already built and ready	his	 that carries the first pack, whichever number it has. What 
+game-plan/rulings/LR516.md	21	They're a choice	his	 struck price (HIS, Dec 1, 2026, about 10:29 AM MT, of ads: 
+game-plan/rulings/LR516.md	31	I don't want people to have to pay to play the game	his	is whole without them (HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/rulings/LR516.md	41	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	(m) Pictures first. HIS, Nov 27, 2026: 
 references/REFERENCE-PLAN.md	13	The graphics should look better	his	to read when it is crowded. Brandon's words (Nov 27, 2026): 
 references/REFERENCE-PLAN.md	44	playable characters I don't really have many in mind	his	the side | 1 design, Project Planner's reading of Brandon's 
 references/REFERENCE-PLAN.md	45	some mutations that could affect the horse maybe turning it into a different type of animal or shooting out stuff as well	his	U | What the horse becomes. Brandon's words (Nov 27, 2026): 

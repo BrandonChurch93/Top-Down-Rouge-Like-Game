@@ -1,13 +1,12 @@
 {
  "counts": {
-  "his": 267,
-  "code marks": 308,
+  "his": 308,
+  "code marks": 242,
   "odd, cured by hand": 2,
   "not his (the lead's list), code marks": 6,
-  "short, found": 9,
-  "named his, not found": 4,
-  "not his (read by the assembler), code marks": 14,
-  "code marks, two": 10,
+  "short, found": 7,
+  "not his (read by the assembler), code marks": 11,
+  "code marks, two": 7,
   "not his (read by the assembler), code marks, two": 1
  },
  "byfile": {
@@ -43,24 +42,26 @@
   },
   "game-plan/GAME-PLAN-settings.md": {},
   "game-plan/GAME-PLAN-systems.md": {
-   "his": 18
+   "his": 23
   },
   "game-plan/GAME-PLAN-text.md": {
    "code marks": 2
   },
   "game-plan/LEAD-NOTES-ROUND2.md": {},
   "game-plan/LEAD-RULINGS.md": {
-   "his": 44,
-   "code marks": 77,
+   "his": 49,
+   "code marks": 69,
    "odd, cured by hand": 2,
    "not his (the lead's list), code marks": 2,
    "short, found": 1,
-   "named his, not found": 2,
    "not his (read by the assembler), code marks": 2,
-   "code marks, two": 3
+   "code marks, two": 1
+  },
+  "game-plan/PACKS.md": {
+   "his": 13
   },
   "game-plan/README.md": {
-   "his": 7
+   "his": 8
   },
   "game-plan/SCREENS-menus.md": {
    "his": 3,
@@ -74,11 +75,7 @@
    "short, found": 1
   },
   "game-plan/STORES.md": {
-   "his": 11,
-   "code marks": 91,
-   "short, found": 2,
-   "not his (read by the assembler), code marks": 3,
-   "code marks, two": 3
+   "his": 13
   },
   "game-plan/boss-cards/LA1-borderland-keep.md": {},
   "game-plan/boss-cards/LA2-blackwood-weald.md": {},
@@ -93,9 +90,8 @@
    "his": 1
   },
   "game-plan/rulings/LR487.md": {
-   "his": 1,
+   "his": 2,
    "code marks": 44,
-   "named his, not found": 1,
    "not his (read by the assembler), code marks": 2
   },
   "game-plan/rulings/LR489.md": {
@@ -108,22 +104,43 @@
    "code marks, two": 2
   },
   "game-plan/rulings/LR491.md": {
-   "his": 1
+   "his": 2
   },
-  "game-plan/rulings/LR511.md": {},
-  "game-plan/rulings/LR512.md": {},
+  "game-plan/rulings/LR496.md": {
+   "code marks": 2
+  },
+  "game-plan/rulings/LR500.md": {
+   "code marks": 11,
+   "code marks, two": 1
+  },
+  "game-plan/rulings/LR504.md": {
+   "code marks": 7
+  },
+  "game-plan/rulings/LR508.md": {
+   "his": 2,
+   "code marks": 4,
+   "code marks, two": 1
+  },
+  "game-plan/rulings/LR511.md": {
+   "his": 2
+  },
+  "game-plan/rulings/LR512.md": {
+   "code marks": 1
+  },
   "game-plan/rulings/LR513.md": {
-   "his": 15,
-   "code marks": 65,
+   "his": 17,
+   "code marks": 69,
    "not his (the lead's list), code marks": 3,
-   "named his, not found": 1,
    "not his (read by the assembler), code marks": 6,
    "code marks, two": 2,
    "not his (read by the assembler), code marks, two": 1
   },
   "game-plan/rulings/LR514.md": {},
   "game-plan/rulings/LR515.md": {
-   "code marks": 3
+   "code marks": 7
+  },
+  "game-plan/rulings/LR516.md": {
+   "his": 7
   },
   "references/REFERENCE-PLAN.md": {
    "his": 9,
@@ -147,10 +164,29 @@
   }
  },
  "not_his_unused": [],
- "not_his_by_string": [],
- "files": 53,
- "changed_files": 10,
- "his_passages": 231,
+ "not_his_by_string": [
+  [
+   "game-plan/rulings/LR513.md",
+   231,
+   239,
+   "should"
+  ],
+  [
+   "game-plan/rulings/LR513.md",
+   335,
+   353,
+   "new on"
+  ],
+  [
+   "game-plan/rulings/LR513.md",
+   345,
+   363,
+   "once"
+  ]
+ ],
+ "files": 59,
+ "changed_files": 14,
+ "his_passages": 256,
  "rows": [
   {
    "file": "game-plan/BALANCE.md",
@@ -784,7 +820,52 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 622,
+   "line": 619,
+   "string": "OK, well just keep working until you're finished and let me know when that is. You're doing great!",
+   "done": "his",
+   "before": " LR517. HIS (Nov 30, about 8:35 PM MT, to Project Planner): ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "line": 619,
+   "string": "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan",
+   "done": "his",
+   "before": "es and on money. HIS (Dec 1, about 10:16 AM MT, read once): ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "line": 619,
+   "string": "I don't want people to have to pay to play the game",
+   "done": "his",
+   "before": "and it be part of the plan\" HIS (Dec 1, about 10:25 AM MT): ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "line": 619,
+   "string": "I don't think buying a pack should turn ads off because ads just don't ever randomly happen.",
+   "done": "his",
+   "before": "ve to pay to play the game\" HIS (Dec 1, about 10:29 AM MT): ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "line": 619,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "T, Dec 1, on the pack pages. HIS (Dec 1, about 3:58 PM MT): ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "line": 624,
    "string": "playable characters I don't really have many in mind",
    "done": "his",
    "before": "le character. HIS (Nov 27, 2026, `PLAN.md`, What is built): ",
@@ -793,7 +874,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 623,
+   "line": 625,
    "string": "I think we should have like four or five of those",
    "done": "his",
    "before": "re is a fifth starting weapon. HIS (Nov 27, about 4:43 PM): ",
@@ -802,7 +883,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 623,
+   "line": 625,
    "string": "I actually don't think we should have a magic weapon to start with",
    "done": "his",
    "before": "five of those\"; and it is not a spell, HIS (about 7:20 PM): ",
@@ -811,7 +892,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 628,
+   "line": 630,
    "string": "UI9-4 is my pick for the icon",
    "done": "his",
    "before": "The export of the app icon. HIS (Nov 28, about 2:33 PM MT): ",
@@ -820,7 +901,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 645,
+   "line": 654,
    "string": "Pick the Recommended view size for the Round 5 run screens",
    "done": "his",
    "before": "ew. HIS (Nov 29, about 12:24 PM MT, in the reference chat): ",
@@ -829,7 +910,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-systems.md",
-   "line": 739,
+   "line": 758,
    "string": "mutations will stack",
    "done": "his",
    "before": "h | No match | All six at once, each on its own part | HIS: ",
@@ -847,7 +928,7 @@
   },
   {
    "file": "game-plan/GAME-PLAN-text.md",
-   "line": 464,
+   "line": 473,
    "string": "Worth of each permanent rank",
    "done": "code marks",
    "before": "lines 97 to 110 (Permanent upgrades) and line 1014 (the row ",
@@ -856,7 +937,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
    "string": "\"their animation can be skipped by pressing ESC, right mouse button, or \\\"B\\\"/cancel on a gamepad\"",
    "done": "odd, cured by hand: becomes `their animation can be skipped by pressing ESC, right mouse button, or \"B\"/cancel on a gamepad` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)",
    "before": "",
@@ -865,7 +946,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
    "string": "\"The \\\"done\\\" button now rotates in instead of appearing.\"",
    "done": "odd, cured by hand: becomes `The \"done\" button now rotates in instead of appearing.` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)",
    "before": "",
@@ -1154,11 +1235,20 @@
   {
    "file": "game-plan/LEAD-RULINGS.md",
    "line": 425,
-   "string": "Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality. Keep working until this project is finished!",
-   "done": "named his, not found",
+   "string": "Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.",
+   "done": "his",
    "before": "s as the section above, of about 12:30 AM MT, Nov 30, 2026: ",
    "row": "",
-   "found_in": ""
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 425,
+   "string": "Keep working until this project is finished!",
+   "done": "his",
+   "before": "r the funnest best experience and the highest quality.\" and ",
+   "row": "",
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
@@ -1293,11 +1383,11 @@
    "done": "his",
    "before": "ve), and under his words of about 8:35 PM MT, Nov 30, 2026: ",
    "row": "",
-   "found_in": "trial: BRANDON-WORDS-NOV30-DEC1.md: OK, well just keep working until you're "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 635,
+   "line": 636,
    "string": "No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of two.",
    "done": "code marks",
    "before": "ne weapon is a parent of two fusions; its row's note gains: ",
@@ -1306,7 +1396,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 635,
+   "line": 636,
    "string": "reserve lines",
    "done": "code marks",
    "before": " 100%, 125% and 150% and prints the reading under a heading ",
@@ -1315,7 +1405,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 635,
+   "line": 636,
    "string": "A fusion needs both parents carried at cap; an evolved parent counts",
    "done": "code marks",
    "before": "ent of two. STATED `game-plan/GAME-PLAN-exact-rules.md` D3: ",
@@ -1324,7 +1414,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 635,
+   "line": 636,
    "string": "any recipe that needs a consumed parent is now unavailable",
    "done": "code marks",
    "before": "olved parent counts\", so an evolution closes no fusion; D4: ",
@@ -1333,7 +1423,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 635,
+   "line": 636,
    "string": "Only if a recipe is actually closed; never merely because a parent evolved",
    "done": "code marks",
    "before": "`game-plan/GAME-PLAN-text.md` line 207, the key's own note: ",
@@ -1342,7 +1432,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 636,
+   "line": 637,
    "string": "frame read not yet run",
    "done": "code marks",
    "before": "as a kit fault to read (the kit lists `.1` as `not judged`, ",
@@ -1351,7 +1441,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 636,
+   "line": 637,
    "string": "All sides lack even length.",
    "done": "code marks",
    "before": "not judged`, \"frame read not yet run\", and `.4` as a fault, ",
@@ -1360,7 +1450,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 636,
+   "line": 637,
    "string": "The joins failed the phone-size test.",
    "done": "code marks",
    "before": "ictures. (b) `panel.frame` is listed by the kit as a fault, ",
@@ -1369,7 +1459,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 637,
+   "line": 638,
    "string": "the main button, which keeps its rivets",
    "done": "code marks",
    "before": "S-5 L15 (2) took them off the selected tab for that reason: ",
@@ -1378,7 +1468,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 641,
+   "line": 642,
    "string": "Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly",
    "done": "code marks",
    "before": " move when a state changes are a known fault of interfaces: ",
@@ -1387,7 +1477,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 641,
+   "line": 642,
    "string": "Give the element a transparent border of the same width from the start and change only the color",
    "done": "code marks",
    "before": "v, the border property](https://css.dev/properties/border): ",
@@ -1396,7 +1486,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 642,
+   "line": 643,
    "string": "Detect the active device and swap glyphs live",
    "done": "code marks",
    "before": "and guidance (pages read through an extract, Nov 30, 2026): ",
@@ -1405,7 +1495,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 642,
+   "line": 643,
    "string": "Give glyphs their own sprite set with consistent optical size, so a round PlayStation glyph and a letter-based Xbox glyph do not change the width of the prompt bar",
    "done": "code marks",
    "before": " 2026): \"Detect the active device and swap glyphs live\" and ",
@@ -1414,7 +1504,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 642,
+   "line": 643,
    "string": "Clearly display corresponding gamepad button icons next to interactive UI elements",
    "done": "code marks",
    "before": "](https://h-idris.com/blog/controller-ui-navigation.html)); ",
@@ -1423,7 +1513,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 642,
+   "line": 643,
    "string": "keeping on-screen guide icons updated to match the reassigned inputs",
    "done": "code marks",
    "before": "g gamepad button icons next to interactive UI elements\" and ",
@@ -1432,7 +1522,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 643,
+   "line": 644,
    "string": "Small points held for this stamp",
    "done": "code marks",
    "before": "2R-12; what was to be G2R-12 is section H of G2R-13 Part 1, ",
@@ -1441,7 +1531,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 645,
+   "line": 646,
    "string": "Set a look's name at 16 pt on up to two lines",
    "done": "code marks",
    "before": "he iPad (was 26), 42 on the computer. This is LR316's size (",
@@ -1450,7 +1540,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 645,
+   "line": 646,
    "string": "Part 1 against the paintings",
    "done": "code marks",
    "before": "eports/look_measurer_wide_phone_ipad/SUMMARY.md` (its table ",
@@ -1459,7 +1549,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 645,
+   "line": 646,
    "string": "Console: Font size should equal or exceed 26 px at 1080p",
    "done": "code marks",
    "before": "1; and it is the size asked for a screen read from a couch, ",
@@ -1468,7 +1558,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 648,
+   "line": 649,
    "string": "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.",
    "done": "his",
    "before": ".md` (Dec 1, 2:28 AM MT). Brandon's words behind the order: ",
@@ -1477,7 +1567,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 649,
+   "line": 650,
    "string": "with no exception for the HUD",
    "done": "code marks",
    "before": "starts 5 pt from the screen's top; LR302 rules the safe box ",
@@ -1486,16 +1576,43 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 650,
-   "string": "The strip is what a choice is weighed against; the captions teach four words",
+   "line": 651,
+   "string": "A number that stands beside a state tag reads as that tag's count",
    "done": "code marks",
-   "before": "heets the ruling names as opened by the lead. Helper lines: ",
+   "before": "names as opened by the lead. The cap leaves the rim because ",
    "row": "LR493",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 650,
+   "line": 651,
+   "string": "a hint that changes its place between hands has to be looked for each time",
+   "done": "code marks",
+   "before": "ves on every card and not only where a row is short because ",
+   "row": "LR493",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 651,
+   "string": "so nothing is told less",
+   "done": "code marks",
+   "before": " for `New`: the rank line under the name still reads `New`, ",
+   "row": "LR493",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 651,
+   "string": "The strip is what a choice is weighed against; the captions teach four words",
+   "done": "code marks",
+   "before": "ew`, \"so nothing is told less\" (P2C-156 (b)). Helper lines: ",
+   "row": "LR493",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 651,
    "string": "Prioritize important content when responding to text-size changes",
    "done": "code marks",
    "before": "pple.com/design/human-interface-guidelines/typography) says ",
@@ -1504,7 +1621,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 650,
+   "line": 651,
    "string": "Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.",
    "done": "code marks",
    "before": "important content when responding to text-size changes\" and ",
@@ -1513,7 +1630,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 651,
+   "line": 652,
    "string": "The new treasure screens look great",
    "done": "his",
    "before": " none; Brandon's words on these screens' paintings, Nov 28: ",
@@ -1522,7 +1639,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 651,
+   "line": 652,
    "string": "When a label is all uppercase, use sentence case",
    "done": "code marks",
    "before": "dark plate. The sentence that names a button (P2C-101 (e)): ",
@@ -1531,7 +1648,25 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
+   "string": "Evolution and fusion reveal can likewise be skipped to summary. Continue from the reveal is visual only.",
+   "done": "code marks",
+   "before": "at rest and `CONTINUE` leaves; this changes exact rules D7 (",
+   "row": "LR495",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 653,
+   "string": "Known items",
+   "done": "code marks",
+   "before": ", 1 on Fusion, none on Evolution (each screen's `RULES.md`, ",
+   "row": "LR495",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 653,
    "string": "it is the same act on the same shape, pick one card of a few. One form to learn.",
    "done": "code marks",
    "before": "d by the lead. The Level up's forms on the choice (P2C-22): ",
@@ -1540,16 +1675,34 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
-   "string": "This card is the run's prize and the one moment the new weapon is shown before it is taken.",
+   "line": 653,
+   "string": "A step of 1.5 pt is not seen; a head that changes its height between two moments is.",
    "done": "code marks",
-   "before": "ne card of a few. One form to learn.\" The picture (P2C-49): ",
+   "before": " few. One form to learn.\" The head's fourth step (P2C-140): ",
    "row": "LR495",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
+   "string": "the mount's own cut-out beside the line says which mount gains, which a wing does not",
+   "done": "code marks",
+   "before": " its height between two moments is.\" No wing (P2C-131 (d)): ",
+   "row": "LR495",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 653,
+   "string": "This card is the run's prize and the one moment the new weapon is shown before it is taken.",
+   "done": "code marks",
+   "before": " mount gains, which a wing does not\". The picture (P2C-49): ",
+   "row": "LR495",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 653,
    "string": "a card that stands alone has the screen's width free, and the weapon's picture is what the screen is for",
    "done": "code marks",
    "before": "is shown before it is taken.\" One card alone (P2C-115 (c)): ",
@@ -1558,16 +1711,16 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
    "string": "a card that changes form with the Text size is two designs to build and to keep right, for no gain to the player.",
    "done": "code marks",
-   "before": "st, is 469 with 112. One form a shape at rest (P2C-84 (c)): ",
+   "before": "16 at the snapshot). One form a shape at rest (P2C-84 (c)): ",
    "row": "LR495",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 652,
+   "line": 653,
    "string": "the prizes pop in, then DONE",
    "done": "code marks",
    "before": "utton now rotates in instead of appearing.`, the same page; ",
@@ -1576,25 +1729,16 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 653,
-   "string": "Bosses display their name then their title below that",
+   "line": 655,
+   "string": "Known items",
    "done": "code marks",
-   "before": "pmwiki/pmwiki.php/Main/BossSubtitles) says of Torchlight II ",
-   "row": "LR496",
+   "before": "d by the writer. What is wrong on them is each `RULES.md`'s ",
+   "row": "LR497",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 653,
-   "string": "a gray bar over their Health and shields",
-   "done": "code marks",
-   "before": "ss_warning 9`: Warframe marks a boss that cannot be hurt by ",
-   "row": "LR496",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 654,
+   "line": 655,
    "string": "Place frequently used buttons near a player's thumb, avoiding the circular regions where players expect movement and camera input to happen",
    "done": "code marks",
    "before": "inted where LR338 sets the fixed ring on the upright phone; ",
@@ -1603,7 +1747,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 654,
+   "line": 655,
    "string": "The ideal line-break will be at a piece of punctuation like a full stop, comma or dash",
    "done": "code marks",
    "before": "sign/human-interface-guidelines/game-controls)). The break: ",
@@ -1612,7 +1756,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 654,
+   "line": 655,
    "string": "When a label is all uppercase, use sentence case",
    "done": "code marks",
    "before": "forproducts/guides/subtitles/)). `Collect` in the sentence: ",
@@ -1621,16 +1765,16 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "the exact stat tags",
    "done": "code marks",
-   "before": "-52 (a); P2C-68 (1)). Replaces the plan's words: line 740's ",
+   "before": "), (g), P2C-190 (h)). Replaces the plan's words: line 740's ",
    "row": "LR498",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "It goes on the list of decisions shown to him.",
    "done": "not his (read by the assembler), code marks",
    "before": "buttons change the paintings he has seen; STATED in P2C-88: ",
@@ -1639,25 +1783,25 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
-   "string": "a list that scrolls beside 400 px of empty screen.",
-   "done": "code marks",
-   "before": "g names as opened by the lead. The panel's height (P2C-30): ",
+   "line": 656,
+   "string": "made for Brandon and his to turn",
+   "done": "not his (read by the assembler), code marks",
+   "before": "sions shown to him.\" The gold rim of a final form is a pick ",
    "row": "LR498",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "The player who pauses wants the build at a glance.",
    "done": "code marks",
-   "before": "de 400 px of empty screen.\" The Build row (P2C-52, P2C-59): ",
+   "before": "rafts/P2C-194-LETTERS.md`). The Build row (P2C-52, P2C-59): ",
    "row": "LR498",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)",
    "done": "code marks",
    "before": "s wiki, Results](https://vampire.survivors.wiki/w/Results): ",
@@ -1666,7 +1810,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "Total Damage",
    "done": "code marks",
    "before": "llclash.com/survivor-io-evo-skill-guide-tier-list/) names a ",
@@ -1675,7 +1819,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "Cancel buttons are typically on the leading side of a row or at the bottom of a stack",
    "done": "code marks",
    "before": " menu. The stacked pair (`pause 6`): MEASURED on the pages, ",
@@ -1684,7 +1828,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
+   "line": 656,
    "string": "Confirming actions appear above dismissive actions",
    "done": "code marks",
    "before": "loper.apple.com/design/human-interface-guidelines/alerts)); ",
@@ -1693,25 +1837,25 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
-   "string": "reads as a list that goes on",
+   "line": 656,
+   "string": "both swap the icon and one of them changes the rank marks to a single mark of another colour",
    "done": "code marks",
-   "before": "urvivor-io/)). The cut row (P2C-147 (j)): a row cut through ",
-   "row": "LR498",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 655,
-   "string": "A control that shrinks when a player asks for larger text is a fault a player sees.",
-   "done": "code marks",
-   "before": "d the rider stays whole in view. A button's word (P2C-109): ",
+   "before": "anks and is never offered. STATED there of the competitors: ",
    "row": "LR498",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
    "line": 656,
+   "string": "the player who stops wants to see what health is left, and the Pause's numbers plate does not carry it.",
+   "done": "code marks",
+   "before": "its list of rulings. The HUD under the panel (P2C-188 (b)): ",
+   "row": "LR498",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 657,
    "string": "it keeps R38's first clause, directly under the title and the header's values and never in the scrolling rows, better than a place inside the gold box",
    "done": "code marks",
    "before": "iew are those a player reads first (P2C-80 (b)). The strip: ",
@@ -1720,7 +1864,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 656,
+   "line": 657,
    "string": "each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)",
    "done": "code marks",
    "before": " second step (P2C-100 (a), (b)). Vampire Survivors: STATED, ",
@@ -1729,88 +1873,16 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "no peer's main menu hides a main button at the default size",
-   "done": "code marks",
-   "before": "ad. The doors move and the column does not scroll (P2C-81): ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone",
-   "done": "code marks",
-   "before": "for this line). The doors keep their pictures (P2C-91 (a)): ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons",
-   "done": "code marks",
-   "before": "and dock plate among them; Vampire Survivors does the same: ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "use them sparingly and not for labels of more than a few words",
-   "done": "code marks",
-   "before": "menu), read by the lead); capitals are not for long labels: ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title",
-   "done": "code marks, two",
-   "before": "-2026-r1/typography.md)). `ABANDON` for `CONFIRM` (P2C-26): ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 657,
-   "string": "a rule made for a stand-in would have to be unmade the day the piece lands",
-   "done": "code marks",
-   "before": "es). The stretched plate is not built around (P2C-125 (b)): ",
-   "row": "LR500",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 658,
-   "string": "world map UI12-1 idea A with fog",
-   "done": "named his, not found",
+   "line": 659,
+   "string": "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog",
+   "done": "his",
    "before": " the writer's count). The map is the picture Brandon chose (",
    "row": "LR501",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 658,
-   "string": "never a centred lock panel, a hanging plaque or a parchment speech bubble",
-   "done": "code marks",
-   "before": " one place (KIT-RULINGS LR-K6 point 4; the plan's line 479, ",
-   "row": "LR501",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 658,
-   "string": "On the home screen, on the Battle tab, you will see the current chapter you are facing, and you can select previously beaten Chapters to replay",
-   "done": "not his (read by the assembler), code marks",
-   "before": "itors (STATED in `menus_b.md`, `world_map 8`): Survivor.io: ",
-   "row": "LR501",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 659,
+   "line": 660,
    "string": "the found row under it",
    "done": "code marks",
    "before": "ENT on every level that holds both (P2C-112 (f), which ends ",
@@ -1819,16 +1891,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 659,
-   "string": "a small round token base",
-   "done": "code marks",
-   "before": " 68, taken by P2C-143 (c)). The base, as painted in UI71-1, ",
-   "row": "LR502",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 659,
+   "line": 660,
    "string": "Every boss has a unique portrait shown at the top of the Spire map",
    "done": "code marks",
    "before": ". Slay the Spire shows where its boss waits from the start: ",
@@ -1837,70 +1900,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "one active list at a time",
-   "done": "code marks",
-   "before": "e columns fall, and `game-plan/SCREENS-menus.md` line 502's ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "Selecting a specific character tile will modify the bottom character information panel",
-   "done": "code marks",
-   "before": "ount he is working toward. Vampire Survivors does the same: ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "When you click on a locked character, it should say below whats needed to unlock them",
-   "done": "code marks",
-   "before": "w/Character), read by the menus_c drafter); `stable 1` adds ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "Nine mounts are a collection, and it reads as one only when all nine stand in view.",
-   "done": "code marks",
-   "before": "ideways phone, 3.5 on the iPad, under five on the computer; ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.",
-   "done": "code marks",
-   "before": "en all nine stand in view.\" Why the foot bar (P2C-136 (b)): ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "the mount turns, and a figure that changed size with its facing would be wrong.",
-   "done": "code marks",
-   "before": "unt stood 359.5 px wide in a stall of 1,112; a box, because ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 661,
-   "string": "the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.",
-   "done": "code marks",
-   "before": "s facing would be wrong.\" Mount won (`mount_won stable 8`): ",
-   "row": "LR504",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 662,
+   "line": 663,
    "string": "There is no touch rectangle test on the computer",
    "done": "code marks",
    "before": "e 73 from the iPad's touch row of 52 pt times 1.40 and says ",
@@ -1909,16 +1909,16 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 663,
-   "string": "a button that vanishes makes the view jump and hides where the action is; a dead button with its reason beside it is the plainer pattern, and it is what the paintings show when gold is short",
+   "line": 664,
+   "string": "a dead button with its reason beside it is the plainer pattern, and it is what the paintings show when gold is short",
    "done": "code marks",
-   "before": ", P2C-147, P2C-151, P2C-153). The price on the plate (N11): ",
+   "before": "TES.md`), which P2C-194 lays. The price on the plate (N11): ",
    "row": "LR506",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 663,
+   "line": 664,
    "string": "If a PowerUp is not bought or fully upgraded, then there will be an option to buy or upgrade it",
    "done": "code marks",
    "before": "mpetitors (`store 3`): the Vampire Survivors wiki says only ",
@@ -1927,7 +1927,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 663,
+   "line": 664,
    "string": "accompanied by explanations of why they are currently unavailable",
    "done": "code marks",
    "before": "ig_troubler/)); practice, disabled features are shown muted ",
@@ -1936,7 +1936,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 663,
+   "line": 664,
    "string": "where a camera hole can lie",
    "done": "code marks",
    "before": "tus-bar-dimensions)); P2C-141 (e) brings it inside the box, ",
@@ -1945,7 +1945,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 663,
+   "line": 664,
    "string": "don't make nonclickable items look like buttons",
    "done": "code marks",
    "before": "ing; STATED, a search excerpt, the page not opened in full: ",
@@ -1954,16 +1954,25 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
-   "string": "Competitors: UNKNOWN, not fetched for this; nothing here rests on them.",
+   "line": 665,
+   "string": "three tabs do not hold between their rivets in one row of 361 pt at the phones' floor of 15 pt",
    "done": "code marks",
-   "before": "is higher than the built one (mean 163.8 against 154.3 pt); ",
+   "before": " the writer's mail and the pictures its ruling names. Tabs: ",
    "row": "LR507",
    "found_in": ""
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
+   "line": 665,
+   "string": "accepted",
+   "done": "code marks",
+   "before": " pt\"; the two rows, seen by the lead on the built Bestiary: ",
+   "row": "LR507",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 665,
    "string": "Items cut off by a fade read as 'more of the same'",
    "done": "code marks",
    "before": "b-guidance/guides/ui-atoms/scrollability-affordance-hints): ",
@@ -1972,16 +1981,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
-   "string": "works on any background",
-   "done": "code marks",
-   "before": "Items cut off by a fade read as 'more of the same'\"; a mask ",
-   "row": "LR507",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
+   "line": 665,
    "string": "a visual indicator that more tabs are available off screen",
    "done": "code marks",
    "before": "esign](https://m2.material.io/design/components/tabs.html): ",
@@ -1990,7 +1990,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
+   "line": 665,
    "string": "include weapons, passive items, pickups, relics, and arcanas",
    "done": "code marks",
    "before": "rt 2 (`menus_c.md`): its Collection is one menu whose items ",
@@ -1999,7 +1999,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
+   "line": 665,
    "string": "on the background of a stage that they are from",
    "done": "code marks",
    "before": ".survivors.wiki/w/Collection)); its Bestiary shows an enemy ",
@@ -2008,7 +2008,7 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 664,
+   "line": 665,
    "string": "persistently highlight the current selection",
    "done": "code marks",
    "before": "(https://vampire.survivors.wiki/w/Bestiary)). A split view: ",
@@ -2017,39 +2017,174 @@
   },
   {
    "file": "game-plan/LEAD-RULINGS.md",
-   "line": 665,
-   "string": "No painting shows an off toggle on any shape in either round",
+   "line": 668,
+   "string": "both stand at the foot",
    "done": "code marks",
-   "before": "ts, as the Codex paints it. The off switch (P2C-131 (a) 8): ",
-   "row": "LR508",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 665,
-   "string": "opens a view",
-   "done": "code marks",
-   "before": "t open a view are painted as iron buttons, so one look says ",
-   "row": "LR508",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 665,
-   "string": "Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)",
-   "done": "code marks, two",
-   "before": "rs the rulings say of this screen only, of the slider rows: ",
-   "row": "LR508",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/LEAD-RULINGS.md",
-   "line": 667,
-   "string": "while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so",
-   "done": "code marks, two",
-   "before": "ays_phone`. The frame as a stand-in: STATED in P2C-147 (o), ",
+   "before": "_phone`. No rise: STATED in P2C-162 (a), seen side by side, ",
    "row": "LR510",
    "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 668,
+   "string": "while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so",
+   "done": "code marks, two",
+   "before": " the foot\". The frame as a stand-in: STATED in P2C-147 (o), ",
+   "row": "LR510",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 668,
+   "string": "so that its words meet 4.5 to 1 by measure",
+   "done": "code marks",
+   "before": "N and says so\". The legend's ground: STATED in P2C-183 (d), ",
+   "row": "LR510",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 668,
+   "string": "since it lies on the dim",
+   "done": "code marks",
+   "before": "unds: STATED in the lead's mail of 7:45 PM MT, Dec 1, 2026, ",
+   "row": "LR510",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 674,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.",
+   "done": "his",
+   "before": "ules nothing by itself. HIS, Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 675,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.",
+   "done": "his",
+   "before": "gs carry no link. His words, Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "LR517",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 18,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "HIS, Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 24,
+   "string": "after V one is finished and the showcase video has been approved in the Slack channel",
+   "done": "his",
+   "before": "content is thought up. HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 25,
+   "string": "I don't want people to have to pay to play the game",
+   "done": "his",
+   "before": "- Nobody pays to play. HIS, Dec 1, 2026, about 10:25 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 26,
+   "string": "They're a choice",
+   "done": "his",
+   "before": "packs too (P2C-184 c). HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 27,
+   "string": "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.",
+   "done": "his",
+   "before": "- Pictures first. HIS, Nov 27, 2026: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 33,
+   "string": "already built and ready",
+   "done": "his",
+   "before": "es where a pack is bought are planned now, so that they are ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 34,
+   "string": "We won't be including that in the showcase",
+   "done": "his",
+   "before": "| The pages are not in the showcase | HIS: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 35,
+   "string": "as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "e is approved, so that content can be made and added | HIS: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 40,
+   "string": "already built and ready",
+   "done": "his",
+   "before": "| How ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 73,
+   "string": "already built and ready",
+   "done": "his",
+   "before": "What ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 94,
+   "string": "They're a choice",
+   "done": "his",
+   "before": " struck price. HIS, Dec 1, 2026, about 10:29 AM MT, of ads: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 197,
+   "string": "I don't want people to have to pay to play the game",
+   "done": "his",
+   "before": "is whole without them. HIS, Dec 1, 2026, about 10:25 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/PACKS.md",
+   "line": 400,
+   "string": "after V one is finished and the showcase video has been approved in the Slack channel",
+   "done": "his",
+   "before": "ce, at his brainstorm. HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/README.md",
@@ -2062,7 +2197,16 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 19,
+   "line": 11,
+   "string": "OK, well just keep working until you're finished and let me know when that is. You're doing great!",
+   "done": "his",
+   "before": "about 12:30 AM MT, Nov 30, and of about 8:35 PM MT, Nov 30: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/README.md",
+   "line": 21,
    "string": "Do you have a plan for the game?",
    "done": "his",
    "before": "- ",
@@ -2071,7 +2215,7 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 20,
+   "line": 22,
    "string": "if we don't have a finalized plan in place, I say we take the time right now and go ahead and get that done. Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.",
    "done": "his",
    "before": "- ",
@@ -2080,7 +2224,7 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 21,
+   "line": 23,
    "string": "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress.",
    "done": "his",
    "before": "- ",
@@ -2089,7 +2233,7 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 22,
+   "line": 24,
    "string": "especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing",
    "done": "his",
    "before": "- ",
@@ -2098,7 +2242,7 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 26,
+   "line": 28,
    "string": "Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.",
    "done": "his",
    "before": "- ",
@@ -2107,7 +2251,7 @@
   },
   {
    "file": "game-plan/README.md",
-   "line": 127,
+   "line": 136,
    "string": "Pick the Recommended view size for the Round 5 run screens",
    "done": "his",
    "before": " of about 12:24 PM MT, Nov 29, 2026, in the reference chat: ",
@@ -2287,34 +2431,7 @@
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 8,
-   "string": "Read by me",
-   "done": "code marks",
-   "before": "- STATED: a page says it. The page is linked by its name. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 8,
-   "string": "Read by the checker",
-   "done": "code marks",
-   "before": "e\" means this file's writer opened the page on Dec 1, 2026. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 8,
-   "string": "STATED by players",
-   "done": "code marks",
-   "before": "ned the page on Dec 1, 2026 and this file's writer did not. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 17,
+   "line": 18,
    "string": "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan",
    "done": "his",
    "before": "e it part of the plan. HIS, Dec 1, 2026, about 10:16 AM MT: ",
@@ -2323,957 +2440,111 @@
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 22,
+   "line": 23,
    "string": "No, I do not have paid developer account so I'd have to purchase one.",
    "done": "his",
    "before": "developer account yet. HIS, Dec 1, 2026, about 10:21 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 23,
-   "string": "I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route",
-   "done": "his",
-   "before": "ncluded, in his words. HIS, Dec 1, 2026, about 10:21 AM MT: ",
-   "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
    "line": 24,
-   "string": "I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs",
+   "string": "I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route",
    "done": "his",
-   "before": "ds and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: ",
+   "before": "ncluded, in his words. HIS, Dec 1, 2026, about 10:21 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: Sorry if that was a bit confusing. What "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
    "line": 25,
-   "string": "ads are completely optional if they die they don't have to watch it.",
+   "string": "I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs",
    "done": "his",
-   "before": "- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: ",
+   "before": "ds and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: Sorry if that was a bit confusing. What "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
    "line": 26,
-   "string": "I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.",
+   "string": "ads are completely optional if they die they don't have to watch it.",
    "done": "his",
-   "before": "does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "before": "- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
    "line": 27,
+   "string": "I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.",
+   "done": "his",
+   "before": "does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "row": "",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/STORES.md",
+   "line": 28,
    "string": "after V one is finished and the showcase video has been approved in the Slack channel",
    "done": "his",
    "before": " are thought up later. HIS, Dec 1, 2026, about 10:29 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 48,
-   "string": "Perplexity AI",
-   "done": "code marks",
-   "before": "ount this work runs in is a member seat of the organisation ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 52,
-   "string": "Websites served in an iOS app",
-   "done": "code marks",
-   "before": "- Apple's guideline 4.2. Apple names ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 80,
-   "string": "If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.",
-   "done": "code marks",
-   "before": "- Google's page adds: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 81,
-   "string": "If you monetize on Google Play, Google displays your full address.",
-   "done": "code marks",
-   "before": "ersonal account has one more line on Google's account page: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 100,
-   "string": "Showcase chat",
-   "done": "code marks",
-   "before": "spent before the shell has been measured on his own phones. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 100,
-   "string": "Store chat",
-   "done": "not his (read by the assembler), code marks",
-   "before": "\"Showcase chat\" is the build chat that builds the showcase. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 137,
-   "string": "Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.",
-   "done": "code marks",
-   "before": " is signed (P2C-157 a). Android installs no unsigned build: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 138,
-   "string": "Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.",
-   "done": "code marks",
-   "before": "by nobody here). The debug key is no store key in any case: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 139,
-   "string": "So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.",
-   "done": "code marks, two",
-   "before": "l`, named in `signingConfigs {}` of `build.gradle.kts`, and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 140,
-   "string": "Before you can run your app on a device, you must enable USB debugging on your device.",
-   "done": "code marks",
-   "before": "w it reaches his phone: by adb from a computer (P2C-157 b). ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 140,
-   "string": "macOS: No additional configuration required.",
-   "done": "code marks",
-   "before": "oper.android.com/build/building-cmdline)). On the computer: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 140,
-   "string": "Windows: Install a USB driver for ADB (if applicable).",
-   "done": "code marks",
-   "before": "omputer: \"macOS: No additional configuration required.\" and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 141,
-   "string": "Apps installed using ADB won't require verification.",
-   "done": "code marks",
-   "before": " when its developer verification reaches the United States. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 141,
-   "string": "No, there are no changes to how ADB works.",
-   "done": "code marks",
-   "before": " \"Apps installed using ADB won't require verification.\" and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 141,
-   "string": "will be in effect on March 1, 2027",
-   "done": "code marks",
-   "before": "id.com/blog/posts/android-developer-verification-2027)) and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 142,
-   "string": "Android blocks such installs until the user opts into allowing the installation of apps from other sources.",
-   "done": "code marks",
-   "before": "e and open it. It works today after the phone's own opt-in: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 142,
-   "string": "There is a one-time, one-day wait",
-   "done": "code marks",
-   "before": "less the phone's advanced flow was switched on a day ahead: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 177,
-   "string": "Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.",
-   "done": "code marks",
-   "before": "line 2.5.19, read on the page by me with that number, says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 177,
-   "string": "not on offer",
-   "done": "code marks",
-   "before": "ot drawn. The one implementation behind the doorway answers ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 215,
-   "string": "both baselines",
-   "done": "not his (read by the assembler), code marks",
-   "before": "vorio/comments/1eacznl/which_engine_does_it_use/)). So S5's ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 232,
-   "string": "If you monetize on Google Play, Google displays your full address.",
-   "done": "code marks",
-   "before": "e, country and developer email; and Google's next sentence: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 233,
-   "string": "This selection determines the verifications you're required to complete, and cannot be changed later.",
-   "done": "code marks",
-   "before": "| Google Play: changing later | Google's sentence ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 237,
-   "string": "If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.",
-   "done": "code marks",
-   "before": "A third way (P2C-146 b). Google's page says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 240,
-   "string": "If you monetize on Google Play, Google displays your full address.",
-   "done": "code marks",
-   "before": "still a personal one, and Google's account page says of it: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 249,
-   "string": "If you monetize on Google Play, Google displays your full address.",
-   "done": "code marks",
-   "before": "- Google says it in two places. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 249,
-   "string": "merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.",
-   "done": "code marks",
-   "before": "/googleplay/android-developer/answer/13628312?hl=en)). And: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 250,
-   "string": "if your app is paid or if you have in-app purchases or subscriptions",
-   "done": "code marks",
-   "before": " on Google's forum answer both ways. One: the address shows ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 250,
-   "string": "Advertising will be counted as monetisation too",
-   "done": "code marks",
-   "before": "/googleplay/android-developer/thread/471006867/)). Another: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 251,
-   "string": "ad-sponsored apps",
-   "done": "code marks",
-   "before": " second road to a shown address. Google's trader page names ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 251,
-   "string": "may consider",
-   "done": "code marks",
-   "before": " apps\" as an example of being paid, in a list the developer ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 251,
-   "string": "Google cannot evaluate your business activities or provide legal determinations of your trader status.",
-   "done": "code marks",
-   "before": "e developer \"may consider\", and leaves the judgment to him: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 251,
-   "string": "If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.",
-   "done": "code marks",
-   "before": "roid-developer/answer/17594752?hl=en)). The same page says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 253,
-   "string": "Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.",
-   "done": "code marks",
-   "before": "shows what Google's sentence names, whatever the answer is: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "This selection determines the verifications you're required to complete, and cannot be changed later.",
-   "done": "code marks",
-   "before": "UNKNOWN for an account made today (P2C-158 b). The sentence ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "Creating a new target account requires a US$25 registration fee.",
-   "done": "code marks",
-   "before": "loper/answer/14177239?hl=en)). Google's transfer page says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.",
-   "done": "code marks",
-   "before": " new target account requires a US$25 registration fee.\" and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "Test groups (open, closed, internal test, and internal sharing) do not transfer between accounts.",
-   "done": "code marks",
-   "before": "6230247?hl=en)). What the page also states of any transfer: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "After transferring your apps, update all ad SDK integrations in your APK files to make sure ad traffic attributes correctly to the target account.",
-   "done": "code marks",
-   "before": ", and internal sharing) do not transfer between accounts.\"; ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "support can refund the registration fee for the original account",
-   "done": "code marks",
-   "before": "re ad traffic attributes correctly to the target account.\"; ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 254,
-   "string": "support reviews and responds to transfer requests within two business days",
-   "done": "code marks",
-   "before": " refund the registration fee for the original account\"; and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 259,
-   "string": "To monetize apps on Google Play, you must create a merchant account.",
-   "done": "code marks",
-   "before": "he lead's inference, P2C-158 f). The account page also says ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 259,
-   "string": "paid apps or in-app purchases",
-   "done": "code marks",
-   "before": "eveloper/answer/13628312?hl=en)), and the second page names ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 261,
-   "string": "acting for purposes relating to their trade, business, craft or profession",
-   "done": "code marks",
-   "before": "Is he a trader. Google's words: a trader is anyone ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 269,
-   "string": "Annual report ... No fee",
-   "done": "code marks",
-   "before": " showed the legislature's own file of the same chapter with ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 270,
-   "string": "Use this tool to get an EIN directly from the IRS in minutes for free.",
-   "done": "code marks",
-   "before": "the company gets its tax number (EIN) from the IRS, online: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 270,
-   "string": "If you are creating a corporation or LLC, form your entity through the secretary of state before you apply for an EIN.",
-   "done": "code marks",
-   "before": "y from the IRS in minutes for free.\" The state comes first: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 272,
-   "string": "Consider consulting a legal or tax professional.",
-   "done": "code marks",
-   "before": "- The state itself says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 278,
-   "string": "Expediting your D-U-N-S Number creation process will not shorten this waiting period.",
-   "done": "code marks",
-   "before": "eed may not help with Apple. Apple's words on its own wait: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 287,
-   "string": "As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains all ownership rights in Input and (ii) owns all Output.",
-   "done": "code marks",
-   "before": "- STATED, the ownership sentence whole: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 288,
-   "string": "Images generated through our service by users in Free and individual Pro and Max plans are for personal, non-commercial use only.",
-   "done": "code marks",
-   "before": "- STATED, the pictures page, both sentences whole: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 288,
-   "string": "Users on Enterprise Pro and Enterprise Max plans can use images generated with Perplexity for commercial purposes.",
-   "done": "code marks",
-   "before": "d Max plans are for personal, non-commercial use only.\" and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 328,
-   "string": "you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.",
-   "done": "code marks",
-   "before": "- STATED, Apple: in those regions ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 329,
-   "string": "Google Play doesn't mandate the use of these features.",
-   "done": "code marks",
-   "before": "- STATED, Google: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 355,
-   "string": "macOS Tahoe 26.6 or later",
-   "done": "code marks",
-   "before": "- Xcode 27 needs ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 356,
-   "string": "You need to configure your first Xcode Cloud workflow in Xcode.",
-   "done": "code marks",
-   "before": "oper.apple.com/xcode-cloud/)). Its start still needs Xcode: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 427,
-   "string": "must lead to actual contact information (legal address, email address, telephone number), as may be required by local law",
-   "done": "code marks",
-   "before": "| Support | A support web address, required. It ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 447,
-   "string": "If your app’s user interface is consistent across multiple device sizes and localizations, you only need to provide screenshots for the highest required resolution.",
-   "done": "code marks",
-   "before": "- The page also says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 448,
-   "string": "2752 x 2064 pixels (landscape)",
-   "done": "code marks",
-   "before": "- The iPad's are captured sideways, at 2752 by 2064 px: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 456,
-   "string": "Screenshots should match your game's primary supported orientation.",
-   "done": "code marks",
-   "before": " on Google Play: Google says two things. Its Help page puts ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 456,
-   "string": "or both",
-   "done": "code marks",
-   "before": ") and lets a phone set hold upright pictures, sideways ones ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 456,
-   "string": "Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).",
-   "done": "code marks",
-   "before": "oper/answer/9866151?hl=en)). Its blog of Nov 18, 2026 says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 459,
-   "string": "Depending on the orientation of your screenshots, the first one to three images will appear in search results when no app preview is available",
-   "done": "code marks",
-   "before": "t the orientation decides how many pictures show in search: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 463,
-   "string": "Highly recommended",
-   "done": "code marks",
-   "before": "- Google's words, under ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 463,
-   "string": "To be eligible for recommendations in formats that use screenshots, the following guidelines are a requirement",
-   "done": "code marks",
-   "before": "- Google's words, under \"Highly recommended\": ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 463,
-   "string": "at least three 16:9 landscape screenshots (minimum 1920x1080px) or three 9:16 portrait screenshots (minimum 1080x1920px)",
-   "done": "code marks",
-   "before": " the following guidelines are a requirement\", and for games ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 466,
-   "string": "or",
-   "done": "short, found",
-   "before": " withdrawn (P2C-157 c). Google's line joins the two sets by ",
+   "line": 29,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "re not in the showcase. HIS, Dec 1, 2026, about 3:58 PM MT: ",
    "row": "",
    "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 468,
-   "string": "Use a 16:9 aspect ratio for landscape",
-   "done": "code marks",
-   "before": "e Google's form asks at that time. Today its Help page says ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 474,
-   "string": "for any app using the iOS 27.1 SDK or later",
-   "done": "code marks",
-   "before": "ey are required is worded in two ways. The screenshot page: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 475,
-   "string": "Screenshots should match your game's primary supported orientation.",
-   "done": "code marks",
-   "before": "reen at 16:10 or 10:16; each side between 960 and 3,840 px; ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 478,
-   "string": "should",
-   "done": "short, found",
-   "before": "s. Whether Google's form does is UNKNOWN: its sentence says ",
-   "row": "",
-   "found_in": "PLAN.md"
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 489,
-   "string": "is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)",
-   "done": "code marks",
-   "before": "- The doubt on GitHub. Its own page says GitHub Pages ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 490,
-   "string": "in our sole discretion",
-   "done": "code marks",
-   "before": " pages do not do, and it lets Cloudflare end a free service ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 490,
-   "string": "For personal or hobby projects that aren't business-critical.",
-   "done": "code marks",
-   "before": "are.com/terms/)). Its plans page describes the Free plan as ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 520,
-   "string": "The first store release adds the optional ad.",
-   "done": "not his (read by the assembler), code marks",
-   "before": "randon on Dec 1, 2026, between about 10:25 and 10:29 AM MT: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 544,
-   "string": "typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours",
-   "done": "code marks",
-   "before": "| Apple | A submission | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 546,
-   "string": "Review usually takes seven days or less, but can occasionally take longer.",
-   "done": "code marks",
-   "before": "| Google | The request of a personal account to go public | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 547,
-   "string": "review times of up to seven days or longer in exceptional cases",
-   "done": "code marks",
-   "before": "| Google | An app or update | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 548,
-   "string": "Reviews typically take 2-3 days, but in some cases we may require more time",
-   "done": "code marks",
-   "before": "| The ad network | The published app | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 552,
-   "string": "You can fix the issue and resubmit, or you can submit an appeal.",
-   "done": "code marks",
-   "before": "r an app or an update that is rejected, Google's page says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 552,
-   "string": "App rejected",
-   "done": "code marks",
-   "before": "le.com/googleplay/android-developer/answer/9859751?hl=en)). ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 558,
-   "string": "Your app should include features, content, and UI that elevate it beyond a repackaged website.",
-   "done": "code marks",
-   "before": "| Apple 4.2, Minimum Functionality | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 559,
-   "string": "Apps should be self-contained in their bundles",
-   "done": "code marks",
-   "before": "| Apple 2.5.2 | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 561,
-   "string": "Don’t include any hidden, dormant, or undocumented features in your app",
-   "done": "code marks",
-   "before": "| Apple 2.5.19 (the number as the page gives it) | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 564,
-   "string": "Don’t simply copy the latest popular app on the App Store",
-   "done": "code marks",
-   "before": "| Apple 4.1, Copycats | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 565,
-   "string": "Don’t submit apps that are indistinguishable from what's already widely available.",
-   "done": "code marks",
-   "before": "| Apple 4.3(b), Spam | ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 566,
-   "string": "owns or has licensed the intellectual property",
-   "done": "code marks",
-   "before": "| Apple 5.2.1 | Sent in by whoever ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 587,
+   "line": 614,
    "string": "ads are completely optional if they die they don't have to watch it.",
    "done": "his",
    "before": "HIS, Dec 1, 2026, about 10:25 AM MT: ",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: Sorry if that was a bit confusing. What "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 597,
+   "line": 624,
    "string": "It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad",
    "done": "his",
    "before": "ir labels (P2C-142 e): HIS, Dec 1, 2026, about 10:29 AM MT: ",
-   "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 630,
-   "string": "picture first",
-   "done": "code marks",
-   "before": "The words it adds. Every row is PROPOSAL and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 630,
-   "string": "we have to get reference photos on the visuals before we approve them and that means the UI",
-   "done": "his",
-   "before": " PROPOSAL and \"picture first\": by his rule of Nov 27, 2026 (",
    "row": "",
    "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 662,
-   "string": "When your earnings reach the verification threshold, you are required to: Verify your identity. Verify your address.",
-   "done": "code marks",
-   "before": "- Proof of who he is. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 665,
-   "string": "Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment that month.",
-   "done": "code marks",
-   "before": "- Tax. ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 687,
-   "string": "Cloud backup and restore can be performed using a single device",
-   "done": "code marks",
-   "before": "age was read for it). On Android the page for testing says: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 698,
-   "string": "To express a preferred minimum size of your scene’s content, use `UISceneSizeRestrictions`.",
-   "done": "code marks, two",
-   "before": "erred least window of 400 by 820 pt (LR515). Apple's words: ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 698,
-   "string": "The `UISceneSizeRestrictions` object does not prohibit other resizing behavior like rotation.",
-   "done": "code marks, two",
-   "before": "f your scene’s content, use `UISceneSizeRestrictions`.\" and ",
-   "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 712,
-   "string": "after V one is finished and the showcase video has been approved in the Slack channel",
+   "line": 657,
+   "string": "we have to get reference photos on the visuals before we approve them and that means the UI",
    "done": "his",
-   "before": ". HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up ",
+   "before": " PROPOSAL and `picture first`: by his rule of Nov 27, 2026 (",
    "row": "",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 733,
-   "string": "nothing paid sells gold, strength or a shortcut",
-   "done": "code marks",
-   "before": "s starting line of this morning, his to change (P2C-146 h): ",
-   "row": "",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
    "line": 744,
-   "string": "read by me",
-   "done": "code marks",
-   "before": "Soonest first. Each is STATED on the page named; ",
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "HIS, Dec 1, 2026, about 3:58 PM MT: ",
    "row": "",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/STORES.md",
-   "line": 755,
-   "string": "will be in effect",
-   "done": "code marks",
-   "before": "| March 1, 2027 | Android developer verification ",
+   "line": 749,
+   "string": "after V one is finished and the showcase video has been approved in the Slack channel",
+   "done": "his",
+   "before": "it for his brainstorm. HIS, Dec 1, 2026, about 10:29 AM MT: ",
    "row": "",
-   "found_in": ""
-  },
-  {
-   "file": "game-plan/STORES.md",
-   "line": 855,
-   "string": "no ads",
-   "done": "code marks",
-   "before": "| `GAME-PLAN-systems.md`, ",
-   "row": "",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
@@ -3601,7 +2872,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 305,
+   "line": 309,
    "string": "one step or less",
    "done": "code marks",
    "before": "(Changed by LR489 (P2C-109 (a)): point 16's ",
@@ -3610,7 +2881,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 313,
+   "line": 317,
    "string": "a group keeps its icons while the words step",
    "done": "code marks",
    "before": "xt size.) (P2C-134 (b): P2C-111 (g) quotes correction 15 as ",
@@ -3619,7 +2890,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 313,
+   "line": 317,
    "string": "the cap to the seat first, then the word down to 0.72, the icons off only after that",
    "done": "code marks",
    "before": "ds step\"; that is the lead's paraphrase, and answer 5 reads ",
@@ -3628,7 +2899,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 345,
+   "line": 347,
    "string": "beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen",
    "done": "not his (read by the assembler), code marks",
    "before": "STATED: LR231's gate (",
@@ -3637,7 +2908,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 345,
+   "line": 347,
    "string": "we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.",
    "done": "his",
    "before": "are painted again, not the screen\"). Brandon, Nov 27, 2026: ",
@@ -3646,16 +2917,16 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 345,
-   "string": "that way… our agent isn't just guessing.",
-   "done": "named his, not found",
+   "line": 347,
+   "string": "that way we can go ahead and have all those defined and our agent isn't just guessing",
+   "done": "his",
    "before": "cosmetics, the mounts, the weapons.\" Brandon, Nov 28, 2026: ",
    "row": "LR487",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 359,
+   "line": 361,
    "string": "Console: Font size should equal or exceed 26 px at 1080p",
    "done": "code marks",
    "before": "x also meets the size asked for a screen read from a couch: ",
@@ -3664,7 +2935,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 369,
+   "line": 371,
    "string": "No banner plate anywhere: titles are gold words on the panel, seal lapping the top edge 17 to 27 pt",
    "done": "code marks",
    "before": "Point 20: MEASURED by the upright menus measurer: ",
@@ -3673,7 +2944,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 377,
+   "line": 379,
    "string": "Characters that are locked have their selection icon entirely colored blue-gray",
    "done": "code marks",
    "before": "uettes (`UI78-3_m1 take 2`). Competitors: Vampire Survivors ",
@@ -3682,7 +2953,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 383,
+   "line": 385,
    "string": "Reroll, Banish and Hold use charges. Skip is free.",
    "done": "code marks",
    "before": "our carries the rule the lesson line teaches word for word (",
@@ -3691,7 +2962,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 383,
+   "line": 385,
    "string": "this spends a charge",
    "done": "code marks",
    "before": "his panel the cards are the choice, so gold is free to mean ",
@@ -3700,7 +2971,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 387,
+   "line": 389,
    "string": "are the computer layout shrunk to 393 pt of height",
    "done": "code marks",
    "before": "ction 1: STATED, LR223 (5): the sideways screens as painted ",
@@ -3709,7 +2980,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 407,
+   "line": 409,
    "string": "Prioritize important content when responding to text-size changes",
    "done": "code marks",
    "before": "ography) says what to do when the larger size does not fit: ",
@@ -3718,7 +2989,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 407,
+   "line": 409,
    "string": "Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.",
    "done": "code marks",
    "before": "important content when responding to text-size changes\" and ",
@@ -3727,7 +2998,7 @@
   },
   {
    "file": "game-plan/rulings/LR487.md",
-   "line": 417,
+   "line": 419,
    "string": "No painted pill has round ends",
    "done": "not his (read by the assembler), code marks",
    "before": " has cut corners and none has round ones (the redraw order: ",
@@ -3736,7 +3007,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 438,
+   "line": 443,
    "string": "Equal widths come first where that costs one step or less",
    "done": "code marks",
    "before": "t the price of one step, and point 16 buys them (its words: ",
@@ -3745,7 +3016,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 474,
+   "line": 512,
    "string": "Cancel (gold default) and Restart (muted warning)",
    "done": "code marks",
    "before": "and Restart, and `game-plan/SCREENS-run.md` line 1053 reads ",
@@ -3754,7 +3025,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 485,
+   "line": 523,
    "string": "Make sure if you have to make a decision you really think about it. You do research and do what our competitors do.",
    "done": "his",
    "before": "bind it, as the file quotes them (Nov 28 and Nov 30, 2026): ",
@@ -3763,7 +3034,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 485,
+   "line": 523,
    "string": "Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.",
    "done": "his",
    "before": " about it. You do research and do what our competitors do.\" ",
@@ -3772,7 +3043,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 496,
+   "line": 534,
    "string": "Main and Upgrades do not throw away an unseen earned reveal or ending. Main shows View victory for an unfinished presentation",
    "done": "code marks",
    "before": "P2-26: exact rule F6 reads ",
@@ -3781,7 +3052,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 498,
+   "line": 536,
    "string": "stacked single column + 2x2 button grid",
    "done": "code marks",
    "before": "2-44 (i): the plan's own brief for the upright Victory read ",
@@ -3790,7 +3061,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 504,
+   "line": 542,
    "string": "Every boss has a unique portrait shown at the top of the Spire map",
    "done": "code marks",
    "before": ": Slay the Spire shows where its boss waits from the start: ",
@@ -3799,7 +3070,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 506,
+   "line": 544,
    "string": "Selecting a specific character tile will modify the bottom character information panel",
    "done": "code marks",
    "before": "ount he is working toward; Vampire Survivors does the same: ",
@@ -3808,7 +3079,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 523,
+   "line": 561,
    "string": "Items cut off by a fade read as 'more of the same'",
    "done": "code marks",
    "before": "r goes sideways through a row of items (tabs, chips), since ",
@@ -3817,7 +3088,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 523,
+   "line": 561,
    "string": "works on any background",
    "done": "code marks",
    "before": "ade read as 'more of the same'\"; draw it with a mask, which ",
@@ -3826,7 +3097,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 523,
+   "line": 561,
    "string": "a visual indicator that more tabs are available off screen",
    "done": "code marks",
    "before": "ponents/tabs.html) for tabs that scroll: on a computer give ",
@@ -3835,7 +3106,7 @@
   },
   {
    "file": "game-plan/rulings/LR489.md",
-   "line": 523,
+   "line": 561,
    "string": "to become fully visible on screen",
    "done": "code marks",
    "before": "more tabs are available off screen\", and a tapped tab moves ",
@@ -3979,7 +3250,16 @@
   },
   {
    "file": "game-plan/rulings/LR491.md",
-   "line": 471,
+   "line": 453,
+   "string": "I prompted him. You should be good now.",
+   "done": "his",
+   "before": "on wrote to the lead at 1:28 AM MT, Dec 2, about that stop: ",
+   "row": "LR491",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR491.md",
+   "line": 915,
    "string": "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.",
    "done": "his",
    "before": " the order, Nov 28, as the mail of 11:57 PM MT quotes them: ",
@@ -3987,8 +3267,296 @@
    "found_in": "PLAN.md"
   },
   {
+   "file": "game-plan/rulings/LR496.md",
+   "line": 37,
+   "string": "Bosses display their name then their title below that",
+   "done": "code marks",
+   "before": "pmwiki/pmwiki.php/Main/BossSubtitles) says of Torchlight II ",
+   "row": "LR496",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR496.md",
+   "line": 39,
+   "string": "a gray bar over their Health and shields",
+   "done": "code marks",
+   "before": "ss_warning 9`: Warframe marks a boss that cannot be hurt by ",
+   "row": "LR496",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 27,
+   "string": "no peer's main menu hides a main button at the default size",
+   "done": "code marks",
+   "before": "The doors move and the column does not scroll (P2C-81): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 29,
+   "string": "Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone",
+   "done": "code marks",
+   "before": "The doors keep their pictures (P2C-91 (a)): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 31,
+   "string": "the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons",
+   "done": "code marks",
+   "before": "and dock plate among them; Vampire Survivors does the same: ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 31,
+   "string": "use them sparingly and not for labels of more than a few words",
+   "done": "code marks",
+   "before": "menu), read by the lead); capitals are not for long labels: ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 33,
+   "string": "the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title",
+   "done": "code marks, two",
+   "before": "`ABANDON` for `CONFIRM` (P2C-26): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 37,
+   "string": "take the rider from the upright phone at 100% and leave a bare band under the name",
+   "done": "code marks",
+   "before": "2C-189 (a)): seen by the lead beside two rows of two, which ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 39,
+   "string": "a player sees one of the two states, never both side by side, and 26 px words on a computer are too small for the doors of the main menu",
+   "done": "code marks",
+   "before": "oors on the iPad and the computer (the mail of 7:58 PM MT): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 41,
+   "string": "a rule made for a stand-in would have to be unmade the day the piece lands",
+   "done": "code marks",
+   "before": "The stretched plate is not built around (P2C-125 (b)): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 43,
+   "string": "A player who has set a larger Text size has asked to read more easily, not to hunt for a button; the slots repeat what the next panel shows",
+   "done": "code marks",
+   "before": "The ways on stay in view (P2C-153 (b), (c)): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 45,
+   "string": "a player who taps a locked door and gets a plate over the next button must tap twice to use that button",
+   "done": "code marks",
+   "before": "A locked door's reason as a notice (P2C-147 (g)): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 45,
+   "string": "puts up a thin line of text over the lobby with the reason",
+   "done": "code marks",
+   "before": "com/ref/en/survivor-io/): a tap on a locked tab at the foot ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR500.md",
+   "line": 49,
+   "string": "Don't assign the primary role to a button that performs a destructive action",
+   "done": "code marks",
+   "before": "loper.apple.com/design/human-interface-guidelines/buttons): ",
+   "row": "LR500",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 11,
+   "string": "one active list at a time",
+   "done": "code marks",
+   "before": "e columns fall, and `game-plan/SCREENS-menus.md` line 502's ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 45,
+   "string": "Selecting a specific character tile will modify the bottom character information panel",
+   "done": "code marks",
+   "before": "ount he is working toward. Vampire Survivors does the same: ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 45,
+   "string": "When you click on a locked character, it should say below whats needed to unlock them",
+   "done": "code marks",
+   "before": "w/Character), read by the menus_c drafter); `stable 1` adds ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 47,
+   "string": "Nine mounts are a collection, and it reads as one only when all nine stand in view.",
+   "done": "code marks",
+   "before": "ideways phone, 3.5 on the iPad, under five on the computer; ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 47,
+   "string": "what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.",
+   "done": "code marks",
+   "before": "en all nine stand in view.\" Why the foot bar (P2C-136 (b)): ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 49,
+   "string": "the mount turns, and a figure that changed size with its facing would be wrong.",
+   "done": "code marks",
+   "before": "unt stood 359.5 px wide in a stall of 1,112; a box, because ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR504.md",
+   "line": 49,
+   "string": "the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.",
+   "done": "code marks",
+   "before": "s facing would be wrong.\" Mount won (`mount_won stable 8`): ",
+   "row": "LR504",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 45,
+   "string": "No painting shows an off toggle on any shape in either round",
+   "done": "code marks",
+   "before": "The off switch (P2C-131 (a) 8): ",
+   "row": "LR508",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 47,
+   "string": "A bare band under a list reads as a list that has ended",
+   "done": "code marks",
+   "before": "nner at 125%, a list ends on a hairline of the next button; ",
+   "row": "LR508",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 49,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "te3/rulings_out/`): Brandon, Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "LR508",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 51,
+   "string": "a foot that cuts letters is seen as a fault at once; a row that shows a little less than a third is still read as a row",
+   "done": "code marks",
+   "before": "A list's foot and top since stamp 23 (P2C-193 (ab)): ",
+   "row": "LR508",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 53,
+   "string": "We really need to think what's going to give the user the funnest best experience and the highest quality.",
+   "done": "his",
+   "before": "3 and 4 (the lead's mails of Dec 2), Brandon, Nov 30, 2026: ",
+   "row": "LR508",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 55,
+   "string": "opens a view",
+   "done": "code marks",
+   "before": "t open a view are painted as iron buttons, so one look says ",
+   "row": "LR508",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR508.md",
+   "line": 57,
+   "string": "Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)",
+   "done": "code marks, two",
+   "before": "rs the rulings say of this screen only, of the slider rows: ",
+   "row": "LR508",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR511.md",
+   "line": 210,
+   "string": "We really need to think what's going to give the user the funnest best experience and the highest quality.",
+   "done": "his",
+   "before": "ds my word, thinning nothing. The bar is Brandon's, Nov 30: ",
+   "row": "LR511",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR511.md",
+   "line": 215,
+   "string": "I prompted him. You should be good now.",
+   "done": "his",
+   "before": "m.txt`). Brandon to me, 1:28 AM MT, Dec 2, about that stop: ",
+   "row": "LR511",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR512.md",
+   "line": 77,
+   "string": "A base weapon a relic evolves",
+   "done": "code marks",
+   "before": "eapon_a}` and `{base_weapon_b}`, longest `Cinder Hatchets`, ",
+   "row": "LR512",
+   "found_in": ""
+  },
+  {
    "file": "game-plan/rulings/LR513.md",
-   "line": 23,
+   "line": 19,
+   "string": "the researcher",
+   "done": "code marks",
+   "before": "e fault. By P2C-171 (e): Its point 4. Its reading is right: ",
+   "row": "LR513",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR513.md",
+   "line": 31,
    "string": "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan",
    "done": "his",
    "before": "HIS, about 10:16 AM MT: ",
@@ -3997,61 +3565,61 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 25,
+   "line": 33,
    "string": "pretty much all the content we've come up with up to this point should probably be free and included",
    "done": "his",
    "before": "HIS, about 10:21 and 10:25 AM: nobody pays to play; ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 25,
+   "line": 33,
    "string": "an extra try",
    "done": "his",
    "before": "obably be free and included\"; ads are a choice at death for ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 25,
+   "line": 33,
    "string": "needs to be Crazy stuff! That we can plan later",
    "done": "his",
    "before": "asable cosmetic content or packs are fine; the paid content ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 27,
+   "line": 35,
    "string": "ads just don't ever randomly happen. They're a choice",
    "done": "his",
    "before": "HIS, about 10:29 AM: buying a pack does not turn ads off (",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 27,
+   "line": 35,
    "string": "You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad",
    "done": "his",
    "before": "st don't ever randomly happen. They're a choice\"); at death ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 27,
+   "line": 35,
    "string": "after V one is finished and the showcase video has been approved in the Slack channel",
    "done": "his",
    "before": "io has that or you could watch an ad\"; packs are thought up ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 53,
+   "line": 61,
    "string": "holding the signing keys",
    "done": "code marks",
    "before": ", and one script then makes both builds. `PLAN.md` line 99 (",
@@ -4060,7 +3628,25 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 61,
+   "line": 67,
+   "string": "makes only test builds, each signed with a key that is made for the measurement alone",
+   "done": "code marks",
+   "before": "7 (a) as its rulings, and its new text says a cloud machine ",
+   "row": "LR513",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR513.md",
+   "line": 67,
+   "string": "unsigned test builds",
+   "done": "code marks",
+   "before": "is made for the measurement alone\"; its note says the words ",
+   "row": "LR513",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR513.md",
+   "line": 71,
    "string": "a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine",
    "done": "code marks",
    "before": ". `PLAN.md` line 95 records, MEASURED on Nov 27, 2026, that ",
@@ -4069,7 +3655,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 61,
+   "line": 71,
    "string": "Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.",
    "done": "code marks",
    "before": "\". It records no unsigned build, and Android installs none: ",
@@ -4078,7 +3664,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 63,
+   "line": 73,
    "string": "Android blocks such installs until the user opts into allowing the installation of apps from other sources.",
    "done": "code marks",
    "before": "e and opening it, works today after the phone's own opt-in: ",
@@ -4087,7 +3673,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 63,
+   "line": 73,
    "string": "There is a one-time, one-day wait",
    "done": "code marks",
    "before": "less the phone's advanced flow was switched on a day ahead (",
@@ -4096,7 +3682,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 83,
+   "line": 93,
    "string": "both baselines",
    "done": "code marks",
    "before": "Added by P2C-146 (g), the differences. C5: S5's ",
@@ -4105,7 +3691,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 123,
+   "line": 133,
    "string": "The first store release adds the optional ad",
    "done": "not his (read by the assembler), code marks",
    "before": " the lead told Brandon between about 10:25 and 10:29 AM MT (",
@@ -4114,7 +3700,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 129,
+   "line": 139,
    "string": "not on offer",
    "done": "code marks",
    "before": "rawn, and the one implementation behind the doorway answers ",
@@ -4123,7 +3709,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 131,
+   "line": 141,
    "string": "The first store release adds the optional ad",
    "done": "not his (read by the assembler), code marks",
    "before": ".1 changes what the lead told Brandon at about 10:29 AM MT (",
@@ -4132,25 +3718,34 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 145,
+   "line": 155,
    "string": "if you die to get like an extra try",
    "done": "his",
    "before": "very rider, whether or not the Revive is bought (HIS: an ad ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: No, I do not have paid developer account"
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 149,
-   "string": "the choice to potentially use an item to continue the run ... or you could watch an ad",
-   "done": "named his, not found",
+   "line": 159,
+   "string": "the choice to potentially use an item to continue the run",
+   "done": "his",
    "before": "Both ways are shown together when both are on offer (HIS: ",
    "row": "LR513",
-   "found_in": ""
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 169,
+   "line": 159,
+   "string": "or you could watch an ad",
+   "done": "his",
+   "before": " choice to potentially use an item to continue the run\" and ",
+   "row": "LR513",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR513.md",
+   "line": 179,
    "string": "up to 5 business days",
    "done": "code marks",
    "before": "ness days (Dun and Bradstreet's own page) and names Apple's ",
@@ -4159,7 +3754,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 171,
+   "line": 181,
    "string": "an Apple Account with two-factor authentication turned on",
    "done": "code marks",
    "before": " as the checker's file gives them under B14: Apple asks for ",
@@ -4168,7 +3763,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 171,
+   "line": 181,
    "string": "Expediting your D-U-N-S Number creation process will not shorten this waiting period.",
    "done": "code marks",
    "before": "ation turned on\" to enrol; and Apple on the D-U-N-S number: ",
@@ -4177,7 +3772,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 177,
+   "line": 187,
    "string": "Xcode Cloud must first be set up from Xcode",
    "done": "code marks",
    "before": " players' pages the checker could not open are labelled so. ",
@@ -4186,7 +3781,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 201,
+   "line": 211,
    "string": "The window rule (the next ruling)",
    "done": "code marks",
    "before": "run; turning freely is not demanded) go to the window rule. ",
@@ -4195,7 +3790,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 221,
+   "line": 231,
    "string": "Highly recommended",
    "done": "code marks",
    "before": "ortrait screenshots of at least 1080 by 1920 px stand under ",
@@ -4204,7 +3799,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 221,
+   "line": 231,
    "string": "to be eligible for recommendations",
    "done": "code marks",
    "before": " 1920 px stand under \"Highly recommended\", as the condition ",
@@ -4213,7 +3808,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 227,
+   "line": 235,
    "string": "2752 x 2064 pixels (landscape)",
    "done": "code marks",
    "before": "le's upright size. The iPad's pictures are 2752 by 2064 px: ",
@@ -4222,7 +3817,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 227,
+   "line": 235,
    "string": "Use a 16:9 aspect ratio for landscape",
    "done": "code marks",
    "before": "the one Google's form asks at that time: its Help page says ",
@@ -4231,7 +3826,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 229,
+   "line": 237,
    "string": "2752 x 2064 pixels (landscape)",
    "done": "code marks",
    "before": " P2C-158 (i). A label. `game-plan/STORES.md` line 438 marks ",
@@ -4240,7 +3835,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 231,
+   "line": 239,
    "string": "should",
    "done": "not his (the lead's list), code marks",
    "before": ".) Whether Google's form does is UNKNOWN: its sentence says ",
@@ -4249,7 +3844,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 231,
+   "line": 239,
    "string": "Which direction is the game's primary one is not ruled",
    "done": "not his (read by the assembler), code marks",
    "before": "efore the listing goes up. `game-plan/STORES.md`'s sentence ",
@@ -4258,7 +3853,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 237,
+   "line": 245,
    "string": "For personal or hobby projects that aren't business-critical",
    "done": "code marks",
    "before": "read them fresh: no ban and no permission; the free plan is ",
@@ -4267,7 +3862,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 239,
+   "line": 247,
    "string": "is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)",
    "done": "code marks",
    "before": "Pages. The writer then read GitHub's own page: GitHub Pages ",
@@ -4276,16 +3871,16 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 251,
+   "line": 259,
    "string": "after V one is finished and the showcase video has been approved in the Slack channel",
    "done": "his",
    "before": "e game. HIS, Dec 1, 2026 (message 52): packs are thought up ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 251,
+   "line": 259,
    "string": "For the pack brainstorm",
    "done": "not his (read by the assembler), code marks",
    "before": "Slack channel\". Both go on a list in `game-plan/STORES.md`, ",
@@ -4294,7 +3889,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 253,
+   "line": 261,
    "string": "are edited",
    "done": "code marks",
    "before": "6 (g). C10: the writer's table (d) stands as written; S23's ",
@@ -4303,7 +3898,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 253,
+   "line": 261,
    "string": "Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.",
    "done": "code marks, two",
    "before": "r LR499-10's words on `game-plan/SCREENS-run.md` line 1090, ",
@@ -4312,7 +3907,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 253,
+   "line": 261,
    "string": "Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).",
    "done": "not his (read by the assembler), code marks, two",
    "before": "don first.\"; and in TX-049's note on `menu.save.other_tab`, ",
@@ -4321,7 +3916,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 255,
+   "line": 263,
    "string": "Nothing paid sells gold, strength or a shortcut",
    "done": "code marks",
    "before": " What the writer added beyond the ruling. C12: the sentence ",
@@ -4330,7 +3925,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 255,
+   "line": 263,
    "string": "For the pack brainstorm",
    "done": "code marks",
    "before": "rtcut\" leaves sections 1 and 13's rules and stands once, in ",
@@ -4339,7 +3934,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 259,
+   "line": 267,
    "string": "we have to get reference photos on the visuals before we approve them and that means the UI",
    "done": "his",
    "before": "Under Brandon's rule of Nov 27, 2026 (",
@@ -4348,7 +3943,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 273,
+   "line": 281,
    "string": "If you monetize on Google Play, Google displays your full address.",
    "done": "code marks",
    "before": "ATED by Google's account page as the checker read it fresh: ",
@@ -4357,7 +3952,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 279,
+   "line": 287,
    "string": "Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.",
    "done": "code marks",
    "before": "e developer's email address whatever the answer is. STATED: ",
@@ -4366,7 +3961,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 295,
+   "line": 305,
    "string": "any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.",
    "done": "his",
    "before": ", under Brandon's words of about 12:30 AM MT, Nov 30, 2026: ",
@@ -4375,7 +3970,16 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 315,
+   "line": 325,
+   "string": "Corrections 6 and 7 laid in",
+   "done": "code marks",
+   "before": "`research/round7/reports/run_rows_writer/close/READING.md`, ",
+   "row": "LR513",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR513.md",
+   "line": 333,
    "string": "Whether the store release belongs to this project or to a later one is open.",
    "done": "not his (read by the assembler), code marks",
    "before": "e outside the plan; they leave it open (`PLAN.md` line 101: ",
@@ -4384,7 +3988,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 315,
+   "line": 333,
    "string": "Make sure we include the App Store plan as well.",
    "done": "his",
    "before": "r one is open.\"). HIS, Dec 1, 2026 (message 49) settles it: ",
@@ -4393,7 +3997,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 317,
+   "line": 335,
    "string": "Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.",
    "done": "code marks",
    "before": "ing). The same page says why the debug key is no store key: ",
@@ -4402,7 +4006,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 317,
+   "line": 335,
    "string": "So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.",
    "done": "code marks, two",
    "before": "s`, named in `signingConfigs {}` of `build.gradle.kts`, and ",
@@ -4411,7 +4015,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "Before you can run your app on a device, you must enable USB debugging on your device.",
    "done": "code marks",
    "before": "S2, by P2C-157 (b). On adb. STATED, read by the lead: ",
@@ -4420,7 +4024,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "macOS: No additional configuration required.",
    "done": "code marks",
    "before": "tall path/to/your_app.apk` (the same page); on the computer ",
@@ -4429,7 +4033,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "Windows: Install a USB driver for ADB (if applicable).",
    "done": "code marks",
    "before": "computer \"macOS: No additional configuration required.\" and ",
@@ -4438,7 +4042,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "Apps installed using ADB won't require verification.",
    "done": "code marks",
    "before": "ED by the pages as the researcher read them on Dec 1, 2026: ",
@@ -4447,7 +4051,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "No, there are no changes to how ADB works.",
    "done": "code marks",
    "before": " \"Apps installed using ADB won't require verification.\" and ",
@@ -4456,7 +4060,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 319,
+   "line": 337,
    "string": "will be in effect on March 1, 2027",
    "done": "code marks",
    "before": "per-verification/guides)); it spreads from January 2027 and ",
@@ -4465,7 +4069,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 321,
+   "line": 339,
    "string": "macOS Tahoe 26.6 or later",
    "done": "code marks",
    "before": "e as the Apple researcher read it (line 64): Xcode 27 needs ",
@@ -4474,7 +4078,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 323,
+   "line": 341,
    "string": "the mobile version was absolutely unplayable",
    "done": "code marks",
    "before": "phone version of Vampire Survivors, which was the web game: ",
@@ -4483,7 +4087,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 333,
+   "line": 351,
    "string": "Your app must be published",
    "done": "code marks",
    "before": "l=en), Dec 1, 2026: the ad network reviews an app only when ",
@@ -4492,7 +4096,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 333,
+   "line": 351,
    "string": "During the review, apps may experience limited ad serving. Reviews typically take 2-3 days",
    "done": "code marks",
    "before": "ed\", listed in a supported store and linked to its listing; ",
@@ -4501,7 +4105,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 335,
+   "line": 353,
    "string": "Don’t include any hidden, dormant, or undocumented features",
    "done": "code marks",
    "before": "STATED: Apple's guideline 2.5.19, new on Oct 16, 2026: ",
@@ -4510,7 +4114,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 335,
+   "line": 353,
    "string": "new on",
    "done": "not his (the lead's list), code marks",
    "before": " switched off in 1.0 and be turned on from afar. (The words ",
@@ -4519,7 +4123,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 337,
+   "line": 355,
    "string": "Contains ads",
    "done": "code marks",
    "before": "ad code collects nothing, shows no consent form, carries no ",
@@ -4528,7 +4132,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 339,
+   "line": 357,
    "string": "between about 10:25 and 10:29 AM MT",
    "done": "code marks",
    "before": "search/round7/lead/integrate3/BRANDON-STORES-WORDS.md` says ",
@@ -4537,7 +4141,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 339,
+   "line": 357,
    "string": "started 11:35 AM MT",
    "done": "code marks",
    "before": ":25 and 10:29 AM MT\" in both places. The Why of LR513 opens ",
@@ -4546,7 +4150,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 341,
+   "line": 359,
    "string": "games must secure an approval number",
    "done": "code marks",
    "before": "S8. STATED: Apple, China mainland: ",
@@ -4555,7 +4159,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 341,
+   "line": 359,
    "string": "be licensed",
    "done": "code marks",
    "before": "\"games must secure an approval number\"; Vietnam: games must ",
@@ -4564,7 +4168,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 345,
+   "line": 363,
    "string": "half health",
    "done": "code marks",
    "before": "S9, by P2C-146 (g). C9: ",
@@ -4573,7 +4177,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 345,
+   "line": 363,
    "string": "once",
    "done": "not his (the lead's list), code marks",
    "before": " TheGamer's link as the ground of `revive_health` 0.50, and ",
@@ -4582,7 +4186,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 347,
+   "line": 365,
    "string": "Survivor.io shows both",
    "done": "code marks",
    "before": "ays together: Survivor.io shows both. By P2C-142 (e), S10's ",
@@ -4591,7 +4195,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 347,
+   "line": 365,
    "string": "Survivor.io shows ad and paid choices together",
    "done": "not his (read by the assembler), code marks",
    "before": " 48: an ad revives to 50%, coins or gems to 100%; line 197: ",
@@ -4600,34 +4204,34 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 347,
+   "line": 365,
    "string": "It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad",
    "done": "his",
    "before": "paid choices together\"); and HIS, Dec 1, 2026 (message 52): ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 347,
+   "line": 365,
    "string": "ads are completely optional if they die they don't have to watch it",
    "done": "his",
    "before": " the ad button is iron and `Rise again` alone is gold: HIS, ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: Sorry if that was a bit confusing. What "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 349,
+   "line": 369,
    "string": "They're a choice",
    "done": "his",
    "before": " known to the ad network, which is the plain meaning of his ",
    "row": "LR513",
-   "found_in": "trial: BRANDON-STORES-WORDS.md: I don't think buying a pack should turn "
+   "found_in": "PLAN.md"
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 355,
+   "line": 375,
    "string": "cannot be changed later",
    "done": "code marks",
    "before": "droid-developer/answer/14151465?hl=en)); the account's type ",
@@ -4636,7 +4240,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 355,
+   "line": 375,
    "string": "ad-sponsored apps",
    "done": "code marks",
    "before": "ldwide from March 1, 2027, and the trader declaration names ",
@@ -4645,7 +4249,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 361,
+   "line": 381,
    "string": "Perplexity AI",
    "done": "code marks",
    "before": "`: the pictures are made in a work seat of the organisation ",
@@ -4654,7 +4258,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 361,
+   "line": 381,
    "string": "Customer (i) retains all ownership rights in Input and (ii) owns all Output",
    "done": "code marks",
    "before": "in a work seat of the organisation \"Perplexity AI\". STATED: ",
@@ -4663,7 +4267,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 361,
+   "line": 381,
    "string": "should be submitted by the person or legal entity that owns or has licensed the intellectual property",
    "done": "code marks",
    "before": " is the organisation. STATED: Apple's guideline 5.2.1: apps ",
@@ -4672,7 +4276,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 363,
+   "line": 383,
    "string": "Content created outside of a paid subscription (before or after) cannot be used commercially",
    "done": "code marks",
    "before": "S16. STATED: ",
@@ -4681,7 +4285,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 367,
+   "line": 387,
    "string": "Dungeons of DUSK",
    "done": "code marks",
    "before": "s not registered; the holder of the mark DUSK is publishing ",
@@ -4690,7 +4294,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 375,
+   "line": 395,
    "string": "Screenshots should match your game's primary supported orientation.",
    "done": "code marks",
    "before": "57 (c). Why (c). Google says two things. Its Help page puts ",
@@ -4699,7 +4303,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 375,
+   "line": 395,
    "string": "or both",
    "done": "code marks",
    "before": "y and lets a phone set hold upright pictures, sideways ones ",
@@ -4708,7 +4312,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 375,
+   "line": 395,
    "string": "Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).",
    "done": "code marks",
    "before": "res, sideways ones \"or both\"; its blog of Nov 18, 2026 says ",
@@ -4717,7 +4321,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 379,
+   "line": 401,
    "string": "even if your app doesn't access personal or sensitive user data",
    "done": "code marks",
    "before": "S22. STATED: Google asks for the policy ",
@@ -4726,7 +4330,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 381,
+   "line": 403,
    "string": "For questions about your compliance obligations, consult your legal counsel.",
    "done": "code marks",
    "before": " Louisiana (July 1, 2026) (ads researcher, line 37); Apple: ",
@@ -4735,7 +4339,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 381,
+   "line": 403,
    "string": "Google Play doesn't mandate the use of these features.",
    "done": "code marks",
    "before": "t your legal counsel.\" (Apple researcher, line 80); Google: ",
@@ -4744,7 +4348,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 383,
+   "line": 405,
    "string": "If you monetize on Google Play, Google displays your full address.",
    "done": "code marks",
    "before": "by P2C-157 (g). STATED by Google as the researcher read it: ",
@@ -4753,7 +4357,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 383,
+   "line": 405,
    "string": "merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.",
    "done": "code marks",
    "before": "om/googleplay/android-developer/answer/13628312?hl=en)) and ",
@@ -4762,7 +4366,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 383,
+   "line": 405,
    "string": "ad-sponsored apps",
    "done": "code marks",
    "before": "r declaration is a second road to a shown address: it names ",
@@ -4771,7 +4375,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 383,
+   "line": 405,
    "string": "If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.",
    "done": "code marks",
    "before": " being paid, leaves the judgment to the developer, and says ",
@@ -4780,7 +4384,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 385,
+   "line": 407,
    "string": "This selection determines the verifications you're required to complete, and cannot be changed later.",
    "done": "code marks",
    "before": "S24, by P2C-158 (b). The sentence ",
@@ -4789,7 +4393,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 385,
+   "line": 407,
    "string": "Creating a new target account requires a US$25 registration fee.",
    "done": "code marks",
    "before": "/android-developer/answer/6230247?hl=en), read by the lead: ",
@@ -4798,7 +4402,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 385,
+   "line": 407,
    "string": "Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.",
    "done": "code marks",
    "before": " new target account requires a US$25 registration fee.\" and ",
@@ -4807,7 +4411,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 387,
+   "line": 411,
    "string": "To monetize apps on Google Play, you must create a merchant account.",
    "done": "code marks",
    "before": "tes above. A reading aid, not a finding. The same page says ",
@@ -4816,7 +4420,7 @@
   },
   {
    "file": "game-plan/rulings/LR513.md",
-   "line": 387,
+   "line": 411,
    "string": "paid apps or in-app purchases",
    "done": "code marks",
    "before": " must create a merchant account.\" and the second page names ",
@@ -4825,7 +4429,25 @@
   },
   {
    "file": "game-plan/rulings/LR515.md",
-   "line": 41,
+   "line": 15,
+   "string": "7 pt, at most",
+   "done": "code marks",
+   "before": " blurs of the effect `glow_gold_soft` itself. P2C-161 (a)'s ",
+   "row": "LR515",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR515.md",
+   "line": 29,
+   "string": "7 pt",
+   "done": "code marks",
+   "before": " class `light`; by more it is listed as a fault. The tool's ",
+   "row": "LR515",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR515.md",
+   "line": 49,
    "string": "preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing",
    "done": "code marks",
    "before": ".md` part 2). Google Play asks from August 2027 that a game ",
@@ -4834,7 +4456,25 @@
   },
   {
    "file": "game-plan/rulings/LR515.md",
-   "line": 49,
+   "line": 53,
+   "string": "72.9% of the window",
+   "done": "code marks",
+   "before": " 72.958%; of the whole window it is 65.7%. So P2C-141 (d)'s ",
+   "row": "LR515",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR515.md",
+   "line": 53,
+   "string": "of the window less its insets",
+   "done": "code marks",
+   "before": "w it is 65.7%. So P2C-141 (d)'s \"72.9% of the window\" reads ",
+   "row": "LR515",
+   "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR515.md",
+   "line": 57,
    "string": "MEASURED by (f) as laid, on each family's reference window times s: no hit side under 44 pt. Upright phone 48.0 at 1.0, 0.916, 0.871, 0.836. Sideways phone 48.0 at 1.0 and 0.916, 47.0 at 0.871, 45.1 at 0.836. iPad family 48.0 at 1.0 and 0.90, 47.2 at 0.80, 44.2 at 0.75.",
    "done": "code marks",
    "before": " which follows the rule as laid, in the mock maker's words: ",
@@ -4843,12 +4483,75 @@
   },
   {
    "file": "game-plan/rulings/LR515.md",
-   "line": 51,
+   "line": 59,
    "string": "MEASURED by me (touch_p2c141.py, on the live layouts as they stood at 1:06 PM MT, by the hit rule as P2C-141 (f) lays it, a list's window being no stop), no hit side is under 44 pt on either real window of the iPhone SE 3 and iPhone 8: upright, 375 by 667 pt with a top inset of 20, gets the upright phone family at s 0.835 (0.8346), smallest text 10.02 pt, and a smallest hit side of 48.0 pt over all 293 layouts with touch things (none under 48; Pause and the other squares at the block's edge take the rest from the margin beside the block); sideways, 667 by 375 pt with no insets stated, gets the sideways phone family at s 0.871 (0.8708), smallest text 10.45 pt, and a smallest hit side of 47.0 pt over all 285 layouts, on the Touch stick size stepper's left arrow (drawn 40 by 40, hit 48.0 by 47.0) on settings/controls_touch_only_sideways_phone, stopped below by the Touch stick dead zone slider 12 pt away, the only thing under 48 pt there, on 2 layouts.",
    "done": "code marks",
    "before": "aker's words, from its mail with the clock read 1:06 PM MT: ",
    "row": "LR515",
    "found_in": ""
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 7,
+   "string": "All right sounds good to me. Seems like you're on top of it. Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "HIS, Dec 1, 2026, about 3:58 PM MT (message 54), whole: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 17,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "s and what they change. HIS, Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 17,
+   "string": "after V one is finished and the showcase video has been approved in the Slack channel",
+   "done": "his",
+   "before": "it for his brainstorm (HIS, Dec 1, 2026, about 10:29 AM MT: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 19,
+   "string": "already built and ready",
+   "done": "his",
+   "before": " that carries the first pack, whichever number it has. What ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 21,
+   "string": "They're a choice",
+   "done": "his",
+   "before": " struck price (HIS, Dec 1, 2026, about 10:29 AM MT, of ads: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 31,
+   "string": "I don't want people to have to pay to play the game",
+   "done": "his",
+   "before": "is whole without them (HIS, Dec 1, 2026, about 10:25 AM MT: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
+  },
+  {
+   "file": "game-plan/rulings/LR516.md",
+   "line": 41,
+   "string": "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.",
+   "done": "his",
+   "before": "(m) Pictures first. HIS, Nov 27, 2026: ",
+   "row": "LR516",
+   "found_in": "PLAN.md"
   },
   {
    "file": "references/REFERENCE-PLAN.md",
@@ -4938,7 +4641,7 @@
    "done": "his",
    "before": "v 27, 2026, said about another project's reference rounds): ",
    "row": "",
-   "found_in": "trial: BRANDON-WORDS-NOV27-FILENAMES.md: The confusion here is the file names don"
+   "found_in": "PLAN.md"
   },
   {
    "file": "references/REFERENCE-PLAN.md",
@@ -4947,7 +4650,7 @@
    "done": "his",
    "before": "ead with the letter so I don't know which one is which\" and ",
    "row": "",
-   "found_in": "trial: BRANDON-WORDS-NOV27-FILENAMES.md: The confusion here is the file names don"
+   "found_in": "PLAN.md"
   },
   {
    "file": "references/SHEETS-PLAN.md",

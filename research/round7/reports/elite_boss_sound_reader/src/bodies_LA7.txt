@@ -50,8 +50,8 @@ O:Lost in the Dust|-|Great wings fan dust away, three slow soft beats of air wit
 D:death|-|A giant moth falls apart, a soft flutter of wings turning to dust, thinning to silence.|1.8
 X:S4|-|Two painted eyes on a wing blink open, a soft wet double click with a faint papery flick.|0.5
 @LA7:171
-H:W1|-|A thin fluting call on a small curled horn, three short notes, reedy and hollow.|1.2
-T:W2|-|One long note on a small curled horn, reedy and wavering, rising slightly, then cut.|1.4
+H:W1|-|A thin fluting call on a small curled horn, three short notes, reedy and hollow, pitched well above a war horn.|1.0
+T:W2|-|One long note on a small curled horn, thin and reedy, pitched well above a war horn, wavering and rising all the way, then cut.|1.4
 M:walk|-|Tall wooden stilts stepping on turf, slow hollow knocks with a creak at each step.|0.6
 T:W1|-|A silk standard cracks like a whip in still air, one sharp snap of cloth.|0.4
 H:W1|-|A ring of toadstools pops up out of turf, a quick run of small soft pops round a circle.|0.9
@@ -59,7 +59,7 @@ I:W3|-|A long pole sweeps low, a thin fast whoosh ending in a wooden knock.|0.5
 S:Between the Stilts|-|A tall figure on stilts topples, a long wooden clatter of poles and a soft heavy fall with cloth.|1.6
 O:Between the Stilts|-|Stilts creak as a tall figure climbs upright again, slow strained wood, rising.|1.4
 D:death|-|A hollow figure on stilts falls and comes apart, light wood clattering and empty cloth settling.|2.0
-X:W4|-|Six soft pulses like a slow drum heard through earth, low and round, even, each with a faint flutter of silk.|1.8
+X:W4|-|A fast run of six soft pulses like a small hand drum under silk, light and mid-pitched, each with a faint flutter of cloth.|1.2
 @LA7:202
 T:R2|-|A small goblin cackles, a quick dry mocking chuckle, high and rough.|0.6
 T:R3|-|A water horse whinnies, a horse's cry with a wet bubbling edge, rising then falling.|0.9

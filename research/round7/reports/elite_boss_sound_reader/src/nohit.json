@@ -1,0 +1,11 @@
+{"Fox Plunder-Rider":"Head Off has no hit moment: the card gives it no damage (the boar shies and the Runner opens). Its tell is a faint dust trail with no sound named.",
+"Hollow Sentinel":"Crossed Graft has no hit moment: card words `No damage, solid wall or slow`. Its tell is on the card, `Hear two different creaks`.",
+"Wolfmother Thane":"Broken Hunt Count has no hit of its own: the hit is the wolves' plain Cut-in, a regular enemy sound (enemy_sound_reader). Card words for the tell: `Tap then bark`.",
+"Reliquary Hart":"Bramble Cutoff has no hit moment: card words `No damage, slow or contact pull`. The card also names `a dry snap` at the inside end.",
+"Avalanche Ettin":"Two-Head Quarrel has no hit moment: it is a stagger the rider earns, with no damage.",
+"Giant Frost Draugr":"Its giant-only move has no hit moment that the Sounds needed line names.",
+"Giant Ash Thrall":"Its giant-only move has no hit moment that the Sounds needed line names.",
+"Frostbow Draugr":"Wall-Shatter Ricochet: the wall impact starts the 0.90 s tell and the twin shards are the hit.",
+"Twin Forge-Wardens":"Crossfire: the hit is one warden's own blast striking the other; no separate hit sound is named.",
+"Ruin Arbalester":"Slag-Fused Groove has no hit moment: card words `a harmless shower of orange sparks`.",
+"Icebound Mortarman":"Ice-Spike Box-In has no hit moment: the spikes hem the dwarf in and he opens."}

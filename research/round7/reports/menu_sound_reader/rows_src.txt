@@ -116,7 +116,7 @@ note: FAMILY: all sliders share. PROPOSAL: the code raises the pitch a little wi
 id: slider_sample
 group: U
 event: Volume slider released: a sample is heard at the new loudness
-ref: GAME-PLAN-settings.md section 1 (line 20 on): `Every setting takes effect immediately`; rows `audio_master_pct`, `audio_sfx_pct` (lines 28 and 30)
+ref: GAME-PLAN-settings.md section 1 (line 18): `Every setting takes effect immediately without restarting a run.`; rows `audio_master_pct`, `audio_sfx_pct` (lines 28 and 30)
 when: The player lets go of `Master volume` or `Effects volume`
 often: rare
 says: no
@@ -315,7 +315,7 @@ note: FAMILY: small confirmations share one modest sound, because none is a rewa
 id: remap_listen
 group: U
 event: Remap: key capture starts
-ref: SCREENS-menus.md rulings LR401, LR403 (line 629 on); GAME-PLAN-text.md 11e `menu.remap.*` (lines 688 on); GAME-PLAN-settings.md section 4 `Remappable vs fixed bindings` (line 299)
+ref: SCREENS-menus.md rulings LR401 (line 658), LR403 (line 660); GAME-PLAN-text.md 11e `menu.remap.*` (lines 688 on); GAME-PLAN-settings.md section 4 `Remappable vs fixed bindings` (line 299)
 when: A slot is pressed and the prompt `Press any key, or Esc to cancel` shows while the game waits for a key
 often: rare
 says: no
@@ -349,7 +349,7 @@ note: PROPOSAL: shares the small-done sound; no fanfare, since it replaces a sav
 id: warn_confirm
 group: U
 event: Destructive confirm pressed
-ref: SCREENS-menus.md rulings (line 334 of LEAD-RULINGS.md, LR247 read with LR390, LR392, LR407, LR409: `button.warn` is `CONFIRM of the Abandon confirm, CONTINUE of Delete step one, DISCARD of the discard prompt and DELETE SAVE on the recovery view`); GAME-PLAN-text.md section 10 keys in members
+ref: LEAD-RULINGS.md LR247 (line 334, read with LR390, LR392, LR407, LR409: `button.warn` is `CONFIRM of the Abandon confirm, CONTINUE of Delete step one, DISCARD of the discard prompt and DELETE SAVE on the recovery view`); GAME-PLAN-text.md section 10 keys in members
 when: The red or orange button of a prompt is pressed and a run or a save is given up
 often: rare
 says: no
@@ -591,8 +591,8 @@ note: FAMILY: all ten seals in all eight lands share. A cleared tick or a new op
 id: ride_out
 group: U
 event: Ride begins: leaving the menus for a run
-ref: SCREENS-menus.md `UI6-2: old Loadout` (line 311), Title (under `Main menu`, line 68: first launch `RIDE` goes straight into Keep Level 1); GAME-PLAN-text.md section 10 `menu.title.ride` `RIDE`, `menu.resume.resume` `RESUME`, 11c `menu.loadout.ride_out` `RIDE OUT`
-when: The button is pressed, the menu cross-fades away and the level begins
+ref: SCREENS-menus.md `UI6-2: old Loadout` (line 311), line 575 (`RIDE` `goes straight to Keep Level 1 on first launch`); GAME-PLAN-text.md section 10 `menu.title.ride` `RIDE`, `menu.resume.resume` `RESUME`, 11c `menu.loadout.ride_out` `RIDE OUT`
+when: The button is pressed, the menu gives way and the level begins
 often: per run
 says: no
 sound: A heavy wooden gate bar lifted clear and a horse breaking into a gallop on packed earth: one wood and iron clunk, then four hoof beats moving off, open air at dusk; it ends as the hooves fade. No voice, no music.
@@ -623,7 +623,7 @@ note: FAMILY: the eight lord mounts share one reveal sound that names no one ani
 id: fog_lift
 group: U
 event: Map opening: the fog lifts off the next land
-ref: SCREENS-menus.md decision record at line 727 (`Apply fog to unreached lands and levels`; mount reveal `then the opening`), `UI12-1` (line 157), `Views not yet shown in the supplied pictures` (line 592)
+ref: SCREENS-menus.md `Redraw list for the reference chat`, row `Map opening` (line 39): `Fog lifts over the next land after Mount won; after the credits, show every land open with no new fog event.`; decision record at line 727 (`Apply fog to unreached lands and levels`); line 488 (`the map's fog lifting over Blackwood Weald`)
 when: After Mount won the World Map shows and the fog draws off the next land; its plaque and seals come clear
 often: rare
 says: no
@@ -634,12 +634,12 @@ var: 1
 tier: must
 members: Blackwood Weald; Blighted Mire; Scorched Wastes; Frostpeak Pass; Ashen Citadel; Gloaming Glade; Highdawn Terrace; fog on unreached lands; fog on unreached levels
 old: U14
-note: FAMILY: seven openings, one sound. After the credits every land stands open and the plan has no new fog event, so nothing plays then. PROPOSAL: fog on a level inside a land clears without a sound.
+note: FAMILY: seven openings, one sound. STATED: after the credits every land shows open `with no new fog event`, so nothing plays then. PROPOSAL: fog on a level inside a land clears without a sound.
 
 id: ending_open
 group: U
 event: Campaign ending view opens
-ref: SCREENS-menus.md `Copy for new screens and states` (line 531), rulings LR453 (line 629 on); GAME-PLAN-text.md section 10 `menu.ending.title` `DUSK KNIGHT` (line 393), section 18 (line 1156): ending prose UNKNOWN
+ref: SCREENS-menus.md `Copy for new screens and states` (line 531), ruling LR453 (line 710: `The ending's prose is UNKNOWN.`); GAME-PLAN-text.md section 10 `menu.ending.title` `DUSK KNIGHT` (line 393), section 18 (line 1156): ending prose UNKNOWN
 when: After the last lord falls and the last mount is shown, the view `DUSK KNIGHT` stands with `CONTINUE`
 often: rare
 says: no
@@ -656,7 +656,7 @@ note: No new sound, zero credits. The view has no prose and no line to speak (LR
 id: credits_open
 group: U
 event: Credits open and roll
-ref: SCREENS-menus.md rulings LR455, LR456, LR457 (line 629 on); GAME-PLAN-text.md section 10 `menu.credits.title` `CREDITS`, `menu.credits.to_map` `WORLD MAP` (lines 394, 395); GAME-PLAN-settings.md `Save and About rows in Settings` (line 61)
+ref: SCREENS-menus.md rulings LR455 (line 712: `The names in the credits are UNKNOWN; the panel is empty.`), LR456 (line 713), LR457 (line 714); GAME-PLAN-text.md section 10 `menu.credits.title` `CREDITS`, `menu.credits.to_map` `WORLD MAP` (lines 394, 395); GAME-PLAN-settings.md `Save and About rows in Settings` (line 61)
 when: From the ending or from the Settings row; names roll (names UNKNOWN, LR455); `WORLD MAP` shows on the finale viewing, Back on any other
 often: rare
 says: no
@@ -804,7 +804,7 @@ note: PROPOSAL `could`: the wind sound of the U row can carry the moment alone, 
 id: mus_ending
 group: S
 event: Music: campaign ending
-ref: GAME-PLAN-text.md section 10 `menu.ending.title` (line 393), section 18 (line 1156); SCREENS-menus.md rulings LR453
+ref: GAME-PLAN-text.md section 10 `menu.ending.title` (line 393), section 18 (line 1156); SCREENS-menus.md ruling LR453 (line 710)
 when: The ending view stands after the last lord; it plays once and holds its last chord until `CONTINUE`
 often: rare
 says: no
@@ -820,7 +820,7 @@ note: PROPOSAL. Length is a guess: the view has no prose yet (UNKNOWN, LR453), s
 id: mus_credits
 group: S
 event: Music: credits
-ref: GAME-PLAN-text.md section 10 `menu.credits.title` (line 394); SCREENS-menus.md rulings LR455 to LR457
+ref: GAME-PLAN-text.md section 10 `menu.credits.title` (line 394); SCREENS-menus.md rulings LR455 to LR457 (lines 712 to 714)
 when: The credits roll, in the finale and when opened from Settings
 often: rare
 says: no
@@ -921,7 +921,7 @@ note: Code only, zero credits. STATED default `on`, saved on the device.
 id: mus_volume
 group: S
 event: Music loudness changed by the slider
-ref: GAME-PLAN-settings.md section 1 `audio_music_pct` (line 29) and `Every setting takes effect immediately`
+ref: GAME-PLAN-settings.md section 1 `audio_music_pct` (line 29) and line 18 `Every setting takes effect immediately without restarting a run.`
 when: `Music volume` is moved in Settings; the playing track gets louder or softer as the knob moves
 often: rare
 says: yes `Scales background music; starts below 100 so boss tells and hits stay clear.`

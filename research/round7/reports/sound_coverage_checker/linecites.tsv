@@ -1,0 +1,306 @@
+file	line	to_line	result	on_older_copy	words_tested	line_now_begins	cite_ends
+BALANCE-build.md	87	87	no word to test	no word to test		| Chill / Freeze | `status_chill_s` = 2.5 s per stack; `status_chill_s	BALANCE-build.md Statuses and crowd control
+BALANCE-build.md	122	122	no word to test	no word to test		| Roast Haunch | `food_heal` = 30 HP of missing health, not a percent;	BALANCE-build.md Pickups
+BALANCE-build.md	123	123	no word to test	no word to test		| Rallying Horn | Pull every visible floor XP gem to the rider, includ	BALANCE-build.md Pickups
+BALANCE-build.md	124	124	no word to test	no word to test		| Powder Keg | Kills visible ordinary enemies including helpers, no da	BALANCE-build.md Pickups
+BALANCE-build.md	125	125	no word to test	no word to test		| Stillwater Phial | `phial_freeze_s` = 2.0 s nominal Freeze through o	BALANCE-build.md Pickups
+BALANCE-build.md	125	125	no word to test	no word to test		| Stillwater Phial | `phial_freeze_s` = 2.0 s nominal Freeze through o	and Pickups
+BALANCE-build.md	126	126	no word to test	no word to test		| Small / middle / large XP gem | Raw XP and thresholds use `xp_<class	BALANCE-build.md Pickups
+BALANCE-build.md	127	127	no word to test	no word to test		| Coin / pouch / purse | `coin` = 1, `pouch` = 10, `purse` = 50 land-1	BALANCE-build.md Pickups
+BALANCE-build.md	128	128	no word to test	no word to test		| Chest / war chest | One reward roll at drop; resolve by exact rules 	BALANCE-build.md Pickups
+BALANCE-build.md	130	130	no word to test	no word to test		Roll and reserve tactical items at prop or carrier spawn. `breakable_e	BALANCE-build.md Pickups
+BALANCE-build.md	134	134	no word to test	no word to test		At the XP cap, merge new raw XP into the nearest large gem (tie: older	BALANCE-build.md Pickups
+BALANCE-build.md	146	146	no word to test	no word to test		| Steel 1: Forged Plate | `mutation_steel_forged_plate` = (3.2, 1.0, 2	BALANCE-build.md Mount mutations
+BALANCE-build.md	147	147	no word to test	no word to test		| Steel 2: War Barding | `mutation_steel_war_barding` = (0.255, 1.0) |	BALANCE-build.md Mount mutations
+BALANCE-build.md	148	148	no word to test	no word to test		| Steel 3: Ironclad | `mutation_steel_ironclad` = (0.595, 1.75, 0.75, 	BALANCE-build.md Mount mutations
+BALANCE-build.md	149	149	no word to test	no word to test		| Fire 1: Ember Hooves | `mutation_fire_ember_hooves` = (0.42, 1.0, 0.	BALANCE-build.md Mount mutations
+BALANCE-build.md	150	150	no word to test	no word to test		| Fire 2: Blazing Hooves | `mutation_fire_blazing_hooves` = (0.68, 1.5	BALANCE-build.md Mount mutations
+BALANCE-build.md	151	151	no word to test	no word to test		| Fire 3: Scorched Earth | `mutation_fire_scorched_earth` = (1.00, 3.0	BALANCE-build.md Mount mutations
+BALANCE-build.md	152	152	no word to test	no word to test		| Storm 1: Static Charge | `mutation_storm_static_charge` = (3.2, 0.35	BALANCE-build.md Mount mutations
+BALANCE-build.md	153	153	no word to test	no word to test		| Storm 2: Stormcrest | `mutation_storm_stormcrest` = (5.0, 3.25, 2.55	BALANCE-build.md Mount mutations
+BALANCE-build.md	154	154	no word to test	no word to test		| Storm 3: Living Lightning | `mutation_storm_living_lightning` = (2, 	BALANCE-build.md Mount mutations
+BALANCE-build.md	155	155	no word to test	no word to test		| Frost 1: Frost Breath | `mutation_frost_frost_breath` = (4.0, 1.6, 4	BALANCE-build.md Mount mutations
+BALANCE-build.md	156	156	no word to test	no word to test		| Frost 2: Rime Horns | `mutation_frost_rime_horns` = (4.0, 2.5, 55, 2	BALANCE-build.md Mount mutations
+BALANCE-build.md	157	157	no word to test	no word to test		| Frost 3: Winter Crown | `mutation_frost_winter_crown` = (4.0, 3.6, 6	BALANCE-build.md Mount mutations
+BALANCE-build.md	158	158	no word to test	no word to test		| Holy 1: Halo | `mutation_holy_halo` = 0.40 | Heal HP requested per c	BALANCE-build.md Mount mutations
+BALANCE-build.md	159	159	no word to test	no word to test		| Holy 2: Wings of Light | `mutation_holy_wings_of_light` = (6.0, 1.30	BALANCE-build.md Mount mutations
+BALANCE-build.md	160	160	no word to test	no word to test		| Holy 3: Radiant Glory | `mutation_holy_radiant_glory` = (10.0, 3, 17	BALANCE-build.md Mount mutations
+BALANCE-build.md	161	161	no word to test	no word to test		| Blight 1: Blight Veins | `mutation_blight_blight_veins` = 1.0 | Per-	BALANCE-build.md Mount mutations
+BALANCE-build.md	162	162	no word to test	no word to test		| Blight 2: Plague Hide | `mutation_blight_plague_hide` = (4.0, 1.70, 	BALANCE-build.md Mount mutations
+BALANCE-build.md	163	163	no word to test	no word to test		| Blight 3: Blightborn | `mutation_blight_blightborn` = (3.0, 2.30, 4,	BALANCE-build.md Mount mutations
+BALANCE-feel.md	177	177	no word to test	no word to test		- **Screen shake** (`GAME-PLAN-systems.md` section 12): player slider 	BALANCE-feel.md section 3 The camera
+BALANCE-feel.md	177	177	does not stand	does not stand	heading 3	- **Screen shake** (`GAME-PLAN-systems.md` section 12): player slider 	and section 3
+BALANCE-feel.md	193	193	no word to test	no word to test		- `pickup_collect_radius_L = 0.40 L` (`PROPOSAL`, synced with `BALANCE	BALANCE-feel.md section 4 Knight circles and pickups
+BALANCE-feel.md	252	252	does not stand	does not stand	heading 4	- **Knock on hit (`LR69`)**: `rider_hit_push_L = 0.00 L` forced world 	BALANCE-feel.md section 4
+BALANCE-feel.md	262	262	does not stand	does not stand	heading 5	- **Acceleration and stop time**: `rider_accel_s = 0.08 s` (`5` fixed 	BALANCE-feel.md section 5
+BALANCE-feel.md	262	262	no word to test	no word to test		- **Acceleration and stop time**: `rider_accel_s = 0.08 s` (`5` fixed 	BALANCE-feel.md section 5 Speed control
+BALANCE-feel.md	263	263	does not stand	does not stand	heading 5	- **Turn rate and art facing**: heading changes are **instant** (`ride	BALANCE-feel.md section 5
+ENEMIES-behaviours.md	29	29	does not stand	does not stand	### Ground, feet and screen	- **Arrival**: `BALANCE-feel.md` owns the camera and `spawn_ring_margi	and `### Ground, feet and screen`
+ENEMIES-behaviours.md	57	57	stands	stands	### Falls and elemental finish	### Falls and elemental finish	ENEMIES-behaviours.md, `### Falls and elemental finish`
+ENEMIES-behaviours.md	59	59	does not stand	does not stand	### Falls and elemental finish	On health reaching zero, stop body contact at once, cancel unreleased 	ENEMIES-behaviours.md, `### Falls and elemental finish`
+ENEMIES-behaviours.md	63	63	does not stand	does not stand	### Falls and elemental finish	| Steel | Twist away from the blow, fold a knee or foreleg, then drop 	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Steel
+ENEMIES-behaviours.md	64	64	does not stand	does not stand	### Falls and elemental finish	| Fire | Clutch in, silhouette blackens from the point of impact, then	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Fire
+ENEMIES-behaviours.md	65	65	does not stand	does not stand	### Falls and elemental finish	| Frost | Choose a braced silhouette, freeze it, then crack that shell	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Frost
+ENEMIES-behaviours.md	66	66	does not stand	does not stand	### Falls and elemental finish	| Storm | Lock the body upright for a beat; a crooked arc outlines it 	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Storm
+ENEMIES-behaviours.md	67	67	does not stand	does not stand	### Falls and elemental finish	| Holy | Fine light cracks open on the silhouette, a narrow shaft lift	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Holy
+ENEMIES-behaviours.md	68	68	does not stand	does not stand	### Falls and elemental finish	| Blight | Fold the coat or flesh inward and low, then hollow bubbles 	ENEMIES-behaviours.md, `### Falls and elemental finish`, table row Blight
+ENEMIES-behaviours.md	76	76	does not stand	does not stand	### Swarmer	Wears down open space through numbers, not individual strength. Fodder	ENEMIES-behaviours.md, `### Swarmer`
+ENEMIES-behaviours.md	76	76	does not stand	does not stand	### Swarmer	Wears down open space through numbers, not individual strength. Fodder	`### Swarmer`
+ENEMIES-behaviours.md	81	81	does not stand	does not stand	#### Hook, Swarmer	- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is t	ENEMIES-behaviours.md, `#### Hook, Swarmer`, Tell
+ENEMIES-behaviours.md	84	84	does not stand	does not stand	#### Hook, Swarmer	- **Strike**: 0.10 s, 0.75 L reach, 55-degree full Cone, Graze. S1 sna	ENEMIES-behaviours.md, `#### Hook, Swarmer`, Strike
+ENEMIES-behaviours.md	93	93	does not stand	does not stand	#### Raking Pair, elite Swarmer	- **Tell**: Two fresh 0.76 s Cones, same Hook crescent and breath/rasp	ENEMIES-behaviours.md, `#### Raking Pair, elite Swarmer`, Tell
+ENEMIES-behaviours.md	104	104	does not stand	does not stand	#### Giant Hook, inherited giant Swarmer move	- **Tell**: 0.90 s Cone; crescent sweeps outward, short breath and dee	ENEMIES-behaviours.md, `#### Giant Hook, inherited giant Swarmer move`, Tell
+ENEMIES-behaviours.md	115	115	does not stand	does not stand	#### Crow Sweep, Carrion Crow-Swarm event only	- **Tell**: Stampede lane for `ev_stampede_warn_s` in `BALANCE.md`; mo	ENEMIES-behaviours.md, `#### Crow Sweep, Carrion Crow-Swarm event only`, Tell
+ENEMIES-behaviours.md	117	117	does not stand	does not stand	#### Crow Sweep, Carrion Crow-Swarm event only	- **Strike**: 1.40 L wide, straight from entry edge to the opposite ca	ENEMIES-behaviours.md, `#### Crow Sweep, Carrion Crow-Swarm event only`, Strike
+ENEMIES-behaviours.md	130	130	does not stand	does not stand	#### Cut-in, Pack Flanker	- **Tell**: No ground mark for a regular (LR467 (1); LR467 (4)). The w	ENEMIES-behaviours.md, `#### Cut-in, Pack Flanker`, Tell
+ENEMIES-behaviours.md	133	134	does not stand	does not stand	#### Cut-in, Pack Flanker	- **Strike**: 0.26 s, 1.50 L long by 0.52 L wide, Hit. S1 drives off t	ENEMIES-behaviours.md, `#### Cut-in, Pack Flanker`, Strike and Recovery
+ENEMIES-behaviours.md	142	142	does not stand	does not stand	#### Crossing Pair, elite Pack Flanker	- **Tell**: Two 0.85 s Charge lanes, FX6-2 chevrons, claws rasp and cl	ENEMIES-behaviours.md, `#### Crossing Pair, elite Pack Flanker`, Tell
+ENEMIES-behaviours.md	153	153	does not stand	does not stand	#### Giant Cut-in, inherited giant Pack Flanker move	- **Tell**: 0.90 s Charge lane, FX6-2 chevrons. Low rasp and one short	ENEMIES-behaviours.md, `#### Giant Cut-in, inherited giant Pack Flanker move`, Tell
+ENEMIES-behaviours.md	163	163	does not stand	does not stand	### Heavy Shieldbearer	Blocks an easy approach and teaches attacking from the side. Heavy, Sl	ENEMIES-behaviours.md, `### Heavy Shieldbearer`
+ENEMIES-behaviours.md	168	168	does not stand	does not stand	#### Shield Shove, Heavy Shieldbearer	- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is t	ENEMIES-behaviours.md, `#### Shield Shove, Heavy Shieldbearer`, Tell
+ENEMIES-behaviours.md	171	171	does not stand	does not stand	#### Shield Shove, Heavy Shieldbearer	- **Strike**: 0.14 s, 0.90 L Cone at 70 degrees, Hit. S1 stamps forwar	ENEMIES-behaviours.md, `#### Shield Shove, Heavy Shieldbearer`, Strike
+ENEMIES-behaviours.md	180	180	does not stand	does not stand	#### Braced Shove, elite Heavy Shieldbearer	- **Tell**: 1.00 s Cone with the full 90-degree fan shown from onset a	ENEMIES-behaviours.md, `#### Braced Shove, elite Heavy Shieldbearer`, Tell
+ENEMIES-behaviours.md	191	191	does not stand	does not stand	#### Giant Shield Shove, inherited giant Heavy Shieldbearer move	- **Tell**: 0.90 s Cone, fixed fan with a pale seam advancing from gia	ES-behaviours.md, `#### Giant Shield Shove, inherited giant Heavy Shieldbearer move`, Tell
+ENEMIES-behaviours.md	191	191	does not stand	does not stand	#### Giant Shield Shove	- **Tell**: 0.90 s Cone, fixed fan with a pale seam advancing from gia	`#### Giant Shield Shove`
+ENEMIES-behaviours.md	206	206	does not stand	does not stand	#### Ram, Telegraphed Charger	- **Tell**: Charge lane FX6-3, 0.90 s; a bright band advances inside a	ENEMIES-behaviours.md, `#### Ram, Telegraphed Charger`, Tell
+ENEMIES-behaviours.md	208	209	does not stand	does not stand	#### Ram, Telegraphed Charger	- **Strike**: 0.55 s, 3.20 L by 0.75 L lane, Heavy. S1 kicks loose gro	ENEMIES-behaviours.md, `#### Ram, Telegraphed Charger`, Strike and Recovery
+ENEMIES-behaviours.md	217	217	does not stand	does not stand	#### Turnback Ram, elite Telegraphed Charger	- **Tell**: FX6-3 lane, 1.00 s outward, 0.90 s return, each locked sep	ENEMIES-behaviours.md, `#### Turnback Ram, elite Telegraphed Charger`, Tell
+ENEMIES-behaviours.md	228	228	does not stand	does not stand	#### Giant Ram, inherited giant Telegraphed Charger move	- **Tell**: FX6-3 Charge lane, 1.00 s, bright sweep from the lead foot	ENEMIES-behaviours.md, `#### Giant Ram, inherited giant Telegraphed Charger move`, Tell
+ENEMIES-behaviours.md	243	243	does not stand	does not stand	#### Single Bolt, Skirmisher	- **Tell**: No ground mark for a regular before release (LR467 (1)). T	ENEMIES-behaviours.md, `#### Single Bolt, Skirmisher`, Tell
+ENEMIES-behaviours.md	246	246	does not stand	does not stand	#### Single Bolt, Skirmisher	- **Strike**: Release on S1. The source pose takes 0.14 s, while the p	ENEMIES-behaviours.md, `#### Single Bolt, Skirmisher`, Strike
+ENEMIES-behaviours.md	255	255	does not stand	does not stand	#### Fan Shot, elite Skirmisher	- **Tell**: 0.92 s for three separate Bolt lines rising together: cent	ENEMIES-behaviours.md, `#### Fan Shot, elite Skirmisher`, Tell
+ENEMIES-behaviours.md	266	266	does not stand	does not stand	#### Acid Glob and Puddle, LA3 Venom Toad	- **Tell**: No ground mark for a regular before release (LR467 (1)). T	ENEMIES-behaviours.md, `#### Acid Glob and Puddle, LA3 Venom Toad`, Tell
+ENEMIES-behaviours.md	268	268	does not stand	does not stand	#### Acid Glob and Puddle, LA3 Venom Toad	- **Strike**: S1 snaps the jaw and releases a falling-shadow Hit glob,	ENEMIES-behaviours.md, `#### Acid Glob and Puddle, LA3 Venom Toad`, Strike
+ENEMIES-behaviours.md	276	276	does not stand	does not stand	### Sapper	Turns the crowd into a weapon for either side. Light, Run toward the r	`### Sapper`
+ENEMIES-behaviours.md	281	281	does not stand	does not stand	#### Lit Fuse, Sapper	- **Tell**: Landing ring FX6-7, 1.05 s; outer outline stays fixed whil	ENEMIES-behaviours.md, `#### Lit Fuse, Sapper`, Tell
+ENEMIES-behaviours.md	283	284	does not stand	does not stand	#### Lit Fuse, Sapper	- **Strike**: 0.12 s inside radius 1.35 L, Heavy to rider and enemies.	ENEMIES-behaviours.md, `#### Lit Fuse, Sapper`, Strike and Recovery
+ENEMIES-behaviours.md	292	292	does not stand	does not stand	#### Deep Fuse, elite Sapper	- **Tell**: 1.25 s Landing ring, fixed 1.80 L outer radius with 0.75 L	ENEMIES-behaviours.md, `#### Deep Fuse, elite Sapper`, Tell
+ENEMIES-behaviours.md	303	303	does not stand	does not stand	#### Dead Fuse, Sapper killed by the player or by another Sapper before a live b	- **Tell**: No danger mark and no wait for the first blast. Show a neu	### Dead Fuse, Sapper killed by the player or by another Sapper before a live blast`, Tell
+ENEMIES-behaviours.md	313	313	does not stand	does not stand	### Splitter	Looks like one target until it breaks, so the rider should plan the ne	`### Splitter`
+ENEMIES-behaviours.md	318	318	does not stand	does not stand	#### Shell Snap, Splitter	- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is t	ENEMIES-behaviours.md, `#### Shell Snap, Splitter`, Tell
+ENEMIES-behaviours.md	321	321	does not stand	does not stand	#### Shell Snap, Splitter	- **Strike**: 0.12 s, fixed Clamp box 0.80 L long by 0.62 L wide, Graz	ENEMIES-behaviours.md, `#### Shell Snap, Splitter`, Strike
+ENEMIES-behaviours.md	330	330	does not stand	does not stand	#### Elite Shell Snap, elite Splitter	- **Tell**: 0.90 s Clamp box, full fixed footprint with two longitudin	ENEMIES-behaviours.md, `#### Elite Shell Snap, elite Splitter`, Tell
+ENEMIES-behaviours.md	341	343	does not stand	does not stand	#### Split, Splitter on death	- **Tell**: Neutral broken spawn circles, 0.60 s; at each footfall the	ENEMIES-behaviours.md, `#### Split, Splitter on death`, Tell and Strike
+ENEMIES-behaviours.md	352	352	does not stand	does not stand	#### Backlog Brood, elite Splitter on death	- **Tell**: First broken birth circles for 0.60 s, second 0.75 s at th	ENEMIES-behaviours.md, `#### Backlog Brood, elite Splitter on death`, Tell
+ENEMIES-behaviours.md	367	367	does not stand	does not stand	#### Raise, Summoner	- **Tell**: Neutral broken spawn circles at child spots, radius 0.35 L	ENEMIES-behaviours.md, `#### Raise, Summoner`, Tell
+ENEMIES-behaviours.md	369	369	does not stand	does not stand	#### Raise, Summoner	- **Strike**: 0.18 s, S1 thrusts the staff or hand down and the cues p	ENEMIES-behaviours.md, `#### Raise, Summoner`, Strike
+ENEMIES-behaviours.md	378	378	does not stand	does not stand	#### Rank Raise, elite Summoner	- **Tell**: 1.20 s, neutral broken circles of radius 0.35 L turning to	ENEMIES-behaviours.md, `#### Rank Raise, elite Summoner`, Tell
+ENEMIES-behaviours.md	389	391	does not stand	does not stand	#### Fairy-ring Raise, LA7 Ring-Weaver	- **Tell**: 1.15 s FX6-7 Landing ring with inward arc and separate bro	ENEMIES-behaviours.md, `#### Fairy-ring Raise, LA7 Ring-Weaver`, Tell and Strike
+ENEMIES-behaviours.md	400	400	does not stand	does not stand	#### Fairy-ring Rank Raise, LA7 elite Summoner	- **Tell**: 1.20 s FX6-7 Landing ring, radius 1.40 L, inward arc, one 	ENEMIES-behaviours.md, `#### Fairy-ring Rank Raise, LA7 elite Summoner`, Tell
+ENEMIES-behaviours.md	415	415	does not stand	does not stand	#### Rally, War Banner	- **Tell**: No danger mark. A broken, warm bone outline, circle by def	ENEMIES-behaviours.md, `#### Rally, War Banner`, Tell
+ENEMIES-behaviours.md	417	417	does not stand	does not stand	#### Rally, War Banner	- **Strike**: No direct harm. Over 0.18 s, snapshot up to four targets	ENEMIES-behaviours.md, `#### Rally, War Banner`, Strike
+ENEMIES-behaviours.md	418	418	does not stand	does not stand	#### Rally, War Banner	- **Recovery**: 0.55 s. R1 flag droops; R2 heel comes loose; R3 return	ENEMIES-behaviours.md, `#### Rally, War Banner`, Recovery
+ENEMIES-behaviours.md	426	426	does not stand	does not stand	#### Marching Rally, elite War Banner	- **Tell**: 0.92 s broken bone aura, 3.00 L reach; octagonal outline o	ENEMIES-behaviours.md, `#### Marching Rally, elite War Banner`, Tell
+ENEMIES-behaviours.md	436	436	does not stand	does not stand	### Flier	Breaks the safety of a low wall but gives its landing away. Light, Run	ENEMIES-behaviours.md, `### Flier`
+ENEMIES-behaviours.md	441	441	does not stand	does not stand	#### Dive, Flier	- **Tell**: Landing ring FX6-6, 0.95 s. Two bright ticks turn clockwis	ENEMIES-behaviours.md, `#### Dive, Flier`, Tell
+ENEMIES-behaviours.md	443	443	does not stand	does not stand	#### Dive, Flier	- **Strike**: 0.28 s total, first 0.18 s is harmless downward movement	ENEMIES-behaviours.md, `#### Dive, Flier`, Strike
+ENEMIES-behaviours.md	452	452	does not stand	does not stand	#### Echo Dive, elite Flier	- **Tell**: 1.12 s, then if legal a new 1.00 s Landing ring, FX6-6. Ea	ENEMIES-behaviours.md, `#### Echo Dive, elite Flier`, Tell
+ENEMIES-behaviours.md	462	462	does not stand	does not stand	### Burrower	Punishes standing still with a readable interruption underfoot. Medium	ENEMIES-behaviours.md, `### Burrower`
+ENEMIES-behaviours.md	467	467	does not stand	does not stand	#### Erupt, Burrower	- **Tell**: Fissure strip, 0.95 s. An outward-travelling bright fault 	ENEMIES-behaviours.md, `#### Erupt, Burrower`, Tell
+ENEMIES-behaviours.md	469	469	does not stand	does not stand	#### Erupt, Burrower	- **Strike**: 0.18 s, fixed Fissure strip 1.90 L long by 0.65 L wide, 	ENEMIES-behaviours.md, `#### Erupt, Burrower`, Strike
+ENEMIES-behaviours.md	478	478	does not stand	does not stand	#### Double Break, elite Burrower	- **Tell**: First 1.10 s and second 0.90 s, each a fixed Fissure strip	ENEMIES-behaviours.md, `#### Double Break, elite Burrower`, Tell
+ENEMIES-behaviours.md	488	488	does not stand	does not stand	### Plunderer	Offers a chase and a gold reward, not a build-critical chest. Light, R	ENEMIES-behaviours.md, `### Plunderer`
+ENEMIES-behaviours.md	493	493	does not stand	does not stand	#### Back Kick, Plunderer	- **Tell**: No ground mark for a regular (LR467 (1)). The wind-up is t	ENEMIES-behaviours.md, `#### Back Kick, Plunderer`, Tell
+ENEMIES-behaviours.md	496	496	does not stand	does not stand	#### Back Kick, Plunderer	- **Strike**: 0.12 s, 0.75 L Cone at 60 degrees, Graze. S1 back foot o	ENEMIES-behaviours.md, `#### Back Kick, Plunderer`, Strike
+ENEMIES-behaviours.md	540	540	does not stand	does not stand	#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter	- **Tell**: 0.60 s broken amber root circle, 0.90 L diameter, clipped 	ENEMIES-behaviours.md, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter`, Tell
+ENEMIES-behaviours.md	551	551	does not stand	does not stand	#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper	- **Tell**: 0.60 s separate inward fill after parent damage ends or gl	ENEMIES-behaviours.md, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper`, Tell
+ENEMIES-behaviours.md	553	553	does not stand	does not stand	#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper	- **Strike**: Live for 2.50 s, marked disk, Graze once on the first el	ENEMIES-behaviours.md, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper`, Strike
+ENEMIES-behaviours.md	562	564	does not stand	does not stand	#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	- **Tell**: 0.70 s neutral broken tan bracket bounds a 1.50 L ridge ac	iours.md, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger`, Tell and Strike
+ENEMIES-behaviours.md	565	565	does not stand	does not stand	#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	- **Recovery**: At solid expiry collision drops immediately. In 0.30 s	S-behaviours.md, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger`, Recovery
+ENEMIES-behaviours.md	573	573	does not stand	does not stand	#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper	- **Tell**: 0.75 s three narrow Bolt lines from the fixed point, facin	ENEMIES-behaviours.md, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper`, Tell
+ENEMIES-behaviours.md	575	576	does not stand	does not stand	#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper	- **Strike**: At release throw three 0.18 L disks straight along their	aviours.md, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper`, Strike and Recovery
+ENEMIES-behaviours.md	584	584	does not stand	does not stand	#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	- **Tell**: 0.85 s fixed FX6-7 Landing ring, 0.70 L radius, inside fil	EMIES-behaviours.md, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger`, Tell
+ENEMIES-behaviours.md	586	586	does not stand	does not stand	#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	- **Strike**: One 0.12 s Graze pulse inside the exact disk, clipped fo	IES-behaviours.md, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger`, Strike
+ENEMIES-behaviours.md	595	595	does not stand	does not stand	#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter	- **Tell**: Copy has no danger mark or ground shadow. A thin teal-whit	ENEMIES-behaviours.md, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`, Tell
+ENEMIES-behaviours.md	597	598	does not stand	does not stand	#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter	- **Strike**: The copy itself has no attack, damage, contact or target	haviours.md, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`, Strike and Recovery
+ENEMIES-behaviours.md	605	607	does not stand	does not stand	#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger	- **When**: Marble Acolyte may use the waves' rostered column budget, 	 `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger`, When, Wind-up and Strike
+ENEMIES-behaviours.md	606	606	does not stand	does not stand	#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger	- **Tell**: Columns give a neutral broken ivory file bracket for their	EMIES-behaviours.md, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger`, Tell
+ENEMIES-behaviours.md	628	628	does not stand	does not stand	## The animation set	| Hit | 2 frames over 0.12 s: head/shoulder away, then replant. | 3 ov	ENEMIES-behaviours.md, `## The animation set`
+ENEMIES-behaviours.md	632	632	does not stand	does not stand	## The animation set	Paint all separate silhouettes, anticipation grips, releases, braced h	`## The animation set`
+GAME-PLAN-catalogue.md	15	15	no word to test	no word to test		| ID | Shown name | Look | Picture | Opened by | Price (gold) |	GAME-PLAN-catalogue.md weapons table
+GAME-PLAN-catalogue.md	134	134	stands	stands	Stable	## Stable	GAME-PLAN-catalogue.md `Stable`
+GAME-PLAN-catalogue.md	163	203	no word to test	no word to test		| achievement_all_six_ablaze | All Six Ablaze | Highest number of diff	GAME-PLAN-catalogue.md achievements
+GAME-PLAN-exact-rules.md	29	29	no word to test	no word to test		B5. Keep the build strip and exact rank change. Use the equipped cosme	GAME-PLAN-exact-rules.md B5
+GAME-PLAN-exact-rules.md	47	47	no word to test	no word to test		D1. Each killed elite and middle boss drops its one chest, not the las	GAME-PLAN-exact-rules.md D1
+GAME-PLAN-exact-rules.md	55	55	no word to test	no word to test		D5. Build the rank preview against a copy of the build after the chose	GAME-PLAN-exact-rules.md D5
+GAME-PLAN-exact-rules.md	57	57	no word to test	no word to test		D6. With Chest redraw owned, give `chest_redraw_charges` every Ride. T	GAME-PLAN-exact-rules.md D6
+GAME-PLAN-exact-rules.md	59	59	no word to test	no word to test		D7. The reveal plays from the first chest, but Skip goes straight to t	GAME-PLAN-exact-rules.md D7
+GAME-PLAN-exact-rules.md	63	63	no word to test	no word to test		D9. At final clear a chest that never opened pays its stored base ches	GAME-PLAN-exact-rules.md D9
+GAME-PLAN-exact-rules.md	85	85	no word to test	no word to test		F4. When the last boss dies, mark Clear and make the rider safe immedi	GAME-PLAN-exact-rules.md F4
+GAME-PLAN-exact-rules.md	89	89	no word to test	no word to test		F6. Ordinary Victory Next opens the next level's Loadout. The main but	GAME-PLAN-exact-rules.md F6
+GAME-PLAN-exact-rules.md	93	93	no word to test	no word to test		G1. A hit takes health and can recoil the painted knight, but does not	GAME-PLAN-exact-rules.md G1
+GAME-PLAN-exact-rules.md	95	95	no word to test	no word to test		G2. Rise again spends a `revive_charges` use and restores `revive_heal	GAME-PLAN-exact-rules.md G2
+GAME-PLAN-exact-rules.md	129	129	no word to test	no word to test		H6. One browser tab can write and run against the profile. Other tabs 	GAME-PLAN-exact-rules.md H6
+GAME-PLAN-exact-rules.md	131	131	no word to test	no word to test		H7. Test storage on launch and handle failed access or writes througho	GAME-PLAN-exact-rules.md H7
+GAME-PLAN-settings.md	18	18	does not stand	does not stand	heading 1	Settings opens from the small gear on Title (before any fight, LR28), 	GAME-PLAN-settings.md section 1
+GAME-PLAN-settings.md	28	30	stands	stands	audio_master_pct; audio_sfx_pct	| Sound | Master volume | `audio_master_pct` | 100 | 0 to 100, step 5 	rows `audio_master_pct`, `audio_sfx_pct`
+GAME-PLAN-settings.md	28	58	no word to test	no word to test		| Sound | Master volume | `audio_master_pct` | 100 | 0 to 100, step 5 	GAME-PLAN-settings.md section 1, master settings table
+GAME-PLAN-settings.md	29	29	stands	stands	audio_music_pct	| Sound | Music volume | `audio_music_pct` | 80 | 0 to 100, step 5 | %	GAME-PLAN-settings.md section 1 `audio_music_pct`
+GAME-PLAN-settings.md	31	31	stands	stands	audio_mute_background	| Sound | Mute in background | `audio_mute_background` | on | `on`, `o	GAME-PLAN-settings.md section 1 `audio_mute_background`
+GAME-PLAN-settings.md	61	61	stands	stands	Save and About rows in Settings (5 action rows)	### Save and About rows in Settings (5 action rows)	GAME-PLAN-settings.md `Save and About rows in Settings (5 action rows)`
+GAME-PLAN-settings.md	61	61	stands	stands	Save and About rows in Settings	### Save and About rows in Settings (5 action rows)	GAME-PLAN-settings.md `Save and About rows in Settings`
+GAME-PLAN-settings.md	91	91	stands	stands	Exact list of what Reduce Motion changes	### Exact list of what Reduce Motion changes (PROPOSAL)	GAME-PLAN-settings.md section 2 `Exact list of what Reduce Motion changes`
+GAME-PLAN-settings.md	270	270	stands	stands	Bindings for every screen	### Bindings for every screen (20 action rows across all run and menu 	bindings table under `Bindings for every screen`
+GAME-PLAN-settings.md	299	299	stands	stands	Remappable vs fixed bindings	### Remappable vs fixed bindings (owned by this file, LR83)	GAME-PLAN-settings.md section 4 `Remappable vs fixed bindings`
+GAME-PLAN-settings.md	311	311	stands	stands	Focus order and focus rules	### Focus order and focus rules	GAME-PLAN-settings.md section 4, heading `Focus order and focus rules`
+GAME-PLAN-settings.md	329	329	stands	stands	heading 5	## 5. Portable save export code and schema versions (H8, H9, LR85)	GAME-PLAN-settings.md section 5
+GAME-PLAN-settings.md	329	329	stands	stands	heading 5	## 5. Portable save export code and schema versions (H8, H9, LR85)	and section 5
+GAME-PLAN-systems.md	69	69	no word to test	no word to test		7. Bosses arrive at set times with a 3 second warning. Ordinary enemie	GAME-PLAN-systems.md section 9 Win, defeat, replay
+GAME-PLAN-systems.md	91	91	no word to test	no word to test		- With no input he stands still. HIS (spine): he does not ride on by h	GAME-PLAN-systems.md section 3 Steering
+GAME-PLAN-systems.md	105	105	no word to test	no word to test		- Small enemies yield to the mount; heavy ones block a direct pass. He	GAME-PLAN-systems.md section 3 Health
+GAME-PLAN-systems.md	106	106	no word to test	no word to test		- A hit flashes the knight with a visible outline pulse as well as the	GAME-PLAN-systems.md section 3 Health, hurt and safety
+GAME-PLAN-systems.md	107	107	does not stand	does not stand	heading 3	- When a hand or a chest closes and play starts again, he cannot be hu	and section 3
+GAME-PLAN-systems.md	113	113	no word to test	no word to test		- At zero health with a revive owned, the fight freezes and the revive	GAME-PLAN-systems.md section 3 Death and the revive
+GAME-PLAN-systems.md	114	114	no word to test	no word to test		- Rise again restores a share of health (`revive_health`), removes eve	GAME-PLAN-systems.md section 3 Death and the revive
+GAME-PLAN-systems.md	115	115	no word to test	no word to test		- Without a revive, or on Fall: a short death moment (the knight falls	GAME-PLAN-systems.md section 3 Death and the revive
+GAME-PLAN-systems.md	115	115	does not stand	does not stand	heading 3	- Without a revive, or on Fall: a short death moment (the knight falls	section 3
+GAME-PLAN-systems.md	116	116	no word to test	no word to test		- For the build: the knight is raised by one routine that takes its so	GAME-PLAN-systems.md section 3 Death and the revive
+GAME-PLAN-systems.md	122	122	no word to test	no word to test		| Experience gem, small, middle, large | Experience; size by tier | PA	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	123	123	no word to test	no word to test		| Gold coin, gold pouch | Gold | PA4 |	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	124	124	no word to test	no word to test		| Roast Haunch | Gives back a set amount of health (`food_heal`) | PA4	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	125	125	no word to test	no word to test		| Rallying Horn | Pulls every gem on screen to the knight | PA4 |	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	126	126	no word to test	no word to test		| Powder Keg | Kills ordinary enemies on screen; bosses and elites tak	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	127	127	no word to test	no word to test		| Stillwater Phial | Freezes ordinary enemies on screen for a short ti	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	131	131	no word to test	no word to test		- Healing, horn, keg and phial drop from breakable props (PR sheets) a	GAME-PLAN-systems.md section 3 Pickups
+GAME-PLAN-systems.md	160	160	no word to test	no word to test		| 17 | Blight Curse | Blight | Open from run 1 | Yes | Nearest, then c	GAME-PLAN-systems.md The 12 relics
+GAME-PLAN-systems.md	175	175	no word to test	no word to test		| Chill, then Freeze | Frost | Chill slows per stack. At `status_chill	GAME-PLAN-systems.md section 4 Status effects
+GAME-PLAN-systems.md	248	248	no word to test	no word to test		- Several level-ups in a row chain as `1 of 3` (D17).	GAME-PLAN-systems.md section 5 The card screen
+GAME-PLAN-systems.md	257	257	no word to test	no word to test		| Reroll | 1 per run, plus 1 more if Extra Reroll is owned | Draws new	GAME-PLAN-systems.md section 5 The four buttons
+GAME-PLAN-systems.md	258	258	no word to test	no word to test		| Banish | 1 per run | Removes an item from this run's cards. For an i	GAME-PLAN-systems.md section 5 The four buttons
+GAME-PLAN-systems.md	259	259	no word to test	no word to test		| Hold | 1 per run | Keeps one card for the next hand. |	GAME-PLAN-systems.md section 5 The four buttons
+GAME-PLAN-systems.md	260	260	no word to test	no word to test		| Skip | Free | No pick; gives back a share of that level's experience	GAME-PLAN-systems.md section 5 The four buttons
+GAME-PLAN-systems.md	272	272	no word to test	no word to test		- With no legal pick left, cards offer the heal and the gold: `full_bu	GAME-PLAN-systems.md section 5 When the build is full
+GAME-PLAN-systems.md	288	288	no word to test	no word to test		- When an evolution or fusion is ready, the chest shows each ready cha	GAME-PLAN-systems.md section 6 What a chest pays
+GAME-PLAN-systems.md	293	293	no word to test	no word to test		1. Touching the chest opens it at once, with no separate Open press, a	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	294	294	no word to test	no word to test		2. Light bursts and items spin past.	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	295	295	no word to test	no word to test		3. Each item locks in with a flash while gold counts up.	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	296	296	no word to test	no word to test		4. Summary, with Collect, and Redraw with its count if owned.	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	298	298	no word to test	no word to test		Peaks: one item, a single light column (UI13-2); three items, three be	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	300	300	no word to test	no word to test		- Skippable from the first chest. Setting: Quick Chests. With reduce m	GAME-PLAN-systems.md section 6 The chest screen
+GAME-PLAN-systems.md	310	310	no word to test	no word to test		- Evolution: the weapon and relic are pulled together, a flash, the ne	GAME-PLAN-systems.md section 6 Evolution and fusion
+GAME-PLAN-systems.md	311	311	no word to test	no word to test		- Fusion: the same, with two weapons; both are used up and the freed s	GAME-PLAN-systems.md section 6 Evolution and fusion
+GAME-PLAN-systems.md	321	321	no word to test	no word to test		- Stages never go back down during a run. A new stage shows with a sho	GAME-PLAN-systems.md section 7 When a stage shows
+GAME-PLAN-systems.md	329	329	no word to test	no word to test		| Fire, hooves (MU5) | Ember Hooves: embers at the hooves, short flame	, The six lines
+GAME-PLAN-systems.md	329	329	no word to test	no word to test		| Fire, hooves (MU5) | Ember Hooves: embers at the hooves, short flame	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	330	330	no word to test	no word to test		| Storm, mane and tail (MU7) | Static Charge: white-gold streaks, blue	, The six lines
+GAME-PLAN-systems.md	330	330	no word to test	no word to test		| Storm, mane and tail (MU7) | Static Charge: white-gold streaks, blue	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	331	331	no word to test	no word to test		| Steel, armour (MU5) | Forged Plate: chest plate; foes rammed take Bl	, The six lines
+GAME-PLAN-systems.md	331	331	no word to test	no word to test		| Steel, armour (MU5) | Forged Plate: chest plate; foes rammed take Bl	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	332	332	no word to test	no word to test		| Blight, skin (MU7) | Blight Veins: dark patches, faint green veins; 	, The six lines
+GAME-PLAN-systems.md	332	332	no word to test	no word to test		| Blight, skin (MU7) | Blight Veins: dark patches, faint green veins; 	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	333	333	no word to test	no word to test		| Frost, head and breath (MU6) | Frost Breath: frosted muzzle; a short	, The six lines
+GAME-PLAN-systems.md	333	333	no word to test	no word to test		| Frost, head and breath (MU6) | Frost Breath: frosted muzzle; a short	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	334	334	no word to test	no word to test		| Holy, above and beside (MU6) | Halo: thin gold halo; a small heal pe	, The six lines
+GAME-PLAN-systems.md	334	334	no word to test	no word to test		| Holy, above and beside (MU6) | Halo: thin gold halo; a small heal pe	GAME-PLAN-systems.md section 7 The six lines
+GAME-PLAN-systems.md	382	382	no word to test	no word to test		| Destrier | Start | MO1-1 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	382	389	no word to test	no word to test		| Destrier | Start | MO1-1 |	GAME-PLAN-systems.md section 3 Steering and section 8 Mounts
+GAME-PLAN-systems.md	383	383	no word to test	no word to test		| Giant Boar | Beat Castellan Vane, LA1 | MO7-1 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	384	384	no word to test	no word to test		| War Wolf (working name) | Beat the Horned Warden, LA2 | MO4-1 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	384	386	no word to test	no word to test		| War Wolf (working name) | Beat the Horned Warden, LA2 | MO4-1 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	385	385	no word to test	no word to test		| Aurochs | Beat the Drowned Baron, LA3 | MO2-2 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	386	386	no word to test	no word to test		| Sabre Cat | Beat the Pharaoh of Dust, LA4 | MO9-3 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	387	387	no word to test	no word to test		| War Bear, ivory | Beat the Winter Sovereign, LA5 | MO5-3 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	388	388	no word to test	no word to test		| Wingless Drake, ember red | Beat the Ashen Monarch, LA6 | MO14-2 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	388	392	no word to test	no word to test		| Wingless Drake, ember red | Beat the Ashen Monarch, LA6 | MO14-2 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	389	389	no word to test	no word to test		| White Hart (working name) | Beat the Gloaming Queen, LA7 | MO15-1, t	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	390	390	no word to test	no word to test		| Gryphon, pale grey | Beat the Dawn Archon, LA8 | MO12-3 |	GAME-PLAN-systems.md section 8 Mounts
+GAME-PLAN-systems.md	459	459	no word to test	no word to test		- Win: gold kept in full, survival bonuses, clear bonus; first-clear b	and section 9 Win, defeat, replay
+GAME-PLAN-systems.md	460	460	no word to test	no word to test		- Defeat: part of the run's gold is lost. HIS (Nov 27, about 7:20 PM):	GAME-PLAN-systems.md section 9 Win, defeat, replay
+GAME-PLAN-systems.md	474	474	no word to test	no word to test		- The Plunderer pays its class's ordinary gem and its gold pile, and n	GAME-PLAN-systems.md section 10 Where gold comes from
+GAME-PLAN-systems.md	478	478	no word to test	no word to test		- The results screen shows each line apart: gold collected, gold lost,	GAME-PLAN-systems.md section 10 Where gold comes from
+GAME-PLAN-systems.md	551	551	no word to test	no word to test		| Run HUD | Level badge and health top left, full-width experience bar	GAME-PLAN-systems.md section 11 HUD
+GAME-PLAN-systems.md	553	553	does not stand	does not stand	heading 11	| Weapon revealed (a banner) | The found weapon's name as the level op	GAME-PLAN-systems.md section 11
+GAME-PLAN-systems.md	563	563	no word to test	no word to test		| Victory | Time, kills, run level, damage per weapon, each gold line 	GAME-PLAN-systems.md section 11 Victory
+GAME-PLAN-systems.md	564	564	no word to test	no word to test		| Mount won | The new mount | Continue | Victory after a lord's first 	GAME-PLAN-systems.md section 11 Mount won
+GAME-PLAN-systems.md	564	564	no word to test	no word to test		| Mount won | The new mount | Continue | Victory after a lord's first 	section 11 Mount won
+GAME-PLAN-systems.md	566	566	no word to test	no word to test		| Defeat | Same as victory, plus the gold not kept (D55); inside a rin	GAME-PLAN-systems.md section 11 Defeat
+GAME-PLAN-systems.md	566	566	no word to test	no word to test		| Defeat | Same as victory, plus the gold not kept (D55); inside a rin	and section 11 Defeat
+GAME-PLAN-systems.md	575	575	no word to test	no word to test		| Delete save confirm | Two steps | Confirm twice | Settings | no pict	GAME-PLAN-systems.md section 11 Delete save confirm
+GAME-PLAN-systems.md	576	576	does not stand	does not stand	heading 11	| Progress cannot be saved | A banner that stays while storage fails |	GAME-PLAN-systems.md section 11
+GAME-PLAN-systems.md	576	576	does not stand	does not stand	heading 11	| Progress cannot be saved | A banner that stays while storage fails |	and section 11
+GAME-PLAN-systems.md	577	577	does not stand	does not stand	heading 11	| Open in another tab | Read-only notice | Take over | Browser, second	GAME-PLAN-systems.md section 11
+GAME-PLAN-systems.md	604	604	stands	stands	heading 13	## 13. Sound in brief	GAME-PLAN-systems.md section 13
+GAME-PLAN-systems.md	607	607	does not stand	does not stand	heading 13	- Each weapon, evolution, mutation stage, chest moment and boss warnin	and section 13
+GAME-PLAN-systems.md	608	608	does not stand	does not stand	heading 13	- The cues that carry meaning (boss warning, hurt, a save that failed,	GAME-PLAN-systems.md section 13
+GAME-PLAN-systems.md	608	608	does not stand	does not stand	heading 13	- The cues that carry meaning (boss warning, hurt, a save that failed,	and section 13
+GAME-PLAN-text.md	328	328	stands	does not stand	heading 10	## 10. Title, Main menu, Resume and save prompts	GAME-PLAN-text.md section 10
+GAME-PLAN-text.md	361	361	stands	does not stand	menu.common.back	| `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | The control is an	GAME-PLAN-text.md section 10 `menu.common.back`
+GAME-PLAN-text.md	362	402	stands	does not stand	menu.common.cancel; CANCEL; menu.common.close; CLOSE	| `menu.common.close` | `CLOSE` | PROPOSAL | 90/16/1 | The X icon box 	GAME-PLAN-text.md section 10 `menu.common.cancel` `CANCEL`, `menu.common.close` `CLOSE`
+GAME-PLAN-text.md	383	383	stands	does not stand	menu.save.export_done; Save code copied.	| `menu.save.export_done` | `Save code copied.` | PROPOSAL | 312/16/1 	GAME-PLAN-text.md section 10 `menu.save.export_done` `Save code copied.`
+GAME-PLAN-text.md	393	393	stands	does not stand	menu.save.other_tab; Dusk Knight is open in another tab; menu.save.take_over; Ta	| `menu.save.other_tab` | `Dusk Knight is open in another tab` | PROPO	nu.save.other_tab` `Dusk Knight is open in another tab`, `menu.save.take_over` `Take over`
+GAME-PLAN-text.md	399	399	stands	does not stand	menu.mount_won.title; MOUNT WON	| `menu.mount_won.title` | `MOUNT WON` | PROPOSAL (SCREENS-menus) | 30	GAME-PLAN-text.md section 10 `menu.mount_won.title` `MOUNT WON`
+GAME-PLAN-text.md	399	401	stands	does not stand	menu.mount_won.title; MOUNT WON; menu.mount_won.name	| `menu.mount_won.title` | `MOUNT WON` | PROPOSAL (SCREENS-menus) | 30	GAME-PLAN-text.md section 10 `menu.mount_won.title` `MOUNT WON`, `menu.mount_won.name`
+GAME-PLAN-text.md	402	402	stands	does not stand	menu.ending.title	| `menu.ending.title` | `DUSK KNIGHT` | PROPOSAL (SCREENS-menus, Endin	GAME-PLAN-text.md section 10 `menu.ending.title`
+GAME-PLAN-text.md	402	402	stands	does not stand	menu.ending.title; DUSK KNIGHT	| `menu.ending.title` | `DUSK KNIGHT` | PROPOSAL (SCREENS-menus, Endin	GAME-PLAN-text.md section 10 `menu.ending.title` `DUSK KNIGHT`
+GAME-PLAN-text.md	403	403	stands	does not stand	menu.credits.title	| `menu.credits.title` | `CREDITS` | PROPOSAL (SCREENS-menus) | 300/28	GAME-PLAN-text.md section 10 `menu.credits.title`
+GAME-PLAN-text.md	403	404	stands	stands	menu.credits.title; CREDITS; menu.credits.to_map; WORLD MAP	| `menu.credits.title` | `CREDITS` | PROPOSAL (SCREENS-menus) | 300/28	-PLAN-text.md section 10 `menu.credits.title` `CREDITS`, `menu.credits.to_map` `WORLD MAP`
+GAME-PLAN-text.md	408	408	stands	does not stand	heading 11a	### 11a. World map and land view (UI12-1, UI12-2)	GAME-PLAN-text.md 11a
+GAME-PLAN-text.md	408	408	stands	does not stand	heading 11a	### 11a. World map and land view (UI12-1, UI12-2)	and 11a
+GAME-PLAN-text.md	448	448	stands	does not stand	heading 11b	### 11b. Upgrades (UI11-3)	GAME-PLAN-text.md 11b
+GAME-PLAN-text.md	506	546	stands	does not stand	menu.store.tab_	| `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 77.5/15/1 |	GAME-PLAN-text.md 11c keys `menu.store.tab_*`
+GAME-PLAN-text.md	581	581	stands	does not stand	heading 11d	### 11d. Codex: Armoury, Bestiary, Achievements (UI7-1, UI15)	GAME-PLAN-text.md 11d
+GAME-PLAN-text.md	635	635	stands	does not stand	menu.settings.group_	| `menu.settings.group_sound` | `Sound` | PROPOSAL (SCREENS-menus) | 3	, 11e `menu.settings.group_*`
+GAME-PLAN-text.md	719	759	stands	does not stand	menu.remap.	| `menu.remap.title` | `REMAP KEYS` | PROPOSAL (LR401) | 390/60/1 | Ti	GAME-PLAN-text.md 11e `menu.remap.*`
+GAME-PLAN-text.md	722	722	stands	does not stand	menu.remap.reset; RESET TO DEFAULTS	| `menu.remap.reset` | `RESET TO DEFAULTS` | PROPOSAL (LR460 (4) (LR40	11e `menu.remap.reset` `RESET TO DEFAULTS`
+GAME-PLAN-text.md	1023	1023	stands	does not stand	heading 15	## 15. Achievement tasks	GAME-PLAN-text.md section 15
+GAME-PLAN-text.md	1040	1040	stands	does not stand	heading 16	## 16. Bestiary entries	, section 16
+GAME-PLAN-text.md	1187	1187	stands	does not stand	heading 18	## 18. Open items and UNKNOWN	, section 18
+LEAD-RULINGS.md	334	334	no word to test	no word to test		| LR247 | The two kit gap lists: twenty answers (adds to LR238 to LR24	LEAD-RULINGS.md LR247
+LEAD-RULINGS.md	395	395	no word to test	no word to test		| LR308 | Small corrections to screen entries: later moments, the NEW 	LEAD-RULINGS.md LR308 read with LR430
+PACKS.md	151	158	does not stand	file not in the plan copy	heading 12	| 2. The store cannot be reached, or returns no product | `Cannot reac	PACKS.md section 6 states 2, 9, 10, 11 and 12
+PACKS.md	185	185	does not stand	file not in the plan copy	heading 7	- When Settings is opened from Pause, the row is dimmed with `IMPORT S	section 7
+SCREENS-menus.md	39	39	stands	stands	Redraw list for the reference chat; Map opening	| Map opening | All four shapes | Fog lifts over the next land after M	SCREENS-menus.md `Redraw list for the reference chat`, row `Map opening`
+SCREENS-menus.md	68	68	stands	stands	Main menu	## Main menu	SCREENS-menus.md `Main menu`
+SCREENS-menus.md	104	104	stands	stands	UI10-3: layout B, wide	### UI10-3: layout B, wide	, `UI10-3: layout B, wide`
+SCREENS-menus.md	138	138	stands	stands	UI11-3: forge	### UI11-3: forge	SCREENS-menus.md `UI11-3: forge`
+SCREENS-menus.md	151	151	stands	stands	World map	## World map	SCREENS-menus.md `World map`
+SCREENS-menus.md	157	157	stands	stands	UI12-1: Idea A, wide realm	### UI12-1: Idea A, wide realm	SCREENS-menus.md `UI12-1: Idea A, wide realm`
+SCREENS-menus.md	157	157	stands	stands	UI12-1	### UI12-1: Idea A, wide realm	`UI12-1`
+SCREENS-menus.md	175	175	stands	stands	UI12-2: Idea A, Borderland Keep on upright phone	### UI12-2: Idea A, Borderland Keep on upright phone	SCREENS-menus.md `UI12-2: Idea A, Borderland Keep on upright phone`
+SCREENS-menus.md	175	175	stands	stands	UI12-2	### UI12-2: Idea A, Borderland Keep on upright phone	SCREENS-menus.md `UI12-2`
+SCREENS-menus.md	195	195	stands	stands	Found-weapon proofs	### Found-weapon proofs	, `Found-weapon proofs`
+SCREENS-menus.md	212	212	stands	stands	Codex and Achievements	## Codex and Achievements	SCREENS-menus.md `Codex and Achievements`
+SCREENS-menus.md	218	218	stands	stands	UI15-1: Bestiary grid	### UI15-1: Bestiary grid	, `UI15-1: Bestiary grid`
+SCREENS-menus.md	218	218	stands	stands	UI15-1: Bestiary grid	### UI15-1: Bestiary grid	SCREENS-menus.md `UI15-1: Bestiary grid`
+SCREENS-menus.md	231	231	stands	stands	UI15-2: Gargoyle Hound entry	### UI15-2: Gargoyle Hound entry	, `UI15-2: Gargoyle Hound entry`
+SCREENS-menus.md	244	244	stands	stands	Bestiary land pages, lords and elites	### Bestiary land pages, lords and elites	, `Bestiary land pages, lords and elites`
+SCREENS-menus.md	266	266	stands	stands	UI15-3: Achievements	### UI15-3: Achievements	, `UI15-3: Achievements`
+SCREENS-menus.md	266	266	stands	stands	UI15-3: Achievements	### UI15-3: Achievements	SCREENS-menus.md `UI15-3: Achievements`
+SCREENS-menus.md	293	293	stands	stands	UI7-1: old Codex, Armoury open	### UI7-1: old Codex, Armoury open	, `UI7-1: old Codex, Armoury open`
+SCREENS-menus.md	293	293	stands	stands	UI7-1	### UI7-1: old Codex, Armoury open	, `UI7-1`
+SCREENS-menus.md	311	311	stands	stands	UI6-2: old Loadout	### UI6-2: old Loadout	, `UI6-2: old Loadout`
+SCREENS-menus.md	311	311	stands	stands	UI6-2	### UI6-2: old Loadout	, `UI6-2`
+SCREENS-menus.md	311	311	stands	stands	UI6-2: old Loadout	### UI6-2: old Loadout	SCREENS-menus.md `UI6-2: old Loadout`
+SCREENS-menus.md	328	328	stands	stands	UI8-1	### UI8-1: old Stable	, `UI8-1`
+SCREENS-menus.md	328	328	stands	stands	UI8-1: old Stable	### UI8-1: old Stable	SCREENS-menus.md `UI8-1: old Stable`
+SCREENS-menus.md	346	346	stands	stands	Outfitter and Store	## Outfitter and Store	SCREENS-menus.md `Outfitter and Store`
+SCREENS-menus.md	350	350	stands	stands	UI8-2: old Outfitter	### UI8-2: old Outfitter	, `UI8-2: old Outfitter`
+SCREENS-menus.md	350	350	stands	stands	UI8-2	### UI8-2: old Outfitter	, `UI8-2`
+SCREENS-menus.md	350	350	stands	stands	UI8-2: old Outfitter	### UI8-2: old Outfitter	SCREENS-menus.md `UI8-2: old Outfitter`
+SCREENS-menus.md	387	387	stands	stands	UI16-2	### UI16-2: layout B, Store with tabs	, `UI16-2`
+SCREENS-menus.md	387	387	stands	stands	UI16-2: layout B, Store with tabs	### UI16-2: layout B, Store with tabs	SCREENS-menus.md `UI16-2: layout B, Store with tabs`
+SCREENS-menus.md	387	387	stands	stands	UI16-2	### UI16-2: layout B, Store with tabs	SCREENS-menus.md `UI16-2`
+SCREENS-menus.md	466	466	stands	stands	Brief for the painter	## Brief for the painter	, `Brief for the painter`
+SCREENS-menus.md	509	509	stands	stands	Layouts by device	### Layouts by device	, `Layouts by device`
+SCREENS-menus.md	531	531	stands	stands	Copy for new screens and states	### Copy for new screens and states	, `Copy for new screens and states`
+SCREENS-menus.md	531	531	stands	stands	Copy for new screens and states	### Copy for new screens and states	SCREENS-menus.md `Copy for new screens and states`
+SCREENS-menus.md	557	557	stands	stands	Round 6 Store, Loadout and prompts	### Round 6 Store, Loadout and prompts	, `Round 6 Store, Loadout and prompts`
+SCREENS-menus.md	557	557	stands	stands	Round 6 Store, Loadout and prompts	### Round 6 Store, Loadout and prompts	SCREENS-menus.md `Round 6 Store, Loadout and prompts`
+SCREENS-menus.md	569	569	stands	stands	Parent and Back	### Parent and Back	SCREENS-menus.md `Parent and Back`
+SCREENS-menus.md	592	592	stands	stands	Views not yet shown in the supplied pictures	## Views not yet shown in the supplied pictures	, `Views not yet shown in the supplied pictures`
+SCREENS-menus.md	592	592	stands	stands	Views not yet shown in the supplied pictures	## Views not yet shown in the supplied pictures	SCREENS-menus.md `Views not yet shown in the supplied pictures`
+SCREENS-menus.md	658	658	no word to test	no word to test		| Remap keys | LR401 | The 17 action names have no text keys. |	SCREENS-menus.md rulings LR401
+SCREENS-menus.md	660	660	no word to test	no word to test		| Remap keys | LR403 | A panel with an X, or a full view with a Back b	, LR403
+SCREENS-menus.md	710	710	no word to test	no word to test		| Campaign ending | LR453 | The ending's prose is UNKNOWN. |	, ruling LR453
+SCREENS-menus.md	710	710	no word to test	no word to test		| Campaign ending | LR453 | The ending's prose is UNKNOWN. |	SCREENS-menus.md ruling LR453
+SCREENS-menus.md	712	712	no word to test	no word to test		| Credits | LR455 | The names in the credits are UNKNOWN; the panel is	SCREENS-menus.md rulings LR455
+SCREENS-menus.md	712	714	no word to test	no word to test		| Credits | LR455 | The names in the credits are UNKNOWN; the panel is	SCREENS-menus.md rulings LR455 to LR457
+SCREENS-menus.md	713	713	no word to test	no word to test		| Credits | LR456 | Does a later viewing show the WORLD MAP button. |	, LR456
+SCREENS-menus.md	714	714	no word to test	no word to test		| Credits | LR457 | Credits from Main: two lines say so, Main B has no	, LR457
+SCREENS-run.md	275	275	no word to test	no word to test		| Evolution `READY` mark on a slot (Round 6, `LR142`) | inside the slo	Screen 3 pixel check
+SCREENS-run.md	943	943	does not stand	does not stand	heading 17	What it shows: A `3.0 s` danger-coloured top warning sequence when a b	SCREENS-run.md, Screen 17
+SCREENS-run.md	975	975	does not stand	does not stand	heading 18	- Runner (`LR32` revised, `LR63`, `game-plan/GAME-PLAN-exact-rules.md`	SCREENS-run.md, Screen 18
+SCREENS-run.md	1014	1014	no word to test	no word to test		- LA4 (`Sand Ridges`, Scorched Wastes): `0.70 s` neutral broken tan br	SCREENS-run.md, Screen 19, LA4 Sand Ridges
+SPINE.md	57	57	no word to test	no word to test		- HIS: painted art. Browser first; phone (upright by default, sideways	SPINE.md Shape
+SPINE.md	63	70	no word to test	no word to test		| 1 | LA1 | Borderland Keep | Sunlit castle ruins, grass, flagstone | 	SPINE.md Shape, table of lands
+SPINE.md	123	123	no word to test	no word to test		- Damage classes, as a share of the knight's starting health: Graze 5%	SPINE.md Words for sizes and strength

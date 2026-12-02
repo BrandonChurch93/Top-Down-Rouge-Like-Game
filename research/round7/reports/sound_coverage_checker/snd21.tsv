@@ -1,0 +1,20 @@
+ruling_point	test	result	shown
+SND-21 1	no member of U026 is a pack thing	holds	none
+SND-21 1	the horse cloth stepper in the Stable stands on the map under U010	holds	['horse cloth stepper in the Stable (line 3805)']
+SND-21 1	the owned pack thing of the Outfitter (U024) and of the Loadout (U025) stand	holds	['An owned pack thing is worn in the Outfitter', 'An owned pack thing is chosen in the Loadout']
+SND-21 1	11.2 point 16 names U024 and U025 and not U026	holds	['U017', 'U008', 'U024', 'U025', 'U010']
+SND-21 1	11.2 point 16 says: in the Stable a horse cloth is stepped to, the stepper is on the map (U010), no kind of pack thing is a mount	holds	 In the Stable a horse cloth is stepped to, the stepper is on the map (U010), and no kind of pack thing is a mount (ruling of Project Planner, Dec 2, 1:32 PM; STATED, `PACKS.md`, line 128, the six kinds; `GAME-PLAN-systems.
+SND-21 1	PACKS.md line 128 names six kinds and no mount (the plan at 5cf695e2)	holds	- Under `IN THIS PACK`, every thing the pack gives, as a tile with its name and its kind. A tile names its thing's kind in the singular, by six keys of its own: `WEAPON`, `ARMOUR`, `DYE`, `BANNER`, `CARD FRAME`, `HORSE CLOTH`. This changes P2C-184 (l) (P2C-192 h).
+SND-21 1	the count of members in 11.2 point 16 is the count of members with a sound that the map gained since the build of 12:49 PM	holds	the text: 7; by script: 7
+SND-21 2	the counts of the map in SOUND.md line 40 are the counts of coverage.tsv by my script (things, sound, rule, left out, no answer)	holds	the text: ('4,248', '4,095', '124', '29', '0'); by script: (4248, 4095, 124, 29, 0)
+SND-21 2	the counts of the map in SOUND.md line 1682 are the counts of coverage.tsv by my script (things, events, members, sound, rule, left out, no answer)	holds	the text: ('4,248', '1,598', '2,650', '4,095', '124', '29', '0'); by script: (4248, 1598, 2650, 4095, 124, 29, 0)
+SND-21 2	the row of U026 in the table of section 8 gives the count of its members on the map	holds	the table: 19; by script: 19
+SND-21	BUDGET.txt is byte-equal to the build 78f14baa (my copy last3)	holds	c753f429639c2a66 | c753f429639c2a66
+SND-21	ORDER.tsv is byte-equal to the build 78f14baa (my copy last3)	holds	eb544f112d2596f8 | eb544f112d2596f8
+SND-21	cues.tsv is byte-equal to the build 78f14baa (my copy last3)	holds	f2ee70f3c9ee3cba | f2ee70f3c9ee3cba
+SND-21	music.tsv is byte-equal to the build 78f14baa (my copy last3)	holds	71d25b7e168c4ac1 | 71d25b7e168c4ac1
+SND-22 4	5.8 rule 6: the first sentence names the ad and not the purchase sheet	holds	Under a full-screen ad the game makes no sound
+SND-22 1	5.8 rule 6 cites STORES.md line 176 and the words stand on that line of the plan	holds	["STATED (`STORES.md`, line 176): the gate `silences and restores the game's sound round anything that covers the whole screen`."]
+SND-22 2	5.8 rule 6 says of the store's purchase sheet what the rule row of the map says (STO:7)	holds	the three passages stand in both
+SND-22 3	5.8 rule 6 says UNKNOWN: whether the sheet takes the sound on an iPhone or an Android phone	holds	UNKNOWN: whether a store's purchase sheet takes the game's sound on an iPhone or on an Android phone.
+SND-22 4	nothing else of rule 6 changes: every other sentence of the rule as it stood in 78f14baa stands in it	holds	5 sentences of the older rule, 0 not found

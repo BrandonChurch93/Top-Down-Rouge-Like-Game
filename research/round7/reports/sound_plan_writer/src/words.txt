@@ -1,0 +1,142 @@
+# ID | sl, when or name | old words (* for all) | new words | why   (written by patch_1215.py)
+S008 | sl | small bright hand bells on the strong beats | a plucked psaltery on the strong beats | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; the land 8 bodies ring bells over this music
+S008 | sl | No choir, no singing. | No bells, no choir, no singing. | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+L003 | sl | * | A mailed fist raps twice on the iron boss of a shield, two hard ringing knocks, the second higher, with a rustle of mail, bright but soft, dry and close. No bell, no voice, no music. | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; PROPOSAL of the writer: the elite arrival is a warning and must not sound like the Thunder Bell
+L004 | sl | * | A mailed fist knocks twice on the iron boss of a shield, two dull knocks, the second lower, with retreating steps in mail, soft and dry. No bell, no voice, no music. | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; fault 6 and 12: it leaned on the arrival call and on the war horn
+L081 | sl | * | One low dull knock of a spear butt on packed earth, soft and close. No bell, no voice, no music. | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+L081 | when | a named elite arrives in veteran trim | a named elite arrives in veteran trim; a layer under the elite arrival sound, never alone | the use of the layer stands in the moment, not in the description
+W006 | sl | ends far off in a soft warm burst, like one bronze bell struck inside a cloud. | ends far off in a soft warm burst of air. | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+R027 | sl | with a low bronze bell note under it and grit | with the low hum of a rubbed bronze bowl under it and grit | the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+S032 | sl | a low horn | a low bowed viol | the coverage checker, 12:10 PM, fault 6: the horn rule; 5.6: no music track holds a horn
+S030 | sl | A short rising call on a hunting horn answered by | A short rising figure on a lute answered by | the coverage checker, 12:10 PM, fault 6: the horn rule; 5.6: no music track holds a horn
+P008 | sl | mid pitch and reedy, higher and much shorter than a war horn, | mid pitch and reedy, thin and small, | the coverage checker, 12:10 PM, fault 6: the horn rule
+B188 | sl | , pitched well above a war horn, | , high in pitch, | the coverage checker, 12:10 PM, fault 6: the horn rule
+B320 | sl | , pitched well above a war horn. | , high in pitch. | the coverage checker, 12:10 PM, fault 6: the horn rule
+U006 | sl | one slow low strike on a slack war drum with | one great oak door falling shut far off, a single low dull boom, with | the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+D001 | sl | One deep hit on an iron-bound war drum with | One deep blow of a great iron gate bar dropping into its brackets with | the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+B193 | sl | , far smaller and higher than a war drum. | . | the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+M001 | sl | , with a light creak of saddle leather and a faint shift of plate armour, | , with a faint even shift of plate armour, | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+M002 | sl | , saddle leather creaking |  | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+M003 | sl | , saddle leather creaking |  | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+X007 | sl |  with stray spark ticks, | , | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+X009 | sl |  and the tick of scorched stones, | , | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+W058 | sl | , with a soft pop now and then. | . | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+A063 | sl |  and a cloth banner fluttering slowly now and then, |  and a cloth banner fluttering evenly, | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+A064 | sl |  and a slow leather bellows breath now and then, | , | the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+A011 | when | * | While the rider is near the drawn prop; it fades with the distance | the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A022 | when | * | While the rider is near the drawn prop; it fades with the distance | the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A024 | when | * | While the rider is near the drawn prop; it fades with the distance | the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A028 | when | * | While the rider is near the drawn prop; it fades with the distance | the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A029 | when | * | When a boss ring locks in land 8 and the drawn Dawn Compass inlay brightens | the coverage checker, 12:10 PM, fault 9: the moment is the one in the name
+B570 | when | * | strike of S2: the boulder lands in the ring | the coverage checker, 12:10 PM, fault 9: one file for two moments; the crack at the tell has its own cue now
+B570 | name | ice-wall crack and boulder thud | boulder thud | the coverage checker, 12:10 PM, fault 9
+B150 | when | ; if it is kept as the tell of a plain R3 it must be one swell |  | the coverage checker, 12:10 PM, fault 9: a note to the reader, not a moment
+W051 | sl | * | A bronze bowl rubbed round its rim sings one soft even note with a slow waver and a faint hiss of warm air, smooth so that it can repeat. Warm, mid pitch, close. No tune, no voice, no music. | the coverage checker, 12:10 PM, fault 10: rule 3 of 4.1, nothing bright and steady; the holy line is a struck bell or bowl (4.1)
+E005 | sl | with one short sharp yelp or squawk on top. | with a soft ruffle of fur. | the coverage checker, 12:10 PM, fault 11: a cry on every hit, the fault 4.2 quotes
+W002 | sl | The same heavy blade swept | A heavy two-handed blade swept | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W005 | sl | a deeper, longer rush of air than a jab, | a deep rush of air, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W033 | sl | a heavier, lower clack than a small trap, | a heavy, low clack, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W062 | sl | drier and higher than a chop. | dry and high. | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W072 | sl | heavier and rounder than a plain shield slam. | heavy and round. | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B568 | sl | , lower and longer than a single shell. | , low and rolling. | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B568 | sl |  and a few ice chips |  and ice chips | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B573 | sl | , rougher and longer than a trumpet call. | , rough and drawn out. | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B542 | sl | thicker and lower than a single keg, | thick and low, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+D133 | sl | lower than a bronze bowl, | very low, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U013 | sl | The same small iron lever dropped down out of its catch: one short dull clack a little lower than the on sound, | A small iron lever dropped down out of its catch: one short dull clack, low, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U015 | sl | lower and softer than the button press, | low and soft, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+R019 | sl | fuller and lower than the plain opening, | full and low, | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S021 | sl | The lord music made broader for the end of the campaign: about 120 beats a minute. The same deep drums | Broad music for the last lord of the campaign: about 120 beats a minute. Deep drums | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S027 | sl | no drums louder than a soft frame drum | no drum but a soft frame drum | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S027 | sl | motif of a few notes | motif of four notes | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W057 | sl | two or three heavy bubbles | three heavy bubbles | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+X011 | sl | a few paces | three paces | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E018 | sl | a few glassy chimes | three glassy chimes | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E026 | sl | a few hollow bubbles | three hollow bubbles | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E095 | sl | a few sparks | three sparks | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+L007 | sl | a few light footfalls | four light footfalls | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B435 | sl | a few crumbs falling | crumbs falling | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B453 | sl | two or three thin quick whips | three thin quick whips | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B540 | sl | a few weak uneven spits | four weak uneven spits | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+D019 | sl | a few settling ticks | three settling ticks | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+P003 | sl | two or three last ticks | three last ticks | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U021 | sl | three or four bright short clinks | four bright short clinks | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A021 | sl | one or two slow heavy glops | two slow heavy glops | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A034 | sl | a few snapping twigs | three snapping twigs | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A042 | sl | a few falling chips | falling chips | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A045 | sl | a few sparks ticking | three sparks ticking | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S005 | sl | a few struck notes on iron | sparse struck notes on iron | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S026 | sl | a few plucked lute notes | sparse plucked lute notes | the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B660 | sl | and a few coins drop | and three coins drop | the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B675 | sl | and a few nails ticking | and three nails ticking | the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B701 | sl | to a few last ticks | to three last ticks | the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B688 | sl | , pitched well above a great war drum, | , high in pitch, | the coverage checker, 12:10 PM, fault 7: the drum rule
+W048 | when | * | When the smoke circle is laid, and once for the whole circle when it burns, however many foes are inside; no play for each foe and none for each tick of damage (5.4); Smite from rank 3. | the coverage checker, 12:18 PM, fault 15: 5.4 has no sound for a tick of damage
+W048 | name | a tick of the smoke burns the foes inside | the smoke burns | the coverage checker, 12:18 PM, fault 15
+S009 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S010 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S011 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S012 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S013 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S014 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S015 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S016 | when | (and before the lord, see note) | | the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+A009 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A010 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A012 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A013 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A014 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A015 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A016 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A017 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A018 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A019 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A020 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A021 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A023 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A025 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A026 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A027 | when | * | While the drawn prop is in view, at gaps set by the build | the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+W051 | sl | rim sings one soft even note | rim gives one soft even ringing note | the numbers checker, 12:20 PM, point 5: sings can be read as a voice
+B016 | sl | short and dull; made to repeat as single steps. | short and dull, a single step. | the numbers checker, 12:20 PM, point 6: a one-shot; the game plays it again for each step
+B185 | when | * | warning (tell) of S3; the scream starts on the tell, carries on over the start of the 3 L band and is the sound of the strike as well | the coverage checker, 12:31 PM, fault 21, and the ruling of Project Planner, 12:53 PM: the card has the scream pose as the band starts
+S001 | sl | one worn bell marks | one soft wooden block marks | the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+S022 | sl | with lute, harp and one clear struck bell | with lute and harp | the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+S030 | sl | low strings and one soft bell stroke | low strings and one soft harp note | the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+L068 | sl | then a bell tone swells and rises steadily to one clear chime | then one struck metal bar rings high, pure and thin, and swells steadily | the coverage checker, 12:31 PM, fault 22: the table of 4.1 rule 6 gives this body a struck bar
+B660 | sl | and three coins drop | and five coins drop | the coverage checker, 12:31 PM, fault 23: the moment says five coins
+A014 | sl | One or two large slow bubbles rise through thick mud and break: low, round, wet plops, close, each ends with a soft suck. | Two large slow bubbles rise through thick mud and break one after the other: two low, round, wet plops, close, each ending with a soft suck. | the coverage checker, 12:31 PM, fault 23: an open count
+P007 | sl | A long easy breath let out by a tired man as a leather strap is pulled snug, with one soft low warm note like a wooden cup set down on a table | A leather strap is pulled snug, then one soft low warm knock of a wooden cup set down on a table | the coverage checker, 12:31 PM, fault 24: a man's breath is a voice to a generator
+L016 | sl | one sharper bark marks each turn of the chain of lunges | three sharper barks, evenly spaced, one for each lunge | the coverage checker, 12:31 PM, fault 24: an open count; the attack is a triple lunge
+A060 | sl | a beat of quiet, then a quick brittle crackle | a quick brittle crackle that starts at once | the coverage checker, 12:31 PM, fault 24: the sound must start with the warning
+S011 | sl | ends by sagging in pitch | ends by dying away | the coverage checker, 12:31 PM, fault 24: 4.1 rule 4, one steady note
+S015 | sl | ends by bending slightly upward | ends softly | the coverage checker, 12:31 PM, fault 24: 4.1 rule 4, one steady note
+L069 | sl | one bright bell stroke with a short hard edge | one bright stroke on a metal bar with a short hard edge | the writer, 12:36 PM, with fault 22: the table of 4.1 rule 6 gives this body a struck bar
+L071 | sl | A soft bell pulse spreads | A soft ringing pulse of a struck metal bar spreads | the writer, 12:36 PM, with fault 22: the table of 4.1 rule 6 gives this body a struck bar
+D002 | when | the lord holds | the body holds | the coverage checker, 12:31 PM, fault 24: the sound is for bosses, giants and lords
+M012 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+B001 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+U001 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+U002 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+R009 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+R021 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+R029 | tier | * | must | Project Planner, 12:40 PM, SND-14, point 1: tier must: it is the sound on Effects volume at the moment of the Victory stinger
+B154 | when | + | ; the sound marks that pose and the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B538 | when | + | ; the sound marks that pose and the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B586 | when | + | ; the sound marks the start of the tell and the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B609 | when | + | ; the sound marks the start of the tell and the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D015 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D022 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D030 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D032 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D074 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D137 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D158 | when | + | . The sound marks the start of the tell; the rest of the tell is silent on purpose | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B308 | when | + | ; the three plays fill the tell | Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D076 | sl | then a low sustained chord like wind | then one low sustained tone like wind | Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D142 | sl | * | Many wordless voices hold one low note in a marble hall, cut off sharply, leaving slow heavy stone footfalls coming down steps. No words, no chord, no instruments. | Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D149 | sl | * | Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments. | Project Planner, 12:40 PM: one held note, not a chord; the coverage checker, 12:56 PM, point 2: no steps, five pitches in 1.3 s are not one held note
+D156 | sl | * | Many wordless voices hold one low note, a clear silence, then the same note one step higher. Large marble hall, solemn. No words, no chord, no instruments. | Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D160 | sl | * | Many deep wordless bass voices on one short held note, then two hard heel clicks on marble. No words, no chord, no instruments. | Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+A018 | sl | A few pebbles roll down | Three pebbles roll down | the coverage checker, 12:56 PM, point 4: the last row with an open count
+R025 | when | before `CONTINUE` | before `CONTINUE`. It plays also when `Skip` on Moments 1 to 3 lands on the card at rest; the sounds of the Moments skipped fade out in about 80 ms and are not cut | ruling SND-19 of Project Planner, 1:22 PM, point 5: the plan at commit 5cf695e2 has `Skip` land on the card at rest (SCREENS-run.md lines 633 and 677, LR495); as R021 plays when the chest's summary is reached by Skip

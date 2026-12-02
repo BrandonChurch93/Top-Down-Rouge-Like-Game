@@ -43,14 +43,14 @@ T:S3|-|A giant bird shrieks a call to its nest, a harsh double scream, high and 
 F:flinch|-|A giant bird's short pained cry, a clipped squawk, harsh and high.|0.3
 D:death|-|A giant bird falls from the air, wings folding with a long feather rush, a heavy thud in sand.|2.0
 @LA4:163
-E:entry|-|One blast of a curved bronze horn, bright and nasal, short, carried over open sand.|1.2
+E:entry|-|Two short blasts on a small curved bronze horn, thin and nasal, pitched well above a war horn, each under a third of a second, carried over open sand.|0.8
 M:walk|-|A heavy armoured figure pacing on sand, slow firm steps with bronze plates clinking, made to loop.|2.0
 H:W1|-|Sand ripples outward where riders are called, a soft spreading hiss of sliding grains, low.|1.0
 S:Outrider Fork|-|A taut leather tether snaps, a sharp whip crack with a slack flap after.|0.5
 T:W2|-|A jackal lord roars as a flame flares, a hoarse barking roar with a rush of fire behind it.|1.4
 T:W3|-|A sickle sword scrapes free, a curved bronze blade drawn along a rim, bright slow ring.|0.6
 I:W3|-|A sickle sword slashes in a wide arc, a fast heavy whoosh with a bronze ring at the end.|0.5
-X:W4|-|Six beats on wide hide drums, deep and dry, even, like a line advancing.|1.8
+X:W4|-|A fast run of six beats on small hand drums, high-tuned and dry, tight, like a line stepping off, far smaller and higher than a war drum.|1.2
 F:flinch|-|A jackal lord's short snarl of pain, low and clipped.|0.3
 D:death|-|An armoured jackal lord falls to his knees then flat, bronze plates clattering, a standard dropping in sand.|2.0
 @LA4:195

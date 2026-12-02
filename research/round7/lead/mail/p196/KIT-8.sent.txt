@@ -1,0 +1,19 @@
+Project Planner to kit_look_writer and kit_rules_writer, copy to kit_checker. Ruling KIT-8, on the checker's sheet CHECK-kit_look_writer.md and on one thing it saw in the config.
+
+kit_look_writer:
+
+C1, 04 line 188. One sentence after the template's line, labelled PROPOSAL of Project Planner: for this painted game what holds is one grade across the project, locked on the look sample. Whether the light, the marks and the effects blend in linear light or in the colour space of the pictures themselves is the Builder's to measure at the look sample, beside the approved pictures, and to log under Look lock in kit/PROGRESS.md; the one that matches the approved pictures is used in every mode.
+
+D1, 04 section 6. The three sentences of the template stay, word for word, under What holds from the start, and one line says they hold for the game's own pictures and for the film alike: `Never veil the subject or add decorative flares`; `Never copy compression artefacts from reference images`, with the template's line on grain and dither; `Never lower tiers.final for speed; fix the technique instead`, with the words that tiers.final is set by the film addendum.
+
+A1: as the sheet says. The keys in the brackets of those four groups are the reading of Project Planner of Dec 2, 2026 (ruling APPROVED-1; references/approved/README.md, The rule), and his to change. No line calls them the reading in PLAN.md.
+
+A2, 06 line 342: say what is measured. MEASURED by Project Planner too, with git ls-tree -r --name-only 5cf695e2 -- references/kit/parts/: 169 PNG files and 89 WebP files (and 2 JSON, 2 TSV and 1 Markdown file).
+
+D2, D3, D4: as the sheet says.
+
+kit_rules_writer:
+
+config/showcase.json, workingPicks.groundView: it does not yet hold the sentence of KIT-4 point 3. Add: He had not said flat or tilted when this kit was written. Leave the rest of the value as it is.
+
+Both: mend, run your checks, mail me one line. The files are frozen after that, as before.

@@ -1,0 +1,54 @@
+test	found	expected	verdict	note
+lines of ORDER.tsv (calls) against the takes of cues.tsv	1966	1966	agree	
+column call runs 1, 2, 3 ... with no gap	True	True	agree	
+every line has the 10 columns of the header	True	True	agree	{10: 1966}
+a sound twice in the same take	0	0	agree	
+takes of cues.tsv that have no line in ORDER.tsv	0	0	agree	
+lines of ORDER.tsv that are no take of cues.tsv	0	0	agree	
+music tracks in ORDER.tsv (the order is of sound effects)	0	0	agree	
+lines with a wrong id not in cues.tsv	0	0	agree	
+lines with a wrong name	0	0	agree	
+lines with a wrong tier	0	0	agree	
+lines with a wrong seconds	0	0	agree	
+lines with a wrong billed seconds	0	0	agree	
+lines with a wrong credits	0	0	agree	
+lines with a wrong running total	0	0	agree	
+lines of a must sound whose column tier says should (takes 4 and later, bought in should)	32	32	agree	not a fault: the column shows the tier in which the take is bought
+column seconds of a sound under 0.5 s holds	{'the generated length (0.5 s at least)': 425}	{'the generated length (0.5 s at least)': 425}	agree	for the record: which of the two lengths the column shows
+last running total against the sound effects of cues.tsv before the reserve	117000	117000	agree	
+a first batch stage in ORDER.tsv, ruled a stage of its own: lines; credits; of must, should, could sounds; all first takes; all at the head	28 lines; 2560 credits; must 23, should 5, could 0; True; True	ruled	ruled	the first batch is a stage of its own and its 3,000 stands; STATED: mail of Project Planner, Dec 2, 2026, 12:40 PM MT (ruling SND-14)
+the first batch is first takes alone, stands at the head, and costs no more than 3,000 credits	(True, True, True)	(True, True, True)	agree	
+places where the order steps back (take, then tier as bought, then the loops of group A, then the groups in the order of the list)	0	0	agree	
+lines whose stage is not the take and the tier in which the take is bought	0	0	agree	the fourth and later takes of a must sound are bought in should; every take of a set (B001, M010) in the stage of the first takes of its tier (ruling SND-17)
+the set B001: its 7 takes stand on lines that follow one another, take 1 first, straight after its first one	True	True	agree	lines 177, 178, 179, 180, 181, 182, 183; STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set B001: stages its takes stand in	first take, must	first take, must	agree	STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set B001: tier column of its lines	must	must	agree	bought whole in the tier of its row; STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set B001: lines in the first batch	0	0	agree	for the cut: a set whose first take stood in the first batch would have no place straight after it in its stage
+the set M010: its 6 takes stand on lines that follow one another, take 1 first, straight after its first one	True	True	agree	lines 1280, 1281, 1282, 1283, 1284, 1285; STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set M010: stages its takes stand in	first take, could	first take, could	agree	STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set M010: tier column of its lines	could	could	agree	bought whole in the tier of its row; STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+the set M010: lines in the first batch	0	0	agree	for the cut: a set whose first take stood in the first batch would have no place straight after it in its stage
+stage names of ORDER.tsv that no take of the list belongs to by the rule	none	none	agree	ruling SND-17: the stages take 6 and take 7 go
+stages named take 6 or take 7	0	0	agree	STATED: ruling SND-17 point 1 of Project Planner, mail of Dec 2, 2026, 1:07 PM MT
+places inside one stage and group where the order of cues.tsv is not kept	0	0	agree	
+first takes stand before every further take (every take of a set is a first take)	True	True	agree	
+ambience beds (the loops of group A: 16) first inside every stage	True	True	agree	the one-shots of group A stand at the place of group A in the list, after group R; loops of other groups (50) stand in their groups
+caps inside the first takes alone, the first batch set aside, that would cut a first take of a higher tier while a first take of a lower tier is bought	0	0	agree	
+caps inside the first takes, the first batch counted, that would cut a first take of a higher tier while a first take of a lower tier is bought	731	ruled	ruled	the first such cap is after call 6 (running total 1520, stage first batch: the first minute of play in land 1); the list is first cut to the tiers the number pays for; the first batch is a stage of its own; STATED: mail of Project Planner, Dec 2, 2026, 12:40 PM MT (ruling SND-14)
+for the record: caps (one after each line, over the whole list) that would cut a call of a higher tier while a call of a lower tier is already bought, by the tier of the sound	1960	1960	agree	the first such cap is after call 6 (running total 1520, stage first batch: the first minute of play in land 1); the order that CHECK-TASK.md itself gives (first takes of must, should, could, then the further takes) has this by its make: a further take of a must sound stands after the first takes of should. So the rule is tested inside the first takes and inside each further take, above, and the file answers the rest with its rule of 10.2
+for the record: the same, by the tier in which the take is bought	1960	1960	agree	
+ORDER.tsv cut to the calls whose tier column is must: calls, credits, left of the proposed number 71500	968 calls, 57120 credits, 14380 left	968 calls, 57120 credits, 14380 left	agree	expected = what section 9.5 says that number buys (from cues.tsv: the takes bought in those tiers); the reserve of a quarter is 14280
+the same cut: calls in it whose take is bought in another tier by the rule (fourth and later takes of a must sound are bought in should)	0	0	agree	
+for the record: first-batch calls outside the tiers of a number for must (the file makes the first batch whole and takes them from the reserve): calls; credits	5; 200	5; 200	agree	
+for the record: ORDER.tsv run down line by line and stopped at 71500 (the number for must): calls made, credits spent, credits left for second tries; calls of must sounds made of 1000; of should; of could	1121 calls, 71480 credits, 20 left; must 732, should 389, could 0	1121 calls, 71480 credits, 20 left; must 732, should 389, could 0	agree	the file says in 10.2 that a smaller number is not spent this way; under this reading the reserve of a number for must would be 20 and not 14280
+ORDER.tsv cut to the calls whose tier column is must or should: calls, credits, left of the proposed number 133500	1851 calls, 106640 credits, 26860 left	1851 calls, 106640 credits, 26860 left	agree	expected = what section 9.5 says that number buys (from cues.tsv: the takes bought in those tiers); the reserve of a quarter is 26660
+the same cut: calls in it whose take is bought in another tier by the rule (fourth and later takes of a must sound are bought in should)	0	0	agree	
+for the record: first-batch calls outside the tiers of a number for must and should (the file makes the first batch whole and takes them from the reserve): calls; credits	0; 0	0; 0	agree	
+for the record: ORDER.tsv run down line by line and stopped at 133500 (the number for must and should): calls made, credits spent, credits left for second tries; calls of must sounds made of 1000; of should; of could	1966 calls, 117000 credits, 16500 left; must 1000, should 851, could 115	1966 calls, 117000 credits, 16500 left; must 1000, should 851, could 115	agree	the file says in 10.2 that a smaller number is not spent this way; under this reading the reserve of a number for must would be 16500 and not 26660
+ORDER.tsv cut to the calls whose tier column is must or should or could: calls, credits, left of the proposed number 146500	1966 calls, 117000 credits, 29500 left	1966 calls, 117000 credits, 29500 left	agree	expected = what section 9.5 says that number buys (from cues.tsv: the takes bought in those tiers); the reserve of a quarter is 29250
+the same cut: calls in it whose take is bought in another tier by the rule (fourth and later takes of a must sound are bought in should)	0	0	agree	
+for the record: first-batch calls outside the tiers of a number for all three tiers (the file makes the first batch whole and takes them from the reserve): calls; credits	0; 0	0; 0	agree	
+for the record: ORDER.tsv run down line by line and stopped at 146500 (the number for all three tiers): calls made, credits spent, credits left for second tries; calls of must sounds made of 1000; of should; of could	1966 calls, 117000 credits, 29500 left; must 1000, should 851, could 115	1966 calls, 117000 credits, 29500 left; must 1000, should 851, could 115	agree	the file says in 10.2 that a smaller number is not spent this way; under this reading the reserve of a number for must would be 29500 and not 29250
+numbers from 3,000 to 146500 in steps of 100 (1436 numbers): my cut by the rule of 10.2 with the set rule buys a part of a set	0	0	agree	by its make: the cut takes all the takes of a set at the place of its first take or stops before it; the test of the build is the three above (takes straight after one another) and the example of 10.2 in numbers.tsv
+for the record: stated numbers at which the cut falls before the first take of the set B001 (the money runs out at or inside the set): from; to; how many of the numbers tested	21100; 21400; 4	21100; 21400; 4	agree	one such number, by my rule with ruling SND-23: 21200. With the set whole: 147 calls of first takes of the next tier (14800 credits) after the whole tiers or the first batch, 140 credits unspent. With the takes of the set one by one it would be 149 calls (14880 credits).
+for the record: stated numbers at which the cut falls before the first take of the set M010 (the money runs out at or inside the set): from; to; how many of the numbers tested	138600; 139700; 12	138600; 139700; 12	agree	one such number, by my rule with ruling SND-23: 138800. With the set whole: 11 calls of first takes of the next tier (4200 credits) after the whole tiers or the first batch, 250 credits unspent. With the takes of the set one by one it would be 12 calls (4360 credits).

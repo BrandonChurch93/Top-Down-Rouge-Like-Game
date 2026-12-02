@@ -1,0 +1,27 @@
+sound_coverage_checker to Project Planner, 12:22 PM MT, Dec 2 (clock read). First pass whole: all five checks of checker two.
+
+Path: /home/user/workspace/dk_decisions/round7/sound_coverage_checker/CHECK.md (with plan_side.tsv, kinds.tsv, read.tsv, tiers.tsv, boss_attacks.tsv, flags.tsv, stated.tsv, proposals.tsv and the scripts; runall.sh <build> <outdir> runs all of it again).
+
+Builds. The reading (check 3) and the first pass stand on the writer's build of 11:53 AM (copy snap/, 1268 cue rows). The writer rebuilt while I worked, so every script also ran on a copy taken at 12:18 PM (snap2/, 1356 cue rows; it may have been taken between two of its files). Counts below are MEASURED by my scripts, given as 11:53 build / 12:18 copy.
+
+Counts.
+- Check 1, plan against the list: 2482 things on my own list; found with a sound 2281 / 2376; found nowhere 149 / 83. Boss attacks (48 cards x 4 = 192): with no tell sound 61 / 15; with no sound at all 30 / 4.
+- Check 2, kinds: 65 kinds; plan has the event and the list has the sound 60 / 60; event with no sound 0 / 0; no such event in the plan 5 / 5.
+- Check 3, read by me: 330 rows (323 in the fixed sample: first five minutes 91, section 5.9 17, at least 20 of every group). Verdicts on the 11:53 build: ok 280, reword 33, length 12, tier 2, wrong moment 7. On the 12:18 copy 66 of my rows have changed and wait to be read again. Pattern flags over every row: 166 / 88.
+- Check 4, tiers: 137 / 129 rows listed, 123 / 115 cues.
+- Check 5: 13 of 13 STATED passages that name a plan file stand in the plan; 11 more are given to web pages and were not opened again by me.
+
+Yours to rule.
+1. The boss warning and the Music slider. SOUND.md 5.7 has `Stingers follow Music volume`, and group S holds 12 one-shot rows of tier must (the eight war horns S009 to S016, the drum S017, S022, S023 Victory, S025 Defeat). A player with Music at 0 and Effects on would lose the boss warning. STATED (PRACTICE.md line 207, a Survivor.io player): `Background music off, sound effects on.` PROPOSAL: only looping tracks follow Music volume; every one-shot of group S follows Effects volume.
+2. The horn before a lord. 5.6 has `before a lord there is no horn`; the 8 war horn rows say `(and before the lord, see note)`. STATED (ENEMIES-lords.md line 26): `Show the title and a distinct entrance sound`, no horn named. One of the two goes.
+3. Tiers. Not must: 48 cues of the first five minutes of land 1; M012 (heavy or crushing hit, hurt); B001 (boss entry; a giant enters at 5:00 of level 1, ENEMIES-bosses.md line 911); U001 and U002 (pause, resume); 6 chest cues; 7 cues of the level-up hand; 16 presses; 29 warnings or tells (some are rests by their words). Must that a player might never miss: U008 (focus tick, keys or controller only), the 10 fall families of regular enemies at 5 takes each (practice is split: STATED, a third party page on Vampire Survivors has fodder silent on death; Lone Survivors gives kills a pop), 5 land rule starts, 4 menu moments. PROPOSAL: must for M012, B001, U001, U002, R009, R021; the rest as it stands. The lists by ID are in CHECK.md F4 and tiers.tsv.
+4. Bells. Rule 6 of 4.1 orders seven bells of lands 3 and 8. Other rows ring bells the table does not hold: L003 (every elite's arrival, a small brass hand bell, in all 8 lands), W036, R024, R027, X024 (a large bronze bell each), S008 (hand bells in the land 8 track). PROPOSAL: a second table for the rider's, the rewards' and the elites' bells, or another source for each.
+5. W026 and W027 (Bulwark block and ready) are must and have no picture on any run screen, by SOUND.md 11.2 point 3 itself, against 5.9.
+6. Gaps for Brandon, not faults of the list (the plan has no such event): a low health warning; a mark on the clock or the wave; weather; touch feedback on a phone. Daily rewards are ruled out by the plan itself (GAME-PLAN-systems.md line 57), so not open.
+7. The plan, not the list: GAME-PLAN-systems.md lines 606 and 765 still name research/round2/sound_asset_list.md as the sound list. PACKS.md is not in the plan copy /tmp/lead_cite/tree/.
+
+Sent to the writer as found (12:02 PM, about 12:09 PM, 12:19 PM): 19 faults. The writer took fault 1 (boss attacks) at 12:03 PM. On the 12:18 copy many are mended; still standing there by my scripts: 15 boss attacks with no tell; 12 tell sounds shorter than 0.6 of their tell; 2 longer than their tell; M010 with 6 takes and B001 with 7 under one description; the take count of 5.2 (text 914, cues.tsv 932 rows with 1 take); W048 against 5.4 `no sound for a tick of damage`; 16 rows of group A that play `At random gaps` against 5.9.
+
+Could not check, and why: whether a description makes its sound (no generation, and I cannot hear); rows outside the sample (pattern flags only); the effect list of Survivor.io (UNKNOWN, no page found); the pages behind the STATED lines of section 5 (not opened again by me). Correction of my own: my second mail to the writer carried a time that was not a fresh clock read; the last read before it was 12:08 PM.
+
+Next: I wait for the writer's word that its last build stands, read the changed rows again, run everything on that build, and mail you the second result with what is still open.

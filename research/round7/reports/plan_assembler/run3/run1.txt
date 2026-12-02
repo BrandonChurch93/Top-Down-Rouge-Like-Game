@@ -1,0 +1,65 @@
+== start: 11:55 AM MT, Wed Dec 2, 2026
+== accepted: HEAD is 6f9caf6e1112793e6d4023deee9e6136d8287dd5; the plan's paths (game-plan/, PLAN.md, README.md, references/*.md, references/*.json, research/round5/audit-scripts/verify_quotes.py) are equal to 502a30bf
+== the stage 1 state is proved: git diff has the hash of stage1.patch (9a3b22b0fea3d77492ad968043ae6971834a7d59e95899a04835e1d68a35b392), 34 files
+cp: warning: source file 'plan_record_integrator/close/edits.json' specified more than once
+store_plan_writer/STORES.md: OK
+store_plan_writer/PACKS.md: OK
+store_plan_writer/edits.json: OK
+== the store plan's files are the copies the lead names: 4a6d4b0fc718841eac9776737d54979e store_plan_writer/STORES.md;5c628cff1e9198c4ed8e6b2b1de2085b store_plan_writer/PACKS.md;9248fe0e99374089935228f1fce86ea6 store_plan_writer/edits.json;
+== the inputs: 107 files (9 of them the assembler's own), the hash of their list of hashes b42c4df160f82990c3adeda2cf9fab1ed580ffa4a5f7db6bba93d722658346e6
+== step 0: the plan record integrator's list against the stage 1 state
+   39 of 39 already stand in the stage 1 state
+== step 1: the rows LR478 to LR517
+   LR514: the file 12667 characters, 33 paragraphs; the row 2211 characters, its Ruling cell 1210 (limit 1,500); 3 + 16 points proved letter for letter
+   LR496: the layout writer built both forms; the file is close/row.md letter for letter (14944 characters in the row), the table takes close/row_summary.md
+   LR500: the layout writer built both forms; the file is close/row.md letter for letter (27716 characters in the row), the table takes close/row_summary.md
+   LR504: the layout writer built both forms; the file is close/row.md letter for letter (18922 characters in the row), the table takes close/row_summary.md
+   LR508: the layout writer built both forms; the file is close/row.md letter for letter (12993 characters in the row), the table takes close/row_summary.md
+   40 rows laid at lines 636 to 675; 14 long rows as files: LR487, LR489, LR490, LR491, LR496, LR500, LR504, LR508, LR511, LR512, LR513, LR514, LR515, LR516; the longest line of the section 11994 characters
+== step 2: the cures
+   laid 165, already true 2, refused 0, dropped 12, for the lead 0
+== step 3: the notes on older rows
+   laid 107, already true 5, refused 0, left out 1, for the lead 0
+== step 4: the edit lists
+   the shared check over 357 edits of 22 lists (the stores' among them): exit 1, 3 lines of misses
+   laid 330, already true 0, refused 0, for the lead 0
+== step 5: the stores
+   laid 29, already true 0, refused 0, for the lead 0
+== step 6: the pointers of P2C-144 (o)
+== step 7: the plan record integrator's second list
+   laid 39, already true 0, refused 0, for the lead 0
+== fates by step
+   1 head           laid 3
+   1 rows           laid 40
+   2 P2C-144        already true 1, laid 33
+   2 P2C-174        laid 2
+   2 item 89        laid 59
+   2 row cures      dropped 12, laid 39
+   2 taken          already true 1, laid 32
+   3 new rows       already true 5
+   3 note changes   laid 5
+   3 notes          laid 102, left out 1
+   4 lists          laid 330
+   4 record         already true 39
+   5 stores         laid 29
+   6 pointers       laid 4
+   7 record 2       laid 39
+== refused or for the lead: 0
+== the cure of research/round5/audit-scripts/verify_quotes.py is laid (quotation marks inside a code span or a fenced block are not read)
+== the quote pass and the quote check read 60 Markdown files (the pass does not change PLAN.md)
+   the quote pass over 59 files: code marks 242, code marks, two 7, his 308, not his (read by the assembler), code marks 11, not his (read by the assembler), code marks, two 1, not his (the lead's list), code marks 6, odd, cured by hand 2, short, found 7; 14 files changed
+   the pass run again on its own result: 0 files would change, 0 strings would be changed
+== the quote pass a second time: exit 0 (0: it changes nothing)
+== the counts of the quote pass: run3/quote_counts.md
+== check_text.py exit 0
+== check_settings.py exit 0
+== check_feel.py exit 0
+== check_build.py exit 0
+== check_catalogue.py exit 0
+== check_weapons.py exit 0
+== style_check.py exit 0 on 52 Markdown files
+== verify_quotes.py exit 0 on 60 Markdown files: 0 strings not found
+the barred sound word in 48 files: 0 outside code marks, 8 inside code marks; the second barred word: 8
+== files changed against HEAD: 41; files added: 17
+== stage2.patch: 4650370 bytes, sha256 7b6afe70e96ac4286a15e2f478464d8daf6ea913bab8aacde3ac09a9eae0b1d0
+== end: 11:55 AM MT, Wed Dec 2, 2026

@@ -1,0 +1,26 @@
+file	what	place	older	newer
+ATTACK-ROWS.tsv	byte-equal		12454dc7def30591	12454dc7def30591
+BUDGET.txt	byte-equal		c753f429639c2a66	c753f429639c2a66
+COUNTS.txt	differs		6e621f5a7c1d2f5b, 4923 bytes	acc24eb331725521, 4923 bytes
+LAY.txt	file only in the newer			1746 bytes
+ORDER.tsv	byte-equal		eb544f112d2596f8	eb544f112d2596f8
+SETS.tsv	byte-equal		5f43a6c0756620a3	5f43a6c0756620a3
+SOUND.md	differs		78f14baa895f4c33, 621630 bytes	40d8c109c2f1d8e4, 622476 bytes
+budget.json	byte-equal		7057b837f4e8709e	7057b837f4e8709e
+coverage.tsv	differs		dcac634010e2af1e, 776022 bytes	e5abed241be58529, 775491 bytes
+cues.tsv	byte-equal		f2ee70f3c9ee3cba	f2ee70f3c9ee3cba
+music.tsv	byte-equal		71d25b7e168c4ac1	71d25b7e168c4ac1
+rates.json	byte-equal		6cce569d4278c8f4	6cce569d4278c8f4
+coverage.tsv	row gone	An owned pack thing is chosen in the Stable	member | MNU:28 | U026 | PACKS.md section 8, line 196 (`Owned: each thing stands with its kind, after the base things.`); line 195 names the Stab [...]	
+coverage.tsv	count: events		1598	1598
+coverage.tsv	count: members		2651	2650
+coverage.tsv	count: with a sound		4096	4095
+coverage.tsv	count: rule of play		124	124
+coverage.tsv	count: left out		29	29
+coverage.tsv	count: no answer		0	0
+coverage.tsv	count: rows		4249	4248
+SOUND.md	line changed	line 40 -> 40, 3. For Brandon	[col 269] plan is tied to the sounds it uses: 4,249 things; 4,096 use a sound, 124 ar	[col 269] plan is tied to the sounds it uses: 4,248 things; 4,095 use a sound, 124 ar
+SOUND.md	line changed	line 217 -> 217, 5.8 Phones	[col 27] 6. Under a full-screen ad or the store's purchase sheet the game makes no sound. The game's sound fades and the engine is suspended before the ad shows, and resumes when it closes. STATED: `be sure to pause any audio output being produced by your app` ([Google, AdMob](https://developers.google.com/admob/ios/interstitial), read Dec 2, 2026). The rise sound after an ad waits for the gate, 0.3 s at most. No sou [...]	[col 27] 6. Under a full-screen ad the game makes no sound. The game's sound fades and the engine is suspended before the ad shows, and resumes when it closes. STATED: `be sure to pause any audio output being produced by your app` ([Google, AdMob](https://developers.google.com/admob/ios/interstitial), read Dec 2, 2026). The rise sound after an ad waits for the gate, 0.3 s at most. No sound plays while an ad is awaite [...]
+SOUND.md	line changed	line 1682 -> 1682, 8. The map: what uses which sound	[col 164] Ds of the sounds it uses. MEASURED: 4,249 things (1,598 events and 2,651 named members of families); 4,096 use a sound, 124 ar	[col 164] Ds of the sounds it uses. MEASURED: 4,248 things (1,598 events and 2,650 named members of families); 4,095 use a sound, 124 ar
+SOUND.md	line changed	line 2188 -> 2188, 8. The map: what uses which sound	[col 434] te Hart`; mount_gryphon `Gryphon`; UI8-1; An owned pack thing is chosen in the Stable | 20 |	[col 434] te Hart`; mount_gryphon `Gryphon`; UI8-1 | 19 |
+SOUND.md	line changed	line 2530 -> 2530, 11.2 What the plan does not yet say (gaps found while the li	[col 294] v` (the lines are in `src/things.txt`): 8 members are on the map with a sound that stands: `Skip` dimmed on a hand of supplies (U017); the scroll of the list of pack cards and of the tiles of a pack's page (U008); an owned pack thing worn or chosen in the Outfitter, the Loadout and the Stable (U024, U025, U026); and `Skip` landing on the card at rest on the reveal of an evolution and of a fusion (R025; STAT [...]	[col 294] v` (the lines are in `src/things.txt`): 7 members are on the map with a sound that stands: `Skip` dimmed on a hand of supplies (U017); the scroll of the list of pack cards and of the tiles of a pack's page (U008); an owned pack thing worn in the Outfitter and chosen in the Loadout (U024, U025); and `Skip` landing on the card at rest on the reveal of an evolution and of a fusion (R025; STATED, `SCREENS-run.m [...]

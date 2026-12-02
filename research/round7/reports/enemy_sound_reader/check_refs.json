@@ -1,0 +1,320 @@
+{
+ "res": [
+  {
+   "file": "B",
+   "line": 36,
+   "phrase": "the same wind-up sound as the card has",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 36,
+   "phrase": "readable with sound off, reduced effects, or in grey",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 38,
+   "phrase": "This is why forty Skirmishers cannot fire together",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 38,
+   "phrase": "None reuses the distinctive boss arrival horn",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 38,
+   "phrase": "StartGap",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 40,
+   "phrase": "attack.<card>.<field>",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 303,
+   "phrase": "a short muffled pop, not the hiss",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 378,
+   "phrase": "each distinct from a damaging ritual chime",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 540,
+   "phrase": "a light wood creak distinct from the attack",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 562,
+   "phrase": "soft dry rattle, distinct from the parent attack",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 478,
+   "phrase": "never silently repeats",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 595,
+   "phrase": "No danger fill, arrow or impact sound",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 809,
+   "phrase": "A louder impact never substitutes for lead time",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 822,
+   "phrase": "turn a crowd into a silent health wall",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 551,
+   "phrase": "Sound: low sizzle.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 573,
+   "phrase": "Sound: pause then a distinct brittle crackle.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 584,
+   "phrase": "Sound: dry low hiss then a single raised crack.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 586,
+   "phrase": "One low impact key as heat spills",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 93,
+   "phrase": "same Hook crescent and breath/rasp each time",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 142,
+   "phrase": "claws rasp and clipped bark each time",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 180,
+   "phrase": "Sound: deeper version of the plate rasp and low grunt.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 217,
+   "phrase": "the fresh snort in the return tells the rider it is not just a skid",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 255,
+   "phrase": "ratchet click, tense string, forked glint",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 292,
+   "phrase": "Rising fuse hiss and a short deep crackle",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 330,
+   "phrase": "Sound: dry crack and deeper short rattle.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 352,
+   "phrase": "the second quieter from beneath the crust",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 400,
+   "phrase": "High rising chime and decisive sharp snap.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 426,
+   "phrase": "Drawn breath and low two-note horn or chant",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 452,
+   "phrase": "Wing hiss and claw click each time",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 104,
+   "phrase": "short breath and deep cleaver rasp or matching skin sound",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 153,
+   "phrase": "Low rasp and one short bark or hound snarl.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 191,
+   "phrase": "Sound: heavy plate or bark rasp and low grunt.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 228,
+   "phrase": "Sound: big rasp, then one low snort or growl.",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 29,
+   "phrase": "off screen",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 25,
+   "phrase": "Breaker",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "R",
+   "line": 212,
+   "phrase": "silent",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "R",
+   "line": 213,
+   "phrase": "silent",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "R",
+   "line": 214,
+   "phrase": "silent",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "R",
+   "line": 727,
+   "phrase": "silent",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 521,
+   "phrase": "Land rule caps and frequency",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 553,
+   "phrase": "2.50",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 575,
+   "phrase": "2.30",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 605,
+   "phrase": "0.80",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 607,
+   "phrase": "leading foot strikes",
+   "ok": true,
+   "near": null
+  },
+  {
+   "file": "B",
+   "line": 608,
+   "phrase": "Column marches at Walk in straight file",
+   "ok": true,
+   "near": null
+  }
+ ],
+ "anim_hits": 0
+}

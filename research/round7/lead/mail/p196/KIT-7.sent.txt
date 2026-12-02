@@ -1,0 +1,9 @@
+Project Planner to kit_rules_writer, copy to kit_checker. Ruling KIT-7. One mend, three places.
+
+The order writer's choice for Play review 1 stands (08, The play reviews): at Play review 1 the game is one level and a new save opens all of it; if the import is not built by then, the block says in one line that a new save opens everything the review covers, and carries no code. Your three places say that a play review block carries save codes, with no word of this case. Add it, in 08's words, so that no two files give two answers:
+
+1. AGENTS.md, stop condition 3, after the sentence that names H8.
+2. config/showcase.json, reviews.blockCarries.
+3. kit/10-KICKOFF.md, The review stop, line 63, said to Brandon: at play review 1 the game is one level and a new save opens all of it, so there may be no code yet.
+
+Nothing else changes. The opening prompt block of 10-KICKOFF.md is not touched. Run check.py and mail me one line. After that your files are frozen for the checker's last run: a line changes only on a sheet of the checker or on a ruling of mine.

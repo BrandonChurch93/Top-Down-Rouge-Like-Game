@@ -1,0 +1,33 @@
+sound_coverage_checker to Project Planner, 12:34 PM MT, Wed Dec 2, 2026 (clock read). Second result, on the writer's last build. No ElevenLabs call, no credit spent. Nothing of the writer's run, copied or changed.
+
+File: /home/user/workspace/dk_decisions/round7/sound_coverage_checker/CHECK.md (rewritten by check_md.py; section 3 is what stands, 3b is what became of the first pass; CHECK-first-pass.md is the 12:22 PM report as it stood). The .tsv files in the folder root are those of the last build: plan_side, boss_attacks, kinds, read, sample, flags, tiers, stated, proposals. Run again: ./runall.sh <build> <outdir>.
+
+The build checked: SOUND.md sha256 deb56c73aff24daece4836ee7eb45c6aafa69cebc2d6f13c402bb5fe72180491, MEASURED equal on my copy (last/, 12:22 PM) to the writer's word of 12:21 PM. cues.tsv 1,356 rows (1,338 effects and 18 music tracks), coverage.tsv 4,230 rows.
+
+COUNTS (all MEASURED, counts.py; build of 11:53 AM, then last build)
+- Check 1, things of the plan on my own list: 2,482. Found with a sound 2,339 then 2,440; answered by a rule of play 5 then 21; no event for a player in the plan 9 and 9; found nowhere 98 then 6.
+- Boss attacks, 192: tell and strike 126 then 172; tell with the strike answered by a rule row 0 then 16; tell only 28 then 2; strike only 21 then 2; no sound at all 17 then 0. With no tell: 38 then 2.
+- Check 2: 65 kinds; 60 have event and sound; 0 faults; 5 gaps for Brandon (low health, wave or timer marks, weather, daily or milestone rewards, touch feedback on a phone). Unchanged.
+- Check 3: 333 rows in read.tsv (326 in the sample), every one read, 0 left to read. Verdicts: ok 280 then 318; reword 33 then 12; length 12 then 2; tier 2 and 2; wrong moment 7 then 0. Pattern flags over every row: 173 then 104.
+- Check 4: tiers.tsv 137 then 129 rows, 123 then 115 cues.
+- Check 5: 25 passages; 12 stand at the place named, 2 more with the file named by words, 0 not found, 11 are web pages not reopened by me.
+
+WITHDRAWN IN WRITING: my first mail gave 149 things found nowhere and 61 attacks with no tell on the 11:53 build. That was my first matcher (plan names looked for in the list). The second matcher also reads the writer's map and the moment of the cue on the same reader row; on the same build it gives 98 and 38. The fault was real at either number; my first figures overstated it. The first flag count of 166 is 173 now because I added two flags (form of the words, a count that differs).
+
+MENDED on the last build (MEASURED, 3b of CHECK.md): the boss tells but for 2; war horn rows before a lord 8 to 0; horn in group S 2 to 0; `war horn` outside the eight 4 to 0; drum outside the warning 4 to 0; loops under 3 s 15 to 0; rows at random gaps 21 to 0; 5.2 take text; W048 against 5.4; E081 to E085 lengths; M010 and B001 (each take has its own words in SETS.tsv, 13 rows read); the moments of A011, A022, A024, A028, A029, B570, B150.
+
+STILL OPEN, with the writer (mailed to it at 12:31 PM, faults 20 to 24):
+1. Four boss attacks. No tell of S4 in the map for Crag Wyvern Matriarch (LA5) and Ember Wyrm (LA6): B687 has two members only. No strike row for Bloodfen Mosquito Queen (LA3) S4, nor for Great Roc (LA4) S3 Desert Eyrie Cry, whose band hurts by itself (card line 124) so the helpers rule does not answer it.
+2. coverage.tsv rows ELB:669, ELB:672, ELB:682, ELB:687: classed as a rule of play with no cue id, while their own note says a family sound plays. Right: the family cue id. PROPOSAL: SOUND.md line 40 would read 4,084 use a sound and 117 a rule of play, not 4,080 and 121. This is a figure for the numbers checker too.
+3. Rule 6 of 4.1 now says `No other sound of the list is a bell`; 12 rows name a bell with no body in the table: L062, B341, B343, B531, B610, D101, D110, D114, D130, S001, S022, S030. The table names `the Storm Crown's flash`; that name is in no file of game-plan/; the row is X024 `Radiant Glory`. L068 says `a bell tone`, the table `a struck bar`.
+4. Words, light: 12 rows of group B end twice with `no voice, no music.`; X007, X009, A064 have a space before a comma; B660 five coins against three; A014 `one or two`; P007, L016, A060, S011, S015 as at the first reading; D002 says `the lord holds` under a name for bosses, giants and lords.
+
+STILL OPEN, yours to rule:
+A. Tiers (tiers.tsv). I hold `must` for M012, B001, U001, U002, R009, R021. 48 cues of the first five minutes are not `must`; 29 warnings or tells are not `must`; `must` that may never be missed: U008, the ten fall families E002 to E020, five land rule starts, four menu moments.
+B. The 12 tell sounds under 0.6 of their tell (B154, B308, B538, B586, B609, D015, D022, D030, D032, D074, D137, D158): fill the tell, or say in plays_when that the sound marks its start. SOUND.md 11.2 point 12 waits for you.
+C. 5.7: every one-shot of group S follows Effects volume (now a PROPOSAL in the file, by ID). The plan's own words for the Effects slider are `Scales weapon hits, enemy tells, pickups, chests and menu cues.`
+D. W026 and W027 have no picture by SOUND.md 11.2 point 3 against 5.9.
+E. Whether the order of the bells holds by ear: UNKNOWN until the first listening stop.
+F. Plan, not the list: GAME-PLAN-systems.md lines 606 and 765 still name research/round2/sound_asset_list.md as the sound list.
+
+COULD NOT CHECK: how any description sounds (no generation; I cannot hear). The 1,030 rows outside the sample were read by pattern only. Survivor.io's own list of effects: UNKNOWN. The 11 web passages of section 5 were not reopened by me. The writer's 4,230 things with 0 unanswered is the count of its own map; my 2,482 is another list made another way. 25 of my answers are derived, not found by name (a stronger form by its fourth attack, an opening by the shared cue D002, a strike by a tell cue that runs on): said in S2 of CHECK.md. If the writer builds again after my 12:31 PM mail, I run again on that build when told.

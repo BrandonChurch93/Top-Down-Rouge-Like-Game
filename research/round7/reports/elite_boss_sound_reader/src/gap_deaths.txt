@@ -1,0 +1,33 @@
+LA2|Hollow Sentinel|A hollow tree giant splits and falls, a long woody crack down the trunk, then a slow heavy topple into roots and leaf litter.
+LA2|Briar Huntmistress|A thorn-clad archer falls, a vine bowstring going slack with a soft twang and briars rustling down into leaves.
+LA2|Rotcap Sporemother|A great fungus body sags and bursts, a wet fleshy slump with one last soft puff of dust.
+LA2|Hollowmoon Owl|A great owl drops from the air, a fading hollow cry, a tumble of feathers and a soft heavy thud on moss.
+LA2|Wolfmother Thane|A fur-clad chieftain falls, wolf skulls on a staff knocking together and a last low howl trailing off.
+LA2|Giant Briar Thrall|A giant body of roots and ribs comes apart, dry woody snaps and a rattling collapse into leaf litter.
+LA2|Giant Dire Wolf|A giant wolf falls, a failing whine and a heavy body dropping on packed dirt.
+LA2|Giant Barkskin Treant|A tree-bodied giant topples, bark splitting with slow cracks and a deep thud that shakes loose small caps.
+LA3|Drowned Colossus|A stone giant sinks into the marsh, grinding stone, a last choked bronze bell note and a heavy sucking splash.
+LA3|Fen Hydra-Spawn|A many-headed serpent collapses, several wet hisses dying one after another and coils slapping into mud.
+LA3|Marsh-Gas Ferryman|A ferryman falls with his rack of jars, glass breaking and gas hissing out, then a splash and a pole clattering.
+LA3|Bloodfen Mosquito Queen|A giant mosquito drops, the wing buzz stuttering out, a wet burst and a splash in mud.
+LA3|Drowned Bell-Captain|A drowned captain goes under, a hand bell dropping into water with one dull choked toll and a slow bubbling.
+LA3|Toadback Smuggler|A giant toad flops over with a long failing croak, its strongbox sliding off into mud with a slap.
+LA3|Giant Bog Drowned|A drowned giant sinks to its knees, chain and hook dragging down, a gurgling groan and a slow slump into water.
+LA3|Giant Marsh Leech|A giant leech goes slack, a long wet deflating slurp and a flat slap on mud.
+LA3|Giant Mire Troll|A mire troll falls on its plank shield, soggy boards cracking and a deep wet thud with a last grunt.
+LA5|Avalanche Ettin|A two-headed giant falls, two groans out of step, a pine trunk dropping and a deep thud into snow that slides after.
+LA5|Frostbow Draugr|A frozen archer breaks apart, an ice bow cracking in two and brittle shards and bone ticking down onto snow.
+LA5|Icebound Mortarman|A stocky dwarf falls back, a stone mortar tipping over with a heavy knock and rolling in snow, a last cough.
+LA5|Crag Wyvern Matriarch|A wyvern crashes down, a broken falling screech, leathery wings folding and a heavy slide through snow and scree.
+LA5|Mammoth Bull|A mammoth goes down, a broken wavering bellow that falls away, the timber platform cracking and a ground-shaking thud.
+LA5|Draugr Sled-Robber|A sled overturns, runners scraping, wood splitting and a coin chest bursting open onto hard snow.
+LA5|Giant Snow Stalker|A giant white wolf falls, a failing whine and a soft heavy drop into deep snow.
+LA5|Giant Glacial Ram|A giant ram falls, one last snort, iron bands clanking and horns knocking on ice.
+LA6|Basalt Behemoth|A basalt giant breaks up, deep cracks running through rock, blocks tumbling and a hiss as its glow goes out.
+LA6|Ruin Arbalester|An armoured arbalester falls, plate crashing on stone and a steel bow prod springing loose with a hard twang.
+LA6|Twin Forge-Wardens|Two iron wardens fall one after the other, two heavy clanging crashes and their furnaces dying with a long falling hiss.
+LA6|Ember Wyrm|A wyrm crashes down, a cracked falling screech, collar chains ringing and a heavy slide over basalt with cinders hissing.
+LA6|Marshal of Ruin|A knight in full plate falls, plate ringing on stone, a greatsword clanging down and a banner flame snuffing out.
+LA6|Ashen Tithe-Rider|A rider is thrown as his hound falls, a yelp, brass coin chests tumbling and bursting with a sizzle.
+LA6|Giant Hellhound|A giant hound falls, a failing growl, the fire in its throat dying to a hiss, a heavy drop on basalt.
+LA6|Giant Iron Juggernaut|An iron giant topples, a helm furnace guttering out and a long crashing fall of heavy plate on stone.

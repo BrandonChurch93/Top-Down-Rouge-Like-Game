@@ -1,0 +1,23 @@
+Brandon's messages to Project Planner on the afternoon of Wednesday, December 2, 2026, after the plan was pushed at commit 5cf695e2.
+Kept by Project Planner, whole and unchanged, as the record of his words that PLAN.md at 5cf695e2 does not hold. Times are Mountain Time, as the chat stamped them.
+
+1. Dec 2, 2026, 1:58 PM MT:
+"I've shared your opening prompt in full reviewing the sound list now"
+
+2. Dec 2, 2026, 2:00 PM MT:
+"Document is a bit too comprehensive for me to actually read all in one sitting. Can you just tell me your proposed budget and all? Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget"
+
+3. Dec 2, 2026, 2:03 PM MT:
+"I'll be supplying royalty, free music that is completely allowed for this product"
+
+4. Dec 2, 2026, 2:03 PM MT:
+"I posted the prompt myself. I assume that's what you wanted me to do with it."
+
+5. Dec 2, 2026, 2:07 PM MT (three paragraphs, as he sent them; the same message reached Partner at 2:07 PM MT):
+"Apologies for working ahead of you. I'm gonna step away for a few hours. I'll check back in with you around 6 PM this afternoon and see if you're ready for the new chat. If not, no worries let's take our time because once we start building I'm going to be hands off. You're going to be in charge of making in the moment decisions unless something really impactful comes up that's gonna change the application. The builder will build everything starting to finish only stopping for the review checks that need my eyes."
+"Again, the music will be supplied by me probably before we start the chat. I'll go through the royalty, free music and pick out some tracks. Go ahead and brainstorm. How many different tracks we should have and what the vibes of those track should be. Feel free to research other games get inspiration."
+"Good building I'll talk to you soon"
+
+Readings of Project Planner (not his words): the messages are dictated. In message 2, tokens are ElevenLabs credits and side effects are sound effects. Message 2 states no number. The test he asks for is the first batch of game-plan/SOUND.md (28 calls, 2,560 credits at the published rate); the first number proposed for it is 3,000 credits (PROPOSAL of Project Planner). No ElevenLabs call is made until he states a number. Message 3: the music of the game is supplied by him; none is generated. Messages 1 and 4: he pasted the BUILD MODE block of kit/10-KICKOFF.md, as it stood at commit f4b345cf, into the reference chat at 1:58 PM MT (STATED by the reference chat in its mail 47 to Project Planner, Dec 2, 2026). No build was started by that. The build chat is started by Project Planner. Message 5: the build chat is not started before he is back, at about 6 PM MT; the review checks that need his eyes are the three play reviews of the kit, and there are no other stops (the reading of Partner, Dec 2, 2026, 2:07 PM MT, and of Project Planner).
+
+His words to Partner on Dec 2, 2026, 1:23 PM MT, on the host, are in PARTNER-KIT-CHECK.answer.txt beside this file, in the line that begins `C. The host.`

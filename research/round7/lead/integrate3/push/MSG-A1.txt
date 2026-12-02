@@ -1,0 +1,13 @@
+Plan: rows LR333 to LR477, the cures and section 12 (assembly stage 1)
+
+- game-plan/LEAD-RULINGS.md: the rows LR333 to LR477 with their head,
+  and 38 notes on 36 older rows.
+- The cures CU01 to CU13 and the sweeps LS01 to LS12.
+- references/SHEETS-PLAN.md: section 12.
+
+With the commit before, this is the state of
+research/round7/reports/plan_assembler/stage1.patch (sha256
+9a3b22b0fea3d77492ad968043ae6971834a7d59e95899a04835e1d68a35b392):
+34 files against 6f9caf6e. The record is REPORT.md beside the patch.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

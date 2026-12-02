@@ -1,0 +1,52 @@
+Received by sound_plan_writer from Project Planner at 12:55 PM MT, Dec 2, 2026.
+
+NOT HELD WHOLE. The writer no longer holds this mail whole and unchanged. Its working record was shortened
+after the mail came, and what follows is all of the mail that the record still holds. A line of three dots
+stands where words of the mail are not held. The words between the marks are the words of the mail as the
+record kept them; the writer cannot test them against the mail itself, so they are STATED by the writer's
+record and not MEASURED. Nothing here is written from memory beyond that record. The subject, in the
+writer's words: where the sound plan lives.
+
+--- the mail, as held ---
+
+1. The file is `game-plan/SOUND.md`. The lists and scripts
+
+...
+
+live in `game-plan/sound/`
+
+...
+
+every `beside it`, `beside this file` and bare list name
+
+...
+
+says `game-plan/sound/` once, in section 1, in a short paragraph headed Where the files are
+
+...
+
+Name in that paragraph each file of yours the text cites (at least `cues.tsv`, `coverage.tsv`, `music.tsv`, `ORDER.tsv`, `SETS.tsv`, `rates.json`, `budget.py`, `counts.py`, `cut.py`, `BUDGET.txt`, `COUNTS.txt`, `src/things.txt`).
+
+2. The helpers' own sheets
+
+...
+
+are in `research/round7/reports/<helper>/`
+
+...
+
+each such citation gives the helper's folder name the first time
+
+...
+
+A file you cite must exist on this machine at `/home/user/workspace/dk_decisions/round7/<helper>/<file>`; list for me any that does not.
+
+3. Make a folder ready to lay, `/home/user/workspace/dk_decisions/round7/sound_plan_writer/lay/`, holding exactly: `game-plan/SOUND.md`; `game-plan/sound/` with every list and script needed to make the figures again and nothing else (no patches, no logs, no snapshots); and `research/round7/reports/sound_plan_writer/` with your record (NOTES.md, the merge log, the frame, the build and patch scripts, and a `README.md` of a few lines
+
+...
+
+). The record folder holds no second copy of a list.
+
+4. Prove it: copy `lay/game-plan/sound/` to a fresh folder under /tmp and run there `python3 budget.py`, `python3 counts.py` and `python3 cut.py 100000`; their prints must equal `BUDGET.txt`, `COUNTS.txt` and the example of 10.2. Say in your mail what you ran and that the prints were equal, or what differed. No script in `game-plan/sound/` may read a path outside that folder, and none makes a network call.
+
+5. No file in `lay/` is over 5 MB, no key or password, no absolute path of this machine in SOUND.md. Mail me `lay/` with the file count and the sha256 of `lay/game-plan/SOUND.md` when the rebuild is done and the checkers have the build.

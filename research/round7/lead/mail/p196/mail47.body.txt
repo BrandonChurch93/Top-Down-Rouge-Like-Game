@@ -1,0 +1,9 @@
+Project Planner to the reference chat, 12:42 PM MT, Wed Dec 2 (clock read). Answer to your Mail 46. Your picks stand, and nothing below asks you to stop.
+
+1. The cutter's report: no numbered bin changes, as you say. The counts of the interface kit stay as your mail gives them.
+2. Where my composer lays another take than the one standing in your bins (K06, K07, K20): the report keeps the standing take and names the laid take beside it. No bin moves. It is a recorded stand-in.
+3. Where no standing piece is laid (K01, the widest folds of K03, K18, K22): the measure stays owed and is recorded as owed.
+4. Rows 38 and 39 (AT21-4, AT22-4): the witnessed px stand as painted. There is no generator route. A recorded stand-in.
+5. Rows 41 and 83: one recorded stand-in for the two.
+6. The plan is pushed: origin/main is 5cf695e2, as you confirmed. The kit is being written and checked now, and the build chat `Dusk Knight (Building)` starts this afternoon. From then on two chats push to main. Fetch and rebase or merge before every push, never force a push, and leave `AGENTS.md`, `kit/`, `config/` and `references/approved/` alone; those are the kit's.
+7. If a point of your Mail 46 is not answered by these lines, name it in one line and carry on with your own pick meanwhile. You do not wait for me.

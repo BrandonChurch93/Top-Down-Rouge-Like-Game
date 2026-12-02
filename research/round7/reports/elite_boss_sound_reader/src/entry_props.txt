@@ -1,0 +1,47 @@
+LA1|Brigand Quarrelmaster|51|quarrel_click|4|a quick turn of the crank, a click
+LA1|Skull-Banner Warchief|134|warchief_stamp|3|it plants the standard with a stamp
+LA1|Fox Plunder-Rider|161|coin_spill|1|it bursts through a gate in a spray of coins
+LA1|Fox Plunder-Rider|161|boar_hoof_skid|2|the boar skids
+LA1|Giant Boar Raider|189|cleaver_on_shield|2|it bangs the cleaver on the shield once
+LA1|Giant Gargoyle Hound|202|chain_clatter|2|lands low, chain clattering
+LA1|Giant Gargoyle Hound|202|hound_land|2|lands low, chain clattering
+LA2|Reliquary Hart|153|shrine straps|2|shrine swings
+LA3|Drowned Colossus|18|stone wade|1|stone shoulders break the water
+LA3|Drowned Colossus|18|bell lip rasp|2|bell lip rises side-on
+LA3|Marsh-Gas Ferryman|71|jar tick|3|jar rack settles
+LA3|Drowned Bell-Captain|126|boot suction|2|right boot drags in
+LA3|Giant Bog Drowned|189|wet hook rasp|1|hook noses out
+LA5|Avalanche Ettin|14|Heavy snow crunch footsteps|1|Steps out of a frost drift
+LA5|Icebound Mortarman|66|stone mortar thump|2|Swings the mortar barrel down and thumps
+LA5|Mammoth Bull|118|earth-shaking four-legged footsteps|1|Tramples into the ring
+LA5|Draugr Sled-Robber|145|Sled runner hiss on snow|1|Bursts through the snowbank
+LA5|Giant Frost Draugr|175|heavy snow crunch|1|Rises out of a snowbank
+LA5|Giant Glacial Ram|203|Heavy cloven-hoof stomp|1|Stomps out of the snowdrift
+LA6|Twin Forge-Wardens|66|Heavy twin iron footsteps|1|Both wardens tramp through the ember smoke
+LA6|Ember Wyrm|92|clinking collar chains|1|broken collar chains trailing up
+LA6|Marshal of Ruin|118|Ringing plate march|1|Marches into the ring
+LA6|Marshal of Ruin|118|iron banner shaft slam|2|Drives the iron butt of the burning banner
+LA6|Ashen Tithe-Rider|144|Clattering Hellhound claws on basalt|1|Leaps through the ash haze at full Hellhound gallop
+LA6|Giant Iron Juggernaut|202|Heavy iron-greave stomp|1|Stomps into the ring
+LA7|Lantern Courtier|67|vine_arch_grow|1|a vine arch grows up out of the moss
+LA7|Lantern Courtier|67|vine_arch_step|2|she steps through it
+LA7|Lantern Courtier|67|vine_arch_wilt|3|the arch wilts behind her
+LA7|Death's-Head Moth|123|moth_squeak|4|a dry squeak
+LA7|Hollow Herald|151|herald_stilt_step|2|the Herald steps over the ring on its stilts
+LA7|Hollow Herald|151|herald_standard_crack|3|it plants the standard with a crack
+LA7|Hob Horse-Thief|179|coin_spill|1|in a spray of water and coins
+LA7|Hob Horse-Thief|179|waterhorse_splash_stride|1|in a spray of water and coins
+LA7|Giant Redcap Cutthroat|208|sickle_whet|2|whets the sickle on its thumbnail
+LA7|Giant Gloam Hound|221|gloamhound_bound|1|it bounds over the toadstool ring
+LA7|Giant Gloam Hound|221|gloamhound_land|2|lands, ears flattening
+LA7|Giant Blackthorn Knight|235|slab_shield_thud|2|plants the slab with a thud
+LA8|Gold-Seam Titan|42|titan_grind_step|2|the Titan steps through
+LA8|Arbiter of Rays|70|arbiter_halo_click|2|halo unfolding blade by blade
+LA8|Smoke-Chain Bearer|98|censer_swing_whoosh|2|he processes through it, censer swinging
+LA8|Seraph of the Long Watch|127|seraph_wingbeat_turn|2|wings beating in turn
+LA8|Hierarch of the Host|156|astrolabe_tick|1|the astrolabe appears above the ring of light, turning
+LA8|Treasury Chariot|184|rail_clank|4|the chariot rolls onto the nearest rail
+LA8|Giant Brazen Eye-Wheel|227|eyewheel_roll|1|it rolls through the ring of light
+LA8|Giant Brazen Eye-Wheel|227|eyewheel_spin_up|2|it spins in place, sparks flying
+LA8|Giant Brazen Eye-Wheel|227|rim_sparks|2|it spins in place, sparks flying
+LA8|Giant Dawn Lancer|240|lancer_stamp|2|it stamps to attention

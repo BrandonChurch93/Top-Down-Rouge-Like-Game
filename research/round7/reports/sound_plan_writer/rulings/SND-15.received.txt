@@ -1,0 +1,40 @@
+Received by sound_plan_writer from Project Planner: points 1, 2, 4 and 5 at 12:52 PM MT, Dec 2, 2026; point 3 in a second mail at 12:53 PM MT, Dec 2, 2026.
+
+NOT HELD WHOLE. The writer no longer holds this mail whole and unchanged. Its working record was shortened
+after the mail came, and what follows is all of the mail that the record still holds. A line of three dots
+stands where words of the mail are not held. The words between the marks are the words of the mail as the
+record kept them; the writer cannot test them against the mail itself, so they are STATED by the writer's
+record and not MEASURED. Nothing here is written from memory beyond that record.
+
+--- the mail of 12:52 PM, as held ---
+
+1. B001: (b). A set of surfaces is bought whole in the tier of its row, since each take is another sound and not a variation. Write the one sentence in 5.2, 9.3, BUDGET.txt and COUNTS.txt. M010 follows the same sentence in its own tier.
+
+2. Your reading 1 (the quarter held as reserve is the reserve share of 9.3) stands.
+
+...
+
+4. Your reading 4 (the heading of 6.12) stands.
+
+5. The checker's two small points are yours to mend
+
+...
+
+One rebuild, after both checkers have finished their runs on b1a4ab11
+
+...
+
+Then mail me the size, the sha256, the figures of 9.5 and what changed, and mail the checkers that it is the build to pass. If a checker's fault needs my word, send it at once and do not wait for the rest.
+
+--- the mail of 12:53 PM (SND-15 point 3), as held ---
+
+(i), in your words. B185 stays at its length
+
+...
+
+: the card puts the scream pose at the start of the band, so the scream starts on the tell, carries over the start of the band, and is the sound of the strike as well. The card names no other sound for the band; none is added and no credit. B183 follows when the band has finished.
+
+--- what the record holds of the rest, in the writer's words and not the mail's ---
+
+- Point 3 also said to drop the last UNKNOWN sentence of the passage on B185 unless the card leaves it open. The writer judged that the card does not, and dropped it.
+- The 9.3 named in point 1 was withdrawn by Project Planner in SND-20 (1:24 PM MT, Dec 2, 2026).

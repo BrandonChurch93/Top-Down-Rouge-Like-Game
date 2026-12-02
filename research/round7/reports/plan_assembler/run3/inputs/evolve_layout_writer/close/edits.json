@@ -53,7 +53,7 @@
   "file": "game-plan/SCREENS-run.md",
   "old": "Skip is a second action, drawn as the kit's iron plate 52 pt high (LR240, LR223; 73 px on the computer, LR241) and 2.3 to 2.5 times as wide, about 125 x 52 pt, one kit part laid by code inside the safe box (LR303).",
   "new": "Skip is a tool plate, drawn as the kit's iron plate with no rivets, 52 pt high on both phones with a word of 22, 64 pt on the iPad with 28 and 76 px on the computer with 31 (LR495; it was a second action, 52 pt and 73 px on the computer, LR240, LR223, LR241), and 2.3 to 2.5 times as wide, about 125 x 52 pt on the phones, one kit part laid by code inside the safe box (LR303). On Evolution and Fusion (Screens 9 and 10) Skip stands on Moments 1 to 3 only; at rest, on Moment 4, `CONTINUE` stands alone (LR495).",
-  "note": "Skip's plate and the moments it stands on (v0 line 630). S6 speaks of the chest's Skip too and this sentence covers Screens 5 to 10; the chest's row (LR494) says the same of its plate and has no edit here. Composed widths: 125, 125, 153.5, 182.5 (2.4 times the height). The sentences of v0 lines 615 and 657 on what Skip does are not touched (READING.md (b))."
+  "note": "Skip's plate and the moments it stands on (v0 line 630). S6 speaks of the chest's Skip too and this sentence covers Screens 5 to 10; the chest's row (LR494) says the same of its plate and has no edit here. Composed widths: 125, 125, 153.5, 182.5 (2.4 times the height). The sentences of v0 lines 615 and 657 on what Skip does are edited by LR495-09 and LR495-10."
  },
  {
   "id": "LR495-08",
@@ -62,5 +62,21 @@
   "old": "with the freed slot visibly empty in a mini weapon slot strip (`GAME-PLAN-systems.md` section 6, `### Evolution and fusion (UI14)`, `LR13`).",
   "new": "with the freed slot visibly empty in a mini weapon slot strip (`GAME-PLAN-systems.md` section 6, `### Evolution and fusion (UI14)`, `LR13`). The Moment 4 card also carries the mount's pill (`run.chest.choice_mount_two`, with the two stage marks) and no parchment strip: neither the used line nor the recipe is drawn at rest (LR495).",
   "note": "What the fusion's resting card holds (v0 line 663)."
+ },
+ {
+  "id": "LR495-09",
+  "ruling": "P2C-143 (i); P2-44 (`evolution O9`, pick (2))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Back does **nothing** on the evolution screen; deliberate `Skip` goes to the chest summary without pressing `Continue` or collecting.",
+  "new": "Back does **nothing** on the evolution screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the reveal (LR495; it was: `Skip` goes to the chest summary without pressing `Continue` or collecting).",
+  "note": "Where Skip lands on the reveal (v0 line 615). P2C-143 (i): \"On a reveal, Skip lands on the card at rest and Continue leaves (P2-44).\" Exact rules D7 is edited to the same by the text tools builder (the writers' asks sheet, item 39); it is on the list of decisions made for Brandon."
+ },
+ {
+  "id": "LR495-10",
+  "ruling": "P2C-143 (i); P2-44 (`evolution O9`, pick (2))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Back does **nothing** on the fusion screen; deliberate `Skip` goes to the chest summary without pressing `Continue` or collecting.",
+  "new": "Back does **nothing** on the fusion screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the reveal (LR495; it was: `Skip` goes to the chest summary without pressing `Continue` or collecting).",
+  "note": "Where Skip lands on the reveal (v0 line 657). P2C-143 (i): \"On a reveal, Skip lands on the card at rest and Continue leaves (P2-44).\" Exact rules D7 is edited to the same by the text tools builder (the writers' asks sheet, item 39); it is on the list of decisions made for Brandon."
  }
 ]

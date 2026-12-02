@@ -1,0 +1,83 @@
+file	folder	bytes	sha256_first_16	against_my_copy_of_the_build	named_in_section_1_of_SOUND.md
+game-plan/SOUND.md	game-plan/SOUND.md	622476	40d8c109c2f1d8e4	byte-equal	
+game-plan/sound/BUDGET.txt	game-plan/sound/	16121	c753f429639c2a66	byte-equal	named
+game-plan/sound/COUNTS.txt	game-plan/sound/	4923	acc24eb331725521	byte-equal	named
+game-plan/sound/ORDER.tsv	game-plan/sound/	185344	eb544f112d2596f8	byte-equal	named
+game-plan/sound/SECOND-CUT.tsv	game-plan/sound/	9737	c28bc06d515c4c24	not in my copy of the build	named
+game-plan/sound/SETS.tsv	game-plan/sound/	2598	5f43a6c0756620a3	byte-equal	named
+game-plan/sound/budget.json	game-plan/sound/	8927	7057b837f4e8709e	byte-equal	named
+game-plan/sound/budget.py	game-plan/sound/	32470	90c7449e2bd1787e	not in my copy of the build	named
+game-plan/sound/counts.json	game-plan/sound/	2673	0026b962c7e1b560	not in my copy of the build	named
+game-plan/sound/counts.py	game-plan/sound/	7337	e6524d3a97f5ad5e	not in my copy of the build	named
+game-plan/sound/coverage.tsv	game-plan/sound/	775491	e5abed241be58529	byte-equal	named
+game-plan/sound/cues.tsv	game-plan/sound/	613085	f2ee70f3c9ee3cba	byte-equal	named
+game-plan/sound/cut.py	game-plan/sound/	3833	0e7cde5d923ee4fc	not in my copy of the build	named
+game-plan/sound/giant_cards.tsv	game-plan/sound/	478	ac674ca9650cef2a	not in my copy of the build	named
+game-plan/sound/group_b_items.tsv	game-plan/sound/	30939	59bb77245c862b20	not in my copy of the build	named
+game-plan/sound/lib.py	game-plan/sound/	2524	2455ac3745bdd5f1	not in my copy of the build	named
+game-plan/sound/music.tsv	game-plan/sound/	7108	71d25b7e168c4ac1	byte-equal	named
+game-plan/sound/rates.json	game-plan/sound/	5385	6cce569d4278c8f4	byte-equal	named
+game-plan/sound/src/first_batch.txt	game-plan/sound/	1770	76aa0d72da8d563c	not in my copy of the build	named
+game-plan/sound/src/things.txt	game-plan/sound/	6267	b246428cf9e97b23	not in my copy of the build	named
+research/round7/reports/sound_plan_writer/MERGE-LOG.tsv	research/round7/reports/sound_plan_writer/	38966	f2fbec9d662892ea	not in my copy of the build	
+research/round7/reports/sound_plan_writer/NOTES.md	research/round7/reports/sound_plan_writer/	16369	8fc99ffb62aa6c7d	not in my copy of the build	
+research/round7/reports/sound_plan_writer/PLAN-LINES.tsv	research/round7/reports/sound_plan_writer/	14450	c1773d9b4bb03a73	not in my copy of the build	
+research/round7/reports/sound_plan_writer/README.md	research/round7/reports/sound_plan_writer/	1569	f95a867688964538	not in my copy of the build	
+research/round7/reports/sound_plan_writer/SOUND.frame.md	research/round7/reports/sound_plan_writer/	84920	f49cd16981ee7965	not in my copy of the build	
+research/round7/reports/sound_plan_writer/attack_rows.py	research/round7/reports/sound_plan_writer/	2839	aca562ba40de2430	not in my copy of the build	
+research/round7/reports/sound_plan_writer/build.py	research/round7/reports/sound_plan_writer/	32317	96cf4b036e49d84b	not in my copy of the build	
+research/round7/reports/sound_plan_writer/card_check.py	research/round7/reports/sound_plan_writer/	1894	00bc3c1b02cbe7f5	not in my copy of the build	
+research/round7/reports/sound_plan_writer/frame_parts.py	research/round7/reports/sound_plan_writer/	28887	6f8e88d72758755e	not in my copy of the build	
+research/round7/reports/sound_plan_writer/lay.py	research/round7/reports/sound_plan_writer/	9860	d7deb47ad8d30417	not in my copy of the build	
+research/round7/reports/sound_plan_writer/lib_readers.py	research/round7/reports/sound_plan_writer/	2545	e5262eb5f971a21c	not in my copy of the build	
+research/round7/reports/sound_plan_writer/notes.py	research/round7/reports/sound_plan_writer/	18503	c13a7ba0032d3208	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1124.py	research/round7/reports/sound_plan_writer/	7993	8a5b578218fe70db	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1130.py	research/round7/reports/sound_plan_writer/	9196	5d9491cc26cd59f4	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1140.py	research/round7/reports/sound_plan_writer/	14640	f3c52bebb66f3ab0	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1150.py	research/round7/reports/sound_plan_writer/	7005	855ba8aec4cef943	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1150b.py	research/round7/reports/sound_plan_writer/	8998	673db00dcc5d5df3	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1205.py	research/round7/reports/sound_plan_writer/	6174	b99f01b6eb669888	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1210.py	research/round7/reports/sound_plan_writer/	7177	838ab0fc2b6cb111	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1215.py	research/round7/reports/sound_plan_writer/	15581	341dd7bf0b356049	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1220.py	research/round7/reports/sound_plan_writer/	10402	96c1e2851e783afc	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1225.py	research/round7/reports/sound_plan_writer/	4503	2ee64b8ac0fa4b89	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1230.py	research/round7/reports/sound_plan_writer/	2840	bdef7d63fb581d13	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1235.py	research/round7/reports/sound_plan_writer/	2944	bb2df59e063b73e8	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1245.py	research/round7/reports/sound_plan_writer/	10826	53cb574672e403df	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1245b.py	research/round7/reports/sound_plan_writer/	1088	6c7428e67b14abc7	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250.py	research/round7/reports/sound_plan_writer/	13380	1b453c314d501a83	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250b.py	research/round7/reports/sound_plan_writer/	392	5336ca7cbfad6915	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250c.py	research/round7/reports/sound_plan_writer/	1307	07d89bc3eb23d787	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250d.py	research/round7/reports/sound_plan_writer/	528	af07088e073d1cfe	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250e.py	research/round7/reports/sound_plan_writer/	768	1f04e47aacc612b9	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250f.py	research/round7/reports/sound_plan_writer/	10528	03e52d052fe07a47	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1250n.py	research/round7/reports/sound_plan_writer/	2221	34309057d9e486c2	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1300.py	research/round7/reports/sound_plan_writer/	6258	be5dd149f6f0a590	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1310.py	research/round7/reports/sound_plan_writer/	13587	bdf1c3ac3379c4c3	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1315.py	research/round7/reports/sound_plan_writer/	6140	be11791596efdc67	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1320.py	research/round7/reports/sound_plan_writer/	5448	8d64e179e16a3e81	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1325.py	research/round7/reports/sound_plan_writer/	11930	2992e18cb1aedace	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1330.py	research/round7/reports/sound_plan_writer/	7626	9a4b7d7853592100	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1335.py	research/round7/reports/sound_plan_writer/	910	9129681d786f249f	not in my copy of the build	
+research/round7/reports/sound_plan_writer/patch_1340.py	research/round7/reports/sound_plan_writer/	4406	8055cb6d255a36cd	not in my copy of the build	
+research/round7/reports/sound_plan_writer/plan_points.py	research/round7/reports/sound_plan_writer/	831	9f875036acec4a36	not in my copy of the build	
+research/round7/reports/sound_plan_writer/planmap.py	research/round7/reports/sound_plan_writer/	2788	840b17dbba6432a6	not in my copy of the build	
+research/round7/reports/sound_plan_writer/render.py	research/round7/reports/sound_plan_writer/	13170	3326f2827d890dd9	not in my copy of the build	
+research/round7/reports/sound_plan_writer/resnap.py	research/round7/reports/sound_plan_writer/	4049	e81e6b5b8c3dfed2	not in my copy of the build	
+research/round7/reports/sound_plan_writer/rulings/SND-15.received.txt	research/round7/reports/sound_plan_writer/	2161	49b21e18c4a78947	not in my copy of the build	
+research/round7/reports/sound_plan_writer/rulings/SND-16.received.txt	research/round7/reports/sound_plan_writer/	2604	b0ebb024412513ef	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/added.txt	research/round7/reports/sound_plan_writer/	4299	059a345f3011f49b	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/also.txt	research/round7/reports/sound_plan_writer/	1926	2d2eb6dd408ba824	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/card_check.txt	research/round7/reports/sound_plan_writer/	594	d6320aca474f528a	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/dropped.txt	research/round7/reports/sound_plan_writer/	471	f34fef5b92df7e10	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/edits.txt	research/round7/reports/sound_plan_writer/	11664	ea21334452184d95	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/ids.lock	research/round7/reports/sound_plan_writer/	17297	27d44ef17f16be16	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/joins.txt	research/round7/reports/sound_plan_writer/	5447	af99a9c055c81a94	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/plan_lines.tsv	research/round7/reports/sound_plan_writer/	171383	cac87795bba5e565	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/rules.txt	research/round7/reports/sound_plan_writer/	334	6b1f91449b3be3f5	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/sets.txt	research/round7/reports/sound_plan_writer/	2744	bfae62911b310467	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/splits.txt	research/round7/reports/sound_plan_writer/	676	3e1bfbb228c6111a	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/stingers.txt	research/round7/reports/sound_plan_writer/	469	c5e0324b435f8e36	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/uses.txt	research/round7/reports/sound_plan_writer/	5662	33f353f5674f6e7d	not in my copy of the build	
+research/round7/reports/sound_plan_writer/src/words.txt	research/round7/reports/sound_plan_writer/	24798	7a3adc267a245f24	not in my copy of the build	
+research/round7/reports/sound_plan_writer/view.py	research/round7/reports/sound_plan_writer/	1405	b0d46a7209e58440	not in my copy of the build	

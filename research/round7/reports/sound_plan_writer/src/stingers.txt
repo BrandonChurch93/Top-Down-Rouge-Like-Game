@@ -1,0 +1,7 @@
+# ID | the sound effect that plays at the same moment, on Effects volume (Project Planner, 12:40 PM, point 3)
+S019 | the ring wall of the land breaks (A032, A035, A038, A041, A044, A047, A050, A053) and the boss's own death sound over the shared layer B005
+S022 | D007, the final blow lands
+S023 | R029, the gems and coins fly in
+S025 | M013, the death moment, and U006, the Fallen prompt
+S030 | U033, the reveal view opens
+S031 | U034, the fog lifts off the next land

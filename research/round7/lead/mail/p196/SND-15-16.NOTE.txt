@@ -1,0 +1,19 @@
+SND-15 and SND-16: what Project Planner holds, and what stands in their place.
+Written by Project Planner, Dec 2, 2026, for the sound commit. A note of the record, not a mail.
+
+1. What is cited. Four lines of the sound list cite a ruling of Project Planner of 12:52 PM, Dec 2, for the sets of surfaces (line numbers of build 40d8c109):
+- game-plan/SOUND.md, 5.2, line 133: with the ruling of 1:07 PM.
+- game-plan/SOUND.md, 9.3, line 2350: the 12:52 PM ruling alone.
+- game-plan/sound/BUDGET.txt, line 41: with the ruling of 1:07 PM.
+- game-plan/sound/COUNTS.txt, line 26: with the ruling of 1:07 PM.
+The tell rule of 5.4 and point 13 of 11.2 rest, for the row B185, on a mail of 12:53 PM (the third point of SND-15).
+
+2. What is held. MEASURED by Project Planner, Dec 2 (a search of lead/ for files written between 12:40 PM and 1:00 PM, and for the names SND-15 and SND-16): Project Planner kept no file of the mails SND-15 (12:52 PM), its third point (12:53 PM) and SND-16. They were sent and not saved. The names stand in SND-17.sent.txt and SND-21.sent.txt, which name them and do not repeat them.
+The writer holds what it received, in part and marked so: research/round7/reports/sound_plan_writer/rulings/SND-15.received.txt and SND-16.received.txt. Each says that the mail is NOT HELD WHOLE and gives the passages it does hold.
+
+3. What stands in their place. Each point that the list rests on was ruled again in a mail that is held whole:
+- The sets B001 and M010 are bought whole in the tier of their row, and each take is a first take: SND-17.sent.txt, point 1 (1:07 PM). For line 2350 of SOUND.md, which cites 12:52 PM alone, SND-17 is the ruling to read.
+- The row B185 is one scream from the tell into the strike, at its length: SND-19.sent.txt, point 1, which names the four rows that are one file for a tell and its strike (B142, B185, B409, B589) and the sentence of 5.4.
+- SND-20.sent.txt, point 1, withdrew 9.3 as a place where the rule of the fourth and later takes is said. The sentence on the sets at 9.3 stands in the list.
+
+4. What follows. Nothing of the list changes by this note. A reader who wants the words of the rulings reads SND-17, SND-19 and SND-20. The 12:52 PM mail is cited for the time the ruling was first given; its whole text is UNKNOWN to the record.

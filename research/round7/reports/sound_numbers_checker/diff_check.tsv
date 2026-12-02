@@ -1,0 +1,33 @@
+test	found	expected	verdict	note
+files of the two copies: byte for byte the same; not the same	7; 6		for the record	same: ORDER.tsv, SECOND-CUT.tsv, SETS.tsv, budget.json, cues.tsv, music.tsv, rates.json | not the same: BUDGET.txt, COUNTS.txt, MUSIC-PLAN.md, SOUND.md, coverage.tsv, cut.py
+ORDER.tsv, cues.tsv, music.tsv, rates.json, SETS.tsv, SECOND-CUT.tsv, budget.json: byte for byte the older build	True	True	agree	rulings SND-21 and SND-22: no cue row, no tier, no credit figure moves (not tested here, moved by a later ruling and tested in snd23_check.tsv against the build between: BUDGET.txt, cut.py, SOUND.md)
+COUNTS.txt: lines in the older build; in this build	58	58	agree	
+COUNTS.txt: lines that differ	2		for the record	line 39; line 43
+SOUND.md: lines in the older build; in this build	2539; 2565		for the record	a later ruling added or took lines (SND-25: a build of words only); line by line against the build before it in snd25_diff.tsv
+SOUND.md: lines that differ	118		for the record	a line gone; a line new; a line gone; a line new; a line gone; a line new; a line gone; a line gone; a line new; a line new; a line gone; a line new; a line gone; a line gone; a line gone; a line gone; a line new; a line new; a line new; a line new; a line gone; a line new; a line gone; a line gone;
+coverage.tsv: rows of the older build; of this build; rows gone; rows new	4249; 4248; 1; 0	4249; 4248; 1; 0	agree	ruling SND-21 point 1 strikes one member
+coverage.tsv: the row gone is the member An owned pack thing is chosen in the Stable, under U026	An owned pack thing is chosen in the Stable (U026)	An owned pack thing is chosen in the Stable (U026)	agree	
+coverage.tsv: members that are the horse cloth stepper in the Stable; their sounds	1; U010	1; U010	agree	ruling SND-21 point 1: the stepper is on the map under U010
+SOUND.md 11.2 point 16: lines found	1	1	agree	
+SOUND.md line 2556: names the Stable beside U026 as a place of a member (the words U026 in the line)	False	False	agree	SND-21 point 1
+SOUND.md line 2556: says in the Stable a horse cloth is stepped to, the stepper is on the map (U010), and no kind of pack thing is a mount	True	True	agree	SND-21 point 1
+SOUND.md line 2556: members on the map with a sound that stands, against the rows this build has and build b1a4ab11 has not	7	7	agree	new rows against b1a4ab11: 14; members with a sound 7 (R025 2, U008 2, U017 1, U024 1, U025 1); members with none 6; events with none 1
+SOUND.md line 2556 cites PACKS.md line 128: the line named in the line; the plan line holds HORSE CLOTH	True; True	True; True	agree	- Under `IN THIS PACK`, every thing the pack gives, as a tile with its name and its kind. A tile names its thing's kind in the singular, by six keys of its own: `WEAPON`, `ARMOUR`, `DYE`, `BANNER`, `C
+SOUND.md line 2556 cites GAME-PLAN-systems.md line 400: the line named in the line; the plan line holds horse cloth	True; True	True; True	agree	- Pick a horse cloth colour (CO8).
+GAME-PLAN-systems.md line 400 stands under the heading	### The Stable (UI8-1)		for the record	
+SOUND.md section 8: rows of the map table that begin with U026	1	1	agree	
+SOUND.md line 2219 (the row of U026 in the table of section 8): its count of members against the members of coverage.tsv that name U026	19	19	agree	SND-21 point 1: U026 gains no member
+SOUND.md 5.8 rule 6: lines found	1	1	agree	
+SOUND.md line 218: the first sentence	6. Under a full-screen ad the game makes no sound.	6. Under a full-screen ad the game makes no sound.	agree	SND-22 point 4: it no longer names the purchase sheet beside the ad
+SOUND.md line 218: cites STORES.md with a line and words in code marks; the words stand at that line of the plan as pushed	True	True	agree	line 176: silences and restores the game's sound round anything that covers the whole screen
+SOUND.md line 218 and the rule row of the map (STO:7) both hold, capitals apart: no sound of its own	True; True	True; True	agree	SND-22 point 2
+SOUND.md line 218 and the rule row of the map (STO:7) both hold, capitals apart: the menu's music and air carry on	True; True	True; True	agree	SND-22 point 2
+SOUND.md line 218 and the rule row of the map (STO:7) both hold, capitals apart: unchanged; if the phone takes the sound away they fade out in about 0.2 seconds and come back the same way when the sheet is gone	True; True	True; True	agree	SND-22 point 2
+SOUND.md line 218: holds UNKNOWN: whether a store's purchase sheet takes the game's sound on an iPhone or on an Android phone; No page was read on it; measured on a device with the store build	True; True; True	True; True; True	agree	SND-22 point 3
+SOUND.md rule 6: sentences of the older build; of them, sentences that stand in this build letter for letter; the ones that do not	7; 6		for the record	Under a full-screen ad or the store's purchase sheet the game makes no sound.
+the lay of the writer as it lies now: files; by folder	97		for the record	game-plan/SOUND.md 1; game-plan/sound/ 20; record (research/round7/reports/sound_plan_writer/) 76
+the lay: files outside game-plan/SOUND.md, game-plan/sound/ and the record folder	0	0	agree	
+the lay: files of game-plan/ that my copy of this build also holds; byte for byte equal to my copy; not equal	13; 13; 0	13; 13; 0	agree	equal: BUDGET.txt, COUNTS.txt, MUSIC-PLAN.md, ORDER.tsv, SECOND-CUT.tsv, SETS.tsv, SOUND.md, budget.json, coverage.tsv, cues.tsv, cut.py, music.tsv, rates.json
+SOUND.md section 1 (Where the files are): file names it gives for game-plan/sound/; of them in the lay; files of the lay folder it does not name	20; 20; 0	20; 20; 0	agree	not in the lay: none | not named: none
+the lay: bytes together; the largest file	3188994; game-plan/sound/coverage.tsv 775491		for the record	
+the lay: sha256 of game-plan/SOUND.md is that of SOUND.md of my copy	39f82fd576de679e	39f82fd576de679e	agree	

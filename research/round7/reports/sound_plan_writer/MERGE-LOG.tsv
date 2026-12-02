@@ -1,1 +1,369 @@
 id	rows	changed	why
+M001	RID:1; RID:6	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+M001	RID:1; RID:6		
+M002	RID:2	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+M003	RID:3	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+M010	RID:11	name, sl, takes, tier, when	lead, 11:22 AM: counted as six loops; the six grounds are a PROPOSAL of the writer (the numbers checker, 12:05 PM: six takes need six named surfaces)
+M012	RID:13	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+W002	WPN:2	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W005	WPN:5	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W006	WPN:6	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+W019	WPN:19	sl	rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+W020	WPN:20	sl	rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+W033	WPN:33	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W048	WPN:48	plays_when	the coverage checker, 12:18 PM, fault 15: 5.4 has no sound for a tick of damage
+W048	WPN:48	name	the coverage checker, 12:18 PM, fault 15
+W051	WPN:51	sounds_like	the coverage checker, 12:10 PM, fault 10: rule 3 of 4.1, nothing bright and steady; the holy line is a struck bell or bowl (4.1)
+W051	WPN:51	sounds_like	the numbers checker, 12:20 PM, point 5: sings can be read as a voice
+W057	WPN:57	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W058	WPN:58	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+W062	WPN:62	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W064	WPN:64; RID:52		a critical hit: one layer over any hit
+W068	WPN:68; RID:51		a foe freezes: one sound whatever froze it
+W072	WPN:72	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+W077	WPN:77	sl	rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+X007	RID:33	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+X009	RID:35	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+X011	RID:37	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E005	ENM:5	sounds_like	the coverage checker, 12:10 PM, fault 11: a cry on every hit, the fault 4.2 quotes
+E018	ENM:18	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E026	ENM:26	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+E081	ENM:85	len	the coverage checker, 12:10 PM, fault 4: the ring closes for 1.15 s (the row's own moment)
+E082	ENM:86	len	the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+E083	ENM:87	len	the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+E084	ENM:88	len	the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+E085	ENM:89	len	the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+E086	ENM:90; ELB:8		a rally takes hold: the same meaning for a regular banner and an elite
+E087	ENM:91; ELB:9		the rally links break: the same meaning for a regular banner and an elite
+E090	ENM:94	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E091	ENM:95	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E100	ENM:96	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E101	ENM:97	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E102	ENM:98	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E103	ENM:99	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E104	ENM:100	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E105	ENM:101	takes	lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+E095	ENM:112	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+L003	ELB:1; ELB:3	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; PROPOSAL of the writer: the elite arrival is a warning and must not sound like the Thunder Bell
+L003	ELB:1; ELB:3		
+L004	ELB:2; LRD:3	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; fault 6 and 12: it leaned on the arrival call and on the war horn
+L004	ELB:2; LRD:3		an elite withdraws at a warning
+L007	ELB:7	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+L081	ELB:10	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+L081	ELB:10	plays_when	the use of the layer stands in the moment, not in the description
+L081	ELB:10	sl, tier	lead, 11:33 AM: a layer, could
+L016	ELB:19	sounds_like	the coverage checker, 12:31 PM, fault 24: an open count; the attack is a triple lunge
+L028	ELB:31	sl	the bell order of land 3: the middle bell
+L066	ELB:69	sl	the bell order of land 8: the fourth of five, iron and not bronze
+L068	ELB:71	sounds_like	the coverage checker, 12:31 PM, fault 22: the table of 4.1 rule 6 gives this body a struck bar
+L069	ELB:72	sounds_like	the writer, 12:36 PM, with fault 22: the table of 4.1 rule 6 gives this body a struck bar
+L071	ELB:74	sounds_like	the writer, 12:36 PM, with fault 22: the table of 4.1 rule 6 gives this body a struck bar
+L074	ELB:77	sl	the bell order of land 3: the witch rings the same middle bell on arrival as in her tell
+L078	ELB:83; ENM:114		the carrier steps to its copy: the thread-snap that tells the true body
+B001	ELB:94	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+B001	ELB:94	name, sl, takes, when	lead, 11:33 AM ruling 6 and 11:51 AM ruling 5: one take for each wall outside land 4; the reader's note on the row says 7 takes; each take has its own words in SETS.tsv (the coverage checker, 12:10 PM, fault 3)
+B003	ELB:99	takes	lead, 11:33 AM: three shared flinch sounds by body material, three takes each
+B434	ELB:100	takes	lead, 11:33 AM: three shared flinch sounds by body material, three takes each
+B435	ELB:101	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B435	ELB:101	takes	lead, 11:33 AM: three shared flinch sounds by body material, three takes each
+B006	ELB:109	sl, tier	lead, 11:33 AM: a layer, could; lead, 11:42 AM: no description but the eight war horns says war horn, long and low together
+B007	ELB:110	len, sl, takes, tier, when	lead, 11:33 AM: one ratchet tick, two takes, should, played by the bar's clock
+B016	ELB:120	sounds_like	the numbers checker, 12:20 PM, point 6: a one-shot; the game plays it again for each step
+B016	ELB:120	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B030	ELB:134	sl	the spacing (about a fifth of a second) is the reader's and stays in its sheet; a description carries no time
+B045	ELB:149	loop	the reader's words say made to loop (the numbers checker, 12:05 PM, point 5)
+B046	ELB:150	sl	the horn rule and the Warlord horn rule of SOUND.md 4.1 rule 4 (lead, 11:42 and 11:59 AM): the muster horn of the guards he calls, heard from beyond the ring; the spacing stays in the length column
+B054	ELB:158	sl	the drum rule (lead, 11:33 AM): a drum of an attack is smaller, higher and fast
+B118	ELB:222	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B126	ELB:230	sl	the bell order of land 3: the largest and lowest
+B145	ELB:249	takes	the reader's when cell, after the checker: one take for each of the two banks, so that the ear knows the bank (boss-cards/LA3-blighted-mire.md lines 122 and 140)
+B150	ELB:254	plays_when	the coverage checker, 12:10 PM, fault 9: a note to the reader, not a moment
+B154	ELB:258	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B183	ELB:287	sl	the spacing (about half a second) is the reader's and stays in its sheet; a description carries no time
+B185	ELB:289	plays_when	the coverage checker, 12:31 PM, fault 21, and the ruling of Project Planner, 12:53 PM: the card has the scream pose as the band starts
+B188	ELB:292	sounds_like	the coverage checker, 12:10 PM, fault 6: the horn rule
+B188	ELB:292	sl	the length has its own column
+B193	ELB:297	sounds_like	the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+B251	ELB:355	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B308	ELB:412	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B320	ELB:424	sounds_like	the coverage checker, 12:10 PM, fault 6: the horn rule
+B321	ELB:425	sl	rule 4 of SOUND.md 4.1: a horn that is not the boss warning is higher and small
+B322	ELB:426	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B351	ELB:455	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B353	ELB:457	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B358	ELB:462	loop	the reader's words say made to loop (the numbers checker, 12:05 PM, point 5)
+B369	ELB:473	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B387	ELB:491	sl	the bell order of land 8: the middle bell, the only one with a long ring
+B396	ELB:500	sl	the bell order of land 8: the largest and lowest, always damped
+B400	ELB:504	sl	the bell order of land 8: the largest and lowest, always damped
+B428	ELB:533; ELB:728; ELB:753		
+B430	ELB:535; ELB:768		
+B431	ELB:536; ELB:650		
+B432	ELB:537; ELB:699; ELB:735; ELB:759		
+B437	ELB:540; ELB:698; ELB:760		
+B438	ELB:541; ELB:729		
+B440	ELB:543; ELB:726; ELB:777		
+B446	ELB:549; ELB:741; ELB:769		
+B451	ELB:554; ELB:722		
+B453	ELB:556; ELB:685	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B453	ELB:556; ELB:685		
+B454	ELB:557; ELB:778; ELB:792		
+B538	ELB:648	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B540	ELB:651	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B542	ELB:653	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B544	ELB:655	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B632	ELB:666	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B642	ELB:680	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B660	ELB:720	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B660	ELB:720	sounds_like	the coverage checker, 12:31 PM, fault 23: the moment says five coins
+B567	ELB:730	sl	the spacing (about 0.8 s) is the checker's and stays in the reader's sheet; a description carries no time
+B568	ELB:731	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B568	ELB:731	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B570	ELB:733	plays_when	the coverage checker, 12:10 PM, fault 9: one file for two moments; the crack at the tell has its own cue now
+B570	ELB:733	name	the coverage checker, 12:10 PM, fault 9
+B573	ELB:737	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+B586	ELB:756	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B588	ELB:758	sl	the spacing (about 0.8 s) is the checker's and stays in the reader's sheet; a description carries no time
+B609	ELB:785	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+B610	ELB:786	loop	not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+B675	ELB:802	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B688	ELB:815	sounds_like	the coverage checker, 12:10 PM, fault 7: the drum rule
+B701	ELB:825	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone (a row of the reader's sheet of 12:12 PM)
+B490	RUN:20; ENM:27; ELB:91; ELB:106; LRD:2	group	the field clears to ash before a boss and before a lord: one massed sound, not one for each body
+B706		group, len, loop, name, sl, takes, tier, when	
+D001	LRD:6; LND:96; RUN:22	sounds_like	the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+D001	LRD:6; LND:96; RUN:22		a lord's phase break: one sound, a meaning cue
+D002	LRD:7; ELB:102	plays_when	the coverage checker, 12:31 PM, fault 24: the sound is for bosses, giants and lords
+D002	LRD:7; ELB:102	name, takes, tier	a lord or a boss stands open: one sound for the recovery; lead, 11:33 AM: one cue of meaning, must, one take; the body's own winded sound plays over it at should
+D008	LRD:18; LND:85		Castellan Vane's entrance: the plan's flag snap
+D014	LRD:24; LRD:33	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D015	LRD:25	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D016	LRD:26	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D018	LRD:28	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D019	LRD:29	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+D022	LRD:32	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D025	LRD:37; LND:86		The Horned Warden's entrance
+D030	LRD:42	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D031	LRD:43	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D032	LRD:44	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D033	LRD:45	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D035	LRD:47	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D038	LRD:51	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D042	LRD:55; LND:87		The Drowned Baron's entrance
+D048	LRD:61	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D050	LRD:63	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D052	LRD:65	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D054	LRD:67	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D058	LRD:71	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D060	LRD:73; LND:88		Pharaoh of Dust's entrance
+D066	LRD:79; LRD:87	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D068	LRD:81	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D070	LRD:83	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D072	LRD:85	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D074	LRD:88	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D075	LRD:89	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D076	LRD:90	sounds_like	Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D080	LRD:94; LND:89		The Winter Sovereign's entrance
+D086	LRD:100	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D088	LRD:102	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D090	LRD:104	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D092	LRD:106	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D093	LRD:107	sl	the leave-out sentence set apart
+D094	LRD:108	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D096	LRD:110	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D101	LRD:115; LND:90		The Ashen Monarch's entrance
+D107	LRD:121	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D109	LRD:123	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D111	LRD:125	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D113	LRD:127	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D115	LRD:129	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D117	LRD:131	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D121	LRD:135; LND:91		The Gloaming Queen's entrance
+D127	LRD:141	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D129	LRD:143	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D131	LRD:145	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D133	LRD:148	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+D134	LRD:149	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D136	LRD:151	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D137	LRD:152	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D138	LRD:153	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D142	LRD:157; LND:92	sounds_like	Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D142	LRD:157; LND:92		The Dawn Archon's entrance
+D148	LRD:163	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D149	LRD:164	sounds_like	Project Planner, 12:40 PM: one held note, not a chord; the coverage checker, 12:56 PM, point 2: no steps, five pitches in 1.3 s are not one held note
+D150	LRD:165; LRD:171	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D152	LRD:167	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D154	LRD:169	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D156	LRD:172	sounds_like	Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D158	LRD:174	plays_when	Project Planner, 12:40 PM, SND-14, point 2: the tell rule of 5.4
+D159	LRD:175	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D160	LRD:176	sounds_like	Project Planner, 12:40 PM, SND-14, point 3: one note, not a chord; tuned to the lord track by the build
+D161	LRD:177	tier	lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+D163		group, len, loop, name, sl, takes, tier, when	
+D164		group, len, loop, name, sl, takes, tier, when	
+D165		group, len, loop, name, sl, takes, tier, when	
+D166		group, len, loop, name, sl, takes, tier, when	
+D167		group, len, loop, name, sl, takes, tier, when	
+D168		group, len, loop, name, sl, takes, tier, when	
+D169		group, len, loop, name, sl, takes, tier, when	
+D170		group, len, loop, name, sl, takes, tier, when	
+P003	RID:56	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+P005	RID:58; RID:76		
+P007	RID:60; RID:75	sounds_like	the coverage checker, 12:31 PM, fault 24: a man's breath is a voice to a generator
+P007	RID:60; RID:75		
+P008	RID:61	sounds_like	the coverage checker, 12:10 PM, fault 6: the horn rule
+P008	RID:61	sl	the low long war horn is the boss warning (plan line 59); this horn is made small and higher so that it is not taken for it
+P012	RID:65; ELB:6; ELB:107	tier	a chest drops in the field, from a kill, a middle boss or an elite
+U001	RUN:11	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+U002	RUN:12; RUN:13	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+U002	RUN:12; RUN:13		
+U003	RUN:16; RID:104; STO:11	name, tier	one plain notice sound, never the unlock sound (lead, 11:15 AM)
+U006	RUN:48; RID:14; STO:16	sounds_like	the coverage checker, 12:10 PM, fault 7: the drum rule; one slow low beat of a large drum is the warning drum alone
+U006	RUN:48; RID:14; STO:16		the Fallen prompt opens on the lethal frame: one cue in every state
+U007	RUN:58; LND:109; MNU:37	name, tier	one start of a run; the run reader's wording (lead, 11:18 AM)
+U008	MNU:1; RUN:1; RUN:9; MNU:10; STO:2; STO:17	len	one focus tick for every screen, in a run and out of it; the numbers checker, 12:05 PM: no length under 0.1 s (CHECK-TASK.md point 7); it is generated at 0.5 s and trimmed, so the credits do not change
+U009	MNU:2; RUN:3; MNU:8; STO:6		one gold button press for every screen
+U010	MNU:3; RUN:2; RUN:51; MNU:9; STO:1; STO:3; STO:13; STO:14; STO:15; STO:18		one plain iron press for every screen
+U011	MNU:4; RUN:8		one tab sound; the menu reader's wording (lead, 11:18 AM)
+U012	MNU:5; MNU:20		
+U013	MNU:6	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U014	MNU:7	len	the numbers checker, 12:05 PM: no length under 0.1 s (CHECK-TASK.md point 7); it is generated at 0.5 s and trimmed, so the credits do not change
+U015	MNU:11; RUN:4; RUN:7; MNU:13; STO:4	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U015	MNU:11; RUN:4; RUN:7; MNU:13; STO:4		one Back sound for every screen
+U016	MNU:12; RUN:6; MNU:35		one sound for a panel or prompt that opens
+U017	MNU:14; RUN:5; MNU:17; MNU:18; STO:5; STO:10; STO:19		one refusal sound; a failed purchase or restore shares it (lead, 11:15 AM)
+U018	MNU:15; RID:102; RUN:59; MNU:16		one save-failed sound, a meaning cue; the menu reader's wording (lead, 11:18 AM)
+U019	MNU:19; RID:103; MNU:21		a small task done; the save works again
+U020	MNU:22; RID:105; RUN:10		one sound for a confirm that gives up a run or a save
+U021	MNU:23; WPN:87; WPN:89	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+U021	MNU:23; WPN:87; WPN:89	takes	one purchase-with-gold sound, a meaning cue; the menu reader's wording (lead, 11:18 AM); a purchase carries meaning, so one take and no change in code (SOUND.md 5.9; WRITER-TASK.md, a purchase is named among the sounds that carry meaning; the numbers checker, 12:05 PM)
+U022	MNU:24	takes	a purchase carries meaning, so one take and no change in code (SOUND.md 5.9; the numbers checker, 12:05 PM)
+U024	MNU:26; WPN:90; WPN:91; WPN:92; WPN:93; WPN:94		one equip sound in three takes by material (plate, cloth, parchment) in place of five
+U026	MNU:28; WPN:95		one mount-equipped sound that names no animal
+U028	MNU:30; MNU:31		
+U033	MNU:38; WPN:85; RID:100; LRD:15		one shared reveal for a mount earned; the mount's own call follows from the rider sheet (lead, 11:18 AM)
+U034	MNU:39; RID:101; LRD:16		one sound for the next land opening and the fog lifting
+U035	STO:8; STO:9; STO:12	tier	
+R006	RUN:15; RID:78		a weapon becomes ready to evolve: the ready mark
+R007	RUN:26; RID:68		the level-up hand opens: one sound, a meaning cue
+R008	RUN:27; WPN:80; WPN:81; RID:70		one card-taken sound; weapon taken and rank gained fold into it (lead, 11:18 AM)
+R009	RUN:28; RID:71; RID:88	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+R009	RUN:28; RID:71; RID:88		Reroll and chest Redraw share one sound
+R010	RUN:29; RID:73		a card is held
+R011	RUN:30; RID:72		a card is banished
+R012	RUN:31; RID:74		a hand is skipped
+R014	RUN:33; RID:79; RID:84; LND:106		the chest opens: the lid, its fanfare and the one-item peak are one sound
+R015	RUN:34; RID:80		the chest light bursts and the items rise
+R016	RUN:35; RID:81		a chest item locks in
+R017	RUN:36; RID:82; RID:97		gold counts up; Victory and Defeat lines use it too (lead, 11:18 AM)
+R019	RUN:38; RID:85	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+R019	RUN:38; RID:85		the three-item chest peak
+R020	RUN:39; RID:86		the five-item chest peak; the picture of Screen 8 holds (lead, 11:18 AM)
+R021	RUN:40	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must (the coverage checker's six)
+R022	RUN:41; RID:83		Collect, a meaning cue
+R023	RUN:42; RUN:45		
+R024	RUN:43; WPN:82; RID:89		the evolution moment; the weapon reader's members kept
+R025	RUN:44	plays_when	ruling SND-19 of Project Planner, 1:22 PM, point 5: the plan at commit 5cf695e2 has `Skip` land on the card at rest (SCREENS-run.md lines 633 and 677, LR495); as R021 plays when the chest's summary is reached by Skip
+R026	RUN:46; WPN:83; RID:91		the fusion moment; the weapon reader's members kept
+R027	RUN:49; RID:15; RID:16; ELB:113; LND:102; STO:22	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+R027	RUN:49; RID:15; RID:16; ELB:113; LND:102; STO:22		one rise sound, the same before and after an ad
+R029	RUN:52; RID:94; LRD:14	tier	Project Planner, 12:40 PM, SND-14, point 1: tier must: it is the sound on Effects volume at the moment of the Victory stinger
+R029	RUN:52; RID:94; LRD:14		the gems and coins sweep in at the end of a level
+R030	RUN:54; WPN:84; WPN:88; RID:99		one sound for a thing won, named on the results
+R032	RUN:57; RID:98		gold lost is shown
+A009	LND:9	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A010	LND:10	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A011	LND:11	plays_when	the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A012	LND:12	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A013	LND:13	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A014	LND:14	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A014	LND:14	sounds_like	the coverage checker, 12:31 PM, fault 23: an open count
+A015	LND:15	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A016	LND:16	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A017	LND:17	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A018	LND:18	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A018	LND:18	sounds_like	the coverage checker, 12:56 PM, point 4: the last row with an open count
+A019	LND:19	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A020	LND:20	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A021	LND:21	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A021	LND:21	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A022	LND:22	plays_when	the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A023	LND:23	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A024	LND:24	plays_when	the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A025	LND:25	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A026	LND:26	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A027	LND:27	plays_when	the coverage checker, 12:18 PM, fault 18: 5.9, every sound doubles something that is drawn
+A028	LND:28	plays_when	the coverage checker, 12:10 PM, fault 9: a loop plays while the rider is near
+A029	LND:29	plays_when	the coverage checker, 12:10 PM, fault 9: the moment is the one in the name
+A030	LND:30	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A032	LND:32	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A033	LND:33	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A034	LND:34	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A035	LND:35	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A036	LND:36	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A038	LND:38	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A039	LND:39	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A041	LND:41	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A042	LND:42	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A042	LND:42	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A044	LND:44	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A045	LND:45	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+A045	LND:45	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A047	LND:47	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A048	LND:48	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A050	LND:50	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A051	LND:51	tier	the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+A053	LND:53	tier	the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+A055	LND:55; ENM:104		Briar Snags start; the land reader's row holds for the land rules (lead, 11:18 AM)
+A056	LND:56; ENM:105		Lingering Bile, a pool starts; the land reader's row holds
+A057	LND:57; ENM:106; ELB:79; ELB:530		a pool of bile or acid on Mire mud: one quiet sound; the land reader's row holds
+A058	LND:58; ENM:107; ELB:80; RUN:17		Sand Ridges, the plan sound word; the land reader's row holds (lead, 11:18 AM)
+A059	LND:59; ENM:108		the sand ridge crumbles; the land reader's row holds
+A060	LND:60; ENM:109	sounds_like	the coverage checker, 12:31 PM, fault 24: the sound must start with the warning
+A060	LND:60; ENM:109		Shatter Shards, the lines start; the land reader's row holds
+A061	LND:61; ENM:111		Cinder Fall starts; the land reader's row holds
+A062	LND:63; ENM:115; ELB:84		a false copy pops; the land reader's row holds
+A063	MNU:42	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+A063	MNU:42	tier	
+A064	MNU:43	sounds_like	the coverage checker, 12:10 PM, fault 8: a loop holds no single event that comes round
+A064	MNU:43	tier	
+A065	MNU:44	tier	
+S001	LND:64	sounds_like	the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+S005	LND:68	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S008	LND:71	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6; the land 8 bodies ring bells over this music
+S008	LND:71	sounds_like	the coverage checker, 12:10 PM, fault 5: a bell outside the order of 4.1 rule 6
+S009	LND:72	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S009	LND:72	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S010	LND:73	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S010	LND:73	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S011	LND:74	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S011	LND:74	sounds_like	the coverage checker, 12:31 PM, fault 24: 4.1 rule 4, one steady note
+S011	LND:74	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S012	LND:75	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S012	LND:75	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S013	LND:76	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S013	LND:76	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S014	LND:77	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S014	LND:77	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S015	LND:78	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S015	LND:78	sounds_like	the coverage checker, 12:31 PM, fault 24: 4.1 rule 4, one steady note
+S015	LND:78	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S016	LND:79	plays_when	the coverage checker, 12:18 PM, fault 16: 5.6, before a lord there is no horn (`ENEMIES-lords.md` line 26 names an entrance sound and no horn)
+S016	LND:79	takes, tier	the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+S017	LND:80; ELB:89; LRD:1; RUN:19	name, takes, tier	the two warning drum beats; before a lord they sound without a horn (lead, 11:18 AM)
+S021	LND:95	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S022	LND:98; RUN:25	sounds_like	the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+S022	LND:98; RUN:25		the land is cleared: one stinger
+S023	LND:99; RID:95; ELB:108; RUN:53	group, name, tier	Victory: the screen sound and the stinger are one cue, in group S (lead, 11:18 AM)
+S025	LND:103; RID:96; RUN:56	group, name, tier	Defeat: the screen sound and the stinger are one cue, in group S (lead, 11:18 AM)
+S026	LND:104	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S027	MNU:45	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S027	MNU:45	sounds_like	the coverage checker, 12:10 PM, fault 12: the generator has these words alone
+S027	MNU:45	tier	
+S028	MNU:46	tier	
+S029	MNU:47	tier	
+S030	MNU:48	sounds_like	the coverage checker, 12:10 PM, fault 6: the horn rule; 5.6: no music track holds a horn
+S030	MNU:48	sounds_like	the coverage checker, 12:31 PM, fault 22: a bell outside the order of 4.1 rule 6
+S032	MNU:50; LND:110	sounds_like	the coverage checker, 12:10 PM, fault 6: the horn rule; 5.6: no music track holds a horn
+S032	MNU:50; LND:110	tier	the ending music; the menu reader's row holds (lead, 11:18 AM)
+S033	MNU:51; LND:111	tier	the credits music; the menu reader's row holds (lead, 11:18 AM)

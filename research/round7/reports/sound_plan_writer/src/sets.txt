@@ -1,0 +1,14 @@
+# ID | take | where | words of this take   (written by patch_1215.py; PROPOSAL of the writer)
+B001 | 1 | land 1 | A very large body shoulders through a row of sharpened wooden stakes and plants itself, a burst of splintering wood and one heavy footfall on packed earth. No voice, no music.
+B001 | 2 | land 2 | A very large body tears through a thick hedge of thorn branches and plants itself, a burst of snapping stems and dry leaves and one heavy footfall on forest earth. No voice, no music.
+B001 | 3 | land 3 | A very large body pushes between thick wooden posts that stand in shallow water and mud and plants itself, a burst of sloshing water and creaking wet wood and one heavy footfall on mud. No voice, no music.
+B001 | 4 | land 5 | A very large body breaks through tall shards of ice and plants itself, a burst of hard glassy cracks and falling chips and one heavy footfall on packed snow. No voice, no music.
+B001 | 5 | land 6 | A very large body forces its way through a row of iron spikes set in stone and plants itself, a burst of bent metal clangs and one heavy footfall on rock. No voice, no music.
+B001 | 6 | land 7 | A very large body pushes through a ring of fat soft mushrooms and flower stems and plants itself, a burst of damp pops and soft tearing stems and one heavy footfall on moss. No voice, no music.
+B001 | 7 | land 8 | A very large body steps through a standing ring of thin gold inlay on a marble floor and plants itself, a burst of bright ringing metal and one heavy footfall on marble. No voice, no music.
+M010 | 1 | land 1 | A light layer of grass and worn flagstone under running feet, a soft dry brush of grass with a faint scuff of stone, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.
+M010 | 2 | lands 2 and 7 | A light layer of forest litter and moss under running feet, a soft rustle of dead leaves over a muffled damp give, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.
+M010 | 3 | land 3 | A light layer of wet bog under running feet, a soft low squelch and suck of mud and water, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.
+M010 | 4 | land 4 | A light layer of loose sand under running feet, a dry hiss of sliding grains, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.
+M010 | 5 | land 5 | A light layer of crusted snow under running feet, a dry crunch of breaking crust, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.
+M010 | 6 | lands 6 and 8 | A light layer of bare hard stone under running feet, a hard dry scuff with fine grit, quiet and close, even so it can repeat. No footfall of its own, no voice, no music.

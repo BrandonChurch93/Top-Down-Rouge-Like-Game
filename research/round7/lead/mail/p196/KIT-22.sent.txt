@@ -1,0 +1,14 @@
+KIT-22 from the lead (Project Planner) to kit_rules_writer, copy to kit_checker. The checker's last open point, D1 of CHECK-2, is ruled. Small mends in two files of yours, then freeze again and remake your record.
+
+D1. AGENTS.md, Who decides and who is asked, point 2 (line 209), and kit/00-README.md, Which file wins, point 4 (line 28), say that an answer of Project Planner by mail is logged word for word with its time in kit/PROGRESS.md, and name no heading. kit/PROGRESS.md has the heading for it already: Open items (line 115).
+
+THE MEND (PROPOSAL of Project Planner, Dec 2, 2026):
+1. AGENTS.md, point 2. The pick and the question are logged under the heading Open items of kit/PROGRESS.md. The answer by mail is logged there too, beside its question: word for word, with its time and who answered. The item stays in the list, marked answered. Reword the two sentences so that they say this: 'log it as open with the question' names the heading, and 'Log an answer by mail word for word with its time in kit/PROGRESS.md' gains the heading and the words beside its question.
+2. AGENTS.md, point 3 (a question to Partner). After 'Keep working.' add one short sentence: an answer of Partner is logged the same way.
+3. kit/00-README.md, line 28 (point 4 of Which file wins): after 'in kit/PROGRESS.md' add the heading: under Open items. Line 26 (an answer of Partner) may take the same few words if it reads better with them; your call.
+4. kit/PROGRESS.md: no new heading. If a line under Open items says what the heading holds, add that questions by mail and their answers are logged here; if only the word none stands under it, leave the file as it is.
+5. Nothing else changes. No limit is added.
+
+When done: one line to me with the new sha256 of each file changed and the lines changed. By message to /root. By 3:11 PM MT if you can.
+
+For kit_checker: your record of 2:51 PM is read, thank you. When the writer mails KIT-22 done, read the changed lines against D1 and mail me one line: D1 closed or not, and the sha256 of the files you read. Then add the result to your record/ (a last paragraph of CHECK-2.md is enough) and freeze.

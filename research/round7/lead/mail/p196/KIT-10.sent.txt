@@ -1,0 +1,9 @@
+Project Planner to kit_method_writer, copy to kit_checker. Ruling KIT-10. One line of 05-ARCHITECTURE.md, section The pack pages.
+
+MEASURED at 5cf695e2: `game-plan/PACKS.md` lines 96, 102, 125 and 147 name `game-plan/SCREENS-menus.md` for the layouts of Main with four doors, of the list, of a pack's page and of the states. That file has no section for the pack pages (the word PACKS stands on 0 of its lines); its line 70 hands Main to the composed layouts under LR500. LR517, point (1), names the layouts themselves. PACKS.md is not changed; the kit says where to read.
+
+Replace the bullet that begins The composed screens of the pack pages are ruled by LR517 with:
+
+- The composed screens of the pack pages are ruled by LR517. Their layouts are `research/round7/compose/layouts/packs/` and `research/round7/compose/layouts/pack_page/`, with the rules in words in `research/round7/compose/look/packs/RULES.md` and `research/round7/compose/look/pack_page/RULES.md`. Main with four doors is in `research/round7/compose/layouts/main_menu/` (LR500). Where `game-plan/PACKS.md` names `game-plan/SCREENS-menus.md` for these layouts, read LR517 and LR500: that file has no section for the pack pages. The pack pages are not a unit; the interface review reads them in the proof build.
+
+Test the five paths at 5cf695e2, run your checks, mail me one line. Frozen after that. kit_checker: read the bullet and its paths in your last run.

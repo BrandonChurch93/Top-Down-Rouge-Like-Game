@@ -1,0 +1,71 @@
+# lead row first | why. Rows of two readers that tell of one moment become one cue.
+MNU:1 + RUN:1,9 + STO:2,17 | one focus tick for every screen, in a run and out of it
+MNU:3 + RUN:2 + STO:1,3,13,14,15,18 | one plain iron press for every screen
+MNU:2 + RUN:3 + STO:6 | one gold button press for every screen
+MNU:11 + RUN:4 + STO:4 | one Back sound for every screen
+MNU:14 + RUN:5 + STO:5,10,19 | one refusal sound; a failed purchase or restore shares it (lead, 11:15 AM)
+MNU:12 + RUN:6 | one sound for a panel or prompt that opens
+MNU:4 + RUN:8 | one tab sound; the menu reader's wording (lead, 11:18 AM)
+MNU:22 + RUN:10 + RID:105 | one sound for a confirm that gives up a run or a save
+MNU:15 + RUN:59 + RID:102 | one save-failed sound, a meaning cue; the menu reader's wording (lead, 11:18 AM)
+MNU:23 + WPN:87,89 | one purchase-with-gold sound, a meaning cue; the menu reader's wording (lead, 11:18 AM)
+MNU:26 + WPN:90,91,92,93,94 | one equip sound in three takes by material (plate, cloth, parchment) in place of five
+MNU:28 + WPN:95 | one mount-equipped sound that names no animal
+MNU:38 + LRD:15 + WPN:85 + RID:100 | one shared reveal for a mount earned; the mount's own call follows from the rider sheet (lead, 11:18 AM)
+MNU:39 + LRD:16 + RID:101 | one sound for the next land opening and the fog lifting
+RUN:58 + MNU:37 + LND:109 | one start of a run; the run reader's wording (lead, 11:18 AM)
+RUN:43 + WPN:82 + RID:89 | the evolution moment; the weapon reader's members kept
+RUN:46 + WPN:83 + RID:91 | the fusion moment; the weapon reader's members kept
+RUN:27 + WPN:80,81 + RID:70 | one card-taken sound; weapon taken and rank gained fold into it (lead, 11:18 AM)
+RUN:54 + WPN:84,88 + RID:99 | one sound for a thing won, named on the results
+RUN:16 + STO:11 + RID:104 | one plain notice sound, never the unlock sound (lead, 11:15 AM)
+RUN:48 + STO:16 + RID:14 | the Fallen prompt opens on the lethal frame: one cue in every state
+RUN:49 + STO:22 + LND:102 + RID:15 + ELB:113 | one rise sound, the same before and after an ad
+LND:80 + RUN:19 + LRD:1 + ELB:89 | the two warning drum beats; before a lord they sound without a horn (lead, 11:18 AM)
+RUN:20 + LRD:2 + ELB:91 + ENM:27 | the field clears to ash before a boss and before a lord: one massed sound, not one for each body
+LRD:6 + RUN:22 + LND:96 | a lord's phase break: one sound, a meaning cue
+LND:98 + RUN:25 | the land is cleared: one stinger
+LND:99 + RUN:53 + RID:95 + ELB:108 | Victory: the screen sound and the stinger are one cue, in group S (lead, 11:18 AM)
+LND:103 + RUN:56 + RID:96 | Defeat: the screen sound and the stinger are one cue, in group S (lead, 11:18 AM)
+RUN:52 + LRD:14 + RID:94 | the gems and coins sweep in at the end of a level
+RUN:33 + LND:106 + RID:79,84 | the chest opens: the lid, its fanfare and the one-item peak are one sound
+LND:58 + RUN:17 + ELB:80 + ENM:107 | Sand Ridges, the plan sound word; the land reader's row holds (lead, 11:18 AM)
+MNU:50 + LND:110 | the ending music; the menu reader's row holds (lead, 11:18 AM)
+MNU:51 + LND:111 | the credits music; the menu reader's row holds (lead, 11:18 AM)
+LRD:18 + LND:85 | Castellan Vane's entrance: the plan's flag snap
+LRD:37 + LND:86 | The Horned Warden's entrance
+LRD:55 + LND:87 | The Drowned Baron's entrance
+LRD:73 + LND:88 | Pharaoh of Dust's entrance
+LRD:94 + LND:89 | The Winter Sovereign's entrance
+LRD:115 + LND:90 | The Ashen Monarch's entrance
+LRD:135 + LND:91 | The Gloaming Queen's entrance
+LRD:157 + LND:92 | The Dawn Archon's entrance
+RUN:26 + RID:68 | the level-up hand opens: one sound, a meaning cue
+RUN:28 + RID:71,88 | Reroll and chest Redraw share one sound
+RUN:30 + RID:72 | a card is banished
+RUN:29 + RID:73 | a card is held
+RUN:31 + RID:74 | a hand is skipped
+RUN:15 + RID:78 | a weapon becomes ready to evolve: the ready mark
+RUN:34 + RID:80 | the chest light bursts and the items rise
+RUN:35 + RID:81 | a chest item locks in
+RUN:36 + RID:82 | gold counts up; Victory and Defeat lines use it too (lead, 11:18 AM)
+RUN:41 + RID:83 | Collect, a meaning cue
+RUN:38 + RID:85 | the three-item chest peak
+RUN:39 + RID:86 | the five-item chest peak; the picture of Screen 8 holds (lead, 11:18 AM)
+RUN:57 + RID:98 | gold lost is shown
+MNU:19 + RID:103 | a small task done; the save works again
+WPN:68 + RID:51 | a foe freezes: one sound whatever froze it
+WPN:64 + RID:52 | a critical hit: one layer over any hit
+RID:65 + ELB:107,6 | a chest drops in the field, from a kill, a middle boss or an elite
+LRD:7 + ELB:102 | a lord or a boss stands open: one sound for the recovery
+ELB:2 + LRD:3 | an elite withdraws at a warning
+LND:57 + ELB:79,530 + ENM:106 | a pool of bile or acid on Mire mud: one quiet sound; the land reader's row holds
+LND:63 + ELB:84 + ENM:115 | a false copy pops; the land reader's row holds
+LND:55 + ENM:104 | Briar Snags start; the land reader's row holds for the land rules (lead, 11:18 AM)
+LND:56 + ENM:105 | Lingering Bile, a pool starts; the land reader's row holds
+LND:59 + ENM:108 | the sand ridge crumbles; the land reader's row holds
+LND:60 + ENM:109 | Shatter Shards, the lines start; the land reader's row holds
+LND:61 + ENM:111 | Cinder Fall starts; the land reader's row holds
+ELB:83 + ENM:114 | the carrier steps to its copy: the thread-snap that tells the true body
+ENM:90 + ELB:8 | a rally takes hold: the same meaning for a regular banner and an elite
+ENM:91 + ELB:9 | the rally links break: the same meaning for a regular banner and an elite

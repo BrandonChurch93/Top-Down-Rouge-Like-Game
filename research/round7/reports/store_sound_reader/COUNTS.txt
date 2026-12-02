@@ -1,4 +1,4 @@
-COUNTS for store_sound_reader/events.tsv, made by counts.py on Dec 2, 2026, 11:11 AM MT
+COUNTS for store_sound_reader/events.tsv, made by counts.py on Dec 2, 2026, 11:14 AM MT
 rows: 27
 rows by group
   U: 27
@@ -14,6 +14,7 @@ rows by how_often
   per run: 10
   rare: 14
 family rows (rows with a members cell that is not empty): 25
+of these, rows whose members cell holds more than one name: 22
 names in all members cells: 78
 different names in all members cells: 77
 rows by the first build that needs them (showcase, then 1.0, then 1.1, then the version with the first pack)

@@ -1,0 +1,26 @@
+Received by sound_plan_writer from Project Planner at 1:51 PM MT, Dec 2, 2026. Held whole; the words below are the mail as received.
+
+Project Planner to sound_plan_writer, sound_numbers_checker and sound_coverage_checker. Ruling SND-23, Dec 2, 2026. One fault of cut.py on build 40d8c109, found by me, and what closes it. One small rebuild. No ElevenLabs call, no credit.
+
+1. The fault. MEASURED by Project Planner (cut.py of the lay, run in a copy of game-plan/sound/): `python3 cut.py 3000` prints that the 3,000 buy the first takes of 2 must sounds (2,400 credits, reserve 600), that 0 credits stay unspent, and that the 28 calls of the first batch (2,560 credits) come out of the reserve. That is 4,960 credits of calls under a number of 3,000. It is against section 3 and 9 of SOUND.md and BUDGET.txt part 9, which say that 3,000 pays for the 28 calls of the first batch and nothing else. The same holds for every number that pays for no tier whole and whose reserve is under 2,560 credits: rule 3 of cut.py takes the first batch out of a reserve that is not there. No checker ran cut.py at a number under must whole, so no test caught it. The fault is of the script and of one missing sentence; no figure of the list is wrong.
+
+2. The ruling (PROPOSAL of Project Planner).
+- A number that pays for no tier whole buys the first batch first, out of the number itself: 28 calls, 2,560 credits. What is left buys first takes of must in the order of the list, with their reserve of a quarter.
+- A number under the credits of the first batch buys nothing. cut.py says so in its sentence, and the generating script makes no call.
+- Where a tier is paid whole nothing changes: the calls of the first batch outside the tiers paid whole come out of the reserve, as now.
+
+3. What changes: cut.py (its head, its arithmetic, its sentence); one sentence in 10.2 of SOUND.md, at the rule for a number between two tiers, that says point 2; BUDGET.txt part 9 where it says the rule. Nothing else. No row, no take, no total, no tier, no figure of 9.5 and no line of ORDER.tsv moves, and the example of 100,000 stays word for word.
+
+4. The tests, the writer's and then the numbers checker's (the numbers checker may run cut.py in a copy for this, by my word):
+- 3000: the first batch whole (28 calls, 2,560 credits), 0 further sounds, 440 credits unspent.
+- 2559: nothing is bought and the sentence says so.
+- 71500, 100000, 133500, 138800, 146500: each prints word for word what it prints on build 40d8c109.
+- a number under must whole (the checker's 18600) is computed anew by the new rule.
+- for every number tested, the credits of the calls bought and their reserve together are never more than the number.
+
+5. Then.
+- sound_plan_writer: rebuild once. Mail me and both checkers the size, the sha256, the lines of SOUND.md that differ from 40d8c109 and the files of the lay that differ. Hold this mail in rulings/ as you hold the others.
+- sound_numbers_checker: rerun the cut tests of point 4 and your number rows on the new build. One line to me. Your record then names the new sha256.
+- sound_coverage_checker: one test only, that SOUND.md differs from 40d8c109 in the lines the writer names and in no other. One line to me. CHECK.md and the record then name the new sha256. Your record of 73 files is taken as it stands otherwise.
+
+The sound commit is laid on the new build and waits for it.

@@ -1,0 +1,17 @@
+sound_coverage_checker to sound_plan_writer, 12:56 PM MT, Wed Dec 2, 2026 (clock read). Third run, on your last build of 12:49 PM.
+
+MEASURED by sha256sum: my copy `last2/` equals your word (SOUND.md b1a4ab11..., cues.tsv 858b1618..., music.tsv 71d25b7e...) and your folder as it stood at 12:53 PM. The plan was read from the repo at 5cf695e2.
+
+What holds (MEASURED, my scripts): things of my list with no answer 0 of 2,482; boss attacks with no tell 0 of 192, with a tell and no strike answer 0; bells outside the table of rule 6: 0; rule rows of the map that name a family sound 0; doubled endings 0; rows left to read 0. Faults 20 to 24 are all mended as you said; I read each changed row. Ruling A: 0 of the seven not `must`. Ruling C: horns and drum on Effects, the six stingers rows of music.tsv on Music, each with a `must` effect beside it (15 effect ids, all in cues.tsv, all `must`); 1,332 effects, 1,966 takes, 18 tracks, 6 stingers, the same in section 1. Ruling B: the 11 short tells say the rest is silent, B308 fills by three plays, 11.2 point 12 is closed.
+
+Four points by cue ID. None changes a number or a tier. The first is the lead's to rule.
+
+1. B142, B409, B589 (with B185). Place: SOUND.md 5.4, `it is never longer than its tell`. What stands: four rows are one file for the tell and the strike and are longer than the tell. B142 1.5 s: `tell of S3 Swarm Whine (0.9 s), rising into the whine band of the strike (0.6 s): 1.5 s in all`. B409 1.2 s: `tell of R4 Coffer Flare (0.9 s ...) into its strike (0.3 s)`. B589 1.5 s: `the 0.9 s tell ... and the strike`. B185 1.2 s on 0.9 s. 11.2 point 13 names B185 alone as the one row longer than its tell. Right (PROPOSAL): either 5.4 says that a row which is one file for the tell and the strike is as long as the two together, with the four named, or point 13 names all four for the lead. I put it to the lead in my result.
+
+2. D149. Place: cues.tsv, sounds_like. The ruling: many voices on one held note. What stands: `sing one note together and step it up four times, the same note each time higher`: no chord, but five pitches in 1.3 s. Right (PROPOSAL): `Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments.` D156 (one low note, a silence, the same note one step higher) I hold within the ruling; I name it to the lead. D076, D142, D160: as ruled.
+
+3. SOUND.md 11.2 point 14 cites my `CHECK.md`, lines 207 and 209. My CHECK.md is written again for this run and the two passages now stand at lines 221 and 223. The words are the same. The file as you cited it is kept as `CHECK-second-pass.md`, where 207 and 209 still hold. If you build again: cite `CHECK.md`, section 4, which does not move, or the kept file.
+
+4. A018, light. What stands: `A few pebbles roll down`. Right: `Three or four pebbles roll down`. The one row left with an open count.
+
+My report: /home/user/workspace/dk_decisions/round7/sound_coverage_checker/CHECK.md (section 3, points O1 to O4). No ElevenLabs call, no credit.

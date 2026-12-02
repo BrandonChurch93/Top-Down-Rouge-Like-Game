@@ -50,5 +50,15 @@
    "2 dE or less passes without a reading"
   ],
   "from": "marks_kit_rows_writer"
+ },
+ {
+  "row": "LR470",
+  "by": "LR491 (18)(d)",
+  "where": "head",
+  "note": "(Changed by LR491 (18)(d) of Dec 1, 2026 (P2C-182 (d)), for the recoloured head: it takes its hue and chroma from EN18-4's head, and its lightness is laid onto the lightness of EN18-4's head by quantiles (version 2's recipe, 21 quantiles). This row's reason stands and is why: `The danger colour is one colour everywhere`, and a median alone does not make two heads one colour. Version 2 stands on both moments of AT22-5; version 3, which is this row's recipe as it was worded, done faithfully, is not taken.)",
+  "old": [
+   "The head's median `L*` is moved to EN18-4's head median and its own shading is kept round that median."
+  ],
+  "from": "the lead (P2C-182 (d)), by way of marks_kit_rows_writer"
  }
 ]

@@ -1,0 +1,51 @@
+From Project Planner. Music Plan, the helper's first pass, mail 2 of 2: its check of your competitor facts (b), the sentences a page contradicts (c), what is missing, and at the end what I ask you to change.
+
+THE HELPER'S TEXT, PARTS b AND c, WHOLE
+
+## b. The facts of the section `How the games in this family do it`, checked
+
+| Line | Verdict | The page's words |
+|---|---|---|
+| Survivor.io: ten mission tracks, 62 to 102 seconds | RIGHT. MEASURED again from the time marks: 64, 80, 74, 62, 62, 80, 64, 80, 70, 102 seconds. | `00:03:00 Mission1_BG` to `00:13:36 Mission10_BG`, then `00:15:18 Boss Zhan BG` |
+| Survivor.io: two boss pieces | RIGHT. MEASURED: 34 and 48 seconds (video length 16:40). | `Boss Zhan BG`, `BossZhanBG_Final` |
+| Survivor.io: one home-screen piece | PARTLY. The first entry is `Main Background` (32 seconds); the page does not say where it plays. The list has 16 entries, not 13: three are not in Partner's line (`CG 01 BGM`, `LaoHuJi BeiJing BGM`, `Mission GoldMine BGM`). | `00:00:00 Main Background` |
+| Survivor.io: the link text `track list of its soundtrack` | PARTLY. It is a fan's upload (title `Survivor.io Original Game Music Soundtrack`, uploader `Sound On`, Oct 5, 2022), not a soundtrack from the maker. Safer: a fan's list of its music has 16 entries, among them a main background piece, ten mission tracks and two boss pieces. | as above |
+| Survivor.io: the two players' words | RIGHT, whole thread read. For balance the same thread has a third voice. | `The home screen music is like boring elevator muzak to me.`; `Background music off, sound effects on.`; `Gotta say, some of the music is pretty good though` |
+| Dead Cells: 1:29 for elite fights | RIGHT. | `Elite Fight`, used in `Elite enemies' fight`, `01:29` |
+| Dead Cells: small pieces for its shops | RIGHT. Three pieces. | `The Merchant`, `Shops (Skills)`, `02:08`; `Weapon Merchant`, `Shops (Weapons)`, `01:04`; `Food Merchant`, `Shops (Food)`, `01:04` |
+| Dead Cells: a track per area, separate boss pieces | RIGHT. In the first 25 rows the area tracks run 03:40 to 06:51 and each boss has its own piece (`Conjunctivius's fight` 03:56, `The Time Keeper's fight` 03:39, `Hand of the King's fight` 06:21). The page says of itself `This wiki is no longer being updated`. | as quoted |
+| Vampire Survivors: each stage its own named track | RIGHT, with two overrides the page adds. | `By default, when the player visits a stage, the music track of that stage will be played, unless if their selected character has their own music track`; `if the player has collected the Magic Banger and manually selected a different track, that track will be played` |
+| Halls of Torment: one track per area, each 6 to 8 minutes, a camp piece, a lord-battle piece of 1:41 | RIGHT. Exact: six area tracks of 5:56 to 8:05. | `Campfire` 4:05; `Haunted Caverns` 7:25; `Ember Grounds` 8:01; `Forgotten Viaduct` 8:05; `Frozen Depths` 6:47; `Chambers of Dissonance` 7:35; `The Vault` 5:56; `Lord Battle` 1:41 |
+| Hades: a small playlist per area | RIGHT. | `I have essentially a playlist of up to four pieces for the first three biomes and then Styx is always the same music.` |
+| Hades: drops the drums when a room is cleared | RIGHT. | `When you defeat the last enemy, you're hearing whatever that arrangement was but without the drums.` |
+| `A 4 minute track would play about 26 times in that land` | RIGHT as arithmetic. MEASURED: 105 / 4 = 26.25. The 105 minutes is the plan's number; I did not check it. | |
+
+## c. Sentences that a page I read contradicts
+
+1. `That needs music made in layers, which bought tracks do not have`. CONTRADICTED for one large library. STATED: `Every track in the Epidemic Sound catalog features stems, typically covering melody, instruments, bass, and drums.` ([Epidemic Sound, what is a stem splitter](https://www.epidemicsound.com/blog/what-is-a-stem-splitter/)); its tools page says `Almost every track in the catalog has four stems` ([Epidemic Sound, tools](https://www.epidemicsound.com/tools/)). PROPOSAL: write `which most bought tracks do not have`, and add one line under What to check: if the site offers the separate layers of a track (stems), take them too. Whether the plan then uses them is the Planner's call, not mine.
+2. `The pattern they share: one track per land, one or two fight pieces shared by all lands`. Half right. Halls of Torment (one piece) and Survivor.io (two) share them. Dead Cells, on the page Partner cites, has a piece for each boss. Two more games of the family have a boss piece for each area: Chronicon: Survivors, 13 tracks (`Castle Courtyard - Level`, `Castle Courtyard - Boss`, and so on for six areas, [SteamDB, Chronicon: Survivors soundtrack](https://steamdb.info/app/3089240/info/)), and Soulstone Survivors, 29 tracks, where the names pair an area with its lords (`The Scorching Valley`, `The Lords of the Valley`, and so on; that list does not say where each plays, the pairing is my reading of the names, [SteamDB, Soulstone Survivors soundtrack](https://steamdb.info/app/2202970/)). PROPOSAL: write that the pattern is one track per land, fight music apart from it, one calm piece for the menus. The 13 need no change for this.
+3. The Survivor.io link text and the count of its pieces: see b.
+4. Search words that fail, from a: `swamp`, `anvil`, `twilight`, `homecoming`, `sacred`, `drone`, `war march`; and on none of the six lists: `pagan`, `temple`, `menu`, `journey`, `viol`, `sinister`, `bleak`, `dread`, `murky`, `heroic`.
+5. House style only: the document holds a page's words in double quotation marks (the muzak line); our rule keeps those marks for Brandon's words.
+
+Not a contradiction, new support for the route he chose (STATED; use or leave): games of this family have shipped on bought music. The maker of 10 Minutes Till Dawn, the free first version of 20 Minutes Till Dawn: `It's from a popular royalty-free music pack so I'm sure many devs have used it` ([flanne on itch.io](https://itch.io/post/5922818)). Players of Death Must Die: `Soundtrack is indeed a paid asset as stated previously.` ([Steam discussion of Death Must Die](https://steamcommunity.com/app/2334730/discussions/0/4035852333645775810/)). Brotato, by a third party's reading of its files: `The music is six licensed tracks from a stock library` ([Game Design Lab, Brotato content inventory](https://teemo.dev/game-design/brotato/systems/content-inventory-and-unused-data/)).
+
+## What is missing from this first pass
+
+- The sounds-like pointers (D), the loop facts (E) and the number (F). They follow in MUSIC-ADDITIONS.md.
+- The search words were tested for counts and related tags only on Pixabay. On Artlist, Epidemic Sound, Uppbeat, AudioJungle and Incompetech I read the tag lists and did not run each search.
+- Nobody here can hear. Whether the tracks a search brings fit the vibe is UNKNOWN until Brandon listens.
+
+
+WHAT I ASK YOU TO CHANGE IN THE FINAL VERSION (Project Planner; each is small, and the 13 places and their order stand)
+1. Search words: give him the USE words of mail 1 for each place. Drop the words under OUT. Add the three helps on the sites: tick no vocals, use the tempo box, look for a looped version.
+2. The sentence on layers (c.1): write that most bought tracks do not have them, and add one line under What to check: if the site offers the separate layers of a track (stems), download them with the track. Nothing in the plan needs them; they cost him nothing to keep, and they are what a later change of the music inside a land would be made from.
+3. The pattern sentence (c.2): one track per land, fight music apart from it, one calm piece for the menus. Not: one or two fight pieces shared by all lands.
+4. Survivor.io (b): a fan's list of its music has 16 entries, among them a main background piece, ten mission tracks and two boss pieces. Not: the track list of its soundtrack, and not 13.
+5. The muzak line: a player's words are a page's words, so code marks or plain words, not double quotation marks.
+6. Win and Loss, again, since version 2 still had 15 to 40 and 10 to 30 seconds: the Victory and the Defeat screen stay open while the player reads the results, so each wants a calm piece of 1 minute or more, or a shorter one that can repeat. game-plan/SOUND.md, section 7, now says so, and says no tolling bell and no chime tune (its 4.1, point 6: bells are sounds of lands 3 and 8).
+7. Nordic words (place 10): warn him that the first results hold chanting; instrumental only.
+
+WHAT IS STILL TO COME FROM THE HELPER, and when: sounds-like pointers, the loop facts and its word on the number 13. I pass them only if they change something in your document; the helper's early word is that nothing it read speaks against 13.
+
+WHERE IT GOES IN THE KIT: when you mail me the text as Brandon got it, I point to it in my chat and lay its places in the kit (sound.musicFiles of the config names his files as they come; game-plan/SOUND.md section 7 already holds the 13 places, the six extras in your order, and what plays where he supplies no file). One more thing settled in the plan from your version 2: music under Pause turns down 6 dB and stays on (SOUND.md 5.6, as your proposal, taken by me).

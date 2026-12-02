@@ -332,15 +332,15 @@
    "step": "1 rows",
    "id": "LR478",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 635",
-   "why": "5157 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 636",
+   "why": "5868 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR479",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 636",
+   "where": "game-plan/LEAD-RULINGS.md line 637",
    "why": "5494 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -348,7 +348,7 @@
    "step": "1 rows",
    "id": "LR480",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 637",
+   "where": "game-plan/LEAD-RULINGS.md line 638",
    "why": "7817 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -356,7 +356,7 @@
    "step": "1 rows",
    "id": "LR481",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 638",
+   "where": "game-plan/LEAD-RULINGS.md line 639",
    "why": "6148 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -364,7 +364,7 @@
    "step": "1 rows",
    "id": "LR482",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 639",
+   "where": "game-plan/LEAD-RULINGS.md line 640",
    "why": "2169 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -372,7 +372,7 @@
    "step": "1 rows",
    "id": "LR483",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 640",
+   "where": "game-plan/LEAD-RULINGS.md line 641",
    "why": "1230 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -380,7 +380,7 @@
    "step": "1 rows",
    "id": "LR484",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 641",
+   "where": "game-plan/LEAD-RULINGS.md line 642",
    "why": "6052 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -388,7 +388,7 @@
    "step": "1 rows",
    "id": "LR485",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 642",
+   "where": "game-plan/LEAD-RULINGS.md line 643",
    "why": "11292 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -396,7 +396,7 @@
    "step": "1 rows",
    "id": "LR486",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 643",
+   "where": "game-plan/LEAD-RULINGS.md line 644",
    "why": "2793 characters",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -404,15 +404,15 @@
    "step": "1 rows",
    "id": "LR487",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 644",
-   "why": "2904 characters; whole in game-plan/rulings/LR487.md (77158 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 645",
+   "why": "3254 characters; whole in game-plan/rulings/LR487.md (79865 characters)",
    "src": "reports/board_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR488",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 645",
+   "where": "game-plan/LEAD-RULINGS.md line 646",
    "why": "8064 characters",
    "src": "reports/board_rows_writer/close/rows.md"
   },
@@ -420,15 +420,15 @@
    "step": "1 rows",
    "id": "LR489",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 646",
-   "why": "2529 characters; whole in game-plan/rulings/LR489.md (101216 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 647",
+   "why": "2709 characters; whole in game-plan/rulings/LR489.md (131041 characters)",
    "src": "reports/menu_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR490",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 647",
+   "where": "game-plan/LEAD-RULINGS.md line 648",
    "why": "2889 characters; whole in game-plan/rulings/LR490.md (31432 characters)",
    "src": "reports/run_rows_writer/close/rows.md"
   },
@@ -436,191 +436,191 @@
    "step": "1 rows",
    "id": "LR491",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 648",
-   "why": "2906 characters; whole in game-plan/rulings/LR491.md (71482 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 649",
+   "why": "3659 characters; whole in game-plan/rulings/LR491.md (264435 characters)",
    "src": "reports/marks_kit_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR492",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 649",
-   "why": "7194 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 650",
+   "why": "7629 characters",
    "src": "reports/hud_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR493",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 650",
-   "why": "7522 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 651",
+   "why": "11980 characters",
    "src": "reports/level_up_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR494",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 651",
-   "why": "9204 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 652",
+   "why": "11767 characters",
    "src": "reports/chest_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR495",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 652",
-   "why": "7721 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 653",
+   "why": "11985 characters",
    "src": "reports/evolve_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR496",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 653",
-   "why": "6986 characters",
-   "src": "reports/boss_layout_writer/close/row.md"
+   "where": "game-plan/LEAD-RULINGS.md line 654",
+   "why": "2042 characters; whole in game-plan/rulings/LR496.md (15153 characters)",
+   "src": "reports/boss_layout_writer/close/row_summary.md"
   },
   {
    "step": "1 rows",
    "id": "LR497",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 654",
-   "why": "6979 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 655",
+   "why": "8592 characters",
    "src": "reports/lessons_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR498",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 655",
-   "why": "7204 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 656",
+   "why": "8595 characters",
    "src": "reports/pause_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR499",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 656",
-   "why": "7064 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 657",
+   "why": "7613 characters",
    "src": "reports/results_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR500",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 657",
-   "why": "6985 characters",
-   "src": "reports/title_layout_writer/close/row.md"
+   "where": "game-plan/LEAD-RULINGS.md line 658",
+   "why": "2228 characters; whole in game-plan/rulings/LR500.md (27930 characters)",
+   "src": "reports/title_layout_writer/close/row_summary.md"
   },
   {
    "step": "1 rows",
    "id": "LR501",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 658",
-   "why": "8428 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 659",
+   "why": "11937 characters",
    "src": "reports/world_map_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR502",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 659",
-   "why": "10389 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 660",
+   "why": "11994 characters",
    "src": "reports/land_view_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR503",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 660",
-   "why": "6981 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 661",
+   "why": "10605 characters",
    "src": "reports/loadout_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR504",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 661",
-   "why": "9198 characters",
-   "src": "reports/stable_layout_writer/close/row.md"
+   "where": "game-plan/LEAD-RULINGS.md line 662",
+   "why": "1829 characters; whole in game-plan/rulings/LR504.md (19136 characters)",
+   "src": "reports/stable_layout_writer/close/row_summary.md"
   },
   {
    "step": "1 rows",
    "id": "LR505",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 662",
-   "why": "11041 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 663",
+   "why": "11974 characters",
    "src": "reports/upgrades_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR506",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 663",
-   "why": "7004 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 664",
+   "why": "7186 characters",
    "src": "reports/store_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR507",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 664",
-   "why": "7075 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 665",
+   "why": "7171 characters",
    "src": "reports/codex_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR508",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 665",
-   "why": "6978 characters",
-   "src": "reports/settings_layout_writer/close/row.md"
+   "where": "game-plan/LEAD-RULINGS.md line 666",
+   "why": "1438 characters; whole in game-plan/rulings/LR508.md (13211 characters)",
+   "src": "reports/settings_layout_writer/close/row_summary.md"
   },
   {
    "step": "1 rows",
    "id": "LR509",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 666",
-   "why": "6993 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 667",
+   "why": "11451 characters",
    "src": "reports/saves_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR510",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 667",
-   "why": "9455 characters",
+   "where": "game-plan/LEAD-RULINGS.md line 668",
+   "why": "11994 characters",
    "src": "reports/ending_layout_writer/close/row.md"
   },
   {
    "step": "1 rows",
    "id": "LR511",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 668",
-   "why": "2426 characters; whole in game-plan/rulings/LR511.md (30936 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 669",
+   "why": "3480 characters; whole in game-plan/rulings/LR511.md (606054 characters)",
    "src": "reports/part8_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR512",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 669",
-   "why": "2383 characters; whole in game-plan/rulings/LR512.md (25244 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 670",
+   "why": "3086 characters; whole in game-plan/rulings/LR512.md (44996 characters)",
    "src": "reports/part8_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR513",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 670",
-   "why": "2096 characters; whole in game-plan/rulings/LR513.md (74598 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 671",
+   "why": "2190 characters; whole in game-plan/rulings/LR513.md (87941 characters)",
    "src": "reports/run_rows_writer/close/rows.md"
   },
   {
    "step": "1 rows",
    "id": "LR514",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 671",
+   "where": "game-plan/LEAD-RULINGS.md line 672",
    "why": "2211 characters; whole in game-plan/rulings/LR514.md (12667 characters)",
    "src": "reports/plan_assembler/lr514/row.md"
   },
@@ -628,9 +628,25 @@
    "step": "1 rows",
    "id": "LR515",
    "fate": "laid",
-   "where": "game-plan/LEAD-RULINGS.md line 672",
-   "why": "2402 characters; whole in game-plan/rulings/LR515.md (22613 characters)",
+   "where": "game-plan/LEAD-RULINGS.md line 673",
+   "why": "2744 characters; whole in game-plan/rulings/LR515.md (40474 characters)",
    "src": "reports/run_rows_writer/close/rows.md"
+  },
+  {
+   "step": "1 rows",
+   "id": "LR516",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 674",
+   "why": "2548 characters; whole in game-plan/rulings/LR516.md (34634 characters)",
+   "src": "reports/run_rows_writer/close/rows.md"
+  },
+  {
+   "step": "1 rows",
+   "id": "LR517",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 675",
+   "why": "10041 characters",
+   "src": "reports/packs_layout_writer/close/row.md"
   },
   {
    "step": "1 head",
@@ -2252,13 +2268,37 @@
    "step": "3 notes",
    "id": "N-run-23",
    "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 555 (LR432)",
+   "why": "head",
+   "src": "run_rows_writer/close/notes.json"
+  },
+  {
+   "step": "3 notes",
+   "id": "N-run-24",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 504 (LR381)",
+   "why": "head",
+   "src": "run_rows_writer/close/notes.json"
+  },
+  {
+   "step": "3 notes",
+   "id": "N-run-25",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 533 (LR410)",
+   "why": "head",
+   "src": "run_rows_writer/close/notes.json"
+  },
+  {
+   "step": "3 notes",
+   "id": "N-run-26",
+   "fate": "laid",
    "where": "game-plan/LEAD-RULINGS.md line 182 (LR125)",
    "why": "head, after 2 note(s) already there",
    "src": "run_rows_writer/close/notes.json"
   },
   {
    "step": "3 notes",
-   "id": "N-run-24",
+   "id": "N-run-27",
    "fate": "laid",
    "where": "game-plan/LEAD-RULINGS.md line 328 (LR241)",
    "why": "head",
@@ -2642,6 +2682,14 @@
   },
   {
    "step": "3 notes",
+   "id": "N-marks_kit-06",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 593 (LR470)",
+   "why": "head",
+   "src": "marks_kit_rows_writer/close/notes.json"
+  },
+  {
+   "step": "3 notes",
    "id": "N-part8-01",
    "fate": "laid",
    "where": "game-plan/LEAD-RULINGS.md line 184 (LR127)",
@@ -2850,10 +2898,18 @@
   },
   {
    "step": "3 notes",
+   "id": "N-part8-27",
+   "fate": "laid",
+   "where": "game-plan/LEAD-RULINGS.md line 553 (LR430)",
+   "why": "head",
+   "src": "part8_rows_writer/close/notes.json"
+  },
+  {
+   "step": "3 notes",
    "id": "N-own-01",
    "fate": "laid",
    "where": "game-plan/LEAD-RULINGS.md line 533 (LR410)",
-   "why": "head",
+   "why": "head, after 1 note(s) already there",
    "src": "P2C-144 (c) 76"
   },
   {
@@ -2900,24 +2956,24 @@
    "step": "3 new rows",
    "id": "G-LR499",
    "fate": "already true",
-   "where": "game-plan/LEAD-RULINGS.md line 656",
+   "where": "game-plan/LEAD-RULINGS.md line 657",
    "why": "the writer's row holds the words",
    "src": "P2C-144 (n) 94"
   },
   {
    "step": "3 new rows",
    "id": "G-LR487",
-   "fate": "laid",
-   "where": "game-plan/rulings/LR487.md:333, the last paragraph of the Ruling",
-   "why": "the writer's file does not hold the words",
+   "fate": "already true",
+   "where": "game-plan/rulings/LR487.md",
+   "why": "the writer's file holds the words",
    "src": "P2C-144 (e) 66"
   },
   {
    "step": "3 new rows",
    "id": "S-LR492",
-   "fate": "for the lead",
+   "fate": "already true",
    "where": "LR492",
-   "why": "the row does not say that it changes LR335 (the count on the seal, CB-LR335-1); nothing is laid",
+   "why": "the row names LR335",
    "src": "sheet"
   },
   {
@@ -2931,9 +2987,9 @@
   {
    "step": "3 new rows",
    "id": "S-LR495",
-   "fate": "for the lead",
+   "fate": "already true",
    "where": "LR495",
-   "why": "the row does not say that three or more ready changes keep the scroll of LR360 (P2C-144 (e) 65); nothing is laid",
+   "why": "the row names LR360",
    "src": "sheet"
   },
   {
@@ -3162,6 +3218,22 @@
   },
   {
    "step": "4 lists",
+   "id": "LR495-09",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-run.md",
+   "why": "",
+   "src": "evolve_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "LR495-10",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-run.md",
+   "why": "",
+   "src": "evolve_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
    "id": "LR496-01",
    "fate": "laid",
    "where": "game-plan/SCREENS-run.md",
@@ -3235,6 +3307,14 @@
   {
    "step": "4 lists",
    "id": "LR496-10",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-run.md",
+   "why": "",
+   "src": "boss_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "LR496-11",
    "fate": "laid",
    "where": "game-plan/SCREENS-run.md",
    "why": "",
@@ -3714,6 +3794,14 @@
   },
   {
    "step": "4 lists",
+   "id": "LR500-07",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-menus.md",
+   "why": "",
+   "src": "title_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
    "id": "LR501-01",
    "fate": "laid",
    "where": "game-plan/SCREENS-menus.md",
@@ -3787,6 +3875,14 @@
   {
    "step": "4 lists",
    "id": "LR502-06",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-menus.md",
+   "why": "",
+   "src": "land_view_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "LR502-07",
    "fate": "laid",
    "where": "game-plan/SCREENS-menus.md",
    "why": "",
@@ -3978,6 +4074,14 @@
   },
   {
    "step": "4 lists",
+   "id": "LR506-10",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-menus.md",
+   "why": "",
+   "src": "store_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
    "id": "LR507-01",
    "fate": "laid",
    "where": "game-plan/SCREENS-menus.md",
@@ -3987,6 +4091,14 @@
   {
    "step": "4 lists",
    "id": "LR507-02",
+   "fate": "laid",
+   "where": "game-plan/SCREENS-menus.md",
+   "why": "",
+   "src": "codex_layout_writer/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "LR507-03",
    "fate": "laid",
    "where": "game-plan/SCREENS-menus.md",
    "why": "",
@@ -4962,6 +5074,542 @@
   },
   {
    "step": "4 lists",
+   "id": "TX-115",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-116",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-117",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-118",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-119",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-120",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-121",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-122",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-123",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-124",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-125",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-exact-rules.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-126",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-127",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-128",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-129",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-130",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-131",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-132",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-133",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-134",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-135",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-136",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-137",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-138",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-139",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-140",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-141",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-142",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-143",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-144",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-145",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-146",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-147",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-148",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-149",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-150",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-151",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-152",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-153",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-154",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-155",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-156",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-157",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-158",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-159",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-160",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-161",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-162",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-163",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-164",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-165",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-166",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-167",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-168",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-169",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-170",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-171",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-172",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-173",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-174",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-176",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-177",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-178",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-179",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-settings.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-180",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-settings.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-181",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-settings.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
+   "id": "TX-182",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md",
+   "why": "",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
+   "step": "4 lists",
    "id": "LR497-11",
    "fate": "laid",
    "where": "game-plan/SCREENS-run.md:889",
@@ -4977,12 +5625,28 @@
    "src": "store_layout_writer/close/edits.json"
   },
   {
+   "step": "4 lists",
+   "id": "TX-175",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-text.md:289",
+   "why": "laid whole as its list has it, by the lead's answer of 11:53 AM MT, Dec 2, 2026 (point 2): both notes stand in the note cell of `run.ctrl.lost_body`, TX-175's first; the shared check had named it for its overlap with ST-019",
+   "src": "text_tools_builder/close/edits.json"
+  },
+  {
    "step": "5 stores",
    "id": "STORES.md",
    "fate": "laid",
    "where": "game-plan/STORES.md",
-   "why": "a new file, 855 lines, 183297 characters",
+   "why": "a new file, 946 lines, 215137 characters",
    "src": "store_plan_writer/STORES.md"
+  },
+  {
+   "step": "5 stores",
+   "id": "PACKS.md",
+   "fate": "laid",
+   "where": "game-plan/PACKS.md",
+   "why": "a new file, 449 lines, 79657 characters",
+   "src": "store_plan_writer/PACKS.md"
   },
   {
    "step": "5 stores",
@@ -5132,8 +5796,8 @@
    "step": "5 stores",
    "id": "ST-019",
    "fate": "laid",
-   "where": "game-plan/GAME-PLAN-text.md",
-   "why": "",
+   "where": "game-plan/GAME-PLAN-text.md:289",
+   "why": "laid by hand after TX-175, by the lead's answer of 11:53 AM MT, Dec 2, 2026 (point 2): its note stands in the same cell after TX-175's note, a full stop and a blank between them (the join is the assembler's)",
    "src": "store_plan_writer/edits.json"
   },
   {
@@ -5185,6 +5849,22 @@
    "src": "store_plan_writer/edits.json"
   },
   {
+   "step": "5 stores",
+   "id": "ST-026",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-settings.md",
+   "why": "",
+   "src": "store_plan_writer/edits.json"
+  },
+  {
+   "step": "5 stores",
+   "id": "ST-027",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-catalogue.md",
+   "why": "",
+   "src": "store_plan_writer/edits.json"
+  },
+  {
    "step": "6 pointers",
    "id": "O-1",
    "fate": "laid",
@@ -5196,7 +5876,7 @@
    "step": "6 pointers",
    "id": "O-2",
    "fate": "laid",
-   "where": "game-plan/GAME-PLAN-text.md:384",
+   "where": "game-plan/GAME-PLAN-text.md:393",
    "why": "after the words of TX-049",
    "src": "P2C-146 (g) by P2C-144 (o)"
   },
@@ -5215,6 +5895,318 @@
    "where": "game-plan/GAME-PLAN-settings.md:303",
    "why": "the line of the remappable actions (line 234 at the commit of the rows) wrote `Turn Plinth Left, Turn Plinth Right`; LR504 rules that it changes with the two keys, and no edit list holds the change",
    "src": "P2C-144 71; LR504 (P2C-85 (e))"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P13",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P14",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P15",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P16",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P17",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P18",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P19",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P20",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P21",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P22",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P23",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S11",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S12",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S13",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S14",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S15",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S16",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S17",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S18",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G13",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G14",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G15",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G16",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G17",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G18",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G19",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "R06",
+   "fate": "laid",
+   "where": "README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "R07",
+   "fate": "laid",
+   "where": "README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "R08",
+   "fate": "laid",
+   "where": "README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "R09",
+   "fate": "laid",
+   "where": "README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P24",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P25",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P26",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "P27",
+   "fate": "laid",
+   "where": "PLAN.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S19",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S20",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "S21",
+   "fate": "laid",
+   "where": "game-plan/GAME-PLAN-systems.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G20",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
+  },
+  {
+   "step": "7 record 2",
+   "id": "G21",
+   "fate": "laid",
+   "where": "game-plan/README.md",
+   "why": "",
+   "src": "plan_record_integrator/close/edits.json"
   }
  ],
  "counts": {
@@ -5225,7 +6217,7 @@
    "laid": 3
   },
   "1 rows": {
-   "laid": 38
+   "laid": 40
   },
   "2 taken": {
    "already true": 1,
@@ -5246,43 +6238,49 @@
    "laid": 2
   },
   "3 notes": {
-   "laid": 97,
+   "laid": 102,
    "left out": 1
   },
   "3 note changes": {
    "laid": 5
   },
   "3 new rows": {
-   "already true": 2,
-   "laid": 1,
-   "for the lead": 2
+   "already true": 5
   },
   "4 lists": {
-   "laid": 255
+   "laid": 330
   },
   "5 stores": {
-   "laid": 26
+   "laid": 29
   },
   "6 pointers": {
    "laid": 4
+  },
+  "7 record 2": {
+   "laid": 39
   }
  },
  "rows": {
-  "first_line": 635,
-  "last_line": 672,
+  "first_line": 636,
+  "last_line": 675,
   "files": [
    487,
    489,
    490,
    491,
+   496,
+   500,
+   504,
+   508,
    511,
    512,
    513,
    514,
-   515
+   515,
+   516
   ],
   "lens": {
-   "478": 5157,
+   "478": 5868,
    "479": 5494,
    "480": 7817,
    "481": 6148,
@@ -5291,35 +6289,37 @@
    "484": 6052,
    "485": 11292,
    "486": 2793,
-   "487": 2904,
+   "487": 3254,
    "488": 8064,
-   "489": 2529,
+   "489": 2709,
    "490": 2889,
-   "491": 2906,
-   "492": 7194,
-   "493": 7522,
-   "494": 9204,
-   "495": 7721,
-   "496": 6986,
-   "497": 6979,
-   "498": 7204,
-   "499": 7064,
-   "500": 6985,
-   "501": 8428,
-   "502": 10389,
-   "503": 6981,
-   "504": 9198,
-   "505": 11041,
-   "506": 7004,
-   "507": 7075,
-   "508": 6978,
-   "509": 6993,
-   "510": 9455,
-   "511": 2426,
-   "512": 2383,
-   "513": 2096,
+   "491": 3659,
+   "492": 7629,
+   "493": 11980,
+   "494": 11767,
+   "495": 11985,
+   "496": 2042,
+   "497": 8592,
+   "498": 8595,
+   "499": 7613,
+   "500": 2228,
+   "501": 11937,
+   "502": 11994,
+   "503": 10605,
+   "504": 1829,
+   "505": 11974,
+   "506": 7186,
+   "507": 7171,
+   "508": 1438,
+   "509": 11451,
+   "510": 11994,
+   "511": 3480,
+   "512": 3086,
+   "513": 2190,
    "514": 2211,
-   "515": 2402
+   "515": 2744,
+   "516": 2548,
+   "517": 10041
   }
  },
  "settings_names": [
@@ -5467,12 +6467,30 @@
   },
   {
    "id": "N-run-23",
+   "row": "LR432",
+   "note": "(Read with LR515 of Dec 1, 2026 (P2C-161 (d)) and LR506 (P2C-163 (c)): where the cut row cannot show a third of its height with the rows 6% lower or less, whole rows fill the window and the scroll bar alone says there is more; there is never a bare band under the last whole row.)",
+   "gone": []
+  },
+  {
+   "id": "N-run-24",
+   "row": "LR381",
+   "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c)): in a build with the setting `packs` on, Main has a fourth door, `PACKS`, after `STORE`, `STABLE` and `CODEX`, which keep their places; with the setting off, as in the showcase build, the three doors stand as here.)",
+   "gone": []
+  },
+  {
+   "id": "N-run-25",
+   "row": "LR410",
+   "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c), with P2C-189 (d)): in a build with the setting `packs` on, `PACKS` is one of the doors that buy on Main and is shown disabled in the read-only second tab with the others.)",
+   "gone": []
+  },
+  {
+   "id": "N-run-26",
    "row": "LR125",
    "note": "(Read with LR515 of Dec 1, 2026: the sizes of this row are those of the reference window; in a real window each is multiplied by the window's scale.)",
    "gone": []
   },
   {
-   "id": "N-run-24",
+   "id": "N-run-27",
    "row": "LR241",
    "note": "(Read with LR515 of Dec 1, 2026: the sizes of this row are those of the reference window; in a real window each is multiplied by the window's scale.)",
    "gone": []
@@ -5724,6 +6742,12 @@
    "gone": []
   },
   {
+   "id": "N-marks_kit-06",
+   "row": "LR470",
+   "note": "(Changed by LR491 (18)(d) of Dec 1, 2026 (P2C-182 (d)), for the recoloured head: it takes its hue and chroma from EN18-4's head, and its lightness is laid onto the lightness of EN18-4's head by quantiles (version 2's recipe, 21 quantiles). This row's reason stands and is why: `The danger colour is one colour everywhere`, and a median alone does not make two heads one colour. Version 2 stands on both moments of AT22-5; version 3, which is this row's recipe as it was worded, done faithfully, is not taken.)",
+   "gone": []
+  },
+  {
    "id": "N-part8-01",
    "row": "LR127",
    "note": "(Read with LR512 (3)(f) of Dec 1, 2026: the value of `menu.store.achievement_task` keeps the painted form, the task, a middle dot and the count, as `Win all 80 levels. • 9 of 80`, with no-break spaces after the dot and inside the count.)",
@@ -5880,6 +6904,12 @@
    "gone": []
   },
   {
+   "id": "N-part8-27",
+   "row": "LR430",
+   "note": "(Read with LR511 (17)(ae) of Dec 1, 2026: point (1) is amended for every screen that carries the tag, not the Store alone: a thing is NEW from the moment it is revealed, won or granted until it has stood whole in view once in its own place, a tile in its tab or a row in its list, and a focus or a tap on it counts as that; the tag keeps its place until that tab is left or the screen is closed, and on a row it stands at the upper right corner, never on the thing's picture nor on its name.)",
+   "gone": []
+  },
+  {
    "id": "N-own-01",
    "row": "LR410",
    "note": "(Changed by LR500 (P2C-111) for M33's draft.)",
@@ -5920,25 +6950,26 @@
   "hud_layout_writer/close/edits.json": 7,
   "level_up_layout_writer/close/edits.json": 6,
   "chest_layout_writer/close/edits.json": 7,
-  "evolve_layout_writer/close/edits.json": 8,
-  "boss_layout_writer/close/edits.json": 10,
+  "evolve_layout_writer/close/edits.json": 10,
+  "boss_layout_writer/close/edits.json": 11,
   "lessons_layout_writer/close/edits.json": 12,
   "pause_layout_writer/close/edits.json": 30,
   "results_layout_writer/close/edits.json": 12,
-  "title_layout_writer/close/edits.json": 6,
+  "title_layout_writer/close/edits.json": 7,
   "world_map_layout_writer/close/edits.json": 4,
-  "land_view_layout_writer/close/edits.json": 6,
+  "land_view_layout_writer/close/edits.json": 7,
   "loadout_layout_writer/close/edits.json": 8,
   "stable_layout_writer/close/edits.json": 7,
   "upgrades_layout_writer/close/edits.json": 1,
-  "store_layout_writer/close/edits.json": 8,
-  "codex_layout_writer/close/edits.json": 2,
+  "store_layout_writer/close/edits.json": 9,
+  "codex_layout_writer/close/edits.json": 3,
   "settings_layout_writer/close/edits.json": 3,
   "saves_layout_writer/close/edits.json": 1,
   "ending_layout_writer/close/edits.json": 3,
-  "text_tools_builder/close/edits.json": 114
+  "packs_layout_writer/close/edits.json": 0,
+  "text_tools_builder/close/edits.json": 182
  },
- "store": 25,
+ "store": 27,
  "record": 39,
- "record2": 0
+ "record2": 39
 }

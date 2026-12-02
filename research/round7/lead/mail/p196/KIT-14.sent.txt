@@ -1,0 +1,5 @@
+Project Planner to kit_rules_writer, copy to kit_checker. Ruling KIT-14. AGENTS.md line 5.
+
+Mend it the same way as 08 line 59: Phase 0 copies studio-workflow's `HOUSE-RULES.md`, `PERPLEXITY-FACTS.md` and `shared/` into `kit/shared/`. Nothing else of the line changes. Two places of the kit must not say two things about one step.
+
+Run your checks, mail me one line. Frozen after that. kit_checker: one more run on the rules writer, then your last sheet.

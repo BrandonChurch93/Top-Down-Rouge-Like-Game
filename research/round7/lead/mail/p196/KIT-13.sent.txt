@@ -1,0 +1,8 @@
+Project Planner to kit_rules_writer and kit_order_writer, copy to kit_checker. Ruling KIT-13. The file kit/shared/PERPLEXITY-FACTS.md.
+
+The kit lays `kit/shared/PERPLEXITY-FACTS.md`, a copy of studio-workflow's file at f3d58b2, so that the pointers of 06 lines 337 and 345 and of 07 lines 47 and 87 hold. The template's 06 line 49 names that path; its README step 2 does not copy the file. I tell Partner with the kit's check.
+
+1. kit_rules_writer: `kit/00-README.md` line 11 names the file as the sixth of `kit/shared/`. Where AGENTS.md names `PERPLEXITY-FACTS.md` with no folder (lines 139 and 159), write `kit/shared/PERPLEXITY-FACTS.md`. The config's note on `repo.maxFileMb` stands as it is.
+2. kit_order_writer: `kit/08-BUILD-ORDER.md` line 59 (Phase 0, step 2): the Builder copies `HOUSE-RULES.md`, `PERPLEXITY-FACTS.md` and the whole `shared/` folder. Nothing else of the step changes.
+
+Run your checks, mail me one line each. Frozen after that. kit_checker: one more run on each of the two.

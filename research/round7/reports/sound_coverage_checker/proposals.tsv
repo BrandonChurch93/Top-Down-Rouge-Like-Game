@@ -1,0 +1,17 @@
+test	count	ids	basis
+5.9 cue that carries meaning (boss warning, hurt, save failed, Collect) with more than one take	0		STATED GAME-PLAN-systems.md line 608 `are the same every time`
+5.9 cue that carries meaning and is not `must`	0		the same line; 5.9
+5.2 take counts in the text that differ from cues.tsv	0		MEASURED on cues.tsv of the same build
+5.2 cue with more takes than 5 (the rule: up to 5)	2	M010 (6); B001 (7)	SOUND.md 5.2; BRIEF.md line 56 decision 4 has `up to 3`
+5.4 `no sound for a tick of damage`: cue whose name or moment is a tick of damage	0		SOUND.md 5.4
+5.6 `no music track holds a horn`: music or stinger row of group S that names a horn	0		SOUND.md 5.6
+5.6 `before a lord there is no horn`: war horn row whose moment says it plays before the lord	0		SOUND.md 5.6 against its own rows
+5.7 setting key named in section 5 that is not in GAME-PLAN-settings.md	0		keys looked for: audio_master_pct, audio_music_pct, audio_mute_background, audio_sfx_pct, gamepad_vibration
+5.7 `Stingers follow Music volume`: `must` rows of group S that are one-shots under 6 s (heard or lost with the Music slider)	0		counted only while section 5 holds the words `Stingers follow Music volume`; STATED players of Survivor.io keep `Background music off, sound effects on.` (PRACTICE.md line 207)
+4.1 rule 6: row whose description names a bell and whose body is not in the table of bells (the rule says `No other sound of the list is a bell`)	0		MEASURED on sounds_like; a simile (`bell-like`, `like ... bells`) and `no bell` are not counted; bodies of the table: Coven Mire-Witch; Drowned Bell-Captain; Drowned Colossus; The Ashen Monarch; Giant Redcap Cutthroat; Armillary Countess; The Gloaming Queen; Arbiter of Rays; Chime Caller; Seraph of the Long Watch; Judicator of the Gate; Hierarch of the Host; the menu's new-thing sound and the sound of a weapon that can evolve; Thunder Bell; Doom Bell; an evolution, and the flash of Radiant Glory
+4.1 rule 6: name in the table of bells that stands nowhere in the plan files (game-plan/*.md, top folder)	0		MEASURED: looked for in every .md of game-plan/ and in the names of cues.tsv
+coverage.tsv: row with no cue id (classed `no sound file, a rule of play`) whose own note says a family row or take plays	0		MEASURED on coverage.tsv, columns cue_ids and note
+5.9 `Every sound in this file doubles something that is drawn`: row that plays `At random gaps`	0		SOUND.md 5.9
+5.9 rows whose picture the file itself says no run screen shows (11.2: lance couched, Bulwark block and recharge)	2	W026; W027	SOUND.md 11.2 point 3
+plan line that names the older list as the sound list	1	GAME-PLAN-systems.md line 784	the plan, to be changed when SOUND.md is taken up
+11.3 count of the gaps of 11.2 that differs from the list of 11.2	0		MEASURED on SOUND.md

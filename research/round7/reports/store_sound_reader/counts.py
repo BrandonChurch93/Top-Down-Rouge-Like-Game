@@ -15,6 +15,7 @@ table('rows by tier', lambda r: r['tier'], ['must', 'should', 'could'])
 table('rows by how_often', lambda r: r['how_often'], ['constant', 'many per second', 'per second', 'per minute', 'per run', 'rare'])
 fam = [r for r in rows if r['members'].strip()]
 out.append('family rows (rows with a members cell that is not empty): %d' % len(fam))
+out.append('of these, rows whose members cell holds more than one name: %d' % sum(1 for r in fam if len([m for m in r['members'].split(';') if m.strip()]) > 1))
 names = [m.strip() for r in fam for m in r['members'].split(';') if m.strip()]
 out.append('names in all members cells: %d' % len(names))
 out.append('different names in all members cells: %d' % len(set(names)))

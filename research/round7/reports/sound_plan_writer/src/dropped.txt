@@ -1,0 +1,5 @@
+RUN:14 | the counters of the HUD are silent (lead, 11:18 AM); the pickup and hurt sounds already mark them
+RUN:47 | the run reader proposes silence: a loop under a resting card tires quickly
+LND:62 | the false copy appears in silence (lead, 11:18 AM); its pop has a sound
+RID:90 | the readers propose silence: a loop under a resting card tires quickly and would sit under the button sound
+ENM:113 | the false copy appears in silence (lead, 11:18 AM); its pop has a sound

@@ -1,0 +1,10 @@
+Kit: the build kit for Dusk Knight
+
+AGENTS.md, kit/ and config/showcase.json, written from kit-template/ of
+studio-workflow at f3d58b2, with a copy of its HOUSE-RULES.md, shared/ and
+PERPLEXITY-FACTS.md in kit/shared/. references/approved/ holds the pictures
+Brandon's words approve, each with his words, the date and the line of
+PLAN.md, pinned in MANIFEST.sha256. The plan the kit is written from is
+commit 5cf695e2.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

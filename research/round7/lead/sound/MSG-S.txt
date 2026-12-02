@@ -1,0 +1,30 @@
+Sound: the plan's sound list, the music Brandon supplies, ruling LR518
+
+- New: game-plan/SOUND.md, the sound list of the game: 1,332 sound
+  effects in 1,966 takes, and 18 music tracks with 6 stingers; how
+  sound is made and played; the proposed ElevenLabs budget and the
+  order of spending; what is cut and what is still Brandon's. Its
+  lists and scripts are in game-plan/sound/, and every count and every
+  credit figure of the file is written by a script from them.
+- The music is supplied by Brandon and none is generated (his words of
+  Dec 2, 2026, 2:03 PM MT). game-plan/sound/MUSIC-PLAN.md is the copy
+  of the Music Plan that Partner sent him that afternoon.
+- He wants a test before he approves a whole budget (his words of
+  Dec 2, 2026, 2:00 PM MT). The test is the first batch of the list.
+  He has stated no number, and no credit is spent before he does.
+- PLAN.md: one section added at its end, his words of the afternoon of
+  Dec 2, 2026, and what they settle. Lines 1 to 1200 stand byte for
+  byte as at commit 5cf695e2.
+- game-plan/LEAD-RULINGS.md: row LR518, the sound. Row D56 of
+  game-plan/GAME-PLAN-systems.md points to SOUND.md. README.md and
+  game-plan/README.md say the stage as it is.
+- research/round7/: the records of the sound helpers and of the plan's
+  last assembly, and the lead's files since the kit was laid.
+
+Checks on this state: style_check.py and verify_quotes.py exit 0 on the
+changed files, and the six checks of game-plan/model/ exit 0. No sound
+has been made and no ElevenLabs call has been made.
+
+The kit's fixes after Partner's check follow in the next commit.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

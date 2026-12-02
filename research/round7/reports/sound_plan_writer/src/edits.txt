@@ -1,0 +1,60 @@
+# tiers by the lead's rulings of 11:15 and 11:18 AM
+LRD:24,26,28,33,43,45,47,51,61,63,65,67,71,79,81,83,85,87,89,100,102,104,106,108,110,121,123,125,127,129,131,141,143,145,149,151,153,163,165,167,169,171,175,177 | tier=should | why=lead, 11:18 AM: a strike that is not a signature is should; the element fallback is must
+LND:80 | name=Warning drum beat (two beats, at 1.0 s and 2.0 s; before a boss, a giant and a lord) | tier=must | takes=1
+RUN:20 | group=B
+STO:8 | tier=must
+RUN:16 | tier=must | name=A plain notice arrives (in a run, in the menus and on the pack pages)
+MNU:42,43,44 | tier=could
+MNU:45 | tier=must
+MNU:46,50 | tier=should
+MNU:47,51 | tier=could
+LND:99 | group=S | tier=must | name=Victory: the level is cleared and the panel arrives
+LND:103 | group=S | tier=must | name=Defeat: the run is lost and the panel arrives
+RUN:58 | tier=must | name=A run begins: the ride out
+# music tracks
+LND:64,65,66,67,68,69,70,71,82,94,95,100,104 | music=1
+MNU:45,46,47,50,51 | music=1
+LND:72,73,74,75,76,77,78,79 | tier=must | takes=1 | why=the plan names the horn (`one war horn of the land`) and two readers read it as one horn a land
+LND:30,33,36,39,42,45,48,51 | tier=must | why=the ring locking is must on the lord and boss sheets; the wall of the land is its sound
+LND:32,35,38,41,44,47,50,53 | tier=must | why=the ring breaking into gems is must on the lord and boss sheets; the wall of the land is its sound
+RID:65 | tier=must
+LRD:107 | sl=Lake ice singing under strain: two clear eerie ringing tones, one and then a second at a different pitch, each a long pure ping with a watery echo. Natural ice. No instrument, no voice, no music. | why=the leave-out sentence set apart
+RID:61 | sl=One short blast on a small cow horn, a single rough note that swells and stops, mid pitch and reedy, higher and much shorter than a war horn, in open air with a faint far echo. No melody, no voice, no music. | why=the low long war horn is the boss warning (plan line 59); this horn is made small and higher so that it is not taken for it
+WPN:19 | sl=A small ox horn blown once: a short hoarse note at mid pitch that breaks at once into a hard gust of freezing wind with fine ice grit hissing forward. Open air, one note only. No tune, no voice, no music. | why=rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+WPN:20 | sl=An older, cracked ox horn blown once: a short full note at mid pitch, a step below a small horn, that breaks into a heavier gust of winter wind and ends in a wide crackle of ice forming all at once. Open air, one note only. No tune, no voice, no music. | why=rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+WPN:77 | sl=A small hunting horn heard far off: one short high note, cut off, with a soft snap of a pennon. Distant, dry. One note only, no tune. No voice, no music. | why=rule 4 of SOUND.md 4.1: a horn that is not the boss warning is short, higher and small
+ELB:425 | sl=One held note on a small curled horn, high, thin, reedy and wavering, rising slightly, then cut. No voice, no music. | why=rule 4 of SOUND.md 4.1: a horn that is not the boss warning is higher and small
+LRD:7 | name=The opening begins: strike now (bosses, giants and lords) | tier=must | takes=1 | why=lead, 11:33 AM: one cue of meaning, must, one take; the body's own winded sound plays over it at should
+ELB:110 | when=The Runner's escape bar runs low: one tick each time the bar's clock steps, faster as the bar empties | sl=One dry tick of a wooden ratchet: a single short click of a pawl dropping on a wooden tooth, close. No voice, no music. | len=0.2 | takes=2 | tier=should | why=lead, 11:33 AM: one ratchet tick, two takes, should, played by the bar's clock
+ELB:10 | sl=One low soft note of a small bell, made as a layer that plays under the elite arrival sound and never alone. No voice, no music. | tier=could | why=lead, 11:33 AM: a layer, could
+ELB:158 | sl=Six quick beats on a small hide marching drum, tight and mid pitch, even, each with a short dry skin slap. No voice, no music. | why=the drum rule (lead, 11:33 AM): a drum of an attack is smaller, higher and fast
+ELB:77 | sl=One soft toll of a ship's bell of middle size heard as if under water, dull and wavering, at mid pitch, with a faint lap of water. No voice, no music. | why=the bell order of land 3: the witch rings the same middle bell on arrival as in her tell
+ELB:31 | sl=Three slow tolls of a ship's bell of middle size heard as if under water, dull and wavering, at mid pitch, evenly spaced. No voice, no music. | why=the bell order of land 3: the middle bell
+ELB:230 | sl=A great drowned bell strikes mud: one very deep dull bronze boom, the largest and lowest bell of this land, choked by water, with a heavy splash. No voice, no music. | why=the bell order of land 3: the largest and lowest
+ELB:69 | sl=A bronze halberd rings high as it is raised upright, then one slow toll of a large dark iron bell, low, flat and short, as it tips down. No voice, no music. | why=the bell order of land 8: the fourth of five, iron and not bronze
+ELB:491 | sl=One toll of a clear silver-toned bell of middle size, mid-high, bright and long, ringing out over an open terrace. No voice, no music. | why=the bell order of land 8: the middle bell, the only one with a long ring
+ELB:500 | sl=One struck note of a very large bronze bell, the deepest of this land, swelling a little, then damped by a hand. No voice, no music. | why=the bell order of land 8: the largest and lowest, always damped
+ELB:504 | sl=Six strokes of a very large bronze bell, the deepest of this land, slow and even, each damped before the next. No voice, no music. | why=the bell order of land 8: the largest and lowest, always damped
+ELB:99,100,101 | takes=3 | why=lead, 11:33 AM: three shared flinch sounds by body material, three takes each
+ELB:292 | sl=Two short blasts on a small curved bronze horn, thin and nasal, pitched well above a war horn, carried over open sand. No voice, no music. | why=the length has its own column
+ELB:109 | sl=A second large horn that joins under another horn already sounding and holds with it, slow and heavy, a step below it; made alone, as a layer. No voice, no music. | tier=could | why=lead, 11:33 AM: a layer, could; lead, 11:42 AM: no description but the eight war horns says war horn, long and low together
+ENM:94,95,96,97,98,99,100,101 | takes=1 | why=lead, 11:42 AM, change 5: wind-up and strike of Erupt in four takes by ground, one recipe; each of the four rows is one take (the reader's sheet has two on each row)
+ELB:134 | sl=Four fuses are lit quickly one after another, four small spits in a quick even run, their hisses stacking into one hiss that rises steadily to the end and is cut there. Close and dry. No voice, no music. | why=the spacing (about a fifth of a second) is the reader's and stays in its sheet; a description carries no time
+ELB:730 | sl=A large iron-hooped barrel is set down in snow with a heavy wooden knock, then three sharp spark strikes, slow and evenly spaced, each followed by a thin rising hiss. Close and dry. No voice, no music. | why=the spacing (about 0.8 s) is the checker's and stays in the reader's sheet; a description carries no time
+ELB:758 | sl=A huge iron crucible is set down on stone tiles with a heavy clank, an iron hammer taps its rim with a bright ring, then a hiss rises in three slow even steps. Close and dry. No voice, no music. | why=the spacing (about 0.8 s) is the checker's and stays in the reader's sheet; a description carries no time
+ELB:249 | takes=2 | why=the reader's when cell, after the checker: one take for each of the two banks, so that the ear knows the bank (boss-cards/LA3-blighted-mire.md lines 122 and 140)
+ELB:150 | sl=Three short blasts on a small rough ox horn, mid pitch and brassy with a cracked edge, evenly spaced, heard from beyond a wooden wall, with no breath close to the ear. No voice, no music. | why=the horn rule and the Warlord horn rule of SOUND.md 4.1 rule 4 (lead, 11:42 and 11:59 AM): the muster horn of the guards he calls, heard from beyond the ring; the spacing stays in the length column
+RID:11 | takes=6 | tier=could | name=Ground under the feet, by land (six thin loops, one a ground, made last) | when=A thin layer under the gallop loop that changes with the land ridden. The six takes in order: 1 land 1; 2 lands 2 and 7; 3 land 3; 4 land 4; 5 land 5; 6 lands 6 and 8 | sl=A light layer of the ground itself under running feet, one take for each of six grounds in this order: grass and flagstone; forest litter and moss; wet bog; loose sand; crusted snow; bare hard stone. Quiet, dry and close, even so it can repeat. No footfall of its own, no voice, no music. | why=lead, 11:22 AM: counted as six loops; the six grounds are a PROPOSAL of the writer (the numbers checker, 12:05 PM: six takes need six named surfaces)
+MNU:1 | len=0.1 | why=the numbers checker, 12:05 PM: no length under 0.1 s (CHECK-TASK.md point 7); it is generated at 0.5 s and trimmed, so the credits do not change
+MNU:7 | len=0.1 | why=the numbers checker, 12:05 PM: no length under 0.1 s (CHECK-TASK.md point 7); it is generated at 0.5 s and trimmed, so the credits do not change
+MNU:23 | takes=1 | why=a purchase carries meaning, so one take and no change in code (SOUND.md 5.9; WRITER-TASK.md, a purchase is named among the sounds that carry meaning; the numbers checker, 12:05 PM)
+MNU:24 | takes=1 | why=a purchase carries meaning, so one take and no change in code (SOUND.md 5.9; the numbers checker, 12:05 PM)
+ELB:120,222,426,455,457,473,655,666,680,786,355 | loop=one-shot | why=not a loop by its own words: a single step that code repeats, a tell or a rest of fixed length, or a sound that fades; the reader's loop cell took the word loop from the attack loop (the numbers checker, 12:05 PM, point 4)
+ELB:149,462 | loop=loop | why=the reader's words say made to loop (the numbers checker, 12:05 PM, point 5)
+ELB:287 | sl=Two huge slow wingbeats of a grounded giant bird, two deep hollow booms of air, slow and evenly spaced, each driving a rush of sand across stone, wide and dry. No voice, no music. | why=the spacing (about half a second) is the reader's and stays in its sheet; a description carries no time
+ENM:86 | len=0.7 | why=the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+ENM:87 | len=0.7 | why=the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+ENM:88 | len=0.7 | why=the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+ENM:89 | len=0.7 | why=the coverage checker, 12:10 PM, fault 4: the tell is 0.70 s (`ENEMIES-behaviours.md` line 784)
+ENM:85 | len=1.15 | why=the coverage checker, 12:10 PM, fault 4: the ring closes for 1.15 s (the row's own moment)
+ELB:94 | takes=7 | name=Boss or giant enters through the ring wall of its land (seven takes, one a wall) | when=at 3.0 s, the entry keys (1.0 s; giants 0.75 s), for a body that comes through the wall and names no entry sound. The seven takes in order: lands 1, 2, 3, 5, 6, 7, 8 | sl=A very large body pushes through a ring wall and plants itself, a burst of what the wall is made of and one heavy footfall, one take for each of seven walls in this order: wooden stakes; thorn hedge; posts in water and mud; ice shards; iron spikes; mushrooms and flower stems; gold inlay in marble. No voice, no music. | why=lead, 11:33 AM ruling 6 and 11:51 AM ruling 5: one take for each wall outside land 4; the reader's note on the row says 7 takes; each take has its own words in SETS.tsv (the coverage checker, 12:10 PM, fault 3)

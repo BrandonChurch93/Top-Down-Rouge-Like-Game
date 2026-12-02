@@ -1,0 +1,232 @@
+thing	reader_row	file	old_line	new_line	what
+Gold primary button pressed	MNU:2	GAME-PLAN-text.md	320	328	moved
+Gold primary button pressed	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.title.main_menu `MAIN MENU`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.title.main_menu `MAIN MENU`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.main.level_select `LEVEL SELECT`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.main.level_select `LEVEL SELECT`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.map.enter `ENTER`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.map.enter `ENTER`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.land.start `START`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.land.start `START`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.common.continue `CONTINUE`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.common.continue `CONTINUE`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.common.confirm `CONFIRM`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.common.confirm `CONFIRM`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.mount_won.continue `CONTINUE`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.mount_won.continue `CONTINUE`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.credits.to_map `WORLD MAP`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.credits.to_map `WORLD MAP`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.main.view_victory `VIEW VICTORY`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.main.view_victory `VIEW VICTORY`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.save.play_unsaved `PLAY WITHOUT SAVING`	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.save.play_unsaved `PLAY WITHOUT SAVING`	MNU:2	GAME-PLAN-text.md	399	408	moved
+menu.save.import_btn `IMPORT` (the press	MNU:2	GAME-PLAN-text.md	320	328	moved
+menu.save.import_btn `IMPORT` (the press	MNU:2	GAME-PLAN-text.md	399	408	moved
+the result is its own row)	MNU:2	GAME-PLAN-text.md	320	328	moved
+the result is its own row)	MNU:2	GAME-PLAN-text.md	399	408	moved
+Import entry `CONTINUE`	MNU:2	GAME-PLAN-text.md	320	328	moved
+Import entry `CONTINUE`	MNU:2	GAME-PLAN-text.md	399	408	moved
+UI10-1	MNU:2	GAME-PLAN-text.md	320	328	moved
+UI10-1	MNU:2	GAME-PLAN-text.md	399	408	moved
+UI10-2	MNU:2	GAME-PLAN-text.md	320	328	moved
+UI10-2	MNU:2	GAME-PLAN-text.md	399	408	moved
+UI10-3	MNU:2	GAME-PLAN-text.md	320	328	moved
+UI10-3	MNU:2	GAME-PLAN-text.md	399	408	moved
+UI10-4	MNU:2	GAME-PLAN-text.md	320	328	moved
+UI10-4	MNU:2	GAME-PLAN-text.md	399	408	moved
+Title	MNU:2	GAME-PLAN-text.md	320	328	moved
+Title	MNU:2	GAME-PLAN-text.md	399	408	moved
+Tab changed	MNU:4	GAME-PLAN-text.md	497	506	moved
+Tab changed	MNU:4	GAME-PLAN-text.md	605	635	moved
+Store tabs (6): menu.store.tab_weapons `WEAPONS`	MNU:4	GAME-PLAN-text.md	497	506	moved
+Store tabs (6): menu.store.tab_weapons `WEAPONS`	MNU:4	GAME-PLAN-text.md	605	635	moved
+menu.store.tab_armour `ARMOUR`	MNU:4	GAME-PLAN-text.md	497	506	moved
+menu.store.tab_armour `ARMOUR`	MNU:4	GAME-PLAN-text.md	605	635	moved
+menu.store.tab_dyes `DYES`	MNU:4	GAME-PLAN-text.md	497	506	moved
+menu.store.tab_dyes `DYES`	MNU:4	GAME-PLAN-text.md	605	635	moved
+menu.store.tab_banners `BANNERS`	MNU:4	GAME-PLAN-text.md	497	506	moved
+menu.store.tab_banners `BANNERS`	MNU:4	GAME-PLAN-text.md	605	635	moved
+menu.store.tab_card_frames `CARD FRAMES`	MNU:4	GAME-PLAN-text.md	497	506	moved
+menu.store.tab_card_frames `CARD FRAMES`	MNU:4	GAME-PLAN-text.md	605	635	moved
+menu.store.tab_horse_cloth `HORSE CLOTH`	MNU:4	GAME-PLAN-text.md	497	506	moved
+menu.store.tab_horse_cloth `HORSE CLOTH`	MNU:4	GAME-PLAN-text.md	605	635	moved
+Outfitter tabs (5)	MNU:4	GAME-PLAN-text.md	497	506	moved
+Outfitter tabs (5)	MNU:4	GAME-PLAN-text.md	605	635	moved
+Codex tabs (3): `ARMOURY`	MNU:4	GAME-PLAN-text.md	497	506	moved
+Codex tabs (3): `ARMOURY`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`BESTIARY`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`BESTIARY`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`ACHIEVEMENTS`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`ACHIEVEMENTS`	MNU:4	GAME-PLAN-text.md	605	635	moved
+Settings groups (6): `Sound`	MNU:4	GAME-PLAN-text.md	497	506	moved
+Settings groups (6): `Sound`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`Display`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`Display`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`Danger Marks`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`Danger Marks`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`Controls`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`Controls`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`Gameplay`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`Gameplay`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`Save`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`Save`	MNU:4	GAME-PLAN-text.md	605	635	moved
+Remap tabs (2): `KEYBOARD`	MNU:4	GAME-PLAN-text.md	497	506	moved
+Remap tabs (2): `KEYBOARD`	MNU:4	GAME-PLAN-text.md	605	635	moved
+`CONTROLLER`	MNU:4	GAME-PLAN-text.md	497	506	moved
+`CONTROLLER`	MNU:4	GAME-PLAN-text.md	605	635	moved
+UI16-2	MNU:4	GAME-PLAN-text.md	497	506	moved
+UI16-2	MNU:4	GAME-PLAN-text.md	605	635	moved
+UI40	MNU:4	GAME-PLAN-text.md	497	506	moved
+UI40	MNU:4	GAME-PLAN-text.md	605	635	moved
+UI16-1 (archived Store directory A: its doors are the same six kinds)	MNU:4	GAME-PLAN-text.md	497	506	moved
+UI16-1 (archived Store directory A: its doors are the same six kinds)	MNU:4	GAME-PLAN-text.md	605	635	moved
+Back pressed	MNU:11	GAME-PLAN-text.md	352	361	moved
+Back on Upgrades	MNU:11	GAME-PLAN-text.md	352	361	moved
+World Map	MNU:11	GAME-PLAN-text.md	352	361	moved
+Land view	MNU:11	GAME-PLAN-text.md	352	361	moved
+Loadout	MNU:11	GAME-PLAN-text.md	352	361	moved
+Outfitter	MNU:11	GAME-PLAN-text.md	352	361	moved
+Stable	MNU:11	GAME-PLAN-text.md	352	361	moved
+Store	MNU:11	GAME-PLAN-text.md	352	361	moved
+Codex	MNU:11	GAME-PLAN-text.md	352	361	moved
+Bestiary entry	MNU:11	GAME-PLAN-text.md	352	361	moved
+Achievements	MNU:11	GAME-PLAN-text.md	352	361	moved
+Settings	MNU:11	GAME-PLAN-text.md	352	361	moved
+Remap keys	MNU:11	GAME-PLAN-text.md	352	361	moved
+Credits	MNU:11	GAME-PLAN-text.md	352	361	moved
+Import entry view	MNU:11	GAME-PLAN-text.md	352	361	moved
+Import preview	MNU:11	GAME-PLAN-text.md	352	361	moved
+Panel closed or Cancel pressed	MNU:13	GAME-PLAN-text.md	353	362	moved
+menu.common.cancel `CANCEL`	MNU:13	GAME-PLAN-text.md	353	362	moved
+menu.common.close (the X)	MNU:13	GAME-PLAN-text.md	353	362	moved
+Esc on a panel	MNU:13	GAME-PLAN-text.md	353	362	moved
+`CANCEL` of the Remap key capture	MNU:13	GAME-PLAN-text.md	353	362	moved
+Second tab notice appears	MNU:18	GAME-PLAN-text.md	384	393	words changed
+menu.save.other_tab	MNU:18	GAME-PLAN-text.md	384	393	words changed
+Exact Rules H6	MNU:18	GAME-PLAN-text.md	384	393	words changed
+Small task done	MNU:19	GAME-PLAN-text.md	374	383	moved
+Small task done	MNU:19	GAME-PLAN-text.md	691	722	moved
+menu.save.export_done `Save code copied.`	MNU:19	GAME-PLAN-text.md	374	383	moved
+menu.save.export_done `Save code copied.`	MNU:19	GAME-PLAN-text.md	691	722	moved
+`Retry save` worked and the banner leaves	MNU:19	GAME-PLAN-text.md	374	383	moved
+`Retry save` worked and the banner leaves	MNU:19	GAME-PLAN-text.md	691	722	moved
+menu.save.take_over `Take over` done	MNU:19	GAME-PLAN-text.md	374	383	moved
+menu.save.take_over `Take over` done	MNU:19	GAME-PLAN-text.md	691	722	moved
+menu.remap.reset `RESET TO DEFAULTS` done	MNU:19	GAME-PLAN-text.md	374	383	moved
+menu.remap.reset `RESET TO DEFAULTS` done	MNU:19	GAME-PLAN-text.md	691	722	moved
+a key bound in Remap (the slot shows the new key)	MNU:19	GAME-PLAN-text.md	374	383	moved
+a key bound in Remap (the slot shows the new key)	MNU:19	GAME-PLAN-text.md	691	722	moved
+two actions swap keys in Remap (swap highlight)	MNU:19	GAME-PLAN-text.md	374	383	moved
+two actions swap keys in Remap (swap highlight)	MNU:19	GAME-PLAN-text.md	691	722	moved
+Remap: key capture starts	MNU:20	GAME-PLAN-text.md	688	719	moved
+Remap keys view (full view, LR403)	MNU:20	GAME-PLAN-text.md	688	719	moved
+capture prompt	MNU:20	GAME-PLAN-text.md	688	719	moved
+slots `Primary` and `Secondary`	MNU:20	GAME-PLAN-text.md	688	719	moved
+Upgrade rank bought at the forge	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_damage `MIGHT`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_health `HEALTH`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_armour `ARMOUR`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_healing `HEALING`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_attack_speed `ATTACK SPEED`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_area `AREA`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_mount_speed `SPEED`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_pickup `PICKUP RANGE`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_xp `EXPERIENCE`	MNU:24	GAME-PLAN-text.md	439	448	moved
+up_gold `GOLD GAIN`	MNU:24	GAME-PLAN-text.md	439	448	moved
+single_revive `REVIVE`	MNU:24	GAME-PLAN-text.md	439	448	moved
+single_extra_reroll `EXTRA REROLL`	MNU:24	GAME-PLAN-text.md	439	448	moved
+single_chest_redraw `CHEST REDRAW`	MNU:24	GAME-PLAN-text.md	439	448	moved
+UI11-3	MNU:24	GAME-PLAN-text.md	439	448	moved
+Achievement shown as done	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Forge Master	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Bound in Union	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Unscathed	MNU:31	GAME-PLAN-text.md	992	1023	moved
+All Six Ablaze	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Rider of Every Beast	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Dawnbringer	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Slayer of Hosts	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Keeper of the Bestiary	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Unbroken Oath	MNU:31	GAME-PLAN-text.md	992	1023	moved
+UI15-3	MNU:31	GAME-PLAN-text.md	992	1023	moved
+Codex opens	MNU:32	GAME-PLAN-text.md	551	581	moved
+UI7-1	MNU:32	GAME-PLAN-text.md	551	581	moved
+Codex	MNU:32	GAME-PLAN-text.md	551	581	moved
+Codex entry opened or page turned	MNU:33	GAME-PLAN-text.md	551	581	moved
+Codex entry opened or page turned	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+UI15-1	MNU:33	GAME-PLAN-text.md	551	581	moved
+UI15-1	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+UI15-2	MNU:33	GAME-PLAN-text.md	551	581	moved
+UI15-2	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Bestiary entry (176 entries)	MNU:33	GAME-PLAN-text.md	551	581	moved
+Bestiary entry (176 entries)	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Bestiary land pages (eight lands)	MNU:33	GAME-PLAN-text.md	551	581	moved
+Bestiary land pages (eight lands)	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+lord entries with their phases	MNU:33	GAME-PLAN-text.md	551	581	moved
+lord entries with their phases	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+elite entries	MNU:33	GAME-PLAN-text.md	551	581	moved
+elite entries	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Armoury sections: Weapons	MNU:33	GAME-PLAN-text.md	551	581	moved
+Armoury sections: Weapons	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Evolved Forms	MNU:33	GAME-PLAN-text.md	551	581	moved
+Evolved Forms	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Relics	MNU:33	GAME-PLAN-text.md	551	581	moved
+Relics	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Fusions	MNU:33	GAME-PLAN-text.md	551	581	moved
+Fusions	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Armoury entry detail	MNU:33	GAME-PLAN-text.md	551	581	moved
+Armoury entry detail	MNU:33	GAME-PLAN-text.md	1009	1040	moved
+Land selected on the World Map	MNU:34	GAME-PLAN-text.md	399	408	moved
+Borderland Keep	MNU:34	GAME-PLAN-text.md	399	408	moved
+Blackwood Weald	MNU:34	GAME-PLAN-text.md	399	408	moved
+Blighted Mire	MNU:34	GAME-PLAN-text.md	399	408	moved
+Scorched Wastes	MNU:34	GAME-PLAN-text.md	399	408	moved
+Frostpeak Pass	MNU:34	GAME-PLAN-text.md	399	408	moved
+Ashen Citadel	MNU:34	GAME-PLAN-text.md	399	408	moved
+Gloaming Glade	MNU:34	GAME-PLAN-text.md	399	408	moved
+Highdawn Terrace	MNU:34	GAME-PLAN-text.md	399	408	moved
+knight marker	MNU:34	GAME-PLAN-text.md	399	408	moved
+land tip	MNU:34	GAME-PLAN-text.md	399	408	moved
+plaques with `{n}/10`	MNU:34	GAME-PLAN-text.md	399	408	moved
+eight lord flags (painted, no event)	MNU:34	GAME-PLAN-text.md	399	408	moved
+UI12-1	MNU:34	GAME-PLAN-text.md	399	408	moved
+Mount won: the reveal view opens	MNU:38	GAME-PLAN-text.md	390	399	moved
+Mount won: the reveal view opens	MNU:38	GAME-PLAN-text.md	392	401	moved
+Giant Boar (after Castellan Vane)	MNU:38	GAME-PLAN-text.md	390	399	moved
+Giant Boar (after Castellan Vane)	MNU:38	GAME-PLAN-text.md	392	401	moved
+War Wolf (after The Horned Warden)	MNU:38	GAME-PLAN-text.md	390	399	moved
+War Wolf (after The Horned Warden)	MNU:38	GAME-PLAN-text.md	392	401	moved
+Aurochs (after The Drowned Baron)	MNU:38	GAME-PLAN-text.md	390	399	moved
+Aurochs (after The Drowned Baron)	MNU:38	GAME-PLAN-text.md	392	401	moved
+Sabre Cat (after Pharaoh of Dust)	MNU:38	GAME-PLAN-text.md	390	399	moved
+Sabre Cat (after Pharaoh of Dust)	MNU:38	GAME-PLAN-text.md	392	401	moved
+War Bear (after The Winter Sovereign)	MNU:38	GAME-PLAN-text.md	390	399	moved
+War Bear (after The Winter Sovereign)	MNU:38	GAME-PLAN-text.md	392	401	moved
+Wingless Drake (after The Ashen Monarch)	MNU:38	GAME-PLAN-text.md	390	399	moved
+Wingless Drake (after The Ashen Monarch)	MNU:38	GAME-PLAN-text.md	392	401	moved
+White Hart (after The Gloaming Queen)	MNU:38	GAME-PLAN-text.md	390	399	moved
+White Hart (after The Gloaming Queen)	MNU:38	GAME-PLAN-text.md	392	401	moved
+Gryphon (after The Dawn Archon)	MNU:38	GAME-PLAN-text.md	390	399	moved
+Gryphon (after The Dawn Archon)	MNU:38	GAME-PLAN-text.md	392	401	moved
+Campaign ending view opens	MNU:40	GAME-PLAN-text.md	393	402	moved
+Campaign ending view opens	MNU:40	GAME-PLAN-text.md	1156	1187	moved
+Campaign ending	MNU:40	GAME-PLAN-text.md	393	402	moved
+Campaign ending	MNU:40	GAME-PLAN-text.md	1156	1187	moved
+menu.ending.title	MNU:40	GAME-PLAN-text.md	393	402	moved
+menu.ending.title	MNU:40	GAME-PLAN-text.md	1156	1187	moved
+Credits open and roll	MNU:41	GAME-PLAN-text.md	394	403	moved
+Credits open and roll	MNU:41	GAME-PLAN-text.md	395	404	moved
+Credits	MNU:41	GAME-PLAN-text.md	394	403	moved
+Credits	MNU:41	GAME-PLAN-text.md	395	404	moved
+menu.credits.title	MNU:41	GAME-PLAN-text.md	394	403	moved
+menu.credits.title	MNU:41	GAME-PLAN-text.md	395	404	moved
+Stinger: Mount won	MNU:48	GAME-PLAN-text.md	390	399	moved
+Mount won (eight lord mounts)	MNU:48	GAME-PLAN-text.md	390	399	moved
+Music: campaign ending	MNU:50	GAME-PLAN-text.md	393	402	moved
+Music: campaign ending	MNU:50	GAME-PLAN-text.md	1156	1187	moved
+Campaign ending	MNU:50	GAME-PLAN-text.md	393	402	moved
+Campaign ending	MNU:50	GAME-PLAN-text.md	1156	1187	moved
+menu.main.view_victory `VIEW VICTORY` (seeing it again from Main)	MNU:50	GAME-PLAN-text.md	393	402	moved
+menu.main.view_victory `VIEW VICTORY` (seeing it again from Main)	MNU:50	GAME-PLAN-text.md	1156	1187	moved
+Music: credits	MNU:51	GAME-PLAN-text.md	394	403	moved
+Credits	MNU:51	GAME-PLAN-text.md	394	403	moved

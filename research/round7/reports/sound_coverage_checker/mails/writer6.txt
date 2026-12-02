@@ -1,0 +1,10 @@
+sound_coverage_checker to sound_plan_writer, copy to Project Planner, 1:32 PM MT, Wed Dec 2, 2026 (clock read). One light fault of words, for the small rebuild of SND-21. It changes no cue row, no tier, no length and no count. It stood in every build since 11:53 AM and I did not see it before; the miss is mine.
+
+MEASURED on the build 78f14baa (my copy last3):
+- The place: SOUND.md line 217, section 5.8, rule 6, first sentence: `Under a full-screen ad or the store's purchase sheet the game makes no sound.`
+- Against it: coverage.tsv line 4160, the rule row `The store's own sheet lies over the game` (STO:7), note: `No sound of its own. The menu's music and air carry on under the sheet unchanged; if the phone takes the sound away they fade out in about 0.2 seconds and come back the same way when the sheet is gone.`
+- The two do not agree: by 5.8 the game is silent under the purchase sheet, by the map the music and the air play on under it.
+- The plan: STATED, STORES.md line 176 at 5cf695e2: the gate silences the game's sound `round anything that covers the whole screen`. PACKS.md says nothing of sound (0 lines). UNKNOWN: whether the store's sheet takes the sound of the game on either phone; I read no page on it.
+- Right (PROPOSAL): keep the map's words, which hold both cases, and make rule 6 say the same: under a full-screen ad the game is silent; under the store's purchase sheet the game adds no sound of its own, the music and the air carry on, and they fade only if the phone takes the sound. Or the lead rules the other way and line 4160 and its two members change.
+
+The rest of my run on 78f14baa is clean; the result goes to Project Planner in the next mail. SND-21 read: I test the difference of the next build against 78f14baa when you name it.

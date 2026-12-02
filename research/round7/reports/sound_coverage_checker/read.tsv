@@ -1,0 +1,342 @@
+id	why	group	name	length_s	loop	takes	tier	verdict	words	hash
+A001	first five minutes	A	LA1 Borderland Keep: the air of the land (ambience bed)	30	loop	1	must	ok		5ca9d294
+A003	every 3 of group A	A	LA3 Blighted Mire: the air of the land (ambience bed)	30	loop	1	must	ok		bad3dbfc
+A006	every 3 of group A	A	LA6 Ashen Citadel: the air of the land (ambience bed)	30	loop	1	must	ok		7ff231e9
+A009	first five minutes; every 3 of group A	A	LA1 Borderland Keep: a leaning cloth banner flaps in a gust	2	one-shot	2	should	ok		d8ef7fca
+A010	first five minutes	A	LA1 Borderland Keep: grit and small stones fall from a ruined wall	1.5	one-shot	2	could	ok		6d97fabd
+A011	first five minutes	A	LA1 Borderland Keep: the stream under the stream bridge	15	loop	1	could	ok	Mended: plays while the rider is near the drawn prop.	dd6024ae
+A012	every 3 of group A	A	LA2 Blackwood Weald: a gust passes through the canopy	3	one-shot	2	should	ok		a75a0f84
+A015	every 3 of group A	A	LA3 Blighted Mire: a reed clump rustles	2	one-shot	2	could	ok		53c2ab7e
+A018	every 3 of group A	A	LA4 Scorched Wastes: pebbles roll off a broken sandstone column	1.5	one-shot	2	could	ok	Now `Three pebbles`: a count the ear can check (SND-19 point 3). Mended.	6d6d7bb0
+A021	every 3 of group A	A	LA6 Ashen Citadel: lava bubbles in a glowing crack	2	one-shot	3	should	ok	Mended: two glops.	99989106
+A024	every 3 of group A	A	LA7 Gloaming Glade: the small waterfall into the lily pool	15	loop	1	should	ok	Mended.	092c0ac9
+A027	every 3 of group A	A	LA8 Highdawn Terrace: a gust stirs the gold-leaved birches	3	one-shot	2	should	ok		cdf3ba23
+A030	first five minutes; every 3 of group A	A	LA1 Borderland Keep: the ring wall rises when the arena locks	1	one-shot	1	must	ok		86d05ca0
+A033	every 3 of group A	A	LA2 Blackwood Weald: the ring wall rises when the arena locks	1	one-shot	1	must	ok		4db8b208
+A036	every 3 of group A	A	LA3 Blighted Mire: the ring wall rises when the arena locks	1	one-shot	1	must	ok		2722f528
+A039	every 3 of group A	A	LA4 Scorched Wastes: the ring wall rises when the arena locks	1	one-shot	1	must	ok		dbcef3db
+A042	every 3 of group A	A	LA5 Frostpeak Pass: the ring wall rises when the arena locks	1	one-shot	1	must	ok		de2424e6
+A045	every 3 of group A	A	LA6 Ashen Citadel: the ring wall rises when the arena locks	1	one-shot	1	must	ok		42383cd3
+A048	every 3 of group A	A	LA7 Gloaming Glade: the ring wall rises when the arena locks	1	one-shot	1	must	ok		c8723acf
+A051	every 3 of group A	A	LA8 Highdawn Terrace: the ring wall rises when the arena locks	1	one-shot	1	must	ok		3f24d128
+A054	every 3 of group A	A	LA4 Scorched Wastes: the whirling wall of sand while a ring stands	10	loop	1	could	ok		5bb2d463
+A057	every 3 of group A	A	LA3 Blighted Mire land rule, Lingering Bile: the pool bubbles while live (2.50 s), then fades	2.5	one-shot	1	could	ok		6ae40af5
+A060	every 3 of group A	A	LA5 Frostpeak Pass land rule, Shatter Shards: shard lines start (0.75 s warning)	0.75	one-shot	3	must	ok		374bc1e5
+A063	every 3 of group A	A	Title and Main: evening air at the keep (bed under the music)	20	loop	1	could	ok	Mended: the banner flutters evenly, no single event.	40e04cb0
+B001	first five minutes	B	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	1	one-shot	7	must	ok		bb606c2c
+B030	every 30 of group B	B	Powder-Badger (LA1): badger_four_fuses	2	one-shot	1	must	ok		700d4108
+B060	every 30 of group B	B	Fox Plunder-Rider (LA1): fox_escape_laugh	1.5	one-shot	1	should	ok		5811bcd7
+B090	every 30 of group B	B	Rotcap Sporemother (LA2): soft throw	0.4	one-shot	1	must	ok		766f9db7
+B120	every 30 of group B	B	Giant Barkskin Treant (LA2): root backhand	0.6	one-shot	1	should	ok		70defc6b
+B150	every 30 of group B	B	Toadback Smuggler (LA3): throat pulse	0.8	one-shot	1	should	ok	Mended: the open note is out.	e8b8b8ae
+B180	every 30 of group B	B	Great Roc (LA4): la4_roc_wingbeat_loop	4	loop	2	should	ok		db091819
+B210	every 30 of group B	B	Giant Jackal Raider (LA4): la4_gjackal_skid_sand	0.5	one-shot	1	must	ok		b3fc51e1
+B240	every 30 of group B	B	Draugr Sled-Robber (LA5): heavy snow skid	0.9	one-shot	1	must	ok		b5d9829d
+B270	every 30 of group B	B	Giant Ash Thrall (LA6): dry cinder crumble	1	one-shot	1	must	ok		85293442
+B300	every 30 of group B	B	Spore Duchess (LA7): duchess_blow	0.3	one-shot	1	must	ok		08c7153a
+B330	every 30 of group B	B	Hob Horse-Thief (LA7): waterhorse_whinny	0.9	one-shot	1	must	ok		34d7d7bd
+B360	every 30 of group B	B	Gold-Seam Titan (LA8): titan_stagger_grind	1.5	one-shot	1	should	ok		222727b8
+B390	every 30 of group B	B	Seraph of the Long Watch (LA8): seraph_death_feathers	1	one-shot	1	must	ok		5dfaf3f0
+B420	every 30 of group B	B	Giant Dawn Lancer (LA8): lancer_stamp	0.6	one-shot	1	should	ok		7a813d6a
+B450	every 30 of group B	B	family steps_LA6: heavy steps on Citadel basalt	0.5	one-shot	3	should	ok		91fc88a0
+B480	every 30 of group B	B	Giant Glacial Ram (LA5): death (added row)	1	one-shot	1	must	ok		4ce6e2a5
+B510	every 30 of group B	B	Giant Mire Troll (LA3): opening, its own winded sound (added row)	1.5	one-shot	1	should	ok		6ba030b3
+B540	every 30 of group B	B	Powder-Badger (LA1): fuse_sputter	0.8	one-shot	2	must	ok		01ea9550
+B570	every 30 of group B	B	Crag Wyvern Matriarch (LA5): boulder thud	1.1	one-shot	2	must	ok	Mended: the thud at the strike; the crack at the tell is the new row B706.	b5a87d4e
+B600	every 30 of group B	B	Giant Ash Thrall (LA6): tell of the inherited Giant Hook (added row, checker)	0.9	one-shot	1	must	ok		b242271f
+B630	every 30 of group B	B	Hollow Sentinel (LA2): release and travel of B1 Uproot Rush and of each run of B4 (added row, checker)	1	one-shot	1	should	ok		cddcd389
+B660	every 30 of group B	B	Gold-Thief on a Sand Strider (LA4): each fifth of health lost (added row, checker)	0.6	one-shot	1	should	ok		df24dfec
+B690	every 30 of group B	B	kit R2 Knife Flick: the tell sounds as the kit says (family row)	0.9	one-shot	1	must	ok		e63b8f78
+D008	every 8 of group D	D	Castellan Vane: entrance	1.2	one-shot	1	must	ok		b475a1d2
+D016	every 8 of group D	D	V2 Gate Thrust: strike	0.5	one-shot	2	should	ok		974b745d
+D024	every 8 of group D	D	Castellan Vane: death	3	one-shot	1	must	ok		0d699a05
+D032	every 8 of group D	D	W2 Crooked Axe: tell	0.5	one-shot	1	must	ok		780693ce
+D040	every 8 of group D	D	W6 Crown in the Oak: strike	1.2	one-shot	1	must	ok		a943f25f
+D048	every 8 of group D	D	B1 Anchor Fall: strike	1	one-shot	1	should	ok		083fa488
+D056	every 8 of group D	D	B5 The Toll Returns: strike	1.6	one-shot	1	must	ok		bd3c59bc
+D064	every 8 of group D	D	Pharaoh of Dust: second gate, Phase II to III	1.8	one-shot	1	should	ok		236ab0cb
+D072	every 8 of group D	D	D4 Sarcophagus Mouth: strike	0.7	one-shot	2	should	ok		8753316d
+D080	every 8 of group D	D	The Winter Sovereign: entrance	1.5	one-shot	1	must	ok		49f064a1
+D088	every 8 of group D	D	F2 Needles in the Snow: strike	0.9	one-shot	2	should	ok		4c60bc78
+D096	every 8 of group D	D	F6 Avalanche Gate: strike	1.7	one-shot	1	should	ok		40778425
+D104	every 8 of group D	D	The Ashen Monarch: first gate, Phase I to II	1.8	one-shot	1	should	ok		a89f6d86
+D112	every 8 of group D	D	A4 Rake the Furnace: tell	0.6	one-shot	1	must	ok		0fb20080
+D120	every 8 of group D	D	The Ashen Monarch: death	3	one-shot	1	must	ok		289b2339
+D128	every 8 of group D	D	G2 Mirror Court: tell	1.2	one-shot	1	must	ok		5d29cbd8
+D136	every 8 of group D	D	G6 Thorn Through Glass: strike	1.5	one-shot	1	should	ok		0c41993e
+D144	every 8 of group D	D	The Dawn Archon: effort and flinch	0.6	one-shot	2	could	ok		3bbc2eba
+D152	every 8 of group D	D	R3 Procession of Blades: strike	1.3	one-shot	1	should	ok		11ffb171
+D160	every 8 of group D	D	R8 A Terrace Apart: tell	1.3	one-shot	1	must	ok	Many bass voices on one short held note: as ruled.	468bcf83
+D168	every 8 of group D	D	Lord strike, fire (fallback)	0.8	one-shot	1	must	ok		d1fa2616
+E001	first five minutes	E	A body of leather, cloth and light iron is struck	0.25	one-shot	5	should	ok		5ac4ca5c
+E002	first five minutes	E	A body of leather, cloth and light iron falls	0.8	one-shot	5	must	ok		4e10c5f5
+E003	first five minutes	E	A body of plate and heavy iron is struck	0.25	one-shot	5	should	ok		d544c3f6
+E004	first five minutes	E	A body of plate and heavy iron falls	0.8	one-shot	5	must	ok		e0bf1cef
+E005	every 5 of group E	E	A body of fur, feather and hide is struck	0.25	one-shot	5	should	ok	Mended: no cry.	6bdea257
+E007	first five minutes	E	A body of stone, marble and bronze is struck	0.25	one-shot	5	should	ok		ae6af776
+E008	first five minutes	E	A body of stone, marble and bronze falls	0.8	one-shot	5	must	ok		6b83ff85
+E010	every 5 of group E	E	A body of wood, bark, root and fungus falls	0.8	one-shot	5	must	ok		3ef116fa
+E015	every 5 of group E	E	A body of ash, ember and cooled lava is struck	0.25	one-shot	2	should	ok		353e3a1b
+E020	every 5 of group E	E	A body of cloth, sand and light with no weight falls	0.8	one-shot	5	must	ok		b24812b7
+E025	every 5 of group E	E	Finish of a fall: Holy	0.6	one-shot	5	should	ok		0efe869a
+E027	first five minutes	E	The horde on the move, heard as one mass	6	loop	1	should	ok		f91827fa
+E030	every 5 of group E	E	Wings of a circling flier, insect	4	loop	1	should	ok		8e3ae4b2
+E035	first five minutes; every 5 of group E	E	Hook, wind-up: a body with an iron blade	0.7	one-shot	3	must	ok		a88cb458
+E037	first five minutes	E	Hook, strike: the blade swings	0.3	one-shot	3	should	ok		76782a24
+E039	section 5.9	E	Crow Sweep, warning from the screen edge	1.5	one-shot	1	must	ok		626fbb31
+E040	every 5 of group E	E	Crow Sweep, the flock crosses	1.4	one-shot	1	should	ok		1be2180d
+E041	first five minutes	E	Cut-in, wind-up: a hound or wolf body	0.72	one-shot	3	must	ok		419d0edf
+E044	first five minutes	E	Cut-in, strike: the rush and the skid	0.7	one-shot	3	should	ok		c2028103
+E045	every 5 of group E	E	Shield Shove, wind-up: a metal shield	0.85	one-shot	3	must	ok		c4f69e5a
+E050	every 5 of group E	E	A blow is turned by a raised metal shield	0.3	one-shot	3	should	ok		0fd3dca2
+E055	every 5 of group E	E	Single Bolt, wind-up: bow or crossbow	0.75	one-shot	3	must	ok		f30be233
+E060	every 5 of group E	E	Single Bolt, release: a bolt of fire	0.5	one-shot	2	should	ok		1e8ed67f
+E065	every 5 of group E	E	Acid Glob, release	0.5	one-shot	2	should	ok		431cf372
+E070	every 5 of group E	E	Lit Fuse, blast: powder or fire	1	one-shot	2	must	ok		c3b7215f
+E075	every 5 of group E	E	Shell Snap, strike: the halves clap shut	0.3	one-shot	2	should	ok		446631f0
+E080	every 5 of group E	E	Raise, strike: the raised bodies break ground	0.5	one-shot	2	should	ok		1c267eda
+E085	every 5 of group E	E	Rally, wind-up: bone pipes	0.7	one-shot	2	must	ok	Mended: 0.7 s.	72fa24d7
+E086	first five minutes	E	Rally, strike: the boon takes hold on the pack	0.4	one-shot	2	should	ok		db22c7b2
+E087	first five minutes	E	A banner bearer falls and its links snap	0.5	one-shot	1	should	ok		fa29c29d
+E090	every 5 of group E	E	Erupt, wind-up: earth and root	0.95	one-shot	1	must	ok		32f67c74
+E095	every 5 of group E	E	Cinder Fall: the heat spills	0.4	one-shot	2	should	ok		cda7ce34
+E100	every 5 of group E	E	Erupt, wind-up: sand	0.95	one-shot	1	must	ok		feafdb8e
+E105	every 5 of group E	E	Erupt, strike: the body breaks out of ice	0.6	one-shot	1	should	ok		c87e3a9b
+L003	first five minutes; first five minutes; section 5.9	L	elite arrival: gold edge arrow and 0.40 s entry clip	0.8	one-shot	1	must	ok	Mended: a mailed fist on a shield boss, no bell.	67bd30f2
+L004	every 4 of group L	L	elite withdraws on a boss warning: gold departure cue	0.8	one-shot	1	should	ok	Mended: no bell, leans on nothing.	2005ff3f
+L005	first five minutes	L	elite takes a hit	0.2	one-shot	5	should	ok		eb69763c
+L006	first five minutes; first five minutes	L	elite dies	1.5	one-shot	2	must	ok		9a2386a5
+L007	first five minutes	L	elite summon: adds arrive on neutral circles	0.7	one-shot	2	should	ok		f8a7667f
+L008	first five minutes; first five minutes; every 4 of group L	L	Ironclad Captain (LA1, EN3-1): Shield-Wall Rally, tell	0.9	one-shot	1	must	ok		7cbc6f49
+L009	first five minutes; first five minutes	L	Ironclad Captain (LA1, EN3-1): Shield-Wall Rally, strike	0.5	one-shot	2	must	ok		4e28c2c1
+L010	first five minutes; first five minutes	L	Ironclad Captain (LA1, EN3-1): Heavy Cleave, tell	0.95	one-shot	1	must	ok		bb4555d5
+L011	first five minutes; first five minutes	L	Ironclad Captain (LA1, EN3-1): Heavy Cleave, strike	0.5	one-shot	2	must	ok		62dbc7b7
+L012	every 4 of group L	L	Houndmaster (LA1, EN3-2): Kennel Call, tell	0.9	one-shot	1	must	ok		e1e97e1b
+L016	every 4 of group L	L	Alpha Dire Wolf (LA2, EN22-1): Triple Briar Lunge, tell	1	one-shot	1	must	ok		0ec38a04
+L020	every 4 of group L	L	Elder Briar Witch (LA2, EN22-2): Crossed Hex-Wands, tell	0.9	one-shot	1	must	ok		9a80a1ce
+L024	every 4 of group L	L	Bile-Belly Troll (LA3, EN23-1): Acid Stampede, tell	1	one-shot	1	must	ok		b97cd0e3
+L028	every 4 of group L	L	Coven Mire-Witch (LA3, EN23-2): Drowned Toll, tell	2	one-shot	1	must	ok		dfef001b
+L032	every 4 of group L	L	Obsidian Scarab-Guard (LA4, EN24-1): Lance-Charge, tell	1	one-shot	1	must	ok		7442f698
+L036	every 4 of group L	L	Sun-Priestess (LA4, EN24-2): Solar Standard, tell	0.9	one-shot	1	must	ok		a1377073
+L040	every 4 of group L	L	Frost Giant Jarl (LA5, EN25-1): Glacial Cleave, tell	1	one-shot	1	must	ok		122fab76
+L044	every 4 of group L	L	Blizzard Caller (LA5, EN25-2): Crystal Hail Fan, tell	0.9	one-shot	1	must	ok		96886835
+L048	every 4 of group L	L	Dread Champion (LA6, EN26-1): Twin-Blade Rush, tell	0.9	one-shot	1	must	ok		c3d86d6e
+L052	every 4 of group L	L	Brimstone Warlock (LA6, EN26-2): Tri-Orb Barrage, tell	0.9	one-shot	1	must	ok		d7716adb
+L056	every 4 of group L	L	Huntsman of the Glade (LA7, to be drawn): Glamour Spear-Vault, tell	0.9	one-shot	1	must	ok		25e44960
+L060	every 4 of group L	L	Armillary Countess (LA7, to be drawn): Fairy Ring Snare, tell	0.9	one-shot	1	must	ok		d3d830dc
+L064	every 4 of group L	L	Judicator of the Gate (LA8, to be drawn): Cardinal Bastion March, tell	1	one-shot	1	must	ok		0b3bde62
+L068	every 4 of group L	L	Chime Caller (LA8, to be drawn): Resonant Chime-Staff, tell	1.2	one-shot	1	must	ok		9054b1fd
+L072	every 4 of group L	L	Houndmaster (LA1, EN3-2) arrival: chains clinking	0.6	one-shot	1	should	ok		5e5741ed
+L076	every 4 of group L	L	Alpha Dire Wolf: Briar Snag catches	0.5	one-shot	2	should	ok		5bd55727
+L080	every 4 of group L	L	Chime Caller: Harmonic Cadence refresh pulse	0.4	one-shot	2	should	ok		57a1cf81
+M001	first five minutes; group M whole	M	Gallop, hoofed mounts	4	loop	1	must	ok	Mended: 4 s, even from start to end.	1be13a1e
+M002	group M whole	M	Run, pawed mounts	4	loop	1	should	ok	Mended: 4 s.	264dd4a5
+M003	group M whole	M	Run, clawed mounts	4	loop	1	should	ok	Mended: 4 s.	ac870b28
+M004	first five minutes; group M whole	M	Push off from a standstill	0.4	one-shot	2	should	ok		993aa73c
+M005	first five minutes; group M whole	M	Stop and settle	0.5	one-shot	2	should	ok		9fb22c5b
+M006	first five minutes; group M whole	M	Sharp turn or facing flip	0.25	one-shot	3	could	ok		41fb3136
+M007	first five minutes; group M whole	M	Standing still	1.5	one-shot	2	could	ok		0d7f653c
+M008	first five minutes; group M whole	M	The mount pushes through small enemies	0.3	one-shot	3	could	ok		3b71154d
+M009	first five minutes; group M whole	M	A heavy enemy blocks the mount	0.4	one-shot	2	could	ok		dbca0598
+M010	first five minutes; group M whole	M	Ground under the feet, by land (six thin loops, one a ground, made last)	4	loop	6	could	ok	Mended: each of the six takes has its own words in `SETS.tsv` (read: 6 rows). The row still has 6 takes against `up to 5` of 5.2; 5.2 names it as a set of surfaces.	59b89bc3
+M011	first five minutes; section 5.9; group M whole	M	The knight is hit	0.35	one-shot	1	must	ok		0aab390a
+M012	first five minutes; section 5.9; group M whole	M	A heavy or crushing hit, added weight	0.5	one-shot	1	must	ok		5e845dca
+M013	first five minutes; group M whole	M	Death moment	1.8	one-shot	1	must	ok		cb7b7d38
+M014	first five minutes; group M whole	M	Voice of the Destrier	1	one-shot	1	should	ok		05f85dd8
+M015	group M whole	M	Voice of the Giant Boar	1	one-shot	1	should	ok		4bee13ec
+M016	group M whole	M	Voice of the War Wolf	1	one-shot	1	should	ok		e14d841b
+M017	group M whole	M	Voice of the Aurochs	1	one-shot	1	should	ok		43af1d55
+M018	group M whole	M	Voice of the Sabre Cat	1	one-shot	1	should	ok		dac125bb
+M019	group M whole	M	Voice of the War Bear	1	one-shot	1	should	ok		a929a716
+M020	group M whole	M	Voice of the Wingless Drake	1	one-shot	1	should	ok		492c2db4
+M021	group M whole	M	Voice of the White Hart	1	one-shot	1	should	ok		10abce24
+M022	group M whole	M	Voice of the Gryphon	1	one-shot	1	should	ok		eeb01fc5
+P001	first five minutes; group P whole	P	Experience gem taken, small or middle	0.12	one-shot	5	must	ok		d48f67f0
+P002	first five minutes; group P whole	P	Experience gem taken, large or merged	0.25	one-shot	2	should	ok		42f86a90
+P003	first five minutes; group P whole	P	A flood of gems arrives at once	1	one-shot	2	should	ok		354094c8
+P004	first five minutes; group P whole	P	Gold coin taken	0.15	one-shot	3	must	ok		6b46733b
+P005	first five minutes; group P whole	P	Gold pouch or purse taken	0.4	one-shot	2	should	ok		89df5c85
+P006	group P whole	P	Boss gold pile taken	0.8	one-shot	1	should	ok		060a4748
+P007	first five minutes; group P whole	P	Roast Haunch taken: health returns	0.6	one-shot	1	must	ok		751bdc4a
+P008	first five minutes; group P whole	P	Rallying Horn taken	1.2	one-shot	1	should	ok	Mended: a small cow horn, no `war horn`.	725feeec
+P009	first five minutes; group P whole	P	Powder Keg taken	1.4	one-shot	1	should	ok		e5701848
+P010	first five minutes; group P whole	P	Stillwater Phial taken	1.2	one-shot	1	should	ok		9ff878b1
+P011	first five minutes; group P whole	P	The Phial freeze ends	0.5	one-shot	1	could	ok		68db43f0
+P012	first five minutes; group P whole	P	A chest drops	0.6	one-shot	1	must	ok		1392dcf2
+P013	first five minutes; group P whole	P	A breakable prop breaks	0.5	one-shot	3	should	ok		e872f8d4
+P014	first five minutes; group P whole	P	A tactical item or food drops to the ground	0.3	one-shot	1	could	ok		3bdb9dc0
+R001	group R whole	R	A Bestiary entry is revealed	0.8	one-shot	1	could	ok		f304ad5b
+R002	first five minutes; group R whole	R	The next hand in a chain	0.5	one-shot	1	could	ok		b2979b4f
+R003	group R whole	R	Weapon revealed banner	0.8	one-shot	1	should	ok		397b79e1
+R004	first five minutes; group R whole	R	The chest show is skipped	0.3	one-shot	1	could	ok		16ef3281
+R005	group R whole	R	A ready change is offered at a chest	0.5	one-shot	1	could	ok		2f6a8807
+R006	group R whole	R	Ready mark appears on a weapon slot (`run.hud.ready`)	0.7	one-shot	1	should	ok		a7647c84
+R007	first five minutes; group R whole	R	Level-up hand opens	1.2	one-shot	1	must	ok		11dab7ac
+R008	first five minutes; group R whole	R	A card is chosen	0.6	one-shot	2	must	ok		79f36dcf
+R009	first five minutes; group R whole	R	Hand rerolled or chest redrawn	0.9	one-shot	1	must	ok		2799cbe3
+R010	first five minutes; group R whole	R	A card is held	0.5	one-shot	1	should	ok		8b57ef74
+R011	first five minutes; group R whole	R	A card is banished and replaced	0.9	one-shot	1	should	ok		481c418d
+R012	first five minutes; group R whole	R	Hand skipped for XP	0.6	one-shot	1	could	ok		7334cd96
+R013	first five minutes; group R whole	R	Chest moment 1: the chest lands	0.8	one-shot	1	must	ok		af61a40e
+R014	first five minutes; group R whole	R	Chest moment 2: the lid bursts open	1	one-shot	1	must	ok		9a7592f0
+R015	first five minutes; group R whole	R	Chest moment 3: pillar of light, coins and items rise	1.5	one-shot	1	must	ok		796418c0
+R016	first five minutes; group R whole	R	Chest moment 4: an item locks in	0.5	one-shot	3	must	ok		61205a5f
+R017	first five minutes; group R whole	R	Gold counts up	4	loop	1	should	ok		28d31a29
+R018	first five minutes; group R whole	R	A gold count ends on its total	0.5	one-shot	1	should	ok		60910f4d
+R019	group R whole	R	Chest peak, three items: golden burst	1.2	one-shot	1	should	ok	Mended: the sound is given in its own words.	1b57b992
+R020	group R whole	R	Chest peak, five items: jackpot	2	one-shot	1	should	ok		9476f74b
+R021	first five minutes; group R whole	R	Chest moment 5: the summary stands	0.7	one-shot	1	must	ok		26f610cd
+R022	first five minutes; section 5.9; group R whole	R	`COLLECT` pressed	0.8	one-shot	1	must	ok		1c99fb5f
+R023	group R whole	R	Evolution moment 1: two cards pulled into a golden vortex	1.2	one-shot	1	should	ok		3b422a79
+R024	group R whole	R	Evolution moment 2: the relic sends a beam of gold light into the weapon	1.2	one-shot	1	must	ok	The row is as it was; the table of rule 6 now holds the evolution bell (`the only bell that swells`). A struck bell whose note swells is a hard thing to ask of a generator: to be tried at the listening stop.	679cf02a
+R025	group R whole	R	The new card springs out and rests in its frame	1	one-shot	1	must	ok	The moment now says it plays also when `Skip` lands on the card at rest, and that the skipped sounds fade in about 80 ms (SND-19 point 5; SCREENS-run.md lines 633 and 677 at 5cf695e2). The description is as it was.	571e46f5
+R026	group R whole	R	Fusion moment 2: both weapons crack and shatter in a white-orange burst	1.2	one-shot	1	must	ok		a6dfa87c
+R027	first five minutes; group R whole	R	The knight rises again	1.8	one-shot	1	must	ok	Mended: a rubbed bronze bowl, no bell.	8f5db3b8
+R028	first five minutes; group R whole	R	The safety aura ends	0.6	one-shot	1	could	ok		b0817293
+R029	group R whole	R	End of the level: gems and coins fly in	1.2	one-shot	1	must	ok		17a69150
+R030	group R whole	R	A thing won is named on the results	0.6	one-shot	1	should	ok		ddcb074f
+R031	group R whole	R	A result line lands	0.5	one-shot	1	could	ok		4b903340
+R032	group R whole	R	`Gold lost` is shown	0.8	one-shot	1	should	ok		c11f7524
+S001	first five minutes; group S whole	S	LA1 Borderland Keep: the music of a run in this land (land track)	120	loop	1	must	ok		8bf0798e
+S002	group S whole	S	LA2 Blackwood Weald: the music of a run in this land (land track)	120	loop	1	must	ok		0afe33e9
+S003	group S whole	S	LA3 Blighted Mire: the music of a run in this land (land track)	120	loop	1	must	ok		fa3eb202
+S004	group S whole	S	LA4 Scorched Wastes: the music of a run in this land (land track)	120	loop	1	must	ok		4c3a0aba
+S005	group S whole	S	LA5 Frostpeak Pass: the music of a run in this land (land track)	120	loop	1	must	ok		b97c95bd
+S006	group S whole	S	LA6 Ashen Citadel: the music of a run in this land (land track)	120	loop	1	must	ok		143018b1
+S007	group S whole	S	LA7 Gloaming Glade: the music of a run in this land (land track)	120	loop	1	must	ok		f66502ff
+S008	group S whole	S	LA8 Highdawn Terrace: the music of a run in this land (land track)	120	loop	1	must	ok	Mended: no bells in the track.	9c8a3a7d
+S009	first five minutes; section 5.9; group S whole	S	LA1 Borderland Keep: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		c98cbb95
+S010	section 5.9; group S whole	S	LA2 Blackwood Weald: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		ea2ee4da
+S011	section 5.9; group S whole	S	LA3 Blighted Mire: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		93039709
+S012	section 5.9; group S whole	S	LA4 Scorched Wastes: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		efe009fc
+S013	section 5.9; group S whole	S	LA5 Frostpeak Pass: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		53b0821b
+S014	section 5.9; group S whole	S	LA6 Ashen Citadel: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		69881db0
+S015	section 5.9; group S whole	S	LA7 Gloaming Glade: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		40881b05
+S016	section 5.9; group S whole	S	LA8 Highdawn Terrace: boss warning, the war horn of the land	2.5	one-shot	1	must	ok		bc57a7f5
+S017	first five minutes; section 5.9; group S whole	S	Warning drum beat (two beats, at 1.0 s and 2.0 s; before a boss, a giant and a lord)	1	one-shot	1	must	ok		798b1a28
+S018	group S whole	S	Boss fight music (one track for every boss of every land)	90	loop	1	must	ok		31479059
+S019	group S whole	S	Stinger: a boss is beaten and the ring opens	2	one-shot	1	should	ok		b7845a06
+S020	group S whole	S	Lord fight music (one track for the eight lords)	120	loop	1	must	ok		0f61b69c
+S021	group S whole	S	LA8 Highdawn Terrace: music of the last lord, the Dawn Archon	120	loop	1	could	ok		5fbfdf9f
+S022	group S whole	S	Stinger: the land is cleared (`Level clear` after a lord)	5	one-shot	1	must	ok		82a67a40
+S023	group S whole	S	Victory: the level is cleared and the panel arrives	3	one-shot	1	must	ok		6ddd8775
+S024	group S whole	S	Victory screen music	60	loop	1	should	ok		e1eaf253
+S025	first five minutes; group S whole	S	Defeat: the run is lost and the panel arrives	4	one-shot	1	must	ok		cab4cabb
+S026	group S whole	S	Defeat screen music	60	loop	1	could	ok		2d91ad96
+S027	group S whole	S	Music: Title and menus theme	90	loop	1	must	ok		6dda5e89
+S028	group S whole	S	Music: World Map theme	90	loop	1	should	ok		dd11af33
+S029	group S whole	S	Music: Store theme	60	loop	1	could	ok		92cb7829
+S030	group S whole	S	Stinger: Mount won	4	one-shot	1	should	ok		b812d2a8
+S031	group S whole	S	Stinger: a new land opens	3	one-shot	1	could	ok		a22e5d75
+S032	group S whole	S	Music: campaign ending	45	one-shot	1	should	ok	Mended: no horn.	65931f50
+S033	group S whole	S	Music: credits	75	loop	1	could	ok		9244cb2b
+U001	first five minutes; group U whole	U	Pause opens and the fight freezes	0.7	one-shot	1	must	ok		f91c7492
+U002	first five minutes; group U whole	U	Resume: the fight goes on	0.6	one-shot	1	must	ok		02ebf38e
+U003	first five minutes; section 5.9; group U whole	U	A plain notice arrives (in a run, in the menus and on the pack pages)	0.5	one-shot	1	must	ok		c345cfcc
+U004	group U whole	U	Runner bar switches to `Escaping`	1	one-shot	1	should	ok		4b96255c
+U005	group U whole	U	Runner escapes: the bar empties	1	one-shot	1	should	ok		27fd3d7d
+U006	first five minutes; section 5.9; group U whole	U	The Fallen prompt opens on the lethal frame	1.5	one-shot	1	must	ok	Mended: a far oak door, no war drum.	0fb85d91
+U007	first five minutes; group U whole	U	A run begins: the ride out	1	one-shot	1	must	ok		85ff5438
+U008	group U whole	U	Focus moves to another control	0.1	one-shot	3	must	ok		b897a7d5
+U009	group U whole	U	Gold primary button pressed	0.25	one-shot	2	must	ok		325b66bf
+U010	group U whole	U	Iron button, small button, icon box or tapped row pressed	0.15	one-shot	3	must	ok		edc0677e
+U011	group U whole	U	Tab changed	0.2	one-shot	3	must	ok		97f49fda
+U012	group U whole	U	Toggle switched on	0.12	one-shot	1	should	ok		cf2501c4
+U013	group U whole	U	Toggle switched off	0.12	one-shot	1	should	ok	Mended.	f2dcad3c
+U014	group U whole	U	Slider moves one step	0.1	one-shot	3	should	ok		fcf34514
+U015	group U whole	U	Back pressed	0.2	one-shot	2	must	ok	Mended.	c5265ca1
+U016	group U whole	U	Panel or prompt opens	0.35	one-shot	2	should	ok		f2151894
+U017	group U whole	U	Locked or disabled control pressed	0.3	one-shot	2	must	ok		2acc5a5e
+U018	section 5.9; group U whole	U	Save failed: the banner appears	0.8	one-shot	1	must	ok		2840857f
+U019	group U whole	U	Small task done	0.4	one-shot	1	should	ok		79ad73fd
+U020	group U whole	U	Destructive confirm pressed	0.5	one-shot	1	should	ok		2a7629cf
+U021	group U whole	U	Purchase confirmed: gold leaves the wallet	0.6	one-shot	1	must	ok		00e63b10
+U022	group U whole	U	Upgrade rank bought at the forge	0.8	one-shot	1	should	ok		0cfb91ab
+U023	group U whole	U	Refund confirmed: gold returns	1	one-shot	1	should	ok		db02af65
+U024	group U whole	U	Look equipped	0.4	one-shot	3	must	ok		1acb0056
+U025	group U whole	U	Starter weapon chosen in the Loadout	0.4	one-shot	1	should	ok		36294e7b
+U026	group U whole	U	Mount equipped	0.6	one-shot	2	should	ok		3595bdf4
+U027	group U whole	U	Plinth turns one step	0.3	one-shot	3	should	ok		1d271523
+U028	group U whole	U	Something new is marked	0.9	one-shot	1	should	ok		84fa8438
+U029	group U whole	U	Codex opens	0.6	one-shot	1	could	ok		40ae60d3
+U030	group U whole	U	Codex entry opened or page turned	0.35	one-shot	3	should	ok		a9d46f7a
+U031	group U whole	U	Land selected on the World Map	0.25	one-shot	3	should	ok		29e1579a
+U032	group U whole	U	Level seal selected	0.12	one-shot	3	should	ok		7d561630
+U033	group U whole	U	Mount won: the reveal view opens	1.8	one-shot	1	must	ok		308eab40
+U034	group U whole	U	Map opening: the fog lifts off the next land	2.5	one-shot	1	must	ok		a14f087b
+U035	group U whole	U	Pack bought	1.2	one-shot	1	must	ok		951d21ff
+W001	first five minutes	W	Greatsword: the two side cuts	0.7	one-shot	3	must	ok		d16bf3ad
+W003	first five minutes; every 3 of group W	W	Knight's Lance: jab	0.4	one-shot	3	must	ok		5b5466fb
+W004	first five minutes	W	Knight's Lance: the lance is couched	0.3	one-shot	1	could	ok		f0f17b4b
+W005	first five minutes	W	Knight's Lance: couched thrust	0.5	one-shot	3	must	ok	Mended.	6a0b8845
+W006	every 3 of group W	W	Sunderlance: the line across the screen and the light burst	0.9	one-shot	2	should	ok	Mended: no bell.	8ade494d
+W007	first five minutes	W	Spiked Flail: the ball passes	0.5	one-shot	3	must	ok		b5556bfd
+W008	first five minutes	W	Spiked Flail: the chain turns	4	loop	1	could	ok		ef355d84
+W009	every 3 of group W	W	Morning Star of Ruin: the two balls pass	0.5	one-shot	3	should	ok		501d56ff
+W010	first five minutes	W	Longbow: draw and loose	0.5	one-shot	3	must	ok		d0d60fc4
+W012	every 3 of group W	W	Fireball: cast and lob	0.7	one-shot	2	must	ok		50e4b012
+W015	every 3 of group W	W	Cinder Hatchets: the fan is thrown	0.6	one-shot	3	must	ok		cc86c15d
+W018	every 3 of group W	W	Pyre of Kings: the second ring	1	one-shot	2	should	ok		745512a6
+W021	every 3 of group W	W	Rime Glaive: the throw	0.3	one-shot	2	must	ok		c2861b2a
+W024	every 3 of group W	W	Winter's Crescent: two glaives, front and back	0.4	one-shot	2	should	ok		59a12fd5
+W027	every 3 of group W	W	Iron Bulwark: the shield is ready again	0.4	one-shot	1	should	ok		b60ec6fd
+W030	every 3 of group W	W	Iron Snares: a snare snaps shut	0.4	one-shot	3	must	ok		09360085
+W033	every 3 of group W	W	Maw of the Pit: a bite	0.4	one-shot	5	should	ok	Mended.	e89683aa
+W036	every 3 of group W	W	Doom Bell: the great bell tolls	0.5	one-shot	2	should	ok	The row is as it was; the table of rule 6 now holds the Doom Bell (`a large dark bronze bell`), so the bell stands in the order. Whether the order holds by ear is UNKNOWN until the listening stop.	bd91909b
+W039	every 3 of group W	W	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	0.2	one-shot	5	must	ok		cce31bc3
+W042	every 3 of group W	W	Storm Falcons: a falcon is summoned	0.9	one-shot	1	could	ok		366be6ec
+W045	every 3 of group W	W	Storm Falcons: the strike	0.3	one-shot	3	must	ok		630182ad
+W048	every 3 of group W	W	Censer: the smoke burns	0.3	one-shot	3	must	ok		7697f6b1
+W051	every 3 of group W	W	Saint's Ray: the beam sweeps round the rider	4	loop	1	must	ok	Mended: a rubbed bronze bowl, warm, mid pitch. (The flag `loop with a single event` on this row is a false flag of my script: `one ... note` is the held note.)	72883917
+W054	every 3 of group W	W	Blight Curse: the curse is cast and strikes	0.4	one-shot	3	must	ok		d1c92748
+W057	every 3 of group W	W	Plague Mire: a pool opens	0.6	one-shot	2	must	ok		73443d54
+W060	every 3 of group W	W	Drowned Fen: the pools spread and join	0.9	one-shot	2	should	ok		1d2385e2
+W061	first five minutes	W	A blade lands on a body	0.25	one-shot	5	must	ok		0789d78b
+W062	first five minutes	W	A point lands on a body	0.2	one-shot	5	must	ok	Mended.	c5102de4
+W063	first five minutes; every 3 of group W	W	The flail ball lands on a body	0.25	one-shot	5	must	ok		d0ab72f1
+W064	first five minutes	W	A critical hit	0.15	one-shot	2	should	ok		14cde7b1
+W065	first five minutes	W	Steel hit: Bleed takes hold	0.25	one-shot	2	could	ok		17f215f1
+W066	every 3 of group W	W	Fire hit: Burn takes hold	0.3	one-shot	2	should	ok		2538cb57
+W069	every 3 of group W	W	Storm hit: Shock is set, then spent on the next hit	0.2	one-shot	5	should	ok		c897cb98
+W072	every 3 of group W	W	Unbroken Charge: the lance lands and the shield answers	0.7	one-shot	2	should	ok	Mended.	6f903456
+W075	every 3 of group W	W	Frostfire Maelstrom: a Frozen foe shatters	0.4	one-shot	5	should	ok		44680556
+W078	every 3 of group W	W	Cathedral of Dawn: the star of six beams flashes	0.5	one-shot	3	should	ok		31c81c14
+X001	group X whole	X	Fire line: a new stage shows on the mount	0.9	one-shot	1	should	ok		7af6408a
+X002	group X whole	X	Storm line: a new stage shows on the mount	0.9	one-shot	1	should	ok		0a74299f
+X003	group X whole	X	Steel line: a new stage shows on the mount	0.9	one-shot	1	should	ok		2f31a4ff
+X004	group X whole	X	Blight line: a new stage shows on the mount	0.9	one-shot	1	should	ok		ed31f8b6
+X005	group X whole	X	Frost line: a new stage shows on the mount	0.9	one-shot	1	should	ok		593d87aa
+X006	group X whole	X	Holy line: a new stage shows on the mount	0.9	one-shot	1	should	ok		1aa57fd1
+X007	group X whole	X	Ember Hooves: flame trail behind the mount	4	loop	1	should	ok		b96748ce
+X008	group X whole	X	Blazing Hooves: wider flame trail	4	loop	1	should	ok		756732b2
+X009	group X whole	X	Scorched Earth: broad lasting flame trail	4	loop	1	should	ok		3bc4b4b0
+X010	group X whole	X	Static Charge: sparks jump to near foes	0.15	one-shot	5	should	ok		318ce033
+X011	group X whole	X	Stormcrest: an arc strikes the nearest foe	0.5	one-shot	2	should	ok		11f98a43
+X012	group X whole	X	Living Lightning: the arc chains to two more foes	0.7	one-shot	2	should	ok		38428c01
+X013	group X whole	X	Forged Plate: the ram draws blood	0.2	one-shot	5	should	ok		11e9978a
+X014	group X whole	X	War Barding: contact strikes the foe	0.25	one-shot	5	should	ok		2626b786
+X015	group X whole	X	Ironclad: a push pulse when the knight is hit	0.6	one-shot	1	should	ok		a4463ff9
+X016	group X whole	X	Blight Veins: contact rots the foe	0.2	one-shot	2	could	ok		f6eb526a
+X017	group X whole	X	Plague Hide: a rot puff when the knight is hit	0.6	one-shot	1	should	ok		00893ea1
+X018	group X whole	X	Blightborn: a rotted foe bursts as it dies	0.4	one-shot	3	should	ok		726f7fbf
+X019	group X whole	X	Frost Breath: a cone of cold from the mount	0.6	one-shot	2	should	ok		b91a241e
+X020	group X whole	X	Rime Horns: a longer cone of cold	0.8	one-shot	2	should	ok		aaa93a2c
+X021	group X whole	X	Winter Crown: the breath that freezes	1	one-shot	2	should	ok		39155d83
+X022	group X whole	X	Halo: a kill heals the knight	0.3	one-shot	2	could	ok		a2dcb9d7
+X023	group X whole	X	Wings of Light: a wing sweep pushes small foes	0.7	one-shot	2	should	ok		4d082a35
+X024	group X whole	X	Radiant Glory: a flash smites the strongest foes	0.9	one-shot	1	should	ok	The row is as it was; the table of rule 6 now names it `the flash of Radiant Glory`. Mended.	c5571739
+E082	read by the flag list	E	Rally, wind-up: a small hand horn	0.7	one-shot	2	must	ok	Mended: 0.7 s.	d97a2492
+E083	read by the flag list	E	Rally, wind-up: a low chant	0.7	one-shot	2	must	ok	Mended: 0.7 s.	489891d0
+E084	read by the flag list	E	Rally, wind-up: a struck chime of stone or bronze	0.7	one-shot	2	must	ok	Mended: 0.7 s.	a2bed1ee
+E081	read by the flag list	E	Fairy-ring Raise, wind-up and snap	1.15	one-shot	2	must	ok	Mended: 1.15 s.	fba751b1
+A022	read by the flag list	A	LA6 Ashen Citadel: a blackened iron brazier burns	10	loop	1	could	ok	Mended.	8f1b1794
+A028	read by the flag list	A	LA8 Highdawn Terrace: water in the azure pools and channels	15	loop	1	could	ok	Mended.	f9676244
+A029	read by the flag list	A	LA8 Highdawn Terrace: the Dawn Compass inlay brightens when a ring locks	1.5	one-shot	1	could	ok	Mended: at the ring lock.	b8df6cfa
+D149	read by the flag list	D	R2 Divide the Terrace: tell	1.3	one-shot	1	must	ok	Now one held note that swells and stops suddenly, many voices, no chord: as ruled (SND-19 point 2). Mended.	7352be28
+D156	read by the flag list	D	R6 First Light: tell	1.8	one-shot	1	must	ok	Many voices on one low note, a silence, then the note one step higher: no chord. Two notes one after the other; within the ruling as I read it, the lead may hold otherwise.	f48af8f5
+D142	read by the flag list	D	The Dawn Archon: entrance	3	one-shot	1	must	ok	Many voices hold one low note: as ruled.	6d6d69b3
+D076	read by the flag list	D	D7 Pillars of the Last Door: tell	1.5	one-shot	1	must	ok	One low sustained tone: as ruled.	0f2cee41
+B185	read by the flag list	B	Great Roc (LA4): la4_roc_eyrie_shriek	1.2	one-shot	1	must	ok	One scream from the tell into the strike; the moment now says it is the sound of the strike as well. Stands under the exception of 5.4 (SND-19 point 1).	d10c88ae
+B142	read by the flag list	B	Bloodfen Mosquito Queen (LA3): swarm whine	1.5	one-shot	1	must	ok	One whine from the tell (0.9 s) into the strike (0.6 s), 1.5 s in all; the check now places the peak at 0.9 s within 0.05 s. Stands under the exception of 5.4 (SND-19 point 1).	2c67b9d7
+B409	read by the flag list	B	Treasury Chariot (LA8): coffer_flare_blaze	1.2	one-shot	1	must	ok	One blaze from the tell (0.9 s) into the strike (0.3 s), 1.2 s in all; the check now places the flare at 0.9 s within 0.05 s. Stands under the exception of 5.4 (SND-19 point 1).	7a4a6b62
+B589	read by the flag list	B	Ember Wyrm (LA6): S3 Ash-Roost Call (added row, checker)	1.5	one-shot	1	must	ok	One screech from the tell (0.9 s) into the strike; the check now places the wing blow at 0.9 s within 0.05 s. Stands under the exception of 5.4 (SND-19 point 1).	6a30fa9b

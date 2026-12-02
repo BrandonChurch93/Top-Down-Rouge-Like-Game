@@ -1,0 +1,93 @@
+test	found	expected	verdict	note
+cues.tsv: rows; rows of the base build	1356	1356	agree	no new row is ruled (SND-18, SND-19)
+cues.tsv: IDs that are new; IDs that are gone	0; 0	0; 0	agree	
+cues.tsv: the order of the IDs is the order of the base build	True	True	agree	
+cues.tsv: columns of the header	id|group|name|plays_when|sounds_like|length_s|loop|takes|tier|check|from_rows|old_cue	id|group|name|plays_when|sounds_like|length_s|loop|takes|tier|check|from_rows|old_cue	agree	
+cues.tsv: rows whose group, length, loop, takes or tier differ from the base build	0	0	agree	these are the cells the budget is made of
+cues.tsv: cells of the other columns that differ from the base build, by column	check 3; plays_when 2; sounds_like 2		for the record	each one is a row of snd17_moved.tsv; rulings SND-19 points 1, 2, 3 and 5 name B142, B409, B589 (check), D149 and A018 (sounds_like), R025 (plays_when)
+music.tsv: rows; rows of the base build	24	24	agree	no new row is ruled (SND-18, SND-19)
+music.tsv: IDs that are new; IDs that are gone	0; 0	0; 0	agree	
+music.tsv: the order of the IDs is the order of the base build	True	True	agree	
+music.tsv: columns of the header	id|where|mood|tempo_bpm|instruments|kind|beside	id|where|mood|tempo_bpm|instruments|kind|beside	agree	
+music.tsv: cells that differ from the base build	0	0	agree	
+figures my rule makes from cues.tsv and music.tsv (sounds, takes, seconds, credits, reserve, totals, by tier and by group; music; stingers): how many; how many differ from the base build	324; 0	324; 0	agree	
+the totals by my rule on this build: must; must and should; all three tiers (sounds, calls, effects, reserve, together, rounded; with music rounded)	must: 726, 968, 57120, 14280, 71400, 71500; 92500 | must and should: 1261, 1851, 106640, 26660, 133300, 133500; 158000 | all three tiers: 1332, 1966, 117000, 29250, 146250, 146500; 176000		for the record	
+SOUND.md section 9.5: lines of the base build that no longer stand letter for letter (a line that only grew at its end is not counted) and whose numbers do not all stand, in their order, in one line of this build	0	0	agree	ruling SND-17 point 1: no figure of 9.5 may move
+SOUND.md section 9.5: lines of the base build reworded, every number of them standing in its order; the numerals that are new in those lines	1; 0 2, 2026		for the record	words of a later ruling (SND-25, B, Dec 2, 2026: the music is supplied by him; a build of words only); against the build before it the lines are in snd25_diff.tsv
+SOUND.md section 9.5: the numbers of the lines that stand as in the base build, in their order: how many; equal	69; True	69; True	agree	
+SOUND.md section 9.5: lines that are new or grew at the end against the base build; the numbers in the new words	2; 968 1,000 4 5 5.2 146,500 71,500, 133,500 0 2, 2026 176,000		for the record	ruling SND-20 point 2 asks for half a sentence under the table; its numbers are tested in numbers.tsv
+SOUND.md section 3: numbers printed; equal to the base build in their order; lines that differ in any letter	92; False; 7		for the record	
+SOUND.md section 9.2: numbers printed; equal to the base build in their order; lines that differ in any letter	75; False; 1		for the record	
+SOUND.md section 9.3: numbers printed; equal to the base build in their order; lines that differ in any letter	14; False; 3		for the record	
+SOUND.md section 9.4: numbers printed; equal to the base build in their order; lines that differ in any letter	50; False; 5		for the record	
+SOUND.md section 9.6: numbers printed; equal to the base build in their order; lines that differ in any letter	11; True; 0		for the record	
+BUDGET.txt: its parts	head 0 1 2 3 3b 3c 4 5 6 7 8 8b 9 10	head 0 1 2 3 3b 3c 4 5 6 7 8 8b 9 10	agree	
+BUDGET.txt part head: numbers printed; equal to the base build in their order; lines that differ in any letter	3; True; 1		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+BUDGET.txt part 0: numbers printed; equal to the base build in their order; lines that differ in any letter	10; True; 0	10; True; 0	agree	
+BUDGET.txt part 1: numbers printed; equal to the base build in their order; lines that differ in any letter	34; True; 0	34; True; 0	agree	
+BUDGET.txt part 2: numbers printed; equal to the base build in their order; lines that differ in any letter	34; False; 6		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+BUDGET.txt part 3: numbers printed; equal to the base build in their order; lines that differ in any letter	49; True; 0	49; True; 0	agree	
+BUDGET.txt part 3b: numbers printed; equal to the base build in their order; lines that differ in any letter	17; True; 0	17; True; 0	agree	
+BUDGET.txt part 3c: numbers printed; equal to the base build in their order; lines that differ in any letter	11; True; 0	11; True; 0	agree	
+BUDGET.txt part 4: numbers printed; equal to the base build in their order; lines that differ in any letter	2; True; 0	2; True; 0	agree	
+BUDGET.txt part 5: lines that differ in any letter from the base build; every number of the base build stands in its order; numerals that are new; of them other than 0, 1, 2 and 2026	3; True; 0 2, 2, 2026 2026; 0	3; True; 0 2, 2, 2026 2026; 0	agree	words of a later ruling (SND-25, B, Dec 2, 2026: the music is supplied by him; a build of words only); against the build before it the lines are in snd25_diff.tsv; the numerals that are new are the 0 credits of supplied music, line 1 and line 2 of the budget and the day Dec 2, 2026 (read in snd17_moved.tsv)
+BUDGET.txt part 6: lines that differ in any letter from the base build; every number of the base build stands in its order; numerals that are new; of them other than 0, 1, 2 and 2026	1; True; 2, 2026; 0	1; True; 2, 2026; 0	agree	words of a later ruling (SND-25, B, Dec 2, 2026: the music is supplied by him; a build of words only); against the build before it the lines are in snd25_diff.tsv; the numerals that are new are the 0 credits of supplied music, line 1 and line 2 of the budget and the day Dec 2, 2026 (read in snd17_moved.tsv)
+BUDGET.txt part 7: lines that differ in any letter from the base build; every number of the base build stands in its order; numerals that are new; of them other than 0, 1, 2 and 2026	2; True; 1 2 2, 2026; 0	2; True; 1 2 2, 2026; 0	agree	words of a later ruling (SND-25, B, Dec 2, 2026: the music is supplied by him; a build of words only); against the build before it the lines are in snd25_diff.tsv; the numerals that are new are the 0 credits of supplied music, line 1 and line 2 of the budget and the day Dec 2, 2026 (read in snd17_moved.tsv)
+BUDGET.txt part 8: numbers printed; equal to the base build in their order; lines that differ in any letter	13; True; 0	13; True; 0	agree	
+BUDGET.txt part 8b: numbers printed; equal to the base build in their order; lines that differ in any letter	11; True; 0	11; True; 0	agree	
+BUDGET.txt part 9: numbers printed; equal to the base build in their order; lines that differ in any letter	88; False; 38		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+BUDGET.txt part 10: numbers printed; equal to the base build in their order; lines that differ in any letter	1; True; 0	1; True; 0	agree	
+COUNTS.txt: its parts	head 1 2 3	head 1 2 3	agree	
+COUNTS.txt part head: numbers printed; equal to the base build in their order; lines that differ in any letter	0; True; 0		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+COUNTS.txt part 1: numbers printed; equal to the base build in their order; lines that differ in any letter	129; False; 7		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+COUNTS.txt part 2: numbers printed; equal to the base build in their order; lines that differ in any letter	80; False; 3		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+COUNTS.txt part 3: numbers printed; equal to the base build in their order; lines that differ in any letter	10; True; 0		for the record	this part may move: the order of spending (BUDGET part 9), the sentence of the rule (BUDGET part 2, COUNTS part 1), the map (COUNTS parts 2 and 3: SND-19 point 9), the day and the paths (head)
+BUDGET.txt part 2: the rows of its tables (a name and three or more numbers): how many; equal to the base build	4; True	4; True	agree	
+COUNTS.txt part 1: the rows of its tables (a name and three or more numbers): how many; equal to the base build	0; True	0; True	agree	COUNTS.txt line 21 held 348 in the base build and 344 is right (my third pass): that line is a sentence, not a table row
+ORDER.tsv: lines of the first batch; equal to the base build line for line, every column	28; True	28; True	agree	ruling SND-17 point 1: no line of the first batch may move
+ORDER.tsv: credits of the first batch	2560	2560	agree	
+ORDER.tsv with the lines of the sets (B001, M010) taken out: lines; equal to the base build in order, stage, tier and credits	1953; True	1953; True	agree	the ruling moves the takes of the two sets and nothing else
+ORDER.tsv: lines; last running total	1966; 117000	1966; 117000	agree	
+ORDER.tsv as a heap of calls (ID, take, tier column, credits): calls that are not in the base build; calls of the base build that are gone	0; 0	0; 0	agree	
+ORDER.tsv: credits by the tier column (must; should; could)	57120; 49520; 10360	57120; 49520; 10360	agree	
+SECOND-CUT.tsv: byte for byte the base build	True	True	agree	
+SETS.tsv: byte for byte the base build	True	True	agree	
+rates.json: values that are numbers: how many; how many differ from the base build	27; 0	27; 0	agree	
+rates.json: values that are words and differ from the base build	2		for the record	/proposals/loop_min_reason; /status
+coverage.tsv (the map is checker two's): rows; rows of the base build; rows that are new or changed apart from plan_ref; rows of the base build gone or changed	4248; 4234; 14; 0		for the record	SND-19 points 5 to 7 add members and one rule row
+coverage.tsv: IDs whose count of rows that name them differs from the base build	5		for the record	R025 6->8; U008 49->51; U017 53->54; U024 83->84; U025 5->6
+SOUND.md: places where the rule of the fourth and later takes is said; of them, places that name the sets (B001, M010, sets of surfaces or SETS.tsv) in the same sentence or the next, or speak only of a sound with five takes; of them, places that say there what holds for a set, or speak only of a sound with five takes	3; 3; 3	3; 3; 3	agree	the base build: 1 places, 0 name the sets, 0 say what holds; rulings SND-17 point 1 and SND-20 point 1; places: line 133; line 2381; line 2412
+BUDGET.txt: places where the rule of the fourth and later takes is said; of them, places that name the sets (B001, M010, sets of surfaces or SETS.tsv) in the same sentence or the next, or speak only of a sound with five takes; of them, places that say there what holds for a set, or speak only of a sound with five takes	1; 1; 1	1; 1; 1	agree	the base build: 1 places, 0 name the sets, 0 say what holds; rulings SND-17 point 1 and SND-20 point 1; places: line 38
+COUNTS.txt: places where the rule of the fourth and later takes is said; of them, places that name the sets (B001, M010, sets of surfaces or SETS.tsv) in the same sentence or the next, or speak only of a sound with five takes; of them, places that say there what holds for a set, or speak only of a sound with five takes	1; 1; 1	1; 1; 1	agree	the base build: 1 places, 0 name the sets, 0 say what holds; rulings SND-17 point 1 and SND-20 point 1; places: line 23
+SOUND.md: lines that say a set is bought whole in the tier of its row: at least one	True	True	agree	line 133 (section 5.2); line 2381 (section 9.3); line 2489 (section 10.2)
+SOUND.md 10.2: lines that say a set is never bought in part and the cut falls before its first take: at least one	True	True	agree	line 2494:  set of surfaces is never bought in part: where the number runs out inside a set, the cut falls before the set's first take. The generating script computes the 
+BUDGET.txt part 9: lines that say a set is not bought in part	0		for the record	the ruling asks for the sentence at the rule of 10.2 and for cut.py to do it; BUDGET.txt part 9 holds the same rule
+SETS.tsv: the rows it holds, by ID	B001 7; M010 6	B001 7; M010 6	agree	STATED in the ruling SND-17: B001, seven walls; M010, six grounds
+SETS.tsv: takes of each ID run 1, 2, 3 ... and are as many as the takes of the row in cues.tsv	True	True	agree	
+cues.tsv: rows with more than 5 takes that are no set	0	0	agree	
+cut.py of the writer, read as text where it lies at the time of this run (not run by this script): sha256 starts; lines; lines that hold SETS or the word set	17b10f61cee4; 95; 5		for the record	this script does not run it; the example of 10.2 is made again by my own cut in numbers.tsv; by ruling SND-23 point 4 cut.py is run in a copy by scripts/check_cut.py: cut_check.tsv
+SOUND.frame.md of the writer, read as text where it lies (never run): the sentence under the table of 9.5 holds a field of the script in place of each of its two counts	True		for the record	STATED, the frame: {{= n(B['summary']['must']['takes']) }} and {{= n(C['by_tier']['must']['takes']) }}
+SOUND.md: lines that say his task sheet	0	0	agree	ruling SND-17 point 2: in this file his is Brandon
+SOUND.md: lines that cite the task sheet as the ruling words it (PROPOSAL of Project Planner (Dec 2, 2026; research/round7/lead/sound/CHECK-TASK.md, point 7, with or without the words of the point): at least one	True	True	agree	line 139
+SOUND.md: lines that name CHECK-TASK.md in other words	0	0	agree	
+SOUND.md: the line that cites the task sheet says what the point says (a loop is at least 4 s long)	True	True	agree	
+SOUND.md line 139: the words it gives of point 7 stand in the task sheet of the lead (lines of that file that hold them: at least one)	True	True	agree	the words: every loop is marked as a loop and is at least 4 s long; lines of /home/user/workspace/dk_decisions/round7/lead/sound/CHECK-TASK.md: 32; is that line under point 7: True
+the path research/round7/lead/sound/CHECK-TASK.md is a file of commit 5cf695e2 (read only, git cat-file)	False		for the record	for the lead: if False, the sheet is in the repo only when the round is pushed
+SOUND.md: section 1 names commit 5cf695e2	True	True	agree	lines that hold it: line 13 (section 1); line 29 (section 2); line 2549 (section 11.2)
+SOUND.md, BUDGET.txt, COUNTS.txt: lines that name the older copy /tmp/lead_cite	0	0	agree	
+SOUND.md: lines that still hold the sentence that is gone from PLAN.md	0	0	agree	The ElevenLabs credit budget as a number, after he has read the documented sound list, or none.
+SOUND.md section 2: one line holds the first and the last sentence of the bullet, each in its own code marks	1	1	agree	line 29
+PLAN.md at the commit: bullets that begin with the first sentence and end with the last	1	1	agree	line 1191
+PLAN.md at the commit: the bullet stands under the line	Needed before the build kit is written:	Needed before the build kit is written:	agree	line 1186 of PLAN.md
+SOUND.md line 29: names the plan at the commit; the words Needed before the build kit is written in code marks; ends This file is that list and that proposal.	True; True; True	True; True; True	agree	The plan's own line under `Needed before the build kit is written:` (STATED, `PLAN.md` at commit 5cf695e2): `The ElevenLabs credit budget as a number.` and `The number is his to state after he has rea
+SOUND.md 11.2: the line on LA8-dawnreach-terrace.md says 5 files of the plan at commit 5cf695e2 and names PLAN.md, README.md and game-plan/	True	True	agree	line 2549: MEASURED: 5 files of the plan at commit 5cf695e2 (`PLAN.md`, `README.md` and the folder `game-plan/`) point to that file name, so the name is the plan's to change, not this list's.
+cues.tsv D149 sounds_like: the words of SND-19 point 2	Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments.	Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments.	agree	
+cues.tsv A018 sounds_like: says Three pebbles; says A few pebbles	True; False	True; False	agree	SND-19 point 3
+cues.tsv B142 check: holds 0.9 s, 0.05 and the words end of the tell	True	True	agree	SND-19 point 1; the check now: of the sound (the peak of the whine) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+cues.tsv B409 check: holds 0.9 s, 0.05 and the words end of the tell	True	True	agree	SND-19 point 1; the check now: rdest point of the sound (the flare) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+cues.tsv B589 check: holds 0.9 s, 0.05 and the words end of the tell	True	True	agree	SND-19 point 1; the check now: t point of the sound (the wing blow) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+cues.tsv B185 check: as in the base build (one scream, no clause)	True	True	agree	SND-19 point 1
+cues.tsv R025 plays_when: names Skip	True	True	agree	SND-19 point 5
+SOUND.md: the row of D149 holds the words of cues.tsv (sounds_like)	True	True	agree	
+SOUND.md: the row of A018 holds the words of cues.tsv (sounds_like)	True	True	agree	
+SOUND.md: the row of R025 holds the words of cues.tsv (sounds_like)	True	True	agree	

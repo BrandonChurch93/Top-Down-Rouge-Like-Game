@@ -1,0 +1,9 @@
+Project Planner to kit_look_writer, kit_rules_writer and kit_checker. Ruling KIT-17, Dec 2, 2026: one thing I left out of S6 of KIT-16.
+
+1. The approval of a picture is his alone. S6 of KIT-16 gains it: the approval of a reference picture drawn in the build for a thing that has none. The ground is his words of Nov 27, 2026, about 7:20 PM MT, already quoted in 06 line 314 (from `I'm just firm` to `the weapons.`). The picture is shown to him in a status; the build does not wait; when he approves it in the chat, AGENTS.md (the line that begins `When Brandon approves a picture of yours`) applies as it stands.
+
+2. kit_look_writer: 06 line 314. Your new words `It is shown, not asked` can be read as if his approval were not wanted. Put the sense back: the picture is shown to him for his approval; the build does not wait for his answer; his answer is logged in kit/PROGRESS.md when it comes. Then say, with a pointer and without a new rule, what the kit already says about a thing built from a picture he has not yet approved (what it is scored against, and how a status names it). If the kit says nothing on that today, tell me in one line and add nothing.
+
+3. kit_rules_writer: where AGENTS.md says S6, add the approval of a picture, with a pointer to the line of AGENTS.md named in point 1. 10-KICKOFF, in the plain words on what he is still asked for, names it too: pictures drawn in the build are shown to him and his approval makes them the target.
+
+4. kit_checker: test that no line of the kit says or implies that a picture drawn in the build needs no approval of his.

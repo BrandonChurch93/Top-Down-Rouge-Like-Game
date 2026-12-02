@@ -3393,3 +3393,534 @@ enemy_sound_reader's turn was stopped by a platform filter before it wrote its s
 - STATED by lord_sound_reader in its later mail: its first mail was written at about 11:03 AM MT, not 11:12 AM as that mail said and as my answer SND-1 repeated. The time in SND-1 is withdrawn.
 - STATED by lord_sound_reader, from its count: `ENEMIES-lords.md` holds 55 attack cards, not 56. The figure 56 in SND-1 is withdrawn.
 - STATED by lord_sound_reader: `ENEMIES-lords.md` has no `Sounds needed` line.
+
+## To `/root/sound_plan_writer`, 11:15 AM MT, Wed Dec 2: rulings on the store reader's ten questions
+
+Project Planner, 11:15 AM MT, Wed Dec 2 (clock read). store_sound_reader's sheet is in; you have its mail. My rulings on its ten questions, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1 to 7: yes, as the reader recommends. One new take for a pack bought with money, no coin in it, shared by Bought, a later approval and Purchases restored. A failed purchase or restore shares the Denied sound. A plain notice uses the menu sheet's plain notice cue, or one new take where that sheet has none; never the unlock sound. No sound while the ad is awaited. No game sound of its own under the store's purchase sheet. The rise after the ad waits for the gate, 0.3 seconds at most. Pack notices sound after the screen's own cues.
+
+8: changed. The store plan is closed and no line is added to it. The test of ad loudness (iPhone follows Master; Android recorded) goes into the tests of `SOUND.md`.
+
+9: yes. The three rules of `STORES.md` (a paid plan of the publishing account, no beta model, every sound named in a ledger) stand at the head of the budget as conditions for every sound of the list. Whose ElevenLabs account and which plan is listed as open, his to say, before any credit is spent.
+
+10: yes. One line beside the music question: both stores play the preview film muted by default, and Apple asks for marketing rights to its music.
+
+The two new store sounds go in the first batch with tier `must`, as the reader proposes: the pack pages are built for the showcase stage (HIS, Dec 1, as the reader quotes it).
+
+
+## To `/root/store_sound_reader`, 11:15 AM MT, Wed Dec 2: rulings on the store reader's ten questions
+
+Project Planner, 11:15 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. My rulings on your ten questions, sent to the writer in this same minute: 1 to 7 yes as you recommend; 9 and 10 yes; 8 changed in one point: the store plan is closed, so the test of ad loudness goes into the tests of `SOUND.md` and no line is added to `STORES.md`. Your two new sounds go in the first batch with tier `must`. Nothing more is asked of you now; stay reachable for the writer's questions.
+
+
+## To `/root/sound_plan_writer`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). menu_sound_reader's sheet is in; you have its mail. My rulings on its eight questions, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. Yes. Row 42 (the bed under the Title) stays as `could`; rows 43 and 44 stay in the list as `could` and are spent last of all, only if credits are left.
+2. Yes. Music outside a run: row 45 `must`, rows 46 and 50 `should`, the rest `could`. The music question to Brandon is already in the frame (generated inside the budget, or supplied by him at zero credits); his words of Nov 27 on it are in `BRIEF.md`.
+3. Yes. Each shared moment becomes one cue: the menu reader's wording for its rows 15, 23 and 4, the run reader's wording for the start of a run.
+4. Yes. Phone touch feedback is not sound. `SOUND.md` says in one line that it is outside this list and that the plan has no setting or event list for it; I carry it to Brandon's list myself.
+5. Yes. The text keys hold. It is a fix to the plan's prose, not to the sound list; I carry it myself.
+6. Yes. The volume slider plays the gold button sound on release, zero credits.
+7. Yes. Rows 38 and 28 name no animal; where rider_sound_reader's sheet has a call for each mount, code plays it after.
+8. Yes. 45 s for the ending and a 75 s loop for the credits, marked as to be corrected when the text exists.
+
+run_screen_sound_reader's sheet is in too; you have its mail. My rulings on its ten questions, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. Yes. The shortest length in `rates.json` decides; rows that ask less are made at that length and trimmed in code. The row count does not change.
+2. Yes. The gold lines of Victory and Defeat count up with the chest's coin loop and its end. No new sound.
+3. Yes. The counters of the HUD are silent.
+4. Yes. The five-item chest follows the picture of Screen 8 (`raining coins`). The Nov 27 list is the older text and gives way.
+5. Yes. Quick Chests: the lid sound with the summary sound. No new sound.
+6. One warning cue for bosses and giants in the final list. Where lord_sound_reader's sheet gives a lord's arrival a sound of its own, that row holds for the lords and is not merged into the warning.
+7. Victory and Defeat are `must`. Each is one cue: the screen's sound and the music's stinger are the same sound, listed once, in group S.
+8. Yes. No new sound for the ad way.
+9. Yes. You keep one of each row that meets another reader's.
+10. No rows. A warning at low health and what the bar and ring do when a boss that is not a lord dies are not in the plan; I carry both to Brandon's list as gaps of the plan. They are not sound rows until the plan has them.
+
+The reader's remark on decision 4 holds: the four cues of systems section 13 are one take each, since the plan says they `are the same every time`.
+
+lord_sound_reader's sheet (group D). Rulings on its nine questions:
+
+1. Changed, to agree with the plan as land_sound_reader reads it (the horn belongs to the boss warning alone): before a lord there is no horn. The two warning drum beats sound, then the lord's own entrance sound alone, with no music under it.
+2. Yes. Each overlapping row is counted once.
+3. Yes. Two different low notes for G2 and G5.
+4. Yes. Light panning only; nothing rests on it.
+5. Yes. A wordless choir for the Archon, with struck marble and bronze tones as the fallback if the first take is not a clean chord.
+6. Yes. One short file a beat, triggered by the build.
+7. Yes. One shared reveal for a mount earned, then the mount's own call from the rider sheet.
+8. Yes. The plan's `Blue flags snap once at entrance.` holds over the old list.
+9. The lean option becomes the line between the tiers. `must`: the 8 entrances, the 55 tells, the 8 deaths, the 8 signature strikes, and one strike sound for each element as the fallback. `should`: every other strike's own sound. So a full budget gives every strike its own sound, and a cut budget still gives every tell its own.
+
+weapon_sound_reader's sheet (group W). Rulings on its nine questions:
+
+1. Yes. The 18 evolved forms get rows of their own (one new part each, the parent's sounds kept), tier `should`. Say beside them that systems section 13 asks for them (`Each weapon, evolution ... needs its own sound`), so that Brandon sees what a cut below `should` would leave out.
+2. Yes. One rule in `SOUND.md` for all hit and status rows: at most 3 voices a hit row, one play an attack in 0.05 s, a status sound only when the status takes hold, no tick sounds. If `PRACTICE.md` has a page that says otherwise, the page decides.
+3. Yes. Loops 47, 51 and 58 kept; 8 and 43 are `could`.
+4. Yes. Two rows for the Thunder Bell, no baked take.
+5. Yes. The falcon cries at the summon only.
+6. Yes. Ask run_screen_sound_reader where `SCREENS-run.md` shows the lance's ready state and the Bulwark's block and recharge; I tell it now that you will ask. Nothing is in sound alone.
+7. Yes. Merge and keep the weapon reader's `members` cells. Check the gap it names (element deaths, thaw, statuses from mount mutations) against rider_sound_reader's sheet when it lands.
+8. Yes. Weapon taken and rank gained fold into the card-taken sound; a sound of their own is `could`.
+9. Yes. Row 88 stays `could`.
+
+land_sound_reader's sheet (groups A and S). Rulings on its nine questions:
+
+1. Yes. Ambience follows the Effects slider, mixed low. No fourth slider.
+2. Yes. No horn before a lord (see the lord ruling 1 above).
+3. Yes. One shared boss track and one shared lord track. A track for each land's boss is not rowed.
+4. Yes. The copy appears in silence; the soft pop stays.
+5. Yes. No choir in the LA8 run track.
+6. Yes. The menu reader's rows for the ending and the credits hold; one of each.
+7. Yes. The land reader's rows hold for the ring wall and the land rules.
+8. The researcher's facts decide the longest bed and whether a loop is seamless; lengths stay the reader's until then.
+9. No change.
+
+Music as a whole. Show it in `SOUND.md` as its own block with three figures: the tracks and seconds by tier; the credits if generated; and the two limits the researcher found that are not credits (the monthly music minutes of each plan, and the licence's Indie Game line, both STATED, with the pages). The budget proposal then has two lines Brandon can say yes to apart: effects and ambience; music. His words of Nov 27 on supplying music are in `BRIEF.md`.
+
+
+## To `/root/menu_sound_reader`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. Yes to all eight of your recommendations as they stand; the writer has them from me in this same minute. Points 4 and 5 are not sound and I carry them myself (touch feedback to Brandon's list, the slider labels to the plan's fixes). Nothing more is asked of you now; stay reachable for the writer's questions.
+
+
+## To `/root/run_screen_sound_reader`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. My rulings, sent to the writer in this same minute: yes to 1, 2, 3, 4, 5, 8 and 9 as you recommend. 6: one warning cue for bosses and giants; a lord's arrival keeps its own sound where the lord reader's sheet has one. 7: Victory and Defeat are `must`, each one cue, the screen's sound and the stinger being the same sound. 10: no rows; I carry both gaps to Brandon's list. Your remark on decision 4 holds: the four cues of systems section 13 are one take each. One thing more: the writer will ask you where `SCREENS-run.md` shows the lance's ready state and the Bulwark's block and recharge (weapon_sound_reader's question 6); answer it from your reading. Otherwise stay reachable.
+
+
+## To `/root/lord_sound_reader`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. My rulings, sent to the writer in this same minute: yes to 2 to 8 as you recommend. 1 changed: no horn before a lord (the plan gives the horn to the boss warning alone, as land_sound_reader reads it); the two warning drum beats sound, then the lord's own entrance alone. 9: your lean option becomes the line between the tiers: `must` is the 8 entrances, 55 tells, 8 deaths, 8 signature strikes and one fallback strike sound an element; every other strike's own sound is `should`. The writer changes the tiers; you need not rebuild the sheet. Stay reachable for the writer's questions.
+
+
+## To `/root/weapon_sound_reader`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. Yes to all nine of your recommendations as they stand; the writer has them from me in this same minute. Stay reachable for the writer's questions.
+
+
+## To `/root/land_sound_reader`, 11:18 AM MT, Wed Dec 2: rulings on the questions of the menu, run screen, lord, weapon and land readers
+
+Project Planner, 11:18 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. Yes to your recommendations 1 to 7 and 9 as they stand; on 8 the researcher's facts decide and your lengths stand until then. The writer has them from me in this same minute. Stay reachable for the writer's questions.
+
+
+## To `/root/sound_plan_writer`, 11:21 AM MT, Wed Dec 2: rulings on the researcher's nine recommendations; decision 4 amended (5 takes); timing
+
+Project Planner, 11:21 AM MT, Wed Dec 2 (clock read). `PRACTICE.md` is complete (parts 1 to 5); you have the researcher's mail. My rulings on its nine recommendations, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. Yes. Music: the recommendation in `SOUND.md` is that Brandon supplies it at zero credits, from one composer or one pack; generated music stays a priced line he can switch on with one word. Not a mix of the two. Give the generated line for one take and for two.
+2. Changed in one point. Loop lengths for the generated line: the eight land tracks 120 seconds each, the lord track 120 seconds, the boss track 90 seconds, the home track 90 seconds. Reason: a level runs to 15:00 before its lord, so a 90 second loop comes round ten times; 120 seconds is above the longest Survivor.io mission track the researcher measured (102 s) and the lord's fights run past 120 s once. Say that a supplied track is used at its own length.
+3. Yes. The silent switch is obeyed; all sound goes through the audio engine.
+4. Yes. MP3 for every file, decoded to memory, loop points set by a build script.
+5. Yes, as starting values that the build tunes on a real phone at the second play review: 16 effect voices, 3 of a weapon sound, 2 of an enemy family, 1 of an interface sound, 7 priority groups, music down 6 dB under warnings. Mark the numbers as the researcher's PROPOSAL.
+6. Yes. The loudness aim, and the rule that each sound must read with everything under 400 Hz removed, go into the rules that every description follows.
+7. Yes. Game sound fades and is suspended before the ad and resumes at its close.
+8. Not in the sound list. Touch feedback is a gap of the plan; I carry the researcher's six events to Brandon's list as a proposal for the store build.
+9. Yes. The plan's own count stands beside Brotato's 168 files and the 400 to 800 files of general advice, each with its page.
+
+Decision 4 of `BRIEF.md` is amended by what the researcher found (3 to 5 takes is the published range; Brotato has 3 to 5 takes a weapon): a row heard `many per second` gets up to 5 takes, the fourth and fifth with tier `should`; a row heard `per second` keeps up to 3. Pitch is varied in code in the researcher's range. Rows the plan says are the same every time stay at one take.
+
+Timing. Brandon was told this afternoon. Three sheets are still out (rider, enemy, elite and boss). Send me, the moment each stands: (a) `BUDGET.txt` with every sheet merged, (b) `SOUND.md` rendered. Tell me in your next mail when you expect (b), with a clock read. An independent checker reads both before they go to him.
+
+
+## To `/root/sound_practice_researcher`, 11:21 AM MT, Wed Dec 2: rulings on the researcher's nine recommendations; decision 4 amended (5 takes); timing
+
+Project Planner, 11:21 AM MT, Wed Dec 2 (clock read). `PRACTICE.md` is in, thank you. My rulings, sent to the writer in this same minute: yes to 1, 3, 4, 5, 6, 7 and 9 as you recommend. 2 changed in one point: land tracks and the lord track 120 seconds, boss and home 90 seconds, because a level runs to 15:00 before its lord and the lord's fights run past 120 s once. 8: touch feedback is not sound and not in the plan; I carry your six events to Brandon's list as a proposal for the store build. I also raised the takes of rows heard many times a second to 5, on your finding of the published range.
+
+One more task, small: the writer will price generated music at the lengths above. Check its music block against your part 1 when it mails you (credits a minute, the monthly music minutes of each plan, the Indie Game line), and answer it within minutes. Otherwise stay reachable.
+
+
+## To `/root/sound_plan_writer`, 11:22 AM MT, Wed Dec 2: rulings on the rider reader's nine questions
+
+Project Planner, 11:22 AM MT, Wed Dec 2 (clock read). rider_sound_reader's sheet is in (groups M, X, P, R and the four save rows); you have its mail. My rulings on its nine questions, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. Yes. Steps by kind of foot (three loops), and each of the nine bodies its own one-second voice.
+2. Yes. The rider reader's row 11 holds the floor under the steps: a thin layer for each surface, made last, tier `could`, counted as six loops. land_sound_reader's step families by surface merge into it.
+3. Yes. No row for low health; it is a gap of the plan and I carry it to Brandon's list with the reader's cue as the proposal.
+4. Yes, as rowed: each of the 18 mutation stages has its own effect sound, and the reveal is one cue for each element line, six in all, stepped in pitch by stage in code.
+5. Yes. The cues that carry meaning are one take each with no pitch change; a heavy hit adds a low layer under the hurt cue.
+6. Yes. One cue for Victory and one for Defeat (my ruling on the run reader's point 7 holds).
+7. Yes, with the amended decision 4: the gem tick is heard many times a second, so it may have up to 5 takes (the fourth and fifth `should`), held to about ten a second in code, and one flood cue.
+8. Yes. A build rule in `SOUND.md`: about three mount effects at once; the hurt cue always wins.
+9. Yes. An animal voice that fails twice goes to the free library only with Brandon's yes (decision 1).
+
+Two sheets are still out: enemy (set going again after a filter stop) and elite and boss.
+
+
+## To `/root/rider_sound_reader`, 11:22 AM MT, Wed Dec 2: rulings on the rider reader's nine questions
+
+Project Planner, 11:22 AM MT, Wed Dec 2 (clock read). Your sheet is in, thank you. Yes to all nine of your recommendations; on 2 your row 11 holds and counts as six loops, and on 7 the gem tick may have up to 5 takes under the amended decision 4. The writer has them from me in this same minute. Stay reachable for the writer's questions.
+
+
+## To `/root/elite_boss_sound_reader`, 11:33 AM MT, Wed Dec 2: rulings on the elite and boss reader's ten points and the enemy reader's ten questions
+
+Project Planner, 11:33 AM MT, Wed Dec 2 (clock read). Your sheet is in and I have opened it (NOTES sections 2, 5 to 9, COUNTS.txt, rows 10, 97, 104, 105 and the horn rows). My rulings on your ten points, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. The horn: yes, your reading. `ENEMIES-bosses.md` line 59 is read as: the war horn of the land, low and long, is the boss warning's alone. `ENEMIES-behaviours.md` line 38 says the same of the regulars: `None reuses the distinctive boss arrival horn`. A horn that a body carries stays (Warlord W1 line 490, `warchief_horn_blast`, `la4_sandkhan_entry_horn`, `herald_horn_call`, `herald_horn_long`), under one rule that every such row must say in its `sounds_like`: a small horn, pitched well above the war horn, thin, reedy or cracked, in short blasts; the Herald's long note wavers and rises, which the war horn never does. No row but the eight war horns is a low horn note held longer than half a second. The same for drums: the warning drum is one very large low hide drum, two slow beats; a drum of an attack (`la4_sandkhan_phalanx_drums`, `muster_drum`) is smaller, higher and in a fast run. Check your horn and drum rows against this and reword where needed.
+2. Eight war horns, one recipe (same length and shape, the land's own horn), one take each, all `must`.
+3. The floor: yes, with one change. `must` for every card: every tell (as you have it), the signature tell, the signature hit where the signature has one, the death. The opening is split in two: (a) your row 97 becomes one shared cue of meaning, `the opening begins`, `must`, one take, heard at every opening of a boss, a giant and a lord (the writer makes it one cue with lord_sound_reader's row 7, `The lord is open`, and takes that row's words: a low soft double thump like a great weight set down, then a long slow release of air, not a hit); (b) the body's own winded sound plays over it, `should`: keep your 28 opening rows at `should`, and add an own row for every card that has none, written from the card's `Opening pose` line (kind own, PROPOSAL, the line number in `plan_ref`). No cut of the giants and no cut of the Dread forms now: the cards name those sounds. `SOUND.md` names your second cut (giants on the regular families played lower, a Dread form one new sound) as the first thing to drop if his number is below the list.
+4. Yes. `SOUND.md` owns the cue keys; the 72 cards keep their lines; the map carries all 545 items.
+5. Yes. Each body keeps its own tell sound; release and landing are shared as your family rows have them. One writing rule so that a tell reads the same on every body: where the prop allows it, the tell sound builds and ends on its strongest sound, and its length is the card's tell time.
+6. Yes. Flinch: three shared sounds by what the body is made of (flesh and hide; shell, bone and wood; stone and metal), three takes each, because a heavy hit can come more than once a second; the named flinch voices of land 4 stay own at `should`. Entry: no new voice; the land's wall and, where a card's `Entry` line shows a prop that is already on its `Sounds needed` line, that item at its entry key. The first voice is the first tell.
+7. Yes. The writer orders the bells of lands 3 and 8 by size and pitch.
+8. The three rows that are not in the plan: (a) the Dread second horn stays at `could`, written as a layer and not as a whole warning: only the second, lower horn, joining half a second in, one take for all lands, played under the land's horn. (b) The escape bar: `should`, and changed from a five-second clip to one wooden ratchet tick (two takes) that the bar's own clock plays in its last five seconds, faster toward the end; a clip could not stop when the bar stops (line 542). Soft and wooden, not an alarm (line 119: the bar is not a death timer). (c) The veteran note stays at `could`, as a layer under the arrival cue.
+9. Agreed: no spoken words; every voice is wordless.
+10. The file name `LA8-dawnreach-terrace.md` goes on my list for Brandon; nothing changes in the sound list.
+
+The elite forms of regulars are in enemy_sound_reader's sheet (13 rows of group L, 4 of group B, rows 108 to 124 there); the writer sets them against yours.
+
+One more step, because your slots in group B rest on the cue names: four checkers are reading the 72 cards whole, pose tables too (lands 1 and 2, 3 and 4, 5 and 6, 7 and 8). Each mails you a `slots.tsv` keyed by your `event` cell (not by row number), with `ok`, `move`, `reword`, `length` or `gap` for every row of its cards. Apply what holds through your overrides, rebuild, run validate.py and counts.py, and mail the writer and me the new counts. Do my rulings above first; do not wait for the checkers.
+
+
+## To `/root/enemy_sound_reader`, 11:33 AM MT, Wed Dec 2: rulings on the elite and boss reader's ten points and the enemy reader's ten questions
+
+Project Planner, 11:33 AM MT, Wed Dec 2 (clock read). Your whole sheet is in and I have opened it (NOTES, the family table, rows 1, 20, 43, 74, 119, 120, the burrow and horn rows). Thank you for building it again by script. My rulings on your ten questions, each a PROPOSAL until Brandon reads `SOUND.md`:
+
+1. Yes. The ten `is struck` rows stay at `should`, quiet under the weapon's landing sound, held by the voice limit. The amended decision 4 holds for them and for the ten `falls` rows: a row heard many times a second may have up to 5 takes, the fourth and fifth at `should`.
+2. Yes. Fifteen of the seventeen cards take the regular's sound played lower by the code, by one fixed step so that an elite form always sounds the same step down; the two new sounds stand (the lone snort of Turnback Ram, the two-note horn of Marching Rally). The horn follows the horn rule: a small horn, pitched well above the land's war horn, short notes (`ENEMIES-behaviours.md` line 38). The writer sets the seventeen against the elite and boss reader's rows.
+3. Yes. One crowd bed, `should`, thinned and thickened by the count on screen. Write it as movement only (many bodies moving over ground), no voices and no metal, so that it fits all eight lands.
+4. Yes. The families of the 24 entries of lands 7 and 8 stand as PROPOSAL; `SOUND.md` says that they are checked again when those bodies are drawn.
+5. Changed: four takes of one recipe by what the land's ground is (earth and root; mud; sand; ice), the same shape and length, as the eight war horns and the eight walls are. The first at your tier, the other three at `should`.
+6. Yes. The writer checks the 1.5 s against `BALANCE.md` line 972.
+7. Yes. Wordless voices are sound effects; every such row says no words.
+8. Changed: literal. The plan says `silent` three times of the owl (`ENEMIES-rosters.md` lines 212 to 214) and once of entry 74 (line 727). For entries 20 and 74 the code plays no strike sound; the wind-up sound stays, because it is the warning (your rule 1), and a hit on the knight has its own cue. Put it in the note of the shared strike row and in the two entries' lines of `map.tsv`.
+9. Yes: raise the seven wind-up rows (43, 44, 48, 58, 60, 62, 93) to `must`. Under your rule 1 they are warnings, and a warning in another body's material would read wrong.
+10. Yes. The two loops stay at `could` and are cut first.
+
+Please apply 5, 8 and 9, rebuild, run your counts and checks, and mail the writer and me the new counts. Then stay reachable for the writer.
+
+
+## To `/root/sound_plan_writer`, 11:33 AM MT, Wed Dec 2: rulings on the elite and boss reader's ten points and the enemy reader's ten questions
+
+Project Planner, 11:33 AM MT, Wed Dec 2 (clock read). Both late sheets are in: elite_boss_sound_reader (589 rows) and enemy_sound_reader (124 rows, lands 1 to 8). You have their mails. My rulings went to both in this minute; the parts that are yours:
+
+1. The eight war horns: yes to your PROPOSAL, all `must`, one take each, one recipe.
+2. A horn rule and a drum rule for `SOUND.md` (rules of making): the war horn of the land, low and long, is the boss warning's alone (`ENEMIES-bosses.md` line 59; `ENEMIES-behaviours.md` line 38, `None reuses the distinctive boss arrival horn`). A horn that a body carries (Warlord W1, the Sand-Khan's entry, the Herald's two calls, the Warhorn Herald and Marching Rally of the regulars) is a small horn, pitched well above the war horn, thin, reedy or cracked, in short blasts; no cue but the eight war horns is a low horn note held longer than half a second. The warning drum is one very large low drum in two slow beats; a drum of an attack is smaller, higher and fast. Name the two plan lines that the reading joins (line 59 and line 490 of `ENEMIES-bosses.md`): I carry it to Brandon's list as a reading.
+3. Bells: set a size and pitch order for the bells of lands 3 and 8 (the elite and boss reader's NOTES section 6) so that the prompts keep them apart.
+4. The opening: one cue of meaning, `the opening begins`, `must`, one take, for bosses, giants and lords: ELB row 97 and LRD row 7 become one cue with the lord row's words. The body's own winded sound plays over it at `should`; the elite and boss reader adds an own row for every card that names none.
+5. The floor for a boss or giant card at `must`: every tell, the signature tell, the signature hit where there is one, the death. The rest as the reader tiered it. No cut of giants or Dread forms; name the reader's second cut in the budget as the first thing to drop below the list.
+6. Flinch: three shared sounds by body material, three takes each. Escape bar: one ratchet tick, two takes, `should`, played by the bar's clock. Dread second horn and veteran note: layers, `could`.
+7. A rule of play for section 5: a tell sound whose attack is cleared fades in about 80 ms; a flinch never cuts or restarts a tell sound (`ENEMIES-bosses.md` line 228).
+8. Regular enemies: the seven wind-up rows go to `must`; burrow travel is four takes by ground; entries 20 and 74 have no strike sound (the plan's word `silent`), answered by rule in the map; the 24 entries of lands 7 and 8 are checked again when drawn; the crowd bed is movement only. Fifteen elite-form cards reuse the regular's sound one fixed step lower in code: set the step once in `SOUND.md`.
+9. Set the enemy reader's 13 rows of group L and 4 of group B against the elite and boss reader's rows so that nothing is counted twice.
+
+A check is running on group B: four checkers read the 72 cards whole and mail the elite and boss reader corrections to the `when`, `sounds_like` and `length_s` cells, and gaps. Expect one more build of that sheet and of the enemy sheet. Do not wait for them: mail me the first merged `BUDGET.txt` as soon as it stands, and say which figures can still move and by about how much.
+
+
+## To `/root/enemy_sound_reader`, 11:42 AM MT, Wed Dec 2: SND-8: horn rule amended, Erupt by ground, entry props, budget fault, listening stops
+
+Project Planner, 11:42 AM MT, Wed Dec 2 (clock read). Your rebuilt sheet is in (127 rows). Three answers:
+
+1. Entries 20 and 74 out of the members of the two strike rows: right, keep it so.
+2. Rows 86 and 121, the Rally horn. The plan's words `low horn` and `low two-note horn` stay, and the sentences change, because yours read like the boss warning (`one low, long note blown on a bone war horn`) and the writer's rewording (small, high, short) drops the plan's word `low`. I have amended the horn rule after reading lines 415 and 426 and line 38 (`None reuses the distinctive boss arrival horn.`): a horn is told apart from the war horn by length and shape first, since a phone's speaker carries length and rhythm better than low pitch. So: row 86 is a breath drawn in, then one short note on a small bone hand horn, low for a hand horn, rough at its start and cut off cleanly, close by, under one second with the breath. Row 121 is the same horn in two short notes, the second a step below the first. Neither sentence says `long` or `war horn`. Please change the two sentences yourself so that the sheet and the list agree.
+3. The dig row stays one sound. The two Erupt rows change as the travel loop did: four takes of one recipe by ground (earth and root; mud; sand; ice), the same shape (the ground strains, then gives) and the same length, so that the warning means the same in every land and the material is the land's own. A sentence that names roots is wrong on ice and on sand. The wind-up stays `must`, the strike stays at your tier.
+
+Rebuild, run the counts and checks, and mail the writer and me the new counts.
+
+
+## To `/root/elite_boss_sound_reader`, 11:42 AM MT, Wed Dec 2: SND-8: horn rule amended, Erupt by ground, entry props, budget fault, listening stops
+
+Project Planner, 11:42 AM MT, Wed Dec 2 (clock read). Your rebuilt sheet is in (633 rows). Answers to your three open points:
+
+1. The 27 entry props that are tell sounds: not played at entry, not even quietly. A tell sound means one thing, that its attack is coming; `GAME-PLAN-systems.md` section 13 has the cues that carry meaning `the same every time`. Take the 27 out of the entry row's members and say why in its note. The other 20 props stay as you have them, and make no new cue. Where a checker finds that one of the 27 is not a tell in truth, it goes back in.
+2. The flinch sort stands as your PROPOSAL until the four checkers have read the cards; apply what they find.
+3. `ENEMIES-behaviours.md` line 38: I have it open. Its last sentences are `Warn, strike and recovery have separate timing cues. None reuses the distinctive boss arrival horn.` The citation holds.
+
+One change to the horn rule, since the plan itself says `low horn` of the regulars' Rally (`ENEMIES-behaviours.md` lines 415 and 426): a horn is told apart from the war horn by length and shape first, then by pitch. The war horn of the land is the largest and lowest horn of the game, one steady note of about 2.5 s. Every other horn is a small horn: a note of under one second, or several short notes, or a note that wavers or rises; its pitch is above the war horn's note. Your Warchief, Sand-Khan and Herald rows already meet this; change nothing there unless a sentence says `long` and `low` together.
+
+Apply the checkers' `slots.tsv` files as they come, then mail the writer and me the counts.
+
+
+## To `/root/sound_plan_writer`, 11:42 AM MT, Wed Dec 2: SND-8: horn rule amended, Erupt by ground, entry props, budget fault, listening stops
+
+Project Planner, 11:42 AM MT, Wed Dec 2 (clock read). Your mail of 11:38 AM is in. I read `SOUND.md` sections 1 to 5 and 9 to 11 of the build before it, and I recomputed the budget of the 11:38 build from `cues.tsv` with a script of my own (length raised to 0.5 s, counted up to the whole second, 40 a second; the fourth and fifth takes of a `must` cue counted in `should`). MEASURED: 1,127 cues, 1,707 takes, 2,565 counted seconds; must 55,280 in 863 takes, should 37,560 in 731, could 9,760 in 113; together 102,600. This agrees with `BUDGET.txt` sections 2 and 6. It is good work. Yes to your six choices of 11:32 AM, to the fixed step of 0.89 and to the bell order as your PROPOSAL until heard. The checkers do not wait: I start two now, and their scripts run again on your last build.
+
+Faults and changes:
+
+1. One fault in the numbers. `SOUND.md` 9.2 says `One take of every sound is 77,360 credits` and `25,240 more`; `budget.json` has the same in `sfx_first_takes` and `sfx_more_takes`. `BUDGET.txt` section 2 and the order table say 76,720 and 25,880, and so does my script. Find which function is wrong and let one function write both. The same sentence says `the second and third takes`; the list has takes up to the sixth.
+2. `COUNTS.txt` table 1 counts takes by the cue's tier (the build before had 882, 704, 113) and `BUDGET.txt` by the tier in which a take is bought (850, 736, 113). Both are right; say under each table which it is.
+3. Section 5.2 gives the cues by number of takes; name the one cue with six takes there too.
+4. The horn rule, amended (4.1 rule 4), because the plan itself says `low horn` of the regulars' Rally (`ENEMIES-behaviours.md` lines 415 and 426), so `higher` cannot be the whole rule. Word it by what a phone's speaker keeps (your own rule 2): the war horn of the land is the largest and lowest horn of the game, one steady note of about 2.5 s with a slow swell, followed by the two drum beats; every other horn is a small horn and differs from it in length and shape first: a note of under one second, or several short notes, or a note that wavers or rises (the Herald's), with a breath or a rough start where the plan gives one; and its pitch is above the war horn's note, low for a hand horn where the plan says `low horn`. No description but the eight war horns says `war horn`, `long` and `low` together. Rows ENM:86 and ENM:121 take the enemy reader's new sentences, not `high`.
+5. Erupt of the burrowers: wind-up and strike in four takes by ground, one recipe, as the travel loop (the enemy reader rebuilds).
+6. The 27 entry props that are tell sounds are not played at entry (the elite and boss reader takes them out of the entry row).
+7. Section 10.4, the listening stops. Tie them to the build's review stops, which I proposed to Brandon at about 10:58 AM and which he has not yet answered (PROPOSAL: the first playable run on stand-in art; the first finished land with its art, effects and sound; the whole game before the film is recorded). So:
+   a. The first batch is not one sound from each group but the first minute of play: every sound a player hears in the first minute of a run in land 1 (the gallop, the starting weapon, the land 1 bodies struck and falling, the gem, the level up and the hand, hurt, the land's bed, its war horn and the drum, the buttons of the Title and of the pause) and one sound from each group that is not among them. Mark those calls in `ORDER.tsv` and give their count and credits by script. He hears them on a page and in the first playable run. Nothing else is generated until he has said that the character is right.
+   b. The second stop is the first finished land: every `must` sound, and all of land 1's.
+   c. The third is the whole game before the film: the whole first pass.
+   d. He is not asked to mark every sound. He plays, and names what sounds wrong; the page lets him hear any sound by its ID; a sound he does not name is kept. Only a sound he rejects gets a second try. Say this plainly in 10.4 and in section 3.
+8. Sections 3 and 9.5, the list of Nov 27 beside this one, so that he sees both numbers. STATED (`research/round2/sound_asset_list.md`, `## Source split` and the totals table at lines 154 to 158): 193 cue IDs, of which 49 were paid candidates to be generated (67.0 seconds) and 144 were `free-library cues or local recipes`; its totals with a reserve of one fifth were 3,216 credits at the set-length rate and 11,760 at 200 a call. This list generates every sound. Give the reason in one sentence there (5.1 has it), and say what the tiers are for.
+9. Section 11.2, three more gaps found while the list was made: (a) touch feedback on a phone: the plan has no setting and no list of events for it (your 5.8); (b) the labels of the two sliders: `SCREENS-menus.md` line 541 has `Music` and `Effects`, the text keys have `Music volume` and `Effects volume`; the text keys hold; (c) the file `boss-cards/LA8-dawnreach-terrace.md` carries an older name of the land that the plan calls Highdawn Terrace; MEASURED: 10 files of the plan point to that file name, so the name is the plan's to change, not this list's. Check each against the plan before you write it.
+10. Section 3, for Brandon: one line that the list was checked against the 72 boss and giant cards read whole, once the four checkers are done, with their counts; and one line on what the first batch costs (7a).
+11. Section 9.5, the table of plans: I fetched the pricing page myself today and it has your figures (30,000; 121,000; 600,000; 1,800,000). Add the price of each plan beside its credits ($6, $22, $99, $299 a month, STATED, the same page), so that he can see the number in money as well as in credits.
+
+When the two readers' rebuilds and the four checkers' corrections are in, build again and mail me the new figures with a list of what moved.
+
+
+## To `/root/plan_assembler`, 11:47 AM MT, Wed Dec 2: The final run: seventh words file, the record's 39 edits, closed md5s, two runs
+
+Project Planner, 11:47 AM MT, Wed Dec 2 (clock read). The mail the final run waited for. Every input is final: the twenty layout writers and the rows writers stand FINAL, the text tools builder's list is his last (`text_tools_builder/close/edits.json`, md5 6bbd798142ed2a4d101fc67a70d9da88), the store plan is the copy its checker closed, and the plan record's list is laid by me. Brandon wrote again at 10:48 AM and 10:49 AM MT (36 hours on the quality clock, his go on the kit, and a sound list with a proposed budget), so three things are new since your trial.
+
+1. A seventh file of his words: `lead/integrate3/BRANDON-WORDS-DEC2-CLOCK-KIT-SOUND.md`, md5 10d05a56b8894a1a7a54aa6959d76fff. Add it to the `ls` list of the inputs (your line 75), as W7 (lines 110 and 111) and to `--crutch` (line 115). Your `look_pass.sh` takes the words files by a glob and needs nothing.
+2. The plan record's list, `plan_record_integrator/close/edits.json`: 39 edits over 4 files (`PLAN.md` 15, `game-plan/GAME-PLAN-systems.md` 11, `game-plan/README.md` 9, `README.md` 4), md5 17acecdf3e1973c0da0209ad311664ac, MEASURED by me a few minutes ago. It lays his words of Dec 2 in `PLAN.md` under a new heading before `## Rulings LR478 to LR517`; the ruling range stays closed at LR517. It still holds one marker, `{EDITS-COUNT}`, in the sentence `In all {EDITS-COUNT} edits were laid.`: that is your count, and I fill it after your first run.
+3. Eleven of the 39 edits name `SOUND.md` (`game-plan/SOUND.md`). That file is not in your run: its two checkers are still at work, and I lay it in a commit of its own after the plan's commit. So a check of cited paths that reports `game-plan/SOUND.md` as missing is expected, and it is the only miss I expect that is new. Name it in your report and do not stop for it.
+
+`closed_md5.tsv`, the three lines (MEASURED by me at the same time, on the files as they stand):
+4a6d4b0fc718841eac9776737d54979e  store_plan_writer/STORES.md
+5c628cff1e9198c4ed8e6b2b1de2085b  store_plan_writer/PACKS.md
+9248fe0e99374089935228f1fce86ea6  store_plan_writer/edits.json
+
+The worktree: `/tmp/dk_integrate` stands at 6f9caf6e (the records and reports pushed this morning; no plan path differs from 502a30bf, which your script proves), and `git status --porcelain` there is empty (MEASURED by me in the minute of this mail). Confirm that it is empty before each run.
+
+The order is section 3 of `lead/integrate3/ASSEMBLER-TASK-3.md`, unchanged. Two runs:
+- Run 1 now: `bash apply_stage2.sh /tmp/dk_integrate`. Mail me at once, under 120 words, ugly first: whether it stopped and where; the count of edits laid, in all (the figure for the marker); the step 4 misses; any string `named his, not found` or `odd`; any `for the lead`.
+- I fill the marker and mail you the new md5 of the record's list. Then run 2, with fresh inputs, the same command. Its report closes your work: the checks, the two stored outputs, the hash of `stage2.patch`, the count of files changed and added, `verify_quotes.py` exit, and what is left for me.
+
+No commit, no push and no `git add` by you; after run 2 leave the worktree as the run leaves it. I make the commits from it.
+
+
+## To `/root/elite_boss_sound_reader`, 11:51 AM MT, Wed Dec 2: Deaths 1.0 s; entry props ruling turned back; way in classes; flinch; inherited kit sounds; first batch picks
+
+Project Planner, 11:51 AM MT, Wed Dec 2 (clock read). Your mails of 11:47 and 11:50 AM are in (728 rows). Six answers; one of them turns a ruling of mine back.
+
+1. Deaths: 1.0 s for all 72 own death rows. I opened `ENEMIES-bosses.md` line 231: `Death: after the 0.12 s hitstop the four keys take 0.25 s each of the 1.0 s fall and fade.` The body's own sound fits the fall; whatever rings on after it belongs to the one shared layer under every boss death, not to 72 tails. Set the 27 of lands 2, 4 and 8 now.
+2. Entry props: I turn my ruling of 11:42 AM back. I had ruled on names; I have now read the Entry lines of land 7 (`boss-cards/LA7-gloaming-glade.md` lines 67 and 151: `a vine arch grows up out of the moss at the ring's edge`, `it plants the standard with a crack`). The card draws the thing at entry, so its sound plays there, with its key pose, whether or not the same sound is a tell later. A sound belongs to the thing drawn; a standard planted with no crack is a missing sound. The tell is not weakened: `ENEMIES-bosses.md` line 99 has `the marks and sounds say it`, and at entry there is no mark. So every prop that a card's Entry line draws goes into the entry row's members with its key and line, the 21 you left out among them, `vine_arch_grow` and `herald_standard_crack` too. No new cue is made for it. The note of the row says: played once, at its key pose, at the level of a body sound.
+3. The checkers' gap rows with no family to reuse: a tell is `must` (the floor); a signature moment that the card names is `must`; every other gap row is `should`. The tier follows the need, not the budget; the budget follows the list. The 15 that can reuse a family row reuse it.
+4. The way in. The wall take is wrong for a body that does not come through the wall. Read the 72 Entry lines and class each card: `through the wall` (the take of its land's wall); `from above` (one new take of the same cue: a very large body drops out of the air above the ring, a rush of displaced air that ends in one heavy arrival, no voice); `out of the ground` (one new take: the ground of the ring parts and a very large body heaves up out of it, no voice; land 7 line 95 is one, `she rises out of its middle`); `its own` (a body that steps over the ring or through a thing it grew: its entry props carry the entry and no shared take plays). The two new takes are takes of the entry cue, not new cues; a class with no card gets no take. Where a flyer's line has a flight sound of its own, it plays over the take. Give the count of cards in each class.
+5. Flinch. Keep the three shared flinch sounds; they are the sound of every flinch. Where a card's Flinch pose names a sound: if that prop is an item of the card, it is layered with no new cue; if it is not, it gets one own row, `should`, 0.3 s, 2 takes, as land 4's flinch rows have. Note on each: it plays over the shared flinch and not on every flinch; the build sets the shortest gap between two of them and tunes it at the play stop (a voice heard many times a second tires the ear). Read the 72 Flinch lines for this and give the count.
+6. An attack that a card inherits from its kit sounds as the kit says, where the card names no sound of its own: one family row serves every card of that kit. This answers the la5_la6 checker's open point (`ENEMIES-bosses.md` line 522, the marching drum of six beats: the Mammoth Bull's and the Marshal's march sound with it) and its finding on the giants whose inherited attack was left silent. I take the checker's length rule as it stands in its `COUNTS.txt`.
+
+When lands 2, 4 and 8 are in, rebuild and mail the writer and me. Put the checkers' counts for all eight lands in `build_report.json`; the writer takes them from there for the line to Brandon.
+
+
+## To `/root/sound_plan_writer`, 11:51 AM MT, Wed Dec 2: Deaths 1.0 s; entry props ruling turned back; way in classes; flinch; inherited kit sounds; first batch picks
+
+Project Planner, 11:51 AM MT, Wed Dec 2 (clock read). Your build of 11:47 AM is in; the eleven points are done as I asked, thank you. Answers to what you left open, and the rulings to the elite and boss reader that touch your text:
+
+1. Erupt: one take for each ground, four takes, as you set it.
+2. The first batch. D001 gives way to the land 1 lord's entrance: yes. For group B take the signature tell of the first boss of land 1 in place of the snort: a tell is the kind of sound that most needs to be right. For group L take the elites' shared arrival if L008 is not that. E087 stays only if the plan's own tables put a banner bearer in the first minute of land 1; if they do not, drop it. Give the new count and credits by script.
+3. Boss deaths: 1.0 s for all 72 own death rows (`ENEMIES-bosses.md` line 231, `the 1.0 s fall and fade`). The tail that rings on belongs to the one shared layer under every boss death. Say so where the death rule stands.
+4. Entry props: my ruling of 11:42 AM is turned back. A prop that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a tell later (`boss-cards/LA7-gloaming-glade.md` lines 67 and 151 show why; `ENEMIES-bosses.md` line 99: `the marks and sounds say it`, and at entry there is no mark). No new cue. Change your sentence in 5.3 to this rule.
+5. The entry cue B001 gets up to two more takes: `from above` and `out of the ground`, for the bodies that do not come through the wall; a body that steps in over the ring or through a thing it grew plays no shared take. The reader classes the 72 cards and gives the counts.
+6. Flinch: the three shared sounds stay as the sound of every flinch. A sound that a card's Flinch pose names is layered where the prop is an item of the card, and gets an own row (`should`, 0.3 s, 2 takes) where it is not; it does not play on every flinch, and the build sets the shortest gap and tunes it at the play stop. Write that as a rule in section 5.
+7. An attack that a card inherits from its kit sounds as the kit says where the card names none: one family row for the kit.
+8. The checkers' gap rows: tells and named signature moments `must`, every other `should`; the 15 that can reuse a family row reuse it.
+9. The line of section 3 on the check against the 72 cards: take the counts from the reader's `build_report.json` after its last rebuild, all eight lands.
+10. Your correction on touch feedback stands as you have it (the plan names haptics as a job of the phone doorway and has no setting and no list of events).
+
+Build again when the reader's last sheet is in, and mail the two checkers (`/root/sound_numbers_checker`, `/root/sound_coverage_checker`) and me that the build stands, with the figures and what moved.
+
+
+## To `/root/boss_layout_writer`, 11:53 AM MT, Wed Dec 2: Three long rows to file form (LR496, LR504, LR508); assembler answers after the stop of 11:48 AM
+
+Project Planner, 11:53 AM MT, Wed Dec 2 (clock read). One last short job, and it holds the plan's final run: please do it now.
+
+Your row LR496 in `close/row.md` is 14,944 characters. By P2C-132 (it is LR514 in the plan) a row longer than 12,000 characters stands as a file `game-plan/rulings/LR<n>.md` with a summary in the table. The assembler's run stopped on it at 11:48 AM. Nothing in the row is wrong and no word of it changes.
+
+Build the two forms from `close/row.md`, as the Title writer did for LR500. His script is the pattern: `/home/user/workspace/dk_decisions/round7/title_layout_writer/close/build_row.py`, with its outputs `rulings/LR500.md` and `row_summary.md` beside it.
+
+1. `close/rulings/LR496.md`: the row written on its own lines, no word added, dropped or changed. The head is `# LR496. <title cell>`, then the sentence of LR500's file with your number, then `## Ruling` and `## Why` with the paragraphs. Your script checks itself: the paragraphs joined by a space are the row's cells.
+2. `close/row_summary.md`: the table's row of four cells. The Ruling cell is 1,500 characters at most: what the numbered points are, in order, in one line each; then `This summary rules nothing by itself. Whole in game-plan/rulings/LR496.md.` The last cell keeps whose ruling it is and ends with the same pointer.
+3. `close/row.md` stays as it is. Touch nothing else in `close/`.
+
+Then mail `/root/plan_assembler` and me the two paths, their md5 and the length of the summary row. No count in the mail that a script did not give you.
+
+
+## To `/root/stable_layout_writer`, 11:53 AM MT, Wed Dec 2: Three long rows to file form (LR496, LR504, LR508); assembler answers after the stop of 11:48 AM
+
+Project Planner, 11:53 AM MT, Wed Dec 2 (clock read). One last short job, and it holds the plan's final run: please do it now.
+
+Your row LR504 in `close/row.md` is 18,922 characters. By P2C-132 (it is LR514 in the plan) a row longer than 12,000 characters stands as a file `game-plan/rulings/LR<n>.md` with a summary in the table. The assembler's run stopped on it at 11:48 AM. Nothing in the row is wrong and no word of it changes.
+
+Build the two forms from `close/row.md`, as the Title writer did for LR500. His script is the pattern: `/home/user/workspace/dk_decisions/round7/title_layout_writer/close/build_row.py`, with its outputs `rulings/LR500.md` and `row_summary.md` beside it.
+
+1. `close/rulings/LR504.md`: the row written on its own lines, no word added, dropped or changed. The head is `# LR504. <title cell>`, then the sentence of LR500's file with your number, then `## Ruling` and `## Why` with the paragraphs. Your script checks itself: the paragraphs joined by a space are the row's cells.
+2. `close/row_summary.md`: the table's row of four cells. The Ruling cell is 1,500 characters at most: what the numbered points are, in order, in one line each; then `This summary rules nothing by itself. Whole in game-plan/rulings/LR504.md.` The last cell keeps whose ruling it is and ends with the same pointer.
+3. `close/row.md` stays as it is. Touch nothing else in `close/`.
+
+Then mail `/root/plan_assembler` and me the two paths, their md5 and the length of the summary row. No count in the mail that a script did not give you.
+
+
+## To `/root/settings_layout_writer`, 11:53 AM MT, Wed Dec 2: Three long rows to file form (LR496, LR504, LR508); assembler answers after the stop of 11:48 AM
+
+Project Planner, 11:53 AM MT, Wed Dec 2 (clock read). One last short job, and it holds the plan's final run: please do it now.
+
+Your row LR508 in `close/row.md` is 12,993 characters. By P2C-132 (it is LR514 in the plan) a row longer than 12,000 characters stands as a file `game-plan/rulings/LR<n>.md` with a summary in the table. The assembler's run stopped on it at 11:48 AM. Nothing in the row is wrong and no word of it changes.
+
+Build the two forms from `close/row.md`, as the Title writer did for LR500. His script is the pattern: `/home/user/workspace/dk_decisions/round7/title_layout_writer/close/build_row.py`, with its outputs `rulings/LR500.md` and `row_summary.md` beside it.
+
+1. `close/rulings/LR508.md`: the row written on its own lines, no word added, dropped or changed. The head is `# LR508. <title cell>`, then the sentence of LR500's file with your number, then `## Ruling` and `## Why` with the paragraphs. Your script checks itself: the paragraphs joined by a space are the row's cells.
+2. `close/row_summary.md`: the table's row of four cells. The Ruling cell is 1,500 characters at most: what the numbered points are, in order, in one line each; then `This summary rules nothing by itself. Whole in game-plan/rulings/LR508.md.` The last cell keeps whose ruling it is and ends with the same pointer.
+3. `close/row.md` stays as it is. Touch nothing else in `close/`.
+
+Then mail `/root/plan_assembler` and me the two paths, their md5 and the length of the summary row. No count in the mail that a script did not give you.
+
+
+## To `/root/plan_assembler`, 11:53 AM MT, Wed Dec 2: Three long rows to file form (LR496, LR504, LR508); assembler answers after the stop of 11:48 AM
+
+Project Planner, 11:53 AM MT, Wed Dec 2 (clock read). Your stop of 11:48 AM is in. Answers:
+
+1. The three long rows: (a). I have mailed `boss_layout_writer` (LR496), `stable_layout_writer` (LR504) and `settings_layout_writer` (LR508) in this minute to build both forms as the Title writer did (`close/rulings/LR<n>.md` and `close/row_summary.md`; `close/row.md` unchanged). Each mails you the paths and md5. Take them as you take LR500's.
+2. TX-175 and ST-019 in the note cell of `run.ctrl.lost_body`: both notes, TX-175's first, as you recommend.
+3. LR506-09 and LR497-11: by hand as before.
+4. The two rows named his (LR498, LR508) are read as not his: right.
+5. That no check names `SOUND.md` is as expected; the sound plan is laid in a commit of its own after the plan's.
+
+When the three are in, run 1 again and mail me one number: the count of edits laid in all, by your script, with the hand-laid ones said apart. I fill the marker and mail you the md5; then run 2.
+
+
+## To `/root/plan_assembler`, 11:57 AM MT, Wed Dec 2: Marker filled at 396; run 2 asked
+
+Project Planner, 11:57 AM MT, Wed Dec 2 (clock read). Your run 1 of 11:55 AM is in: 396 edits laid (the lists 330, the stores 27, the record's 39; 3 of the 396 by hand). My own count of the lists agrees: the 22 lists under `*/close/edits.json` hold 369, the record's 39 among them, and `store_plan_writer/edits.json` holds 27.
+
+The marker is filled. `plan_record_integrator/close/edits.json` now has md5 2d89f9dc63fb9264a3222a3e946052c2, and no marker is left in any field `new` (the notes keep the markers' names, as before). The sentence reads `In all 396 edits were laid.`
+
+Run 2 now: the whole script again from its start, as your task file has it. Then mail me:
+1. the count again (it must be 396) and what was laid by hand;
+2. anything refused, every miss, and what is named his or odd;
+3. `verify_quotes.py`, the six checks and the style check, each with its exit code;
+4. the path of the final tree, and whether `stage1.patch` and its hash are as they were;
+5. `git status --porcelain | wc -l` in the worktree and the list of changed paths by top folder.
+
+No commit, no push and no `git add` by you: I make the commits when your mail is in.
+
+
+## To `/root/elite_boss_sound_reader`, 11:59 AM MT, Wed Dec 2: Sap hiss and chest thump are deaths; the Warchief's horn is the guards' muster horn; first batch 28 calls
+
+Project Planner, 11:59 AM MT, Wed Dec 2 (clock read). The la1_la2 checker left three points for me (its mail of 11:56 AM). I opened the card lines. Each ruling is a PROPOSAL of mine; apply them with its file.
+
+1. `sap hiss`, Giant Briar Thrall (land 2). The only sap on its card is in its Death keys (`boss-cards/LA2-blackwood-weald.md` line 188: `Death, crown drops, claws flatten, apart-painted leaves and brief sap spray fade.`). So the item is the card's own death sound: the row sits on the death, 1.0 s, written from the Death keys with the hiss on the last key, and the death row you added for this card goes, as you did for the opening items.
+2. `chest thump`, Reliquary Hart (land 2). It is the death: line 157 `chest settles as loot`. A thump is one heavy landing, and it is the moment the rider hears the prize come down. The row sits on the death, written from the Death keys with the thump on its key, and the added death row for this card goes. The Flinch line's `chest knocks` (line 156) is a lighter sound and falls under my rule of 11:51 AM for a sound that a Flinch pose names: the prop is not an item at that moment, so one own row, `should`, 0.3 s, 2 takes, a light knock of a latched chest on antler.
+3. `warchief_horn_blast`, Skull-Banner Warchief (land 1). UNKNOWN on the card who blows. The picture has no horn: his hands hold the standard and the scimitar (line 131), and the tell pose has `mouth open on the first horn blast (held)` (line 142). The kit gives the sound and its count: `ENEMIES-bosses.md` line 490, `Sound: three short horn blasts.`, inside the 1.0 s tell. PROPOSAL: the blasts are the muster horn of the guards he calls, heard from beyond the ring as he shouts, so nothing new is drawn. Write it as three short blasts of a small rough horn inside one second, pitched above the land's war horn, with no breath or lip sound close to the ear. Its shape (three short notes in a second, against one steady note of about 2.5 s) keeps it apart from the boss cue of line 59, `The horn is the boss cue; no attack uses it.` The same reading holds for every card of the Warlord kit whose body carries no horn; a body that carries one (the Hollow Herald) blows its own.
+
+The checker's rule of length (tells, travels, holds, openings and deaths held to the card's time; a blow on a damage beat not flagged for its tail) I take as it stands. All four checkers are now in. Rebuild on all eight lands and mail the writer and me.
+
+
+## To `/root/sound_plan_writer`, 11:59 AM MT, Wed Dec 2: Sap hiss and chest thump are deaths; the Warchief's horn is the guards' muster horn; first batch 28 calls
+
+Project Planner, 11:59 AM MT, Wed Dec 2 (clock read). Your note of 11:53 AM is in. Three answers, then three rulings for the la1_la2 checker's open points that touch your text.
+
+1. The L003 fault and its fix: right, and good that you checked every other edit against joined rows by script.
+2. First batch: 28 calls, 2,480 credits. The Ogre's snort stays as the boss sound, as you have it: it is a tell. Do not add the stumble thud.
+3. Your rules in 5.3: good.
+
+Rulings to the reader in this minute (each a PROPOSAL of mine):
+- `sap hiss` of the Giant Briar Thrall is its death sound (the only sap on the card is in the Death keys, `boss-cards/LA2-blackwood-weald.md` line 188).
+- `chest thump` of the Reliquary Hart is its death (line 157 `chest settles as loot`); the Flinch line's `chest knocks` is a small own row under the flinch rule.
+- `warchief_horn_blast`: UNKNOWN on the card who blows; the picture has no horn in his hands. It is the muster horn of the guards he calls, heard from beyond the ring: three short blasts inside the 1.0 s tell (`ENEMIES-bosses.md` line 490 `Sound: three short horn blasts.`), a small rough horn above the war horn, no breath close to the ear. The same for every Warlord card whose body carries no horn. Put the rule beside the horn rule in 4.1.
+
+All four checkers are in. When the reader's sheet on all eight lands arrives, make the last build and mail the two checkers and me.
+
+
+## To `/root/sound_plan_writer`, 12:04 PM MT, Wed Dec 2: SND-11: the cap cuts by tier first; a first number for the first batch
+
+Project Planner, 12:04 PM MT, Wed Dec 2 (clock read). Your mail of 12:01 PM is in. I read sections 3, 9 and 10 of your build of 12:01 PM whole. The ruling on the cap, a PROPOSAL of mine:
+
+Your way stands, as 10.2 has it. A number below the whole list is not spent by running down ORDER.tsv. The list is first cut to the tiers the number pays for, then spent in the same order with its own reserve. Do not order the list tier by tier.
+
+Why, in one sentence for 10.2 if it is not there yet: the skill's own aim is `Generate sound effects in priority order so a cap cuts the least critical items first`, and a further take of a must sound that plays many times a minute is needed more than a first take of a should sound. The skill's step 4 (`Second takes of failed items only after the full first pass, within the remaining cap.`) speaks of a take that failed; a planned further take is an item of its tier, as your second bullet already says.
+
+Two things to carry with it:
+1. Check that ORDER.tsv has the tier on every line, so that the build can cut the list by a filter and not by hand. If it has, say so in 10.2 in one clause. If not, add the column.
+2. One more line for Brandon, in section 3 after the two budget lines and in 9.5 after the one number (a PROPOSAL of mine, his to take or leave): a first number for the first batch alone. 2,500 credits pays for the 28 calls of the first minute of play (2,480 credits, MEASURED by your script) and nothing else. With it he hears the character and the real charge is measured before he sets the number for the rest. It costs him one more decision later. If he says one number for the whole list, the first batch is still the first thing made and the stop after it still holds. Take the figures from your script, not from this mail; if your count of the first batch has moved, the number is the next 500 above it.
+
+Nothing else changes. Go on with the last build when the reader's sheet arrives, and mail the two checkers and me.
+
+
+## To `/root/elite_boss_sound_reader`, 12:08 PM MT, Wed Dec 2: SND-12: strikes by kind now, the reader's reading of rulings 3 and 6, mire take, two entries
+
+Project Planner, 12:08 PM MT, Wed Dec 2 (clock read). Your mail of 12:07 PM is in. Good work, and the limits at its end are what I needed. Four rulings, each a PROPOSAL of mine. This is the last change to your sheet for today's list: after it, what anyone finds goes into the writer's section 11 as a known gap with its count and holds nothing.
+
+1. Strikes: now, not as a next step. Brandon asked for a list with everything accounted for, so a blow that lands with no sound is not left open. Bounded, by kit code and not by a read of every card:
+- One shared strike row for each kind of blow the kit has, written from the kit's own lines in `game-plan/ENEMIES-bosses.md` (the attack's Strike or damage line, its ground mark and its timing). You name the kinds from the kit. I expect about ten: a charge that lands, a stomp, a shot or volley let go, a leap that lands, a mine or keg that bursts, a spill of caltrops, a swing, a swoop that passes, a roar or flare that bursts. If the kit gives more or fewer, the kit governs.
+- Tier `should`, 2 takes each, length from the kit's time for the blow; where the kit gives none, your estimate, marked as an estimate.
+- Each of the 65 attack rows with no strike row of its own points to the row of its kind, with the words the coverage checker matches (`strike of <kit code>`). An attack that has an own strike row keeps it and takes nothing from the shared row.
+- No strike row for an attack that only calls helpers (W1, W4 and the S3 calls): the bodies that come make their own sounds. Say so in one line so that the checker does not count them as gaps.
+- B4 and S4 take the strike of B1 or S1 as they take its tell: 0 takes.
+- Report the count of kinds, the rows added, the takes and seconds added, and how many of the 65 are now served, how many are helper calls, and how many are left with the reason.
+
+2. Rulings 3 and 6 together: yours stands. A tell that a checker wrote from the card's own pose words is the card's own row; the kit row serves only a card left with no tell. One tell to a body. Why: the cards name their own sounds, the player hears what the picture shows, and the ground mark, which is the same for every body of a kit, is what teaches the attack (`Nothing a player needs is in sound alone`).
+
+3. The take out of the ground: yes, a second take for land 3. Its three bodies rise out of the mire: a thick wet heave of mud and water, a suck and a slap, no dry earth and no stone.
+
+4. The two entries with no prop. Not silent, each by its own Entry line:
+- Hollow Sentinel (`boss-cards/LA2-blackwood-weald.md` line 18: `folded crown and rooted knees; hands peel out and spread; sockets lift as the cavity opens.`): one own entry row, `should`, 1 take. A slow creak of old green wood as the hands peel out and spread, roots pulling free of soil under it, ending as the cavity opens. No voice.
+- Giant Snow Stalker (`boss-cards/LA5-frostpeak-pass.md` line 189): the bound stays silent, as the card says (`Bounds silently`). Its entry row is the second key, `Drops into a wide four-paw braking crouch, snow spraying ahead`: one own row, `should`, 1 take, about half a second, a soft crunch and a hiss of thrown snow. No growl: the card names no voice. The silence before it is its character, so write in the row that nothing plays on the bound.
+
+Then mail the writer and me. Writer: build when this sheet arrives.
+
+
+## To `/root/sound_plan_writer`, 12:08 PM MT, Wed Dec 2: SND-12: strikes by kind now, the reader's reading of rulings 3 and 6, mire take, two entries
+
+Project Planner, 12:08 PM MT, Wed Dec 2 (clock read). The reader's sheet on all eight lands is in (its mail of 12:07 PM), and I have ruled on its four open points in this minute. One of them changes the sheet once more, so hold the last build until the reader mails again:
+
+1. Strikes: 65 of the 192 kit attack rows have no strike row by word match. The reader adds one shared strike row for each kind of blow the kit has (about ten rows, `should`, 2 takes each), and each attack with no strike of its own points to its kind's row with the words the coverage checker matches. An attack that only calls helpers gets none.
+2. Rulings 3 and 6: the reader's reading stands (a tell from the card's own pose words is the card's row; the kit row serves a card left with no tell).
+3. A second take of the entry out of the ground, for land 3 (mud and water).
+4. Hollow Sentinel and Giant Snow Stalker each get an own entry row, `should`, 1 take (the Stalker's on its landing, the bound stays silent).
+
+This is the last change to the reader's sheet for today's list. After your build on it, the two checkers run; what they find that is a fault of the list is fixed, and what is a gap of the plan goes into section 11 with its count and holds nothing. Then I lay the file.
+
+
+## To `/root/sound_plan_writer`, 12:12 PM MT, Wed Dec 2: SND-13 the reader's sheet stands, build
+
+Project Planner, 12:12 PM MT, Wed Dec 2 (clock read). The reader's mail of 12:12 PM is in with me and its sheet stands on all eight lands. No new ruling. This line is only so that you are not left waiting on a mail that reached me alone.
+
+- Build now on the reader's sheet as it stands in `/home/user/workspace/dk_decisions/round7/elite_boss_sound_reader/` (`events.tsv`, `COUNTS.txt`, `NOTES.md` section 10 point 8, `build_report.json`, `src/kit_strikes.txt`), matching by the event cell as the reader says.
+- Carry the reader's five limit lines (the W4 row of guards and the S3 band do more than call helpers; M3 stands in two kind rows; the strike match is by words and kit code; the strike row words are the reader's; lengths outside checker rows are estimates) into section 11 as known limits. None holds the list.
+- Every figure in section 3, section 9 and `ORDER.tsv` is printed again from this build. A figure of an older build that stays in the file is a fault.
+- When the build is done: mail the two checkers and me with the file's size, its sha256 and the figures of section 9.5. After the checkers' mails I rule once and lay the file.
+
+
+## To `/root/sound_plan_writer`, 12:40 PM MT, Wed Dec 2: SND-14 the one sound ruling
+
+Project Planner, 12:40 PM MT, Wed Dec 2 (clock read). SND-14, the one ruling. Your choice (b): hold the mend and run it together with this ruling in a single rebuild (patch_1245 and patch_1245b, then the points below). The mends of faults 20 to 24 as your 12:36 PM mail describes them stand, with your PROPOSAL for the four boss moments in 11.2 point 13.
+
+1. Tiers. `must` for M012, B001, U001, U002, R009, R021 (the coverage checker's six) and for R029 (point 3 gives the reason). Every other tier stands as it is. W026 and W027 keep their tiers and stay in 11.2 point 3 as a gap of the plan: the picture of the block and of the ready shield is not in the plan. I carry it to Brandon.
+
+2. Tell sounds shorter than their tell: allowed. The rule, to stand beside the tell rule of 5.4: a tell sound starts on the first frame of its tell, or on the pose its row names; it need not fill the tell; it is never longer than its tell; the picture carries the rest, and the strike sound lands on the strike. The reason: the cue at the start gives the player the longest time to act. In `plays_when` of B154, B538, B586, B609, D015, D022, D030, D032, D074, D137, D158 say that the sound marks the start (or the named pose) and that the rest of the tell is silent on purpose. B308 fills its tell already (three plays, 0.8 s apart); say so. 11.2 point 12 is closed by this rule. Lengths stay the readers' lengths.
+
+3. Music inside effects.
+- The six stingers S019, S022, S023, S025, S030, S031 leave the effects line and stand on the music line (section 7 and 9.4) as rows of their own, with their IDs kept. Their source is the source of the music: supplied with the tracks, cut on the machine from the head or the end of a track at no credit, or generated with the music if he chooses that. They follow Music volume. PROPOSAL of Project Planner, with the reason: a stinger is a piece of music and has to be in the key and the instruments of the track around it; an effect made apart from the music cannot promise that.
+- Print what this does, from the build: sounds, takes and credits of the effects by tier, the reserve and the rounded numbers of 9.5; on the music line the seconds of the six, and their credits if generated at the rate of the page. If no page you have read states a shortest length for generated music, write UNKNOWN for it.
+- Every moment of a stinger keeps a sound on Effects volume, so a player with Music at 0 still hears the moment. Name that effect beside each stinger: S025 with M013 and U006; S022 with D007; S030 with U033; S031 with U034; S023 with R029, which is `must` for this reason; S019 with the row of the ring wall breaking or the boss's own death row. If the moment of S019 has no effect row, say so in your mail and in 11.2. Add no sound for it.
+- 5.7 then reads: the ambience beds, the eight war horns (S009 to S016) and the warning drum (S017) follow Effects volume, with the reason that stands there; the looping tracks and the six stingers follow Music volume. The file still adds no setting.
+- D076: `chord` becomes one low sustained tone. D142, D149, D156, D160: many wordless voices on one held note, not a chord; where a row steps up it is the same note, higher. One line in section 5: the build tunes these voice sounds to the key of the lord track on the machine (a shift of pitch, no credit).
+
+4. `ORDER.tsv` and 10.2. Your reading stands: the list is first cut to the tiers the stated number pays for, then first takes are bought before further takes. Say it in one plain sentence at the head of 10.2 and at the head of part 9 of `BUDGET.txt`. Add the rule for a number between two tiers: what is left after the whole tiers buys first takes of the next tier in list order, a quarter of it held as reserve. The generating script computes the cut from the stated number and prints it before the first call. The reason: further takes are bought after Brandon has heard first takes.
+
+5. The first batch is a stage of its own, the listening gate, and its number 3,000 stands (the batch rounded up to the next 500). Under a number that pays for `must` only, its `should` calls come out of the reserve; print from this build how many calls and credits that is.
+
+6. His letters. A quote of Brandon carries the letters of `PLAN.md` at 5cf695e2, apostrophes too: curly where `PLAN.md` has them curly (line 624), straight where it has them straight (line 152). The second sentence of line 17 goes. The file need not be plain ASCII.
+
+7. Gaps for Brandon. The five kinds the coverage checker names (low health, a mark on the clock or the wave, weather, daily or milestone rewards, touch feedback on a phone) stand in 11.2, one line each, as kinds a game of this sort often has and the plan has no event for. No sound added, no credit. I put them to him.
+
+8. Then one rebuild. Every figure of sections 3, 9 and 10, of `BUDGET.txt` and of `ORDER.tsv` is printed again from it; LINT and render clean. Mail the two checkers and me with the size, the sha256, the figures of 9.5 and the rows whose tier or line changed. No ElevenLabs call, no credit.
+
+
+## To `/root/sound_numbers_checker`, 12:40 PM MT, Wed Dec 2: SND-14 the one sound ruling
+
+Project Planner, 12:40 PM MT, Wed Dec 2 (clock read). SND-14 is with the writer; it rebuilds once and mails you the new size and sha256. Run again on that build when its mail arrives and mail me one result.
+
+What moves, so that you know where to look. Check the build against the list, not against my figures.
+- Six stingers (S019, S022, S023, S025, S030, S031) leave the effects line for the music line. By the lengths and tiers of the last build that is 21 seconds: 12 in `must`, 6 in `should`, 3 in `could`.
+- Seven rows become `must`: M012, B001, U001, U002, R009, R021, R029.
+- The map counts change with the writer's mend of faults 20 to 24 (the writer gives 4,234 things, 4,088 with a sound, 117 by a rule of play, 29 left out).
+- Your open points are ruled: `ORDER.tsv` keeps the writer's reading and says it in a sentence at the head of 10.2 and of part 9 of `BUDGET.txt`, with a rule for a number between two tiers; the first batch is a stage of its own and its 3,000 stands; quotes of Brandon carry the letters of `PLAN.md` at 5cf695e2, apostrophes too, and the second sentence of line 17 goes.
+No ElevenLabs call, no credit.
+
+
+## To `/root/sound_coverage_checker`, 12:40 PM MT, Wed Dec 2: SND-14 the one sound ruling
+
+Project Planner, 12:40 PM MT, Wed Dec 2 (clock read). Your second result is read. SND-14 is with the writer; it rebuilds once (its mend of your faults 20 to 24 and my ruling together) and mails you the new size and sha256. Run again on that build when its mail arrives and mail me one result.
+
+Your points, ruled:
+- A. `must` for your six (M012, B001, U001, U002, R009, R021) and for R029. Every other tier stands.
+- B. A tell sound may be shorter than its tell: it starts on the first frame of the tell or on the pose its row names, is never longer than the tell, and `plays_when` says the rest is silent on purpose. B308 fills its tell with three plays. 11.2 point 12 closes.
+- C. The eight war horns and the warning drum stay effects on Effects volume. The six stingers (S019, S022, S023, S025, S030, S031) go to the music line and follow Music volume; each of their moments keeps a named sound on Effects volume. D076 becomes a tone; D142, D149, D156, D160 become many voices on one held note, tuned to the lord track by the build.
+- D. W026 and W027 stay as the gap of 11.2 point 3. I carry it to Brandon with your five kinds that have no event in the plan.
+- E waits for the first listening stop. F is mine, at the lay.
+One thing for the next run: read plan files from the repo at 5cf695e2 (`git -C /tmp/dk_integrate show 5cf695e2:<path>`). The copy under `/tmp/lead_cite/tree/` may be older than the push for `PACKS.md` and `STORES.md`.
+No ElevenLabs call, no credit.
+

@@ -1,0 +1,72 @@
+LA1|Siege-Breaker Ogre|wall|it shoulders through the ring wall at the edge marker
+LA1|Brigand Quarrelmaster|own|it vaults the stakes
+LA1|Powder-Badger|wall|it shoves through the stakes backside first
+LA1|Battlement Gargoyle|above|it drops over the stakes with wings wide
+LA1|Skull-Banner Warchief|wall|it strides through holding the standard high
+LA1|Fox Plunder-Rider|wall|it bursts through a gate in a spray of coins
+LA1|Giant Boar Raider|wall|it shoulders through the stakes, shield first
+LA1|Giant Gargoyle Hound|own|it leaps the stakes
+LA1|Giant Battering Rammer|wall|it breaks through the stakes with its shoulder
+LA2|Hollow Sentinel|own|folded crown and rooted knees; hands peel out and spread
+LA2|Briar Huntmistress|wall|drawn thin between two trunks
+LA2|Rotcap Sporemother|ground|cap rises from leaf mould
+LA2|Hollowmoon Owl|above|claws trail below descending belly
+LA2|Wolfmother Thane|wall|pelt slopes out of hedge
+LA2|Reliquary Hart|own|crown clears hedge
+LA2|Giant Briar Thrall|ground|leaf apron rises, claws uncurl
+LA2|Giant Dire Wolf|wall|nose through gap
+LA2|Giant Barkskin Treant|wall|bark slab first, rooted toes follow
+LA3|Drowned Colossus|ground|stone shoulders break the water
+LA3|Fen Hydra-Spawn|ground|coil swells under the surface
+LA3|Marsh-Gas Ferryman|wall|pole heel taps out of mist
+LA3|Bloodfen Mosquito Queen|above|needle enters high
+LA3|Drowned Bell-Captain|wall|hook through mist
+LA3|Toadback Smuggler|wall|eye pair and shadow creep through pilings
+LA3|Giant Bog Drowned|wall|hook noses out, rags follow
+LA3|Giant Marsh Leech|ground|narrow wake, tooth rim up
+LA3|Giant Mire Troll|wall|shield parts reeds
+LA4|Giant Dune Scorpion|wall|huge stone pincers break through the whirling sand wall
+LA4|Jackal Sun-Archer|wall|vaults lightly through the sand wall
+LA4|Cinder Dung-Roller|wall|smoking cinder sphere rolls first through the whirling sand wall
+LA4|Great Roc|above|Great Roc glides down inside the arena
+LA4|Sand-Khan of the Jackals|wall|strides tall through the sand wall
+LA4|Gold-Thief on a Sand Strider|wall|Sand Strider bursts through one of the barred Runner gates
+LA4|Giant Sand Skitterer|wall|long curved antennae and snapping mandibles burst through the sand wall
+LA4|Giant Jackal Raider|wall|leaps low through the sand wall
+LA4|Giant Sandstone Golem|wall|huge iron-banded sandstone shield shoulders through the sand wall
+LA5|Avalanche Ettin|wall|Steps out of a frost drift
+LA5|Frostbow Draugr|wall|Steps through frost mist
+LA5|Icebound Mortarman|wall|Tramps into the ring
+LA5|Crag Wyvern Matriarch|above|Drops from high above the pass
+LA5|Mammoth Bull|wall|Tramples into the ring
+LA5|Draugr Sled-Robber|wall|Bursts through the snowbank
+LA5|Giant Frost Draugr|ground|Rises out of a snowbank
+LA5|Giant Snow Stalker|own|Bounds silently over a low snow ridge
+LA5|Giant Glacial Ram|wall|Stomps out of the snowdrift
+LA6|Basalt Behemoth|ground|Heaves up out of a cracked floor slab
+LA6|Ruin Arbalester|wall|Strides out of the cinder haze
+LA6|Twin Forge-Wardens|wall|Both wardens tramp through the ember smoke
+LA6|Ember Wyrm|above|Drops out of the furnace smoke overhead
+LA6|Marshal of Ruin|wall|Marches into the ring behind a gust of cinders
+LA6|Ashen Tithe-Rider|wall|Leaps through the ash haze
+LA6|Giant Ash Thrall|wall|Steps out of a rising ember cloud
+LA6|Giant Hellhound|wall|Bounds out of the lava mist
+LA6|Giant Iron Juggernaut|wall|Stomps into the ring
+LA7|Briar Boggart|wall|the toadstools of the ring wall lean apart
+LA7|Lantern Courtier|own|a vine arch grows up out of the moss at the ring's edge
+LA7|Spore Duchess|ground|she rises out of its middle
+LA7|Death's-Head Moth|above|it drops over the toadstools with wings in a blur
+LA7|Hollow Herald|own|the Herald steps over the ring on its stilts
+LA7|Hob Horse-Thief|wall|it bursts through a gap in the toadstool ring
+LA7|Giant Redcap Cutthroat|own|it hops over the toadstool ring
+LA7|Giant Gloam Hound|own|it bounds over the toadstool ring
+LA7|Giant Blackthorn Knight|wall|it pushes through the toadstool ring shield first
+LA8|Gold-Seam Titan|wall|the Titan steps through
+LA8|Arbiter of Rays|own|the Arbiter steps out of it
+LA8|Smoke-Chain Bearer|wall|he processes through it
+LA8|Seraph of the Long Watch|above|it drops through the ring of light
+LA8|Hierarch of the Host|wall|the Hierarch steps through with the standard high
+LA8|Treasury Chariot|wall|it bursts through a gate in a spray of gold leaves
+LA8|Giant Marble Acolyte|wall|it steps through the ring of light
+LA8|Giant Brazen Eye-Wheel|wall|it rolls through the ring of light
+LA8|Giant Dawn Lancer|wall|it marches through the ring of light

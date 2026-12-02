@@ -1,0 +1,27 @@
+sound_md_line	result	plan_file	plan_line	named	words
+63	page				Mobile speakers tend to drop off at around 800Hz
+65	stands	game-plan/ENEMIES-bosses.md	59	59	The horn is the boss cue; no attack uses it.
+65	stands	game-plan/ENEMIES-behaviours.md	38	38	None reuses the distinctive boss arrival horn
+65	stands	game-plan/ENEMIES-bosses.md	490	490	Sound: three short horn blasts.
+72	stands (the file is named by words, not by its name)	game-plan/boss-cards/LA3-blighted-mire.md	122		Two fixed shore bells are squat markers, not worn by the boss
+100	page				I put a lot of work into making a super rewarding and over-the-top treasure chest animation that matches a catchy little sound.
+115	page				A full-length action or RPG indie game
+115	page				once you account for variations
+126	stands	game-plan/STORES.md	180		A ledger names every picture and every sound with its tool, account, plan and date.
+134	page				record or generate three to five versions of a frequent sound and pick a different one each time, never the same one twice in a row
+150	stands	game-plan/ENEMIES-bosses.md	99	99	the marks and sounds say it
+151	stands	game-plan/ENEMIES-bosses.md	231	231	the 1.0 s fall and fade
+163	page				We consider the risk zone to be in the range of 20 to 30 simultaneous voices.
+163	page				Cap it at two or three and drop the rest, or let a new one cut off the oldest.
+167	stands	game-plan/ENEMIES-bosses.md	228	228	A flinch never moves the body and never restarts, retargets or delays a tell, a strike or a recovery.
+176	page				Follow the Sony (-18 LUFS) and Google Developers (-16 LUFS) recommendations for the mix level.
+176	page				should not not be higher than -1 dB
+185	stands	game-plan/ENEMIES-bosses.md	59	59	What the rider hears: one war horn of the land, low and long, then two drum beats at 1.0 s and 2.0 s.
+191	stands	game-plan/GAME-PLAN-settings.md	29		so boss tells and hits stay clear
+205	stands	game-plan/GAME-PLAN-systems.md	63		so sound, flashing and controls can be set before any fight
+206	stands	../../sound_practice_researcher/PRACTICE.md	207	207	Background music off, sound effects on.
+212	page				also want to silence nonessential sounds, such as keyboard clicks, sound effects, game soundtracks
+217	page				be sure to pause any audio output being produced by your app
+217	stands	game-plan/STORES.md	176	176	silences and restores the game's sound round anything that covers the whole screen
+232	stands	game-plan/GAME-PLAN-systems.md	608		The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner,
+233	stands (the file is named by words, not by its name)	game-plan/GAME-PLAN-systems.md	608		so the sound is never heard without its picture

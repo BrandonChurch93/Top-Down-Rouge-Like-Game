@@ -1,0 +1,57 @@
+section	line	words_stand_on_line	thing	what	answer	cue_ids	map_rows	first_map_row	reader_row	note
+3	90	yes	the door `PACKS` pressed	a moment a player could hear	sound	U010	2	PACKS door pressed, the packs' list opens	STO:1	
+3	92	yes	focus steps on the door	a moment a player could hear	sound, by a general row	U008	1	every screen outside a run	MNU:1	
+3	93	yes	the door wears no mark	a label or a layout	no moment to hear (my reading)		0			
+3	94	yes	nothing opens unasked	a ban or a rule of the pages	no moment to hear (my reading)		0			
+3	97	yes	the door pressed in the read-only second tab	a moment a player could hear	sound	U017	1	menu.main.packs in the read-only second tab	STO:5	
+3	98	yes	`packs` off: no door	a ban or a rule of the pages	no moment to hear (my reading)		0			
+4	102	yes	the list opens	a moment a player could hear	sound	U010	1	menu.packs.title (the packs' list)	STO:1	
+4	104	yes	focus on Back	a moment a player could hear	sound	U008	1	Back in the header bar	STO:2	
+4	104	yes	Back pressed on the list	a moment a player could hear	sound	U015	1	Back on the packs' list	STO:4	
+4	105	yes	focus on a card	a moment a player could hear	sound	U008	1	pack card on the list	STO:2	
+4	109	yes	a card pressed, the page of the pack opens	a moment a player could hear	sound	U010	1	pack card (opens the pack's page)	STO:3	
+4	110	yes	focus on the foot button	a moment a player could hear	sound	U008	1	menu.packs.restore (button at the list's foot)	STO:2	
+4	110	yes	the foot button pressed	a moment a player could hear	sound	U010	1	menu.packs.restore	STO:3	
+4	106	yes	the list of cards scrolls (line 251: `a list that scrolls`)	a moment a player could hear	sound	U008	2	The list of pack cards scrolls	MNU:10	the scroll rows MNU:10 and RUN:9 name no pack list
+5	128	yes	the heading `IN THIS PACK` (`menu.packs.contents`)	a label or a layout	no moment to hear (my reading)		0			
+5	128	yes	focus on a tile of one of the six kinds	a moment a player could hear	sound	U008	6	menu.packs.kind_weapon	STO:2	
+5	128	yes	the tiles of a page scroll (line 251: twelve things)	a moment a player could hear	sound	U008	2	The list of pack cards scrolls	MNU:10	the scroll rows MNU:10 and RUN:9 name no pack page
+5	129	yes	the preview of the thing in focus	a label or a layout	no moment to hear (my reading)		0			
+5	130	yes	focus on the price button	a moment a player could hear	sound	U008	1	price button	STO:2	
+5	130	yes	the price button pressed	a moment a player could hear	sound	U009	1	Price button pressed, a purchase starts	STO:6	
+5	131	yes	first focus on the frame	a moment a player could hear	sound	U008	1	the pack's frame (first focus on a pack's page)	STO:2	
+5	132	yes	the store's own sheet lies over the game	a moment a player could hear	rule of play		1	The store's own sheet lies over the game	STO:7	
+5	133	yes	Back pressed on a page	a moment a player could hear	sound	U015	1	Back on a pack's page	STO:4	
+6	150	yes	state 1: press on the waiting mark	a moment a player could hear	sound	U003; U017	2	price place in state 1 (waiting mark)	STO:5	
+6	151	yes	state 2: `Cannot reach the store.` in answer to a press	a moment a player could hear	sound	U017	1	menu.packs.unreachable (state 2, in answer to a press)	STO:10	
+6	151	yes	state 2: `Cannot reach the store.` shows when a page opens, with no press	a moment a player could hear	rule of play		1	`Cannot reach the store.` shows as a pack page opens, with no press	STO:7	the one row names it `in answer to a press`
+6	151	yes	state 2: `TRY AGAIN` in focus and pressed	a moment a player could hear	sound	U008; U010	2	menu.packs.try_again	STO:2	
+6	152	yes	state 3: press on the dimmed button	a moment a player could hear	sound	U017	1	price button in state 3 (menu.packs.payments_off)	STO:5	
+6	153	yes	state 4: the button waits under the sheet	a moment a player could hear	sound and rule of play	U017	2	price button in state 4 (waits under the store's sheet)	STO:5	
+6	154	yes	state 5: bought, `{pack} added.`, `Owned`	a moment a player could hear	sound	U035	3	Pack bought	STO:8	
+6	155	yes	state 6: cancelled, no message	a moment a player could hear	rule of play		1	state 6 Cancelled	STO:7	
+6	156	yes	state 7: `Purchase not completed.`	a moment a player could hear	sound	U017	1	menu.packs.failed (state 7)	STO:10	
+6	157	yes	state 8: the notice of waiting	a moment a player could hear	sound	U003	1	menu.packs.waiting (state 8)	STO:11	
+6	157	yes	state 8: press on `Pending`	a moment a player could hear	sound	U017	1	menu.packs.pending (state 8)	STO:5	
+6	157	yes	state 8: approved later, the pack arrives	a moment a player could hear	sound	U035	1	state 8 approved later	STO:9	
+6	158	yes	state 9: `Owned` read with no press	a moment a player could hear	rule of play		1	`Owned` is read with no press: already owned by the account	STO:7	no row names it; a silent read by my reading, the map does not say so
+6	159	yes	state 10: the notice `{pack} is no longer owned and was removed.`	a moment a player could hear	sound	U003	1	menu.packs.removed (state 10)	STO:11	
+6	159	yes	state 10: the things leave, what was worn falls back	a moment a player could hear	rule of play		1	The things of a refunded pack leave and what was worn falls back to the base thing	STO:7	only the notice is answered
+6	160	yes	state 11: as state 9	a moment a player could hear	rule of play		1	`Owned` is read with no press: a new phone or a reinstall	STO:7	no row names it; a silent read by my reading, the map does not say so
+6	161	yes	state 12: the last read still shows `Owned`	a moment a player could hear	rule of play		1	`Owned` still reads with no network	STO:7	no row names it; a silent read by my reading, the map does not say so
+6	166	yes	state 8 declined: the store sends nothing	a ban or a rule of the pages	no moment to hear (my reading)		0			
+6	169	yes	a grant during a run shows after the run	a moment a player could hear	sound	U035	1	a grant held until the run ends	STO:9	
+6	170	yes	the notices of states 8 and 10 wait for the first menu screen	a moment a player could hear	sound	U003; U035	3	a grant held until the run ends	STO:9	
+7	178	yes	the Settings row pressed	a moment a player could hear	sound	U010	1	menu.settings.restore	STO:15	
+7	180	yes	`Purchases restored.` on the list and in the Settings tooltip	a moment a player could hear	sound	U035	2	menu.packs.restored on the packs' list	STO:12	
+7	180	yes	`Nothing to restore.`	a moment a player could hear	sound	U003	1	menu.packs.restore_none	STO:11	
+7	180	yes	`Could not restore. Try again.`	a moment a player could hear	sound	U017	1	menu.packs.restore_failed	STO:10	
+7	184	yes	press on the row while a restore runs	a moment a player could hear	sound	U017	1	menu.settings.restore while a restore runs	STO:5	
+7	185	yes	press on the row when Settings is opened from Pause	a moment a player could hear	sound	U017	1	menu.settings.restore when Settings is opened from Pause	STO:5	
+7	185	yes	the store's sign-in sheet that a restore may raise	a moment a player could hear	rule of play		2	A state of a pack is read with no press, or the store's own sign-in sheet shows	STO:7	the rule row of the store's sheet names states 4 and 6 only
+7	186	yes	press on the row in the read-only second tab	a moment a player could hear	sound	U017	1	restore in the read-only second tab	STO:5	
+7	187	yes	no restore for states 9 and 11	a ban or a rule of the pages	no moment to hear (my reading)		0			
+8	195	yes	not owned: the things show on the pack pages only	a ban or a rule of the pages	no moment to hear (my reading)		0			
+8	196	yes	an owned pack thing is worn or chosen where its kind stands (Outfitter, Loadout, Stable)	a moment a player could hear	sound	U024; U025	2	An owned pack thing is worn in the Outfitter	MNU:26	no row cites section 8; the sound of its kind would be U024, U025 or U026; a pack `WEAPON` has no sounds of its own on the list (no pack is designed yet)
+8	197	yes	no count or achievement counts a pack thing	a ban or a rule of the pages	no moment to hear (my reading)		0			
+8	198	yes	the Store never sells a pack thing	a ban or a rule of the pages	no moment to hear (my reading)		0			

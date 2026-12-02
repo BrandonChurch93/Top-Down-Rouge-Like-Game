@@ -1,0 +1,431 @@
+{
+ "cut_example": {
+  "number": 100000,
+  "tiers_paid": [
+   "must"
+  ],
+  "calls_whole": 968,
+  "credits_whole": 57120,
+  "reserve_whole": 14280,
+  "left": 28600,
+  "next_tier": "should",
+  "next_calls": 354,
+  "next_sounds": 354,
+  "next_credits": 22800,
+  "next_reserve": 5700,
+  "unspent": 100,
+  "batch_calls_from_reserve": 5,
+  "batch_credits_from_reserve": 200,
+  "words": "a number of 100,000 credits pays for must whole (968 calls, 57,120 credits, reserve 14,280); the 28,600 left buy the first takes of 354 `should` sounds in the order of the list (22,800 credits, reserve 5,700); 100 credits stay unspent; 5 calls of the first batch (200 credits) are outside the tiers paid whole and come out of the reserve"
+ },
+ "stingers": {
+  "n": 6,
+  "ids": [
+   "S019",
+   "S022",
+   "S023",
+   "S025",
+   "S030",
+   "S031"
+  ],
+  "seconds": 21.0,
+  "gen_seconds": 22.0,
+  "short": [
+   "S019"
+  ],
+  "credits": 367,
+  "sfx_credits_were": 840
+ },
+ "group_b": {
+  "items": 545,
+  "own_items": 439,
+  "shared_items": 106,
+  "items_no_cue": 0,
+  "cues_used_by_items": 471,
+  "takes_used_by_items": 609,
+  "credits_used_by_items": 34600,
+  "group_cues": 696,
+  "group_takes": 867,
+  "group_credits": 47960,
+  "takes_if_545_own": 803,
+  "credits_if_545_own": 43680,
+  "second_cut": {
+   "giant_cards": 24,
+   "giant_cues": 82,
+   "dread_cues": 4,
+   "cues": 86,
+   "takes": 109,
+   "credits": 5400,
+   "credits_must": 2120
+  }
+ },
+ "music_one_take_rounded": 29500,
+ "music_two_takes_rounded": 59000,
+ "summary": {
+  "must": {
+   "cues": 726,
+   "takes": 968,
+   "effects": 57120,
+   "reserve": 14280,
+   "effects_with_reserve": 71400,
+   "effects_rounded": 71500,
+   "tracks": 11,
+   "music_with_reserve": 21000,
+   "all_rounded": 92500
+  },
+  "must and should": {
+   "cues": 1261,
+   "takes": 1851,
+   "effects": 106640,
+   "reserve": 26660,
+   "effects_with_reserve": 133300,
+   "effects_rounded": 133500,
+   "tracks": 14,
+   "music_with_reserve": 24250,
+   "all_rounded": 158000
+  },
+  "all three tiers": {
+   "cues": 1332,
+   "takes": 1966,
+   "effects": 117000,
+   "reserve": 29250,
+   "effects_with_reserve": 146250,
+   "effects_rounded": 146500,
+   "tracks": 18,
+   "music_with_reserve": 29500,
+   "all_rounded": 176000
+  }
+ },
+ "beside": {
+  "must": {
+   "budget_rule": 57120,
+   "no_rounding": 45232,
+   "reported_rate": 11308
+  },
+  "must and should": {
+   "budget_rule": 106640,
+   "no_rounding": 81572,
+   "reported_rate": 20393
+  },
+  "all three tiers": {
+   "budget_rule": 117000,
+   "no_rounding": 90380,
+   "reported_rate": 22595
+  }
+ },
+ "by_group": [
+  {
+   "group": "M",
+   "name": "Knight and mount",
+   "cues": 22,
+   "takes": 35,
+   "seconds": 56.8,
+   "credits": 2600
+  },
+  {
+   "group": "W",
+   "name": "Weapons",
+   "cues": 79,
+   "takes": 198,
+   "seconds": 131.9,
+   "credits": 8720
+  },
+  {
+   "group": "X",
+   "name": "Mutations, relics and other effects on the rider",
+   "cues": 24,
+   "takes": 46,
+   "seconds": 39.1,
+   "credits": 2200
+  },
+  {
+   "group": "E",
+   "name": "Regular enemies",
+   "cues": 105,
+   "takes": 260,
+   "seconds": 211.74,
+   "credits": 12040
+  },
+  {
+   "group": "L",
+   "name": "Elites",
+   "cues": 81,
+   "takes": 122,
+   "seconds": 98.35,
+   "credits": 5560
+  },
+  {
+   "group": "B",
+   "name": "Bosses and giants",
+   "cues": 696,
+   "takes": 867,
+   "seconds": 928.7,
+   "credits": 47960
+  },
+  {
+   "group": "D",
+   "name": "Lords",
+   "cues": 170,
+   "takes": 207,
+   "seconds": 230.4,
+   "credits": 12200
+  },
+  {
+   "group": "P",
+   "name": "Pickups",
+   "cues": 14,
+   "takes": 25,
+   "seconds": 16.3,
+   "credits": 1120
+  },
+  {
+   "group": "U",
+   "name": "Interface",
+   "cues": 35,
+   "takes": 58,
+   "seconds": 37.7,
+   "credits": 2520
+  },
+  {
+   "group": "R",
+   "name": "Cards, chests, rewards and milestones",
+   "cues": 32,
+   "takes": 35,
+   "seconds": 33.2,
+   "credits": 1880
+  },
+  {
+   "group": "A",
+   "name": "Ambience of a place",
+   "cues": 65,
+   "takes": 104,
+   "seconds": 454.3,
+   "credits": 19200
+  },
+  {
+   "group": "S",
+   "name": "The boss warning: war horns and drum",
+   "cues": 9,
+   "takes": 9,
+   "seconds": 21.0,
+   "credits": 1000
+  }
+ ],
+ "music_by_tier": {
+  "must": {
+   "tracks": 11,
+   "seconds": 1260.0,
+   "credits": 21000
+  },
+  "should": {
+   "tracks": 3,
+   "seconds": 195.0,
+   "credits": 3250
+  },
+  "could": {
+   "tracks": 4,
+   "seconds": 315.0,
+   "credits": 5250
+  }
+ },
+ "music_reserve_share": 0,
+ "round_up_to": 500,
+ "sfx_first_takes": 87040,
+ "sfx_more_takes": 29960,
+ "max_takes": 5,
+ "first_batch": {
+  "calls": 28,
+  "credits": 2560,
+  "ids": [
+   "M001",
+   "M011",
+   "W001",
+   "W061",
+   "P001",
+   "R007",
+   "R008",
+   "A001",
+   "S009",
+   "S017",
+   "U007",
+   "U009",
+   "U010",
+   "U015",
+   "U001",
+   "U002",
+   "E001",
+   "E002",
+   "E003",
+   "E004",
+   "E005",
+   "E006",
+   "E007",
+   "E008",
+   "L003",
+   "B011",
+   "D008",
+   "X001"
+  ],
+  "why": {
+   "M001": "the gallop",
+   "M011": "the knight is hit",
+   "W001": "the starting weapon that is owned: the Greatsword (`BALANCE.md` line 428)",
+   "W061": "its hit on a body",
+   "P001": "the gem",
+   "R007": "the level up and the hand",
+   "R008": "a card of the hand is chosen",
+   "A001": "the bed of land 1",
+   "S009": "the war horn of land 1",
+   "S017": "the warning drum",
+   "U007": "a run begins",
+   "U009": "a button of the Title: the gold primary button",
+   "U010": "a button of the Title and of the pause: the iron button",
+   "U015": "Back",
+   "U001": "the pause opens",
+   "U002": "the pause closes",
+   "E001": "a body of land 1 struck or falling: A body of leather, cloth and light iron is struck",
+   "E002": "a body of land 1 struck or falling: A body of leather, cloth and light iron falls",
+   "E003": "a body of land 1 struck or falling: A body of plate and heavy iron is struck",
+   "E004": "a body of land 1 struck or falling: A body of plate and heavy iron falls",
+   "E005": "a body of land 1 struck or falling: A body of fur, feather and hide is struck",
+   "E006": "a body of land 1 struck or falling: A body of fur, feather and hide falls",
+   "E007": "a body of land 1 struck or falling: A body of stone, marble and bronze is struck",
+   "E008": "a body of land 1 struck or falling: A body of stone, marble and bronze falls",
+   "L003": "one sound of the elites: their shared arrival (lead, 11:51 AM)",
+   "B011": "one sound of the bosses: a tell of the first boss of land 1, the Siege-Breaker Ogre's snort before its Breaker Charge (lead, 11:51 AM: a tell; its signature, Wrong Foot, has no tell on the card)",
+   "D008": "one sound of the lords: the entrance of the lord of land 1 (lead, 11:51 AM)",
+   "X001": "one sound of group X, which has none in the first minute"
+  },
+  "by_tier": {
+   "must": 23,
+   "should": 5,
+   "could": 0
+  },
+  "scopes": [
+   {
+    "name": "must",
+    "calls": 968,
+    "credits": 57120,
+    "reserve": 14280,
+    "rounded": 71500,
+    "batch_calls_outside": 5,
+    "batch_credits_outside": 200
+   },
+   {
+    "name": "must and should",
+    "calls": 1851,
+    "credits": 106640,
+    "reserve": 26660,
+    "rounded": 133500,
+    "batch_calls_outside": 0,
+    "batch_credits_outside": 0
+   },
+   {
+    "name": "all three tiers",
+    "calls": 1966,
+    "credits": 117000,
+    "reserve": 29250,
+    "rounded": 146500,
+    "batch_calls_outside": 0,
+    "batch_credits_outside": 0
+   }
+  ],
+  "number": 3000
+ },
+ "sfx_all": 117000,
+ "short_cues_under_min": 196,
+ "sfx_billed_seconds_all_takes": 2925.0,
+ "music_minutes": 29.5,
+ "sfx_cues": 1332,
+ "sfx_takes": 1966,
+ "sfx_seconds_all_takes": 2259.49,
+ "music_tracks": 18,
+ "music_seconds": 1770.0,
+ "music_credits": 29500,
+ "calls_in_order": 1966,
+ "rate_per_s": 40,
+ "auto": 200,
+ "reserve_share": 0.25,
+ "stages": [
+  {
+   "stage": "first batch: the first minute of play in land 1",
+   "calls": 28,
+   "credits": 2560
+  },
+  {
+   "stage": "first take, must",
+   "calls": 709,
+   "credits": 44480
+  },
+  {
+   "stage": "first take, should",
+   "calls": 530,
+   "credits": 32560
+  },
+  {
+   "stage": "first take, could",
+   "calls": 76,
+   "credits": 8480
+  },
+  {
+   "stage": "take 2, must",
+   "calls": 176,
+   "credits": 7880
+  },
+  {
+   "stage": "take 2, should",
+   "calls": 213,
+   "credits": 11280
+  },
+  {
+   "stage": "take 2, could",
+   "calls": 33,
+   "credits": 1640
+  },
+  {
+   "stage": "take 3, must",
+   "calls": 60,
+   "credits": 2400
+  },
+  {
+   "stage": "take 3, should",
+   "calls": 59,
+   "credits": 2440
+  },
+  {
+   "stage": "take 3, could",
+   "calls": 6,
+   "credits": 240
+  },
+  {
+   "stage": "take 4, must",
+   "calls": 0,
+   "credits": 0
+  },
+  {
+   "stage": "take 4, should",
+   "calls": 38,
+   "credits": 1520
+  },
+  {
+   "stage": "take 4, could",
+   "calls": 0,
+   "credits": 0
+  },
+  {
+   "stage": "take 5, must",
+   "calls": 0,
+   "credits": 0
+  },
+  {
+   "stage": "take 5, should",
+   "calls": 38,
+   "credits": 1520
+  },
+  {
+   "stage": "take 5, could",
+   "calls": 0,
+   "credits": 0
+  }
+ ]
+}

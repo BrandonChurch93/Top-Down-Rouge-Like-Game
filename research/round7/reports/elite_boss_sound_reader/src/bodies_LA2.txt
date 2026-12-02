@@ -31,7 +31,7 @@ T:W1|-|A wolf skull clacked on a staff, two hollow dry bone knocks, close and sh
 H:W1|-|One long hunting howl from a large she-wolf throat, low then climbing, carried through trees.|1.6
 T:W2|-|Short barks given like orders, four clipped harsh wolf barks in an even count, dry and near.|1.0
 T:W3|-|A long iron hook rasped along a staff, a slow rough scrape of metal on wood, low and gritty.|0.6
-X:W4|-|Six muffled beats like a funeral procession drum under cloth, slow and soft, each a dull hide thud.|1.8
+X:W4|-|A fast run of six muffled beats on a small cloth-wrapped hand drum, soft and dry, far smaller and higher than a war drum.|1.2
 @LA2:173
 M:run|-|Quick light deer hoofbeats on forest earth, crisp double taps on soil and root, steady, made to loop.|2.0
 I:R1|caltrop|Dry seed pods scattered on the ground, a brittle papery rattle that skitters and stops.|0.8

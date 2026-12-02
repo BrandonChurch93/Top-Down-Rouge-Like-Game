@@ -1,0 +1,110 @@
+count	build of 11:53 AM	build of 12:21 PM	build of 12:49 PM	build of 1:28 PM	build of 1:34 PM
+cue rows of the build	1268	1356	1356	1356	1356
+tier must	676	733	740	740	740
+tier should	517	547	540	540	540
+tier could	75	76	76	76	76
+coverage rows of the build	4036	4230	4234	4249	4248
+effects (cue rows that are not rows of music.tsv)	1250	1338	1332	1332	1332
+effects of tier must	665	722	726	726	726
+effects of tier must or should	1179	1266	1261	1261	1261
+takes of the effects	1856	1972	1966	1966	1966
+rows of music.tsv	18	18	24	24	24
+check 1: things on my plan-side list	2482	2482	2482	2482	2482
+found: sound	2339	2440	2448	2448	2448
+found: nothing	98	6	-	-	-
+found: sound of the kit family only	25	-	-	-	-
+found: no event for a player in the plan	9	9	9	9	9
+found: rule of play	5	21	19	19	19
+found: sound, other group only	3	3	3	3	3
+found: reason for no sound	3	3	3	3	3
+check 1: boss attacks (48 cards x 4)	192	192	192	192	192
+tell and strike	126	172	178	178	178
+tell, and no strike by a rule of play	0	16	14	14	14
+tell only	28	2	0	0	0
+strike only, no tell	21	2	0	0	0
+no sound at all	17	0	0	0	0
+with no tell sound	38	2	0	0	0
+check 2: kinds	65	65	65	65	65
+the plan has the event and the list has the sound	60	60	60	60	60
+the plan has the event and the list has no sound (fault)	0	0	0	0	0
+the plan has no such event (gap for Brandon)	5	5	5	5	5
+check 3: rows in read.tsv	330	333	337	341	341
+of them in the fixed sample	323	326	326	326	326
+first five minutes	91	91	91	91	91
+section 5.9	17	17	17	17	17
+verdict ok	280	318	336	341	341
+verdict reword	33	12	1	0	0
+verdict length	12	2	0	0	0
+verdict tier	2	2	0	0	0
+verdict wrong moment	7	0	0	0	0
+verdict to read	0	0	0	0	0
+sample rows by group	A 24 B 21 D 21 E 34 L 27 M 22 P 14 R 32 S 33 U 35 W 36 X 24	A 24 B 24 D 21 E 34 L 27 M 22 P 14 R 32 S 33 U 35 W 36 X 24	A 24 B 24 D 21 E 34 L 27 M 22 P 14 R 32 S 33 U 35 W 36 X 24	A 24 B 24 D 21 E 34 L 27 M 22 P 14 R 32 S 33 U 35 W 36 X 24	A 24 B 24 D 21 E 34 L 27 M 22 P 14 R 32 S 33 U 35 W 36 X 24
+check 3: pattern flags over every cue row	173	104	83	81	81
+flag: bell	45	39	33	33	33
+flag: leans on another sound	32	20	21	20	20
+flag: count or source left open	24	2	1	-	-
+flag: loop under 3 s	15	-	-	-	-
+flag: tell sound under 0.6 of the tell time	12	12	12	12	12
+flag: press sound over 0.3 s	10	10	10	10	10
+flag: form of the words (doubled ending or stray space)	7	15	-	-	-
+flag: loop with a single event in it	6	1	2	2	2
+flag: tell sound longer than the tell time	6	2	2	2	2
+flag: horn rule: says war horn	4	-	-	-	-
+flag: drum rule: a large low drum outside the warning	4	-	-	-	-
+flag: loop whose moment is `At random gaps`	4	-	-	-	-
+flag: more than 5 takes under one description	2	2	2	2	2
+flag: horn in a music or stinger row (5.6: no music track holds a horn)	2	-	-	-	-
+check 4: rows in tiers.tsv	137	129	118	118	118
+distinct cues	123	115	109	109	109
+a press of a button, not must	16	16	15	15	15
+a warning or tell, not must	37	29	29	29	29
+first five minutes, not must	48	48	42	42	42
+hurt, not must	3	3	2	2	2
+must, a fall sound of regular enemies (5 takes)	10	10	10	10	10
+must, a land rule start (3 takes)	5	5	5	5	5
+must, a menu moment outside a run	4	4	4	4	4
+must, heard only with keys or a controller	1	1	1	1	1
+the chest, not must	6	6	4	4	4
+the level-up hand, not must	7	7	6	6	6
+check 5: code-marked passages in STATED sentences of 4.1 and 5	24	25	25	25	26
+page	11	11	11	11	11
+stands	11	12	12	12	13
+stands (the file is named by words, not by its name)	2	2	2	2	2
+check 5: 5.9 cue that carries meaning (boss warning, hurt, save failed, Collect) with more than one take	0	0	0	0	0
+check 5: 5.9 cue that carries meaning and is not `must`	1	1	0	0	0
+check 5: 5.2 take counts in the text that differ from cues.tsv	1	0	0	0	0
+check 5: 5.2 cue with more takes than 5 (the rule: up to 5)	2	2	2	2	2
+check 5: 5.4 `no sound for a tick of damage`: cue whose name or moment is a tick of damage	1	0	0	0	0
+check 5: 5.6 `no music track holds a horn`: music or stinger row of group S that names a horn	2	0	0	0	0
+check 5: 5.6 `before a lord there is no horn`: war horn row whose moment says it plays before the lord	8	0	0	0	0
+check 5: 5.7 setting key named in section 5 that is not in GAME-PLAN-settings.md	0	0	0	0	0
+check 5: 5.7 `Stingers follow Music volume`: `must` rows of group S that are one-shots under 6 s (heard or lost with the Music slider)	12	0	0	0	0
+check 5: 4.1 rule 6: row whose description names a bell and whose body is not in the table of bells	23	-	-	-	-
+check 5: 4.1 rule 6: name in the table of bells that stands nowhere in the plan files (game-plan/*.md, top folder)	0	1	0	0	0
+check 5: coverage.tsv: row with no cue id (classed `no sound file, a rule of play`) whose own note says a family row or take plays	0	4	0	0	0
+check 5: 5.9 `Every sound in this file doubles something that is drawn`: row that plays `At random gaps`	21	0	0	0	0
+check 5: 5.9 rows whose picture the file itself says no run screen shows (11.2: lance couched, Bulwark block and recharge)	2	2	2	2	2
+check 5: plan line that names the older list as the sound list	2	2	1	1	1
+check 5: 11.3 count of the gaps of 11.2 that differs from the list of 11.2	0	0	0	0	0
+ruling A: the seven cues ruled `must` that are not `must` (or not in cues.tsv)	7	7	0	0	0
+ruling B: tell sounds under 0.6 of their tell whose plays_when does not say the rest is silent	12	12	0	0	0
+ruling B: B308 does not say three plays that fill the tell	0	0	0	0	0
+ruling C: war horns and warning drum (S009 to S017) that 5.7 does not put on Effects volume	9	0	0	0	0
+ruling C: the six stingers that 5.7 does not put on Music volume	6	6	0	0	0
+ruling C: the six stingers that are not rows of music.tsv (the music line)	6	6	0	0	0
+ruling C: war horns and warning drum that are rows of music.tsv	0	0	0	0	0
+ruling C: D076: the description does not say a tone	1	1	0	0	0
+ruling C: D142: the description does not say many voices on one held note	1	1	0	0	0
+ruling C: D149: the description does not say many voices on one held note	1	1	0	0	0
+ruling C: D156: the description does not say many voices on one held note	1	1	0	0	0
+ruling C: D160: the description does not say many voices on one held note	1	1	0	0	0
+ruling B: tell sounds that run past their tell into the strike, by the flag list or by their own moment	7	3	4	4	4
+ruling B: of them, rows that neither 5.4 nor 11.2 names	7	3	3	0	0
+ruling C: stingers of music.tsv with no effect beside them, or whose effect is not a `must` effect row of cues.tsv	0	0	0	0	0
+ruling D: W026 or W027 gone from cues.tsv, or 11.2 point 3 no longer names the gap (the lance couched, the Bulwark)	0	0	0	0	0
+ruling B: 11.2 point 12 still puts the question to the lead (1 = yes)	0	1	0	0	0
+flag: count in the moment differs from the count in the description	-	1	-	-	-
+check 5: 4.1 rule 6: row whose description names a bell and whose body is not in the table of bells (the rule says `No other sound of the list is a bell`)	-	12	0	0	0
+tracks	-	-	18	18	18
+stingers	-	-	6	6	6
+ruling C: the count of the list in SOUND.md section 1 differs from cues.tsv and music.tsv (1 = yes)	-	-	0	0	0

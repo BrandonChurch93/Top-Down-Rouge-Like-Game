@@ -110,16 +110,19 @@ w('Stage 1 changed %d files; stage 2 changes %d more: %s.' % (len(s1), len(more)
 w('')
 w('## 3. The start and step 1')
 w('')
-w('- The start. The script takes the changed files back to HEAD, removes `game-plan/rulings/`, `game-plan/STORES.md` and `references/ROUND6-ENTRIES.NOTE.md`, lays `%sstage1.patch` and stops unless `git diff` has the hash of that patch, `%s`. It held on every run (34 files).' % (PM, g(r'hash of stage1.patch \((\w+)\)')))
+w('- The start. The script takes the changed files back to HEAD, removes `game-plan/rulings/`, `game-plan/STORES.md`, `game-plan/PACKS.md` and `references/ROUND6-ENTRIES.NOTE.md`, lays `%sstage1.patch` and stops unless `git diff` has the hash of that patch, `%s`. It held on every run (34 files).' % (PM, g(r'hash of stage1.patch \((\w+)\)')))
 w('- The inputs. %d files of the other helpers and the lead are copied to `%srun3/inputs/` at the start and stage 2 reads only the copy; `%srun3/inputs.txt` has the hash of each. A run with the word `same` after the worktree uses the copy again.' % (n_inputs, PM, PM))
 h1 = [e for e in BY['1 head']]
 for e in h1:
     w('- %s: %s, `%s`. %s' % (e['id'], e['fate'], e['where'], cap(e['why']) + '.'))
 R = L['rows']
-w('- The rows. %d rows, LR478 to LR' + g(r'== step 1: the rows LR\d+ to LR(\d+)') + ', stand at lines %d to %d of `game-plan/LEAD-RULINGS.md`, each from its writer\'s file, each with four cells, in order, none twice. The longest line of the section is LR%s with %s characters (the limit of P2C-132 is 12,000).' % (
+w(('- The rows. %d rows, LR478 to LR' + g(r'== step 1: the rows LR\d+ to LR(\d+)') + ', stand at lines %d to %d of `game-plan/LEAD-RULINGS.md`, each from its writer\'s file, each with four cells, in order, none twice. The longest line of the section is LR%s with %s characters (the limit of P2C-132 is 12,000).') % (
     len(BY['1 rows']), R['first_line'], R['last_line'], max(R['lens'], key=lambda k: R['lens'][k]), '{:,}'.format(max(R['lens'].values()))))
 sizes = ', '.join('LR%d %s' % (n, '{:,}'.format(len((ROOT / ('game-plan/rulings/LR%d.md' % n)).read_text(encoding='utf-8')))) for n in R['files'])
 w('- The long rows. %d rows stand whole as files in `game-plan/rulings/` (characters: %s). For each the script proved: the file opens with its number and the row\'s Point, the Ruling cell and the Why cell end with the pointer, the Ruling cell is at most 1,500 characters.' % (len(R['files']), sizes))
+_both = re.findall(r'   LR(\d+): the layout writer built both forms', log)
+if _both:
+    w('- The long rows of the layout writers (P2C-132 (a) to (c); your answer of 11:53 AM MT, Dec 2, 2026, point 1): %s. Each writer built both forms in his `close/` folder; the table takes `close/row_summary.md`, the file is `close/rulings/LR<n>.md`, and the script proved the file against `close/row.md` cell by cell, no letter changed (white space apart).' % ', '.join('LR' + n for n in _both))
 w('- LR514: %s. The row and the file are made by `%sbuild_lr514.py` from `research/round7/lead/integrate3/rulings_out/P2C-132.md` and `P2C-144.md`.' % (g(r'LR514: ([^\n]+)').replace('3 + 16 points proved letter for letter', 'the 3 points of P2C-132 and the 16 of P2C-144 proved letter for letter against the ruling files'), PM))
 w('- `{V0-COMMIT}` stands as it is at line %d of `game-plan/LEAD-RULINGS.md`, the head (yours to fill at the push), and in `game-plan/rulings/LR514.md` point (2)(h), where it is the ruling\'s own word and stays (P2C-174).' % lr_line(r'\{V0-COMMIT\}'))
 w('')
@@ -194,8 +197,11 @@ for e in BY['3 new rows']:
     w('- %s: %s, `%s`. %s (%s).' % (e['id'], e['fate'], e['where'], cap(e['why']), e['src']))
 w('')
 w('### 4.6 The edit lists')
+_chk = (RUN / 'edits_all.check.txt').read_text(encoding='utf-8')
+_ov = re.findall(r'MISS overlap in (\S+): (\S+) and (\S+)', _chk)
+OVL = (', among them ' + '; '.join('the overlap of %s and %s in `%s`' % (b, c, a) for a, b, c in _ov) + ' (both laid, by your answer of 11:53 AM MT, Dec 2, 2026, point 2)') if _ov else ' and no overlap between two lists'
 w('')
-w('The shared check (`research/round7/lead/integrate3/check_edits.py`) ran over all %s edits of the %s lists at once, on the worktree as steps 1 to 3 left it. It named %s and no overlap between two lists. The edits that passed were laid by the check itself.' % (edits_n, lists_n, g(r'exit \d+, (\d+ lines? of misses)') if 'lines of misses' in log or 'line of misses' in log else 'no miss'))
+w('The shared check (`research/round7/lead/integrate3/check_edits.py`) ran over all %s edits of the %s lists at once, on the worktree as steps 1 to 3 left it. It named %s%s. The edits that passed were laid by the check itself.' % (edits_n, lists_n, g(r'exit \d+, (\d+ lines? of misses)') if 'lines of misses' in log or 'line of misses' in log else 'no miss', OVL))
 w('')
 w('| List | Edits | Fates | Ids |')
 w('|---|---|---|---|')

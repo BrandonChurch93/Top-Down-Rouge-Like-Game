@@ -1,0 +1,1268 @@
+file	place	what	printed	mine	verdict	note
+SECOND-CUT.tsv		rows whose tier, takes or credits differ from cues.tsv (or are no row of it)	0	0	agree	
+SECOND-CUT.tsv		IDs that stand twice	0	0	agree	
+SECOND-CUT.tsv		rows outside group B	0	0	agree	the cut is of giants and Dread forms, which are group B
+coverage.tsv	group B	items of the Sounds needed lines of the plan that have no row in coverage.tsv	0	0	agree	
+coverage.tsv	group B	item rows of coverage.tsv (card, line, item) that are no item of the plan	0	0	agree	
+SOUND.md	section 1, line 8	the Nov 27 list: cues	193		no source	the size of the older list; not in the four lists (the old list is /tmp/dk_integrate/research/round2/sound_asset_list.md)
+SOUND.md	section 1, line 15	takes of a cue heard very often; of the two rows that are sets of surfaces, in words [1]	five	5	agree	the most takes of the rows that are not over five; takes over five in cues.tsv: [6, 7]
+SOUND.md	section 1, line 15	takes of a cue heard very often; of the two rows that are sets of surfaces, in words [2]	six	6	agree	the smaller number of takes over five
+SOUND.md	section 1, line 15	takes of a cue heard very often; of the two rows that are sets of surfaces, in words [3]	seven	7	agree	the larger; rows over five takes: 2 (the sentence says two)
+SOUND.md	section 3, line 40	sounds, takes, music tracks [1]	1,332	1332	agree	
+SOUND.md	section 3, line 40	sounds, takes, music tracks [2]	1,966	1966	agree	
+SOUND.md	section 3, line 40	sounds, takes, music tracks [3]	18	18	agree	
+SOUND.md	section 3, line 40	things of the map: all; with a sound; rule of play; left out; no answer [1]	4,248	4248	agree	
+SOUND.md	section 3, line 40	things of the map: all; with a sound; rule of play; left out; no answer [2]	4,095	4095	agree	
+SOUND.md	section 3, line 40	things of the map: all; with a sound; rule of play; left out; no answer [3]	124	124	agree	
+SOUND.md	section 3, line 40	things of the map: all; with a sound; rule of play; left out; no answer [4]	29	29	agree	
+SOUND.md	section 3, line 40	things of the map: all; with a sound; rule of play; left out; no answer [5]	0	0	agree	
+SOUND.md	section 3, line 41	must sounds	726	726	agree	
+SOUND.md	section 3, line 43	line 1: all, must and should, must [1]	146,500	146500	agree	
+SOUND.md	section 3, line 43	line 1: all, must and should, must [2]	133,500	133500	agree	
+SOUND.md	section 3, line 43	line 1: all, must and should, must [3]	71,500	71500	agree	
+SOUND.md	section 3, line 43	reserve, in words	a quarter	a quarter	agree	the rule of the budget
+SOUND.md	section 3, line 44	music supplied	0	0	agree	by definition: nothing is generated
+SOUND.md	section 3, line 44	music generated: one take, two takes [1]	29,500	29500	agree	
+SOUND.md	section 3, line 44	music generated: one take, two takes [2]	59,000	59000	agree	
+SOUND.md	section 3, line 47	group B: sounds, credits [1]	696	696	agree	
+SOUND.md	section 3, line 47	group B: sounds, credits [2]	47,960	47960	agree	
+SOUND.md	section 3, line 47	boss and giant cards; sounds they name [1]	72	72	agree	counted on the plan copy
+SOUND.md	section 3, line 47	boss and giant cards; sounds they name [2]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 3, line 47	group B if all were their own; under the rule [1]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 3, line 47	group B if all were their own; under the rule [2]	43,680	43680	agree	from coverage.tsv and cues.tsv: each of the 545 item rows priced with the takes and length of the sound it uses
+SOUND.md	section 3, line 47	group B if all were their own; under the rule [3]	34,600	34600	agree	the 471 different sounds the 545 item rows use
+SOUND.md	section 3, line 48	the published rate	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 3, line 48	calls measured before the next, in words [1]	two		no source	a rule the file proposes; BUDGET.txt part 10 says the first call and the second: see the row of BUDGET.txt
+SOUND.md	section 3, line 49	things that are his to say, in words	two	2	agree	the two named in the same sentence: the number; whose account and on which plan
+SOUND.md	section 4.3, line 113	sounds, files [1]	1,332	1332	agree	
+SOUND.md	section 4.3, line 113	sounds, files [2]	1,966	1966	agree	
+SOUND.md	section 4.3, line 113	sounds without groups B and D	466	466	agree	
+SOUND.md	section 4.3, line 114	Brotato effect files	168		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 4.3, line 115	advice: files of an indie game [1]	400		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 4.3, line 115	advice: files of an indie game [2]	800		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 4.3, line 116	cards; sounds they name; lords; attack cards [1]	72	72	agree	counted on the plan copy
+SOUND.md	section 4.3, line 116	cards; sounds they name; lords; attack cards [2]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 4.3, line 116	cards; sounds they name; lords; attack cards [3]	8		no source	a count of the plan (ENEMIES-lords.md), not of the lists
+SOUND.md	section 4.3, line 116	cards; sounds they name; lords; attack cards [4]	55		no source	a count of the lord reader, not of the lists
+SOUND.md	section 4.3, line 116	groups B and D; all sounds [1]	866	866	agree	
+SOUND.md	section 4.3, line 116	groups B and D; all sounds [2]	1,332	1332	agree	
+SOUND.md	section 4.3, line 116	must sounds	726	726	agree	
+SOUND.md	section 5.1, line 128	longest and shortest generated sound; description limit [1]	30		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.1, line 128	longest and shortest generated sound; description limit [2]	0.5		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.1, line 128	longest and shortest generated sound; description limit [3]	450		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.1, line 128	longest description; longest sound effect [1]	318	318	agree	
+SOUND.md	section 5.1, line 128	longest description; longest sound effect [2]	30	30	agree	
+SOUND.md	section 5.1, line 129	the half second [1]	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 5.1, line 129	the half second [2]	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 5.1, line 127	model removed on [1]	1		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.1, line 127	model removed on [2]	2027		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 133	takes rule: most takes; a second: most; rare [1]	5		no source	a value of a rule the file proposes; cues.tsv: the most takes of any row is 7 (rows with 6 and 7 are explained in the last line of 5.2)
+SOUND.md	section 5.2, line 133	takes rule: most takes; a second: most; rare [2]	3		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.2, line 133	takes rule: most takes; a second: most; rare [3]	1		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.2, line 133	the takes sentence: sound effects	1,332	1332	agree	
+SOUND.md	section 5.2, line 133	the takes sentence: rows of the music list	24	24	agree	
+SOUND.md	section 5.2, line 133	the takes sentence: tracks	18	18	agree	
+SOUND.md	section 5.2, line 133	the takes sentence: stingers	6	6	agree	
+SOUND.md	section 5.2, line 133	sounds with 1 take	908	908	agree	
+SOUND.md	section 5.2, line 133	sounds with 2 takes	297	297	agree	
+SOUND.md	section 5.2, line 133	sounds with 3 takes	87	87	agree	
+SOUND.md	section 5.2, line 133	sounds with 5 takes	38	38	agree	
+SOUND.md	section 5.2, line 133	sounds with 6 takes	1	1	agree	
+SOUND.md	section 5.2, line 133	sounds with 7 takes	1	1	agree	
+SOUND.md	section 5.2, line 133	the sentence of takes: do its counts add up to all sounds	1332	1332	agree	every number of takes that cues.tsv holds is named
+SOUND.md	section 5.2, line 134	advice: takes of a frequent sound [1]	3		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 134	advice: takes of a frequent sound [2]	5		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 134	Brotato takes [1]	3		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 134	Brotato takes [2]	5		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 134	a study that compares [1]	3		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.2, line 134	a study that compares [2]	5		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.2, line 136	random rate [1]	0.94		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 136	random rate [2]	1.06		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 5.2, line 136	loudness range	2		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.2, line 138	rows with more takes	5	5	agree	rows over 5 takes in cues.tsv: 2
+SOUND.md	section 5.3, line 149	card sounds: all, cards, own, shared, none [1]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 5.3, line 149	card sounds: all, cards, own, shared, none [2]	72	72	agree	counted on the plan copy
+SOUND.md	section 5.3, line 149	card sounds: all, cards, own, shared, none [3]	439	439	agree	coverage.tsv: event rows tied to one card's Sounds needed line
+SOUND.md	section 5.3, line 149	card sounds: all, cards, own, shared, none [4]	106	106	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 5.3, line 149	card sounds: all, cards, own, shared, none [5]	0	0	agree	
+SOUND.md	section 5.3, line 155	lords	8		no source	a count of the plan, not of the lists
+SOUND.md	section 5.3, line 157	elite step lower: rate	0.89		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.3, line 157	elite and giant cards of the behaviours file [1]	15		no source	a count on ENEMIES-behaviours.md and the enemy sheet, not of the four lists
+SOUND.md	section 5.3, line 157	elite and giant cards of the behaviours file [2]	17		no source	the same
+SOUND.md	section 5.3, line 157	elite and giant cards of the behaviours file [3]	2		no source	the same
+SOUND.md	section 6, line 242	sounds, takes, loops, one-shots [1]	1332	1332	agree	
+SOUND.md	section 6, line 242	sounds, takes, loops, one-shots [2]	1966	1966	agree	
+SOUND.md	section 6, line 242	sounds, takes, loops, one-shots [3]	66	66	agree	
+SOUND.md	section 6, line 242	sounds, takes, loops, one-shots [4]	1266	1266	agree	
+SOUND.md	section 7, line 1672	length of land tracks and lord track; boss track and home track [1]	120	120	agree	cues.tsv: S001 to S008 and S020
+SOUND.md	section 7, line 1672	length of land tracks and lord track; boss track and home track [2]	90	90	agree	cues.tsv: S018 and S027
+SOUND.md	section 7, line 1673	must tracks, seconds; should adds; could adds [1]	11	11	agree	
+SOUND.md	section 7, line 1673	must tracks, seconds; should adds; could adds [2]	1,260	1260	agree	
+SOUND.md	section 7, line 1673	must tracks, seconds; should adds; could adds [3]	3	3	agree	
+SOUND.md	section 7, line 1673	must tracks, seconds; should adds; could adds [4]	4	4	agree	
+SOUND.md	section 7, line 1673	eight land tracks, in words	eight	8	agree	cues.tsv: S001 to S008 in tier must
+SOUND.md	section 7, line 1674	ending and credits length [1]	45	45	agree	cues.tsv S032
+SOUND.md	section 7, line 1674	ending and credits length [2]	75	75	agree	cues.tsv S033
+SOUND.md	section 7, line 1672	a level runs up to	15:00		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 7, line 1672	above the longest Survivor.io track [1]	120	120	agree	cues.tsv: the land tracks
+SOUND.md	section 7, line 1672	above the longest Survivor.io track [2]	102		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 7, line 1672	a lord fight runs [1]	132.3		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 7, line 1672	a lord fight runs [2]	179.8		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 7, line 1672	lines of the lord file [1]	763		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 7, line 1672	lines of the lord file [2]	778		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 7, line 1640	supplied music	0	0	agree	by definition: nothing is generated
+SOUND.md	section 7, line 1676	preview film muted seconds	30		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 8, line 1713	things; events; members [1]	4,248	4248	agree	
+SOUND.md	section 8, line 1713	things; events; members [2]	1,598	1598	agree	
+SOUND.md	section 8, line 1713	things; events; members [3]	2,650	2650	agree	
+SOUND.md	section 8, line 1713	with a sound; rule of play; left out; no answer [1]	4,095	4095	agree	
+SOUND.md	section 8, line 1713	with a sound; rule of play; left out; no answer [2]	124	124	agree	
+SOUND.md	section 8, line 1713	with a sound; rule of play; left out; no answer [3]	29	29	agree	
+SOUND.md	section 8, line 1713	with a sound; rule of play; left out; no answer [4]	0	0	agree	
+SOUND.md	section 9.2, line 2349	sounds, takes, seconds generated, seconds counted [1]	1332	1332	agree	
+SOUND.md	section 9.2, line 2349	sounds, takes, seconds generated, seconds counted [2]	1966	1966	agree	
+SOUND.md	section 9.2, line 2349	sounds, takes, seconds generated, seconds counted [3]	2259.49	2259.49	agree	
+SOUND.md	section 9.2, line 2349	sounds, takes, seconds generated, seconds counted [4]	2925	2925	agree	
+SOUND.md	section 9.2, line 2349	one take of every sound; further takes; together [1]	87,040	87040	agree	
+SOUND.md	section 9.2, line 2349	one take of every sound; further takes; together [2]	29,960	29960	agree	all takes after the first; takes 2 and 3 alone are 26280 and takes 4 and later 3680
+SOUND.md	section 9.2, line 2349	one take of every sound; further takes; together [3]	117,000	117000	agree	
+SOUND.md	section 9.2, line 2347	rate	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.2, line 2367	cards and items [1]	72	72	agree	counted on the plan copy
+SOUND.md	section 9.2, line 2367	cards and items [2]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 9.3, line 2379	reserve share [1]	25	25	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.3, line 2379	reserve share [2]	100	100	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.3, line 2380	mounts, in words	nine		no source	a count of the plan, not of the lists
+SOUND.md	section 9.4, line 2386	music rate	1,000	1000	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.4, line 2395	supplied	0	0	agree	by definition
+SOUND.md	section 9.4, line 2396	one take; two takes [1]	29,500	29500	agree	
+SOUND.md	section 9.4, line 2396	one take; two takes [2]	59,000	59000	agree	
+SOUND.md	section 9.4, line 2401	minutes in one take and in two [1]	29.5	29.5	agree	
+SOUND.md	section 9.4, line 2401	minutes in one take and in two [2]	59	59	agree	
+SOUND.md	section 9.4, line 2401	music minutes a month by plan [1]	17		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2401	music minutes a month by plan [2]	62		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2401	music minutes a month by plan [3]	304		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2402	Indie Game line [1]	500,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2402	Indie Game line [2]	1,000,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2414	the first thing to drop: sounds, takes, credits [1]	86	86	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+SOUND.md	section 9.5, line 2414	the first thing to drop: sounds, takes, credits [2]	109	109	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+SOUND.md	section 9.5, line 2414	the first thing to drop: sounds, takes, credits [3]	5,400	5400	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+SOUND.md	section 9.5, line 2418	rounding step	500	500	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.5, line 2420	one number: all, must, must and should, with music [1]	146,500	146500	agree	
+SOUND.md	section 9.5, line 2420	one number: all, must, must and should, with music [2]	71,500	71500	agree	
+SOUND.md	section 9.5, line 2420	one number: all, must, must and should, with music [3]	133,500	133500	agree	
+SOUND.md	section 9.5, line 2420	one number: all, must, must and should, with music [4]	0	0	agree	by definition: nothing is generated
+SOUND.md	section 9.5, line 2420	one number: all, must, must and should, with music [5]	176,000	176000	agree	effects, reserve and one take of every track, then rounded up to the next 500
+SOUND.md	section 9.7, line 2448	the reported rate [1]	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.7, line 2448	the reported rate [2]	10		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.7, line 2454	calls measured, in words	two		no source	a rule the file proposes; BUDGET.txt part 10 says the first call: see the row of BUDGET.txt
+SOUND.md	section 10.1, line 2464	calls measured, in words	two		no source	a rule the file proposes; BUDGET.txt part 10 says the first call: see the row of BUDGET.txt
+SOUND.md	section 10.1, line 2464	the rise after an ad / test call length	one		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 10.4, line 2511	listening stops, in words	three	3	agree	the numbered stops under the sentence
+SOUND.md	section 11.1, line 2527	left out: all; events of the table; members under them [1]	29	29	agree	
+SOUND.md	section 11.1, line 2527	left out: all; events of the table; members under them [2]	5	5	agree	
+SOUND.md	section 11.1, line 2527	left out: all; events of the table; members under them [3]	24	24	agree	
+SOUND.md	section 11.1, the table of what was left out	rows of the table against the events left out in coverage.tsv	5	5	agree	the lead line says the table holds the events and the members stand under them
+SOUND.md	section 11.2, line 2546	horns: how many, tier, takes [1]	eight	8	agree	the sounds that coverage.tsv gives to the row boss warning: the land war horn: S009; S010; S011; S012; S013; S014; S015; S016
+SOUND.md	section 11.2, line 2546	horns: how many, tier, takes [2]	must	must	agree	their tier in cues.tsv
+SOUND.md	section 11.2, line 2546	horns: how many, tier, takes [3]	one	1	agree	their takes in cues.tsv
+SOUND.md	section 11.2, line 2550	regular enemies of lands 7 and 8	24		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.2, line 2545	card items that are horns, in words	four		no source	a count on the cards, not of the four lists
+SOUND.md	section 11.1, line 2526	entries with a silent strike [1]	20		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2526	entries with a silent strike [2]	74		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2526	lines of the rosters file [1]	213		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2526	lines of the rosters file [2]	727		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2532	the false copy: seconds	0.25		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2533	the false copy: seconds, land row	0.25		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 11.1, line 2533	the false copy: seconds, land row, plan words	0.25		no source	not a count of the lists: a fact of the plan; checked against the plan copy in plan_words.tsv where it stands in code marks
+SOUND.md	section 3, line 46	the list of Nov 27: cue IDs, paid, seconds, free [1]	193		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: cue IDs, paid, seconds, free [2]	49		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: cue IDs, paid, seconds, free [3]	67.0		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: cue IDs, paid, seconds, free [4]	144		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: totals [1]	3,216		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: totals [2]	11,760		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	the list of Nov 27: totals [3]	200		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 3, line 46	this list generates every sound	1,332	1332	agree	
+SOUND.md	section 9.5, line 2416	the list of Nov 27: cue IDs, paid, seconds, free [1]	193		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: cue IDs, paid, seconds, free [2]	49		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: cue IDs, paid, seconds, free [3]	67.0		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: cue IDs, paid, seconds, free [4]	144		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: totals [1]	3,216		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: totals [2]	11,760		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	the list of Nov 27: totals [3]	200		no source	a figure of the older list, STATED from a file of the plan; checked against the plan copy in plan_words.tsv
+SOUND.md	section 9.5, line 2416	this list generates every sound	1,332	1332	agree	
+SOUND.md	section 3, line 50	the first batch: calls, credits [1]	28	28	agree	the lines of ORDER.tsv marked first batch, priced from cues.tsv
+SOUND.md	section 3, line 50	the first batch: calls, credits [2]	2,560	2560	agree	the same
+SOUND.md	section 10.4, line 2513	the first batch: calls, credits [1]	28	28	agree	the lines of ORDER.tsv marked first batch, priced from cues.tsv
+SOUND.md	section 10.4, line 2513	the first batch: calls, credits [2]	2,560	2560	agree	the same
+SOUND.md	section 3, line 45	a first number for the first batch: number; calls; credits [1]	3,000	3000	agree	the credits of the first batch rounded up to the next 500
+SOUND.md	section 3, line 45	a first number for the first batch: number; calls; credits [2]	28	28	agree	
+SOUND.md	section 3, line 45	a first number for the first batch: number; calls; credits [3]	2,560	2560	agree	
+SOUND.md	section 9.5, line 2422	a first number for the first batch: number; calls; credits [1]	3,000	3000	agree	the credits of the first batch rounded up to the next 500
+SOUND.md	section 9.5, line 2422	a first number for the first batch: number; calls; credits [2]	28	28	agree	
+SOUND.md	section 9.5, line 2422	a first number for the first batch: number; calls; credits [3]	2,560	2560	agree	
+SOUND.md	section 2, line 33	the first number proposed for the test	3,000	3000	agree	the credits of the first batch (2560) rounded up to the next 500; the same number as the sentence beside it in section 3
+SOUND.md	section 3, line 45	the first number proposed for the test	3,000	3000	agree	the credits of the first batch (2560) rounded up to the next 500; the same number as the sentence beside it in section 3
+SOUND.md	section 10.1, line 2462	the first number proposed for the test	3,000	3000	agree	the credits of the first batch (2560) rounded up to the next 500; the same number as the sentence beside it in section 3
+SOUND.md	section 11.3, line 2560	the first number proposed for the test	3,000	3000	agree	the credits of the first batch (2560) rounded up to the next 500; the same number as the sentence beside it in section 3
+SOUND.md	section 2, line 34	music supplied, decided	0	0	agree	by definition: nothing is generated
+SOUND.md	section 9.4, line 2386	music supplied, decided	0	0	agree	by definition: nothing is generated
+SOUND.md	section 11.3, line 2561	music supplied, decided	0	0	agree	by definition: nothing is generated
+SOUND.md	section 3, line 44	stingers beside the supplied tracks	6	6	agree	
+SOUND.md	section 7, line 1641	which tracks: places of the list put to him	13	13	agree	music.tsv and cues.tsv: the 11 tracks of tier must with S024 (tier should) and S026 (tier could), none counted twice
+SOUND.md	section 7, line 1641	which tracks: must tracks of this file	11	11	agree	music.tsv, kind track, with the tier of cues.tsv: S001 S002 S003 S004 S005 S006 S007 S008 S018 S020 S027
+SOUND.md	section 7, line 1641	which tracks: extras, in words	six	6	agree	the extras named in the same sentence, parted at the commas outside brackets: the Dawn Archon (S021) | a second track for each land from level  | the ending (S032) | the credits (S033) | the World Map (S028) | the Store (S029)
+SOUND.md	section 7, line 1641	which tracks: the extras that have a row are the tracks of music.tsv outside the places	S021 S028 S029 S032 S033	S021 S028 S029 S032 S033	agree	so the places and the extras with a row are the 18 tracks of music.tsv, each once
+SOUND.md	section 7, line 1641	which tracks: the first to find, in words	six	6	agree	the places named in the same sentence: home | land 1 | boss | lord | Victory | Defeat
+SOUND.md	section 7, line 1642	which tracks: rows this list keeps	18	18	agree	music.tsv: rows of kind track
+SOUND.md	section 7, line 1669	which tracks: places, said again	13	13	agree	music.tsv and cues.tsv: the tracks of tier must with S024 and S026
+SOUND.md	section 7, line 1671	what to look for: minutes of a land track	2	2	agree	MUSIC-PLAN.md, the table The 13 tracks: the length to look for of the 8 land rows
+SOUND.md	section 7, line 1671	what to look for: minutes of the Victory and Defeat piece	1	1	agree	MUSIC-PLAN.md, the table The 13 tracks: the rows Win screen and Loss screen
+SOUND.md	section 1, line 13	the Music Plan as he got it: its version	2	2	agree	MUSIC-PLAN.md, its line under the title
+SOUND.md	section 7, line 1641	the Music Plan as he got it: its version	2	2	agree	MUSIC-PLAN.md, its line under the title
+SOUND.md	section 7	the Music Plan: places in its table The 13 tracks; in its list of what each should feel like; extras in its list	13; 13; 6	13; 13; 6	agree	MUSIC-PLAN.md read by this script; the 13 and the six are the numbers section 7 gives
+SOUND.md	section 5.8, line 215	a long track held decoded: the minutes of the example	7		no source	an example length, a PROPOSAL of Project Planner (ruling SND-26, point 8); it lies inside the lengths section 4.2 gives
+SOUND.md	section 5.8, line 215	a long track held decoded: samples a second	44,100		no source	an example rate, not a count of the lists; the rate a phone decodes to is not in the plan
+SOUND.md	section 5.8, line 215	a long track held decoded: bits of a sample	32	32	agree	STATED: MDN, AudioBuffer (https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer), read Dec 2, 2026, 2:44 PM MT: `a 32-bit floating point buffer`
+SOUND.md	section 5.8, line 215	a long track held decoded: the seconds	420	420	agree	the minutes of the same sentence x 60
+SOUND.md	section 5.8, line 215	a long track held decoded: the rate, said again	44,100	44100	agree	the rate of the same sentence
+SOUND.md	section 5.8, line 215	a long track held decoded: the channels	2	2	agree	stereo: two channels
+SOUND.md	section 5.8, line 215	a long track held decoded: bytes of a sample	4	4	agree	the bits of the same sentence / 8
+SOUND.md	section 5.8, line 215	a long track held decoded: the product in bytes	148,176,000	148176000	agree	my own product: minutes x 60 x rate x 2 x bits / 8
+SOUND.md	section 5.8, line 215	a long track held decoded: about so many MB	148	148	agree	my product / 1,000,000, rounded (in units of 1,048,576 bytes it is 141.3)
+SOUND.md	section 5.8, line 215	a long track: the stage tracks of Halls of Torment [1]	5:56	5:56	agree	the row of Halls of Torment in the table of section 4.2
+SOUND.md	section 5.8, line 215	a long track: the stage tracks of Halls of Torment [2]	8:05	8:05	agree	the row of Halls of Torment in the table of section 4.2
+SOUND.md	section 5.8, line 215	a long track: the seconds the warning before a boss gives	3.0	3	agree	the heading of the plan that 5.6 cites in code marks (The 3 second warning); the plan at 5cf695e2, game-plan/BALANCE-feel.md line 136, says `3.0 s` boss warning
+SOUND.md	section 5.6, line 188	music under Pause: the drop	6	6	agree	the value the bullet above it in 5.6 gives under the level-up hand; a PROPOSAL, not a count of the lists
+SOUND.md	section 3, line 51	the check against the cards: checkers; cards; lands; rows of findings [1]	4	4	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	the check against the cards: checkers; cards; lands; rows of findings [2]	72	72	agree	counted on the plan copy; the report says 72
+SOUND.md	section 3, line 51	the check against the cards: checkers; cards; lands; rows of findings [3]	8	8	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	the check against the cards: checkers; cards; lands; rows of findings [4]	715	715	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [1]	579	579	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [2]	280	280	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [3]	299	299	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [4]	142	142	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [5]	156	156	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	reader rows checked: all; stood; did not; moved; reworded; another length [6]	126	126	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3	reader rows checked: stood and did not, against all checked	579	579	agree	arithmetic on the report
+SOUND.md	section 3, line 51	moments added	136	136	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 3, line 51	card sounds in the list [1]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 3, line 51	card sounds in the list [2]	545	545	agree	items of the plan copy found in coverage.tsv with a sound
+SOUND.md	section 3, line 51	card sounds in the list [3]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 5.2, line 138	lines of SETS.tsv	13	13	agree	rows of SETS.tsv under its header; the takes of the rows over five takes in cues.tsv: 13
+SOUND.md	section 5.2, line 139	the shortest loop a loop may be	4	4	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 5.2, line 139	loops among the effects; the shortest [1]	66	66	agree	
+SOUND.md	section 5.2, line 139	loops among the effects; the shortest [2]	4	4	agree	
+SOUND.md	section 5.2, line 140	no length under	0.1	0.1	agree	the lower bound of point 7; the shortest length in cues.tsv is 0.1 s
+SOUND.md	section 5.2, line 140	the shortest generated length	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 5.3, line 150	entry lines: all; wall; above; ground; own [1]	72	72	agree	cards counted on the plan copy
+SOUND.md	section 5.3, line 150	entry lines: all; wall; above; ground; own [2]	46	46	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 150	entry lines: all; wall; above; ground; own [3]	8	8	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 150	entry lines: all; wall; above; ground; own [4]	8	8	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 150	entry lines: all; wall; above; ground; own [5]	10	10	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3	the four entry classes against the cards	72	72	agree	arithmetic on the report and the plan copy
+SOUND.md	section 5.3, line 150	takes of the shared entry sound B001	7	7	agree	
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [1]	192		no source	a count of the plan (48 boss cards with 4 attacks each), not of the lists
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [2]	48		no source	a count of the plan, not of the lists
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [3]	65	65	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [4]	9	9	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [5]	2	2	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [6]	40	40	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [7]	10	10	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3, line 154	strikes: attacks; boss cards; no strike sound; rows added; takes each; served; first attack; helper calls [8]	15	15	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 5.3	strikes: served, first attack and helper calls against the attacks with no strike sound	65	65	agree	arithmetic on the report
+SOUND.md	section 11.2, line 2551	helper-call attacks that are W4 or S3; all helper calls [1]	9		no source	the reader's count; its report does not split the helper calls
+SOUND.md	section 11.2, line 2551	helper-call attacks that are W4 or S3; all helper calls [2]	15	15	agree	not a count of the four lists: read by this script from the reader's build_report.json as it stands now (the writer may hold an earlier copy)
+SOUND.md	section 11.2, line 2551	M3 in two rows: attacks	3		no source	the reader's count, not of the lists
+SOUND.md	section 11.2, line 2551	giants; attacks measured [1]	24		no source	a count of the plan, not of the lists
+SOUND.md	section 11.2, line 2551	giants; attacks measured [2]	192		no source	a count of the plan, not of the lists
+SOUND.md	section 11.2, line 2552	tell sounds shorter than the tell: how many; the share [1]	12		no source	a count of the coverage checker (its flags.tsv), not of the lists and not checked by this script
+SOUND.md	section 11.2, line 2552	tell sounds shorter than the tell: how many; the share [2]	0.6		no source	the coverage checker's threshold
+SOUND.md	section 5.2, line 138	rows with more than 5 takes	2	2	agree	
+SOUND.md	section 5.2, line 138	takes of M010	6	6	agree	
+SOUND.md	section 5.2, line 138	takes of B001	7	7	agree	
+SOUND.md	section 5.3, line 151	the death sound of a card: seconds	1.0		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.3, line 151	the shared layer under every boss death B005: seconds	1.2	1.2	agree	
+SOUND.md	section 5.3, line 152	a flinch row of its own: seconds, takes [1]	0.3		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 5.3, line 152	a flinch row of its own: seconds, takes [2]	2		no source	not a count of the lists: a value of a rule that the file proposes
+SOUND.md	section 9.2, line 2349	the last take of the further takes, the sets apart	5	5	agree	the most takes of a row of cues.tsv that is no set
+SOUND.md	section 9.3, line 2381	the first take of a must sound that is bought in should	4	4	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.5, line 2412	the takes of a must sound with five takes that are bought in should [1]	4	4	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.5, line 2412	the takes of a must sound with five takes that are bought in should [2]	5	5	agree	the most takes of a must row of cues.tsv that is no set
+SOUND.md	section 9.5, line 2412	calls of must; takes of the must rows [1]	968	968	agree	takes bought in must by the rule with the sets whole
+SOUND.md	section 9.5, line 2412	calls of must; takes of the must rows [2]	1,000	1000	agree	the takes column of the must rows of cues.tsv, summed
+SOUND.md	section 11.2, line 2549	files of the plan that point to LA8-dawnreach-terrace.md	5	5	agree	counted by this script on the plan copy: files other than the file itself that hold the name
+SOUND.md	section 9.1, line 2335, table	rate fact sfx_credits_per_second_set_length	40	40	agree	the value the budget rule uses; the page is checked in pages.tsv
+SOUND.md	section 9.1, line 2336, table	rate fact sfx_credits_per_generation_auto_length	200	200	agree	the value the budget rule uses; the page is checked in pages.tsv
+SOUND.md	section 9.1, line 2337, table	rate fact sfx_reported_api_credits_per_second	10	10	agree	the value the budget rule uses; the page is checked in pages.tsv
+SOUND.md	section 9.1, line 2338, table	rate fact music_credits_per_minute	1000	1000	agree	the value the budget rule uses; the page is checked in pages.tsv
+SOUND.md	section 9.1, line 2341	API price a minute; credits a second [1]	0.12		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.1, line 2341	API price a minute; credits a second [2]	10		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.1, line 2341	API price a minute; credits a second [3]	12		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.1, line 2341	API price a minute; credits a second [4]	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.1, line 2341	the outside test	10		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.1, line 2341	the budget uses	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.1, line 2340	web app sounds a click, in words	four		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.1, line 2340	the published 40 and 200 [1]	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.1, line 2340	the published 40 and 200 [2]	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+SOUND.md	section 9.2, line 2353, group table	group M name	Knight and mount	Knight and mount	agree	
+SOUND.md	section 9.2, line 2353, group table	group M sounds	22	22	agree	
+SOUND.md	section 9.2, line 2353, group table	group M takes	35	35	agree	
+SOUND.md	section 9.2, line 2353, group table	group M seconds	56.8	56.8	agree	
+SOUND.md	section 9.2, line 2353, group table	group M credits	2,600	2600	agree	
+SOUND.md	section 9.2, line 2354, group table	group W name	Weapons	Weapons	agree	
+SOUND.md	section 9.2, line 2354, group table	group W sounds	79	79	agree	
+SOUND.md	section 9.2, line 2354, group table	group W takes	198	198	agree	
+SOUND.md	section 9.2, line 2354, group table	group W seconds	131.9	131.9	agree	
+SOUND.md	section 9.2, line 2354, group table	group W credits	8,720	8720	agree	
+SOUND.md	section 9.2, line 2355, group table	group X name	Mutations, relics and other effects on the rider	Mutations, relics and other effects on the rider	agree	
+SOUND.md	section 9.2, line 2355, group table	group X sounds	24	24	agree	
+SOUND.md	section 9.2, line 2355, group table	group X takes	46	46	agree	
+SOUND.md	section 9.2, line 2355, group table	group X seconds	39.1	39.1	agree	
+SOUND.md	section 9.2, line 2355, group table	group X credits	2,200	2200	agree	
+SOUND.md	section 9.2, line 2356, group table	group E name	Regular enemies	Regular enemies	agree	
+SOUND.md	section 9.2, line 2356, group table	group E sounds	105	105	agree	
+SOUND.md	section 9.2, line 2356, group table	group E takes	260	260	agree	
+SOUND.md	section 9.2, line 2356, group table	group E seconds	211.74	211.74	agree	
+SOUND.md	section 9.2, line 2356, group table	group E credits	12,040	12040	agree	
+SOUND.md	section 9.2, line 2357, group table	group L name	Elites	Elites	agree	
+SOUND.md	section 9.2, line 2357, group table	group L sounds	81	81	agree	
+SOUND.md	section 9.2, line 2357, group table	group L takes	122	122	agree	
+SOUND.md	section 9.2, line 2357, group table	group L seconds	98.35	98.35	agree	
+SOUND.md	section 9.2, line 2357, group table	group L credits	5,560	5560	agree	
+SOUND.md	section 9.2, line 2358, group table	group B name	Bosses and giants	Bosses and giants	agree	
+SOUND.md	section 9.2, line 2358, group table	group B sounds	696	696	agree	
+SOUND.md	section 9.2, line 2358, group table	group B takes	867	867	agree	
+SOUND.md	section 9.2, line 2358, group table	group B seconds	928.7	928.7	agree	
+SOUND.md	section 9.2, line 2358, group table	group B credits	47,960	47960	agree	
+SOUND.md	section 9.2, line 2359, group table	group D name	Lords	Lords	agree	
+SOUND.md	section 9.2, line 2359, group table	group D sounds	170	170	agree	
+SOUND.md	section 9.2, line 2359, group table	group D takes	207	207	agree	
+SOUND.md	section 9.2, line 2359, group table	group D seconds	230.4	230.4	agree	
+SOUND.md	section 9.2, line 2359, group table	group D credits	12,200	12200	agree	
+SOUND.md	section 9.2, line 2360, group table	group P name	Pickups	Pickups	agree	
+SOUND.md	section 9.2, line 2360, group table	group P sounds	14	14	agree	
+SOUND.md	section 9.2, line 2360, group table	group P takes	25	25	agree	
+SOUND.md	section 9.2, line 2360, group table	group P seconds	16.3	16.3	agree	
+SOUND.md	section 9.2, line 2360, group table	group P credits	1,120	1120	agree	
+SOUND.md	section 9.2, line 2361, group table	group U name	Interface	Interface	agree	
+SOUND.md	section 9.2, line 2361, group table	group U sounds	35	35	agree	
+SOUND.md	section 9.2, line 2361, group table	group U takes	58	58	agree	
+SOUND.md	section 9.2, line 2361, group table	group U seconds	37.7	37.7	agree	
+SOUND.md	section 9.2, line 2361, group table	group U credits	2,520	2520	agree	
+SOUND.md	section 9.2, line 2362, group table	group R name	Cards, chests, rewards and milestones	Cards, chests, rewards and milestones	agree	
+SOUND.md	section 9.2, line 2362, group table	group R sounds	32	32	agree	
+SOUND.md	section 9.2, line 2362, group table	group R takes	35	35	agree	
+SOUND.md	section 9.2, line 2362, group table	group R seconds	33.2	33.2	agree	
+SOUND.md	section 9.2, line 2362, group table	group R credits	1,880	1880	agree	
+SOUND.md	section 9.2, line 2363, group table	group A name	Ambience of a place	Ambience of a place	agree	
+SOUND.md	section 9.2, line 2363, group table	group A sounds	65	65	agree	
+SOUND.md	section 9.2, line 2363, group table	group A takes	104	104	agree	
+SOUND.md	section 9.2, line 2363, group table	group A seconds	454.3	454.3	agree	
+SOUND.md	section 9.2, line 2363, group table	group A credits	19,200	19200	agree	
+SOUND.md	section 9.2, line 2364, group table	group S name	The boss warning: war horns and drum	The boss warning: war horns and drum	agree	
+SOUND.md	section 9.2, line 2364, group table	group S sounds	9	9	agree	
+SOUND.md	section 9.2, line 2364, group table	group S takes	9	9	agree	
+SOUND.md	section 9.2, line 2364, group table	group S seconds	21	21	agree	
+SOUND.md	section 9.2, line 2364, group table	group S credits	1,000	1000	agree	
+SOUND.md	section 9.2, line 2365, group table	all sound effects sounds	1332	1332	agree	
+SOUND.md	section 9.2, line 2365, group table	all sound effects takes	1966	1966	agree	
+SOUND.md	section 9.2, line 2365, group table	all sound effects seconds	2259.49	2259.49	agree	
+SOUND.md	section 9.2, line 2365, group table	all sound effects credits	117,000	117000	agree	
+SOUND.md	section 9.2, line 2371, group B table	card items under the rule: sounds	471	471	agree	from coverage.tsv and cues.tsv: the different sounds that the 545 items of the plan use; MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 9.2, line 2371, group B table	card items under the rule: takes	609	609	agree	from coverage.tsv and cues.tsv: the different sounds that the 545 items of the plan use; MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 9.2, line 2371, group B table	card items under the rule: credits	34,600	34600	agree	from coverage.tsv and cues.tsv: the different sounds that the 545 items of the plan use; MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 9.2, line 2372, group B table	items, in the row name	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+SOUND.md	section 9.2, line 2372, group B table	if each item had its own sound: sounds	545	545	agree	each of the 545 items priced with the takes and length of the sound it uses
+SOUND.md	section 9.2, line 2372, group B table	if each item had its own sound: takes	803	803	agree	each of the 545 items priced with the takes and length of the sound it uses
+SOUND.md	section 9.2, line 2372, group B table	if each item had its own sound: credits	43,680	43680	agree	each of the 545 items priced with the takes and length of the sound it uses
+SOUND.md	section 9.2, line 2373, group B table	all of group B: sounds	696	696	agree	
+SOUND.md	section 9.2, line 2373, group B table	all of group B: takes	867	867	agree	
+SOUND.md	section 9.2, line 2373, group B table	all of group B: credits	47,960	47960	agree	
+SOUND.md	section 9.4, line 2390, music table	music must: tracks	11	11	agree	
+SOUND.md	section 9.4, line 2390, music table	music must: seconds	1,260	1260	agree	
+SOUND.md	section 9.4, line 2390, music table	music must: credits, one take	21,000	21000	agree	
+SOUND.md	section 9.4, line 2391, music table	music should: tracks	3	3	agree	
+SOUND.md	section 9.4, line 2391, music table	music should: seconds	195	195	agree	
+SOUND.md	section 9.4, line 2391, music table	music should: credits, one take	3,250	3250	agree	
+SOUND.md	section 9.4, line 2392, music table	music could: tracks	4	4	agree	
+SOUND.md	section 9.4, line 2392, music table	music could: seconds	315	315	agree	
+SOUND.md	section 9.4, line 2392, music table	music could: credits, one take	5,250	5250	agree	
+SOUND.md	section 9.4, line 2393, music table	music all: tracks	18	18	agree	
+SOUND.md	section 9.4, line 2393, music table	music all: seconds	1,770	1770	agree	
+SOUND.md	section 9.4, line 2393, music table	music all: credits, one take	29,500	29500	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: sounds	726	726	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: takes	968	968	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: sound effects	57,120	57120	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: reserve	14,280	14280	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: together	71,400	71400	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: rounded up	71,500	71500	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: music tracks	11	11	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: music if generated	21,000	21000	agree	
+SOUND.md	section 9.5, line 2408, totals table	must: everything, rounded up	92,500	92500	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: sounds	1261	1261	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: takes	1851	1851	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: sound effects	106,640	106640	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: reserve	26,660	26660	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: together	133,300	133300	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: rounded up	133,500	133500	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: music tracks	14	14	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: music if generated	24,250	24250	agree	
+SOUND.md	section 9.5, line 2409, totals table	must and should: everything, rounded up	158,000	158000	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: sounds	1332	1332	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: takes	1966	1966	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: sound effects	117,000	117000	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: reserve	29,250	29250	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: together	146,250	146250	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: rounded up	146,500	146500	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: music tracks	18	18	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: music if generated	29,500	29500	agree	
+SOUND.md	section 9.5, line 2410, totals table	all three tiers: everything, rounded up	176,000	176000	agree	
+SOUND.md	section 9.5, line 2428, plan table	price a month, Starter	$6		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2428, plan table	credits a month, Starter	30,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2428, plan table	share of one month, effects, Starter	488%	488	agree	my proposed number over the printed month, to the whole percent
+SOUND.md	section 9.5, line 2428, plan table	share of one month, with music, Starter	587%	587	agree	the same, with one take of every track
+SOUND.md	section 9.5, line 2429, plan table	price a month, Creator	$22		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2429, plan table	credits a month, Creator	121,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2429, plan table	share of one month, effects, Creator	121%	121	agree	my proposed number over the printed month, to the whole percent
+SOUND.md	section 9.5, line 2429, plan table	share of one month, with music, Creator	145%	145	agree	the same, with one take of every track
+SOUND.md	section 9.5, line 2430, plan table	price a month, Pro	$99		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2430, plan table	credits a month, Pro	600,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2430, plan table	share of one month, effects, Pro	24%	24	agree	my proposed number over the printed month, to the whole percent
+SOUND.md	section 9.5, line 2430, plan table	share of one month, with music, Pro	29%	29	agree	the same, with one take of every track
+SOUND.md	section 9.5, line 2431, plan table	price a month, Scale	$299		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2431, plan table	credits a month, Scale	1,800,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.5, line 2431, plan table	share of one month, effects, Scale	8%	8	agree	my proposed number over the printed month, to the whole percent
+SOUND.md	section 9.5, line 2431, plan table	share of one month, with music, Scale	10%	10	agree	the same, with one take of every track
+SOUND.md	section 9.6, line 2439, table	must: the budget rule	57,120	57120	agree	
+SOUND.md	section 9.6, line 2439, table	must: no rounding of the second	45,232	45232	agree	to the whole credit, half up; exact: 45231.6
+SOUND.md	section 9.6, line 2439, table	must: the reported rate	11,308	11308	agree	to the whole credit, half up; exact: 11307.9
+SOUND.md	section 9.6, line 2440, table	must and should: the budget rule	106,640	106640	agree	
+SOUND.md	section 9.6, line 2440, table	must and should: no rounding of the second	81,572	81572	agree	to the whole credit, half up; exact: 81571.6
+SOUND.md	section 9.6, line 2440, table	must and should: the reported rate	20,393	20393	agree	to the whole credit, half up; exact: 20392.9
+SOUND.md	section 9.6, line 2441, table	all three tiers: the budget rule	117,000	117000	agree	
+SOUND.md	section 9.6, line 2441, table	all three tiers: no rounding of the second	90,380	90380	agree	to the whole credit, half up; exact: 90379.6
+SOUND.md	section 9.6, line 2441, table	all three tiers: the reported rate	22,595	22595	agree	to the whole credit, half up; exact: 22594.9
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: calls (from cues.tsv)	28	28	agree	
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: calls (from ORDER.tsv)	28	28	agree	
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: credits (from cues.tsv)	2,560	2560	agree	
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: credits (from ORDER.tsv)	2,560	2560	agree	
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: running total (from cues.tsv)	2,560	2560	agree	
+SOUND.md	section 10.2, line 2475, order table	first batch: the first minute of play in land 1: running total (from ORDER.tsv)	2,560	2560	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: calls (from cues.tsv)	709	709	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: calls (from ORDER.tsv)	709	709	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: credits (from cues.tsv)	44,480	44480	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: credits (from ORDER.tsv)	44,480	44480	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: running total (from cues.tsv)	47,040	47040	agree	
+SOUND.md	section 10.2, line 2476, order table	first take, must: running total (from ORDER.tsv)	47,040	47040	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: calls (from cues.tsv)	530	530	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: calls (from ORDER.tsv)	530	530	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: credits (from cues.tsv)	32,560	32560	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: credits (from ORDER.tsv)	32,560	32560	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: running total (from cues.tsv)	79,600	79600	agree	
+SOUND.md	section 10.2, line 2477, order table	first take, should: running total (from ORDER.tsv)	79,600	79600	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: calls (from cues.tsv)	76	76	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: calls (from ORDER.tsv)	76	76	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: credits (from cues.tsv)	8,480	8480	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: credits (from ORDER.tsv)	8,480	8480	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: running total (from cues.tsv)	88,080	88080	agree	
+SOUND.md	section 10.2, line 2478, order table	first take, could: running total (from ORDER.tsv)	88,080	88080	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: calls (from cues.tsv)	176	176	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: calls (from ORDER.tsv)	176	176	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: credits (from cues.tsv)	7,880	7880	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: credits (from ORDER.tsv)	7,880	7880	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: running total (from cues.tsv)	95,960	95960	agree	
+SOUND.md	section 10.2, line 2479, order table	take 2, must: running total (from ORDER.tsv)	95,960	95960	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: calls (from cues.tsv)	213	213	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: calls (from ORDER.tsv)	213	213	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: credits (from cues.tsv)	11,280	11280	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: credits (from ORDER.tsv)	11,280	11280	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: running total (from cues.tsv)	107,240	107240	agree	
+SOUND.md	section 10.2, line 2480, order table	take 2, should: running total (from ORDER.tsv)	107,240	107240	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: calls (from cues.tsv)	33	33	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: calls (from ORDER.tsv)	33	33	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: credits (from cues.tsv)	1,640	1640	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: credits (from ORDER.tsv)	1,640	1640	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: running total (from cues.tsv)	108,880	108880	agree	
+SOUND.md	section 10.2, line 2481, order table	take 2, could: running total (from ORDER.tsv)	108,880	108880	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: calls (from cues.tsv)	60	60	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: calls (from ORDER.tsv)	60	60	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: credits (from cues.tsv)	2,400	2400	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: credits (from ORDER.tsv)	2,400	2400	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: running total (from cues.tsv)	111,280	111280	agree	
+SOUND.md	section 10.2, line 2482, order table	take 3, must: running total (from ORDER.tsv)	111,280	111280	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: calls (from cues.tsv)	59	59	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: calls (from ORDER.tsv)	59	59	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: credits (from cues.tsv)	2,440	2440	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: credits (from ORDER.tsv)	2,440	2440	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: running total (from cues.tsv)	113,720	113720	agree	
+SOUND.md	section 10.2, line 2483, order table	take 3, should: running total (from ORDER.tsv)	113,720	113720	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: calls (from cues.tsv)	6	6	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: calls (from ORDER.tsv)	6	6	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: credits (from cues.tsv)	240	240	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: credits (from ORDER.tsv)	240	240	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: running total (from cues.tsv)	113,960	113960	agree	
+SOUND.md	section 10.2, line 2484, order table	take 3, could: running total (from ORDER.tsv)	113,960	113960	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: calls (from cues.tsv)	38	38	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: calls (from ORDER.tsv)	38	38	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: credits (from cues.tsv)	1,520	1520	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: credits (from ORDER.tsv)	1,520	1520	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: running total (from cues.tsv)	115,480	115480	agree	
+SOUND.md	section 10.2, line 2485, order table	take 4, should: running total (from ORDER.tsv)	115,480	115480	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: calls (from cues.tsv)	38	38	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: calls (from ORDER.tsv)	38	38	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: credits (from cues.tsv)	1,520	1520	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: credits (from ORDER.tsv)	1,520	1520	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: running total (from cues.tsv)	117,000	117000	agree	
+SOUND.md	section 10.2, line 2486, order table	take 5, should: running total (from ORDER.tsv)	117,000	117000	agree	
+SOUND.md	section 10.2, order table	the last running total against the sound effects of 9.5 before the reserve	117,000	117000	agree	
+SOUND.md	section 10.2, order table	calls of the table, summed, against the takes	1966	1966	agree	
+SOUND.md	section 3, line 40	stingers beside the tracks	6	6	agree	
+SOUND.md	section 7, line 1700	rows of the stinger table	6	6	agree	
+SOUND.md	section 9.4, line 2397	stingers: how many; seconds together [1]	6	6	agree	
+SOUND.md	section 9.4, line 2397	stingers: how many; seconds together [2]	21	21	agree	
+SOUND.md	section 9.4, line 2397	stingers supplied or cut	0	0	agree	nothing is generated
+SOUND.md	section 9.4, line 2397	stingers generated: one take each; two takes each [1]	367	367	agree	the music rule (1,000 credits a minute) on the seconds priced, rounded up to a whole credit; priced seconds 22 (a stinger under 3 s priced at 3 s: S019), listed seconds 21; at the listed seconds it would be 350
+SOUND.md	section 9.4, line 2397	stingers generated: one take each; two takes each [2]	734	734	agree	the music rule (1,000 credits a minute) on the seconds priced, rounded up to a whole credit; priced seconds 22 (a stinger under 3 s priced at 3 s: S019), listed seconds 21; at the listed seconds it would be 350
+SOUND.md	section 9.4, line 2397	the stingers as sound effects, before the reserve	840	840	agree	the rule of the sound effects on the lengths of the stingers in cues.tsv, one take each
+SOUND.md	section 9.4, line 2397	the shortest generated music; generated at; seconds generated [1]	3		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2397	the shortest generated music; generated at; seconds generated [2]	3		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+SOUND.md	section 9.4, line 2397	the shortest generated music; generated at; seconds generated [3]	22	22	agree	
+SOUND.md	section 9.5, line 2422	first batch under a must number: calls of should; credits [1]	5	5	agree	
+SOUND.md	section 9.5, line 2422	first batch under a must number: calls of should; credits [2]	200	200	agree	
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [1]	100,000		no source	an example number, the text says so
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [2]	968	968	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [3]	57,120	57120	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [4]	14,280	14280	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [5]	28,600	28600	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [6]	354	354	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [7]	22,800	22800	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [8]	5,700	5700	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [9]	100	100	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [10]	5	5	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 10.2, line 2494	a number between two tiers, the example: number; must calls, credits, reserve; left; should sounds, credits, reserve; unspent; first-batch calls outside, credits [11]	200	200	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+SOUND.md	section 11.2, line 2556	members put on the map with a sound that stands; silent things of PACKS.md under one rule of play [1]	7	7	agree	rows of coverage.tsv that the build b1a4ab11 has not: 14 in all; members with a sound 7; members with none 6; events with none 1
+SOUND.md	section 11.2, line 2556	members put on the map with a sound that stands; silent things of PACKS.md under one rule of play [2]	6	6	agree	rows of coverage.tsv that the build b1a4ab11 has not: 14 in all; members with a sound 7; members with none 6; events with none 1
+SOUND.md	section 11.2, line 2555	lines of PACKS.md that hold the words sound or audio	0	0	agree	counted by this script on PACKS.md of the plan as pushed, capitals or not; the text gives it as a count of the coverage checker
+SOUND.md	section 11.2, line 2553	moments of boss attacks with no reader row	4		no source	a count of the coverage checker, not of the four lists
+SOUND.md	section 11.2, line 2553	the scream of the Great Roc: its length; the tell [1]	1.2	1.2	agree	the length of B185 in cues.tsv (the shriek at the tell of S3 of the Great Roc)
+SOUND.md	section 11.2, line 2553	the scream of the Great Roc: its length; the tell [2]	0.9		no source	a time of the plan, not of the lists
+SOUND.md	section 11.2, line 2552	tell sounds that say so in their own moment	11		no source	a count of the coverage checker or the writer on the moments, not of the four lists
+SOUND.md	section 7, line 1670	a second track for a land: its levels; the levels of the first track [1]	6	6	agree	the plan at plan_5cf695e2: game-plan/ENEMIES-rosters.md (starting on level N of its land): [6]; game-plan/ENEMIES-elites.md (Starting on Level N of each land): [6]
+SOUND.md	section 7, line 1670	a second track for a land: its levels; the levels of the first track [2]	10	10	agree	the plan: PLAN.md, the row Landscapes (the plan calls them lands): N, with [10] levels on each
+SOUND.md	section 7, line 1670	a second track for a land: its levels; the levels of the first track [3]	1	1	agree	the first level of a land
+SOUND.md	section 7, line 1670	a second track for a land: its levels; the levels of the first track [4]	5	5	agree	the level before the one the plan names
+SOUND.md	section 7, line 1670	a second track for a land: the level the tougher tier and the veteran trim start on	6	6	agree	the plan at plan_5cf695e2: game-plan/ENEMIES-rosters.md (starting on level N of its land): [6]; game-plan/ENEMIES-elites.md (Starting on Level N of each land): [6]
+SOUND.md	section 7, line 1670	a second track for a land: lines Veteran trim from Level 6 under the bullet	16	16	agree	game-plan/ENEMIES-elites.md: lines after line 24 that open with - **Veteran trim from Level 6: 16; the file names [16] named elites in its heading Shared rules for all N named elites
+SOUND.md	section 7, line 1670	a second track for a land: the levels of a land, in words	ten	10	agree	the plan: PLAN.md, the row Landscapes (the plan calls them lands): N, with [10] levels on each
+SOUND.md	section 7, line 1672	the lengths he was asked for: the cell of the menu; of the boss; of the lord [1]	2 minutes or more, loops	2 minutes or more, loops	agree	MUSIC-PLAN.md, table The 13 tracks, place 1, the cell Length to look for
+SOUND.md	section 7, line 1672	the lengths he was asked for: the cell of the menu; of the boss; of the lord [2]	2 to 3 minutes, loops	2 to 3 minutes, loops	agree	MUSIC-PLAN.md, table The 13 tracks, place 3, the cell Length to look for
+SOUND.md	section 7, line 1672	the lengths he was asked for: the cell of the menu; of the boss; of the lord [3]	3 minutes or more	3 minutes or more	agree	MUSIC-PLAN.md, table The 13 tracks, place 4, the cell Length to look for
+SOUND.md	section 7, line 1672	a supplied lord track of the length asked plays through once: its seconds against the longest lord fight of the same line	plays through once	plays through once	agree	3 minutes = 180 s; the longest lord fight the line gives: 179.8 s; the Music Plan says the same of 3 minutes
+SOUND.md	section 7, line 1647	places of the Music Plan: the name of place 1 there	Menu	Menu	agree	MUSIC-PLAN.md, the list What each one should feel like, item 1
+SOUND.md	section 7, line 1647	places of the Music Plan: the row of place 1	S027	S027	agree	MUSIC-PLAN.md, table The 13 tracks, place 1: Title, main menu, world map, loadout, stable, codex, store; music.tsv: the one track whose column where matches ^Plays from the Title
+SOUND.md	section 7, line 1647	places of the Music Plan: place 1, its tempo there against the tempo of the row here	66	66	agree	MUSIC-PLAN.md item 1 (About ...) against music.tsv, tempo_bpm of S027; the number is not printed in this table
+SOUND.md	section 7, line 1648	places of the Music Plan: the name of place 2 there	Borderland Keep	Borderland Keep	agree	MUSIC-PLAN.md, the list What each one should feel like, item 2
+SOUND.md	section 7, line 1648	places of the Music Plan: place 2, the name there against its table	Borderland Keep	Borderland Keep	agree	MUSIC-PLAN.md, table The 13 tracks, place 2
+SOUND.md	section 7, line 1648	places of the Music Plan: the row of place 2	S001	S001	agree	MUSIC-PLAN.md, table The 13 tracks, place 2: Land 1, Borderland Keep; cues.tsv: the one row S whose name begins LA1 Borderland Keep and ends (land track)
+SOUND.md	section 7, line 1648	places of the Music Plan: place 2, its tempo there against the tempo of the row here	100	100	agree	MUSIC-PLAN.md item 2 (About ...) against music.tsv, tempo_bpm of S001; the number is not printed in this table
+SOUND.md	section 7, line 1649	places of the Music Plan: the name of place 3 there	Boss	Boss	agree	MUSIC-PLAN.md, the list What each one should feel like, item 3
+SOUND.md	section 7, line 1649	places of the Music Plan: the row of place 3	S018	S018	agree	MUSIC-PLAN.md, table The 13 tracks, place 3: Boss fights, every land; music.tsv: the one track whose column where matches ^From ring lock to the death of a boss
+SOUND.md	section 7, line 1649	places of the Music Plan: place 3, its tempo there against the tempo of the row here	130	130	agree	MUSIC-PLAN.md item 3 (About ...) against music.tsv, tempo_bpm of S018; the number is not printed in this table
+SOUND.md	section 7, line 1650	places of the Music Plan: the name of place 4 there	Lord	Lord	agree	MUSIC-PLAN.md, the list What each one should feel like, item 4
+SOUND.md	section 7, line 1650	places of the Music Plan: the row of place 4	S020	S020	agree	MUSIC-PLAN.md, table The 13 tracks, place 4: The lord of each land; music.tsv: the one track whose column where matches ^From ring lock to the last hit on a lord
+SOUND.md	section 7, line 1650	places of the Music Plan: place 4, its tempo there against the tempo of the row here	120	120	agree	MUSIC-PLAN.md item 4 (About ...) against music.tsv, tempo_bpm of S020; the number is not printed in this table
+SOUND.md	section 7, line 1651	places of the Music Plan: the name of place 5 there	Win	Win	agree	MUSIC-PLAN.md, the list What each one should feel like, item 5
+SOUND.md	section 7, line 1651	places of the Music Plan: the row of place 5	S024	S024	agree	MUSIC-PLAN.md, table The 13 tracks, place 5: Win screen; music.tsv: the one track whose column where matches ^While the Victory screen is up
+SOUND.md	section 7, line 1651	places of the Music Plan: place 5, its tempo there against the tempo of the row here	70	70	agree	MUSIC-PLAN.md item 5 (About ...) against music.tsv, tempo_bpm of S024; the number is not printed in this table
+SOUND.md	section 7, line 1652	places of the Music Plan: the name of place 6 there	Loss	Loss	agree	MUSIC-PLAN.md, the list What each one should feel like, item 6
+SOUND.md	section 7, line 1652	places of the Music Plan: the row of place 6	S026	S026	agree	MUSIC-PLAN.md, table The 13 tracks, place 6: Loss screen; music.tsv: the one track whose column where matches ^While the Defeat screen is up
+SOUND.md	section 7, line 1652	places of the Music Plan: place 6, its tempo there against the tempo of the row here	60	60	agree	MUSIC-PLAN.md item 6 (About ...) against music.tsv, tempo_bpm of S026; the number is not printed in this table
+SOUND.md	section 7, line 1653	places of the Music Plan: the name of place 7 there	Blackwood Weald	Blackwood Weald	agree	MUSIC-PLAN.md, the list What each one should feel like, item 7
+SOUND.md	section 7, line 1653	places of the Music Plan: place 7, the name there against its table	Blackwood Weald	Blackwood Weald	agree	MUSIC-PLAN.md, table The 13 tracks, place 7
+SOUND.md	section 7, line 1653	places of the Music Plan: the row of place 7	S002	S002	agree	MUSIC-PLAN.md, table The 13 tracks, place 7: Land 2, Blackwood Weald; cues.tsv: the one row S whose name begins LA2 Blackwood Weald and ends (land track)
+SOUND.md	section 7, line 1653	places of the Music Plan: place 7, its tempo there against the tempo of the row here	85	85	agree	MUSIC-PLAN.md item 7 (About ...) against music.tsv, tempo_bpm of S002; the number is not printed in this table
+SOUND.md	section 7, line 1654	places of the Music Plan: the name of place 8 there	Blighted Mire	Blighted Mire	agree	MUSIC-PLAN.md, the list What each one should feel like, item 8
+SOUND.md	section 7, line 1654	places of the Music Plan: place 8, the name there against its table	Blighted Mire	Blighted Mire	agree	MUSIC-PLAN.md, table The 13 tracks, place 8
+SOUND.md	section 7, line 1654	places of the Music Plan: the row of place 8	S003	S003	agree	MUSIC-PLAN.md, table The 13 tracks, place 8: Land 3, Blighted Mire; cues.tsv: the one row S whose name begins LA3 Blighted Mire and ends (land track)
+SOUND.md	section 7, line 1654	places of the Music Plan: place 8, its tempo there against the tempo of the row here	75	75	agree	MUSIC-PLAN.md item 8 (About ...) against music.tsv, tempo_bpm of S003; the number is not printed in this table
+SOUND.md	section 7, line 1655	places of the Music Plan: the name of place 9 there	Scorched Wastes	Scorched Wastes	agree	MUSIC-PLAN.md, the list What each one should feel like, item 9
+SOUND.md	section 7, line 1655	places of the Music Plan: place 9, the name there against its table	Scorched Wastes	Scorched Wastes	agree	MUSIC-PLAN.md, table The 13 tracks, place 9
+SOUND.md	section 7, line 1655	places of the Music Plan: the row of place 9	S004	S004	agree	MUSIC-PLAN.md, table The 13 tracks, place 9: Land 4, Scorched Wastes; cues.tsv: the one row S whose name begins LA4 Scorched Wastes and ends (land track)
+SOUND.md	section 7, line 1655	places of the Music Plan: place 9, its tempo there against the tempo of the row here	110	110	agree	MUSIC-PLAN.md item 9 (About ...) against music.tsv, tempo_bpm of S004; the number is not printed in this table
+SOUND.md	section 7, line 1656	places of the Music Plan: the name of place 10 there	Frostpeak Pass	Frostpeak Pass	agree	MUSIC-PLAN.md, the list What each one should feel like, item 10
+SOUND.md	section 7, line 1656	places of the Music Plan: place 10, the name there against its table	Frostpeak Pass	Frostpeak Pass	agree	MUSIC-PLAN.md, table The 13 tracks, place 10
+SOUND.md	section 7, line 1656	places of the Music Plan: the row of place 10	S005	S005	agree	MUSIC-PLAN.md, table The 13 tracks, place 10: Land 5, Frostpeak Pass; cues.tsv: the one row S whose name begins LA5 Frostpeak Pass and ends (land track)
+SOUND.md	section 7, line 1656	places of the Music Plan: place 10, its tempo there against the tempo of the row here	90	90	agree	MUSIC-PLAN.md item 10 (About ...) against music.tsv, tempo_bpm of S005; the number is not printed in this table
+SOUND.md	section 7, line 1657	places of the Music Plan: the name of place 11 there	Ashen Citadel	Ashen Citadel	agree	MUSIC-PLAN.md, the list What each one should feel like, item 11
+SOUND.md	section 7, line 1657	places of the Music Plan: place 11, the name there against its table	Ashen Citadel	Ashen Citadel	agree	MUSIC-PLAN.md, table The 13 tracks, place 11
+SOUND.md	section 7, line 1657	places of the Music Plan: the row of place 11	S006	S006	agree	MUSIC-PLAN.md, table The 13 tracks, place 11: Land 6, Ashen Citadel; cues.tsv: the one row S whose name begins LA6 Ashen Citadel and ends (land track)
+SOUND.md	section 7, line 1657	places of the Music Plan: place 11, its tempo there against the tempo of the row here	105	105	agree	MUSIC-PLAN.md item 11 (About ...) against music.tsv, tempo_bpm of S006; the number is not printed in this table
+SOUND.md	section 7, line 1658	places of the Music Plan: the name of place 12 there	Gloaming Glade	Gloaming Glade	agree	MUSIC-PLAN.md, the list What each one should feel like, item 12
+SOUND.md	section 7, line 1658	places of the Music Plan: place 12, the name there against its table	Gloaming Glade	Gloaming Glade	agree	MUSIC-PLAN.md, table The 13 tracks, place 12
+SOUND.md	section 7, line 1658	places of the Music Plan: the row of place 12	S007	S007	agree	MUSIC-PLAN.md, table The 13 tracks, place 12: Land 7, Gloaming Glade; cues.tsv: the one row S whose name begins LA7 Gloaming Glade and ends (land track)
+SOUND.md	section 7, line 1658	places of the Music Plan: place 12, its tempo there against the tempo of the row here	90	90	agree	MUSIC-PLAN.md item 12 (About ...) against music.tsv, tempo_bpm of S007; the number is not printed in this table
+SOUND.md	section 7, line 1659	places of the Music Plan: the name of place 13 there	Highdawn Terrace	Highdawn Terrace	agree	MUSIC-PLAN.md, the list What each one should feel like, item 13
+SOUND.md	section 7, line 1659	places of the Music Plan: place 13, the name there against its table	Highdawn Terrace	Highdawn Terrace	agree	MUSIC-PLAN.md, table The 13 tracks, place 13
+SOUND.md	section 7, line 1659	places of the Music Plan: the row of place 13	S008	S008	agree	MUSIC-PLAN.md, table The 13 tracks, place 13: Land 8, Highdawn Terrace; cues.tsv: the one row S whose name begins LA8 Highdawn Terrace and ends (land track)
+SOUND.md	section 7, line 1659	places of the Music Plan: place 13, its tempo there against the tempo of the row here	95	95	agree	MUSIC-PLAN.md item 13 (About ...) against music.tsv, tempo_bpm of S008; the number is not printed in this table
+SOUND.md	section 7, line 1660	places of the Music Plan: the name of extra 1 there (the first words of its item)	A track of its own for the Dawn Archon	A track of its own for the Dawn Archon	agree	MUSIC-PLAN.md, the list of extras, item 1
+SOUND.md	section 7, line 1660	places of the Music Plan: the row of extra 1	S021	S021	agree	MUSIC-PLAN.md, the list of extras, item 1; music.tsv: the one track whose column where matches
+SOUND.md	section 7, line 1660	places of the Music Plan: extra 1, its tempo there against the tempo of the row here	120	120	agree	MUSIC-PLAN.md extra 1 (About ...) against music.tsv, tempo_bpm of S021; the number is not printed in this table
+SOUND.md	section 7, line 1661	places of the Music Plan: the name of extra 2 there (the first words of its item)	A second track for each land that takes over from level 6	A second track for each land that takes over from level 6	agree	MUSIC-PLAN.md, the list of extras, item 2
+SOUND.md	section 7, line 1661	places of the Music Plan: the row of extra 2	no row	no row	agree	cues.tsv: rows S whose name holds the word second: 0; the cell as it stands: no row; plays in levels 6 to 10 of its land if he supplies it (below)
+SOUND.md	section 7, line 1661	places of the Music Plan: extra 2, the first level it plays in	6	6	agree	the plan at plan_5cf695e2: game-plan/ENEMIES-rosters.md (starting on level N of its land): [6]; game-plan/ENEMIES-elites.md (Starting on Level N of each land): [6]
+SOUND.md	section 7, line 1661	places of the Music Plan: extra 2, the last level it plays in	10	10	agree	the plan: PLAN.md, the row Landscapes (the plan calls them lands): N, with [10] levels on each
+SOUND.md	section 7, line 1662	places of the Music Plan: the name of extra 3 there (the first words of its item)	The ending of the campaign	The ending of the campaign	agree	MUSIC-PLAN.md, the list of extras, item 3
+SOUND.md	section 7, line 1662	places of the Music Plan: the row of extra 3	S032	S032	agree	MUSIC-PLAN.md, the list of extras, item 3; music.tsv: the one track whose column where matches
+SOUND.md	section 7, line 1662	places of the Music Plan: extra 3, its tempo there against the tempo of the row here	60	60	agree	MUSIC-PLAN.md extra 3 (About ...) against music.tsv, tempo_bpm of S032; the number is not printed in this table
+SOUND.md	section 7, line 1663	places of the Music Plan: the name of extra 4 there (the first words of its item)	The credits	The credits	agree	MUSIC-PLAN.md, the list of extras, item 4
+SOUND.md	section 7, line 1663	places of the Music Plan: the row of extra 4	S033	S033	agree	MUSIC-PLAN.md, the list of extras, item 4; music.tsv: the one track whose column where matches
+SOUND.md	section 7, line 1663	places of the Music Plan: extra 4, its tempo there against the tempo of the row here	72	72	agree	MUSIC-PLAN.md extra 4 (About ...) against music.tsv, tempo_bpm of S033; the number is not printed in this table
+SOUND.md	section 7, line 1664	places of the Music Plan: the name of extra 5 there (the first words of its item)	The world map	The world map	agree	MUSIC-PLAN.md, the list of extras, item 5
+SOUND.md	section 7, line 1664	places of the Music Plan: the row of extra 5	S028	S028	agree	MUSIC-PLAN.md, the list of extras, item 5; music.tsv: the one track whose column where matches
+SOUND.md	section 7, line 1664	places of the Music Plan: extra 5, its tempo there against the tempo of the row here	76	76	agree	MUSIC-PLAN.md extra 5 (About ...) against music.tsv, tempo_bpm of S028; the number is not printed in this table
+SOUND.md	section 7, line 1665	places of the Music Plan: the name of extra 6 there (the first words of its item)	The store	The store	agree	MUSIC-PLAN.md, the list of extras, item 6
+SOUND.md	section 7, line 1665	places of the Music Plan: the row of extra 6	S029	S029	agree	MUSIC-PLAN.md, the list of extras, item 6; music.tsv: the one track whose column where matches
+SOUND.md	section 7, line 1665	places of the Music Plan: extra 6, its tempo there against the tempo of the row here	84	84	agree	MUSIC-PLAN.md extra 6 (About ...) against music.tsv, tempo_bpm of S029; the number is not printed in this table
+SOUND.md	section 7, table of places	places of the Music Plan: rows of the table; its labels in order	19; 1 2 3 4 5 6 7 8 9 10 11 12 13 extra 1 extra 2 extra 3 extra 4 extra 5 extra 6	19; 1 2 3 4 5 6 7 8 9 10 11 12 13 extra 1 extra 2 extra 3 extra 4 extra 5 extra 6	agree	MUSIC-PLAN.md: the places of its table and the extras of its list, in their order
+SOUND.md	section 7, table of places	places of the Music Plan: rows here named in the table; named twice; tracks of music.tsv not named	18; none; none	18; none; none	agree	music.tsv: every track is one place or one extra of the Music Plan
+SOUND.md	section 7, table	rows of the music table against the tracks of music.tsv	18	18	agree	
+SOUND.md	section 7, table	rows of the stinger table against the stingers of music.tsv	6	6	agree	
+SOUND.md	section 7, line 1681, table	S001 seconds	120	120	agree	
+SOUND.md	section 7, line 1681, table	S001 loop	loop	loop	agree	
+SOUND.md	section 7, line 1681, table	S001 tier	must	must	agree	
+SOUND.md	section 7, line 1681, table	S001 tempo	100	100	agree	
+SOUND.md	section 7, line 1681, table	S001 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1682, table	S002 seconds	120	120	agree	
+SOUND.md	section 7, line 1682, table	S002 loop	loop	loop	agree	
+SOUND.md	section 7, line 1682, table	S002 tier	must	must	agree	
+SOUND.md	section 7, line 1682, table	S002 tempo	85	85	agree	
+SOUND.md	section 7, line 1682, table	S002 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1683, table	S003 seconds	120	120	agree	
+SOUND.md	section 7, line 1683, table	S003 loop	loop	loop	agree	
+SOUND.md	section 7, line 1683, table	S003 tier	must	must	agree	
+SOUND.md	section 7, line 1683, table	S003 tempo	75	75	agree	
+SOUND.md	section 7, line 1683, table	S003 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1684, table	S004 seconds	120	120	agree	
+SOUND.md	section 7, line 1684, table	S004 loop	loop	loop	agree	
+SOUND.md	section 7, line 1684, table	S004 tier	must	must	agree	
+SOUND.md	section 7, line 1684, table	S004 tempo	110	110	agree	
+SOUND.md	section 7, line 1684, table	S004 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1685, table	S005 seconds	120	120	agree	
+SOUND.md	section 7, line 1685, table	S005 loop	loop	loop	agree	
+SOUND.md	section 7, line 1685, table	S005 tier	must	must	agree	
+SOUND.md	section 7, line 1685, table	S005 tempo	90	90	agree	
+SOUND.md	section 7, line 1685, table	S005 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1686, table	S006 seconds	120	120	agree	
+SOUND.md	section 7, line 1686, table	S006 loop	loop	loop	agree	
+SOUND.md	section 7, line 1686, table	S006 tier	must	must	agree	
+SOUND.md	section 7, line 1686, table	S006 tempo	105	105	agree	
+SOUND.md	section 7, line 1686, table	S006 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1687, table	S007 seconds	120	120	agree	
+SOUND.md	section 7, line 1687, table	S007 loop	loop	loop	agree	
+SOUND.md	section 7, line 1687, table	S007 tier	must	must	agree	
+SOUND.md	section 7, line 1687, table	S007 tempo	90	90	agree	
+SOUND.md	section 7, line 1687, table	S007 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1688, table	S008 seconds	120	120	agree	
+SOUND.md	section 7, line 1688, table	S008 loop	loop	loop	agree	
+SOUND.md	section 7, line 1688, table	S008 tier	must	must	agree	
+SOUND.md	section 7, line 1688, table	S008 tempo	95	95	agree	
+SOUND.md	section 7, line 1688, table	S008 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1689, table	S018 seconds	90	90	agree	
+SOUND.md	section 7, line 1689, table	S018 loop	loop	loop	agree	
+SOUND.md	section 7, line 1689, table	S018 tier	must	must	agree	
+SOUND.md	section 7, line 1689, table	S018 tempo	130	130	agree	
+SOUND.md	section 7, line 1689, table	S018 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1690, table	S020 seconds	120	120	agree	
+SOUND.md	section 7, line 1690, table	S020 loop	loop	loop	agree	
+SOUND.md	section 7, line 1690, table	S020 tier	must	must	agree	
+SOUND.md	section 7, line 1690, table	S020 tempo	120	120	agree	
+SOUND.md	section 7, line 1690, table	S020 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1691, table	S021 seconds	120	120	agree	
+SOUND.md	section 7, line 1691, table	S021 loop	loop	loop	agree	
+SOUND.md	section 7, line 1691, table	S021 tier	could	could	agree	
+SOUND.md	section 7, line 1691, table	S021 tempo	120	120	agree	
+SOUND.md	section 7, line 1691, table	S021 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1692, table	S024 seconds	60	60	agree	
+SOUND.md	section 7, line 1692, table	S024 loop	loop	loop	agree	
+SOUND.md	section 7, line 1692, table	S024 tier	should	should	agree	
+SOUND.md	section 7, line 1692, table	S024 tempo	70	70	agree	
+SOUND.md	section 7, line 1692, table	S024 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1693, table	S026 seconds	60	60	agree	
+SOUND.md	section 7, line 1693, table	S026 loop	loop	loop	agree	
+SOUND.md	section 7, line 1693, table	S026 tier	could	could	agree	
+SOUND.md	section 7, line 1693, table	S026 tempo	60	60	agree	
+SOUND.md	section 7, line 1693, table	S026 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1694, table	S027 seconds	90	90	agree	
+SOUND.md	section 7, line 1694, table	S027 loop	loop	loop	agree	
+SOUND.md	section 7, line 1694, table	S027 tier	must	must	agree	
+SOUND.md	section 7, line 1694, table	S027 tempo	66	66	agree	
+SOUND.md	section 7, line 1694, table	S027 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1695, table	S028 seconds	90	90	agree	
+SOUND.md	section 7, line 1695, table	S028 loop	loop	loop	agree	
+SOUND.md	section 7, line 1695, table	S028 tier	should	should	agree	
+SOUND.md	section 7, line 1695, table	S028 tempo	76	76	agree	
+SOUND.md	section 7, line 1695, table	S028 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1696, table	S029 seconds	60	60	agree	
+SOUND.md	section 7, line 1696, table	S029 loop	loop	loop	agree	
+SOUND.md	section 7, line 1696, table	S029 tier	could	could	agree	
+SOUND.md	section 7, line 1696, table	S029 tempo	84	84	agree	
+SOUND.md	section 7, line 1696, table	S029 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1697, table	S032 seconds	45	45	agree	
+SOUND.md	section 7, line 1697, table	S032 loop	one-shot	one-shot	agree	
+SOUND.md	section 7, line 1697, table	S032 tier	should	should	agree	
+SOUND.md	section 7, line 1697, table	S032 tempo	60	60	agree	
+SOUND.md	section 7, line 1697, table	S032 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1698, table	S033 seconds	75	75	agree	
+SOUND.md	section 7, line 1698, table	S033 loop	loop	loop	agree	
+SOUND.md	section 7, line 1698, table	S033 tier	could	could	agree	
+SOUND.md	section 7, line 1698, table	S033 tempo	72	72	agree	
+SOUND.md	section 7, line 1698, table	S033 name, where, mood, instruments and generator text equal the lists	equal	equal	agree	
+SOUND.md	section 7, line 1704, stinger table	S019 seconds	2	2	agree	
+SOUND.md	section 7, line 1704, stinger table	S019 tier	should	should	agree	
+SOUND.md	section 7, line 1704, stinger table	S019 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1704, stinger table	S019 name, moment and words equal cues.tsv	equal	equal	agree	
+SOUND.md	section 7, line 1705, stinger table	S022 seconds	5	5	agree	
+SOUND.md	section 7, line 1705, stinger table	S022 tier	must	must	agree	
+SOUND.md	section 7, line 1705, stinger table	S022 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1705, stinger table	S022 name, moment and words equal cues.tsv	equal	equal	agree	
+SOUND.md	section 7, line 1706, stinger table	S023 seconds	3	3	agree	
+SOUND.md	section 7, line 1706, stinger table	S023 tier	must	must	agree	
+SOUND.md	section 7, line 1706, stinger table	S023 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1706, stinger table	S023 name, moment and words equal cues.tsv	equal	equal	agree	
+SOUND.md	section 7, line 1707, stinger table	S025 seconds	4	4	agree	
+SOUND.md	section 7, line 1707, stinger table	S025 tier	must	must	agree	
+SOUND.md	section 7, line 1707, stinger table	S025 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1707, stinger table	S025 name, moment and words equal cues.tsv	equal	equal	agree	
+SOUND.md	section 7, line 1708, stinger table	S030 seconds	4	4	agree	
+SOUND.md	section 7, line 1708, stinger table	S030 tier	should	should	agree	
+SOUND.md	section 7, line 1708, stinger table	S030 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1708, stinger table	S030 name, moment and words equal cues.tsv	equal	equal	agree	
+SOUND.md	section 7, line 1709, stinger table	S031 seconds	3	3	agree	
+SOUND.md	section 7, line 1709, stinger table	S031 tier	could	could	agree	
+SOUND.md	section 7, line 1709, stinger table	S031 kind in music.tsv	stinger	stinger	agree	
+SOUND.md	section 7, line 1709, stinger table	S031 name, moment and words equal cues.tsv	equal	equal	agree	
+BUDGET.txt	line 19	rate facts: set length	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 20	rate facts: open length	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 21	rate facts: reported	10	10	agree	the value the comparison column uses; the page is checked in pages.tsv
+BUDGET.txt	line 22	rate facts: music	1000	1000	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 23	shortest and longest generated sound [1]	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 23	shortest and longest generated sound [2]	30		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 26	one take = billed seconds x	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 26	the half second [1]	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 26	the half second [2]	0.5	0.5	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [1]	726	726	agree	
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [2]	968	968	agree	takes as bought: the fourth and later takes of a must sound in should (as listed in cues.tsv: 1000)
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [3]	1130.79	1130.79	agree	
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [4]	46600	46600	agree	
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [5]	10520	10520	agree	
+BUDGET.txt	line 32	part 2, tier must: cues, takes, seconds, first takes, more takes, credits [6]	57120	57120	agree	
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [1]	535	535	agree	
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [2]	883	883	agree	takes as bought: the fourth and later takes of a must sound in should (as listed in cues.tsv: 851)
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [3]	908.5	908.5	agree	
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [4]	32760	32760	agree	
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [5]	16760	16760	agree	
+BUDGET.txt	line 33	part 2, tier should: cues, takes, seconds, first takes, more takes, credits [6]	49520	49520	agree	
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [1]	71	71	agree	
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [2]	115	115	agree	takes as bought: the fourth and later takes of a must sound in should (as listed in cues.tsv: 115)
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [3]	220.2	220.2	agree	
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [4]	7680	7680	agree	
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [5]	2680	2680	agree	
+BUDGET.txt	line 34	part 2, tier could: cues, takes, seconds, first takes, more takes, credits [6]	10360	10360	agree	
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [1]	1332	1332	agree	
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [2]	1966	1966	agree	takes as bought: the fourth and later takes of a must sound in should (as listed in cues.tsv: 1966)
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [3]	2259.49	2259.49	agree	
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [4]	87040	87040	agree	
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [5]	29960	29960	agree	
+BUDGET.txt	line 35	part 2, tier all: cues, takes, seconds, first takes, more takes, credits [6]	117000	117000	agree	
+BUDGET.txt	line 47	part 3, group M: cues, takes, seconds, credits [1]	22	22	agree	
+BUDGET.txt	line 47	part 3, group M: cues, takes, seconds, credits [2]	35	35	agree	
+BUDGET.txt	line 47	part 3, group M: cues, takes, seconds, credits [3]	56.8	56.8	agree	
+BUDGET.txt	line 47	part 3, group M: cues, takes, seconds, credits [4]	2600	2600	agree	
+BUDGET.txt	line 48	part 3, group W: cues, takes, seconds, credits [1]	79	79	agree	
+BUDGET.txt	line 48	part 3, group W: cues, takes, seconds, credits [2]	198	198	agree	
+BUDGET.txt	line 48	part 3, group W: cues, takes, seconds, credits [3]	131.9	131.9	agree	
+BUDGET.txt	line 48	part 3, group W: cues, takes, seconds, credits [4]	8720	8720	agree	
+BUDGET.txt	line 49	part 3, group X: cues, takes, seconds, credits [1]	24	24	agree	
+BUDGET.txt	line 49	part 3, group X: cues, takes, seconds, credits [2]	46	46	agree	
+BUDGET.txt	line 49	part 3, group X: cues, takes, seconds, credits [3]	39.1	39.1	agree	
+BUDGET.txt	line 49	part 3, group X: cues, takes, seconds, credits [4]	2200	2200	agree	
+BUDGET.txt	line 50	part 3, group E: cues, takes, seconds, credits [1]	105	105	agree	
+BUDGET.txt	line 50	part 3, group E: cues, takes, seconds, credits [2]	260	260	agree	
+BUDGET.txt	line 50	part 3, group E: cues, takes, seconds, credits [3]	211.74	211.74	agree	
+BUDGET.txt	line 50	part 3, group E: cues, takes, seconds, credits [4]	12040	12040	agree	
+BUDGET.txt	line 51	part 3, group L: cues, takes, seconds, credits [1]	81	81	agree	
+BUDGET.txt	line 51	part 3, group L: cues, takes, seconds, credits [2]	122	122	agree	
+BUDGET.txt	line 51	part 3, group L: cues, takes, seconds, credits [3]	98.35	98.35	agree	
+BUDGET.txt	line 51	part 3, group L: cues, takes, seconds, credits [4]	5560	5560	agree	
+BUDGET.txt	line 52	part 3, group B: cues, takes, seconds, credits [1]	696	696	agree	
+BUDGET.txt	line 52	part 3, group B: cues, takes, seconds, credits [2]	867	867	agree	
+BUDGET.txt	line 52	part 3, group B: cues, takes, seconds, credits [3]	928.7	928.7	agree	
+BUDGET.txt	line 52	part 3, group B: cues, takes, seconds, credits [4]	47960	47960	agree	
+BUDGET.txt	line 53	part 3, group D: cues, takes, seconds, credits [1]	170	170	agree	
+BUDGET.txt	line 53	part 3, group D: cues, takes, seconds, credits [2]	207	207	agree	
+BUDGET.txt	line 53	part 3, group D: cues, takes, seconds, credits [3]	230.4	230.4	agree	
+BUDGET.txt	line 53	part 3, group D: cues, takes, seconds, credits [4]	12200	12200	agree	
+BUDGET.txt	line 54	part 3, group P: cues, takes, seconds, credits [1]	14	14	agree	
+BUDGET.txt	line 54	part 3, group P: cues, takes, seconds, credits [2]	25	25	agree	
+BUDGET.txt	line 54	part 3, group P: cues, takes, seconds, credits [3]	16.3	16.3	agree	
+BUDGET.txt	line 54	part 3, group P: cues, takes, seconds, credits [4]	1120	1120	agree	
+BUDGET.txt	line 55	part 3, group U: cues, takes, seconds, credits [1]	35	35	agree	
+BUDGET.txt	line 55	part 3, group U: cues, takes, seconds, credits [2]	58	58	agree	
+BUDGET.txt	line 55	part 3, group U: cues, takes, seconds, credits [3]	37.7	37.7	agree	
+BUDGET.txt	line 55	part 3, group U: cues, takes, seconds, credits [4]	2520	2520	agree	
+BUDGET.txt	line 56	part 3, group R: cues, takes, seconds, credits [1]	32	32	agree	
+BUDGET.txt	line 56	part 3, group R: cues, takes, seconds, credits [2]	35	35	agree	
+BUDGET.txt	line 56	part 3, group R: cues, takes, seconds, credits [3]	33.2	33.2	agree	
+BUDGET.txt	line 56	part 3, group R: cues, takes, seconds, credits [4]	1880	1880	agree	
+BUDGET.txt	line 57	part 3, group A: cues, takes, seconds, credits [1]	65	65	agree	
+BUDGET.txt	line 57	part 3, group A: cues, takes, seconds, credits [2]	104	104	agree	
+BUDGET.txt	line 57	part 3, group A: cues, takes, seconds, credits [3]	454.3	454.3	agree	
+BUDGET.txt	line 57	part 3, group A: cues, takes, seconds, credits [4]	19200	19200	agree	
+BUDGET.txt	line 58	part 3, group S: cues, takes, seconds, credits [1]	9	9	agree	
+BUDGET.txt	line 58	part 3, group S: cues, takes, seconds, credits [2]	9	9	agree	
+BUDGET.txt	line 58	part 3, group S: cues, takes, seconds, credits [3]	21	21	agree	
+BUDGET.txt	line 58	part 3, group S: cues, takes, seconds, credits [4]	1000	1000	agree	
+BUDGET.txt	line 61	part 3b: cards, items [1]	72	72	agree	counted on the plan copy
+BUDGET.txt	line 61	part 3b: cards, items [2]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+BUDGET.txt	line 62	part 3b: own, shared, none [1]	439	439	agree	
+BUDGET.txt	line 62	part 3b: own, shared, none [2]	106	106	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+BUDGET.txt	line 62	part 3b: own, shared, none [3]	0	0	agree	
+BUDGET.txt	line 64	part 3b: the card items under the ruling: cues, takes, credits [1]	471	471	agree	the 545 item rows of coverage.tsv; with the 4 flinch items of land 4 the plan names 545
+BUDGET.txt	line 64	part 3b: the card items under the ruling: cues, takes, credits [2]	609	609	agree	the 545 item rows of coverage.tsv; with the 4 flinch items of land 4 the plan names 545
+BUDGET.txt	line 64	part 3b: the card items under the ruling: cues, takes, credits [3]	34600	34600	agree	the 545 item rows of coverage.tsv; with the 4 flinch items of land 4 the plan names 545
+BUDGET.txt	line 65	part 3b: if each had its own: items, cues, takes, credits [1]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+BUDGET.txt	line 65	part 3b: if each had its own: items, cues, takes, credits [2]	545	545	agree	MEASURED by this script on the plan copy: the Sounds needed lines of the 72 cards name 545 items (split at commas and semicolons); each looked up in coverage.tsv: 439 have a row of their own, 106 are members of a family sound (4 of them tied to a row that is no Sounds needed line), 0 were not found; 0 item rows of coverage.tsv match no item of the plan
+BUDGET.txt	line 65	part 3b: if each had its own: items, cues, takes, credits [3]	803	803	agree	takes and credits are mine for the 545 item rows of coverage.tsv
+BUDGET.txt	line 65	part 3b: if each had its own: items, cues, takes, credits [4]	43680	43680	agree	takes and credits are mine for the 545 item rows of coverage.tsv
+BUDGET.txt	line 66	part 3b: all of group B: cues, takes, credits [1]	696	696	agree	
+BUDGET.txt	line 66	part 3b: all of group B: cues, takes, credits [2]	867	867	agree	
+BUDGET.txt	line 66	part 3b: all of group B: cues, takes, credits [3]	47960	47960	agree	
+BUDGET.txt	line 74	part 3c: giant cards; cues of giants; cues of Dread forms [1]	24		no source	a count of the plan; not marked in the four lists
+BUDGET.txt	line 74	part 3c: giant cards; cues of giants; cues of Dread forms [2]	82		no source	which sounds these are is not marked in the four lists
+BUDGET.txt	line 74	part 3c: giant cards; cues of giants; cues of Dread forms [3]	4		no source	the same
+BUDGET.txt	line 75	part 3c: cues, takes, credits, of them must [1]	86	86	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+BUDGET.txt	line 75	part 3c: cues, takes, credits, of them must [2]	109	109	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+BUDGET.txt	line 75	part 3c: cues, takes, credits, of them must [3]	5400	5400	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+BUDGET.txt	line 75	part 3c: cues, takes, credits, of them must [4]	2120	2120	agree	summed by this script over the rows of SECOND-CUT.tsv with the takes and lengths of cues.tsv; which sounds belong in the cut is the writer's choice and is not marked in the four lists
+BUDGET.txt	line 78	part 4: reserve share	0.25	0.25	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 82	part 5: tracks, seconds, minutes, rate [1]	18	18	agree	
+BUDGET.txt	line 82	part 5: tracks, seconds, minutes, rate [2]	1770	1770	agree	
+BUDGET.txt	line 82	part 5: tracks, seconds, minutes, rate [3]	29.5	29.5	agree	
+BUDGET.txt	line 82	part 5: tracks, seconds, minutes, rate [4]	1000	1000	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 84	part 5, music must: tracks, seconds, credits [1]	11	11	agree	
+BUDGET.txt	line 84	part 5, music must: tracks, seconds, credits [2]	1260	1260	agree	
+BUDGET.txt	line 84	part 5, music must: tracks, seconds, credits [3]	21000	21000	agree	
+BUDGET.txt	line 85	part 5, music should: tracks, seconds, credits [1]	3	3	agree	
+BUDGET.txt	line 85	part 5, music should: tracks, seconds, credits [2]	195	195	agree	
+BUDGET.txt	line 85	part 5, music should: tracks, seconds, credits [3]	3250	3250	agree	
+BUDGET.txt	line 86	part 5, music could: tracks, seconds, credits [1]	4	4	agree	
+BUDGET.txt	line 86	part 5, music could: tracks, seconds, credits [2]	315	315	agree	
+BUDGET.txt	line 86	part 5, music could: tracks, seconds, credits [3]	5250	5250	agree	
+BUDGET.txt	line 87	part 5, music all: tracks, seconds, credits [1]	18	18	agree	
+BUDGET.txt	line 87	part 5, music all: tracks, seconds, credits [2]	1770	1770	agree	
+BUDGET.txt	line 87	part 5, music all: tracks, seconds, credits [3]	29500	29500	agree	
+BUDGET.txt	line 88	part 5: supplied	0	0	agree	by definition
+BUDGET.txt	line 89	part 5: one take	29500	29500	agree	
+BUDGET.txt	line 81	part 5, its head: supplied (ruling SND-25)	0	0	agree	by definition: nothing is generated
+BUDGET.txt	line 110	part 6: what supplied music adds	0	0	agree	by definition: nothing is generated
+BUDGET.txt	line 90	part 5: two takes	59000	59000	agree	
+BUDGET.txt	line 93	part 5: minutes in one take, in two [1]	29.5	29.5	agree	
+BUDGET.txt	line 93	part 5: minutes in one take, in two [2]	59	59	agree	
+BUDGET.txt	line 94	music minutes a month, Starter	17		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 94	one take fits in a month, Starter	does not fit	does not fit	agree	
+BUDGET.txt	line 94	two takes fit in a month, Starter	does not fit	does not fit	agree	
+BUDGET.txt	line 95	music minutes a month, Creator	62		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 95	one take fits in a month, Creator	fits	fits	agree	
+BUDGET.txt	line 95	two takes fit in a month, Creator	fits	fits	agree	
+BUDGET.txt	line 96	music minutes a month, Pro	304		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 96	one take fits in a month, Pro	fits	fits	agree	
+BUDGET.txt	line 96	two takes fit in a month, Pro	fits	fits	agree	
+BUDGET.txt	line 97	part 5: Indie Game line [1]	500,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 97	part 5: Indie Game line [2]	1,000,000		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [1]	726	726	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [2]	968	968	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [3]	57120	57120	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [4]	14280	14280	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [5]	71400	71400	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [6]	71500	71500	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [7]	11	11	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [8]	21000	21000	agree	
+BUDGET.txt	line 106	part 6, must: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [9]	92500	92500	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [1]	1261	1261	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [2]	1851	1851	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [3]	106640	106640	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [4]	26660	26660	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [5]	133300	133300	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [6]	133500	133500	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [7]	14	14	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [8]	24250	24250	agree	
+BUDGET.txt	line 107	part 6, must and should: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [9]	158000	158000	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [1]	1332	1332	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [2]	1966	1966	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [3]	117000	117000	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [4]	29250	29250	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [5]	146250	146250	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [6]	146500	146500	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [7]	18	18	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [8]	29500	29500	agree	
+BUDGET.txt	line 108	part 6, all three tiers: cues, takes, effects, reserve, effects+res, rounded up, tracks, music, all rounded up [9]	176000	176000	agree	
+BUDGET.txt	line 109	part 6: rounding step	500	500	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 114	part 7, line 1: must alone	71500	71500	agree	
+BUDGET.txt	line 115	part 7, line 1: must and should	133500	133500	agree	
+BUDGET.txt	line 116	part 7, line 1: all three tiers	146500	146500	agree	
+BUDGET.txt	line 118	part 7, line 2: supplied	0	0	agree	by definition
+BUDGET.txt	line 119	part 7, line 2: one take	29500	29500	agree	
+BUDGET.txt	line 120	part 7, line 2: two takes	59000	59000	agree	
+BUDGET.txt	line 123	part 8: open length, credits a call	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 124	part 8, must: calls, rate, credits [1]	968	968	agree	
+BUDGET.txt	line 124	part 8, must: calls, rate, credits [2]	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 124	part 8, must: calls, rate, credits [3]	193600	193600	agree	
+BUDGET.txt	line 125	part 8, must and should: calls, rate, credits [1]	1851	1851	agree	
+BUDGET.txt	line 125	part 8, must and should: calls, rate, credits [2]	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 125	part 8, must and should: calls, rate, credits [3]	370200	370200	agree	
+BUDGET.txt	line 126	part 8, all three tiers: calls, rate, credits [1]	1966	1966	agree	
+BUDGET.txt	line 126	part 8, all three tiers: calls, rate, credits [2]	200	200	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 126	part 8, all three tiers: calls, rate, credits [3]	393200	393200	agree	
+BUDGET.txt	line 127	part 8: cues dearer than an open call; of [1]	17	17	agree	
+BUDGET.txt	line 127	part 8: cues dearer than an open call; of [2]	1332	1332	agree	
+BUDGET.txt	line 130	part 8b: head rates [1]	40	40	agree	the rule of the budget as CHECK-TASK.md gives it
+BUDGET.txt	line 130	part 8b: head rates [2]	10	10	agree	the reported rate
+BUDGET.txt	line 131	part 8b, must: budget rule, no rounding, reported rate [1]	57120	57120	agree	
+BUDGET.txt	line 131	part 8b, must: budget rule, no rounding, reported rate [2]	45232	45232	agree	to the whole credit, half up; exact 45231.6
+BUDGET.txt	line 131	part 8b, must: budget rule, no rounding, reported rate [3]	11308	11308	agree	to the whole credit, half up; exact 11307.9
+BUDGET.txt	line 132	part 8b, must and should: budget rule, no rounding, reported rate [1]	106640	106640	agree	
+BUDGET.txt	line 132	part 8b, must and should: budget rule, no rounding, reported rate [2]	81572	81572	agree	to the whole credit, half up; exact 81571.6
+BUDGET.txt	line 132	part 8b, must and should: budget rule, no rounding, reported rate [3]	20393	20393	agree	to the whole credit, half up; exact 20392.9
+BUDGET.txt	line 133	part 8b, all three tiers: budget rule, no rounding, reported rate [1]	117000	117000	agree	
+BUDGET.txt	line 133	part 8b, all three tiers: budget rule, no rounding, reported rate [2]	90380	90380	agree	to the whole credit, half up; exact 90379.6
+BUDGET.txt	line 133	part 8b, all three tiers: budget rule, no rounding, reported rate [3]	22595	22595	agree	to the whole credit, half up; exact 22594.9
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: calls (from cues.tsv)	28	28	agree	
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: calls (from ORDER.tsv)	28	28	agree	
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: credits (from cues.tsv)	2560	2560	agree	
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: credits (from ORDER.tsv)	2560	2560	agree	
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: running total (from cues.tsv)	2560	2560	agree	
+BUDGET.txt	line 141	part 9, first batch: the first minute of play in land 1: running total (from ORDER.tsv)	2560	2560	agree	
+BUDGET.txt	line 142	part 9, first take, must: calls (from cues.tsv)	709	709	agree	
+BUDGET.txt	line 142	part 9, first take, must: calls (from ORDER.tsv)	709	709	agree	
+BUDGET.txt	line 142	part 9, first take, must: credits (from cues.tsv)	44480	44480	agree	
+BUDGET.txt	line 142	part 9, first take, must: credits (from ORDER.tsv)	44480	44480	agree	
+BUDGET.txt	line 142	part 9, first take, must: running total (from cues.tsv)	47040	47040	agree	
+BUDGET.txt	line 142	part 9, first take, must: running total (from ORDER.tsv)	47040	47040	agree	
+BUDGET.txt	line 143	part 9, first take, should: calls (from cues.tsv)	530	530	agree	
+BUDGET.txt	line 143	part 9, first take, should: calls (from ORDER.tsv)	530	530	agree	
+BUDGET.txt	line 143	part 9, first take, should: credits (from cues.tsv)	32560	32560	agree	
+BUDGET.txt	line 143	part 9, first take, should: credits (from ORDER.tsv)	32560	32560	agree	
+BUDGET.txt	line 143	part 9, first take, should: running total (from cues.tsv)	79600	79600	agree	
+BUDGET.txt	line 143	part 9, first take, should: running total (from ORDER.tsv)	79600	79600	agree	
+BUDGET.txt	line 144	part 9, first take, could: calls (from cues.tsv)	76	76	agree	
+BUDGET.txt	line 144	part 9, first take, could: calls (from ORDER.tsv)	76	76	agree	
+BUDGET.txt	line 144	part 9, first take, could: credits (from cues.tsv)	8480	8480	agree	
+BUDGET.txt	line 144	part 9, first take, could: credits (from ORDER.tsv)	8480	8480	agree	
+BUDGET.txt	line 144	part 9, first take, could: running total (from cues.tsv)	88080	88080	agree	
+BUDGET.txt	line 144	part 9, first take, could: running total (from ORDER.tsv)	88080	88080	agree	
+BUDGET.txt	line 145	part 9, take 2, must: calls (from cues.tsv)	176	176	agree	
+BUDGET.txt	line 145	part 9, take 2, must: calls (from ORDER.tsv)	176	176	agree	
+BUDGET.txt	line 145	part 9, take 2, must: credits (from cues.tsv)	7880	7880	agree	
+BUDGET.txt	line 145	part 9, take 2, must: credits (from ORDER.tsv)	7880	7880	agree	
+BUDGET.txt	line 145	part 9, take 2, must: running total (from cues.tsv)	95960	95960	agree	
+BUDGET.txt	line 145	part 9, take 2, must: running total (from ORDER.tsv)	95960	95960	agree	
+BUDGET.txt	line 146	part 9, take 2, should: calls (from cues.tsv)	213	213	agree	
+BUDGET.txt	line 146	part 9, take 2, should: calls (from ORDER.tsv)	213	213	agree	
+BUDGET.txt	line 146	part 9, take 2, should: credits (from cues.tsv)	11280	11280	agree	
+BUDGET.txt	line 146	part 9, take 2, should: credits (from ORDER.tsv)	11280	11280	agree	
+BUDGET.txt	line 146	part 9, take 2, should: running total (from cues.tsv)	107240	107240	agree	
+BUDGET.txt	line 146	part 9, take 2, should: running total (from ORDER.tsv)	107240	107240	agree	
+BUDGET.txt	line 147	part 9, take 2, could: calls (from cues.tsv)	33	33	agree	
+BUDGET.txt	line 147	part 9, take 2, could: calls (from ORDER.tsv)	33	33	agree	
+BUDGET.txt	line 147	part 9, take 2, could: credits (from cues.tsv)	1640	1640	agree	
+BUDGET.txt	line 147	part 9, take 2, could: credits (from ORDER.tsv)	1640	1640	agree	
+BUDGET.txt	line 147	part 9, take 2, could: running total (from cues.tsv)	108880	108880	agree	
+BUDGET.txt	line 147	part 9, take 2, could: running total (from ORDER.tsv)	108880	108880	agree	
+BUDGET.txt	line 148	part 9, take 3, must: calls (from cues.tsv)	60	60	agree	
+BUDGET.txt	line 148	part 9, take 3, must: calls (from ORDER.tsv)	60	60	agree	
+BUDGET.txt	line 148	part 9, take 3, must: credits (from cues.tsv)	2400	2400	agree	
+BUDGET.txt	line 148	part 9, take 3, must: credits (from ORDER.tsv)	2400	2400	agree	
+BUDGET.txt	line 148	part 9, take 3, must: running total (from cues.tsv)	111280	111280	agree	
+BUDGET.txt	line 148	part 9, take 3, must: running total (from ORDER.tsv)	111280	111280	agree	
+BUDGET.txt	line 149	part 9, take 3, should: calls (from cues.tsv)	59	59	agree	
+BUDGET.txt	line 149	part 9, take 3, should: calls (from ORDER.tsv)	59	59	agree	
+BUDGET.txt	line 149	part 9, take 3, should: credits (from cues.tsv)	2440	2440	agree	
+BUDGET.txt	line 149	part 9, take 3, should: credits (from ORDER.tsv)	2440	2440	agree	
+BUDGET.txt	line 149	part 9, take 3, should: running total (from cues.tsv)	113720	113720	agree	
+BUDGET.txt	line 149	part 9, take 3, should: running total (from ORDER.tsv)	113720	113720	agree	
+BUDGET.txt	line 150	part 9, take 3, could: calls (from cues.tsv)	6	6	agree	
+BUDGET.txt	line 150	part 9, take 3, could: calls (from ORDER.tsv)	6	6	agree	
+BUDGET.txt	line 150	part 9, take 3, could: credits (from cues.tsv)	240	240	agree	
+BUDGET.txt	line 150	part 9, take 3, could: credits (from ORDER.tsv)	240	240	agree	
+BUDGET.txt	line 150	part 9, take 3, could: running total (from cues.tsv)	113960	113960	agree	
+BUDGET.txt	line 150	part 9, take 3, could: running total (from ORDER.tsv)	113960	113960	agree	
+BUDGET.txt	line 151	part 9, take 4, should: calls (from cues.tsv)	38	38	agree	
+BUDGET.txt	line 151	part 9, take 4, should: calls (from ORDER.tsv)	38	38	agree	
+BUDGET.txt	line 151	part 9, take 4, should: credits (from cues.tsv)	1520	1520	agree	
+BUDGET.txt	line 151	part 9, take 4, should: credits (from ORDER.tsv)	1520	1520	agree	
+BUDGET.txt	line 151	part 9, take 4, should: running total (from cues.tsv)	115480	115480	agree	
+BUDGET.txt	line 151	part 9, take 4, should: running total (from ORDER.tsv)	115480	115480	agree	
+BUDGET.txt	line 152	part 9, take 5, should: calls (from cues.tsv)	38	38	agree	
+BUDGET.txt	line 152	part 9, take 5, should: calls (from ORDER.tsv)	38	38	agree	
+BUDGET.txt	line 152	part 9, take 5, should: credits (from cues.tsv)	1520	1520	agree	
+BUDGET.txt	line 152	part 9, take 5, should: credits (from ORDER.tsv)	1520	1520	agree	
+BUDGET.txt	line 152	part 9, take 5, should: running total (from cues.tsv)	117000	117000	agree	
+BUDGET.txt	line 152	part 9, take 5, should: running total (from ORDER.tsv)	117000	117000	agree	
+BUDGET.txt	line 153	part 9, the reserve line: credits	29250	29250	agree	one quarter of the sound effects of all three tiers; part 6 of the same file prints this figure too
+BUDGET.txt	line 153	part 9, the reserve line: running total	146250	146250	agree	sound effects and reserve; part 6 of the same file prints this figure too
+BUDGET.txt	line 180	part 10: calls measured before the next, in words	two		no source	a rule the file proposes; the same as SOUND.md sections 3, 9.7 and 10.1
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [1]	968	968	agree	
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [2]	57120	57120	agree	
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [3]	14280	14280	agree	
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [4]	71500	71500	agree	
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [5]	5	5	agree	
+BUDGET.txt	line 162	part 9, a number for must: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [6]	200	200	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [1]	1851	1851	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [2]	106640	106640	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [3]	26660	26660	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [4]	133500	133500	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [5]	0	0	agree	
+BUDGET.txt	line 163	part 9, a number for must and should: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [6]	0	0	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [1]	1966	1966	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [2]	117000	117000	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [3]	29250	29250	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [4]	146500	146500	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [5]	0	0	agree	
+BUDGET.txt	line 164	part 9, a number for all three tiers: calls, credits, reserve, rounded up, first-batch calls outside, their credits (from the tier column of ORDER.tsv) [6]	0	0	agree	
+SOUND.md	section 10.2, line 2492	first batch: its should calls; its calls [1]	5	5	agree	
+SOUND.md	section 10.2, line 2492	first batch: its should calls; its calls [2]	28	28	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [1]	968	968	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [2]	57,120	57120	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [3]	14,280	14280	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [4]	1,851	1851	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [5]	106,640	106640	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [6]	26,660	26660	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [7]	1,966	1966	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [8]	117,000	117000	agree	
+SOUND.md	section 10.2, line 2493	a number for must: calls, credits, reserve; must and should; all [9]	29,250	29250	agree	
+SOUND.md	section 10.2, line 2493	first-batch calls outside a number for must: calls, credits [1]	5	5	agree	
+SOUND.md	section 10.2, line 2493	first-batch calls outside a number for must: calls, credits [2]	200	200	agree	
+SOUND.md	section 10.2, line 2494	a number that pays for no tier whole: the first batch, calls, credits [1]	28	28	agree	the lines of ORDER.tsv marked first batch, priced from cues.tsv
+SOUND.md	section 10.2, line 2494	a number that pays for no tier whole: the first batch, calls, credits [2]	2,560	2560	agree	the same
+BUDGET.txt	line 168	part 9: a number that pays for no tier whole: the first batch, calls, credits [1]	28	28	agree	
+BUDGET.txt	line 168	part 9: a number that pays for no tier whole: the first batch, calls, credits [2]	2560	2560	agree	
+BUDGET.txt	line 174	part 9: first number for the first batch; its credits [1]	3000	3000	agree	
+BUDGET.txt	line 174	part 9: first number for the first batch; its credits [2]	2560	2560	agree	
+BUDGET.txt	line 98	part 5: the stingers: how many, seconds together [1]	6	6	agree	
+BUDGET.txt	line 98	part 5: the stingers: how many, seconds together [2]	21	21	agree	
+BUDGET.txt	line 99	part 5: the stingers supplied or cut	0	0	agree	nothing is generated
+BUDGET.txt	line 100	part 5: the stingers generated: one take each; two takes [1]	367	367	agree	the music rule (1,000 credits a minute) on the seconds priced, rounded up to a whole credit; priced seconds 22 (a stinger under 3 s priced at 3 s: S019), listed seconds 21; at the listed seconds it would be 350
+BUDGET.txt	line 100	part 5: the stingers generated: one take each; two takes [2]	734	734	agree	the music rule (1,000 credits a minute) on the seconds priced, rounded up to a whole credit; priced seconds 22 (a stinger under 3 s priced at 3 s: S019), listed seconds 21; at the listed seconds it would be 350
+BUDGET.txt	line 101	part 5: the shortest generated music	3		no source	not a count of the lists: a fact STATED from a page; checked against the page in pages.tsv
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [1]	100,000		no source	an example number, the text says so
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [2]	968	968	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [3]	57,120	57120	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [4]	14,280	14280	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [5]	28,600	28600	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [6]	354	354	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [7]	22,800	22800	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [8]	5,700	5700	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [9]	100	100	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [10]	5	5	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+BUDGET.txt	line 172	part 9: a number between two tiers, the example [11]	200	200	agree	computed by this script from ORDER.tsv with the rule as 10.2 states it, tiers by the tier column of ORDER.tsv; with the tiers as the budget rule buys the takes (fourth and later takes of a must sound in should): must 968 calls, 57120 credits, reserve 14280.0; left 28600.0; 354 should sounds, 22800 credits, reserve 5700.0; unspent 100.0
+COUNTS.txt	line 5	part 1, group M: cues	22	22	agree	
+COUNTS.txt	line 5	part 1, group M: takes	35	35	agree	
+COUNTS.txt	line 5	part 1, group M: must cues	4	4	agree	
+COUNTS.txt	line 5	part 1, group M: must takes	4	4	agree	
+COUNTS.txt	line 5	part 1, group M: should cues	13	13	agree	
+COUNTS.txt	line 5	part 1, group M: should takes	15	15	agree	
+COUNTS.txt	line 5	part 1, group M: could cues	5	5	agree	
+COUNTS.txt	line 5	part 1, group M: could takes	16	16	agree	
+COUNTS.txt	line 6	part 1, group W: cues	79	79	agree	
+COUNTS.txt	line 6	part 1, group W: takes	198	198	agree	
+COUNTS.txt	line 6	part 1, group W: must cues	29	29	agree	
+COUNTS.txt	line 6	part 1, group W: must takes	85	85	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 75
+COUNTS.txt	line 6	part 1, group W: should cues	38	38	agree	
+COUNTS.txt	line 6	part 1, group W: should takes	98	98	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 108
+COUNTS.txt	line 6	part 1, group W: could cues	12	12	agree	
+COUNTS.txt	line 6	part 1, group W: could takes	15	15	agree	
+COUNTS.txt	line 7	part 1, group X: cues	24	24	agree	
+COUNTS.txt	line 7	part 1, group X: takes	46	46	agree	
+COUNTS.txt	line 7	part 1, group X: must cues	0	0	agree	
+COUNTS.txt	line 7	part 1, group X: must takes	0	0	agree	
+COUNTS.txt	line 7	part 1, group X: should cues	22	22	agree	
+COUNTS.txt	line 7	part 1, group X: should takes	42	42	agree	
+COUNTS.txt	line 7	part 1, group X: could cues	2	2	agree	
+COUNTS.txt	line 7	part 1, group X: could takes	4	4	agree	
+COUNTS.txt	line 8	part 1, group E: cues	105	105	agree	
+COUNTS.txt	line 8	part 1, group E: takes	260	260	agree	
+COUNTS.txt	line 8	part 1, group E: must cues	47	47	agree	
+COUNTS.txt	line 8	part 1, group E: must takes	125	125	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 105
+COUNTS.txt	line 8	part 1, group E: should cues	52	52	agree	
+COUNTS.txt	line 8	part 1, group E: should takes	124	124	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 144
+COUNTS.txt	line 8	part 1, group E: could cues	6	6	agree	
+COUNTS.txt	line 8	part 1, group E: could takes	11	11	agree	
+COUNTS.txt	line 9	part 1, group L: cues	81	81	agree	
+COUNTS.txt	line 9	part 1, group L: takes	122	122	agree	
+COUNTS.txt	line 9	part 1, group L: must cues	69	69	agree	
+COUNTS.txt	line 9	part 1, group L: must takes	103	103	agree	
+COUNTS.txt	line 9	part 1, group L: should cues	11	11	agree	
+COUNTS.txt	line 9	part 1, group L: should takes	18	18	agree	
+COUNTS.txt	line 9	part 1, group L: could cues	1	1	agree	
+COUNTS.txt	line 9	part 1, group L: could takes	1	1	agree	
+COUNTS.txt	line 10	part 1, group B: cues	696	696	agree	
+COUNTS.txt	line 10	part 1, group B: takes	867	867	agree	
+COUNTS.txt	line 10	part 1, group B: must cues	414	414	agree	
+COUNTS.txt	line 10	part 1, group B: must takes	490	490	agree	
+COUNTS.txt	line 10	part 1, group B: should cues	277	277	agree	
+COUNTS.txt	line 10	part 1, group B: should takes	367	367	agree	
+COUNTS.txt	line 10	part 1, group B: could cues	5	5	agree	
+COUNTS.txt	line 10	part 1, group B: could takes	10	10	agree	
+COUNTS.txt	line 11	part 1, group D: cues	170	170	agree	
+COUNTS.txt	line 11	part 1, group D: takes	207	207	agree	
+COUNTS.txt	line 11	part 1, group D: must cues	90	90	agree	
+COUNTS.txt	line 11	part 1, group D: must takes	90	90	agree	
+COUNTS.txt	line 11	part 1, group D: should cues	69	69	agree	
+COUNTS.txt	line 11	part 1, group D: should takes	98	98	agree	
+COUNTS.txt	line 11	part 1, group D: could cues	11	11	agree	
+COUNTS.txt	line 11	part 1, group D: could takes	19	19	agree	
+COUNTS.txt	line 12	part 1, group P: cues	14	14	agree	
+COUNTS.txt	line 12	part 1, group P: takes	25	25	agree	
+COUNTS.txt	line 12	part 1, group P: must cues	4	4	agree	
+COUNTS.txt	line 12	part 1, group P: must takes	10	10	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 8
+COUNTS.txt	line 12	part 1, group P: should cues	8	8	agree	
+COUNTS.txt	line 12	part 1, group P: should takes	13	13	agree	takes as listed in cues.tsv; as bought (the fourth and later takes of a must sound in should): 15
+COUNTS.txt	line 12	part 1, group P: could cues	2	2	agree	
+COUNTS.txt	line 12	part 1, group P: could takes	2	2	agree	
+COUNTS.txt	line 13	part 1, group U: cues	35	35	agree	
+COUNTS.txt	line 13	part 1, group U: takes	58	58	agree	
+COUNTS.txt	line 13	part 1, group U: must cues	17	17	agree	
+COUNTS.txt	line 13	part 1, group U: must takes	28	28	agree	
+COUNTS.txt	line 13	part 1, group U: should cues	17	17	agree	
+COUNTS.txt	line 13	part 1, group U: should takes	29	29	agree	
+COUNTS.txt	line 13	part 1, group U: could cues	1	1	agree	
+COUNTS.txt	line 13	part 1, group U: could takes	1	1	agree	
+COUNTS.txt	line 14	part 1, group R: cues	32	32	agree	
+COUNTS.txt	line 14	part 1, group R: takes	35	35	agree	
+COUNTS.txt	line 14	part 1, group R: must cues	14	14	agree	
+COUNTS.txt	line 14	part 1, group R: must takes	17	17	agree	
+COUNTS.txt	line 14	part 1, group R: should cues	11	11	agree	
+COUNTS.txt	line 14	part 1, group R: should takes	11	11	agree	
+COUNTS.txt	line 14	part 1, group R: could cues	7	7	agree	
+COUNTS.txt	line 14	part 1, group R: could takes	7	7	agree	
+COUNTS.txt	line 15	part 1, group A: cues	65	65	agree	
+COUNTS.txt	line 15	part 1, group A: takes	104	104	agree	
+COUNTS.txt	line 15	part 1, group A: must cues	29	29	agree	
+COUNTS.txt	line 15	part 1, group A: must takes	39	39	agree	
+COUNTS.txt	line 15	part 1, group A: should cues	17	17	agree	
+COUNTS.txt	line 15	part 1, group A: should takes	36	36	agree	
+COUNTS.txt	line 15	part 1, group A: could cues	19	19	agree	
+COUNTS.txt	line 15	part 1, group A: could takes	29	29	agree	
+COUNTS.txt	line 16	part 1, group S: cues	9	9	agree	
+COUNTS.txt	line 16	part 1, group S: takes	9	9	agree	
+COUNTS.txt	line 16	part 1, group S: must cues	9	9	agree	
+COUNTS.txt	line 16	part 1, group S: must takes	9	9	agree	
+COUNTS.txt	line 16	part 1, group S: should cues	0	0	agree	
+COUNTS.txt	line 16	part 1, group S: should takes	0	0	agree	
+COUNTS.txt	line 16	part 1, group S: could cues	0	0	agree	
+COUNTS.txt	line 16	part 1, group S: could takes	0	0	agree	
+COUNTS.txt	line 17	part 1, all sound effects: cues	1332	1332	agree	
+COUNTS.txt	line 17	part 1, all sound effects: takes	1966	1966	agree	
+COUNTS.txt	line 17	part 1, all sound effects: must cues	726	726	agree	
+COUNTS.txt	line 17	part 1, all sound effects: must takes	1000	1000	agree	takes as listed in cues.tsv; BUDGET.txt and SOUND.md 9.5 print the takes as bought: 968
+COUNTS.txt	line 17	part 1, all sound effects: should cues	535	535	agree	
+COUNTS.txt	line 17	part 1, all sound effects: should takes	851	851	agree	takes as listed in cues.tsv; BUDGET.txt and SOUND.md 9.5 print the takes as bought: 883
+COUNTS.txt	line 17	part 1, all sound effects: could cues	71	71	agree	
+COUNTS.txt	line 17	part 1, all sound effects: could takes	115	115	agree	
+COUNTS.txt	line 18	part 1, music tracks: tracks	18	18	agree	
+COUNTS.txt	line 18	part 1, music tracks: takes	18	18	agree	
+COUNTS.txt	line 18	part 1, music tracks: must	11	11	agree	
+COUNTS.txt	line 18	part 1, music tracks: should	3	3	agree	
+COUNTS.txt	line 18	part 1, music tracks: could	4	4	agree	
+COUNTS.txt	line 21	part 1: loops	66	66	agree	
+COUNTS.txt	line 21	part 1: one-shots	1266	1266	agree	
+COUNTS.txt	line 21	part 1: cues that continue a cue of the Nov 27 list	344	344	agree	cues.tsv: column old_cue not empty
+COUNTS.txt	line 21	part 1: cues with no reader row	9	9	agree	cues.tsv: column from_rows names no reader row
+COUNTS.txt	line 31	part 2, group M: events	26	26	agree	
+COUNTS.txt	line 31	part 2, group M: members	35	35	agree	
+COUNTS.txt	line 31	part 2, group M: things	61	61	agree	
+COUNTS.txt	line 31	part 2, group M: by rule	0	0	agree	
+COUNTS.txt	line 31	part 2, group M: left out	0	0	agree	
+COUNTS.txt	line 31	part 2, group M: no cue	0	0	agree	
+COUNTS.txt	line 32	part 2, group W: events	81	81	agree	
+COUNTS.txt	line 32	part 2, group W: members	231	231	agree	
+COUNTS.txt	line 32	part 2, group W: things	312	312	agree	
+COUNTS.txt	line 32	part 2, group W: by rule	0	0	agree	
+COUNTS.txt	line 32	part 2, group W: left out	0	0	agree	
+COUNTS.txt	line 32	part 2, group W: no cue	0	0	agree	
+COUNTS.txt	line 33	part 2, group X: events	27	27	agree	
+COUNTS.txt	line 33	part 2, group X: members	30	30	agree	
+COUNTS.txt	line 33	part 2, group X: things	57	57	agree	
+COUNTS.txt	line 33	part 2, group X: by rule	0	0	agree	
+COUNTS.txt	line 33	part 2, group X: left out	0	0	agree	
+COUNTS.txt	line 33	part 2, group X: no cue	0	0	agree	
+COUNTS.txt	line 34	part 2, group E: events	116	116	agree	
+COUNTS.txt	line 34	part 2, group E: members	460	460	agree	
+COUNTS.txt	line 34	part 2, group E: things	576	576	agree	
+COUNTS.txt	line 34	part 2, group E: by rule	0	0	agree	
+COUNTS.txt	line 34	part 2, group E: left out	4	4	agree	
+COUNTS.txt	line 34	part 2, group E: no cue	0	0	agree	
+COUNTS.txt	line 35	part 2, group L: events	100	100	agree	
+COUNTS.txt	line 35	part 2, group L: members	46	46	agree	
+COUNTS.txt	line 35	part 2, group L: things	146	146	agree	
+COUNTS.txt	line 35	part 2, group L: by rule	1	1	agree	
+COUNTS.txt	line 35	part 2, group L: left out	0	0	agree	
+COUNTS.txt	line 35	part 2, group L: no cue	0	0	agree	
+COUNTS.txt	line 36	part 2, group B: events	749	749	agree	
+COUNTS.txt	line 36	part 2, group B: members	366	366	agree	
+COUNTS.txt	line 36	part 2, group B: things	1115	1115	agree	
+COUNTS.txt	line 36	part 2, group B: by rule	16	16	agree	
+COUNTS.txt	line 36	part 2, group B: left out	0	0	agree	
+COUNTS.txt	line 36	part 2, group B: no cue	0	0	agree	
+COUNTS.txt	line 37	part 2, group D: events	175	175	agree	
+COUNTS.txt	line 37	part 2, group D: members	270	270	agree	
+COUNTS.txt	line 37	part 2, group D: things	445	445	agree	
+COUNTS.txt	line 37	part 2, group D: by rule	0	0	agree	
+COUNTS.txt	line 37	part 2, group D: left out	0	0	agree	
+COUNTS.txt	line 37	part 2, group D: no cue	0	0	agree	
+COUNTS.txt	line 38	part 2, group P: events	14	14	agree	
+COUNTS.txt	line 38	part 2, group P: members	12	12	agree	
+COUNTS.txt	line 38	part 2, group P: things	26	26	agree	
+COUNTS.txt	line 38	part 2, group P: by rule	0	0	agree	
+COUNTS.txt	line 38	part 2, group P: left out	0	0	agree	
+COUNTS.txt	line 38	part 2, group P: no cue	0	0	agree	
+COUNTS.txt	line 39	part 2, group U: events	108	108	agree	
+COUNTS.txt	line 39	part 2, group U: members	736	736	agree	
+COUNTS.txt	line 39	part 2, group U: things	844	844	agree	
+COUNTS.txt	line 39	part 2, group U: by rule	42	42	agree	
+COUNTS.txt	line 39	part 2, group U: left out	21	21	agree	
+COUNTS.txt	line 39	part 2, group U: no cue	0	0	agree	
+COUNTS.txt	line 40	part 2, group R: events	74	74	agree	
+COUNTS.txt	line 40	part 2, group R: members	329	329	agree	
+COUNTS.txt	line 40	part 2, group R: things	403	403	agree	
+COUNTS.txt	line 40	part 2, group R: by rule	2	2	agree	
+COUNTS.txt	line 40	part 2, group R: left out	3	3	agree	
+COUNTS.txt	line 40	part 2, group R: no cue	0	0	agree	
+COUNTS.txt	line 41	part 2, group A: events	67	67	agree	
+COUNTS.txt	line 41	part 2, group A: members	5	5	agree	
+COUNTS.txt	line 41	part 2, group A: things	72	72	agree	
+COUNTS.txt	line 41	part 2, group A: by rule	0	0	agree	
+COUNTS.txt	line 41	part 2, group A: left out	1	1	agree	
+COUNTS.txt	line 41	part 2, group A: no cue	0	0	agree	
+COUNTS.txt	line 42	part 2, group S: events	61	61	agree	
+COUNTS.txt	line 42	part 2, group S: members	130	130	agree	
+COUNTS.txt	line 42	part 2, group S: things	191	191	agree	
+COUNTS.txt	line 42	part 2, group S: by rule	63	63	agree	
+COUNTS.txt	line 42	part 2, group S: left out	0	0	agree	
+COUNTS.txt	line 42	part 2, group S: no cue	0	0	agree	
+COUNTS.txt	line 43	part 2, group all: events	1598	1598	agree	
+COUNTS.txt	line 43	part 2, group all: members	2650	2650	agree	
+COUNTS.txt	line 43	part 2, group all: things	4248	4248	agree	
+COUNTS.txt	line 43	part 2, group all: by rule	124	124	agree	
+COUNTS.txt	line 43	part 2, group all: left out	29	29	agree	
+COUNTS.txt	line 43	part 2, group all: no cue	0	0	agree	
+COUNTS.txt	line 49	part 3, reader rows: WPN	95	95	agree	rows of /home/user/workspace/dk_decisions/round7/weapon_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 50	part 3, reader rows: RID	105	105	agree	rows of /home/user/workspace/dk_decisions/round7/rider_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 51	part 3, reader rows: ENM	133	133	agree	rows of /home/user/workspace/dk_decisions/round7/enemy_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 52	part 3, reader rows: ELB	832	832	agree	rows of /home/user/workspace/dk_decisions/round7/elite_boss_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 53	part 3, reader rows: LRD	178	178	agree	rows of /home/user/workspace/dk_decisions/round7/lord_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 54	part 3, reader rows: LND	111	111	agree	rows of /home/user/workspace/dk_decisions/round7/land_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 55	part 3, reader rows: RUN	59	59	agree	rows of /home/user/workspace/dk_decisions/round7/run_screen_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 56	part 3, reader rows: MNU	57	57	agree	rows of /home/user/workspace/dk_decisions/round7/menu_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)
+COUNTS.txt	line 57	part 3, reader rows: STO	27	27	agree	rows of /home/user/workspace/dk_decisions/round7/store_sound_reader/events.tsv as it stands now (the writer works from a copy it took earlier, so a later sheet may be longer)

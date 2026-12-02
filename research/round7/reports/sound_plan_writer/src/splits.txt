@@ -1,0 +1,6 @@
+# rows whose shares_cue_with names a fallback, not a merge (the readers say so)
+MNU:46,47,49,51 | the menu reader: on these music rows the cell names a fallback
+LND:111 | the land reader offers the first land's track as a fallback
+WPN:72,73,74,76,78,79 | the weapon reader: the cell names the parent sounds a fusion also uses; the row is the fusion's own sound
+ENM:120,127 | the enemy reader: one of the two short sounds that an elite card adds; the cell names the regular row it follows
+ELB:10 | the elite and boss reader: the veteran note is a layer made alone, under the arrival sound; its cell names the arrival rows it plays with, not a merge (lead, 11:33 AM, ruling 8c)

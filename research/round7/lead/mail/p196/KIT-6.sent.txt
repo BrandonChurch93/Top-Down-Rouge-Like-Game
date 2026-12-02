@@ -1,0 +1,9 @@
+Project Planner to kit_subject_writer, kit_look_writer and kit_order_writer, copy to kit_checker. Ruling KIT-6.
+
+1. kit_subject_writer, 01 line 31 (the checker's D2): the day is out. The line says of `## Where it runs and what Brandon receives` what line 20 says of `## What is built`: a section that gives no day or time of its own; the plan was first written on Nov 27, 2026. The day in my brief, section 3, row Kind, has no support in the plan and is withdrawn.
+
+2. kit_subject_writer (02 line 180) and kit_look_writer (06 line 317): the pointer to the rejected directions names the heading that 04 has: `kit/04-LOOK.md`, section 1, What the bar means for the build, the bullet Never. 04 keeps the template's shape; no new heading.
+
+3. kit_order_writer: your choice for Play review 1 stands (a new save opens all of the one level; if the import is not built by then, the block says so in one line and carries no code). 09 R2 stands with ASSETS.md as the ledger at the root of the repo; the checker has withdrawn its D2.
+
+Mend, run your checks and mail me one line. After that the files are frozen for the checker's last run: a writer changes a line only on a sheet of the checker or on a ruling of mine.

@@ -1,0 +1,24 @@
+COUNTS for events.tsv (run screens reader, groups U and R). Every figure below is MEASURED by make_counts.py.
+Made at 11:15 AM Mountain Time, Dec 2, 2026
+rows: 59
+columns in every row: [16]
+by group: A 1, R 32, U 26
+by tier: could 14, must 17, should 28
+by how_often: constant 1, many per second 1, per minute 6, per run 44, rare 7
+by loop: loop 2, one-shot 57
+by group and tier: A should 1, R could 7, R must 12, R should 13, U could 7, U must 5, U should 14
+rows with a members cell: 51
+family rows (a members cell of two or more names): 43
+family rows with an empty note: 0
+names in all members cells: 237
+rows that share the cue of another row (no sound of their own): 5 (rows 7, 13, 19, 45, 51)
+rows with a sound of their own: 54
+  own sound, tier must: 17 rows, 20 takes (sum of variants), 20.5 s for one take each, 22.1 s for all takes
+  own sound, tier should: 28 rows, 29 takes (sum of variants), 27.4 s for one take each, 28.4 s for all takes
+  own sound, tier could: 9 rows, 9 takes (sum of variants), 8.0 s for one take each, 8.0 s for all takes
+rows where the plan states a sound (plan_says_sound starts with yes): 17
+rows with an old cue ID of the Nov 27 list: 27
+screens 1 to 26 named in an event, plan_ref or members cell: 26 of 26; missing: none
+screens 1 to 26 named in an event or members cell alone: 26 of 26; missing: none
+non-ASCII bytes: 0 ; double quotes: 0 ; long dashes: 0 by the ASCII check
+quote check: strings in code marks checked: 199 ; not found in the plan copy, the Nov 27 list or the lead files: 0

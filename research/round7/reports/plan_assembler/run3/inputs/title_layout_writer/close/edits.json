@@ -46,5 +46,13 @@
   "old": "named weapon and relic strip with ranks, `RESUME` (gold) and `ABANDON` (iron).",
   "new": "named weapon and relic strip with ranks (on the sideways phone no name is drawn under a tile: a tap on a tile, or the focus on it, shows its name in the `tooltip` part; LR500), `RESUME` (gold) and `ABANDON` (iron).",
   "note": "Row `Resume panel` of `### Copy for new screens and states`: which control shows the names on the sideways phone."
+ },
+ {
+  "id": "LR500-07",
+  "ruling": "P2C-147 (g), which amends P2C-111 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Selecting a locked entry opens the `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243).",
+  "new": "Selecting a locked entry opens the `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243); where the tooltip above and below the entry would both cover a control, as on the upright phone, the same line stands as a notice plate with no pointer above the stack of controls (LR500).",
+  "note": "Row `Main menu` of `### Parent and Back`: which part shows a locked door's reason on the upright phone."
  }
 ]

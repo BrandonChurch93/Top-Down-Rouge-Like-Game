@@ -1,0 +1,3 @@
+url	words	read_at_MT	read_with
+https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer	a 32-bit floating point buffer	2:52 PM, Dec 2, 2026	the page reader of the chat, not fetch_pages.sh; no copy of the page is kept
+https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer	Objects of these types are designed to hold small audio snippets, typically less than 45 s. For longer sounds, objects implementing the MediaElementAudioSourceNode are more suitable.	2:52 PM, Dec 2, 2026	the page reader of the chat, not fetch_pages.sh; no copy of the page is kept

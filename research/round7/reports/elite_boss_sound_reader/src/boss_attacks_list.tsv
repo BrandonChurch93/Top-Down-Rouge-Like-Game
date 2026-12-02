@@ -1,0 +1,193 @@
+attack	plan_file	plan_line	kit	class	tell_found	tell_cues	strike_found	strike_cues
+Siege-Breaker Ogre (LA1): attack Breaker Charge (kit B1)	game-plan/boss-cards/LA1-borderland-keep.md	31	B1	tell and strike	sound	B011; B012	sound	B507; B521
+Siege-Breaker Ogre (LA1): attack Overhead Smash (kit B2)	game-plan/boss-cards/LA1-borderland-keep.md	32	B2	tell and strike	sound	B013; B014	sound	B445
+Siege-Breaker Ogre (LA1): attack Quake Stomp (kit B3)	game-plan/boss-cards/LA1-borderland-keep.md	33	B3	tell and strike	sound	B503	sound	B525
+Siege-Breaker Ogre (LA1): attack Twin Charge (stronger form) (kit B4)	game-plan/boss-cards/LA1-borderland-keep.md	34	B4	tell and strike	sound	B019	sound	B521
+Brigand Quarrelmaster (LA1): attack Fan Volley (kit M1)	game-plan/boss-cards/LA1-borderland-keep.md	59	M1	tell and strike	sound	B021; B431	sound	B427
+Brigand Quarrelmaster (LA1): attack Tracking Burst (kit M2)	game-plan/boss-cards/LA1-borderland-keep.md	60	M2	tell and strike	sound	B020	sound	B539
+Brigand Quarrelmaster (LA1): attack Fall Back (kit M3)	game-plan/boss-cards/LA1-borderland-keep.md	61	M3	tell and strike	sound	B538	sound	B022
+Brigand Quarrelmaster (LA1): attack Bolt Wall (stronger form) (kit M4)	game-plan/boss-cards/LA1-borderland-keep.md	62	M4	strike only, no tell	nothing		sound	B027
+Powder-Badger (LA1): attack Keg Lob (kit Bo1)	game-plan/boss-cards/LA1-borderland-keep.md	87	Bo1	tell and strike	sound	B028	sound	B029
+Powder-Badger (LA1): attack Fuse Roll (kit Bo2)	game-plan/boss-cards/LA1-borderland-keep.md	88	Bo2	tell and strike	sound of the kit family only	B438	sound	B443
+Powder-Badger (LA1): attack Powder Ring (kit Bo3)	game-plan/boss-cards/LA1-borderland-keep.md	89	Bo3	tell and strike	sound	B030	sound	B542
+Powder-Badger (LA1): attack Great Barrel (stronger form) (kit Bo4)	game-plan/boss-cards/LA1-borderland-keep.md	90	Bo4	tell and strike	sound	B036	sound	B037
+Battlement Gargoyle (LA1): attack Swoop (kit S1)	game-plan/boss-cards/LA1-borderland-keep.md	115	S1	tell and strike	sound	B039	sound	B040
+Battlement Gargoyle (LA1): attack Block Drop (kit S2)	game-plan/boss-cards/LA1-borderland-keep.md	116	S2	tell and strike	sound	B041	sound	B426
+Battlement Gargoyle (LA1): attack Rookery Call (kit S3)	game-plan/boss-cards/LA1-borderland-keep.md	117	S3	tell only	sound	B042	nothing	
+Battlement Gargoyle (LA1): attack Cross Swoop (stronger form) (kit S4)	game-plan/boss-cards/LA1-borderland-keep.md	118	S4	no sound at all	nothing		nothing	
+Skull-Banner Warchief (LA1): attack Call to Arms (kit W1)	game-plan/boss-cards/LA1-borderland-keep.md	142	W1	tell only	sound	B046; B047	nothing	
+Skull-Banner Warchief (LA1): attack Rallying Roar (kit W2)	game-plan/boss-cards/LA1-borderland-keep.md	143	W2	tell only	sound	B048	nothing	
+Skull-Banner Warchief (LA1): attack Scimitar Reave (kit W3)	game-plan/boss-cards/LA1-borderland-keep.md	144	W3	tell and strike	sound	B049; B050	sound	B451
+Skull-Banner Warchief (LA1): attack Muster Line (stronger form) (kit W4)	game-plan/boss-cards/LA1-borderland-keep.md	145	W4	tell only	sound	B054	nothing	
+Fox Plunder-Rider (LA1): attack Caltrop Spill (kit R1)	game-plan/boss-cards/LA1-borderland-keep.md	169	R1	strike only, no tell	nothing		sound	B058; B428
+Fox Plunder-Rider (LA1): attack Knife Flick (kit R2)	game-plan/boss-cards/LA1-borderland-keep.md	170	R2	tell and strike	sound	B055; B446	sound	B453
+Fox Plunder-Rider (LA1): attack Wheel and Gore (kit R3)	game-plan/boss-cards/LA1-borderland-keep.md	171	R3	tell and strike	sound	B056; B057	sound	B059
+Fox Plunder-Rider (LA1): attack Cart Fishtail (stronger form) (kit R4)	game-plan/boss-cards/LA1-borderland-keep.md	172	R4	tell and strike	sound	B062	sound	B547
+Hollow Sentinel (LA2): attack Uproot Rush (kit B1)	game-plan/boss-cards/LA2-blackwood-weald.md	26	B1	tell and strike	sound	B080; B081	sound of the kit family only	B454
+Hollow Sentinel (LA2): attack Twin Root Hammer (kit B2)	game-plan/boss-cards/LA2-blackwood-weald.md	27	B2	strike only, no tell	nothing		sound	B082
+Hollow Sentinel (LA2): attack Underroot Pulse (kit B3)	game-plan/boss-cards/LA2-blackwood-weald.md	28	B3	strike only, no tell	nothing		sound	B440
+Hollow Sentinel (LA2): attack Split-Trunk Rush (kit B4)	game-plan/boss-cards/LA2-blackwood-weald.md	29	B4	no sound at all	nothing		nothing	
+Briar Huntmistress (LA2): attack Briar Fan (kit M1)	game-plan/boss-cards/LA2-blackwood-weald.md	53	M1	tell and strike	sound	B085	sound	B427
+Briar Huntmistress (LA2): attack Drawn Thorn Burst (kit M2)	game-plan/boss-cards/LA2-blackwood-weald.md	54	M2	no sound at all	nothing		nothing	
+Briar Huntmistress (LA2): attack Burr Leap (kit M3)	game-plan/boss-cards/LA2-blackwood-weald.md	55	M3	strike only, no tell	nothing		sound	B428
+Briar Huntmistress (LA2): attack Living Bow Wall (kit M4)	game-plan/boss-cards/LA2-blackwood-weald.md	56	M4	tell and strike	sound	B088	sound	B088
+Rotcap Sporemother (LA2): attack Spore Lob (kit Bo1)	game-plan/boss-cards/LA2-blackwood-weald.md	80	Bo1	tell and strike	sound	B089; B090	sound	B091; B092
+Rotcap Sporemother (LA2): attack Puffball Bowl (kit Bo2)	game-plan/boss-cards/LA2-blackwood-weald.md	81	Bo2	tell and strike	sound of the kit family only	B438	sound of the kit family only	B443
+Rotcap Sporemother (LA2): attack Four-Cap Plot (kit Bo3)	game-plan/boss-cards/LA2-blackwood-weald.md	82	Bo3	tell only	sound of the kit family only	B438	nothing	
+Rotcap Sporemother (LA2): attack Bellows Sack (kit Bo4)	game-plan/boss-cards/LA2-blackwood-weald.md	83	Bo4	tell only	sound of the kit family only	B438	nothing	
+Hollowmoon Owl (LA2): attack Foldwing Dive (kit S1)	game-plan/boss-cards/LA2-blackwood-weald.md	107	S1	tell and strike	sound	B095	sound	B432
+Hollowmoon Owl (LA2): attack Deadfall Drop (kit S2)	game-plan/boss-cards/LA2-blackwood-weald.md	108	S2	strike only, no tell	nothing		sound	B096
+Hollowmoon Owl (LA2): attack Rookery Screech (kit S3)	game-plan/boss-cards/LA2-blackwood-weald.md	109	S3	tell only	sound	B097	nothing	
+Hollowmoon Owl (LA2): attack Four-Eye Cross Dive (kit S4)	game-plan/boss-cards/LA2-blackwood-weald.md	110	S4	no sound at all	nothing		nothing	
+Wolfmother Thane (LA2): attack Gather the Pack (kit W1)	game-plan/boss-cards/LA2-blackwood-weald.md	134	W1	tell only	sound	B101	nothing	
+Wolfmother Thane (LA2): attack Counting Howl (kit W2)	game-plan/boss-cards/LA2-blackwood-weald.md	135	W2	no sound at all	nothing		nothing	
+Wolfmother Thane (LA2): attack Hook Across the Moss (kit W3)	game-plan/boss-cards/LA2-blackwood-weald.md	136	W3	tell and strike	sound	B103	sound of the kit family only	B451
+Wolfmother Thane (LA2): attack Old Hunt Procession (kit W4)	game-plan/boss-cards/LA2-blackwood-weald.md	137	W4	tell and strike	sound	B104	sound	B104
+Reliquary Hart (LA2): attack Scatter Briar Seeds (kit R1)	game-plan/boss-cards/LA2-blackwood-weald.md	161	R1	strike only, no tell	nothing		sound of the kit family only	B428
+Reliquary Hart (LA2): attack Flint-Kick Fan (kit R2)	game-plan/boss-cards/LA2-blackwood-weald.md	162	R2	tell and strike	sound	B106	sound of the kit family only	B453
+Reliquary Hart (LA2): attack Antler Wheel (kit R3)	game-plan/boss-cards/LA2-blackwood-weald.md	163	R3	tell only	sound	B107	nothing	
+Reliquary Hart (LA2): attack Shrine Swing (kit R4)	game-plan/boss-cards/LA2-blackwood-weald.md	164	R4	tell and strike	sound	B108	sound	B108
+Drowned Colossus (LA3): attack Breakwater Rush (kit B1)	game-plan/boss-cards/LA3-blighted-mire.md	26	B1	tell and strike	sound	B122	sound of the kit family only	B454
+Drowned Colossus (LA3): attack Sunken Bell Fall (kit B2)	game-plan/boss-cards/LA3-blighted-mire.md	27	B2	tell and strike	sound	B123	sound	B126
+Drowned Colossus (LA3): attack Deadwater Stamp (kit B3)	game-plan/boss-cards/LA3-blighted-mire.md	28	B3	tell and strike	sound	B125	sound	B552
+Drowned Colossus (LA3): attack Cracked Bell Rush (kit B4)	game-plan/boss-cards/LA3-blighted-mire.md	29	B4	no sound at all	nothing		nothing	
+Fen Hydra-Spawn (LA3): attack Five-Throat Fan (kit M1)	game-plan/boss-cards/LA3-blighted-mire.md	52	M1	tell and strike	sound	B127	sound	B128
+Fen Hydra-Spawn (LA3): attack Three-Neck Pursuit (kit M2)	game-plan/boss-cards/LA3-blighted-mire.md	53	M2	tell and strike	sound	B127	sound	B128
+Fen Hydra-Spawn (LA3): attack Backwater Submerge (kit M3)	game-plan/boss-cards/LA3-blighted-mire.md	54	M3	tell and strike	sound	B129	sound of the kit family only	B428
+Fen Hydra-Spawn (LA3): attack Ten-Glob Wall (kit M4)	game-plan/boss-cards/LA3-blighted-mire.md	55	M4	tell and strike	sound	B127	sound	B128; B131
+Marsh-Gas Ferryman (LA3): attack Marsh Jar Toss (kit Bo1)	game-plan/boss-cards/LA3-blighted-mire.md	79	Bo1	tell and strike	sound of the kit family only	B438	sound	B554
+Marsh-Gas Ferryman (LA3): attack Bladder Punt (kit Bo2)	game-plan/boss-cards/LA3-blighted-mire.md	80	Bo2	tell and strike	sound	B555	sound	B133; B135
+Marsh-Gas Ferryman (LA3): attack Quayside Lamps (kit Bo3)	game-plan/boss-cards/LA3-blighted-mire.md	81	Bo3	tell and strike	sound of the kit family only	B438	sound	B554
+Marsh-Gas Ferryman (LA3): attack Cage Release (kit Bo4)	game-plan/boss-cards/LA3-blighted-mire.md	82	Bo4	tell and strike	sound	B136	sound	B136; B554
+Bloodfen Mosquito Queen (LA3): attack Lance-Beak Dive (kit S1)	game-plan/boss-cards/LA3-blighted-mire.md	106	S1	tell and strike	sound	B138	sound	B432
+Bloodfen Mosquito Queen (LA3): attack Mud Clot Drop (kit S2)	game-plan/boss-cards/LA3-blighted-mire.md	107	S2	strike only, no tell	nothing		sound	B143
+Bloodfen Mosquito Queen (LA3): attack Swarm Whine (kit S3)	game-plan/boss-cards/LA3-blighted-mire.md	108	S3	tell only	sound	B142	nothing	
+Bloodfen Mosquito Queen (LA3): attack Double-Whine Cross (kit S4)	game-plan/boss-cards/LA3-blighted-mire.md	109	S4	no sound at all	nothing		nothing	
+Drowned Bell-Captain (LA3): attack Green Watch Call (kit W1)	game-plan/boss-cards/LA3-blighted-mire.md	134	W1	tell only	sound	B144	nothing	
+Drowned Bell-Captain (LA3): attack Bank-Turn Toll (kit W2)	game-plan/boss-cards/LA3-blighted-mire.md	135	W2	tell only	sound	B145	nothing	
+Drowned Bell-Captain (LA3): attack Rust Hook Sweep (kit W3)	game-plan/boss-cards/LA3-blighted-mire.md	136	W3	tell and strike	sound	B147	sound	B558
+Drowned Bell-Captain (LA3): attack Lantern Procession (kit W4)	game-plan/boss-cards/LA3-blighted-mire.md	137	W4	tell and strike	sound	B148	sound	B148
+Toadback Smuggler (LA3): attack Spawn Spill (kit R1)	game-plan/boss-cards/LA3-blighted-mire.md	162	R1	tell and strike	sound	B149	sound of the kit family only	B428
+Toadback Smuggler (LA3): attack Hook-Knife Flick (kit R2)	game-plan/boss-cards/LA3-blighted-mire.md	163	R2	tell and strike	sound	B446	sound	B561
+Toadback Smuggler (LA3): attack Toad Wheel Leap (kit R3)	game-plan/boss-cards/LA3-blighted-mire.md	164	R3	tell only	sound	B150	nothing	
+Toadback Smuggler (LA3): attack Sea-Chest Swing (kit R4)	game-plan/boss-cards/LA3-blighted-mire.md	165	R4	tell and strike	sound	B153	sound	B153
+Giant Dune Scorpion (LA4): attack Pincer Lunge (kit B1)	game-plan/boss-cards/LA4-scorched-wastes.md	35	B1	strike only, no tell	nothing		sound	B163; B454
+Giant Dune Scorpion (LA4): attack Stinger Drop (kit B2)	game-plan/boss-cards/LA4-scorched-wastes.md	36	B2	tell and strike	sound	B164	sound of the kit family only	B444; B445
+Giant Dune Scorpion (LA4): attack Carapace Quake (kit B3)	game-plan/boss-cards/LA4-scorched-wastes.md	37	B3	strike only, no tell	nothing		sound	B168
+Giant Dune Scorpion (LA4): attack Twin Scuttle (stronger form) (kit B4)	game-plan/boss-cards/LA4-scorched-wastes.md	38	B4	no sound at all	nothing		nothing	
+Jackal Sun-Archer (LA4): attack Sun-Fan Volley (kit M1)	game-plan/boss-cards/LA4-scorched-wastes.md	64	M1	tell and strike	sound	B169	sound	B427
+Jackal Sun-Archer (LA4): attack Reflected Pursuit (kit M2)	game-plan/boss-cards/LA4-scorched-wastes.md	65	M2	no sound at all	nothing		nothing	
+Jackal Sun-Archer (LA4): attack Bronze Caltrop Vault (kit M3)	game-plan/boss-cards/LA4-scorched-wastes.md	66	M3	strike only, no tell	nothing		sound	B428
+Jackal Sun-Archer (LA4): attack Horizon Barrage (stronger form) (kit M4)	game-plan/boss-cards/LA4-scorched-wastes.md	67	M4	no sound at all	nothing		nothing	
+Cinder Dung-Roller (LA4): attack Cinder Clod Fling (kit Bo1)	game-plan/boss-cards/LA4-scorched-wastes.md	93	Bo1	tell and strike	sound	B175	sound	B176
+Cinder Dung-Roller (LA4): attack Blazing Sphere Bowl (kit Bo2)	game-plan/boss-cards/LA4-scorched-wastes.md	94	Bo2	tell and strike	sound of the kit family only	B438	sound	B443
+Cinder Dung-Roller (LA4): attack Buried Ember Ring (kit Bo3)	game-plan/boss-cards/LA4-scorched-wastes.md	95	Bo3	tell only	sound of the kit family only	B438	nothing	
+Cinder Dung-Roller (LA4): attack Magma Boulder (stronger form) (kit Bo4)	game-plan/boss-cards/LA4-scorched-wastes.md	96	Bo4	tell only	sound of the kit family only	B438	nothing	
+Great Roc (LA4): attack Desert Talon Dive (kit S1)	game-plan/boss-cards/LA4-scorched-wastes.md	122	S1	strike only, no tell	nothing		sound	B432
+Great Roc (LA4): attack Column Drum Drop (kit S2)	game-plan/boss-cards/LA4-scorched-wastes.md	123	S2	tell and strike	sound	B181	sound	B182
+Great Roc (LA4): attack Desert Eyrie Cry (kit S3)	game-plan/boss-cards/LA4-scorched-wastes.md	124	S3	tell only	sound	B185	nothing	
+Great Roc (LA4): attack Sun-Cross Dive (stronger form) (kit S4)	game-plan/boss-cards/LA4-scorched-wastes.md	125	S4	no sound at all	nothing		nothing	
+Sand-Khan of the Jackals (LA4): attack Outrider Summons (kit W1)	game-plan/boss-cards/LA4-scorched-wastes.md	151	W1	tell only	sound	B189	nothing	
+Sand-Khan of the Jackals (LA4): attack Sun-Disc Flare (kit W2)	game-plan/boss-cards/LA4-scorched-wastes.md	152	W2	tell only	sound	B191	nothing	
+Sand-Khan of the Jackals (LA4): attack Khopesh Hook (kit W3)	game-plan/boss-cards/LA4-scorched-wastes.md	153	W3	tell and strike	sound	B192	sound	B451
+Sand-Khan of the Jackals (LA4): attack Dune Phalanx (stronger form) (kit W4)	game-plan/boss-cards/LA4-scorched-wastes.md	154	W4	tell and strike	sound	B193	sound	B193
+Gold-Thief on a Sand Strider (LA4): attack Bronze Burr Spill (kit R1)	game-plan/boss-cards/LA4-scorched-wastes.md	180	R1	strike only, no tell	nothing		sound	B428
+Gold-Thief on a Sand Strider (LA4): attack Back-Saddle Knives (kit R2)	game-plan/boss-cards/LA4-scorched-wastes.md	181	R2	tell and strike	sound of the kit family only	B446	sound	B453
+Gold-Thief on a Sand Strider (LA4): attack Strider Snap-Charge (kit R3)	game-plan/boss-cards/LA4-scorched-wastes.md	182	R3	no sound at all	nothing		nothing	
+Gold-Thief on a Sand Strider (LA4): attack Sledge Tail-Whip (stronger form) (kit R4)	game-plan/boss-cards/LA4-scorched-wastes.md	183	R4	tell and strike	sound	B200	sound	B200
+Avalanche Ettin (LA5): attack Glacier Rush (kit B1)	game-plan/boss-cards/LA5-frostpeak-pass.md	22	B1	tell and strike	sound	B219; B565	sound of the kit family only	B454
+Avalanche Ettin (LA5): attack Pine-Trunk Slam (kit B2)	game-plan/boss-cards/LA5-frostpeak-pass.md	23	B2	tell and strike	sound	B614	sound	B445
+Avalanche Ettin (LA5): attack Snowslide Stomp (kit B3)	game-plan/boss-cards/LA5-frostpeak-pass.md	24	B3	tell and strike	sound	B219	sound	B221; B440
+Avalanche Ettin (LA5): attack Twin Avalanche (kit B4)	game-plan/boss-cards/LA5-frostpeak-pass.md	25	B4	tell only	sound	B565	nothing	
+Frostbow Draugr (LA5): attack Frost Fan (kit M1)	game-plan/boss-cards/LA5-frostpeak-pass.md	48	M1	tell and strike	sound of the kit family only	B431	sound	B427
+Frostbow Draugr (LA5): attack Rime Bead (kit M2)	game-plan/boss-cards/LA5-frostpeak-pass.md	49	M2	no sound at all	nothing		nothing	
+Frostbow Draugr (LA5): attack Hoarfrost Vault (kit M3)	game-plan/boss-cards/LA5-frostpeak-pass.md	50	M3	strike only, no tell	nothing		sound	B428
+Frostbow Draugr (LA5): attack Glacier Volley (kit M4)	game-plan/boss-cards/LA5-frostpeak-pass.md	51	M4	no sound at all	nothing		nothing	
+Icebound Mortarman (LA5): attack Frost Shell Lob (kit Bo1)	game-plan/boss-cards/LA5-frostpeak-pass.md	74	Bo1	tell and strike	sound of the kit family only	B438	sound	B226; B227
+Icebound Mortarman (LA5): attack Glacier Bowl (kit Bo2)	game-plan/boss-cards/LA5-frostpeak-pass.md	75	Bo2	tell and strike	sound	B615	sound	B443
+Icebound Mortarman (LA5): attack Rime-Mine Ring (kit Bo3)	game-plan/boss-cards/LA5-frostpeak-pass.md	76	Bo3	tell only	sound of the kit family only	B438	nothing	
+Icebound Mortarman (LA5): attack Glacial Keg (kit Bo4)	game-plan/boss-cards/LA5-frostpeak-pass.md	77	Bo4	tell only	sound	B567	nothing	
+Crag Wyvern Matriarch (LA5): attack Crag Swoop (kit S1)	game-plan/boss-cards/LA5-frostpeak-pass.md	100	S1	strike only, no tell	nothing		sound	B432
+Crag Wyvern Matriarch (LA5): attack Ice-Boulder Drop (kit S2)	game-plan/boss-cards/LA5-frostpeak-pass.md	101	S2	strike only, no tell	nothing		sound of the kit family only	B426; B433
+Crag Wyvern Matriarch (LA5): attack Glacial Breath and Call (kit S3)	game-plan/boss-cards/LA5-frostpeak-pass.md	102	S3	strike only, no tell	nothing		sound	B571
+Crag Wyvern Matriarch (LA5): attack Twin Crag Cross (kit S4)	game-plan/boss-cards/LA5-frostpeak-pass.md	103	S4	no sound at all	nothing		nothing	
+Mammoth Bull (LA5): attack Frost-Horn Muster (kit W1)	game-plan/boss-cards/LA5-frostpeak-pass.md	126	W1	tell only	sound	B233; B616	nothing	
+Mammoth Bull (LA5): attack Bull's Trumpet (kit W2)	game-plan/boss-cards/LA5-frostpeak-pass.md	127	W2	no sound at all	nothing		nothing	
+Mammoth Bull (LA5): attack Iron-Tusk Sweep (kit W3)	game-plan/boss-cards/LA5-frostpeak-pass.md	128	W3	tell and strike	sound	B574	sound	B572
+Mammoth Bull (LA5): attack Shieldwall March (kit W4)	game-plan/boss-cards/LA5-frostpeak-pass.md	129	W4	no sound at all	nothing		nothing	
+Draugr Sled-Robber (LA5): attack Ice-Caltrop Toss (kit R1)	game-plan/boss-cards/LA5-frostpeak-pass.md	153	R1	tell and strike	sound	B617	sound	B428
+Draugr Sled-Robber (LA5): attack Frost-Knife Fan (kit R2)	game-plan/boss-cards/LA5-frostpeak-pass.md	154	R2	tell and strike	sound	B446	sound	B453
+Draugr Sled-Robber (LA5): attack Sled-Horn Ram (kit R3)	game-plan/boss-cards/LA5-frostpeak-pass.md	155	R3	no sound at all	nothing		nothing	
+Draugr Sled-Robber (LA5): attack Runner Fishtail (kit R4)	game-plan/boss-cards/LA5-frostpeak-pass.md	156	R4	no sound at all	nothing		nothing	
+Basalt Behemoth (LA6): attack Magma Rush (kit B1)	game-plan/boss-cards/LA6-ashen-citadel.md	22	B1	tell and strike	sound	B581	sound of the kit family only	B454
+Basalt Behemoth (LA6): attack Column Crush (kit B2)	game-plan/boss-cards/LA6-ashen-citadel.md	23	B2	tell and strike	sound	B582	sound	B444
+Basalt Behemoth (LA6): attack Rift Stomp (kit B3)	game-plan/boss-cards/LA6-ashen-citadel.md	24	B3	tell and strike	sound	B583	sound	B440
+Basalt Behemoth (LA6): attack Twin Magma Rush (kit B4)	game-plan/boss-cards/LA6-ashen-citadel.md	25	B4	tell only	sound	B581	nothing	
+Ruin Arbalester (LA6): attack Slag Fan (kit M1)	game-plan/boss-cards/LA6-ashen-citadel.md	48	M1	tell and strike	sound	B431	sound	B253; B427
+Ruin Arbalester (LA6): attack Cinder Bead (kit M2)	game-plan/boss-cards/LA6-ashen-citadel.md	49	M2	no sound at all	nothing		nothing	
+Ruin Arbalester (LA6): attack Ember Vault (kit M3)	game-plan/boss-cards/LA6-ashen-citadel.md	50	M3	strike only, no tell	nothing		sound	B428
+Ruin Arbalester (LA6): attack Furnace Fan (kit M4)	game-plan/boss-cards/LA6-ashen-citadel.md	51	M4	no sound at all	nothing		nothing	
+Twin Forge-Wardens (LA6): attack Quad-Barrel Lob (kit Bo1)	game-plan/boss-cards/LA6-ashen-citadel.md	74	Bo1	tell and strike	sound of the kit family only	B438	sound	B585
+Twin Forge-Wardens (LA6): attack Ingot Bowl (kit Bo2)	game-plan/boss-cards/LA6-ashen-citadel.md	75	Bo2	tell and strike	sound	B586	sound	B257; B584; B585
+Twin Forge-Wardens (LA6): attack Slag-Vent Slam (kit Bo3)	game-plan/boss-cards/LA6-ashen-citadel.md	76	Bo3	tell and strike	sound	B258	sound	B257; B587
+Twin Forge-Wardens (LA6): attack Molten Crucible (kit Bo4)	game-plan/boss-cards/LA6-ashen-citadel.md	77	Bo4	tell only	sound of the kit family only	B438	nothing	
+Ember Wyrm (LA6): attack Cinder Swoop (kit S1)	game-plan/boss-cards/LA6-ashen-citadel.md	100	S1	strike only, no tell	nothing		sound	B432
+Ember Wyrm (LA6): attack Molten Slab Drop (kit S2)	game-plan/boss-cards/LA6-ashen-citadel.md	101	S2	strike only, no tell	nothing		sound	B433
+Ember Wyrm (LA6): attack Ash-Roost Call (kit S3)	game-plan/boss-cards/LA6-ashen-citadel.md	102	S3	no sound at all	nothing		nothing	
+Ember Wyrm (LA6): attack Twin Cinder Cross (kit S4)	game-plan/boss-cards/LA6-ashen-citadel.md	103	S4	no sound at all	nothing		nothing	
+Marshal of Ruin (LA6): attack Rift Muster (kit W1)	game-plan/boss-cards/LA6-ashen-citadel.md	126	W1	tell and strike	sound	B591	sound	B262
+Marshal of Ruin (LA6): attack Citadel Warcry (kit W2)	game-plan/boss-cards/LA6-ashen-citadel.md	127	W2	no sound at all	nothing		nothing	
+Marshal of Ruin (LA6): attack Ruin Cleave (kit W3)	game-plan/boss-cards/LA6-ashen-citadel.md	128	W3	tell and strike	sound	B593	sound	B451
+Marshal of Ruin (LA6): attack Ash-Guard Line (kit W4)	game-plan/boss-cards/LA6-ashen-citadel.md	129	W4	no sound at all	nothing		nothing	
+Ashen Tithe-Rider (LA6): attack Molten Tithe Spill (kit R1)	game-plan/boss-cards/LA6-ashen-citadel.md	152	R1	tell and strike	sound	B598	sound	B266
+Ashen Tithe-Rider (LA6): attack Slag-Knife Flick (kit R2)	game-plan/boss-cards/LA6-ashen-citadel.md	153	R2	tell and strike	sound	B446	sound of the kit family only	B453
+Ashen Tithe-Rider (LA6): attack Hound Gore (kit R3)	game-plan/boss-cards/LA6-ashen-citadel.md	154	R3	no sound at all	nothing		nothing	
+Ashen Tithe-Rider (LA6): attack Chest-Chain Whip (kit R4)	game-plan/boss-cards/LA6-ashen-citadel.md	155	R4	no sound at all	nothing		nothing	
+Briar Boggart (LA7): attack Breaker Charge (kit B1)	game-plan/boss-cards/LA7-gloaming-glade.md	47	B1	tell and strike	sound	B279; B280; B281	sound	B282; B454
+Briar Boggart (LA7): attack Overhead Smash (plants the stone) (kit B2)	game-plan/boss-cards/LA7-gloaming-glade.md	48	B2	tell and strike	sound	B602	sound	B283
+Briar Boggart (LA7): attack Quake Stomp (bare-handed) (kit B3)	game-plan/boss-cards/LA7-gloaming-glade.md	49	B3	strike only, no tell	nothing		sound	B601; B440
+Briar Boggart (LA7): attack Twin Charge (stronger form) (kit B4)	game-plan/boss-cards/LA7-gloaming-glade.md	50	B4	tell only	sound	B281	nothing	
+Lantern Courtier (LA7): attack Fan Volley (kit M1)	game-plan/boss-cards/LA7-gloaming-glade.md	75	M1	tell and strike	sound	B289	sound	B427
+Lantern Courtier (LA7): attack Lure Bolts (Tracking Burst) (kit M2)	game-plan/boss-cards/LA7-gloaming-glade.md	76	M2	strike only, no tell	nothing		sound	B291
+Lantern Courtier (LA7): attack Fall Back (through the vine arch) (kit M3)	game-plan/boss-cards/LA7-gloaming-glade.md	77	M3	strike only, no tell	nothing		sound	B293; B428
+Lantern Courtier (LA7): attack Bolt Wall (stronger form) (kit M4)	game-plan/boss-cards/LA7-gloaming-glade.md	78	M4	no sound at all	nothing		nothing	
+Spore Duchess (LA7): attack Cap Lob (Keg Lob) (kit Bo1)	game-plan/boss-cards/LA7-gloaming-glade.md	103	Bo1	tell and strike	sound	B299; B300	sound	B301
+Spore Duchess (LA7): attack Puffball Bowl (Fuse Roll) (kit Bo2)	game-plan/boss-cards/LA7-gloaming-glade.md	104	Bo2	tell and strike	sound	B604	sound	B603; B605
+Spore Duchess (LA7): attack Curtsey of Spores (Powder Ring) (kit Bo3)	game-plan/boss-cards/LA7-gloaming-glade.md	105	Bo3	tell and strike	sound	B304	sound	B605
+Spore Duchess (LA7): attack Great Cap (stronger form) (kit Bo4)	game-plan/boss-cards/LA7-gloaming-glade.md	106	Bo4	tell and strike	sound of the kit family only	B438	sound	B309
+Death's-Head Moth (LA7): attack Swoop (kit S1)	game-plan/boss-cards/LA7-gloaming-glade.md	131	S1	tell and strike	sound	B311	sound	B432
+Death's-Head Moth (LA7): attack Dust Ball (Block Drop) (kit S2)	game-plan/boss-cards/LA7-gloaming-glade.md	132	S2	tell and strike	sound	B312	sound	B313
+Death's-Head Moth (LA7): attack Rookery Call (kit S3)	game-plan/boss-cards/LA7-gloaming-glade.md	133	S3	tell and strike	sound	B606	sound	B315
+Death's-Head Moth (LA7): attack Cross Swoop (stronger form) (kit S4)	game-plan/boss-cards/LA7-gloaming-glade.md	134	S4	tell only	sound	B311	nothing	
+Hollow Herald (LA7): attack Call to Arms (kit W1)	game-plan/boss-cards/LA7-gloaming-glade.md	159	W1	tell only	sound	B320; B324	nothing	
+Hollow Herald (LA7): attack Rallying Roar (kit W2)	game-plan/boss-cards/LA7-gloaming-glade.md	160	W2	strike only, no tell	nothing		sound	B321
+Hollow Herald (LA7): attack Standard Reave (Scimitar Reave) (kit W3)	game-plan/boss-cards/LA7-gloaming-glade.md	161	W3	tell and strike	sound	B608	sound of the kit family only	B451
+Hollow Herald (LA7): attack Muster Line (stronger form) (kit W4)	game-plan/boss-cards/LA7-gloaming-glade.md	162	W4	no sound at all	nothing		nothing	
+Hob Horse-Thief (LA7): attack Burr Spill (Caltrop Spill) (kit R1)	game-plan/boss-cards/LA7-gloaming-glade.md	187	R1	tell and strike	sound	B609	sound	B428
+Hob Horse-Thief (LA7): attack Pin Flick (Knife Flick) (kit R2)	game-plan/boss-cards/LA7-gloaming-glade.md	188	R2	tell and strike	sound	B329; B446	sound	B453
+Hob Horse-Thief (LA7): attack Wheel and Rear (Wheel and Gore) (kit R3)	game-plan/boss-cards/LA7-gloaming-glade.md	189	R3	tell and strike	sound	B330	sound	B332
+Hob Horse-Thief (LA7): attack Coffer Swing (stronger form) (kit R4)	game-plan/boss-cards/LA7-gloaming-glade.md	190	R4	no sound at all	nothing		nothing	
+Gold-Seam Titan (LA8): attack Breaker Charge (kit B1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	50	B1	tell and strike	sound	B355	sound	B356
+Gold-Seam Titan (LA8): attack Overhead Smash (kit B2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	51	B2	strike only, no tell	nothing		sound	B444
+Gold-Seam Titan (LA8): attack Quake Stomp (Four Gaps) (kit B3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	52	B3	strike only, no tell	nothing		sound	B440
+Gold-Seam Titan (LA8): attack Twin Charge (stronger form) (kit B4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	53	B4	tell and strike	sound	B362	sound	B362
+Arbiter of Rays (LA8): attack Fan of Bearings (Fan Volley) (kit M1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	78	M1	tell and strike	sound	B363; B364	sound	B365
+Arbiter of Rays (LA8): attack Bearing Shots (Tracking Burst) (kit M2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	79	M2	strike only, no tell	nothing		sound	B366
+Arbiter of Rays (LA8): attack Fall Back (kit M3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	80	M3	strike only, no tell	nothing		sound	B367; B368
+Arbiter of Rays (LA8): attack Bolt Wall (stronger form) (kit M4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	81	M4	tell and strike	sound	B372	sound	B372
+Smoke-Chain Bearer (LA8): attack Coal Cast (Keg Lob) (kit Bo1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	106	Bo1	tell and strike	sound	B373	sound	B374
+Smoke-Chain Bearer (LA8): attack Censer Bowl (Fuse Roll) (kit Bo2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	107	Bo2	tell and strike	sound of the kit family only	B438	sound	B375; B443
+Smoke-Chain Bearer (LA8): attack Lattice (Powder Ring) (kit Bo3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	108	Bo3	tell only	sound	B379	nothing	
+Smoke-Chain Bearer (LA8): attack Great Censer (stronger form) (kit Bo4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	109	Bo4	tell and strike	sound	B382; B383	sound	B382; B383
+Seraph of the Long Watch (LA8): attack Clockwise Dive (Swoop) (kit S1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	135	S1	tell and strike	sound	B385	sound	B432
+Seraph of the Long Watch (LA8): attack Head Drop (Block Drop) (kit S2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	136	S2	strike only, no tell	nothing		sound	B426
+Seraph of the Long Watch (LA8): attack Rookery Call (kit S3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	137	S3	tell only	sound	B387	nothing	
+Seraph of the Long Watch (LA8): attack Cross Dive (stronger form) (kit S4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	138	S4	tell and strike	sound	B391	sound	B391
+Hierarch of the Host (LA8): attack Call to Arms (kit W1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	164	W1	tell only	sound	B392; B393; B394	nothing	
+Hierarch of the Host (LA8): attack Rallying Roar (kit W2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	165	W2	tell only	sound	B396	nothing	
+Hierarch of the Host (LA8): attack Mace Reave (Scimitar Reave) (kit W3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	166	W3	strike only, no tell	nothing		sound	B451
+Hierarch of the Host (LA8): attack Muster Line (stronger form) (kit W4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	167	W4	tell and strike	sound	B400	sound	B400
+Treasury Chariot (LA8): attack Nail Spill (Caltrop Spill) (kit R1)	game-plan/boss-cards/LA8-dawnreach-terrace.md	192	R1	strike only, no tell	nothing		sound	B428
+Treasury Chariot (LA8): attack Dart Throw (Knife Flick) (kit R2)	game-plan/boss-cards/LA8-dawnreach-terrace.md	193	R2	tell and strike	sound	B446	sound	B453
+Treasury Chariot (LA8): attack Leap the Rail (Wheel and Gore) (kit R3)	game-plan/boss-cards/LA8-dawnreach-terrace.md	194	R3	tell and strike	sound	B402	sound	B405
+Treasury Chariot (LA8): attack Coffer Flare (stronger form) (kit R4)	game-plan/boss-cards/LA8-dawnreach-terrace.md	195	R4	tell and strike	sound	B409	sound	B409

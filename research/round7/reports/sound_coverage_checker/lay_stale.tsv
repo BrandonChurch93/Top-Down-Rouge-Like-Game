@@ -1,0 +1,22 @@
+file_in_the_repo_at_5cf695e2	bytes_at_the_commit	against_the_lay	the_same_name_is_laid_at
+research/round7/reports/sound_plan_writer/.start_time	9	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	
+research/round7/reports/sound_plan_writer/BUDGET.txt	6678	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/BUDGET.txt
+research/round7/reports/sound_plan_writer/COUNTS.txt	2643	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/COUNTS.txt
+research/round7/reports/sound_plan_writer/LINT.txt	406	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	
+research/round7/reports/sound_plan_writer/MERGE-LOG.tsv	20	in the record of the lay	
+research/round7/reports/sound_plan_writer/ORDER.tsv	74	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/ORDER.tsv
+research/round7/reports/sound_plan_writer/SOUND-CHECK.txt	275	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	
+research/round7/reports/sound_plan_writer/SOUND.frame.md	21997	in the record of the lay	
+research/round7/reports/sound_plan_writer/SOUND.md	23066	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/SOUND.md
+research/round7/reports/sound_plan_writer/budget.json	2348	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/budget.json
+research/round7/reports/sound_plan_writer/budget.py	15866	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/budget.py
+research/round7/reports/sound_plan_writer/build.py	13254	in the record of the lay	
+research/round7/reports/sound_plan_writer/counts.json	1901	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/counts.json
+research/round7/reports/sound_plan_writer/counts.py	4978	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/counts.py
+research/round7/reports/sound_plan_writer/coverage.tsv	50	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/coverage.tsv
+research/round7/reports/sound_plan_writer/cues.tsv	86	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/cues.tsv
+research/round7/reports/sound_plan_writer/lib.py	4419	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/lib.py
+research/round7/reports/sound_plan_writer/music.tsv	36	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/music.tsv
+research/round7/reports/sound_plan_writer/rates.json	3949	NOT in the record of the lay: it stays in the repo as it stood at 5cf695e2 unless the commit removes it	game-plan/sound/rates.json
+research/round7/reports/sound_plan_writer/render.py	10544	in the record of the lay	
+research/round7/reports/sound_plan_writer/view.py	1256	in the record of the lay	

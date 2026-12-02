@@ -1,0 +1,50 @@
+COUNTS of slots.tsv (MEASURED by build_slots.py at 11:49 AM MT, Wed Dec 2, 2026)
+Sheet checked: events.at-start.tsv, 589 rows under one header (a copy of the reader sheet taken at the start).
+
+LA5: cards read 9 of 9 (whole, pose tables too)
+  reader rows checked: 56  (own rows 40, items of family rows 16, in 12 distinct family rows)
+  gap rows added: 22
+  verdicts as written: gap 22, length 5, move 14, move+length 3, move+reword 3, ok 21, reword 4, reword+length 6
+  verdicts by kind (a joined verdict counts once for each kind): ok 21, move 20, reword 13, length 14, gap 22
+  reader rows not ok: 35 of 56
+  death rows checked: 9; of them with verdict length: 9
+  by card (own rows / family items / gap rows):
+    Avalanche Ettin          4 / 2 / 4   gap 4, move 2, move+length 1, ok 2, reword+length 1
+    Frostbow Draugr          5 / 1 / 1   gap 1, move 3, ok 2, reword+length 1
+    Icebound Mortarman       5 / 2 / 5   gap 5, move 1, move+length 1, ok 3, reword 1, reword+length 1
+    Crag Wyvern Matriarch    4 / 2 / 2   gap 2, length 1, move+reword 2, ok 2, reword+length 1
+    Mammoth Bull             6 / 1 / 4   gap 4, ok 4, reword 2, reword+length 1
+    Draugr Sled-Robber       4 / 3 / 4   gap 4, length 1, move 1, move+reword 1, ok 4
+    Giant Frost Draugr       3 / 2 / 1   gap 1, length 1, move 1, move+length 1, ok 2
+    Giant Snow Stalker       3 / 3 / 1   gap 1, length 2, move 3, reword 1
+    Giant Glacial Ram        6 / 0 / 0   move 3, ok 2, reword+length 1
+  shared rows of the fight frame that name these cards, NOT checked (the task rules them out): 2 (boss enters from its edge marker; boss flinch)
+
+LA6: cards read 9 of 9 (whole, pose tables too)
+  reader rows checked: 54  (own rows 36, items of family rows 18, in 11 distinct family rows)
+  gap rows added: 22
+  verdicts as written: gap 22, length 7, move 10, move+length 5, move+reword 2, move+reword+length 1, ok 17, reword 7, reword+length 5
+  verdicts by kind (a joined verdict counts once for each kind): ok 17, move 18, reword 15, length 18, gap 22
+  reader rows not ok: 37 of 54
+  death rows checked: 9; of them with verdict length: 9
+  by card (own rows / family items / gap rows):
+    Basalt Behemoth          3 / 3 / 3   gap 3, length 1, move+length 1, ok 3, reword 1
+    Ruin Arbalester          4 / 2 / 1   gap 1, move 1, move+length 1, reword 2, reword+length 2
+    Twin Forge-Wardens       5 / 2 / 4   gap 4, length 1, move 2, move+length 1, ok 1, reword 1, reword+length 1
+    Ember Wyrm               3 / 3 / 4   gap 4, move+reword 1, ok 4, reword+length 1
+    Marshal of Ruin          4 / 2 / 4   gap 4, length 1, move 1, move+length 1, ok 3
+    Ashen Tithe-Rider        5 / 1 / 5   gap 5, move 1, ok 1, reword 3, reword+length 1
+    Giant Ash Thrall         2 / 3 / 1   gap 1, length 1, move+length 1, move+reword 1, ok 2
+    Giant Hellhound          5 / 1 / 0   length 2, move 3, ok 1
+    Giant Iron Juggernaut    5 / 1 / 0   length 1, move 2, move+reword+length 1, ok 2
+  shared rows of the fight frame that name these cards, NOT checked (the task rules them out): 2 (boss enters from its edge marker; boss flinch)
+
+Both lands together: slots.tsv rows 154 (reader rows checked 110, gap rows 44)
+Verdicts by kind, both lands: ok 38, move 38, reword 28, length 32, gap 44
+Reader rows of these cards missing from slots.tsv: 0 (must be 0)
+Problems found by the script: 0
+
+How a length was judged (PROPOSAL of the checker): a tell or a loop is held to the time the card or the kit gives,
+more than a third off is `length`; a landing sound may ring past its 0.1 to 0.2 s damage beat and is flagged only
+where it runs into the next event; a death is held to the 1.0 s fall and fade (ENEMIES-bosses.md line 223 and line 231).
+No ElevenLabs call was made. No credit was spent.

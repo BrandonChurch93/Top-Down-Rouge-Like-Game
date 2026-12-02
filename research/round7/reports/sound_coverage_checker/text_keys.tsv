@@ -1,0 +1,91 @@
+what	key	line_old_copy	line_at_commit	words_old_copy	words_at_commit	on_the_map	cue_ids	note
+a no-break space came, the words are the same	run.hud.level	106	107	`Level {run_level}`	`Level {run_level}`	named on the map	R007	
+new at the commit	run.teach.ride_point		115		`Point to ride`	not named on the map by its key, its words stand there	U003	
+a no-break space came, the words are the same	run.card.queue	136	138	`{from} of {to}`	`{from} of {to}`	not named on the map		
+a no-break space came, the words are the same	run.card.rank_change	145	147	`Rank {from} to {to}`	`Rank {from} to {to}`	not named on the map		
+a no-break space came, the words are the same	run.card.fallback_gold_text	155	156	`Gain {amount} gold.`	`Gain {amount} gold.`	not named on the map		
+a no-break space came, the words are the same	run.card.tool_skip_xp	161	162	`+{xp} XP`	`+{xp} XP`	named on the map	R012	
+new at the commit	run.card.tool_dim_hold		169		`No item to hold`	not named on the map		
+new at the commit	run.card.tool_dim_banish		170		`No item to banish`	not named on the map		
+new at the commit	run.card.tool_dim_skip		171		`No item to skip`	named on the map	U017	
+words changed	run.card.banish_new	171	175	`Remove {item} from choices for this run`	`Remove {item} from choices for this run.`	not named on the map		
+words changed	run.card.banish_carried	172	176	`Keep {item}, but it cannot gain more ranks from cards or chests this run`	`Keep {item}, but it cannot gain more ranks from cards or chests this run.`	not named on the map		
+a no-break space came, the words are the same	run.boss.phase	188	194	`Phase {phase} of {phases}`	`Phase {phase} of {phases}`	not named on the map		
+a no-break space came, the words are the same	run.chest.rank_change	207	213	`Rank {from} to {to}`	`Rank {from} to {to}`	not named on the map		
+a no-break space came, the words are the same	run.chest.choice_uses_evolve	214	220	`Uses {weapon} at rank 5. {relic} stays.`	`Uses {weapon} at rank 5. {relic} stays.`	not named on the map		
+a no-break space came, the words are the same	run.pause.item_rank	264	270	`Rank {rank}`	`Rank {rank}`	not named on the map		
+new at the commit	run.pause.item_evolved		271		`Evolved`	not named on the map		
+new at the commit	run.pause.item_fused		272		`Fused`	not named on the map		
+a no-break space came, the words are the same	run.pause.leave_end_desc	269	277	`You keep {amount} gold. No survival or clear bonuses.`	`You keep {amount} gold. No survival or clear bonuses.`	not named on the map		
+a no-break space came, the words are the same	run.pause.restart_desc	272	280	`You keep {amount} gold. No survival or clear bonuses.`	`You keep {amount} gold. No survival or clear bonuses.`	not named on the map		
+a no-break space came, the words are the same	run.pause.restart_kept	274	282	`Kept {amount} gold from the last run.`	`Kept {amount} gold from the last run.`	not named on the map		
+a no-break space came, the words are the same	run.revive.subline	277	285	`Rise with {pct}% health. Revives left this run: {n}`	`Rise with {pct}% health. Revives left this run: {n}`	not named on the map		
+a no-break space came, the words are the same	run.ctrl.lost_body	281	289	`Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.`	`Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.`	not named on the map		
+a no-break space came, the words are the same	run.result.damage_dps	295	303	`{dps} DPS`	`{dps} DPS`	not named on the map		
+a no-break space came, the words are the same	run.result.weapon_price	306	314	`Buy it in the Store or Loadout for {price} gold.`	`Buy it in the Store or Loadout for {price} gold.`	not named on the map		
+a no-break space came, the words are the same	run.result.achievement_moved	310	318	`{achievement}: {done} of {count}`	`{achievement}: {done} of {count}`	not named on the map		
+a no-break space came, the words are the same	run.defeat.ring_heading_lord	317	325	`{boss}, Phase {phase} of {phases}`	`{boss}, Phase {phase} of {phases}`	not named on the map		
+a no-break space came, the words are the same	menu.app.name	328	336	`Dusk Knight`	`Dusk Knight`	not named on the map		
+new at the commit	menu.main.packs		342		`PACKS`	named on the map	U010; U017	
+a no-break space came, the words are the same	menu.main.land_line	336	345	`{land} • Level {level}`	`{land} • Level {level}`	not named on the map		
+a no-break space came, the words are the same	menu.resume.level	341	350	`Level {level}`	`Level {level}`	not named on the map		
+a no-break space came, the words are the same	menu.abandon.body	360	369	`You keep {amount} gold. No survival or clear bonuses.`	`You keep {amount} gold. No survival or clear bonuses.`	not named on the map		
+a no-break space came, the words are the same	menu.abandon.receipt	361	370	`Run abandoned. {amount} gold kept.`	`Run abandoned. {amount} gold kept.`	named on the map	U020	
+a no-break space came, the words are the same	menu.save.import_newer	371	380	`This code is from a newer version of Dusk Knight. Update the game to use it. Your save has not changed.`	`This code is from a newer version of Dusk Knight. Update the game to use it. Your save has not changed.`	named on the map	U017	
+a no-break space came, the words are the same	menu.save.other_tab	384	393	`Dusk Knight is open in another tab`	`Dusk Knight is open in another tab`	named on the map	U017	
+a no-break space came, the words are the same	menu.map.lock_place	407	416	`{land} • Level 10`	`{land} • Level 10`	not named on the map		
+a no-break space came, the words are the same	menu.land.level	409	418	`LEVEL {level}`	`LEVEL {level}`	named on the map	U017; U032	
+a no-break space came, the words are the same	menu.upgrades.rank	469	478	`Rank {rank} of 5`	`Rank {rank} of 5`	named on the map	U022	
+a no-break space came, the words are the same	menu.upgrades.single_revive_desc	477	486	`A second life once in every run, in any fight, with {pct}% health.`	`A second life once in every run, in any fight, with {pct}% health.`	not named on the map		
+a no-break space came, the words are the same	menu.upgrades.refund_body	486	495	`You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.`	`You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.`	named on the map	U023	
+new at the commit	menu.packs.title		523		`PACKS`	named on the map	U010	
+new at the commit	menu.packs.contents		524		`IN THIS PACK`	not named on the map		
+new at the commit	menu.packs.owned		525		`Owned`	named on the map	U035	
+new at the commit	menu.packs.pending		526		`Pending`	named on the map	U017	
+new at the commit	menu.packs.unreachable		527		`Cannot reach the store.`	named on the map	U017	
+new at the commit	menu.packs.try_again		528		`TRY AGAIN`	named on the map	U008; U010	
+new at the commit	menu.packs.payments_off		529		`Purchases are turned off on this device.`	named on the map	U017	
+new at the commit	menu.packs.failed		530		`Purchase not completed.`	named on the map	U017	
+new at the commit	menu.packs.waiting		531		`Waiting for approval. The pack arrives when the purchase is approved.`	named on the map	U003	
+new at the commit	menu.packs.added		532		`{pack} added.`	named on the map	U035	
+new at the commit	menu.packs.removed		533		`{pack} is no longer owned and was removed.`	named on the map	U003	
+new at the commit	menu.packs.restore		534		`RESTORE PURCHASES`	named on the map	U003; U008; U010; U017; U035	
+new at the commit	menu.packs.restored		535		`Purchases restored.`	named on the map	U035	
+new at the commit	menu.packs.restore_none		536		`Nothing to restore.`	named on the map	U003	
+new at the commit	menu.packs.restore_failed		537		`Could not restore. Try again.`	named on the map	U017	
+new at the commit	menu.packs.kind_weapon		538		`WEAPON`	named on the map	U008	
+new at the commit	menu.packs.kind_armour		539		`ARMOUR`	named on the map	U008	
+new at the commit	menu.packs.kind_dye		540		`DYE`	named on the map	U008	
+new at the commit	menu.packs.kind_banner		541		`BANNER`	named on the map	U008	
+new at the commit	menu.packs.kind_card_frame		542		`CARD FRAME`	named on the map	U008	
+new at the commit	menu.packs.kind_horse_cloth		543		`HORSE CLOTH`	named on the map	U008	
+a no-break space came, the words are the same	menu.stable.trigger_2	534	564	`Stage 2: that weapon reaches rank 3.`	`Stage 2: that weapon reaches rank 3.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_3	535	565	`Stage 3: that weapon evolves. A fusion counts for both its elements.`	`Stage 3: that weapon evolves. A fusion counts for both its elements.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_fire	544	574	`Stage 1: carry a Fire weapon.`	`Stage 1: carry a Fire weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_storm	545	575	`Stage 1: carry a Storm weapon.`	`Stage 1: carry a Storm weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_steel	546	576	`Stage 1: carry a Steel weapon.`	`Stage 1: carry a Steel weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_blight	547	577	`Stage 1: carry a Blight weapon.`	`Stage 1: carry a Blight weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_frost	548	578	`Stage 1: carry a Frost weapon.`	`Stage 1: carry a Frost weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.stable.trigger_1_holy	549	579	`Stage 1: carry a Holy weapon.`	`Stage 1: carry a Holy weapon.`	not named on the map		
+a no-break space came, the words are the same	menu.codex.recipe_evolve	565	595	`{weapon} at rank 5 with {relic}`	`{weapon} at rank 5 with {relic}`	not named on the map		
+a no-break space came, the words are the same	menu.codex.recipe_fuse	566	596	`{weapon_a} and {weapon_b}, both at rank 5`	`{weapon_a} and {weapon_b}, both at rank 5`	not named on the map		
+a no-break space came, the words are the same	menu.codex.hint_evolve	567	597	`A weapon at rank 5 and its relic, at a chest.`	`A weapon at rank 5 and its relic, at a chest.`	not named on the map		
+a no-break space came, the words are the same	menu.codex.hint_fuse	568	598	`Two weapons at rank 5, at a chest.`	`Two weapons at rank 5, at a chest.`	not named on the map		
+a no-break space came, the words are the same	menu.codex.found_where	569	599	`Found on {land} • Level {level}`	`Found on {land} • Level {level}`	not named on the map		
+a no-break space came, the words are the same	menu.codex.rank_note	571	601	`Rank 5 and a chest`	`Rank 5 and a chest`	not named on the map		
+a no-break space came, the words are the same	menu.codex.bestiary_count	578	608	`{met} of {met_total} met`	`{met} of {met_total} met`	not named on the map		
+a no-break space came, the words are the same	menu.codex.phases	580	610	`Phase {phase} of {phases}`	`Phase {phase} of {phases}`	not named on the map		
+a no-break space came, the words are the same	menu.achievements.count	592	622	`{granted} of {total}`	`{granted} of {total}`	not named on the map		
+new at the commit	menu.settings.restore		681		`RESTORE PURCHASES`	named on the map	U010; U017	
+a no-break space came, the words are the same	menu.settings.choice.delay_s	687	718	`{s} s`	`{s} s`	not named on the map		
+a no-break space came, the words are the same	card.stat.arc	746	777	`Arc +{deg} degrees`	`Arc +{deg} degrees`	not named on the map		
+a no-break space came, the words are the same	card.stat.root	756	787	`Root +{s} s`	`Root +{s} s`	not named on the map		
+a no-break space came, the words are the same	card.stat.bleed	757	788	`Bleed +{s} s`	`Bleed +{s} s`	not named on the map		
+a no-break space came, the words are the same	card.stat.rot	758	789	`Rot +{s} s`	`Rot +{s} s`	not named on the map		
+a no-break space came, the words are the same	card.stat.lasts	760	791	`Lasts +{s} s`	`Lasts +{s} s`	not named on the map		
+a no-break space came, the words are the same	card.stat.couch_time	761	792	`Couches {s} s sooner`	`Couches {s} s sooner`	not named on the map		
+a no-break space came, the words are the same	card.stat.recharge	762	793	`Shield back {s} s sooner`	`Shield back {s} s sooner`	not named on the map		
+a no-break space came, the words are the same	card.relic.trolls_heart.mend	939	970	`Heal {s} health a second`	`Heal {s} health a second`	not named on the map		
+a no-break space came, the words are the same	card.mutation.stage	954	985	`Stage {n} of 3`	`Stage {n} of 3`	not named on the map		
+a no-break space came, the words are the same	achievement.progress	998	1029	`{done} of {count}`	`{done} of {count}`	not named on the map		
+gone at the commit	run.card.partner_none	149		`Does not evolve`		not named on the map		

@@ -1,0 +1,57 @@
+COUNTS.txt: made by counts.py from cues.tsv, music.tsv and coverage.tsv.
+
+1. Cues and takes by group and tier (music tracks counted apart in the last line)
+       group                                               cues takes | must        should      could      
+   M   Knight and mount                                      22    35 | 4 / 4       13 / 15     5 / 16     
+   W   Weapons                                               79   198 | 29 / 85     38 / 98     12 / 15    
+   X   Mutations, relics and other effects on the rider      24    46 | 0 / 0       22 / 42     2 / 4      
+   E   Regular enemies                                      105   260 | 47 / 125    52 / 124    6 / 11     
+   L   Elites                                                81   122 | 69 / 103    11 / 18     1 / 1      
+   B   Bosses and giants                                    696   867 | 414 / 490   277 / 367   5 / 10     
+   D   Lords                                                170   207 | 90 / 90     69 / 98     11 / 19    
+   P   Pickups                                               14    25 | 4 / 10      8 / 13      2 / 2      
+   U   Interface                                             35    58 | 17 / 28     17 / 29     1 / 1      
+   R   Cards, chests, rewards and milestones                 32    35 | 14 / 17     11 / 11     7 / 7      
+   A   Ambience of a place                                   65   104 | 29 / 39     17 / 36     19 / 29    
+   S   The boss warning: war horns and drum                   9     9 | 9 / 9       0 / 0       0 / 0      
+       all sound effects (cues / takes in each tier)       1332  1966 | 726 / 1000  535 / 851   71 / 115   
+   S   music tracks (in music.tsv)                           18    18 | 11          3           4          
+   S   stingers (on the music line, in music.tsv)             6     6 | 3           2           1          
+
+   loops: 66; one-shots: 1266; cues that continue a cue of the Nov 27 list: 344; cues with no reader row (added by the writer): 9
+   Takes are counted here in the tier of their cue. BUDGET.txt section 2 counts a take in the tier in which it is
+   bought (takes 4 and up of a must cue are bought in should).
+   Not so a set of surfaces (the rows of SETS.tsv: B001, seven walls; M010, six grounds): it is bought whole in
+   the tier of its row. Each take is the only take of its surface, so it is a first take and not a further
+   take (rulings of Project Planner, Dec 2, 12:52 PM and 1:07 PM). Both counts are right.
+   Rows of the music list that continue a cue of the Nov 27 list, not counted above: 4.
+
+2. Things in the plan that make sound, by group (coverage.tsv)
+       group                                               events  members   things   by rule  left out   no cue
+   M   Knight and mount                                        26       35       61         0         0        0
+   W   Weapons                                                 81      231      312         0         0        0
+   X   Mutations, relics and other effects on the rider        27       30       57         0         0        0
+   E   Regular enemies                                        116      460      576         0         4        0
+   L   Elites                                                 100       46      146         1         0        0
+   B   Bosses and giants                                      749      366     1115        16         0        0
+   D   Lords                                                  175      270      445         0         0        0
+   P   Pickups                                                 14       12       26         0         0        0
+   U   Interface                                              108      736      844        42        21        0
+   R   Cards, chests, rewards and milestones                   74      329      403         2         3        0
+   A   Ambience of a place                                     67        5       72         0         1        0
+   S   The boss warning: war horns and drum                    61      130      191        63         0        0
+       all                                                   1598     2650     4248       124        29        0
+   by rule = a thing answered by a rule of play in SOUND.md section 5 and no sound file (for example: the sound stops when the app goes to the background);
+   left out = a reader row the writer did not turn into a sound, with the reason in coverage.tsv;
+   no cue = a fault.
+
+3. Reader rows by reader
+   WPN  weapon_sound_reader             95
+   RID  rider_sound_reader             105
+   ENM  enemy_sound_reader             133
+   ELB  elite_boss_sound_reader        832
+   LRD  lord_sound_reader              178
+   LND  land_sound_reader              111
+   RUN  run_screen_sound_reader         59
+   MNU  menu_sound_reader               57
+   STO  store_sound_reader              27

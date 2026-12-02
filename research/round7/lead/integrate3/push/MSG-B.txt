@@ -1,0 +1,28 @@
+Plan: the final assembly, rows LR478 to LR517, stores and pack pages
+
+- game-plan/LEAD-RULINGS.md: the rows LR478 to LR517 under a head of
+  their own. Fourteen long rows stand whole as files in
+  game-plan/rulings/, and the table keeps a summary of each.
+- The rulings on the composed screens, the kit painted again, the
+  words, the stores, the window rule and the pack pages are written
+  into the files they change: 396 edits (the layout writers' lists and
+  the text tools builder's 330, the stores 27, the plan record 39).
+- New: game-plan/STORES.md, game-plan/PACKS.md and
+  references/ROUND6-ENTRIES.NOTE.md.
+- PLAN.md, README.md and game-plan/README.md: Brandon's words from the
+  evening of Nov 30 to Dec 2, 2026, and what they settle.
+- Quotation marks are kept for Brandon's own words; any other string
+  given word for word stands in code marks.
+  research/round5/audit-scripts/verify_quotes.py no longer reads the
+  marks inside code.
+
+Checks on this state: verify_quotes.py, style_check.py and the six
+checks of game-plan/model/ exit 0. The record is
+research/round7/reports/plan_assembler/REPORT-3.md, which follows with
+the round's last records. The plan lines the new rows cite are those of
+commit ec5d0c94.
+
+game-plan/SOUND.md, which PLAN.md names, follows in a commit of its
+own.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

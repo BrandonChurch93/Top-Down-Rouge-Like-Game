@@ -1,0 +1,56 @@
+COUNTS for events.tsv, land_sound_reader. MEASURED by counts.py at 11:17 AM Mountain Time, Dec 2, 2026.
+
+Form checks
+  header is the 16 columns in order: True
+  every row has 16 cells: True
+  all bytes ASCII: True
+  double quote marks in file: 16 (2 allowed per row that quotes Brandon)
+  rows quoting Brandon: 8
+  em or en dash: 0
+  row numbers run 1 to N with no gap: True
+  group is A or S in every row: True
+  how_often is one of the six in every row: True
+  loop is loop or one-shot in every row: True
+  variants is 1 to 3 in every row: True
+  tier is must, should or could in every row: True
+  length_s is a number in every row: True
+  plan_says_sound starts yes or is no: True
+  shares_cue_with points only at my rows: True
+  no empty event, plan_ref, when or sounds_like: True
+
+Rows: 111
+Rows by group
+  A                63
+  S                48
+Rows by tier
+  must             52
+  should           38
+  could            21
+Rows by how_often
+  constant         24
+  many per second  0
+  per second       0
+  per minute       35
+  per run          37
+  rare             15
+Rows by loop
+  loop             27
+  one-shot         84
+Rows by group and tier
+  A  must 13  should 33  could 17
+  S  must 39  should 5  could 4
+Family rows (members cell filled): 11
+Names in all members cells: 81
+Rows where the plan says sound (yes): 31
+Rows with an old Nov 27 cue: 39
+Rows that need no new audio (a change made in code): 8
+Rows that reuse the audio of another of my rows (not a code row): 1
+Rows that need audio made: 102
+Takes to make if every row is made with all its variants: 142
+Music tracks of 60 s or more (group S), loop or one-shot: 14 total seconds 1500
+  music tracks tier must: 10, total seconds 1170
+  music tracks tier should: 2, total seconds 150
+  music tracks tier could: 2, total seconds 180
+Music loops needing audio (group S, loop): 13 total seconds 1410
+Ambience loops needing audio (group A, loop): 13 total seconds 305
+Short one-shots that need audio (music tracks left out): 75 seconds of one take each 118.75 seconds with all variants 161.8

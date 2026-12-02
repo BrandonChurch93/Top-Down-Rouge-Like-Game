@@ -1,0 +1,29 @@
+# rows whose first take is made in the first batch: every sound of the first minute of a run in land 1
+# (lead, 11:42 AM). budget.py adds one sound of each group that has none here.
+RID:1 | the gallop
+RID:12 | the knight is hit
+WPN:1 | the starting weapon that is owned: the Greatsword (`BALANCE.md` line 428)
+WPN:61 | its hit on a body
+RID:54 | the gem
+RUN:26 | the level up and the hand
+RUN:27 | a card of the hand is chosen
+LND:1 | the bed of land 1
+LND:72 | the war horn of land 1
+LND:80 | the warning drum
+RUN:58 | a run begins
+MNU:2 | a button of the Title: the gold primary button
+MNU:3 | a button of the Title and of the pause: the iron button
+MNU:11 | Back
+RUN:11 | the pause opens
+RUN:12 | the pause closes
+ENM:1 | a body of land 1 struck or falling: A body of leather, cloth and light iron is struck
+ENM:2 | a body of land 1 struck or falling: A body of leather, cloth and light iron falls
+ENM:3 | a body of land 1 struck or falling: A body of plate and heavy iron is struck
+ENM:4 | a body of land 1 struck or falling: A body of plate and heavy iron falls
+ENM:5 | a body of land 1 struck or falling: A body of fur, feather and hide is struck
+ENM:6 | a body of land 1 struck or falling: A body of fur, feather and hide falls
+ENM:7 | a body of land 1 struck or falling: A body of stone, marble and bronze is struck
+ENM:8 | a body of land 1 struck or falling: A body of stone, marble and bronze falls
+ELB:1 | one sound of the elites: their shared arrival (lead, 11:51 AM)
+ELB:115 | one sound of the bosses: a tell of the first boss of land 1, the Siege-Breaker Ogre's snort before its Breaker Charge (lead, 11:51 AM: a tell; its signature, Wrong Foot, has no tell on the card)
+LRD:18 | one sound of the lords: the entrance of the lord of land 1 (lead, 11:51 AM)

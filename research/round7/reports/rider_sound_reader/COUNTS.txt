@@ -1,0 +1,41 @@
+COUNTS for events.tsv, rider_sound_reader. Made by counts.py at 11:21 AM Mountain Time, Dec 2, 2026.
+Every number here is MEASURED by this script from events.tsv.
+
+Rows (sound events): 105
+
+Rows by group
+  M                26
+  X                27
+  P                14
+  U                4
+  R                34
+  total            105
+
+Rows by tier
+  must             18
+  should           64
+  could            23
+  total            105
+
+Rows by how_often
+  constant         7
+  many per second  7
+  per second       5
+  per minute       21
+  per run          57
+  rare             8
+  total            105
+
+Family rows (rows with a members cell): 20
+Names in all members cells: 85
+
+Rows that share another row's cue (no new sound): 6
+Rows that need a sound of their own: 99
+Takes asked for on rows with a sound of their own (sum of variants): 135
+  must   rows  18, takes  22, seconds for one take of each  17.92, seconds for all takes  18.46
+  should rows  61, takes  84, seconds for one take of each  57.45, seconds for all takes  67.90
+  could  rows  20, takes  29, seconds for one take of each  13.50, seconds for all takes  17.15
+Loops among rows with a sound of their own: 10
+Rows where the plan itself says sound (plan_says_sound starts with yes): 32
+Rows with an old_cue from the Nov 27 list: 45
+Rows whose note says they are from another reader's ground: 7

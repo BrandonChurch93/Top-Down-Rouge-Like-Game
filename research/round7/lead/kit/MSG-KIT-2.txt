@@ -1,0 +1,5 @@
+Kit: record the commit that laid it
+
+kit/PROGRESS.md and config/showcase.json name the commit of the kit.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

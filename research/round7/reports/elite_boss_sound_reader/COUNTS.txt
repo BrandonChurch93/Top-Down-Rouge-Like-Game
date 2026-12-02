@@ -1,0 +1,104 @@
+COUNTS for events.tsv (elite_boss_sound_reader). MEASURED by counts.py at 12:11 PM, Wed Dec 2, 2026 Mountain Time.
+rows in all: 832
+rows by group:
+  B                  745
+  L                  87
+rows by tier:
+  could              10
+  must               506
+  should             316
+rows by how_often:
+  constant           1
+  many per second    4
+  per minute         636
+  per run            136
+  per second         54
+  rare               1
+rows by loop:
+  loop               40
+  one-shot           792
+rows by group and tier:
+  B could            8
+  B must             435
+  B should           302
+  L could            2
+  L must             71
+  L should           14
+rows by plan_says_sound:
+  no                 294
+  yes                538
+family rows (members cell not blank): 73
+  of them group L: 5, group B: 68
+names in all members cells: 408
+group B, the 72 cards and their Sounds needed items:
+  cards read by script: 72
+  items on the 72 Sounds needed lines: 545
+  items with a row of their own (kind own): 439
+  items held in a members cell of a family row (kind shared): 106
+  items covered: 545 of 545
+  own rows in all: 660 (439 from the lines, 221 added for a moment the line leaves out)
+    added rows: 32 deaths, 40 openings (own winded sound), 136 moments found by the four checkers, 13 other
+    of the other added rows, 10 are sounds a Flinch pose names (lead ruling 5 of 11:51 AM)
+    of the checker rows, 35 make no new sound (0 takes counted): 23 reuse a family row (shares_cue_with filled), 12 reuse another take the checker names
+    checker rows that make a new sound: 101 (must 61, should 40; lead ruling 3 of 11:51 AM)
+  opening sound of its own: 40 added rows, 32 cards with an item of the line on the opening (72 cards in all; build_events.py stops if a card has neither)
+the four checkers (slots.tsv files read at build time):
+  la1_la2_boss_sound_checker   190 rows
+  la3_la4_boss_sound_checker   171 rows
+  la5_la6_boss_sound_checker   154 rows
+  la7_la8_boss_sound_checker   200 rows
+  family members kept with a checker note                 9
+  family members moved to a row of their own              24
+  family members ok                                       97
+  gap rows added                                          136
+  gap rows that reuse a family row                        23
+  gap rows that reuse another take (no new sound)         12
+  own rows changed                                        266
+  own rows ok                                             183
+  own rows: length                                        119
+  own rows: move                                          127
+  own rows: reword                                        135
+  slots rows I could not match to a row: 0
+  opening rows of mine removed because a checker put an item of the line on the opening: 4
+  death rows of bodies: 72; at 1.0 s: 72; at another length: 0 (lead ruling 1 of 11:51 AM; ENEMIES-bosses.md line 231)
+  slots rows by land: LA1 104, LA2 86, LA3 72, LA4 99, LA5 78, LA6 76, LA7 101, LA8 99
+the checkers by land (their slots.tsv, counted by build_events.py into build_report.json):
+  LA1: slots rows 104 = reader rows checked 90 (ok 54, not ok 36: move 20, reword 16, length 12) + gap rows 14
+  LA2: slots rows 86 = reader rows checked 57 (ok 25, not ok 32: move 16, reword 24, length 13) + gap rows 29
+  LA3: slots rows 72 = reader rows checked 59 (ok 23, not ok 36: move 16, reword 23, length 15) + gap rows 13
+  LA4: slots rows 99 = reader rows checked 85 (ok 51, not ok 34: move 7, reword 22, length 16) + gap rows 14
+  LA5: slots rows 78 = reader rows checked 56 (ok 21, not ok 35: move 20, reword 13, length 14) + gap rows 22
+  LA6: slots rows 76 = reader rows checked 54 (ok 17, not ok 37: move 18, reword 15, length 18) + gap rows 22
+  LA7: slots rows 101 = reader rows checked 90 (ok 43, not ok 47: move 26, reword 22, length 19) + gap rows 11
+  LA8: slots rows 99 = reader rows checked 88 (ok 46, not ok 42: move 19, reword 21, length 19) + gap rows 11
+  all eight lands: slots rows 715 = reader rows checked 579 (ok 280, not ok 299: move 142, reword 156, length 126) + gap rows 136; cards read whole 72
+  (one row can carry two or three of move, reword, length, so they add up to more than not ok)
+lead rulings of 11:51 AM and 11:59 AM:
+  the way in, 72 Entry lines classed by eye (src/entry_class.txt): through the wall 46, from above 8, out of the ground 8, its own 10
+    cards of class its own with no entry prop among their items: 2: Hollow Sentinel (LA2); Giant Snow Stalker (LA5); each now has an entry row of its own (lead ruling 4 of 12:08 PM): 2 rows
+    takes of the entry cue out of the ground: 2 (the second is for land 3, lead ruling 3 of 12:08 PM)
+  entry props (an item of the card that its Entry line draws): 47, all in the entry rows; 20 of them are also a tell later
+  flinch: cards whose Flinch pose names a sound, outside land 4: 18; layered from an item of the card 8; rows of their own 10
+  kit family rows (an inherited attack sounds as the kit says): 17 rows, 29 member names; 15 of the 32 kit and inherited tells have no card left without a tell
+    cards whose own row plays over the kit sound: 2: Mammoth Bull (LA5); Marshal of Ruin (LA6)
+  points of the la1_la2 checker ruled at 11:59 AM and applied: 3
+lead ruling 1 of 12:08 PM, strikes (the 192 kit attack rows of the 48 boss cards, list of sound_coverage_checker):
+  attack rows with no strike row before: 65
+  kinds of blow named from the kit Strike lines (src/kit_strikes.txt): 10; kind rows added: 9; kinds with no member and so no row: smash
+  takes added: 18; seconds added: 13.0
+  of the 65: served by a kind row 40; B4 and S4 served by the B1 or S1 strike at 0 takes 10; helper calls (W1, W4, S3) with no strike sound 15; left 0
+  kit strike rows in the sheet: 12 (9 make a sound, 3 make none and count 0 takes)
+  when cells given the words tell of and the kit code at their end, for the coverage checker: 31
+  the 192 kit attack rows of the 48 boss cards (list of sound_coverage_checker, matched by attack_cover.py): attack rows: 192; with no tell row: 0; with no row at all: 0; with no strike row: 0
+  family rows of shared items: 32
+  shared fight frame rows (no card item): 24
+  own rows by tier: could 2, must 392, should 266
+group L:
+  elite move tell rows: 32; elite move strike rows: 32; other L rows: 23
+rows that reuse another row (shares_cue_with not blank): 28
+takes asked for (sum of variants; a row whose note says Takes in this row: N counts N; a row that reuses another take counts 0): 1018
+  rows with a stated number of takes: row 88 8; row 92 8; row 94 7
+seconds of sound if every take is made (sum of length_s times takes): 961.5
+  tier must   rows 506, takes 597, seconds 548.5
+  tier should rows 316, takes 406, seconds 394.6
+  tier could  rows 10, takes 15, seconds 18.4

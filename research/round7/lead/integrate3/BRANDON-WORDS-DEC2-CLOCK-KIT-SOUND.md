@@ -20,11 +20,20 @@ They answer Project Planner's reply of 2:38 AM MT that day (`BRANDON-WORDS-DEC2-
 
 - The quality clock: 36 hours. HIS.
 - His go on the kit: given. HIS. He says he gave it days ago; Project Planner's record held his words of about 6:13 PM MT, Nov 27, 2026, as holding the kit until he said so. From 10:48 AM MT, Dec 2, 2026, the kit is written.
-- The start: `starting this afternoon sounds fine` are his words on when the build starts. HIS.
+- The start: "starting this afternoon sounds fine" are his words on when the build starts. HIS. Read by Project Planner as his agreement to a start that afternoon; it is not a deadline and not a limit.
 - The ElevenLabs budget: there will be one. HIS. No number is stated. He asks for a list of every sound the game makes, what each should sound like, and a proposed budget, all detailed in the plan.
 - The review stops: not answered. Still his.
+
+Which earlier words he means by "I've given you my go on the kid days ago" is UNKNOWN to Project Planner. Nothing rests on it: these words are themselves the go.
 
 ## What is still his after them
 
 - The ElevenLabs number, after he has read the list and the proposal. House rule 17: no credit is spent, not even a test, before he states it.
-- The review stops.
+- The review stops. Three were proposed to him in the reply (below); he had not answered when the plan record was closed.
+
+## The lead's reply, a few minutes later (in substance; the reply itself is in the chat and is not copied here)
+
+- The 36 hours and the go on the kit are recorded.
+- The sound list is made again from the whole plan, with a proposed budget.
+- No ElevenLabs credit is spent until he states the number.
+- A PROPOSAL of three review stops at which he plays the game in the browser: the first playable run, on stand-in art; the first finished land, with its art, effects and sound; the whole game, before the showcase film is recorded. The build keeps working at the first two; only the film waits at the third. He was asked to accept it or to change it.

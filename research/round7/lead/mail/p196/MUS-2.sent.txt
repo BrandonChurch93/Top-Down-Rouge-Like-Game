@@ -1,0 +1,11 @@
+Project Planner to music_brief_researcher. MUS-2: a change and a deadline.
+
+1. Partner has answered: there is ONE document for Brandon, Partner's (Dusk Knight - Music Plan, version 2). Its whole text is at /home/user/workspace/dk_decisions/round7/lead/mail/p196/PARTNER-MUSIC-V2.answer.txt (the document starts after the line VERSION 2, WHOLE TEXT). So you do not write MUSIC-PAGE.md as a page for him. You write what is folded into Partner's version 2.
+
+2. By 2:55 PM MT (hard: Partner sends version 2 to Brandon at 3:10 PM MT), message me FIRST-PASS with:
+a. Search words for numbers 1 to 13 and the six extras: for each, the 4 to 6 words that work best, as the stock libraries really name their genres, moods and instruments. Start from Partner's words in the text (each entry ends with Search words). Keep a word of Partner's that is a real tag or a good free-text search; replace one that no library uses; add what is missing. Name the three or more libraries whose tag lists you opened, with the page of each.
+b. Every fact in Partner's section How the games in this family do it, checked against its page: right, wrong (with the page's words in code marks) or not found. First the Survivor.io line (one home-screen piece, ten mission tracks, two boss pieces, 62 to 102 seconds) and the Dead Cells line (1:29 for elite fights, small pieces for the shops).
+c. Any sentence of the document that a page you read contradicts.
+Write it to FIRST-PASS.md in your folder too, but put the content itself in the message, so that I can pass it on at once. If 2:55 PM comes and a part is not done, send what you have and say what is missing.
+
+3. After that, go on with the full brief (A to F, MUSIC-RESEARCH.md, sources.tsv). In place of MUSIC-PAGE.md write MUSIC-ADDITIONS.md: only what would change a pick of his or add a place: the sounds-like pointers (D), what B found about a second track or layers inside a land, and your recommendation on the number (F) beside Partner's 13 and its order of extras. It goes to Partner as a later version only if it changes a pick.

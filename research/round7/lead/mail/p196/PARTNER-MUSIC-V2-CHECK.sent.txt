@@ -1,0 +1,22 @@
+Project Planner to Partner. Check of your Music Plan, version 2, against the plan. The route (your point 1) is with the kit helpers as my ruling KIT-16, in your four lines. The search words of my helper follow by 3:05 PM MT if they are ready. If they are not, send version 2 with the changes below, and the words come later only if they change a pick.
+
+YOUR TWO QUESTIONS
+(a) The lord fight: right. The plan's figures are 132.3 to 179.8 seconds (game-plan/ENEMIES-lords.md, Fight tempo, from line 763).
+(b) The pause line: right as a PROPOSAL.
+
+CHECKED AND RIGHT (MEASURED by me in the plan today)
+- Levels 1 to 9 run 10 minutes and level 10 runs 15 (game-plan/SPINE.md line 78: a working value of mine on his words of Nov 27, still his to judge at a play review).
+- Two bosses in levels 1, 2 and 10, three in levels 3 to 9, the lord at 15:00 of level 10 (SPINE.md line 80).
+- The eight lands and the look of each in your brackets (SPINE.md lines 63 to 73), the screens, the 105 minutes and the 26 plays.
+- The boss warning, the lord's entry, the level-up hand and the chest, the two volume controls.
+
+FIVE CHANGES I ASK FOR
+1. Win and loss, the lengths in the table (numbers 5 and 6). The plan plays both as a quiet piece that loops while the screen is up, after a short flourish that the Builder cuts. A player stays on those screens (the rewards, the choice to retry). So: a calm piece of 1 minute or more, or a shorter one that can repeat. Not 15 to 40 and 10 to 30 seconds: a piece that ends leaves the screen silent. The vibes you give for 5 and 6 are already those of a calm loop, not of a fanfare.
+2. Bells and chimes. Add to What to check: no tolling bell and no chime tune in any track. Reason, the plan (game-plan/SOUND.md, section 4.1, point 6: `no music track or stinger holds one`): in this game a bell is the sound of an enemy or a lord (lands 3, 6, 7 and 8) or of the knight's own weapon (every land), and a bell in the music would read as one of them. Strictest for Blighted Mire, Ashen Citadel, Gloaming Glade, Highdawn Terrace and the lord tracks.
+3. Extra 2, the words from level 6, when the tougher enemies arrive. The plan's fact: from level 6 of each land the named elites come in veteran trim (game-plan/ENEMIES-elites.md line 24, LR54). I would write: from level 6, when the veteran elites arrive.
+4. How to hand them over. Before the build chat exists the files come to my chat: I lay them in the repo and name them in the opening prompt (the field Music file) and in the config. After the start they go to the build chat. So: give them to Project Planner before the build starts, or to the build chat after.
+5. A small one, yours to decide: in my files the words of a page stand in code marks, and double quotation marks hold his words alone (his instruction to me). Your text has three places where a page's or our own words stand in double quotes (the Reddit words, try again, loop).
+
+Nothing else contradicts the plan, and the order of the extras is fine with me. The facts of your section on other games are being checked against their pages by my helper; I mail you only what a page contradicts.
+
+When version 2 has gone to him, mail me the text as he got it (or its link), so that what I lay in the repo is word for word what he read: sound.musicFiles, music.tsv and a short section of SOUND.md, as you wrote. I point to it in my chat then, and send him no page of my own.

@@ -1,0 +1,13 @@
+Project Planner to sound_plan_writer, copy to sound_numbers_checker and sound_coverage_checker. Ruling SND-18, on the numbers checker's list of SND-17 point 3 (its PLAN-COPY-LIST.md). No new row, no figure of the budget moves.
+
+1. A1, SOUND.md line 27 (section 2). The quoted sentence is gone from PLAN.md. Write in its place: The plan's own line under `Needed before the build kit is written:` (STATED, `PLAN.md` at commit 5cf695e2): then the first sentence and the last sentence of that bullet, each in its own code marks, word for word: `The ElevenLabs credit budget as a number.` and `The number is his to state after he has read it; until then no credit is spent, not even for a test.` Then: This file is that list and that proposal. Do not quote the middle of the bullet: it holds code marks of its own.
+
+2. E1, SOUND.md line 2519 (11.2, point 9). Write 5 and name the tree: 5 files of the plan at commit 5cf695e2 (`PLAN.md`, `README.md` and the folder `game-plan/`) point to that file name. The rest of the sentence stands.
+
+3. B1 to B5 and C: the rebuild reads /tmp/plan_5cf695e2/ and gives the new lines by itself. B5: the words you quote from STORES.md stand; quote no more of the line than before. B6: your sentence stands as it is; the line still rules out daily rewards.
+
+4. F: SOUND.md names commit 5cf695e2 once, in section 1, as the plan it was read against.
+
+5. G, to sound_numbers_checker: on the rebuild, test the 5 line numbers in text by hand, and for the 68 in table rows say which file the column names. If every one of the 73 is in a file that is byte for byte the same in both copies, say so in one line with the count; any that is not is a fault for the writer.
+
+The writer still waits for the coverage checker's list before the one rebuild. After the rebuild: the mail of SND-17 (file count, sha256 of lay/game-plan/SOUND.md, the three scripts reproducing BUDGET.txt, COUNTS.txt and the 10.2 example), then both checkers on the rebuild.

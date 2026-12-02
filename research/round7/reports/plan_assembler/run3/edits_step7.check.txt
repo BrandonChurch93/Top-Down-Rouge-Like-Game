@@ -1,0 +1,5 @@
+PLAN.md: 15 edits would apply, 0 already in place; lines 834 before, 1200 after
+README.md: 4 edits would apply, 0 already in place; lines 41 before, 44 after
+game-plan/GAME-PLAN-systems.md: 11 edits would apply, 0 already in place; lines 766 before, 785 after
+game-plan/README.md: 9 edits would apply, 0 already in place; lines 199 before, 210 after
+OK: 39 edits over 4 files (check only)

@@ -1,0 +1,56 @@
+events.tsv: rows 178, columns 16
+by group: D 175; R 3
+by tier: must 128; should 37; could 13
+by how_often: constant 1; many per second 3; per second 7; per minute 123; per run 41; rare 3
+by loop: loop 1; one-shot 177
+by variants: 1 149; 2 26; 3 3
+family rows (more than one name in members): 19
+names in all members cells: 286
+rows where the plan names a sound (plan_says_sound starts with yes): 66; no: 112
+rows with shares_cue_with: 6
+distinct sounds after sharing inside this sheet: 175
+takes after sharing (largest variants of each shared set, summed): 207
+  tier must: sounds 125, takes 135, seconds of all takes 165.7
+  tier should: sounds 37, takes 50, seconds of all takes 58.6
+  tier could: sounds 13, takes 22, seconds of all takes 13.9
+rows that reuse a sound of another sheet (note says make no new sound): 3 (rows 35, 49, 147)
+attack cards in the plan file (headings): 55
+attack cards with a tell row and a strike row: 55 of 55
+attack cards missing from every row and members cell: 0 []
+rows that name Castellan Vane: 31
+rows that name The Horned Warden: 30
+rows that name The Drowned Baron: 29
+rows that name Pharaoh of Dust: 32
+rows that name The Winter Sovereign: 32
+rows that name The Ashen Monarch: 31
+rows that name The Gloaming Queen: 34
+rows that name The Dawn Archon: 34
+mounts named in the plan file: 8; in the sheet: 8
+code-marked phrases not found in ENEMIES-lords.md or ENEMIES-bosses.md: 0 []
+cells with a non-ASCII character, a tab, a line break or a double quote: 0
+longest sounds_like, characters: 243
+tell rows: 55; strike rows (with the 3 helper entries and the F3 rim): 56
+tell rows whose words are the plan's own: 55
+signature attacks (tell rows that say signature in when): 8
+rows whose plan words ask for a pitched sound (chime, bell, note, chord, choir, viola, sing): 21 (rows 37, 78, 86, 88, 90, 107, 115, 124, 128, 135, 142, 144, 148, 150, 154, 157, 162, 164, 170, 172, 176)
+  of these, choir: 3 (rows 157, 164, 170)
+strike rows whose one sound is played more than once in a strike: 11 (rows 65, 87, 91, 112, 125, 129, 133, 155, 169, 171, 173)
+strike rows with a floor that stays live into the next card: 5 (rows 89, 108, 129, 153, 177)
+rows of kind entrance: 8
+rows of kind march: 8
+rows of kind effort and flinch: 8
+rows of kind gate: 16
+rows of kind death: 8
+tell times on the cards (attacks.psv, field 5): 55 cards, shortest 0.90 s, longest 2.00 s
+tell sound lengths in the sheet: shortest 0.5 s, longest 1.8 s
+tell sounds longer than their tell time: 0
+bytes ENEMIES-lords.md: 190739
+bytes BOSS-CARD-FORMAT.md: 6968
+bytes boss-cards/LA1-borderland-keep.md: 43886
+bytes boss-cards/LA2-blackwood-weald.md: 49024
+bytes boss-cards/LA3-blighted-mire.md: 50786
+bytes boss-cards/LA4-scorched-wastes.md: 78686
+bytes boss-cards/LA5-frostpeak-pass.md: 80473
+bytes boss-cards/LA6-ashen-citadel.md: 90352
+bytes boss-cards/LA7-gloaming-glade.md: 66982
+bytes boss-cards/LA8-dawnreach-terrace.md: 65846

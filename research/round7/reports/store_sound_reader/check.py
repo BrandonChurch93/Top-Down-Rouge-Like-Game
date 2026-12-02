@@ -35,3 +35,13 @@ for name in ('STORES.md', 'PACKS.md'):
     t = src[name].lower()
     print('%s: voice %d, spoken %d, narrat %d, read aloud %d, speech %d' % (name, len(re.findall(r'\bvoice', t)), t.count('spoken'), t.count('narrat'), t.count('read aloud'), t.count('speech')))
     print('%s: the word sound %d, audio %d, music %d, mute %d, silent %d, volume %d' % (name, len(re.findall(r'\bsound', t)), t.count('audio'), t.count('music'), len(re.findall(r'\bmute', t)), t.count('silent'), t.count('volume')))
+keys = set()
+for name in ('STORES.md', 'PACKS.md'):
+    for k in re.findall(r'`((?:menu\.(?:packs|main\.packs|settings\.(?:restore|privacy_choices|report_ad))|run\.revive\.ad)[a-z_.]*)`', src[name]):
+        keys.add(k)
+ev = open('events.tsv', encoding='utf-8').read()
+no = open('NOTES.md', encoding='utf-8').read() if os.path.exists('NOTES.md') else ''
+print('text keys of the packs, the ad and their Settings rows in the two files: %d; in events.tsv: %d; only in NOTES.md: %d; in neither: %d' % (len(keys), sum(1 for k in keys if k in ev), sum(1 for k in keys if k not in ev and k in no), sum(1 for k in keys if k not in ev and k not in no)))
+for k in sorted(keys):
+    if k not in ev:
+        print('  not in events.tsv: ' + k)

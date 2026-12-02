@@ -1,0 +1,41 @@
+# ROWS | rows whose cues they use | why
+RUN:18; ELB:88,90 | LND:72,73,74,75,76,77,78,79 | the boss warning is heard as the war horn of the land (plan words); one warning for bosses and giants, the same every time in a land
+RUN:21; LRD:4; ELB:92 | LND:30,33,36,39,42,45,48,51 | the ring locks with the wall of the land rising; the land reader's rows hold for the ring wall (lead, 11:18 AM)
+LRD:13; RID:93; ELB:105 | LND:32,35,38,41,44,47,50,53 | the ring breaks in the wall material of the land; the land reader's rows hold (lead, 11:18 AM)
+LRD:5; ELB:93 | LND:31,34,37,40,43,46,49,52 | the rasp on the ring wall is in the wall material of the land; the land reader's rows hold (lead, 11:18 AM)
+LRD:35,49,147 | ELB:98 | the plan says `Reuse the regular entrance`: the helpers' entrance sound plays
+RID:53 | RID:70,81 | a relic taken or ranked up has no sound of its own: the card-taken sound or the chest lock sound plays (rider sheet)
+ENM:117 | ENM:39,40 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:118 | ENM:45,46,47 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:119 | ENM:49,50,51 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:121 | ENM:59 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:122 | ENM:71,72,73 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:123 | ENM:78 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:124 | ENM:80,81 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:125 | ENM:82,83 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:126 | ENM:85 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:128 | ENM:92 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:129 | ENM:94,95,96,97 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:130 | ENM:39,40 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:131 | ENM:45 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:132 | ENM:49,50 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ENM:133 | ENM:56,57 | the enemy reader: no new sound; the regular sound of the same move plays, lower in code for the larger body
+ELB:652 | ELB:133 | the checker's row adds no new sound: the take of the keg burst is played here (the elite and boss reader, 11:47 AM)
+ELB:656 | ELB:554 | the checker's row adds no new sound: the Warchief's W3 sweep uses the family swing of a metal weapon (the elite and boss reader, 11:47 AM)
+ELB:657 | ELB:158 | the checker's row adds no new sound: the muster drum goes on while the row marches (the elite and boss reader, 11:47 AM)
+ELB:660 | ELB:168 | the checker's row adds no new sound: a short play of the giant boar's snort (the elite and boss reader, 11:47 AM)
+ELB:661 | ELB:173 | the checker's row adds no new sound: a short play of the hound's snarl (the elite and boss reader, 11:47 AM)
+ELB:662 | ELB:177,178 | the checker's row adds no new sound: the rammer's growl and one stamp cut to a scuff (the elite and boss reader, 11:47 AM)
+ELB:671 | ELB:189 | the checker's row adds no new sound: the take of the vine pull is played twice, the second lower in code (the elite and boss reader, 12:07 PM)
+ELB:673 | ELB:196 | the checker's row adds no new sound: the take of the cap pop is played here (the elite and boss reader, 12:07 PM)
+ELB:681 | ELB:199 | the checker's row adds no new sound: the disappearing wingbeats, played twice (the elite and boss reader, 12:07 PM)
+ELB:689 | ENM:40 | the checker's row adds no new sound: the Hook wind-up of the regular Briar Thrall, lower in code (the elite and boss reader, 12:07 PM)
+ELB:691 | ENM:45 | the checker's row adds no new sound: the Cut-in wind-up of the regular Dire Wolf, lower in code (the elite and boss reader, 12:07 PM)
+ELB:692 | ENM:50 | the checker's row adds no new sound: the Shield Shove wind-up of the regular Barkskin Treant, lower in code (the elite and boss reader, 12:07 PM)
+ELB:705 | ELB:542 | the checker's row adds no new sound: the family sound of the Runner's gate unbarring (the elite and boss reader, 12:07 PM)
+ELB:830 | ELB:821 | the reader's row makes no new sound: the B1 strike of the member, its own or the shared charge row, once for each lane (the elite and boss reader, 12:12 PM)
+ELB:831 | ELB:828 | the reader's row makes no new sound: the S1 strike of the member, its own or the shared swoop row, once for each lane (the elite and boss reader, 12:12 PM)
+ELB:669 | ELB:532 | the reader's row makes no new sound: the family bow release, played lighter (the coverage checker, 12:31 PM, fault 20)
+ELB:672 | ELB:546 | the reader's row makes no new sound: the family roll loop, played soft (the coverage checker, 12:31 PM, fault 20)
+ELB:682 | ELB:554 | the reader's row makes no new sound: the family swing of a metal weapon (the coverage checker, 12:31 PM, fault 20)
+ELB:687 | ELB:535 | the reader's row makes no new sound: the family coin spill (the coverage checker, 12:31 PM, fault 20)

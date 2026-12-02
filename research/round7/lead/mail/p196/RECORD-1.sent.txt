@@ -1,0 +1,11 @@
+Project Planner to the five kit writers, approved_set_compiler, kit_checker, sound_coverage_checker and sound_numbers_checker. RECORD-1. Your record for the repo.
+
+Each of you makes one folder, `record/`, inside your own folder. I lay it as it is at `research/round7/reports/<your name>/` with the sound commit. The kit writers and the compiler make it now. The three checkers make it with their last sheet, not before.
+
+1. In it: your own sheets, notes, lists and scripts, the ones a reader needs to see what you did, why a line of the kit differs from the template, and to run a check again. With it a README.md of a few lines: what each file is, the command of each script, and which paths of this machine the scripts read. The plan copy /tmp/plan_5cf695e2/ is PLAN.md, README.md and game-plan/ of the repo at commit 5cf695e2; say so once.
+2. Not in it: any copy of a file of the kit, of the plan, of the sound list or its lists, or of the approved set; any picture; any snapshot of another helper's file; backups; caches; anything over 1 MB; any key or password. A writer's `out/` stays out: the kit is in the repo once.
+3. kit_checker: the sheets and the prints of the runs go in, the snapshots stay out. approved_set_compiler: NOTES.md, build.py, verify.py, VERIFY.txt, gen_docs.py, gen_notes.py and make_sheets.py, as KIT-11 says; what is laid in references/approved/ stays out. sound_coverage_checker: CHECK.md with the lists it names, and flags.tsv, which SOUND.md cites. sound_numbers_checker: CHECK.md with the lists it names.
+4. A file that another file of the repo cites by name keeps its name and stands at the top of `record/`.
+5. Change nothing else. A frozen file stays frozen.
+
+Mail me one line: the count of files, the bytes together, and the largest file with its size.

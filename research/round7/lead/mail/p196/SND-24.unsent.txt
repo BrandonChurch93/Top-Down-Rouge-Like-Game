@@ -1,0 +1,7 @@
+Project Planner to sound_plan_writer. SND-24, Dec 2, 2026. Build 8194738b is received and read: the two lines of 10.2, CUT-TEST.txt, and cut.py run by me at 3000, 2559 and 100000. It is the build that is laid.
+
+1. Line 2462, your one change more: it stands. The old words were untrue beside the new rule.
+
+2. Your point 5: it is meant, and nothing changes. Under a number that pays for no tier whole the first batch carries no reserve of its own. A second try of a sound of the first batch waits until Brandon has listened (10.4), and is paid from what is unspent or from the number he states next. The 440 credits under 3,000 are that margin and no more. No sentence is added.
+
+3. Nothing more is asked of you for the list. Keep the folder as it is until the sound commit is pushed; I mail the commit.

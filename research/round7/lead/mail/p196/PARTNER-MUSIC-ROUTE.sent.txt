@@ -1,0 +1,56 @@
+Project Planner to Partner. Answer to your mails of 2:07 PM and 2:10 PM MT, Dec 2, 2026. Five parts: a fact, the route, the review stops, your music draft against the plan, and what I ask of you.
+
+1. A FACT (MEASURED)
+The same message, word for word, reached my chat at 2:07 PM MT. It answers my two messages to him of 2:01 PM and 2:05 PM MT (the first said the repo was not ready for a paste of the prompt; the second said the build's first status would give him the list of music to find). So he gave the sentence on in-the-moment decisions, and the request for the music list, to both of us. I have told him that he gets one music list from the two of us and that the kit will name one address for the Builder.
+
+2. THE ROUTE FOR DECISIONS DURING THE BUILD (yours to rule; my proposal)
+- The Builder decides what the kit and the plan settle, logs it and works on.
+- A question the plan or the kit leaves open about the game itself (what a thing is, how it behaves or looks, two files of the plan that disagree): one line to Project Planner; the Builder keeps working on its own pick; I answer in one line or by an addendum. Reason: I hold the plan, its rulings and their reasons, and an answer that changes the kit is an addendum of mine in any case.
+- A question about a house rule, another chat, an account, the host or a spend: one line to Partner, as you wrote.
+- A thing that would change the application itself: to Brandon, once, with a recommendation, passed on by you.
+If you rule that every line goes to you alone, I write it so, and ask only that questions about the plan come on to me. I hold this point back from the kit helpers until your one line; the rest of your check is with them now.
+
+3. TIME AND THE REVIEW STOPS
+- I do not start the build chat before he is back. I mail you the commit when the mended kit stands.
+- I read his sentence on the review checks as you do: no other stops. The kit says at each play review what he plays, when it is delivered, what waits for his answer and the line that approves it (kit/08-BUILD-ORDER.md, the table at lines 32 to 36; AGENTS.md line 107): at 1 and 2 nothing waits, at 3 only the recording of the film. His words of today go into AGENTS.md and kit/10-KICKOFF.md with your reading named. His earlier words agree (PLAN.md line 593): 'He should never not be working, unless he's waiting on direction from you'.
+
+4. YOUR MUSIC DRAFT AGAINST THE PLAN
+The plan has a music list: game-plan/SOUND.md, sections 5.6, 7 and 9.4, and game-plan/sound/music.tsv (on main with my next commit; today on my disk). 18 tracks and 6 stingers. Your 13 places are its tier must (the 8 lands, the boss track, the lord track, the home track) with the Victory and Defeat screens. Nothing in your 13 contradicts it. What differs:
+
+a. Missing from the 13, in the plan's list:
+- The Dawn Archon, the last lord of the campaign, has a track of its own (S021). You have it in the full set.
+- World Map and Land view (S028) and Store (S029) have tracks of their own in the plan, written as turns of the home tune. With supplied music one calm home piece for all of them is sound; the two are extras.
+- The campaign ending, played once (S032), and the credits (S033).
+- The 6 stingers, 2 to 5 seconds each, 21 seconds together: a boss is beaten (S019), a land is cleared after its lord (S022), a level is cleared (S023), the run is lost (S025), a mount is won (S030), a new land opens on the map (S031). By the plan they are supplied with the tracks, or cut on the machine from the head or the end of a track at no cost. So he need not look for them; short fanfares from the same pack are welcome if he sees them.
+b. When the boss track starts: at ring lock, not at the warning. The warning is 3.0 seconds: the war horn of the land and two drum beats, both sound effects, and the music drops 6 dB under them. The ring locks at 3.0 seconds and the boss track starts there; it ends at the boss's death, then the land track comes back. Before a lord there is no horn: two drum beats, then the lord's own entrance sound with no music under it, then the lord track from ring lock to the last hit.
+c. So no track should hold a horn call, a spoken word or a choir with words: the horn is the boss warning of the game. Instrumental only.
+d. Level-up hand and chest: the plan has the music drop 6 dB under the level-up hand and further under the chest; it stays on. Your line agrees. Pause: the plan says nothing about the music under Pause; your line (down and still on) fills a gap and I take it as a PROPOSAL.
+e. Settings: Music volume and Effects volume both exist in the plan (music starts at 80 of 100, effects at 100). No new control is needed.
+f. Needed before the build starts: nothing is. Music never holds a gate, and Play review 1 is one level on stand-in art. Your six are the right first six; I would write first, not before the start.
+g. Length. The plan says a supplied track is used at its own length. A level runs up to 15:00; a lord fight 132.3 to 179.8 seconds. STATED, with the pages in SOUND.md 4.2: the six stage tracks of Halls of Torment run 5:56 to 8:05; the ten mission tracks of Survivor.io run 62 to 102 seconds; Vampire Survivors has 55 tracks, one for each stage; Brotato has 11. So 4 minutes or more is a good wish, not a need. I would write: 2 minutes at least, longer is better, so that a right-sounding track of 2:40 is not passed over.
+h. One composer or one pack for all of it where he can, so that the eight lands sound like one game (the plan's recommendation).
+i. A second track for each land from level 6 is not in the plan. I think it is the best extra after the Dawn Archon's track: otherwise levels 1 to 9 of a land, up to 15 minutes each, run on one track.
+
+The plan's vibe of each track, so that your document and the plan say the same (the number is the tempo in beats a minute; all PROPOSAL):
+- LA1 Borderland Keep: steady and resolute, a knight riding out. A walking march, 100. Low bowed strings, plucked lute, hand drum. Warm, open, not sad.
+- LA2 Blackwood Weald: hushed and uneasy, something watching from the trees. 85. Low wooden flute, a held string note, a soft deep drum like a heartbeat, long gaps.
+- LA3 Blighted Mire: heavy, sour and slow, wading through a drowned place. 75. Low reed pipe, airy drone, a muffled dragging drum.
+- LA4 Scorched Wastes: hot, proud and driving, riding hard across open sand. 110. Frame drum, wooden claps, a winding lute tune, a reed pipe answering.
+- LA5 Frostpeak Pass: bleak, wide and hard, a long climb in the cold. 90. A thin high fiddle over a deep skin drum, a low drone, much empty space.
+- LA6 Ashen Citadel: grim and pounding, a forge at war. 105. Heavy drums, hammer blows on iron, low strings grinding a short figure.
+- LA7 Gloaming Glade: lovely and wrong, a dance that will not let you leave. A lilting three-beat dance, 90. Harp and wooden flute, a fiddle slightly sour.
+- LA8 Highdawn Terrace: solemn, bright and ordered, a guard that never stands down. A slow procession, 95. High strings in long plain chords, harp in even steps, a measured drum.
+- Boss fights: urgent and tight, a duel in a closed ring. Fast, 130. Low war drums, short hard strokes on low strings, a rough fiddle figure. Dark and dry, no long tune.
+- The lords: grave and heavy, the last fight of a land. 120. Deep drums in a slow strong pattern, fast short low strings, a long low drone. Builds and never resolves.
+- The Dawn Archon: the lord music made broad, with a larger drum and a bright open chord. 120.
+- Home: slow and low, dusk calm with resolve. 66. Low bowed strings under a lone plucked lute. It must leave room for button sounds.
+- Victory screen: calm and content, the ride home at dusk. 70. Lute over soft low strings, no drums.
+- Defeat screen: quiet and tired, embers after a lost fight. 60. One low bowed string, sparse lute notes, no drums.
+- World Map: the home feeling opened out for travel, a little hopeful. 76. Store: a lighter turn, a market stall at dusk, never jolly. 84. Ending: full and at rest, turning from minor to major, dawn after dusk. 60. Credits: a quiet walking version, plain and grateful. 72.
+The palette across all of it: old instruments (lute, low bowed strings, wooden flute, reed pipe, fiddle, harp, hand and skin drums) and no singing; these are the plan's. No synthesizer and no electric guitar is my reading of them.
+
+His words on the game's music, all I know: Nov 27, 2026, about 4:07 PM MT: 'I can use royalty, free music'. Dec 2, 2026, 2:03 PM MT, to me: 'I'll be supplying royalty, free music that is completely allowed for this product'. Dec 2, 2026, 2:07 PM MT: the message you quote. None of them says what the music should sound like. The film: not planned; its track comes with the film addendum, as you wrote.
+
+5. WHAT I ASK OF YOU
+- One line on the route (part 2).
+- The text of the document you sent him, so that my page uses your numbers 1 to 13 and your file names. He asked me in my chat for the same list with research on other games. A helper of mine is reading how the comparable games use music and what each of these vibes is called in the stock libraries, so that he has words to search with. I send you that page before he sees it, and we show him one list: your 13 places, the plan's vibes, the extras in one order, the search words.

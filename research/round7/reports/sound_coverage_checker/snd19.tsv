@@ -1,0 +1,21 @@
+ruling_point	test	result	shown
+SND-19 1	5.4 names the four rows that are one file for tell and strike	holds	all four named
+SND-19 1	B142: the check says the hardest point falls at the end of the tell, 0.9 s, within 0.05 s	holds	either end; the hardest point of the sound (the peak of the whine) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+SND-19 1	B409: the check says the hardest point falls at the end of the tell, 0.9 s, within 0.05 s	holds	no click at either end; the hardest point of the sound (the flare) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+SND-19 1	B589: the check says the hardest point falls at the end of the tell, 0.9 s, within 0.05 s	holds	lick at either end; the hardest point of the sound (the wing blow) falls at 0.9 s +/-0.05, the end of the tell; a take that misses is moved by trimming or padding its head on the machine, at no credit
+SND-19 1	11.2: the Great Roc point says ruled, under the exception of 5.4	holds	13. Moments of boss attacks that no reader row names. MEASURED by the coverage checker (12:31 PM, fault 21): 4 moments of boss attacks had no row on the readers' sheets: the S4 tell of the Crag Wyvern Matriarch and of the Ember Wyrm, the S4 strike of the Bloodfen Mosquito Queen and the S3 strike of 
+SND-19 2	D149: one held note, no stepping up	holds	Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments.
+SND-19 3	A018: `Three pebbles`, not `A few pebbles`	holds	Three pebbles roll down a broken sandstone column and stop: small dry stone clicks, mid-bright, close, ends on the last click. No voice, no music.
+SND-19 4	11.2 cites my sheet by its path in the repo and section 4, with no line number	holds	14. Kinds of sound that a game of this sort often has and the plan has no event for (STATED by the coverage checker, `research/round7/reports/sound_coverage_checker/CHECK.md`, section 4; Project Planner puts them to Brandon). No sound is added for any of them and no credit:
+SND-19 5	R025: plays_when says it plays when Skip lands on the card at rest	holds	As the larger card springs out and settles, before `CONTINUE`. It plays also when `Skip` on Moments 1 to 3 lands on the card at rest; the sounds of the Moments skipped fade out in about 80 ms and are not cut
+SND-19 5	map: Screen 9 and Screen 10, Skip lands on the card at rest, members of R025 (2)	holds	['Screen 9: `Skip` on Moments 1 to 3 lands on the card at rest', 'Screen 10: `Skip` on Moments 1 to 3 lands on the card at rest']
+SND-19 6	map: run.teach.ride_point under U003	holds	['Screen 15 `Point to ride`']
+SND-19 6	map: the press on a dimmed Skip of Screen 4 under U017	holds	['Screen 4 dimmed `Skip` (run.card.tool_dim_skip, `No item to skip`)']
+SND-19 6	map: the list of pack cards and the tiles of a pack page scroll (2 members, with the answer of the scroll rows)	holds	[('The list of pack cards scrolls', 'U008'), ("The tiles of a pack's page scroll", 'U008')]
+SND-19 6	map: an owned pack thing worn or chosen, member of U024 (Outfitter)	holds	['An owned pack thing is worn in the Outfitter']
+SND-19 6	map: an owned pack thing worn or chosen, member of U025 (Loadout)	holds	['An owned pack thing is chosen in the Loadout']
+SND-19 6	map: no pack thing is a member of U026 (the Stable); this part of point 6 was withdrawn by SND-21	holds	none
+SND-19 7	map: rule of play rows of PACKS.md name the six silent things (states 2, 9, 11, 12, the fall back of state 10, the sign-in sheet)	holds	10 rule rows cite PACKS.md
+SND-19 8	11.2 has the point on a pack thing heard in a run (WEAPON), with PACKS.md section 14	holds	15. A pack thing that is heard in a run (a gap of the plan, for Brandon; no row and no figure). PROPOSAL (ruling of Project Planner, Dec 2, 1:22 PM, on a PROPOSAL of the coverage checker): a pack thing that is heard in a run, the kind `WEAPON` first, brings its own rows of this list when the pack is
+SND-18 4	SOUND.md names commit 5cf695e2 in section 1	holds	in section 1: 1; in the whole file: 3
+SND-17 3	SOUND.md names the old trial copy nowhere	holds	no line

@@ -1,0 +1,40 @@
+test	found	expected	verdict	note
+IDs that stand twice in cues.tsv	0	0	agree	
+music tracks of music.tsv that are no row of cues.tsv	0	0	agree	
+rows of the tables of section 6	1332	1332	agree	expected: the sound effects of cues.tsv
+rows of section 6 that have not 8 cells (a bar inside a cell breaks the table)	0	0	agree	
+sound effects of cues.tsv with no row in section 6	0	0	agree	
+IDs that stand twice in section 6	0	0	agree	
+rows of section 6 that differ from cues.tsv in: id not in cues.tsv	0	0	agree	
+rows of section 6 that differ from cues.tsv in: music track in section 6	0	0	agree	
+rows of section 6 that differ from cues.tsv in: group	0	0	agree	
+rows of section 6 that differ from cues.tsv in: name	0	0	agree	
+rows of section 6 that differ from cues.tsv in: when it plays	0	0	agree	
+rows of section 6 that differ from cues.tsv in: what it sounds like	0	0	agree	
+rows of section 6 that differ from cues.tsv in: seconds	0	0	agree	
+rows of section 6 that differ from cues.tsv in: loop	0	0	agree	
+rows of section 6 that differ from cues.tsv in: takes	0	0	agree	
+rows of section 6 that differ from cues.tsv in: tier	0	0	agree	
+places where section 6 does not keep the order of cues.tsv	0	0	agree	for the record, not a rule of the task
+head of section 6: sounds, takes, loops, one-shots	1332 1966 66 1266	1332 1966 66 1266	agree	
+music tracks of cues.tsv once in the table of section 7	24	24	agree	the task says section 6; the tracks stand in section 7 and not in section 6
+rows of section 7 that differ from cues.tsv (seconds, loop, tier) or are no track	0	0	agree	
+IDs in coverage.tsv that are no row of cues.tsv (different IDs; uses)	0; 0	0; 0	agree	
+entries of cue_ids in coverage.tsv that have not the form of an ID	0	0	agree	
+cues of cues.tsv that no row of coverage.tsv uses	0	0	agree	
+rows of coverage.tsv with no sound and no reason	0	0	agree	
+kinds of coverage.tsv other than event and member	0	0	agree	{'event': 1598, 'member': 2650}
+rows of coverage.tsv whose group is no group of the list	0	0	agree	
+rows of coverage.tsv with no place in the plan (plan_ref empty)	0	0	agree	
+rows of coverage.tsv that stand twice (same thing, kind, sounds and place)	0	0	agree	
+rows of the family tables of section 8	550	550	agree	expected: the sounds that have member rows in coverage.tsv
+rows of section 8 at fault: cells	0	0	agree	
+rows of section 8 at fault: no id	0	0	agree	
+rows of section 8 at fault: id not in cues.tsv	0	0	agree	
+rows of section 8 at fault: name	0	0	agree	
+rows of section 8 at fault: how many against the names of the row	0	0	agree	
+rows of section 8 at fault: members against coverage.tsv	0	0	agree	
+for the record: families where the same member name more than once in coverage.tsv (the row names it once)	3	3	agree	a member that stands under two events of the same sound; not a fault
+sounds with member rows in coverage.tsv that have no row in section 8	0	0	agree	
+IDs that stand twice in the family tables of section 8	0	0	agree	
+IDs named anywhere in SOUND.md that are no row of cues.tsv (different IDs)	0	0	agree	

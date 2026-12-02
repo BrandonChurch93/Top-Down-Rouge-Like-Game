@@ -1,0 +1,119 @@
+id	group	tier	class	name	plays_when	length_s	takes
+M004	M	should	first five minutes, not must	Push off from a standstill	Input begins after the mount stood still; it reaches speed in 0.08 s	0.4	2
+M005	M	should	first five minutes, not must	Stop and settle	Input ends; the mount stops in 0.06 s and the knight stands still	0.5	2
+M006	M	could	first five minutes, not must	Sharp turn or facing flip	The knight turns to face the other way; the flip takes 0.10 s	0.25	3
+M007	M	could	first five minutes, not must	Standing still	No input: the mount stands and the knight faces the last direction	1.5	2
+M008	M	could	first five minutes, not must	The mount pushes through small enemies	The mount rides through a group of small enemies, which yield, and slows a little	0.3	3
+M009	M	could	first five minutes, not must	A heavy enemy blocks the mount	The mount meets a heavy enemy head on and slides along its flank	0.4	2
+M010	M	could	first five minutes, not must	Ground under the feet, by land (six thin loops, one a ground, made last)	A thin layer under the gallop loop that changes with the land ridden. The six takes in order: 1 land 1; 2 land	4	6
+M014	M	should	first five minutes, not must	Voice of the Destrier	The rear in the death moment; the Mount won reveal; the pick in the Stable	1	1
+W004	W	could	first five minutes, not must	Knight's Lance: the lance is couched	The knight has ridden straight long enough: the next thrust will be a Couched Thrust.	0.3	1
+W008	W	could	first five minutes, not must	Spiked Flail: the chain turns	All the time the flail is carried.	4	1
+W064	W	should	first five minutes, not must	A critical hit	A weapon hit rolls a critical hit (BALANCE-build.md: 5 percent of direct hits, up to 15 with a relic; +50 perc	0.15	2
+W065	W	could	first five minutes, not must	Steel hit: Bleed takes hold	A hit adds a Bleed stack to a foe that had none (Greatsword and Iron Snares from rank 1, Aegis of the Last Kee	0.25	2
+X015	X	should	hurt, not must	Ironclad: a push pulse when the knight is hit	A hit that takes rider health releases a pulse 1.75 L wide that pushes foes back; ready again after 8.0 s	0.6	1
+X017	X	should	hurt, not must	Plague Hide: a rot puff when the knight is hit	A hit on the rider releases a puff 1.70 L wide that rots foes; ready again after 4.0 s	0.6	1
+E001	E	should	first five minutes, not must	A body of leather, cloth and light iron is struck	A weapon of the knight lands on the body; the body flashes for 0.05 s and recoils	0.25	5
+E002	E	must	must, a fall sound of regular enemies (5 takes)	A body of leather, cloth and light iron falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E003	E	should	first five minutes, not must	A body of plate and heavy iron is struck	A weapon of the knight lands on the body; the body flashes for 0.05 s and recoils	0.25	5
+E004	E	must	must, a fall sound of regular enemies (5 takes)	A body of plate and heavy iron falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E006	E	must	must, a fall sound of regular enemies (5 takes)	A body of fur, feather and hide falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E007	E	should	first five minutes, not must	A body of stone, marble and bronze is struck	A weapon of the knight lands on the body; the body flashes for 0.05 s and recoils	0.25	5
+E008	E	must	must, a fall sound of regular enemies (5 takes)	A body of stone, marble and bronze falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E010	E	must	must, a fall sound of regular enemies (5 takes)	A body of wood, bark, root and fungus falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E012	E	must	must, a fall sound of regular enemies (5 takes)	A body of wet and soft matter falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E014	E	must	must, a fall sound of regular enemies (5 takes)	A body of shell, chitin and scale falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E016	E	must	must, a fall sound of regular enemies (5 takes)	A body of ash, ember and cooled lava falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E018	E	must	must, a fall sound of regular enemies (5 takes)	A body of ice and frost falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E020	E	must	must, a fall sound of regular enemies (5 takes)	A body of cloth, sand and light with no weight falls	Health reaches zero; the body twists away from the blow, folds and drops whole (the plain finish, element Stee	0.8	5
+E027	E	should	first five minutes, not must	The horde on the move, heard as one mass	Regulars walk in from the screen edge and close on the rider; up to about 200 bodies at once	6	1
+E037	E	should	first five minutes, not must	Hook, strike: the blade swings	In 0.10 s the weapon snaps across the front in a 55-degree cone	0.3	3
+E044	E	should	first five minutes, not must	Cut-in, strike: the rush and the skid	The body crosses 1.50 L in 0.26 s and its front feet skid apart on landing	0.7	3
+E079	E	should	a warning or tell, not must	Raise, wind-up: the answering tap at each spot	One tap answers from each spot where a body will rise	0.3	3
+E086	E	should	first five minutes, not must	Rally, strike: the boon takes hold on the pack	Over 0.18 s up to four nearby regulars are linked; they speed up and their next strike is stronger	0.4	2
+E087	E	should	first five minutes, not must	A banner bearer falls and its links snap	Every link from the bearer to its pack breaks, then the bearer falls	0.5	1
+L004	L	should	a warning or tell, not must	elite withdraws on a boss warning: gold departure cue	the 3.00 s boss or lord warning begins and every living elite leaves by the nearest edge	0.8	1
+L005	L	should	first five minutes, not must	elite takes a hit	each hit on an elite body	0.2	5
+L007	L	should	first five minutes, not must	elite summon: adds arrive on neutral circles	an elite call brings adds (Kennel Call, Briar Ring Call, Drift Summon, Cinder Muster and others)	0.7	2
+B006	B	could	a warning or tell, not must	Dread form is named: second horn layer	the warning of a Dread boss, half a second after the land's war horn starts	2	1
+B016	B	should	a warning or tell, not must	Siege-Breaker Ogre (LA1): ogre_shuffle_step	each turn step as the Ogre turns to face the rider, one step for every 30 degrees turned (`ogre.turn_step_deg`	0.4	2
+B019	B	should	a warning or tell, not must	Siege-Breaker Ogre (LA1): ogre_maul_whirl	Dread form, the second tell of B4 Twin Charge (1.1 s, between the two runs)	1.1	1
+B036	B	should	a warning or tell, not must	Powder-Badger (LA1): barrel_slosh	Dread form, tell of Bo4 Great Barrel, its first 0.8 s: the barrel is unshouldered, set down and slapped on the	0.9	1
+B054	B	should	a warning or tell, not must	Skull-Banner Warchief (LA1): muster_drum	Dread form, tell of W4 Muster Line (1.2 s): six beats under the sweeping fill, the last as the row starts to m	1.2	1
+B062	B	should	a warning or tell, not must	Fox Plunder-Rider (LA1): cart_wheel_grind	Dread form, tell of R4 Cart Fishtail (0.9 s): the boar swerves and the cart slews outward	0.9	1
+B104	B	should	a warning or tell, not must	Wolfmother Thane (LA2): muffled procession beats	Dread form, tell of W4 Old Hunt Procession (1.2 s): the pole rises two-handed and the spectral row forms along	1.2	1
+B108	B	should	a warning or tell, not must	Reliquary Hart (LA2): shrine straps	Dread form, tell of R4 Shrine Swing (0.9 s): the strap pulls and the shrine slews aft	0.9	1
+B137	B	should	a warning or tell, not must	Bloodfen Mosquito Queen (LA3): wing buzz cut	tell of S1 and tell of S4: the flight loop from entry on; the cut is the moment the loop stops, at the lock of	4	2
+B219	B	should	a warning or tell, not must	Avalanche Ettin (LA5): twin-voice frost roar	tell of B3: Entry pose 3 and the held last tell pose of B3 Snowslide Stomp (both: `both heads roaring`); not t	1	1
+B222	B	should	a warning or tell, not must	Frostbow Draugr (LA5): Brittle ice-bow creak	tell of M2 and tell of M1 and tell of M4: the draw (tell pose 2) of each of the three shots of M2 Rime Bead, a	0.9	1
+B242	B	should	a warning or tell, not must	Giant Frost Draugr (LA5): booming undead warcry	the strike of G1 Warcry Rally, as the ring grows from 0 to 2.5 L; not the tell	0.7	1
+B244	B	should	a warning or tell, not must	Giant Snow Stalker (LA5): Low wolf growl	rest pose 2; PROPOSAL also the 0.90 s tell of the inherited Giant Cut-in, which has no sound	0.9	1
+B256	B	should	a warning or tell, not must	Twin Forge-Wardens (LA6): brass quad-barrel clack and boom	tell of Bo1: two moments: the clack at tell pose 1 of Bo1 (the start of the 0.6 s pre-throw) and as a short cl	0.4	2
+B262	B	should	a warning or tell, not must	Marshal of Ruin (LA6): iron banner shaft slam	the strike of W1 Rift Muster, the moment the guards step out, at the end of the 1.0 s tell; also Entry pose 2,	0.6	1
+B269	B	should	a warning or tell, not must	Giant Ash Thrall (LA6): rasping ash warcry	the strike of G1 Warcry Rally, as the ring grows from 0 to 2.5 L; not the tell	0.7	1
+B272	B	should	a warning or tell, not must	Giant Hellhound (LA6): claws rasping basalt	tell of the inherited Giant Cut-in and tell of G2: the lope (every bounding stride), and the claw scuff of tel	0.6	1
+B275	B	should	a warning or tell, not must	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	tell of G3: every step of the tread, and the single stomp of tell pose 3 of G3	0.5	1
+B288	B	should	a warning or tell, not must	Briar Boggart (LA7): flail_chain_whirl	Dread form: tell of the second lane of B4 Twin Charge, second pose (the first lane tell has the stone swinging	1.1	1
+B308	B	should	a warning or tell, not must	Spore Duchess (LA7): great_cap_fissure	Dread form: tell of Bo4 Great Cap (2.4 s): played three times, once as each of the three fissures lights, 0.8 	0.8	1
+B317	B	should	a warning or tell, not must	Death's-Head Moth (LA7): moth_wings_fan	the end of the Lost in the Dust window (key 4), just before the Swoop starts its full tell	1.5	1
+B319	B	should	a warning or tell, not must	Death's-Head Moth (LA7): moth_eyes_blink	Dread form look, not S4: wherever the plain form flashes its eye-spots (Entry key 3, the held pose of the S2 t	0.5	1
+B323	B	should	a warning or tell, not must	Hollow Herald (LA7): herald_standard_crack	tell of W1: Entry key 3 (STATED) and the first tell pose of W1 Call to Arms (the standard's foot is stamped do	0.4	1
+B328	B	should	a warning or tell, not must	Hollow Herald (LA7): herald_muster_pulse	Dread form: tell of W4 Muster Line (1.2 s), the held last pose	1.2	1
+B338	B	should	a warning or tell, not must	Hob Horse-Thief (LA7): coffer_chain_swing	Dread form: tell of R4 Coffer Swing (0.9 s): the chain is let out and the coffer swings out to the edge of its	0.9	1
+B420	B	should	a warning or tell, not must	Giant Dawn Lancer (LA8): lancer_stamp	tell of G3: third and fourth tell poses of G3 Wall Breaker	0.6	1
+B490	B	should	a warning or tell, not must	Ordinary enemies fade to ash at the boss warning	1.0 s into the warning, over 0.4 s; no kills are added	0.8	1
+P002	P	should	first five minutes, not must	Experience gem taken, large or merged	A large gem, or a gem that holds merged experience, reaches the knight	0.25	2
+P003	P	should	first five minutes, not must	A flood of gems arrives at once	Many gems reach the knight in the same moment: after the Rallying Horn, after a boss ring breaks, at the final	1	2
+P005	P	should	first five minutes, not must	Gold pouch or purse taken	A pouch (10 gold) or a purse (50 gold) reaches the knight	0.4	2
+P008	P	should	first five minutes, not must	Rallying Horn taken	The knight touches the Rallying Horn: every gem in view flies to the knight	1.2	1
+P009	P	should	first five minutes, not must	Powder Keg taken	The knight touches the Powder Keg: ordinary enemies in view die; elites and bosses take a hit	1.4	1
+P010	P	should	first five minutes, not must	Stillwater Phial taken	The knight touches the Stillwater Phial: ordinary enemies in view freeze for 2.0 s; big bodies only slow	1.2	1
+P011	P	could	first five minutes, not must	The Phial freeze ends	The 2.0 s freeze from the Phial ends and the enemies move again	0.5	1
+P013	P	should	first five minutes, not must	A breakable prop breaks	A weapon breaks a prop, which drops gold and sometimes food, a horn, a keg or a phial	0.5	3
+P014	P	could	first five minutes, not must	A tactical item or food drops to the ground	A prop breaks or a marked carrier dies and leaves a Roast Haunch, Rallying Horn, Powder Keg or Stillwater Phia	0.3	1
+U008	U	must	must, heard only with keys or a controller	Focus moves to another control	With keys or a controller the gold focus frame steps to the next button, row, tile or tab	0.1	3
+U012	U	should	a press of a button, not must	Toggle switched on	A flag row in Settings flips to `On`	0.12	1
+U013	U	should	a press of a button, not must	Toggle switched off	A flag row in Settings flips to `Off`	0.12	1
+U014	U	should	a press of a button, not must	Slider moves one step	A slider knob is dragged or stepped and the value beside it changes	0.1	3
+U020	U	should	a press of a button, not must	Destructive confirm pressed	The red or orange button of a prompt is pressed and a run or a save is given up	0.5	1
+U023	U	should	a press of a button, not must	Refund confirmed: gold returns	The confirm is pressed, every pip empties and the wallet count climbs	1	1
+U024	U	must	must, a menu moment outside a run	Look equipped	`EQUIP` is pressed or an owned tile is chosen; the knight on the plinth wears it and the tile reads `EQUIPPED`	0.4	3
+U025	U	should	a press of a button, not must	Starter weapon chosen in the Loadout	A starter tile is chosen and becomes the equipped one	0.4	1
+U026	U	should	a press of a button, not must	Mount equipped	`EQUIP` is pressed in the Stable or a mount tile is chosen in the Loadout; the mount stands on the stall floor	0.6	2
+U027	U	should	a press of a button, not must	Plinth turns one step	A curved gold arrow, `[` or `]`, or a trigger turns the knight or the mount by 45 degrees	0.3	3
+U029	U	could	a press of a button, not must	Codex opens	The Codex door on Main is pressed and the book view opens on the Armoury	0.6	1
+U030	U	should	a press of a button, not must	Codex entry opened or page turned	A tile is pressed and its entry page opens, or the next land page is shown	0.35	3
+U031	U	should	a press of a button, not must	Land selected on the World Map	A land plaque is pressed or focused; the knight marker moves to it and the land tip shows `ENTER` or a lock li	0.25	3
+U032	U	should	a press of a button, not must	Level seal selected	A numbered wax seal is pressed or focused and the level panel fills with its bosses, length and reward	0.12	3
+U033	U	must	must, a menu moment outside a run	Mount won: the reveal view opens	After the first clear of a land's level 10 the new mount stands under `MOUNT WON` with `CONTINUE`	1.8	1
+U034	U	must	must, a menu moment outside a run	Map opening: the fog lifts off the next land	After Mount won the World Map shows and the fog draws off the next land; its plaque and seals come clear	2.5	1
+U035	U	must	must, a menu moment outside a run	Pack bought	The store answers yes: the button reads Owned with the tick and one notice says the pack was added	1.2	1
+R002	R	could	first five minutes, not must	The next hand in a chain	Several levels were gained at once: after a pick the next hand shows with its count, such as `1 of 3`	0.5	1
+R002	R	could	the level-up hand, not must	The next hand in a chain	Several levels were gained at once: after a pick the next hand shows with its count, such as `1 of 3`	0.5	1
+R004	R	could	first five minutes, not must	The chest show is skipped	The player presses Skip, or Quick Chests is on: the show jumps to the summary	0.3	1
+R004	R	could	the level-up hand, not must	The chest show is skipped	The player presses Skip, or Quick Chests is on: the show jumps to the summary	0.3	1
+R004	R	could	the chest, not must	The chest show is skipped	The player presses Skip, or Quick Chests is on: the show jumps to the summary	0.3	1
+R004	R	could	a press of a button, not must	The chest show is skipped	The player presses Skip, or Quick Chests is on: the show jumps to the summary	0.3	1
+R005	R	could	the chest, not must	A ready change is offered at a chest	The chest opens while an evolution or fusion is ready: each is shown as a choice, with Not now	0.5	1
+R010	R	should	first five minutes, not must	A card is held	As the picked card takes the badge `Held`	0.5	1
+R010	R	should	the level-up hand, not must	A card is held	As the picked card takes the badge `Held`	0.5	1
+R011	R	should	first five minutes, not must	A card is banished and replaced	On `Banish` in the confirm: the charge is spent and a fresh card takes the place	0.9	1
+R011	R	should	the level-up hand, not must	A card is banished and replaced	On `Banish` in the confirm: the charge is spent and a fresh card takes the place	0.9	1
+R011	R	should	a press of a button, not must	A card is banished and replaced	On `Banish` in the confirm: the charge is spent and a fresh card takes the place	0.9	1
+R012	R	could	first five minutes, not must	Hand skipped for XP	On `Skip` of a hand	0.6	1
+R012	R	could	the level-up hand, not must	Hand skipped for XP	On `Skip` of a hand	0.6	1
+R012	R	could	a press of a button, not must	Hand skipped for XP	On `Skip` of a hand	0.6	1
+R017	R	should	first five minutes, not must	Gold counts up	While a gold figure is counting	4	1
+R018	R	should	first five minutes, not must	A gold count ends on its total	As the counting stops on the final figure	0.5	1
+R019	R	should	the chest, not must	Chest peak, three items: golden burst	At the peak of a three-item chest	1.2	1
+R020	R	should	the chest, not must	Chest peak, five items: jackpot	At the peak of a five-item chest: shockwave ring, rays, embers, raining coins	2	1
+R023	R	should	the level-up hand, not must	Evolution moment 1: two cards pulled into a golden vortex	As the weapon and relic cards are drawn in under the `EVOLUTION` banner	1.2	1
+R028	R	could	first five minutes, not must	The safety aura ends	2.0 s after the rise	0.6	1
+A009	A	should	first five minutes, not must	LA1 Borderland Keep: a leaning cloth banner flaps in a gust	While the drawn prop is in view, at gaps set by the build	2	2
+A010	A	could	first five minutes, not must	LA1 Borderland Keep: grit and small stones fall from a ruined wall	While the drawn prop is in view, at gaps set by the build	1.5	2
+A011	A	could	first five minutes, not must	LA1 Borderland Keep: the stream under the stream bridge	While the rider is near the drawn prop; it fades with the distance	15	1
+A055	A	must	must, a land rule start (3 takes)	LA2 Blackwood Weald land rule, Briar Snags: a snag starts (0.60 s warning)	Each time an enemy of the land starts the land rule (caps and rates in game-plan/ENEMIES-behaviours.md `### La	0.6	3
+A056	A	must	must, a land rule start (3 takes)	LA3 Blighted Mire land rule, Lingering Bile: a pool starts (0.60 s warning)	Each time an enemy of the land starts the land rule (caps and rates in game-plan/ENEMIES-behaviours.md `### La	0.6	3
+A058	A	must	must, a land rule start (3 takes)	LA4 Scorched Wastes land rule, Sand Ridges: a ridge starts (0.70 s warning)	Each time an enemy of the land starts the land rule (caps and rates in game-plan/ENEMIES-behaviours.md `### La	0.7	3
+A060	A	must	must, a land rule start (3 takes)	LA5 Frostpeak Pass land rule, Shatter Shards: shard lines start (0.75 s warning)	Each time an enemy of the land starts the land rule (caps and rates in game-plan/ENEMIES-behaviours.md `### La	0.75	3
+A061	A	must	must, a land rule start (3 takes)	LA6 Ashen Citadel land rule, Cinder Fall: cinders start to fall (0.85 s warning)	Each time an enemy of the land starts the land rule (caps and rates in game-plan/ENEMIES-behaviours.md `### La	0.85	3

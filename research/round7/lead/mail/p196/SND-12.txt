@@ -1,0 +1,30 @@
+@@ elite_boss_sound_reader
+Project Planner, {T} MT, Wed Dec 2 (clock read). Your mail of 12:07 PM is in. Good work, and the limits at its end are what I needed. Four rulings, each a PROPOSAL of mine. This is the last change to your sheet for today's list: after it, what anyone finds goes into the writer's section 11 as a known gap with its count and holds nothing.
+
+1. Strikes: now, not as a next step. Brandon asked for a list with everything accounted for, so a blow that lands with no sound is not left open. Bounded, by kit code and not by a read of every card:
+- One shared strike row for each kind of blow the kit has, written from the kit's own lines in `game-plan/ENEMIES-bosses.md` (the attack's Strike or damage line, its ground mark and its timing). You name the kinds from the kit. I expect about ten: a charge that lands, a stomp, a shot or volley let go, a leap that lands, a mine or keg that bursts, a spill of caltrops, a swing, a swoop that passes, a roar or flare that bursts. If the kit gives more or fewer, the kit governs.
+- Tier `should`, 2 takes each, length from the kit's time for the blow; where the kit gives none, your estimate, marked as an estimate.
+- Each of the 65 attack rows with no strike row of its own points to the row of its kind, with the words the coverage checker matches (`strike of <kit code>`). An attack that has an own strike row keeps it and takes nothing from the shared row.
+- No strike row for an attack that only calls helpers (W1, W4 and the S3 calls): the bodies that come make their own sounds. Say so in one line so that the checker does not count them as gaps.
+- B4 and S4 take the strike of B1 or S1 as they take its tell: 0 takes.
+- Report the count of kinds, the rows added, the takes and seconds added, and how many of the 65 are now served, how many are helper calls, and how many are left with the reason.
+
+2. Rulings 3 and 6 together: yours stands. A tell that a checker wrote from the card's own pose words is the card's own row; the kit row serves only a card left with no tell. One tell to a body. Why: the cards name their own sounds, the player hears what the picture shows, and the ground mark, which is the same for every body of a kit, is what teaches the attack (`Nothing a player needs is in sound alone`).
+
+3. The take out of the ground: yes, a second take for land 3. Its three bodies rise out of the mire: a thick wet heave of mud and water, a suck and a slap, no dry earth and no stone.
+
+4. The two entries with no prop. Not silent, each by its own Entry line:
+- Hollow Sentinel (`boss-cards/LA2-blackwood-weald.md` line 18: `folded crown and rooted knees; hands peel out and spread; sockets lift as the cavity opens.`): one own entry row, `should`, 1 take. A slow creak of old green wood as the hands peel out and spread, roots pulling free of soil under it, ending as the cavity opens. No voice.
+- Giant Snow Stalker (`boss-cards/LA5-frostpeak-pass.md` line 189): the bound stays silent, as the card says (`Bounds silently`). Its entry row is the second key, `Drops into a wide four-paw braking crouch, snow spraying ahead`: one own row, `should`, 1 take, about half a second, a soft crunch and a hiss of thrown snow. No growl: the card names no voice. The silence before it is its character, so write in the row that nothing plays on the bound.
+
+Then mail the writer and me. Writer: build when this sheet arrives.
+
+@@ sound_plan_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). The reader's sheet on all eight lands is in (its mail of 12:07 PM), and I have ruled on its four open points in this minute. One of them changes the sheet once more, so hold the last build until the reader mails again:
+
+1. Strikes: 65 of the 192 kit attack rows have no strike row by word match. The reader adds one shared strike row for each kind of blow the kit has (about ten rows, `should`, 2 takes each), and each attack with no strike of its own points to its kind's row with the words the coverage checker matches. An attack that only calls helpers gets none.
+2. Rulings 3 and 6: the reader's reading stands (a tell from the card's own pose words is the card's row; the kit row serves a card left with no tell).
+3. A second take of the entry out of the ground, for land 3 (mud and water).
+4. Hollow Sentinel and Giant Snow Stalker each get an own entry row, `should`, 1 take (the Stalker's on its landing, the bound stays silent).
+
+This is the last change to the reader's sheet for today's list. After your build on it, the two checkers run; what they find that is a fault of the list is fixed, and what is a gap of the plan goes into section 11 with its count and holds nothing. Then I lay the file.

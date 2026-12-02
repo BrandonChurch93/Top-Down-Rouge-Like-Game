@@ -7,7 +7,7 @@
     "LAYOUTS-COUNT": "/tmp/dk_integrate/research/round7/compose/layouts/: 3,913 files of layouts in 49 folders, and LAYOUTS.tsv.",
     "KNOWN-COUNT": "/tmp/dk_integrate/research/round7/compose/KNOWN.tsv: 138 rows under its head line; KNOWN-ITEMS.md line 5 says 138 items, 11 that several screens share and 127 by screen.",
     "KIT-COUNT": "origin/main at 8514252fe0ce8543da7299366419db09bc7fed97 (fetched 10:19 AM MT): references/kit/parts/kit_parts_status.tsv, 258 rows, status passed 42, fault 48, not judged 168; kit_parts_status.json, revision 20. lead/integrate3/push/kit_vs_head.py (run again 10:26 AM MT, clock read): 246 ids in the tool's parts/parts.json, 27 with no file, 218 picture files, 10 of them the tool's own and 208 the kit's; the 208 as they stand in the tool's checkout are the same as commit 519f7bb1 holds them (so too lead/farm/r4/KIT-AT-ROUND4.md, of 7:52 AM MT); at 8514252f 199 are the same and 9 differ; 519f7bb1 is an ancestor of 8514252f. The checkout's own HEAD is ccb7300f, with later files laid in it: its HEAD is not the state of its files.",
-    "KIT-ANSWER, OPEN-TIME": "the clock at the fill; no message of his since 2:36 AM MT, Dec 2, when this file was written.",
+    "KIT-ANSWER, OPEN-TIME": "the clock at the fill. KIT-ANSWER: his messages of 10:48 AM and 10:49 AM MT, Dec 2 (lead/integrate3/BRANDON-WORDS-DEC2-CLOCK-KIT-SOUND.md); no message of his since, when this file was written again.",
     "EDITS-COUNT": "the assembler's own count of the edits laid, from his run; given to the script as its argument."
   },
   "P2C-LAST-TIME": "9:36 AM MT and again, with one figure mended, at 9:55 AM",
@@ -18,6 +18,6 @@
   "LAYOUTS-COUNT": "3,913",
   "KNOWN-COUNT": "138",
   "KIT-COUNT": "The reference chat's own count of the kit stands in `references/kit/parts/kit_parts_status.tsv`, and it is a count and not an approval: 258 rows, 42 passed, 48 shown with a fault and 168 not judged (MEASURED by Project Planner at commit 8514252f, Dec 2, 2026; the parts data calls itself revision 20). The fourth drawing used 208 kit pictures, each byte for byte as commit 519f7bb1 holds it (`research/round7/lead/farm/r4/KIT-AT-ROUND4.md`); 199 of them are the same at commit 8514252f, and 9 were changed between the two commits and are named in `research/round7/lead/integrate3/push/kit_vs_head.tsv` (MEASURED by Project Planner).",
-  "KIT-ANSWER": "He had answered none of the four when this record was closed, at {T} MT, Dec 2, 2026.",
+  "KIT-ANSWER": "He answered at 10:48 AM and 10:49 AM MT, Dec 2, 2026 (the section of that time): the quality clock is 36 hours, his go on the kit is given, and there will be an ElevenLabs budget. The number of that budget he had not stated when this record was closed, at {T} MT, Dec 2, 2026, and on the review stops, of which three were proposed to him in the reply, he had not answered.",
   "OPEN-TIME": "{T}"
 }

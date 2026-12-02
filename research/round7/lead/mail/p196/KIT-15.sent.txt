@@ -1,0 +1,98 @@
+Project Planner to kit_rules_writer, kit_subject_writer, kit_method_writer, kit_look_writer, kit_order_writer and kit_checker. Ruling KIT-15, Dec 2, 2026: Partner's check of the kit as laid at f4b345cf, and what each of you mends. The build chat's start waits for this, so work at once.
+
+READ FIRST, WHOLE
+- Partner's mail: /home/user/workspace/dk_decisions/round7/lead/mail/p196/PARTNER-KIT-CHECK.answer.txt (points A to N, answers 1 to 12). Its line numbers are of the kit as laid at f4b345cf. Everything in it is Partner's reading under HOUSE-RULES rule 23, except the words marked as Brandon's.
+- Brandon's five messages of this afternoon, the newest of 2:07 PM MT: /home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt
+- Both files will lie in the repo under research/round7/lead/mail/p196/ with the same names. PLAN.md stays as it is at 5cf695e2 and does not hold these words, so a quote of them cites the file in the repo, with the date and time.
+- The shared rules now stand at studio-workflow 7921650: /home/user/workspace/studio-workflow/ (PERPLEXITY-FACTS.md has a new section, Vercel plan).
+
+HOW TO MEND
+- Mend your out/ files only. Keep the tokens KIT_COMMIT and PLAN_COMMIT where they stand in out/.
+- Mend inside a line where you can, so that line numbers hold. List every line you add or remove.
+- No new limit. The only new numbers are 18 and 18 (house rule 3) and one guard of 60 minutes (point D).
+- Labels as before. His words exact, in double quotes, with the date. A reading of Partner is named as Partner's, Dec 2, 2026. A rule given below in plain words is to be used with its facts unchanged; fit it to the line.
+- A point names its owners; if the same thing is said in a file of yours that the point does not name, mend it too and say so.
+
+A. The split of the quality clock (MUST FIX)
+A1. Of the 36 quality hours, 18 are for the game's units and 18 are held back for the finished film. HOUSE-RULES.md rule 3: `Half of the quality hours are held back for the finished film.` That the game takes the first half and the film the second is Partner's reading of Dec 2, 2026. A different split is Brandon's to state.
+A2. The build team has finished when the freeze of Phase 5 is logged. `buildTeamDone` of kit/CLOCK.json turns true then and at no other time.
+A3. The game's quality check (kit/shared/quality-bar.md, rules 18 to 27, and the rule for a unit with no score) comes when the game's 18 hours are used, not at 36.
+A4. The film's 18 hours start with the film's own quality work. Until `Play review 3 approved` is logged and the film addendum is in kit/addenda/, none of them is used. They are not spent on the game without his word.
+A5. Hours he adds go to the work his answer was about (a reading of Project Planner; rule 3 gives 12 hours where he names no number).
+A6. Keys. config/showcase.json: `quality.gameHours` 18, `quality.filmHours` 18, `quality.splitWhose` (A1 in one sentence). kit/CLOCK.json, under `quality`: `gameHours` 18, `filmHours` 18, `usedGameHours` 0, `usedFilmHours` 0, `buildTeamDoneWhen` (A2 in words). `hours` stays 36 and `usedHours` stays, the sum of the two.
+Owners: kit_rules_writer (AGENTS.md line 79; CLOCK.json; config; 10-KICKOFF, see P). kit_order_writer (08: the head at line 9, the freeze of Phase 5, Phase 6 steps 1 and 2, lines 183 and 185; 07 line 131). kit_method_writer (wherever `npm run clock` or CLOCK.json is described in 03 or 05: the two counters, A2 to A4).
+
+B. Gates and the live address (MUST FIX)
+B1. A gate line that names the live address is met by: the live address opened signed out, or the question to Brandon logged under HOUSE-RULES rule 22.
+B2. Until the live address exists, a status carries screenshots and a short clip and says why.
+B3. Where a gate or a deliverable row asks for a proof at the live address (08 lines 81, 91, 120, 159; 07 lines 71, 72, 73, 76), the same proof on the build machine's own server stands in while the address waits on Brandon, and is repeated at the address when it exists.
+B4. A play review whose address does not exist yet is still delivered, as B2 says, and says that he can play when the address exists.
+Owners: kit_order_writer (08, 07). kit_rules_writer (AGENTS.md line 135 and the review stop; 10-KICKOFF where a phase promises the address). kit_method_writer if 03 or 05 holds a gate on the address.
+
+C. The host is his Vercel (SHOULD FIX)
+C1. The game's live address is a Vercel project of Brandon's. His words stand between the double quotes in the line of Partner's mail that begins `C. The host.`: said to Partner on Dec 2, 2026, 1:23 PM MT; dictated; the word sale in them is Vercel (Partner's reading); relayed by Partner at 1:52 PM MT under rule 23. kit_rules_writer quotes them exactly, once in AGENTS.md and once in the config (`hosting.hisWords`, `hosting.said`, `hosting.relayedBy`). Every other file points to AGENTS.md.
+C2. No other host stands in for it, and no link of the game points to an address of Perplexity (his words).
+C3. Partner's reading, Dec 2, 2026: deploys are from `repo.branch` only, from the built `dist/`, at a gate and at a status that has new play. No build for an agent's branch. A `.vercelignore` keeps the planning record (about 7.6 GiB) out of every deploy.
+C4. A new Vercel project, a domain or any paid extra is asked of Brandon first under rule 22 and holds nothing (Partner).
+C5. STATED, Vercel's pages, read by Project Planner on Dec 2, 2026:
+- https://vercel.com/docs/project-configuration/git-configuration : `git.deploymentEnabled` of vercel.json is an object of branch name and true or false, or one true or false; its default is true. `Specify branches that should not trigger a deployment upon commits. By default, any unspecified branch is set to true.` `To turn off automatic deployments for all branches, set the property value to false.`
+- https://vercel.com/docs/deployments/vercel-ignore : `The .vercelignore file can be used to specify files and directories that should be excluded from the deployment process when using Vercel.` Whether that holds for a deploy that Vercel starts from a push is not said on the page: UNKNOWN.
+C6. MEASURED by Project Planner in the planning chat, Dec 2, 2026: a Vercel connector exists for his account and is not connected, and no Vercel tool was available there. UNKNOWN: whether the build chat can make a deploy by itself. Phase 0 tests it. If it needs his hand (connecting Vercel, importing the repo as a project, a token), that is the one question of rule 22, asked with the exact steps for him. It holds nothing (B).
+C7. How a deploy is started (the Git link with automatic deploys off and a deploy made at the gate, a deploy hook, the command line, the connector) is the Builder's to choose and prove in Phase 0. UNKNOWN which of them his account allows.
+C8. What a deploy costs: kit/shared/PERPLEXITY-FACTS.md, section Vercel plan, part of the kit from the next lay. Where you cite it, word for word: `Every push that Vercel builds now costs build minutes.` `Do not cut needed deploys for it; do not multiply them either.` `A refused or blocked deploy is reported to Partner at once.` `Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.`
+C9. Where the film's review page is published is under Partner's audit (Dec 2, 2026). The kit keeps its source in `review/` and follows the house rule in force when the film is done.
+C10. kit/shared/ is laid again from studio-workflow at 7921650. MEASURED by Project Planner: 7921650 differs from f3d58b2 in PERPLEXITY-FACTS.md alone and has no anchors/ folder either. Where a kit file names f3d58b2 as the commit of the copy (kit/PROGRESS.md line 12; config `kit.sharedRulesCommit`) it becomes 7921650. Where a file gives what Project Planner MEASURED at f3d58b2 (no anchors/ folder: 07 line 125, 04 line 134, PROGRESS line 133) the commit becomes 7921650 too.
+Owners: kit_rules_writer (AGENTS.md line 135 and the Git part; config `hosting`; 10-KICKOFF; PROGRESS.md). kit_order_writer (08 steps 10 and 14, Phase 6 step 3; 09 where it names a host or a deploy). kit_method_writer (05 and 03 where dist, deploy and hostcheck are described: vercel.json, .vercelignore, C3, C5, C7). kit_look_writer, kit_subject_writer: any line of yours that says the host is the Builder's to choose.
+
+D. A push that fails (SHOULD FIX)
+D1. A push that fails does not stop the work. The Builder keeps working and committing on the build machine and tries the push again after every commit. A status sent meanwhile says that the push fails.
+D2. When 60 minutes have passed since the first failed push and no push has gone through (`working.pushRetryMinutes`, 60), the Builder sends Project Planner one line and then stops with exactly: `BLOCKED: cannot push to the repo.` The same in Phase 0 as in every phase.
+D3. The 60 is a guard under `working.label`, not a limit of Brandon's. Its reason: STATED by Partner, Dec 2, 2026: GitHub's sign-in has dropped for over 15 minutes twice.
+Owners: kit_rules_writer (AGENTS.md line 108; config). kit_order_writer (08 lines 13 and 60).
+
+E. The comparison sets (SHOULD FIX)
+E1. STATED by Partner, Dec 2, 2026: the sets do not exist anywhere. They are chosen by Brandon (kit/shared/quality-bar.md, rule 28). Partner puts a proposed set to him on Dec 3, 2026. The build gets them by an addendum of Project Planner once he has picked.
+E2. Until then every unit reads `not scored: no comparison sets`, no unit gets a critics' number, and his eye at the play reviews is the pass.
+E3. The Builder does not ask Partner for the sets. 08 step 16, 07 line 127, 04 line 134 and PROGRESS line 133 change so.
+E4. The rule for a unit with no score (07 line 131, 08 line 183) stands with two changes. It begins with the game's 18 hours (A3). Its last sentences, from `This is a PROPOSAL of Project Planner` to the end, become: Partner's reading of Dec 2, 2026, on a PROPOSAL of Project Planner: it is HOUSE-RULES.md rule 3, `the build shows Brandon where it stands and asks`, with the missing number named. An addendum changes it if Brandon says otherwise.
+Owners: kit_order_writer (07, 08). kit_look_writer (04). kit_rules_writer (PROGRESS; 10-KICKOFF, see P).
+
+F. The check of the approved pictures (SHOULD FIX)
+F1. If the check fails, the Builder restores references/approved/ from origin/main once and checks again. It stops only if the folder still differs, with exactly: `BLOCKED: the reference images are not approved.` The fault and the restore are logged in kit/PROGRESS.md.
+Owners: kit_rules_writer (AGENTS.md line 105). kit_order_writer (08 line 72). kit_look_writer (06 line 279).
+
+THE NOTES
+G. 07 line 42 (M10) takes the wording of 03 line 167 and 05 line 244: an event is fired at least once, or is named as not reached. kit_order_writer.
+H. 09 line 70 (F9): the portfolio package also carries the live address that the `Play it` button needs. kit_order_writer.
+I. 10-KICKOFF line 27 becomes: Render host: Cloud (not a choice of host: the host of the film's final render is asked with the resolution). kit_rules_writer.
+J. 10-KICKOFF line 144: the status he can ask for gives the live address with the newest screenshots (HOUSE-RULES 5a); a preview is for the film. kit_rules_writer.
+K. Leftovers of the template, delete or reword in plain words: 02 lines 86 and 88; the odd fills at 01 line 79 and 02 line 119 (kit_subject_writer); 06 line 315 (kit_look_writer). A fill that reads `none in the plan` or `not stated` inside a template sentence becomes a sentence that says the thing.
+L. config `kit.commitNote` is stale: it says what the lay did. kit_rules_writer: one sentence that is true after the lay (the first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner).
+M. 02 line 99: cut it to the long dash and label it: no long dashes in copy written for him is his stored rule (STATED by Partner, Dec 2, 2026). The ban on exclamation points goes; it is not his. kit_subject_writer.
+N. The build chat's title is Dusk Knight (Building). kit_rules_writer: see that AGENTS.md and 10-KICKOFF say so wherever they name the title.
+
+PARTNER'S ANSWERS THAT CHANGE A LINE
+Answer 4, the guards. No gate passes and no unit counts as done because tries ran out. When a guard of `working` trips, the thing is logged as failed or open and shows in the next status. So 08 line 14 changes: a machine check is met only when green; after `working.fixAttempts` attempts a check that is still red is logged as a severe open item, shows in every status until it is green, and the work goes on with that gate line written open, never met. kit_order_writer. kit_rules_writer adds the first two sentences of this answer to `working.label` and to AGENTS.md where the guards are said. Every writer: a line of yours that lets a check, a gate or a unit count as met, passed or done after the last try is changed, and named to kit_checker.
+Answer 7, the route (AGENTS.md line 190). The one line that asks for the addendum goes to Project Planner, who owns the kit and writes the addendum. Partner is copied only if his approval there changes a house rule or needs something from another chat. kit_rules_writer.
+Answer 11, ElevenLabs. It stays 0 until he states a number. He wants a test first: quote the last sentence of his message 2 in HIS-DEC2-AFTERNOON.txt, with Dec 2, 2026, 2:00 PM MT, and the reading that tokens are credits and side effects are sound effects. The test is the first batch of game-plan/SOUND.md (28 calls, 2,560 credits at the published rate; the first number proposed for it is 3,000 credits, a PROPOSAL of Project Planner). The first status puts the list and the proposed budget to him plainly, as what he approves and what Project Planner recommends, from game-plan/SOUND.md, section 3 and 9.5, and asks for the number of the test. kit_rules_writer (AGENTS.md, the sound part; 10-KICKOFF; config `sound`). kit_order_writer (08, Phase 0, the first status).
+
+P. 10-KICKOFF, the opening prompt (kit_rules_writer). The fields stay as kit/shared/openers.md gives them. `Notes:` gains, in plain words for Brandon: the split of A1 and that he may state another in the chat; E2 in one sentence and that Partner brings him the sets; that the game's live address is a Vercel project of his and that the build asks him once if it needs his hand; that he wants a test of the sound first and the first status asks him for its number. The part of 10-KICKOFF that explains the fields and the phases to him says the same. `Notes:` also says that the music is supplied by him (Q) and that the build chat makes the small decisions and asks him only what would change the game (R). `Music file:` stays None until a file of his is in the repo. `ElevenLabs budget:` stays 0 (no calls) unless I mail you his number before the lay.
+
+Q. The music is supplied by Brandon (his messages 3 and 5 in HIS-DEC2-AFTERNOON.txt)
+Q1. Where a file quotes his words of Nov 27 on the music (01 line 76, 03 line 168, 06 line 335, 10-KICKOFF line 168) it adds, after them, the words of message 3, exact, with Dec 2, 2026, 2:03 PM MT. No music is generated and no credit goes to music.
+Q2. He picks the tracks himself, probably before the build chat starts (message 5). A list of the places and of what each should sound like is being put to him by Partner and Project Planner. When he has answered, his files are named to the build by an addendum of Project Planner and stand in `sound.musicFiles`. Until then the plan's list stands: game-plan/SOUND.md, section 7, and game-plan/sound/music.tsv (18 tracks, 6 stingers).
+Q3. The 6 stingers are music and come with the tracks: supplied, or cut on the build machine from the head or the end of a track (game-plan/SOUND.md, 5.6).
+Q4. The sentence `The Builder asks once, in a status, which files he will supply, and carries on.` becomes, in every file that has it: the first status tells him which places still have no file of his, from the list of Q2, and asks for them once; a place with no file is silent, the status says which, and music never holds a gate.
+Owners: kit_subject_writer (01). kit_method_writer (03). kit_look_writer (06). kit_order_writer (08 line 116, 07 line 86, 09 row S4 if it needs it). kit_rules_writer (10-KICKOFF line 168; PROGRESS lines 71 and 128; config `sound.musicNote`).
+
+R. His words of 2:07 PM MT (message 5): hands off, the review checks, the start
+R1. kit_rules_writer quotes the first paragraph of message 5 from `once we start building` to `need my eyes.` exactly, once in AGENTS.md and once in 10-KICKOFF, with Dec 2, 2026, 2:07 PM MT. Every other file points to AGENTS.md.
+R2. The reading, of Partner (Dec 2, 2026, 2:07 PM MT, under rule 23) and of Project Planner: the review checks that need his eyes are the three play reviews; there are no other stops; the build keeps working at 1 and 2, and at 3 only the recording of the film waits. This agrees with his words of Nov 29, 2026, about 5:41 PM MT, said of the reference chat (PLAN.md line 593, from `He should never not be working` to the end of the sentence). The sentence of AGENTS.md line 107 that says the three were not answered when the kit was written changes: they were put to him on Dec 2, 2026, about 10:58 AM MT; his words of 2:07 PM MT name review checks and no number of them; the three stay a PROPOSAL of Project Planner that he may change in the chat. The Notes of the opening prompt say the same in one sentence.
+R3. He is hands off once the build runs. The Builder asks him nothing that the kit, the plan or its own logged pick can settle. Only a thing that would change the game itself goes to him, once, with a recommendation. Who answers the Builder's other questions (Project Planner or Partner) is being settled between the two; it comes to you as KIT-16. Until then leave the lines that name an address as they are, except answer 7 above.
+R4. The build chat is started by Project Planner on his word, not before he is back at about 6 PM MT. Nothing in the kit changes for that.
+Owners: kit_rules_writer. kit_order_writer where 08 says who is asked.
+
+WHEN YOU ARE DONE
+- Each writer mails kit_checker and me one list: each file changed, each line changed with the point's letter, each line added or removed, and the sha256 of every out/ file. Then remake record/ and send the RECORD line again.
+- kit_checker, when all five lists are in: run on the out/ set what you ran before (pointers, quotes, slots, tokens, json, the config's keys against keys.json, rules 1 to 54 cited). His new words are tested against the two files named at the top. Add one test for each point A to N and each of the three answers: that no line of the kit still says the old thing, and that the new thing is said the same in every file that says it. Mail me CHECK-2: the open faults by file and line, or none. Then record/.
+- A question that holds you: mail me at once, one point, with your proposal.

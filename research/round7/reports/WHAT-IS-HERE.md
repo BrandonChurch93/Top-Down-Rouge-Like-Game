@@ -39,3 +39,18 @@ File by file: `lead/integrate3/push/stayed_out.tsv`. What stayed out lies on the
 
 - The compose tool builder has no folder here. His papers are under `lead/machine/tmp/`.
 - `gap_recheck_<group>/` and `../slices/` are the first passes of Nov 30, under the names they were pushed with then.
+
+## The helpers of the sound, laid on Dec 2, 2026 with `game-plan/SOUND.md`
+
+These 19 folders are laid with the commit that lays the sound list (ruling LR518), each under the name its helper worked under. Ten of them had files here before, in an early state, from commit 6f9caf6e (MEASURED: `git ls-tree` at commit f4b345cf): `sound_plan_writer`, `sound_practice_researcher`, and the readers of the weapons, the rider, the enemies, the elites and bosses, the lords, the run screens, the menus and the store. The other nine are new here: the two checkers, the reader of the lands, the four checkers of the boss and giant cards, `music_brief_researcher` and `sound_ruling_drafter`.
+
+- `sound_plan_writer`: the record of the writer of `game-plan/SOUND.md`: how the list was built from the sheets of the nine readers, the rulings of Project Planner and the faults the two checkers found. Its `README.md` is the way in; it holds no copy of a list.
+- `sound_numbers_checker`: checker one of the sound plan. Its `CHECK.md` holds every number of the text against the checker's own count, the order of spending and the lists against the text.
+- `sound_coverage_checker`: checker two of the sound plan. Its `CHECK.md` holds the sound list checked from the side of the plan.
+- `sound_practice_researcher`: `PRACTICE.md`: what sound costs, what the competitors do, and the craft rules, from pages read on Dec 2, 2026.
+- `music_brief_researcher`: the music research behind the Music Plan: `MUSIC-RESEARCH.md`, `MUSIC-ADDITIONS.md` (additions to version 2 of the Music Plan) and the list of its pages, `sources.tsv`.
+- The nine readers, each with its sheet `events.tsv`, its `NOTES.md` and its `COUNTS.txt`: `weapon_sound_reader` (group W, weapons); `rider_sound_reader` (groups M, X, P and R: knight and mount, effects on the rider, pickups, rewards; saving too); `enemy_sound_reader` (group E, regular enemies); `elite_boss_sound_reader` (groups L and B: elites, bosses and giants); `lord_sound_reader` (group D, lords); `land_sound_reader` (groups A and S: the eight lands); `run_screen_sound_reader` (groups U and R: the screens of a run); `menu_sound_reader` (groups U and S: the interface and the music outside a run); `store_sound_reader` (group U: the buying flows, the pack pages, the ad at death).
+- The four checkers of the boss and giant cards, each with its `slots.tsv` and its `COUNTS.txt`: `la1_la2_boss_sound_checker`, `la3_la4_boss_sound_checker`, `la5_la6_boss_sound_checker` and `la7_la8_boss_sound_checker`. Each read the cards of its two lands whole against the sheet of the elite and boss reader.
+- `sound_ruling_drafter`: the drafter of ruling LR518 and of the edits that came with it to `game-plan/LEAD-RULINGS.md`, `game-plan/GAME-PLAN-systems.md`, `game-plan/README.md`, the front page `README.md` and this file. It holds `edits.json` (each edit with its reason), `apply_edits.py` (the script that applied them), `LR518.md` (the row alone) and `REPORT.md` (what was changed and why, what the drafter was not sure of, and where each count comes from).
+
+Two of these folders have a folder `record/` on the planning machine: `sound_numbers_checker` and `sound_coverage_checker`. Of these two, what is laid here is the content of `record/`, under the helper's name; each has a `README.md` that says what it holds. The other 17 have no `record/`. What is laid of `sound_plan_writer` is its record, as its `README.md` lists it.

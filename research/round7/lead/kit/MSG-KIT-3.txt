@@ -1,0 +1,8 @@
+Kit: name the commit that holds the plan with the sound list
+
+config/showcase.json, plan.commit: the commit of main that holds PLAN.md,
+game-plan/ and game-plan/SOUND.md with its lists in game-plan/sound/.
+PLAN.md is the same file there as at 5cf695e2, where the kit's quotes and
+paths were checked.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

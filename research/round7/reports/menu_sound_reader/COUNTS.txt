@@ -1,0 +1,52 @@
+COUNTS of events.tsv (menu_sound_reader). MEASURED by make_counts.py at 11:15 AM MT, Dec 2, 2026.
+rows: 57
+
+rows by group:
+  A: 3
+  S: 13
+  U: 41
+rows by tier:
+  must: 16
+  should: 28
+  could: 13
+rows by how_often:
+  constant: 6
+  many per second: 0
+  per second: 3
+  per minute: 19
+  per run: 6
+  rare: 23
+rows by group and tier:
+  A: must 0, should 0, could 3
+  S: must 5, should 5, could 3
+  U: must 11, should 23, could 7
+
+family rows (the note says FAMILY and why they share): 27
+names in the members cells of those family rows: 302
+rows whose members cell holds two or more names (family rows and rows that list what they cover): 50
+rows with a members cell of any length: 57
+names in all members cells: 398
+rows whose plan_says_sound is yes: 5 (rows 2, 3, 15, 56, 57)
+rows with an old_cue: 19
+
+what needs a new sound (a row with no shares_cue_with and a length above 0):
+  rows with their own sound: 34; rows that share another row or are code only: 23
+  A could: 3 sounds, 3 takes, 50.00 s in all takes
+  S must: 1 sounds, 1 takes, 90.00 s in all takes
+  S should: 2 sounds, 2 takes, 49.00 s in all takes
+  U must: 11 sounds, 21 takes, 11.65 s in all takes
+  U should: 16 sounds, 31 takes, 10.33 s in all takes
+  U could: 1 sounds, 1 takes, 0.60 s in all takes
+  rows that share but would be a new sound if not shared (tier, row, event):
+    should, row 46, Music: World Map theme, 90 s
+    could, row 47, Music: Store theme, 60 s
+    could, row 49, Stinger: a new land opens, 3 s
+    could, row 51, Music: credits, 75 s
+
+screen numbers in the headings of SCREENS-menus.md: 18
+  found in a row or a members cell: 18; missing: 0 
+views and states without a number, checked by name: 35; missing: 0 
+settings in the master settings table: 32; found in a row or a members cell: 32; missing: 0 
+text keys in GAME-PLAN-text.md sections 10 and 11 (lines 320 to 719): 350; named in the sheet by their full key: 110 (the rest are labels and values that are read, not pressed)
+
+format: bytes 49046; non-ASCII bytes 0; double quotes outside his words 0; columns in every row yes

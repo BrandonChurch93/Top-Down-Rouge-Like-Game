@@ -2,11 +2,11 @@ PLAN.md: 1 edits applied, 0 already in place; lines 831 before, 831 after
 game-plan/ENEMIES-elites.md: 6 edits applied, 0 already in place; lines 641 before, 641 after
 game-plan/ENEMIES-rosters.md: 1 edits applied, 0 already in place; lines 989 before, 989 after
 game-plan/GAME-PLAN-catalogue.md: 1 edits applied, 0 already in place; lines 470 before, 566 after
-game-plan/GAME-PLAN-exact-rules.md: 3 edits applied, 0 already in place; lines 274 before, 276 after
-game-plan/GAME-PLAN-settings.md: 6 edits applied, 0 already in place; lines 373 before, 373 after
+game-plan/GAME-PLAN-exact-rules.md: 4 edits applied, 0 already in place; lines 274 before, 276 after
+game-plan/GAME-PLAN-settings.md: 9 edits applied, 0 already in place; lines 373 before, 373 after
 game-plan/GAME-PLAN-systems.md: 1 edits applied, 0 already in place; lines 765 before, 765 after
-game-plan/GAME-PLAN-text.md: 87 edits applied, 0 already in place; lines 1133 before, 1179 after
-game-plan/SCREENS-menus.md: 48 edits applied, 0 already in place; lines 715 before, 737 after
-game-plan/SCREENS-run.md: 91 edits applied, 0 already in place; lines 1416 before, 1464 after
+game-plan/GAME-PLAN-text.md: 150 edits applied, 0 already in place; lines 1133 before, 1210 after
+game-plan/SCREENS-menus.md: 52 edits applied, 0 already in place; lines 715 before, 737 after
+game-plan/SCREENS-run.md: 94 edits applied, 0 already in place; lines 1416 before, 1464 after
 game-plan/model/check_text.py: 8 edits applied, 0 already in place; lines 185 before, 193 after
-OK: 253 edits over 11 files
+OK: 327 edits over 11 files

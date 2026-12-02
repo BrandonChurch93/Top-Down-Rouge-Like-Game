@@ -1,0 +1,30 @@
+test	found	expected	verdict	note
+descriptions over 450 characters	0	0	agree	longest 318, shortest 60
+descriptions that are empty or under 20 characters	0	0	agree	
+descriptions with a character outside plain ASCII	0	0	agree	
+descriptions that hold a name of the checker's list of games, films, brands and makers (103 names)	0	0	agree	
+words with a capital letter inside a sentence of a description (every proper name has one): different words	1	0	differ	X (4)
+descriptions that ask for spoken words (outside what they say to leave out)	0	0	agree	
+descriptions outside group S that ask for music (a chord, a melody, a tune, instruments playing a phrase)	0	0	agree	
+descriptions of group S (stingers) that ask for music	0	0	agree	the stingers are short musical marks by the file's own word (section 7, last line) and are bought as sound effects: the rule and the list do not meet; for the lead to rule. 
+for the record: descriptions that ask for a voice without words (a sung note, a chant, a whisper, a laugh)	40	40	agree	W052; X015; E007; E061; E062; E083; E084; L038; L040; L054; L070; B060; B145; B219; B291; B329; B339; B343; B347; B354; B364; B388; B409; B410; B566; B667; D037; D053; D061; D093; D110; D125; D129; D142; D145; D149; D155; D156; D160; R027
+descriptions that ask for a voice and say no voice in what to leave out	0	0	agree	
+for the record: descriptions that do not say what to leave out	0	0	agree	section 5.1: each description ends with what to leave out; a rule of the file, not of point 7. 
+sound effects with a length under 0.1 s or over 30 s (or no number)	0	0	agree	
+for the record: sound effects under 0.5 s (generated at 0.5 s and cut): rows; shortest; longest of all	190; 0.1; 30	190; 0.1; 30	agree	
+sound effects whose takes are no whole number of 1 or more	0	0	agree	
+rows whose tier is not must, should or could	0	0	agree	
+rows whose loop column is neither loop nor one-shot	0	0	agree	{'loop': 83, 'one-shot': 1273}
+loops shorter than 4 s (of 66 loops)	0	0	agree	
+for the record: the loops under 4 s: takes; credits as listed; credits if each were 4 s; more	0; 0; 0; 0	0; 0; 0; 0	agree	before the reserve; by tier of the sound: {}
+one-shots whose description says the sound repeats as a loop (a loop not marked loop)	0	0	agree	
+for the record: one-shots whose name or moment reads like a lasting state (all the time, as long as, while it lasts)	51	51	agree	to be read; W010; W012; W021; W034; W054; W057; X010; E083; L080; B056; B105; B123; B134; B141; B145; B189; B193; B220; B228; B239; B302; B393; B544; B610; B632; B642; D015; D022; D030; D032; D074; D137; D158; U003; R005; A009; A010; A012; A013; A014; A015; A016; A017; A018; A019; A020; A021; A023; A025; A026; 
+for the record: loops whose description does not say that the sound is even or repeats	5	5	agree	W008; W043; W047; W058; B235
+for the record: loops with more than one take	20	20	agree	M010 6; B038 2; B110 2; B137 2; B180 2; B234 2; B235 2; B238 2; B265 2; B310 2; B331 2; B354 2; B358 2; B384 2; B401 2; B415 2; B443 2; B584 2; B603 2; B670 2
+sounds that carry meaning, boss warning (named by GAME-PLAN-systems.md section 13, quoted in 5.9): found by name; with more than one take	11; 0	11; 0	agree	L004 1 takes; B490 1 takes; S009 1 takes; S010 1 takes; S011 1 takes; S012 1 takes; S013 1 takes; S014 1 takes; S015 1 takes; S016 1 takes; S017 1 takes
+sounds that carry meaning, hurt (named by GAME-PLAN-systems.md section 13, quoted in 5.9): found by name; with more than one take	1; 0	1; 0	agree	M011 1 takes
+sounds that carry meaning, a save that failed (named by GAME-PLAN-systems.md section 13, quoted in 5.9): found by name; with more than one take	1; 0	1; 0	agree	U018 1 takes
+sounds that carry meaning, Collect (named by GAME-PLAN-systems.md section 13, quoted in 5.9): found by name; with more than one take	1; 0	1; 0	agree	R022 1 takes
+sounds that carry meaning, level up (named by WRITER-TASK.md line 75): found by name; with more than one take	1; 0	1; 0	agree	R007 1 takes
+sounds that carry meaning, a purchase (named by WRITER-TASK.md line 75): found by name; with more than one take	3; 0	3; 0	agree	U021 1 takes; U022 1 takes; U035 1 takes
+for the record: descriptions that stand word for word under more than one ID: texts; rows beyond the first; their credits	0; 0; 0	0; 0; 0	agree	

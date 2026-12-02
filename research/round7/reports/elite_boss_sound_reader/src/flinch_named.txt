@@ -1,0 +1,19 @@
+# land|card|plan words on the Flinch line|layer:<item of the card> or new|description for a new row
+LA1|Powder-Badger|the kegs rattle|new|Small wooden powder kegs strapped to a body knock together, one short hollow wooden rattle with a dry shift of powder inside.
+LA1|Fox Plunder-Rider|the boar squeals|layer:boar_squeal|
+LA1|Giant Gargoyle Hound|it yelps|new|A huge stone-bodied hound yelps once, a short sharp hurt bark with a gritty stony edge.
+LA1|Giant Battering Rammer|the helm rings|new|A heavy iron helm is struck and rings, one short dull clang with a quick fade.
+LA5|Crag Wyvern Matriarch|a sharp hiss|new|A huge wyvern hisses once in pain, one short sharp cold hiss through bared teeth.
+LA5|Mammoth Bull|platform rattling|layer:rattled wood clatter|
+LA5|Draugr Sled-Robber|coins spill out of a cracked latch|layer:coin-chest rattle and spill|
+LA5|Giant Glacial Ram|a sharp hoof scuff|new|A heavy cloven hoof scuffs packed snow and ice, one short sharp scrape.
+LA6|Basalt Behemoth|a dry rock grind|new|Two great slabs of dry basalt grind against each other for an instant, one short low gritty scrape.
+LA6|Ember Wyrm|a loud chain clank|layer:clinking collar chains|
+LA6|Ashen Tithe-Rider|gold coins burst from a rattling tithe-chest|layer:rattling brass coin chests|
+LA6|Giant Hellhound|a sharp stone scuff|layer:claws rasping basalt|
+LA7|Briar Boggart|it growls|new|A very large bark-skinned creature gives one short low sullen growl, throaty and woody.
+LA7|Spore Duchess|the cap halves clap shut|new|Two halves of a great soft mushroom cap clap shut, one short padded fleshy clap with a faint puff.
+LA7|Death's-Head Moth|it steadies with a buzz|layer:moth_wing_drone|
+LA8|Arbiter of Rays|the halo clicks back|layer:arbiter_halo_click|
+LA8|Giant Dawn Lancer|the helm rings|new|A bronze helm is struck and rings, one short bright clang with a quick fade.
+LA2|Reliquary Hart|chest knocks|new|A latched hammered-metal chest knocks once against antler, one light short knock of thin metal on bone with a faint shift of coins inside.

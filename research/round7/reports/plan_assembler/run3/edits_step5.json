@@ -33,42 +33,42 @@
  },
  {
   "id": "ST-005",
-  "ruling": "S1",
+  "ruling": "S1, P2C-184 (o)",
   "file": "game-plan/README.md",
   "old": "| `GAME-PLAN-settings.md` | Every player setting with its default, Reduce Motion, the danger-mark colours, keys and buttons |",
-  "new": "| `GAME-PLAN-settings.md` | Every player setting with its default, Reduce Motion, the danger-mark colours, keys and buttons |\n| `STORES.md` | Stage 2: the road to the App Store and Google Play, what the showcase build must already do for it, the accounts, rights, listings, releases, the extra try by an ad in version 1.1, saves on a phone, and what only Brandon can do or answer (LR513) |",
-  "note": "The new file is listed in the README's table of files."
+  "new": "| `GAME-PLAN-settings.md` | Every player setting with its default, Reduce Motion, the danger-mark colours, keys and buttons |\n| `STORES.md` | Stage 2: the road to the App Store and Google Play, what the showcase build must already do for it, the accounts, rights, listings, releases, the extra try by an ad in version 1.1, saves on a phone, and what only Brandon can do or answer (LR513) |\n| `PACKS.md` | The pages where a pack is bought, built with the game and switched off in the showcase: the door, the list, a pack's page, the twelve states, restore, saves, the seam, the plugin, the tests, the words and how a pack is added later (LR516, LR517) |",
+  "note": "The two new files are listed in the README's table of files. The `PACKS.md` row was added under P2C-184 (o)."
  },
  {
   "id": "ST-006",
-  "ruling": "S7",
+  "ruling": "S7, P2C-184 (b)",
   "file": "game-plan/README.md",
   "old": "There are no ads, energy, daily rewards or second currency.",
-  "new": "There are no ads, energy, daily rewards or second currency. This holds for the showcase and for store version 1.0. Store version 1.1 adds one thing, an extra try by an ad that the player chooses at death (`STORES.md` section 11, LR513).",
+  "new": "There are no ads, energy, daily rewards or second currency. This holds for the showcase and for store version 1.0. Store version 1.1 adds one thing, an extra try by an ad that the player chooses at death (`STORES.md` section 11, LR513). The pages where a pack is bought are built with the game and are switched off in the showcase and in every store version before the first pack (`PACKS.md`, LR516).",
   "note": "The no-ads line is true for the showcase and 1.0; a pointer names where 1.1 differs."
  },
  {
   "id": "ST-007",
-  "ruling": "S7",
+  "ruling": "S7, P2C-184 (b)",
   "file": "game-plan/SPINE.md",
   "old": "No ads, energy, daily rewards, mail, events or second currency.",
-  "new": "No ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; what stage 2 adds later, an extra try by an ad chosen at death and, later still, packs, is in `STORES.md` sections 11 and 13 (LR513).",
+  "new": "No ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; what stage 2 adds later, an extra try by an ad chosen at death and, later still, packs, is in `STORES.md` sections 11 and 13 (LR513). The pack pages are built with the game and switched off until the first pack (`PACKS.md`, LR516).",
   "note": "Pointer where the store behaviour differs."
  },
  {
   "id": "ST-008",
-  "ruling": "S7",
+  "ruling": "S7, P2C-184 (b)",
   "file": "game-plan/GAME-PLAN-systems.md",
   "old": "Gold is the only currency. There are no ads, energy, daily rewards, mail, events or second currency.",
-  "new": "Gold is the only currency. There are no ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; the store behaviour after that is in `STORES.md` sections 11 and 13 (LR513).",
+  "new": "Gold is the only currency. There are no ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; the store behaviour after that is in `STORES.md` sections 11 and 13 (LR513), and the pack pages, built with the game and switched off until the first pack, are in `PACKS.md` (LR516).",
   "note": "Pointer where the store behaviour differs."
  },
  {
   "id": "ST-009",
-  "ruling": "S7",
+  "ruling": "S7, P2C-184 (b)",
   "file": "game-plan/GAME-PLAN-systems.md",
   "old": "No ads, energy, daily rewards, mail, events or second currency (D41).",
-  "new": "No ads, energy, daily rewards, mail, events or second currency (D41). For the stores, see `STORES.md` sections 11 and 13 (LR513).",
+  "new": "No ads, energy, daily rewards, mail, events or second currency (D41). For the stores, see `STORES.md` sections 11 and 13 (LR513) and `PACKS.md` (LR516).",
   "note": "Pointer where the store behaviour differs."
  },
  {
@@ -144,19 +144,11 @@
   "note": "Pointer at the end of Screen 23; the showcase's screen does not change."
  },
  {
-  "id": "ST-019",
-  "ruling": "S6",
-  "file": "game-plan/GAME-PLAN-text.md",
-  "old": "The run waits until you press a button.` | PROPOSAL (exact rules I5) | 307/11/3 | |",
-  "new": "The run waits until you press a button.` | PROPOSAL (exact rules I5) | 307/11/3 | Showcase wording. The wording for touch and for an app is kept in `STORES.md` section 16 (LR513 S6) |",
-  "note": "Pointer to the app wording; the showcase string does not change."
- },
- {
   "id": "ST-020",
-  "ruling": "S22",
+  "ruling": "S22, P2C-189 (b)",
   "file": "game-plan/GAME-PLAN-settings.md",
   "old": "### Save and About rows in Settings (5 action rows)\n",
-  "new": "### Save and About rows in Settings (5 action rows)\n\nStore build (LR513 S22): the rows the store build adds after Credits, and the app wording of the Save status row, are in `STORES.md` section 16. The showcase has the five rows below.\n",
+  "new": "### Save and About rows in Settings (5 action rows)\n\nStore build (LR513 S22): the rows the store build adds to this group, and the app wording of the Save status row, are in `STORES.md` section 16. With the first pack one row, `RESTORE PURCHASES`, stands after `DELETE SAVE` and before `CREDITS`; the others follow `CREDITS` (P2C-189 b). The showcase has the five rows below.\n",
   "note": "Pointer for the store-only Settings rows."
  },
  {
@@ -177,19 +169,19 @@
  },
  {
   "id": "ST-023",
-  "ruling": "S23",
+  "ruling": "S23, P2C-184 (l)",
   "file": "game-plan/LEAD-RULINGS.md",
   "old": "The game has no real money, so there is nothing to tell apart;",
-  "new": "The game has no real money, so there is nothing to tell apart (note of LR513 and P2C-142: nothing in store versions 1.0 and 1.1 takes real money, so `BUY` speaks of gold only);",
-  "note": "LR5 takes a note that says this and no more (P2C-142 g)."
+  "new": "The game has no real money, so there is nothing to tell apart (note of LR513, P2C-142 and P2C-184 (l): nothing in store versions 1.0 and 1.1 takes real money; where packs are sold later, a pack's button carries its price alone, and the Store's `BUY` speaks of gold and stays as it is);",
+  "note": "LR5 takes a note. P2C-142 (g) left the word open; P2C-184 (l) settles it: the Store's BUY stays."
  },
  {
   "id": "ST-024",
-  "ruling": "S23",
+  "ruling": "S23, P2C-184 (l)",
   "file": "game-plan/LEAD-RULINGS.md",
   "old": "There is no real money in the game, so nothing is lost by it.",
-  "new": "There is no real money in the game, so nothing is lost by it. (Note of LR513 and P2C-142: nothing in store versions 1.0 and 1.1 takes real money, so Refund speaks of gold only.)",
-  "note": "LR61 takes a note that says this and no more (P2C-142 g)."
+  "new": "There is no real money in the game, so nothing is lost by it. (Note of LR513, P2C-142 and P2C-184 (l): nothing in store versions 1.0 and 1.1 takes real money; where packs are sold later, the Upgrades' Refund still speaks of gold and stays as it is.)",
+  "note": "LR61 takes a note. P2C-142 (g) left the word open; P2C-184 (l) settles it: Refund stays."
  },
  {
   "id": "ST-025",
@@ -198,5 +190,21 @@
   "old": "- Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine.",
   "new": "- Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine. That measurement stands as a record. From stage 2 on, the signed builds of both stores are made on Brandon's Mac, where the keys stay, and a cloud machine makes only test builds, each signed with a key that is made for the measurement alone and is used for nothing else (`game-plan/STORES.md` sections 3 and 8; P2C-146 e, P2C-157 a).",
   "note": "Line 95 keeps its measurement of Nov 27, 2026 as a record and gains one sentence on where the signed builds are made. Line 99 (\"holding the signing keys\") stands and now agrees. P2C-157 (a): the cloud's test builds are signed, since Android installs no unsigned build; the words \"unsigned test builds\" of the first version of this edit are gone."
+ },
+ {
+  "id": "ST-026",
+  "ruling": "P2C-184 (i)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "- Account save: stored in the local profile and included in the portable export code (Exact Rules H8).",
+  "new": "- Account save: stored in the local profile and included in the portable export code (Exact Rules H8). What a player owns of packs is in neither: it is read from the store, and a save may only name a pack thing as worn (`PACKS.md` section 9, LR516).",
+  "note": "P2C-184 (i): what is owned is never in the save or the export code. One sentence at the line that says what the account save holds. No screen and no word of the showcase changes."
+ },
+ {
+  "id": "ST-027",
+  "ruling": "P2C-184 (h), (j)",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "Names without a source name, all IDs and any new assignments are PROPOSAL.",
+  "new": "Names without a source name, all IDs and any new assignments are PROPOSAL. A thing that belongs to a pack names its pack in its entry, stands after the base things of its kind, and is never sold for gold; no thing in this list belongs to a pack, since no pack is designed (`PACKS.md` sections 8 and 10, LR516).",
+  "note": "P2C-184 (j): a catalogue entry names its pack; (h): owned pack things stand after the base things, and the Store never sells one for gold. The list itself gains no entry."
  }
 ]

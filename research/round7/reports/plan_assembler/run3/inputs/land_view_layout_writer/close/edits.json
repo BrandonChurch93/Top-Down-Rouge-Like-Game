@@ -46,5 +46,13 @@
   "old": "Short route viewport and side details; selected seal scrolls into view, Start stays fixed.",
   "new": "Whole route and side details; the route stands whole and does not scroll on any shape, the details can scroll, Start stays fixed (LR502).",
   "note": "v0 line 498, the row `Land and level panel` of `### Layouts by device`, the sideways phone's cell. P2C-143 (c), item 68: \"the route stands whole on all four shapes and does not scroll; this changes M39 (LR416) and `SCREENS-menus.md` line 498\". The other three cells of the row say nothing of a route that scrolls and stand. The note on LR416 is the assembler's (the sheet's Do line)."
+ },
+ {
+  "id": "LR502-07",
+  "ruling": "P2C-169 (e), (b), (j)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Reuse the winding Keep route.",
+  "new": "Lay the Keep route in tiers, not winding: two tiers of five on the phones and the computer, three of 4, 3 and 3 on the iPad, with the knight behind and above the open level's seal (LR502).",
+  "note": "v0 line 480, the brief row `World map, land`, its first sentence. P2C-169 (e): two tiers of five, the iPad 4, 3 and 3; (b): the knight behind and above his own seal; (j): the painted winding route and the painted place at seal 4's right are given up, \"carried to Brandon as a decision made for him\" by the lead. The edit stands or falls with that: if the lead holds the plan's words until Brandon has seen the picture, this edit is dropped and the other six stand without it. `the glint and mounted marker on 4` in the same line stands: he is still at Level 4."
  }
 ]

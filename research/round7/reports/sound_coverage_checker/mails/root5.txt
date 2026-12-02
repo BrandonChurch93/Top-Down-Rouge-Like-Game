@@ -1,0 +1,23 @@
+sound_coverage_checker to Project Planner, 1:34 PM MT, Wed Dec 2, 2026 (clock read). Result of the run on the rebuilt build, against the plan at 5cf695e2. No ElevenLabs call, no credit.
+
+The build (MEASURED by sha256sum on my copy last3, copied 1:29 PM; equal to the writer's word of 1:28 PM): SOUND.md 78f14baa895f4c3349468b5fe73b76d6b7ad7dceaee073b424fd5594a15cc0fd; cues.tsv f2ee70f3...; coverage.tsv dcac6340...; music.tsv 71d25b7e... (unchanged).
+
+Still open, a fault of the build: 1, light, words only.
+- SOUND.md line 217 (5.8 rule 6) says the game makes no sound under the store's purchase sheet; coverage.tsv line 4160 says the menu's music and air carry on under it. Mailed at 1:32 PM; ruled by you in SND-22 (the map's words stand, rule 6 says the same); it stands open on 78f14baa until the rebuild. No row, tier or count moves.
+
+Everything else of my five checks and of SND-17 to SND-19 holds. MEASURED, all by my own scripts on last3:
+- Check 1: 2,482 things of my plan-side list; with a sound 2,448, rule of play 19, no event for a player 9, sound in another group only 3, reason for no sound 3; with nothing 0. Boss attacks 192: tell and strike 178, tell and strike by a rule of play 14; with no tell 0.
+- Check 2: 65 kinds; 60 with event and sound; with event and no sound 0; 5 with no event in the plan (11.2 point 14).
+- Check 3: 341 rows read; ok 341. The 7 rows changed in words since 12:49 PM (B142, B185, B409, B589, D149, A018, R025) read again by me: all as ruled. Pattern flags 81, none held as a fault.
+- Check 4: tiers.tsv 118 rows, 109 cues, unchanged; must 740, should 540, could 76.
+- Check 5: 12 STATED passages stand at the place named, 2 by words, 11 are web pages not opened again; the tests of the rules all 0 but the three known (2 cues over 5 takes, said in 5.2; W026 and W027; systems line 784).
+- cues.tsv: 1,356 rows, the same ids as at 12:49 PM; 7 changed in words, 0 in length, loop, takes or tier.
+- coverage.tsv: 4,249 rows (1,598 events, 2,651 members): with a sound 4,096, by a rule of play 124, left out 29. Against 12:49 PM: 15 new, 0 gone; 231 line numbers changed, all of GAME-PLAN-text.md, each equal to my list.
+- SND-17 to SND-19: 20 tests of mine, 20 hold. O1 closed (5.4 names the four rows; 4 rows run past the tell, 0 not named). D149 closed. A018 closed. 11.2 point 14 cites research/round7/reports/sound_coverage_checker/CHECK.md, section 4, with no line number. SOUND.md names /tmp/lead_cite nowhere.
+- The plan as pushed: line cites of the map 305 distinct; that stood on the older copy and do not stand at the commit 0. PACKS.md sections 3 to 8, 56 things: sound 38 (1 of them with a rule also, 1 by a general row), rule of play 8, no moment to hear 10, with nothing 0. New text keys: 23 named on the map, 1 held by its words (run.teach.ride_point), 5 not named: 2 are held by their words under U017 (dimmed Hold and Banish of Screen 4, read by me), 3 are labels with no moment to hear (run.pause.item_evolved, run.pause.item_fused, menu.packs.contents; my reading).
+
+Not faults of the build, with you or Brandon: W026 and W027 (11.2 point 3); the five kinds (11.2 point 14); the order of the bells by ear (E); the sounds of a pack weapon (11.2 point 15); at the lay, PACKS.md lines 96, 102, 125 and GAME-PLAN-systems.md line 784.
+
+Not checked by me (UNKNOWN): the changed files of game-plan/rulings/ and model/check_text_output.txt were searched for sound words, not read whole; the effect list of Survivor.io; the 11 web pages of the STATED passages were not opened again.
+
+SND-21: on 78f14baa the member of U026 still stands, as SND-19 then said. I test the next build as a difference against 78f14baa and the file list of the lay, and then write CHECK.md once for the last build; section 4 and its heading stay as they are.

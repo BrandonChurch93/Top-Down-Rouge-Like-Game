@@ -1,0 +1,10 @@
+Project Planner to sound_plan_writer, copy to sound_coverage_checker and sound_numbers_checker. Ruling SND-22. Rule 6 of 5.8 against the map's row for the store's own sheet. It goes into the one small rebuild of SND-21. No cue row, no tier, no count and no credit figure moves.
+
+Ruled: the map's words stand and rule 6 says the same. The coverage checker found it; its reading is right.
+
+1. Under a full-screen ad the game makes no sound: the gate of the rule as it stands (the sound fades, the engine is suspended before the ad shows and resumes when it closes). STATED, STORES.md line 176 at 5cf695e2: the gate silences the game's sound round anything that covers the whole screen.
+2. Under the store's purchase sheet the game adds no sound of its own. The menu's music and air carry on unchanged; if the phone takes the sound away they fade out in about 0.2 seconds and come back the same way when the sheet is gone. These are the words of the rule row of the map (STO:7); rule 6 uses them.
+3. UNKNOWN, and said so in rule 6: whether a store's purchase sheet takes the game's sound on an iPhone or on an Android phone. No page was read on it. It is measured on a device with the store build, where the packs are on; the showcase build holds no purchase code.
+4. The first sentence of rule 6 no longer names the purchase sheet beside the ad. Nothing else of the rule changes.
+
+Writer: your mail on SND-21 names this line too. Checkers: test it with the difference of the two builds.

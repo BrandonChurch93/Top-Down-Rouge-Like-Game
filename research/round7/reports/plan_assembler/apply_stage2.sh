@@ -20,6 +20,8 @@ ME=$R7/plan_assembler
 RUN=$ME/run3
 TRIAL=""; [ "${3:-}" = "trial" ] && TRIAL=1
 PATCH=$ME/stage2.patch; [ -n "$TRIAL" ] && PATCH=$RUN/trial.patch
+# DK_PREVIEW=1: not a run. Long rows without a file are let through so that the later steps can be read; the patch goes to run3/preview.patch.
+[ -n "${DK_PREVIEW:-}" ] && PATCH=$RUN/preview.patch
 WANT=9a3b22b0fea3d77492ad968043ae6971834a7d59e95899a04835e1d68a35b392
 ADDED="game-plan/rulings game-plan/STORES.md game-plan/PACKS.md references/ROUND6-ENTRIES.NOTE.md"
 mkdir -p "$RUN"
@@ -65,14 +67,15 @@ if [ -n "$TRIAL" ]; then
   echo "== trial: the inputs are the copy of run 2 ($(find "$SNAP" -type f | wc -l) files, the same byte for byte)"
 elif [ "${2:-}" != "same" ]; then
   rm -rf "$SNAP"; mkdir -p "$SNAP"
-  ( cd "$R7" && ls */close/edits.json */close/row.md */close/rows.md */close/notes.json */close/rulings/*.md \
+  ( cd "$R7" && ls */close/edits.json */close/row.md */close/row_summary.md */close/rows.md */close/notes.json */close/rulings/*.md \
       store_plan_writer/STORES.md store_plan_writer/PACKS.md store_plan_writer/edits.json plan_record_integrator/edits.json plan_record_integrator/close/edits.json \
       assembler_asks_clerk/taken_cures.json edit_checker_*/row_cures.json edit_checker_run_screens/changed_by_notes.json \
       lead/integrate2/assemble/head.md lead/integrate2/assemble/head2.md lead/integrate2/assemble/head.before-P2C-144.md \
       lead/integrate3/check_edits.py lead/integrate3/rulings_out/P2C-132.md lead/integrate3/rulings_out/P2C-144.md lead/integrate3/rulings_out/P2C-186.md \
       lead/g2/part2/PART2-CORRECTIONS-2.md lead/integrate3/NOT-HIS.tsv lead/integrate3/BRANDON-WORDS-NOV30-DEC1.md \
       lead/integrate3/BRANDON-STORES-WORDS.md lead/integrate3/BRANDON-WORDS-NOV27-FILENAMES.md lead/integrate3/BRANDON-WORDS-DEC1-PACK-PAGES.md \
-      lead/integrate3/BRANDON-WORDS-DEC2-FINISH.md lead/integrate3/BRANDON-WORDS-DEC2-PROMPTED.md 2>/dev/null | LC_ALL=C sort | xargs cp --parents -t "$SNAP" )
+      lead/integrate3/BRANDON-WORDS-DEC2-FINISH.md lead/integrate3/BRANDON-WORDS-DEC2-PROMPTED.md \
+      lead/integrate3/BRANDON-WORDS-DEC2-CLOCK-KIT-SOUND.md 2>/dev/null | LC_ALL=C sort | xargs cp --parents -t "$SNAP" )
 fi
 [ -d "$SNAP/lead" ] || { echo "STOPPED: no copy of the inputs"; exit 1; }
 # The store plan and the pack pages' plan are closed by their checker: the copies the lead names and no others.
@@ -109,10 +112,11 @@ QMD=$( (git diff --name-only; echo "$NEWF"; ls game-plan/*.md game-plan/boss-car
 echo "== the quote pass and the quote check read $(echo $QMD | wc -w) Markdown files (the pass does not change PLAN.md)"
 W1=lead/integrate3/BRANDON-WORDS-NOV30-DEC1.md; W2=lead/integrate3/BRANDON-STORES-WORDS.md; W3=lead/integrate3/BRANDON-WORDS-NOV27-FILENAMES.md; W4=lead/integrate3/BRANDON-WORDS-DEC1-PACK-PAGES.md
 W5=lead/integrate3/BRANDON-WORDS-DEC2-FINISH.md; W6=lead/integrate3/BRANDON-WORDS-DEC2-PROMPTED.md
+W7=lead/integrate3/BRANDON-WORDS-DEC2-CLOCK-KIT-SOUND.md
 NOTHIS=$SNAP/lead/integrate3/NOT-HIS.tsv
-# The final run: the check reads PLAN.md alone. The lead's six files of his words are read only to name a string
+# The final run: the check reads PLAN.md alone. The lead's seven files of his words are read only to name a string
 # that would still need one of them; the pass then stops and changes nothing (the same mail, point 5).
-EXTRA="--crutch $SNAP/$W1 $SNAP/$W2 $SNAP/$W3 $SNAP/$W4 $SNAP/$W5 $SNAP/$W6"; PLANARG=""
+EXTRA="--crutch $SNAP/$W1 $SNAP/$W2 $SNAP/$W3 $SNAP/$W4 $SNAP/$W5 $SNAP/$W6 $SNAP/$W7"; PLANARG=""
 if [ -n "$TRIAL" ]; then
   NOTHIS=$R7/lead/integrate3/NOT-HIS.tsv
   EXTRA="--his-extra $R7/$W1 $R7/$W2 $R7/$W3"
@@ -168,5 +172,5 @@ tail -1 "$RUN/count89.txt"
 H2=$(sha256sum "$PATCH" | cut -d' ' -f1)
 echo "== files changed against HEAD: $(git diff --name-only | wc -l); files added: $(echo "$NEWF" | rg -c .)"
 echo "== $(basename "$PATCH"): $(wc -c < "$PATCH") bytes, sha256 $H2"
-echo "$(TZ=America/Boise date '+%-I:%M %p MT')${TRIAL:+ trial} inputs $HI patch $H2" >> "$RUN/hashes.txt"
+echo "$(TZ=America/Boise date '+%-I:%M %p MT')${TRIAL:+ trial}${DK_PREVIEW:+ preview} inputs $HI patch $H2" >> "$RUN/hashes.txt"
 echo "== end: $(TZ=America/Boise date '+%-I:%M %p MT, %a %b %-d, %Y')"

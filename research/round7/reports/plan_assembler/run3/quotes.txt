@@ -1,4 +1,4 @@
-== PLAN.md: 206 quoted strings, 0 not found in a quoted passage of PLAN.md
+== PLAN.md: 256 quoted strings, 0 not found in a quoted passage of PLAN.md
 == README.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/BALANCE-build.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/BALANCE-feel.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
@@ -14,13 +14,12 @@
 == game-plan/GAME-PLAN-catalogue.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/GAME-PLAN-exact-rules.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/GAME-PLAN-settings.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/GAME-PLAN-systems.md: 18 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-systems.md: 23 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/GAME-PLAN-text.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/LEAD-NOTES-ROUND2.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/LEAD-RULINGS.md: 47 quoted strings, 2 not found in a quoted passage of PLAN.md
-   NOT FOUND: Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make s
-   NOT FOUND: world map UI12-1 idea A with fog
-== game-plan/README.md: 7 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/LEAD-RULINGS.md: 50 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/PACKS.md: 13 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/README.md: 8 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/SCREENS-menus.md: 4 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/SCREENS-run.md: 5 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/SPINE.md: 10 quoted strings, 0 not found in a quoted passage of PLAN.md
@@ -33,17 +32,20 @@
 == game-plan/boss-cards/LA6-ashen-citadel.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/boss-cards/LA7-gloaming-glade.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/boss-cards/LA8-dawnreach-terrace.md: 1 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/rulings/LR487.md: 2 quoted strings, 1 not found in a quoted passage of PLAN.md
-   NOT FOUND: that way… our agent isn't just guessing.
+== game-plan/rulings/LR487.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/rulings/LR489.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/rulings/LR490.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/rulings/LR491.md: 1 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/rulings/LR511.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR491.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR496.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR500.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR504.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR508.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR511.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/rulings/LR512.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
-== game-plan/rulings/LR513.md: 16 quoted strings, 1 not found in a quoted passage of PLAN.md
-   NOT FOUND: the choice to potentially use an item to continue the run ... or you could watch an ad
+== game-plan/rulings/LR513.md: 17 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/rulings/LR514.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == game-plan/rulings/LR515.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR516.md: 7 quoted strings, 0 not found in a quoted passage of PLAN.md
 == references/REFERENCE-PLAN.md: 9 quoted strings, 0 not found in a quoted passage of PLAN.md
 == references/ROUND6-ENTRIES.NOTE.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
 == references/ROUND6-bodies.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md

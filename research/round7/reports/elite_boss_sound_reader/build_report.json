@@ -1,0 +1,1514 @@
+{
+"items_total": 545,
+"items_done": 545,
+"coverage": [
+[
+"LA1",
+"Siege-Breaker Ogre",
+false,
+"Wrong Foot",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Brigand Quarrelmaster",
+false,
+"Crank Wind",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Powder-Badger",
+false,
+"Hold Still",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Battlement Gargoyle",
+false,
+"Stone on Stone",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Skull-Banner Warchief",
+false,
+"Strike the Standard",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Fox Plunder-Rider",
+false,
+"Head Off",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Giant Boar Raider",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Giant Gargoyle Hound",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA1",
+"Giant Battering Rammer",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Hollow Sentinel",
+false,
+"Crossed Graft",
+{
+"sigtell": true,
+"sighit": false,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Briar Huntmistress",
+false,
+"Thorn Stakes",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Rotcap Sporemother",
+false,
+"Backdraft Bloom",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Hollowmoon Owl",
+false,
+"Bare-Wing Volley",
+{
+"sigtell": true,
+"sighit": false,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Wolfmother Thane",
+false,
+"Broken Hunt Count",
+{
+"sigtell": true,
+"sighit": false,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Reliquary Hart",
+false,
+"Bramble Cutoff",
+{
+"sigtell": true,
+"sighit": false,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Giant Briar Thrall",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Giant Dire Wolf",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA2",
+"Giant Barkskin Treant",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Drowned Colossus",
+false,
+"Bellside Sinkhole",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Fen Hydra-Spawn",
+false,
+"Acid Backwash",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Marsh-Gas Ferryman",
+false,
+"False Moorings",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Bloodfen Mosquito Queen",
+false,
+"Feeding Reach",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Drowned Bell-Captain",
+false,
+"Empty-Bank Clapper",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Toadback Smuggler",
+false,
+"Committed Landing",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Giant Bog Drowned",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Giant Marsh Leech",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA3",
+"Giant Mire Troll",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA4",
+"Giant Dune Scorpion",
+false,
+"Venom Spray",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Jackal Sun-Archer",
+false,
+"Sun-Mirror Flank",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Cinder Dung-Roller",
+false,
+"Chain Blast",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Great Roc",
+false,
+"Buck the Downdraft",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Sand-Khan of the Jackals",
+false,
+"Outrider Fork",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Gold-Thief on a Sand Strider",
+false,
+"Sand-Plunge Collapse",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": false
+}
+],
+[
+"LA4",
+"Giant Sand Skitterer",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Giant Jackal Raider",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA4",
+"Giant Sandstone Golem",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": true,
+"flinch": true
+}
+],
+[
+"LA5",
+"Avalanche Ettin",
+false,
+"Two-Head Quarrel",
+{
+"sigtell": true,
+"sighit": false,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Frostbow Draugr",
+false,
+"Wall-Shatter Ricochet",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Icebound Mortarman",
+false,
+"Ice-Spike Box-In",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Crag Wyvern Matriarch",
+false,
+"Interruptible Frost Breath",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Mammoth Bull",
+false,
+"Platform Crew",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Draugr Sled-Robber",
+false,
+"Cut Loose",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Giant Frost Draugr",
+true,
+null,
+{
+"sigtell": true,
+"sighit": false,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Giant Snow Stalker",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA5",
+"Giant Glacial Ram",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Basalt Behemoth",
+false,
+"Cracked Step Plates",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Ruin Arbalester",
+false,
+"Slag-Fused Groove",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Twin Forge-Wardens",
+false,
+"Crossfire",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Ember Wyrm",
+false,
+"Shatter the Hot Slab",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Marshal of Ruin",
+false,
+"Empty the Banner",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Ashen Tithe-Rider",
+false,
+"Molten Trail and Greed Turn",
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Giant Ash Thrall",
+true,
+null,
+{
+"sigtell": true,
+"sighit": false,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Giant Hellhound",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA6",
+"Giant Iron Juggernaut",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": false,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Briar Boggart",
+false,
+"Standing Stone",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Lantern Courtier",
+false,
+"Follow Her Through",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Spore Duchess",
+false,
+"Trample the Buds",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Death's-Head Moth",
+false,
+"Lost in the Dust",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Hollow Herald",
+false,
+"Between the Stilts",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Hob Horse-Thief",
+false,
+"Pin the Shadow",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Giant Redcap Cutthroat",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Giant Gloam Hound",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA7",
+"Giant Blackthorn Knight",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Gold-Seam Titan",
+false,
+"Loose Drum",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Arbiter of Rays",
+false,
+"Fixed Angles",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Smoke-Chain Bearer",
+false,
+"Snag the Chain",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Seraph of the Long Watch",
+false,
+"Keep the Head",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Hierarch of the Host",
+false,
+"Break the Square",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Treasury Chariot",
+false,
+"Rails",
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Giant Marble Acolyte",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Giant Brazen Eye-Wheel",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+],
+[
+"LA8",
+"Giant Dawn Lancer",
+true,
+null,
+{
+"sigtell": true,
+"sighit": true,
+"death": true,
+"entry": false,
+"flinch": false
+}
+]
+],
+"families": {
+"chain_body": 5,
+"slam_wood": 3,
+"ground_rumble": 4,
+"wall_crack": 2,
+"crank": 2,
+"bow_release": 6,
+"caltrop": 9,
+"fuse_hiss": 4,
+"falling_whistle": 6,
+"roll_loop": 6,
+"block_impact": 2,
+"small_blade_draw": 4,
+"thrown_small_blade": 5,
+"coin_spill": 4,
+"gate_unbar": 3,
+"swing_metal": 11,
+"pant3": 6,
+"dive_pass": 4,
+"swing_wood": 5,
+"steps_LA3": 2,
+"acid_fizz": 2,
+"entry_LA4": 6,
+"steps_LA4": 8,
+"steps_LA5": 4,
+"wing_leather": 2,
+"drop_land_stone": 2,
+"pounce_snarl3": 2,
+"steps_LA6": 5,
+"slam_stone": 2
+},
+"flinch_items": {
+"S": 2,
+"M": 2,
+"F": 0
+},
+"entry_props_used": 47,
+"entry_props_matched": 47,
+"entry_props_that_are_also_tells": [
+"Brigand Quarrelmaster (LA1): quarrel_click",
+"Skull-Banner Warchief (LA1): warchief_stamp",
+"Fox Plunder-Rider (LA1): boar_hoof_skid",
+"Giant Boar Raider (LA1): cleaver_on_shield",
+"Giant Gargoyle Hound (LA1): chain_clatter",
+"Giant Gargoyle Hound (LA1): hound_land",
+"Reliquary Hart (LA2): shrine straps",
+"Drowned Colossus (LA3): bell lip rasp",
+"Giant Bog Drowned (LA3): wet hook rasp",
+"Giant Glacial Ram (LA5): Heavy cloven-hoof stomp",
+"Marshal of Ruin (LA6): iron banner shaft slam",
+"Giant Iron Juggernaut (LA6): Heavy iron-greave stomp",
+"Lantern Courtier (LA7): vine_arch_grow",
+"Hollow Herald (LA7): herald_standard_crack",
+"Giant Gloam Hound (LA7): gloamhound_land",
+"Arbiter of Rays (LA8): arbiter_halo_click",
+"Smoke-Chain Bearer (LA8): censer_swing_whoosh",
+"Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up",
+"Giant Brazen Eye-Wheel (LA8): rim_sparks",
+"Giant Dawn Lancer (LA8): lancer_stamp"
+],
+"entry_classes": {
+"wall": [
+"Siege-Breaker Ogre (LA1)",
+"Powder-Badger (LA1)",
+"Skull-Banner Warchief (LA1)",
+"Fox Plunder-Rider (LA1)",
+"Giant Boar Raider (LA1)",
+"Giant Battering Rammer (LA1)",
+"Briar Huntmistress (LA2)",
+"Wolfmother Thane (LA2)",
+"Giant Dire Wolf (LA2)",
+"Giant Barkskin Treant (LA2)",
+"Marsh-Gas Ferryman (LA3)",
+"Drowned Bell-Captain (LA3)",
+"Toadback Smuggler (LA3)",
+"Giant Bog Drowned (LA3)",
+"Giant Mire Troll (LA3)",
+"Giant Dune Scorpion (LA4)",
+"Jackal Sun-Archer (LA4)",
+"Cinder Dung-Roller (LA4)",
+"Sand-Khan of the Jackals (LA4)",
+"Gold-Thief on a Sand Strider (LA4)",
+"Giant Sand Skitterer (LA4)",
+"Giant Jackal Raider (LA4)",
+"Giant Sandstone Golem (LA4)",
+"Avalanche Ettin (LA5)",
+"Frostbow Draugr (LA5)",
+"Icebound Mortarman (LA5)",
+"Mammoth Bull (LA5)",
+"Draugr Sled-Robber (LA5)",
+"Giant Glacial Ram (LA5)",
+"Ruin Arbalester (LA6)",
+"Twin Forge-Wardens (LA6)",
+"Marshal of Ruin (LA6)",
+"Ashen Tithe-Rider (LA6)",
+"Giant Ash Thrall (LA6)",
+"Giant Hellhound (LA6)",
+"Giant Iron Juggernaut (LA6)",
+"Briar Boggart (LA7)",
+"Hob Horse-Thief (LA7)",
+"Giant Blackthorn Knight (LA7)",
+"Gold-Seam Titan (LA8)",
+"Smoke-Chain Bearer (LA8)",
+"Hierarch of the Host (LA8)",
+"Treasury Chariot (LA8)",
+"Giant Marble Acolyte (LA8)",
+"Giant Brazen Eye-Wheel (LA8)",
+"Giant Dawn Lancer (LA8)"
+],
+"own": [
+"Brigand Quarrelmaster (LA1)",
+"Giant Gargoyle Hound (LA1)",
+"Hollow Sentinel (LA2)",
+"Reliquary Hart (LA2)",
+"Giant Snow Stalker (LA5)",
+"Lantern Courtier (LA7)",
+"Hollow Herald (LA7)",
+"Giant Redcap Cutthroat (LA7)",
+"Giant Gloam Hound (LA7)",
+"Arbiter of Rays (LA8)"
+],
+"above": [
+"Battlement Gargoyle (LA1)",
+"Hollowmoon Owl (LA2)",
+"Bloodfen Mosquito Queen (LA3)",
+"Great Roc (LA4)",
+"Crag Wyvern Matriarch (LA5)",
+"Ember Wyrm (LA6)",
+"Death's-Head Moth (LA7)",
+"Seraph of the Long Watch (LA8)"
+],
+"ground": [
+"Rotcap Sporemother (LA2)",
+"Giant Briar Thrall (LA2)",
+"Drowned Colossus (LA3)",
+"Fen Hydra-Spawn (LA3)",
+"Giant Marsh Leech (LA3)",
+"Giant Frost Draugr (LA5)",
+"Basalt Behemoth (LA6)",
+"Spore Duchess (LA7)"
+]
+},
+"entry_own_class_with_no_prop": [
+"Hollow Sentinel (LA2)",
+"Giant Snow Stalker (LA5)"
+],
+"flinch_named": {
+"layered": {
+"Fox Plunder-Rider": [
+"boar_squeal",
+164,
+"the boar squeals"
+],
+"Mammoth Bull": [
+"rattled wood clatter",
+121,
+"platform rattling"
+],
+"Draugr Sled-Robber": [
+"coin-chest rattle and spill",
+148,
+"coins spill out of a cracked latch"
+],
+"Ember Wyrm": [
+"clinking collar chains",
+95,
+"a loud chain clank"
+],
+"Ashen Tithe-Rider": [
+"rattling brass coin chests",
+147,
+"gold coins burst from a rattling tithe-chest"
+],
+"Giant Hellhound": [
+"claws rasping basalt",
+191,
+"a sharp stone scuff"
+],
+"Death's-Head Moth": [
+"moth_wing_drone",
+126,
+"it steadies with a buzz"
+],
+"Arbiter of Rays": [
+"arbiter_halo_click",
+73,
+"the halo clicks back"
+]
+},
+"new_rows": [
+"Powder-Badger",
+"Giant Gargoyle Hound",
+"Giant Battering Rammer",
+"Crag Wyvern Matriarch",
+"Giant Glacial Ram",
+"Basalt Behemoth",
+"Briar Boggart",
+"Spore Duchess",
+"Giant Dawn Lancer",
+"Reliquary Hart"
+]
+},
+"kit_members": {
+"B1": [],
+"B2": [
+"Hollow Sentinel (LA2)"
+],
+"B3": [],
+"B4": [
+"Hollow Sentinel (LA2) with its own B1 tell",
+"Drowned Colossus (LA3) with its own B1 tell"
+],
+"M1": [],
+"M2": [
+"Ruin Arbalester (LA6)",
+"Lantern Courtier (LA7)",
+"Arbiter of Rays (LA8)"
+],
+"M3": [
+"Jackal Sun-Archer (LA4)",
+"Lantern Courtier (LA7)"
+],
+"M4": [
+"Jackal Sun-Archer (LA4)",
+"Ruin Arbalester (LA6)",
+"Lantern Courtier (LA7)"
+],
+"Bo1": [
+"Marsh-Gas Ferryman (LA3)",
+"Icebound Mortarman (LA5)"
+],
+"Bo2": [],
+"Bo3": [
+"Marsh-Gas Ferryman (LA3)"
+],
+"Bo4": [
+"Marsh-Gas Ferryman (LA3)",
+"Cinder Dung-Roller (LA4)"
+],
+"S1": [],
+"S2": [
+"Seraph of the Long Watch (LA8)"
+],
+"S3": [
+"Crag Wyvern Matriarch (LA5)"
+],
+"S4": [
+"Battlement Gargoyle (LA1) with its own S1 tell",
+"Seraph of the Long Watch (LA8) with its own S1 tell"
+],
+"W1": [],
+"W2": [],
+"W3": [],
+"W4": [
+"Drowned Bell-Captain (LA3)",
+"Mammoth Bull (LA5) under its own W4 row",
+"Marshal of Ruin (LA6) under its own W4 row"
+],
+"R1": [
+"Fox Plunder-Rider (LA1)",
+"Gold-Thief on a Sand Strider (LA4)"
+],
+"R2": [
+"Gold-Thief on a Sand Strider (LA4)"
+],
+"R3": [],
+"R4": [
+"Toadback Smuggler (LA3)"
+],
+"G1": [],
+"G2": [],
+"G3": [],
+"G4": [],
+"Hook": [],
+"Cut-in": [
+"Giant Brazen Eye-Wheel (LA8)"
+],
+"Shield Shove": [
+"Giant Blackthorn Knight (LA7)"
+],
+"Ram": []
+},
+"kit_layered": [
+"Mammoth Bull (LA5)",
+"Marshal of Ruin (LA6)"
+],
+"strikes": {
+"attack rows with no strike row before": 65,
+"kinds named from the kit": 10,
+"kind rows added": 9,
+"served by a kind row": 40,
+"served by the B1 or S1 strike (B4, S4)": 10,
+"helper calls (W1, W4, S3)": 15,
+"left": [],
+"takes added": 18,
+"seconds added": 13.0,
+"kinds with no member (no row)": [
+"smash"
+]
+},
+"entry_own_rows": [
+"Giant Snow Stalker",
+"Hollow Sentinel"
+],
+"when_cells_given_tell_of_key": 31,
+"deaths_set_to_1s": 0,
+"lead_1159_applied": [
+"Giant Briar Thrall (LA2): sap hiss",
+"Reliquary Hart (LA2): chest thump",
+"Skull-Banner Warchief (LA1): warchief_horn_blast"
+],
+"kit_rows": {
+"B2": "kit B2 Overhead Smash: the tell sounds as the kit says (family row)",
+"B4": "kit B4 Twin Charge: the tell sounds as the kit says (family row)",
+"M2": "kit M2 Tracking Burst: the tell sounds as the kit says (family row)",
+"M3": "kit M3 Fall Back: the tell sounds as the kit says (family row)",
+"M4": "kit M4 Bolt Wall: the tell sounds as the kit says (family row)",
+"Bo1": "kit Bo1 Keg Lob: the tell sounds as the kit says (family row)",
+"Bo3": "kit Bo3 Powder Ring: the tell sounds as the kit says (family row)",
+"Bo4": "kit Bo4 Great Barrel: the tell sounds as the kit says (family row)",
+"S2": "kit S2 Block Drop: the tell sounds as the kit says (family row)",
+"S3": "kit S3 Rookery Call: the tell sounds as the kit says (family row)",
+"S4": "kit S4 Cross Swoop: the tell sounds as the kit says (family row)",
+"W4": "kit W4 Muster Line: the tell sounds as the kit says (family row)",
+"R1": "kit R1 Caltrop Spill: the tell sounds as the kit says (family row)",
+"R2": "kit R2 Knife Flick: the tell sounds as the kit says (family row)",
+"R4": "kit R4 Cart Fishtail: the tell sounds as the kit says (family row)",
+"Cut-in": "kit Cut-in Giant Cut-in (inherited): the tell sounds as the kit says (family row)",
+"Shield Shove": "kit Shield Shove Giant Shield Shove (inherited): the tell sounds as the kit says (family row)"
+},
+"checkers_by_land": {
+"LA1": {
+"checker": "la1_la2_boss_sound_checker",
+"slots rows": 104,
+"reader rows checked": 90,
+"ok": 54,
+"not ok": 36,
+"move": 20,
+"reword": 16,
+"length": 12,
+"gap": 14
+},
+"LA2": {
+"checker": "la1_la2_boss_sound_checker",
+"slots rows": 86,
+"reader rows checked": 57,
+"ok": 25,
+"not ok": 32,
+"move": 16,
+"reword": 24,
+"length": 13,
+"gap": 29
+},
+"LA3": {
+"checker": "la3_la4_boss_sound_checker",
+"slots rows": 72,
+"reader rows checked": 59,
+"ok": 23,
+"not ok": 36,
+"move": 16,
+"reword": 23,
+"length": 15,
+"gap": 13
+},
+"LA4": {
+"checker": "la3_la4_boss_sound_checker",
+"slots rows": 99,
+"reader rows checked": 85,
+"ok": 51,
+"not ok": 34,
+"move": 7,
+"reword": 22,
+"length": 16,
+"gap": 14
+},
+"LA5": {
+"checker": "la5_la6_boss_sound_checker",
+"slots rows": 78,
+"reader rows checked": 56,
+"ok": 21,
+"not ok": 35,
+"move": 20,
+"reword": 13,
+"length": 14,
+"gap": 22
+},
+"LA6": {
+"checker": "la5_la6_boss_sound_checker",
+"slots rows": 76,
+"reader rows checked": 54,
+"ok": 17,
+"not ok": 37,
+"move": 18,
+"reword": 15,
+"length": 18,
+"gap": 22
+},
+"LA7": {
+"checker": "la7_la8_boss_sound_checker",
+"slots rows": 101,
+"reader rows checked": 90,
+"ok": 43,
+"not ok": 47,
+"move": 26,
+"reword": 22,
+"length": 19,
+"gap": 11
+},
+"LA8": {
+"checker": "la7_la8_boss_sound_checker",
+"slots rows": 99,
+"reader rows checked": 88,
+"ok": 46,
+"not ok": 42,
+"move": 19,
+"reword": 21,
+"length": 19,
+"gap": 11
+}
+},
+"checkers_total": {
+"slots rows": 715,
+"reader rows checked": 579,
+"ok": 280,
+"not ok": 299,
+"move": 142,
+"reword": 156,
+"length": 126,
+"gap": 136,
+"cards read whole": 72
+},
+"kit_tell": {
+"B1": [
+"1.1",
+261
+],
+"B2": [
+"1.0",
+271
+],
+"B3": [
+"1.0",
+281
+],
+"B4": [
+"1.1",
+293
+],
+"M1": [
+"0.9",
+316
+],
+"M2": [
+"0.9",
+327
+],
+"M3": [
+"0.9",
+337
+],
+"M4": [
+"1.2",
+350
+],
+"Bo1": [
+"0.6",
+376
+],
+"Bo2": [
+"1.0",
+387
+],
+"Bo3": [
+"0.8",
+398
+],
+"Bo4": [
+"0.8",
+410
+],
+"S1": [
+"1.2",
+433
+],
+"S2": [
+"1.0",
+443
+],
+"S3": [
+"0.9",
+454
+],
+"W1": [
+"1.0",
+491
+],
+"W2": [
+"0.9",
+501
+],
+"W3": [
+"0.9",
+511
+],
+"W4": [
+"1.2",
+523
+],
+"R1": [
+"0.9",
+558
+],
+"R2": [
+"0.9",
+569
+],
+"R3": [
+"0.9",
+579
+],
+"R4": [
+"0.9",
+591
+],
+"G1": [
+"0.9",
+629
+],
+"G2": [
+"0.9",
+639
+],
+"G3": [
+"1.1",
+650
+],
+"G4": [
+"1.0",
+660
+],
+"S4": [
+"1.2",
+466
+]
+},
+"opening_rows_added": 44,
+"slots_files": {
+"la1_la2_boss_sound_checker": 190,
+"la3_la4_boss_sound_checker": 171,
+"la5_la6_boss_sound_checker": 154,
+"la7_la8_boss_sound_checker": 200
+},
+"slots_applied": {
+"own rows ok": 183,
+"own rows: move": 127,
+"own rows changed": 266,
+"own rows: length": 119,
+"own rows: reword": 135,
+"family members ok": 97,
+"family members moved to a row of their own": 24,
+"gap rows added": 136,
+"gap rows that reuse a family row": 23,
+"gap rows that reuse another take (no new sound)": 12,
+"family members kept with a checker note": 9
+},
+"slots_unmatched": [],
+"opening_rows_dropped": [
+"Drowned Colossus (LA3) <- clapper rattle",
+"Toadback Smuggler (LA3) <- throat pulse",
+"Draugr Sled-Robber (LA5) <- heavy snow skid",
+"Twin Forge-Wardens (LA6) <- double iron stagger groan"
+]
+}

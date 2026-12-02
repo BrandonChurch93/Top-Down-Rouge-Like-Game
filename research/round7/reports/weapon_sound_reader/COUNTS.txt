@@ -1,0 +1,90 @@
+COUNTS for events.tsv (group W reader). MEASURED by count_events.py at 11:15 AM Mountain Time.
+rows: 95
+rows by group:
+  R: 5
+  U: 9
+  W: 81
+rows by tier:
+  must: 31
+  should: 46
+  could: 18
+rows by how_often:
+  constant: 4
+  many per second: 16
+  per second: 54
+  per minute: 5
+  per run: 4
+  rare: 12
+rows by loop:
+  loop: 6
+  one-shot: 89
+rows by variants:
+  1: 30
+  2: 33
+  3: 32
+family rows (rows with more than one name in members): 57
+rows with exactly one name in members: 38
+rows with an empty members cell: 0
+names in all members cells (each cell counted, repeats across rows included): 600
+  in group R rows: 217
+  in group U rows: 152
+  in group W rows: 231
+different names in all members cells: 305
+rows where plan_says_sound starts with yes: 45
+rows with an old_cue: 78
+rows with shares_cue_with filled: 7
+takes if every row is made (sum of variants): 192
+seconds if every row is made (sum of variants x length_s): 112.35
+  tier must: rows 31, takes 77, seconds 39.20
+  tier should: rows 46, takes 94, seconds 57.55
+  tier could: rows 18, takes 21, seconds 15.60
+base weapon keys: 18 listed, 18 found as a table cell in the catalogue, 0 missing from all members cells, 0 missing from the members cells of group W rows
+evolved keys: 18 listed, 18 found as a table cell in the catalogue, 0 missing from all members cells, 0 missing from the members cells of group W rows
+fusion keys: 6 listed, 6 found as a table cell in the catalogue, 0 missing from all members cells, 0 missing from the members cells of group W rows
+group W rows per key (rows whose members cell holds the key):
+  greatsword: 6
+  knight_lance: 8
+  spiked_flail: 7
+  longbow: 7
+  fireball: 6
+  cinder_hatchets: 6
+  pyre_nova: 4
+  frost_horn: 6
+  rime_glaive: 9
+  iron_bulwark: 6
+  iron_snares: 7
+  thunder_bell: 6
+  rune_stones: 6
+  storm_falcons: 8
+  censer: 6
+  saints_ray: 7
+  blight_curse: 6
+  plague_mire: 7
+  evolved_aegis_of_the_last_keep: 4
+  evolved_bow_of_the_long_winter: 3
+  evolved_crimson_oath: 3
+  evolved_doom_bell: 4
+  evolved_drowned_fen: 4
+  evolved_eye_of_dawn: 4
+  evolved_hellfire_barrage: 3
+  evolved_horn_of_the_long_winter: 2
+  evolved_maw_of_the_pit: 5
+  evolved_morning_star_of_ruin: 4
+  evolved_pestilence: 4
+  evolved_pyre_of_kings: 2
+  evolved_storm_eagles: 5
+  evolved_sunderlance: 4
+  evolved_thurible_of_judgement: 4
+  evolved_wildfire_volley: 4
+  evolved_winters_crescent: 6
+  evolved_wyrd_stones: 4
+  unbroken_charge: 7
+  stormward_snares: 8
+  frostfire_maelstrom: 6
+  the_wild_hunt: 11
+  cathedral_of_dawn: 4
+  comet_flail: 8
+cells with a non-ASCII character: 0
+cells with a double quote: 0
+rows whose sounds_like does not end with `No voice, no music.`: 0
+rows with a loop: 6; rows with tier must and plan_says_sound no: 8

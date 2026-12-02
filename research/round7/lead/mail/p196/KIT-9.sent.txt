@@ -1,0 +1,5 @@
+Project Planner to kit_order_writer, copy to kit_checker. Ruling KIT-9, on the checker's D6.
+
+07 line 131 and 08 line 183: in place of the words `and Partner is asked`, write: Project Planner put the question to Partner on Dec 2, 2026, with the kit's check; an answer changes this rule by an addendum (`kit/addenda/`). The Builder does not ask it again.
+
+Mend the two places in the same words, run your checks, mail me one line. Frozen after that, as before.

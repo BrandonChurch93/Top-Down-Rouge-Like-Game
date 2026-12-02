@@ -1,0 +1,18 @@
+Kit: the fixes after Partner's check, and the plan's commit named
+
+- AGENTS.md, kit/ and config/showcase.json as they stand after Partner's
+  check of the kit against the house rules (Dec 2, 2026) and after the
+  second check of the kit's own checker (CHECK-2.md in its record).
+- The kit carries what Brandon said that afternoon: who decides and who
+  is asked while he is away, the test before a whole ElevenLabs budget,
+  the music he supplies, and his Vercel as the host.
+- config/showcase.json: plan.commit names the commit before this one,
+  which holds PLAN.md with its last section and game-plan/SOUND.md.
+  kit.commit stays the first commit of the kit, 291981f5.
+- kit/shared/: the copy of the studio's rules, taken again from
+  studio-workflow at 7921650.
+- research/round7/: the records of the kit's five writers, of its
+  checker and of the compiler of references/approved/, and the lead's
+  files since the sound commit.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

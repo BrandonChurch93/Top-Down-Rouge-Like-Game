@@ -267,5 +267,15 @@
   "note": "(Read with LR511 (5)(b) of Dec 1, 2026: the kit order for `header.bar` gains one line: the rivets keep within the room in front of Back and the wallet on each shape. This row struck the words on the piece's end caps and says nothing of rivets, so no word of it fails.)",
   "old": [],
   "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR430",
+  "by": "LR511 (17)(ae)",
+  "where": "head",
+  "note": "(Read with LR511 (17)(ae) of Dec 1, 2026: point (1) is amended for every screen that carries the tag, not the Store alone: a thing is NEW from the moment it is revealed, won or granted until it has stood whole in view once in its own place, a tile in its tab or a row in its list, and a focus or a tap on it counts as that; the tag keeps its place until that tab is left or the screen is closed, and on a row it stands at the upper right corner, never on the thing's picture nor on its name.)",
+  "old": [
+   "until the player has focused it once"
+  ],
+  "from": "part8_rows_writer, by the lead's mail of 11:47 PM MT (P2C-193 (ae) amends M53)"
  }
 ]

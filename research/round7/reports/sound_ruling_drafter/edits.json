@@ -1,0 +1,188 @@
+[
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "# Lead rulings (Project Planner), Nov 28 to Dec 1, 2026",
+  "new": "# Lead rulings (Project Planner), Nov 28 to Dec 2, 2026",
+  "why": "E1a: the title runs to Dec 2"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "## Rulings of Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026: the composed screens, the kit painted again, the words, the stores, the window rule and the pack pages\n",
+  "new": "## Rulings of Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026: the composed screens, the kit painted again, the words, the stores, the window rule and the pack pages, and the sound\n",
+  "why": "E1c: the heading names the sound; the old heading stays whole as its beginning, since PLAN.md line 1089 cites it"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "the rulings of Dec 1 and Dec 2 are listed with their times in `research/round7/lead/integrate3/P2C-MAP.tsv`.",
+  "new": "the rulings of Dec 1 and Dec 2 are listed with their times in `research/round7/lead/integrate3/P2C-MAP.tsv`. The last row, LR518, of Dec 2, 2026, is on the sound of the game; it is not in that list, and the rulings behind it stand with their times in `game-plan/SOUND.md`.",
+  "why": "E1c: the paragraph under the heading names LR518 and the sound"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "The last ruling written into these rows, P2C-194 of Dec 2, 2026, follows",
+  "new": "The last ruling written into the rows LR478 to LR517, P2C-194 of Dec 2, 2026, follows",
+  "why": "E1c: P2C-194 is the last ruling of the rows to LR517, no longer of the section"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "on it Project Planner made the fourth drawing of the screens the last. That is Project Planner's own decision and not his.",
+  "new": "on it Project Planner made the fourth drawing of the screens the last. That is Project Planner's own decision and not his. The last row of the section, LR518, rests on his words of Dec 2, 2026, 10:49 AM MT, and on his words of the afternoon of that day, of 2:00, 2:03 and 2:07 PM MT; all are whole in `PLAN.md`, those of the afternoon in its last section.",
+  "why": "E1c: the words LR518 rests on"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "One row changes what he was told that morning: the optional ad comes with version 1.1 and not with the first store release (LR513).",
+  "new": "One row changes what he was told that morning: the optional ad comes with version 1.1 and not with the first store release (LR513). Of the sound (LR518) he has seen this: the document `Dusk Knight - Sound list and proposed budget` went to him on Dec 2, 2026; at 2:00 PM MT he answered, \"Document is a bit too comprehensive for me to actually read all in one sitting. Can you just tell me your proposed budget and all?\"; Project Planner gave him the proposed budget in short in the chat that afternoon, with the test (STATED by Project Planner; that message is not in the repo); the Music Plan went to him at 2:30 PM MT from Partner (STATED by Partner). He has stated no number.",
+  "why": "E1c: What Brandon has seen, of the sound"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "LR517: the pack pages' layouts, a pack's picture and the sample packs, written by the helper that composed them.\n",
+  "new": "LR517: the pack pages' layouts, a pack's picture and the sample packs, written by the helper that composed them.\n- LR518: the sound of the game: the list of every sound, how sound is made and played, the proposed ElevenLabs budget and the order of spending, the music, which he supplies, and the test he asked for (`game-plan/SOUND.md`).\n",
+  "why": "E1c: a bullet for LR518 in The rows by subject"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "rst is the lead's pick, since nothing else in the game makes a new pack known (P2C-185 (d)). Its gold counter stands in the pack list's header, MEASURED by the lead in the captures; the wallet stays off these pages (P2C-185 (f)). PROPOSAL of Project Planner. |\n",
+  "new": "rst is the lead's pick, since nothing else in the game makes a new pack known (P2C-185 (d)). Its gold counter stands in the pack list's header, MEASURED by the lead in the captures; the wallet stays off these pages (P2C-185 (f)). PROPOSAL of Project Planner. |\n| LR518 | The sound of the game (Dec 2, 2026): the list of every sound, the rules of how sound is made and played, the proposed ElevenLabs budget and the order of spending, the music, and the test Brandon asked for; `game-plan/SOUND.md` (changes row D56 of `game-plan/GAME-PLAN-systems.md`; read with LR513, S16) | (1) What governs. `game-plan/SOUND.md` is the plan's sound list. It replaces the list of Nov 27, 2026 (`research/round2/sound_asset_list.md`; 193 cue IDs, STATED by `SOUND.md`, section 3), which stays as the older record, and row D56 of `game-plan/GAME-PLAN-systems.md` points to it. Its lists and scripts are in `game-plan/sound/`; every count and every credit figure of the file is written by a script from those lists and none is typed by hand (section 1). No sound has been made, no ElevenLabs call has been made and no credit has been spent (STATED, section 1). (2) What is in it (MEASURED by `counts.py`: section 3 and `game-plan/sound/COUNTS.txt`). 1,332 sound effects in 1,966 takes, in 12 groups, and 18 music tracks with 6 stingers on the music line. By tier, sounds and takes: `must` 726 and 1,000, `should` 535 and 851, `could` 71 and 115. 66 of the sound effects are loops and 1,266 are one-shots; 344 continue a cue of the list of Nov 27. The map of section 8 ties 4,248 things of the plan to the sounds they use: 4,095 use a sound, 124 are answered by a rule of play with no sound file, 29 are left out on purpose and 0 have no answer. (3) How sound is made and played (section 5). The source (5.1): every sound effect and every ambience bed is generated with ElevenLabs sound effects, under the one budget, by a script through the API, one sound a request; a free-library sound is a fallback only, and only with his yes. Takes (5.2): a sound heard many times a second has up to 5 takes, one heard about once a second up to 3, a rare one 1; takes 4 and 5 are bought in `should`; the two sets of surfaces (B001, seven walls; M010, six grounds) are bought whole in the tier of their row; the same take never plays twice in a row; every loop is 4 s or longer. Families (5.3): regular enemies share sounds in families, by what the body is made of and by how it moves or attacks; elites share an arrival, a hit, a death and a reward sound, and each elite's signature attack has its own tell and strike; for a boss or giant a sound is its own where only that body makes it and shared where many bodies make it, and on every card the tell of its signature, the hit of its signature and its death are its own and `must` (MEASURED: of the 545 sounds the 72 cards name, 439 have a sound of their own and 106 share a family sound); each of the 8 lords has its own entrance and death. Voices (5.4), starting values to be tuned on a real phone: at most 16 effect voices beside the music and one ambience bed; of the same sound at once at most 3 for a weapon, 2 for an enemy family and 1 for an interface sound; 7 groups of priority, warnings and hurt the highest, and a lower group never takes a voice from a higher one; a tell sound starts on the first frame of its tell and is never longer than its tell. Loudness (5.5): the whole mix aims at -16 to -18 LUFS over a full run with the true peak not above -1 dB, the balance is made in code by group and a limiter on the master holds the peak; every level is UNKNOWN until Brandon listens. Music (5.6): one track plays at a time, the land's track in a level, the boss track from ring lock to the boss's death, the lord track in a lord fight and the home track in the menus, and the changes are made in code at no credit; the horn and the drum of the boss warning are sound effects; of every track the list asks no horn, no spoken word and no singing, and what he supplies is used as it is (section 7); the music drops 6 dB under a warning and under the level-up hand; the 6 stingers are music, not effects, and stand on the music line; while the Pause panel is open the music turns down 6 dB and stays on (PROPOSAL of Partner, Dec 2, 2026, taken by Project Planner). Settings (5.7): the file adds no setting; the ambience beds, the eight war horns and the warning drum follow Effects volume, and the looping tracks and the 6 stingers follow Music volume, with the moment of each stinger keeping a sound on Effects volume. Phones (5.8), seven rules and five tests on real phones: the silent switch of an iPhone is obeyed and all sound goes through the audio engine; every file is an MP3, and a supplied music track is kept as it came while the game loads an MP3 copy that a build script makes; every sound is decoded into memory before the first fight and only the playing music track is held decoded; no sound before the first tap, none in the background and none under a full-screen ad; how a long supplied track is held on a phone is the Builder's to decide and to measure, UNKNOWN today. Nothing in sound alone (5.9): the game is fully playable with the sound off, every sound doubles something that is drawn, and a cue that carries meaning has one take and no change of pitch or loudness. (4) The budget (section 9), two lines. Line 1, effects and ambience (PROPOSAL; the number is his): 117,000 credits for the 1,966 calls of all three tiers, 106,640 for the 1,851 calls of `must` and `should`, 57,120 for the 968 calls of `must` alone (MEASURED: computed by `budget.py`); with the reserve of a quarter for second tries (29,250, 26,660 and 14,280) and rounded up to the next 500 credits, 146,500, 133,500 and 71,500. The figures rest on the published rate of 40 credits for a second of sound at a set length, each length counted up to the next whole second (STATED, 9.1 and 9.2); the real charge on his account is UNKNOWN, and one outside test reports 10 credits a second (9.1, 9.6). Line 2, the music: supplied by him, 0 credits; none is generated (decided by him, Dec 2, 2026, 2:03 PM MT; 9.4). (5) The gate and the order (section 10). No call is made before he states a number, not even a test (house rule 17; 10.1), and the generating script refuses to run without the file that holds his number. The first batch is the test he asked for: the sounds of the first minute of play in land 1, 28 calls and 2,560 credits (MEASURED: computed), and the first number proposed for it is 3,000 credits (PROPOSAL of Project Planner); nothing more is made until he has listened and states the next number (10.1, 10.4). The first two paid calls are measured: the charge of each is read from the reply and from the account, `rates.json` is corrected, `budget.py` is run again, and the new arithmetic goes to him before the third call (10.1). The order (10.2): the list is first cut to the tiers the number pays for, `could` first and then `should`; inside that cut every sound gets its first take before any sound gets a further take; a second try of a failed sound comes last, from the reserve, and only on a sound he has rejected; the script generates from `game-plan/sound/ORDER.tsv` only, one line a call. He listens at three stops (10.4): the first minute of play, the first finished land, and the whole game before the film is recorded. He is not asked to mark every sound: he plays and names what sounds wrong. (6) The music (section 7). It is supplied by him and he picks the tracks. The Music Plan put 13 places to him, which are the list's 11 `must` tracks with the Victory screen and the Defeat screen, and six extras; it is by Partner with Project Planner, version 2, and went to him on Dec 2, 2026, at 2:30 PM MT (STATED by Partner); the copy is `game-plan/sound/MUSIC-PLAN.md`, a PROPOSAL that no script reads, and his own picks stand above it and above the list. The route of his files (PROPOSAL of Partner with Project Planner): before the build chat exists he gives them to Project Planner, who lays them in the repo and names them in `sound.musicFiles` of the config; from the start of the build chat on he gives them to the build chat, and the Builder takes each in by the kit's rule (`kit/06-ASSETS.md`, under Music and sounds); no addendum is needed for a music file. Where he supplies no file (PROPOSAL of Project Planner): the World Map, the Store and the credits play the home track, the Dawn Archon's fight plays the lord track, and the ending plays the Victory piece once; a place of the 13 with no file yet is silent, and music never holds a gate. If he supplies a second track for a land (PROPOSAL of Project Planner, following the Music Plan), it plays in levels 6 to 10 of that land and the land's first track in levels 1 to 5, and no row is added. The list keeps its 18 rows. (7) What is cut and what is open (section 11). No sound on purpose (11.1): no spoken words; no sound for a tick of damage, for the counters of the HUD or under an ad; no touch feedback of the phone; no strike sound for two regular enemies whose strike the plan calls `silent`; and the 29 things left out, 5 events and the 24 named members under them, each with its reason. Gaps found in the plan (11.2): 16 points, each his to decide, with what the list does until he does; among them a warning sound for low health, the death of a boss that is not a lord, where the player sees the lance couched and the Bulwark's block, and the text of the ending and the credits. Still his (11.3), five points: the number for the test and after it the number for the rest, or none; the picks of the music tracks; whose ElevenLabs account makes the sound and on which plan; whether a free sound library may stand in for an animal voice that fails twice; the gaps of 11.2. (8) His words. His words of the afternoon of Dec 2, 2026, are appended to `PLAN.md` as its last section, written after the record was closed; lines 1 to 1200 of `PLAN.md` keep their numbers. | HIS, Dec 2, 2026, 10:49 AM MT: \"You need to analyze everything that we have here in the plan and put together a list of all the different sounds that will make and what those sound should sound like and propose a budget.\" (whole in `PLAN.md`, under the heading of that time). House rule 17 of the studio's rules (STATED, `kit/shared/HOUSE-RULES.md`): `No ElevenLabs credits are spent on a project until Brandon has given that project a direct budget. No budget means no calls, not even tests.` HIS, Dec 2, 2026, 2:00 PM MT, on the test: \"Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget\" [tokens = ElevenLabs credits; side effects = sound effects; the reading of Project Planner]. HIS, Dec 2, 2026, 2:03 PM MT, on the music: \"I'll be supplying royalty, free music that is completely allowed for this product\" (both whole in `PLAN.md`, in its last section). Why every effect is generated from one source (5.1): one source gives the game one character, the Builder is a model and cannot hear, so a sound made from a written description is more dependable than a sample picked unheard from a library, and the rights are then one licence and not a record for every file. Why the first batch is a listening gate (9.5, 10.4): a model cannot hear, so with the first batch he hears the character, and the real charge is measured, before he sets the number for the rest; it costs him one more decision later. PROPOSAL of Project Planner; the number is his. |\n",
+  "why": "E1b: the new row LR518, after LR517, the last line of the file"
+ },
+ {
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "| research/round2/sound_asset_list.md; meaning cues repeatable and shown too |",
+  "new": "| game-plan/SOUND.md (LR518), which replaces the list of Nov 27, 2026, research/round2/sound_asset_list.md; meaning cues repeatable and shown too |",
+  "why": "E2: row D56 points to game-plan/SOUND.md"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "a proposed budget, which is `SOUND.md`.",
+  "new": "a proposed budget, which is `SOUND.md`. LR518, of Dec 2, 2026, is the ruling on the sound, a PROPOSAL of Project Planner. That afternoon, at 2:00 PM and 2:03 PM MT, he said that he wants a test first, before he approves a whole budget, and that he supplies the music; he stated no number.",
+  "why": "E3, line 11: the last ruling is LR518; his words of the afternoon in short"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "| `SOUND.md` | Every sound the game makes and what each should sound like, group by group, the map from the plan to the list, the spending order and the proposed ElevenLabs budget (Dec 2, 2026). The number is Brandon's to state |",
+  "new": "| `SOUND.md` | Every sound the game makes and what each should sound like, group by group, the rules of how sound is made and played, the music list, the map from the plan to the list, the spending order and the proposed ElevenLabs budget (Dec 2, 2026; LR518). Its lists and scripts are in `sound/`, and `sound/MUSIC-PLAN.md` is the copy of the Music Plan as Brandon got it. The music is supplied by him and none is generated. He wants a test first, which is the first batch. The number is Brandon's to state, first for the test |",
+  "why": "E3, line 70: the row of SOUND.md, one row still"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "Project Planner's rulings, LR1 to LR517, made where",
+  "new": "Project Planner's rulings, LR1 to LR518, made where",
+  "why": "E3, line 86: LR1 to LR518"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "a long row stands whole as a file in `rulings/` (LR514). A ruling wins over a file.",
+  "new": "a long row stands whole as a file in `rulings/` (LR514). LR518, of Dec 2, 2026, is on the sound of the game, which is `SOUND.md`. A ruling wins over a file.",
+  "why": "E3, line 86: what LR518 is"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "LR339, LR459, LR467, LR513 and LR516 rest on words of his",
+  "new": "LR339, LR459, LR467, LR513, LR516 and LR518 rest on words of his",
+  "why": "E3, line 86: LR518 rests on words of his too"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "The number is his to state after he has read `SOUND.md`; three review stops",
+  "new": "The number is his to state. At 2:00 PM MT that day he said that he wants a test first: \"Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget\" [tokens = ElevenLabs credits; side effects = sound effects; the reading of Project Planner]. He stated no number. The test is the first batch of `SOUND.md` (LR518), and the first number proposed for it is 3,000 credits, a PROPOSAL of Project Planner; until he states a number no credit is spent, not even for the test. At 2:03 PM MT he said that the music is supplied by him: \"I'll be supplying royalty, free music that is completely allowed for this product\"; none is generated (`PLAN.md`, its last section). Three review stops",
+  "why": "E3, line 131: the test first and the supplied music, in his words; the clause on the review stops stands as it stood"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "and `STORES.md` section 15 names the store decisions he can turn.",
+  "new": "and `STORES.md` section 15 names the store decisions he can turn. LR518, of Dec 2, 2026, on the sound, is a PROPOSAL of Project Planner too; `SOUND.md` section 11.3 lists what is still his.",
+  "why": "E3, line 132: LR518 beside the rows that wait for his look"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "the sound list and the proposed budget are `SOUND.md`, and the number is his to state. Three review stops",
+  "new": "the sound list and the proposed budget are `SOUND.md`, and the number is his to state. By his words of 2:00 PM MT that day he wants a test first, and by his words of 2:03 PM MT the music is supplied by him (whole in `PLAN.md`, its last section; LR518). Three review stops",
+  "why": "E3, line 143: the test first and the supplied music"
+ },
+ {
+  "file": "README.md",
+  "old": "The game is still at the reference stage: no build kit is written, no build chat is started, and no part of the game is built yet.",
+  "new": "The plan is finished: its last part, the sound (`game-plan/SOUND.md`), came on Dec 2, 2026. The build kit is written and laid (commits 291981f5 and f4b345cf, Dec 2, 2026): `AGENTS.md`, `kit/`, `config/showcase.json`, and `references/approved/` with the 172 reference pictures Brandon has approved. Partner checked the kit against the house rules on Dec 2, 2026, and the fixes follow in the next commit. No build chat is started, and no part of the game is built yet.",
+  "why": "E4a: the Stage paragraph says what is true now"
+ },
+ {
+  "file": "README.md",
+  "old": "The rulings now run LR1 to LR517:",
+  "new": "The rulings now run LR1 to LR518:",
+  "why": "E4c: LR1 to LR518"
+ },
+ {
+  "file": "README.md",
+  "old": "the stores, the window rule and the pack pages. They are PROPOSALS of Project Planner's that Brandon has not seen, but for five that rest on words of his (`PLAN.md`, under Rulings LR333 to LR477 and under Rulings LR478 to LR517).",
+  "new": "the stores, the window rule and the pack pages, and LR518, of Dec 2, 2026, is on the sound of the game (`game-plan/SOUND.md`). They are PROPOSALS of Project Planner's that Brandon has not seen, but for six that rest on words of his (`PLAN.md`, under Rulings LR333 to LR477 and under Rulings LR478 to LR517, and for LR518 in its last section).",
+  "why": "E4c: half a sentence on LR518; six rulings rest on words of his"
+ },
+ {
+  "file": "README.md",
+  "old": "The review stops are his to name. His words are whole in `PLAN.md`.\n",
+  "new": "The review stops are his to name. His words are whole in `PLAN.md`.\n- On the afternoon of Dec 2, 2026, the sound list and the proposed budget went to Brandon (the document `Dusk Knight - Sound list and proposed budget`). At 2:00 PM MT he said that he wants a test first: \"Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget\" [tokens = ElevenLabs credits; side effects = sound effects; the reading of Project Planner]. He has stated no number, and until he states one no credit is spent, not even for the test. At 2:03 PM MT he said that he supplies the music: \"I'll be supplying royalty, free music that is completely allowed for this product\" None is generated. The Music Plan, by Partner with Project Planner, went to him at 2:30 PM MT (STATED by Partner; the copy is `game-plan/sound/MUSIC-PLAN.md`). At 2:07 PM MT he said that he will be hands off once the build starts, \"once we start building I'm going to be hands off\", and that the build stops only for the review checks that need his eyes: \"The builder will build everything starting to finish only stopping for the review checks that need my eyes.\" The ruling on the sound is LR518. His words are whole in `PLAN.md`, in its last section.\n",
+  "why": "E4b: a new bullet for the afternoon of Dec 2"
+ },
+ {
+  "file": "README.md",
+  "old": "| `references/approved/` | Only pictures Brandon has approved as final references. A pick that narrows a round is not that. Empty until he says which |",
+  "new": "| `references/approved/` | Only pictures Brandon has approved as final references: 172 pictures, laid on Dec 2, 2026, with the list that gives his words for each (`references/approved/APPROVED.tsv`). `references/approved/README.md` holds the rule of what counts as approved |",
+  "why": "E4d: references/approved/ is no longer empty"
+ },
+ {
+  "file": "README.md",
+  "old": "and on Dec 1, 2026, after rulings LR478 to LR517: rules, numbers, enemies and their attacks, bosses, lords, screens, words, settings, and a balance model with its check scripts. `game-plan/README.md` is the way in |",
+  "new": "and on Dec 1, 2026, after rulings LR478 to LR517, and on Dec 2, 2026, with the sound (`game-plan/SOUND.md` and `game-plan/sound/`, ruling LR518): rules, numbers, enemies and their attacks, bosses, lords, screens, words, settings, the sound, and a balance model with its check scripts. `game-plan/README.md` is the way in |\n| `AGENTS.md`, `kit/` | The build kit, written on Dec 2, 2026: the rules of work for the build chat (`AGENTS.md`) and the project, in `kit/00-README.md` to `kit/10-KICKOFF.md`, with `kit/PROGRESS.md`, `kit/CLOCK.json`, `kit/addenda/` and `kit/shared/`, a copy of the studio's rules. `kit/00-README.md` gives the reading order |\n| `config/` | `config/showcase.json`: the settings of the build, which the kit names by key |",
+  "why": "E4d: the row of game-plan/ (rulings to LR518, the sound) and new rows for AGENTS.md with kit/ and for config/"
+ },
+ {
+  "file": "README.md",
+  "old": "The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once Brandon has approved the references and settled what `PLAN.md` lists, under Open, for Brandon, as needed before the build kit is written.",
+  "new": "The build kit (`AGENTS.md` and `kit/`) is here. It was written on Dec 2, 2026, from `kit-template/` in the private repo `BrandonChurch93/studio-workflow`, after Brandon gave his go on the kit that day, and laid in commits 291981f5 and f4b345cf. `kit/shared/` is a copy of the rules, and `kit/PROGRESS.md` says of which commit.",
+  "why": "E4e: the build kit is here"
+ },
+ {
+  "file": "README.md",
+  "old": "and still at that commit at 9:08 PM MT, MEASURED).",
+  "new": "and still at that commit at 9:08 PM MT, MEASURED; read again on Dec 2, 2026, at commit 7921650, which differs from f3d58b2 in `PERPLEXITY-FACTS.md` alone, MEASURED by Project Planner).",
+  "why": "E4f: the rules read again on Dec 2 at commit 7921650; no time is given, none stands in the files of the lead that were read"
+ },
+ {
+  "file": "research/round7/reports/WHAT-IS-HERE.md",
+  "old": "- `gap_recheck_<group>/` and `../slices/` are the first passes of Nov 30, under the names they were pushed with then.\n",
+  "new": "- `gap_recheck_<group>/` and `../slices/` are the first passes of Nov 30, under the names they were pushed with then.\n\n## The helpers of the sound, laid on Dec 2, 2026 with `game-plan/SOUND.md`\n\nThese 19 folders are laid with the commit that lays the sound list (ruling LR518), each under the name its helper worked under. Ten of them had files here before, in an early state, from commit 6f9caf6e (MEASURED: `git ls-tree` at commit f4b345cf): `sound_plan_writer`, `sound_practice_researcher`, and the readers of the weapons, the rider, the enemies, the elites and bosses, the lords, the run screens, the menus and the store. The other nine are new here: the two checkers, the reader of the lands, the four checkers of the boss and giant cards, `music_brief_researcher` and `sound_ruling_drafter`.\n\n- `sound_plan_writer`: the record of the writer of `game-plan/SOUND.md`: how the list was built from the sheets of the nine readers, the rulings of Project Planner and the faults the two checkers found. Its `README.md` is the way in; it holds no copy of a list.\n- `sound_numbers_checker`: checker one of the sound plan. Its `CHECK.md` holds every number of the text against the checker's own count, the order of spending and the lists against the text.\n- `sound_coverage_checker`: checker two of the sound plan. Its `CHECK.md` holds the sound list checked from the side of the plan.\n- `sound_practice_researcher`: `PRACTICE.md`: what sound costs, what the competitors do, and the craft rules, from pages read on Dec 2, 2026.\n- `music_brief_researcher`: the music research behind the Music Plan: `MUSIC-RESEARCH.md`, `MUSIC-ADDITIONS.md` (additions to version 2 of the Music Plan) and the list of its pages, `sources.tsv`.\n- The nine readers, each with its sheet `events.tsv`, its `NOTES.md` and its `COUNTS.txt`: `weapon_sound_reader` (group W, weapons); `rider_sound_reader` (groups M, X, P and R: knight and mount, effects on the rider, pickups, rewards; saving too); `enemy_sound_reader` (group E, regular enemies); `elite_boss_sound_reader` (groups L and B: elites, bosses and giants); `lord_sound_reader` (group D, lords); `land_sound_reader` (groups A and S: the eight lands); `run_screen_sound_reader` (groups U and R: the screens of a run); `menu_sound_reader` (groups U and S: the interface and the music outside a run); `store_sound_reader` (group U: the buying flows, the pack pages, the ad at death).\n- The four checkers of the boss and giant cards, each with its `slots.tsv` and its `COUNTS.txt`: `la1_la2_boss_sound_checker`, `la3_la4_boss_sound_checker`, `la5_la6_boss_sound_checker` and `la7_la8_boss_sound_checker`. Each read the cards of its two lands whole against the sheet of the elite and boss reader.\n- `sound_ruling_drafter`: the drafter of ruling LR518 and of the edits that came with it to `game-plan/LEAD-RULINGS.md`, `game-plan/GAME-PLAN-systems.md`, `game-plan/README.md`, the front page `README.md` and this file. It holds `edits.json` (each edit with its reason), `apply_edits.py` (the script that applied them), `LR518.md` (the row alone) and `REPORT.md` (what was changed and why, what the drafter was not sure of, and where each count comes from).\n\nTwo of these folders have a folder `record/` on the planning machine: `sound_numbers_checker` and `sound_coverage_checker`. Of these two, what is laid here is the content of `record/`, under the helper's name; each has a `README.md` that says what it holds. The other 17 have no `record/`. What is laid of `sound_plan_writer` is its record, as its `README.md` lists it.\n",
+  "why": "E5: one new section at the end, for the helpers of the sound"
+ },
+ {
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "the number is his to state after he has read `SOUND.md`, and until he states it no credit is spent, not even for a test.",
+  "new": "the number is his to state, first for the test he asked for at 2:00 PM MT that day (LR518; whole in `PLAN.md`, its last section), and until he states it no credit is spent, not even for a test. The music is supplied by him and none is generated (his words of 2:03 PM MT that day).",
+  "why": "SRD-2 D1, line 609: the test first, and the supplied music"
+ },
+ {
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "the sound list and the proposed budget are `SOUND.md`; the number is his to state, and until then no credit is spent.",
+  "new": "the sound list and the proposed budget are `SOUND.md`; the number is his to state, first for the test (LR518), and until then no credit is spent.",
+  "why": "SRD-2 D2, line 683: the test first"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": ", and the three points of LR516 that are his at the first pack. The whole list stands in `PLAN.md`",
+  "new": ", the three points of LR516 that are his at the first pack, and what `game-plan/SOUND.md` section 11.3 lists (LR518). The whole list stands in `PLAN.md`",
+  "why": "SRD-2 D3, line 610: His alone to give names section 11.3 of SOUND.md; the word and moves to the last member of the list"
+ },
+ {
+  "file": "game-plan/README.md",
+  "old": "Before a build kit is written: the quality clock,",
+  "new": "What was asked before the build kit was written (it is written now): the quality clock,",
+  "why": "SRD-2 D4, line 141: the kit is written"
+ },
+ {
+  "file": "README.md",
+  "old": "5. `research/Top-Down Roguelike - Planning research.md`: the first research behind the numbers, with sources.\n",
+  "new": "5. `research/Top-Down Roguelike - Planning research.md`: the first research behind the numbers, with sources.\n\nA build chat starts at `AGENTS.md` and `kit/00-README.md`, which gives the kit's reading order.\n",
+  "why": "SRD-2 D5, Read in this order: where a build chat starts"
+ }
+]

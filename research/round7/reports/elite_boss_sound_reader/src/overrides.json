@@ -1,0 +1,23 @@
+{
+"lure_bolt_hum": "own",
+"flint tick": "own",
+"rattling brass coin chests": "own",
+"Sled runner hiss on snow": "own",
+"earth-shaking four-legged footsteps": "own",
+"herald_stilt_step": "own",
+"waterhorse_splash_stride": "own",
+"vine_rustle": "own",
+"titan_grind_step": "own",
+"chariot_wheel_rattle": "own",
+"eyewheel_roll": "own",
+"la4_sandkhan_entry_horn": "own",
+"keg_burst": "own",
+"barrel_burst": "own",
+"gargoyle_wingbeat": "own",
+"gargoyle_second_wings": "own",
+"boggart_gallop": "own",
+"waterhorse_charge": "own",
+"titan_run_quake": "own",
+"ogre_quake_rumble": "ground_rumble",
+"dry pods": "own"
+}

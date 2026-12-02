@@ -1,0 +1,508 @@
+#FILE boss-cards/LA5-frostpeak-pass.md
+
+@own Avalanche Ettin :: twin-voice frost roar
+L: 14; 22; 24
+V: move+length
+W: Entry pose 3 and the held last tell pose of B3 Snowslide Stomp (both: `both heads roaring`); not the tell of B1
+N: 1.0
+R: STATED line 14 `both heads roaring` (Entry 3) and line 24 `Held high-knee poise ... both heads roaring` (B3 tell pose 3). The B1 tell poses (line 22) hold no roar: scuff, crouch, lean. B3 tell is 1.0 s (line 24); 1.4 is over by 40 percent.
+
+@own Avalanche Ettin :: winded double-head groan
+L: 16; 23; 29
+V: move
+W: every hold of the Opening pose: the loop opening, the 1.2 s B2 recovery, the 1.8 s Wall Stun and the 1.8 s quarrel stagger; not the quarrel alone
+R: STATED line 16 Opening pose `shoulders heave and cold mist pulses from both jaws`; line 23 B2 recovery `slumped in the open Opening pose`; line 22 `If wall-stunned, holds the open Opening pose for 1.8 s`; line 29 pose 3 `Drops into the open Opening pose for 1.8 s`. Wired to the quarrel alone, the other three openings are silent. 1.5 s fits the shortest hold (1.2 s) within a third.
+
+@own Avalanche Ettin :: ice-chunk crack and shatter
+L: 28
+V: move
+W: the landing of the three falling ice chunks at the end of their own 1.0 s Landing rings, after the B3 wave has passed; not the landing of the stomp itself
+R: STATED line 28 `After Snowslide Stomp (B3), three falling ice-chunks also mark Landing rings of radius 1.2 L (1.0 s tell, Hit). The rings show when the stomp lands, after its wave has passed`. So this sound is about 1.0 s later than the stomp. PROPOSAL: the family falling_whistle can cover the 1.0 s fall.
+
+@own Avalanche Ettin :: death (added row)
+L: 18
+V: reword+length
+S: A two-headed giant goes down in snow: thin ice cracks race up, a heavy pine trunk drops and rolls, one deep muffled thud of the body, then the whole mass breaks apart into a short dry spray of frost shards. Low and cold, close, ending in a soft hiss of snow dust. No words, no music.
+N: 1.0
+R: STATED line 18 `pale ice cracks race up both arms, club tumbling forward`, `Topples sideways onto the snow ... club rolling free`, `Body fractures into a short fading spray of frost shards and drifting snow dust`. The reader's `snow that slides after` and two groans are not on the card, and its `No voice` contradicts the groans. Length: STATED ENEMIES-bosses.md line 223 `the body falls and fades in 1.0 s` and line 231; 2.0 is double.
+
+@fam family steps_LA5 :: Heavy snow crunch footsteps :: Avalanche Ettin
+L: 12
+V: ok
+R: STATED line 12 `snow puffs under wide wrapped boots at Walk and Run`.
+
+@fam family slam_wood :: pine-trunk thud :: Avalanche Ettin
+L: 23; 14
+V: ok
+R: STATED line 23 strike `Club crashes straight down into the ring centre ... snow burst`. Slot and prop hold. Note for this member: the floor is snow and `frozen earth` (line 23), so the family words `grit scattering, short dusty tail` are a snow burst here. The same thud fits Entry pose 3 `Slams the butt of the club onto the snow` (line 14).
+
+@gap Avalanche Ettin
+L: 22; 25
+V: gap
+W: tell of B1 Glacier Rush, 1.1 s, and each of the two tells of B4 Twin Avalanche
+S: A very large wrapped boot scuffs packed snow twice while two deep snorts answer each other, low, dry and close, ending in a held breath. No words, no music.
+N: 1.1
+R: No row covers this tell once the roar sits on B3. STATED line 22 `Rear foot scuffs snow`, `frost bursting off the heels`; kit ENEMIES-bosses.md line 260 `Sound: a deep snort, a boot rasping stone twice`.
+
+@gap Avalanche Ettin
+L: 24
+V: gap
+W: strike of B3 Snowslide Stomp: the boot lands and the band travels 1 to 6 L in 1.0 s
+S: A huge boot slams frozen ground, one deep dull boom, then a low rumble rolls outward through packed snow and fades into a hiss of sliding snow. No voice, no music.
+N: 1.2
+R: STATED line 24 `Boot slams the frozen ground, shockwave ring radiating out`. The Ettin is not a member of family ground_rumble and has no own row for the stomp. PROPOSAL: add it to that family or keep this own.
+
+@gap Avalanche Ettin
+L: 29
+V: gap
+W: signature Two-Head Quarrel, the moment it starts (key poses 1 and 2), before the 1.8 s stagger
+S: Two giant voices snarl at each other, one hoarse and one deep, over the creak of a thick pine trunk twisted in four hands, short and angry, cut off as they stumble. No words, no music.
+N: 0.8
+R: STATED line 29 `Blind head snaps left snarling`, `Both arms pull opposite ways on the trunk shaft`. The groan row covers only the stagger that follows; the trigger the rider earned has no sound.
+
+@own Frostbow Draugr :: Brittle ice-bow creak
+L: 49; 48; 51
+V: move
+W: the draw (tell pose 2) of each of the three shots of M2 Rime Bead, and the draws of M1 Frost Fan and M4 Glacier Volley
+N: 0.9 for M1; cut to 0.5 on M2
+R: STATED line 49 (M2 tell pose 2) `bow limb bending with an audible creak`: the card's only written creak is on M2, not M1. M1 (line 48) and M4 (line 51) have the same draw. M2 lines come `0.5 s apart` (line 49), so a 0.9 s take overlaps the next shot there.
+
+@fam family bow_release :: crisp arrow loose :: Frostbow Draugr
+L: 49; 48; 51
+V: move
+W: the release of each of the three shots of M2 Rime Bead, as well as the release of M1 Frost Fan and M4 Glacier Volley
+R: STATED line 49 (M2 strike) `Crisp release snap, bow kicking straight back`: the card's own word `Crisp` is on the single arrow of M2. Wired to M1 alone, three M2 releases and the M4 `whip-snap` (line 51) are silent. Note: on M2 it is one arrow, not `a fan of shafts`.
+
+@own Frostbow Draugr :: crystal wall impact
+L: 54
+V: ok
+R: STATED line 54 `strikes the jagged ice arena wall, two narrow reflected Bolt lines ... immediately light up from the wall impact point`. The impact starts the 0.90 s tell.
+
+@own Frostbow Draugr :: twin shard chime
+L: 55
+V: ok
+R: STATED line 55 `two ice shards streak back along those Bolt lines (0.50 s travel`. 0.6 fits 0.50 s.
+
+@own Frostbow Draugr :: bowstring snap and dry rasp
+L: 55; 37; 42
+V: move
+W: signature Wall-Shatter Ricochet, the moment a reflected shard hits the Draugr itself and starts the 1.6 s string-mend stagger; not the ordinary opening
+R: STATED line 55 `the shard snaps its frozen bowstring and forces a 1.6 s open string-mend stagger`; line 37 `(Wall-Shatter Ricochet bowstring snap)`. In the ordinary Opening pose the string is whole: line 42 `both hands tug frost knots off the bowstring`. A snap at every opening would tell the rider the counter worked when it did not.
+
+@own Frostbow Draugr :: death (added row)
+L: 44
+V: reword+length
+S: A frozen archer breaks apart: a bow of ice cracks at the grip and splits in two, rusted ringmail and a stiff frozen cloak crack like thin ice as the body slumps into snow, then a short dry spray of ice splinters. Brittle and high, close, gone at once. No voice, no music.
+N: 1.0
+R: STATED line 44 `Ice longbow cracks at the grip and splits in two`, `frost fractures spider across the ringmail, cloak snapping brittle`, `spray of blue-white ice splinters and grey ash`. The card has ringmail and cloak, not `bone`. Length: STATED ENEMIES-bosses.md line 223 `falls and fades in 1.0 s`.
+
+@gap Frostbow Draugr
+L: 50
+V: gap
+W: M3 Hoarfrost Vault: the 0.9 s tell, and the landing of the four frost-spiked arrows in their rings
+S: Four thin ice shafts are snatched from a quiver, a quick glassy rattle, then boots grind down into packed snow, dry and close, held. No voice, no music.
+N: 0.9
+R: STATED line 50 `free hand snatching four frost-caltrop arrows`, `Coils heels deep in the snow`, `flicks four frost-spiked arrows down into the Landing rings`. The card's Sounds needed line names no sound for M3 and the Draugr is not in family caltrop. PROPOSAL: this tell, and the family caltrop take for the landing.
+
+@fam family steps_LA5 :: Heavy boot crunch :: Icebound Mortarman
+L: 64
+V: ok
+R: STATED line 64 `short iron-shod boots crunch loudly on packed snow and rattle the bomb rack on his back`. Note: the rack rattle is on the card with each step.
+
+@own Icebound Mortarman :: stone mortar thump
+L: 74; 66
+V: move+length
+W: the release of each of the three shells of Bo1 Frost Shell Lob (strike poses 1 to 3), 0.4 s apart, each at the start of its own 1.0 s Landing ring; not the 0.6 s pre-throw
+N: 0.4
+R: STATED line 74 strike pose 1 `First shell thumps skyward with a cold muzzle flash`, poses 2 and 3 fire the second and third; `3 rings ... 0.4 s apart`. The thump is the firing, not the warning before it. Three thumps come 0.4 s apart, so 0.6 overlaps. The same knock fits Entry pose 2 `thumps its base plate into the snow` (line 66).
+
+@own Icebound Mortarman :: muffled frost-shell boom
+L: 74
+V: ok
+R: STATED line 74: each shell lands at the end of its 1.0 s ring (kit ENEMIES-bosses.md line 377 `each keg lands at the end of its fill and bursts`).
+
+@own Icebound Mortarman :: ice-spike crackle
+L: 80
+V: move
+W: each time a spike cluster rises at the centre of a blast ring of Bo1, Bo2 or Bo3, right after the burst (many times a loop); not the box-in moment alone
+R: STATED line 80 `Every blast of Frost Shell Lob (Bo1), Glacier Bowl (Bo2) and Rime-Mine Ring (Bo3) leaves a solid cluster 1.0 L across ... of jagged pale-blue ice spikes at its ring centre`. The spikes rise after every blast; the box-in (line 81) is a different sound, a clang (see the gap row).
+
+@own Icebound Mortarman :: dwarf cough and fizz
+L: 68; 81
+V: reword
+S: A stocky dwarf coughs twice inside a helm, dry and short, while cold smoke fizzes out of the mouth of a stone barrel, a soft spitting hiss that dies away. Close and dry. No words, no music.
+R: Slot holds: STATED line 68 Opening pose `clutching the smoking mortar barrel ... frost soot puffs from the muzzle`, line 81 `panting cold soot`. The fizz on the card is the smoking stone barrel, not `a spent fuse`. The reader's `No voice` contradicts the coughs.
+
+@own Icebound Mortarman :: death (added row)
+L: 70
+V: reword+length
+S: Frost cracks spread across a heavy stone barrel, the barrel splits with one muted pop, a stocky armoured body drops on its back in snow, then stone and plate crumble into a short dry spray of frost chips. Low and dull, close. No voice, no music.
+N: 1.0
+R: STATED line 70 `Frost cracks spider across the stone mortar barrel`, `Mortar splits with a muted pop, dwarf dropping onto his back in the snow`, `Armour and stone crumble`. The mortar splits; it does not tip over and roll, and the card has no last cough. Length: STATED ENEMIES-bosses.md line 223, 1.0 s.
+
+@fam family roll_loop :: bowling rumble :: Icebound Mortarman
+L: 75
+V: ok
+R: STATED line 75 travel pose `bowling the frost sphere low down the lane`. Note: a sphere of hoarfrost on a snow lane, softer than `hard ground`.
+
+@gap Icebound Mortarman
+L: 76
+V: gap
+W: tell of Bo3 Rime-Mine Ring, 2.0 s
+S: Four small spiked iron mines drop into snow one after another, four dull thumps about a third of a second apart, then a flint striker snaps once and a thin cold hiss rises. Close and dry. No voice, no music.
+N: 2.0
+R: STATED line 76 poses 2 to 5: four mines pitched one by one, `both hands snapping to a flint-striker`. No own or family row covers this 2.0 s tell; kit ENEMIES-bosses.md line 397 `Sound: four fuses lit, one after another, and a rising hiss`. PROPOSAL: or add him to family fuse_hiss.
+
+@gap Icebound Mortarman
+L: 77
+V: gap
+W: tell of Bo4 Glacial Keg (stronger form), 2.4 s with three fuse marks 0.8 s apart
+S: A large iron-hooped barrel is set down in snow with a heavy wooden knock, then three sharp spark strikes about 0.8 s apart, each followed by a thin rising hiss. Close and dry. No voice, no music.
+N: 2.4
+R: STATED line 77 `heave the barrel onto the snow`, `Strikes a pale-blue rune spark onto the first fuse bead`, `Second fuse bead ignites`, `Third fuse bead flares`; `3 fuse marks 0.8 s each`. No row covers it. PROPOSAL: one spark-and-hiss take of 0.8 s played three times also serves the Bo3 tell.
+
+@gap Icebound Mortarman
+L: 75; 76; 77
+V: gap
+W: the bursts of Bo2 (lane end), Bo3 (four mines together) and Bo4 (the great barrel)
+S: A large charge of frost bursts in snow, one deep muffled boom with a wide puff of powder snow and a few ice chips, lower and longer than a single shell. No voice, no music.
+N: 1.4
+R: STATED line 75 `the sphere bursts at the lane end`, line 76 `All four frost mines detonate together`, line 77 `The great frost barrel erupts across the 3.5 L ring`. The boom row is placed on Bo1 only. PROPOSAL: reuse the Bo1 boom on Bo2 and Bo3, and this heavier take on Bo4.
+
+@gap Icebound Mortarman
+L: 81
+V: gap
+W: signature Ice-Spike Box-In, the moment it triggers (key pose 1), before the 1.8 s stagger
+S: A heavy stone barrel bound in iron strikes a spike of ice, one hard dull clang with a glassy crack, then a short strained scrape as it sticks fast. Close and dry. No voice, no music.
+N: 0.6
+R: STATED line 81 `clangs the muzzle hard against an ice spike`, `Plants both mitts on the stuck stone rim straining to pull it free`. The card writes the sound word `clangs`; no row has it.
+
+@fam family wing_leather :: Heavy leathery wingbeats :: Crag Wyvern Matriarch
+L: 90; 93
+V: ok
+R: STATED line 90 `Powerful four-beat wingstrokes in flight`, line 93 `Hovering slow wingbeat`. Note: the loop stops while she is grounded (S3, the perch) and at the S1 tell (kit ENEMIES-bosses.md line 432 `the wingbeats stop`).
+
+@fam family drop_land_stone :: ice-wall crack and boulder thud :: Crag Wyvern Matriarch
+L: 101
+V: move+reword
+W: two moments: the crack at tell pose 1 of S2, when she rips the boulder out of the ice wall; the thud at the strike, when it lands in the ring
+S: A boulder of ice as wide as a cart slams into packed snow over frozen ground, one deep dull thud with a glassy crack, ice chips skittering outward. Short, cold and dry. No voice, no music.
+R: STATED line 101 tell pose 1 `Rips a jagged 1 L ice boulder from the arena wall with both hind talons`; strike `the ice boulder slams into the ring centre`. The cue names two sounds a full 1.0 s tell apart. The family words `A heavy slab of rock` are untrue here: the card has ice, from a wall of ice (line 5 `a ring of jagged ice shards`). PROPOSAL for the crack: a slab of ice torn from an ice wall, one sharp splitting crack and falling shards, 0.6 s.
+
+@own Crag Wyvern Matriarch :: deep frosty inhale
+L: 102; 107
+V: ok
+R: STATED line 102 tell pose 3 `Held deep inhale with throat sac glowing full`, line 107 `the 1.0 s inhale`. 1.2 is within a third of 1.0 s (`matriarch.s3_tell_s` = 1.0).
+
+@own Crag Wyvern Matriarch :: roaring frost-breath cone
+L: 102; 107
+V: length
+N: 0.6
+R: Slot holds (line 102 strike `unleashing a roaring 90 deg cone of frost breath`). STATED line 107 `(Hit, 0.4 s)` and `0.4 s breath`; the recovery after it is 0.6 s. 1.8 is more than four times the breath.
+
+@own Crag Wyvern Matriarch :: choked wyvern hiss and screech
+L: 107; 102; 109
+V: move+reword
+W: the choked hiss only: the moment the rider's blow on her back or flanks cuts the breath short, at the start of the 1.8 s stagger. The screech is a different moment (see the gap row) and must not play here
+S: The breath of a very large winged reptile is cut off mid-blast, a strangled wet hiss that chokes shut at once, close and dry. No words, no music.
+N: 0.6
+R: STATED line 107 `the blow cuts her breath short with a choked hiss, cancels the Crag Wyvern call for that loop`. The screech is the call itself: line 102 strike `while screeching a high call to the crags`, and line 109 `never calls helpers if her breath was interrupted`. A hiss that breaks into a screech at the interrupt would announce helpers that do not come.
+
+@own Crag Wyvern Matriarch :: death (added row)
+L: 96
+V: reword+length
+S: Huge leathery wings crumple in mid-beat with a crackle of frost across the skin, a heavy body crashes breast-first into snow, a tail slaps once, then scales and wing skin break apart into a short dry spray of ice flakes. Cold, close. No words, no music.
+N: 1.0
+R: STATED line 96 `Wings crumple mid-beat as frost veins crack across the wing membranes, neck falling limp`, `Crashes breast-first onto the snow, tail whipping once`, `shatter into a short fading spray of pale-blue ice flakes`. The card has no falling screech and no scree. Length: STATED ENEMIES-bosses.md line 223, 1.0 s.
+
+@gap Crag Wyvern Matriarch
+L: 102; 109
+V: gap
+W: strike of S3 Glacial Breath and Call, with the breath, only when the breath is not interrupted: the call that brings up to 3 Crag Wyverns
+S: A very large winged reptile gives one high cracked screech that carries and echoes off rock walls, falling at the end. No words, no music.
+N: 0.6
+R: STATED line 102 `while screeching a high call to the crags`; kit ENEMIES-bosses.md line 453 `Sound: a cracked shriek that echoes`. This is the second half of the card's cue `choked wyvern hiss and screech`, on its own moment.
+
+@gap Crag Wyvern Matriarch
+L: 100; 103
+V: gap
+W: tell of S1 Crag Swoop, 1.2 s, and each tell of S4 Twin Crag Cross; and the dive itself
+S: Slow wingbeats stop, then a thin whistle of air over folded wings rises steadily for about a second, high and cold, open air. No voice, no music.
+N: 1.2
+R: STATED line 100 tell poses `Folds wings tight against the ribs`, `Tail snaps straight behind like an arrow`; kit ENEMIES-bosses.md line 432 `Sound: the wingbeats stop; a rising whistle of air`. No own or family row: she is not a member of family dive_pass. PROPOSAL: this tell, and add her to dive_pass for the travel (`blistering low-altitude skim ... wingtips slicing snow`).
+
+@own Mammoth Bull :: Deep mammoth trumpet
+L: 126; 118
+V: ok
+R: STATED line 126 strike `Forefeet slam down together as the trunk trumpets a booming call across the snow`: the trumpet is on the strike pose of W1, the moment the guards step in, after a 1.0 s tell. It also fits Entry pose 2 `trunk uncurling upward in a trumpet` (line 118).
+
+@own Mammoth Bull :: earth-shaking four-legged footsteps
+L: 116
+V: ok
+R: STATED line 116 `Heavy, ground-shaking four-legged plod at Walk`.
+
+@own Mammoth Bull :: timber platform creak
+L: 116; 119
+V: ok
+R: STATED line 116 `the timber platform rocks` with each shoulder roll at Walk; line 119 rest pose 2 `Slow weight shift`. Note: the card ties the rocking to the walk first, so the loop belongs on the walk as much as the rest.
+
+@fam family swing_metal :: spiked-tusk sweep swoosh :: Mammoth Bull
+L: 128; 115
+V: reword
+S: Two huge curved tusks of ivory bound in spiked iron bands sweep low through a wide arc, a deep heavy rush of air that rakes up snow and ice, with a dull rattle of iron. Wide and low, short. No voice, no music.
+R: Slot holds (line 128 strike). STATED line 128 `both iron-banded tusks raking snow and ice across 2.5 L`; line 115 `two huge curved ivory tusks bound in three spiked riveted iron bands each`. The family words `A heavy metal blade ... ending in a faint ring` are untrue to this member: ivory tusks on a mammoth, raking snow.
+
+@own Mammoth Bull :: javelin whistle
+L: 133; 132
+V: ok
+R: STATED line 133 `The Javelineers throw along their locked Bolt lines`, after the 0.90 s Bolt line (line 132). Two throwers, so two plays.
+
+@own Mammoth Bull :: rattled wood clatter
+L: 133
+V: reword
+S: A slatted timber box strapped on a huge back is jolted hard, planks knocking and rattling together, and two wooden javelin shafts drop and clatter on the boards. Dry wood, close, settling quickly. No voice, no music.
+R: Slot holds. STATED line 133 `the blow rattles the timber howdah, making the banners dip, forcing the crew to drop their shafts`. The card has dropped shafts; it has no shields.
+
+@own Mammoth Bull :: death (added row)
+L: 122
+V: reword+length
+S: A huge shaggy animal goes down in snow: forelegs buckle with a deep muffled thud, a timber frame tilts and cracks, iron harness creaks as the body rolls onto its side, then all of it breaks apart into a short dry spray of frost and splinters. Very low, close. No voice, no music.
+N: 1.0
+R: STATED line 122 `Forelegs buckle onto the snow, tusks digging deep into the drift, timber platform tilting sideways`, `Rolls heavily onto its flank ... harness iron creaking`, `Body and timber frame break up`. The card has no falling trumpet, and the reader's `No voice` contradicts it. Length: STATED ENEMIES-bosses.md line 223, 1.0 s.
+
+@gap Mammoth Bull
+L: 127
+V: gap
+W: W2 Bull's Trumpet: the 0.9 s tell and the 1.0 s gust
+S: A huge animal draws a long breath through its trunk, then lets out one long ragged bellow with a rush of wind and powder snow blown outward, rougher and longer than a trumpet call. Wide, open air. No words, no music.
+N: 1.9
+R: STATED line 127 tell pose 1 `trunk drawing in frost mist`, pose 3 `Held peak bellow poise`, strike `Trunk blasts a gust of powder snow outward from 0 to 6 L ... tusks shaking with the roar`. The attack is named for the sound and no row has it; the trumpet row sits on W1. It must differ from W1 so that the two calls are told apart by ear (ENEMIES-bosses.md line 99).
+
+@gap Mammoth Bull
+L: 128
+V: gap
+W: tell of W3 Iron-Tusk Sweep, 0.9 s
+S: A huge animal turns its weight and draws its head back, harness leather and iron creaking under strain, with a low rumbling breath. Close, low. No words, no music.
+N: 0.9
+R: STATED line 128 `Pivots its massive forequarters sideways, pulling the right iron-banded tusk far back`, `neck muscles bunched`. Only the strike has a row (family swing_metal); this is the Heavy attack at close range.
+
+@gap Mammoth Bull
+L: 129
+V: gap
+W: W4 Shieldwall March (stronger form): the 1.2 s tell and the stomp that looses the line
+S: Heavy cloth banners snap out straight over a rattle of timber, then one huge foot stomps packed snow with a deep thud. Cold open air. No voice, no music.
+N: 1.2
+R: STATED line 129 `shakes the timber platform so all three frost-sigil banners whip straight out`, strike `Forefoot stomps once to loose the line of six spectral guards marching wall to wall`. No row. The kit has `Sound: a marching drum, six beats` (ENEMIES-bosses.md line 522); the card names no drum. UNKNOWN whether the march itself sounds.
+
+@own Draugr Sled-Robber :: Sled runner hiss on snow
+L: 143
+V: ok
+R: STATED line 143 `Smooth, fast gliding skid across snow at Run`.
+
+@own Draugr Sled-Robber :: wolf-team panting and trace-snap
+L: 146; 159; 160
+V: move+reword
+W: two moments: the panting is a loop while the two wolves are hitched (rest and run, before Cut Loose only); the trace-snap is one shot at the slash that ends the 0.9 s release ring of Cut Loose
+S: An axe blade chops through two taut leather straps, a sharp double snap and a slap of loose leather, then two large wolves bound away, quick paws in snow. Dry and close. No words, no music.
+N: 0.6
+R: STATED line 146 rest pose 2 `wolf teams panting frost`; line 160 `The raider slashes the traces; the two Snow Stalkers burst free`; line 159 `raises his ice-axe over the harness`. The traces are cut and part (line 162 `when the traces part`); they do not snap taut. After Cut Loose there are no wolves on the sled, so the panting must stop. PROPOSAL for the panting: two large wolves panting hard in harness, quick breaths out of step, loop, 1.5 s.
+
+@own Draugr Sled-Robber :: heavy snow skid
+L: 160; 147; 155
+V: move
+W: every drop into the Opening pose: the 1.8 s stall of Cut Loose and the 1.5 s opening after R3 Sled-Horn Ram
+R: STATED line 160 `The unhitched sled skids hard into a 1.8 s open stall`; line 147 Opening pose `Sled skids sideways with one runner digging deep into a snowbank`; line 155 recovery `Sled skids sideways to a halt with one runner dug deep`. Cut Loose happens once a fight; the R3 skid happens every loop.
+
+@own Draugr Sled-Robber :: death (added row)
+L: 149
+V: length
+N: 1.0
+R: The description is true to the card: STATED line 149 `Front sled runner snaps off in a spray of splinters`, `coin chests burst open`, `overturned sled`. Length: STATED ENEMIES-bosses.md line 223, 1.0 s; 2.0 is double.
+
+@fam family coin_spill :: coin-chest rattle and spill :: Draugr Sled-Robber
+L: 164; 143; 148
+V: ok
+R: STATED line 164 `Each kit health spill (every fifth of its health ...) drops one pouch and five coins`. Note: the first half of the cue, the rattle, is on other moments: line 143 `coin chests clinking on every bump`, line 156 `coin chests rattling loud` (R4 tell); the Flinch also spills (line 148 `coins spill out of a cracked latch`).
+
+@fam family caltrop :: ice-caltrop scatter :: Draugr Sled-Robber
+L: 153
+V: ok
+R: STATED line 153 strike `scattering five ice-caltrop clusters into the marked Landing rings behind the sled`.
+
+@fam family thrown_small_blade :: knife-fan whistle :: Draugr Sled-Robber
+L: 154
+V: ok
+R: STATED line 154 strike `releasing all three frost knives together down the Bolt lines`.
+
+@gap Draugr Sled-Robber
+L: 155
+V: gap
+W: R3 Sled-Horn Ram: the 0.9 s tell (the U-turn) and the run down the 5 L lane
+S: Sled runners carve a hard tight turn in snow, a sharp rising scrape and spray, then an iron-shod wooden prow drops with a knock and the runners hiss faster. Dry, close. No voice, no music.
+N: 0.9
+R: STATED line 155 `whipping the sled into a sharp tight U-turn toward the rider`, `lowering the iron-shod sled prow straight down the lane`, `snow plumes behind the runners`. This is the Runner's one Heavy attack and no own or family row covers it. No wolves in the take: after Cut Loose the sled is poled (`or poling axe if unhitched`).
+
+@gap Draugr Sled-Robber
+L: 154
+V: gap
+W: tell of R2 Frost-Knife Fan, 0.9 s
+S: Three small blades are drawn from a belt in one motion, a thin short slide of steel on leather with a faint glassy tick of frost. Light and bright, close. No voice, no music.
+N: 0.4
+R: STATED line 154 `right hand fans three frost-bladed knives`. The release has a family row; the tell has none. PROPOSAL: add him to family small_blade_draw, which holds this sound for four other Runners.
+
+@gap Draugr Sled-Robber
+L: 156
+V: gap
+W: R4 Runner Fishtail (stronger form): the 0.9 s tell and the tail whip
+S: Chained coin chests rattle loudly on a wooden sled as its tail swings wide, then the tail whips round through snow with a long hard spraying scrape of iron on ice. Dry, close. No voice, no music.
+N: 1.2
+R: STATED line 156 tell pose 2 `coin chests rattling loud`, strike `Sled tail whips violently across the full 120 deg 3 L Cone behind, throwing a rooster-tail of ice`. No row. PROPOSAL: the rattle half of the card's cue `coin-chest rattle and spill` belongs here.
+
+@own Giant Frost Draugr :: Hollow frozen groan
+L: 176; 180
+V: move
+W: the rest (pose 2, the slow chest heave), once in a rest; PROPOSAL also the 0.90 s tell of the inherited Giant Hook, which has no sound
+R: The reader's `warning (tell) of rest` is not a moment: a rest has no tell. STATED line 176 rest pose 2 `Slow ragged chest heave as ice crackles along the pauldrons`. The card ties the groan to no pose (UNKNOWN); the rest is the only breathing pose outside the opening, which has the shared row.
+
+@own Giant Frost Draugr :: booming undead warcry
+L: 181
+V: move+length
+W: the strike of G1 Warcry Rally, as the ring grows from 0 to 2.5 L; not the tell
+N: 0.7
+R: STATED line 181 strike pose `Releases a booming dead warcry as the Shockwave ring expands from 0 to 2.5 L`, and `ride outside the 2.5 L ring before the roar lands`. The cry is the hit. Played at the start of the 0.9 s tell, the rider hears the hit 0.9 s before it lands. The strike is 0.5 s (ENEMIES-bosses.md line 630); 1.2 is more than double.
+
+@own Giant Frost Draugr :: brittle ice shatter
+L: 179
+V: length
+N: 1.0
+R: Slot holds: STATED line 179 `Fractures into a short fading spray of ice splinters and snow dust`. Length: STATED ENEMIES-bosses.md line 223 `falls and fades in 1.0 s`; 1.6 is over by 60 percent.
+
+@fam family steps_LA5 :: heavy snow crunch :: Giant Frost Draugr
+L: 173
+V: ok
+R: STATED line 173 `heavy, lurching dead-march strides`.
+
+@fam family swing_metal :: rusted-blade cleave :: Giant Frost Draugr
+L: 180
+V: ok
+R: STATED line 180 strike `Whips the notched broadsword across the full 55 deg cone in one heavy cleave`; line 172 `notched ice-crusted iron broadsword`.
+
+@gap Giant Frost Draugr
+L: 181
+V: gap
+W: tell of G1 Warcry Rally, 0.9 s
+S: A heavy iron sword is driven point down into packed snow with a dull crunch, then a long rattling breath is drawn in through a dead throat, rising, held. Cold, close. No words, no music.
+N: 0.9
+R: STATED line 181 tell poses `Plants the broadsword hilt-up in the snow`, `ribcage swelling under the ragged hides`, `Held peak roar crouch ... jaw stretched wide`. With the cry moved to the strike, this tell has no sound.
+
+@own Giant Snow Stalker :: Low wolf growl
+L: 190; 194
+V: move
+W: rest pose 2; PROPOSAL also the 0.90 s tell of the inherited Giant Cut-in, which has no sound
+R: The reader's `warning (tell) of rest` is not a moment. STATED line 190 rest pose 2 `Shifts weight lightly from paw to paw with a soft snarl, dorsal hackles rising`. Note: the wolf is `mottled ash-grey` (line 186), not white; this does not change the sound.
+
+@own Giant Snow Stalker :: snapping fangs
+L: 195; 194
+V: move
+W: the landing of each of the three pounces of G2, and the impact of the inherited Giant Cut-in
+R: STATED line 195 `snapping bite-and-rake touchdown`; line 194 impact pose `heavy fang-and-claw snap at the lane end`. Wired to G2 alone, the Cut-in (two of every three attacks) lands in silence.
+
+@fam family steps_LA5 :: soft snow-paw lope :: Giant Snow Stalker
+L: 187
+V: reword
+S: A very large padded paw presses into snow, a soft muffled pat with a faint squeak, light and quick. No voice, no music.
+N: 0.3
+R: STATED line 187 `silent, spring-loaded flanking lope ... paws splaying wide on snow`; the cue itself says `soft`. The family words `A heavy foot crunches deep packed snow, one thick squeaking crunch` are untrue to this member.
+
+@fam family pounce_snarl3 :: three sharp pounce snarls :: Giant Snow Stalker
+L: 195
+V: length
+N: 0.4 (one snarl, played three times)
+R: Slot holds: tell of G2. STATED line 195 `three 0.9 s tells, 0.45 s apart (each lane aims at the rider when its own tell starts)`; kit timeline ENEMIES-bosses.md line 641: lanes show at 0, 0.45 and 0.9 s, and a later lane can be cancelled. One take of three snarls in 1.0 s cannot follow lanes 0.45 s apart or drop a cancelled one. PROPOSAL: one snarl of 0.4 s, played at the start of each lane.
+
+@fam family pant3 :: heavy panting breath :: Giant Snow Stalker
+L: 195; 191
+V: move
+W: the 1.0 s open recovery after the third pounce of G2 (the Opening pose); not the tell
+R: STATED line 195 recovery `Skids long across the snow into the open Opening pose, forelegs splayed and jaws panting mist`, `Holds the panting open sprawl`; line 191 Opening pose `head panting low between the paws`. On this card the tell has the snarls and the panting comes after.
+
+@own Giant Snow Stalker :: death (added row)
+L: 193
+V: length
+N: 1.0
+R: The description holds well enough: STATED line 193 `Forelegs fold mid-stride, wolf tumbling sideways across the snow`. The whine is not on the card (PROPOSAL of the reader, harmless). Length: STATED ENEMIES-bosses.md line 223, 1.0 s.
+
+@gap Giant Snow Stalker
+L: 194
+V: gap
+W: tell of the inherited Giant Cut-in, 0.90 s
+S: A very large wolf growls low and rising while hind claws rake furrows in crusted snow, a short dry scrape under the growl, held. Close. No words, no music.
+N: 0.9
+R: STATED line 194 tell poses `Hind claws dig deep furrows into the crust, fangs bared wide`. Two of every three attacks; no own or family row. PROPOSAL: or use the growl row here.
+
+@own Giant Glacial Ram :: Heavy cloven-hoof stomp
+L: 209; 203
+V: ok
+R: STATED line 209 tell pose 2 `Paws the frozen crust hard with both front hooves in turn`; 1.0 fits the 1.1 s tell. Note: the card shows two hooves in turn; the kit has three stamps (ENEMIES-bosses.md line 649). Also Entry pose 2 `paws the snow twice` (line 203).
+
+@own Giant Glacial Ram :: iron fetlock clank
+L: 201; 204
+V: move
+W: every step of the trot (a step sound); softer in rest pose 2
+R: The reader's `warning (tell) of rest` is not a moment. STATED line 201 `mountain trot that makes the iron fetlock cuffs clank and the hanging horn icicles chime on every step`; line 204 rest pose 2 `iron cuffs clinking softly`.
+
+@own Giant Glacial Ram :: deep ram snort
+L: 204; 208; 209
+V: move
+W: tell pose 2 of the inherited Giant Ram (1.00 s tell) as well as of G3; and rest pose 2, where the card writes the word
+R: STATED line 204 rest pose 2 `a hot snort of frost steam from the nostrils`; line 208 Giant Ram tell pose 2 `frost mist jetting from both nostrils`; line 209 G3 tell pose 2 `frost steam streaming`. Wired to G3 alone, the Giant Ram (two of every three attacks) has no tell sound.
+
+@own Giant Glacial Ram :: thundering charge hooves
+L: 208; 209
+V: move
+W: the travel of the inherited Giant Ram as well as of G3 (both 0.70 s down the 4.80 L lane)
+R: STATED line 208 travel pose `thunderous four-hoofed gallop down the 4.80 L lane`: the card's own word is on the inherited charge. Line 209 `full-speed head-down gallop`. 0.9 is within a third of 0.70 s.
+
+@own Giant Glacial Ram :: horn-slam ice crunch
+L: 209
+V: ok
+R: STATED line 209 impact pose `slams its iron-banded horns straight into the ground at the ring centre, blasting the 2.0 L Landing ring outward in ice dust`.
+
+@own Giant Glacial Ram :: death (added row)
+L: 207
+V: reword+length
+S: Two great horns bound in iron crack down the middle with a hard split, a heavy shaggy body crashes onto its side in snow, ice crystals snap, then it breaks apart into a short dry spray of frost. Low, close. No voice, no music.
+N: 1.0
+R: STATED line 207 `Iron-banded horns crack down the middle`, `Crashes onto its shaggy flank as the pale-cyan spine crystals snap dull, hooves kicking once`. The card has the horns cracking, not a last snort. Length: STATED ENEMIES-bosses.md line 223, 1.0 s.
+
+@gap Avalanche Ettin
+L: 23
+V: gap
+W: tell of B2 Pine-Trunk Slam, 1.0 s
+S: A whole pine trunk is hoisted overhead, a slow creak of strained timber with snow shedding off the bark, under one long indrawn grunt from a huge chest, held at the top. No words, no music.
+N: 1.0
+R: STATED line 23 `Club hoisted high over both heads, pelts flaring`, `Held peak arch with snow shedding off the bark, club trembling at the apex`; kit ENEMIES-bosses.md line 270 `Sound: the creak of strained timber and a long indrawn grunt`. Only the landing has a row (family slam_wood).
+
+@gap Icebound Mortarman
+L: 75
+V: gap
+W: tell of Bo2 Glacier Bowl, 1.0 s
+S: A large ball of packed frost is hefted and swung back low, a heavy gritty scrape of ice in gloved hands with a fine crackle of rime, low and close, held. No voice, no music.
+N: 1.0
+R: STATED line 75 `hefts a large hoarfrost sphere in both hands`, `Held low-pendulum backswing with crackling rime trails on the sphere`. Only the roll has a row (family roll_loop). The kit's keg and fuse (ENEMIES-bosses.md line 386) are not on this card.
+
+@gap Mammoth Bull
+L: 126
+V: gap
+W: tell of W1 Frost-Horn Muster, 1.0 s
+S: A huge beast rears a little and draws one long deep breath through its trunk, a hollow rising rush of air, while a timber platform creaks as it tilts. Low, close, held. No words, no music.
+N: 1.0
+R: STATED line 126 `Rears the forelegs slightly off the snow as the timber platform tilts up and banners flare`, `ribs swelled for a horn-like blast`. The trumpet is on the strike, so the 1.0 s before the guards step in has no sound; kit ENEMIES-bosses.md line 490 `Sound: three short horn blasts` is on the tell.
+
+@gap Draugr Sled-Robber
+L: 153
+V: gap
+W: tell of R1 Ice-Caltrop Toss, 0.9 s
+S: A gloved hand digs into a stiff pouch of iron and ice spikes, a short gritty rattle and clink, close and dry. No voice, no music.
+N: 0.9
+R: STATED line 153 `free hand dipping into a spiky frost-iron pouch`, `five jagged ice-caltrops glinting between his fingers`; kit ENEMIES-bosses.md line 557 `Sound: a sack torn open, iron pattering`. Only the scatter has a row (family caltrop).

@@ -1,0 +1,19 @@
+ruling	test	count	ids	basis
+A	the seven cues ruled `must` that are not `must` (or not in cues.tsv)	0		the lead, 12:40 PM: M012, B001, U001, U002, R009, R021, R029
+B	tell sounds under 0.6 of their tell whose plays_when does not say the rest is silent	0		the lead: `plays_when` says the rest is silent on purpose; short rows: B154, B308, B538, B586, B609, D015, D022, D030, D032, D074, D137, D158
+B	B308 does not say three plays that fill the tell	0		Dread form: tell of Bo4 Great Cap (2.4 s): played three times, once as each of the three fissures lights, 0.8 s apart; the three plays fill the tell
+C	war horns and warning drum (S009 to S017) that 5.7 does not put on Effects volume	0		5.7 of SOUND.md, read by sentence
+C	the six stingers that 5.7 does not put on Music volume	0		5.7 of SOUND.md, read by sentence
+C	the six stingers that are not rows of music.tsv (the music line)	0		music.tsv of the build has 24 rows
+C	war horns and warning drum that are rows of music.tsv	0		
+C	D076: the description does not say a tone	0		Two pairs of stone taps, then one low sustained tone like wind sounding through several great hollow stone pillars at once, swelling. Open desert court. No voice, no melody.
+C	D142: the description does not say many voices on one held note	0		Many wordless voices hold one low note in a marble hall, cut off sharply, leaving slow heavy stone footfalls coming down steps. No words, no chord, no instruments.
+C	D149: the description does not say many voices on one held note	0		Many soft wordless voices, low and high, hold one note together that swells and stops suddenly, in a stone hall. No words, no chord, no instruments.
+C	D156: the description does not say many voices on one held note	0		Many wordless voices hold one low note, a clear silence, then the same note one step higher. Large marble hall, solemn. No words, no chord, no instruments.
+C	D160: the description does not say many voices on one held note	0		Many deep wordless bass voices on one short held note, then two hard heel clicks on marble. No words, no chord, no instruments.
+B	tell sounds that run past their tell into the strike, by the flag list or by their own moment	4	B142; B185; B409; B589	ruling B: `never longer than the tell`
+B	of them, rows that neither 5.4 nor 11.2 names	0		5.4 has the rule `never longer than its tell`; 11.2 names the rows that break it
+C	stingers of music.tsv with no effect beside them, or whose effect is not a `must` effect row of cues.tsv	0		music.tsv, columns kind and beside; stingers: S019, S022, S023, S025, S030, S031
+C	the count of the list in SOUND.md section 1 differs from cues.tsv and music.tsv (1 = yes)	0		files: 1,332 effects in 1,966 takes, 18 tracks and 6 stingers
+D	W026 or W027 gone from cues.tsv, or 11.2 point 3 no longer names the gap (the lance couched, the Bulwark)	0		3. Where the player sees the lance couched and ready, and the Bulwark's block and recharge: no run screen shows them (MEASURED by the run reader's search of `SCREENS-run.md`). Their sounds are in grou
+B	11.2 point 12 still puts the question to the lead (1 = yes)	0		12. A tell sound that is shorter than its tell: closed by the tell rule of 5.4 (ruling of Project Planner, Dec 2, 12:40 PM). MEASURED by the coverage checker (12:10 PM, `sound_coverage_checker/flags.tsv`): 12 tell sounds are under 0.6 of the tell time their ow

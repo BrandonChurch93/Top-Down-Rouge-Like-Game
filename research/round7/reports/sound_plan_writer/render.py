@@ -13,6 +13,7 @@ In the frame:
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
+from lib_readers import *
 
 
 def n(x):
@@ -44,8 +45,17 @@ def main():
                 c['id'], esc(c['name']), esc(c['plays_when']), esc(c['sounds_like']), c['length_s'], c['loop'], c['takes'], c['tier']))
         return '\n'.join(out)
 
+    def stinger_table():
+        rows = [c for c in cues if c['id'] in music and music[c['id']]['kind'] == 'stinger']
+        out = ['| ID | Stinger | When it plays | What it is | Seconds | Tier | The sound effect at the same moment, on Effects volume |',
+               '|---|---|---|---|---:|---|---|']
+        for c in rows:
+            out.append('| %s | %s | %s | %s | %s | %s | %s |' % (c['id'], esc(c['name']), esc(c['plays_when']), esc(c['sounds_like']),
+                                                         c['length_s'], c['tier'], esc(music[c['id']]['beside'])))
+        return '\n'.join(out)
+
     def music_table():
-        rows = [c for c in cues if c['id'] in music]
+        rows = [c for c in cues if c['id'] in music and music[c['id']]['kind'] != 'stinger']
         if not rows:
             return 'No track is listed yet.'
         out = ['| ID | Track | Where it plays | Mood | Tempo (beats a minute) | Instruments | Seconds | Loop | Tier | The text given to the generator, if it is generated |',
@@ -71,6 +81,7 @@ def main():
             C['sfx_cues'], C['sfx_takes'], C['by_tier']['must']['cues'], C['by_tier']['should']['cues'],
             C['by_tier']['could']['cues'], C['coverage_all']['things']))
         out.append('| Music tracks, listed apart | %d | | | | | |' % C['music_tracks'])
+        out.append('| Stingers, listed with the music | %d | | | | | |' % C['stingers'])
         return '\n'.join(out)
 
     def families():
@@ -89,7 +100,7 @@ def main():
             ids = [c['id'] for c in cues if c['group'] == g and c['id'] in mem]
             if not ids:
                 continue
-            out.append('%s (%s):' % (GROUP_NAME[g], g))
+            out.append('%s (%s):' % ('The boss warning, the music and the stingers' if g == 'S' else GROUP_NAME[g], g))
             out.append('')
             out.append('| Sound | Used by | How many |')
             out.append('|---|---|---:|')
@@ -151,24 +162,42 @@ def main():
     def plan_share():
         pc = R['plans_credits_per_month']
         full = B['summary']['all three tiers']
-        out = ['| Plan | Credits a month | The proposed number for sound effects as a share of one month | With the music generated too |', '|---|---:|---:|---:|']
+        pp = R['plans_price_usd_per_month']
+        out = ['| Plan | Price a month | Credits a month | The proposed number for sound effects as a share of one month | With the music generated too |', '|---|---:|---:|---:|---:|']
         for plan in ('Starter', 'Creator', 'Pro', 'Scale'):
             a = 100.0 * full['effects_rounded'] / pc[plan]
             b = None if full['all_rounded'] is None else 100.0 * full['all_rounded'] / pc[plan]
-            out.append('| %s | %s | %s | %s |' % (plan, n(pc[plan]), '%.0f%%' % a, 'UNKNOWN' if b is None else '%.0f%%' % b))
+            out.append('| %s | $%s | %s | %s | %s |' % (plan, pp[plan], n(pc[plan]), '%.0f%%' % a, 'UNKNOWN' if b is None else '%.0f%%' % b))
         return '\n'.join(out)
 
-    blocks = {'BUDGET_BY_GROUP': budget_by_group, 'PLAN_SHARE': plan_share, 'MUSIC_TABLE': music_table, 'GROUP_COUNTS': group_counts, 'FAMILIES': families,
+    blocks = {'BUDGET_BY_GROUP': budget_by_group, 'PLAN_SHARE': plan_share, 'MUSIC_TABLE': music_table, 'STINGER_TABLE': stinger_table, 'GROUP_COUNTS': group_counts, 'FAMILIES': families,
               'RATE_FACTS': rate_facts, 'BUDGET_TOTALS': budget_totals, 'BUDGET_BESIDE': budget_beside,
               'ORDER_STAGES': order_stages, 'LEFT_OUT': left_out}
-    env = {'C': C, 'B': B, 'R': R, 'F': F, 'n': n, 's': fmt_s, 'len': len, 'cues': cues, 'music': music, 'cov': cov,
-           'round': round, 'int': int, 'sum': sum, 'max': max, 'min': min}
+    bg = {g['group']: g for g in B['by_group']}
+
+    def tk(k):
+        return len([c for c in cues if c['id'] not in music and c['takes'] == str(k)])
+    enm = ''
+    try:
+        st = open(os.path.join(R7, 'enemy_sound_reader', 'COUNTS.txt'), encoding='utf-8').read()
+        if 'FIRST HALF' in st:
+            enm = ' Group E (regular enemies) holds lands 1 to 4 only today; lands 5 to 8 are still being read, so the count and the numbers will rise a little.'
+    except OSError:
+        enm = ' Group E (regular enemies) is not in yet.'
+    chk = 'The check of the list against the 72 boss and giant cards read whole is still running as this file is made; its counts stand here when it is done.'
+    cp = os.path.join(HERE, 'src', 'card_check.txt')
+    if os.path.exists(cp):
+        chk = open(cp, encoding='utf-8').read().strip()
+    import json as _j
+    rep = _j.load(open(os.path.join(R7, 'elite_boss_sound_reader', 'build_report.json'), encoding='utf-8'))
+    env = {'rep': rep, 'open': open, 'chr': chr, 'chk': chk, 'bg': bg, 'tk': tk, 'enm': enm, 'C': C, 'B': B, 'R': R, 'F': F, 'n': n, 's': fmt_s, 'len': len, 'cues': cues, 'music': music, 'cov': cov,
+           'round': round, 'float': float, 'str': str, 'sorted': sorted, 'set': set, 'int': int, 'sum': sum, 'max': max, 'min': min}
     frame = open(os.path.join(HERE, 'SOUND.frame.md'), encoding='utf-8').read()
 
     def sub(m):
         body = m.group(1).strip()
         if body.startswith('='):
-            return str(eval(body[1:].strip(), {'__builtins__': {}}, env))
+            return str(eval(body[1:].strip(), dict(env, __builtins__={})))
         if body.startswith('TABLE:'):
             return table(body.split(':', 1)[1].strip())
         if body in blocks:
@@ -181,15 +210,26 @@ def main():
     # checks
     faults = []
     his = open(os.path.join(R7, 'lead', 'sound', 'BRIEF.md'), encoding='utf-8').read()
-    his += open('/tmp/lead_cite/tree/PLAN.md', encoding='utf-8').read()
+    planmd = open(os.environ.get('PLAN_MD', '/tmp/plan_5cf695e2/PLAN.md'), encoding='utf-8').read()
+    his += planmd
+    # his words of the afternoon of Dec 2, 2026, which PLAN.md at 5cf695e2 does not hold (ruling SND-25 of Project Planner)
+    his += open(os.path.join(R7, 'lead', 'mail', 'p196', 'HIS-DEC2-AFTERNOON.txt'), encoding='utf-8').read()
+    plan_straight = planmd.replace(chr(8217), "'")
     for i, line in enumerate(text.split('\n'), 1):
-        if not is_ascii(line):
-            faults.append('line %d: not ASCII' % i)
+        # his words carry the letters of PLAN.md, a curly apostrophe too (Project Planner, 12:40 PM); all else is ASCII
+        if not is_ascii(re.sub(r'"[^"]*"', '', line)):
+            faults.append('line %d: not ASCII outside his words' % i)
         if line.count('"') % 2:
             faults.append('line %d: odd number of double quotes' % i)
         for q in re.findall(r'"([^"]*)"', line):
+            if q not in planmd and q.replace(chr(8217), "'") in plan_straight:
+                faults.append('line %d: his words differ from PLAN.md in an apostrophe: %s' % (i, q[:50]))
             if q not in his:
                 faults.append('line %d: quoted words are not in BRIEF.md or PLAN.md: %s' % (i, q[:50]))
+        if '/home/' in line or '/tmp/' in line or '/Users/' in line:
+            faults.append('line %d: a path of one machine' % i)
+        if re.match(r'^\s+([-*]|\d+\.)\s', line):
+            faults.append('line %d: a bullet under a bullet or under a numbered point' % i)
         if 'PENDING' in line:
             faults.append('line %d: PENDING' % i)
         if '{{' in line or '}}' in line:

@@ -62,5 +62,13 @@
   "old": "`BUY {item}?` (`menu.upgrades.buy_title`), keeping the exact name case",
   "new": "`BUY {item_caps}?` (`menu.upgrades.buy_title`), the thing's name in capitals (LR327, LR331, LR506; `BUY {item}?`, keeping the exact name case, until Nov 30, 2026)",
   "note": "v0 line 532, the row `Buy and Refund` of `### Copy for new screens and states`. The text file already has it: v0 `game-plan/GAME-PLAN-text.md` line 474 gives `BUY {item_caps}?` and says `BUY {item}?` stood until Nov 30, 2026."
+ },
+ {
+  "id": "LR506-10",
+  "ruling": "LR506 (4), Store: P2C-163 (c), by P2C-161 (d); it amends LR432's sentence (M55)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "The stock frame never shows less than one whole row of cards and one cut row; if that misses, the writer reports the miss (LR432;",
+  "new": "The stock frame never shows less than one whole row of cards and one cut row, and at rest the cut row shows a third of its height or more; where a third cannot show with the rows lowered by 6% or less, whole rows fill the window and the scroll bar says there is more (LR506); if that misses, the writer reports the miss (LR432;",
+  "note": "v0 line 541, the upright fixture; the sentence is LR432's and holds on every shape. P2C-163 (c): \"LR432's sentence (M55, v0 `game-plan/SCREENS-menus.md` line 541) takes a clause for (d)'s second case: where a third cannot show within 6%, whole rows fill the window and the scroll bar says there is more. The Store writer writes the edit.\" The order is P2C-161 (d): (1) rows lowered by 6% or less, never under what their words ask; (2) else the rows grow, their height first and then their gaps up to twice the gap; the window's foot moves only by what is left. PROPOSAL of Project Planner."
  }
 ]

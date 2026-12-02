@@ -1,0 +1,33 @@
+CUT-TEST.txt, made by cut_test.py. The tests of ruling SND-23 on cut.py. No call, no credit.
+
+1. 3000
+   The cut of ORDER.tsv: a number of 3,000 credits pays for no tier whole; it buys the first batch first, out of the number itself (28 calls, 2,560 credits); the 440 left buy the first takes of 0 `must` sounds in the order of the list (0 credits, reserve 0); 440 credits stay unspent.
+   ok   : the first batch whole, 28 calls, 2,560 credits
+   ok   : 0 further sounds
+   ok   : 440 credits unspent
+2. 2559
+   The cut of ORDER.tsv: a number of 2,559 credits is under the credits of the first batch (28 calls, 2,560 credits) and buys nothing: no call is made; 2,559 credits stay unspent.
+   ok   : nothing is bought and the sentence says so
+   2560: The cut of ORDER.tsv: a number of 2,560 credits pays for no tier whole; it buys the first batch first, out of the number itself (28 calls, 2,560 credits); the 0 left buy the first takes of 0 `must` sounds in the order of the list (0 credits, reserve 0); 0 credits stay unspent.
+3. Five numbers that pay for a tier whole: word for word as on the build 40d8c109
+   ok   : 71500 prints the same 345 characters
+   ok   : 100000 prints the same 360 characters
+   ok   : 133500 prints the same 256 characters
+   ok   : 138800 prints the same 267 characters
+   ok   : 146500 prints the same 164 characters
+4. 18600, computed anew
+   The cut of ORDER.tsv: a number of 18,600 credits pays for no tier whole; it buys the first batch first, out of the number itself (28 calls, 2,560 credits); the 16,040 left buy the first takes of 104 `must` sounds in the order of the list (12,800 credits, reserve 3,200); 40 credits stay unspent.
+   ok   : calls and reserve together 18560, not more than 18,600
+5. Calls bought and their reserve together are never more than the number
+   ok   : 4010 numbers tested, from 0 to 200000; over the number, or first-batch calls over the reserve, or unspent wrong: 0
+      2559: calls and reserve       0, unspent   2559, first-batch credits out of the reserve    0
+      2560: calls and reserve    2560, unspent      0, first-batch credits out of the reserve    0
+      3000: calls and reserve    2560, unspent    440, first-batch credits out of the reserve    0
+     18600: calls and reserve   18560, unspent     40, first-batch credits out of the reserve    0
+     71500: calls and reserve   71400, unspent    100, first-batch credits out of the reserve  200
+    100000: calls and reserve   99900, unspent    100, first-batch credits out of the reserve  200
+    133500: calls and reserve  133300, unspent    200, first-batch credits out of the reserve    0
+    138800: calls and reserve  138550, unspent    250, first-batch credits out of the reserve    0
+    146500: calls and reserve  146250, unspent    250, first-batch credits out of the reserve    0
+
+Faults: 0

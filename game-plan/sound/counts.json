@@ -1,0 +1,196 @@
+{
+ "by_group": {
+  "M": {
+   "cues": 22,
+   "takes": 35,
+   "loops": 4
+  },
+  "W": {
+   "cues": 79,
+   "takes": 198,
+   "loops": 6
+  },
+  "X": {
+   "cues": 24,
+   "takes": 46,
+   "loops": 3
+  },
+  "E": {
+   "cues": 105,
+   "takes": 260,
+   "loops": 9
+  },
+  "L": {
+   "cues": 81,
+   "takes": 122,
+   "loops": 0
+  },
+  "B": {
+   "cues": 696,
+   "takes": 867,
+   "loops": 26
+  },
+  "D": {
+   "cues": 170,
+   "takes": 207,
+   "loops": 1
+  },
+  "P": {
+   "cues": 14,
+   "takes": 25,
+   "loops": 0
+  },
+  "U": {
+   "cues": 35,
+   "takes": 58,
+   "loops": 0
+  },
+  "R": {
+   "cues": 32,
+   "takes": 35,
+   "loops": 1
+  },
+  "A": {
+   "cues": 65,
+   "takes": 104,
+   "loops": 16
+  },
+  "S": {
+   "cues": 9,
+   "takes": 9,
+   "loops": 0
+  }
+ },
+ "by_tier": {
+  "must": {
+   "cues": 726,
+   "takes": 1000
+  },
+  "should": {
+   "cues": 535,
+   "takes": 851
+  },
+  "could": {
+   "cues": 71,
+   "takes": 115
+  }
+ },
+ "sfx_cues": 1332,
+ "sfx_takes": 1966,
+ "music_tracks": 18,
+ "stingers": 6,
+ "tell_marks": 11,
+ "loops": 66,
+ "one_shots": 1266,
+ "from_old_list": 344,
+ "from_old_list_music": 4,
+ "writer_added": 9,
+ "coverage": {
+  "M": {
+   "events": 26,
+   "members": 35,
+   "by_rule": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "W": {
+   "events": 81,
+   "members": 231,
+   "by_rule": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "X": {
+   "events": 27,
+   "members": 30,
+   "by_rule": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "E": {
+   "events": 116,
+   "members": 460,
+   "by_rule": 0,
+   "left_out": 4,
+   "no_cue": 0
+  },
+  "L": {
+   "events": 100,
+   "members": 46,
+   "by_rule": 1,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "B": {
+   "events": 749,
+   "members": 366,
+   "by_rule": 16,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "D": {
+   "events": 175,
+   "members": 270,
+   "by_rule": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "P": {
+   "events": 14,
+   "members": 12,
+   "by_rule": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "U": {
+   "events": 108,
+   "members": 736,
+   "by_rule": 42,
+   "left_out": 21,
+   "no_cue": 0
+  },
+  "R": {
+   "events": 74,
+   "members": 329,
+   "by_rule": 2,
+   "left_out": 3,
+   "no_cue": 0
+  },
+  "A": {
+   "events": 67,
+   "members": 5,
+   "by_rule": 0,
+   "left_out": 1,
+   "no_cue": 0
+  },
+  "S": {
+   "events": 61,
+   "members": 130,
+   "by_rule": 63,
+   "left_out": 0,
+   "no_cue": 0
+  }
+ },
+ "writer_things": 4,
+ "writer_things_plan": 7,
+ "writer_things_plan_rule": 7,
+ "coverage_all": {
+  "events": 1598,
+  "members": 2650,
+  "things": 4248,
+  "by_rule": 124,
+  "left_out": 29,
+  "no_cue": 0
+ },
+ "reader_rows": {
+  "WPN": 95,
+  "RID": 105,
+  "ENM": 133,
+  "ELB": 832,
+  "LRD": 178,
+  "LND": 111,
+  "RUN": 59,
+  "MNU": 57,
+  "STO": 27
+ }
+}

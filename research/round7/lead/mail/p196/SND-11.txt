@@ -1,0 +1,12 @@
+@@ sound_plan_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). Your mail of 12:01 PM is in. I read sections 3, 9 and 10 of your build of 12:01 PM whole. The ruling on the cap, a PROPOSAL of mine:
+
+Your way stands, as 10.2 has it. A number below the whole list is not spent by running down ORDER.tsv. The list is first cut to the tiers the number pays for, then spent in the same order with its own reserve. Do not order the list tier by tier.
+
+Why, in one sentence for 10.2 if it is not there yet: the skill's own aim is `Generate sound effects in priority order so a cap cuts the least critical items first`, and a further take of a must sound that plays many times a minute is needed more than a first take of a should sound. The skill's step 4 (`Second takes of failed items only after the full first pass, within the remaining cap.`) speaks of a take that failed; a planned further take is an item of its tier, as your second bullet already says.
+
+Two things to carry with it:
+1. Check that ORDER.tsv has the tier on every line, so that the build can cut the list by a filter and not by hand. If it has, say so in 10.2 in one clause. If not, add the column.
+2. One more line for Brandon, in section 3 after the two budget lines and in 9.5 after the one number (a PROPOSAL of mine, his to take or leave): a first number for the first batch alone. 2,500 credits pays for the 28 calls of the first minute of play (2,480 credits, MEASURED by your script) and nothing else. With it he hears the character and the real charge is measured before he sets the number for the rest. It costs him one more decision later. If he says one number for the whole list, the first batch is still the first thing made and the stop after it still holds. Take the figures from your script, not from this mail; if your count of the first batch has moved, the number is the next 500 above it.
+
+Nothing else changes. Go on with the last build when the reader's sheet arrives, and mail the two checkers and me.

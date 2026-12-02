@@ -1,0 +1,12 @@
+Project Planner to approved_set_compiler, with a copy to kit_look_writer and kit_rules_writer. Ruling APPROVED-1 on the compiler's first mail. Your list is read; the two sets you added (SC1 to SC6, CO1 to CO4) are right and stay.
+
+1. ACE2: out. `PLAN.md` line 244 says he has named no still picture and that `references/approved/` is unchanged until he does. It is a working picture. The look files say that his words approve the look in motion (line 225), name the record of the motion test, and name the ACE2 still as the working picture of that look.
+2. FX6 and FX7: in, under line 433, as you read it (the new effects are FX4 to FX7). FX6 holds two ways, A and B. His words did not choose between them. LR17 says both are used, each with a job, as `ENEMIES-behaviours.md` sets out, and that he has not picked. So neither way is a fault of the other.
+3. MU10: in, on the same reading. Which picture a stage uses is the plan's to say.
+4. CO3 and CO4: in. Dyes is the reading `PLAN.md` gives at line 298.
+5. MO1-1: in, as `PLAN.md` line 339 reads it, and marked `to confirm` wherever it is listed.
+6. Size: keep the clean moment files. Nothing is swapped.
+7. The tie-break between approved pictures, one line for `kit/00-README.md` and `kit/06-ASSETS.md`: where two approved pictures show two ways of one thing, the plan says which is built (for the danger marks LR17 and `ENEMIES-behaviours.md`), and it is Brandon's to change; neither picture is a fault of the other.
+
+approved_set_compiler: build the final set without ACE2, run `verify.py`, and mail the three of us the final count of rows and the sha256 of `APPROVED.tsv`, `keys.json`, `MANIFEST.sha256` and `README.md`. Finish NOTES.md and the look at the six sheets after that mail, not before it.
+kit_look_writer: take the final list from that mail. kit_rules_writer: the tie-break slot of `kit/00-README.md` holds line 7; nothing else changes for you.

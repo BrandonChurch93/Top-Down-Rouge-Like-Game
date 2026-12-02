@@ -51,7 +51,7 @@ S:Stone on Stone|-|A diving stone body smashes into a fallen block, a loud doubl
 D:death|death_stone|A stone creature crumbles apart, cracks running through it, then chunks and gravel collapsing into a heap with dust.|2.0
 X:S4|wing_stone|Two pairs of stone wings beating out of step, a doubled low flutter with a gritty scrape, heavier and busier, made to loop.|2.0
 @LA1:154
-H:W1|-|Three short blasts on a rough ox horn, low and brassy with a cracked edge, evenly spaced, dry and near.|1.2
+H:W1|-|Three short blasts on a small cracked ox horn, thin and reedy, pitched well above a war horn, each blast under a third of a second, dry and near.|1.0
 T:W1|-|A tall banner pole stamped into the ground, a heavy wooden thud with a rattle of bone and a flap of cloth.|0.7
 T:W2|-|A long ragged war cry from a boar-headed chieftain, a hoarse rising bellow that breaks into a squeal at the end.|1.4
 T:W3|-|A curved blade rasps out of a notch, a slow scrape of steel on iron, bright and thin, rising to a ring.|0.6
@@ -59,7 +59,7 @@ T:W3|-|A short wet snarl through tusks, low and close, cut off sharply.|0.5
 S:Strike the Standard|-|A tall wooden standard topples, a long creak, a crack at the base and a heavy fall with cloth and a skull clattering.|1.8
 O:opening|-|A heavy tired heave of breath from a big tusked animal leaning on a pole, two slow wet breaths.|1.5
 D:death|-|A heavy mailed boar-man falls, scale mail crashes down in a rattling slump, a curved blade rings once on stone.|2.0
-X:W4|-|Six slow beats on a deep hide marching drum, even and heavy, each with a short dry skin slap.|1.8
+X:W4|-|A fast run of six beats on a small high-tuned marching drum, tight and dry, each a short skin slap, far smaller and higher than a war drum.|1.2
 @LA1:183
 T:R2|-|A sharp high fox yip, quick and mocking, one short bark with a rising tail.|0.4
 T:R3|-|A tusked boar squeals, a harsh rising pig scream, loud and close, cut off as it wheels.|0.8
