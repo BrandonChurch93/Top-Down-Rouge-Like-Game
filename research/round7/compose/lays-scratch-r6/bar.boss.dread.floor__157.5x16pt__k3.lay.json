@@ -1,0 +1,95 @@
+{
+ "part": "bar.boss.dread.floor",
+ "kind": "stretch",
+ "asked": {
+  "w_pt": 157.5,
+  "h_pt": 16.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "7b161f47e044d67aa81c8fdd6a6b1162467e006c2c9522b21aa10f64337de42e",
+  "lay_py_sha256": "be743f9ec069fd071ae4ffbdd63a8e405b2d7a5688c421ccdc73ef5f76cd37b2",
+  "parts_json_sha256": "75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": null,
+  "sha256": "f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895",
+  "path_from_the_tool_folder": "../kit/Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png",
+  "why_no_repo_path": "the picture does not lie in the repo clone the tool reads",
+  "size_px": [
+   1909,
+   38
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    1909,
+    38
+   ],
+   "sha256_of_the_rgba_bytes": "90224bf0cabaf9926f46d64cbf12b9f38b8ce3bcf2c532b92777fb797c5c676a",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "bar.boss.dread.floor__157.5x16pt__k3.lay.webp",
+  "sha256": "4522f785672def31a01121f625b011f76a946709108490328bbb049a95b95d31",
+  "size_px": [
+   472,
+   48
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "f426275e161a86dda866ca2294962068577733972b773b24bfef39e7f473fa96",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.whole() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 157.5 by 16 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px; this size is not whole device px (472.5 by 48): Chromium resamples the raster a little in the page, and that is not in this file"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "way": "the whole picture resampled once to the laid size: nothing cut, mirrored, repeated or tiled (Kit.whole)",
+  "laid_px_per_source_px": [
+   0.24724986904138294,
+   1.263157894736842
+  ],
+  "segments": [
+   {
+    "what": "the whole picture",
+    "x": [
+     0,
+     472
+    ],
+    "y": [
+     0,
+     48
+    ],
+    "source_box": [
+     0,
+     0,
+     1909,
+     38
+    ],
+    "sampled": "the whole source, no box: no px outside the picture can be read"
+   }
+  ],
+  "seams": [],
+  "raster_px": [
+   472,
+   48
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "part": "slot.hud.final",
+ "kind": "piece",
+ "asked": {
+  "w_pt": 83.5,
+  "h_pt": 83.5,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "7b161f47e044d67aa81c8fdd6a6b1162467e006c2c9522b21aa10f64337de42e",
+  "lay_py_sha256": "be743f9ec069fd071ae4ffbdd63a8e405b2d7a5688c421ccdc73ef5f76cd37b2",
+  "parts_json_sha256": "75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": null,
+  "sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
+  "path_from_the_tool_folder": "../kit/Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
+  "why_no_repo_path": "the picture does not lie in the repo clone the tool reads",
+  "size_px": [
+   440,
+   440
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    440,
+    440
+   ],
+   "sha256_of_the_rgba_bytes": "e56682a7e051cbd9cdaa8d6bdcdd2c04c897738368f7d5df65eb3a4a4a296819",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "fitted": {
+  "box_pt": [
+   83.5,
+   83.5
+  ],
+  "laid_pt": [
+   83.5,
+   83.5
+  ],
+  "source_px": [
+   440,
+   440
+  ],
+  "note": "the piece is laid whole at its own shape, as large as the box holds, centred in it by the page (CSS object-fit: contain)"
+ },
+ "lay": {
+  "file": "slot.hud.final__83.5x83.5pt__k3.lay.webp",
+  "sha256": "30bb763594d5536f3c44c9e5f922d72ea980ac9272c89cfac55be5a191195f46",
+  "size_px": [
+   250,
+   250
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "ab74e291228173f3056f171d6ad46440b916f73ccded00e7598348066ee16ef7",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.whole() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 83.5 by 83.5 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px; this size is not whole device px (250.5 by 250.5): Chromium resamples the raster a little in the page, and that is not in this file"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "way": "the whole picture resampled once to the laid size: nothing cut, mirrored, repeated or tiled (Kit.whole)",
+  "laid_px_per_source_px": [
+   0.5681818181818182,
+   0.5681818181818182
+  ],
+  "segments": [
+   {
+    "what": "the whole picture",
+    "x": [
+     0,
+     250
+    ],
+    "y": [
+     0,
+     250
+    ],
+    "source_box": [
+     0,
+     0,
+     440,
+     440
+    ],
+    "sampled": "the whole source, no box: no px outside the picture can be read"
+   }
+  ],
+  "seams": [],
+  "raster_px": [
+   250,
+   250
+  ]
+ }
+}

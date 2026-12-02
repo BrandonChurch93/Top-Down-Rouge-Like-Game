@@ -1,0 +1,623 @@
+{
+ "part": "panel.gold",
+ "kind": "frame",
+ "asked": {
+  "w_pt": 796.0,
+  "h_pt": 221.5,
+  "device_px_per_pt": 1,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "7b161f47e044d67aa81c8fdd6a6b1162467e006c2c9522b21aa10f64337de42e",
+  "lay_py_sha256": "be743f9ec069fd071ae4ffbdd63a8e405b2d7a5688c421ccdc73ef5f76cd37b2",
+  "parts_json_sha256": "75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": null,
+  "sha256": "37c61a7a0c4bb4d0fd98398eb7d4920b2219d0176475980d2d6efa20a8ac03d5",
+  "path_from_the_tool_folder": "../kit/Panel Gold Take C Card Cleaned Cut - 1283x861.png",
+  "why_no_repo_path": "the picture does not lie in the repo clone the tool reads",
+  "size_px": [
+   1283,
+   861
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    1283,
+    861
+   ],
+   "sha256_of_the_rgba_bytes": "2806b44ebd76e7feeb948ac715384067caffde03d1467ef8d3f151605f69405e",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "band_as_laid_pt": 38.0,
+ "factor_of_its_own_band": 1.0,
+ "lay": {
+  "file": "panel.gold__796x221.5pt__k1.lay.webp",
+  "sha256": "42a8cc0cd671970ace1db02ba649154d0dbe6d47106dc3ac04c714a88d90fd0d",
+  "size_px": [
+   796,
+   222
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "fc2a9c9af6fd6cb921029d4804e5b1d11ab6c597fd017d0b15a448c6f43864be",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.frame() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 796 by 221.5 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px; this size is not whole device px (796 by 221.5): Chromium resamples the raster a little in the page, and that is not in this file"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "way": "a frame: four corners at their own shape, each rail resampled whole to its length, once: nothing cut, mirrored or repeated (\"rails\": \"stretch\"), its own middle resampled whole",
+  "scale_laid_px_per_source_px": 0.2695035460992908,
+  "slice_source_px": {
+   "left": 141,
+   "top": 141,
+   "right": 141,
+   "bottom": 141
+  },
+  "band_pt": {
+   "own": 38,
+   "asked": 38
+  },
+  "corners_laid_px": {
+   "left": 38,
+   "right": 38,
+   "top": 38,
+   "bottom": 38
+  },
+  "middle_laid_px": [
+   720,
+   146
+  ],
+  "axis_of_a_seam": "\"x\": a line between two columns, at x; \"y\": a line between two rows, at y; \"across\": the half-open span of the other axis it runs through",
+  "rail_joins": "none laid",
+  "segments": [
+   {
+    "what": "corner top left",
+    "x": [
+     0,
+     38
+    ],
+    "y": [
+     0,
+     38
+    ],
+    "source_box": [
+     0,
+     0,
+     141,
+     141
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 0,
+     "right": 8,
+     "above": 0,
+     "below": 8
+    }
+   },
+   {
+    "what": "corner top right",
+    "x": [
+     758,
+     796
+    ],
+    "y": [
+     0,
+     38
+    ],
+    "source_box": [
+     1142,
+     0,
+     1283,
+     141
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 8,
+     "right": 0,
+     "above": 0,
+     "below": 8
+    }
+   },
+   {
+    "what": "corner bottom left",
+    "x": [
+     0,
+     38
+    ],
+    "y": [
+     184,
+     222
+    ],
+    "source_box": [
+     0,
+     720,
+     141,
+     861
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 0,
+     "right": 8,
+     "above": 8,
+     "below": 0
+    }
+   },
+   {
+    "what": "corner bottom right",
+    "x": [
+     758,
+     796
+    ],
+    "y": [
+     184,
+     222
+    ],
+    "source_box": [
+     1142,
+     720,
+     1283,
+     861
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 8,
+     "right": 0,
+     "above": 8,
+     "below": 0
+    }
+   },
+   {
+    "what": "middle: the frame's own, resampled whole between its rails",
+    "x": [
+     38,
+     758
+    ],
+    "y": [
+     38,
+     184
+    ],
+    "source_box": [
+     141,
+     141,
+     1142,
+     720
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 3,
+     "right": 3,
+     "above": 9,
+     "below": 9
+    },
+    "laid_px_per_source_px": [
+     0.7192807192807192,
+     0.25215889464594127
+    ],
+    "stretched_by": [
+     2.6689100373310897,
+     0.9356422143441505
+    ]
+   },
+   {
+    "what": "rail top",
+    "x": [
+     38,
+     758
+    ],
+    "y": [
+     0,
+     38
+    ],
+    "source_box": [
+     141,
+     0,
+     1142,
+     141
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 3,
+     "right": 3,
+     "above": 0,
+     "below": 8
+    },
+    "runs_along": "x",
+    "run_px": 1001,
+    "laid_px": 720,
+    "laid_px_per_source_px_along_the_run": 0.7192807192807192,
+    "laid_px_per_source_px_across": 0.2695035460992908,
+    "stretched_along_the_run_by": 2.6689100373310897,
+    "repeated": false,
+    "folds": []
+   },
+   {
+    "what": "rail bottom",
+    "x": [
+     38,
+     758
+    ],
+    "y": [
+     184,
+     222
+    ],
+    "source_box": [
+     141,
+     720,
+     1142,
+     861
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 3,
+     "right": 3,
+     "above": 8,
+     "below": 0
+    },
+    "runs_along": "x",
+    "run_px": 1001,
+    "laid_px": 720,
+    "laid_px_per_source_px_along_the_run": 0.7192807192807192,
+    "laid_px_per_source_px_across": 0.2695035460992908,
+    "stretched_along_the_run_by": 2.6689100373310897,
+    "repeated": false,
+    "folds": []
+   },
+   {
+    "what": "rail left",
+    "x": [
+     0,
+     38
+    ],
+    "y": [
+     38,
+     184
+    ],
+    "source_box": [
+     0,
+     141,
+     141,
+     720
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 0,
+     "right": 8,
+     "above": 9,
+     "below": 9
+    },
+    "runs_along": "y",
+    "run_px": 579,
+    "laid_px": 146,
+    "laid_px_per_source_px_along_the_run": 0.25215889464594127,
+    "laid_px_per_source_px_across": 0.2695035460992908,
+    "stretched_along_the_run_by": 0.9356422143441505,
+    "repeated": false,
+    "folds": []
+   },
+   {
+    "what": "rail right",
+    "x": [
+     758,
+     796
+    ],
+    "y": [
+     38,
+     184
+    ],
+    "source_box": [
+     1142,
+     141,
+     1283,
+     720
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 8,
+     "right": 0,
+     "above": 9,
+     "below": 9
+    },
+    "runs_along": "y",
+    "run_px": 579,
+    "laid_px": 146,
+    "laid_px_per_source_px_along_the_run": 0.25215889464594127,
+    "laid_px_per_source_px_across": 0.2695035460992908,
+    "stretched_along_the_run_by": 0.9356422143441505,
+    "repeated": false,
+    "folds": []
+   }
+  ],
+  "seams": [
+   {
+    "what": "corner to rail, top left to top",
+    "axis": "x",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     0,
+     38
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      38
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top to top right",
+    "axis": "x",
+    "at": 758,
+    "between_px": [
+     757,
+     758
+    ],
+    "across": [
+     0,
+     38
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      38
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, bottom left to bottom",
+    "axis": "x",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     184,
+     222
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      184,
+      219
+     ],
+     [
+      220,
+      221
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, bottom to bottom right",
+    "axis": "x",
+    "at": 758,
+    "between_px": [
+     757,
+     758
+    ],
+    "across": [
+     184,
+     222
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      184,
+      219
+     ],
+     [
+      220,
+      221
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top left to left",
+    "axis": "y",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     0,
+     38
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      38
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, left to bottom left",
+    "axis": "y",
+    "at": 184,
+    "between_px": [
+     183,
+     184
+    ],
+    "across": [
+     0,
+     38
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      38
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top right to right",
+    "axis": "y",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     758,
+     796
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      758,
+      796
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, right to bottom right",
+    "axis": "y",
+    "at": 184,
+    "between_px": [
+     183,
+     184
+    ],
+    "across": [
+     758,
+     796
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      758,
+      796
+     ]
+    ]
+   },
+   {
+    "what": "rail top to middle",
+    "axis": "y",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     38,
+     758
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      38,
+      758
+     ]
+    ]
+   },
+   {
+    "what": "middle to rail bottom",
+    "axis": "y",
+    "at": 184,
+    "between_px": [
+     183,
+     184
+    ],
+    "across": [
+     38,
+     758
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      38,
+      758
+     ]
+    ]
+   },
+   {
+    "what": "rail left to middle",
+    "axis": "x",
+    "at": 38,
+    "between_px": [
+     37,
+     38
+    ],
+    "across": [
+     38,
+     184
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      38,
+      184
+     ]
+    ]
+   },
+   {
+    "what": "middle to rail right",
+    "axis": "x",
+    "at": 758,
+    "between_px": [
+     757,
+     758
+    ],
+    "across": [
+     38,
+     184
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      38,
+      184
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   796,
+   222
+  ]
+ }
+}
