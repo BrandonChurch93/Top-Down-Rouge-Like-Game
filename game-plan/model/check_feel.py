@@ -52,8 +52,9 @@ def open_art(rel):
 KNIGHT_SPEED_L_S = 4.0
 KNIGHT_MAX_SPEED_L_S = 4.8
 CLEARANCE_PAD_L = 0.15
+CLEARANCE_PAD_FLOOR_L = 0.125  # LR333 point 4: ClearancePad may not be set below 0.125 L (12 px)
 BOSS_REACH_MARGIN_S = 0.30
-BOSS_SAFE_GAP_L = 1.50
+BOSS_SAFE_GAP_L = 2.10  # LR458, LR471 (10) point 9
 ARENA_BAND_WIDTH_L = 0.40
 
 # Manually read proportions from UI2-1 crop (0, 113, 1672, 1054): horse body = 190 px = 1.00 L (STATED)
@@ -358,6 +359,9 @@ def main():
     print("Uses eff_dist = min(shortest_half_axis, max_travel_L) when max_travel_L > 0.")
     print("Checks tell_s >= dodge_need_from_rest (includes rider_accel_s = 0.08 s startup + 0.30 s margin).")
     print("Off-screen attack-entry chevrons are ALWAYS ON under LR83 (never hidden by offscreen_arrows).")
+    pad_ok = CLEARANCE_PAD_L >= CLEARANCE_PAD_FLOOR_L  # LR333 point 4
+    check(pad_ok, f"ClearancePad {CLEARANCE_PAD_L:.3f} L < floor {CLEARANCE_PAD_FLOOR_L:.3f} L (LR333 point 4)")
+    print(f"ClearancePad floor (LR333 point 4): {CLEARANCE_PAD_L:.3f} L >= {CLEARANCE_PAD_FLOOR_L:.3f} L -> {'PASS' if pad_ok else 'FAIL'}")
     for name, pw, ph, dpr, ppi, hud, is_port in DEVICES:
         wL, hL, clearH, pxL, ptL = compute_view(pw, ph, dpr, hud, view_area_L2, view_min_ar, view_max_ar)
         half_w = wL / 2.0
@@ -467,7 +471,7 @@ def main():
     print(f"    Min pillar-to-wall gap    : {min_wall_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
     print(f"    Min pillar-to-pillar gap  : {min_pair_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
     print(f"    Min pillar-to-gate gap    : {min_gate_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
-    print(f"    Min LR29 corridor width   : {min_lr29_corridor:.2f} L >= {lr29_need:.2f} L (1.50 safe gap + 2x0.51) -> PASS")
+    print(f"    Min LR29 corridor width   : {min_lr29_corridor:.2f} L >= {lr29_need:.2f} L (2.10 safe gap + 2x0.51) -> PASS")  # LR471 (10) point 9
 
     for spd_name, spd in [("Base 4.0 L/s", KNIGHT_SPEED_L_S), ("Max build 4.8 L/s", KNIGHT_MAX_SPEED_L_S)]:
         lead = min(spd * cam_lead_s, cam_lead_max)

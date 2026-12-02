@@ -1207,7 +1207,7 @@ Sum of the six largest estimates: 16 + 12 + 12 + 12 + 10 + 9 = 71 weapon bodies 
 - Caps added: `w_snares_max_alive` 12, `w_runestones_max_alive` 12, `w_curse_max_threads` 6, `w_mire_max_pools` 8; Cinder Hatchets reach 12 and Doom Bell 16 for 0.18 s without a cap (estimates); every other weapon stays under 12.
 - Enemy danger marks must stay readable over every weapon effect. These weapons draw large or bright shapes and must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, Storm Falcons (Storm Eagles' bolts), Censer, Saint's Ray, Plague Mire, and all six fusions.
 - Brightness: every weapon effect's opacity is multiplied by the player's slider `vfx_brightness_pct` (owner `GAME-PLAN-settings.md`, LR86), then inside a mark by `effect_in_mark_alpha`.
-- `effect_in_mark_alpha` = 0.40 (share): inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed.
+- `effect_in_mark_alpha` = 0.40 (share): inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. Within `shot_clear_radius_L` (`BALANCE-feel.md`) of a drawn enemy missile the listed weapons draw at this share too, as they do inside a mark (LR474 (8) point 7).
 - `weapon_ground_alpha_max` = 0.35 (share): ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads.
 - `weapon_mark_colour_rule` = never the danger colour (rule): no weapon effect uses the enemy danger mark colour or its dark outer border (`BALANCE-feel.md`, `danger_border_min_pt`).
 
@@ -1330,7 +1330,7 @@ Yes means the stat changes the weapon as `BALANCE-build.md` gives it; no means i
 | `w_mire_max_pools` | 8 | count | the oldest pool closes when a new one would pass this. |
 | `w_mire_join_evolved` | touching pools draw one outline | rule | joining is a look only; ticks stay per pool. |
 | `fusion_budget_share` | 0.75 | share | a fusion's budget is this share of the sum of both parents' evolved budgets, on one target, crowd and boss (agreed with the balance modeller). It is less than two evolved weapons because it frees a slot. |
-| `effect_in_mark_alpha` | 0.40 | share | inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. |
+| `effect_in_mark_alpha` | 0.40 | share | inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. Within `shot_clear_radius_L` (`BALANCE-feel.md`) of a drawn enemy missile the listed weapons draw at this share too, as they do inside a mark (LR474 (8) point 7). |
 | `weapon_ground_alpha_max` | 0.35 | share | ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads. |
 | `weapon_mark_colour_rule` | never the danger colour | rule | no weapon effect uses the enemy danger mark colour or its dark outer border (`BALANCE-feel.md`, `danger_border_min_pt`). |
 | `w_greatsword_windup_s` | 0.12 | s | greatsword: time from attack start to the first live frame |

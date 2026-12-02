@@ -131,7 +131,7 @@ Note on `run.teach.first_card_tools`: Skip has no charge counter; it always show
 | `run.card.badge_found` | `Found` | PROPOSAL (LR23) | 80/11/1 | |
 | `run.card.badge_evolve_ready` | `Evolve Ready` | MEASURED UI3-1 | 80/11/1 | |
 | `run.card.badge_mutation` | `Mutation` | MEASURED UI3-1 | 80/11/1 | Card that will show a new mount stage |
-| `run.card.badge_held` | `Held` | PROPOSAL | 80/11/1 | Card kept by Hold from the last hand |
+| `run.card.badge_held` | `Held` | PROPOSAL | 80/11/1 | The card picked by Hold in this hand, and the card kept by Hold from the last hand (LR349 (5)) |
 | `run.card.rank_new` | `New` | PROPOSAL | 80/11/1 | Rank slot of a card that gives a new item |
 | `run.card.rank_change` | `Rank {from} to {to}` | PROPOSAL | 80/11/1 | Item rank before and after |
 | `run.card.partner_evolve` | `Evolves with {relic}` | PROPOSAL | 250/11/1 | Weapon card's relic |
@@ -187,10 +187,13 @@ Note on `run.teach.first_card_tools`: Skip has no charge counter; it always show
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
 | `run.chest.title` | `TREASURE` | MEASURED UI13-1 | 300/24/1 | |
-| `run.chest.gold` | `+{amount}` | MEASURED UI13-2 (`+60`), UI13-3 (`+150`), UI13-4 (`+250`) | 100/16/1 | `chest_gold` plus `chest_overflow_gold` |
+| `run.chest.gold` | `+{amount}` | MEASURED UI13-2 (`+60`), UI13-3 (`+150`), UI13-4 (`+250`) | 100/16/1 | The sum of every source: `chest_gold`, `chest_overflow_gold` and, in a war chest, `war_chest_gold` (LR356) |
+| `run.chest.war_gold` | `War chest: +{amount}` | PROPOSAL (LR356) | 300/12/1 | One line under the chest summary's gold number, only for a war chest; room 300 pt, `fine`, 1 line |
 | `run.chest.collect` | `Collect` | MEASURED UI13-1 | 180/14/1 | |
 | `run.chest.skip` | `Skip` | PROPOSAL (SCREENS-run Screen 5, Skip cue) | 86/12/1 | |
 | `run.chest.redraw` | `Redraw ({n})` | PROPOSAL (Systems section 6, `Redraw (1)`) | 140/14/1 | `chest_redraw_charges` left |
+| `run.chest.redraw_dim_used` | `Used this run` | PROPOSAL (LR355) | 300/12/2 | Reason line under a dimmed Redraw with no charge left; room 300 pt, `fine`, 2 lines |
+| `run.chest.redraw_dim_none` | `Nothing to redraw in this chest` | PROPOSAL (LR355) | 300/12/2 | Reason line under a dimmed Redraw with a charge left and no other way to give the ranks |
 | `run.chest.rank_change` | `Rank {from} to {to}` | PROPOSAL (SCREENS-run Screen 6 wrote Rank 3 -> 4) | 100/11/1 | Item rank before and after |
 | `run.chest.overflow` | `No rank to give. Paid in gold: +{amount}` | PROPOSAL | 300/11/2 | `chest_overflow_gold` (exact rules D8) |
 | `run.chest.choice_title_evolve` | `EVOLUTION READY` | PROPOSAL (SCREENS-run Screen 21) | 320/17/1 | One evolution ready, no fusion |
@@ -294,7 +297,8 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.result.land_open` | `{land} is open.` | PROPOSAL | 313/11/1 | Next land after a lord's first defeat |
 | `run.result.look_won` | `Look won: {look}` | PROPOSAL | 313/11/1 | Achievement reward granted at settlement |
 | `run.result.achievement_moved` | `{achievement}: {done} of {count}` | PROPOSAL (Systems D43, a line on Results when a count moves) | 313/11/1 | |
-| `run.victory.next` | `NEXT LEVEL` | PROPOSAL (Systems section 11; drawn `CONTINUE` is MEASURED, retired) | 150/13/1 | |
+| `run.victory.next` | `NEXT LEVEL` | PROPOSAL (Systems section 11; the drawn `CONTINUE` is MEASURED and stands on a lord's level as `run.victory.continue`, LR374) | 150/13/1 | |
+| `run.victory.continue` | `CONTINUE` | PROPOSAL (LR374) | 150/13/1 | The main button on every lord's level, in the place and room of `run.victory.next` |
 | `run.result.upgrades` | `UPGRADES` | PROPOSAL (Systems section 11) | 150/13/1 | |
 | `run.result.retry` | `RETRY` | MEASURED UI11-4 | 150/13/1 | |
 | `run.result.main_menu` | `MAIN MENU` | MEASURED UI11-4 | 150/13/1 | |
@@ -329,6 +333,11 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.resume.boss_note` | `This fight restarts at its warning. The boss returns at full health.` | PROPOSAL (SCREENS-menus, exact rules H5) | 312/16/3 | Only when saved in a boss fight |
 | `menu.resume.resume` | `RESUME` | PROPOSAL | 132/16/1 | |
 | `menu.resume.abandon` | `ABANDON` | PROPOSAL (SCREENS-menus) | 132/16/1 | |
+| `menu.resume.incompatible` | `This run is from an older version of the game and cannot be resumed.` | PROPOSAL (LR390) | 312/16/3 | Reason line under the dimmed `RESUME` for a saved run this build cannot read |
+| `menu.resume.discard` | `DISCARD RUN` | PROPOSAL (LR390) | 132/16/1 | Stands in the place of `ABANDON` for such a run |
+| `menu.resume.discard_title` | `DISCARD THIS RUN?` | PROPOSAL (LR390) | 312/22/1 | Title of the discard prompt |
+| `menu.resume.discard_body` | `It cannot be resumed. Your gold and unlocks stay as they are.` | PROPOSAL (LR390) | 312/16/3 | Body of the discard prompt |
+| `menu.resume.discard_btn` | `DISCARD` | PROPOSAL (LR390) | 132/16/1 | Confirm button of the discard prompt |
 | `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | The control is an arrow in an icon box (LR242); this word is its name on the key legend and for a screen reader |
 | `menu.common.close` | `CLOSE` | PROPOSAL | 90/16/1 | The X icon box on a panel (LR242); its name on the key legend and for a screen reader |
 | `menu.common.cancel` | `CANCEL` | PROPOSAL | 132/16/1 | |
@@ -361,7 +370,9 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.save.export_btn` | `Export code` | PROPOSAL (exact rules H7) | 132/16/1 | |
 | `menu.save.other_tab` | `Dusk Knight is open in another tab` | PROPOSAL (exact rules H6) | 312/16/2 | Read-only notice |
 | `menu.save.take_over` | `Take over` | PROPOSAL (exact rules H6) | 132/16/1 | |
-| `menu.save.incompatible` | `This save is from a newer version. Update the game, or export the code to keep it.` | PROPOSAL (exact rules H9) | 312/16/4 | Recovery for data the build cannot read |
+| `menu.save.incompatible` | `This save is from a newer version. Update the game, or export the code to keep it.` | PROPOSAL (exact rules H9) | 312/16/4 | Recovery for data the build cannot read. Shown when the save is from a newer version (LR409) |
+| `menu.save.unreadable` | `This save is damaged and cannot be read. Export the code to keep what is left, or play without saving.` | PROPOSAL of Project Planner, Nov 30, 2026 (read with LR409) | 312/16/4 | Shown in the place of `menu.save.incompatible` when the save is broken and not from a newer version |
+| `menu.save.play_unsaved` | `Play without saving` | PROPOSAL (LR409) | 132/16/2 | Second button on the view for a save this build cannot read |
 | `menu.mount_won.title` | `MOUNT WON` | PROPOSAL (SCREENS-menus) | 300/28/1 | |
 | `menu.mount_won.name` | `{mount_caps}` | PROPOSAL (SCREENS-menus, `GIANT BOAR`, `WHITE HART`, `GRYPHON`) | 300/22/1 | Mount from `GAME-PLAN-catalogue.md` |
 | `menu.mount_won.continue` | `CONTINUE` | PROPOSAL | 132/16/1 | |
@@ -380,6 +391,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.map.land_count` | `{n}/10` | MEASURED UI12-1 (`3/10`); kept as the one exception to `{done} of {count}` because `10 of 10` is 8 characters and the room holds 7 | 60/14/1 | Levels cleared in the land |
 | `menu.map.land_lock` | `Beat {lord}` | PROPOSAL (SCREENS-menus) | 312/16/2 | Previous land's lord |
 | `menu.map.lock_place` | `{land} • Level 10` | PROPOSAL (SCREENS-menus wrote a middle dot; the drawn separator on UI10-3 is a bullet) | 312/16/1 | Second line of a lord lock |
+| `menu.map.enter` | `ENTER` | PROPOSAL (LR460 (5)) | 132/16/1 | The land's action in the World Map's land tip (LR414); opens the Land view; room as `menu.land.start` |
 | `menu.land.level` | `LEVEL {level}` | MEASURED UI12-2 (`LEVEL 4`) | 312/22/1 | |
 | `menu.land.featured` | `FEATURED EVENT` | PROPOSAL (SCREENS-menus) | 312/16/1 | Event name from Systems section 9 shows under it |
 | `menu.land.bosses` | `BOSSES` | MEASURED UI12-2 | 312/16/1 | Boss names and times under it, `{boss}` at 252 and `{clock}` at 44 |
@@ -393,6 +405,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.land.best_lord` | `Best lord fight` | PROPOSAL (LR68) | 290/16/1 | Best lord health bar with phase marks under it |
 | `menu.land.level_lock` | `Win the level before` | PROPOSAL (SCREENS-menus) | 312/16/2 | |
 | `menu.land.found_hint` | `A weapon can be found on this level` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/2 | Dark found-weapon shape |
+| `menu.land.found_named` | `Found here: {weapon}` | PROPOSAL (LR418) | 312/16/2 | Takes the place of `menu.land.found_hint` once the level's weapon is revealed |
 | `menu.land.start` | `START` | MEASURED UI12-2 | 132/16/1 | |
 
 
@@ -501,6 +514,7 @@ Featured event names on the level panel (Systems section 9, D33). The event kind
 | `menu.stable.mount_name` | `{mount}` | PROPOSAL | 200/16/1 | |
 | `menu.stable.ninth` | `White Hart` | PROPOSAL (`GAME-PLAN-catalogue.md`, `mount_ninth`, LR111) | 200/16/1 | Working name for Land 7's mount (MO15-1 until second take passes); same stats as every mount |
 | `menu.stable.equipped` | `Equipped` | PROPOSAL (SCREENS-menus) | 90/16/1 | |
+| `menu.stable.equip` | `EQUIP` | PROPOSAL (LR441) | 132/16/1 | Action of an owned mount that is not equipped |
 | `menu.stable.preview` | `MUTATION PREVIEW` | PROPOSAL (SCREENS-menus) | 312/22/1 | |
 | `menu.stable.trigger_2` | `Stage 2: that weapon reaches rank 3.` | PROPOSAL (Systems section 7) | 312/14/2 | |
 | `menu.stable.trigger_3` | `Stage 3: that weapon evolves. A fusion counts for both its elements.` | PROPOSAL (Systems section 7) | 312/14/3 | |
@@ -598,6 +612,7 @@ Values and their order belong to `GAME-PLAN-settings.md` (LR77). Labels and choi
 | `menu.settings.touch_stick_sensitivity.label` | `Touch stick sensitivity` | PROPOSAL (settings writer) | 200/16/2 | |
 | `menu.settings.mouse_control_mode.label` | `Mouse control` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.mouse_steer_hold_required.label` | `Hold click to steer` | PROPOSAL (settings writer) | 200/16/1 | |
+| `menu.settings.needs_steer` | `Needs Mouse control set to Steer` | PROPOSAL (LR399) | 312/14/1 | Reason line under the dimmed `Hold click to steer` |
 | `menu.settings.right_stick_facing.label` | `Right-stick facing` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.gamepad_deadzone.label` | `Controller dead zone` | PROPOSAL (settings writer) | 200/16/2 | |
 | `menu.settings.gamepad_vibration.label` | `Controller vibration` | PROPOSAL (settings writer) | 200/16/2 | |
@@ -616,6 +631,8 @@ Values and their order belong to `GAME-PLAN-settings.md` (LR77). Labels and choi
 | `menu.settings.credits` | `Credits` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.no_saved_run` | `No saved run.` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/1 | |
 | `menu.settings.save_ok` | `Saved on this device` | PROPOSAL | 312/16/1 | Save status value |
+| `menu.settings.save_scope` | `This save stays on this device. Importing a code replaces it.` | PROPOSAL (LR396) | 312/14/2 | In the Save group |
+| `menu.settings.not_in_run` | `Not during a run. Open Settings from the main menu.` | PROPOSAL (LR396) | 312/14/2 | Reason line under Import and Delete when Settings is opened from Pause |
 | `menu.settings.choice.on` | `On` | PROPOSAL (settings writer) | 100/16/1 | Every on and off setting shares these two |
 | `menu.settings.choice.off` | `Off` | PROPOSAL (settings writer) | 100/16/1 | |
 | `menu.settings.choice.reduced` | `Reduced` | PROPOSAL (settings writer) | 100/16/1 | `flashing` |

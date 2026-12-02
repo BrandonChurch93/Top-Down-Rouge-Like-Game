@@ -70,7 +70,7 @@ The lead's rulings that win over every file are in `LEAD-RULINGS.md`.
 8. Chests open on the chest screen (UI13). Evolutions and fusions play on UI14.
 9. The last kill ends the level: attacks and marks vanish, the knight cannot be hurt, every gem and coin on the ground flies to him and counts, no hand opens, and chests left on the ground pay their gold only. Then Victory, which pays the clear bonus (and the first-clear bonus the first time) and opens the next level (LR26; exact rules F4 to F6).
 10. If health hits zero: the revive prompt if one is owned, else the death moment and the defeat screen. The run keeps a share of its gold (LR22).
-11. Results (victory UI11-2 or defeat UI11-4) list the gold lines. Victory offers Next Level, Upgrades, Retry and Main Menu. Defeat offers Retry, Upgrades and Main Menu. Where each goes is in section 11 and exact rules F6.
+11. Results (victory UI11-2 or defeat UI11-4) list the gold lines. Victory offers Next Level, which reads `CONTINUE` on a lord's level (LR374), Upgrades, Retry and Main Menu. Defeat offers Retry, Upgrades and Main Menu. Where each goes is in section 11 and exact rules F6.
 
 Boss times from the spine: levels 1 and 2 at 5:00 and 10:00; levels 3 to 9 at 3:30, 7:00 and 10:00; level 10 at 5:00, 10:00 and the lord at 15:00.
 
@@ -246,7 +246,7 @@ Rule: two weapons at rank 5 (an evolved one counts) plus a chest. The fused weap
 - A build strip above the cards shows the slots.
 - Several level-ups in a row chain as `1 of 3` (D17).
 - Cards ignore input for a short moment, and each new hand needs a fresh press, so a stray tap or a held button does not pick. Setting: `card_input_delay_s` (D17).
-- Keys and buttons for this screen are `GAME-PLAN-settings.md`'s. The rule: keyboard B is the Banish shortcut; controller B is Back and does nothing on the card screen; Escape does not close a hand (LR28; exact rules C6).
+- Keys and buttons for this screen are `GAME-PLAN-settings.md`'s. The rule: keyboard B is the Banish shortcut; controller B is Back and does nothing on the card screen, except inside the pick step of Hold and Banish, where Back does what the step's `Cancel` does and nothing else; Escape does not close a hand (LR28; LR349 (4); exact rules C6).
 - Rarity: none shown (D15). The Round 3 sheet's four rarity borders are retired: every item has fixed ranks, so a rarity has nothing to say, and a bought frame cannot also be a code (LR8). Each item has a hidden draw weight (`card_weights`), as in Vampire Survivors. Evolved and fused cards get the moving frame from UI14.
 
 ### The four buttons
@@ -365,7 +365,7 @@ Names are the spine's, kept as they are; each already names the place it now sit
 - Storm uses the bear's ruff (yellow-gold, not white), the drake's spine ridge, the gryphon's crest feathers or the boar's bristles, plus the tail.
 - Holy on the gryphon lights its own wings and adds no second pair.
 - Use the six reserved places above for every mount; four general body zones in the original LR72 brief are not enough. Show place and legibility in a separate check, not by painting the six lines onto a clean base picture.
-- White Hart (MO15-1) uses its neck crest and tail for Storm and leaves feet, brow, muzzle, flank, breast, rump and leading shoulder clear for the six lines once its second take passes (LR111).
+- White Hart (MO15-1) uses its neck crest and tail for Storm and leaves feet, brow, muzzle, flank, breast, rump and leading shoulder clear for the six lines (LR111). The second take is drawn (`MO16-1`); both takes meet the six places as now worded (LR225), the first take is the working picture (LR233), and which of the two is the picture is Brandon's to pick (LR225 (3)).
 
 ### Second ideas (MU10), noted, not used
 
@@ -385,16 +385,16 @@ All mounts are cosmetic with the same stats (spine, D32). The mount shown in a r
 | Sabre Cat | Beat the Pharaoh of Dust, LA4 | MO9-3 |
 | War Bear, ivory | Beat the Winter Sovereign, LA5 | MO5-3 |
 | Wingless Drake, ember red | Beat the Ashen Monarch, LA6 | MO14-2 |
-| White Hart (working name) | Beat the Gloaming Queen, LA7 | MO15-1; the second take replaces the reference only when it passes and is picked, with the six clear places in section 7 (LR111) |
+| White Hart (working name) | Beat the Gloaming Queen, LA7 | MO15-1, the working picture (LR233); the second take, `MO16-1`, is drawn and replaces it only if Brandon picks it (LR225 (3)); the six clear places are in section 7 (LR111) |
 | Gryphon, pale grey | Beat the Dawn Archon, LA8 | MO12-3 |
 
 - The Gryphon rides on the ground with wings folded; same stats as the rest.
 - Mounts are earned by play and never sold (D32).
-- After a lord's first defeat: Victory, then Next Level plays the mount reveal (to be drawn), then the map with the new land's fog lifting. After the Dawn Archon: Victory, the Gryphon's reveal as after any lord, the ending and credits, then the map with every land open (LR26).
+- After a lord's first defeat: Victory, then `CONTINUE` (LR374) plays the mount reveal (to be drawn), then the map with the new land's fog lifting. After the Dawn Archon: Victory, the Gryphon's reveal as after any lord, the ending and credits, then the map with every land open (LR26).
 
 ### The Stable (UI8-1)
 
-- Shows the nine named mounts, including White Hart for Land 7; locked ones as dark shapes with a tooltip naming the lord who gives it.
+- Shows the nine named mounts, including White Hart for Land 7; locked ones as dark shapes with a lock line in the detail area naming the lord who gives it (LR441).
 - Pick the mount for the next run. Preview any mutation line and stage on it.
 - Pick a horse cloth colour (CO8).
 - UI8-1 shows the old mutations: redraw.
@@ -425,7 +425,7 @@ All mounts are cosmetic with the same stats (spine, D32). The mount shown in a r
 
 - The realm in one view: lands linked by a road, each with its banner and a count of levels won (3/10 is a sample drawn).
 - Locked lands lie under fog, and so do the levels not yet opened inside an open land; their locks and numbers still show through. Fog lifts with a short move when a land or level opens. HIS (Nov 28, about 5:20 PM, message 37): "I like that the levels you haven't unlocked yet are in fog".
-- Tapping a land opens its ten levels (UI12-2 is the phone view). Locked levels show a lock and `Win the level before`; a locked land names the lord who opens it.
+- Tapping a land opens its land tip, whose `ENTER` opens its ten levels (LR460 (5); UI12-2 is the phone view). Locked levels show a lock and `Win the level before`; a locked land names the lord who opens it.
 - A level that holds a found weapon shows the weapon's dark shape until it is revealed (LR23).
 - UI12-1 shows six lands: redraw with LA7 and LA8.
 
@@ -535,7 +535,7 @@ The achievements by name, with task, count and reward, are `GAME-PLAN-catalogue.
 
 ## 11. Every screen
 
-Every screen has a way back (Escape, B, the back arrow, the Android back gesture). Where each screen's Back goes is the table in exact rules I4; this table's From, to column says only how the screen is reached and where its buttons lead. In a run, back means Pause; on the card and chest screens it does nothing (LR28). Menu entries that open later show from the start with a lock and what opens them (D48).
+Every screen has a way back (Escape, B, the back arrow, the Android back gesture). Where each screen's Back goes is the table in exact rules I4; this table's From, to column says only how the screen is reached and where its buttons lead. In a run, back means Pause; on the card and chest screens it does nothing, except inside the pick step of Hold and Banish, where it does what the step's `Cancel` does and nothing else (LR28; LR349 (4)). Menu entries that open later show from the start with a lock and what opens them (D48).
 
 | Screen | Shows | Player can | From, to | Picture |
 |---|---|---|---|---|
@@ -544,7 +544,7 @@ Every screen has a way back (Escape, B, the back arrow, the Android back gesture
 | Settings | Section 12 | Change, export, import, delete save | The screen that opened it | no picture yet |
 | World map | Realm, road, banners, fog, counts, found-weapon shapes | Pick a land | Main menu; to land view | UI12-1 (add LA7, LA8) |
 | Land view | Ten levels, locks, fog over levels not yet open, `Longest survived` or a tick and `Cleared` (LR14), the best a lord fight got on level 10 (LR68), featured event | Pick a level | World map; to Loadout | UI12-2 |
-| Locked tooltip | What opens it | Close | Any locked thing | no picture yet |
+| Locked tooltip | What opens it | Close | A locked thing on a screen with no detail area (a locked row of the Main menu); where the screen has a detail area the lock line stands there (LR243 (2) and (3)) | no picture yet |
 | Loadout | Starter, mount, look | Change, buy a locked starter or revealed weapon there (LR5), Ride | Land view; to run, Outfitter | UI6-2 |
 | Outfitter | Owned looks; locked ones with how to get them | Wear | Loadout | UI8-2 |
 | Run HUD | Level badge and health top left, full-width experience bar, timer, gold, kill count (beside the gold on iPad and computer, under it on the upright phone, LR35), pause, two rows of six slots with rank pips and a Ready mark on a weapon ready to evolve, a thin health bar under the mount (a setting can hide it). No relic in the weapon row (LR10, D44) | Steer | Loadout; to all run screens | UI2-1, UI18-1, UI18-2 |
@@ -559,9 +559,9 @@ Every screen has a way back (Escape, B, the back arrow, the Android back gesture
 | Leave | Save and leave, or End the run with the gold you keep (LR59) | Save and leave, End the run, Cancel | Pause | no picture yet |
 | End the run or Restart confirm | Gold you keep, no survival or clear bonuses | Confirm, Cancel | Leave or Pause | no picture yet |
 | Revive prompt | Rise again or Fall | Pick | Death with revive owned | no picture yet |
-| Victory | Time, kills, run level, damage per weapon, each gold line apart, new unlocks and reveals (D55) | Next Level, Upgrades, Retry, Main Menu | Last boss; Next Level opens the next level's Loadout, or after a lord the mount reveal (exact rules F6) | UI11-2 (redraw, SCREENS-run.md) |
+| Victory | Time, kills, run level, damage per weapon, each gold line apart, new unlocks and reveals (D55) | Next Level (`CONTINUE` on a lord's level, LR374), Upgrades, Retry, Main Menu | Last boss; Next Level opens the next level's Loadout; on a lord's level the button reads `CONTINUE` and plays the mount reveal on the first defeat (LR374; exact rules F6) | UI11-2 (redraw, SCREENS-run.md) |
 | Mount won | The new mount | Continue | Victory after a lord's first defeat; to the map, or after the Dawn Archon to the ending | no picture yet |
-| Campaign end, credits | Ending, credits | Continue, skip on a later viewing | Gryphon's reveal; to the map with every land open (LR26) | no picture yet |
+| Campaign end, credits | Ending, credits | `CONTINUE` on the Ending, `WORLD MAP` on the Credits in the finale; Back alone on a later viewing of the Credits (LR453, LR456) | Gryphon's reveal; to the map with every land open (LR26) | no picture yet |
 | Defeat | Same as victory, plus the gold not kept (D55); inside a ring, the boss or lord's name and health bar as it stood, with a lord's phase marks (LR68) | Retry, Upgrades, Main Menu | Death; Retry opens the same level's Loadout | UI11-4 (redraw, SCREENS-run.md) |
 | Upgrades | Ten kinds, single purchases, Refund | BUY, Refund | Main menu or the result that opened it | UI11-3 (redraw) |
 | Buy or Refund confirm | Item, coin and price, what it does, whether it can be refunded | BUY or Refund, Cancel | Upgrades, Store, and Loadout for a locked weapon (LR5) | no picture yet |
@@ -572,7 +572,7 @@ Every screen has a way back (Escape, B, the back arrow, the Android back gesture
 | Abandon confirm | Gold you keep | Confirm, Cancel | Resume run, or Ride when a saved run would be replaced | no picture yet |
 | Import preview | What the code holds; that it replaces this save | Confirm, Cancel | Settings | no picture yet |
 | Delete save confirm | Two steps | Confirm twice | Settings | no picture yet |
-| Progress cannot be saved | A banner that stays while storage fails | Retry save, export | Any screen (exact rules H7) | no picture yet |
+| Progress cannot be saved | A banner that stays while storage fails | Retry save, export | Any screen, but it is not drawn over live play (LR408; exact rules H7) | no picture yet |
 | Open in another tab | Read-only notice | Take over | Browser, second tab (exact rules H6) | no picture yet |
 | Controller lost | Paused | Reconnect, or carry on with keyboard or touch | Run | no picture yet |
 
@@ -580,16 +580,16 @@ First run (PROPOSAL, D48): Title, Ride, LA1 level 1. The first card comes at abo
 
 ## 12. Settings and comfort
 
-Every setting with its default, what Reduce Motion changes, the two colour sets for the danger marks, and the keys and buttons for every screen are `GAME-PLAN-settings.md`'s (LR77). This file sets the rules that list follows:
+Every setting with its default, what Reduce Motion changes, the three colour sets for the danger marks, and the keys and buttons for every screen are `GAME-PLAN-settings.md`'s (LR77). This file sets the rules that list follows:
 
 - Groups: Sound, Display, Danger marks, Controls, Gameplay, Save, and Language when it applies.
 - Reduce Motion is read from the device from the first frame, and Settings opens from the Title's gear before any fight (LR28).
 - Blood is on by default, and its off switch turns sprays to dust with the same signal (D50). The thin health bar under the mount is on by default, with a switch (LR10).
-- Danger marks: the shape says where and the motion inside it says when (LR17, `ENEMIES-behaviours.md`). Every mark keeps its shape, so colour is never the only signal; there are two colour sets (D49).
+- Danger marks: the shape says where and the motion inside it says when (LR17, `ENEMIES-behaviours.md`). Every mark keeps its shape, so colour is never the only signal; there are three colour sets (D49; `GAME-PLAN-settings.md`, Three danger-mark colour sets).
 - Off-screen arrows: the setting hides only chest and elite arrows; attack-entry chevrons, the boss, lord and Runner marker and the Runner's gate marks are always on (LR83).
 - Comfort: effect brightness for weapons, explosions and mutations (`vfx_brightness_pct`, LR86); screen shake; flashing On, Reduced or Off; damage numbers; text size (D49).
 - Mouse steering and mouse facing can be on one at a time (D4); right-stick facing is optional.
-- Every menu can be walked with keys or the D-pad, and Back is always Escape or controller B; on the card and chest screens Back does nothing (D51; exact rules C6 and I4).
+- Every menu can be walked with keys or the D-pad, and Back is always Escape or controller B; on the card and chest screens Back does nothing, except inside the pick step of Hold and Banish, where it does what the step's `Cancel` does and nothing else (D51; LR349 (4); exact rules C6 and I4).
 - Language: the row shows only in a build that ships more than one language. The game is built for translation from the first day; the browser build is in English; which other languages ship is decided with the store release (LR36, D53).
 - Save tools: save status, export code, import with a preview, delete with two confirmations (exact rules H8).
 
@@ -604,7 +604,7 @@ Every setting with its default, what Reduce Motion changes, the two colour sets 
 
 - The sound list is research/round2/sound_asset_list.md (D56).
 - Each weapon, evolution, mutation stage, chest moment and boss warning needs its own sound; the list covers them.
-- The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner, an outline pulse, the save banner, the summary. Nothing a player needs is in sound alone, and with flashing Off no cue is a bright flash.
+- The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner, an outline pulse, the save banner, the summary. Nothing a player needs is in sound alone, and with flashing Off no cue is a bright flash. A save that fails while the ride is live gives its cue, the sound and the banner together, on the first screen after it where the banner stands (LR408: the banner is not drawn over live play), so the sound is never heard without its picture.
 - No ElevenLabs number is stated here; Brandon has set none.
 
 ## 14. Still Brandon's to decide
@@ -612,6 +612,8 @@ Every setting with its default, what Reduce Motion changes, the two colour sets 
 HIS (Nov 27, about 7:20 PM): "I'll go with your recommendations on pretty much everything here". So this list holds only what is truly his (LR37).
 
 Brought up to date on Nov 29, 2026, after Round 5. HIS (Nov 29, about 3:48 PM MT, after reading Project Planner's nine recommendations on Round 5, `research/round6/ROUND5-DECISIONS.md`): "Looks great to me! Let's get to work on this". That sentence approved the nine as a whole. He chose no detail of them. Every detail is a PROPOSAL of Project Planner's (LR95 to LR221) and his to change. The nine are listed in `PLAN.md`, under What the sentence approved.
+
+Brought up to date on Nov 30, 2026, after rulings LR222 to LR477. HIS (Nov 30, about 12:30 AM MT, to Project Planner): "Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let’s go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality." [rogue light = roguelite] and "Keep working until this project is finished!". So while he sleeps Project Planner keeps working with the reference chat, and a decision that comes up is made on Project Planner's best recommendation, thought through, by what gives the player the most fun, the best experience and the highest quality; rulings made under these words start at LR231, and each is a PROPOSAL of Project Planner's and his to change. HIS (Nov 30, about 2:15 PM MT, to Project Planner): "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict" [rogue light = roguelite]. So the outline on the ground that shows where an attack will land is not drawn for every enemy: it is drawn for elites and bosses, and for an attack that is not just a swing in front of the enemy and goes across the map, and a swing in front of an enemy and a projectile get none (LR467). His words of Nov 30 are whole in `PLAN.md`, under the four headings of that date.
 
 What only he can decide:
 
@@ -621,20 +623,36 @@ What only he can decide:
 - A moving preview of the chest opening and the evolution.
 - The repo rename. PROPOSAL: `Dusk-Knight`. It waits for his word.
 - The reference chat's title.
-- The title lettering (`UI32`). PROPOSAL: the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page.
-- The export of the app icon. HIS (Nov 28, about 2:33 PM MT): "UI9-4 is my pick for the icon". PROPOSAL (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners.
-- The ending's words and the names in the credits (LR103).
+- The title lettering (`UI32`). PROPOSAL: the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page. It stays his to choose, and no kit part carries the title (LR459 (4)); until he picks the lettering, the composed Title holds `menu.title.logo` set by code in a reserved box (LR378).
+- The export of the app icon. HIS (Nov 28, about 2:33 PM MT): "UI9-4 is my pick for the icon". PROPOSAL (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners. The emblem pressed into the crest of every panel is the main shape of the app icon, one file that follows his pick (LR468 (7)).
+- The ending's words and the names in the credits (LR103). Until he gives them, the Ending holds `DUSK KNIGHT`, the painting and `CONTINUE`, no prose (LR453), and the Credits hold the title over an empty panel (LR455).
+- The ground view: flat or tilted. Working rule: flat (LR230). He has never been shown the two side by side; the reference chat makes one pair, and he is shown it.
+- The White Hart's picture: the first take `MO15-1` or the second take `MO16-1` (LR225). Working picture: the first take, `MO15-1` (LR233). He is shown both.
+- The typeface. PROPOSAL: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text (LR232). He has not seen the boards; they go to him.
+- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages (LR110). The mutation names stay as their keys have them until he confirms them (LR443).
+- Whether the game has shrines the rider can use. The plan has shrines only as scenery, and the word was struck from the guide arrows (LR247 (4)).
+- Things decided for him on Nov 30 that wait for his look, LR231 to LR332. PROPOSAL: one coded outline pair on every body and the rider (LR323); the bodies sent back or made by code (LR248 to LR267); the selected tab painted without rivets and the Codex's three tabs at 13 pt (LR332); the Store's tabs as a block of always-visible tabs on the upright phone (LR244, LR332).
+- Things decided for him on Nov 30 that wait for his look, LR333 to LR477. PROPOSAL: where a danger mark is painted (LR333); how marks are painted where they overlap (LR464 (4)); the Bolt's track (LR464 (1), (7) and (9)); the way-out width of 2.1 L (LR458) and the cards changed for it (LR471); the two calls of LR467 (4), told to him just before 2:19 PM MT, Nov 30; the vignette on FALLEN (LR369); the knight marker on the World Map (LR412); the answers to the 124 questions about what a screen shows (LR334 to LR457). Three pictures made for his look are in `research/round7/lead/g23/for_brandon/`; he has not been sent them yet.
+- The mounts, two older points: to confirm that `MO1` means the horse, and whether a lord's mount can also be bought. Working pick: earned from lords, not sold (D32).
+- Whether a mount shows every mutation line it has, or at most three. Working pick: every line (D30).
+- The NEW mark and the equipped rider in the title art. Both are drawn as the plan has them so that he can judge them on the composed Main (LR382); the mark itself stays his to pass (LR430).
+- The emblems on the eight lord flags of the World Map. The eight working emblems are drawn until he answers (LR413).
+- The controller list in Remap. PROPOSAL: a second list for a controller, under two tabs `Keyboard` and `Controller`; an addition he can cut, and no layout depends on it (LR403 (a)).
 
 Settled by his own words on Nov 29:
 
 - The size of the play view. HIS (Nov 29, about 12:24 PM MT, in the reference chat): "Pick the Recommended view size for the Round 5 run screens". Recommended is the middle of the three sizes drawn side by side in Round 5 (`SCREENS-run.md`, Screen 26; `BALANCE-feel.md`, section 1): `view_area_L2` 324. Every number in the plan is written for it.
 
+Settled by his own words on Nov 30:
+
+- Which attacks show an outline on the ground (his words of about 2:15 PM MT, Nov 30, in the paragraph above that begins Brought up to date on Nov 30, 2026). Not every enemy's: elites and bosses do, and so does an attack that is not just a swing in front of the enemy and goes across the map. A swing in front of an enemy gets none, and a projectile gets none. How Project Planner reads this, and the calls in it that are Project Planner's and not his, are in `PLAN.md`, under Brandon's words of about 2:15 PM MT, Nov 30, 2026, and in LR467.
+
 No longer open choices. Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change:
 
-- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117).
+- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). The second take is drawn (`MO16-1`); the working picture is the first take (LR233), and which of the two is the picture is his to pick (LR225 (3)).
 - The main menu layout: B, `UI33` (LR123 to LR125).
 - The Store layout: B, `UI40` (LR118 to LR122).
-- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164, after LR17).
+- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164, after LR17). Which attacks carry a mark is settled by his words of about 2:15 PM MT, Nov 30 (LR467), and where and how a mark is painted is ruled again in LR333 and LR464, each a PROPOSAL of Project Planner's that waits for his look.
 - The moving preview of attacks: the four `AT1` pilot strips, then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221; `ENEMIES-animation.md`).
 - Eight working names (LR110).
 
@@ -667,8 +685,18 @@ Working picks made for him, which he can overrule:
 - The working names of lands 7 and 8: Gloaming Glade and Highdawn Terrace (Dawnreach Terrace until Nov 29, 2026; LR110).
 - Which lord gives which mount (section 8).
 - English only in the browser build (LR36).
-- White Hart as Land 7's mount and working name, low risk and not cleared (LR72, LR111; MO15-1 until its second take passes).
+- White Hart as Land 7's mount and working name, low risk and not cleared (LR72, LR111); the working picture is the first take, `MO15-1` (LR233).
 - Every mutation line shown at once, not at most three (D30).
+- The ground flat to the screen: everything that lies on the ground is drawn at its true shape, and the tilt of the land paintings is not the game's (LR230).
+- The typeface: Vollkorn Bold for titles, button labels, names and numerals, and Noto Sans for small text and help lines (LR232).
+- Every screen picture made by the compose tool from painted blank kit parts, painted art and words set in the typeface; the generator never paints a whole screen, a word or a size (LR231).
+- One coded outline pair on every enemy, giant, boss, lord and the rider, on every land: the dark edge `#141516`, 0.0207 L wide, and the ivory companion `#E7E6E1`, 0.0104 L, just inward (LR323).
+- Each danger mark painted as its card's shape grown by `mark_paint_outset_L`, 0.47 L; the hit rule and every number stay, and a hit lands only with the rider's ground pivot at least 0.15 L inside the paint (LR333).
+- A way out counted only with 1.16 L of floor neither painted nor solid at its tightest point; between two damage cards that is 2.1 L, and `EscapeGap` and `boss_safe_gap_L` are both 2.1 L (LR458, LR471).
+- Marks that overlap each painted whole, one over another, the one that lands soonest on top, with the wash's stacking stopped at two (LR464 (4)).
+- The Bolt's track shown whole from the first frame of the tell, the stretch not yet lit drawn faint (LR464 (1)).
+- No ground mark on a regular enemy's close strike or on a regular enemy's shot; the wind-up is the warning (LR467 (1) and (2)). That a swing in front of an enemy and a projectile get none is his word (above). Which attacks count as a close strike is Project Planner's reading, and so is its line at 2.0 L, `regular_mark_min_travel_L` (LR467 (1)).
+- The wallet in the Outfitter's header; nothing is bought there (LR425, which amends LR127).
 
 Run length and slot counts are settings he judges at the play review, not questions asked now (LR37).
 

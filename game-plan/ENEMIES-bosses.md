@@ -107,7 +107,7 @@ Decision records: D8.
 - Live limits (`boss_helper_cap`): Breaker 0; Marksman 0; Bombardier 3; Skylord 4; Warlord 6; Runner 2. A giant calls only if its card says so (the Giant Swarmer, cap 6). A stronger form keeps the same cap.
 - Helpers enter at least 2 L from the rider through the ring wall or on an entry mark: a dashed grey circle, not the danger colour, because it does not hurt (`boss_helper_clearance_L` = 2 L).
 - Helpers give no experience, no gold and no chest (lead ruling LR1, the same for bosses and lords). The fight pays its experience once: when the boss dies the ring breaks into experience gems, sized by `BALANCE.md` to cover the time the clock stood still. Reason: the clock is stopped and there is no timer, so any experience from helpers could be farmed by leaving the boss alive. A helper the rider kills still counts as a kill for weapons and mutations that act on a kill.
-- Helpers use their regular moves and tells, never shorter.
+- Helpers use their regular moves and tells, never shorter; a helper acting on its own plain card gets a ground mark only where the regular rule gives one (LR467 (6)).
 - When the boss dies its helpers fade with it, as ash. This is cleanup, not a kill: it adds nothing to the kill count and sets off no on-kill effect (as LR33's clearing; the lords file treats its resets the same way). The same holds for helpers that fade when a Runner escapes (LR32).
 
 ### The clock
@@ -125,7 +125,7 @@ Decision records: D11.
 - No boss attack does more than Crushing (35% of the knight's starting health), and only attacks with a tell of 1.0 s or more may be Crushing.
 - After any hit the knight has the shared hit grace (the time after a hit in which he cannot be hit again; its length is the balance part's).
 - No attack lands from outside the ring or from off the screen without an edge marker. Lead ruling LR83: the edge chevrons for an attack starting off screen, the marker showing where a boss, lord or Runner is, and the Runner's gate marks are always on. The setting `offscreen_arrows` hides only the arrows that inform (chests, elites). `GAME-PLAN-settings.md` owns that split.
-- Contact with a boss's body hurts only during an attack's strike, never while it walks or rests. Walking into a resting boss gives a soft shove, no damage.
+- Contact with a boss's body hurts only during an attack's strike, never while it walks or rests. Walking into a resting boss gives a soft shove, no damage. One case gives no shove: the Herald of LA7 while its stilts are planted wide (its card; LR471 (9) point 3).
 
 ### The pattern of a fight
 
@@ -141,7 +141,7 @@ Decision records: D12, D13, D15, D22.
 - Where a card or a kit line says `boss_rest_s`, it means this table's value for the card's land. No land card overrides it.
 - `boss_opening_s` = 2.0 s at the end of the loop. The boss shows a winded pose (each role's is below). During an opening it takes extra damage by the opening bonus named in `BALANCE.md` (lead ruling LR44): `open_bonus_boss` for a named boss, `open_bonus_giant` for a giant, `open_bonus_lord` for a lord (`ENEMIES-lords.md`). This file states no value. A heavy hit staggers it (a short flinch) but it is never knocked back far, as bosses in Vampire Survivors resist knockback ([Vampire Survivors Wiki](https://vampire.survivors.wiki/w/Enemies)).
 - Aim locks when a tell starts; a mark never follows the rider after it appears.
-- Every tell leaves a way out at least 1.5 L wide (the same width the lords file uses, `boss_safe_gap_L` = 1.5 L). The way-out check (lead ruling LR29), run once at the moment the tell locks: the knight, at the no-upgrades riding speed (4.0 L/s in `BALANCE.md`), must be able to reach a safe place in the tell time less 0.3 s (`boss_reach_margin_s` = 0.3), by a path clear of the ring wall, map walls, solid blocks and every mark live then. So a 1.0 s tell gives a reach of 0.7 s, or 2.8 L. If the attack's own placement rule (each card) finds no such place, the attack is swapped for its role's plain attack below, played with its own full tell; the loop then goes on as written. There is no mirrored copy and no skipping ahead.
+- Every tell leaves a way out the player can see (LR458): at least `boss_safe_gap_L` = 2.1 L wide between two danger marks, `way_out_solid_L` = 1.63 L between a danger mark and a solid, `way_out_clear_L` = 1.16 L between two solids, the same widths the lords file and the regulars use (LR471 (10) point 1). A place counts when a clear disk 1.16 L across fits there. Which shape a test uses (LR333 point 8): tests of what the game does (hits, the way-out check, `EscapeGap`, `boss_safe_gap_L`, triggers, ranges) use the card's shape and the circles, as written; tests of what the player must be able to see (the whole shape on screen and clear of the HUD before a tell starts, marks that may not overlap or hide one another, the 12 px between marks that must read apart) use the painted footprint. The way-out check (lead ruling LR29), run once at the moment the tell locks: the knight, at the no-upgrades riding speed (4.0 L/s in `BALANCE.md`), must be able to reach such a place in the tell time less 0.3 s (`boss_reach_margin_s` = 0.3), by a path clear of the ring wall, map walls, solid blocks and every mark live then. So a 1.0 s tell gives a reach of 0.7 s, or 2.8 L. If the attack's own placement rule (each card) finds no such place, the attack is swapped for its role's plain attack below, played with its own full tell; the loop then goes on as written. There is no mirrored copy and no skipping ahead.
 - The plain attack of each role (always has a way out, because it aims at the knight and its safe ground is a sideways step): Breaker, Charge (B1); Marksman, Tracking Burst (M2); Bombardier, Keg Lob (Bo1); Skylord, Block Drop (S2); Warlord, Call to Arms (W1), or the rest if the guards are at the cap; Runner, Knife Flick (R2); a giant, its inherited move. If the plain attack itself would fail the check (the knight pinned against a wall by a block), the boss takes its rest instead.
 - The first loop of a boss's first fight in a run plays every tell 0.2 s longer (`boss_first_loop_extra_tell_s` = 0.2 s), as Halls of Torment's first charge is a long one (cited above). Later loops get no extra time, and neither does a second fight with the same boss in the same run. A revive does not give it again: the loop restarts from its first attack (LR34) at the plain tells. A stronger form counts as the same boss, since it is the same body (PROPOSAL).
 
@@ -277,7 +277,7 @@ Opening pose: the club's head rests on the ground, both hands on the haft, shoul
 **Card B3: Quake Stomp** (Breaker)
 
 - When: last attack of the loop; any range inside the ring.
-- Tell: Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to the ring wall, centred on the Ogre wherever it stands, with one gap 70 degrees wide. Where the gap goes (LR29): its middle sits 90 degrees round from the line between the Ogre and the rider, on the left in odd loops and the right in even ones (`breaker.quake.gap_offset_deg` = 90). If the way-out check finds the gap's near edge out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns toward the rider in 15 degree steps until it is in reach. The ground inside 1 L of the Ogre and beyond the ring wall's band is not hit, so standing against the Ogre is also safe. Short ticks run outward along the band. `breaker.quake.tell_s` = 1.0; `breaker.quake.gap_deg` = 70. Sound: a low rumble that rises in pitch.
+- Tell: Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to the ring wall, centred on the Ogre wherever it stands, with one gap 70 degrees wide. Where the gap goes (LR29): its middle sits 90 degrees round from the line between the Ogre and the rider, on the left in odd loops and the right in even ones (`breaker.quake.gap_offset_deg` = 90). The gap counts as the way out from 1.83 L from the Ogre's centre, where it is 2.1 L wide (LR471 (6) point 1). If the way-out check finds that part of the gap off the floor or out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns toward the rider in 15 degree steps until it is in reach. The ground inside 1 L of the Ogre and beyond the ring wall's band is not struck, but there is no room against the Ogre for a rider to stand clear of the band; the gap is the way out (LR471 (6) point 1). Short ticks run outward along the band. `breaker.quake.tell_s` = 1.0; `breaker.quake.gap_deg` = 70. Sound: a low rumble that rises in pitch.
 - Wind-up, 1.0 s: the club goes back onto the shoulder; the right foot lifts high, knee to chest; it holds; dust lifts from the ground around it.
 - Strike, 1.0 s: the foot drops; a band 0.6 L thick grows from 1 L to 6 L in 1.0 s. Only the band hurts, and only where it is at that moment. Hit.
 - Recovery, 0.8 s: the Ogre stands with both feet planted, then steps forward.
@@ -317,7 +317,7 @@ Opening pose (Reload): it drops to one knee, the crossbow's foot on the ground, 
 - Strike, 0.3 s: the five bolts fly together along their lines, fast. Each bolt that touches the knight is a Hit; the hit grace stops a second bolt from the same volley counting.
 - Recovery, 0.6 s: the bow kicks up, the crossbowman steps back half a pace and lowers it.
 - Also to be drawn: one bolt in flight, used for all five.
-- What the rider does: ride across the lines through one of the gaps, or ride wide of the whole fan.
+- What the rider does: ride out of the fan to the side before the bolts fly; the fan is narrowest near the bow. The gaps between the lines are too tight to count as a way out (LR471 (3) point 1).
 - What changes: later lands change the shots and the land's twist; the tell never shortens.
 
 **Card M2: Tracking Burst** (Marksman)
@@ -346,11 +346,11 @@ Opening pose (Reload): it drops to one knee, the crossbow's foot on the ground, 
 **Card M4: Bolt Wall** (stronger Marksman; slotted between Tracking Burst and the second Fan Volley)
 
 - When: any range.
-- Tell: ten Bolt lines in a fan from the bow, all leaving the one weapon point. The fan spans 120 degrees centred on the rider and has 12 evenly spaced slots (`marksman.wall.fan_deg` = 120, `marksman.wall.slots` = 12); two slots are left empty as the gaps, so ten lines show. Each gap is at least 1.6 L wide at the rider's distance (`marksman.wall.gap_L` = 1.6); the gaps are the two empty slots nearest the rider that pass the way-out check (2.8 L in 0.9 s for this 1.2 s tell). Each line is 0.25 L wide and reaches the ring wall; all fill from the bow outward for 1.2 s. `marksman.wall.tell_s` = 1.2. (Changed from ten parallel lines, which could not all leave one bow; review finding M4.) A body with several mouths or bows may split the ten into timed volleys, as its card says, if the gaps never move. Sound: the crank wound twice, ten clicks, a deep creak.
+- Tell: ten Bolt lines in a fan from the bow, all leaving the one weapon point. The fan spans 120 degrees and has 12 evenly spaced slots (`marksman.wall.fan_deg` = 120, `marksman.wall.slots` = 12). Two neighbouring slots are left empty as the one gap, so ten lines show. Counting from the end of the fan away from the gap, the line in slot 6 is aimed at the rider, slots 7 and 8 are filled, slots 9 and 10 are the gap and slots 11 and 12 are filled: the gap lies two lines over from the rider (`marksman.wall.gap_lines_over` = 2), to his left as the bow sees him in odd loops and to his right in even ones. The gap is at least 2.1 L clear at the rider's distance (`marksman.wall.gap_L` = 2.1): two slots give that from 4.17 L from the bow, and when the rider is nearer the two lines beyond the gap swing outward until it is, no farther than the fit for a rider at 2.5 L (`marksman.wall.gap_fit_min_range_L` = 2.5). If the way-out check finds no counted part of the gap in reach (3.6 L in 0.9 s for this 1.2 s tell), the gap is tried on the other side, then one line over on each side, and if none passes the attack is swapped (section 1; LR471 (4)). Each line is 0.25 L wide and reaches the ring wall; all fill from the bow outward for 1.2 s. `marksman.wall.tell_s` = 1.2. (Changed from ten parallel lines, which could not all leave one bow; review finding M4.) A body with several mouths or bows may split the ten into timed volleys, as its card says, if the gap never moves. Sound: the crank wound twice, ten clicks, a deep creak.
 - Wind-up, 1.2 s: both banks swing up; it cranks twice; it braces its back foot.
 - Strike, 0.4 s: ten bolts fly together. Hit.
 - Recovery, 0.9 s: the doubled bow drags it a step back; it lowers it, breathing hard. Open for this recovery.
-- What the rider does: ride to a gap.
+- What the rider does: ride to the gap (LR471 (4)).
 - What changes: as M1.
 
 ### 2.3 Bombardier
@@ -394,11 +394,11 @@ Supply (lead ruling `LR106`, PROPOSAL): the kegs on its back frame, its ground k
 **Card Bo3: Powder Ring** (Bombardier)
 
 - When: last of the loop; any range.
-- Tell: four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight ahead, behind, left and right of it (a plus shape, one ring on each side), with spinning fills (a burning fuse running round each rim) for 2.0 s. The middle, at the Bombardier's feet, is safe. `bombardier.ring.tell_s` = 2.0. Sound: four fuses lit, one after another, and a rising hiss.
+- Tell: four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight ahead, behind, left and right of it (a plus shape, one ring on each side), with spinning fills (a burning fuse running round each rim) for 2.0 s. The middle is the Bombardier's own: it cowers there clear of its four blasts. There is no room beside it that a rider can count on (LR471 (6) point 3). `bombardier.ring.tell_s` = 2.0. Sound: four fuses lit, one after another, and a rising hiss.
 - Wind-up, 0.8 s inside the tell: it drops the ground keg and the three kegs from its frame around itself, one each side (`LR106`).
 - Strike, 0.15 s: all four burst together. Heavy.
 - Recovery: straight into the opening.
-- What the rider does: either ride out of the square, or ride in to the safe middle and strike the Bombardier while it cowers.
+- What the rider does: ride out of the square before the fuses end. A bold rider rides in first, strikes the Bombardier while it cowers, and leaves in time: from its feet the way out along a diagonal is 2.2 L, a little over half a second, and the spinning fuses show the time left (LR471 (6) point 3).
 - What changes: as Bo1.
 
 **Stronger form (Dread)** Visible change on the Keep body: the frame of kegs is replaced by one great barrel with three lit fuses on its lid (EN9-3, drawn).
@@ -462,12 +462,12 @@ Perch: after a Swoop it lands at the far end, wings half folded, 1.5 s, open. Op
 **Card S4: Cross Swoop** (stronger Skylord; slotted after the second Swoop's perch, before the opening)
 
 - When: any range.
-- Tell: two Stampede lanes forming an X through the rider's position, each 1.8 L wide, crossing at right angles (`skylord.cross.angle_deg` = 90): the first along the line from the Skylord through the rider, the second turned 90 degrees from it. Both are outlined from the first moment and locked there. If the second lane would fail the way-out check when its fill starts, it is cancelled and the perch follows the first dive. The first fills in 1.2 s. The second fills only after the first dive ends, also in 1.2 s. `skylord.cross.tell_s` = 1.2. Sound: as S1, twice.
+- Tell: two Stampede lanes forming an X through the rider's position, each 1.8 L wide, crossing at right angles (`skylord.cross.angle_deg` = 90): the first along the line from the Skylord through the rider, the second turned 90 degrees from it. Both are outlined from the first moment and locked there. The second lane is a preview until its own fill starts (`mark_state` = `preview`): its outline alone, drawn in separate dashes, with no wash, no solid edge and no front (LR471 (6) point 4; LR471 (2) point 2). If the second lane would fail the way-out check when its fill starts, it is cancelled and the perch follows the first dive. The first fills in 1.2 s. The second fills only after the first dive ends, also in 1.2 s. `skylord.cross.tell_s` = 1.2. Sound: as S1, twice.
 - Wind-up: as S1. Between the dives (the second tell, 1.2 s): it banks out of the view at the end of the first lane and its shadow slides to the start of the second.
 - Strike: two dives at S1's pace (10 L/s, at most 1.2 s each), one after the other. Heavy each.
 - Timeline: first tell 0 to 1.2 s; first dive 1.2 s to at most 2.4 s; second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s. The two dives never overlap.
 - Recovery: a perch of 1.5 s after the second, open.
-- What the rider does: get out of both lanes; the safe floor is the four wedges between the arms of the X.
+- What the rider does: get out of both lanes; the safe floor is the four wedges between the arms of the X, from about 2.8 L from the crossing (LR471 (6) point 4).
 - What changes: as S1.
 
 ### 2.5 Warlord
@@ -519,7 +519,7 @@ How the guards behave: they use their regular moves and tells. Only one guard at
 **Card W4: Muster Line** (stronger Warlord; slotted after Rallying Roar)
 
 - When: any range.
-- Tell: Stampede band, way B (`FX6-5`), over the row's whole path (`LR105`). Six spectral guards form side by side in one straight row along the wall behind the Warlord, at right angles to the march. The row is 1.2 L deep from front to back, reaches from wall to wall of the ring wherever it stands, and has one gap 2 L wide placed on the rider's own line of march or the nearest place that passes the way-out check. The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2 L wide, the gap's path; the fill sweeps in the direction of the march for 1.2 s; edge markers at the start wall. `warlord.muster.tell_s` = 1.2. Sound: a marching drum, six beats.
+- Tell: Stampede band, way B (`FX6-5`), over the row's whole path (`LR105`). Six spectral guards form side by side in one straight row along the wall behind the Warlord, at right angles to the march. The row is 1.2 L deep from front to back, reaches from wall to wall of the ring wherever it stands, and has one gap 2.1 L wide. Where the gap goes (LR29): its centre lies 2.5 L along the row from the rider's ground point (`warlord.muster.gap_offset_L` = 2.5), to the left of the march in odd loops and to the right in even ones. If the way-out check finds no counted part of the aisle in reach (3.6 L in 0.9 s for this 1.2 s tell), the aisle is tried on the other side, then brought toward the rider in steps of 0.5 L, at the last through his own ground point (LR471 (5)). The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2.1 L wide, the gap's path; the fill sweeps in the direction of the march for 1.2 s; edge markers at the start wall. `warlord.muster.tell_s` = 1.2. Sound: a marching drum, six beats.
 - Wind-up, 1.2 s: it raises the standard high and swings it down to point in the direction of the march (`along the lane` in a land card means the same).
 - Strike: the row of six spectral guards in the land's guard looks (pale and see-through, no rim) marches broadside across the whole ring at Run and fades at the far wall. The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does not. The guards stand evenly spaced outside the gap and the pale wash joins them into one unbroken band; where the round wall cuts the row short, those beyond the wall do not show. Behind the row the mark clears as the row passes. They are a formation effect, not helpers, and they do not count toward the cap. This is HoloCure's Wall formation, with a gap shown before it moves (`enemy_spawn_researcher.md`).
 - Recovery, 0.8 s: the standard is lowered and planted; poses on the body card.
@@ -554,7 +554,7 @@ Opening pose: the boar skids to a halt, blowing, and the fox looks back over its
 **Card R1: Caltrop Spill** (Runner)
 
 - When: the rider is behind it within 5 L.
-- Tell: five Landing rings of radius 0.6 L in a line behind it, filling in 0.9 s. Sound: a sack torn open, iron pattering.
+- Tell: five Landing rings of radius 0.6 L in a line behind it, touching rim to rim (`runner.caltrop.spacing_L` = 1.2, centre to centre), a line 6.0 L long (LR471 (7) point 3), filling in 0.9 s. Sound: a sack torn open, iron pattering.
 - Wind-up, 0.9 s inside the run: the fox reaches back and slits a sack on the boar's flank.
 - Strike: the caltrops land in the rings and stay as a striped mark for 4.0 s. Graze each touch, at most once a second.
 - Recovery: none; the run goes on.
@@ -565,11 +565,11 @@ Opening pose: the boar skids to a halt, blowing, and the fox looks back over its
 **Card R2: Knife Flick** (Runner)
 
 - When: the rider is behind it within 6 L.
-- Tell: three Bolt lines in a fan of 30 degrees backward at the rider, 0.9 s. Sound: three knives drawn, a sharp yip.
+- Tell: three Bolt lines in a fan of 30 degrees backward at the rider, each 0.25 L wide (LR471 (3) point 2), 0.9 s. Sound: three knives drawn, a sharp yip.
 - Wind-up, 0.9 s: the fox twists round in the saddle, three knives fanned between its fingers.
 - Strike, 0.25 s: the knives fly. Hit each.
 - Recovery, 0.4 s: it turns forward again.
-- What the rider does: weave across the lines while keeping up the chase.
+- What the rider does: swing wide of the three lines while keeping up the chase; the gaps between them are too tight to count as a way out (LR471 (3) point 2).
 - What changes: as R1.
 
 **Card R3: Wheel and Gore** (Runner)
@@ -656,7 +656,7 @@ Key poses: every giant follows the key-pose rule of section 1 at boss size, its 
 **Card G4: Bulwark Slam** (Giant Heavy; used where a land has no Charger: Blackwood Weald, Blighted Mire, Gloaming Glade, and Scorched Wastes by exception, see section 4)
 
 - When: the rider is within 4 L.
-- Tell: Shockwave ring (FX6-9, way B, LR217) from the giant, 1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant (the shield faces the rider, so the safe side is its back), filling 1.0 s. The ground inside 1 L and beyond 4 L is also safe; for a rider in front, riding out past 4 L is the way out the check finds (2.8 L in 0.7 s). Sound: a shield or bark plate grinding, a deep grunt.
+- Tell: Shockwave ring (FX6-9, way B, LR217) from the giant, 1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant (the shield faces the rider, so the safe side is its back), filling 1.0 s. The ground inside 1 L and beyond 4 L is not struck. Inside 1 L there is no room against the giant for a rider to stand clear of the band; beyond 4 L counts, and the gap behind the giant counts from 1.49 L from its centre (LR471 (6) point 2); for a rider in front, riding out past 4 L is the way out the check finds (2.8 L in 0.7 s). Sound: a shield or bark plate grinding, a deep grunt.
 - Wind-up, 1.0 s: it lifts its shield (or its bark-plated arm) high in both hands.
 - Strike, 0.8 s: it slams the edge into the ground; the band grows from 1 to 4 L. Heavy.
 - Recovery, 1.0 s: the shield is down in the ground; its back is open. Open from behind only: hits from the half behind the giant take `open_bonus_giant`; hits from the front land on the planted shield at normal damage.
@@ -690,7 +690,7 @@ The Keep adds no twist: it is where every kit is first learned plain. Arena wall
 | Role | Name | Picture | Look | Signature | Card |
 |---|---|---|---|---|---|
 | Breaker | Siege-Breaker Ogre | EN4-1 | a green-grey ogre in a horned iron helm with a spiked log club | Wrong Foot: a close pass that makes it turn too fast trips it open; the Wall Stun is the kit's counter (LR51) (PROPOSAL, card sets it) | `boss-cards/LA1-borderland-keep.md` |
-| Marksman | Brigand Quarrelmaster (WN) | EN4-2 | a masked brigand in a ragged green and gold cloak with a five-bolt repeating crossbow | Crank Wind: a dash through the fan as the bolts pass jams the crank (PROPOSAL, card sets it) | `boss-cards/LA1-borderland-keep.md` |
+| Marksman | Brigand Quarrelmaster (WN) | EN4-2 | a masked brigand in a ragged green and gold cloak with a five-bolt repeating crossbow | Crank Wind: a dash in past the fan as the bolts pass jams the crank (PROPOSAL, card sets it; LR471 (3) point 5) | `boss-cards/LA1-borderland-keep.md` |
 | Bombardier | Powder-Badger (WN) | EN4-3 | a broad badger in cap and apron with a frame of three kegs and a lit match cord | Hold Still: stop dead through a Keg Lob tell and it loses the rider and burns its paw; the self-blast is the kit's counter (LR51) (PROPOSAL, card sets it) | `boss-cards/LA1-borderland-keep.md` |
 | Skylord | Battlement Gargoyle (WN) | EN5-1 | a winged moss-stone gargoyle with ram's horns carrying a block of masonry | Stone on Stone: a fallen block stops its next dive and drops it open (PROPOSAL, card sets it) | `boss-cards/LA1-borderland-keep.md` |
 | Warlord | Skull-Banner Warchief (WN) | EN5-2 | a boar-headed warchief in white fur with an ox-skull standard and a scimitar | Strike the Standard: hit the planted banner until it topples and the guards lose their glow (PROPOSAL, card sets it) | `boss-cards/LA1-borderland-keep.md` |
@@ -730,7 +730,7 @@ Theme: black water, acid, mud and drowning. Arena wall: rotten pilings in a ring
 
 Giants: Giant Bog Drowned, Giant Marsh Leech, Giant Mire Troll (the Mire has no Charger). All to be drawn.
 
-Kit overrides the card lists: Fen Hydra-Spawn M3 retreat 4 L with a visible submerge (`hydra.fallback.retreat_L` = 4.0); M4 as two volleys from its six heads, 4 then 6 lines 0.2 s apart, with the gaps fixed (`hydra.wall.first_globs`, `hydra.wall.second_globs`, `hydra.wall.second_volley_s`).
+Kit overrides the card lists: Fen Hydra-Spawn M3 retreat 4 L with a visible submerge (`hydra.fallback.retreat_L` = 4.0); M4 as two volleys from its six heads, 4 then 6 lines 0.2 s apart, with the gap fixed (LR471 (4); `hydra.wall.first_globs`, `hydra.wall.second_globs`, `hydra.wall.second_volley_s`).
 
 ### 4.4 Scorched Wastes (land 4)
 
@@ -828,7 +828,7 @@ One table so a repeat shows (LR51, LR73): no two rows can be told in one sentenc
 | Land | Boss | Signature | The rider's play | Status |
 |---|---|---|---|---|
 | 1 | Siege-Breaker Ogre | Wrong Foot | close pass, it spins and trips | Keeps (rewritten under LR51) |
-| 1 | Brigand Quarrelmaster | Crank Wind | dash through fan, jam the crank | Keeps |
+| 1 | Brigand Quarrelmaster | Crank Wind | dash in past the fan, jam the crank | Keeps (reworded under LR471 (3) point 5) |
 | 1 | Powder-Badger | Hold Still | stop dead, it loses your sound | Keeps (rewritten under LR51) |
 | 1 | Battlement Gargoyle | Stone on Stone | bait the dive into its block | Keeps (LR51, LR73) |
 | 1 | Skull-Banner Warchief | Strike the Standard | hit the banner, not the guards | Keeps |
@@ -1202,7 +1202,7 @@ One attack sheet per role, drawn on the Keep's body, so the painter of every lan
 | Role | Moments to show (wind-up, strike, recovery, with the mark) |
 |---|---|
 | Breaker | Charge: club levelled and boot scraping, over the full charge lane; the run, leading edge in the lane; the Wall Stun against the ring wall. Smash: club high overhead over the landing ring; the impact; the club stuck and hauled. Quake: foot raised over the shockwave path with its gap; the stamp and the band; planted. Twin Charge: the wheel round with the second lane showing |
-| Marksman | Fan Volley: sighting over five bolt lines; the release; stepping back. Tracking Burst: three lines at different fills. Fall Back: caltrops flung over four rings; the leap; landing. Reload opening. Bolt Wall: ten lines with two gaps |
+| Marksman | Fan Volley: sighting over five bolt lines; the release; stepping back. Tracking Burst: three lines at different fills. Fall Back: caltrops flung over four rings; the leap; landing. Reload opening. Bolt Wall: ten lines with one gap (LR471 (4)) |
 | Bombardier | Keg Lob: reaching for a keg; the throw over a closing ring; the blast. Fuse Roll: bowling down the lane to its end ring. Powder Ring: four kegs dropped, the spinning fills, the cower in the safe middle. Self-blast stun. Great Barrel: the three fuse marks on the ring's rim |
 | Skylord | Swoop: the climb with the shadow shrinking at the lane's start; the dive along the lane; the perch. Block Drop: hovering over the ring with the shadow; the release; tearing a new block from the wall. Rookery Call: rearing over the band, helpers' edge markers. Cross Swoop: the X of two lanes |
 | Warlord | Call to Arms: banner planted, dashed entry marks; guards stepping in. Rallying Roar: the gust of separated litter puffs passing guards and their pale gold rim glow (never the danger colour). Scimitar Reave: drawn back over the cone; the sweep; recovery. Leaning opening. Muster Line: the spectral row and its gap |
@@ -1225,7 +1225,7 @@ The findings of `research/round5/DECISIONS-bosses-rosters.md` that concern this 
 | 07 | Giants rescale moves and share Keep poses | Section 3 takes the inherited rows from the behaviours part as written; each giant's card holds its own poses and opening; G4 states its band, its safe ground and a behind-only opening | None |
 | 09 | Snapshot errors (elite times, names, phone bar) | Fixed earlier; LR4 return order in section 1 | None |
 | 10 | The same role in the same slot on every land; Warlord at the level 9 to 10 seam | Section 5: an order of its own for each of lands 2 to 8 under LR31, the seam included; the Keep keeps its teaching order by ruling | Whether the orders feel different enough: play review |
-| 12 | Hydra heads and how M4's ten lines leave them | Six heads (MEASURED); M4 is now a fan from one weapon point; the Hydra's two timed volleys keep the gaps fixed | None |
+| 12 | Hydra heads and how M4's ten lines leave them | Six heads (MEASURED); M4 is now a fan from one weapon point; the Hydra's two timed volleys keep the gap fixed (LR471 (4)) | None |
 | 13 | Frame tables and art lists | The frame table is gone; the key-pose rule (LR39) and the body cards replace it; section 6 counts looks, not frames | Pose counts per land until all cards are in |
 | Handoff B1 to G4 | Origins, locks, hurt boxes, clipping, shot speed, shared Graze, X angle, band widths, cart on cartless bodies, G4 gap | Shared rules for every attack (section 1); card fixes in B3, M2, M3, M4, S1, S4, W2, W4, Bo3, R4, G4; the rest of the poses and timestamps on the body cards | Sound event keys are the sound plan's |
 

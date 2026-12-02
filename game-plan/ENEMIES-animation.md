@@ -73,7 +73,7 @@ Play rate is painted keys over named phase seconds, not tied to display frames; 
 
 ## 6. The mark and the body share one clock
 
-- The mark appears on tell frame 1 with its full footprint, origin, facing and endpoint locked (STATED `ENEMIES-behaviours.md`, `Lock and resolve`). The body's W1 shows on the same frame.
+- Where the card gives a ground mark, the mark appears on tell frame 1 with its full footprint, origin, facing and endpoint locked (STATED `ENEMIES-behaviours.md`, `Lock and resolve`). The body's W1 shows on the same frame. A regular's close strike and a regular's shot before release have no ground mark; their wind-up keys carry the warning (LR467 (1); LR467 (2)).
 - The mark's progress p runs from 0 to 1 over T, linearly in time, so the rider can judge the time left from how far it has run (PROPOSAL; a timer that eases is harder to extrapolate). Way A or Way B per the warning table (STATED `ENEMIES-behaviours.md`, `What the warning tells the rider`). p reaches 1 at T. Except on a boss's first loop (next line but one), that is the frame of the snap.
 - `MarkFill` starts at 25% and climbs to 35% at release (STATED `GAME-PLAN-settings.md` section 3, `Non-colour rule`); the climb is linear with p (PROPOSAL).
 - On a boss's first loop the extra 0.2 s hold (LR79) holds the mark at p = 1 for the same 0.2 s: the mark and the body never disagree (PROPOSAL).
@@ -113,3 +113,5 @@ The AT1 pilot preview (Round 5 decisions report, `Attack strips`, step 2) passes
 6. A travelling body keeps its speed within 5% from strike frame 1 to the end of travel; the lane behind it is cleared.
 7. No recovery key moves back toward the last tell pose.
 8. With every fourth frame skipped, damage frames are unchanged.
+
+Lines 3, 4 and 6 speak of the mark and the lane. They are ticked on clips whose card gives a ground mark. A clip of a regular's close strike, or of a regular's shot before release, carries none (LR467 (1); LR473); on such a clip line 3 is the frame the tell ends, and line 4, the rim accent of line 5 and the lane of line 6 do not apply.

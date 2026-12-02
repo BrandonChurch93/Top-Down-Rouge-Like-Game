@@ -326,7 +326,7 @@ These keep the team lead's rule: no elite in the 30 s before a boss or the 15 s 
 | Gold runner (Plunderer or loot runner) | 2:15 and 8:00 in 10 minute levels; 3:00, 8:30 and 11:15 in the lord level | | an edge glint, gold not danger red | 1 | `ev_gold_runner_times_s`, `gold_runner_escape_s` = 20 |
 
 - No two events within 20 s of each other (`ev_min_gap_s`). No event in the 20 s before a boss warning (`ev_boss_clear_s`).
-- Events use one separate event warning place, outside the behaviours file's `WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land). All active marks still count in its safe-path check.
+- Events use one separate event warning place, outside the behaviours file's `WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land). All active marks still count in its safe-path check. So does the hit shape of an unmarked authored strike (LR467 (3)).
 - Event-only lessons (Crow Sweep in land 1 level 5, Plunderer on its first level) use the first eligible event time above, as the behaviours file asks.
 - Mad Forest's Flower Wall ring at 5:00 and 10:00 is the model for the ring ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)); HoloCure's formations and Brotato's 1 s red-cross spawn warning are the models for the other events (`research/systems/enemy_spawn_researcher.md`) (D19).
 
@@ -483,14 +483,14 @@ Expected ranks on arrival in each land, and the walls, MEASURED from the model's
 
 ## 10. The model
 
-What it is: `game-plan/model/balance_model.py` simulates one rider in one level, one second at a time, many times with different random seeds. Each second the director adds enemies; the rider's build deals damage to them (crowd DPS limited by how many are near, single-target DPS on elites and bosses); enemies try to touch or hit the rider and he dodges a fixed share (contact 80%, marked attacks 85%, boss attacks 86%, lord attacks 88%); kills drop experience that gives cards; chests give ranks and gold; food heals. Cards are chosen by a simple rule (new weapons first, then ranks of weapons with their relic, then relics). Weapons are modelled by kind; the names the script prints are stand-ins, not the authored weapons. The campaign plays the 80 levels in order as the expected rider, spending 75% of gold earned before each attempt.
+What it is: `game-plan/model/balance_model.py` simulates one rider in one level, one second at a time, many times with different random seeds. Each second the director adds enemies; the rider's build deals damage to them (crowd DPS limited by how many are near, single-target DPS on elites and bosses); enemies try to touch or hit the rider and he dodges a fixed share (contact 80%, attacks with a tell 85%, whether a ground mark or a regular's wind-up alone gives the warning (LR467 (2)), boss attacks 86%, lord attacks 88%); kills drop experience that gives cards; chests give ranks and gold; food heals. Cards are chosen by a simple rule (new weapons first, then ranks of weapons with their relic, then relics). Weapons are modelled by kind; the names the script prints are stand-ins, not the authored weapons. The campaign plays the 80 levels in order as the expected rider, spending 75% of gold earned before each attempt.
 
 What it is not: a game. It knows nothing about attack shapes, the ground, how a crowd moves, how readable a mark is, or how a person learns. A model is not play: what only real play can tell is UNKNOWN. That includes whether the game is fun, whether the dodge shares are right, how much better a real rider gets from land 1 to land 8, how a phone's smaller screen changes dodging, and whether a lord's fight feels fair. Every number here is a start for the play tests Brandon asked for.
 
 ### What the model assumes (LR90)
 
 - What the script reads: no file. Every setting is typed into the script's settings block by hand and printed back at the end of the output under Settings used. Section 11 lists the same values; the script does not read BALANCE.md, so a change in one must be typed into the other.
-- Model assumptions, typed in by hand and UNKNOWN until play, in one place: the dodge shares (contact 80% `dodge_contact`, marked attacks 85% `dodge_tell`, boss attacks 86% `dodge_boss`, lord attacks 88% `dodge_lord`); each kind's share on a boss (single 1.0, line 1.0, sweep 0.9, burst 0.8, orbit 0.6, field 1.0, chain 0.7; section 3, LR82); the share of a fight a boss or lord is open (`open_time_share_boss` 0.18 and the lord shares by land); the land rule damage shares (section 5); the efficiencies (`crowd_eff` 0.7, `boss_eff` 0.8, `elite_eff` 0.55); the share of loot runners caught (`loot_catch_share` 0.7); the card choice rule and the 75% spend rule.
+- Model assumptions, typed in by hand and UNKNOWN until play, in one place: the dodge shares (contact 80% `dodge_contact`, attacks with a tell 85% `dodge_tell` (marked, or for a regular's close strike or shot warned by the wind-up alone, LR467 (2)), boss attacks 86% `dodge_boss`, lord attacks 88% `dodge_lord`); each kind's share on a boss (single 1.0, line 1.0, sweep 0.9, burst 0.8, orbit 0.6, field 1.0, chain 0.7; section 3, LR82); the share of a fight a boss or lord is open (`open_time_share_boss` 0.18 and the lord shares by land); the land rule damage shares (section 5); the efficiencies (`crowd_eff` 0.7, `boss_eff` 0.8, `elite_eff` 0.55); the share of loot runners caught (`loot_catch_share` 0.7); the card choice rule and the 75% spend rule.
 - Per-caller damage is not in the model at all: every boss fight of a land is one pooled fight and every lord fight is its land's pooled lord fight, so any per-caller figure is UNKNOWN (LR89).
 - MEASURED in this file means a figure the script computes from those rows, nothing more (LR90).
 - What the model does not test: attack shapes, the ground, how a crowd moves, how readable a mark is, how a person learns, per-caller fight damage, Runner spill gold (section 11) and Runner escapes, and whether it is fun.
@@ -975,7 +975,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `loot_catch_share` | 0.7 | Model only: share of gold runners caught. |
 | `ev_min_gap_s`, `ev_boss_clear_s` | 20, 20 | Spacing of events from each other and from a boss warning. |
 | `contact_rate`, `crowd_ref` | 0.0016, 180 | Model only: touch attempts per alive enemy per second, rising with crowding. |
-| `special_rate` | 0.0030 | Model only: marked attacks per special enemy per second. |
+| `special_rate` | 0.0030 | Model only: attacks with a tell per special enemy per second. A regular's close strike or shot has no ground mark and its wind-up is the warning, with the same tell length, so the rate does not move and the model needs no new run (LR467 (2), LR467 (3)). |
 | `boss_attack_every_s`, `lord_attack_every_s`, `lord_attack_every_s_land8` | 3.0, 3.2, 2.85 | Model only: how often a boss or lord attack can land; lords quicken in even steps from land 1 to land 8 (LR40). |
 | `dodge_contact`, `dodge_tell`, `dodge_boss`, `dodge_lord` | 0.80, 0.85, 0.86, 0.88 | Model only: the test rider's skill. |
 | `food_every_s`, `food_heal` | 70, 30 | Food pickups. |
@@ -1028,6 +1028,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `open_time_share_boss`, `open_time_share_lord` | 0.18; 0.133, 0.110, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074 by land | Model only: share of a fight the boss or lord is open. The lord shares are the lords file's averages over its three phases; the boss share is a model assumption (UNKNOWN until the bosses file reports it). |
 | `bombardier.self_blast_share` | 0.06 | Share of its health a Bombardier loses to its own blast (not modelled). |
 | `warlord.banner_guard_share` | 0.35 | Damage guards near the Warlord's banner do not take (not modelled). |
+| `warlord.muster.gap_offset_L` | 2.5 | Bosses file: how far along the Muster Line's row the centre of its gap lies from the rider's ground point at lock; 0 gives the card as it stood (LR471 (5)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `boss_kill_proc_every_share`, `boss_crowd_count` | 0.04, 5 | The bosses file's other two D14 rules, as numbers (not modelled). A chain or bounce weapon on a lone target follows each weapon's `lone_return_total_share` in `BALANCE-weapons.md` (LR78); `boss_chain_rehit_share` is removed. |
 | `lord_hit_grace_s` | 0.75 | The lords file's own hit grace. Mirror: the owner is `ENEMIES-lords.md`, and the value matches it. |
 | `lord_phases` | 3 | Lord phases (LR41); the gates are the lords file's `lord_three_phase_gate_first_share` and `lord_three_phase_gate_second_share`. |
@@ -1057,6 +1058,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `victory_settle_s` | 1.2 | The fly-in of the last gems and coins before Victory shows (the exact rules' F4). |
 | `export_code_format` | `DK1.<payload>.<check>` | Not a number: the exact rules' H8 owns it (base64url UTF-8 JSON without padding, CRC32C check); listed so every file has one name. Mirror: the owner is `GAME-PLAN-settings.md` and the exact rules' H8, and the value matches it. |
 | `show_mount_health_bar` | on | The thin health bar under the mount, on by default, with a switch (LR10). Mirror: the owner is `GAME-PLAN-settings.md`, and the value matches it. |
+| `mark_state` | `live` or `preview` | Not a number: the painter's name for how a danger mark is drawn. A preview is the later mark's outline alone, at the footprint it will have when live, drawn in separate dashes, with no wash, no solid edge and no front; a mark shown only as a preview does not close floor on an earlier beat (LR471 (2)). Listed so every file has one name (LR471 (14) point 4). Mirror: the owner is `GAME-PLAN-settings.md` (Danger marks in colour), and the value matches it. |
 | Keeper of the Bestiary (roster count, no setting key) | 176 body IDs | Not a setting: the catalogue derives the count from the roster (80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords; LR65). Mirror: the owner is `GAME-PLAN-catalogue.md`, and the count matches it. |
 | `boss_rest_by_land_s` | 0.80, 0.764, 0.729, 0.693, 0.657, 0.621, 0.586, 0.55 by land | Owner the bosses file (LR64): the rest between a boss's attacks, even steps. The model shortens its boss attack cycle (3.0 s in land 1) by the same amount. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `coin`, `pouch`, `purse` (coin sizes) | 1, 10, 50 | The only coin sizes, times the land factor; there is no 5 gold coin. There is no default Runner spill (LR91): each Runner card sets its own spill with `<runner>.spill.pouches` and `<runner>.spill.coins`, dropped each time the Runner loses a fifth of its health (`runner.spill_every_share`, owned by `ENEMIES-bosses.md`). The cards' values are in the appendix below. A card may change the mix, never `runner.trail_gold_cap` (LR63). The model does not count spilled Runner gold: it pays every boss, a Runner too, the same boss gold pile (`boss_gold_pile` 40 times the land factor), and adds 0 for spill, so the campaign gold totals leave out up to 120 gold times the land factor per Runner fight. |
@@ -1067,6 +1069,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `war_chest_odds` | 3 items 85%, 5 items 15% | A caught Runner's war chest: 3 or 5 items, never 1, plus `war_chest_gold` (LR66). |
 | `runner.dread_chest` | 5 | Items in the stronger Runner's chest, always 5 (LR66). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `runner.trail_gold_cap` | 120 | Most gold a Runner fight can spill as coins, times the land factor. |
+| `runner.caltrop.spacing_L` | 1.2 | Bosses file: centre to centre between the five Landing rings of the Runner's Caltrop Spill, which touch rim to rim, a line 6.0 L long (LR471 (7) point 3). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `status_bleed_*`, `status_burn_*`, `status_chill_*`, `status_freeze_*`, `status_shock_*`, `status_smite_bonus`, `status_rot_*`, `snare_root_s` | no value here | Owner `BALANCE-build.md` (its status table and LR80): every status time, stack count, slow, bonus and root time is set there and only there (LR81). Per-rank root overrides are `w_snares_root_s` in `BALANCE-weapons.md`. The balance model does not use any of them: status damage sits inside each weapon's DPS budget. |
 | Status and crowd control on elites | no value here | Pointer only: how long Chill, Freeze, push and root last on a named elite is the named elite row of the LR67 table in `BALANCE-build.md` (0.50 x duration there, under `boss_freeze_resistance`). This file sets no key of its own for it; the name `elite_cc_share` is retired here (LR81). The model does not use it. |
 | `achievement_all_lines_count` | 6 | Lines at stage 3 in one run for All Six Ablaze (D42). This file owns it; `BALANCE-build.md` lists the same value. |
@@ -1074,9 +1077,13 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `bridge_width_L`, `courtyard_size_L` | 22.0, 36.0 | Owner `game-plan/BALANCE-feel.md`; mirrored here for the systems file. |
 | `touch_stick_deadzone`, `gamepad_deadzone`, comfort defaults | `game-plan/BALANCE-feel.md` | Owner the feel file (and `GAME-PLAN-settings.md` for the switches); no value here. |
 | `boss_entry_min_L`, `boss_reach_margin_s`, `boss_arena_slide_keep_inside_L` | 4, 0.3, 2 | Bosses file: entry distance, reach margin, arena slide (not modelled). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+| `boss_safe_gap_L` | 2.1 | Bosses file: the least width of a way out between two danger marks, measured between the cards' shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+| `EscapeGap` | 2.1 | The regulars' file's name for the same width, between two damage shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-behaviours.md`, and the value matches it. |
+| `way_out_solid_L` | 1.63 | The least width of a way out between a damage shape and a solid (a wall, a pillar, a ring wall, a body that blocks): 1.16 plus one 0.47 L paint outset (LR458, named by LR471 (10)). Not modelled. Mirror: `ENEMIES-bosses.md` and `ENEMIES-behaviours.md` state it, and the value matches them. |
+| `way_out_clear_L` | 1.16 | The least width of a way out between two solids, and the floor neither painted nor solid that each of the other widths leaves: wider than the rider's own picture (LR458, LR471 (10)). Not modelled. Mirror: `ENEMIES-bosses.md` and `ENEMIES-behaviours.md` state it, and the value matches them. |
 | `boss_tell_pose_every_s`, `boss_tell_pose_min`, `boss_max_still_s`, `boss_leading_edge_L` | 0.35, 3, 0.25, 1 | Bosses file: poses per tell, longest still hold, leading edge (LR39). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it (`boss_leading_edge_L` is also listed in `BALANCE-feel.md`). |
 | `boss_entry_key_s`, `boss_flinch_s` | 0.25, 0.18 | Bosses file: seconds per entry key and the flinch (LR108). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
-| `marksman.wall.fan_deg`, `marksman.wall.slots`, `marksman.wall.gap_L` | 120, 12, 1.6 | Bosses file: the Marksman's wall. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+| `marksman.wall.fan_deg`, `marksman.wall.slots`, `marksman.wall.gap_L`, `marksman.wall.gap_lines_over`, `marksman.wall.gap_fit_min_range_L` | 120, 12, 2.1, 2, 2.5 | Bosses file: the Marksman's wall. The one gap is at least 2.1 L clear at the rider's distance and lies two lines over from the rider; the two lines beyond it swing outward no farther than the fit for a rider at 2.5 L (LR471 (4)). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `breaker.quake.gap_offset_deg`, `skylord.cross.angle_deg` | 90, 90 | Bosses file. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `warchief.standard_topple_share` | 0.06 | Share of the Skull-Banner Warchief's health the standard must take before it topples. This file owns it; the Keep card reads it from here. Not modelled. |
 | `wolfmother.hunt.tell_s`, `breaker.wall_stun_s`, `runner.opening_s`, `skylord.block_life_s` | 0.9, 1.8, 1.5, 6.0 | Boss kit and card settings (not modelled). Mirror: the owners are `ENEMIES-bosses.md` and `boss-cards/LA2-blackwood-weald.md` (the hunt tell), and the values match them. |
@@ -1086,7 +1093,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 
 ### Appendix: per-boss card settings by land
 
-Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this file mirrors the start values exactly as the cards write them (PROPOSAL), and a card that changes a value wins (LR81). One row per setting, 190 in all, read from the eight current card files (LR51, LR63, LR73). The table is regenerated by script from `game-plan/boss-cards/LA*.md` (R3): 190 land and setting pairs in the cards, 190 rows here. The role kit values shared across lands (`runner.escape_s` and the other `runner.*` rows, `bombardier.self_blast_share`, `warlord.banner_guard_share`, `breaker.wall_stun_s`, `breaker.quake.gap_offset_deg`, `skylord.block_life_s`, `skylord.cross.angle_deg`, `marksman.wall.*`) and `warchief.standard_topple_share` are in the table above, not repeated here.
+Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this file mirrors the start values exactly as the cards write them (PROPOSAL), and a card that changes a value wins (LR81). One row per setting, 194 in all, read from the eight current card files (LR51, LR63, LR73). The table is regenerated by script from `game-plan/boss-cards/LA*.md` (R3): 194 land and setting pairs in the cards, 194 rows here. Read with LR471 of Nov 30, 2026: four of the rows are sizes LR471 gave where a card had none (`owl.feather.bank_step_deg`, LR471 (7) point 1; `ferryman.pocket_ring_L`, LR471 (8) point 3; `ettin.chunk.dist_L`, LR471 (8) point 4; `hierarch.post_offset_L`, LR471 (9) point 4), and `boggart.lee_width_L` is 2.1 L (LR471 (9) point 1). The role kit values shared across lands (`runner.escape_s` and the other `runner.*` rows, `bombardier.self_blast_share`, `warlord.banner_guard_share`, `warlord.muster.gap_offset_L` (LR471 (5)), `breaker.wall_stun_s`, `breaker.quake.gap_offset_deg`, `skylord.block_life_s`, `skylord.cross.angle_deg`, `marksman.wall.*`) and `warchief.standard_topple_share` are in the table above, not repeated here.
 
 | Land | Setting | Start value |
 |---|---|---|
@@ -1124,6 +1131,7 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 2 Blackwood Weald | `owl.feather.travel_s` | 0.3 s |
 | 2 Blackwood Weald | `owl.feather.counter_s` | 0.60 s |
 | 2 Blackwood Weald | `owl.feather.open_s` | 1.6 s |
+| 2 Blackwood Weald | `owl.feather.bank_step_deg` | 23 |
 | 2 Blackwood Weald | `wolfmother.hunt.tell_s` | 0.9 s |
 | 2 Blackwood Weald | `wolfmother.hunt.max_wolves` | 2 |
 | 2 Blackwood Weald | `wolfmother.hunt.open_s` | 1.6 s |
@@ -1145,6 +1153,7 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 3 Blighted Mire | `ferryman.pocket_count` | 3 |
 | 3 Blighted Mire | `ferryman.pocket_tell_s` | 1.0 s |
 | 3 Blighted Mire | `ferryman.pocket_radius_L` | 1.4 L |
+| 3 Blighted Mire | `ferryman.pocket_ring_L` | 2.9 L |
 | 3 Blighted Mire | `ferryman.pocket_beat_s` | 0.15 s |
 | 3 Blighted Mire | `ferryman.pocket_open_s` | 1.8 s |
 | 3 Blighted Mire | `queen.meal.cone_L` | 2.4 L |
@@ -1194,6 +1203,7 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 4 Scorched Wastes | `goldthief.sledge_thump.coins` | 5 |
 | 5 Frostpeak Pass | `ettin.blind_hold_s` | 1.5 |
 | 5 Frostpeak Pass | `ettin.quarrel_open_s` | 1.8 |
+| 5 Frostpeak Pass | `ettin.chunk.dist_L` | 3.5 L |
 | 5 Frostpeak Pass | `marksman.keep_L` | 4.5 |
 | 5 Frostpeak Pass | `frostbow.shard_tell_s` | 0.90 s |
 | 5 Frostpeak Pass | `frostbow.rebound_stun_s` | 1.6 |
@@ -1231,7 +1241,7 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 6 Ashen Citadel | `tithe_rider.spill.coins` | 5 |
 | 6 Ashen Citadel | `tithe_rider.trail_puddle.coins` | 1 |
 | 6 Ashen Citadel | `tithe_rider.whip.coins` | 5 |
-| 7 Gloaming Glade | `boggart.lee_width_L` | 1.5 L |
+| 7 Gloaming Glade | `boggart.lee_width_L` | 2.1 L |
 | 7 Gloaming Glade | `boggart.tantrum_open_s` | 1.5 s |
 | 7 Gloaming Glade | `courtier.lure_bulge_L` | 1.0 L |
 | 7 Gloaming Glade | `marksman.burst.line_shape` | arc |
@@ -1272,6 +1282,7 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 8 Highdawn Terrace | `seraph.guard_range_L` | 1.2 L |
 | 8 Highdawn Terrace | `seraph.reach_open_s` | 2.0 s |
 | 8 Highdawn Terrace | `hierarch.square_L` | 3.0 L |
+| 8 Highdawn Terrace | `hierarch.post_offset_L` | 0.75 L |
 | 8 Highdawn Terrace | `hierarch.align_every_s` | 5.0 s |
 | 8 Highdawn Terrace | `hierarch.inside_L` | 1.5 L |
 | 8 Highdawn Terrace | `hierarch.broken_open_s` | 2.0 s |
