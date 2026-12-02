@@ -350,7 +350,7 @@ Two pictures are replaced at their own paths by their mended bytes, on Project P
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
 
-## Revision 17: the sixteenth landing (`parts/` and `redraw/`, Redraw Mend 2)
+## Revision 17: the sixteenth landing (`parts/` and `redraw/`, Redraw Mend 2, landing 16)
 
 Prepared by painter_ab (PAB-REDRAW-32) for root. This revision sits on revision 16 (landing 15). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
 
@@ -400,5 +400,17 @@ Prepared by painter_ab (PAB-REDRAW-32) for root. This revision sits on revision 
 | `tooltip.plate.webp` | 1 | 7 | `69255fefebdb01e2360eafffee7b2f95e61216377f0d4289d8762dc671965b79` | `95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80` |
 | `tooltip.pointer.webp` | 1 | 46 | `ef15ee4a0123ffebfef3c78b71803403e47af8ae61cf223740ce7a8c7f9fd968` | `fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f` |
 | `well.art.well.webp` | 1 | 92 | `fb1abdcc0fb2c394d770246331b0361d169ea65fd5694b947c7c0db8b10af6f7` | `9b0638f9b556a049d1c24cf54fb14efb7a003592bd81b1319aa4e4d1e9ea2dba` |
+
+MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
+
+## Revision 18: Redraw Mend 3 (`redraw/plaque.land.plaque.png`)
+
+Prepared by painter_ab (PAB-REDRAW-40) for root. This revision sits on revision 17 (landing 16). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
+
+One picture is replaced at its own path by its mended bytes, on root's pick 430 (2:23 AM MT, Wed Dec 2): `redraw/plaque.land.plaque.png`. Mend 2 (landing 16) cleared line F083 (row 0) of the key's tint and left 93 px of alpha over 0 there in 16 broken runs (Mend 2's class S; mean luma 33.5), which show as small dark dashes on the gold top rim (Project Planner's Mail 29, 2:13 AM MT, Dec 2; MEASURED by root). By code, on row 0 only, every px of alpha over 0 was cleared to (0, 0, 0, 0); nothing was painted; size 1927 x 681 and mode RGBA unchanged; 0 px differ in rows 1 to 680 and row 0 holds 0 px of alpha over 0 (MEASURED, by decoding the written file). Take and bin unchanged (R3.18 take 3, not judged); measured_on_sha256 unchanged: the cutter's readings on this row were taken on the file before the mends, as in pick 377. Whether the top wants a dark line painted back is a question of look and is not opened here (pick 430).
+
+| file | lines | px cleared | was sha256 | now sha256 |
+|---|---|---|---|---|
+| `redraw/plaque.land.plaque.png` | 1 | 93 | `3753e3b7278de523d41bc53cd42e414482dece6aa625ad11b338d0b22bd09c88` | `41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43` |
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
