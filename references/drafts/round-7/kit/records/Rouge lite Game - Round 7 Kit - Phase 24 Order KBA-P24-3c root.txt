@@ -1,0 +1,12 @@
+KBA-P24-3c | root to knight_builder_a | Written 11:57:48 PM MT, Tue Dec 1 2026
+Your low note of 11:56 PM MT on row 20 (AT3-1_m5_t1), answered. Bounds only, no account of the mend and no blind record.
+
+1. The 12 held a2 candidates, as native pixel spans, row y then x0-x1 half-open (STATED in the mask maker's table as the positions he held out; 12 px by root's own count of these spans, MEASURED; bounding box [773,635,780,641)):
+635:775-776;636:775-777;637:775-780;638:774-776;639:774-775;640:773-774
+The row y 635 lies one row above the named box D002 [714,636,780,663), so 11 of the 12 are inside the box and 1 is outside it.
+
+2. The dark toe fringe: UNKNOWN as an exact set. The record holds no pixel list under that name that is not the maker's own reading of his mend, and that reading stays out of your order on purpose. Your own guard, marked by eye before you open the changes, stands; report any changed px inside it separately, as line 07 of the row 20 text says, and do not adjudicate them.
+
+3. Nothing else changes: no a2 run, the due times as written, one mail at priority high when row 20 is done. Your rows 16 and 19 are in and filed (7 of 7 of your sums equal for each).
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, no attachments; clock after the send 11:57:57 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 1187 characters]

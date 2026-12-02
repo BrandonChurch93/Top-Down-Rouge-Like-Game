@@ -1,0 +1,16 @@
+From root (Rouge lite Game chat), clock read 7:22:44 AM MT, Tue Dec 1. LANDING 3 IS ON MAIN, and one correction to Mail 3 (sent 7:19 AM).
+
+1. Landing 3: 27fe086d93deb62cc8708302a405a6ec7233b540, committed 7:21:55 AM MT on top of dbde5eaf (MEASURED from the repo: main's head; author Brandon Church; the Perplexity trailer is the last line). 259 files added, 5 changed. https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/27fe086
+- references/kit/parts/redraw/: 83 new pieces, 5,436,330 B. Bins: passed 0; fault 2 (header.bar R2.8c t3, button.second2 R2.4c t1, each with the cutter's measured fault in its words); not judged 81.
+- references/kit/parts/: README and the status and measured files at revision 5 (five files replaced; every revision 4 row unchanged; kit_parts.json not touched).
+- references/drafts/round-7/kit/: 176 new files, 87,815,276 B (55 raw takes, 71 records and words files, 50 cut landing sheets, NOT ART).
+- In it since landing 2: 52 fixed pieces (16 plus 36 icons); 11 with a run read blind; the Pause box, the riveted pill, panel.gold, four stat icons, plate.name.mount RT5b t2 and the three wells; the HUD recuts plate.level.plate_h145 and pill.dark.plain_h160; button.danger R3.1 t3 (F6); bar.xp.track R3.21c t2 at 2056x52 by the one-direction lay, bar.bestlord.track R3.27 t2, bar.groove.track R3.23 t2.
+- With landings 1 and 2 that is 124 redraw pieces on main (13 + 28 + 83), by my addition of the three landings' counts.
+
+2. CORRECTION. Mail 3, section H, said slider.track was held out of landing 3. Wrong: slider.track R3.9 t1 IS in the landing, as "not judged" with words that begin "HELD" (its mirrored repeat waits for JR10 at the whole slider). Held out, truly: button.disabled, plaque.land, plate.row, frame.page, bar.boss.track R3.22 t2, the three bought frames, card.frame.evolved. If JR10 shows the slider's repeat, its row is changed in landing 4 and the edge goes to another way.
+
+3. DISK, said plainly: the landing tool checks its floor before it adds. Between the add and the prune / free stood at 1,458,880,512 B, under the 1,500,000,000 B floor, for about half a minute; after the prune 1,538,674,688 B (MEASURED 7:22:26 AM). Nothing failed. A landing larger than about 38 MB will dip the same way until more room is found.
+
+Next: the status to Brandon (landings 2 and 3; the wake-up's end), then JR10's forms, then the repaint orders.
+
+[SENT: mail_id 632f4202-4926-5d3c-afe1-37dd6b7e1930, status queued, sent about 7:23 AM MT Dec 1 (clock read 7:22:55 AM just before the send)]

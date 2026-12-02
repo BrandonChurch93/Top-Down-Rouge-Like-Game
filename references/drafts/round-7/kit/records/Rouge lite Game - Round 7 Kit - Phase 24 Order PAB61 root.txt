@@ -1,0 +1,21 @@
+PAB61 | root to painter_ab | Written 9:19:41 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB61 received" at priority high.
+
+PAB60 is taken as handed in: Job 1 (r6/kit/out/pab60/KIT-NEXT-THREE-FACTS.md) was used in the three makers' orders, and Job 2's C8 (29 agree, 3 differ, 6 cannot be told) waits on a ruling of root's that follows this check.
+
+ONE JOB. The second hand's check of painter_cd's PCD47 (r6/marks/out/pcd47/: PHASE24-PATH-3.tsv and .md, TELL-KEY-LAYS-FACTS.tsv, MATTE-HANDS.tsv, build_facts.py). You did not make it. Root rules from these three tables next (the next reader of six mattes; what becomes of ten checked Tell Key lays; three admissions; five paint routings), so every cell root will lean on is opened by you first. His order is r6/marks/briefs/dec01_p24/PCD47_sent.txt; root's picks 392, 393, 395 and 396 are in r6/kit/ROOT-PICKS-376-ON.md. Prove each check first on a made-up fault that it must catch.
+- D1. No file of PCD43, PCD44, PCD45 or PCD46 is changed (bytes and sha256 against your own earlier records).
+- D2. PHASE24-PATH-3.tsv against PHASE24-PATH-2.tsv: which rows differ, in which columns; is every difference one that parts 1a to 1e of his order asked for, and does his new column say what and why. The counts at the top of the .md against the file (82 rows; 70 primary; 16 UNKNOWN among the primary).
+- D3. Part 1b, all of it and not a sample: every cited file and line in all 82 rows (he counts 528 references in five columns): does the line exist, and does it name the row's still, moment or tile. List every one that does not.
+- D4. Part 1a: your own search of PCD43 for each of the twelve identities; do you find what he found (eleven with no PCD43 row; AT184-1 W3 at PCD43 line 117).
+- D5. Parts 1c, 1d and 1e against picks 392, 393 and 396, word against word: does each row say what the pick says and no more.
+- D6. TELL-KEY-LAYS-FACTS.tsv, each of its ten rows: the bytes and sha256 of both files he names, by your own code; "same bytes" yes or no; where they differ, your own count of the pixels that differ and where; each cited file and line for who made the lay, who checked it, which builds showed it and whether a status showed it to Brandon. Pictures are opened by code only; you judge no look.
+- D7. MATTE-HANDS.tsv, each of its six rows: every cited file and line opened; does it say what his cell says of who made the mask and who read it. Then, for each of the six, your own list from the records of every helper who has made, read or seen that still's mask or matte, and so the list of hands that have done none of the three. Root names the next reader from your list.
+- D8. For root's eight other owed rulings (admission, his rows 2, 11 and 12; paint routing, his rows 23 to 26 and 28): open the lines he cites in those rows and say, one line each, what the record asks root to decide. You propose no ruling.
+Write r6/marks/out/pab61/PCD47-CHECK.md and .tsv, with a first line of the form "N of M checks clean; K not clean; J not judged". "Clean" is a word on the record; it approves nothing. No seat's answer, score, key or control goes into any file.
+
+Keep the workspace disk small: text only, under 1,000,000 B in all; nothing under game/ is opened.
+
+Hand in by 9:50 PM MT, Tue Dec 1: the files' bytes and sha256, the first line, each check's result in one line, the D7 lists, and what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_ab at priority high; no attachments; clock after the send 9:20:09 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 3496 characters]

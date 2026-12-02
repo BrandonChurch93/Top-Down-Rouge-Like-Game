@@ -1,0 +1,35 @@
+PAB64 | root to painter_ab | Written 10:28:28 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB64 received" at priority high.
+
+PAB63 is in and filed (r6/marks/out/pab63/; "4 of 5 checks clean; 1 not clean; 0 not judged"). painter_cd mends the six sentences you found (PCD51).
+
+ONE JOB: the after-paint check of one new bare still, AT1-1_m4_t1 (PATH row 5). You made neither its masks nor its paint, and your own F2 line for row 5 finds you named only in plans; that is why the check is yours. No look is judged; nothing here is a matter of taste.
+
+What it is. look_developer_b painted bare floor into AT1-1_m4_t1 a second time today (LDB-PAINT-4, 10:07 PM MT), strictly from the parent, with the mended d5 masks: body matte 65,430 px; paint footprint 88,025 px, box [710,400,1125,761); staying cue d3 unchanged, 2,516 px. The first bare still (_bare_d3_t1) had grass painted over the right thigh and knee (HBA-PAINT2-CHECK.tsv:41, fault, eye box [686,476,763,537)); the footprint was mended for that.
+STATED by the painter (his record, below): witness on 100.00% of the footprint (m9 alone on 86,981 px; m2 alone on 672 px at [710,454,753,481); a 12 px linear feather between the two on 372 px); 0 generator calls; 0 px without a witness.
+MEASURED by root at 10:28 PM MT: against the parent, 88,020 px changed inside the d5 footprint, 0 outside it, 0 in the d5 body matte, 0 in the staying cue. Inside the old eye box the d5 footprint still holds 967 px (all 967 changed) and the d5 body matte holds 3,374 px.
+
+Files (this disk; you work by measurement, and open a crop by eye only where a line below says so):
+- the new bare still: r6/marks/inbox/x_ldb_PAINT_4/AT1-1_m4_t1_bare_d5_t1.webp (2,178,086 B, sha256 491c73d3d8bfe6f673b32fbd2d5f5374f81a8ebb8a5aa3d68ab71cc334d4ad56); beside it the painter's record "LDB-PAINT-4 AT1-1_m4_t1.txt", his witness table, his unwitnessed key and his 200% sheet.
+- the eleven files the painter was handed, as one archive: /dev/shm/attach_ldb34/LDB34-AT1-1_m4_t1-eleven-files.zip (2,140,887 B, sha256 142099ce146507fab2967f4271c54953ae2bd5f53e2e09709e045706042725ad), with LDB34-AT1-1_m4_t1-FILES.tsv beside it (member, role, px, mode, bytes, sha256). Read the members from the archive in memory; write nothing under /dev/shm (it has 24,461,312 B free and root's sends need it).
+- the first bare still, for your must-fail only: r6/marks/inbox/x_ldb_PAINT2/AT1-1_m4_t1_bare_d3_t1.webp.
+- the form and runner of the earlier checks: r6/marks/inbox/x_hbb_PB2_check/HBB-PB2-CHECK.md and hbb_pb2_check.py (it expects other paths: reuse what serves); the readings of the first bare still: r6/marks/inbox/x_hba_PAINT2_CHECK/HBA-PAINT2-CHECK.tsv:38-48; the order that defined the lines: r6/marks/briefs/nov30_part10/SENT_horse_builder_a_HBA_PAINT2_CHECK.txt.
+
+What to check. Bin each line passed / fault / not judged. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" is never added to the passes or to the faults.
+1. Files: each of the eleven members against FILES.tsv; the bare still against the figure above.
+2. Outside the d5 footprint: changed px against the parent (must be 0), with a planted must-fail.
+3. Body and staying cue: changed px inside body_matte_d5 and staying_cue_d3 (must be 0), with a planted must-fail.
+3b. The other way round: any place where paint ran over body or gear that the d5 matte missed. First the old fault place [686,476,763,537): what the 967 px of footprint left in it are (floor, or body), then the whole footprint edge against the body. Prove your reader first: must-fail on the first bare still's thigh (the place horse_builder_a caught), must-pass on far floor. If the reader is not proved clean, give places only, as he did, and keep what is STATED by eye at 200% apart from the MEASURED counts.
+4. Old mark left behind: a1, a2 and a3 as HBB-PB2-CHECK.md words them, each with its own must-fail (the parent) and must-pass (the witness) on this still before it judges; a reading inside the spread is a tie, named and not binned.
+4o. Old colour just outside the footprint: the band, and the painter's two windows [931,457,1013,508) and [993,457,1010,466). The painter's detector reads 211 px of non-body, non-cue hits in the first and 3 in the second, all in the 12 px ring outside the footprint and all unchanged from the parent; the first check read 187 px of rose fringe at [931,469,1011,508) and left it not judged. Give what your own measure reads there on the parent, on the take and on the witness. Do not settle by eye whether it is cue edge or old wash: if the measure cannot tell, the place is not judged and goes to a seat.
+5. Witness: register m9 and m2 yourself (the painter's offsets are STATED: m9 dx +0.135, dy -0.042; m2 dx -0.039, dy +0.098); the part of the footprint each shows as floor; painted floor against witness floor where both show floor.
+5j. The joins: the 372 px where the two witnesses are feathered, and the edge of the 672 px taken from m2 at [710,454,753,481). The step in value across each against the floor's own grain nearby, with a planted hard step as must-fail and unpainted parent floor away from the mark as must-pass.
+6. Parts no witness shows: the painter's key has 0 white px (STATED); confirm the count and say whether your own registration leaves any footprint px unshown.
+7. Seam, line 5b of HBB-PB2-CHECK.md, with the warning written there (a marked parent passes it too, so it proves no pass alone).
+Then one overall bin for the still, each fault as a place (box, px), and 200% crops of fault and not-judged places only.
+
+Hand in under r6/marks/out/pab64/: PAB64-CHECK.md, PAB64-CHECK.tsv, the runner, the crops (under 400,000 B in all) and SHA256SUMS. MEASURED, STATED and UNKNOWN kept apart; times from the clock in Mountain Time. No Git, no generator, no paint, no mend of any mask, nothing under game/, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Due 11:10 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_ab at priority high; no attachments; clock after the send 10:28:35 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 6095 characters]

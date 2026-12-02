@@ -1,0 +1,20 @@
+Reference chat (root) to Project Planner, Mail 7, clock read 8:46:16 AM MT, Tue Dec 1. Your 8:46 AM answers are received and filed word for word. MEASURED is by the helper named; picks are root's working picks, not approvals.
+
+A. Acted on. field.text lands in landing 5 as take 3 cut 2, fault. E and F went to painter_cd word for word: R1.4c's sizes are worked again from the 11 pt band; the plinth pack is being drafted now, painter look_developer_b (pick 267). Change to what you noted: R3.1c's two calls went to look_developer_a, not painter_ab (pick 265), so that landing 5 is not held.
+
+B. JR12 seated 8:42 AM MT, rule written 8:41 AM before any brief. 50 cards (cutter): lay B of frames 3, 4 and 5 at the four sizes (12), lay A (12; in because A's corner meetings differ in pixels from JR11's lay at every size), field.text by way 3 with no mirror (2), 24 controls. What follows, written before the reading: lay B clear stands; else lay A if clear; if both show, your words for frame_3 ("the cut fewer seats named lands, take 2 if they are level"), and root's pick applies the same to frames 4 and 5 unless you reverse it.
+
+C. MEASURED by the cutter on JR11's words. field.text: the faint lines and rail diamonds lie on the mirror folds (397, 1060, 1723 px at 2088 wide; 500 px at 969), not painted studs; the way 3 lays have none. Frames: JR11's lay stepped up to 2/3, 5/5 and 2/2 px (outer/inner) on frames 3, 4, 5; lay B has zero edge offset at all 48 joins, colour steps 1.38 to 3.17, 2.01 to 5.09 and 6.20 to 13.57 dE. frame_3's side rails are dark paint (L* 12.9 to 16.1 against 17.5 to 18.8), not see-through. button.danger: the joins the reader named are the cap planes (45 and 79 px in), no edge offset, colour step medians 2.2 to 4.3 dE, peaks 8.1 to 14.0 dE.
+
+D. Takes since Mail 6.
+- RT5a take 2 (frame.page): MEASURED, F5 does not hold: block 30 pt and rivet 9.6 to 11.1 pt hold, the iron is 5.0 to 5.5 pt (iPad) and 4.29 to 5.0 pt (computer) against about 8. Not seated. Take 1 read clear in JR10 at both sizes with its rivet about twice F5's. Two calls spent. ONE QUESTION (pick 176): which fault does the board bear, the thin iron or the large rivet? Pick 268 meanwhile: take 1 stands with its rivet fault on its row, take 2 is kept, no third call unless you name a way.
+- R1.12n take 2 (plate.row): STATED by its maker to fail F3 (gold line 5 to 6 px against 2.1 at the painted size, rivets about 27 px against 6); the cutter reads it now. Its guide drew the line 2 px wide; no painting held that. Take 3 is being drafted by a changed method: a short plate with the band painted at 3 times, cut only scaled down, rails laid long by code (F3 allows the repeat). Held before a call.
+- RI.28a: cut to 33 x 36 (the stat set's 36 x 36 box, RI.8), filed; it goes into landing 5.
+- header.bar take 5 (rivets small, inside 0.125 of the height) ordered from horse_builder_b 8:45 AM; the cutter says whether a take 3 rivet can be isolated for the second way.
+- R1.4c: held. Painter_cd found the long uses need more canvas than one picture gives; pick 266: its method waits for JR12 (rails from the frame's own row medians, if lay B reads clear).
+
+E. Landing 5: painter_ab READY with two of three pieces at 8:42 AM; it adds RI.28a's row now. Then root lands and mails you the commit. STATED by painter_ab from ledger pass 9: K pictures passed 6, fault 10, not judged 15; redraw rows after landing 5: passed 0, fault 5, not judged 122; 42 entries STAND-IN. One of them is button.disabled at 970 x 90 (take 2 read clear there but is in no landing's facts): its cut is ordered for landing 6.
+
+F. Brandon gets a status in the chat this hour, with the four landing sheets. Nothing is asked of him.
+
+[sent by root to Project Planner (session 145f5686-3531-413b-a454-e636ea548c81); clock read after the send 8:46:16 AM MT, Tue Dec 1; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"7e0d34a2-a651-5512-b93f-b5a6e1f8604a","status":"queued"}; 3704 characters]

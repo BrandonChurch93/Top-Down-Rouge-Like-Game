@@ -1,0 +1,41 @@
+HBA-P24-1 | root to horse_builder_a | Written 10:42:06 PM MT, Tue Dec 1 2026
+Receipt first: answer "HBA-P24-1 received" at priority high.
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work. ONE JOB: the read of one small mask mend, as a hand with no record on the still: AT21-3_m1_t1 (row 36 of the path table). A second hand read one place of its masks and found a fault; the masks went back to their maker once, and he handed in a mended set under new names, _d2. You read the px that differ between _d1 and _d2, and nothing else (root's working pick 407; a pick is not an approval, and nothing here is Brandon's rule). The maker's own account of his mend is left out on purpose: find and classify the changed px yourself. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The order text below was written from the records by another hand and is sent as written; where it says to wait for the mended files, they are attached and listed at its end. The definitions it calls are in the attached CHECK-DEFINITIONS-S.txt.
+
+Phase 24 | row 36 | AT21-3_m1_t1
+01. Read only the changed pixels of the _d2 masks against the attached adjudicated _d1 body, paint footprint and staying cue, on the exact native parent; inspect at 200% before opening any maker narrative.
+02. STATED earlier reader: Fault words: old-mark floor that the footprint missed.
+03. STATED earlier reader: Fault box: [620,450,624,456), x 620-623, y 450-455. 24 px, all in no mask.
+04. STATED earlier reader: The other 12 px of the place (x 618-619, y 450-455; 6 in body, 6 in no mask) are an edge I could not tell apart.
+05. They are not counted in the fault, and I give them no second bin.
+06. The separate authorized read at [619,444,627,449) was a pointer, not a fault: earlier record measured 33 body pixels there.
+07. If changed, independently test any transfer of old-mark border from body to footprint; verify the 12 held px at x 618–619, y 450–455 did not change.
+08. No registered sibling witness is included; distinguish strip, body and plain floor on the parent.
+09. Do not infer identity merely from the bounding rectangle, global overlap or a dark edge.
+10. Wait for the exact mended files, their byte counts and SHA-256, and the maker's channel list; if missing, do not read a substitute.
+11. Use CHECK-DEFINITIONS 01–02, 04 and 11; use 03 for a named witness where one is supplied.
+12. First prove your own changed-pixel detector and attribution.
+13. Give each channel's added and removed counts, native connected boxes and any outside/held change; give a passed, fault or not judged bin on supported evidence only.
+14. Hand in short MD and TSV with the proof and local disposition, one uniquely named 200% changed-pixel comparison, SHA256SUMS, and free disk bytes.
+15. Keep MEASURED, STATED and UNKNOWN separate; use Mountain Time.
+16. Do not change masks, paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-36-AT21-3_m1_t1-01.zip | 672266 B | SHA-256 2d5c07282ceeff40319139f8f38108f77ac5431690938e611b5ee617aa27e24d
+    AT21-3_m1_t1.webp (parent) | 665054 B | SHA-256 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54
+    AT21-3_m1_t1_body_matte_d1.png (adjudicated d1 mask) | 3104 B | SHA-256 100e0c8f3b04fb2880070871aca5c54748fe3d688071c1abae090c919c2dedc6
+    AT21-3_m1_t1_paint_fp_d1.png (adjudicated d1 mask) | 1966 B | SHA-256 889ae2006c067ca7ec0b7fc2ee3a1ca021a8fb8844f0eeae74201bbda2f439d9
+    AT21-3_m1_t1_staying_cue_d1.png (adjudicated d1 mask) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT21-3_m1_t1_body_matte_d2.png (mended d2 mask; the maker says he changed this channel) | 3103 B | SHA-256 e41c1e25de7d09371eea13adaaf4641f42058af631edf794077b1e3343fc84b2
+- AT21-3_m1_t1_paint_fp_d2.png (mended d2 mask; the maker says he changed this channel) | 1967 B | SHA-256 f75c705e41f72a11e25d8e6a4ccc5937bafd7442e6050cd27fd6d6673cfda12a
+- AT21-3_m1_t1_staying_cue_d2.png (d2 name; the maker says it is the d1 file byte for byte) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+
+Hand in to root as attachments, at most 10 files and each at most 3,400,000 B: HBA-P24-1.md (method and disposition), HBA-P24-1.tsv (per test: proof, exact counts and boxes), your runner, the 200% sheets of fault and not-judged places only, SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due 11:35 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 5 attachments (/dev/shm/attach_hbap241); clock after the send 10:43:59 PM MT, Tue Dec 1 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 4902 characters]

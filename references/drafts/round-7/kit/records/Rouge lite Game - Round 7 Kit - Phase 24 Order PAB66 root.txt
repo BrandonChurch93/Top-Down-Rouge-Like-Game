@@ -1,0 +1,22 @@
+PAB66 | root to painter_ab | Written 11:44:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB66 received" at priority high.
+
+PAB65 is in and filed, both rows (each "not judged": passed 1, fault 0, not judged 3, tie 0 over 4 named lines). Their open lines go on to another measure and to blind seats; nothing more is asked of you on those two stills.
+
+ONE JOB in two steps, read-only, on the interface kit (Round 7), not on Phase 24: a second hand's own derivation of which painting stands for each of the nine K measures, made before you open the first hand's table, and then set beside it.
+Why. Project Planner's composer lays 32 kit pictures (his K measure record, commit 224b12a). The cutter asked him which installed pieces are the standing takes for the nine K that still owe a cutter's measure. His answer (Planner's words, not Brandon's): "Which of those is your standing take is your record, not mine. Your order PCD50 sets the two side by side; where they differ, name the piece and my composer loads the standing one." Root's answer is its working pick 412 (r6/kit/ROOT-PICKS-376-ON.md; a pick is not an approval), and it rests on one hand's table. Before it goes further it is checked by a hand that did not make it.
+
+STEP 1, before you open anything under r6/kit/out/pcd50/ and before you read pick 412. From the sources alone make r6/kit/out/pab66/K-STANDING-OWN.tsv, one row for each piece that the nine measures name (K02, K03, K06, K07, K17, K20, K21, K29, K30; a K that names two or three pieces has a row for each). The sources:
+- the cutter's make-ready note, which names the piece and take of each measure: r6/kit/out/root_r17/land/Rouge lite Game - Round 7 Kit Nine K Measures Make Ready Note Cutter KBA-REDRAW-48 record.txt (15,481 B);
+- root's table of the 32 pictures the composer lays, each byte for byte the file on main: r6/kit/out/root_pg/KBA55-32-SOURCES-ON-MAIN.tsv (9,006 B);
+- Planner's record as exported: /dev/shm/K-MEASURE_224b12a.md (192,315 B), and its members in /dev/shm/attach_kba55/;
+- root's records of what each file is: r6/kit/redraw/LEDGER.tsv (column filed_path), the kit pilot's records under r6/kit/, and the stage plans (r6/kit/STAGE-PLAN*.md and the STAGE-PLAN*.md files under r6/kit/out/).
+Per row: the take that the note names; that take's file, bytes and sha256 where you find it under r6/; the composer's source for the same piece (id, repo path, bytes, sha256), or "lays none"; the entry, take and landing that made the composer's source, by the ledger and a stage plan (file and line); and one of: same bytes; different bytes (another take, a later mend of the same take, or another entry: say which, with file and line); the composer lays no such piece; UNKNOWN (with the one missing fact). Put the sha256 of that tsv into your step 1 mail before you start step 2, so that the order of the two steps can be seen.
+STEP 2. Open r6/kit/out/pcd50/K-STANDING-BINDINGS.md (Table 2) and its .tsv, and pick 412. Make r6/kit/out/pab66/PAB66-CHECK.md: row by row, agree or differ (your cell, his cell, and the file and line that decides it); then pick 412, take by take (for example "K06 card.frame.default: R1.1 take 3"): right, wrong or not provable from the records, with file and line. Say plainly whether any piece the composer lays is not the newest landed take of its entry.
+Prove your equal-bytes test first on a made-up pair that must match and one that must not. Every cell is MEASURED by your own code, or STATED with file and line, or UNKNOWN. You judge no look, move no bin and call nothing approved.
+Not opened: game/; any path with seat, key, score, root_only or root_view in it; the files in r6/kit/redraw/inbox/KBA55/ whose names carry ROOT ONLY.
+Text only, under 400,000 B in all, under r6/kit/out/pab66/. Write nothing under /dev/shm (it has 22,138,880 B free and root's sends need it). No Git, no generator, nothing addressed to Brandon or to another helper.
+
+Due: step 1 by 12:40 AM MT and step 2 by 1:10 AM MT, Wed Dec 2. One mail to root at priority high for each step.
+
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 11:44:51 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 4040 characters]

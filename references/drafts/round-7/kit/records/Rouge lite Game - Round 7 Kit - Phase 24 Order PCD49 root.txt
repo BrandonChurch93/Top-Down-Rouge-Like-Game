@@ -1,0 +1,27 @@
+PCD49 | root to painter_cd | Written 9:49:24 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD49 received" at priority high.
+
+PCD48 is taken as handed in (r6/marks/out/pcd48/; 33 rows, 17 ready). painter_ab checks it now (PAB62, Job 2). His check of your PCD47 is in: r6/marks/out/pab61/PCD47-CHECK.md and .tsv ("5 of 10 checks clean; 3 not clean; 2 not judged").
+
+TWO JOBS, as NEW files under r6/marks/out/pcd49/. No file of PCD43 to PCD48 is edited.
+
+JOB 1 (short): the mend of PCD47 on the points PAB61 found not clean, as PHASE24-PATH-4.tsv and .md, TELL-KEY-LAYS-FACTS-2.tsv and MATTE-HANDS-2.tsv, each with a last column that says what changed and why (the file and line of his finding):
+- D3. Row 67 (AT184-1_W3_c) cites r6/marks/out/pcd14/PB-MATTE-READ-09.tsv:3, which is the AT22-5_m1_t1 read: the right line, or "no line names it". And part 1b asked that a rejected reference be marked, not removed: list the 210 you removed in a file of their own, REMOVED-REFERENCES.tsv (row, column, the reference, why it was rejected).
+- D5. Three phrases go past the picks' words: rows 69 to 71 ("supersedes the erroneous clause of pick 144"); rows 48, 50 and 53 (painter_cd as "who can do it"; "corrected take-2 mask"). Each cell says what the pick says and no more; where a cell comes from PATH-2 and not from the pick, it says so.
+- D6. The citations r6/STATE.md:397, 414 and 430 (no slot or tile named), M5c-READ-ME.md:12 (a blank line) and /dev/shm/pcd41/app.js:264-266 (AT184-1 W1 not named): the right lines, or "no line names it".
+- D7. Five of your 119 cited lines do not name the still (SENT_look_developer_b.txt:12; HBB-PB1-check.md:19 and 21, twice each, in row AT4-3_m1_t1): the right lines, or "no line names it".
+At the top of the .md: which of his points you take, and which you do not and why.
+
+JOB 2: the 17 ready rows of PCD48 made ready to send. Root names each hand and sends; you name none and send nothing. By step group (check of the bare still, 9 rows; bare still painted, 1; mask mend, 3; second-hand mask read, 1; maker mask then second-hand read, 3):
+- DRAFT-<group>.txt: the task part of an order in root's form: what is asked on which still, the checks, the three bins (passed, fault, not judged), and what is handed in, written from the model order you named in PCD48 with this row's facts. Every sentence that rests on a model or a record carries its file and line in square brackets, so that root can check it and strip the brackets. Where the path table says only the outstanding criteria are repeated, name those criteria from the earlier check's table (file and line).
+- The files, twice. First as a list of paths for a hand that shares this disk. Second as archives for a hand on another machine, built from copies under /dev/shm/p24_send/<group>/ (the memory disk, not the workspace disk): at most 3,300,000 B each, at most ten to a message, the files that hand needs and no more; where a group needs more than ten, split it into messages by still. A single file over 3,300,000 B: say so and propose the split (parts, or a lossless smaller form; never a lossy copy).
+- MANIFEST-<group>.tsv under r6/marks/out/pcd49/: archive, its bytes and sha256, each member's source path, bytes and sha256, and the row it serves.
+- /dev/shm has 78,729,216 B free and root's sends use it too. Build in this order and stop before its free space falls under 20,000,000 B, saying which groups are built: bare still painted; maker mask then second-hand read; second-hand mask read; mask mend; check of the bare still.
+- One line per row: the hands who must not be given it (made, mended, read or saw it), from your packets and from PAB61's D7 lists.
+No seat's answer, score, key or control goes into any file. Pictures are copied byte for byte and opened by code only; you judge no look. Nothing under game/ is opened.
+
+Keep the workspace disk small: text only under r6/marks/out/pcd49/, under 1,000,000 B in all.
+
+Hand in: Job 1 by 10:10 PM MT and Job 2 by 10:40 PM MT, Tue Dec 1 (a group's lines as soon as it is built, if that is sooner). For each: the files' bytes and sha256, the groups built with their archive counts and bytes, and what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high for each job.
+
+[sent by root with message_agent to /root/painter_cd at priority high; no attachments; clock after the send 9:49:47 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 4315 characters]

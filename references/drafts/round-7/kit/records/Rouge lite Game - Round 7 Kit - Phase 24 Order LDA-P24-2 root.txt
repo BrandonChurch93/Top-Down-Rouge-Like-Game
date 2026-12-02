@@ -1,0 +1,63 @@
+LDA-P24-2 | root to look_developer_a | Written 10:42:06 PM MT, Tue Dec 1 2026
+Receipt first: answer "LDA-P24-2 received" at priority high.
+
+LDA-P24-1 is in and filed. Your fault at [620,450,624,456) went back to the masks' maker; by his own proved measure he agreed and put the 24 px into the footprint, and the 12 px you could not tell stay as they were. His mend is being read by another hand.
+
+TWO JOBS, one after the other: the second check of two bare stills of one strip, AT3-1_m2_t1 (row 17 of the path table), then AT3-1_m3_t1 (row 18). Each is the picture with its old ground mark painted out to bare floor. You made neither their masks nor their paint and have no record on them; that is why the check is yours (root's working pick 406; a pick is not an approval, and nothing here is Brandon's rule). Only the one line that the first check left not judged is asked, the seam at the floor edge, proved on each still before it judges. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The two order texts below were written from the records by another hand and are sent as written; the definitions they call are in the attached CHECK-DEFINITIONS.txt.
+
+=== JOB 1 ===
+Phase 24 | row 17 | AT3-1_m2_t1
+01. Check the saved bare picture of AT3-1_m2_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and 10 only: repeat the numerical floor-edge seam (11b/5b), with a separately bounded local eye reading only if a seam is visible.
+03. Do not reopen earlier named-place or no-witness decisions.
+04. STATED earlier check (fields copied): line=11b 5b floor edge | bin=not judged | candidate=2.1771 | limit=3.4687 | tolerance=0.4549 | markless/negative=0.4687 | marked parent=0.2845 | detail=PB2 σ15, 8 px bands with shared floor and 8 px body guard; inner/out supports [10295, 10488].
+05. Take-minus-witness seam 1.7084; a parent not positive beyond spread cannot prove the check. A local visible seam is separate under 06.
+06. STATED discrepancy: the later prose calls 3.4687 the parent and also prints 0.2845 as the parent measure; the tabular source labels 3.4687 as limit and 0.2845 as marked parent.
+07. Report both records and remeasure rather than silently choose.
+08. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+09. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+10. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+11. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-17-AT3-1_m2_t1-01.zip | 2767910 B | SHA-256 aae1a6eafce6b2323589a332d46cb980b9457700cee8cc9314c5c9f08aa76087
+    AT3-1_m2_t1.webp (parent) | 558500 B | SHA-256 f489ef9098bb1f7698475f8c6a4b6a74ffa79197a69c793d487675fde97b591d
+    AT3-1_m2_t1_bare_d1_t1.webp (bare still) | 2209150 B | SHA-256 04ccd40f6b7a9c91938a540c5339f0bd690cb9b7ed7958f64008f4d2119486d0
+- PCD49-17-AT3-1_m2_t1-02.zip | 572547 B | SHA-256 12d403ace981e49039ea0584aa11e52e927861f5c7516087e15a298313d7a7e7
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m2_t1_body_matte_d1.png (mask for exact bare revision) | 4659 B | SHA-256 3576cdd49a46e3deb712f36b6468d68c969abdf2bcc68bbeba329f6e6e86a759
+    AT3-1_m2_t1_paint_fp_d1.png (mask for exact bare revision) | 3596 B | SHA-256 2a2da405f838e6ef3ff8ba687437286669990eb645c3e76954754100e8bd2af8
+
+=== JOB 2 ===
+Phase 24 | row 18 | AT3-1_m3_t1
+01. Check the saved bare picture of AT3-1_m3_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and 10 only: repeat the numerical floor-edge seam (11b/5b), with a separately bounded local eye reading only if a seam is visible.
+03. Do not reopen earlier named-place or no-witness decisions.
+04. STATED earlier check (fields copied): line=11b 5b floor edge | bin=not judged | candidate=0.9920 | limit=3.8071 | tolerance=0.6234 | markless/negative=0.8071 | marked parent=0.3249 | detail=PB2 σ15, 8 px bands with shared floor and 8 px body guard; inner/out supports [10033, 10272].
+05. Take-minus-witness seam 0.1849; a parent not positive beyond spread cannot prove the check. A local visible seam is separate under 06.
+06. STATED discrepancy: the later prose calls 3.8071 the parent and also prints 0.3249 as the parent measure; the tabular source labels 3.8071 as limit and 0.3249 as marked parent.
+07. Report both records and remeasure rather than silently choose.
+08. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+09. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+10. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+11. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-18-AT3-1_m3_t1-01.zip | 2789864 B | SHA-256 20ee8ca74d02d5c23e0f7ce551630aeeadce3270cd5e9e4883ec7618b51be2e3
+    AT3-1_m3_t1.webp (parent) | 570368 B | SHA-256 5d373e632579a71b103a59def33278c945b740ea356218e003f9bb65b3ab00a3
+    AT3-1_m3_t1_bare_d1_t1.webp (bare still) | 2219236 B | SHA-256 1f0eb276da9d2d00dcc38c4ab74ab4a412a7bc392fbb418c6bb56958cad5d784
+- PCD49-18-AT3-1_m3_t1-02.zip | 571888 B | SHA-256 2dcc5fb02bc17277025544e17a5fb5f0926a852e41b9969bf4539123b343cb69
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m3_t1_body_matte_d1.png (mask for exact bare revision) | 4019 B | SHA-256 ff995e57a09fdb26f3bbf562e5f185ae64fbe3d0da58f6778567eed312649ba3
+    AT3-1_m3_t1_paint_fp_d1.png (mask for exact bare revision) | 3577 B | SHA-256 b50a0ef857826d2fa955a0f90a9d31a7cdf51fbe119687485902d2e95a52e66e
+
+Hand in to root as attachments, per still, at most 10 files and each at most 3,400,000 B: LDA-P24-2-row17.md and LDA-P24-2-row17.tsv (then the same for row18): the method and disposition; per test the proof, the exact counts and the boxes; your runner; the 200% sheets of fault and not-judged places only; SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Due: row 17 by 11:30 PM MT and row 18 by 11:55 PM MT, Tue Dec 1. One mail to root at priority high for each still as it is done.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, with 5 attachments (/dev/shm/attach_ldap242); clock after the send 10:44:00 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_a","delivered":true}; 7264 characters]

@@ -1,0 +1,26 @@
+PCD47 | root to painter_cd | Written 8:43:19 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD47 received" at priority high.
+
+PCD46 is taken as handed in (r6/marks/out/pcd46/, five files and your script; "not started" 332 to 300; a second hand checks its 38 changed rows now). PAB59, the second hand's check of your PCD44 and PCD45, found 6 of 9 checks clean and 2 not clean: r6/marks/out/pab59/PCD44-PCD45-CHECK.md and .tsv. Root has ruled on four things since, as working picks: r6/kit/ROOT-PICKS-376-ON.md, picks 392, 393, 395 and 396. Read them whole first.
+
+ONE JOB, three parts, all as NEW files under r6/marks/out/pcd47/. No file of PCD43, PCD44, PCD45 or PCD46 is edited.
+
+PART 1. PHASE24-PATH-3.tsv and PHASE24-PATH-3.md: the path table mended. The same columns as PHASE24-PATH-2.tsv, and one more: "changed in PCD47 (what, why, file and line)".
+1a. PAB59's B2 (his file, line 48). Your row AT184-1 / AT22-5_m1_t1 says UNKNOWN with no PCD43 row; PCD43 has still:AT114-3:AT22-5_m1_t1. Eleven more rows say UNKNOWN with "No exact PCD43 still row for this identity", and he measured that no PCD43 row id ends in those stills' names. For each of the twelve: search PCD43 for the same still under any tile; give the row you find and its state, or write "no PCD43 row" and name what you searched for.
+1b. PAB59's B3. He read every fourth row (21 rows, 63 cited lines) and found 22 cited lines that do not name the row's still, moment or tile. Mend all 82 rows, not only the 21 he read: for every line you cite, where it does not name the row's still, moment or tile, cite a line that does, or write "no line names it" and set that cell to UNKNOWN. Do not keep a citation that only stands near the still.
+1c. Pick 392. Rows AT97-2 / AT5-2_m7_t2, AT5-2_m8_t2 and AT5-2_m10_t2: the take ruling is given. Take 2 is the shown still. Next owed: a mask of take 2 by a maker, then a second hand; the work on take 1 is a witness and is not laid on take 2. Name no maker; root names him.
+1d. Pick 393. Rows UI86-1_m6_t2, UI86-2_m6_t2 and UI86-4_m6_t2: they carry a painted lane. Next owed stays the mask read by a second hand; say in each row that PCD43's "no lane" for these three is corrected by pick 393. UI86-3_m6_t2 has none.
+1e. Pick 396. The twelve displayed pictures with no bin of their own (the four UI86 take 3 plates, the seven Tell Key moment pictures now shown, the kept AT22-5 m1 picture at AT184-1 W3) get no bin and no work order of their own. Each row names the still whose work it shows and takes that still's next step. Where you cannot name the still it shows, say so.
+1f. At the top: the count by next action, before and after; and the list of the rows that are still UNKNOWN, with the one fact each lacks.
+
+PART 2. TELL-KEY-LAYS-FACTS.tsv: one row for each of the ten checked Tell Key lays that your questions name (AT183-1 S2_c, S3_c, W1_c, W2_c, W3_c, W3_hold_c; AT184-1 W1_c, W2_c, W3_c, W3_hold_c). Columns: the slot; what the review page shows in that slot now in Build 20 (file, bytes, sha256); the M0 lay's file, bytes and sha256; whether the two are the same bytes; if not, what differs in one plain line (MEASURED: size, the count of pixels that differ, where); who made the lay; who checked it and what he wrote (file and line); which builds showed it; whether Brandon has been shown it in a status (file and line of the status, or "no record found"). Facts only: you propose nothing, and root rules from it.
+
+PART 3. MATTE-HANDS.tsv: one row for each of the six older matte reads that your questions name (AT96-3 / AT4-3_m1_t1, AT4-3_m2_t1, AT4-3_m3_t1; AT113-3 / AT21-4_m1_t1; AT114-2 / AT22-4_m1_t1; AT114-3 / AT22-5_m1_t1). Columns: who made the mask (file and line); who read it first and what he found; who read it second and what he found; what is still open, in the reader's own words; every helper who has seen that still's mask or matte, by the records. Root names the next reader from this: a hand that has neither made nor read it.
+
+Prove before you judge: for 1a and 1b, run your search first on one made-up identity that it must find and on one that it must not.
+
+Keep the disk small: text only, no pictures, under 1,000,000 B in all (the workspace disk is near its floor).
+
+Hand in by 9:05 PM MT, Tue Dec 1: each file's bytes and sha256; the counts of 1f; what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_cd at priority high; no attachments; clock after the send 8:45:35 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 4443 characters]

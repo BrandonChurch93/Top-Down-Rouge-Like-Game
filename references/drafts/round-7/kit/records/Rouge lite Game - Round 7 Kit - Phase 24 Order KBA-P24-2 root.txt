@@ -1,0 +1,45 @@
+KBA-P24-2 | root to knight_builder_a | Written 10:42:06 PM MT, Tue Dec 1 2026
+Receipt first: answer "KBA-P24-2 received" at priority high.
+
+KBA-P24-1 is in and filed. MEASURED by root on your _d2 files against the _d1 files: 56 px changed, 24 from no mask to paint_fp at [620,450,624,456) and 32 from body_matte to paint_fp at [619,444,627,448); the three masks share 0 px; nothing changed in [618,450,620,456) nor at (619,448). The 56 px now go to a second hand with no record on the still.
+
+This is not kit work either: kit work on Project Planner's lays, whenever it comes, goes before it. ONE JOB: the second check of one bare still, AT23-6_m3_t1 (row 45 of the Phase 24 path table): the picture with its old ground mark painted out to bare floor. You made neither its masks nor its paint and have no record on it; that is why the check is yours (root's working pick 406; a pick is not an approval, and nothing here is Brandon's rule). Two readings are asked, each proved on this still before it judges. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The order text below was written from the records by another hand and is sent as written; the definitions it calls are in the attached CHECK-DEFINITIONS.txt. After it comes the read of three mask mends on AT3-1, when their maker hands them in.
+
+Phase 24 | row 45 | AT23-6_m3_t1
+01. Check the saved bare picture of AT23-6_m3_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03, 05 and 07; 06 explains why a fixed-window zero does not clear a relative wash.
+03. Report two independent bins, not a whole-still pass.
+04. Do two independent readings: 03, the dark toe/heel fringe and body versus floor at the native half-open [691,304,731,349); and 10 (a2), residual mark on registered common floor near the boot, surveying [687,338,697,349) and reporting buffered and unbuffered support separately.
+05. Use a parent/paint overlay at 200% to trace the fringe, and prove a2 on a known positive and markless witness before it judges; a clean fixed danger-window result does not clear a relative wash or line, and a floor-colour candidate does not decide which pixels belong to the toe.
+06. STATED earlier check (fields copied): line=03 D2 second hand | bin=not judged | candidate=644 | limit=no confirmed loss of body or gear | tolerance=manual at 200%, not overlap alone | markless/negative=0 | marked parent=UNKNOWN | detail=T1 [691,304,731,349] mostly follows floor around the pointed boot.
+07. The gold tip is present; the dark band immediately below the tip is too fine to distinguish body fringe from ground.
+08. Trace-overlap clusters [px, native half-open box] [[644,[691,304,731,349]]]; 409 deeper than 3 px; 644 outside decided body; trace {"matte source":"traced on RGB","unresolved boundary px":16424,"crosswalk_sha":"efde7ea55ae21050309ce528bc38ed11592349192ec71a57a4d26b59451b2fb0"}.
+09. STATED earlier check (fields copied): line=09 a1 danger window | bin=passed | candidate=[0,0] | limit=0 | tolerance=dE76 < 20 to either fixed danger color | markless/negative=UNKNOWN | marked parent=[4999,0] | detail=Inside decided footprint less body, then 12 px outside ring.
+10. All in-window components listed [px,box]: [[],[]].
+11. STATED earlier check (fields copied): line=10 a2 relative wash / line | bin=fault | candidate=[38,17] | limit=0 | tolerance=frozen signed Lab r>5; Gaussian σ2.5 | markless/negative=0 | marked parent=[27123,26851] | detail=Unbuffered / 3 px buffer, registered common floor [32842, 32506].
+12. Positive boxes [px, box]: [[[38,[687,338,697,349]]],[[17,[687,341,692,349]]]].
+13. Zero does not pass: D1 missed a quarter-strength pale 3 px line.
+14. Separate maker reading does not substitute.
+15. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+16. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+17. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+18. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-45-AT23-6_m3_t1-01.zip | 2811658 B | SHA-256 3de19c0a0feb0877fafadefa18652eb412c553923e54e7cf05fab0b5807d6b6c
+    AT23-6_m3_t1.webp (parent) | 585544 B | SHA-256 be9d2d0a7f934b2aa262ef5d4f9e23854ddce96f1ff9b76f84c35e0e6b03556f
+    AT23-6_m3_t1_bare_d1_t1.webp (bare still) | 2225850 B | SHA-256 01727820e9891f09f1dc911d0568063a4614671cfac216df0b51b4ad431f30c5
+- PCD49-45-AT23-6_m3_t1-02.zip | 588749 B | SHA-256 b5d93eeef386684efe548e595005b138f0c0af1f55c5dc0b0c96cd45e836e375
+    AT23-6_m5_t1.webp (registration witness) | 578792 B | SHA-256 831d8def9f54dbea771a8ff19cd3a70a053a389a7e4e0aedcccd98faecfa6436
+    AT23-6_m3_t1_body_matte_d1.png (mask for exact bare revision) | 3578 B | SHA-256 9b317e05301aa9c9239a54e6b137578e0bd89e5ae3fdfe16ac7af3892d79b1f6
+    AT23-6_m3_t1_paint_fp_d1.png (mask for exact bare revision) | 2026 B | SHA-256 2c7d9fdd912517f61041df4bb25e7f0fae4d3fff155e626e22279221a56342cc
+    AT23-6_m3_t1_staying_cue_d1.png (mask for exact bare revision) | 3815 B | SHA-256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+
+Hand in to root as attachments, at most 10 files and each at most 3,400,000 B: KBA-P24-2.md (method and disposition), KBA-P24-2.tsv (per test: proof, exact counts and boxes), your runner, the 200% sheets of fault and not-judged places only, SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper. And no word of this to any seat.
+
+Due 11:45 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 3 attachments (/dev/shm/attach_kbap242); clock after the send 10:44:01 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 6136 characters]

@@ -1,0 +1,21 @@
+PAB59 | root to painter_ab | Written 8:12:20 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB59 received" at priority high.
+
+PAB58 is taken as handed in: NOT-STARTED-HITS.tsv 28,504 B abcc5175..., NOT-STARTED-BY-HAND-IN.tsv 624 B 91cef730..., NOT-STARTED-HITS.md 1,831 B fde2faa1... and hits58.py 4,842 B 81d08e0d..., MEASURED by root equal to your mail. Your list and root's word on what a hit means are with painter_cd, who mends his table as new files (PCD46, under r6/marks/out/pcd46/).
+
+ONE JOB: the second hand's check of two hand-ins of painter_cd, before root rules from them. You did not make them. Prove each check first on a made-up fault that it must catch.
+A. r6/marks/out/pcd44/AT52-PAGE-TAKE.tsv and .md (53,143 B and 36,101 B). His finding: for AT5-2 m7, m8 and m10 at tile AT97-2 the review page shows TAKE 2 in Builds 18, 19 and 20 (Build 18 is /home/user/workspace/rr6-deploy/, Build 19 /dev/shm/pcd36/, Build 20 /dev/shm/pcd41/), against root's note of Nov 30 (r6/STATE.md line 539) that it shows take 1.
+  A1. By your own measure, not his script: the sha256 and bytes of the three page files in each build, and of take 1 and take 2 of each still wherever the Round 5 exports and archives hold them. Which page file equals which take, byte for byte.
+  A2. The other 19 of his 22 ledger rows, every row: is the page file he names there, with the hash he gives.
+  A3. His notes on AT184-1 W1 and W3, AT183-1 S3 and the four UI86 t3 bindings: for each, the files concerned, their hashes, and whether his sentence holds.
+  A4. For root's ruling, facts only: for each of AT5-2 m7, m8 and m10, every record of work on it (a read, a mask, a lay, a bare still, a proof, a seat pack), with file and line, and WHICH TAKE that work was made on: take 1, take 2 or not said.
+B. r6/marks/out/pcd45/PHASE24-PATH.tsv and .md (60,322 B and 22,788 B; 82 rows).
+  B1. Every row that names a page file: the file's hash recomputed against his cell.
+  B2. Every row: his "PCD43 state" cell against r6/marks/out/pcd43/PHASE24-STATE.tsv.
+  B3. Every fourth row, starting at the first: the line he cites under "paint reading (file and line)" exists and says what his "painted outline on page" cell says; the same for his blocker evidence where there is one.
+  B4. His count by the one thing owed, recounted from the table. His mail: 16 UNKNOWN; 12 none (already shown); 12 no separate action (counterparts); 10 seat reading; 9 bare-still check; 5 root paint routing; 4 second-hand mask read; 3 mask mend; 3 recover existing seat disposition; 3 root admission; 3 root take ruling; 1 Planner ruling; 1 bare still painted.
+  B5. His flag: PCD43's "no lane" at UI86-1, UI86-2 and UI86-4 m6 (from MW-WHO-SUMMARY line 17) against root's SENT2_look_developer_b line 9 and PCD22b line 35. Find the three records, give file and line, and quote each at most 200 characters. Do not say which is right.
+Rules: no root_only folder; nothing under game/; write nothing under r6/marks/out/pcd43/, pcd44/, pcd45/ or pcd46/; nothing pushed, nothing deployed; no seat's answer, score, key or control identity (line number only). Bins for each check: clean, not clean, not judged. "Clean" is a word on the record; it approves no look.
+Write r6/marks/out/pab59/PCD44-PCD45-CHECK.md (first line "N of M checks clean; K not clean; J not judged"), PCD44-PCD45-CHECK.tsv and AT52-WORK-BY-TAKE.tsv (for A4), with your script beside them.
+One mail to root at priority high by 8:40 PM MT: the first line, each check not clean in one line, A4 in three lines (one per still), and the files with bytes and sha256. If you are not through by then, mail what stands and go on.
+[sent by root with message_agent to /root/painter_ab at priority high; clock after the send 8:12:28 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 3638 characters]

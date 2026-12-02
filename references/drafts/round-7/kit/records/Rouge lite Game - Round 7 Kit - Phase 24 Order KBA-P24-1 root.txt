@@ -1,0 +1,36 @@
+KBA-P24-1 | root to knight_builder_a | Written 10:32:13 PM MT, Tue Dec 1 2026
+Receipt first: answer "KBA-P24-1 received" at priority high.
+
+This is not kit work: it is one small mend on a Round 6 mask set of yours. Kit work on Project Planner's lays, whenever it comes, goes before this.
+
+ONE JOB: the mend of your adjudicated d1 mask set of AT21-3_m1_t1 (row 36 of the Phase 24 path table; your archive "KBA QC2 AT21-3 adjudicated d1.zip") at one named place. The place that an earlier reader had left as "cannot tell" was read by a second hand with no record on the still (look_developer_a, job LDA-P24-1, written 10:11 PM MT today). Each fault comes back to its maker once: this is that once (root's working pick 407; a pick is not an approval, and nothing here is Brandon's rule). After you, a second hand reads every px you change.
+
+The reader's bin and words, word for word (his record is attached whole: the .md, the .tsv, his crop and his read_place.py):
+- "## Bin: FAULT"
+- "Fault words: old-mark floor that the footprint missed."
+- "Fault box: [620,450,624,456), x 620-623, y 450-455. 24 px, all in no mask."
+- "The other 12 px of the place (x 618-619, y 450-455; 6 in body, 6 in no mask) are an edge I could not tell apart. They are not counted in the fault, and I give them no second bin."
+- Outside the place, as a pointer only: "Just above the place, the body mask runs as a thin tongue along the strip's bright top border line. MEASURED: 33 body px with x 619 or more in [619,444,627,449). Seen: that is strip-border paint, not worm. I did not read it, and it is not part of this bin."
+MEASURED by him: the 30 no-mask px form one closed hole whose bounds are exactly [618,450,624,456); the 24 px at x 620-623 read about 133-153 / 58-64 / 50-61, the red tint of the footprint px beside them, against plain floor of median 81-83, 69-71, 44-46. He says of his own check that at the place its body reference is weak and that his bin rests on the eye reading, which the measured RGB supports.
+
+What to do:
+1. Check the archive and its members against the figures below, and say whether the three d1 PNGs are byte for byte the ones you decided.
+2. Prove your detector first, on this still: must-fail on the place as it stands, must-pass on plain floor and on strip inside the footprint. His four proof cases are in his record; yours are your own. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges".
+3. The fault box: the 24 px go into paint_fp where your own proved measure agrees. If you disagree with the fault, say so with the place and change nothing there.
+4. The 12 px at x 618-619: change nothing; list them as "cannot tell" with their px. They go to blind readers; do not settle them by eye.
+5. The tongue, [619,444,627,449): read it yourself. Where your proved measure shows old-mark border held in the body matte, move those px from body_matte to paint_fp and give the count; where it cannot tell, change nothing and list the px as "cannot tell". Never bite a body.
+6. body_matte, paint_fp and staying_cue share 0 px. Change nothing anywhere else. Write the changed channels under new names, _d2; every _d1 file stays as it is. No paint, no generator, no retake.
+
+Hand in: the _d2 PNGs; KBA-P24-1.md and KBA-P24-1.tsv (per place: the box; px before and after in each channel; what was done by measure and what by eye at 200%, kept apart); one 200% change picture under its own name; SHA256SUMS; your free disk in bytes. One bin per place: passed, fault or not judged; a count of "not judged" is never added to the others. MEASURED, STATED and UNKNOWN kept apart; times from your clock in Mountain Time. Each attachment at most 3,400,000 B.
+No Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached (5):
+- PCD49-36-AT21-3_m1_t1-01.zip, 672,266 B, sha256 2d5c07282ceeff40319139f8f38108f77ac5431690938e611b5ee617aa27e24d. Members: AT21-3_m1_t1.webp (parent), 665,054 B, 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54; AT21-3_m1_t1_body_matte_d1.png, 3,104 B, 100e0c8f3b04fb2880070871aca5c54748fe3d688071c1abae090c919c2dedc6; AT21-3_m1_t1_paint_fp_d1.png, 1,966 B, 889ae2006c067ca7ec0b7fc2ee3a1ca021a8fb8844f0eeae74201bbda2f439d9; AT21-3_m1_t1_staying_cue_d1.png, 1,604 B, 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185.
+- AT21-3_m1_t1_second_hand_read.md, 3,587 B, sha256 6dedbea5e764edd69bc03bfd540463519adf3072ee602fc7610aaa7c28a36dbe
+- AT21-3_m1_t1_second_hand_read.tsv, 5,967 B, sha256 1032febd0129e697c91cd62269cb3fbf36f1d849ba8903eea6ceb0b75d11803c
+- Rouge lite Game - Round 6 AT21-3 m1 t1 Second Hand Read - 1152x768.png, 125,152 B, sha256 5e616c708338304c5cf69cc5956319f9582c6f44d731055a426e44ae03514c44
+- read_place.py, 3,477 B, sha256 795f7a27c6fe484414d412d4aa4cd816c5fbf583b4d9ccb699288848844ec81b
+
+Due 11:15 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 5 attachments (/dev/shm/attach_kbap24_1); clock after the send 10:32:23 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 4894 characters]

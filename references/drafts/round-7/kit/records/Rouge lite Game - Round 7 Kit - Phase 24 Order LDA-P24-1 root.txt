@@ -1,0 +1,24 @@
+LDA-P24-1 | root to look_developer_a | Written 10:07:41 PM MT, Tue Dec 1 2026
+Receipt first: answer "LDA-P24-1 received" at priority high.
+
+A small job on the Round 6 attack strips (Phase 24, the painting-back of old ground marks), not on the kit.
+
+ONE JOB: a second hand's read of one small place on one mask. You made none of these files and have read none of them (on root's records); if you have, say so first and do not read.
+
+The still: AT21-3_m1_t1 (1672 x 941 px). Attached, one archive with four members (MEASURED by root: each member's bytes and sha256 equal its source on root's disk):
+- PCD49-36-AT21-3_m1_t1-01.zip, 672,266 B, sha256 2d5c07282ceeff40319139f8f38108f77ac5431690938e611b5ee617aa27e24d
+- AT21-3_m1_t1.webp, the parent, 665,054 B, sha256 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54
+- AT21-3_m1_t1_body_matte_d1.png, 3,104 B, sha256 100e0c8f3b04fb2880070871aca5c54748fe3d688071c1abae090c919c2dedc6
+- AT21-3_m1_t1_paint_fp_d1.png, 1,966 B, sha256 889ae2006c067ca7ec0b7fc2ee3a1ca021a8fb8844f0eeae74201bbda2f439d9
+- AT21-3_m1_t1_staying_cue_d1.png, 1,604 B, sha256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+The three masks are the d1 set as adjudicated: body (what must never be painted), paint footprint (where the old ground mark is to be painted out to floor) and staying cue (a harmless cue that stays).
+
+The read. One place only: the box [618,450,624,456) in the still's own pixels, left and top inside, right and bottom outside (6 by 6 px). Look at the parent and the three masks there at 200% or more, with enough of the surroundings to know what you are looking at. An earlier reader left this place as "cannot tell", with 30 px stated and no shape given. MEASURED by root on the attached masks, in the whole box: 6 px of body, 0 px of footprint, 0 px of cue (the cue mask is empty: 0 px in the whole picture; the body mask has 60,686 px and the footprint 100,253 px). Tell apart four things: the body mask biting floor; floor held inside the body mask; old-mark floor that the footprint missed; a staying cue wrongly taken. Neither the box nor a count of overlap proves what a pixel is: say what you see pixel by pixel where you can.
+Prove your reading of the masks first on a made-up place that must fail and on plain floor that must pass.
+Give the place one bin: passed, fault (with the fault's words, its exact box and its pixel count) or not judged (an edge that cannot be told apart stays not judged). The three bins are never mixed. Change no mask and paint nothing. A bin is not an approval of a look.
+
+Hand in, as attachments: a short .md, a .tsv with the outline check and the bounds, the 200% crop you judged from (one file, its name beginning "Rouge lite Game - Round 6 AT21-3 m1 t1 Second Hand Read"), sha256 of each, and your free disk bytes. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. No git, and no messages to Brandon or to other helpers.
+
+Due 10:40 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, with 1 attachment (/dev/shm/attach_lda_p24_1/); clock after the send 10:08:12 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_a","delivered":true}; 3036 characters]

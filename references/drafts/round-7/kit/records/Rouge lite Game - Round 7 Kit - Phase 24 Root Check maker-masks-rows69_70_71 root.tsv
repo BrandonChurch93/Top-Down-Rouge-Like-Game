@@ -1,0 +1,30 @@
+# root's own counts (maker), by r6/tools/root_p24_checks7.py; a mask is 'on' where its value is over 127; boxes are native, half-open; clock read 11:59:04 PM MT, Tue Dec 1 2026
+row	still	what	a	b	c	d	e
+69	AT5-2_m7_t2	body_matte file	AT5-2_m7_t2_body_matte_h1.png	4237	d0f45974256135fba68bc670aa09d214405ac94021d9dc9d084ce5c737835e47	L 1671x941	values 0,255
+69	AT5-2_m7_t2	old_mark file	AT5-2_m7_t2_old_mark_h1.png	2334	10a75d4b99416a967712a8efbb6dd9dc0a78dba412166e886c1b9911a2c53f65	L 1671x941	values 0,255
+69	AT5-2_m7_t2	paint_fp file	AT5-2_m7_t2_paint_fp_h1.png	2394	e66ab5868349d216f2b2a090732e590dbdf4d2effa125c22b45afd616a1b2f54	L 1671x941	values 0,255
+69	AT5-2_m7_t2	staying_cue file	AT5-2_m7_t2_staying_cue_h1.png	1604	9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	L 1671x941	values 0
+69	AT5-2_m7_t2	px body, old_mark, paint_fp, staying_cue	root counts	101420,46352,54095,0	the maker stated	101420,46352,54095,0	equal
+69	AT5-2_m7_t2	overlaps	body&paint_fp	0	body&cue	0	paint_fp&cue	0
+69	AT5-2_m7_t2	old_mark	outside paint_fp	0	on body	0	box	[660,496,1171,614)
+69	AT5-2_m7_t2	paint_fp against the mark grown 8 px less body	farthest fp px from the mark	8.000	grown less body px	55003	grown less body but not in fp	908
+69	AT5-2_m7_t2	paint_fp px not in the grown mark	0				
+69	AT5-2_m7_t2	boxes	body [293,248,836,653)	paint_fp [660,488,1179,622)	cue none		
+70	AT5-2_m8_t2	body_matte file	AT5-2_m8_t2_body_matte_h1.png	4428	d1f3ae3975219480b480d5d458248f775dbaf76374f8a1fc35410d2bdc1538c1	L 1671x941	values 0,255
+70	AT5-2_m8_t2	old_mark file	AT5-2_m8_t2_old_mark_h1.png	2172	b24f12ee9a51961b4d078d4ed9ce6ae83bf1dc8d432d11df8e02cbaf4e01983f	L 1671x941	values 0,255
+70	AT5-2_m8_t2	paint_fp file	AT5-2_m8_t2_paint_fp_h1.png	2237	00723e8d87b5944422ee848b3f3693ad0ea82a8fe26b37ca596eccf93d3ef957	L 1671x941	values 0,255
+70	AT5-2_m8_t2	staying_cue file	AT5-2_m8_t2_staying_cue_h1.png	1604	9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	L 1671x941	values 0
+70	AT5-2_m8_t2	px body, old_mark, paint_fp, staying_cue	root counts	112015,53372,62100,0	the maker stated	112015,53372,62100,0	equal
+70	AT5-2_m8_t2	overlaps	body&paint_fp	0	body&cue	0	paint_fp&cue	0
+70	AT5-2_m8_t2	old_mark	outside paint_fp	0	on body	0	box	[641,496,1171,614)
+70	AT5-2_m8_t2	paint_fp against the mark grown 8 px less body	farthest fp px from the mark	8.000	grown less body px	62770	grown less body but not in fp	670
+70	AT5-2_m8_t2	paint_fp px not in the grown mark	0				
+70	AT5-2_m8_t2	boxes	body [271,165,754,628)	paint_fp [634,488,1179,622)	cue none		
+71	AT5-2_m10_t2	body_matte file	AT5-2_m10_t2_body_matte_ha1.png	6164	e255a084b4907a0d44e5c65d6738db617822e174129729e459b460100e591786	L 1672x941	values 0,255
+71	AT5-2_m10_t2	old_mark file	AT5-2_m10_t2_old_mark_ha1.png	1604	7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25	L 1672x941	values 0
+71	AT5-2_m10_t2	paint_fp file	AT5-2_m10_t2_paint_fp_ha1.png	1604	7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25	L 1672x941	values 0
+71	AT5-2_m10_t2	staying_cue file	AT5-2_m10_t2_staying_cue_ha1.png	1604	7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25	L 1672x941	values 0
+71	AT5-2_m10_t2	px body, old_mark, paint_fp, staying_cue	root counts	107169,0,0,0	the maker stated	107169,0,0,0	equal
+71	AT5-2_m10_t2	overlaps	body&paint_fp	0	body&cue	0	paint_fp&cue	0
+71	AT5-2_m10_t2	old_mark	outside paint_fp	0	on body	0	box	none
+71	AT5-2_m10_t2	boxes	body [330,194,835,647)	paint_fp none	cue none		

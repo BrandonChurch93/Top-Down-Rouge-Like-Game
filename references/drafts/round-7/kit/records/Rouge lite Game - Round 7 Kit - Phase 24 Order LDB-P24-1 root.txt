@@ -1,0 +1,34 @@
+LDB-P24-1 | root to look_developer_b | Written 11:44:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "LDB-P24-1 received" at priority high.
+
+Your LDB-PAINT-4 (AT1-1_m4_t1_bare_d5_t1) is in, filed and checked by another hand: passed 7, fault 0, not judged 4, tie 1; the open lines go on to another measure and to blind seats. Nothing more is asked of you on that still tonight.
+
+ONE JOB (LDB-PAINT-5): the bare floor of AT21-3_m1_t1 (row 36 of the Phase 24 path table), painted from the parent with the mended masks. Round 6 work on the attack strips, not kit work. Paint only; you do not cut and you do not push.
+Whose words: the rule and the hand-in are those of LDB-PAINT-2 to LDB-PAINT-4 (LR226 (3) in Project Planner's words there). They are written out again here so that nothing rests on an older mail. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+Why now: the masks of this still were read by a second hand, mended once by their maker (the _d2 set), and the mend was read by a third hand with no record on the still: 6 passed, 0 faults, 1 not judged, which root answered (pick 413). No bare picture of this still exists yet.
+MEASURED by root on the attached masks: body 60,654 px, box [126,343,625,551); footprint 100,309 px, box [579,424,1486,541); cue 0 px; the three share 0 px.
+Attached (2 files): LDBP241-AT21-3_m1_t1-ten-files.zip (2,475,365 B, sha256 b74a980c2ef3aa0c4c59e02325e39f29c82dce1be1481ad16870e8e60adc668d; 10 files, stored) and LDBP241-AT21-3_m1_t1-FILES.tsv (1,574 B; each member's role, px, bytes and sha256).
+
+DO
+1. Check all 10 files against the tsv. Confirm that body, footprint and cue share 0 px. The footprint is already less body, less cue, less the places no hand could tell. Do not widen it and do not put a cut-out place back.
+2. Start from the PARENT, AT21-3_m1_t1.webp, and paint the whole footprint.
+3. Inside the footprint, where a registered witness of the same strip shows the floor, copy it. Witnesses must show the same floor painting and view (P8-D3). Register afresh, on floor that both pictures show clear. Attached: m2 (take 1) with its three d1 masks, to keep its body and its old mark out of what you copy, and m3 (takes 1 and 2), for which no masks exist: keep its body and any mark out by a guard of your own and say how it was made. You may try other moments of the strip that you still hold.
+4. Where no witness shows the floor: the generator's painted-back take, kept only inside the uncovered part. At most two calls for this still, and two tries the same way at most (LR229); if it would need more, send the count first and wait. Keep every take.
+5. Save lossless as AT21-3_m1_t1_bare_d2_t1.webp. Never write over a parent or an earlier take.
+6. Count on the saved file, decoded again, against the PARENT: px changed outside the footprint (must be 0), body px changed (0), cue px changed (0).
+7. Your own look for old mark colour, inside the footprint and in the 12 px ring outside it, the measure proved first: must-fail on the parent's mark, must-pass on clean floor. Two small places are held; they stay unpainted and old mark may remain there: the 12 px of the junction [618,450,620,456), which no hand could classify (6 of them are in the body mask and 6 are in no mask; none is in the footprint), and 9 body px beside it that were not read (x 617 to 618, y 444 to 447, and the px (619,448)). They are places to look at, not masks. Say what your measure reads in the window [612,440,630,460), on the parent and on the new take, and do not judge it. If the measure finds old mark colour anywhere else on the new take, stop and send the place instead of the paint.
+
+SEND BACK (attachments, each at most 3,400,000 B, at most 10 a message)
+- AT21-3_m1_t1_bare_d2_t1.webp and its sha256;
+- the counts of step 6, MEASURED;
+- "witness on N% of the footprint", the px with no witness, and a 1-bit key PNG of that part (AT21-3_m1_t1_unwitnessed_key_d2.png);
+- as a small tsv: which witness (still, dx, dy, px covered) fed which part, and which you rejected and why;
+- what step 7 read, and where;
+- generator calls made, failed calls, and takes kept;
+- one before and after sheet at 200% over the footprint (AT21-3_m1_t1_qa_200_d2.jpg);
+- one record, "LDB-PAINT-5 AT21-3_m1_t1.txt": the above, the clock before and after, and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it, and the part with no witness goes to proved blind seats (P8-D3). A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+Due: 1:00 AM MT, Wed Dec 2. One mail to root at priority high.
+
+[sent by root with message_agent to /root/look_developer_b at priority high, with 2 attachments (/dev/shm/attach_ldbp241/); clock after the send 11:44:49 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_b","delivered":true}; 4801 characters]

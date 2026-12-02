@@ -1,0 +1,30 @@
+# root's own counts (mend), by r6/tools/root_p24_checks7.py; a mask is 'on' where its value is over 127; boxes are native, half-open; clock read 11:58:58 PM MT, Tue Dec 1 2026
+row	still	what	a	b	c	d	e
+16	AT3-1_m1_t1	h2 file	r6/marks/inbox/x_hbb_P24_1/AT3-1_m1_t1_paint_fp_h2.png	3619	7975f766ea00c4c9930055538b2f29fab2c482564e521d09736ae87250fa3082	L 1672x941	values 0,255
+16	AT3-1_m1_t1	h1 paint_fp in archive	/dev/shm/attach_kbap243/PCD49-16-AT3-1_m1_t1-02.zip			L 1672x941	values 0,255
+16	AT3-1_m1_t1	changed px h1 to h2	added	791	removed	0	components (8-connected) 1: 791 px [720,606,751,662)
+16	AT3-1_m1_t1	the reader stated	+791/-0	root counts	+791/-0	equal	
+16	AT3-1_m1_t1	added px on body_matte_h1	0	body_matte_h1 px	154862		
+16	AT3-1_m1_t1	added px on paint_add_h1	0	paint_add_h1 px	0		
+16	AT3-1_m1_t1	added px on restore_h1	0	restore_h1 px	1839		
+16	AT3-1_m1_t1	added px on staying_cue_h1	0	staying_cue_h1 px	0		
+16	AT3-1_m1_t1	whole paint_fp	h1	139489	h2	140280		
+19	AT3-1_m4_t1	h2 file	r6/marks/inbox/x_hbb_P24_1/AT3-1_m4_t1_paint_fp_h2.png	3641	94f33d323e1031d07f55fde9ebae93de78d217b53ab4124e219d03f4cb26fda8	L 1671x941	values 0,255
+19	AT3-1_m4_t1	h1 paint_fp in archive	/dev/shm/attach_kbap243/PCD49-19-AT3-1_m4_t1-02.zip			L 1671x941	values 0,255
+19	AT3-1_m4_t1	changed px h1 to h2	added	345	removed	0	components (8-connected) 1: 345 px [720,628,748,662)
+19	AT3-1_m4_t1	the reader stated	+345/-0	root counts	+345/-0	equal	
+19	AT3-1_m4_t1	added px on body_matte_h1	0	body_matte_h1 px	170656		
+19	AT3-1_m4_t1	added px on paint_add_h1	0	paint_add_h1 px	0		
+19	AT3-1_m4_t1	added px on restore_h1	0	restore_h1 px	844		
+19	AT3-1_m4_t1	added px on staying_cue_h1	0	staying_cue_h1 px	0		
+19	AT3-1_m4_t1	whole paint_fp	h1	137439	h2	137784		
+20	AT3-1_m5_t1	h2 file	r6/marks/inbox/x_hbb_P24_1/AT3-1_m5_t1_paint_fp_h2.png	3637	f22e0a6fe3e89286c9aeef982aa90181d7de221b39356c981814a151328846d7	L 1672x941	values 0,255
+20	AT3-1_m5_t1	h1 paint_fp in archive	/dev/shm/attach_kbap243/PCD49-20-AT3-1_m5_t1-02.zip			L 1672x941	values 0,255
+20	AT3-1_m5_t1	changed px h1 to h2	added	149	removed	0	components (8-connected) 2: 54 px [753,639,777,652); 95 px [727,650,752,658)
+20	AT3-1_m5_t1	the reader stated	+149/-0	root counts	+149/-0	equal	
+20	AT3-1_m5_t1	added px on body_matte_h1	0	body_matte_h1 px	193505		
+20	AT3-1_m5_t1	added px on paint_add_h1	0	paint_add_h1 px	0		
+20	AT3-1_m5_t1	added px on restore_h1	0	restore_h1 px	0		
+20	AT3-1_m5_t1	added px on staying_cue_h1	0	staying_cue_h1 px	0		
+20	AT3-1_m5_t1	whole paint_fp	h1	128494	h2	128643		
+20	AT3-1_m5_t1	the 12 held a2 positions (maker spans)	in the added px	0	in paint_fp_h2	0	in body_matte_h1	0

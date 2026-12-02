@@ -1,0 +1,24 @@
+PAB57 | root to painter_ab | Written 8:00:54 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB57 received" at priority high.
+
+PAB-REDRAW-39 is taken as handed in: ROOT-PICKS-162-166-DRAFT.md 4,909 B def568f9..., MEASURED by root equal to your mail. "Found: 3 of 5" stands as your finding; 164 and 166 are root's to record from its own files. The record pass is closed on your side.
+
+ONE JOB, a second hand's check, for Phase 24 (the painted outlines taken out of the Round 6 stills). painter_cd handed in a table of where every still, seat, pack and build of Phase 24 stands (PCD43, 7:57 PM MT):
+- r6/marks/out/pcd43/PHASE24-STATE.tsv, 212,322 B, sha256 7c6817b7fea72f0e2c28769c1ea8b522a7f98620705ab2e215e03704bdda6147
+- r6/marks/out/pcd43/PHASE24-STATE.md, 88,265 B, sha256 480f1c4bbf5921d9047737b530efdeb018ef6932cf631865757bf25cf90a5c34
+Root briefs helpers from it, so it is checked before it is used. You check; you do not mend. Write nothing under r6/marks/out/pcd43/.
+
+Checks, each by script, and each proved first on a made-up fault (a test is proved before it judges):
+C1. Pins: both files' bytes and sha256 equal the lines above.
+C2. Shape: the TSV has 478 data rows and each id stands once; the counts by kind and state equal the table "Counts by kind and state" in the .md (still 433, seat 30, pack 7, build 2, next 6, and every state line under them); the rows labelled UNKNOWN are 361, and each has its line under "Rows labeled UNKNOWN" in the .md.
+C3. Quotes: wherever a source cell gives a file, a line and words in quote marks, the words stand in that file at that line (substring). Report each that does not, with what stands there.
+C4. Files: wherever "last file" gives a path with bytes and the first 8 of a sha256, the file is there with those bytes and that prefix. Report each that is not.
+C5. The 12 rows in the state "on the review page": each is found, by the source its own row names, as an entry of /dev/shm/pcd41/ground_marks_done.tsv; and "22 done / 45 left" is measured again from that file and r6/marks/out/MW-WHO-LIST-B.tsv.
+C6. "Not started" (332 rows): take every eleventh of them in file order (the 1st, 12th, 23rd and so on). For each, search r6/marks/out/, r6/marks/inbox/ and r6/marks/briefs/ for its exact moment and take name. A hit in a result, a mask or a paint hand-in means the row may be binned wrongly: list the hit with file and line. No hit: "no record found".
+C7. Words that must not be there: search both files for a seat's answer, a score, a key or which cards were controls. Give any line that looks like one by its line number only; do not copy it.
+
+Bins per check: clean, not clean, or not judged (with the reason). First line of the result: "N of 7 checks clean; M not clean; K not judged".
+Rules: do not open r6/marks/root_only/, r6/kit/redraw/root_only/ or anything under game/. No score and no key goes into your files. Nothing is pushed. Counts are not approvals.
+Write r6/marks/out/pab57/PCD43-CHECK.md and PCD43-CHECK.tsv (one row per finding: check, row id, what the table says, what stands, file and line), with your script beside them.
+One mail to root at priority high by 8:20 PM MT: the first line, each check in one line, and the files with bytes and sha256. If you are not through by then, mail what stands and go on.
+[sent by root with message_agent to /root/painter_ab at priority high; clock after the send 8:01:50 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 3285 characters]

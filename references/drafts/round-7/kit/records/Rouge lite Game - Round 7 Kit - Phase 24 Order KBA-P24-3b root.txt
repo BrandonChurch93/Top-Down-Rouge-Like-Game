@@ -1,0 +1,51 @@
+KBA-P24-3b (root to knight_builder_a; clock read 11:51 PM MT, Tue Dec 1, 2026). Two things, both short. No answer is owed to this mail.
+
+1. THE BINDING LINES OF KBA-P24-3, again, cut by code from the order as it was sent (r6/marks/briefs/dec01_p24/KBA-P24-3_sent.txt on root's disk, lines 24 to 35, 55 to 66 and 87 to 98). Nothing in them has changed, and the dues stand.
+
+Row 16 (AT3-1_m1_t1):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-16-AT3-1_m1_t1-01.zip | 3015488 B | SHA-256 d5afbe665f7c3961b14c0ca88365e10f3c008f47532060e8d7dd99ca9c734edc
+    AT3-1_m1_t1.webp (parent) | 666388 B | SHA-256 082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480
+    AT3-1_m1_t1_bare_d1_t1.webp (held bare fault evidence) | 2348840 B | SHA-256 3d37000e79b6f216d72cfd4563d1b1b4ae9309e165c54dc7ff94d171ed23f2cb
+- PCD49-16-AT3-1_m1_t1-02.zip | 577480 B | SHA-256 8792bf5276cf1c95ca9cfc69754e9304e3d7378f7f60e8d8a193718b112dcb83
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m1_t1_body_matte_h1.png (h1 mask to mend) | 4070 B | SHA-256 ef3ef7f13993be98c72060d61242b737f444a05a1ef70aabeb081d2abcee2f11
+    AT3-1_m1_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m1_t1_paint_fp_h1.png (h1 mask to mend) | 3550 B | SHA-256 e2f08dc19cd2c83085b9826dd2324ed38ac70d79018c3c45d915ccfed3302aa0
+    AT3-1_m1_t1_restore_h1.png (h1 mask to mend) | 1964 B | SHA-256 b8b8d956946e1a035cc0f631ad11f9f79bfedfee8fc0186c5cf5dc7c18e05ed0
+    AT3-1_m1_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT3-1_m1_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3619 B | SHA-256 7975f766ea00c4c9930055538b2f29fab2c482564e521d09736ae87250fa3082
+
+Row 19 (AT3-1_m4_t1):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-19-AT3-1_m4_t1-01.zip | 2794082 B | SHA-256 4c7e381af7b71d850e9c13556c04c0e39107b9e27199ff45a0041367ad0e0cde
+    AT3-1_m4_t1.webp (parent) | 568786 B | SHA-256 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982
+    AT3-1_m4_t1_bare_d1_t1.webp (held bare fault evidence) | 2225036 B | SHA-256 8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b
+- PCD49-19-AT3-1_m4_t1-02.zip | 578245 B | SHA-256 ffd974045d6992912810cc64420e9b001e3eb11bc123bbdf14e06b6c7c2c6bc2
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m4_t1_body_matte_h1.png (h1 mask to mend) | 4755 B | SHA-256 78e39db9c7ce777d5df2a98c8abfe97da264543e4c4c48666abab0bffe787a24
+    AT3-1_m4_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+    AT3-1_m4_t1_paint_fp_h1.png (h1 mask to mend) | 3560 B | SHA-256 1836e47a7888317361cd0ee80f28d342c9bac50c78dc50287add2e6649f7df2c
+    AT3-1_m4_t1_restore_h1.png (h1 mask to mend) | 2034 B | SHA-256 a4f9bad17b7c3959830b821985bd05e930b790ae90068633968150ae6eb038c6
+    AT3-1_m4_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+- AT3-1_m4_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3641 B | SHA-256 94f33d323e1031d07f55fde9ebae93de78d217b53ab4124e219d03f4cb26fda8
+
+Row 20 (AT3-1_m5_t1):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-20-AT3-1_m5_t1-01.zip | 2843276 B | SHA-256 63c0bee6879a0defbae694cf1d891cb013ff8c074bd88307dd769be755ca69a9
+    AT3-1_m5_t1.webp (parent) | 583918 B | SHA-256 57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70
+    AT3-1_m5_t1_bare_d2_t1.webp (held bare fault evidence) | 2259098 B | SHA-256 e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a
+- PCD49-20-AT3-1_m5_t1-02.zip | 578309 B | SHA-256 2bd9f5ea03ceb41f91bbe03963b2a0a66915850351c823aa2257751025bf4b0a
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m5_t1_body_matte_h1.png (h1 mask to mend) | 5236 B | SHA-256 73c74acdd5203ccf84d4f2009d18001a30a4330e7285b263f2a9f402f631dc4d
+    AT3-1_m5_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m5_t1_paint_fp_h1.png (h1 mask to mend) | 3573 B | SHA-256 57be9eb9d32b847a4b5e47d0ca50b2d5f73f144ae5642dd98e6d19098283819b
+    AT3-1_m5_t1_restore_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m5_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT3-1_m5_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3637 B | SHA-256 f22e0a6fe3e89286c9aeef982aa90181d7de221b39356c981814a151328846d7
+
+In each archive line the indented lines under it are its members. The three _h2 masks and CHECK-DEFINITIONS.txt came as files of their own; the other four channels of each still stay the exact _h1 files (STATED by the maker).
+
+2. KBA-REDRAW-56 is in and filed: 15,163 B, sha256 064e8df1ac948bfe5072f1270d2715b0ef1f2dc2557404141519c0c768227f36, equal to your mail (MEASURED by root). Your points 1 and 2 go to Project Planner now, as you wrote them. Your point 4, the pill: MEASURED by root on the file as it stands on main, references/kit/parts/redraw/pill.dark.pill.png: 31,912 B, sha256 fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4, Git blob 4b36c3a31133ade5e48cd55fd36b11fabfac1920, 302 x 90 px, mode RGBA. Whether that is the file the composer loads is asked of Project Planner (root's Mail 31, 11:49 PM MT). Until he answers, that binding stays UNKNOWN and no reading of the pill moves a bin.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, no attachments; clock after the send 11:51:47 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 6087 characters]

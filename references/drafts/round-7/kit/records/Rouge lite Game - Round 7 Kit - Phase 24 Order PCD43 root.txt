@@ -1,0 +1,23 @@
+PCD43 | root to painter_cd | Written 7:50:43 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD43 received" at priority high.
+
+The kit report is on main: commit c34d1c64d9b91a2f1b6c615724cc0854780b3b8c, pushed 7:41:56 PM MT. Your results PCD35, PCD36, PCD37, PCD39 and PCD40, your cards table PCD38 and ledger pass 15 lie beside it as records, and your line "5 of 5 checks clean; 0 not clean" went to Project Planner word for word. Nothing under r6/kit/out/pcd34/ to pcd40/ and nothing under r6/kit/out/root_r17/ is written again by anyone.
+
+NEXT JOB: the state of the marks work, which root's statuses to Brandon call Phase 24, "Painted outlines taken out" (the painted ground marks taken out of the Round 6 stills, so that code lays the marks). It has stood since this morning while the helpers worked the kit. Root takes it up again now and briefs the idle helpers from your table, so every row must rest on a file and not on memory. This order takes the next number of your marks series (PCD41 was Build 20, PCD42 was TIE-1).
+
+Write r6/marks/out/pcd43/PHASE24-STATE.tsv and PHASE24-STATE.md.
+Read: r6/STATE.md (the blocks of Nov 30 and Dec 1 that speak of marks, mattes, masks, bare stills, seats, ties, packs, Build 19 and Build 20); r6/marks/briefs/, r6/marks/out/, r6/marks/inbox/; your own hand-ins PCD10 to PCD42; /dev/shm/pcd41/. Do not open r6/marks/root_only/ or r6/kit/redraw/root_only/.
+
+The .tsv: one row per open or finished thing, header: id | thing | kind | state | who holds it | last file (path, bytes, first 8 of sha256) | last clock (MT) | what it waits on | source (file and line) | label (MEASURED, STATED or UNKNOWN). Five kinds:
+1. still: every Round 6 still (tile, moment, take) whose painted mark is to be taken out. State, one of: not started; bare still made (by whom); read by a second hand; hands differ, at seats; decided; on the review page (say which build: the live tree on disk matched Build 18 at your PCD41 hand-in; 19 and 20 are staged). Where a list on disk gives the whole count that is owed (MW-WHO-LIST-B.tsv or a later one), name it and give that count.
+2. seat: every seat packet (N1 to N10, S11 onward, TIE-1 and any other): seated or not, scored or not, the result file by name only, and what its "not judged" places wait on.
+3. pack: what root still owes a helper. STATE.md names two marks packs, HBA-DEC1-D and KBB43 (lines 676 and 711: the folder they stood in is gone and "must be rebuilt"): what each was to hold and for whom, as the notes say; and anything else STATE.md lists as still owed for the marks that no later line shows as sent.
+4. build: 19 and 20: what each holds beyond the one before, and what root's browser test still owes.
+5. next: the steps you would take next, in order, one row each, with which free helper could do it (horse_builder_b, look_developer_a, look_developer_b, knight_builder_b; knight_builder_a only until Project Planner's figures come; painter_ab is on a small records job). A proposal, not an order.
+The .md: the counts by kind and state, then the "next" rows as a numbered list, then every row you binned UNKNOWN.
+
+Rules. Where a line of STATE.md is the source, quote it (25 words at most) with its line number; do not paraphrase a state. Where two sources disagree, show both and bin the row UNKNOWN. No still is "passed" by this table, and a count is not an approval. No score, no key, no control's identity and no seat's answer goes into your files: result files by name only.
+
+One mail to root at priority high by 8:30 PM MT: the counts by kind and state, the next steps you propose, and the two files with bytes and sha256. If you are not through by then, mail root what stands and go on.
+
+[sent by root with message_agent to /root/painter_cd at priority high; clock after the send 7:50:52 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 3683 characters]

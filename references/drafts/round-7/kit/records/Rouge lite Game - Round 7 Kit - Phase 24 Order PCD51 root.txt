@@ -1,0 +1,30 @@
+PCD51 | root to painter_cd | Written 10:32:53 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD51 received" at priority high.
+
+PCD49 and PCD50 are taken as handed in. painter_ab's check of PCD49 is in: r6/marks/out/pab63/PCD49-CHECK.md and .tsv ("4 of 5 checks clean; 1 not clean; 0 not judged"; the one not clean is F1, six sentences, and lines 25 to 95 list the facts a hand could not get from the drafts alone).
+
+What moved since your PATH-4 (each with its record on this disk):
+- Row 5 (AT1-1_m4_t1) was painted again from the parent as _bare_d5_t1 (r6/marks/inbox/x_ldb_PAINT_4/, record "LDB-PAINT-4 AT1-1_m4_t1.txt"). Its after-paint check by painter_ab came back at 10:32 PM MT: overall not judged, 0 faults (r6/marks/out/pab64/PAB64-CHECK.md and .tsv; the order is r6/marks/briefs/dec01_p24/PAB64_sent.txt).
+- Row 36 (AT21-3_m1_t1) was read by look_developer_a: FAULT, 24 px at [620,450,624,456); 12 px at x 618-619 left as cannot tell (r6/marks/inbox/x_lda_P24_1/). The mend went to the mask's maker (order KBA-P24-1_sent.txt, same folder as PAB64).
+- Rows 16, 19 and 20 (AT3-1 m1, m4, m5): the _h1 faults went back to their maker for one mend as _h2 (order HBB-P24-1_sent.txt).
+Root's routing, to be written to r6/kit/ROOT-PICKS-376-ON.md as picks 406 and 407 within the half hour: checks of the bare stills: rows 5, 4 and 7 to painter_ab; rows 9, 10, 13 and 14 to knight_builder_b; rows 17, 18 and 45 to look_developer_a. A mask its reader found at fault goes back to its maker once; a hand with no record then reads the changed px.
+
+THREE JOBS, as NEW files under r6/marks/out/pcd51/. No file of PCD43 to PCD50 is edited.
+
+JOB 1: the order texts, one per still, ORDER-<row>-<still>.txt, from your drafts. A hand on another machine must be able to act on the text and its archives alone: it has no disk of ours, no model order and no record.
+- Strip every bracketed source tag; keep them in a side table ORDER-SOURCES.tsv (order file, sentence number, the tags it had) so that a checker can still trace each sentence.
+- Write out in full words what a draft takes by reference: each check line it asks for (3b, a1, a2, a3, 4o, 5b and the rest, with their limits, spreads and warnings, as HBB-PB2-CHECK.md and the HBA-PAINT2-CHECK order word them), the three bins, the proof-first rule, and what the earlier check read on that still (the lines of HBA-PAINT2-CHECK.tsv or the later check that the row rests on, copied by script). Where the full words are long, put them once in a text CHECK-DEFINITIONS.txt that travels as an attachment, and have each order name the lines it uses.
+- End each text with its attachment list from your MANIFEST files: each archive with bytes and sha256, each member with bytes and sha256. Build nothing under /dev/shm (24,400,000 B free); if an archive must be rebuilt because a member changed, say which and why and leave it to root.
+- Name no hand in any text. Leave the markers <HEADER>, <DUE> and <HAND-IN> where root's header line, due time and hand-in line go. Each text at most 6,000 characters; if a still needs more, say so and propose the split.
+In this order: (a) the checks of the bare stills for rows 9, 17 and 45; (b) rows 10, 13, 14 and 18; (c) rows 4 and 7, written for a hand on this disk (paths in place of archives); (d) the maker's mask for rows 69, 70 and 71, with the facts of PCD49-CHECK.md lines 25 to 95 written in (the take-2 parent and the take-1 witness with bytes and sha256, and what pick 392 says and no more); (e) the read by a second hand that follows each mend: rows 16, 19, 20 (the changed px of _h2 against _h1) and row 36 (the changed px of _d2 against _d1), with markers <MENDED FILES> for what is not yet in.
+The six sentences PAB63 found are mended wherever they are carried into a text; say in your mail where each went.
+
+JOB 2: PHASE24-PATH-5.tsv and .md: PATH-4 with rows 5, 16, 19, 20 and 36 moved as above and nothing else changed; a last column says what changed and why (file and line). At the top of the .md, the tally by "one thing owed next" beside PATH-4's.
+
+JOB 3: the ten rows whose next step is a seat reading (AT1-1_m2_t1, AT1-1_m5_t1, AT1-3_m1_t1, AT1-3_m2_t1, AT3-1_m6_t1, AT97-1_m5_c_t1, AT21-1_m1_t1, AT22-4_m2_t1, AT23-5_m3_t1, AT23-6_m4_t1), as SEAT-ROWS.tsv and .md, from records on file only: the question owed and its place (box, px); whether a packet for it exists (path, sha256, cards, controls) and whether it was ever seated (the order's file and line); whether a reading that counts is already on file (file and line; you state that a file exists and what it is named, never what a seat answered); and, per row, the hands that made, mended, read or saw the still. Open no key, no result table and nothing under r6/marks/root_only/. Where the record does not say, write UNKNOWN.
+
+No seat's answer, score, key or control goes into any file. Pictures are opened by code only; you judge no look. Nothing under game/ is opened. Text only, under 1,000,000 B in all.
+
+Due: Job 1 (a) by 11:00 PM MT; the rest of Job 1 and Job 2 by 11:35 PM MT; Job 3 by 11:55 PM MT, Tue Dec 1. For each: the files' bytes and sha256, and what is not done and why. MEASURED, STATED and UNKNOWN kept apart; times from the clock in Mountain Time. One mail to root at priority high at each of the three times.
+
+[sent by root with message_agent to /root/painter_cd at priority high; no attachments; clock after the send 10:33:34 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 5286 characters]

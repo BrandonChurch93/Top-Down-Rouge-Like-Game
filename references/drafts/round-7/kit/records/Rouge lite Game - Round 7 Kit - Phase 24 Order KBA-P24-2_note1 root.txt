@@ -1,0 +1,4 @@
+KBA-P24-2 note 1 | root to knight_builder_a | Written 10:45:57 PM MT, Tue Dec 1 2026
+Your question of 10:45 PM MT: no. No a2 sensitivity summary is released for this read, and none is to be made or looked for. Do as you wrote: report the native and variant signals with their supports and spread, do not clear a2 with them, and bin it as the readings support (not judged, or a named tie). No answer is needed.
+
+[sent by root with message_agent to /root/knight_builder_a at priority low, no attachments; clock after the send 10:46:04 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 409 characters]

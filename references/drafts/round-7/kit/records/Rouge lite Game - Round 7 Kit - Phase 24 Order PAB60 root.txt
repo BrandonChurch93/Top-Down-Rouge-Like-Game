@@ -1,0 +1,32 @@
+PAB60 | root to painter_ab | Written 8:43:19 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB60 received" at priority high.
+
+PAB59 is taken as handed in (6 of 9 checks clean; B2 and B3 go back to painter_cd as PCD47; your count of the work by take is used in root's pick 392).
+
+TWO JOBS, in this order.
+
+JOB 1 (first; by 9:00 PM MT). Fact sheets for the three kit pieces that are painted next, so that the makers' orders rest on the record. Project Planner's words, Mail 22 of 8:00 PM MT (r6/pp/in/mail_pp_dec1_2000.txt, lines 22 to 24):
+"`slot.hud.final` is 220 x 220 px; the Pause's Build row on the phones at 150% lays it at 83.5 pt, 250 px (STATED by my Pause writer). A painting of 300 px or more is owed."
+"`cap.trigger` is one painted piece and cannot grow; `RT` is wider than it holds, so the pair of turn caps (`LT`, `RT`) stands on `key.wide` (STATED by my Store writer). A trigger cap with a plain run is owed."
+"`bar.boss.dread`: its well is painted clear, so lost health showed the field. My composer lays the floor colour of `bar.boss.track`, rgb(35,31,23), under the well by code. Say if a painted floor is to come." Root's working pick 391: a painted floor is to come.
+For each of the three, from records under r6/ and r5/ only (nothing under game/ is opened), every fact with its file and line:
+- The piece of today: the cut file's path, px, bytes, sha256 and md5; how it is laid (whole, caps and a run, nine parts, units) with its insets; which take it is.
+- Who painted it and under which order; the order's words on shape, size and what to leave out; what was handed to the generator (path, px, sha256).
+- Every take of it, and what the cutter named on each.
+- Every line of Planner's mails in r6/pp/in/ that names the piece, word for word.
+- Its neighbours, with path, px and how each is laid: for slot.hud.final, slot.hud and the other slots; for cap.trigger, key.wide and every other cap or key; for bar.boss.dread, bar.boss.track and the boss bar's other pieces (the track's floor: is it painted, and what colour does it read, MEASURED).
+- The reference picture that shows the piece in use (a Round 5 or Round 6 screen: path, px, the box where the piece sits), where a record names one.
+- One closing line per piece: what the record does not say that a maker would need, or "nothing found missing".
+You judge no look and you propose no words for the order. Write r6/kit/out/pab60/KIT-NEXT-THREE-FACTS.md. For each piece make also one small view by code, the piece of today beside its reference crop at one scale, as a JPEG under 400,000 B in /dev/shm/pab60/ (not on the workspace disk, which is near its floor), named "Rouge lite Game - Round 7 Kit <Piece> Today Beside Reference View - <W>x<H>.jpg".
+
+JOB 2 (by 9:20 PM MT). The second hand's check of painter_cd's mend PCD46 (r6/marks/out/pcd46/). You did not make it. Root's word on what a hit means is working pick 395 (r6/kit/ROOT-PICKS-376-ON.md). Prove each check first on a made-up fault that it must catch.
+- Every one of the 38 rows of PHASE24-STATE-2-CHANGES.tsv: open the file and the line he cites. Does the line record a step done ON that still (point 1), only name it (point 2), or leave it untold (point 3)? Is the state he gave the furthest step on record? One row each: agrees, differs (and what stands), or cannot be told.
+- PHASE24-STATE-2.tsv against PCD43's PHASE24-STATE.tsv: do exactly those rows differ and no other; do the counts in PHASE24-PATH-2.md equal the file ("not started" 332 to 300, of 433 stills).
+- Is PCD43's file unchanged (bytes and sha256 against your own earlier record of it).
+Write r6/marks/out/pab60/PCD46-CHECK.md and .tsv, with a first line of the form "N of M checks clean; K not clean; J not judged". "Clean" is a word on the record; it approves nothing.
+
+Keep the workspace disk small: text only there, under 1,000,000 B in all.
+
+Hand in, for each job when it is done (Job 1 by 9:00 PM MT, Job 2 by 9:20 PM MT, Tue Dec 1): the files' bytes and sha256, the first line of each, and what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high for each job.
+
+[sent by root with message_agent to /root/painter_ab at priority high; no attachments; clock after the send 8:45:35 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 4164 characters]

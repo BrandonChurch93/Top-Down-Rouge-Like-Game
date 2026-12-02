@@ -1,0 +1,37 @@
+HBB-P24-1 | root to horse_builder_b | Written 10:31:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "HBB-P24-1 received" at priority high.
+
+ONE JOB, three stills: the mend of your own _h1 mask set at one named place on each of AT3-1_m1_t1, AT3-1_m4_t1 and AT3-1_m5_t1 (rows 16, 19 and 20 of the Phase 24 path table). Your _h1 sets of these three were read against the parent by an independent hand (painter_cd, job PCD29, Nov 30, 9:25 PM MT). Each fault comes back to its maker once: this is that once (root's working pick 407; a pick is not an approval, and nothing here is Brandon's rule). After you, a hand with no record on these stills reads every px you change.
+
+The reader's words, word for word (PCD29.md, lines 7 to 9; the file is attached whole, with its places table):
+- AT3-1 m1: "**Fault:** unchanged 1,839 px restore remains in body and agrees on visible shield rim, but the 1,098 px paint clip includes a connected bright pink/white floor return outside the boot. D001 is not wholly quiet no-witness floor." Place D001, native box (713, 605, 751, 665). MEASURED by the reader against painter_cd's last set: your _h1 took 1,098 px out of paint_fp there and changed no other channel.
+- AT3-1 m4: "**Fault:** agree hard shield flange is distinct from its adjacent cast shadow. D007 includes a continuous old bright return at the boot outside body and new paint; not all 943 removed paint pixels are judged old pigment. HBB states 142 px of its prior flange polygon remain floor footprint." Place D007, native box (714, 565, 828, 665). MEASURED by the reader: your _h1 took 943 px out of paint_fp there and added 250 px to body_matte and 250 px to restore.
+- AT3-1 m5: "**Fault:** agree zero restore, and agree not to infer the separability of the dark toe fringe from zero restore. D002 clips a bright continuation of the old line below the sole. The separate 12 a2 candidates are held, not promoted as a proven mark or boot." Place D002, native box (714, 636, 780, 663). MEASURED by the reader: your _h1 took 310 px out of paint_fp there and changed no other channel.
+Boxes are (x0, y0, x1, y1) on the 1672 x 941 parent, as the places table gives them.
+
+The fault in one line (root's reading of the three, STATED): at each place the clip took old ground-mark floor out of the paint footprint together with what it meant to protect, so paint would leave a piece of the old mark standing.
+
+What to do, per still:
+1. Check the attached archives and members against MANIFEST-mask-mend.tsv (bytes and sha256), and say whether the five _h1 PNGs are byte for byte the ones you made.
+2. Prove your detector first, on that still: must-fail on the place as it stands (the old mark's bright return inside the box and outside paint_fp_h1), must-pass on clean floor away from the mark. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges".
+3. Inside the named box only: px that are old ground-mark floor go back into paint_fp; px that are body, gear or a staying cue stay out; px you cannot tell stay out of paint_fp and are listed as "cannot tell" with box and px (they go to blind readers; do not settle them by eye). Never bite a body. body_matte, paint_fp and staying_cue share 0 px. restore stays inside body_matte and paint_add inside paint_fp. Change nothing outside the box, nothing in a channel the fault does not name, and nothing at a held place (on m5 the 12 a2 candidates stay held).
+4. Write the mended channels under new names, _h2, for the channels that change only. Every _h1 file stays as it is.
+5. The held bare take in each -01 archive (_bare_d1_t1 for m1 and m4, _bare_d2_t1 for m5) is evidence only: where it helps, say what stands inside the box on it. No paint, no generator, no retake.
+If you disagree with a fault, say so with the place and change nothing there.
+
+Hand in: the _h2 PNGs; HBB-P24-1.md and HBB-P24-1.tsv (per place: the box; px before and after in each channel; px returned to the footprint, px kept out as body or cue, px left as cannot tell; what was done by measure and what by eye at 200%, kept apart); one 200% change picture per changed still, each under its own name; SHA256SUMS; your free disk in bytes. One bin per place: passed, fault or not judged; a count of "not judged" is never added to the others. MEASURED, STATED and UNKNOWN kept apart; times from your clock in Mountain Time. Each attachment at most 3,400,000 B.
+No Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached (9):
+- PCD49-16-AT3-1_m1_t1-01.zip, 3,015,488 B, sha256 d5afbe665f7c3961b14c0ca88365e10f3c008f47532060e8d7dd99ca9c734edc (parent; held bare _bare_d1_t1)
+- PCD49-16-AT3-1_m1_t1-02.zip, 577,480 B, sha256 8792bf5276cf1c95ca9cfc69754e9304e3d7378f7f60e8d8a193718b112dcb83 (witness AT3-1_m9_t1; the five _h1 masks: body_matte, paint_add, paint_fp, restore, staying_cue)
+- PCD49-19-AT3-1_m4_t1-01.zip, 2,794,082 B, sha256 4c7e381af7b71d850e9c13556c04c0e39107b9e27199ff45a0041367ad0e0cde (parent; held bare _bare_d1_t1)
+- PCD49-19-AT3-1_m4_t1-02.zip, 578,245 B, sha256 ffd974045d6992912810cc64420e9b001e3eb11bc123bbdf14e06b6c7c2c6bc2 (witness; five _h1 masks)
+- PCD49-20-AT3-1_m5_t1-01.zip, 2,843,276 B, sha256 63c0bee6879a0defbae694cf1d891cb013ff8c074bd88307dd769be755ca69a9 (parent; held bare _bare_d2_t1)
+- PCD49-20-AT3-1_m5_t1-02.zip, 578,309 B, sha256 2bd9f5ea03ceb41f91bbe03963b2a0a66915850351c823aa2257751025bf4b0a (witness; five _h1 masks)
+- MANIFEST-mask-mend.tsv, 9,713 B (each member's bytes and sha256)
+- PCD29.md, 3,380 B, and PCD29-PLACES.tsv, 4,636 B (the reader's record, whole)
+
+Due 11:25 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 9 attachments (/dev/shm/attach_hbbp24_1); clock after the send 10:31:26 PM MT, Tue Dec 1 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 5646 characters]

@@ -1,0 +1,21 @@
+PAB63 | root to painter_ab | Written 10:07:41 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB63 received" at priority high.
+
+PAB62 is taken as handed in, both jobs (r6/state/disk/DISK-PLAN-8.md and .tsv; r6/marks/out/pab62/, "4 of 5 checks clean; 1 not clean; 0 not judged"). Root applies the disk plan line by line and names the next hands from your lists.
+
+ONE JOB, read-only: the second hand's check of painter_cd's PCD49 (r6/marks/out/pcd49/; his order is r6/marks/briefs/dec01_p24/PCD49_sent.txt). You did not make it. Root sends the waiting hands their work from it, one still a message.
+
+Already done by root and not to be repeated: the 28 archives (r6/state/P24-PACKS-ROOT-CHECK-dec1_2204MT.tsv: 28 archives, 48,487,251 B, 91 member rows; each archive's and each member's bytes and sha256 equal the manifest and the named source on disk; none over 3,400,000 B; no member outside a manifest).
+
+As NEW files r6/marks/out/pab63/PCD49-CHECK.md and .tsv, with a first line of the form "N of M checks clean; K not clean; J not judged", each check proved first on a made-up fault that it must catch:
+- F1. The five drafts (DRAFT-<group>.txt). For every sentence and every bracketed file and line: the line exists, it names the row's still (or only its tile, said apart), and it carries what the sentence says (the criterion's code or word, the box, the count). Then list every sentence a hand could not act on without a fact the draft does not carry, and supply that fact from the cited line, word for word, with file and line. Above all: the three mends named only as D001, D007 and D002 (rows 16, 19 and 20: the place, the box, the pixel count and the fault in its reader's words), and the starting facts of the three maker masks (rows 69 to 71).
+- F2. The five EXCLUDE tables against your own D7 search. For each row: any hand with a record of making, mending, reading or seeing that still's mask, matte, lay or bare still who is not on its line; and the hands with no record. Where the line says it, give the kind of each record (made, mended, read, saw). A plan or a path table that only names a hand for a step to come is not a record of that hand's work: list those apart.
+- F3. PATH-4 against PATH-3 (r6/marks/out/pcd47/PHASE24-PATH-3.tsv): every cell that differs, against his last column's account of it; and the three points of your PAB61 that were not clean: mended, yes or no.
+- F4. REMOVED-REFERENCES.tsv: his count (210 occurrences) and ten lines drawn by a seeded choice: was each truly a reference that does not name the still.
+- F5. The blind seats. For every row whose next step is a seat reading, and every row where "who can do it" names knight_builder_b, horse_builder_a or painter_ef: is that hand ordered, in any order on file, to read the same still's cards in a blind reading. Orders only: no seat's answer, score, key or control is opened or written down, and seat packets are not opened.
+
+"Clean" is a word on the record; it approves nothing. Pictures are opened by code only; you judge no look. Text only, under 600,000 B in all.
+
+Hand in by 10:50 PM MT, Tue Dec 1: the files' bytes and sha256, the first line, each check in one line, and what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 10:08:11 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 3317 characters]

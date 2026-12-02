@@ -1,0 +1,63 @@
+HBB-P24-2 | root to horse_builder_b | Written 11:44:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "HBB-P24-2 received" at priority high.
+
+HBB-P24-1 is in and filed. MEASURED by root on your three _h2 paint_fp files against the _h1 sets: 791, 345 and 149 px added on m1, m4 and m5, none removed, nothing changed outside the order boxes, and 0 px shared with the other four _h1 channels. They go to a second hand's read now.
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work. THREE JOBS, one after the other, all of them mask work with no paint.
+Jobs 1 and 2: the maker's masks of two stills of one strip, AT5-2_m7_t2 (row 69 of the path table) and AT5-2_m8_t2 (row 70). Take 2 is the shown take and has no masks; you make the first set, and a second hand with no record on the still then reads it (root's working picks 408 and 417; a pick is not an approval, and nothing here is Brandon's rule). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The two order texts below were written from the records by another hand and are sent as written; the definitions they call are in the attached CHECK-DEFINITIONS.txt. Name the masks AT5-2_m7_t2_body_matte_h1.png, AT5-2_m7_t2_old_mark_h1.png, AT5-2_m7_t2_paint_fp_h1.png and AT5-2_m7_t2_staying_cue_h1.png (m8 the same way): binary, mode L, at the parent's size.
+
+=== JOB 1 ===
+Phase 24 | row 69 | AT5-2_m7_t2
+01. Take 2 (AT5-2_m7_t2.webp, 587586 B, SHA-256 a14d69816502c2e390e9a023a85353ff5c407f0aa8a1f7a4a8ff56b199568068) is the shown parent and stays shown at AT97-2; no page file changes.
+02. Take 1 (AT5-2_m7_t1.webp, 589096 B, SHA-256 149a64b697134649eac06a55cc31b5437ff3e9fa96bbb2f1f642493ad6132ce3) is a registration witness only, not a paint or mask source; retain prior take-1 work as a record and do not lay it on take 2.
+03. The prior pick's clause treating take 2 as witness only was wrong on the shown take; pick 392 corrects that clause and starts the take-2 path at a new mask, then a second hand.
+04. This order is for the maker stage only; use CHECK-DEFINITIONS 01–03 and 11.
+05. Do not open or ask for independently frozen comparator masks or historical mask work; this packet carries only the parent and witness.
+06. Make binary mode-L body, old ground mark, paint footprint, and staying cue if present; trace gear at the boundary, treat cast-shadow floor as floor, widen only the old-ground-mark footprint by 8 px less body and keeping cues, and exclude every place you cannot tell.
+07. Report pixel counts and native half-open boxes separately for body, mark, footprint, cue, unsupported floor and unresolved areas; show registration, extent and exclusions, prove each measure with its own must-pass and must-fail, and leave an empty footprint if the proved take-2 reading shows no old mark.
+08. Check that body, paint footprint and staying cue have no overlap; keep old-mark source and unsupported-floor information separate from disjoint ownership masks.
+09. Hand in a mask archive, a TSV with hashes, sizes, counts, boxes and witness proof, a short MD and SHA256SUMS; do not paint or run the generator.
+10. Leave the exact new set and witness table ready for root to route a separate second-hand read; this is not paint or a release.
+11. Keep MEASURED, STATED and UNKNOWN separate; report Mountain Time and free disk bytes.
+12. Do not use Git or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-69-AT5-2_m7_t2-01.zip | 1176920 B | SHA-256 5b840d10f5a00a2f893377e03ff45b2d163040da5f67442c3927621f8604670a
+    AT5-2_m7_t2.webp (parent) | 587586 B | SHA-256 a14d69816502c2e390e9a023a85353ff5c407f0aa8a1f7a4a8ff56b199568068
+    AT5-2_m7_t1.webp (take 1 witness, not a paint/mask source) | 589096 B | SHA-256 149a64b697134649eac06a55cc31b5437ff3e9fa96bbb2f1f642493ad6132ce3
+
+=== JOB 2 ===
+Phase 24 | row 70 | AT5-2_m8_t2
+01. Take 2 (AT5-2_m8_t2.webp, 565780 B, SHA-256 391297cf904d55d7e5ac45a74c2186c7066c0d7c72c802264583328d1c7cfaa3) is the shown parent and stays shown at AT97-2; no page file changes.
+02. Take 1 (AT5-2_m8_t1.webp, 580326 B, SHA-256 c77590a04023755675424c4b109529acf66496c7934d005afd0da531d4e52534) is a registration witness only, not a paint or mask source; retain prior take-1 work as a record and do not lay it on take 2.
+03. The prior pick's clause treating take 2 as witness only was wrong on the shown take; pick 392 corrects that clause and starts the take-2 path at a new mask, then a second hand.
+04. This order is for the maker stage only; use CHECK-DEFINITIONS 01–03 and 11.
+05. Do not open or ask for independently frozen comparator masks or historical mask work; this packet carries only the parent and witness.
+06. Make binary mode-L body, old ground mark, paint footprint, and staying cue if present; trace gear at the boundary, treat cast-shadow floor as floor, widen only the old-ground-mark footprint by 8 px less body and keeping cues, and exclude every place you cannot tell.
+07. Report pixel counts and native half-open boxes separately for body, mark, footprint, cue, unsupported floor and unresolved areas; show registration, extent and exclusions, prove each measure with its own must-pass and must-fail, and leave an empty footprint if the proved take-2 reading shows no old mark.
+08. Check that body, paint footprint and staying cue have no overlap; keep old-mark source and unsupported-floor information separate from disjoint ownership masks.
+09. Hand in a mask archive, a TSV with hashes, sizes, counts, boxes and witness proof, a short MD and SHA256SUMS; do not paint or run the generator.
+10. Leave the exact new set and witness table ready for root to route a separate second-hand read; this is not paint or a release.
+11. Keep MEASURED, STATED and UNKNOWN separate; report Mountain Time and free disk bytes.
+12. Do not use Git or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-70-AT5-2_m8_t2-01.zip | 1146344 B | SHA-256 d8aa6961d5c7149f57fbb76d7c65df3592e62e3ccc828286da242a93e0299089
+    AT5-2_m8_t2.webp (parent) | 565780 B | SHA-256 391297cf904d55d7e5ac45a74c2186c7066c0d7c72c802264583328d1c7cfaa3
+    AT5-2_m8_t1.webp (take 1 witness, not a paint/mask source) | 580326 B | SHA-256 c77590a04023755675424c4b109529acf66496c7934d005afd0da531d4e52534
+
+=== JOB 3 === the body matte of one witness still, AT1-1_m9_t1.
+Why: on AT1-1_m4_t1 (row 5) the bare floor was copied from m9 over most of the footprint, and the check could not tell, on 79,663 px in the box [736,405,1125,761), whether m9 shows floor there, because no body matte of m9 exists. The checker's words: "no m9 body matte was handed: on those px m9 floor is UNKNOWN by my measure, not a fault". Root's working pick 409: the strip's mask maker makes that matte, and the measure is run again with it.
+Attached: AT1-1_m9_t1.webp (523490 B, SHA-256 642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4).
+Make, by definitions 01, 02 and 11 as far as they fit a still that is not painted: AT1-1_m9_t1_body_matte_h1.png, binary, mode L, at the still's size: every px of body, gear or anything else that is not bare floor, traced at the boundary, cast-shadow floor counted as floor. If m9 shows a ground mark or a cue, it goes into its own mask (AT1-1_m9_t1_mark_h1.png) and not into the body. Places you cannot tell go into a third mask (AT1-1_m9_t1_cannot_tell_h1.png) and into neither of the others. The whole still, the box above first. Give the px counts and native half-open boxes of each mask, inside the box and over the whole still, and prove your measure with its own must-pass and must-fail before it judges.
+
+Hand in to root as attachments, at most 10 files a mail and each at most 3,400,000 B: the masks as PNG files (not in an archive, so that root files each by its name), HBB-P24-2 row69, HBB-P24-2 row70 and HBB-P24-2 m9, each as its own.md (method, counts, what you could not tell), HBB-P24-2 row69, HBB-P24-2 row70 and HBB-P24-2 m9, each as its own.tsv (hashes, sizes, counts, native half-open boxes, the witness proof), your runner, one 200% sheet of the places you could not tell, SHA256SUMS; and say your free disk in bytes. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: row 69 by 12:55 AM MT, row 70 by 1:25 AM MT and the m9 matte by 2:00 AM MT, Wed Dec 2. One mail to root at priority high for each as it is done.
+
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 4 attachments (/dev/shm/attach_hbbp242/); clock after the send 11:44:46 PM MT, Tue Dec 1 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 8814 characters]

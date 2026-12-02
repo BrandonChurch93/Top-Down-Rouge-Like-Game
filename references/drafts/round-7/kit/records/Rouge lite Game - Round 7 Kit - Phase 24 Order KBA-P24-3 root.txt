@@ -1,0 +1,104 @@
+KBA-P24-3 | root to knight_builder_a | Written 11:44:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "KBA-P24-3 received" at priority high.
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work: KBA-REDRAW-56, sent with this order, goes first, and so does anything on Project Planner's lays. THREE JOBS, one after the other: the read of three small mask mends on one strip, as a hand with no record on these stills: AT3-1_m1_t1 (row 16 of the path table), AT3-1_m4_t1 (row 19) and AT3-1_m5_t1 (row 20). A second hand read one place of each mask set and found a fault; the sets went back to their maker once, and he handed in one mended channel for each under a new name, _h2. You read the px that differ between _h1 and _h2, and nothing else (root's working pick 407; a pick is not an approval, and nothing here is Brandon's rule). The maker's own account of his mends is left out on purpose: find and classify the changed px yourself. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The three order texts below were written from the records by another hand and are sent as written; where they say to wait for the mended files, those are attached and listed at each text's end. The maker's channel list, STATED by him: only paint_fp was returned as _h2; body_matte, paint_add, restore and staying_cue stay the exact _h1 files. The definitions the texts call are in the attached CHECK-DEFINITIONS.txt.
+
+=== JOB 1 ===
+Phase 24 | row 16 | AT3-1_m1_t1
+01. Read only the changed pixels of the new _h2 channels against the exact five _h1 baselines (body_matte, paint_add, paint_fp, restore and staying_cue) listed below; retain _h1 as the baseline for any channel not returned and explicitly reported unchanged.
+02. STATED earlier reader: Fault: unchanged 1,839 px restore remains in body and agrees on visible shield rim, but the 1,098 px paint clip includes a connected bright pink/white floor return outside the boot. D001 is not wholly quiet no-witness floor.
+03. MEASURED in the earlier places record: D001, native half-open [713,605,751,665); 1098 union XOR px, including 1098 removed from paint_fp and 0 added to body_matte.
+04. Only the named box was authorized.
+05. The held bare file is evidence only; register the witness independently and do not infer painted or old-mark ownership from a prior mask count alone.
+06. Wait for the exact mended files, their byte counts and SHA-256, and the maker's channel list; if missing, do not read a substitute.
+07. Use CHECK-DEFINITIONS 01–02, 04 and 11; use 03 for a named witness where one is supplied.
+08. First prove your own changed-pixel detector and attribution.
+09. Give each channel's added and removed counts, native connected boxes and any outside/held change; give a passed, fault or not judged bin on supported evidence only.
+10. Hand in short MD and TSV with the proof and local disposition, one uniquely named 200% changed-pixel comparison, SHA256SUMS, and free disk bytes.
+11. Keep MEASURED, STATED and UNKNOWN separate; use Mountain Time.
+12. Do not change masks, paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-16-AT3-1_m1_t1-01.zip | 3015488 B | SHA-256 d5afbe665f7c3961b14c0ca88365e10f3c008f47532060e8d7dd99ca9c734edc
+    AT3-1_m1_t1.webp (parent) | 666388 B | SHA-256 082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480
+    AT3-1_m1_t1_bare_d1_t1.webp (held bare fault evidence) | 2348840 B | SHA-256 3d37000e79b6f216d72cfd4563d1b1b4ae9309e165c54dc7ff94d171ed23f2cb
+- PCD49-16-AT3-1_m1_t1-02.zip | 577480 B | SHA-256 8792bf5276cf1c95ca9cfc69754e9304e3d7378f7f60e8d8a193718b112dcb83
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m1_t1_body_matte_h1.png (h1 mask to mend) | 4070 B | SHA-256 ef3ef7f13993be98c72060d61242b737f444a05a1ef70aabeb081d2abcee2f11
+    AT3-1_m1_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m1_t1_paint_fp_h1.png (h1 mask to mend) | 3550 B | SHA-256 e2f08dc19cd2c83085b9826dd2324ed38ac70d79018c3c45d915ccfed3302aa0
+    AT3-1_m1_t1_restore_h1.png (h1 mask to mend) | 1964 B | SHA-256 b8b8d956946e1a035cc0f631ad11f9f79bfedfee8fc0186c5cf5dc7c18e05ed0
+    AT3-1_m1_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT3-1_m1_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3619 B | SHA-256 7975f766ea00c4c9930055538b2f29fab2c482564e521d09736ae87250fa3082
+
+=== JOB 2 ===
+Phase 24 | row 19 | AT3-1_m4_t1
+01. Read only the changed pixels of the new _h2 channels against the exact five _h1 baselines (body_matte, paint_add, paint_fp, restore and staying_cue) listed below; retain _h1 as the baseline for any channel not returned and explicitly reported unchanged.
+02. STATED earlier reader: Fault: agree hard shield flange is distinct from its adjacent cast shadow. D007 includes a continuous old bright return at the boot outside body and new paint; not all 943 removed paint pixels are judged old pigment.
+03. The maker states 142 px of its prior flange polygon remain floor footprint.
+04. MEASURED in the earlier places record: D007, native half-open [714,565,828,665); 943 union XOR px, including 943 removed from paint_fp and 250 added to body_matte.
+05. Only the named box was authorized.
+06. The held bare file is evidence only; register the witness independently and do not infer painted or old-mark ownership from a prior mask count alone.
+07. Wait for the exact mended files, their byte counts and SHA-256, and the maker's channel list; if missing, do not read a substitute.
+08. Use CHECK-DEFINITIONS 01–02, 04 and 11; use 03 for a named witness where one is supplied.
+09. First prove your own changed-pixel detector and attribution.
+10. Give each channel's added and removed counts, native connected boxes and any outside/held change; give a passed, fault or not judged bin on supported evidence only.
+11. Hand in short MD and TSV with the proof and local disposition, one uniquely named 200% changed-pixel comparison, SHA256SUMS, and free disk bytes.
+12. Keep MEASURED, STATED and UNKNOWN separate; use Mountain Time.
+13. Do not change masks, paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-19-AT3-1_m4_t1-01.zip | 2794082 B | SHA-256 4c7e381af7b71d850e9c13556c04c0e39107b9e27199ff45a0041367ad0e0cde
+    AT3-1_m4_t1.webp (parent) | 568786 B | SHA-256 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982
+    AT3-1_m4_t1_bare_d1_t1.webp (held bare fault evidence) | 2225036 B | SHA-256 8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b
+- PCD49-19-AT3-1_m4_t1-02.zip | 578245 B | SHA-256 ffd974045d6992912810cc64420e9b001e3eb11bc123bbdf14e06b6c7c2c6bc2
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m4_t1_body_matte_h1.png (h1 mask to mend) | 4755 B | SHA-256 78e39db9c7ce777d5df2a98c8abfe97da264543e4c4c48666abab0bffe787a24
+    AT3-1_m4_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+    AT3-1_m4_t1_paint_fp_h1.png (h1 mask to mend) | 3560 B | SHA-256 1836e47a7888317361cd0ee80f28d342c9bac50c78dc50287add2e6649f7df2c
+    AT3-1_m4_t1_restore_h1.png (h1 mask to mend) | 2034 B | SHA-256 a4f9bad17b7c3959830b821985bd05e930b790ae90068633968150ae6eb038c6
+    AT3-1_m4_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+- AT3-1_m4_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3641 B | SHA-256 94f33d323e1031d07f55fde9ebae93de78d217b53ab4124e219d03f4cb26fda8
+
+=== JOB 3 ===
+Phase 24 | row 20 | AT3-1_m5_t1
+01. Read only the changed pixels of the new _h2 channels against the exact five _h1 baselines (body_matte, paint_add, paint_fp, restore and staying_cue) listed below; retain _h1 as the baseline for any channel not returned and explicitly reported unchanged.
+02. STATED earlier reader: Fault: agree zero restore, and agree not to infer the separability of the dark toe fringe from zero restore. D002 clips a bright continuation of the old line below the sole.
+03. The separate 12 a2 candidates are held, not promoted as a proven mark or boot.
+04. MEASURED in the earlier places record: D002, native half-open [714,636,780,663); 310 union XOR px, including 310 removed from paint_fp and 0 added to body_matte.
+05. Only the named box was authorized.
+06. The held bare file is evidence only; register the witness independently and do not infer painted or old-mark ownership from a prior mask count alone.
+07. The separate 12 a2 candidates and dark toe fringe are held; report any change there separately rather than adjudicating them.
+08. Wait for the exact mended files, their byte counts and SHA-256, and the maker's channel list; if missing, do not read a substitute.
+09. Use CHECK-DEFINITIONS 01–02, 04 and 11; use 03 for a named witness where one is supplied.
+10. First prove your own changed-pixel detector and attribution.
+11. Give each channel's added and removed counts, native connected boxes and any outside/held change; give a passed, fault or not judged bin on supported evidence only.
+12. Hand in short MD and TSV with the proof and local disposition, one uniquely named 200% changed-pixel comparison, SHA256SUMS, and free disk bytes.
+13. Keep MEASURED, STATED and UNKNOWN separate; use Mountain Time.
+14. Do not change masks, paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-20-AT3-1_m5_t1-01.zip | 2843276 B | SHA-256 63c0bee6879a0defbae694cf1d891cb013ff8c074bd88307dd769be755ca69a9
+    AT3-1_m5_t1.webp (parent) | 583918 B | SHA-256 57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70
+    AT3-1_m5_t1_bare_d2_t1.webp (held bare fault evidence) | 2259098 B | SHA-256 e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a
+- PCD49-20-AT3-1_m5_t1-02.zip | 578309 B | SHA-256 2bd9f5ea03ceb41f91bbe03963b2a0a66915850351c823aa2257751025bf4b0a
+    AT3-1_m9_t1.webp (registration witness) | 563898 B | SHA-256 cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e
+    AT3-1_m5_t1_body_matte_h1.png (h1 mask to mend) | 5236 B | SHA-256 73c74acdd5203ccf84d4f2009d18001a30a4330e7285b263f2a9f402f631dc4d
+    AT3-1_m5_t1_paint_add_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m5_t1_paint_fp_h1.png (h1 mask to mend) | 3573 B | SHA-256 57be9eb9d32b847a4b5e47d0ca50b2d5f73f144ae5642dd98e6d19098283819b
+    AT3-1_m5_t1_restore_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+    AT3-1_m5_t1_staying_cue_h1.png (h1 mask to mend) | 1604 B | SHA-256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+- AT3-1_m5_t1_paint_fp_h2.png (mended h2 mask; the only channel the maker returned) | 3637 B | SHA-256 f22e0a6fe3e89286c9aeef982aa90181d7de221b39356c981814a151328846d7
+
+Hand in to root as attachments, at most 10 files a mail and each at most 3,400,000 B: KBA-P24-3 row16, KBA-P24-3 row19 and KBA-P24-3 row20, each as its own.md (method and disposition), KBA-P24-3 row16, KBA-P24-3 row19 and KBA-P24-3 row20, each as its own.tsv (per test: proof, exact counts and boxes), your runner, the 200% sheets of fault and not-judged places only, SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper. And no word of this to any seat.
+
+Due: row 16 by 1:15 AM MT, row 19 by 1:40 AM MT and row 20 by 2:05 AM MT, Wed Dec 2. One mail to root at priority high for each still as it is done.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 10 attachments (/dev/shm/attach_kbap243/); clock after the send 11:44:45 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 12465 characters]

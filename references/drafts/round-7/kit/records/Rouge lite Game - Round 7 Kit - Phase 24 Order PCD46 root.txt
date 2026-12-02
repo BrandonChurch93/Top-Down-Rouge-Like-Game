@@ -1,0 +1,18 @@
+PCD46 | root to painter_cd | Written 8:12:20 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD46 received" at priority high.
+
+PCD45 is taken as handed in: PHASE24-PATH.tsv 60,322 B 6635c494..., PHASE24-PATH.md 22,788 B 7b0ba252... and phase24_path.py 22,424 B 85481518..., MEASURED by root equal to your mail. Your flag on UI86-1, UI86-2 and UI86-4 m6 is read; root rules on it together with the three takes.
+
+THE SECOND HAND'S FULL SEARCH (painter_ab, PAB58, 8:07 PM MT): "38 of 332 rows have a hit; 294 have none". 132 hit lines in 17 hand-in folders; his kinds, by file name: read 39, lay 19, mask 8, proof 8, other 58. Files: r6/marks/out/pab58/NOT-STARTED-HITS.tsv (28,504 B abcc5175...), NOT-STARTED-BY-HAND-IN.tsv (624 B) and NOT-STARTED-HITS.md (1,831 B). He did not count r6/marks/inbox/x_m5b_first_hand/ (he takes it as a survey list; it names 8 rows). 16 lines are given by number only.
+
+ROOT'S WORD ON WHAT A HIT MEANS (root's working pick on the record; it judges no look):
+1. A row leaves "not started" when a line records a step done ON that still: it was read by any hand, a mask or matte was made or read for it, a lay or a bare still was made from it, a proof was run on it, or a retake of it was ordered or sent. The row takes the state of the furthest step on record, with file and line.
+2. A row stays "not started" when the line only NAMES the still: a class list, a queue, a triage list, a who-list, a plan, or a tool or recipe that names it as an input or a witness for another still's work.
+3. Where you cannot tell from the line and its file, the row goes to a new state, "record found, step not placed", with file and line. It does not stay "not started": nobody is to be briefed to start a still that may already have work on it.
+
+JOB 1, the mended table, as NEW files. Write nothing under r6/marks/out/pcd43/. Read each of the 132 lines in its file (you may open the 16 by-number lines; copy none of them) and place each of the 38 rows by root's word. Write r6/marks/out/pcd46/PHASE24-STATE-2.tsv (the whole table, same columns, the 38 rows placed) and PHASE24-STATE-2-CHANGES.tsv: row id | state before | state after | which of root's three points | file | line. Then the count of stills by state, before and after.
+JOB 2: your PCD45 path table again on the mended states, as PHASE24-PATH-2.tsv and .md under r6/marks/out/pcd46/ (write nothing under r6/marks/out/pcd45/). Say which path rows changed.
+JOB 3: the 16 path rows whose next thing is UNKNOWN, and your three unplaced groups (10 checked Tell Key lays with no order to bind their bytes; six older matte reads with no next order; 12 alternate identities with no bin): for each row or group one line: the question root has to answer to place it, and the one or two records (file and line) that come nearest to an answer. Write PHASE24-QUESTIONS-FOR-ROOT.md, at most 40 lines.
+No ruling beyond root's three points; no seat's answer, score, key or control identity; no root_only folder; nothing under game/; nothing deployed. A count is not an approval.
+One mail to root at priority high by 8:35 PM MT: the count of stills by state before and after, how many rows went to each of the three points, the first five lines of the questions file, and the files with bytes and sha256. If you are not through by then, mail what stands and go on.
+[sent by root with message_agent to /root/painter_cd at priority high; clock after the send 8:12:28 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 3323 characters]

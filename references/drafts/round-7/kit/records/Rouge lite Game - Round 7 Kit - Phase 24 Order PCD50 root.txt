@@ -1,0 +1,23 @@
+PCD50 | root to painter_cd | Written 10:07:41 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD50 received" at priority high.
+
+PCD49 is taken as handed in, both jobs. painter_ab checks it as the second hand (PAB63), and root has checked the 28 archives itself (r6/state/P24-PACKS-ROOT-CHECK-dec1_2204MT.tsv: all 91 member rows equal the manifest and the source on disk). The sends follow his check.
+
+ONE JOB, read-only, on the interface kit (Round 7), not on Phase 24: which painting stands for each of the nine K measures, set beside what Project Planner's composer laid.
+
+Why. Planner's K measure record (his commit 224b12a; export /dev/shm/K-MEASURE_224b12a.md; its members in /dev/shm/attach_kba55/) names 32 kit pictures as the sources his composer laid. The cutter (knight_builder_a) read the record and asks Planner, word for word: "Which installed ids and source hashes are the standing K02B t1 plate, K06 t1 default, K07 t1 dark, K17A t2 row and K17C t2 track, K20 t1 evolved, K21 G2R-4 iron, K29 t2 groove and plaque and t1 health, and K30A t2 iron and pill, and which of the named alternates are comparison only?" Root wants its own side of that answer on one table when the question reaches Planner.
+
+Given, MEASURED by root: r6/kit/out/root_pg/KBA55-32-SOURCES-ON-MAIN.tsv: the 32 pictures, each with its K, kit piece, id in the tool, repo path, size and sha256. Every one is byte for byte the file on main now (32 of 32).
+
+Make, as NEW files r6/kit/out/pcd50/K-STANDING-BINDINGS.tsv and .md:
+- Table 1, one row for each of the 32: what root's records say that file is. The entry and take that made it (r6/kit/redraw/LEDGER.tsv, column filed_path, for the redrawn pieces; the kit pilot's records under r6/kit/ for the older pieces under references/kit/parts/), its state in the ledger's own words, the landing that put these bytes on main (a stage plan's file and line: r6/kit/STAGE-PLAN*.md and the STAGE-PLAN*.md files under r6/kit/out/; sha256 equal, yes or no), and a file of equal bytes under r6/ (its path), or "none found".
+- Table 2, one row for each piece that the nine measures name (K02, K03, K06, K07, K17, K20, K21, K29, K30). The sources: the cutter's note r6/kit/out/root_r17/land/Rouge lite Game - Round 7 Kit Nine K Measures Make Ready Note Cutter KBA-REDRAW-48 record.txt, and root's kit report r6/kit/out/root_r17/final/FINAL-KIT-REPORT-DRAFT21R.md with PATH-TO-DONE-L16E.tsv. Per row: the piece and the take that the note and the report name as standing for that measure (their words, file and line); that take's file, bytes and sha256 and where it stands (its path under r6/; its repo path if a stage plan names one); the composer's source for the same piece, from Table 1; and one of: same bytes; different bytes (and what differs by the records: another take, a later mend, another entry); the composer lays no such piece; UNKNOWN (with the one missing fact).
+- At the top of the .md, three short lists: the measures where the composer lays the standing take, those where it lays another, and those that cannot be told.
+
+Prove your equal-bytes test first on a made-up pair that must match and one that must not. Every cell is MEASURED by your own code, or STATED with file and line, or UNKNOWN. You judge no look, move no bin and call nothing approved.
+Not opened: game/; any path with seat, key, score, root_only or root_view in it; the files in r6/kit/redraw/inbox/KBA55/ whose names carry ROOT ONLY.
+Text only, under 400,000 B in all.
+
+Hand in by 10:50 PM MT, Tue Dec 1: the files' bytes and sha256, the three lists, and what is not done and why. Times in Mountain Time from the clock. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 10:08:11 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 3658 characters]

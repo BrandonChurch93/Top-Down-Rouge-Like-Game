@@ -1,0 +1,62 @@
+PAB65 | root to painter_ab | Written 10:42:06 PM MT, Tue Dec 1 2026
+Receipt first: answer "PAB65 received" at priority high.
+
+PAB64 is in and filed (r6/marks/out/pab64/; the still's overall bin "not judged": passed 7, fault 0, not judged 4, tie 1). Its not-judged places go on to seats or to Brandon's eye; nothing more is asked of you on that still.
+
+TWO JOBS, one after the other: the second check of the bare still of AT1-1_m3_t1 (row 4 of the path table), then of AT93-1_m6_t2 (row 7). Each is the picture with its old ground mark painted out to bare floor, painted by look_developer_b and checked once by horse_builder_a. Only the lines that the first check left not judged or tied are asked, read by a hand with no record on these two stills (root's working pick 406; a pick is not an approval, and nothing here is Brandon's rule). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+Start from your PAB64 runner: its proofs stood on lines 1, 2, 3, 4 a1, 4 a3, 5 and 7. Where a reader of yours was not proved there (3b on far floor, a2's planted line), prove it on these stills before it judges, or give places only.
+The two order texts below were written from the records by painter_cd (PCD51) and are sent as written. The paths in them are from /home/user/workspace.
+
+=== JOB 1 ===
+Phase 24 | row 4 | AT1-1_m3_t1
+01. Check the saved bare picture of AT1-1_m3_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 07 (a2), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 375 px; dark reader 664 px | proof=MF: painter's AT1-1_m4 thigh caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.225: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4 a2 (3 px buffer) | bin=tie | measured=take 0 of 80516; unbuffered take 154 spread 54 (bin fault, edge bleed from px outside fp) | proof=MF parent 79279; MF plant a.08 read 1248; MP witness variants max 0; spread 2
+06. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 4125; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+07. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 1.289 parent 2.498 limit 3.648 tol 0.810 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+08. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+09. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+10. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+11. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+12. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14 | on this disk: r6/marks/out/pcd51/CHECK-DEFINITIONS.txt
+  r5/clean/AT1-1_m3_t1.webp (parent) | 548250 B | SHA-256 328803d15d2d430d14bd0d717eace0f83d1dcd0a179af61617cb841636182589
+  r5/clean/AT1-1_m9_t1.webp (registration witness) | 523490 B | SHA-256 642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4
+  r6/marks/inbox/x_ldb_PAINT2/AT1-1_m3_t1_bare_d3_t1.webp (bare still) | 2195060 B | SHA-256 5fcdb35469c8c23235a6e2fe9704e89cad89a0fb5e297556feee2592bb8f6f4a
+  r6/marks/inbox/x_hbb_EF_D3/masks/HBB-EF-D3/AT1-1_m3_t1/AT1-1_m3_t1_body_matte_d3.png (checked mask) | 3923 B | SHA-256 03031f22110b6bd0abf82060f043c4a82b4c098012871a3f4a0fdfc9316b5c45
+  r6/marks/inbox/x_hbb_EF_D3/masks/HBB-EF-D3/AT1-1_m3_t1/AT1-1_m3_t1_paint_fp_d3.png (checked mask) | 3263 B | SHA-256 df6b024cac80c1bc192e315ba4128b0d8c6f308fbba5bf3ac0fedf1345747c19
+
+=== JOB 2 ===
+Phase 24 | row 7 | AT93-1_m6_t2
+01. Check the saved bare picture of AT93-1_m6_t2 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 06 (a1), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 1893 px; dark reader 328 px | proof=MF: painter's AT1-1_m4 thigh caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.002: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4 a1 | bin=not judged | measured=take 0 | proof=MF parent 0; MP witness 0
+06. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 4280; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+07. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 2.960 parent 1.402 limit 3.455 tol 0.641 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+08. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+09. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+10. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+11. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+12. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14 | on this disk: r6/marks/out/pcd51/CHECK-DEFINITIONS.txt
+  r6/clean/AT93-1_m6_t2.webp (parent) | 2024226 B | SHA-256 e08f74602462805fc50b0581ddfff28a9fe8cfd2e1bf5c4a0c19cb6b06134e62
+  r5/clean/AT1-1_m9_t1.webp (registration witness) | 523490 B | SHA-256 642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4
+  r6/marks/inbox/x_ldb_PAINT2/AT93-1_m6_t2_bare_d3_t1.webp (bare still) | 2005900 B | SHA-256 b27a4c12d1748bc1b4c2f8be8454a2222ad673920e2f65ef4a8470a58b774d91
+  r6/marks/inbox/x_hbb_EF_D3/masks/HBB-EF-D3/AT93-1_m6_t2/AT93-1_m6_t2_paint_fp_d3.png (checked mask) | 3405 B | SHA-256 3411511451117eb5d48a834eb7e7930f46d11c2e5e4390c9e229ca60611784f8
+  r6/marks/inbox/x_hbb_EF_D4/AT93-1_m6_t2_body_matte_d4.png (current checking body matte) | 3512 B | SHA-256 e55864388059ac6bc4f4ec3bb5c8d7133abc57636869442640a604541183aca2
+
+Hand in under r6/marks/out/pab65/, one folder per still (row04/ and row07/): the method and disposition .md, the per-test .tsv, the runner, the 200% sheets of fault and not-judged places only (under 400,000 B per still) and SHA256SUMS. Write nothing under /dev/shm (it has 24,293,376 B free and root's sends need it). No Git, no generator, no paint, no mend of any mask, nothing under game/, nothing addressed to Brandon or to another helper, and no word of this to any seat.
+
+Due: row 4 by 11:25 PM MT and row 7 by 11:55 PM MT, Tue Dec 1. One mail to root at priority high for each still as it is done.
+
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 10:43:58 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_ab","delivered":true}; 7920 characters]

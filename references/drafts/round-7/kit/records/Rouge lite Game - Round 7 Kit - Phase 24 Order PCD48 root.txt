@@ -1,0 +1,21 @@
+PCD48 | root to painter_cd | Written 9:19:41 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD48 received" at priority high.
+
+PCD47 is taken as handed in (r6/marks/out/pcd47/, five files; 82 rows, 70 primary, 16 UNKNOWN among them). A second hand checks it now (PAB61), and root rules on the 16 and on the admissions and paint routings after his check. Meanwhile the rows that need no ruling are made ready to be ordered.
+
+ONE JOB, as NEW files under r6/marks/out/pcd48/. No file of PCD43 to PCD47 is edited. The packets for the rows of PHASE24-PATH-3.tsv whose next action can be ordered without a ruling of root's: "check of the bare still" (9 rows), "bare still painted" (1), "mask mend" (3), "second-hand mask read" (4), "maker mask, then second-hand read" (3), "recover seat disposition" (3) and "seat reading" (10). For each row, from records under r6/ and r5/ only, every fact with its file and line:
+- The exact files the next hand needs (the still, its mask or matte, its bare still, the lay: whichever the step works on): path, px, bytes, sha256, and whether each is on disk now. Where a file is over 3,400,000 B, say so (an attachment may not be larger).
+- Every helper who has made, mended, read or seen that still's mask, matte, lay or bare still, by the records; so the hands that have not. Name no next hand; root names him.
+- The last order that asked for the same step on another still, as a model: its file, and the line numbers of its task, its checks and its hand-in. Copy no words out of it.
+- What the step hands in, as that model order names it (file names and what each holds).
+- For the three "recover seat disposition" rows: what exactly is lost, where it was last on record (file and line), and what would recover it.
+- For the ten "seat reading" rows: which card packet the still belongs to and where the packet's files are; whether the packet was ever sent, to which seat, and whether an answer is on record (yes or no only). No seat's answer, score, key or control goes into any file, and you name no control.
+- One closing cell per row: "ready to be ordered" or the one thing that is missing.
+Then, at the top of the .md: the rows grouped by step, with the count of rows, of files and of bytes for each group, and the count of rows that are ready.
+Write r6/marks/out/pcd48/PHASE24-PACKETS.tsv (one line per row and file) and PHASE24-PACKETS.md. Prove your file search first on one made-up name that it must find and one that it must not.
+
+Keep the disk small: text only, no pictures copied, under 1,000,000 B in all (the workspace disk is near its floor). Nothing under game/ is opened.
+
+Hand in by 9:50 PM MT, Tue Dec 1: each file's bytes and sha256; the top table; what is not done and why. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time from the clock. One mail to root at priority high.
+
+[sent by root with message_agent to /root/painter_cd at priority high; no attachments; clock after the send 9:20:10 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 2844 characters]

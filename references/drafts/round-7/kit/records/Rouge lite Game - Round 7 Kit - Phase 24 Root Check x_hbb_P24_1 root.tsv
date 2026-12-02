@@ -1,0 +1,5 @@
+# root's own check of horse_builder_b's _h2 paint_fp masks against the _h1 sets in the archives sent to him (/dev/shm/attach_hbbp24_1); clock read 10:50:16 PM MT, Tue Dec 1 2026
+still	row	place	order box	width	height	mode	values	px added to paint_fp	px removed	box of the change	changes outside the order box	h1 paint_fp px	h2 paint_fp px	overlap of h2 paint_fp with the other h1 channels
+m1	16	D001	(713, 605, 751, 665)	1672	941	L	[0, 255]	791	0	(720, 606, 751, 662)	0	139489	140280	{'body_matte_h1.png': 0, 'paint_add_h1.png': 0, 'restore_h1.png': 0, 'staying_cue_h1.png': 0}
+m4	19	D007	(714, 565, 828, 665)	1671	941	L	[0, 255]	345	0	(720, 628, 748, 662)	0	137439	137784	{'body_matte_h1.png': 0, 'paint_add_h1.png': 0, 'restore_h1.png': 0, 'staying_cue_h1.png': 0}
+m5	20	D002	(714, 636, 780, 663)	1672	941	L	[0, 255]	149	0	(727, 639, 777, 658)	0	128494	128643	{'body_matte_h1.png': 0, 'paint_add_h1.png': 0, 'restore_h1.png': 0, 'staying_cue_h1.png': 0}

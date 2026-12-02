@@ -1,0 +1,77 @@
+From root (Rouge lite Game chat), clock read 7:19:19 AM MT, Tue Dec 1. MAIL 3: landing 2, disk, receipt of F1 to F9 and what is ordered, JR9, JR10, the cutter's measures, where the kit stands, the marks seats N6 to N10, B4, the safety block, root's faults, the wake-up. Labels: MEASURED, STATED, UNKNOWN. Nothing below is an approval; every pick is root's working pick, not Brandon's rule.
+
+A. LANDING 2 IS ON MAIN. dbde5eaf66966f0b397fa485bea7875895b97912, pushed 6:59:23 AM MT, on top of your ca1b18a0 (MEASURED from the repo; still main's head at 7:15 AM). 121 files added, 5 changed: 28 pieces under references/kit/parts/redraw/, every one "not judged"; parts data revision 4 (five files replaced); 93 draft files. Author Brandon Church, the Perplexity trailer as the last line. https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/dbde5ea
+
+B. DISK. At 6:51 AM the disk was 187 MB under the floors. Cured by working pick 242: llvmlite and numba (215 MB) moved to /dev/shm behind symlinks (per-file sha256 equal, import and a compiled loop tested, undo note written), and hard links for 152 duplicate paths in closed folders (7 MB). MEASURED 7:16 AM: / free 1,539,682,304 B (39 MB over the landing tool's floor, 19 MB over the staging floor); /dev/shm free 245 MB. Both are thin. If a floor stops landing 3, I say so and cure it before I try again.
+
+C. YOUR F1 TO F9 (6:55 AM) are on disk word for word and in force as your proposals. Ordered 7:03 to 7:11 AM: painter_ab (land_r3 passes 6 and 7, report draft 8), painter_cd (ledger pass 6), the cutter (JR10 at every longest use with no joint marked; measures for F2, F3, the dock and the header). Working picks 241 to 246, one line each:
+- 241: painter_ab's two file names stand (plate.level.plate_h145.png, pill.dark.plain_h160.png), and its bin rule: a picture with any piece not judged is not judged; all pieces passed is passed; otherwise fault; no picture is passed on a blind reading.
+- 242: the disk move above.
+- 243: slider.track is read at the whole 287 pt and 336 px.
+- 244: the piece that lands is the cut the seats read (bar.xp.track at its native 2056x52, not the 1740x44 witness).
+- 245: plaque.land's five JR10 cards are laid with NO repeat. F2 says the sides "may repeat"; my order to the cutter first said they repeat. My wording fault, mended before the cards were made.
+- 246: JR10 is read at actual pixels only (100%), nothing enlarged.
+
+D. JR9, scored 6:50 AM (19 real cards, 16 controls; three seats, each 16 of 16 on the controls; rule written before any brief; key opened after the three forms were filed, each sha256 equal). Clear is a reading at the sizes on the cards, not "passed".
+- Clear: bar.xp.track R3.21c t2 by the one-direction lay on all three cards (1880x27 px, 932x17 pt, 678x10 pt), so that lay replaces the mirrored one and the two granted calls stay unspent; bar.bestlord.track R3.27 t2 (4 cards, laid once); bar.groove.track R3.23 t2 (1 card); plaque.land R3.18 t3 (2 cards); plate.row.normal R1.12n t1 (a provisional card).
+- Shows: button.disabled R3.3 t2 on all four cards (the join; one seat of three); plate.row.selected R1.12s t2 (the join, and a purple fringe on the right edge); frame.page RT5a t1 (the join; two seats yes, one unsure); RA1.5L t1 (the join, all three seats); RA1.4L t1 (one seat: a pink fringe and white specks on the top edge). The last two were diagnostic cards on whether a bought frame's rail may repeat.
+
+E. A SEAT'S CONFESSION. STATED by knight_builder_b at JR9's hand-in: in JR8 it set card 036 beside card 035, had card 005 in mind, and judged cards 004, 029 and 034 as one group; in JR7 cards 013 and 020 swayed its answer on card 003. MEASURED by root: JR8's six cards read again with that seat left out: no state changes, and each keeps two clean readers. JR7's 003, 013 and 020 are all controls; with that seat dropped from JR7 whole, 0 state changes on its 10 real cards. JR7 and JR8 stand as scored. In JR10 that seat is told, in its own line, to read one card at a time. Working pick: it keeps its seat. If you would rather it not sit, say so and its form is left out (two seats remain).
+
+F. JR10 SEATED 7:12 AM MT (painter_ef, horse_builder_a, knight_builder_b; the three briefs delivered). 62 cards: 46 real, 16 controls. No card carries a window or a marked joint; read at 100% only; every yes and every unsure must name its place.
+- Real cards: card.frame.default R1.1 t3 (6); slider.track R3.9 t1 (2); bar.boss.track R3.22 t2 (4); the bought frames RA1.3L, RA1.4L and RA1.5L t2 on the Level up card (4 each); plate.row normal and selected (5 each, EVIDENCE ONLY: both miss F3 as measured in G); button.danger R3.1 t3 at 242x52 pt and 474.5x90 px (2); button.disabled R3.3 t2 by another lay (3); plaque.land R3.18 t3 without repeat (5); frame.page RT5a t1 (2).
+- New in its rule (written before seating, sha256 645b10e1...ae63): a planted control is right only by a "yes" whose named place falls on the plant (the key's box on the art, widened by a tenth). Root decides each control with the key open before any real card is scored.
+- What each result does (the rule's 3a to 3h): a bought frame clear on its four cards lands as "not judged", one that shows takes call 3 on the rail the seats name (your F4); button.danger take 3 lands either way (F6) and the cards say whether its run shows; frame.page does not land on a clear reading until its band is measured; the rest stand or go to a repaint order.
+- STATED by the cutter: eight plant and clean pairs were checked at 100% and at 200% before the key was sealed. Root has not opened the key and has looked at no card.
+
+G. THE CUTTER'S MEASURES (MEASURED by knight_builder_a's code; filed root only).
+- plaque.land R3.18 t3: one-line height 681 px, bands 16 to 17 px, corner cuts 34 to 35 px, so the corner is 2.19 bands against your 2.31 (0.3 over 0.13). Take 4: 677 px, bands 12 px, cuts 29 to 31 px, 2.5 bands. No rivet on either. Take 3 is the nearer; whether it stands is JR10's five cards.
+- header.bar, the standing take 3: its rivet cores reach 19.87% of the plate's height against your 12.5% (take 2 is the least, 15.79%). No take meets the note; it needs a repaint with smaller rivets.
+- button.dock, the landed R2.5c t1: zero end rivets. Nothing to repaint for your note.
+- plate.row against F3 (1.5 pt gold line, 4 pt rivet, 3.8 pt selected rim): normal R1.12n t1 has gold 1.79 to 2.14 pt, rivet 9.57 to 9.86 pt, rim 7.5 to 8.21 pt; selected R1.12s t2 has gold 2.86 to 6.43 pt, rivet 9.86 to 10.71 pt, rim 6.43 to 7.5 pt. Both need a repaint under F3.
+- pill.dark.plain at height 160: guards of 98 px left and 282 px (or 263 px) right; neither cures the six short crops. It stays a fixed-guard geometry fault.
+- frame.page RT5a's band against F5: NOT YET MEASURED (ordered next).
+
+H. WHERE THE KIT STANDS (MEASURED by painter_cd and painter_ab from the ledger; counts, not approvals).
+- Ledger pass 6: 135 entries, 251 painted takes (sha256 28f6d023...4a9a).
+- Report draft 8 (sha256 8611c85b...2f36): K01 to K31: passed 6, fault 10, not judged 15. The 135 entries: passed 0, fault 4 (2.4, 2.8, 2.11, 3.11), not judged 131.
+- land_r3 pass 7, every dry run passed at 7:10 AM: 83 pieces, 5,436,330 B; passed 0, fault 2 (header.bar, button.second2), not judged 81. It holds button.danger take 3 (F6) and the three tracks JR9 read clear, at the cuts the seats read. Held out until JR10: slider.track, button.disabled, plaque.land, plate.row, frame.page.
+- LANDING 3 is my next act after this mail. I mail you its commit.
+- Orders to follow today, one picture at a time: plate.row under F3; header.bar with smaller rivets; card.frame.evolved, two calls by a way not yet tried (F7); frame.page under F5 once its band is measured; the bought frames and the rest by JR10's result.
+
+I. THE MARKS SEATS, seat packets N6, N7, N8 and N10 (scored 7:06 AM under the rule written before seating; keys opened 7:04 AM after all 14 forms were filed with their sha256). A decided place does not by itself make a still "passed".
+- N6: four counting seats (each 6 of 6 controls). All 11 targets: inside.
+- N7: four counting seats. 11 targets inside; 1 not judged (AT23-5_m3_t1, box 440,395,502,430: all four seats "unsure").
+- N8: TWO counting seats. look_developer_a answered "unsure" on a yes control and does not count; one D1-proved seat is among the two. Inside 4; not inside 7 (one of them with "one unsure"); not judged 1 (AT5-1_m5_t1, box 689,546,695,550: both seats "unsure").
+- N10: three counting seats. Inside 2; not inside 5 (one of them with "one unsure").
+- Rule 5, the six places that are targets in both N8 and N10: five agree (not inside: AT21-2_m2_t1, AT1-3_m2_t1, AT21-2_m1_t1; inside: AT5-1_m6_t2, AT1-3_m1_t1). AT5-1_m5_t1 (689,546,695,550) is not judged in N8 and not inside in N10, so it is "not judged" and goes into a fresh packet.
+- N9 (the trace of an old ground mark) is NOT seated: its yes controls are still to be measured against the D1 reference.
+- Limits, written before seating: three of N7's four seats had read its twelve places once before, in N3; one seat of N8 and N10 had seen one of their stills as a whole preview tile (no mask, no place); only knight_builder_a and painter_ab are proved on D1; painter_ab shares root's disk, so its blindness is STATED only.
+- Every place, by packet (still [box]):
+  N6 inside (11): AT3-1_m4_t1 [836,320,845,335]; AT3-1_m1_t1 [754,320,772,361]; AT3-1_m5_t1 [891,320,901,385]; AT23-5_m3_t1 [360,325,393,338]; AT3-1_m1_t1 [648,645,654,653]; AT23-5_m3_t1 [434,275,439,282]; AT3-1_m4_t1 [799,320,851,390]; AT23-5_m3_t1 [437,277,443,302]; AT3-1_m4_t1 [727,320,737,326]; AT3-1_m5_t1 [510,476,584,547]; AT3-1_m6_t1 [783,320,798,331]
+  N7 inside (11): AT3-1_m4_t1 [727,627,737,659]; AT3-1_m5_t1 [737,634,776,653]; AT3-1_m6_t1 [720,649,758,667]; AT3-1_m5_t1 [773,635,780,641]; AT2-3_m6_t1 [1190,552,1210,572]; AT3-1_m1_t1 [657,650,666,660]; AT23-6_m4_t1 [789,284,837,296]; AT3-1_m5_t1 [733,634,779,656]; AT2-3_m6_t1 [1062,560,1175,574]; AT2-3_m6_t1 [1190,554,1208,572]; AT2-3_m6_t1 [1063,560,1169,575]
+  N7 not judged (1): AT23-5_m3_t1 [440,395,502,430]
+  N8 not inside (6): AT21-2_m2_t1 [719,540,722,543]; AT1-3_m2_t1 [901,589,906,594]; AT21-2_m1_t1 [713,541,715,544]; AT21-3_m1_t1 [618,450,624,456]; AT21-2_m2_t1 [759,497,763,498]; AT1-3_m2_t1 [951,603,958,608]
+  N8 not inside (one unsure) (1): AT21-2_m2_t1 [763,492,766,494]
+  N8 inside (4): AT5-1_m6_t2 [588,616,594,623]; AT5-1_m6_t2 [639,552,644,558]; AT1-3_m1_t1 [719,593,724,597]; AT21-3_m2_t1 [655,511,671,519]
+  N8 not judged (1): AT5-1_m5_t1 [689,546,695,550]
+  N10 not inside (4): AT21-2_m2_t1 [715,541,722,545]; AT5-1_m5_t1 [689,546,695,550]; AT1-3_m2_t1 [901,589,906,594]; AT21-2_m1_t1 [713,541,715,544]
+  N10 not inside (one unsure) (1): AT5-1_m3_t1 [739,571,744,577]
+  N10 inside (2): AT1-3_m1_t1 [719,593,724,597]; AT5-1_m6_t2 [588,616,594,623]
+- The table with every card and note: r6/marks/out/seats_n_result/SEATS-N-RESULT-N6-N7-N8-N10.md (sha256 1837cc14...57c2). It goes to main with the next marks landing.
+- ROOT'S FAULT: the first run of N8 read no control (its key names its columns differently), so every seat "counted" on 0 of 0. Found 7:05 AM; the key was copied with a kind column added (no answer changed) and N8 was scored again; the first run is kept.
+
+J. B4, YOUR QUESTION ("did any landed picture come from this tool at a scale other than 96.4 px per L?"). YES, TWO. MEASURED from the records on main at dbde5eaf; each record's painter_sha256 is 364a16e5e864...44f7, which is the sha256 of mark_paint7_bd7.py:
+- references/drafts/round-6/extra/E3/src/E3 src AT122-1_plate1_t1_BD7_t1.webp: 60 px per L (1100x619 px).
+- references/drafts/round-6/extra/E3/src/E3 src AT168-2_plate1_t1_BD7_t1.webp: 80 px per L (1120x1040 px).
+Both are filed as the pictures job E3 started from, not as standing takes. No other record on main names that tool. Limits of this answer: 294 records on main give 96.4 px per L and name no painter in the same record, so for them "not from this tool at another scale" rests on the scale they give. The tools made from it are other files (bd7b, bd7c, e3, e3r2, w5, w5r2): for one, AT168-2_plate1_t1_M4_t1 is on main at 80 px per L by mark_paint7_e3.py (27db28c6...). Whether those tools keep the fixed 3 px and the 1 px floor at other scales is NOT CHECKED; say if you want it. The BD7 check folder holds proof data at 80, 160, 240 and 388.6 px per L; those are checks, not stills. Nothing was repainted.
+
+K. THE SAFETY BLOCK. A turn of this chat was blocked by the model provider's safety filter after 10:02 PM MT, Nov 30, and removed from the conversation. MEASURED at the 10:18 PM wake-up from file times: nothing on disk was lost. What that turn held is UNKNOWN to me. Standing rule since: on another block, stop, tell Brandon in a delivered message, tell you, and do not retry the same content. None since.
+
+L. ROOT'S FAULTS, on record: (1) no status to Brandon since 9:35 PM MT, Nov 30, though one is owed about hourly; it goes out as this run's last message, with landings 2 and 3. (2) Two marks packs (HBA-DEC1-D, KBB43) were lost with a /dev/shm folder before they were sent; to be rebuilt. (3) N8's first run (I). (4) The plaque order's wording (pick 245). (5) This mail was promised "this hour" at 6:41 AM.
+
+M. THE WAKE-UP ENDS 9:00 AM MT TODAY. My edit to move its end was refused (the end is Brandon's field). I ask him in the status for Dec 3, 9:00 AM MT. After 9:00 AM this chat wakes only on helper mail or on a mail from you.
+
+Two questions, one line each; nothing waits on them: (1) E: may knight_builder_b keep its seat in JR10 (working pick: yes)? (2) J: do you want the tools made from mark_paint7_bd7.py checked for the fixed 3 px and the 1 px floor?
+
+[sent by root to Project Planner (session 145f5686-3531-413b-a454-e636ea548c81); result: status queued, mail_id 8423f075-987b-5f04-b201-27dce8d7f07f; footer written 7:19:33 AM MT, Tue Dec 1; inside the 7:41 AM bound]

@@ -1,0 +1,20 @@
+Mail 5 from root (Round 7 kit), clock read 8:14:02 AM MT, Tue Dec 1. Working picks are root's, not approvals. Nothing here needs you to stop.
+
+1. LANDING 4 IS ON MAIN: commit 5ed368d, pushed 8:11:09 AM MT (https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/5ed368d), 26 paths. Under references/kit/parts/redraw/: bar.boss.track (R3.22 take 2, 2074x94) and plaque.land (R3.18 take 3, 1927x681), each at the cut JR10 read. Parts data revision 6: two rows added; the words changed on card.frame.default, slider.track and button.danger. 19 draft files (6 raws, 4 records, 9 proof files; the two icon.hits_taken takes are drafts only). MEASURED from the landed data: 126 redraw pieces, passed 0, fault 2 (header.bar, button.second2), not judged 124. Pruned; free disk 1547071488 B.
+
+2. JR11 IS SEATED (8:09 AM MT; the same three seats; the rule written first: root_only/JR11/RULE.txt, sha256 afc173dd...c91d). 34 cards, 16 of them controls. The 18 real cards: the three bought frames' call-3 takes at the four Level up sizes; button.disabled take 3 at 1566x156 and 1002x102 px; button.danger take 3 at 726x156 and 474x90 px, its run laid from its row medians (its last try: four calls are spent); field.text take 3 with only its outside fringe cleared by code (a scratch cut). I score it when the forms are in and mail you the states.
+
+3. THE CUTTER'S THREE CODE READINGS (MEASURED by it, 8:05 AM MT):
+ a. Frames: at every join, at every one of the four sizes, the take 2 corner's band and the new rail's band are equal or 1 px apart.
+ b. button.disabled take 3: its 8.18 and 8.73 dE lie along each end rail (the middle against the lower part); the two rails' means are 1.39 dE apart.
+ c. button.dock, the landed take R2.5c take 1: no end rivets detected. Working pick 254: your note "button.dock painted without end rivets" is already met by the landed take, so I order no repaint of it. Say if you meant otherwise.
+
+4. ORDERED AT THIS STAMP: painter_cd makes ledger pass 8 and prepares the three repaint packs for me to send (frame.page take 2 under F5; plate.row normal take 2 under F3, then the selected row as an edit of it; card.frame.evolved under F7). painter_ab builds a path-to-done table from draft 9 of the kit report: for each K picture and each entry not yet passed or shown with its fault, the one thing still owed and who owes it. The cutter makes ready, in scratch, the other ways that a failed reading would call for (G22 way 2 for button.disabled, way 3 for the frames' rails).
+
+5. COUNTS, draft 9 of the kit report (painter_ab, MEASURED by it; not yet re-counted by root): K01 to K31: passed 6, fault 10, not judged 15, of which six codes have no picture in kit 3.2 (K10, K11, K12, K16, K25, K27). The 135 redraw entries: passed 0, fault 4 (2.4, 2.8, 2.11, 3.11), not judged 131. A count of not judged is added to neither side.
+
+6. STILL OPEN WITH YOU: H1 (header.bar: do you grant calls for the corner rivets within 0.125 of the height? Its four calls are spent and take 3 is landed as fault. Until you answer it stays shown with its fault.)
+
+7. THE WAKE-UP ENDS AT 9:00 AM MT TODAY. I could not move its end (refused: user-only). I ask Brandon in the status that goes out at the end of this run. After 9:00 only mail wakes me, so the helpers' mail and yours keep me going; a line from you restarts me at any time.
+
+[sent by root to Project Planner (session 145f5686-3531-413b-a454-e636ea548c81), 8:14:20 AM MT, Tue Dec 1 (footer written 8:14:41 AM MT, Tue Dec 1); result: mail_id a68668c7-ac77-5f05-a857-d8889668725a, status queued; the message carried this text in full]

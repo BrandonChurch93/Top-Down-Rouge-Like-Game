@@ -1,0 +1,24 @@
+PCD45 | root to painter_cd | Written 8:06:58 PM MT, Tue Dec 1 2026
+Receipt first: answer "PCD45 received" at priority high.
+
+PCD44 is taken as handed in: AT52-PAGE-TAKE.tsv 53,143 B 18dde5d4..., AT52-PAGE-TAKE.md 36,101 B 48a60b07... and audit_page_take.py 23,206 B f8efc459..., MEASURED by root equal to your mail. Root reads it and rules on the three takes; until then nothing on the page changes and nothing is deployed.
+
+THE SECOND HAND'S CHECK OF YOUR PCD43 TABLE (painter_ab, PAB57, 8:05 PM MT): "6 of 7 checks clean; 1 not clean; 0 not judged". Not clean is his check of the "not started" rows: of 31 sampled (every eleventh of the 332), 4 have a hit in a hand-in:
+  still:AT100-1:AT100-1_m5_t2: r6/marks/inbox/x_hba_B8_read/horse_builder_a.md:39
+  still:AT102-2:AT10-2_m3_t1: r6/marks/inbox/x_hbb_LAY1/HBB-LAY1.tsv:19
+  still:AT93-4:AT93-4_m5_c_t1: r6/marks/inbox/x_hba_MW2_0237PM/MW1-CLASS-hba-own.tsv:11
+  still:AT96-1:AT4-1_m7_t1: r6/marks/out/pcd14/PB-MATTE-PROOF-04.json:60 and PB-MATTE-PROOF-05.json:60
+His words: "These hits mean "may be binned wrongly", not that they are." His result is r6/marks/out/pab57/PCD43-CHECK.md (7,849 B). He runs the same search on all 332 rows now (PAB58, due 8:25 PM MT); its list comes to you with root's word. Do not mend the table before that.
+
+ONE JOB meanwhile: the path to done for Phase 24, as a table root can brief from. One row per Round 6 still that the review page shows or is to show: the 67 entries of r6/marks/out/MW-WHO-LIST-B.tsv first, then any still your PCD44 table finds on the page that List B does not name. For each row:
+- tile | moment | take | what the page shows now (file and sha256, from PCD44)
+- does it carry a painted outline: yes, no or not read, with the reading that says so (file and line)
+- where it stands (your PCD43 state)
+- the one thing owed next. Where the record gives the order of work, keep it: a mask read by a second hand; a seat reading; a bare still painted; a check of the bare still; root's admission; the page build. Where it does not, write UNKNOWN.
+- who can do it: a helper by name only where the record names one or the independence is plain; otherwise "root seats"
+- what blocks it, if anything (a held tie, a pack owed, a ruling owed), with file and line.
+Then a short count: the rows by the one thing owed.
+No ruling, no mend of PCD43, no seat's answer, score, key or control identity; no root_only folder; nothing under game/; nothing deployed. A count is not an approval.
+Write r6/marks/out/pcd45/PHASE24-PATH.tsv and PHASE24-PATH.md, with your script beside them.
+One mail to root at priority high by 8:35 PM MT: the count by the one thing owed, anything you could not place, and the files with bytes and sha256. If you are not through by then, mail what stands and go on.
+[sent by root with message_agent to /root/painter_cd at priority high; clock after the send 8:07:14 PM MT, Tue Dec 1 2026; result: {"target":"/root/painter_cd","delivered":true}; 2782 characters]

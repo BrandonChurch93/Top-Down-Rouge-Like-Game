@@ -1,0 +1,90 @@
+KBB-P24-2 | root to knight_builder_b | Written 11:44:12 PM MT, Tue Dec 1 2026
+Receipt first: answer "KBB-P24-2 received" at priority high.
+
+KBB-P24-1 is in and filed. Your line on old colour just outside the footprint (4o) stands as you proved it. On the floor-edge seam (5b) root rules, by its working pick 414 (a pick is not an approval, and nothing here is Brandon's rule): your "passed, scoped" falls to not judged, because your planted step of plus 8 of 255 read 6.997 against the limit of 7.419 and did not fail. The rule's limit is 3 of 255 over the sibling, and a measure that lets a planted 8 through has not been proved to judge that limit. The marked parent is not asked to be the must-fail: on a widened footprint the old mark starts about 8 px inside it, so both bands of the parent are mostly floor.
+
+THREE JOBS, one after the other: the second check of three more bare stills of the same strip, AT2-5_m2_t1 (row 10 of the path table), AT2-5_m5_t1 (row 13) and AT2-5_m6_t1 (row 14), as on row 9: you made neither their masks nor their paint and have no record on them. Only the lines that the first check left not judged are asked, each proved on its still before it judges. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+What changes for 5b on these three: the plants are declared before the run and are the same on every still: uniform steps of plus and minus 8, 6 and 4 of 255 inside the footprint on clean witness floor, plus 6 on the candidate, and a 6% and a 10% tint of #CD2449. The must-pass is the witness itself and the bands moved onto plain parent floor. 5b is passed only where every declared plant fails and the must-pass passes; where one plant passes, 5b is not judged on that still, and you say which plant. Definition 10 says: "Compute the mean absolute difference of channel means between bands". MEASURED by another hand on another strip: a measure that averaged the difference pixel by pixel let a planted plus 6 through, and one that took each band's channel means first caught all nine plants on one still and seven of nine on the next. Your 4o method of row 9 (the still's own old-mark px planted into the band, the witness as must-pass) may be used as it stood.
+The three order texts below were written from the records by another hand and are sent as written, but for the name of one other still, left out of line 04 of each; the definitions they call are in the attached CHECK-DEFINITIONS-S.txt.
+
+=== JOB 1 ===
+Phase 24 | row 10 | AT2-5_m2_t1
+01. Check the saved bare picture of AT2-5_m2_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 0 px; dark reader 0 px | proof=MF: a known painted-over body part on another strip's still caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.069: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 6004; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+06. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 3.079 parent 1.417 limit 5.749 tol 0.352 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+07. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+08. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+09. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+10. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+11. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-10-AT2-5_m2_t1-01.zip | 1175778 B | SHA-256 e5cbec955193406351b4081682104152a8c06c004cf29421c91525529420fda1
+    AT2-5_m2_t1.webp (parent) | 588434 B | SHA-256 b88e81e0b1af579a72934b30f67f198ca27e342f02da311646b6e22dbaa85304
+    AT2-5_m9_t1.webp (registration witness) | 587106 B | SHA-256 6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473
+- PCD49-10-AT2-5_m2_t1-02.zip | 2267643 B | SHA-256 2e055d6ff4bad15bbb0511261c801dd189c64084a0a9593c1703d889c600f514
+    AT2-5_m2_t1_bare_d3_t1.webp (bare still) | 2258824 B | SHA-256 8ada71936f358d44d9201fe97a1a69886548f8e6234cd9d2d39c8917f0e9a007
+    AT2-5_m2_t1_body_matte_d3.png (checked mask) | 4538 B | SHA-256 3289bd38e4530faaf510b234449b34e83abf2ef272c727dbb6dbcc663e02d965
+    AT2-5_m2_t1_paint_fp_d3.png (checked mask) | 3865 B | SHA-256 f116f5e157af9661096ea2883ab1ab1c04caf46ee218ca352c7fc8ba9a34c45a
+
+=== JOB 2 ===
+Phase 24 | row 13 | AT2-5_m5_t1
+01. Check the saved bare picture of AT2-5_m5_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 979 px; dark reader 10 px | proof=MF: a known painted-over body part on another strip's still caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.018: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 6156; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+06. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 4.137 parent 1.300 limit 4.973 tol 0.450 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+07. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+08. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+09. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+10. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+11. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-13-AT2-5_m5_t1-01.zip | 1157240 B | SHA-256 be499849856049a963e1a28adca209581083f68050b5e56af473ddbae4ab46fe
+    AT2-5_m5_t1.webp (parent) | 569896 B | SHA-256 090ad1c2fb93d32bcd6e2a7e702429415877f34af744fe7d9458b64030f29d0c
+    AT2-5_m9_t1.webp (registration witness) | 587106 B | SHA-256 6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473
+- PCD49-13-AT2-5_m5_t1-02.zip | 2234542 B | SHA-256 dfdd1b041123134b15b12a4e90deb685cd2fc0f07d4d43eee3fcfb2c08521998
+    AT2-5_m5_t1_bare_d3_t1.webp (bare still) | 2225946 B | SHA-256 9706006d438719cc457cb8c16e0829e768ceaf908f5c26effe9d3b98e8d1835e
+    AT2-5_m5_t1_body_matte_d3.png (checked mask) | 4283 B | SHA-256 1ff49c96bae78fc1b894309db1a6176a187594a7fcc833fe85189fb2b8936609
+    AT2-5_m5_t1_paint_fp_d3.png (checked mask) | 3897 B | SHA-256 d4c1a04e8fa038550cdfa3bd1fbf5d62669dea6ce87bf6013337a16ff03ebcd4
+
+=== JOB 3 ===
+Phase 24 | row 14 | AT2-5_m6_t1
+01. Check the saved bare picture of AT2-5_m6_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 06 (a1), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 0 px; dark reader 0 px | proof=MF: a known painted-over body part on another strip's still caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.003: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4 a1 | bin=not judged | measured=take 0 | proof=MF parent 0; MP witness 0
+06. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 5945; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+07. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 2.361 parent 0.627 limit 5.743 tol 0.236 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+08. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+09. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+10. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+11. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+12. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-14-AT2-5_m6_t1-01.zip | 1161246 B | SHA-256 4716bb6191925f7cbed5a2a010bb1be0b8717467825b792a90034cf630e062b5
+    AT2-5_m6_t1.webp (parent) | 573902 B | SHA-256 cbb22743ec727851c9cc2cca5b00bca5826d5953f8bf175112adf784da7942ca
+    AT2-5_m9_t1.webp (registration witness) | 587106 B | SHA-256 6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473
+- PCD49-14-AT2-5_m6_t1-02.zip | 2234325 B | SHA-256 272e101ae1a56a7250660fe8f203c93e318e4b74ea17979cd095ab8b8a967c73
+    AT2-5_m6_t1_bare_d3_t1.webp (bare still) | 2226074 B | SHA-256 220f796798107a8e0f917c8fecd0a5cc92213bd3f8c6780bd7297777646272cf
+    AT2-5_m6_t1_body_matte_d3.png (checked mask) | 4005 B | SHA-256 c3bbfa355cfcdccf37b6cdcca97882e18bf9620d8b05c3e3c6588cc1e82035c2
+    AT2-5_m6_t1_paint_fp_d3.png (checked mask) | 3830 B | SHA-256 6d81ad5bbd2bc9aada8dadd1be3366c514133a870611c66c493fda0f1be1827c
+
+Hand in to root as attachments, at most 10 files a mail and each at most 3,400,000 B: KBB-P24-2 row10, KBB-P24-2 row13 and KBB-P24-2 row14, each as its own.md (method and disposition), KBB-P24-2 row10, KBB-P24-2 row13 and KBB-P24-2 row14, each as its own.tsv (per test: proof, exact counts and boxes), your runner, the 200% sheets of fault and not-judged places only, SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: row 10 by 12:45 AM MT, row 13 by 1:15 AM MT and row 14 by 1:45 AM MT, Wed Dec 2. One mail to root at priority high for each still as it is done.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 7 attachments (/dev/shm/attach_kbbp242/); clock after the send 11:44:50 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 11782 characters]

@@ -1,0 +1,38 @@
+KBB-P24-1 | root to knight_builder_b | Written 10:42:06 PM MT, Tue Dec 1 2026
+Receipt first: answer "KBB-P24-1 received" at priority high.
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work. ONE JOB: the second check of one bare still, AT2-5_m1_t1 (row 9 of the path table): the picture with its old ground mark painted out to bare floor. You made neither its masks nor its paint and have no record on it; that is why the check is yours (root's working pick 406; a pick is not an approval, and nothing here is Brandon's rule). Only the lines that the first check left not judged or tied are asked, each proved on this still before it judges. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+The order text below was written from the records by another hand and is sent as written, but for the name of one other still, left out of line 04; the definitions it calls are in the attached CHECK-DEFINITIONS-S.txt. Three more stills of the same strip (m2, m5 and m6) follow once this one is in and your method stands.
+
+Phase 24 | row 9 | AT2-5_m1_t1
+01. Check the saved bare picture of AT2-5_m1_t1 against its exact parent, current masks and independently registered clean-floor witness; verify the input hashes and repeat only the criteria named here, with no paint or retake.
+02. Use CHECK-DEFINITIONS 01–03 and only 05 (3b), 07 (a2), 09 (4o), 10 (5b).
+03. STATED earlier ledger: zero unsupported pixels; no unsupported-floor read is ordered.
+04. STATED earlier check (fields copied): line=3b paint over missed body | bin=not judged | measured=NCC reader 462 px; dark reader 326 px | proof=MF: a known painted-over body part on another strip's still caught (1672/1836); MP far-floor false rate NCC 0.04-0.23, dark 0.116: readers not proved clean, places only | stated=STATED by eye at 200%: no body or gear painted over seen at the reader places
+05. STATED earlier check (fields copied): line=4 a2 (3 px buffer) | bin=tie | measured=take 0 of 157615; unbuffered take 105 spread 74 (bin fault, edge bleed from px outside fp) | proof=MF parent 156407; MF plant a.08 read 1168; MP witness variants max 0; spread 2
+06. STATED earlier check (fields copied): line=4o old colour just outside fp | bin=not judged | measured=band px 5871; dE<35 0 | proof=MF parent 0 (no mark on the band to prove on); MP witness 0
+07. STATED earlier check (fields copied): line=7 seam 5b | bin=not judged | measured=take 3.374 parent 1.299 limit 5.139 tol 0.412 | proof=parent under limit+tol: proves nothing; a marked parent passes too
+08. The unbuffered a2 fault label and the buffered tie are both historical readings; the prior overall row says no fault found.
+09. Do not erase either or choose one silently.
+10. Give a scoped disposition for the outstanding checks only; it is not a release or a look approval.
+11. Use the three bins in definition 02 and never count not judged or a tie as a pass or fault.
+12. Hand in the method and disposition MD, per-test TSV with proof and exact counts and boxes, the 200% judged sheets under unique names, and SHA256SUMS.
+13. Keep MEASURED, STATED and UNKNOWN separate; report your clock in Mountain Time and free disk bytes.
+14. Do not paint, retake, use Git, or send to another reviewer.
+
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-09-AT2-5_m1_t1-01.zip | 1260452 B | SHA-256 ad94e4ea6fc02ee38cc91bffdaae16faa10142b758dfd20d402f0a127ef39b1d
+    AT2-5_m1_t1.webp (parent) | 673108 B | SHA-256 55e2311a53c9d03714a7bcd613c7b607f803b0e496daee10952fa08fea00b883
+    AT2-5_m9_t1.webp (registration witness) | 587106 B | SHA-256 6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473
+- PCD49-09-AT2-5_m1_t1-02.zip | 2366859 B | SHA-256 158d83432b53bec50c341676fc7bcfeb687e2653d5da1399022fff03eed4b0fe
+    AT2-5_m1_t1_bare_d3_t1.webp (bare still) | 2358384 B | SHA-256 fc43e486fff265528404d96e0ccf83a4801dfefe145af9198d809332f14551d0
+    AT2-5_m1_t1_body_matte_d3.png (checked mask) | 4237 B | SHA-256 5cf298c7cb8d7b74725b26b38c37f637c1f2dc32c2a3c16685ce9a883efcf3ad
+    AT2-5_m1_t1_paint_fp_d3.png (checked mask) | 3822 B | SHA-256 280228d850e4ff98be59182ca3174134897f9276a72b131a712bda6e5b7f9108
+
+Hand in to root as attachments, at most 10 files and each at most 3,400,000 B: KBB-P24-1.md (method and disposition), KBB-P24-1.tsv (per test: proof, exact counts and boxes), your runner, the 200% sheets of fault and not-judged places only, SHA256SUMS; and say your free disk in bytes. No generator, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due 11:40 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 3 attachments (/dev/shm/attach_kbbp241); clock after the send 10:44:01 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 4917 characters]
