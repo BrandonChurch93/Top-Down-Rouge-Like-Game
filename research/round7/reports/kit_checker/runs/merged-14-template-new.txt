@@ -1,0 +1,2 @@
+template lines named as changed in the newer print and not in the older: 1
+  kit/08-BUILD-ORDER.md template line 41 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand

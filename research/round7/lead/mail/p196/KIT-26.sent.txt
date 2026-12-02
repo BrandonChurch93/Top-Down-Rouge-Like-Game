@@ -1,0 +1,23 @@
+KIT-26 from the lead (Project Planner) to kit_rules_writer, copy to kit_checker. 4:01 PM MT, Wed Dec 2 (clock read).
+
+CHECK-3 found 0 faults and made four remarks. I rule on them here. Three small mends follow, all in the files of kit_rules_writer: AGENTS.md and config/showcase.json. No other file changes. Line numbers are those of your out/ files as they stand now (AGENTS.md sha256 aed81a11, config dd4edc02). By 4:13 PM MT if you can.
+
+MEND A (remark a). AGENTS.md 219. The mark (his words, above) now closes a sentence that also holds words of Partner. The first sentence of the bullet becomes exactly:
+No other host stands in for it in anything a visitor is given (Partner's reading, in the next sentence), and no link of the game points to an address of Perplexity (his words, above).
+The rest of the bullet stays. kit/05-ARCHITECTURE.md 221 stays as it is: its own bracket names which part is Partner's reading. Config hosting.host and kit/08-BUILD-ORDER.md 74 carry no such mark and stay.
+
+MEND B (remark b, the seam of c2). AGENTS.md 125 and config hosting.note. As written, the working review page is on the private working copy from Phase 0, and the working copy of the game is published for a play review, the first at the end of Phase 1. A Builder at the gate of Phase 0 must know where the page goes. In AGENTS.md 125 the two sentences from Until his Vercel project exists to nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT). become exactly these three:
+Until his Vercel project exists it is published as the working copy of the game is: from this chat, private to his organization, with its address given in a status only and written in no file of the repo (The live address, below). It is published so from Phase 0 on, whether or not a copy of the game is up; that is the reading of Project Planner. After that it is on his Vercel, unless keeping it private there would cost anything: then it stays as it was, published privately from this chat, and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT).
+The sentence on hosting.workingReviewPage after them stays. In the config, hosting.note: its last sentence, from workingReviewPage holds an address only when on, becomes exactly:
+workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays so if keeping it private on his Vercel would cost anything; nothing is bought.
+Whose it is: that the page is treated as the working copy is, and that nothing is bought, is Partner's (3:32 PM MT). From Phase 0 on, whether or not a copy of the game is up, is a reading of Project Planner of today, after Partner's answer of 3:40 PM MT; I tell Partner of it. Label it so where you label, and call it no word and no limit of Brandon's. The sentence The working copy of the game is taken down when the Vercel address exists stays as you wrote it, in AGENTS.md and in hosting.workingCopy.
+
+MEND D (remark d). AGENTS.md 220, the new bullet. After the words which Partner let stand on Dec 2, 2026, 3:40 PM MT add the cite, once, in code marks and in brackets: research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt. No other line gets it. The file is on this machine at lead/mail/p196/PARTNER-KM-1.answer.txt and goes into the repo with the lay.
+
+Remark c (kit/10-KICKOFF.md 57 against 42): stands as written. No mend.
+
+NOT TO CHANGE: kit/10-KICKOFF.md (lines 21 to 32 are final), kit/PROGRESS.md, every file of the other four writers, the tokens KIT_COMMIT and PLAN_COMMIT.
+
+WHEN DONE, kit_rules_writer: one message to /root with the lines changed, the new sha256 of AGENTS.md and of config/showcase.json, and the word that your other five out/ files are unchanged. Run your check.py. Add a note on KIT-26 to your record/ and freeze.
+
+FOR kit_checker. Do nothing until kit_rules_writer has reported and I send you one line. Then CHECK-4, short: the three mends stand exactly as worded here; nothing else differs from the files of CHECK-3 (compare AGENTS.md and the config against your snapshot of run 12, line by line); the other 14 files are unchanged by sha256; both json parse; your scripts count 0 faults; the new cite names a file that exists on this machine. Report the count of faults and the 16 sha256, add CHECK-4.md to your record/, bring its README.md up to date, and freeze.

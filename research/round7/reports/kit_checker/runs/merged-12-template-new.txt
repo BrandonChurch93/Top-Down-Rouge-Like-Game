@@ -1,0 +1,5 @@
+template lines named as changed in the newer print and not in the older: 2
+  AGENTS.md template line 149 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/PROGRESS.md template line 13 (GONE) -> kit line 120: WORDS CHANGED
+      template: - Review page: none
+      kit     : ## Review items not done

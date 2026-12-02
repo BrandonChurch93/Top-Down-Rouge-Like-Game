@@ -1,0 +1,11 @@
+MEASURED with counts alone (git grep -c, grep -c; no line of the file printed). Dec 2, 2026, 4:18 PM MT.
+kit/shared/PERPLEXITY-FACTS.md in the tree of each commit of the first-parent line from 1bae1818: lines that hold What his account showed / lines that hold Why he upgraded:
+1bae1818  file  1 / 1
+540d55cd  file  0 / 0
+f4b345cf  file  0 / 0
+291981f5  file  0 / 0
+5cf695e2  no file  0 / 0
+at 1bae1818: lines that begin with What his account showed: 1; lines that hold Why he upgraded: after a space: 1; lines that begin with it: 0; times it stands in the file: 1; headings that begin ## Vercel plan: 1; headings that are that line alone: 0
+studio-workflow (HEAD 7921650), PERPLEXITY-FACTS.md: lines that begin with What his account showed: 1; lines with Why he upgraded: after a space: 1; lines that begin with it: 0; the file at 1bae1818 in the repo is byte for byte this file: yes
+is the sentence in the paragraph? line number of the one and of the other at 1bae1818 (numbers alone): 74 and 40; line of the heading: 38
+line numbers of the headings of level 2 (## ) of kit/shared/PERPLEXITY-FACTS.md at 1bae1818 (numbers alone): 7 14 27 33 38 76 81 ; lines of the file: 93

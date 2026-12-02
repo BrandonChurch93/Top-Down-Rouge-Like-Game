@@ -1,0 +1,15 @@
+AGENTS.md:168: This is the working path that the planning measured: confirm it in Phase 0 with your own numbers.
+config/showcase.json:801: "Destrier, top left of six on sheet MO1, reading to confirm",
+kit/01-BRIEF.md:92: The film addendum confirms the cuts.
+kit/02-SUBJECT.md:25: The column of approved references gives the ids of the pictures Brandon approved in his words (`MO1-1` is Project Planner's reading of his word for the horse and is marked to confirm;
+kit/02-SUBJECT.md:30: | The mounts | `MO1-1` (to confirm), `MO7-1`, `MO4-1`, `MO2-2`, `MO9-3`, `MO5-3`, `MO14-2`, `MO12-3` | The horse he starts on and one mount given by each land's lord.
+kit/02-SUBJECT.md:133: | `sample` | Phase `3` | Borderland Keep, level 1, finished: the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets | `KN1-1`, `MO1-1` (to confirm), `LA1`, `SC1`, the sheets of `EN1` to `EN27` that draw land 1, `FX4` to `FX7` by their tiles, `UI2-1`, `UI18-1`, `UI18-2`, `UI3-1`, `UI13` and `UI14` b
+kit/02-SUBJECT.md:135: `MO1-1` (to confirm), `MO7-1`, `MO4-1`, `MO2-2`, `MO9-3`, `MO5-3`, `MO14-2`, `MO12-3`;
+kit/03-METHOD.md:102: "All the new effects, mutations look great to me!" The names of the stages are working names until he confirms them (LR443).
+kit/04-LOOK.md:108: | Seven mounts (7) | `MO1-1` (to confirm), `MO4-1`, `MO5-3`, `MO7-1`, `MO9-3`, `MO2-2`, `MO12-3` | "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] | Nov 28, about 12:50 PM |
+kit/05-ARCHITECTURE.md:11: - The working path, which the planning measured, for the Builder to confirm in Phase 0 with its own numbers and to change with a logged reason if a measurement says so (`stack` in `config/showcase.json`):
+kit/06-ASSETS.md:18: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] His words carry the id.
+kit/06-ASSETS.md:22: Destrier, top left of six on sheet MO1, reading to confirm. |
+kit/08-BUILD-ORDER.md:63: Record the workspace, versions and callable tools; run `npm run caps`; confirm `ffmpeg`; record whether the repo is private and the sound budget [HOUSE-RULES 17].
+kit/08-BUILD-ORDER.md:125: Partner confirmed it on Dec 2, 2026, 3:32 PM MT.
+sentences: 14

@@ -1,0 +1,7 @@
+leaves before KIT-24: 1495 now: 1502
+changed: ['hosting.deploys', 'hosting.host', 'hosting.note', 'kit.commitNote', 'reviews.noAddressYet', 'working.pushRetryNote']
+added: ['hosting.workingCopy.addressRule', 'hosting.workingCopy.notAGate', 'hosting.workingCopy.privateTest', 'hosting.workingCopy.takenDown', 'hosting.workingCopy.what', 'hosting.workingCopy.when', 'hosting.workingCopy.whose']
+removed: []
+config keys: 172 keys.json: 172 equal: True
+hosting.liveAddress: None hosting.workingReviewPage: None
+addresses (http) in hosting: []

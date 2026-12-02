@@ -192,7 +192,7 @@ for i, l in kl: print(f'      READ kit/PROGRESS.md:{i}: {l}')
 fact('plan.quotesCheckedAtNote: lines 1 to 1200 of PLAN.md are the same at both commits', bool(re.search(r'Lines 1 to 1200 of PLAN\.md are the same at both commits', qn)))
 fact('plan.quotesCheckedAtNote: the commit plan.commit names adds one last section, his words of the afternoon of Dec 2, 2026', bool(re.search(r'commit that plan\.commit names adds one last section to PLAN\.md: his words of the afternoon of Dec 2, 2026', qn)))
 fact('plan.quotesCheckedAtNote: Project Planner measures that at the lay', 'Project Planner measures that at the lay' in qn)
-fix = r"fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one `?plan\.commit`?( in the config)? names"
+fix = r"fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one `?plan\.commit`?( in the config)? names, and the mends after its second check( \(`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2\.answer\.txt`\))? are in the commit after that"  # the words of KIT-24, ALSO
 fact('kit.commitNote: still the first commit of the kit, and the fixes follow the commit plan.commit names', cn.startswith('The first commit of the kit') and bool(re.search(fix, cn)))
 fact('kit/PROGRESS.md, the line Kit: the same words', len(kl) == 1 and bool(re.search(fix, kl[0][1])))
 import subprocess

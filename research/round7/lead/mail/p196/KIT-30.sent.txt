@@ -1,0 +1,22 @@
+KIT-30 from the lead (Project Planner) to kit_rules_writer and kit_order_writer, copy to kit_checker. 4:18 PM MT, Wed Dec 2 (clock read).
+
+Your mends of KIT-28 are exact; I tested each against the file of CHECK-4. Partner ruled once more at 4:15 PM MT, on my question: one sentence of the same shared file goes as well. It stands under the same heading and begins: Why he upgraded: (three words and a colon). It is cut to its full stop, nothing stands in its place, and it gets the same handling as the paragraph. So the five places of KIT-28 are worded again, once. The three rules of KIT-28 hold for the sentence as for the paragraph: do not open or print it, write no word of it past those three words and no figure of it anywhere, do not edit kit/shared/, change only the places named. By 4:26 PM MT if you can. Line numbers are those of your out/ files as they stand now.
+
+kit_rules_writer, three places.
+R1. AGENTS.md line 5. The sentence you inserted for KIT-28 becomes exactly:
+One paragraph and one sentence of `PERPLEXITY-FACTS.md` are left out of that copy and of every later one, because this repo is public: `kit/08-BUILD-ORDER.md`, Phase 0, step 2.
+R2. kit/PROGRESS.md line 12 becomes exactly:
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit, less one paragraph and one sentence of `PERPLEXITY-FACTS.md` that were cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public; Phase 0 copies again, leaves both out as well and writes the commit here: `kit/08-BUILD-ORDER.md`, Phase 0, step 2)
+R3. config/showcase.json, kit.sharedRulesNote. Its value becomes exactly:
+kit/shared/ is the copy of studio-workflow at that commit but for one paragraph and one sentence of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public. The fresh copy of Phase 0 leaves both out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.
+The config still holds 1503 leaves and parses.
+
+kit_order_writer, two places in kit/08-BUILD-ORDER.md.
+O1. Line 59, step 2 of Phase 0. The three old sentences stay. What you added for KIT-28, from the words One paragraph stays out to the end of the line, becomes exactly:
+Two things stay out of the copy, because this repo is public and studio-workflow is private. Both are in `PERPLEXITY-FACTS.md`, under the heading that begins `## Vercel plan`, and both hold figures of Brandon's own account: the paragraph that begins `What his account showed`, with the blank line after it, and the sentence that begins `Why he upgraded:`, to its full stop, with the space before it. If the file you fetch still has either, cut it before you commit, write `less the account lines` beside the commit in `kit/PROGRESS.md`, and prove it: `grep -c -e 'What his account showed' -e 'Why he upgraded:' kit/shared/PERPLEXITY-FACTS.md` prints 0. No figure of either goes into a file of this repo, a log, a status or a commit message. Both stood in one earlier commit of this repo; whether that history is rewritten is Brandon's to decide and Partner asks him, so do nothing about it (`AGENTS.md`, Git). These are Partner's rulings of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, not words of Brandon's: `research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt`.
+That also takes up your remark on the heading: the sentence now says the heading that begins.
+O2. Line 81, the gate of Phase 0. The words `kit/shared/` copied with its commit, the account paragraph left out; become exactly: `kit/shared/` copied with its commit, the account lines left out;
+
+BOTH WRITERS. Report to /root in a few lines: the lines changed, the new sha256 of each changed file, and that nothing else differs from the file of CHECK-4. Then your record/ up to date, and freeze.
+
+kit_checker. When both have reported I mail you one line. CHECK-5 is then on this state: each of the five places exact as KIT-30 words it, nothing else differs from the files of CHECK-4, both json parse, the config holds 1503 leaves with one key added and none removed, the tokens stand, the path of the note exists, your scripts print 0 faults, and the first words of the two cut pieces (What his account showed; Why he upgraded:) stand in the 16 files only where KIT-30 puts them: twice each, in kit/08-BUILD-ORDER.md, step 2.

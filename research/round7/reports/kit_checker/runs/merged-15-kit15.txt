@@ -1,0 +1,236 @@
+
+== A. the split of the quality clock
+  OLD the check or a rule at the 36 hours: 0 line(s)
+  OLD the PROPOSAL ending of the rule for a unit with no score: 0 line(s)
+  FACT rule 3 sentence is in HOUSE-RULES.md: ok 
+  NEW A1 rule 3 quoted word for word: in AGENTS 79; 05-ARCHITECTURE 82; 07-QUALITY-BAR 188; 08-BUILD-ORDER 9; 10-KICKOFF 40
+  NEW A1 Partner's reading of Dec 2, 2026 on which half: in AGENTS 79; config 1865; 05-ARCHITECTURE 82,147; 07-QUALITY-BAR 188; 08-BUILD-ORDER 9; 10-KICKOFF 32,40,181
+  NEW A1 a different split is his to state: in AGENTS 79; config 1865; 05-ARCHITECTURE 82,147; 07-QUALITY-BAR 188; 08-BUILD-ORDER 9; 10-KICKOFF 32,40; PROGRESS 136
+  NEW A2 buildTeamDone: the freeze of Phase 5, at no other time: in AGENTS 79; 05-ARCHITECTURE 147; 08-BUILD-ORDER 156; CLOCK.json 15
+      READ, speaks of it in other words: CLOCK.json 14
+  NEW A3 the game check at 18, not at 36: in AGENTS 85; config 1866; 05-ARCHITECTURE 147; 07-QUALITY-BAR 188; 08-BUILD-ORDER 9,174; 10-KICKOFF 135
+  NEW A3 the rule for a unit with no score begins with the 18 hours: in 07-QUALITY-BAR 131; 08-BUILD-ORDER 183,208
+  NEW A4 the film's hours start with the film's own quality work: in AGENTS 79; config 1866; 05-ARCHITECTURE 147; 07-QUALITY-BAR 188; 08-BUILD-ORDER 175,185
+  NEW A4 not spent on the game without his word: in AGENTS 79; config 1866; 05-ARCHITECTURE 147; 08-BUILD-ORDER 185; 10-KICKOFF 135
+  NEW A4 none used until Play review 3 approved and the film addendum: in AGENTS 79; 05-ARCHITECTURE 147; 08-BUILD-ORDER 175,185; 10-KICKOFF 135
+      READ, speaks of it in other words: config 1864; 05-ARCHITECTURE 82; 07-QUALITY-BAR 188; 08-BUILD-ORDER 9; 10-KICKOFF 125; CLOCK.json 6
+  NEW A5 hours he adds go to the work his answer was about: in AGENTS 79; config 1866; 05-ARCHITECTURE 147; 08-BUILD-ORDER 185; 10-KICKOFF 135
+  FACT A6 config quality: ok {'hours': 36, 'gameHours': 18, 'filmHours': 18}
+  FACT A6 CLOCK.json: ok {'hours': 36, 'gameHours': 18, 'filmHours': 18, 'usedHours': 0, 'usedGameHours': 0, 'usedFilmHours': 0, 'buildTeamDone': False}
+      READ every line that types 18 hours: AGENTS 79,85,213; 05-ARCHITECTURE 82,147; 07-QUALITY-BAR 131,188; 08-BUILD-ORDER 9,174,175,183,185,208; 10-KICKOFF 32,40,125,135,181; PROGRESS 136
+
+== B. gates and the live address
+  OLD a gate that needs the address with no other way: 0 line(s)
+  FACT 07 deliverable rows 0, 1, 2, 5: each names the second way: ok none
+  NEW B1 gate met by the address or the logged question: in AGENTS 229; config 2073; 08-BUILD-ORDER 24
+  NEW B2 a status carries screenshots and a short clip and says why: in AGENTS 119,229; config 2073; 05-ARCHITECTURE 151; 08-BUILD-ORDER 24; 10-KICKOFF 57
+  NEW B3 the build machine's own server stands in, repeated at the address: in AGENTS 230; config 2069; 05-ARCHITECTURE 225; 07-QUALITY-BAR 67,72,73,76; 08-BUILD-ORDER 24,91,120,159; 09-QA-GAUNTLET 17
+  NEW B4 a play review without the address is still delivered: in AGENTS 107; config 1870; 05-ARCHITECTURE 221; 08-BUILD-ORDER 38; 10-KICKOFF 57
+  FACT 08 line 81 is a gate with the second way: ok 
+  FACT 08 line 91 is a gate with the second way: ok 
+  FACT 08 line 120 is a gate with the second way: ok 
+  FACT 08 line 159 is a gate with the second way: ok 
+
+== C. the host is his Vercel
+  OLD the host is the Builder to choose: 0 line(s)
+  OLD another host named: 0 line(s)
+  OLD the old commit of the shared rules: 0 line(s)
+  FACT C1 his words: once in AGENTS.md, once in the config, nowhere else: ok AGENTS 218; config 2056
+  FACT C1 config hosting.hisWords, said, relayedBy: ok 
+  FACT C1 no part of his words quoted elsewhere: ok AGENTS 218; config 2056
+  NEW C1 a Vercel project of his: in AGENTS 57,125,135,218,220; config 2055,2064,2073; 01-BRIEF 91; 03-METHOD 185; 05-ARCHITECTURE 221; 08-BUILD-ORDER 24,67,74,176; 09-QA-GAUNTLET 93,94; 10-KICKOFF 7,32,42,155; PROGRESS 15,16,34,137
+      READ lines that name Vercel with no pointer to AGENTS.md or to the place that has it: 10-KICKOFF 57; PROGRESS 34
+  NEW C2 no other host, no link to Perplexity: in AGENTS 219; config 2055; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  NEW C3 from repo.branch only, from the built dist/: in AGENTS 221; config 2061; 05-ARCHITECTURE 222; 08-BUILD-ORDER 74; 09-QA-GAUNTLET 93
+  NEW C3 no build for an agent's branch: in AGENTS 221; config 2061; 05-ARCHITECTURE 222; 08-BUILD-ORDER 74
+  NEW C3 .vercelignore keeps the planning record out: in AGENTS 221; config 2061; 05-ARCHITECTURE 222; 08-BUILD-ORDER 74; 09-QA-GAUNTLET 93
+  NEW C4 a new project, a domain or any paid extra is a question of spend and goes to Partner (KIT-24, M5): in AGENTS 222; config 2061; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  SAME C5 Vercel page 1 as KIT-15 gave it: 3 place(s), 1 form(s)
+  SAME C5 Vercel page 2 as KIT-15 gave it: 3 place(s), 1 form(s)
+  NEW C6 the connector is not connected; UNKNOWN whether the chat can deploy: in AGENTS 226; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  NEW C7 how a deploy is started is the Builder to choose and prove in Phase 0: in AGENTS 227; 03-METHOD 185; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  FACT C8 the four sentences are in PERPLEXITY-FACTS.md, section Vercel plan, outside the paragraph and the sentence that KIT-28 and KIT-30 leave out: ok 
+  NEW C8 the four sentences word for word: in AGENTS 228; 05-ARCHITECTURE 222; 08-BUILD-ORDER 74
+  NEW C9 the film's review page is under Partner's audit: in AGENTS 125,231; config 2072; 01-BRIEF 93; 05-ARCHITECTURE 226; 08-BUILD-ORDER 176; 09-QA-GAUNTLET 95
+  NEW C10 the shared rules at 7921650: in AGENTS 5; config 2170; 04-LOOK 134; 07-QUALITY-BAR 125; PROGRESS 12,134
+  FACT C10 config kit.sharedRulesCommit: ok 
+
+== D. a push that fails
+  OLD stop after one retry: 0 line(s)
+  NEW D1 keep working, try again after every commit: in AGENTS 98,108; config 2033; 08-BUILD-ORDER 13,60
+  NEW D2 60 minutes, one line to Project Planner, stop: in AGENTS 108; config 2032; 08-BUILD-ORDER 13
+  NEW D2 the blocker line: in AGENTS 108; 08-BUILD-ORDER 13
+  NEW D3 the reason: in AGENTS 108; config 2033; 08-BUILD-ORDER 13
+  FACT D config working.pushRetryMinutes is 60: ok 
+      READ every line that types the 60: AGENTS 108; 08-BUILD-ORDER 13
+
+== E. the comparison sets
+  OLD the Builder asks Partner for the sets: 0 line(s)
+  OLD the sets wait for Partner to lay them: 0 line(s)
+  NEW E1 the sets do not exist anywhere (STATED by Partner): in 04-LOOK 134; 07-QUALITY-BAR 127; 08-BUILD-ORDER 76; PROGRESS 134
+  NEW E1 chosen by Brandon, rule 28: in 04-LOOK 134; 07-QUALITY-BAR 127; 08-BUILD-ORDER 76; 10-KICKOFF 41; PROGRESS 134
+  NEW E1 Partner puts a proposed set to him on Dec 3, 2026: in 04-LOOK 134; 07-QUALITY-BAR 127; 08-BUILD-ORDER 76; 10-KICKOFF 41,182; PROGRESS 134
+  NEW E1 by an addendum of Project Planner: in 04-LOOK 134; 07-QUALITY-BAR 127; 08-BUILD-ORDER 76; 10-KICKOFF 182; PROGRESS 134
+  NEW E2 not scored: no comparison sets: in 04-LOOK 134; 07-QUALITY-BAR 128,131; 08-BUILD-ORDER 183,208; 10-KICKOFF 41; PROGRESS 134
+  NEW E2 no critics' number, his eye at the play reviews is the pass: in 04-LOOK 134; 07-QUALITY-BAR 128; 10-KICKOFF 32,41; PROGRESS 134
+  NEW E3 the Builder does not ask Partner: in 04-LOOK 134; 07-QUALITY-BAR 127; 08-BUILD-ORDER 76; PROGRESS 134
+  NEW E4 the last sentences of the rule: in 07-QUALITY-BAR 131; 08-BUILD-ORDER 183
+  FACT E4 the words of rule 3 are in HOUSE-RULES.md: ok 
+  SAME E4 the rule in 07 line 131 and 08 line 183: 2 place(s), 1 form(s)
+
+== F. the check of the approved pictures
+  OLD a failed check stops at once: 0 line(s)
+  NEW F1 restore once from origin/main, check again: in AGENTS 105; 05-ARCHITECTURE 81; 06-ASSETS 279; 08-BUILD-ORDER 72
+  NEW F1 stop only if it still differs: in AGENTS 105; 05-ARCHITECTURE 81; 06-ASSETS 279; 08-BUILD-ORDER 72
+  NEW F1 the blocker line: in AGENTS 105; 06-ASSETS 279; 08-BUILD-ORDER 72
+  NEW F1 logged in kit/PROGRESS.md: in AGENTS 105; 06-ASSETS 279; 08-BUILD-ORDER 72
+
+== G. M10
+  FACT 07 M10 allows named as not reached: ok 
+  NEW G fired at least once, or named as not reached: in 03-METHOD 167; 05-ARCHITECTURE 244; 07-QUALITY-BAR 42
+  OLD every event must fire, with no other way: 0 line(s)
+
+== H. F9 carries the live address
+  FACT 09 F9 names the live address and Play it: ok 
+
+== I. Render host
+  FACT 10 opening prompt line: ok 
+  OLD Render host: Cloud with the old bracket: 0 line(s)
+
+== J. the status he can ask for
+  NEW J live address and the newest screenshots: in 10-KICKOFF 150
+  OLD the film wording for the game status: 0 line(s)
+
+== K. leftovers of the template
+  READ kit/02-SUBJECT.md:86: Dusk Knight is a game for the browser, so this whole section applies.
+  READ kit/02-SUBJECT.md:88: See `kit/shared/HOUSE-RULES.md`, Portfolio Live link: for a game the portfolio's button reads `Play it`, and the film has its public review page (`kit/01-BRIEF.md`, Deliverables).
+  READ kit/01-BRIEF.md:79: - Mix: deterministic offline mix from `cut/CUTLIST.json` at a sample rate, a loudness and a true peak that Brandon has not stated; the film addendum sets them. Every frame reads with sound off. This line is the film's. For the game, what is measured of each sound is in `game-plan/SOUND.md`.
+  READ kit/02-SUBJECT.md:119: - Quality levels: auto-probe and automatic step down are not in the plan, and Brandon has stated neither. The player's setting `graphics_quality` (`low`, `medium`, `high`) thins cosmetic dust, ambient particles and ground decals; danger marks, enemy shots in flight and silhouettes stay at full quality at every level. The setting
+  READ kit/06-ASSETS.md:315: - Pass approved images as references. Brandon has stated no cap on the takes of an asset, and none is set here. A loop ends by `kit/shared/quality-bar.md`, rules 16 and 17, or by the quality clock.
+  OLD a fill inside a template sentence: 0 line(s)
+      READ lines that say not stated by Brandon, each a whole sentence: AGENTS 143,176; 01-BRIEF 52,54,87; 02-SUBJECT 114; 03-METHOD 170; 07-QUALITY-BAR 88,166; 08-BUILD-ORDER 184; 09-QA-GAUNTLET 7,56,82; PROGRESS 128,131
+
+== L. config kit.commitNote
+  FACT the sentence of KIT-15, true after the lay, stands first (KIT-23 adds one sentence after it): ok The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one plan.commit names, and the mends after its second check are in the commit after that.
+  OLD the note of what the lay does: 0 line(s)
+
+== M. 02 line 99
+  OLD the ban on exclamation points: 0 line(s)
+  READ kit/02-SUBJECT.md:99: - Interface surfaces are never pure black or pure white. Copy lives in `game-plan/GAME-PLAN-text.md` and config; no em dashes. STATED by Partner, Dec 2, 2026: no long dashes in copy written for him is his stored rule.
+  FACT 02:99 labelled STATED by Partner, Dec 2, 2026: ok 
+
+== N. the title of the build chat
+  NEW Dusk Knight (Building): in AGENTS 201; config 5; 10-KICKOFF 18
+  OLD another title for the build chat: 0 line(s)
+  FACT config chatTitle: ok 
+
+== Answer 4. no gate passes because tries ran out
+  OLD a check met or passed after the last try: 0 line(s)
+  NEW the first sentence: in AGENTS 93; config 2027; 03-METHOD 73; 08-BUILD-ORDER 14; 10-KICKOFF 131
+  NEW the second sentence: in AGENTS 93; config 2027; 10-KICKOFF 131
+  FACT config working.label holds both: ok 
+  FACT 08 line 14: met only when green: ok 
+      READ every line that names a key of working:
+        AGENTS:73: - Anything you find yourself repeating that the kit does not cover gets `working.tries` (3) tries.
+        AGENTS:95: Past `working.overrunFactor` (2) times that, stop it, log it, and start it once more in smaller chunks or on a sandbox agent.
+        AGENTS:96: Its brief states its time limit (`working.agentMinutes`, 90 minutes) and tells it to return what it has at the limit.
+        AGENTS:96: A build agent pushes its work and its newest looks to its own branch at least every `working.agentPushMinutes` (30) minutes.
+        AGENTS:98: - A failing tool call gets `working.toolRetries` (3) tries, then a substitute or an open item.
+        AGENTS:108: When `working.pushRetryMinutes` (60) minutes have passed since the first failed push and no push has gone through, send Project Planner one line and then stop with exactly: `BLOCKED: cannot push to the repo.
+        AGENTS:120: - Rhythm: no longer than `working.statusMaxGapMinutes` (90) minutes apart while work runs and no closer than `working.
+        AGENTS:152: Brandon stated none, so the kit sets none; record in Phase 0 how many the workspace runs well (`working.agentsAtOnce`).
+        AGENTS:152: Render processes per machine: measured in Phase 0 (`working.renderProcessesPerMachine`).
+        03-METHOD:65: A fallback is taken only when the planned technique fails 3 tries (`working.fallbackTries` in `config/showcase.
+        08-BUILD-ORDER:13: When 60 minutes have passed since the first failed push and no push has gone through (`working.pushRetryMinutes`), the Builder sends Project Planner one line and then stops with exactly: `BLOCKED: cannot push to the repo.
+        08-BUILD-ORDER:13: ` The 60 is a guard under `working.label`, not a limit of Brandon's.
+        08-BUILD-ORDER:14: After `working.fixAttempts` attempts (`config/showcase.
+        08-BUILD-ORDER:77: Record how many agents the workspace runs well and how many render processes one machine holds (`working.agentsAtOnce`, `working.
+        08-BUILD-ORDER:177: Gauntlet passes: none stated, no cap (`working.gauntletPasses`).
+        09-QA-GAUNTLET:7: Cap on full QA passes: not stated by Brandon, so none (`working.qaPasses` and `working.
+
+== Answer 7. the addendum line goes to Project Planner
+  OLD the addendum asked of Partner: 0 line(s)
+  NEW one line to Project Planner that asks for an addendum: in AGENTS 190; 03-METHOD 27; 05-ARCHITECTURE 48; 07-QUALITY-BAR 110; 09-QA-GAUNTLET 107
+  NEW Partner copied only if: in AGENTS 190; 03-METHOD 27; 07-QUALITY-BAR 110
+
+== Answer 11. ElevenLabs: 0, and the test first
+  FACT the last sentence of message 2 quoted exactly, each time with 2:00 PM MT: ok AGENTS 182; config 1904; 01-BRIEF 78; 03-METHOD 166; 06-ASSETS 346; 08-BUILD-ORDER 80; 10-KICKOFF 38
+  FACT config sound.elevenLabsCredits is 0 and sound.test holds his words: ok 
+  NEW the reading: tokens are credits, side effects are sound effects: in AGENTS 182; config 1905; 01-BRIEF 78; 03-METHOD 166; 06-ASSETS 346; 08-BUILD-ORDER 80; 10-KICKOFF 38
+  NEW the first batch of game-plan/SOUND.md: in AGENTS 182; config 1908; 01-BRIEF 78; 03-METHOD 166; 06-ASSETS 346; 08-BUILD-ORDER 80; 10-KICKOFF 38
+  NEW the first status asks for the number of the test: in AGENTS 182; config 1908; 01-BRIEF 78; 03-METHOD 166; 06-ASSETS 346; 07-QUALITY-BAR 85; 08-BUILD-ORDER 80,114; 10-KICKOFF 32,38,173; PROGRESS 70,128
+  NEW no call until he states a number: in AGENTS 32; config 1908; 07-QUALITY-BAR 85; 08-BUILD-ORDER 80; 10-KICKOFF 32; PROGRESS 70
+  FACT the figures 28, 2,560 and 3,000 stand only in the ruled sentence: ok typed in AGENTS 182; config 1908; 10-KICKOFF 38
+  OLD a test without his number: 0 line(s)
+
+== P. the opening prompt
+  FACT Notes: the split and another split: ok 
+  FACT Notes: E2 and Partner brings the sets: ok 
+  FACT Notes: his Vercel, asked once: ok 
+  FACT Notes: the test first: ok 
+  FACT Notes: the music: ok 
+  FACT Notes: who decides (KIT-18, 4): ok 
+  FACT Notes: the review checks, no number: ok 
+  FACT Music file: None and ElevenLabs budget: 0 (no calls): ok ['Music file: None', 'ElevenLabs budget: 0 (no calls)']
+  OLD the old sentence of the Notes (KIT-18, 4): 0 line(s)
+  FACT the fields are those of kit/shared/openers.md, in its order: ok 11 fields
+
+== Q. the music is supplied by Brandon
+  OLD the sentence Q4 replaces: 0 line(s)
+  OLD music generated or bought with credits: 0 line(s)
+  FACT message 3 quoted exactly, each time with 2:03 PM MT: ok AGENTS 183,235; config 1912; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335,374; 08-BUILD-ORDER 116; 10-KICKOFF 174
+  FACT Q1 every line with his words of Nov 27 on the music also has message 3: ok AGENTS 183; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 10-KICKOFF 174
+  NEW Q1 no music is generated and no credit goes to music: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 09-QA-GAUNTLET 79; 10-KICKOFF 174; PROGRESS 72
+      READ, speaks of it in other words: 10-KICKOFF 43
+  NOTE Q2, the addendum that names his files: replaced by ruling KIT-19, C1 (tools/kit19.py tests the new route)
+  NEW Q2 the plan's list: SOUND.md section 7 and music.tsv: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; PROGRESS 129
+  NEW Q3 the stingers: supplied, or cut from the head or the end of a track (in 06 it is point 6 of the rule since KIT-19): in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 341; 08-BUILD-ORDER 116
+  NEW Q4 the first status tells him which places still have no file (in 06 it is point 9 of the rule since KIT-19): in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 344; 08-BUILD-ORDER 80,116; 10-KICKOFF 47,174; PROGRESS 129
+  NEW Q4 music never holds a gate: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 344; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 10-KICKOFF 174; PROGRESS 129
+      READ lines that type the counts of the music list: 06-ASSETS 341
+
+== R. his words of 2:07 PM MT
+  FACT R1 quoted exactly once in AGENTS.md and once in 10-KICKOFF, with 2:07 PM MT, nowhere else: ok AGENTS 206; 10-KICKOFF 9
+  FACT R1 no part of them quoted elsewhere: ok AGENTS 206; 10-KICKOFF 9
+  OLD the three were not answered: 0 line(s)
+  NEW R2 name review checks and no number of them: in AGENTS 107; config 1869; 01-BRIEF 53; 07-QUALITY-BAR 213; 08-BUILD-ORDER 30; 10-KICKOFF 32,37,175; PROGRESS 130
+  NEW R2 the three stay a PROPOSAL he may change in the chat: in AGENTS 107; config 1869; 01-BRIEF 53; 07-QUALITY-BAR 213; 08-BUILD-ORDER 30; 10-KICKOFF 37; PROGRESS 130
+  NEW R2 PLAN.md line 593 cited: in AGENTS 107
+  FACT PLAN.md line 593 holds He should never not be working and Nov 29, about 5:41 PM: ok - "Once you finished with what you’re currently working on. Please get our rogue light game back to work. There is so much for him to do. He
+  NEW KIT-18, 3: the last section of PLAN.md: in AGENTS 191,206; config 32
+
+== KIT-16. who decides and who is asked
+  FACT every address of a chat is one of the two of KIT-16: ok AGENTS:209 Project Planner; AGENTS:210 Partner; config:2163 Project Planner; config:2164 Partner
+  FACT config contacts: ok 
+  FACT AGENTS:209 the address stands with the name Project Planner: ok 
+  FACT AGENTS:210 the address stands with the name Partner: ok 
+  FACT config:2163 the address stands with the name Project Planner: ok 
+  FACT config:2164 the address stands with the name Partner: ok 
+  FACT AGENTS.md has the section and items 1 to 7: ok 
+  OLD a question about the game put to Brandon: 0 line(s)
+  NEW S5 none is put to Brandon in the chat: in AGENTS 99,212; config 2165; 05-ARCHITECTURE 76; 08-BUILD-ORDER 22; 10-KICKOFF 64
+  FACT S6 an account action: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 ElevenLabs credits: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 music files: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 approval of a play review: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 final resolution and the render host: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 choices of the film: AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 measurement page on his phones (KIT-18, 2): AGENTS.md item 6 and 10-KICKOFF: ok 
+  FACT S6 approval of a picture drawn in the build (KIT-17): AGENTS.md item 6 and 10-KICKOFF: ok 
+  NEW S7 a status lists the picks still open with Project Planner: in AGENTS 123,214
+
+== KIT-17. a picture drawn in the build needs his approval
+  OLD shown, not asked: 0 line(s)
+  READ lines on a picture the Builder draws: AGENTS 19,25,123,141,190,196,213; config 464,509; 00-README 46; 02-SUBJECT 25,30,38,39,46,61,134,135,136,137,138; 03-METHOD 26,27,68,82,131,145,200; 04-LOOK 30,126,152,169; 06-ASSETS 9,306,308,312,313,314,317; 07-QUALITY-BAR 15,110; 08-BUILD-ORDER 141; 10-KICKOFF 65
+  READ of those, lines that name such a picture and do not say approve: AGENTS 123,141; 03-METHOD 82,131,145; 06-ASSETS 308,312
+  NEW not a critic target until he approves it: in AGENTS 19,25; 00-README 76; 02-SUBJECT 25; 03-METHOD 27; 06-ASSETS 314; 07-QUALITY-BAR 110; 08-BUILD-ORDER 141
+  NEW the build does not wait for his answer: in AGENTS 25,213; 03-METHOD 27; 06-ASSETS 314; 08-BUILD-ORDER 141; 10-KICKOFF 65
+
+== KIT-18. the quarter of rule 50
+  FACT rule 50 of quality-bar.md names a quarter of the quality hours: ok 
+  READ lines with a quarter: 08-BUILD-ORDER 125,129
+  NEW a quarter of quality.gameHours, 4.5 while the key holds 18, labelled: in 08-BUILD-ORDER 125
+  FACT 08 line 129 names the key: ok then spreads when a quarter of the game's quality hours are used (`quality.gameHours`, as above), or when Brandon says the sample looks good, whichever comes first.
+  FACT 4.5 is typed only beside the key: ok 08-BUILD-ORDER 125
+
+tests: 23; faults counted by this script: 0

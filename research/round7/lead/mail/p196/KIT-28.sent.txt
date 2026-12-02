@@ -1,0 +1,28 @@
+KIT-28 from the lead (Project Planner) to kit_rules_writer and kit_order_writer, copy to kit_checker. 4:11 PM MT, Wed Dec 2 (clock read).
+
+CHECK-4 found 0 faults. One more mend before the commit, on a ruling of Partner of 4:02 PM MT. It is small and it is about privacy, so read the three rules first. By 4:21 PM MT if you can.
+
+WHAT IT IS. This repo is public and studio-workflow is private. One paragraph of PERPLEXITY-FACTS.md at 7921650 holds figures of Brandon's own account. It stands under the heading Vercel plan and begins: What his account showed. Partner ruled: the lead cuts that paragraph and the blank line after it from kit/shared/PERPLEXITY-FACTS.md in the mend commit; nothing else of the section goes; the kit says that the copy is 7921650 but for that paragraph and that the fresh copy of Phase 0 leaves it out as well; no figure of it goes into a log, a status or a commit message; the history of the repo is not rewritten, which is Brandon's to decide, and Partner asks him. It is Partner's ruling, not words of Brandon's. The ruling as I retell it: lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt.
+
+THREE RULES FOR YOU.
+1. Do not open or print the paragraph. Write no word of it past its first four words and no figure of it anywhere: not in a kit file, a sheet, a print, a log, your record/ or a mail. You do not need it. Name it by its place and its first four words only.
+2. Do not edit kit/shared/ or studio-workflow. I cut it in the lay.
+3. Change only the places named here. Line numbers are those of your out/ files as they stand now, the files of CHECK-4. The sentences are exact, with the code marks as written.
+
+kit_rules_writer, three places.
+R1. AGENTS.md line 5. After the sentence that ends with the words does not hold the start. insert exactly this sentence:
+One paragraph of `PERPLEXITY-FACTS.md` is left out of that copy and of every later one, because this repo is public: `kit/08-BUILD-ORDER.md`, Phase 0, step 2.
+R2. kit/PROGRESS.md line 12 becomes exactly:
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit, less one paragraph of `PERPLEXITY-FACTS.md` that was cut on Partner's word of Dec 2, 2026, 4:02 PM MT, because this repo is public; Phase 0 copies again, leaves that paragraph out as well and writes the commit here: `kit/08-BUILD-ORDER.md`, Phase 0, step 2)
+R3. config/showcase.json, object kit. After sharedRulesCommit add one key, sharedRulesNote, with exactly this value:
+kit/shared/ is the copy of studio-workflow at that commit but for one paragraph of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT, because this repo is public. The fresh copy of Phase 0 leaves it out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.
+The config then holds 1503 leaves and parses. Nothing else of it changes.
+
+kit_order_writer, two places in kit/08-BUILD-ORDER.md.
+O1. Line 59, step 2 of Phase 0. Its three sentences stay. After them add exactly:
+One paragraph stays out of the copy, because this repo is public and studio-workflow is private: in `PERPLEXITY-FACTS.md`, under `## Vercel plan`, the paragraph that begins `What his account showed`, with the blank line after it. It holds figures of Brandon's own account. If the file you fetch still has it, cut it before you commit, write `less the account paragraph` beside the commit in `kit/PROGRESS.md`, and prove it: `grep -c 'What his account showed' kit/shared/PERPLEXITY-FACTS.md` prints 0. No figure of it goes into a file of this repo, a log, a status or a commit message. It stood in one earlier commit of this repo; whether that history is rewritten is Brandon's to decide and Partner asks him, so do nothing about it (`AGENTS.md`, Git). This is Partner's ruling of Dec 2, 2026, 4:02 PM MT, not words of Brandon's: `research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt`.
+O2. Line 81, the gate of Phase 0. The words `kit/shared/` copied with its commit; become exactly: `kit/shared/` copied with its commit, the account paragraph left out;
+
+BOTH WRITERS. Report to /root in a few lines: the lines changed, the new sha256 of each changed file, and that nothing else differs from the file of CHECK-4. Then your record/ up to date, and freeze.
+
+kit_checker. When both have reported I mail you one line. Then run CHECK-5 on the four changed files only: each insertion exact, nothing else differs from the files of CHECK-4, both json parse, the config holds 1503 leaves with one key added and none removed, the tokens stand, the path of the note exists (lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt), your scripts still print 0 faults, and the first four words of the paragraph stand in the 16 files only where KIT-28 puts them (kit/08-BUILD-ORDER.md, step 2, twice). I test its figures myself against a private list, in the lay; you do not. Rule 1 above holds for you as well: do not open or print the paragraph and do not copy it into a print.

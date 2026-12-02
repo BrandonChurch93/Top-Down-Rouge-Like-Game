@@ -37,7 +37,7 @@ Last updated: December 2, 2026 (Mountain Time).
 
 ## Vercel plan (added December 2, 2026)
 
-Brandon is on Vercel Pro since December 2, 2026, about 12:50 PM MT. STATED by Brandon, 12:51 PM MT: "All right, I've upgraded a pro." Partner cannot see his Vercel account, so every line below is STATED by Vercel's pages and UNKNOWN on his account until a deploy shows it. Why he upgraded: his account stood at 24 GB of Deployment Storage against the free plan's 10 GB.
+Brandon is on Vercel Pro since December 2, 2026, about 12:50 PM MT. STATED by Brandon, 12:51 PM MT: "All right, I've upgraded a pro." Partner cannot see his Vercel account, so every line below is STATED by Vercel's pages and UNKNOWN on his account until a deploy shows it.
 
 What it costs:
 
@@ -70,8 +70,6 @@ What a builder should know:
 - A committer on a private repo who has a Vercel account can be added to his team as a paid seat ($20 a month) without a confirmation, unless he turns "Automatically add private repository committers as Developers" off under Settings, Members. ([Pro plan](https://vercel.com/docs/plans/pro-plan))
 - Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.
 - A refused or blocked deploy is reported to Partner at once.
-
-What his account showed on December 2, 2026 (STATED by his own browser report, 1:00 PM MT): Deployment Storage 22.18 GB, of which portfolio-website-v3 21.86 GB, snow-globe 159.37 MB and snow-globe-perplexity 159.37 MB, every other project 0 B. Team spend budget set to 20 USD with pause and webhook off. Auto-add of paid extras off. Billing cycle December 2 to January 2, next invoice January 2 for $20.00.
 
 ## Sound
 

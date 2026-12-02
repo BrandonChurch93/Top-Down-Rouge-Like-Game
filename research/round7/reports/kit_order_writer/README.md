@@ -6,7 +6,7 @@ Helper of Project Planner, Dec 2, 2026. It wrote three files of the build kit of
 
 | File | What it is |
 |---|---|
-| `NOTES.md` | Every slot of the template that could not be filled from Brandon's words or the brief, every choice the helper made itself and why, every place where the template did not fit a game, and the rulings of the lead (KIT-1 to KIT-6, KIT-9, KIT-13, KIT-15, KIT-16, KIT-18, KIT-19) and the sheets of the checker as they were taken in. It says why a line of the kit differs from the template |
+| `NOTES.md` | Every slot of the template that could not be filled from Brandon's words or the brief, every choice the helper made itself and why, every place where the template did not fit a game, and the rulings of the lead (KIT-1 to KIT-6, KIT-9, KIT-13, KIT-15, KIT-16, KIT-18, KIT-19, KIT-24, KIT-28, KIT-30) and the sheets of the checker as they were taken in. It says why a line of the kit differs from the template |
 | `QUOTES.tsv` | Every quote of Brandon in the three files: the file, the quote, and the line of `PLAN.md` at commit 5cf695e2 or, for his words of the afternoon of Dec 2, 2026, the file and line of the record under `research/round7/lead/mail/p196/`. Written by `tools/check_quotes.py` |
 | `QUOTES-CHECK.txt` | The print of the last run of `tools/check_quotes.py`: each quote is an exact substring of `PLAN.md` at commit 5cf695e2, or of the record of his words of Dec 2, 2026 (`HIS-DEC2-AFTERNOON.txt`, `PARTNER-KIT-CHECK.answer.txt`), or one of the template's own quoted strings, listed |
 | `PATHS-CHECK.txt` | The print of the last run of `tools/check_paths.py`: every path, ruling number, setting name, config key, command and named section in the three files, with the proof that it exists or the note that the build makes it |
@@ -38,7 +38,7 @@ The scripts hold these paths as they were on the machine of the planning chat. A
 - `/tmp/dk_tree.txt`: the list of every tracked path at commit 5cf695e2, the same as `git ls-tree -r --name-only 5cf695e2` prints (`check_paths.py`).
 - `/home/user/workspace/studio-workflow`: the workflow repo, at commit 7921650 at the last run (f3d58b2 before ruling KIT-15), with `kit-template/kit/`, `HOUSE-RULES.md`, `PERPLEXITY-FACTS.md` and `shared/` (all three scripts).
 - `/home/user/workspace/dk_decisions/round7/kit_rules_writer/out`: the files of the helper kit_rules_writer as they stood then. In the repo they are `config/showcase.json`, `kit/CLOCK.json`, `kit/PROGRESS.md` and `AGENTS.md` (`check_paths.py`).
-- `/home/user/workspace/dk_decisions/round7/lead/mail/p196/`: `HIS-DEC2-AFTERNOON.txt` and `PARTNER-KIT-CHECK.answer.txt`, the record of his words after commit 5cf695e2. In the repo they are under `research/round7/lead/mail/p196/` with the same names (`check_quotes.py`, `check_paths.py`).
+- `/home/user/workspace/dk_decisions/round7/lead/mail/p196/`: `HIS-DEC2-AFTERNOON.txt`, `PARTNER-KIT-CHECK.answer.txt` and `PARTNER-KIT-CHECK-2.answer.txt`, the record of his words after commit 5cf695e2. In the repo they are under `research/round7/lead/mail/p196/` with the same names (`check_quotes.py`, `check_paths.py`).
 
 The plan copy `/tmp/plan_5cf695e2/` of that machine is `PLAN.md`, `README.md` and `game-plan/` of the repo at commit 5cf695e2. These scripts do not read it; they read the same commit through git.
 

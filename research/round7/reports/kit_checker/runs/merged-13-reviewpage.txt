@@ -1,0 +1,35 @@
+AGENTS.md:14: The film's public review page, made new at the end from `review/` in this repo and opened signed out before it is reported.
+AGENTS.md:15: `Dusk Knight - Portfolio Looping Video - <Resolution>`, `Dusk Knight - Portfolio Screenshot - <Resolution>`, the description, the tags and the review page address, sent to the chat that keeps the portfolio with a copy to Partner.
+AGENTS.md:65: - The public review page, opened signed out.
+AGENTS.md:125: - Review page: there are two.
+AGENTS.md:125: The working review page is published at Phase 0 and at every phase gate and can stay private to Brandon's organization.
+AGENTS.md:125: `hosting.workingReviewPage` in the config holds an address only when that page is on his Vercel.
+AGENTS.md:125: The public review page is made new at the end, while the final film renders: its source is in `review/` in this repo, the finished film is at the top, it looks and reads like part of the project, and it must open signed out before it is reported.
+AGENTS.md:218: "how much rather host the review pages and things like that myself on sale that includes the interactive sites, the review pages, and so on everything should point of our sale and nothing to perplexity" [sale = Vercel, Partner's reading].
+AGENTS.md:231: - Where the film's review page is published is under Partner's audit (Dec 2, 2026).
+config/showcase.json:2053: "workingReviewPage": null,
+config/showcase.json:2056: "how much rather host the review pages and things like that myself on sale that includes the interactive sites, the review pages, and so on everything should point of our sale and nothing to perplexity",
+config/showcase.json:2072: "Where the film's review page is published is under Partner's audit (Dec 2, 2026).
+config/showcase.json:2073: Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays 
+kit/01-BRIEF.md:93: The film's public review page, made new at the end from `review/` in the repo, and opened signed out before it is reported.
+kit/01-BRIEF.md:94: `Dusk Knight - Portfolio Looping Video - <Resolution>`, `Dusk Knight - Portfolio Screenshot - <Resolution>`, a description, tags and the review page address, sent to the chat that keeps the portfolio with a copy to Partner.
+kit/01-BRIEF.md:114: What he receives that is not a file: the live address, the review page address, the description and the tags.
+kit/02-SUBJECT.md:88: See `kit/shared/HOUSE-RULES.md`, Portfolio Live link: for a game the portfolio's button reads `Play it`, and the film has its public review page (`kit/01-BRIEF.md`, Deliverables).
+kit/05-ARCHITECTURE.md:42: review/            the review page
+kit/05-ARCHITECTURE.md:132: | `keep`, `review`, `hostcheck` | Copy outputs to tracked folders; the review page; clean-build size check (sites) |
+kit/05-ARCHITECTURE.md:226: - The review page is plain HTML where everything plays, never part of the app or a hash.
+kit/05-ARCHITECTURE.md:226: Where the film's review page is published is under Partner's audit (Dec 2, 2026): the kit keeps its source in `review/` and follows the house rule in force when the film is done.
+kit/06-ASSETS.md:386: | Loaded assets (`public/assets/`, `public/fonts/`, `public/audio/`) under cap | Large films and full clips (deliver via chat/review page) |
+kit/07-QUALITY-BAR.md:77: | 6 | Every file of `export.files` that the film addendum asks for, the public review page, the portfolio package, the captures at the stores' sizes | `kit/09-QA-GAUNTLET.md` |
+kit/08-BUILD-ORDER.md:176: Films: while the final film renders, make the public review page new from `review/`, final film on top, published and opened signed out (HOUSE-RULES, Portfolio Live link).
+kit/08-BUILD-ORDER.md:176: Where the film's review page is published is under Partner's audit (Dec 2, 2026).
+kit/08-BUILD-ORDER.md:192: `Dusk Knight - With Prompt - <Resolution>` and `Dusk Knight - Without Prompt - <Resolution>`; the public review page's address;
+kit/08-BUILD-ORDER.md:202: Pictures: the four stills of `game`, the lowest unit beside its approved picture, and a still of the film's opening; the films, the portfolio loop and the portfolio screenshot attached; the live address and the public review page's address.
+kit/09-QA-GAUNTLET.md:70: | F9 | The portfolio package: the loop, the screenshot, a description, tags, the review page's address and the live address that the `Play it` button needs | F3 and F4 | sent to the chat that keeps the portfolio, with a copy to Partner; the files are taken from the build chat, not from the repo; the button for the game reads `Play it` (`export.liveButtonText`) |
+kit/09-QA-GAUNTLET.md:86: If hosted, open the deployed product and applicable review page as a visitor.
+kit/09-QA-GAUNTLET.md:95: | H6 | The public review page, made new from `review/`, opened signed out: the film plays at the top, and the page carries no link to a live version of the film (`kit/shared/HOUSE-RULES.md`, Portfolio Live link).
+kit/10-KICKOFF.md:7: The build makes the game at a public address that opens signed out (a Vercel project of yours), the showcase film of it, the film's public review page and the portfolio package.
+kit/10-KICKOFF.md:54: Phase 6, Quality finish and delivery: the films, the review page, the portfolio files, the addresses.
+kit/PROGRESS.md:15: - Review page: none (an address stands here only when the page is on his Vercel:
+kit/PROGRESS.md:40: | 6 | Quality finish and delivery: the film, recorded only after `Play review 3 approved` and the film addendum | The films, the review page, the portfolio files, the addresses | pending |
+sentences: 34

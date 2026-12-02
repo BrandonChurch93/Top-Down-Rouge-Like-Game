@@ -1,3 +1,33 @@
+# CHECK of kit_method_writer, run 8 (CHECK-3, after KIT-24)
+
+Read Dec 2, 2026, 4:00 PM MT, on the files as mended on ruling KIT-24 (copy in `kit_checker/snap/method-10/`), as they stood when KIT-25 came at 3:48 PM MT. MEASURED: the sha256 of all 16 files are equal to the 16 of KIT-25 (`runs/merged-12-sha256.txt`, `runs/merged-12-sha256-mailed.txt`). Of this writer:
+
+- `kit/03-METHOD.md` 4a9185a4bfc85ebee1f5a5edb2f84826835faf0a7f9b958a14e5678c24b415ca
+- `kit/05-ARCHITECTURE.md` bff68fd13fdbb6f6b2df1e0f8cf3f3d5b6c5e1383875ecc02ffe7f450c4bdaca
+
+Lines added or changed since the repo at 1bae1818 (`runs/merged-12-kit25.txt`, part a; each read whole in `runs/merged-12-changed.txt`): `kit/05-ARCHITECTURE.md` 151, 221, 222, 225.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- M5 stands in `kit/05-ARCHITECTURE.md` 221 and 222; M6 in 151, 221 and 225. `kit/03-METHOD.md` is the same file as at 1bae1818.
+- His words of 2:03 PM MT are whole and exact in `kit/03-METHOD.md` 168.
+- One remark went to the lead and is his to rule; it is no fault and nothing is to be mended on it without his ruling (KIT-6): (a) `kit/05-ARCHITECTURE.md` 221 holds his words and Partner's words in anything a visitor is given inside one pair of brackets.
+
+Run on the sixteen files (`runs/merged-12-*`): `kit24.py` 0 faults, `kit25.py` 0 faults, `kit15.py` 23 tests and 0 faults, `kit19.py` 0 faults, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. No old sentence of KIT-24 is left (0 each). No mend is labelled as a word or a limit of Brandon's. `NOTES.md` names KIT-24. The whole result is in `CHECK-3.md`.
+
+## Open after run 8
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
 # CHECK of kit_method_writer, run 7 (CHECK-2, after KIT-19 and KIT-20)
 
 Checked Dec 2, 2026, 2:46 PM MT, on the files as mended (copy in `kit_checker/snap/method-9/`; MEASURED equal to the live `out/` by sha256 of every file). Files: `kit/03-METHOD.md` (200 lines), `kit/05-ARCHITECTURE.md` (244).

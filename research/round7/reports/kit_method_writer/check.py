@@ -90,6 +90,8 @@ for f in FILES:
                 continue
             if t=='research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt':
                 line('ABSENT' if os.path.exists(LEADMAIL+'HIS-DEC2-AFTERNOON.txt') else 'FAULT','path named by ruling KIT-15',tok,w,'not in the tree at the commit; ruling KIT-15: Project Planner lays it in the repo under this name; read on the planning machine'); continue
+            if t=='research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt':
+                line('ABSENT' if os.path.exists(LEADMAIL+'PARTNER-KIT-CHECK-2.answer.txt') else 'FAULT','path named by ruling KIT-24',tok,w,'not in the tree at the commit; ruling KIT-24: Project Planner lays it in the repo under this name; read on the planning machine'); continue
             if t=='game-plan/sound/MUSIC-PLAN.md':
                 line('ABSENT','path named by ruling KIT-19',tok,w,'not in the tree at the commit; ruling KIT-19, F2: the copy of the Music Plan, laid in the commit that plan.commit names'); continue
             if t in ('game-plan/SOUND.md','game-plan/sound/cues.tsv','game-plan/sound/music.tsv'):

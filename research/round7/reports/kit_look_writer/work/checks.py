@@ -54,7 +54,7 @@ with open(os.path.join(ROOT,'QUOTES-CHECK.txt'),'w',encoding='utf-8') as o:
     o.write('RESULT: %s\n'%('PASS' if not qf else 'FAIL'))
 ok&=not qf
 # ---- 2. paths
-LEAD=[r'^kit/',r'^config/showcase\.json$',r'^AGENTS\.md$',r'^game-plan/SOUND\.md$',r'^game-plan/sound/music\.tsv$',r'^game-plan/sound/MUSIC-PLAN\.md$',r'^research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON\.txt$',
+LEAD=[r'^kit/',r'^config/showcase\.json$',r'^AGENTS\.md$',r'^game-plan/SOUND\.md$',r'^game-plan/sound/music\.tsv$',r'^game-plan/sound/MUSIC-PLAN\.md$',r'^research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON\.txt$',r'^research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2\.answer\.txt$',
       r'^references/approved/(MANIFEST\.sha256|keys\.json|APPROVED\.tsv|SETTLED-DIFFERENCES\.md|REJECTED\.tsv|contact-sheet-[1-6]\.jpg)$']
 BUILD=[r'^ASSETS\.md$',r'^assets-src/',r'^audio/records/',r'^audio/music/',r'^audio/$',r'^references/cache/$',r'^references/working/$',r'^references/items/$',r'^public/',r'^out/work/$',r'^pipeline/$']
 manifest={l.split('  ',1)[1].rstrip('\n') for l in open(SRC+'MANIFEST.sha256',encoding='utf-8') if l.strip()}

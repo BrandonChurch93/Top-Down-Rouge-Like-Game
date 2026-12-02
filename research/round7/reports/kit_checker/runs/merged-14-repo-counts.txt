@@ -1,0 +1,16 @@
+commits of the repo (first parent line from 1bae1818), and the count of lines of kit/shared/PERPLEXITY-FACTS.md that hold the four words in the tree of each (git grep -c; no line printed):
+1bae1818  file  lines with the four words: 1  Kit: the fixes after Partner's check, and the plan's commit named
+540d55cd  file  lines with the four words: 0  Sound: the plan's sound list, the music Brandon supplies, ruling LR518
+f4b345cf  file  lines with the four words: 0  Kit: record the commit that laid it
+291981f5  file  lines with the four words: 0  Kit: the build kit for Dusk Knight
+5cf695e2  no file  lines with the four words: 0  Plan: the final assembly, rows LR478 to LR517, stores and pack pages
+02130a15  no file  lines with the four words: 0  Plan: rows LR333 to LR477, the cures and section 12 (assembly stage 1)
+ec5d0c94  no file  lines with the four words: 0  Plan: the rulings LR333 to LR477 written into the plan files
+6f9caf6e  no file  lines with the four words: 0  Round 7: helpers' reports, the lead's folder and the round's top files
+commits that changed that file:
+1bae1818 Kit: the fixes after Partner's check, and the plan's commit named
+291981f5 Kit: the build kit for Dusk Knight
+other files of the tree at 1bae1818 that hold the four words (names only):
+1bae1818:kit/shared/PERPLEXITY-FACTS.md
+heading lines of that file at 1bae1818 that begin ## Vercel plan (count): 1
+heading lines that are exactly ## Vercel plan (count): 0

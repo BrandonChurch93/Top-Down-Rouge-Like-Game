@@ -1,0 +1,44 @@
+
+##### AGENTS.md: 243 -> 243 lines
+
+== AGENTS.md line 125 (was 125) CHANGED
+  OLD: - Review page: there are two. The working review page is published at Phase 0 and at every phase gate and can stay private to Brandon's organization. Until his Vercel project exists it is on the private working copy (The live address, below), and its address is given in a status only. After that it is on his Vercel, unless keeping it private there would cost anything: then it lives on the private working copy and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT). `hosting.workingReviewPage` in the config holds an address only when that page is on his Vercel. The public review page is made new at the end, while the final film renders: its source is in `review/` in this repo, the finished film is at the top, it looks and reads like part of the project, and it must open signed out before it is reported. If it is refused, fix the publishing yourself. See `kit/shared/HOUSE-RULES.md`, Portfolio Live link. Where it is published is under Partner's audit (Dec 2, 2026): keep its source in `review/` and follow the house rule in force when the film is done. (the showcase film)
+  NEW: - Review page: there are two. The working review page is published at Phase 0 and at every phase gate and can stay private to Brandon's organization. Until his Vercel project exists it is published as the working copy of the game is: from this chat, private to his organization, with its address given in a status only and written in no file of the repo (The live address, below). It is published so from Phase 0 on, whether or not a copy of the game is up; that is the reading of Project Planner. After that it is on his Vercel, unless keeping it private there would cost anything: then it stays as it was, published privately from this chat, and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT). `hosting.workingReviewPage` in the config holds an address only when that page is on his Vercel. The public review page is made new at the end, while the final film renders: its source is in `review/` in this repo, the finished film is at the top, it looks and reads like part of the project, and it must open signed out before it is reported. If it is refused, fix the publishing yourself. See `kit/shared/HOUSE-RULES.md`, Portfolio Live link. Where it is published is under Partner's audit (Dec 2, 2026): keep its source in `review/` and follow the house rule in force when the film is done. (the showcase film)
+    - on
+    + published as
+    - private
+    - (The live address, below), and
+    + of the game is: from this chat, private to his organization, with
+    - is
+    - only.
+    + only and written in no file of the repo (The live address, below). It is published so from Phase 0 on, whether or not a copy of the game is up; that is the reading of Project Planner.
+    - lives on the private working copy
+    + stays as it was, published privately from this chat,
+
+== AGENTS.md line 219 (was 219) CHANGED
+  OLD: - No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words, above). Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.
+  NEW: - No other host stands in for it in anything a visitor is given (Partner's reading, in the next sentence), and no link of the game points to an address of Perplexity (his words, above). Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.
+    - given,
+    + given (Partner's reading, in the next sentence),
+
+== AGENTS.md line 220 (was 220) CHANGED
+  OLD: - The private working copy, for his play before his Vercel project exists. Partner's reading, as in the line above: until his Vercel project exists, you may publish a working copy of the game from this chat, private to his organization, for his own play at the play reviews. Its address is given to him in the status only. It is in nothing delivered: no page, no README, no portfolio file, no post. The working copy of the game is taken down when the Vercel address exists. How it works, the readings of Project Planner, which Partner let stand on Dec 2, 2026, 3:40 PM MT, are these. It is the built `dist/` of `repo.branch`, as a deploy would carry it. Publish it for a play review whose live address does not exist yet; you may refresh it where a deploy would be made, at a gate and at a status that has new play. After publishing, open it signed out: it must not open, and a sign-in wall is right here. If it opens signed out, make it private or take it down at once and log the fault. Because the repo is public, its address is written in no file of the repo, and never in `hosting.liveAddress` or `README.md`. `kit/PROGRESS.md` says only whether a working copy is up, since when, and when it was taken down. It meets no gate line and is not the live address: every gate line and every proof stays as written. `hosting.workingCopy` in the config holds the same.
+  NEW: - The private working copy, for his play before his Vercel project exists. Partner's reading, as in the line above: until his Vercel project exists, you may publish a working copy of the game from this chat, private to his organization, for his own play at the play reviews. Its address is given to him in the status only. It is in nothing delivered: no page, no README, no portfolio file, no post. The working copy of the game is taken down when the Vercel address exists. How it works, the readings of Project Planner, which Partner let stand on Dec 2, 2026, 3:40 PM MT (`research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt`), are these. It is the built `dist/` of `repo.branch`, as a deploy would carry it. Publish it for a play review whose live address does not exist yet; you may refresh it where a deploy would be made, at a gate and at a status that has new play. After publishing, open it signed out: it must not open, and a sign-in wall is right here. If it opens signed out, make it private or take it down at once and log the fault. Because the repo is public, its address is written in no file of the repo, and never in `hosting.liveAddress` or `README.md`. `kit/PROGRESS.md` says only whether a working copy is up, since when, and when it was taken down. It meets no gate line and is not the live address: every gate line and every proof stays as written. `hosting.workingCopy` in the config holds the same.
+    - MT,
+    + MT (`research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt`),
+
+##### config/showcase.json: 2174 -> 2174 lines
+
+== config/showcase.json line 2073 (was 2073) CHANGED
+  OLD:     "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. The working copy (workingCopy) meets no gate line and is not the live address. Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is on the private working copy, and it stays there if keeping it private on his Vercel would cost anything; nothing is bought."
+  NEW:     "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. The working copy (workingCopy) meets no gate line and is not the live address. Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays so if keeping it private on his Vercel would cost anything; nothing is bought."
+    - on
+    + published privately from
+    - private
+    + build chat, as the
+    - copy,
+    + copy of the game is and from Phase 0 on,
+    - there
+    + so
+
+lines changed, added, removed: {'changed': 4, 'added': 0, 'removed': 0}

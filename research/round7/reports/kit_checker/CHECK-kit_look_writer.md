@@ -1,3 +1,33 @@
+# CHECK of kit_look_writer, run 5 (CHECK-3, after KIT-24)
+
+Read Dec 2, 2026, 4:00 PM MT, on the files as mended on ruling KIT-24 (copy in `kit_checker/snap/look-12/`), as they stood when KIT-25 came at 3:48 PM MT. MEASURED: the sha256 of all 16 files are equal to the 16 of KIT-25 (`runs/merged-12-sha256.txt`, `runs/merged-12-sha256-mailed.txt`). Of this writer:
+
+- `kit/04-LOOK.md` 10488288c63316a5db3b03434e7b2c38131e0619b635c1578cd51b0301fff748
+- `kit/06-ASSETS.md` 9065d0c6b2899e34302da34c86e820ed15db5a6b67a65f4194e8fc395a6fcffd
+
+Lines added or changed since the repo at 1bae1818 (`runs/merged-12-kit25.txt`, part a; each read whole in `runs/merged-12-changed.txt`): `kit/06-ASSETS.md` 342, 374 (new).
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- M2 stands in `kit/06-ASSETS.md` 374, and 342 gained its source and date (choice c5 of KIT-25). `kit/04-LOOK.md` is the same file as at 1bae1818.
+- His words of 2:03 PM MT are whole and exact in `kit/06-ASSETS.md` 335 and 374; line 374 carries the date, the time, the file and message 3.
+- The mark on MO1-1 in `kit/04-LOOK.md` 108 and `kit/06-ASSETS.md` 18 and 22 is unchanged, as KIT-25 rules.
+
+Run on the sixteen files (`runs/merged-12-*`): `kit24.py` 0 faults, `kit25.py` 0 faults, `kit15.py` 23 tests and 0 faults, `kit19.py` 0 faults, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. No old sentence of KIT-24 is left (0 each). No mend is labelled as a word or a limit of Brandon's. `NOTES.md` names KIT-24. The whole result is in `CHECK-3.md`.
+
+## Open after run 5
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
 # CHECK of kit_look_writer, run 4 (CHECK-2, after KIT-19 and KIT-21)
 
 Checked Dec 2, 2026, 2:49 PM MT, on the files as mended (copy in `kit_checker/snap/look-11/`; MEASURED equal to the live `out/` by sha256). Files: `kit/04-LOOK.md` (238 lines), `kit/06-ASSETS.md` (388).

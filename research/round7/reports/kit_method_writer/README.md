@@ -12,7 +12,7 @@ Helper of Project Planner, Dec 2, 2026. It filled two files of the kit from the 
 - `QUOTES-CHECK.txt`: every text between double quotation marks in the two files, tested as an exact substring of its line of `PLAN.md`, or of its message of the file of his words of that afternoon.
 - `CHARS-CHECK.txt`: the added lines tested for characters outside ASCII, dashes and exclamation points, and the search for an open slot.
 
-The three prints are those of the last run, made on Dec 2, 2026 after rulings KIT-15, KIT-16 and KIT-19. Their line numbers are those of the two kit files as they stood then.
+The three prints are those of the last run, made on Dec 2, 2026 after rulings KIT-15, KIT-16, KIT-19 and KIT-24. Their line numbers are those of the two kit files as they stood then.
 
 ## The command
 
@@ -37,6 +37,6 @@ They are set in the first lines of `check.py`; change them there on another mach
 - `/home/user/workspace/studio-workflow/kit-template/kit/`: the template's `03-METHOD.md` and `05-ARCHITECTURE.md`, to tell an added line from a line of the template.
 - `/home/user/workspace/dk_decisions/round7/kit_rules_writer/out/config/showcase.json`: the config as its writer left it, for the config keys and the commands. In the repo it is `config/showcase.json`. Beside it, `out/kit/CLOCK.json` of the same writer, for the keys of the clock; in the repo it is `kit/CLOCK.json`.
 - `/home/user/workspace/studio-workflow/HOUSE-RULES.md` and `PERPLEXITY-FACTS.md` there: the shared rules, to test a sentence that the kit files give word for word. In the repo they are under `kit/shared/`.
-- `/home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt` and `KIT-15.sent.txt` there: his words of the afternoon of Dec 2, 2026, and the ruling whose words the kit files give. In the repo they are under `research/round7/lead/mail/p196/`.
+- `/home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt` and `KIT-15.sent.txt` there: his words of the afternoon of Dec 2, 2026, and the ruling whose words the kit files give. In the repo they are under `research/round7/lead/mail/p196/`. `PARTNER-KIT-CHECK-2.answer.txt` in the same folder is tested only for being there.
 
 The script does not read the plan copy `/tmp/plan_5cf695e2/`, which is `PLAN.md`, `README.md` and `game-plan/` of the repo at commit 5cf695e2; it reads the same text from the clone. The two copies of `PLAN.md` were compared and are the same.

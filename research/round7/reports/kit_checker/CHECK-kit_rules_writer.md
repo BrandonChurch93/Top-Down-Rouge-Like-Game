@@ -1,3 +1,99 @@
+# CHECK of kit_rules_writer, run 14 (CHECK-5, after KIT-28 and KIT-30)
+
+Read Dec 2, 2026, 4:22 PM MT, on the files as mended on rulings KIT-28 and KIT-30 (copy in `kit_checker/snap/rules-18/`), against the files of CHECK-4. MEASURED: the changed files are equal to the sha256 of KIT-31 and of the writer's mail (`runs/merged-15-sha256.txt`, `runs/merged-15-sha256-mailed.txt`):
+
+- `AGENTS.md` a47edeb263e6e091beac067eb685d8d201311ae692a7ce26e3fd2d1d3f430606
+- `kit/PROGRESS.md` 883e74efd2550d75d6b7d2c134daa613c891f10b59d578a389f37722cef82b5f
+- `config/showcase.json` a7bc28f8be1f5e16808d66503d0030575880a4e2ece4a2c505f9dcd5cec44e1e
+
+The state after KIT-28 alone was read too (prints `runs/merged-14-*`) and was not reported: KIT-29b stopped it, and KIT-30 worded the same places again.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- R1: `AGENTS.md` 5, the sentence of KIT-30 exactly, after the words does not hold the start.; one insertion against the file of CHECK-4, no other line differs.
+- R2: `kit/PROGRESS.md` 12, exactly the line of KIT-30; no other line differs.
+- R3: config `kit.sharedRulesNote`, exactly the value of KIT-30, right after `sharedRulesCommit`; 1503 leaves, one key added, none removed, none changed; one line added (2171), no other differs.
+- Both json files parse; the tokens stand; the config has its 172 keys. The other four files of this writer are byte for byte the files of CHECK-4. `NOTES.md` names KIT-28 and KIT-30.
+- The first words of the two cut pieces stand in no file of this writer.
+
+Run on the sixteen files (`runs/merged-15-*`): `kit30.py` 0 faults (38 facts), `kit24.py` 0, `kit25.py` 0, `kit15.py` 23 tests and 0 faults, `kit19.py` 0, `quotes2.py` FAULTS 0, `heads.py` 124 found, `cross.py` the same 4 flags. Rule 1 of KIT-28 kept: neither piece was opened or printed. The whole result is in `CHECK-5.md`.
+
+## Open after run 14
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
+# CHECK of kit_rules_writer, run 13 (CHECK-4, after KIT-26)
+
+Read Dec 2, 2026, 4:04 PM MT, on the files as mended on ruling KIT-26 (copy in `kit_checker/snap/rules-16/`). MEASURED: `AGENTS.md` is 53ad8d3f1beea241aea11c383abe9503e71c5f697b0420899484405bcb3bd905 and `config/showcase.json` is 5fb5c921c446be59e1f512be7b4aa01b7ca04531dc06c3391909013295d033bf, equal to the values of KIT-27 and of the writer's mail (`runs/merged-13-sha256.txt`, `runs/merged-13-sha256-mailed.txt`); the other 14 files are as in run 12.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- Mend A: `AGENTS.md` 219, the first sentence exactly as ruled, the rest of the bullet as before.
+- Mend B: `AGENTS.md` 125, the two old sentences replaced by the three of the ruling, exactly, the rest as before; config `hosting.note` (line 2073), its last sentence exactly as ruled, the rest as before, and no other leaf of the config changed.
+- Mend D: `AGENTS.md` 220, one insertion alone, the cite of `research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt` in code marks and in brackets after 3:40 PM MT; named once in the 16 files; the file exists on the planning machine.
+- Nothing else differs from the files of run 12: `AGENTS.md` lines 125, 219, 220 and config line 2073, no line added or removed. Both json files parse; the tokens stand; the config has its 172 keys. `NOTES.md` names KIT-26.
+
+Run on the sixteen files (`runs/merged-13-*`): `kit26.py` 0 faults (29 facts), `kit24.py` 0, `kit25.py` 0, `kit15.py` 23 tests and 0 faults, `kit19.py` 0, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. The test C2 of `kit15.py` was changed with the ruling: the sentence may carry the mark of mend A. The whole result is in `CHECK-4.md`.
+
+## Open after run 13
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
+# CHECK of kit_rules_writer, run 12 (CHECK-3, after KIT-24)
+
+Read Dec 2, 2026, 4:00 PM MT, on the files as mended on ruling KIT-24 (copy in `kit_checker/snap/rules-15/`), as they stood when KIT-25 came at 3:48 PM MT. MEASURED: the sha256 of all 16 files are equal to the 16 of KIT-25 (`runs/merged-12-sha256.txt`, `runs/merged-12-sha256-mailed.txt`). Of this writer:
+
+- `AGENTS.md` aed81a11978330210e8df936590be8cc44415d0c241a74b4154a07a46d96b8e4
+- `kit/00-README.md` 75f08eeb16dda9bb16c73575720c1a17d1756079d953a0b9c76d18c6a70cb900
+- `kit/10-KICKOFF.md` 364103375eeaec804525b06fad25e45b3d90c9db301eb0745aad5b6553db0090
+- `kit/PROGRESS.md` 39bc6829e148890253814ee1dc4288a252f36c54743fd0dcf3ce3ce8affb71fb
+- `kit/CLOCK.json` 77a4623d8843adf1063bd7eaf3732102cd65f8d6430e8acb326aa35cb5b15c87
+- `kit/addenda/README.md` f5749da9189915c11f881a42069ba7320ad3da8aaf1ad29cd18a1e62a75c4830
+- `config/showcase.json` dd4edc02808a03f2ed7756a168f0fc7ccc95189bc3148833889606b6983ec74f
+
+Lines added or changed since the repo at 1bae1818 (`runs/merged-12-kit25.txt`, part a; each read whole in `runs/merged-12-changed.txt`): `AGENTS.md` 107, 108, 119, 125, 219, 220 (new), 222, 228, 229, 235; `kit/10-KICKOFF.md` 32, 42, 57, 178; `kit/PROGRESS.md` 13, 15, 17 (new), 133, 137; `config/showcase.json` 1870, 2033, 2055, 2061, 2063 to 2071 (new), 2073, 2169.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- M1 stands in `AGENTS.md` 108 and config 2033 (`working.pushRetryNote`); M2 in `AGENTS.md` 235; M3 in `kit/10-KICKOFF.md` 32; M4 in `kit/10-KICKOFF.md` 178 and `kit/PROGRESS.md` 133; M5 in `AGENTS.md` 222 and 228 and config 2061; M6 in `AGENTS.md` 107, 119, 125, 219, 220, 229, `kit/10-KICKOFF.md` 42 and 57, `kit/PROGRESS.md` 17 and 137, and the seven keys of `hosting.workingCopy`, which hold no address; ALSO in `kit.commitNote` and `kit/PROGRESS.md` 13.
+- Lines 21 to 31 of `kit/10-KICKOFF.md` are byte for byte as at 1bae1818; line 32 differs in the three sentences of M3 alone.
+- His words of 2:03 PM MT are whole and exact in `AGENTS.md` 183 and 235, config 1912 and `kit/10-KICKOFF.md` 174.
+- Both json files parse; `KIT_COMMIT` config 2168 and `kit/PROGRESS.md` 13; `PLAN_COMMIT` config 29; the config has its 172 keys.
+- Two remarks went to the lead and are his to rule; they are no fault and nothing is to be mended on them without his ruling (KIT-6): (a) `AGENTS.md` 219, the mark (his words, above) now closes the sentence that also holds Partner's words in anything a visitor is given; (b) `AGENTS.md` 125 and 220, the working review page on the private working copy from Phase 0 and the working copy of the game from the first play review. A third, (c), is a note alone: `kit/10-KICKOFF.md` 57 carries the status and review sentences, and the four facts stand once, in 42.
+
+Run on the sixteen files (`runs/merged-12-*`): `kit24.py` 0 faults, `kit25.py` 0 faults, `kit15.py` 23 tests and 0 faults, `kit19.py` 0 faults, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. No old sentence of KIT-24 is left (0 each). No mend is labelled as a word or a limit of Brandon's. `NOTES.md` names KIT-24. The whole result is in `CHECK-3.md`.
+
+## Open after run 12
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
 # CHECK of kit_rules_writer, run 11 (CHECK-2, after KIT-23)
 
 Read Dec 2, 2026, 3:03 PM MT, on the files as mended on ruling KIT-23 (copy in `kit_checker/snap/rules-14/`). MEASURED: the sha256 of all 16 files are equal to the ones mailed (`runs/merged-11-sha256.txt`, `runs/merged-11-sha256-mailed.txt`); `kit/PROGRESS.md` is a432f146c715f68573db894a9f91eda32e62af330a64648c0c58555810713079 and `config/showcase.json` is 437056489465c8424f4a7f5bc509d7314b911aa7f925b3ef1656c008d9177f73; the other 14 files are as after KIT-22. Both json files parse; the config has its 172 keys.

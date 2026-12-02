@@ -1,10 +1,10 @@
-Checks of kit_rules_writer, run at 3:02 PM MT, Dec 2, 2026
+Checks of kit_rules_writer, run at 4:18 PM MT, Dec 2, 2026
 1. Slots left (<FILL) under out/: 0 
 2. JSON valid: kit/CLOCK.json
 2. JSON valid: config/showcase.json
-3. Quotes of Brandon checked as exact substrings of PLAN.md at 5cf695e2, or of his words inside quotation marks in the two mail files of research/round7/lead/mail/p196/: 37, all found.
+3. Quotes of Brandon checked as exact substrings of PLAN.md at 5cf695e2, or of his words inside quotation marks in the two mail files of research/round7/lead/mail/p196/: 38, all found.
    Template's own strings in quotation marks (names of sections), kept as the template has them: 16
-4. Lines that differ from the template: 2459. Outside ASCII (so also em and en dashes): none. Exclamation points outside his words: none.
+4. Lines that differ from the template: 2473. Outside ASCII (so also em and en dashes): none. Exclamation points outside his words: none.
 5. The opening prompt in kit/10-KICKOFF.md: the lines that differ from section 9 of the brief are ['Render host', 'Notes'] (ruling KIT-15, points I and P); every other line is equal character for character: True
 6. Config keys named with a dot in my files and missing from the config: none
 RESULT: PASS

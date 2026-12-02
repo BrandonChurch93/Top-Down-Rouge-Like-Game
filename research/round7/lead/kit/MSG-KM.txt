@@ -1,0 +1,25 @@
+Kit: the six small mends after Partner's second check
+
+- Partner read the kit a second time at 1bae1818 (Dec 2, 2026, 3:32 PM
+  MT). Nothing had to change, and it named six small mends. All six are
+  here, with the readings Partner let stand at 3:40 PM MT.
+- ElevenLabs makes no call while a push is failing. The music Brandon
+  supplies is the exception to the licence line. Spend has one route,
+  through Partner. What the first build holds is a working reading. The
+  rule 50 quarter is confirmed.
+- Until his Vercel project exists the build may publish a working copy
+  of the game, private to his organization, for his play at the play
+  reviews. Its address stands in no file of the repo. The working
+  review page is published the same way from Phase 0 on.
+- kit/10-KICKOFF.md: one sentence of Notes in the opening prompt is
+  reworded. Nothing else in the block changed.
+- kit/shared/PERPLEXITY-FACTS.md: one paragraph and one sentence are
+  cut on Partner's word (Dec 2, 2026, 4:02 PM MT and 4:15 PM MT),
+  because this repo is public. The copy is studio-workflow at 7921650
+  but for those two pieces, and Phase 0 leaves them out of its fresh
+  copy as well (kit/08-BUILD-ORDER.md, Phase 0, step 2).
+- research/round7/: Partner's two mails, the lead's rulings KIT-24 to
+  KIT-30, and the records of the kit's five writers and of its checker
+  (CHECK-3 to CHECK-5).
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

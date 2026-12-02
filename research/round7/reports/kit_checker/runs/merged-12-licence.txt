@@ -1,0 +1,85 @@
+AGENTS.md:19: `kit/06-ASSETS.md` gives each picture with its quote and date.
+AGENTS.md:168: Not used: a port to another engine; a video model for any shipped frame; anything under a GPL or AGPL licence in what ships.
+AGENTS.md:178: Nothing under a GPL or AGPL licence ships to the browser.
+AGENTS.md:183: Before this chat exists he gives his files to Project Planner, who lays them in the repo and names them in `sound.musicFiles`; from the start of this chat on he gives them to you, and you take each in by the rule of `kit/06-ASSETS.md`, Music and sounds; no addendum is needed for a music file.
+AGENTS.md:183: A place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+AGENTS.md:235: - Every file you did not make is listed in `ASSETS.md` with its source and licence before it is used.
+AGENTS.md:235: Allowed: public domain, CC0, or a licence that clearly permits commercial use in a published video and on a public site.
+AGENTS.md:235: It is taken as cleared on his word:
+AGENTS.md:235: It is listed in `ASSETS.md` with `supplied by Brandon` as its source.
+AGENTS.md:235: It is never held back by the sentence `If unclear, do not use it`, and no licence question is raised about it (Partner, Dec 2, 2026, 3:32 PM MT).
+AGENTS.md:238: `kit/06-ASSETS.md` gives the format.
+config/showcase.json:81: "ASSETS.md",
+config/showcase.json:1922: The music is supplied by Brandon; supplied music is cleared (kit/shared/HOUSE-RULES.md, rule 16).
+config/showcase.json:1922: The route of his files: before the build chat exists he gives them to Project Planner, who lays them in the repo and names them in musicFiles; from the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of kit/06-ASSETS.md, Music and sounds.
+config/showcase.json:1922: A place with no file is silent or falls back as the rule of kit/06-ASSETS.md, Music and sounds, says, the status says which, and music never holds a gate.",
+config/showcase.json:2022: "anything under a GPL or AGPL licence in what ships"
+kit/00-README.md:75: `kit/06-ASSETS.md` gives each with its quote and date |
+kit/01-BRIEF.md:76: From the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of `kit/06-ASSETS.md`, Music and sounds.
+kit/01-BRIEF.md:76: Music he supplies is cleared (`kit/shared/HOUSE-RULES.md`, rule 16).
+kit/01-BRIEF.md:76: The first status tells him which places still have no file of his, from that list, and asks for them once; a place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+kit/01-BRIEF.md:129: Brandon's words; the approved pictures and the settled differences (`kit/06-ASSETS.md`); the project's name and the names of the delivered files; what he receives; the list under Not in this project; which things the game holds (he has named nothing to cut); every film slot, which waits for the film addendum; and anything Brandon specifies in review.
+kit/02-SUBJECT.md:5: Where words here and an approved image disagree, the approved image wins, except on a settled difference (`kit/06-ASSETS.md`).
+kit/02-SUBJECT.md:19: What lasts between runs and what does not: the run level, the weapons and the relics start again with every run; gold, what gold bought, what was found, the mounts won and the levels cleared stay (`game-plan/GAME-PLAN-systems.md`, sections 1 and 10; saving in `game-plan/GAME-PLAN-exact-rules.md`, section H).
+kit/02-SUBJECT.md:25: Every other picture is a working picture: what a part is built from, shown to him in statuses and at the play reviews, and not a critic target until he approves it (`kit/06-ASSETS.md`).
+kit/02-SUBJECT.md:169: See `kit/06-ASSETS.md`, Settled differences.
+kit/03-METHOD.md:18: Where words and an approved image disagree, the image wins except on settled differences (`kit/06-ASSETS.md`).
+kit/03-METHOD.md:165: Brandon's supplied music is royalty-free and cleared; rule 17: no ElevenLabs credits spent—not even tests—until Brandon sets a direct budget) and Voiceover (mandatory timed on-screen text when voiceover is used).
+kit/03-METHOD.md:168: Before the build chat exists he gives the files to Project Planner, who lays them in the repo and names them in `sound.musicFiles` of `config/showcase.json`; from the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of `kit/06-ASSETS.md`, Music and sounds.
+kit/03-METHOD.md:168: The first status tells him which places still have no file of his, from that list, and asks for them once; a place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+kit/03-METHOD.md:171: Record every kept cue under `audio/records/` (`kit/06-ASSETS.md`).
+kit/04-LOOK.md:101: `kit/06-ASSETS.md`, The approved images.
+kit/04-LOOK.md:101: `PLAN.md` calls these his picks; the rule by which they stand in `references/approved/` is a PROPOSAL of Project Planner (`kit/06-ASSETS.md`).
+kit/04-LOOK.md:126: Where a working picture and an approved picture of the same thing differ in look, the approved one wins (`kit/06-ASSETS.md`, Generated and working pictures).
+kit/04-LOOK.md:127: There are 8, each in his words in `kit/06-ASSETS.md`, Settled differences, by its id in config:
+kit/04-LOOK.md:132: - The approved images (`kit/06-ASSETS.md`) are the bar made concrete.
+kit/04-LOOK.md:135: Pictures of them are study references only: kept in `references/cache/`, never committed, never shipped (`kit/06-ASSETS.md`, Third-party files).
+kit/04-LOOK.md:152: None is passed in as a look reference and none is a critic target (`kit/06-ASSETS.md`, Generated and working pictures).
+kit/05-ARCHITECTURE.md:11: `Build the browser game with web technology, with the game logic kept separate from the drawing.`); a video model for any shipped frame; anything under a GPL or AGPL licence in what ships; a Blender route.
+kit/05-ARCHITECTURE.md:169: Rights: the licence files stand beside the fonts, and a ledger names every picture and every sound with its tool, account, plan and date.
+kit/06-ASSETS.md:323: Each generated picture or sound that is kept gets one row in `ASSETS.md` at the repo root: the file, the source pictures passed in (each by its key or its path), the prompt, the tool and its model, the date, and the licence or the terms it was made under.
+kit/06-ASSETS.md:327: - In Phase 0, log output terms of each image/sound tool in `ASSETS.md` (tool, URL, date, video/web rights).
+kit/06-ASSETS.md:333: - See `kit/shared/HOUSE-RULES.md`, Music and sound (log Brandon's supplied music in `ASSETS.md` as cleared; never raise licence questions).
+kit/06-ASSETS.md:334: - Each kept generated sound gets a row in `ASSETS.md` and a committed record in `audio/records/<cue-id>.md` (tool/model, prompt, settings/seed, credits, takes, measured length/loudness/peak, listening status `UNKNOWN`, date).
+kit/06-ASSETS.md:335: Supplied music is treated as cleared (`kit/shared/HOUSE-RULES.md`, rule 16).
+kit/06-ASSETS.md:342: Each file gets a row in `ASSETS.md` as cleared (`kit/shared/HOUSE-RULES.md`, rule 16), with the file, `supplied by Brandon` as its source and the date he gave it, and an entry in `sound.musicFiles`: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it
+kit/06-ASSETS.md:365: - Public domain and CC0 collections first, plus SIL Open Font License fonts served from the app.
+kit/06-ASSETS.md:366: `research/round7/compose/fonts/Vollkorn-wght.ttf` with its licence `research/round7/compose/fonts/Vollkorn-OFL.txt`, and `research/round7/compose/fonts/NotoSans-var.ttf` with its licence `research/round7/compose/fonts/NotoSans-OFL.txt`.
+kit/06-ASSETS.md:366: MEASURED, Dec 2, 2026, by reading the first lines of each licence file at that commit: each says that the font software is licensed under the SIL Open Font License, Version 1.1; the first names The Vollkorn Project Authors as the copyright holders and the second The Noto Project Authors.
+kit/06-ASSETS.md:366: STATED, `research/round7/reports/typeface_judge/notes.md`, section 4: the files were fetched from the Google Fonts repository on Nov 30, 2026; the licence allows shipping inside a commercial game, the licence text must ship with the game, and the font may not be sold by itself.
+kit/06-ASSETS.md:366: STATED, `game-plan/STORES.md`, the line Rights of its checklist: the licence files stand beside the fonts.
+kit/06-ASSETS.md:366: UNKNOWN: whether a lawyer has read the licence for this use; none is recorded.
+kit/06-ASSETS.md:367: The Builder ships the two font files and both licence texts under `public/fonts/`, and the Credits and the `Licences` row name the faces (STATED, `research/round7/reports/typeface_judge/notes.md`;
+kit/06-ASSETS.md:372: - Log every external file in `ASSETS.md` (file, URL, licence, credit, date) before use.
+kit/06-ASSETS.md:373: - Only public domain, CC0, or commercial-use licences for these deliverables.
+kit/06-ASSETS.md:374: His music is taken as cleared on his word: his words of Dec 2, 2026, 2:03 PM MT (`research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt`, message 3), "I'll be supplying royalty, free music that is completely allowed for this product", and `kit/shared/HOUSE-RULES.md`, rule 16.
+kit/06-ASSETS.md:374: Its row in `ASSETS.md` holds the file, `supplied by Brandon` as the source, cleared under rule 16, and the date he gave it (Music and sounds, point 7).
+kit/06-ASSETS.md:374: No URL and no licence text is asked for it.
+kit/06-ASSETS.md:374: It is never held back by either line, nor by the sentence `If unclear, do not use it.` of `AGENTS.md`, Assets, and no licence question is raised about it.
+kit/06-ASSETS.md:375: - Nothing under a GPL or an AGPL licence ships.
+kit/06-ASSETS.md:376: - A third-party code package is recorded by the Builder in `ASSETS.md` as it adds the package: name, version, licence, URL, date.
+kit/07-QUALITY-BAR.md:15: `kit/06-ASSETS.md` says which picture belongs to which unit and which pictures are working pictures.
+kit/07-QUALITY-BAR.md:15: It is not a critic target until Brandon approves it (`kit/06-ASSETS.md`).
+kit/07-QUALITY-BAR.md:86: - Music: supplied by Brandon.
+kit/07-QUALITY-BAR.md:86: From the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of `kit/06-ASSETS.md`, Music and sounds.
+kit/07-QUALITY-BAR.md:86: Supplied music is cleared (`kit/shared/HOUSE-RULES.md`, rule 16).
+kit/07-QUALITY-BAR.md:110: A view that shows nothing Brandon approved has no R1; it is shown to him beside its working picture in a status (`kit/06-ASSETS.md`).
+kit/07-QUALITY-BAR.md:194: The settled differences are `settled` and `settledAll` in `config/showcase.json` (`kit/06-ASSETS.md`, Settled differences).
+kit/08-BUILD-ORDER.md:45: It names the track each stinger was cut from (`kit/06-ASSETS.md`, Music and sounds).
+kit/08-BUILD-ORDER.md:116: - Music is supplied by Brandon.
+kit/08-BUILD-ORDER.md:116: From the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of `kit/06-ASSETS.md`, Music and sounds.
+kit/08-BUILD-ORDER.md:141: Such a picture is a new file under `references/working/` or `references/items/` with its recipe beside it, and is not a critic target until he approves it (`kit/06-ASSETS.md`).
+kit/09-QA-GAUNTLET.md:27: The export code is taken out, the storage cleared, and the code brought back in.
+kit/09-QA-GAUNTLET.md:79: | S4 | Music: the files he supplied are the ones used (`sound.musicFiles`), each taken in by the rule of `kit/06-ASSETS.md`, Music and sounds.
+kit/09-QA-GAUNTLET.md:106: | R2 | The rights ledger names every picture and every sound that ships, with its tool, account, plan and date, and the licence files stand beside the fonts (`game-plan/STORES.md`, section 4).
+kit/09-QA-GAUNTLET.md:106: The ledger is `ASSETS.md` at the root of the repo (`paths.assetsLedger`);
+kit/09-QA-GAUNTLET.md:106: `kit/06-ASSETS.md` says what goes in it | the ledger has a row for every shipped file |
+kit/10-KICKOFF.md:5: Approved with it: the pictures you picked, which `kit/06-ASSETS.md` lists with your words, and the quality clock of 36 hours.
+kit/10-KICKOFF.md:32: The music is supplied by Brandon.
+kit/10-KICKOFF.md:174: How the build takes each file in is `kit/06-ASSETS.md`, Music and sounds.
+kit/10-KICKOFF.md:174: A place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+kit/PROGRESS.md:72: The music is supplied by Brandon; none is generated and no credit goes to music (`AGENTS.md`, Sound).
+kit/PROGRESS.md:72: Each file he gives is taken in by the rule of `kit/06-ASSETS.md`, Music and sounds, and gets an entry in `sound.musicFiles`
+kit/PROGRESS.md:129: He gives his files in this chat, and each is taken in by the rule of `kit/06-ASSETS.md`, Music and sounds; no addendum is needed.
+kit/PROGRESS.md:129: A place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+sentences: 84

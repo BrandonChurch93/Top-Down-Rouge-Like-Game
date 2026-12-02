@@ -9,11 +9,12 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review: play review 1: not reached. Play review 2: not reached. Play review 3: not reached
 - Quality check: not reached
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
-- Kit: laid at commit 291981f5; the fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one `plan.commit` in the config names
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit, less one paragraph and one sentence of `PERPLEXITY-FACTS.md` that were cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public; Phase 0 copies again, leaves both out as well and writes the commit here: `kit/08-BUILD-ORDER.md`, Phase 0, step 2)
+- Kit: laid at commit 291981f5; the fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one `plan.commit` in the config names, and the mends after its second check (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`) are in the commit after that
 - Plan: `PLAN.md` and `game-plan/` in the commit that `plan.commit` in the config names; the kit's quotes and paths were checked at commit 5cf695e2
-- Review page: none
+- Review page: none (an address stands here only when the page is on his Vercel: `AGENTS.md`, Showing the work)
 - Live address: none (a Vercel project of Brandon's: `AGENTS.md`, The live address)
+- Working copy for his play: none (`AGENTS.md`, The live address; this line says only whether one is up, since when, and when it was taken down, and never its address)
 - Repo is private: no. The repo is public (MEASURED, Dec 2, 2026, by Project Planner). Measure it again in Phase 0
 
 ## Latest pictures
@@ -129,11 +130,11 @@ Open when the kit was written. None holds the build.
 - The review stops: the three play reviews are a PROPOSAL of Project Planner, put to him on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (`AGENTS.md`, Stop conditions, 3). The three stay a PROPOSAL that he may change in the chat.
 - The final resolution of the film and the render host: not stated by Brandon. Asked together before the final render.
 - What is cut: he has named nothing, so nothing is cut.
-- What the first build holds: PROPOSAL of Project Planner, a reading he is asked to confirm: the whole game the plan describes.
+- What the first build holds: PROPOSAL of Project Planner, a working reading: the whole game the plan describes. The build goes on with it. He may say otherwise.
 - The comparison sets of the quality scale (`anchors/` of `studio-workflow`, missing at commit 7921650). STATED by Partner, Dec 2, 2026: the sets do not exist anywhere. They are chosen by Brandon (`kit/shared/quality-bar.md`, rule 28). Partner puts a proposed set to him on Dec 3, 2026. The build gets them by an addendum of Project Planner once he has picked. The Builder does not ask Partner for them. Until then every unit reads `not scored: no comparison sets`, no unit gets a critics' number, and his eye at the play reviews is the pass.
 - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. Among them the ground view, flat or tilted (LR230): the pair in `references/drafts/round-6/extra/ground/pair/` is attached in the first status and the ground is built flat meanwhile.
 - The split of the quality clock: 18 hours for the game's units and 18 held back for the finished film (`AGENTS.md`, The clock). A different split is his to state.
-- The host: if a deploy to his Vercel needs his hand, that is the one question of rule 22, asked with the exact steps for him (`AGENTS.md`, The live address). It holds nothing.
+- The host: if a deploy to his Vercel needs his hand, that is the one question of rule 22, asked with the exact steps for him (`AGENTS.md`, The live address). It holds nothing. Until his Vercel project exists the build may publish a private working copy for his play; that is Partner's reading of Dec 2, 2026, 3:32 PM MT, and he may say no.
 
 ## Running jobs
 

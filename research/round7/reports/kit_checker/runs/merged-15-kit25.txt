@@ -1,0 +1,97 @@
+== a. the 16 files against the repo at 1bae1818
+  the same as at 1bae1818: 7: kit/00-README.md; kit/02-SUBJECT.md; kit/03-METHOD.md; kit/04-LOOK.md; kit/07-QUALITY-BAR.md; kit/CLOCK.json; kit/addenda/README.md
+  changed: 9: AGENTS.md; config/showcase.json; kit/01-BRIEF.md; kit/05-ARCHITECTURE.md; kit/06-ASSETS.md; kit/08-BUILD-ORDER.md; kit/09-QA-GAUNTLET.md; kit/10-KICKOFF.md; kit/PROGRESS.md
+  FACT nine files changed and seven are the files of 1bae1818, as the lead says: ok 
+  lines added or changed since 1bae1818: 54 (the two token lines not counted: they stand as before)
+      AGENTS.md: 5, 107, 108, 119, 125, 219, 220 new, 222, 228, 229, 235
+      config/showcase.json: 1870, 2033, 2055, 2061, 2063 new, 2064 new, 2065 new, 2066 new, 2067 new, 2068 new, 2069 new, 2070 new, 2071 new, 2073, 2169, 2171 new
+      kit/01-BRIEF.md: 14
+      kit/05-ARCHITECTURE.md: 151, 221, 222, 225
+      kit/06-ASSETS.md: 342, 374 new
+      kit/08-BUILD-ORDER.md: 13, 24, 38, 39, 59, 67, 74, 81, 125
+      kit/09-QA-GAUNTLET.md: 94
+      kit/10-KICKOFF.md: 32, 42, 57, 178
+      kit/PROGRESS.md: 12, 13, 15, 17 new, 133, 137
+
+== b. his words of Dec 2, 2026, 2:03 PM MT, character by character
+  FACT the file holds one head line of message 3, Dec 2, 2026, 2:03 PM MT: ok 
+  FACT the line under it is one passage in double quotation marks: ok 
+      message 3, 81 characters: I'll be supplying royalty, free music that is completely allowed for this product
+      characters outside plain ASCII in it: []
+      AGENTS.md:183: another passage of his, not message 3, an exact part of PLAN.md at 5cf695e2: I can use royalty, free music
+      AGENTS.md:183: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+      AGENTS.md:235: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes; a line of KIT-24
+      config/showcase.json:1912: whole, every character the same; a key of the config: the time and the file stand in the keys beside it (the print of quotes2.py)
+      kit/01-BRIEF.md:76: another passage of his, not message 3, an exact part of PLAN.md at 5cf695e2: I can use royalty, free music
+      kit/01-BRIEF.md:76: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+      kit/03-METHOD.md:168: another passage of his, not message 3, an exact part of PLAN.md at 5cf695e2: I can use royalty, free music
+      kit/03-METHOD.md:168: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+      kit/06-ASSETS.md:335: another passage of his, not message 3, an exact part of PLAN.md at 5cf695e2: I can use royalty, free music
+      kit/06-ASSETS.md:335: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+      kit/06-ASSETS.md:374: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes; a line of KIT-24
+      kit/08-BUILD-ORDER.md:116: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+      kit/10-KICKOFF.md:174: another passage of his, not message 3, an exact part of PLAN.md at 5cf695e2: I can use royalty, free music
+      kit/10-KICKOFF.md:174: whole, every character the same; the time 2:03 PM on the line: yes; the file named on the line: yes
+  passages in double quotation marks that hold three words in a row of message 3: whole 9, a part 0, not exact 0; passages of another message of his: 5
+  FACT AGENTS.md: a line of KIT-24 holds the whole of message 3 in double quotation marks, with the date, the time and the file: ok [235]
+  FACT kit/06-ASSETS.md: a line of KIT-24 holds the whole of message 3 in double quotation marks, with the date, the time and the file: ok [374]
+
+== c. the lines added or changed since 1bae1818: what is called his
+      AGENTS.md:235: new passage in double quotation marks: exact, message of the afternoon: I'll be supplying royalty, free music that is completely allowed for this product
+      kit/06-ASSETS.md:374: new passage in double quotation marks: exact, message of the afternoon: I'll be supplying royalty, free music that is completely allowed for this product
+  new passages in double quotation marks in those lines (the md files): 2
+  FACT no changed line of the config holds a passage in double quotation marks inside its text: ok []
+      ok   AGENTS.md:107: Publish the private working copy for it, so that he can play (The live address, below; his words of Nov 27, 2026, in this point), and give its address in the block with screenshots.
+      ok   AGENTS.md:108: This is a guard of Partner (Dec 2, 2026, 3:32 PM and 3:40 PM MT), not a limit of Brandon's.
+      READ AGENTS.md:219: - No other host stands in for it in anything a visitor is given (Partner's reading, in the next sentence), and no link of the game points to an address of Perplexity (his words, above).
+      ok   AGENTS.md:219: Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to.
+      ok   AGENTS.md:219: Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.
+      READ AGENTS.md:235: It is taken as cleared on his word: "I'll be supplying royalty, free music that is completely allowed for this product" (Brandon, Dec 2, 2026, 2:03 PM MT; message 3 of `research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt`), and `kit/shared/HOUSE-RULES.md`, rule 16.
+      ok   config/showcase.json:2033: That is a guard of Partner (Dec 2, 2026, 3:32 PM and 3:40 PM MT), not a limit of Brandon's.
+      ok   config/showcase.json:2033: The minutes are a guard too, not a limit of Brandon's.
+      ok   config/showcase.json:2055: Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to.
+      ok   config/showcase.json:2055: Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.",
+      ok   config/showcase.json:2070: "whose": "Partner's reading of his words on the host, Dec 2, 2026, 3:32 PM MT;
+      ok   config/showcase.json:2070: Partner tells Brandon of it on Dec 2, 2026, so that he can say no, and his word replaces it.
+      ok   kit/01-BRIEF.md:14: What this build holds: PROPOSAL of Project Planner, a working reading on his words of Dec 1, 2026 (below;
+      READ kit/05-ARCHITECTURE.md:221: No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words; that they are about what a visitor is pointed to is Partner's reading of Dec 2, 2026, 3:32 PM MT, which Partner tells him of so that he can say no, and his word replaces it).
+      READ kit/06-ASSETS.md:342: Each file gets a row in `ASSETS.md` as cleared (`kit/shared/HOUSE-RULES.md`, rule 16), with the file, `supplied by Brandon` as its source and the date he gave it, and an entry in `sound.musicFiles`: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it, and his words if he said any.
+      ok   kit/06-ASSETS.md:374: This is Partner's reading, Dec 2, 2026, 3:32 PM MT (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`, mend 2); it is no word of Brandon's and no limit of his.
+      READ kit/06-ASSETS.md:374: His music is taken as cleared on his word: his words of Dec 2, 2026, 2:03 PM MT (`research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt`, message 3), "I'll be supplying royalty, free music that is completely allowed for this product", and `kit/shared/HOUSE-RULES.md`, rule 16.
+      ok   kit/08-BUILD-ORDER.md:13: `research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`), not a limit of Brandon's.
+      ok   kit/08-BUILD-ORDER.md:74: That is Partner's reading, Dec 2, 2026, 3:32 PM MT, of his words on the host: they are about what a visitor is pointed to.
+      ok   kit/08-BUILD-ORDER.md:74: Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.
+      ok   kit/08-BUILD-ORDER.md:74: It is published for a play review whose live address does not exist yet, so that he can play (his words of Nov 27, 2026, quoted in The play reviews, above).
+      ok   kit/10-KICKOFF.md:42: This is Partner's reading of your words of 1:23 PM MT (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`, point 6), and you may say no.
+      ok   kit/10-KICKOFF.md:178: Your words, Dec 1, 2026, about 10:21 AM MT: "I think pretty much all the content we've come up with up to this point should probably be free and included." PROPOSAL of Project Planner, a working readi
+  sentences new or changed that name his words or a limit of his beside words of a mend, and do not deny or point: 5 (read by hand)
+
+== d. the mark to confirm on MO1-1
+  FACT PLAN.md at 5cf695e2: the line The mounts, two older points says To confirm: that MO1 means the horse, and stands under ## Open, for Brandon: ok head line [1109], the line [1132], next head [1198]
+  FACT game-plan/README.md at 5cf695e2: that MO1 means the horse stands under ## Still Brandon's to decide: ok head line [109], the line [125]
+  FACT kit/10-KICKOFF.md, Things only you decide: names that list of PLAN.md, and says the build works from the working picks until you say otherwise; None holds the build: ok lines [180] and [171]
+  FACT kit/PROGRESS.md, For Brandon to decide, under Open when the kit was written. None holds the build.: names the same list of PLAN.md: ok lines [126] and [135]
+      the mark stands in: config/showcase.json 801; kit/02-SUBJECT.md 25; kit/02-SUBJECT.md 30; kit/02-SUBJECT.md 133; kit/02-SUBJECT.md 135; kit/04-LOOK.md 108; kit/06-ASSETS.md 18; kit/06-ASSETS.md 22
+  FACT no line that names MO1 says that anybody is asked: ok []
+      config, the key MO1-1: [{"key": "MO1-1", "file": "references/approved/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png", "what": "Destrier, top left of six on sheet MO1, reading to confirm", "tier": "named"}]
+  FACT the mark changed in no file since 1bae1818: ok 
+
+== e. the pointers of the changed lines
+  FACT AGENTS.md has the heading The live address: ok [216]
+  FACT AGENTS.md has the heading Who decides and who is asked: ok [204]
+  FACT AGENTS.md has the heading Showing the work: ok [113]
+  FACT AGENTS.md has the heading Stop conditions: ok [101]
+  FACT AGENTS.md has the heading Assets: ok [233]
+  FACT kit/06-ASSETS.md has the heading Music and sounds: ok [331]
+  FACT kit/06-ASSETS.md has the heading Rules: ok [370]
+  FACT kit/08-BUILD-ORDER.md has the heading The play reviews: ok [26]
+  FACT AGENTS.md, Who decides and who is asked, 3 is the point that sends a question of a spend to Partner in one line: ok [210] 3. A question about a house rule, another chat, an account, the host or a spend: one line by mail to Partner (`contacts.partner` in the config: https://www.perp
+  FACT AGENTS.md, Stop conditions, 4 is the blocker point that holds the sentence on a paid call: ok [108]
+  FACT kit/06-ASSETS.md, Music and sounds, point 7 is the point on the row of ASSETS.md: ok [342]
+  FACT kit/06-ASSETS.md: the two lines above the new bullet are the two licence lines of Rules: ok [374]: - Log every external file in `ASSETS.md` (file, URL, licence, credit, date) before use. // - Only public domain, CC0, or commercial-use licences for these deliverables. No ripped assets, uncleared paid
+  FACT kit/08-BUILD-ORDER.md, Phase 0, step 14 is the step on the host: ok [74], Phase 0 at [56], Phase 1 at [84]
+  FACT kit/05-ARCHITECTURE.md: Live address, above is the bullet Live address, and it stands above the line that points to it: ok [221] [225]
+  FACT config: hosting.workingCopy is named by reviews.noAddressYet and hosting.note and is a key: ok 
+      config hosting.workingCopy, its keys: ['what', 'when', 'privateTest', 'addressRule', 'takenDown', 'notAGate', 'whose']
+
+faults counted by the script: 0

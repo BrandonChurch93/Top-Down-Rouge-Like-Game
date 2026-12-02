@@ -1,0 +1,1 @@
+template lines named as changed in the newer print and not in the older: 0

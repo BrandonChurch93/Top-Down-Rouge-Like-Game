@@ -1,0 +1,47 @@
+AGENTS.md:107: Publish the private working copy for it, so that he can play (The live address, below; his words of Nov 27, 2026, in this point), and give its address in the block with screenshots.
+AGENTS.md:119: (the game, in every phase) Until the live address exists: while a private working copy is up (The live address, below), a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why.
+AGENTS.md:125: The working review page is published at Phase 0 and at every phase gate and can stay private to Brandon's organization.
+AGENTS.md:125: Until his Vercel project exists it is on the private working copy (The live address, below), and its address is given in a status only.
+AGENTS.md:125: After that it is on his Vercel, unless keeping it private there would cost anything: then it lives on the private working copy and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT).
+AGENTS.md:125: `hosting.workingReviewPage` in the config holds an address only when that page is on his Vercel.
+AGENTS.md:220: - The private working copy, for his play before his Vercel project exists.
+AGENTS.md:220: Partner's reading, as in the line above: until his Vercel project exists, you may publish a working copy of the game from this chat, private to his organization, for his own play at the play reviews.
+AGENTS.md:220: The working copy of the game is taken down when the Vercel address exists.
+AGENTS.md:220: `kit/PROGRESS.md` says only whether a working copy is up, since when, and when it was taken down.
+AGENTS.md:220: `hosting.workingCopy` in the config holds the same.
+AGENTS.md:229: The private working copy meets no gate line and is not the live address.
+AGENTS.md:229: Until the live address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why.
+config/showcase.json:1870: The Builder publishes the private working copy for it (hosting.workingCopy) and gives its address in the block with screenshots, so that he can play.
+config/showcase.json:2053: "workingReviewPage": null,
+config/showcase.json:2063: "workingCopy": {
+config/showcase.json:2064: "Until his Vercel project exists, the Builder may publish a working copy of the game from the build chat, private to his organization, for his own play at the play reviews.
+config/showcase.json:2067: No key of this config holds it. kit/PROGRESS.md says only whether a working copy is up, since when, and when it was taken down.",
+config/showcase.json:2068: "The working copy of the game is taken down when the Vercel address exists.",
+config/showcase.json:2073: The working copy (workingCopy) meets no gate line and is not the live address.
+config/showcase.json:2073: Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is on the private working copy, and it stays there if keeping it private on his Vercel would cost anything; nothi
+kit/05-ARCHITECTURE.md:151: Until the live address exists: while a working copy for his play is up, a status gives its address with screenshots (rule 5a); with none up, a status carries screenshots and a short clip and says why.
+kit/05-ARCHITECTURE.md:151: The working copy is Partner's reading of Dec 2, 2026, 3:32 PM MT (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`), and this line on the status is a reading of Project Planner that Partner let stand at 3:40 PM MT; both are said whole in `AGENTS.md`, The live address.
+kit/05-ARCHITECTURE.md:151: The address of a working copy goes into the status message by the Builder's hand:
+kit/05-ARCHITECTURE.md:221: Until his Vercel project exists, the build chat may publish a working copy of the game from its own chat, private to his organization, for his own play at the play reviews (Partner's reading, Dec 2, 2026, 3:32 PM MT).
+kit/05-ARCHITECTURE.md:221: The working copy is the built `dist/` of `repo.branch`, as a deploy would carry it.
+kit/05-ARCHITECTURE.md:221: `kit/PROGRESS.md` says only whether a working copy is up, since when, and when it was taken down.
+kit/05-ARCHITECTURE.md:221: The working copy meets no gate line and is not the live address.
+kit/05-ARCHITECTURE.md:225: A working copy for his play is no proof here and is not the live address: for it a sign-in wall is right (Live address, above).
+kit/08-BUILD-ORDER.md:24: Until the live address exists, a status gives the address of the private working copy while one is up, with screenshots (HOUSE-RULES 5a;
+kit/08-BUILD-ORDER.md:24: The working copy meets no gate line and is not the live address (the reading of Project Planner, Dec 2, 2026, which Partner let stand at 3:40 PM MT).
+kit/08-BUILD-ORDER.md:38: A play review whose live address does not exist yet is delivered with the address of the private working copy, so that he can play, and with screenshots (Phase 0, step 14).
+kit/08-BUILD-ORDER.md:38: If the build chat cannot publish a working copy, the play review is still delivered, with screenshots and a short clip.
+kit/08-BUILD-ORDER.md:39: - Each play review block carries, with the live address or, when there is none, with the working copy's address, the save codes that open what that review covers: at the least a new save, and a save with everything of that review open.
+kit/08-BUILD-ORDER.md:67: Meanwhile the working copy of step 14 serves his play, and `README.md` gets no address of it.
+kit/08-BUILD-ORDER.md:74: Until his Vercel project exists, the build chat may publish a working copy of the game from its own chat, private to his organization, for his own play at the play reviews.
+kit/08-BUILD-ORDER.md:74: The address of the working copy is given to him in the status only.
+kit/08-BUILD-ORDER.md:74: The working copy is the built `dist/` of `repo.branch`, as a deploy would carry it.
+kit/08-BUILD-ORDER.md:74: `kit/PROGRESS.md` says only whether a working copy is up, since when, and when it was taken down.
+kit/08-BUILD-ORDER.md:74: The working copy meets no gate line and is not the live address.
+kit/09-QA-GAUNTLET.md:94: A working copy that was published for his play has been taken down, and its address stands in nothing delivered (Partner's reading, Dec 2, 2026, 3:32 PM MT;
+kit/10-KICKOFF.md:42: Until your Vercel address exists, the build may publish a private working copy of the game, private to your organization, so that you can play at the play reviews.
+kit/10-KICKOFF.md:57: Until your Vercel address exists, a status gives the address of the private working copy with screenshots while one is up; with none up, it carries screenshots and a short clip and says why.
+kit/10-KICKOFF.md:57: A play review is still delivered: with the working copy's address, so that you can play, or, if the build cannot publish one, with screenshots and a short clip and the word that you can play when an address exists.
+kit/PROGRESS.md:17: - Working copy for his play: none (`AGENTS.md`, The live address; this line says only whether one is up, since when, and when it was taken down, and never its address)
+kit/PROGRESS.md:137: Until his Vercel project exists the build may publish a private working copy for his play; that is Partner's reading of Dec 2, 2026, 3:32 PM MT, and he may say no.
+sentences: 46

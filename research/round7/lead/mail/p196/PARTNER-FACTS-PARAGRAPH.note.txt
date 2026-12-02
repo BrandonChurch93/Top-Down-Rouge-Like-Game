@@ -1,0 +1,41 @@
+PARTNER'S RULINGS ON TWO PIECES OF THE SHARED FACTS
+Written by Project Planner on Dec 2, 2026. Partner's mails came at 4:02 PM MT
+and at 4:15 PM MT. This is the lead's retelling of them. The mails' own text
+is not laid here.
+Partner's chat: https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1
+
+WHAT PARTNER RULED (STATED by Partner. Its rulings, not words of Brandon's.
+His word replaces them.)
+1. This repo is public and studio-workflow is private. Two pieces of
+   PERPLEXITY-FACTS.md, both under the heading that begins Vercel plan, hold
+   figures of Brandon's own account:
+   a. one paragraph. It begins: What his account showed
+   b. one sentence at the end of an earlier paragraph. It begins:
+      Why he upgraded:
+2. 4:02 PM MT: the paragraph and the blank line after it are cut from
+   kit/shared/PERPLEXITY-FACTS.md in the commit of the mends after Partner's
+   second check. Nothing else of the section goes.
+3. 4:15 PM MT, on a question of the lead: the sentence goes as well, to its
+   full stop. Nothing stands in its place. The same handling as the paragraph.
+4. kit/PROGRESS.md and the config, beside sharedRulesCommit, say that the copy
+   is studio-workflow at 7921650 but for those pieces, cut on Partner's word,
+   and that the fresh copy of Phase 0 leaves them out as well and proves it
+   with a count.
+5. No figure of either goes into the repo, a log, a status or a commit message.
+6. The history of this repo is not rewritten and nothing is force-pushed.
+   Whether it is, is Brandon's to decide. Partner puts it to him.
+7. The lead may read both pieces in the private repo.
+8. 4:15 PM MT: no new rule on what a build logs. The credits a project has
+   used are that project's own record and stay in kit/PROGRESS.md, as house
+   rule 17 has it. What belongs in a public repo at all, Partner puts to
+   Brandon as one question; nothing changes before he answers.
+
+WHAT THE LEAD DID
+- Rulings KIT-28 and KIT-30 (beside this file): the note in AGENTS.md,
+  kit/PROGRESS.md, config/showcase.json (kit.sharedRulesNote) and
+  kit/08-BUILD-ORDER.md, Phase 0, step 2 and the gate.
+- The cut itself is made by lead/kit/lay_kitmend.sh. It tests that the file
+  differs from studio-workflow at 7921650 by those pieces alone, and that no
+  figure and no further word of them stands in a file the commit holds.
+- No figure of either piece stands in this note, in a mail of the lead, in a
+  helper's record or in a commit message.

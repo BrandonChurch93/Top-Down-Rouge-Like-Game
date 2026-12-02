@@ -93,6 +93,10 @@ for f in FILES:
                 elif t==HISREPO:
                     okp=os.path.isfile(HISLOCAL); pbad+=0 if okp else 1
                     pout.append(f'{"LAID " if okp else "FAIL "} {t}  (not at {C}; laid by Project Planner with the kit, KIT-15; read here as {HISLOCAL})')
+                elif t.startswith('research/round7/lead/mail/p196/'):
+                    loc='/home/user/workspace/dk_decisions/round7/lead/mail/p196/'+t.split('/')[-1]
+                    okp=os.path.isfile(loc); pbad+=0 if okp else 1
+                    pout.append(f'{"LAID " if okp else "FAIL "} {t}  (not at {C}; laid by Project Planner with the kit, KIT-24; read here as {loc})')
                 elif t=='game-plan/sound/MUSIC-PLAN.md':
                     import hashlib
                     MP='/home/user/workspace/dk_decisions/round7/lead/music/MUSIC-PLAN.partner-v2.md'

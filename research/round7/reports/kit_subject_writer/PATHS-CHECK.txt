@@ -1,10 +1,11 @@
-Paths check. Every code-marked path in out/kit/01-BRIEF.md, out/kit/02-SUBJECT.md: git -C /tmp/dk_integrate cat-file -e 5cf695e2:<path>. Paths: 89. Failures: 0.
+Paths check. Every code-marked path in out/kit/01-BRIEF.md, out/kit/02-SUBJECT.md: git -C /tmp/dk_integrate cat-file -e 5cf695e2:<path>. Paths: 90. Failures: 0.
 KIT   kit/02-SUBJECT.md  (a file of the kit; in the template: yes)
 OK    PLAN.md
 LAID  research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt  (not at 5cf695e2; laid by Project Planner with the kit, KIT-15; read here as /home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt)
 KIT   config/showcase.json  (a file of the kit; in the template: no, laid by the lead with the kit)
 OK    game-plan/README.md
 OK    game-plan/GAME-PLAN-systems.md
+LAID  research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt  (not at 5cf695e2; laid by Project Planner with the kit, KIT-24; read here as /home/user/workspace/dk_decisions/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt)
 KIT   kit/05-ARCHITECTURE.md  (a file of the kit; in the template: yes)
 KIT   AGENTS.md  (a file of the kit; in the template: yes)
 KIT   kit/08-BUILD-ORDER.md  (a file of the kit; in the template: yes)

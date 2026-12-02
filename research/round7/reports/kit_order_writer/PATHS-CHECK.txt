@@ -1,11 +1,12 @@
 PATHS-CHECK of out/kit/07, 08, 09 against the repo at 5cf695e2 and the config of kit_rules_writer
-lines: 333   FAIL: 0
+lines: 340   FAIL: 0
 columns: result, kind, token, proof
 
 OK  	clock key	buildTeamDone	key of quality in kit/CLOCK.json (kit_rules_writer)
 OK  	clock key	buildTeamDoneWhen	key of quality in kit/CLOCK.json (kit_rules_writer)
 OK  	clock key	usedFilmHours	key of quality in kit/CLOCK.json (kit_rules_writer)
 OK  	clock key	usedGameHours	key of quality in kit/CLOCK.json (kit_rules_writer)
+OK  	command	grep -c -e 'What his account showed' -e 'Why he upgraded:' kit/shared/PERPLEXITY-FACTS.md	the proof that ruling KIT-30 gives, word for word
 OK  	command	npm run bots	 config commands
 OK  	command	npm run budget	template config commands
 OK  	command	npm run build	template config commands
@@ -174,6 +175,8 @@ OK  	progress section or word	Probe results	in kit/PROGRESS.md (kit_rules_writer
 OK  	progress section or word	Review	in kit/PROGRESS.md (kit_rules_writer)
 OK  	progress section or word	Sound	in kit/PROGRESS.md (kit_rules_writer)
 OK  	record	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt	laid by Project Planner after commit 5cf695e2 (ruling KIT-15); the file is in lead/mail/p196/ of the planning machine
+OK  	record	research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt	laid by Project Planner after commit 5cf695e2 (ruling KIT-15); the file is in lead/mail/p196/ of the planning machine
+OK  	record	research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt	laid by Project Planner after commit 5cf695e2 (ruling KIT-15); the file is in lead/mail/p196/ of the planning machine
 OK  	rule	H3 (07)	rule in game-plan/GAME-PLAN-exact-rules.md
 OK  	rule	H5 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
 OK  	rule	H7 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
@@ -274,11 +277,14 @@ OK  	shared file	kit/shared/closing-blocks.md	file of studio-workflow copied int
 OK  	shared file	kit/shared/openers.md	file of studio-workflow copied into kit/shared/
 OK  	shared file	kit/shared/quality-bar.md	file of studio-workflow copied into kit/shared/
 OK  	shared file	kit/shared/status.md	file of studio-workflow copied into kit/shared/
+OK  	shared heading	## Vercel plan	the start of a heading of PERPLEXITY-FACTS.md of studio-workflow; the heading goes on with the date it was added (the words are those of ruling KIT-30)
 OK  	shared words	A refused or blocked deploy is reported to Partner at once.	exact words of PERPLEXITY-FACTS.md of studio-workflow
 OK  	shared words	Do not cut needed deploys for it; do not multiply them either.	exact words of PERPLEXITY-FACTS.md of studio-workflow
 OK  	shared words	Every push that Vercel builds now costs build minutes.	exact words of PERPLEXITY-FACTS.md of studio-workflow
 OK  	shared words	Half of the quality hours are held back for the finished film.	exact words of HOUSE-RULES.md of studio-workflow
 OK  	shared words	Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.	exact words of PERPLEXITY-FACTS.md of studio-workflow
+OK  	shared words	What his account showed	the first words of a piece that rulings KIT-28 and KIT-30 leave out of kit/shared/; found in studio-workflow, the piece is not read out
+OK  	shared words	Why he upgraded:	the first words of a piece that rulings KIT-28 and KIT-30 leave out of kit/shared/; found in studio-workflow, the piece is not read out
 OK  	shared words	the build shows Brandon where it stands and asks	exact words of HOUSE-RULES.md of studio-workflow
 OK  	skill	beat-sync	skill named in the brief
 OK  	skill	film-finish	skill named in the brief
@@ -317,6 +323,7 @@ OK  	word	ffmpeg	template 08
 OK  	word	git clone --filter=blob:none --sparse	repo.cloneCommand
 OK  	word	hours	CLOCK.json
 OK  	word	in progress	template 08
+OK  	word	less the account lines	words the Builder writes beside the commit in kit/PROGRESS.md (ruling KIT-30)
 OK  	word	logged	state in pipeline/KNOWN-ITEMS.tsv (MY CHOICE)
 OK  	word	main	repo.branch
 OK  	word	none	template

@@ -1867,7 +1867,7 @@
   },
   "reviews": {
     "whose": "PROPOSAL of Project Planner, put to Brandon on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (AGENTS.md, Stop conditions, 3). The reading of Partner and of Project Planner: the review checks that need his eyes are the three play reviews. The three stay a PROPOSAL of Project Planner that he may change in the chat.",
-    "noAddressYet": "A play review whose live address does not exist yet is still delivered, with screenshots and a short clip; it says why and says that he can play when the address exists.",
+    "noAddressYet": "A play review whose live address does not exist yet is still delivered. The Builder publishes the private working copy for it (hosting.workingCopy) and gives its address in the block with screenshots, so that he can play. If it cannot publish one, the block carries screenshots and a short clip, says why and says that he can play when an address exists, and Partner gets one line. Partner's reading of Dec 2, 2026, 3:32 PM MT (research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt, point 6); how it works is the reading of Project Planner, which Partner let stand at 3:40 PM MT.",
     "blockCarries": "The live address, screenshots, and the save codes that open what that review covers: at the least a new save and a save with everything of that review open, one line each saying what it opens. The codes are taken in by the game's own import (game-plan/GAME-PLAN-exact-rules.md, H8). At Play review 1 the game is one level and a new save opens all of it. If the import is not built by then, the block says in one line that a new save opens everything the review covers, and carries no code. live holds nothing a visitor cannot see.",
     "stops": [
       {
@@ -2030,7 +2030,7 @@
     "fixAttempts": 3,
     "toolRetries": 3,
     "pushRetryMinutes": 60,
-    "pushRetryNote": "A push that fails does not stop the work: the Builder keeps working and committing on the build machine and tries the push again after every commit. When this many minutes have passed since the first failed push and no push has gone through, it sends Project Planner one line and stops with the blocker line of AGENTS.md, Stop conditions, 4. A guard, not a limit of Brandon's. Its reason: STATED by Partner, Dec 2, 2026: GitHub's sign-in has dropped for over 15 minutes twice.",
+    "pushRetryNote": "A push that fails does not stop the work: the Builder keeps working and committing on the build machine and tries the push again after every commit. When this many minutes have passed since the first failed push and no push has gone through, it sends Project Planner one line and stops with the blocker line of AGENTS.md, Stop conditions, 4. No paid call is made while a push is failing. A paid call here is an ElevenLabs call, the spend he budgets. Generated pictures and clips go on while a push fails; they are kept on the build machine and pushed when the push returns. That is a guard of Partner (Dec 2, 2026, 3:32 PM and 3:40 PM MT), not a limit of Brandon's. The minutes are a guard too, not a limit of Brandon's. Its reason: STATED by Partner, Dec 2, 2026: GitHub's sign-in has dropped for over 15 minutes twice.",
     "overrunFactor": 2,
     "agentMinutes": 90,
     "agentPushMinutes": 30,
@@ -2052,16 +2052,25 @@
     "liveAddress": null,
     "workingReviewPage": null,
     "publicReviewPage": null,
-    "host": "Vercel: a project of Brandon's. No other host stands in for it, and no link of the game points to an address of Perplexity.",
+    "host": "Vercel: a project of Brandon's. No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity. Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.",
     "hisWords": "how much rather host the review pages and things like that myself on sale that includes the interactive sites, the review pages, and so on everything should point of our sale and nothing to perplexity",
     "hisWordsReading": "sale = Vercel (Partner's reading); dictated",
     "said": "Dec 2, 2026, 1:23 PM MT, to Partner",
     "relayedBy": "Partner, Dec 2, 2026, 1:52 PM MT, under kit/shared/HOUSE-RULES.md, rule 23",
     "source": "research/round7/lead/mail/p196/PARTNER-KIT-CHECK.answer.txt, the line that begins C. The host.",
-    "deploys": "Partner's reading, Dec 2, 2026: from repo.branch only, from the built dist/, at a gate and at a status that has new play. No build for an agent's branch. A .vercelignore keeps the planning record out of every deploy. A new Vercel project, a domain or any paid extra is asked of Brandon first (kit/shared/HOUSE-RULES.md, rule 22) and holds nothing.",
+    "deploys": "Partner's reading, Dec 2, 2026: from repo.branch only, from the built dist/, at a gate and at a status that has new play. No build for an agent's branch. A .vercelignore keeps the planning record out of every deploy. A new Vercel project, a domain or any paid extra is a question of spend. It goes to Partner in one line (AGENTS.md, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay. It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).",
     "deployStart": "UNKNOWN which way his account allows. The Builder chooses and proves it in Phase 0 (AGENTS.md, The live address).",
+    "workingCopy": {
+      "what": "Until his Vercel project exists, the Builder may publish a working copy of the game from the build chat, private to his organization, for his own play at the play reviews. It is the built dist/ of repo.branch, as a deploy would carry it.",
+      "when": "It is published for a play review whose live address does not exist yet. It may be refreshed where a deploy would be made: at a gate and at a status that has new play.",
+      "privateTest": "After publishing, it is opened signed out and must not open: a sign-in wall is right here. If it opens signed out, it is made private or taken down at once and the fault is logged.",
+      "addressRule": "Its address is given to him in the status only. It is in nothing delivered: no page, no README, no portfolio file, no post. Because the repo is public, its address is written in no file of the repo, and never in liveAddress or README.md. No key of this config holds it. kit/PROGRESS.md says only whether a working copy is up, since when, and when it was taken down.",
+      "takenDown": "The working copy of the game is taken down when the Vercel address exists.",
+      "notAGate": "It meets no gate line and is not the live address. Every gate line and every proof stays as written: the live address opened signed out, or the question to Brandon logged under rule 22, and the proof on the build machine's own server.",
+      "whose": "Partner's reading of his words on the host, Dec 2, 2026, 3:32 PM MT; Partner tells Brandon of it on Dec 2, 2026, so that he can say no, and his word replaces it. These parts are readings of Project Planner, which Partner let stand at 3:40 PM MT: the second sentence of what; when; privateTest; in addressRule, the sentences from Because the repo is public on; notAGate."
+    },
     "publicReviewPageNote": "Where the film's review page is published is under Partner's audit (Dec 2, 2026). The kit keeps its source in review/ and follows the house rule in force when the film is done.",
-    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. Until the address exists, a status carries screenshots and a short clip and says why."
+    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. The working copy (workingCopy) meets no gate line and is not the live address. Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays so if keeping it private on his Vercel would cost anything; nothing is bought."
   },
   "settled": [
     {
@@ -2157,8 +2166,9 @@
   },
   "kit": {
     "commit": "291981f5",
-    "commitNote": "The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one plan.commit names.",
+    "commitNote": "The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one plan.commit names, and the mends after its second check are in the commit after that.",
     "sharedRulesCommit": "7921650",
+    "sharedRulesNote": "kit/shared/ is the copy of studio-workflow at that commit but for one paragraph and one sentence of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public. The fresh copy of Phase 0 leaves both out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.",
     "writtenOn": "2026-12-02"
   }
 }

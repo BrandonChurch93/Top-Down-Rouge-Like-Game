@@ -1,0 +1,46 @@
+== A. AGENTS.md, the bullet No other host
+  FACT the bullet stands once, at the same line (219): ok 
+  FACT its first sentence is exactly the sentence of the ruling: ok 
+  FACT the rest of the bullet is as before: ok 
+  FACT the old first sentence stands in no line of AGENTS.md: ok 
+      the sentence after it: Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Bran
+== B. AGENTS.md, the bullet Review page
+  FACT the bullet stands once, at the same line (125): ok 
+  FACT the three sentences of the ruling stand in it, exactly: ok 
+  FACT the rest of the bullet is as before (the two old sentences replaced, nothing else): ok 
+  FACT the sentence on hosting.workingReviewPage follows them: ok 
+  FACT no line of AGENTS.md still says on the private working copy of the page: ok 
+== B. config, hosting.note
+  FACT config/showcase.json parses: ok 
+  FACT hosting.note ends with the sentence of the ruling, exactly: ok 
+  FACT the rest of hosting.note is as before: ok 
+  FACT the leaves of the config that changed are hosting.note alone: ok changed ['hosting.note'] added [] removed []; leaves 1502
+  FACT hosting.workingCopy is as before (7 keys): ok 
+  FACT hosting.liveAddress and hosting.workingReviewPage hold no address: ok 
+  FACT the config has its 172 keys, as before: ok 
+== D. AGENTS.md, the bullet The private working copy
+  FACT the bullet stands once, at the same line (220): ok 
+  FACT the cite follows the words which Partner let stand on Dec 2, 2026, 3:40 PM MT, in code marks and in brackets: ok 
+  FACT the rest of the bullet is as before (the cite added, nothing else): ok 
+      what differs in the bullet: [('insert', '', ' (`research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt`)')]
+  FACT PARTNER-KM-1.answer.txt is named once in the 16 files, in AGENTS.md: ok {'AGENTS.md': 1}
+  FACT the file exists on this machine at lead/mail/p196/PARTNER-KM-1.answer.txt: ok 865 bytes
+  FACT the sentence The working copy of the game is taken down when the Vercel address exists stands in AGENTS.md and in hosting.workingCopy: ok 
+== E. nothing else differs from the files of CHECK-3
+      AGENTS.md: [('replace', [125], [125]), ('replace', [219, 220], [219, 220])]
+      config/showcase.json: [('replace', [2073], [2073])]
+  FACT AGENTS.md has as many lines as before, and three lines differ: the three bullets: ok lines [125, 219, 220]
+  FACT the config has as many lines as before, and one line differs: hosting.note: ok lines [2073]
+  FACT the other 14 files are byte for byte as in CHECK-3 (sha256): ok 14 of 14
+  FACT kit/CLOCK.json parses: ok 
+  FACT KIT_COMMIT once in the config and once in kit/PROGRESS.md; PLAN_COMMIT once, in the config: ok {'KIT_COMMIT': {'config/showcase.json': 1, 'kit/PROGRESS.md': 1}, 'PLAN_COMMIT': {'config/showcase.json': 1}}
+  FACT no passage in double quotation marks is new or gone in AGENTS.md: ok 30 passages
+== the changed sentences, to read: who is named
+      No other host stands in for it in anything a visitor is given (Partner's reading, in the next sentence), and no link of the game points to an address of Perplexity (his words, above).
+      Until his Vercel project exists it is published as the working copy of the game is: from this chat, private to his organization, with its address given in a status only and written in no file of the repo (The live address, below).
+      It is published so from Phase 0 on, whether or not a copy of the game is up; that is the reading of Project Planner.
+      After that it is on his Vercel, unless keeping it private there would cost anything: then it stays as it was, published privately from this chat, and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT).
+      workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays so if keeping it private on his Vercel would cost anything; nothing is bought.
+  FACT the label of the reading from Phase 0 on names Project Planner: ok 
+
+faults counted by the script: 0

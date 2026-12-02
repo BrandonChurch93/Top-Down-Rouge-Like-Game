@@ -61,6 +61,33 @@ In the config, for the same reasons: every value of `film` is null, `tiers` is n
 
 ## Faults mended on the way
 
+- Ruling KIT-30, on Partner's ruling of Dec 2, 2026, 4:15 PM MT (line numbers are those of my files after KIT-28).
+  - One sentence of `PERPLEXITY-FACTS.md`, under the same heading, is cut as well, by the lead at the lay. I did not open or print it, and no word or figure of it is in my files, my notes or my mail.
+  - The three places of KIT-28 are worded again, once, in the lead's words: AGENTS.md line 5, `kit/PROGRESS.md` line 12, config `kit.sharedRulesNote`. No key is added or removed.
+
+- Ruling KIT-28, on Partner's ruling of Dec 2, 2026, 4:02 PM MT (`research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt`). Line numbers are those of my files after KIT-26.
+  - One paragraph of `PERPLEXITY-FACTS.md`, under Vercel plan, is cut from `kit/shared/` by the lead at the lay, because this repo is public. I did not open or print it, and no word or figure of it is in my files, my notes or my mail.
+  - AGENTS.md line 5: one sentence inserted. `kit/PROGRESS.md` line 12: the line as the ruling words it. Config: the new key `kit.sharedRulesNote` after `kit.sharedRulesCommit`. The sentences are the lead's, word for word.
+  - I did not edit `kit/shared/` or `studio-workflow`.
+
+- Ruling KIT-26, three mends after CHECK-3 (line numbers are those of my files after KIT-24).
+  - Mend A: AGENTS.md line 219, the first sentence of the bullet names which part is Partner's reading and which is his words.
+  - Mend B: AGENTS.md line 125 and config `hosting.note`. Until his Vercel project exists the working review page is published as the working copy of the game is, privately from the build chat, from Phase 0 on, whether or not a copy of the game is up. That the page is treated as the working copy is, and that nothing is bought, is Partner's (Dec 2, 2026, 3:32 PM MT). From Phase 0 on is a reading of Project Planner of Dec 2, 2026, after Partner's answer of 3:40 PM MT. Neither is a word or a limit of Brandon's. This also settles the choice I named under KIT-24: the page does not ride on the copy of the game.
+  - Mend D: AGENTS.md line 220 cites `research/round7/lead/mail/p196/PARTNER-KM-1.answer.txt`, once.
+  - The sentences are the lead's, word for word. The other five files of `out/` are not changed.
+
+- Ruling KIT-24, the six mends after Partner's second check (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`, 3:32 PM MT, and `PARTNER-KM-1.answer.txt`, 3:40 PM MT, Dec 2, 2026). Line numbers are those of my files at 1bae1818.
+  - M1, no ElevenLabs call while a push fails: AGENTS.md line 108; config `working.pushRetryNote`. A guard of Partner, not a limit of Brandon's.
+  - M2, his music and the licence line: AGENTS.md line 234, with his words of 2:03 PM MT.
+  - M3, the block: 10-KICKOFF.md line 32, the one sentence of Notes made the three sentences of the ruling. Lines 21 to 31 are not changed.
+  - M4a, what the first build holds is a working reading: 10-KICKOFF.md line 178; `kit/PROGRESS.md` line 132.
+  - M5, spend has one route: AGENTS.md lines 221 and 227; config `hosting.deploys`.
+  - M6, the private working copy: AGENTS.md lines 107, 119, 125, 219, a new bullet after 219, and 228; 10-KICKOFF.md lines 42 and 57; `kit/PROGRESS.md`, a new line after 16 and line 136; config `reviews.noAddressYet`, `hosting.host`, `hosting.note` and the new key `hosting.workingCopy` (an object: `what`, `when`, `privateTest`, `addressRule`, `takenDown`, `notAGate`, `whose`; it holds no address).
+  - `kit/PROGRESS.md` line 13 and config `kit.commitNote`: the mends after the second check are in the commit after the one that holds the fixes of the first.
+  - Partner's second answer is cited by its repo path once in each file, where a mend first stands: AGENTS.md line 107, 10-KICKOFF.md line 42 (line 32 is the block and takes no added word), `kit/PROGRESS.md` line 13, config `reviews.noAddressYet`.
+  - A line I mended that the ruling did not name: `kit/PROGRESS.md` line 15, `Review page: none`, now says that an address stands there only when the page is on his Vercel. Without it a Builder could write the address of the private working copy into a file of the public repo.
+  - A choice of mine: the new bullet of AGENTS.md says `The working copy of the game is taken down when the Vercel address exists`. Line 125 lets the working review page live on the private working copy after that, if keeping it private on his Vercel would cost anything. With the words `of the game` the two lines do not contradict each other. Whether the page then stays on the same publishing or a new one is not said by Partner; I did not rule on it.
+
 - Ruling KIT-23 (line numbers are those of my files after KIT-22).
   - Config `plan.quotesCheckedAtNote` (line 32): lines 1 to 1200 of PLAN.md are the same at both commits; the commit that `plan.commit` names adds one last section, his words of the afternoon of Dec 2, 2026.
   - Config `kit.commitNote` (line 2160) and `kit/PROGRESS.md` line 13: the fixes after Partner's check are in the commit that follows the one `plan.commit` names.

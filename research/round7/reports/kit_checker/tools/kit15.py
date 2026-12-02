@@ -16,7 +16,20 @@ for root, _, fs in os.walk(D):
         if f.endswith(('.md', '.json')) and f != 'NOTES.md':
             p = os.path.join(root, f); F[os.path.relpath(p, D)] = open(p, encoding='utf-8').read().split('\n')
 cfg = json.load(open(os.path.join(D, 'config/showcase.json'))); clock = json.load(open(os.path.join(D, 'kit/CLOCK.json')))
-house = open(SW + '/HOUSE-RULES.md', encoding='utf-8').read(); facts = open(SW + '/PERPLEXITY-FACTS.md', encoding='utf-8').read()
+def less_account(text):
+    """the text of a file of studio-workflow less the two pieces that KIT-28 and KIT-30 leave out: the paragraph that begins What his
+    account showed, with the blank line after it, and the sentence that begins Why he upgraded:, to its full stop, with the space before it.
+    Both are dropped as the file is read: they are not kept, not tested and not printed."""
+    out, skip = [], False
+    for l in text.split('\n'):
+        if l.startswith('What his account showed'): skip = True; continue
+        if 'Why he upgraded:' in l: l = re.sub(r' ?Why he upgraded:.*?\.(?= |$)', '', l)
+        if skip:
+            if not l.strip(): skip = False
+            continue
+        out.append(l)
+    return '\n'.join(out)
+house = open(SW + '/HOUSE-RULES.md', encoding='utf-8').read(); facts = less_account(open(SW + '/PERPLEXITY-FACTS.md', encoding='utf-8').read())
 qb = re.sub(r'\s+', ' ', open(SW + '/shared/quality-bar.md', encoding='utf-8').read())
 kit15 = open(P196 + '/KIT-15.sent.txt', encoding='utf-8').read(); partner = open(P196 + '/PARTNER-KIT-CHECK.answer.txt', encoding='utf-8').read()
 his = open(P196 + '/HIS-DEC2-AFTERNOON.txt', encoding='utf-8').read()
@@ -88,7 +101,7 @@ old('a gate that needs the address with no other way', r'^Gate:.*(live address|d
 hs7 = [(f, i, l) for f, i, l in hits(r'^\| [0125] \|.*live address', r'question to Brandon logged|own server') if f == Q07]
 fact('07 deliverable rows 0, 1, 2, 5: each names the second way', not hs7, where(hs7))
 new('B1 gate met by the address or the logged question', r'[Aa] gate line that names the live address is met by', [A, B08, CFG])
-new('B2 a status carries screenshots and a short clip and says why', r'[Uu]ntil (the live address|it|the address) exists, a status carries screenshots and a short clip and says why', [A, B08, M05, K10, CFG])
+new('B2 a status carries screenshots and a short clip and says why', r'(?s)[Uu]ntil (the live address|it|the address|your Vercel address) exists(, a status carries|: while a (private )?working copy( for his play)? is up[^.]{0,80}; with none up, a status carries|, a status gives the address of the private working copy[^.]{0,80}\. With none up, a status carries|, a status gives the address of the private working copy with screenshots while one is up; with none up, it carries) screenshots and a short clip and says why', [A, B08, M05, K10, CFG])
 new("B3 the build machine's own server stands in, repeated at the address", r"build machine's own server", [A, B08, Q07, Q09, M05])
 new('B4 a play review without the address is still delivered', r'play review (whose (live )?address does not exist yet )?is still delivered', [A, B08, K10, CFG, M05])
 for n in (81, 91, 120, 159):
@@ -107,11 +120,11 @@ fact('C1 no part of his words quoted elsewhere', {f for f, i, l in frag} <= {A, 
 new('C1 a Vercel project of his', r"Vercel project of (Brandon's|yours|his)|Brandon's Vercel project|his Vercel|Vercel: a project of Brandon's", [A, B08, Q09, M05, M03, S01, K10, P, CFG])
 vp = hits(r'Vercel'); pt = [(f, i, l) for f, i, l in vp if f not in (A, CFG) and not re.search(r'AGENTS\.md|The live address|step 14|Phase 0|Hosting and the live address|PERPLEXITY-FACTS|your words|of yours|Vercel ignore|[Vv]ercel\.json|vercelignore', l)]
 print(f'      READ lines that name Vercel with no pointer to AGENTS.md or to the place that has it: {where(pt)}')
-new('C2 no other host, no link to Perplexity', r'[Nn]o other host stands in for it, and no link of the game points to an address of Perplexity', [A, B08, M05, CFG])
+new('C2 no other host, no link to Perplexity', r"[Nn]o other host stands in for it in anything a visitor is given( \(Partner's reading, in the next sentence\))?, and no link of the game points to an address of Perplexity", [A, B08, M05, CFG])
 new('C3 from repo.branch only, from the built dist/', r'from `?repo\.branch`? only,? (and )?from the built `?dist/`?', [A, B08, Q09, M05, CFG])
 new("C3 no build for an agent's branch", r"[Nn]o build (is made )?for an agent's branch", [A, B08, M05, CFG])
 new('C3 .vercelignore keeps the planning record out', r'\.vercelignore`? (keeps|kept) the planning record', [A, B08, Q09, M05, CFG])
-new('C4 a new project, a domain or any paid extra is asked first', r'[Aa] new Vercel project, a domain or any paid extra is asked of (Brandon|him) first', [A, B08, M05, CFG])
+new('C4 a new project, a domain or any paid extra is a question of spend and goes to Partner (KIT-24, M5)', r'[Aa] new Vercel project, a domain or any paid extra is a question of spend\. It goes to Partner in one line', [A, B08, M05, CFG])
 c5 = re.search(r'C5\. STATED.*?\n(- https.*?)\n(- https.*?)\n', kit15, re.S)
 for n, line in enumerate(c5.groups(), 1):
     body = line[2:].strip(); url = body.split(' : ')[0]
@@ -124,7 +137,7 @@ for n, line in enumerate(c5.groups(), 1):
 new('C6 the connector is not connected; UNKNOWN whether the chat can deploy', r'Vercel connector exists for his account and is not connected', [A, B08, M05])
 new('C7 how a deploy is started is the Builder to choose and prove in Phase 0', r"[Hh]ow a deploy is started.{0,160}(yours|the Builder's) to choose and prove in (Phase 0|this phase)", [A, B08, M05])
 c8 = ['Every push that Vercel builds now costs build minutes.', 'Do not cut needed deploys for it; do not multiply them either.', 'A refused or blocked deploy is reported to Partner at once.', 'Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.']
-fact('C8 the four sentences are in PERPLEXITY-FACTS.md, section Vercel plan', all(s in facts[facts.index('## Vercel plan'):] for s in c8))
+fact('C8 the four sentences are in PERPLEXITY-FACTS.md, section Vercel plan, outside the paragraph and the sentence that KIT-28 and KIT-30 leave out', all(s in facts[facts.index('## Vercel plan'):] for s in c8))
 new('C8 the four sentences word for word', re.escape(' '.join('`' + s + '`' for s in c8)), [A, B08, M05], r'costs build minutes|multiply them|his spend')
 new("C9 the film's review page is under Partner's audit", r"under Partner's audit", [A, B08, Q09, M05, CFG])
 new('C10 the shared rules at 7921650', r'7921650', [A, P, CFG, Q07, L04])
@@ -234,7 +247,7 @@ old('a test without his number', r'(a|one) test (call|batch) (may|can) (be made|
 head('P. the opening prompt')
 blk = '\n'.join(F[K10]); blk = blk[blk.index('```\nBUILD MODE') + 4:]; blk = blk[:blk.index('```')]
 notes = [l for l in blk.split('\n') if l.startswith('Notes:')][0]
-for nm, pat in (('the split and another split', r'18 hours for the game and 18 held back.*another split'), ('E2 and Partner brings the sets', r"critics' number until the comparison sets exist; Partner brings them"), ('his Vercel, asked once', r"Vercel project of Brandon's; the build asks him once"), ('the test first', r'test of the sound first, and the first status asks him for its number'), ('the music', r'The music is supplied by Brandon'), ('who decides (KIT-18, 4)', r'asks Brandon only for what only he can give and for what would change the game; the route is in AGENTS\.md, Who decides and who is asked'), ('the review checks, no number', r'2:07 PM MT, name review checks and no number of them')):
+for nm, pat in (('the split and another split', r'18 hours for the game and 18 held back.*another split'), ('E2 and Partner brings the sets', r"critics' number until the comparison sets exist; Partner brings them"), ('his Vercel, asked once', r"Vercel project of Brandon's; the build asks him once"), ('the test first', r'test of the sound first, and the first status asks him for its number'), ('the music', r'The music is supplied by Brandon'), ('who decides (KIT-18, 4)', r'It asks Brandon only for what only he can give, and what would change the game comes to him once, through Partner\. The route is in AGENTS\.md, Who decides and who is asked'), ('the review checks, no number', r'2:07 PM MT, name review checks and no number of them')):
     fact('Notes: ' + nm, bool(re.search(pat, notes)))
 fact('Music file: None and ElevenLabs budget: 0 (no calls)', any(l.startswith('Music file: None') for l in blk.split('\n')) and any(re.match(r'ElevenLabs budget: 0 \(no calls\)', l) for l in blk.split('\n')), str([l for l in blk.split('\n') if l.startswith(('Music file', 'ElevenLabs'))]))
 old('the old sentence of the Notes (KIT-18, 4)', r'makes the small decisions itself and asks Brandon only what would change the game')
@@ -299,7 +312,7 @@ new('the build does not wait for his answer', r'[Bb]uild does not wait for his a
 head('KIT-18. the quarter of rule 50')
 fact('rule 50 of quality-bar.md names a quarter of the quality hours', 'a quarter of the quality hours are used' in qb)
 qu = hits(r'quarter of'); print(f'  READ lines with a quarter: {where(qu)}')
-new('a quarter of quality.gameHours, 4.5 while the key holds 18, labelled', r"quarter of the game's quality hours, `quality\.gameHours`.{0,40}: 4\.5 hours while that key holds 18\. That is the reading of Project Planner, Dec 2, 2026.{0,120}Partner is asked to confirm it, and Partner's word replaces it", [B08])
+new('a quarter of quality.gameHours, 4.5 while the key holds 18, labelled', r"quarter of the game's quality hours, `quality\.gameHours`.{0,40}: 4\.5 hours while that key holds 18\. That is the reading of Project Planner, Dec 2, 2026.{0,120}Partner confirmed it on Dec 2, 2026, 3:32 PM MT\.", [B08])
 fact('08 line 129 names the key', '`quality.gameHours`' in F[B08][128] and 'quarter' in F[B08][128], F[B08][128][150:330])
 f45 = hits(r'\b4\.5\b'); fact('4.5 is typed only beside the key', all('quality.gameHours' in l for f, i, l in f45), where(f45))
 

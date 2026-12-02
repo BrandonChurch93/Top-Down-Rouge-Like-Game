@@ -11,7 +11,7 @@ Labels used here: HIS (Brandon's words, in quotation marks, with the date), STAT
 
 A painted top-down roguelite for the browser. A knight on a mount rides through hordes while his weapons fire on their own; the player steers and nothing else. The lands are the units `land-1` to `land-8` (`config/showcase.json`, `units`), and the counts of the game are the plan's (`game-plan/README.md`, `## The plan in brief`). Each rise of the run level offers a hand of cards. A chest is where a weapon evolves or two weapons fuse. The mount changes as the rider gathers each element. A lord ends each land, gives a new mount and opens the next land. Gold is the only currency. The longer version is `game-plan/GAME-PLAN-systems.md`, `## The game on one page`. This kit points to the plan and does not copy it.
 
-What this build holds: the whole game the plan describes. That is a reading of Project Planner on his words of Dec 1, 2026 (below), which he is asked to confirm (PROPOSAL; `PLAN.md`, `## Open, for Brandon`). He has named nothing to cut.
+What this build holds: PROPOSAL of Project Planner, a working reading on his words of Dec 1, 2026 (below; `PLAN.md`, `## Open, for Brandon`): the whole game the plan describes. The build goes on with it. He may say otherwise. That it is a working reading and not a question put to him is Partner's reading of Dec 2, 2026, 3:32 PM MT (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`, mend 4). He has named nothing to cut.
 
 What makes it worth playing is in his words: it takes what is best of the two games he named and looks and plays better than both.
 

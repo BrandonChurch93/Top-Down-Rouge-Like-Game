@@ -1,3 +1,33 @@
+# CHECK of kit_subject_writer, run 8 (CHECK-3, after KIT-24)
+
+Read Dec 2, 2026, 4:00 PM MT, on the files as mended on ruling KIT-24 (copy in `kit_checker/snap/subject-10/`), as they stood when KIT-25 came at 3:48 PM MT. MEASURED: the sha256 of all 16 files are equal to the 16 of KIT-25 (`runs/merged-12-sha256.txt`, `runs/merged-12-sha256-mailed.txt`). Of this writer:
+
+- `kit/01-BRIEF.md` 89866a0603f20c4e9748267ce8db39b01a8f6aa691916d4e2ed375c2246928f3
+- `kit/02-SUBJECT.md` 2248abb190886be16cf560e6da3a61879124c7d7a703cee352b71b98c3b64b76
+
+Lines added or changed since the repo at 1bae1818 (`runs/merged-12-kit25.txt`, part a; each read whole in `runs/merged-12-changed.txt`): `kit/01-BRIEF.md` 14.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- M4 stands in `kit/01-BRIEF.md` 14. `kit/02-SUBJECT.md` is the same file as at 1bae1818.
+- His words of 2:03 PM MT are whole and exact in `kit/01-BRIEF.md` 76.
+- The mark on MO1-1 in `kit/02-SUBJECT.md` 25, 30, 133 and 135 is unchanged, as KIT-25 rules; the two lists of things that are his to decide cover it.
+
+Run on the sixteen files (`runs/merged-12-*`): `kit24.py` 0 faults, `kit25.py` 0 faults, `kit15.py` 23 tests and 0 faults, `kit19.py` 0 faults, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. No old sentence of KIT-24 is left (0 each). No mend is labelled as a word or a limit of Brandon's. `NOTES.md` names KIT-24. The whole result is in `CHECK-3.md`.
+
+## Open after run 8
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
 # CHECK of kit_subject_writer, run 7 (CHECK-2, after KIT-19 and KIT-20)
 
 Checked Dec 2, 2026, 2:46 PM MT, on the files as mended (copy in `kit_checker/snap/subject-9/`; MEASURED equal to the live `out/` by sha256 of every file). Files: `kit/01-BRIEF.md` (130 lines), `kit/02-SUBJECT.md` (187).

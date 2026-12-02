@@ -163,3 +163,41 @@ Looked at and left as they are:
 - 08 line 170 is left: it logs the music files he supplies as a choice of his, and says nothing of an addendum.
 - 08 line 71 (CHECK-2, D1): the pointer `AGENTS.md`, The workspace becomes `AGENTS.md`, Supporting agents, where the sentence on a reviewer stands.
 - No line added or removed. `game-plan/sound/MUSIC-PLAN.md` is in the list of `tools/check_paths.py` of what Project Planner lays after commit 5cf695e2.
+
+### KIT-24 (3:44 PM MT, Dec 2, 2026): Partner's second check of the kit, six small mends
+
+Read first: `research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt` and `PARTNER-KM-1.answer.txt` beside it (on this machine under `/home/user/workspace/dk_decisions/round7/lead/mail/p196/`). No line was added and no line was removed. 07 is unchanged.
+
+- 08 line 13 (M1): after the sentence on a status sent meanwhile, Partner's sentence word for word, that it is a guard of Partner and not a limit of Brandon's, and Partner's narrowing of 3:40 PM MT (a paid call is an ElevenLabs call; generated pictures and clips go on). The record file is cited here, where a mend first stands in 08.
+- 08 line 24 (M6: r5, r7): a status gives the working copy's address while one is up; with none up, screenshots and a short clip as before; the working copy meets no gate line.
+- 08 line 38 (M6: r2, r6): a play review with no live address is delivered with the working copy's address; if none can be published, as before, and Partner gets one line.
+- 08 line 39 (M6): the block carries the save codes with the live address or, when there is none, with the working copy's address.
+- 08 line 67 (M6, step 10): meanwhile the working copy of step 14 serves his play, and `README.md` gets no address of it.
+- 08 line 74 (step 14): f1 inside the sentence on the host; M5 at both spots (the sentence on a new Vercel project, and one sentence after the quoted line of `kit/shared/PERPLEXITY-FACTS.md`); f2 to f4, r1 to r4 and r7 at the end of the step, f2 to f4 labelled as Partner's reading and r1 to r4 and r7 as the reading of Project Planner that Partner let stand.
+- 08 line 125 (M4b): Partner confirmed the quarter on Dec 2, 2026, 3:32 PM MT. The sentence after it stays.
+- 09 line 94, row H5 (M6): a working copy that was published has been taken down and its address stands in nothing delivered; the proof is a search of `README.md`, `review/`, `deliver/` and `dist/` for an address of Perplexity and the take-down logged. The record file is cited here once for 09.
+
+Left, looked at:
+
+- 09 line 17 and 07 line 67 stay. They say where a line or a proof is run while the address waits (the build machine's own server), which r7 keeps. The working copy is not named there, so nothing lets it stand as a proof.
+- 08 line 44 (a status names a waiting play review with the live address) stays. Line 24 says what every status carries while there is no live address.
+- The key of the config that holds the working copy is not named in my files: it was not in the config of kit_rules_writer when I wrote. The lines point to Phase 0, step 14, and to `AGENTS.md`, The live address.
+- f5 (the working review page) has no line in 07, 08 or 09.
+- No mend is labelled as a word or a limit of Brandon's. No quote of his was added.
+
+### KIT-28 (4:12 PM MT, Dec 2, 2026): one paragraph of the shared facts stays out of the copy
+
+- 08 line 59 (O1, Phase 0, step 2): the three sentences stay; the lead's sentences are added after them, word for word.
+- 08 line 81 (O2, the gate of Phase 0): the words on the copy of `kit/shared/` gain: the account paragraph left out.
+- Nothing else differs from the files of CHECK-4. 07 and 09 are unchanged. No line added or removed.
+- The paragraph is named by its place and its first four words only. No script of mine prints it: `tools/check_paths.py` tests only that the heading and the four words are in the file of studio-workflow, and that no code-marked sentence of 07, 08 or 09 lies inside the paragraph (the count is 0).
+- It is Partner's ruling of Dec 2, 2026, 4:02 PM MT, not words of Brandon's. The note is `research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt`.
+- One thing told to the lead: the heading in the shared file is longer than the code-marked words of O1. It begins with `## Vercel plan` and goes on with the date it was added. The sentence is kept exactly as the ruling gives it; the script tests the start of the heading.
+
+### KIT-30 (4:18 PM MT, Dec 2, 2026): one sentence of the shared facts stays out as well
+
+- 08 line 59 (O1): what was added for KIT-28 is replaced, word for word, by the lead's new sentences. Two things stay out of the copy: the paragraph, and the sentence that begins `Why he upgraded:`. The words the Builder writes beside the commit are now `less the account lines`, and the proof is one grep for both.
+- 08 line 81 (O2): the account lines left out.
+- The note above on KIT-28 is overtaken where it gives the old wording. The remark on the heading is taken up: the sentence now says the heading that begins `## Vercel plan`.
+- Lines 59 and 81 are the only lines that differ from the file of CHECK-4. 07 and 09 are unchanged.
+- Neither piece was opened or printed. The script tests only that the first words of each are in the file of studio-workflow, and that no code-marked sentence of 07, 08 or 09 touches the paragraph or the paragraph that holds the sentence: 0.

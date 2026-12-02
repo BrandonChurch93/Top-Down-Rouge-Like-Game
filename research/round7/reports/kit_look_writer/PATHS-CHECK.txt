@@ -1,9 +1,9 @@
-PATHS-CHECK of kit_look_writer, run at 2:45 PM MT, Wed Dec 2, 2026 (clock read by this script).
+PATHS-CHECK of kit_look_writer, run at 3:43 PM MT, Wed Dec 2, 2026 (clock read by this script).
 Rule: every path in code marks in out/kit/*.md exists at 5cf695e2 (git cat-file -e), or is a path the lead lays, or a path the build makes.
 NAMES: short file names checked at their full path: NOTE.md -> references/drafts/round-6/extra/ground/pair/NOTE.md: exists; README.md -> references/approved/README.md: exists; KNOWN.tsv -> research/round7/compose/KNOWN.tsv: exists; CHANGES.md -> references/kit/CHANGES.md: exists; build_kit.py -> references/kit/build_kit.py: exists; SCHEMA.md -> research/round7/compose/SCHEMA.md: exists
     10  a file name inside a folder the line names
     72  exists at 5cf695e2
-   202  laid by the lead
+   203  laid by the lead
     16  made by the build
      1  named as missing: studio-workflow at 7921650 has no such folder
      2  pattern; its folder exists at 5cf695e2
@@ -139,6 +139,7 @@ kit/06-ASSETS.md	line 366	research/round7/compose/fonts/NotoSans-var.ttf	exists 
 kit/06-ASSETS.md	line 366	research/round7/compose/fonts/NotoSans-OFL.txt	exists at 5cf695e2
 kit/06-ASSETS.md	line 366	research/round7/reports/typeface_judge/notes.md	exists at 5cf695e2
 kit/06-ASSETS.md	line 367	public/fonts/	made by the build
-kit/06-ASSETS.md	line 376	references/cache/	made by the build
-kit/06-ASSETS.md	line 384	out/work/	made by the build
+kit/06-ASSETS.md	line 374	research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt	laid by the lead
+kit/06-ASSETS.md	line 377	references/cache/	made by the build
+kit/06-ASSETS.md	line 385	out/work/	made by the build
 (The 172 names of approved pictures are not listed one by one; each is in the compiler's MANIFEST.sha256.)

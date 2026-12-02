@@ -70,6 +70,7 @@ WORDS={ # state words, block names, tokens: where each comes from
  'not reached':'Review state (AGENTS.md)','waiting':'Review state (AGENTS.md)','approved':'Review state (AGENTS.md)',
  'cured':'state in pipeline/KNOWN-ITEMS.tsv (MY CHOICE)','logged':'state in pipeline/KNOWN-ITEMS.tsv (MY CHOICE)',
  'not scored: no comparison sets':'status word (MY CHOICE)',
+ 'less the account lines':'words the Builder writes beside the commit in kit/PROGRESS.md (ruling KIT-30)',
  'not scored (no comparison sets)':'the words in the first line of rule 19 (ruling KIT-5, C1)','not found':'template 08','in progress':'template 08','complete':'template 08',
  'done':'template 08','none':'template','REVIEW':'closing block','SHOWCASE FILM':'opener','main':'repo.branch',
  'Play it':'export.liveButtonText','Play review 1 approved':'reviews.stops','Play review 2 approved':'reviews.stops','Play review 3 approved':'reviews.stops',
@@ -104,6 +105,8 @@ for n in sorted(lrs):
 plan=show('PLAN.md'); gpreadme=show('game-plan/README.md')
 for t in sorted(toks):
     where=','.join(sorted(toks[t]))
+    if t=='## Vercel plan':
+        ok='\n## Vercel plan' in open(SW+'/PERPLEXITY-FACTS.md').read(); line(ok,'shared heading',t,'the start of a heading of PERPLEXITY-FACTS.md of studio-workflow; the heading goes on with the date it was added (the words are those of ruling KIT-30)'); continue
     if t.startswith('## '):
         ok=('\n'+t+'\n') in plan or ('\n'+t+'\n') in gpreadme
         line(ok,'heading',t,'heading in PLAN.md or game-plan/README.md'); continue
@@ -115,6 +118,10 @@ for t in sorted(toks):
     if t.startswith('research/round7/lead/mail/p196/'):
         ok=os.path.exists('/home/user/workspace/dk_decisions/round7/lead/mail/p196/'+t.split('/')[-1])
         line(ok,'record',t,'laid by Project Planner after commit 5cf695e2 (ruling KIT-15); the file is in lead/mail/p196/ of the planning machine'); continue
+    if t in ('What his account showed','Why he upgraded:'):
+        ok=t in open(SW+'/PERPLEXITY-FACTS.md').read(); line(ok,'shared words',t,'the first words of a piece that rulings KIT-28 and KIT-30 leave out of kit/shared/; found in studio-workflow, the piece is not read out'); continue
+    if t.startswith('grep -c '):
+        line(t=="grep -c -e 'What his account showed' -e 'Why he upgraded:' kit/shared/PERPLEXITY-FACTS.md",'command',t,'the proof that ruling KIT-30 gives, word for word'); continue
     if len(t.split())>=4 and any(t in open(SW+'/'+x).read() for x in ('HOUSE-RULES.md','PERPLEXITY-FACTS.md')):
         src=[x for x in ('HOUSE-RULES.md','PERPLEXITY-FACTS.md') if t in open(SW+'/'+x).read()][0]
         line(True,'shared words',t,'exact words of '+src+' of studio-workflow'); continue

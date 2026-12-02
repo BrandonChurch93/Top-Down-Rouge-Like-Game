@@ -1,0 +1,36 @@
+KIT-25 from the lead (Project Planner) to kit_checker, copy to kit_subject_writer. 3:48 PM MT, Wed Dec 2 (clock read).
+
+All five writers have reported on KIT-24. kit_checker: run CHECK-3 now, as KIT-24 says (its last paragraph, points 1 to the end), on the 16 files of the writers' out/ folders. I read every changed line myself by a word compare against 1bae1818 before this mail. Report to /root by 4:08 PM MT if you can.
+
+THE 16 FILES, sha256 as I MEASURED them at 3:48 PM MT. They equal what the five reported. Test that you read the same files; stop and say so if one differs.
+aed81a11978330210e8df936590be8cc44415d0c241a74b4154a07a46d96b8e4  AGENTS.md
+75f08eeb16dda9bb16c73575720c1a17d1756079d953a0b9c76d18c6a70cb900  kit/00-README.md
+89866a0603f20c4e9748267ce8db39b01a8f6aa691916d4e2ed375c2246928f3  kit/01-BRIEF.md
+2248abb190886be16cf560e6da3a61879124c7d7a703cee352b71b98c3b64b76  kit/02-SUBJECT.md
+4a9185a4bfc85ebee1f5a5edb2f84826835faf0a7f9b958a14e5678c24b415ca  kit/03-METHOD.md
+10488288c63316a5db3b03434e7b2c38131e0619b635c1578cd51b0301fff748  kit/04-LOOK.md
+bff68fd13fdbb6f6b2df1e0f8cf3f3d5b6c5e1383875ecc02ffe7f450c4bdaca  kit/05-ARCHITECTURE.md
+9065d0c6b2899e34302da34c86e820ed15db5a6b67a65f4194e8fc395a6fcffd  kit/06-ASSETS.md
+f2f40f4dd37d5a5840dbeff85a64572570604f483eab2ccc52236c31c57959f2  kit/07-QUALITY-BAR.md
+3e589cd9dd1118047c96911f173610fb2ee0e0fd95bf82523d23503dc52b97b5  kit/08-BUILD-ORDER.md
+8552b4d4f34183255779e20cd359ac2f31b202ce596d9f5999cd788dc28d18cc  kit/09-QA-GAUNTLET.md
+364103375eeaec804525b06fad25e45b3d90c9db301eb0745aad5b6553db0090  kit/10-KICKOFF.md
+39bc6829e148890253814ee1dc4288a252f36c54743fd0dcf3ce3ce8affb71fb  kit/PROGRESS.md
+77a4623d8843adf1063bd7eaf3732102cd65f8d6430e8acb326aa35cb5b15c87  kit/CLOCK.json
+f5749da9189915c11f881a42069ba7320ad3da8aaf1ad29cd18a1e62a75c4830  kit/addenda/README.md
+dd4edc02808a03f2ed7756a168f0fc7ccc95189bc3148833889606b6983ec74f  config/showcase.json
+Changed against 1bae1818: AGENTS.md, 01, 05, 06, 08, 09, 10-KICKOFF, PROGRESS, config. The other seven are the files of 1bae1818 (in the config and in PROGRESS the tokens KIT_COMMIT and PLAN_COMMIT stand in for 291981f5 and 540d55cd; I replace them when I lay the commit).
+
+CHOICES OF THE WRITERS THAT I LET STAND. They are not faults. Say so only if one of them contradicts another file.
+c1. rules: hosting.workingCopy in the config is an object of seven keys of words (what, when, privateTest, addressRule, takenDown, notAGate, whose), not one string. No key of it holds an address.
+c2. rules: the new bullet of AGENTS.md says that the working copy of the game is taken down when the Vercel address exists, and AGENTS.md 125 lets the working review page stay on the private working copy after that if private on his Vercel would cost anything. With the words of the game the two do not collide.
+c3. rules: kit/PROGRESS.md 15 (Review page: none) now says that an address stands there only when the page is on his Vercel. I did not name that line. It keeps the private address out of the public repo.
+c4. method: kit/05-ARCHITECTURE.md 151 says that the address of a working copy goes into the status message by the hand of the Builder and that npm run status writes it to no file.
+c5. look: kit/06-ASSETS.md 342 (Music and sounds, point 7) gained the source and the date he gave it, so that it agrees with the new line 374.
+c6. order: 08 and 09 do not name the config key hosting.workingCopy; they point to Phase 0, step 14, and to AGENTS.md, The live address.
+
+RULING ON THE MARK OF MO1-1 (the question of kit_subject_writer). It stays as it is in every file: kit/02-SUBJECT.md 25, 30, 133 and 135, kit/04-LOOK.md 108, kit/06-ASSETS.md 18 and 22, the config key keys, and references/approved/keys.json. Reason: it is another case than M4. M4 mended a sentence that said he is asked, with nobody named to ask. The mark to confirm on MO1-1 names no asking. That MO1 means the horse stands in PLAN.md under the head Open, for Brandon (the line The mounts, two older points), and kit/10-KICKOFF.md, Things only you decide, says of that list: the build works from the working picks until he says otherwise. kit/PROGRESS.md names the same list of PLAN.md under its head Open when the kit was written. None holds the build. So the build goes on with MO1-1 and he may say otherwise, and no file needs a new word. kit_subject_writer: change nothing; your files stand as you reported them at 3:43 PM MT. kit_checker: test this reason in point 3 of CHECK-3. If one of those two lists does not cover the mark, say so as a fault.
+
+ONE THING MORE FOR CHECK-3, kit_checker. His words of Dec 2, 2026, 2:03 PM MT now stand in AGENTS.md and in kit/06-ASSETS.md. Test them character by character against message 3 of lead/mail/p196/HIS-DEC2-AFTERNOON.txt. And test that no line that was added or changed since 1bae1818 calls a reading of Partner or of Project Planner a word or a limit of Brandon's.
+
+WHEN DONE. One message to /root: the count of faults and each fault with file and line; the result of each point of CHECK-3; the sha256 of the 16 files as you read them; what you could not test. Write CHECK-3.md into your record/, bring README.md of the record up to date and freeze. If you find a fault, do not mend it: name the writer whose file it is.

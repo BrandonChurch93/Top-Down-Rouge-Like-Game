@@ -21,12 +21,25 @@ for l in his.split('\n'):
     elif cur and not l.startswith('"'): cur=None
 host=re.search(r'His words to Partner today, 1:23 PM MT: "([^"]+)"',par).group(1)
 TPL='/home/user/workspace/studio-workflow'
+def less_account(text):
+    """the text of a file of studio-workflow less the two pieces that KIT-28 and KIT-30 leave out: the paragraph that begins What his
+    account showed, with the blank line after it, and the sentence that begins Why he upgraded:, to its full stop, with the space before it.
+    Both are dropped as the file is read: they are not kept, not tested and not printed."""
+    out, skip = [], False
+    for l in text.split('\n'):
+        if l.startswith('What his account showed'): skip = True; continue
+        if 'Why he upgraded:' in l: l = re.sub(r' ?Why he upgraded:.*?\.(?= |$)', '', l)
+        if skip:
+            if not l.strip(): skip = False
+            continue
+        out.append(l)
+    return '\n'.join(out)
 tq=set()
 for dp,dn,fn in os.walk(TPL):
     if '.git' in dp: continue
     for f in fn:
         if f.endswith(('.md','.json')):
-            for q in re.findall(r'"([^"\n]+)"',open(os.path.join(dp,f),encoding='utf-8',errors='replace').read()): tq.add(q)
+            for q in re.findall(r'"([^"\n]+)"',less_account(open(os.path.join(dp,f),encoding='utf-8',errors='replace').read())): tq.add(q)
 files=[root+'/AGENTS.md']+sorted(glob.glob(root+'/kit/*.md'))+[root+'/kit/addenda/README.md']
 cnt=dict(passages=0,plan=0,afternoon=0,host=0,template=0,other=0); faults=[]; rows=[]
 def test(where,q,line):

@@ -1,0 +1,352 @@
+
+== 0. the lines that changed since the files as they stood before KIT-24
+  AGENTS.md: 242 -> 243 lines; 107 to 108 changed; 119 changed; 125 changed; 219 to 220 changed (1 lines became 2); 222 changed; 228 to 229 changed; 235 changed
+  config/showcase.json: 2165 -> 2174 lines; 1870 changed; 2033 changed; 2055 changed; 2061 changed; 2063 to 2071 added; 2073 changed; 2169 changed
+  kit/00-README.md: 89 -> 89 lines; unchanged
+  kit/01-BRIEF.md: 131 -> 131 lines; 14 changed
+  kit/02-SUBJECT.md: 188 -> 188 lines; unchanged
+  kit/03-METHOD.md: 201 -> 201 lines; unchanged
+  kit/04-LOOK.md: 239 -> 239 lines; unchanged
+  kit/05-ARCHITECTURE.md: 245 -> 245 lines; 151 changed; 221 to 222 changed; 225 changed
+  kit/06-ASSETS.md: 389 -> 390 lines; 342 changed; 374 added
+  kit/07-QUALITY-BAR.md: 224 -> 224 lines; unchanged
+  kit/08-BUILD-ORDER.md: 213 -> 213 lines; 13 changed; 24 changed; 38 to 39 changed; 67 changed; 74 changed; 125 changed
+  kit/09-QA-GAUNTLET.md: 116 -> 116 lines; 94 changed
+  kit/10-KICKOFF.md: 183 -> 183 lines; 32 changed; 42 changed; 57 changed; 178 changed
+  kit/CLOCK.json: 22 -> 22 lines; unchanged
+  kit/PROGRESS.md: 173 -> 174 lines; 13 changed; 15 changed; 17 added; 133 changed; 137 changed
+  kit/addenda/README.md: 6 -> 6 lines; unchanged
+
+== 1a. old sentences that must be gone
+  OLD asked of Brandon first: 0 sentence(s)
+  OLD asked of him first: 0 sentence(s)
+  OLD asked to confirm: 0 sentence(s)
+  OLD No other host stands in for it, without the words on a visitor: 0 sentence(s)
+  OLD his play at a review said to be impossible without the address, flatly: 0 sentence(s)
+  READ every sentence that holds screenshots and a short clip: 11 sentence(s), in AGENTS 107,119,229; config 1870,2073; 05-ARCHITECTURE 151,221; 08-BUILD-ORDER 24,38; 10-KICKOFF 57
+      AGENTS.md:107: If you cannot publish one, the block carries screenshots and a short clip, says why, and says that he can play when an address exists; send Partner one line.
+      AGENTS.md:119: (the game, in every phase) Until the live address exists: while a private working copy is up (The live address, below), a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why.
+      AGENTS.md:229: Until the live address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why.
+      config/showcase.json:1870: If it cannot publish one, the block carries screenshots and a short clip, says why and says that he can play when an address exists, and Partner gets one line.
+      config/showcase.json:2073: Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is on the private working copy, and it stays there if keeping it private on his Vercel would cost anything; nothing is bought."
+      kit/05-ARCHITECTURE.md:151: Until the live address exists: while a working copy for his play is up, a status gives its address with screenshots (rule 5a); with none up, a status carries screenshots and a short clip and says why.
+      kit/05-ARCHITECTURE.md:221: While one is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why.
+      kit/08-BUILD-ORDER.md:24: With none up, a status carries screenshots and a short clip and says why.
+      kit/08-BUILD-ORDER.md:38: If the build chat cannot publish a working copy, the play review is still delivered, with screenshots and a short clip.
+      kit/10-KICKOFF.md:57: Until your Vercel address exists, a status gives the address of the private working copy with screenshots while one is up; with none up, it carries screenshots and a short clip and says why.
+      kit/10-KICKOFF.md:57: A play review is still delivered: with the working copy's address, so that you can play, or, if the build cannot publish one, with screenshots and a short clip and the word that you can play when an address exists.
+
+== M1. no paid call while a push is failing
+  NEW Partner's sentence, word for word: in AGENTS 108; config 2033; 08-BUILD-ORDER 13
+  FACT AGENTS.md:108 a paid call here is an ElevenLabs call: ok 
+  FACT AGENTS.md:108 the spend he budgets: ok 
+  FACT AGENTS.md:108 generated pictures and clips go on: ok 
+  FACT AGENTS.md:108 kept on the build machine and pushed when the push returns: ok 
+  FACT AGENTS.md:108 a guard of Partner, not a limit of Brandon's: ok 
+  FACT AGENTS.md:108 it follows the sentence that a status says the push fails: ok 
+  FACT config/showcase.json:2033 a paid call here is an ElevenLabs call: ok 
+  FACT config/showcase.json:2033 the spend he budgets: ok 
+  FACT config/showcase.json:2033 generated pictures and clips go on: ok 
+  FACT config/showcase.json:2033 kept on the build machine and pushed when the push returns: ok 
+  FACT config/showcase.json:2033 a guard of Partner, not a limit of Brandon's: ok 
+  NOTE config/showcase.json:2033 the note of the config never held the sentence on a status (not before KIT-24 either); there the sentence follows the stop sentence: ok
+  FACT kit/08-BUILD-ORDER.md:13 a paid call here is an ElevenLabs call: ok 
+  FACT kit/08-BUILD-ORDER.md:13 the spend he budgets: ok 
+  FACT kit/08-BUILD-ORDER.md:13 generated pictures and clips go on: ok 
+  FACT kit/08-BUILD-ORDER.md:13 kept on the build machine and pushed when the push returns: ok 
+  FACT kit/08-BUILD-ORDER.md:13 a guard of Partner, not a limit of Brandon's: ok 
+  FACT kit/08-BUILD-ORDER.md:13 it follows the sentence that a status says the push fails: ok 
+  READ every sentence that says what a paid call is: 6 sentence(s), in AGENTS 108; config 2033; 08-BUILD-ORDER 13
+      AGENTS.md:108: No paid call is made while a push is failing.
+      AGENTS.md:108: A paid call here is an ElevenLabs call, the spend he budgets.
+      config/showcase.json:2033: No paid call is made while a push is failing.
+      config/showcase.json:2033: A paid call here is an ElevenLabs call, the spend he budgets.
+      kit/08-BUILD-ORDER.md:13: No paid call is made while a push is failing.
+      kit/08-BUILD-ORDER.md:13: A paid call here is an ElevenLabs call, the spend he budgets (Partner, 3:40 PM MT).
+
+== M2. the music he supplies is the exception to the licence line
+  NEW supplied by Brandon as the source: in AGENTS 235; 06-ASSETS 342,374
+  FACT AGENTS.md taken as cleared on his word: ok 
+  FACT AGENTS.md rule 16: ok 
+  FACT AGENTS.md his words of 2:03 PM MT, exact: ok 
+  FACT AGENTS.md Dec 2, 2026, 2:03 PM MT on the line: ok 
+  FACT AGENTS.md never held back by If unclear, do not use it: ok 
+  FACT AGENTS.md no licence question is raised about it: ok 
+  FACT kit/06-ASSETS.md taken as cleared on his word: ok 
+  FACT kit/06-ASSETS.md rule 16: ok 
+  FACT kit/06-ASSETS.md his words of 2:03 PM MT, exact: ok 
+  FACT kit/06-ASSETS.md Dec 2, 2026, 2:03 PM MT on the line: ok 
+  FACT kit/06-ASSETS.md never held back by If unclear, do not use it: ok 
+  FACT kit/06-ASSETS.md no licence question is raised about it: ok 
+  FACT 06: no URL and no licence text is asked for it: ok 
+  READ the licence lines and every sentence on If unclear: 4 sentence(s), in AGENTS 235; 06-ASSETS 374
+      AGENTS.md:235: - Every file you did not make is listed in `ASSETS.md` with its source and licence before it is used.
+      AGENTS.md:235: If unclear, do not use it.
+      AGENTS.md:235: It is never held back by the sentence `If unclear, do not use it`, and no licence question is raised about it (Partner, Dec 2, 2026, 3:32 PM MT).
+      kit/06-ASSETS.md:374: It is never held back by either line, nor by the sentence `If unclear, do not use it.` of `AGENTS.md`, Assets, and no licence question is raised about it.
+
+== M3. the block: Notes of the opening prompt; lines 21 to 32 of kit/10-KICKOFF.md against the file at 1bae1818
+  FACT the three sentences stand exactly, in line 32: ok 
+  FACT the old sentence is found in line 32 at 1bae1818: ok 
+  FACT line 32 is the line at 1bae1818 with that sentence replaced by the three, and nothing else: ok 
+  FACT lines 21 to 31 are byte for byte the lines at 1bae1818: ok 11 of 11
+      line 32 now: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. The build chat decides what the kit and the plan settle. It asks Brandon only for what only he can give, and what would change the game comes to him once, through Partner. The route is in AGENTS.md, Who decides and who is asked. The quality clock is split: 18 hours for the game and 18 held back for the finished film (house rule 3; that the game takes the first half is Partner's reading); Brandon may state another split in this chat. No unit gets a critics' number until the comparison sets exist; Partner brings them to Brandon, and until then his eye at the play reviews is the pass. The game's live address is a Vercel project of Brandon's; the build asks him once if it needs his hand. ElevenLabs stays at 0 until Brandon states a number in this chat; he wants a test of the sound first, and the first status asks him for its number; the list of sounds and the proposed budget are game-plan/SOUND.md. The music is supplied by Brandon. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; his words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them; he may change them in this chat.
+
+== M4. a working reading; rule 50 confirmed
+  NEW a working reading: the whole game the plan describes (looked for on the whole line): in 01-BRIEF 14; 10-KICKOFF 178; PROGRESS 133
+  FACT kit/01-BRIEF.md:14 PROPOSAL of Project Planner: ok 
+  FACT kit/01-BRIEF.md:14 the build goes on with it: ok 
+  FACT kit/01-BRIEF.md:14 he may say otherwise: ok 
+      kit/01-BRIEF.md:14: What this build holds: PROPOSAL of Project Planner, a working reading on his words of Dec 1, 2026 (below; `PLAN.md`, `## Open, for Brandon`): the whole game the plan describes. The build goes on with it. He may say otherwise. That it is a working reading and not a question put to him is Partner's reading of Dec 2, 2026, 3:32 PM MT (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`, mend 4). He has named nothing to cut.
+  FACT kit/10-KICKOFF.md:178 PROPOSAL of Project Planner: ok 
+  FACT kit/10-KICKOFF.md:178 the build goes on with it: ok 
+  FACT kit/10-KICKOFF.md:178 he may say otherwise: ok 
+      kit/10-KICKOFF.md:178: - What the first build holds. Your words, Dec 1, 2026, about 10:21 AM MT: "I think pretty much all the content we've come up with up to this point should probably be free and included." PROPOSAL of Project Planner, a working reading: the whole game the plan describes. The build goes on with it. You may say otherwise.
+  FACT kit/PROGRESS.md:133 PROPOSAL of Project Planner: ok 
+  FACT kit/PROGRESS.md:133 the build goes on with it: ok 
+  FACT kit/PROGRESS.md:133 he may say otherwise: ok 
+      kit/PROGRESS.md:133: - What the first build holds: PROPOSAL of Project Planner, a working reading: the whole game the plan describes. The build goes on with it. He may say otherwise.
+  NEW Partner confirmed it on Dec 2, 2026, 3:32 PM MT: in 08-BUILD-ORDER 125
+      kit/08-BUILD-ORDER.md:125: The quality team takes the unit `sample` toward the bar: Borderland Keep, level 1, finished. It is the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets. It holds what every land shares: a painted body that moves, a floor, a crowd, weapon effects, marks on the ground, and the interface over the field. The build team does not wait; Phase 4 runs alongside. The quality clock starts when the first scene has no placeholder [quality-bar.md, rule 8]. When the sample reaches 7, or a quarter of the quality hours are used, the quality team spreads to every unit [quality-bar.md, rule 50]. In this proje
+
+== M5. spend has one route
+  NEW a question of spend: in AGENTS 222; config 2061; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  FACT AGENTS.md:222 goes to Partner in one line: ok 
+  FACT AGENTS.md:222 the pointer to Who decides and who is asked, 3: ok 
+  FACT AGENTS.md:222 Partner brings Brandon what is his to pay: ok 
+  FACT AGENTS.md:222 holds nothing, and nothing is bought meanwhile: ok 
+  FACT AGENTS.md:222 label Partner, Dec 2, 2026, 3:32 PM MT: ok 
+  FACT config/showcase.json:2061 goes to Partner in one line: ok 
+  FACT config/showcase.json:2061 the pointer to Who decides and who is asked, 3: ok 
+  FACT config/showcase.json:2061 Partner brings Brandon what is his to pay: ok 
+  FACT config/showcase.json:2061 holds nothing, and nothing is bought meanwhile: ok 
+  FACT config/showcase.json:2061 label Partner, Dec 2, 2026, 3:32 PM MT: ok 
+  FACT kit/05-ARCHITECTURE.md:221 goes to Partner in one line: ok 
+  FACT kit/05-ARCHITECTURE.md:221 the pointer to Who decides and who is asked, 3: ok 
+  FACT kit/05-ARCHITECTURE.md:221 Partner brings Brandon what is his to pay: ok 
+  FACT kit/05-ARCHITECTURE.md:221 holds nothing, and nothing is bought meanwhile: ok 
+  FACT kit/05-ARCHITECTURE.md:221 label Partner, Dec 2, 2026, 3:32 PM MT: ok 
+  FACT kit/08-BUILD-ORDER.md:74 goes to Partner in one line: ok 
+  FACT kit/08-BUILD-ORDER.md:74 the pointer to Who decides and who is asked, 3: ok 
+  FACT kit/08-BUILD-ORDER.md:74 Partner brings Brandon what is his to pay: ok 
+  FACT kit/08-BUILD-ORDER.md:74 holds nothing, and nothing is bought meanwhile: ok 
+  FACT kit/08-BUILD-ORDER.md:74 label Partner, Dec 2, 2026, 3:32 PM MT: ok 
+  the line of PERPLEXITY-FACTS.md quoted in: AGENTS 228; 05-ARCHITECTURE 222; 08-BUILD-ORDER 74
+  FACT AGENTS.md:228 the quote stands as the shared file has it: ok 
+  FACT AGENTS.md:228 followed by: In this project that asking goes through Partner: ok 
+  FACT kit/05-ARCHITECTURE.md:222 the quote stands as the shared file has it: ok 
+  FACT kit/05-ARCHITECTURE.md:222 followed by: In this project that asking goes through Partner: ok 
+  FACT kit/08-BUILD-ORDER.md:74 the quote stands as the shared file has it: ok 
+  FACT kit/08-BUILD-ORDER.md:74 followed by: In this project that asking goes through Partner: ok 
+  READ every sentence on spend, a paid extra, a domain, or what he pays: 28 sentence(s), in AGENTS 108,125,210,222,228,242; config 2033,2061,2073,2165; 01-BRIEF 97; 02-SUBJECT 95,112; 05-ARCHITECTURE 181,221,222; 08-BUILD-ORDER 13,74; 10-KICKOFF 64
+      AGENTS.md:108: A paid call here is an ElevenLabs call, the spend he budgets.
+      AGENTS.md:125: After that it is on his Vercel, unless keeping it private there would cost anything: then it lives on the private working copy and nothing is bought (Partner, Dec 2, 2026, 3:32 PM MT).
+      AGENTS.md:210: A question about a house rule, another chat, an account, the host or a spend: one line by mail to Partner (`contacts.partner` in the config: https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1).
+      AGENTS.md:222: - A new Vercel project, a domain or any paid extra is a question of spend.
+      AGENTS.md:222: It goes to Partner in one line (Who decides and who is asked, 3), and Partner brings Brandon what is his to pay.
+      AGENTS.md:222: It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).
+      AGENTS.md:228: `Every push that Vercel builds now costs build minutes.` `Do not cut needed deploys for it; do not multiply them either.` `A refused or blocked deploy is reported to Partner at once.` `Seats, add-ons, domains, budgets and plan settings are his spend.
+      AGENTS.md:242: Also: never replace an approved picture, cut scope, ship a stand-in, spend an ElevenLabs credit without a budget from Brandon, or report used-up hours as a pass.
+      config/showcase.json:2033: A paid call here is an ElevenLabs call, the spend he budgets.
+      config/showcase.json:2061: A new Vercel project, a domain or any paid extra is a question of spend.
+      config/showcase.json:2061: It goes to Partner in one line (AGENTS.md, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay.
+      config/showcase.json:2061: It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).",
+      config/showcase.json:2073: Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is on the private working copy, and it stays there if keeping it private on his Vercel would cost anything; nothing is bought."
+      config/showcase.json:2165: A question about the game that the plan or the kit leaves open goes to Project Planner; a question about a house rule, another chat, an account, the host or a spend goes to Partner; a thing that would change the application itself goes to Brandon once, with a recommendation, through Partner.
+      kit/01-BRIEF.md:97: "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.
+      kit/02-SUBJECT.md:95: A first defeat points to Retry and to what the gold can already buy.
+      kit/02-SUBJECT.md:112: Ride or Resume; pick a land and a level; choose a starter weapon, a mount and a look; buy and refund on Upgrades; buy and preview in the Store; pick a mount and preview a mutation in the Stable; read the Codex; change any setting, remap the keys, and export, import or delete the save.
+      kit/05-ARCHITECTURE.md:181: "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again.
+      kit/05-ARCHITECTURE.md:221: A new Vercel project, a domain or any paid extra is a question of spend.
+      kit/05-ARCHITECTURE.md:221: It goes to Partner in one line (`AGENTS.md`, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay.
+      kit/05-ARCHITECTURE.md:221: It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).
+      kit/05-ARCHITECTURE.md:222: `Every push that Vercel builds now costs build minutes.` `Do not cut needed deploys for it; do not multiply them either.` `A refused or blocked deploy is reported to Partner at once.` `Seats, add-ons, domains, budgets and plan settings are his spend.
+      kit/08-BUILD-ORDER.md:13: A paid call here is an ElevenLabs call, the spend he budgets (Partner, 3:40 PM MT).
+      kit/08-BUILD-ORDER.md:74: A new Vercel project, a domain or any paid extra is a question of spend.
+      kit/08-BUILD-ORDER.md:74: It goes to Partner in one line (`AGENTS.md`, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay.
+      kit/08-BUILD-ORDER.md:74: It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).
+      kit/08-BUILD-ORDER.md:74: `Every push that Vercel builds now costs build minutes.` `Do not cut needed deploys for it; do not multiply them either.` `A refused or blocked deploy is reported to Partner at once.` `Seats, add-ons, domains, budgets and plan settings are his spend.
+      kit/10-KICKOFF.md:64: A question about a house rule, an account, the host or a spend goes to Partner.
+  READ every sentence that names rule 22: 18 sentence(s), in AGENTS 99,135,213,226,229; config 2069,2073; 05-ARCHITECTURE 221; 07-QUALITY-BAR 71; 08-BUILD-ORDER 22,24,54,74,81,91,120,159; PROGRESS 137
+      AGENTS.md:99: - When you need something only Brandon can give, follow `kit/shared/HOUSE-RULES.md`, Waiting on Brandon, rules 22 and 23: ask in this chat, send Partner one line, keep working on whatever is not blocked.
+      AGENTS.md:135: If the host needs Brandon's hand, that is one question to him and one line to Partner (`kit/shared/HOUSE-RULES.md`, rules 22 and 23), and it never holds the build.
+      AGENTS.md:213: An account action of his (`kit/shared/HOUSE-RULES.md`, rule 22).
+      AGENTS.md:226: If it needs his hand (connecting Vercel, importing the repo as a project, a token), that is the one question of rule 22, asked with the exact steps for him.
+      AGENTS.md:229: - A gate line that names the live address is met by: the live address opened signed out, or the question to Brandon logged under rule 22.
+      config/showcase.json:2069: Every gate line and every proof stays as written: the live address opened signed out, or the question to Brandon logged under rule 22, and the proof on the build machine's own server.",
+      config/showcase.json:2073: A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22.
+      kit/05-ARCHITECTURE.md:221: If it needs his hand (connecting Vercel, importing the repo as a project, a token), that is the one question of rule 22, asked with the exact steps for him, and it holds nothing.
+      kit/07-QUALITY-BAR.md:71: | 0 | The first status, delivered with attached pictures; the live address, or the question to Brandon logged under HOUSE-RULES 22 | the delivery test's log; a still of the address opened signed out, or the logged question |
+      kit/08-BUILD-ORDER.md:22: HOUSE-RULES 22, 23.
+      kit/08-BUILD-ORDER.md:24: A gate line that names the live address is met by: the live address opened signed out, or the question to Brandon logged under HOUSE-RULES 22.
+      kit/08-BUILD-ORDER.md:54: In this project the last words of step 2 hold for Play review 3 alone, and only for the film: when Play review 3 is delivered and not answered and nothing but the film is left to do, the Builder records no film, delivers the block again and asks as HOUSE-RULES 22 says.
+      kit/08-BUILD-ORDER.md:74: If a deploy needs his hand (connecting Vercel, importing the repo as a project, a token), that is the one question of HOUSE-RULES 22, asked with the exact steps for him, and one line to Partner (HOUSE-RULES 22, 23).
+      kit/08-BUILD-ORDER.md:81: M6 measured on the test scene; the approved pictures checked by hash; the live address opened signed out, or the question to Brandon logged under HOUSE-RULES 22.
+      kit/08-BUILD-ORDER.md:91: While the address waits on Brandon, the same proof on the build machine's own server stands in and is repeated at the address when it exists, and the question to him logged under HOUSE-RULES 22 meets the address line.
+      kit/08-BUILD-ORDER.md:120: M1 to M13 and M15 green; the blockout plays from the deployed address, or from the build machine's own server while the address waits on Brandon with the question to him logged (HOUSE-RULES 22); every part registered; judged list written.
+      kit/08-BUILD-ORDER.md:159: `npm run hostcheck` green; freeze logged; the product opens from the deployed address, or from the build machine's own server while the address waits on Brandon with the question to him logged (HOUSE-RULES 22);
+      kit/PROGRESS.md:137: - The host: if a deploy to his Vercel needs his hand, that is the one question of rule 22, asked with the exact steps for him (`AGENTS.md`, The live address).
+
+== M6. the private working copy
+  working copy said in: AGENTS 107,119,125,220,229; config 1870,2064,2067,2068,2073; 05-ARCHITECTURE 151,221,225; 08-BUILD-ORDER 24,38,39,67,74; 09-QA-GAUNTLET 94; 10-KICKOFF 42,57; PROGRESS 17,137
+  f1: in AGENTS 219; config 2055; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  f1b the words on an address of Perplexity stay: in AGENTS 219; config 2055; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 09-QA-GAUNTLET 94
+  f2 private to his organization, for his own play at the play reviews: in AGENTS 125,220; config 2064; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 10-KICKOFF 42
+  f2b until his Vercel project exists: in AGENTS 125,220; config 2064,2073; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 10-KICKOFF 42,57; PROGRESS 137
+  f3 address in the status only: in AGENTS 125,220; config 2067; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 10-KICKOFF 42
+  f3b in nothing delivered: in AGENTS 220; config 2067; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 09-QA-GAUNTLET 94; 10-KICKOFF 42
+  f4 taken down when the Vercel address exists: in AGENTS 220; config 2068; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74; 10-KICKOFF 42
+  f5 the working review page: in AGENTS 125
+  f5b unless keeping it private there would cost anything; nothing is bought: in AGENTS 125
+  r1 the built dist/ of repo.branch: in AGENTS 220; config 2064; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r2a published for a play review whose live address does not exist yet: in AGENTS 107,220; config 1870,2065; 05-ARCHITECTURE 221; 08-BUILD-ORDER 38,74
+  r2 refreshed where a deploy would be made: in AGENTS 220; config 2065; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r3 opened signed out and must not open: in AGENTS 220; config 2066; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r3b a sign-in wall is right here: in AGENTS 220; config 2066; 05-ARCHITECTURE 221,225; 08-BUILD-ORDER 74
+  r3c made private or taken down at once and the fault is logged: in AGENTS 220; config 2066; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r4 its address is written in no file of the repo: in AGENTS 220; config 2067; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r4b never in hosting.liveAddress or README.md: in AGENTS 220; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r4c PROGRESS says only whether one is up, since when, and when taken down: in AGENTS 220; config 2067; 05-ARCHITECTURE 221; 08-BUILD-ORDER 74
+  r4d hosting.workingReviewPage holds an address only when that page is on his Vercel: in AGENTS 125; config 2073
+  r5 while one is up, a status gives its address with screenshots: in AGENTS 119,229; config 2073; 05-ARCHITECTURE 151,221; 08-BUILD-ORDER 24; 10-KICKOFF 57
+  r6 if the build chat cannot publish one, Partner gets one line: in AGENTS 107; config 1870; 05-ARCHITECTURE 221; 08-BUILD-ORDER 38; 10-KICKOFF 57
+  r7 meets no gate line and is not the live address: in AGENTS 220,229; config 2069,2073; 05-ARCHITECTURE 221; 08-BUILD-ORDER 24,74
+
+== M6, place by place (each line the ruling names; read)
+  AGENTS.md near line 107: lines that speak of it: [107]
+      r2a published for a play review whose live address does not exist yet: ok
+      r6 if the build chat cannot publish one, Partner gets one line: ok
+  AGENTS.md near line 119: lines that speak of it: [119]
+      r5 while one is up, a status gives its address with screenshots: ok
+  AGENTS.md near line 125: lines that speak of it: [125]
+      f5 the working review page: ok
+      f5b unless keeping it private there would cost anything; nothing is bought: ok
+      r4d hosting.workingReviewPage holds an address only when that page is on his Vercel: ok
+  AGENTS.md near line 219: lines that speak of it: [219, 220]
+      f1: ok
+      f1b the words on an address of Perplexity stay: ok
+  AGENTS.md near line 220: lines that speak of it: [219, 220]
+      f2 private to his organization, for his own play at the play reviews: ok
+      f3 address in the status only: ok
+      f3b in nothing delivered: ok
+      f4 taken down when the Vercel address exists: ok
+      r1 the built dist/ of repo.branch: ok
+      r2a published for a play review whose live address does not exist yet: ok
+      r2 refreshed where a deploy would be made: ok
+      r3 opened signed out and must not open: ok
+      r3b a sign-in wall is right here: ok
+      r3c made private or taken down at once and the fault is logged: ok
+      r4 its address is written in no file of the repo: ok
+      r4b never in hosting.liveAddress or README.md: ok
+      r4c PROGRESS says only whether one is up, since when, and when taken down: ok
+      r7 meets no gate line and is not the live address: ok
+  AGENTS.md near line 229: lines that speak of it: [229]
+      r5 while one is up, a status gives its address with screenshots: ok
+      r7 meets no gate line and is not the live address: ok
+  kit/10-KICKOFF.md near line 42: lines that speak of it: [42]
+      f2 private to his organization, for his own play at the play reviews: ok
+      f3 address in the status only: ok
+      f4 taken down when the Vercel address exists: ok
+  kit/10-KICKOFF.md near line 57: lines that speak of it: [57]
+      r5 while one is up, a status gives its address with screenshots: ok
+      r6 if the build chat cannot publish one, Partner gets one line: ok
+  kit/08-BUILD-ORDER.md near line 24: lines that speak of it: [24]
+      r5 while one is up, a status gives its address with screenshots: ok
+      r7 meets no gate line and is not the live address: ok
+  kit/08-BUILD-ORDER.md near line 38: lines that speak of it: [38]
+      r2a published for a play review whose live address does not exist yet: ok
+      r6 if the build chat cannot publish one, Partner gets one line: ok
+  kit/08-BUILD-ORDER.md near line 39: lines that speak of it: [39]
+      the block carries the working copy's address when there is no live address: ok
+  kit/08-BUILD-ORDER.md near line 67: lines that speak of it: [67]
+      README.md gets no address of it: ok
+      the working copy of step 14 serves his play: ok
+  kit/08-BUILD-ORDER.md near line 74: lines that speak of it: [74]
+      f1: ok
+      f2 private to his organization, for his own play at the play reviews: ok
+      f3 address in the status only: ok
+      f3b in nothing delivered: ok
+      f4 taken down when the Vercel address exists: ok
+      r1 the built dist/ of repo.branch: ok
+      r2 refreshed where a deploy would be made: ok
+      r3 opened signed out and must not open: ok
+      r4 its address is written in no file of the repo: ok
+      r7 meets no gate line and is not the live address: ok
+  kit/05-ARCHITECTURE.md near line 151: lines that speak of it: [151]
+      r5 while one is up, a status gives its address with screenshots: ok
+  kit/05-ARCHITECTURE.md near line 221: lines that speak of it: [221]
+      f1: ok
+      f2 private to his organization, for his own play at the play reviews: ok
+      f3 address in the status only: ok
+      f4 taken down when the Vercel address exists: ok
+      r1 the built dist/ of repo.branch: ok
+      r2a published for a play review whose live address does not exist yet: ok
+      r2 refreshed where a deploy would be made: ok
+      r3 opened signed out and must not open: ok
+      r4 its address is written in no file of the repo: ok
+      r5 while one is up, a status gives its address with screenshots: ok
+  kit/PROGRESS.md near line 137: lines that speak of it: [137]
+      one sentence: the build may publish a private working copy for his play: ok
+      Partner's reading, and he may say no: ok
+  kit/09-QA-GAUNTLET.md:94: | H5 | The live address, opened signed out in a fresh browser, plays the game. A sign-in wall means it is not public. The address is a Vercel project of Brandon's, and no link of the game points to an address of Perplexity (`AGENTS.md`, The live address). A working copy that was published for his play has been taken down, and its address stands in nothing delivered (Partner's reading, Dec 2, 2026, 3:32 PM MT; `research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`) | the headless browser, with no stored sign-in; a search of `README.md`, `review/`, `deliver/` and `dist/` for an address of Perplexity; the take-down logged | a still; the address (`hosting.liveAddress`); the search's result; the line of `kit/PROGRESS.md` on the take-down |
+  FACT H5: a working copy that was published has been taken down: ok 
+  FACT H5: its address stands in nothing delivered; the search of README.md, review/, deliver/ and dist/: ok 
+  FACT kit/PROGRESS.md: the Status line Working copy for his play: none, with the pointer to AGENTS.md, The live address: ok [17]
+  config hosting.host: "Vercel: a project of Brandon's. No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity. Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it."
+  config hosting.note: "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. The working copy (workingCopy) meets no gate line and is not the live address. Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is on the private working copy, and it stays there if keeping it private on his Vercel would cost anything; nothing is bought."
+  config hosting.workingCopy: {"what": "Until his Vercel project exists, the Builder may publish a working copy of the game from the build chat, private to his organization, for his own play at the play reviews. It is the built dist/ of repo.branch, as a deploy would carry it.", "when": "It is published for a play review whose live address does not exist yet. It may be refreshed where a deploy would be made: at a gate and at a status that has new play.", "privateTest": "After publishing, it is opened signed out and must not open: a sign-in wall is right here. If it opens signed out, it is made private or taken down at once and the fault is logged.", "addressRule": "Its address is given to him in the status only. It is in nothing delivered: no page, no README, no portfolio file, no post. Because the repo is public, its address is written in no file of the repo, and never in liveAddress or README.md. No key of this config holds it. kit/PROGRESS.md says only whether a working copy is up, since when, and when it was taken down.", "takenDown": "The working copy of the game is taken down when the Vercel address exists.", "notAGate": "It meets no gate line and is not the live address. Every gate line and every proof stays as written: the live address opened signed out, or the question to Brandon logged under rule 22, and the proof on the build machine's own server.", "whose": "Partner's reading of his words on the host, Dec 2, 2026, 3:32 PM MT; Partner tells Brandon of it on Dec 2, 2026, so that he can say no, a
+  config hosting.deploys: "Partner's reading, Dec 2, 2026: from repo.branch only, from the built dist/, at a gate and at a status that has new play. No build for an agent's branch. A .vercelignore keeps the planning record out of every deploy. A new Vercel project, a domain or any paid extra is a question of spend. It goes to Partner in one line (AGENTS.md, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay. It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT)."
+  config hosting.liveAddress: null
+  config hosting.workingReviewPage: null
+  config reviews.noAddressYet: "A play review whose live address does not exist yet is still delivered. The Builder publishes the private working copy for it (hosting.workingCopy) and gives its address in the block with screenshots, so that he can play. If it cannot publish one, the block carries screenshots and a short clip, says why and says that he can play when an address exists, and Partner gets one line. Partner's reading of Dec 2, 2026, 3:32 PM MT (research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt, point 6); how it works is the reading of Project Planner, which Partner let stand at 3:40 PM MT."
+  FACT config hosting.workingCopy exists: ok 
+  FACT config hosting.workingCopy holds no address: ok 
+  FACT no address entered the kit with the mends: ok []
+  READ every sentence that names an address of Perplexity, a host, or publishing: 21 sentence(s), in AGENTS 107,125,219,220; config 1870,2055,2064; 05-ARCHITECTURE 221; 08-BUILD-ORDER 38,74,176; 09-QA-GAUNTLET 94; 10-KICKOFF 42,57; PROGRESS 137
+      AGENTS.md:107: Publish the private working copy for it, so that he can play (The live address, below; his words of Nov 27, 2026, in this point), and give its address in the block with screenshots.
+      AGENTS.md:107: If you cannot publish one, the block carries screenshots and a short clip, says why, and says that he can play when an address exists; send Partner one line.
+      AGENTS.md:125: The working review page is published at Phase 0 and at every phase gate and can stay private to Brandon's organization.
+      AGENTS.md:219: - No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words, above).
+      AGENTS.md:220: Partner's reading, as in the line above: until his Vercel project exists, you may publish a working copy of the game from this chat, private to his organization, for his own play at the play reviews.
+      config/showcase.json:1870: The Builder publishes the private working copy for it (hosting.workingCopy) and gives its address in the block with screenshots, so that he can play.
+      config/showcase.json:1870: If it cannot publish one, the block carries screenshots and a short clip, says why and says that he can play when an address exists, and Partner gets one line.
+      config/showcase.json:2055: No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity.
+      config/showcase.json:2064: "Until his Vercel project exists, the Builder may publish a working copy of the game from the build chat, private to his organization, for his own play at the play reviews.
+      kit/05-ARCHITECTURE.md:221: No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words; that they are about what a visitor is pointed to is Partner's reading of Dec 2, 2026, 3:32 PM MT, which Partner tells him of so that he can say no, and his word replaces it).
+      kit/05-ARCHITECTURE.md:221: Until his Vercel project exists, the build chat may publish a working copy of the game from its own chat, private to his organization, for his own play at the play reviews (Partner's reading, Dec 2, 2026, 3:32 PM MT).
+      kit/05-ARCHITECTURE.md:221: If the build chat cannot publish one, the play review is still delivered so, says why, and says that he can play when an address exists.
+      kit/08-BUILD-ORDER.md:38: If the build chat cannot publish a working copy, the play review is still delivered, with screenshots and a short clip.
+      kit/08-BUILD-ORDER.md:74: No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity.
+      kit/08-BUILD-ORDER.md:74: Until his Vercel project exists, the build chat may publish a working copy of the game from its own chat, private to his organization, for his own play at the play reviews.
+      kit/08-BUILD-ORDER.md:176: Films: while the final film renders, make the public review page new from `review/`, final film on top, published and opened signed out (HOUSE-RULES, Portfolio Live link).
+      kit/09-QA-GAUNTLET.md:94: The address is a Vercel project of Brandon's, and no link of the game points to an address of Perplexity (`AGENTS.md`, The live address).
+      kit/09-QA-GAUNTLET.md:94: `research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`) | the headless browser, with no stored sign-in; a search of `README.md`, `review/`, `deliver/` and `dist/` for an address of Perplexity; the take-down logged | a still; the address (`hosting.liveAddress`); the search's result; the line of `kit/PROGRESS.md` on the take-down |
+      kit/10-KICKOFF.md:42: Until your Vercel address exists, the build may publish a private working copy of the game, private to your organization, so that you can play at the play reviews.
+      kit/10-KICKOFF.md:57: A play review is still delivered: with the working copy's address, so that you can play, or, if the build cannot publish one, with screenshots and a short clip and the word that you can play when an address exists.
+      kit/PROGRESS.md:137: Until his Vercel project exists the build may publish a private working copy for his play; that is Partner's reading of Dec 2, 2026, 3:32 PM MT, and he may say no.
+
+== ALSO. the two commits of the fixes
+  FACT config kit.commitNote: ok The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one plan.commit names, and the mends after its second check are in the commit after that.
+  FACT kit/PROGRESS.md, the line Kit: ok - Kit: laid at commit KIT_COMMIT; the fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one `plan.commit` in the config names, and the mends after its second check (`research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt`) are in the commit after that
+
+== 4. his words of 2:03 PM MT, wherever they stand
+  FACT the words stand in HIS-DEC2-AFTERNOON.txt, message 3: ok 
+  the whole sentence in double quotation marks, exact: 18 time(s) counted by its marks
+  lines that hold the whole sentence: AGENTS 183; AGENTS 235; config 1912; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 06-ASSETS 374; 08-BUILD-ORDER 116; 10-KICKOFF 174
+
+== 5. json and the tokens
+  FACT config/showcase.json parses: ok 
+  FACT kit/CLOCK.json parses: ok 
+  FACT KIT_COMMIT once in the config and once in kit/PROGRESS.md: ok [('config/showcase.json', 2168), ('kit/PROGRESS.md', 13)]
+  FACT PLAN_COMMIT once, in the config: ok [('config/showcase.json', 29)]
+  FACT config plan.commit and kit.commit hold the tokens: ok 
+
+== 7. no mend is labelled as a word or a limit of Brandon's
+      READ AGENTS.md:107: Publish the private working copy for it, so that he can play (The live address, below; his words of Nov 27, 2026, in this point), and give its address in the block with screenshots.
+      READ AGENTS.md:219: - No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words, above).
+      READ kit/01-BRIEF.md:14: PROPOSAL of Project Planner, a working reading on his words of Dec 1, 2026 (below;
+      READ kit/05-ARCHITECTURE.md:221: No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity (his words; that they are about what a visitor is pointed to is Partner's reading of Dec 2, 2026, 3:32 PM MT, which Partner tells him of so that he can say no, and his word replaces it).
+      READ kit/06-ASSETS.md:342: Each file gets a row in `ASSETS.md` as cleared (`kit/shared/HOUSE-RULES.md`, rule 16), with the file, `supplied by Brandon` as its source and the date he gave it, and an entry in `sound.musicFiles`: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it, and his words if h
+  PARTNER-KIT-CHECK-2.answer.txt cited by its repo path (times): AGENTS 1; config 1; 01-BRIEF 1; 05-ARCHITECTURE 1; 06-ASSETS 1; 08-BUILD-ORDER 1; 09-QA-GAUNTLET 1; 10-KICKOFF 1; PROGRESS 1
+
+faults counted by the script: 0

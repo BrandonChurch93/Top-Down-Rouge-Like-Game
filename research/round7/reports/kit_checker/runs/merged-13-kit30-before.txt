@@ -1,0 +1,54 @@
+== R1. AGENTS.md line 5
+  FACT the old line holds the words does not hold the start. once: ok 
+  FACT the sentence of the ruling follows them, exactly: FAULT 
+  FACT the rest of line 5 is as before (one sentence inserted, nothing else): FAULT []
+      AGENTS.md against CHECK-4: []
+  FACT AGENTS.md: line 5 differs and no other; as many lines as before: FAULT 
+== R2. kit/PROGRESS.md line 12
+  FACT line 12 is exactly the line of the ruling: FAULT 
+      kit/PROGRESS.md against CHECK-4: []
+  FACT kit/PROGRESS.md: line 12 differs and no other; as many lines as before: FAULT 
+== R3. config/showcase.json, kit.sharedRulesNote
+  FACT config/showcase.json parses: ok 
+  FACT kit.sharedRulesNote holds exactly the value of the ruling: FAULT 
+  FACT the key stands right after sharedRulesCommit: FAULT ['commit', 'commitNote', 'sharedRulesCommit', 'writtenOn']
+  FACT kit.sharedRulesCommit is 7921650, as before: ok 
+  FACT the config holds 1503 leaves: one key added, none removed, none changed: FAULT leaves 1502 (before 1502); added []; removed []; changed []
+  FACT with that key taken out the config equals the config of CHECK-4, keys in the same order: ok 
+  FACT the config has its 172 keys of the approved set, as before: ok 
+      config/showcase.json against CHECK-4: []
+  FACT the config: one line added and no other differs: FAULT line None
+== O1. kit/08-BUILD-ORDER.md line 59, step 2 of Phase 0
+  FACT the old line 59 is step 2 (it begins 2. Copy): ok 
+  FACT line 59 is the old line, its three sentences, and after them exactly the text of the ruling: FAULT 
+== O2. kit/08-BUILD-ORDER.md line 81, the gate of Phase 0
+  FACT the old line 81 is the gate and holds the old words once: ok 
+  FACT line 81 is the old line with those words replaced as ruled, nothing else: FAULT []
+      kit/08-BUILD-ORDER.md against CHECK-4: []
+  FACT kit/08-BUILD-ORDER.md: lines 59 and 81 differ and no other; as many lines as before: FAULT 
+== E. the rest
+  FACT the other 12 files are byte for byte the files of CHECK-4 (sha256): ok 12 of 12
+  FACT kit/CLOCK.json parses: ok 
+  FACT KIT_COMMIT once in the config and once in kit/PROGRESS.md; PLAN_COMMIT once, in the config: ok {'KIT_COMMIT': {'config/showcase.json': 1, 'kit/PROGRESS.md': 1}, 'PLAN_COMMIT': {'config/showcase.json': 1}}
+  FACT the note exists on this machine at lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt: ok 2468 bytes (size alone; the script does not open it)
+  FACT the note is cited once in the 16 files, in kit/08-BUILD-ORDER.md: FAULT {}
+  FACT the first four words of the paragraph stand twice in the 16 files, both in kit/08-BUILD-ORDER.md line 59: FAULT {}
+  FACT they stood nowhere in the files of CHECK-4: ok 0
+  FACT the first three words and the colon of the sentence stand twice in the 16 files, both in kit/08-BUILD-ORDER.md line 59: FAULT {}
+  FACT they stood nowhere in the files of CHECK-4: ok 
+  FACT no wording of KIT-28 that KIT-30 replaced is left in the 16 files: ok {}
+  FACT no passage in double quotation marks is new or gone in the three changed md files: ok 
+  FACT AGENTS.md has the heading Git that step 2 points to: ok 
+  FACT step 2 of Phase 0 is the line the three pointers name (line 59 begins 2. and Phase 0 is the nearest heading above): ok ## Phase 0 · Ground truth
+== the added sentences, to read: who is named, and what is called his
+      One paragraph and one sentence of `PERPLEXITY-FACTS.md` are left out of that copy and of every later one, because this repo is public: `kit/08-BUILD-ORDER.md`, Phase 0, step 2.
+      kit/shared/ is the copy of studio-workflow at that commit but for one paragraph and one sentence of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public.
+      The fresh copy of Phase 0 leaves both out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.
+      Two things stay out of the copy, because this repo is public and studio-workflow is private.
+      Both are in `PERPLEXITY-FACTS.md`, under the heading that begins `## Vercel plan`, and both hold figures of Brandon's own account: the paragraph that begins `What his account showed`, with the blank line after it, and the sentence that begins `Why he upgraded:`, to its full stop, with the space before it.
+      If the file you fetch still has either, cut it before you commit, write `less the account lines` beside the commit in `kit/PROGRESS.md`, and prove it: `grep -c -e 'What his account showed' -e 'Why he upgraded:' kit/shared/PERPLEXITY-FACTS.md` prints 0.
+      No figure of either goes into a file of this repo, a log, a status or a commit message.
+      Both stood in one earlier commit of this repo; whether that history is rewritten is Brandon's to decide and Partner asks him, so do nothing about it (`AGENTS.md`, Git).
+      These are Partner's rulings of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, not words of Brandon's: `research/round7/lead/mail/p196/PARTNER-FACTS-PARAGRAPH.note.txt`.
+
+faults counted by the script: 15

@@ -1,0 +1,20 @@
+AGENTS.md:5: Phase 0 copies `studio-workflow`'s `HOUSE-RULES.md`, `PERPLEXITY-FACTS.md` and `shared/` into `kit/shared/` and records the commit in `kit/PROGRESS.md`.
+AGENTS.md:5: The kit already carries a copy, taken at commit 7921650, so that a dropped GitHub sign-in does not hold the start.
+AGENTS.md:5: One paragraph of `PERPLEXITY-FACTS.md` is left out of that copy and of every later one, because this repo is public:
+AGENTS.md:139: GitHub sign-in can drop, so `kit/shared/` carries a copy of the shared rules from the start.
+AGENTS.md:157: - Never force push or rewrite pushed history.
+config/showcase.json:2170: "sharedRulesCommit":
+config/showcase.json:2170: "7921650",
+config/showcase.json:2171: "sharedRulesNote":
+config/showcase.json:2171: "kit/shared/ is the copy of studio-workflow at that commit but for one paragraph of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT, because this repo is public.
+config/showcase.json:2171: The fresh copy of Phase 0 leaves it out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.",
+kit/04-LOOK.md:134: MEASURED, Dec 2, 2026, by Project Planner: that repo at commit 7921650 has no `anchors/` folder.
+kit/05-ARCHITECTURE.md:39: references/        approved/ and drafts/, never rewritten
+kit/05-ARCHITECTURE.md:43: kit/shared/        house rules and shared files, copied in at Phase 0
+kit/07-QUALITY-BAR.md:125: MEASURED, Dec 2, 2026, by Project Planner: that repo at commit 7921650 has no `anchors/` folder.
+kit/08-BUILD-ORDER.md:59: One paragraph stays out of the copy, because this repo is public and studio-workflow is private: in `PERPLEXITY-FACTS.md`, under `## Vercel plan`, the paragraph that begins `What his account showed`, with the blank line after it.
+kit/08-BUILD-ORDER.md:59: It stood in one earlier commit of this repo; whether that history is rewritten is Brandon's to decide and Partner asks him, so do nothing about it (`AGENTS.md`, Git).
+kit/08-BUILD-ORDER.md:81: `kit/shared/` copied with its commit, the account paragraph left out; records, delivery test and PSNR logged; deployed or reason logged;
+kit/PROGRESS.md:12: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit, less one paragraph of `PERPLEXITY-FACTS.md` that was cut on Partner's word of Dec 2, 2026, 4:02 PM MT, because this repo is public;
+kit/PROGRESS.md:134: - The comparison sets of the quality scale (`anchors/` of `studio-workflow`, missing at commit 7921650).
+sentences: 19

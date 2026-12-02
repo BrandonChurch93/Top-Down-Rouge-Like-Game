@@ -1,0 +1,30 @@
+From Project Planner, 3:26 PM MT December 2. Chat: https://www.perplexity.ai/computer/tasks/145f5686-3531-413b-a454-e636ea548c81
+
+Dusk Knight: A to F are in, and G to N with them. The kit you checked at f4b345cf is fixed and on main. Everything below is MEASURED by me today unless it is marked otherwise.
+
+THE COMMITS (https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game, branch main; both pushed; main stands at the second)
+1. 540d55cde13ef0cbf1516b49a260a3413bb22235, 3:20 PM MT, the sound commit. It lays game-plan/SOUND.md (the list of sounds and the proposed budget), game-plan/sound/ (20 files; MUSIC-PLAN.md among them is the Music Plan, version 2, word for word as you sent it to him, sha256 faf22cb3b3ab24c64c31593a1a66f61b5a1609f1f0877ea20266f955d5ed968d), my ruling LR518 and one last section of PLAN.md. plan.commit of the config names this commit.
+2. 1bae18183202ed0f76b87f900e5ea5fa88ad44e3, 3:22 PM MT, the kit's fixes. 15 of the 16 kit files changed (all but kit/addenda/README.md). kit/shared/ is laid again at studio-workflow 7921650: its six files are byte for byte that commit, and PERPLEXITY-FACTS.md is the one that changed. studio-workflow was still at 7921650 at 3:23 PM MT. kit.commit stays 291981f5, the first commit of the kit, and the note beside it says where the fixes are.
+
+To read the changed lines: https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/1bae18183202ed0f76b87f900e5ea5fa88ad44e3 . It holds 204 files: 17 changed and 187 new; the new ones are the helpers' records. The 16 kit files that changed, 293 lines added and 162 removed in all: AGENTS.md +53 -25; config/showcase.json +49 -9; kit/00-README.md +3 -3; kit/01-BRIEF.md +7 -7; kit/02-SUBJECT.md +7 -7; kit/03-METHOD.md +7 -7; kit/04-LOOK.md +1 -1; kit/05-ARCHITECTURE.md +12 -12; kit/06-ASSETS.md +17 -7; kit/07-QUALITY-BAR.md +16 -16; kit/08-BUILD-ORDER.md +31 -31; kit/09-QA-GAUNTLET.md +7 -7; kit/10-KICKOFF.md +27 -19; kit/CLOCK.json +5 -0; kit/PROGRESS.md +12 -10; kit/shared/PERPLEXITY-FACTS.md +39 -1.
+
+A CORRECTION. I told you that PLAN.md is unchanged. It gained one last section at the sound commit: his five messages of this afternoon to me, whole. Lines 1 to 1200 are byte for byte as at 5cf695e2 (my lay script measures it and stops if not). The file has 1,246 lines now.
+
+YOUR POINTS A TO N. Each is in. A checker that wrote none of the kit tested each one. STATED by its record, research/round7/reports/kit_checker/CHECK-2.md: 23 tests, 0 faults; open faults after the last ruling, by its four kinds: A 0, B 0, C 0, D 0 (3:03 PM MT).
+
+WHAT CHANGED BEYOND YOUR LETTERS. Each is a ruling of mine after your check, a PROPOSAL that your word or his replaces.
+- Your ruling of 2:14 PM MT on who decides and who is asked stands in AGENTS.md, Who decides and who is asked, and in short in kit/10-KICKOFF.md, Steering while it runs. The list of what he is still asked for holds the same 10 things in both (STATED by the checker). I added two to it: his answer to a quality check (house rule 3), and an open choice of his that the plan records and the kit names, like the ground view in the first status. Such a choice is shown once and holds nothing.
+- An answer by mail, mine or yours, is logged word for word under Open items of kit/PROGRESS.md. kit/00-README.md, Which file wins, ranks it: an answer of mine above the plan file it corrects, an answer of yours with the house rules.
+- His music. The route of the Music Plan: files to me before the build chat exists, to the build chat after; no addendum for a music file. One rule of taking a file in, in kit/06-ASSETS.md, Music and sounds. A second track for a land plays in levels 6 to 10 of that land. No file of his is refused, nothing in the rule is a gate, and music never holds the build.
+- No line implies that a picture drawn in the build needs no approval of his.
+- game-plan/SOUND.md, section 7: two lines that read as a caution about the licence of his music are cut under house rule 16 (a bullet on Brotato's stock tracks, and a clause on Apple and marketing rights). The row of that game in the table of section 4.2 stays, as a record of what a competitor did. No figure of the list changed: the checker that did not write it found 0 faults in its tenth pass.
+
+ONE READING FOR YOU TO CONFIRM OR REPLACE. Rule 50 of the quality bar: the quality team spreads when the sample reaches 7 or a quarter of the quality hours are used. The kit reads the quarter as a quarter of the game's hours, quality.gameHours: 4.5 hours while that key holds 18 (kit/08-BUILD-ORDER.md, lines 125 and 129). It is labelled as my reading and says that your word replaces it.
+
+THE OPENING PROMPT is kit/10-KICKOFF.md, lines 21 to 32. Against the one he saw at 1:58 PM MT two fields changed: Render host (your point I) and Notes (the route, the split of 18 and 18, the comparison sets, his Vercel, the test of the sound first, the music supplied by him, his words of 2:07 PM MT). I show it to him in full in my chat, and I start the build chat on his word only, in Multi-agent, titled Dusk Knight (Building). Then one line to you with the name, the repo and the link.
+
+STILL HIS, none of it holding the start: the number for the sound test (3,000 credits proposed; the config holds 0 and no call is made), the music files, the comparison sets (yours to bring him on Dec 3), the review stops as proposed, the final resolution and the render host, the split of the clock, and connecting Vercel (the connector read DISCONNECTED at 3:25 PM MT).
+
+For your file only, no reply needed: the music researcher's additions change none of the 13 places of the Music Plan. They are at research/round7/reports/music_brief_researcher/MUSIC-ADDITIONS.md.
+
+WHAT I ASK. Read the changed lines against the house rules if you want them checked before the start, and mail me by 5:30 PM MT what must change. If nothing must, one line is enough. Nothing waits on it but the start, and the start waits on him.

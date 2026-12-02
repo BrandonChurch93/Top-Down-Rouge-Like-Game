@@ -1,3 +1,66 @@
+# CHECK of kit_order_writer, run 9 (CHECK-5, after KIT-28 and KIT-30)
+
+Read Dec 2, 2026, 4:22 PM MT, on the files as mended on rulings KIT-28 and KIT-30 (copy in `kit_checker/snap/order-11/`), against the files of CHECK-4. MEASURED: the changed files are equal to the sha256 of KIT-31 and of the writer's mail (`runs/merged-15-sha256.txt`, `runs/merged-15-sha256-mailed.txt`):
+
+- `kit/08-BUILD-ORDER.md` 332e9ddffcbe3bbe88890e8bc5d2bb8cb60c79870d759dba80e89150adae5f49
+
+The state after KIT-28 alone was read too (prints `runs/merged-14-*`) and was not reported: KIT-29b stopped it, and KIT-30 worded the same places again.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- O1: `kit/08-BUILD-ORDER.md` 59, the old line of CHECK-4 and after it exactly the text of KIT-30, with the code marks as written.
+- O2: `kit/08-BUILD-ORDER.md` 81, the words replaced as ruled (the account lines left out), nothing else. Lines 59 and 81 differ and no other.
+- The first words of the two cut pieces stand twice each, in line 59, where KIT-30 puts them. The note is cited once, in line 59, and exists on the planning machine.
+- MEASURED with counts alone: the sentences of line 59 hold. Both pieces stand in the tree of one commit of the repo (1bae1818); one heading begins with `## Vercel plan`, and both stand under it; the sentence follows a space.
+- The gate of Phase 0 (line 81) is a fixed line of the template (line 41) and O2 changes its fixed words: ruled, no fault.
+- `kit/07-QUALITY-BAR.md` and `kit/09-QA-GAUNTLET.md` are byte for byte the files of CHECK-4. `NOTES.md` names KIT-28 and KIT-30.
+
+Run on the sixteen files (`runs/merged-15-*`): `kit30.py` 0 faults (38 facts), `kit24.py` 0, `kit25.py` 0, `kit15.py` 23 tests and 0 faults, `kit19.py` 0, `quotes2.py` FAULTS 0, `heads.py` 124 found, `cross.py` the same 4 flags. Rule 1 of KIT-28 kept: neither piece was opened or printed. The whole result is in `CHECK-5.md`.
+
+## Open after run 9
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
+# CHECK of kit_order_writer, run 8 (CHECK-3, after KIT-24)
+
+Read Dec 2, 2026, 4:00 PM MT, on the files as mended on ruling KIT-24 (copy in `kit_checker/snap/order-9/`), as they stood when KIT-25 came at 3:48 PM MT. MEASURED: the sha256 of all 16 files are equal to the 16 of KIT-25 (`runs/merged-12-sha256.txt`, `runs/merged-12-sha256-mailed.txt`). Of this writer:
+
+- `kit/07-QUALITY-BAR.md` f2f40f4dd37d5a5840dbeff85a64572570604f483eab2ccc52236c31c57959f2
+- `kit/08-BUILD-ORDER.md` 3e589cd9dd1118047c96911f173610fb2ee0e0fd95bf82523d23503dc52b97b5
+- `kit/09-QA-GAUNTLET.md` 8552b4d4f34183255779e20cd359ac2f31b202ce596d9f5999cd788dc28d18cc
+
+Lines added or changed since the repo at 1bae1818 (`runs/merged-12-kit25.txt`, part a; each read whole in `runs/merged-12-changed.txt`): `kit/08-BUILD-ORDER.md` 13, 24, 38, 39, 67, 74, 125; `kit/09-QA-GAUNTLET.md` 94.
+
+| kind | count | the lead's to rule |
+|---|---|---|
+| A. breaks a house rule or his words | 0 | 0 |
+| B. contradiction between files | 0 | 0 |
+| C. a guess left to the Builder | 0 | 0 |
+| D. smaller | 0 | 0 |
+
+- M1 stands in `kit/08-BUILD-ORDER.md` 13; M4 (rule 50 confirmed) in 125; M5 in 74; M6 in 24, 38, 39, 67, 74 and in `kit/09-QA-GAUNTLET.md` 94 (H5). `kit/07-QUALITY-BAR.md` is the same file as at 1bae1818.
+- His words of 2:03 PM MT are whole and exact in `kit/08-BUILD-ORDER.md` 116.
+- 08 and 09 do not name `hosting.workingCopy` (choice c6 of KIT-25); no other file is contradicted by that.
+
+Run on the sixteen files (`runs/merged-12-*`): `kit24.py` 0 faults, `kit25.py` 0 faults, `kit15.py` 23 tests and 0 faults, `kit19.py` 0 faults, `quotes2.py` FAULTS 0, `heads.py` 121 found, `cross.py` the same 4 flags. No old sentence of KIT-24 is left (0 each). No mend is labelled as a word or a limit of Brandon's. `NOTES.md` names KIT-24. The whole result is in `CHECK-3.md`.
+
+## Open after run 8
+
+Nothing. A 0, B 0, C 0, D 0.
+
+What follows is the sheet of the run before, kept as the record.
+
+---
+
 # CHECK of kit_order_writer, run 7 (CHECK-2, after KIT-19 and KIT-20)
 
 Checked Dec 2, 2026, 2:46 PM MT, on the files as mended (copy in `kit_checker/snap/order-8/`; MEASURED equal to the live `out/` by sha256 of every file). Files: `kit/07-QUALITY-BAR.md` (223 lines), `kit/08-BUILD-ORDER.md` (212), `kit/09-QA-GAUNTLET.md` (115).

@@ -1,9 +1,10 @@
 Paths, rulings, settings, ids and config keys of the two kit files, checked against the repo at 5cf695e2, /tmp/dk_tree.txt and config/showcase.json.
 OK = exists. MADE = a path the build or the kit makes. ABSENT = named by the brief or a ruling, not in the tree at the commit. RULED = a key that ruling KIT-15 names and kit_rules_writer adds. FAULT = not found.
-Counts: ABSENT 8, MADE 89, OK 427
+Counts: ABSENT 9, MADE 89, OK 428
 
 ABSENT	path named by ruling KIT-15	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt	03-METHOD.md:166	not in the tree at the commit; ruling KIT-15: Project Planner lays it in the repo under this name; read on the planning machine
 ABSENT	path named by ruling KIT-19	game-plan/sound/MUSIC-PLAN.md	03-METHOD.md:168	not in the tree at the commit; ruling KIT-19, F2: the copy of the Music Plan, laid in the commit that plan.commit names
+ABSENT	path named by ruling KIT-24	research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt	05-ARCHITECTURE.md:151	not in the tree at the commit; ruling KIT-24: Project Planner lays it in the repo under this name; read on the planning machine
 ABSENT	path the brief and PLAN.md name	game-plan/SOUND.md	03-METHOD.md:166	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
 ABSENT	path the brief and PLAN.md name	game-plan/SOUND.md	05-ARCHITECTURE.md:73	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
 ABSENT	path the brief and PLAN.md name	game-plan/sound/cues.tsv	03-METHOD.md:167	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
@@ -46,7 +47,7 @@ MADE	path not in the repo at the commit	cut/CUTLIST.json	03-METHOD.md:170	made b
 MADE	path not in the repo at the commit	cut/MAP.json	03-METHOD.md:169	made by the build
 MADE	path not in the repo at the commit	deliver/	05-ARCHITECTURE.md:222	made by the build
 MADE	path not in the repo at the commit	dist/	03-METHOD.md:185	made by the build
-MADE	path not in the repo at the commit	dist/	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	dist/	05-ARCHITECTURE.md:221	made by the build
 MADE	path not in the repo at the commit	kit/00-README.md	03-METHOD.md:7	laid by the kit
 MADE	path not in the repo at the commit	kit/03-METHOD.md	05-ARCHITECTURE.md:14	laid by the kit
 MADE	path not in the repo at the commit	kit/04-LOOK.md	05-ARCHITECTURE.md:114	laid by the kit
@@ -175,7 +176,7 @@ OK	config key	quality.gameHours	05-ARCHITECTURE.md:82	in config/showcase.json
 OK	config key	quality.hours	05-ARCHITECTURE.md:82	in config/showcase.json
 OK	config key	quality.minimum	05-ARCHITECTURE.md:82	in config/showcase.json
 OK	config key	quality.splitWhose	05-ARCHITECTURE.md:82	in config/showcase.json
-OK	config key	repo.branch	05-ARCHITECTURE.md:222	in config/showcase.json
+OK	config key	repo.branch	05-ARCHITECTURE.md:221	in config/showcase.json
 OK	config key	repo.maxFileMb	05-ARCHITECTURE.md:224	in config/showcase.json
 OK	config key	seed	05-ARCHITECTURE.md:84	in config/showcase.json
 OK	config key	settled	05-ARCHITECTURE.md:84	in config/showcase.json
@@ -248,6 +249,7 @@ OK	kit or template word	window	05-ARCHITECTURE.md:112
 OK	kit or template word	windows	05-ARCHITECTURE.md:112	
 OK	path in the tree	PLAN.md	03-METHOD.md:11	
 OK	path in the tree	PLAN.md	05-ARCHITECTURE.md:11	
+OK	path in the tree	README.md	05-ARCHITECTURE.md:221	
 OK	path in the tree	game-plan/	05-ARCHITECTURE.md:50	
 OK	path in the tree	game-plan/BALANCE-build.md	05-ARCHITECTURE.md:59	
 OK	path in the tree	game-plan/BALANCE-feel.md	03-METHOD.md:33	
