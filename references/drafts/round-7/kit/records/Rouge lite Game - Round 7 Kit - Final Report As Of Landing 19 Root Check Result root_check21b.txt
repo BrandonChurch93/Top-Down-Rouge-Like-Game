@@ -1,0 +1,31 @@
+root_check21b.py run by root, 4:04:39 AM MT, Wed Dec 2 2026 (Mountain Time)
+--- python3 -B r6/kit/out/root_l21/root_check21b.py
+ok    a. r6/kit/out/pab70/SHA256SUMS: 14 files, all equal
+ok    a. r6/kit/out/pab71/SHA256SUMS: 8 files, all equal
+ok    a. pab71 holds the nine names and no other
+   opcodes: [('replace', 0, 1, 0, 1), ('replace', 19, 20, 19, 20), ('insert', 21, 21, 21, 22)]
+ok    b. draft 23 differs from draft 22 in line 1, line 20 and one line put in after line 21, and nowhere else
+ok    b. the new line stands right after the line on Landing 19
+ok    b. his builder makes draft 23 from draft 22, byte for byte
+ok    b. draft 23 is 318,582 B, sha256 9247b6fd...
+ok    b. the old Mend 3 counts are gone
+   Mend 3 by the API: files 9 {'added': 3, 'modified': 6} bytes 2425118 {'drafts/round-7/kit/proofs/': [1, 211691], 'drafts/round-7/kit/records/': [2, 12994], 'kit/parts/': [5, 1500790], 'kit/parts/redraw/': [1, 699643]}
+ok    c. Mend 3 on main: 9 files (3 added, 6 changed), 2,425,118 B
+ok    c. its four groups: 5 files 1,500,790 B; 1 file 699,643 B; 2 files 12,994 B; 1 file 211,691 B
+ok    c. the plaque on main at that commit is 699,643 B
+ok    c. the Mend 3 line carries those figures, word for word
+   plan M3: rows naming the plaque file: 2 ; sha256 of the plan 160f339a927474f5
+ok    c. the plan it names has that sha256 and both plaque sizes
+   Landing 20 by the API: files 4 bytes 118258 date 2026-12-02T10:56:50Z all added True
+ok    d. Landing 20: 4 new files in records/, 118,258 B, 10:56:50 UTC = 3:56:50 AM MT
+ok    d. the Landing 20 line carries those figures and words
+   main head now: d82c422af8f4ccaeae3025e36fedefcea50b448a
+ok    d. main still stands at Landing 20
+   | ok    b. no bin differs from the landed data table (0)
+   | ok    e. plan: 15 rows, sha256 and bytes equal the files, 4,436,743 B, names new against main after landing 20
+   | FINDINGS 0
+ok    e. root's first check, run on draft 23 and the new plan: FINDINGS 0
+ok    f. the plan: the same 15 landed names in the same order; one row differs, the report, now from pab71
+ok    f. every file the plan links has link count 1 now
+ok    f. the commit message: trailer once and last, names draft 23, the base and 15 files of 4,436,743 B
+FINDINGS 0

@@ -1,0 +1,12 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:54 AM MST (the reminder that came with it); saved by root, clock read 3:55:13 AM MT, Wed Dec 2 2026]
+PAB-REDRAW-42 Job 2 hand-in, 3:54 AM MT Wed Dec 2 (clock MEASURED). All of it is in r6/kit/out/pab70/ (15 files, all new, link count 1; SHA256SUMS checks OK, MEASURED).
+a. FINAL-KIT-REPORT-DRAFT22.md (sha a8cf0b11…) + FINAL-KIT-REPORT-DRAFT22.tsv (5c497e9b…), built by mk22.py (+mk22.json) on landed draft 21 + root_mend21, joined with pass 16 (painter_cd's LEDGER-PASS16.tsv 2aec0915…). Counts MEASURED: K 6/10/15; parts rev 18 258 rows 42/48/168; redraw 171 0/17/154; entries 136 0/15/121. No bin moved vs draft 21 (MEASURED). K Paths unchanged, so not re-landed; the landing 16 K Paths file stands.
+b. Section in draft 22: panel.gold A, B, B2, C, C2; slot.hud.final Take 2; the Dread floor; cap.trigger.wide Take 1. Each is "not binned: no parts row; moves no bin". Quotes are copied by script, with PP Mail 22 point 4 and painter_cd's COMPOSED-READS-OWED joined.
+Picks carried (16): 385, 386, 387, 388, 390, 391, 394, 397, 398, 399, 400, 402, 412, 420, 430, 440.
+Picks left out (39): 392, 393, 395, 396, 401, 403–411, 413–419, 421–429, 431–439. Pick 389 is not in ROOT-PICKS-376-ON.md (MEASURED), so it is not carried.
+c. PATH-TO-DONE-L19.md (8d221e85…) + .tsv (c401d6a6…), by path19.py (+path19.json): 142 rows in the landing 16 form (Brandon 126, cutter 9, PP 7).
+Checks: check22.py SELFTEST caught 7 of 7 made-up faults, then FINDINGS 0 on the real files (CHECK22-RESULT.txt).
+d. STAGE-PLAN-R21.md (0ec6136d…), from mkplan21.py: 15 records, 4,436,174 B, records only. It includes painter_cd's 5 pcd41 files, staged from his paths with no second copy; after landing, his files get one more link each. COMMIT-MSG-R21.txt (c946c318…) ends with the Co-authored-by line. DRYRUN-1.txt (ee725024…): 15 links, names unique, checks failed 0, free 1461 MiB (floor 1450). The names were checked against the 834 on main at c672ecd2 (list sha c6f04167…, MEASURED) but not against Landing 20, which I don't know (UNKNOWN). Rerun the DRYRUN after L20.
+One slip: at about 3:52 AM I ran stage7.py --help. It takes no flags and ran in LINK mode on the default r6/kit/STAGE-PLAN.md. All 338 rows were HAVE, so it made 0 links (MEASURED by a DRYRUN right after). No file under game/ or r6/kit is newer than my files (MEASURED). It wrote nothing.
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

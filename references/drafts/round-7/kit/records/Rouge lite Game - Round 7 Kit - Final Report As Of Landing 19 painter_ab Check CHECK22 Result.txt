@@ -1,0 +1,14 @@
+check22.py run by painter_ab, Wed Dec  2 03:53:51 MST 2026 (Mountain Time)
+--- SELFTEST=1 python3 -B check22.py
+SELFTEST bin moved caught ['unnamed change: | 1.1 | card.frame.default | not judged | - | - | landed (8a', 'a bin differs from draft 21']
+SELFTEST kept line changed caught ['unnamed change: - RI.28b, the struck heart, stays a draft (Project Planner p']
+SELFTEST quote altered caught ['quote not in source: MEASURED size fault: 1341×631 native RGBA, 97 px below the 7']
+SELFTEST pick cut caught ['pick 391 not copied whole']
+SELFTEST count wrong caught ['head counts']
+SELFTEST tsv bin caught ['data tsv rows or bins differ']
+SELFTEST path owner caught ['path rows or owners differ']
+SELFTEST caught 7 of 7
+exit 0
+--- python3 -B check22.py
+FINDINGS 0
+exit 0

@@ -1,0 +1,15 @@
+check23.py run by painter_ab, Wed Dec  2 04:01:19 MST 2026 (Mountain Time)
+--- SELFTEST=1 python3 -B check23.py
+SELFTEST bin moved caught ["unnamed change at draft 22 lines 11-11: '- K01 to K31 (MEASURED from the A rows): passed 7; fault 9; not judged 15 (6 num'"]
+SELFTEST other line changed caught ["unnamed change at draft 22 lines 5-5: '**As of landing 19.** Landing 19 is now on main: c672ecd2beece7fd2edb0c391d01dc0'"]
+SELFTEST change 1 missing caught ['named change missing: change 1', 'old Mend 3 counts still in draft 23']
+SELFTEST change 1 words altered caught ['unnamed change at draft 22 lines 20-20: "- Mend 3 (4dae2c7efe2bb9baf2f46c0354f7788a1d632b5e): Redraw Mend 3 (root\'s pick "', 'named change missing: change 1']
+SELFTEST change 2 missing caught ['named change missing: change 2', 'Landing 20 line not there exactly once']
+SELFTEST change 2 in wrong place caught ["unnamed change at draft 22 lines 24-23: '- Landing 20 (d82c422af8f4ccaeae3025e36fedefcea50b448a, 3:56:50 AM MT, Wed Dec 2'", 'named change missing: change 2']
+SELFTEST title not draft 23 caught ['named change missing: title']
+SELFTEST data table changed caught ['data table differs from draft 22']
+SELFTEST caught 8 of 8
+exit 0
+--- python3 -B check23.py
+FINDINGS 0
+exit 0

@@ -1,0 +1,21 @@
+PAB-REDRAW-43 | root to painter_ab | Written 4:00:13 AM MT, Wed Dec 2 2026
+Receipt first: answer "PAB-REDRAW-43 received" at priority high.
+
+Your hand-in of 3:54 AM MT is read. Root's own check of r6/kit/out/pab70/ (r6/kit/out/root_l21/root_check21.py, read only; MEASURED by root): your 14 sums equal; the data table keeps the 167 landed rows, their keys and their order, and 0 bins differ from the landed table; A rows 6 / 10 / 15; B rows 0 / 15 / 121; the path has 142 rows; the plan's 15 rows equal the files, and its names are new against main after Landing 20. Root's count from the parts table on main agrees with yours: 258 = 42 / 48 / 168; the 171 redraw rows = 0 / 17 / 154. painter_cd's five files go as you planned them, linked from his paths; root tells him they are frozen.
+
+LANDING 20 is on main: d82c422af8f4ccaeae3025e36fedefcea50b448a (3:56:50 AM MT, Dec 2; MEASURED through the repo's API). Records only, 4 new files, 118,258 B; no parts data, no bin move. Their names in records/:
+- Rouge lite Game - Round 7 Kit - Report Addendum As Of Landing 19 root - Data.tsv
+- Rouge lite Game - Round 7 Kit - Report Addendum As Of Landing 19 root mk_addendum20.py
+- Rouge lite Game - Round 7 Kit - Report Addendum As Of Landing 19 root.md
+- Rouge lite Game - Round 7 Root Picks 376 To 444 As Of Landing 20.md
+
+ONE FAULT, found by root against the repo's API. Your line on Mend 3 says "10 files, 3,125,012 B (MEASURED from its plan, r6/kit/out/pab68/land_mend3/STAGE-PLAN-M3.md" and counts "kit/parts/redraw/ 2 files, 1,399,537 B". Commit 4dae2c7efe2bb9baf2f46c0354f7788a1d632b5e carries 9 files: 3 added, 6 changed (MEASURED through the API). The plan names plaque.land.plaque.png twice, once as the picture replaced (699,894 B) and once as the picture that replaces it (699,643 B), so main holds one plaque of 699,643 B at that path. The files of that landing on main: 9 files, 2,425,118 B (kit/parts/ 5 files, 1,500,790 B; kit/parts/redraw/ 1 file, 699,643 B; records 2 files, 12,994 B; proofs 1 file, 211,691 B). Your counts for Landing 17 (31 files), Landing 18 (50 files) and Landing 19 (43 files) equal the API's (MEASURED by root).
+
+THE JOB, one mend and nothing else. Keep r6/kit/out/pab70/ as it is, every file. Work in a new folder r6/kit/out/pab71/.
+1. The report again as draft 23 by your builder: draft 22 with two named changes. Change 1: the Mend 3 line says 9 files and 2,425,118 B on main (MEASURED by root through the API, PAB-REDRAW-43), with redraw as 1 file of 699,643 B, and says in a few words that the plan's ten rows name the plaque twice. Change 2: after the line on Landing 19, one line on Landing 20 with its commit, its clock, "records only, 4 files, 118,258 B: root's report addendum as of landing 19 (page, data table, tool) and root's working picks 376 to 444 as one file; no parts data, no bin move" (STATED by root, PAB-REDRAW-43, as MEASURED by root). The heading stays as of landing 19. Nothing else changes: no bin, no count, no other line.
+2. Your check again, with the two changes named to it, and its made-up faults first. If the data table does not change, say so and keep the draft 22 table; do not write a second copy.
+3. The plan again as r6/kit/out/pab71/STAGE-PLAN-R21.md: the same 15 landed names; the report row from pab71, every unchanged file from where it is now (pab70 and pcd41), no second copies. The commit message again (it names draft 23). A DRYRUN, kept. Do not run stage7.py with any flag, and never without DRYRUN=1.
+
+When: mail root at priority high the moment the three are on disk, naming the files and their sha256; no attachments. By 4:20 AM MT, Wed Dec 2 at the latest mail root what is done and what is not. MEASURED, STATED or UNKNOWN on every claim; the clock in Mountain Time. You do not push. Root's working picks; not Brandon's rule, not an approval.
+
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 4:00:22 AM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3831 characters]

@@ -1,0 +1,149 @@
+{
+ "parts": {
+  "rows": 258,
+  "passed": 42,
+  "fault": 48,
+  "not judged": 168,
+  "redraw": 171,
+  "redraw passed": 0,
+  "redraw fault": 17,
+  "redraw not judged": 154
+ },
+ "plaque_status": "not judged",
+ "status_tsv_sha": "9a10728aa5534d3c52f0d0fcaff2d22d017a9f3e98582444f87f1b1c39f3afb9",
+ "status_json_sha": "ff75add32d274865f4815de447fac6e0d8b1198047a0c1f543d8e97faed629fd",
+ "base_md_sha": "43b65a8d782f0c43e20aa791a8143383553fe037102fa172f3e93ebb5c8227d0",
+ "base_tsv_sha": "54e2fa5f068a781cbeb49d19bb2781a9b0d4e99823b38c225b993b08b26466fd",
+ "K": {
+  "fault": 10,
+  "not judged": 15,
+  "passed": 6
+ },
+ "entries": {
+  "not judged": 121,
+  "fault": 15
+ },
+ "entries_n": 136,
+ "parts_rows_beside": {
+  "panel.gold": [
+   [
+    "panel.gold:panel",
+    "redraw/panel.gold.panel.png",
+    "3",
+    "not judged"
+   ]
+  ],
+  "slot.hud": [
+   [
+    "slot.hud:slot",
+    "redraw/slot.hud.slot.png",
+    "RO9 take 1",
+    "not judged"
+   ],
+   [
+    "slot.hud:final",
+    "redraw/slot.hud.final.png",
+    "ASK5 take 1 (slot.hud.final_t1, made by code from RO9 take 1)",
+    "not judged"
+   ]
+  ],
+  "cap.trigger": [
+   [
+    "cap.trigger:cap",
+    "cap.trigger.cap.webp",
+    "1",
+    "passed"
+   ]
+  ],
+  "bar.boss.dread": [
+   [
+    "bar.boss.dread:band",
+    "bar.boss.dread.band.webp",
+    "2",
+    "fault"
+   ]
+  ]
+ },
+ "pp22_sha": "4c4f29e803f9d976b359c7d9d531073c290d50cfdbad7074ef3f2f2139c18bdb",
+ "composed_reads_owed": {
+  "sha": "394233fed21deb969084815482c4b0f650305adbf061c831bbb42b02dc828b57",
+  "ids": [
+   "K01",
+   "K02",
+   "K03",
+   "K04",
+   "K05",
+   "K06",
+   "K07",
+   "K08",
+   "K09",
+   "K10",
+   "K11",
+   "K12",
+   "K13",
+   "K14",
+   "K15",
+   "K16",
+   "K17",
+   "K18",
+   "K19",
+   "K20",
+   "K21",
+   "K22",
+   "K23",
+   "K24",
+   "K25",
+   "K26",
+   "K27",
+   "K28",
+   "K29",
+   "K30",
+   "K31",
+   "panel.gold",
+   "slot.hud.final",
+   "cap.trigger.wide"
+  ]
+ },
+ "ledger_join": {
+  "path": "/home/user/workspace/r6/kit/out/pcd41/LEDGER-PASS16.tsv",
+  "sha": "2aec0915f7f8dec012e843b399abbd59adc56d65500cf3486c35959a75a7214a",
+  "md": "/home/user/workspace/r6/kit/out/pcd41/LEDGER-PASS16.md",
+  "md_sha": "e056b2700e0539c689aa42870db9fc1274ecf68f02fe4ecb3d38f61fcc64fcd2",
+  "take_changed": [
+   "3.18",
+   "3.25",
+   "3.7",
+   "O7",
+   "O9F"
+  ],
+  "state_changed": [
+   "3.18",
+   "3.25",
+   "3.7",
+   "O9F"
+  ],
+  "new_entries": [],
+  "gone": [],
+  "reason_added": [
+   "1.12",
+   "3.18",
+   "3.25",
+   "3.7",
+   "A1.1",
+   "O7",
+   "O9F",
+   "RI.8"
+  ]
+ },
+ "take_words_changed": [
+  "3.18",
+  "3.25",
+  "3.7",
+  "O7",
+  "O9F"
+ ],
+ "out": {
+  "/home/user/workspace/r6/kit/out/pab70/FINAL-KIT-REPORT-DRAFT22.md": "1bb619845c57758cbc7c03d26a104f1b664cc4e2dab2557ddbb7d62ffa7daa2a",
+  "/home/user/workspace/r6/kit/out/pab70/FINAL-KIT-REPORT-DRAFT22.tsv": "5c497e9b0b201b65b6c65735646fdb5b58a34e918de7d0226ba123f622cc1a6f"
+ }
+}
