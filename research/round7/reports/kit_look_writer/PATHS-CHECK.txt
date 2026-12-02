@@ -1,0 +1,144 @@
+PATHS-CHECK of kit_look_writer, run at 2:45 PM MT, Wed Dec 2, 2026 (clock read by this script).
+Rule: every path in code marks in out/kit/*.md exists at 5cf695e2 (git cat-file -e), or is a path the lead lays, or a path the build makes.
+NAMES: short file names checked at their full path: NOTE.md -> references/drafts/round-6/extra/ground/pair/NOTE.md: exists; README.md -> references/approved/README.md: exists; KNOWN.tsv -> research/round7/compose/KNOWN.tsv: exists; CHANGES.md -> references/kit/CHANGES.md: exists; build_kit.py -> references/kit/build_kit.py: exists; SCHEMA.md -> research/round7/compose/SCHEMA.md: exists
+    10  a file name inside a folder the line names
+    72  exists at 5cf695e2
+   202  laid by the lead
+    16  made by the build
+     1  named as missing: studio-workflow at 7921650 has no such folder
+     2  pattern; its folder exists at 5cf695e2
+Faults: 0
+RESULT: PASS
+
+kit/04-LOOK.md	line 7	PLAN.md	exists at 5cf695e2
+kit/04-LOOK.md	line 30	references/approved/	exists at 5cf695e2
+kit/04-LOOK.md	line 30	research/motion-test/README.md	exists at 5cf695e2
+kit/04-LOOK.md	line 30	research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png	exists at 5cf695e2
+kit/04-LOOK.md	line 30	research/blender/AFTER-THE-TEST.md	exists at 5cf695e2
+kit/04-LOOK.md	line 61	game-plan/LEAD-RULINGS.md	exists at 5cf695e2
+kit/04-LOOK.md	line 101	kit/06-ASSETS.md	laid by the lead
+kit/04-LOOK.md	line 103	references/approved/README.md	exists at 5cf695e2
+kit/04-LOOK.md	line 133	kit/shared/HOUSE-RULES.md	laid by the lead
+kit/04-LOOK.md	line 134	kit/shared/quality-bar.md	laid by the lead
+kit/04-LOOK.md	line 134	anchors/	named as missing: studio-workflow at 7921650 has no such folder
+kit/04-LOOK.md	line 134	kit/addenda/	laid by the lead
+kit/04-LOOK.md	line 134	kit/07-QUALITY-BAR.md	laid by the lead
+kit/04-LOOK.md	line 135	references/cache/	made by the build
+kit/04-LOOK.md	line 152	references/drafts/	exists at 5cf695e2
+kit/04-LOOK.md	line 158	references/SHEETS-PLAN.md	exists at 5cf695e2
+kit/04-LOOK.md	line 159	game-plan/BALANCE-feel.md	exists at 5cf695e2
+kit/04-LOOK.md	line 160	game-plan/GAME-PLAN-systems.md	exists at 5cf695e2
+kit/04-LOOK.md	line 160	game-plan/BALANCE-build.md	exists at 5cf695e2
+kit/04-LOOK.md	line 160	game-plan/ENEMIES-bosses.md	exists at 5cf695e2
+kit/04-LOOK.md	line 160	game-plan/boss-cards/	exists at 5cf695e2
+kit/04-LOOK.md	line 161	game-plan/GAME-PLAN-settings.md	exists at 5cf695e2
+kit/04-LOOK.md	line 161	game-plan/ENEMIES-behaviours.md	exists at 5cf695e2
+kit/04-LOOK.md	line 162	game-plan/ENEMIES-animation.md	exists at 5cf695e2
+kit/04-LOOK.md	line 163	game-plan/BALANCE-weapons.md	exists at 5cf695e2
+kit/04-LOOK.md	line 165	references/kit/	exists at 5cf695e2
+kit/04-LOOK.md	line 165	references/kit/KIT-PARTS.md	exists at 5cf695e2
+kit/04-LOOK.md	line 165	research/round7/compose/	exists at 5cf695e2
+kit/04-LOOK.md	line 165	game-plan/SCREENS-run.md	exists at 5cf695e2
+kit/04-LOOK.md	line 165	game-plan/SCREENS-menus.md	exists at 5cf695e2
+kit/04-LOOK.md	line 165	research/round7/compose/look/<module>/RULES.md	pattern; its folder exists at 5cf695e2
+kit/04-LOOK.md	line 165	game-plan/GAME-PLAN-text.md	exists at 5cf695e2
+kit/04-LOOK.md	line 169	references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 1672x941.png	exists at 5cf695e2
+kit/04-LOOK.md	line 169	references/drafts/round-2/Rougelite-Game - Round 2 Close Look - 1690x2470.jpg	exists at 5cf695e2
+kit/04-LOOK.md	line 171	game-plan/README.md	exists at 5cf695e2
+kit/04-LOOK.md	line 171	research/round2/visual_and_interface_bar.md	exists at 5cf695e2
+kit/04-LOOK.md	line 171	research/round5/	exists at 5cf695e2
+kit/04-LOOK.md	line 175	kit/PROGRESS.md	laid by the lead
+kit/04-LOOK.md	line 185	references/drafts/round-6/extra/ground/pair/	exists at 5cf695e2
+kit/04-LOOK.md	line 185	NOTE.md	a file name inside a folder the line names (see NAMES below)
+kit/04-LOOK.md	line 199	config/showcase.json	laid by the lead
+kit/04-LOOK.md	line 200	kit/05-ARCHITECTURE.md	laid by the lead
+kit/04-LOOK.md	line 225	kit/03-METHOD.md	laid by the lead
+kit/06-ASSETS.md	line 5	PLAN.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 9	references/approved/APPROVED.tsv	laid by the lead
+kit/06-ASSETS.md	line 9	research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png	exists at 5cf695e2
+kit/06-ASSETS.md	line 9	research/motion-test/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 9	references/approved/	exists at 5cf695e2
+kit/06-ASSETS.md	line 9	references/approved/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 10	references/approved/MANIFEST.sha256	laid by the lead
+kit/06-ASSETS.md	line 271	contact-sheet-1.jpg	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 271	contact-sheet-6.jpg	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	README.md	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	APPROVED.tsv	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	keys.json	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	SETTLED-DIFFERENCES.md	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	REJECTED.tsv	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 272	MANIFEST.sha256	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 275	game-plan/ENEMIES-behaviours.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 275	game-plan/GAME-PLAN-systems.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 279	references/approved/keys.json	laid by the lead
+kit/06-ASSETS.md	line 279	kit/PROGRESS.md	laid by the lead
+kit/06-ASSETS.md	line 280	public/assets/	made by the build
+kit/06-ASSETS.md	line 280	assets-src/<part>/	made by the build (pattern)
+kit/06-ASSETS.md	line 280	kit/03-METHOD.md	laid by the lead
+kit/06-ASSETS.md	line 281	references/drafts/	exists at 5cf695e2
+kit/06-ASSETS.md	line 282	references/	exists at 5cf695e2
+kit/06-ASSETS.md	line 282	AGENTS.md	laid by the lead
+kit/06-ASSETS.md	line 282	references/working/	made by the build
+kit/06-ASSETS.md	line 282	references/items/	made by the build
+kit/06-ASSETS.md	line 289	references/approved/SETTLED-DIFFERENCES.md	laid by the lead
+kit/06-ASSETS.md	line 293	game-plan/GAME-PLAN-text.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 302	game-plan/LEAD-RULINGS.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 303	game-plan/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 304	references/drafts/round-6/extra/ground/pair/	exists at 5cf695e2
+kit/06-ASSETS.md	line 304	NOTE.md	a file name inside a folder the line names (see NAMES below)
+kit/06-ASSETS.md	line 309	references/drafts/round-1/	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/drafts/round-7/	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/drafts/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/drafts/round-7/kit/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/SHEETS-PLAN.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/drafts/round-4/clean/	exists at 5cf695e2
+kit/06-ASSETS.md	line 309	references/REFERENCE-PLAN.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 310	references/kit/	exists at 5cf695e2
+kit/06-ASSETS.md	line 310	references/kit/KIT-PARTS.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 310	references/kit/kit_parts.json	exists at 5cf695e2
+kit/06-ASSETS.md	line 310	references/kit/parts/	exists at 5cf695e2
+kit/06-ASSETS.md	line 310	references/kit/parts/kit_parts_status.tsv	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/README.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/SCHEMA.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/list/	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/layouts/	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/gallery/	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/look/<module>/RULES.md	pattern; its folder exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/STAND-INS.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/KNOWN-ITEMS.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 311	research/round7/compose/KNOWN.tsv	exists at 5cf695e2
+kit/06-ASSETS.md	line 314	kit/07-QUALITY-BAR.md	laid by the lead
+kit/06-ASSETS.md	line 315	kit/shared/quality-bar.md	laid by the lead
+kit/06-ASSETS.md	line 316	kit/shared/HOUSE-RULES.md	laid by the lead
+kit/06-ASSETS.md	line 317	kit/00-README.md	laid by the lead
+kit/06-ASSETS.md	line 317	config/showcase.json	laid by the lead
+kit/06-ASSETS.md	line 317	kit/addenda/	laid by the lead
+kit/06-ASSETS.md	line 318	game-plan/GAME-PLAN-settings.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 319	kit/04-LOOK.md	laid by the lead
+kit/06-ASSETS.md	line 319	research/blender/	exists at 5cf695e2
+kit/06-ASSETS.md	line 319	references/approved/REJECTED.tsv	laid by the lead
+kit/06-ASSETS.md	line 323	ASSETS.md	made by the build
+kit/06-ASSETS.md	line 329	game-plan/STORES.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 334	audio/records/<cue-id>.md	made by the build (pattern)
+kit/06-ASSETS.md	line 335	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt	laid by the lead
+kit/06-ASSETS.md	line 335	game-plan/sound/MUSIC-PLAN.md	laid by the lead
+kit/06-ASSETS.md	line 335	game-plan/SOUND.md	laid by the lead
+kit/06-ASSETS.md	line 335	game-plan/sound/music.tsv	laid by the lead
+kit/06-ASSETS.md	line 337	audio/music/	made by the build
+kit/06-ASSETS.md	line 337	audio/	made by the build
+kit/06-ASSETS.md	line 337	kit/05-ARCHITECTURE.md	laid by the lead
+kit/06-ASSETS.md	line 337	audio/music/S001-land-1-borderland-keep.wav	made by the build
+kit/06-ASSETS.md	line 339	public/audio/	made by the build
+kit/06-ASSETS.md	line 345	audio/music/S001-land-1-borderland-keep-2.wav	made by the build
+kit/06-ASSETS.md	line 347	kit/shared/PERPLEXITY-FACTS.md	laid by the lead
+kit/06-ASSETS.md	line 359	assets-src/<part>/RECIPE.md	made by the build (pattern)
+kit/06-ASSETS.md	line 366	research/round7/compose/fonts/Vollkorn-wght.ttf	exists at 5cf695e2
+kit/06-ASSETS.md	line 366	research/round7/compose/fonts/Vollkorn-OFL.txt	exists at 5cf695e2
+kit/06-ASSETS.md	line 366	research/round7/compose/fonts/NotoSans-var.ttf	exists at 5cf695e2
+kit/06-ASSETS.md	line 366	research/round7/compose/fonts/NotoSans-OFL.txt	exists at 5cf695e2
+kit/06-ASSETS.md	line 366	research/round7/reports/typeface_judge/notes.md	exists at 5cf695e2
+kit/06-ASSETS.md	line 367	public/fonts/	made by the build
+kit/06-ASSETS.md	line 376	references/cache/	made by the build
+kit/06-ASSETS.md	line 384	out/work/	made by the build
+(The 172 names of approved pictures are not listed one by one; each is in the compiler's MANIFEST.sha256.)

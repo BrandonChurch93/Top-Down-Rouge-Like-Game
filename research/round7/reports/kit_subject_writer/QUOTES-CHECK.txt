@@ -1,0 +1,55 @@
+Quotes check. Every string between double quotation marks in out/kit/01-BRIEF.md, out/kit/02-SUBJECT.md against PLAN.md at 5cf695e2 (git show), or against HIS-DEC2-AFTERNOON.txt where the line cites it (KIT-15). Quotes: 54. Failures: 0.
+OK   out/kit/01-BRIEF.md:20 PLAN.md line 36 (found on 1 line(s)): a top down rogue light game tons of enemies coming at you in different
+OK   out/kit/01-BRIEF.md:21 PLAN.md line 37 (found on 1 line(s)): think vampire survivors or Survivor!.io
+OK   out/kit/01-BRIEF.md:22 PLAN.md line 39 (found on 1 line(s)): we should take both of those games smash them together take what's bes
+OK   out/kit/01-BRIEF.md:23 PLAN.md line 40 (found on 1 line(s)): The graphics should look better, it should have a bunch of levels, ene
+OK   out/kit/01-BRIEF.md:24 PLAN.md line 41 (found on 1 line(s)): you're like a night riding on a horse so there's like some mutations t
+OK   out/kit/01-BRIEF.md:25 PLAN.md line 159 (found on 1 line(s)): One thing that I am worried about this project is quality, user experi
+OK   out/kit/01-BRIEF.md:26 PLAN.md line 229 (found on 1 line(s)): What I want to convey you as I'm not trying to cheap out on this game 
+OK   out/kit/01-BRIEF.md:27 PLAN.md line 504 (found on 1 line(s)): Make sure if you have to make a decision you really think about it. Yo
+OK   out/kit/01-BRIEF.md:28 PLAN.md line 630 (found on 1 line(s)): going to give the user the funnest best experience and the highest qua
+OK   out/kit/01-BRIEF.md:29 PLAN.md line 259 (found on 1 line(s)): Let's just go with the painted game. I think that's totally fine!
+OK   out/kit/01-BRIEF.md:30 PLAN.md line 231 (found on 1 line(s)): I'm just firm that we have to get reference photos on the visuals befo
+OK   out/kit/01-BRIEF.md:31 PLAN.md line 46 (found on 1 line(s)): I want to be played in browser, but I'm also not opposed to turning it
+OK   out/kit/01-BRIEF.md:32 PLAN.md line 47 (found on 1 line(s)): This will still be a video showcase at the end where we showcasing the
+OK   out/kit/01-BRIEF.md:33 PLAN.md line 48 (found on 1 line(s)): I'd want it to be on both android and Apple stores.
+OK   out/kit/01-BRIEF.md:34 PLAN.md line 155 (found on 1 line(s)): I agree on the iPad. It should be addressed as a custom experience fro
+OK   out/kit/01-BRIEF.md:35 PLAN.md line 156 (found on 1 line(s)): I agree let's just keep it free. I don't really expect to make a lot o
+OK   out/kit/01-BRIEF.md:36 PLAN.md line 859 (found on 2 line(s)): I think pretty much all the content we've come up with up to this poin
+OK   out/kit/01-BRIEF.md:37 PLAN.md line 832 (found on 2 line(s)): Make sure we include the App Store plan as well. Essentially once the 
+OK   out/kit/01-BRIEF.md:46 PLAN.md line 41 (found on 1 line(s)): you're like a night riding on a horse so there's like some mutations t
+OK   out/kit/01-BRIEF.md:48 PLAN.md line 159 (found on 1 line(s)): The graphics themselves have to look amazing much better than the typi
+OK   out/kit/01-BRIEF.md:48 PLAN.md line 159 (found on 1 line(s)): The player actually has to have fun at this.
+OK   out/kit/01-BRIEF.md:52 PLAN.md line 135 (found on 1 line(s)): Regarding the Safari version, that's really just for people checking o
+OK   out/kit/01-BRIEF.md:53 PLAN.md line 160 (found on 1 line(s)): They'll probably need to be multiple review steps on this one where I 
+OK   out/kit/01-BRIEF.md:53 PLAN.md line 140 (found on 1 line(s)): I agree with your phone orientation. We also need to consider iPad to 
+OK   out/kit/01-BRIEF.md:76 PLAN.md line 125 (found on 1 line(s)): I can use royalty, free music
+OK   out/kit/01-BRIEF.md:76 HIS-DEC2-AFTERNOON.txt line 11, under its heading of Dec 2, 2026, 2:03 PM MT, which the kit line types: I'll be supplying royalty, free music that is completely allowed for t
+OK   out/kit/01-BRIEF.md:78 PLAN.md line 1052 (found on 1 line(s)): Yes, there will be an 11 labs budget on this that needs to be detailed
+OK   out/kit/01-BRIEF.md:78 HIS-DEC2-AFTERNOON.txt line 8, under its heading of Dec 2, 2026, 2:00 PM MT, which the kit line types: Of course I'd want to do a test first with a few tokens to get out som
+OK   out/kit/01-BRIEF.md:97 PLAN.md line 963 (found on 1 line(s)): Let's go ahead and plan to add in those purchasable pages where users 
+OK   out/kit/01-BRIEF.md:118 PLAN.md line 259 (found on 1 line(s)): Let's just go with the painted game. I think that's totally fine!
+OK   out/kit/01-BRIEF.md:122 PLAN.md line 915 (found on 1 line(s)): how about after V one is finished and the showcase video has been appr
+OK   out/kit/02-SUBJECT.md:15 PLAN.md line 630 (found on 1 line(s)): go with your best recommendation. Just make sure you actually think it
+OK   out/kit/02-SUBJECT.md:17 PLAN.md line 124 (found on 1 line(s)): The overall look and feel of our game will be like medieval fantasy. I
+OK   out/kit/02-SUBJECT.md:19 PLAN.md line 526 (found on 1 line(s)): Pick the Recommended view size for the Round 5 run screens
+OK   out/kit/02-SUBJECT.md:81 PLAN.md line 221 (found on 1 line(s)): The horse should stop when you're no longer moving. You should be able
+OK   out/kit/02-SUBJECT.md:101 PLAN.md line 159 (found on 1 line(s)): The graphics themselves have to look amazing much better than the typi
+OK   out/kit/02-SUBJECT.md:112 PLAN.md line 226 (found on 1 line(s)): Yes, control controller is definitely supported!
+OK   out/kit/02-SUBJECT.md:170 PLAN.md line 677 (found on 1 line(s)): Regarding the rogue light game, I noticed that he's still looking at U
+OK   out/kit/02-SUBJECT.md:170 PLAN.md line 700 (found on 1 line(s)): It was a page with a bunch of assets with purple backgrounds, and some
+OK   out/kit/02-SUBJECT.md:171 PLAN.md line 449 (found on 1 line(s)): on iPhone it's a bit weird that the bosses health bar isn't centered i
+OK   out/kit/02-SUBJECT.md:172 PLAN.md line 305 (found on 1 line(s)): I like the resume button, but instead of New run I think we should hav
+OK   out/kit/02-SUBJECT.md:173 PLAN.md line 290 (found on 1 line(s)): I kinda wish they were like filled in though maybe not the same color 
+OK   out/kit/02-SUBJECT.md:174 PLAN.md line 725 (found on 1 line(s)): We should only do that for like elite and bosses or attacks aren't jus
+OK   out/kit/02-SUBJECT.md:175 PLAN.md line 309 (found on 1 line(s)): Deeds is a clever name for achievements, but I really think achievemen
+OK   out/kit/02-SUBJECT.md:176 PLAN.md line 433 (found on 1 line(s)): But we gotta rename those mutations. Everything is just something step
+OK   out/kit/02-SUBJECT.md:177 PLAN.md line 289 (found on 1 line(s)): Now, when we get to the effects, they're all pretty much lackluster. T
+OK   out/kit/02-SUBJECT.md:181 PLAN.md line 251 (found on 1 line(s)): as of right now, what he gave me a blender doesn't really look amazing
+OK   out/kit/02-SUBJECT.md:181 PLAN.md line 259 (found on 1 line(s)): Let's just go with the painted game. I think that's totally fine!
+OK   out/kit/02-SUBJECT.md:182 PLAN.md line 289 (found on 1 line(s)): Now, when we get to the effects, they're all pretty much lackluster. T
+OK   out/kit/02-SUBJECT.md:183 PLAN.md line 307 (found on 1 line(s)): The world map can definitely be better. I don't like the way it looks 
+OK   out/kit/02-SUBJECT.md:184 PLAN.md line 294 (found on 1 line(s)): I do have some major issues with the mutations themselves. They all se
+OK   out/kit/02-SUBJECT.md:185 PLAN.md line 17 (found on 1 line(s)): I think we can do a bit better than that!
+OK   out/kit/02-SUBJECT.md:186 PLAN.md line 306 (found on 1 line(s)): I feel like we should probably regenerate the menu. It definitely does
+OK   out/kit/02-SUBJECT.md:187 PLAN.md line 429 (found on 3 line(s)): can we do LA7 and LA8?

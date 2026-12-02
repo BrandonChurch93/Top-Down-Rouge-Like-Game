@@ -1,0 +1,10 @@
+QUOTES-CHECK of kit_look_writer, run at 2:45 PM MT, Wed Dec 2, 2026 (clock read by this script).
+Rule: every span between double quotation marks in out/kit/*.md is an exact substring of one line of PLAN.md at 5cf695e2 (git show, read at this run), and stands there inside double quotation marks. A span that PLAN.md does not hold must be an exact substring of one line of HIS-DEC2-AFTERNOON.txt (his messages of the afternoon of Dec 2, 2026, kept by Project Planner; ruling KIT-15), inside double quotation marks there, and the kit line must name that file by its path in the repo.
+PLAN.md blob: c664abfa313d2ca660d9ff0bd9b50600db6098bf
+HIS-DEC2-AFTERNOON.txt sha256: 14e364d9784ee1b1656c4ba4fb569ec4d24d0f901d9291c20ef3d68d40f0f216
+kit/04-LOOK.md: 85 quoted spans, 75 distinct, of them 0 from HIS-DEC2-AFTERNOON.txt
+kit/06-ASSETS.md: 33 quoted spans, 33 distinct, of them 2 from HIS-DEC2-AFTERNOON.txt
+Not his words, and not counted above: 1 span(s) that the template itself sets in double quotation marks, in a template line kept whole (ruling KIT-3, point 10):
+  kit/06-ASSETS.md line 328: For Brandon to decide
+Faults: 0
+RESULT: PASS

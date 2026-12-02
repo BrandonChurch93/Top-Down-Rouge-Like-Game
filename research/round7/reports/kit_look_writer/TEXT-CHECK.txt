@@ -1,0 +1,5 @@
+TEXT-CHECK of kit_look_writer, run at 2:45 PM MT, Wed Dec 2, 2026 (clock read by this script).
+rg -n "<FILL" out/ prints: nothing
+Outside his words (the spans between double quotation marks): no character outside printable ASCII except where the template itself has it with the same neighbours; no exclamation point; no em or en dash (they are outside ASCII, so the first test covers them).
+Faults: 0
+RESULT: PASS

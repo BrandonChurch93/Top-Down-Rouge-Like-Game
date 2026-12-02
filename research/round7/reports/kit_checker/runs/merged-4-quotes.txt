@@ -1,0 +1,21 @@
+md files: {'passages': 241, 'exact': 223, 'notin': 18}
+config hisWords: 10 exact: 10 not: []
+-- not an exact part of PLAN.md (read each):
+  AGENTS.md:5 "Which file wins"
+  AGENTS.md:34 "Never"
+  AGENTS.md:41 "Read first"
+  AGENTS.md:46 "Decisions made by the Builder"
+  AGENTS.md:71 "When a scene stops improving"
+  AGENTS.md:85 "The quality check"
+  AGENTS.md:87 "Quality check"
+  AGENTS.md:95 "Running jobs"
+  AGENTS.md:96 "Running agents"
+  AGENTS.md:124 "Latest pictures"
+  AGENTS.md:126 "Notes from Brandon"
+  AGENTS.md:130 "Workspace record"
+  kit/00-README.md:54 "Read first"
+  kit/06-ASSETS.md:328 "For Brandon to decide"
+  kit/08-BUILD-ORDER.md:15 "rounds ran out"
+  kit/08-BUILD-ORDER.md:127 "Look lock"
+  kit/08-BUILD-ORDER.md:132 "Look lock"
+  kit/08-BUILD-ORDER.md:137 "Look lock"

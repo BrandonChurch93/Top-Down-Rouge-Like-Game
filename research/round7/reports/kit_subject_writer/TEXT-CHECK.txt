@@ -1,0 +1,4 @@
+Text check on the text added to the template. Failures: 0.
+INFO out/kit/01-BRIEF.md: the five film sections of the template stand as one section, ## The showcase film (the task mail: one short section). Other template headings missing: []; kept headings in the template order: True
+INFO out/kit/01-BRIEF.md: template slots <FILL: 52 on 36 lines; left in my file: 0; template headings: 13, missing or out of order in my file: []
+INFO out/kit/02-SUBJECT.md: template slots <FILL: 45 on 28 lines; left in my file: 0; template headings: 11, missing or out of order in my file: []

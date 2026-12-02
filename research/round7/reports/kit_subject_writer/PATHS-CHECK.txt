@@ -1,0 +1,90 @@
+Paths check. Every code-marked path in out/kit/01-BRIEF.md, out/kit/02-SUBJECT.md: git -C /tmp/dk_integrate cat-file -e 5cf695e2:<path>. Paths: 89. Failures: 0.
+KIT   kit/02-SUBJECT.md  (a file of the kit; in the template: yes)
+OK    PLAN.md
+LAID  research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt  (not at 5cf695e2; laid by Project Planner with the kit, KIT-15; read here as /home/user/workspace/dk_decisions/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt)
+KIT   config/showcase.json  (a file of the kit; in the template: no, laid by the lead with the kit)
+OK    game-plan/README.md
+OK    game-plan/GAME-PLAN-systems.md
+KIT   kit/05-ARCHITECTURE.md  (a file of the kit; in the template: yes)
+KIT   AGENTS.md  (a file of the kit; in the template: yes)
+KIT   kit/08-BUILD-ORDER.md  (a file of the kit; in the template: yes)
+OK    game-plan/STORES.md
+KIT   kit/addenda/  (a file of the kit; in the template: yes)
+KIT   kit/shared/openers.md  (a file of the kit; in the template: no, laid by the lead with the kit)
+KIT   kit/shared/HOUSE-RULES.md  (a file of the kit; in the template: no, laid by the lead with the kit)
+OK    game-plan/BALANCE-feel.md
+OK    game-plan/LEAD-RULINGS.md
+KIT   kit/03-METHOD.md  (a file of the kit; in the template: yes)
+BUILD cut/MAP.json  (a path the build makes)
+BUILD cut/CUTLIST.json  (a path the build makes)
+BUILD cut/CUES.md  (a path the build makes)
+BUILD cut/SHOTS.md  (a path the build makes)
+LAID  game-plan/sound/MUSIC-PLAN.md  (not at 5cf695e2; KIT-19: laid by Project Planner with the sound commit; read here as /home/user/workspace/dk_decisions/round7/lead/music/MUSIC-PLAN.partner-v2.md, sha256 as the ruling gives it)
+KIT   kit/06-ASSETS.md  (a file of the kit; in the template: yes)
+LAID  game-plan/SOUND.md  (not at 5cf695e2; laid by Project Planner on Dec 2, 2026, after 5cf695e2, in the commit that plan.commit names; found in the lay of sound_plan_writer)
+LAID  game-plan/sound/music.tsv  (not at 5cf695e2; laid by Project Planner on Dec 2, 2026, after 5cf695e2, in the commit that plan.commit names; found in the lay of sound_plan_writer)
+KIT   kit/PROGRESS.md  (a file of the kit; in the template: yes)
+BUILD review/  (a path the build makes)
+OK    game-plan/PACKS.md
+KIT   kit/09-QA-GAUNTLET.md  (a file of the kit; in the template: yes)
+BUILD deliver/  (a path the build makes)
+OK    research/blender/AFTER-THE-TEST.md
+BUILD pipeline/OVERRIDES.tsv  (a path the build makes)
+KIT   kit/00-README.md  (a file of the kit; in the template: yes)
+OK    references/drafts/round-6/extra/ground/pair/
+OK    NOTE.md  (a bare name; checked as references/drafts/round-6/extra/ground/pair/NOTE.md)
+KIT   kit/01-BRIEF.md  (a file of the kit; in the template: yes)
+OK    game-plan/GAME-PLAN-settings.md
+KIT   kit/04-LOOK.md  (a file of the kit; in the template: yes)
+OK    references/kit/
+OK    game-plan/GAME-PLAN-exact-rules.md
+OK    game-plan/SCREENS-run.md
+OK    game-plan/ENEMIES-behaviours.md
+KIT   references/approved/  (laid by the lead with the kit from the approved list; not at 5cf695e2)
+OK    research/motion-test/README.md
+OK    game-plan/
+OK    references/SHEETS-PLAN.md
+OK    references/drafts/round-3/
+OK    references/drafts/round-6/
+OK    references/drafts/round-7/kit/
+OK    research/round7/compose/
+OK    game-plan/ENEMIES-rosters.md
+OK    game-plan/ENEMIES-bosses.md
+OK    game-plan/ENEMIES-elites.md
+OK    game-plan/boss-cards/LA1-borderland-keep.md
+OK    game-plan/boss-cards/LA2-blackwood-weald.md
+OK    game-plan/boss-cards/LA3-blighted-mire.md
+OK    game-plan/boss-cards/LA4-scorched-wastes.md
+OK    game-plan/boss-cards/LA5-frostpeak-pass.md
+OK    game-plan/boss-cards/LA6-ashen-citadel.md
+OK    game-plan/boss-cards/LA7-gloaming-glade.md
+OK    game-plan/boss-cards/LA8-dawnreach-terrace.md
+OK    game-plan/ENEMIES-lords.md
+OK    game-plan/ENEMIES-animation.md
+OK    game-plan/BALANCE.md
+OK    references/drafts/round-4/
+OK    references/drafts/round-5/
+OK    game-plan/BALANCE-build.md
+OK    game-plan/GAME-PLAN-text.md
+OK    game-plan/GAME-PLAN-catalogue.md
+OK    game-plan/BALANCE-weapons.md
+OK    game-plan/SCREENS-menus.md
+OK    game-plan/model/
+OK    research/round7/compose/README.md
+OK    research/round7/compose/SCHEMA.md
+OK    research/round7/compose/list/
+OK    research/round7/compose/list/SCREENS-run.md
+OK    research/round7/compose/list/SCREENS-menus.md
+OK    research/round7/compose/list/screens_run.json
+OK    research/round7/compose/list/screens_menus.json
+OK    research/round7/compose/layouts/<module>/  (a pattern; parent research/round7/compose/layouts and the sample research/round7/compose/layouts/pause/ checked)
+OK    research/round7/compose/layouts/LAYOUTS.tsv
+OK    research/round7/compose/look/<module>/RULES.md  (a pattern; parent research/round7/compose/look and the sample research/round7/compose/look/pause/RULES.md checked)
+OK    research/round7/compose/gallery/<module>/  (a pattern; parent research/round7/compose/gallery and the sample research/round7/compose/gallery/pause/ checked)
+OK    research/round7/compose/STAND-INS.md
+OK    research/round7/compose/KNOWN-ITEMS.md
+OK    game-plan/rulings/LR515.md
+KIT   kit/shared/quality-bar.md  (a file of the kit; in the template: no, laid by the lead with the kit)
+KIT   kit/07-QUALITY-BAR.md  (a file of the kit; in the template: yes)
+OK    references/drafts/
+KIT   references/approved/REJECTED.tsv  (laid by the lead with the kit from the approved list; not at 5cf695e2)

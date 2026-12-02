@@ -1,0 +1,760 @@
+# kc.py on snap/look-5
+files present: kit/04-LOOK.md, kit/06-ASSETS.md
+kit files absent: AGENTS.md, kit/00-README.md, kit/01-BRIEF.md, kit/02-SUBJECT.md, kit/03-METHOD.md, kit/05-ARCHITECTURE.md, kit/07-QUALITY-BAR.md, kit/08-BUILD-ORDER.md, kit/09-QA-GAUNTLET.md, kit/10-KICKOFF.md, kit/PROGRESS.md, kit/CLOCK.json, kit/addenda/README.md, config/showcase.json
+files outside the kit list: NOTES.md
+
+
+################ kit/04-LOOK.md (239 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 1
+  angle <module> at L[165]
+
+== 2. template: fixed lines gone or changed 6; slot lines whose fixed words changed 3; slot lines spread over lines 1; headings gone 5; lines added 151
+  T40 GONE: ## 6. Glow (films and 3D)
+       nearest L180: ## 4. The lens and camera (films and 3D)
+  T44 GONE: ## 7. Grain and banding (films and 3D)
+       nearest L180: ## 4. The lens and camera (films and 3D)
+  T48 GONE: ## 8. Samples (computed frames)
+  T50 GONE: - Each computed frame averages its tier's samples in `tiers`, jittered across pixel, lens, and shutter. Never lower `tiers.final` for speed; fix the technique instead.
+  T52 GONE: ## 9. Diagnostic views
+       nearest L207: ## 7. Diagnostic views
+  T63 GONE: ## 10. The ladder
+       nearest L220: ## 8. The ladder
+  T12 SLOT LINE CHANGED: - Hook: the first `<FILL: hook seconds>` seconds hold a phone viewer with sound off. (films only)
+       fixed words not found: - Hook: the first `
+       fixed words not found: ` seconds hold a phone viewer with sound off. (films only)
+  T32 SLOT LINE CHANGED: - Motion blur: shutter `<FILL: shutter degrees>` across frame samples. (films only)
+       fixed words not found: - Motion blur: shutter `
+       fixed words not found: ` across frame samples. (films only)
+  T42 SLOT LINE CHANGED: - Bloom only on truly bright sources (`<FILL: list sources>`). Never veil the subject or add decorative flares.
+       fixed words not found: - Bloom only on truly bright sources (`
+       fixed words not found: `). Never veil the subject or add decorative flares.
+  T36 slot line spread (fixed words all found): - Work in linear light with `<FILL: tone curve>` and a single grade across the project, locked on the look sample unit.
+  T40 HEADING GONE: ## 6. Glow (films and 3D)
+  T44 HEADING GONE: ## 7. Grain and banding (films and 3D)
+  T48 HEADING GONE: ## 8. Samples (computed frames)
+  T52 HEADING GONE: ## 9. Diagnostic views
+  T63 HEADING GONE: ## 10. The ladder
+  -- added lines:
+  +L7: Brandon's words, copied from `PLAN.md` at commit 5cf695e2, each with the date and the time `PLAN.md` gives. Times are Mountain Time, 2026. A reading of a dictated word stands in square brackets after the quote, as `PLAN.md` has it. Quotation marks in this file hold his words alone.
+  +L9: ### The bar against the two games he named
+  +L11: - Nov 27 (`PLAN.md`, `## What is built`; no time is given there): "think vampire survivors or Survivor!.io" and "we should take both of those games smash them together take what's best about both and improve upon everything"
+  +L12: - Nov 27, the same section: "The graphics should look better, it should have a bunch of levels, enemies should be really nice, spawning should be really good. The weapon should all look really good and actually be useful in game."
+  +L13: - Nov 27, about 4:43 PM: "One thing that I am worried about this project is quality, user experience, overall fun and enjoyment of playing the game, and balancing all of these have to be done extremely well. The user experience and the user interface has to be super tasteful and Modern and feel like a AAA video game. The graphics themselves have to look amazing much better than the typical games you see in this genre think like Diablo immortal and he look really good! The balancing has to be rig
+  +L14: - Nov 27, about 4:43 PM: "I don't really expect to make a lot of money on this game, but I think it will turn out really nice and premium, especially if we put in the work upfront."
+  +L15: - Nov 27, about 7:20 PM: "What I want to convey you as I'm not trying to cheap out on this game I actually wanna make a really good quality user experience if we can come up with something better than what our competitors did. I'm totally open to that but they're the baseline I don't wanna look at something and be like huh? Let's just do this to make it easier and simpler of a build."
+  +L16: - Nov 28, about 5:42 PM: "Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually." [in his great visually = and is great visually]
+  +L17: - Nov 30, about 12:30 AM: "Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality."
+  +L19: Readings of Project Planner in `PLAN.md`, not his words: the competitors are Vampire Survivors and Survivor.io, and following them is the floor and not the ceiling (the section of about 5:42 PM, Nov 28).
+  +L21: ### The painted look
+  +L23: - Nov 27, about 4:07 PM: "our rouge lite game has finished the over overall looking feel of the game and it's looking really good. I'm happy where it is." [rouge lite = roguelite; over overall looking feel = overall look and feel]
+  +L24: - Nov 27, about 4:07 PM: "The overall look and feel of our game will be like medieval fantasy. It'll be more of a mature game than for kids. kids are welcome to play it, but we're building it with a specific vision in mind that isn't this is a kids game"
+  +L25: - Nov 27, about 7:20 PM: "Darn, he sent me a couple videos. I approved the look of the videos." [he = the reference chat, most likely; the first word is unclear]
+  +L26: - Nov 27, in the reference chat, in answer to Motion Test 04 (`PLAN.md` gives the clip's delivery as 4:02 PM and no time for his reply): "These came out great. I love the look and feel I'm going to get with the project planner now"
+  +L27: - Nov 27, about 9:50 PM, after the Blender test: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't settled on what the look of the night should be in the enemies and so on or the areas, but just pointing that out, comparing the two side-by-side, painted does look better. Although blender did seem to run smoother, and I think the map and the enemies look better in blended, just not the main character" [a blender = in Blender; night = knight; blended = Blen
+  +L28: - Nov 27, about 10:15 PM: "Let's just go with the painted game. I think that's totally fine!"
+  +L30: Reading of Project Planner in `PLAN.md` (the end of the section of about 7:20 PM, Nov 27): the videos are the motion test clips, and the look he approved is read as ACE2 as seen in motion. His words approve the look in motion. He has named no still picture, so no still of the motion test is in `references/approved/`. The record of the motion test is `research/motion-test/README.md`, and the working picture of that look is the ACE2 still, `research/motion-test/results/Rougelite-Game - Motion Test
+  +L32: ### Reference pictures before anything is approved
+  +L34: - Nov 27, about 7:20 PM: "I'd also want a rough draft of what all of these should look like we should have character sheets with multiple different enemies on them all within our art style generated so we can take a look and approve"
+  +L35: - Nov 27, about 7:20 PM: "I think the same goes for the weapons and all the cosmetics going forward we need character sheets, and item sheets, so there's no guessing on what something looks like we already have the art style down so it shouldn't be a lot of work"
+  +L36: - Nov 27, about 7:20 PM: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+  +L38: ### Deaths and blood
+  +L40: - Nov 27, about 4:30 PM: "For the blood, I'm all for blood, but we don't have to have it there, especially if that changes the rating because of Gore as long as the deaths look cool they don't have to be super gory"
+  +L41: - Nov 27, about 4:43 PM: "I like your proposal on the death scary show by element" [the proposal: deaths shown by element, with a short fading blood spray, no pools, no dismemberment, and a blood setting]
+  +L43: ### The enemies, the lands and the attacks
+  +L45: - Nov 28, about 12:50 PM, on Round 3: "All the enemies look really good, as well as the land areas"
+  +L46: - Nov 28, about 12:50 PM, on Round 3: "The first views look really good, but it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes," [first views = finished views; Faye = fae. The message ends there, mid-sentence]
+  +L47: - Nov 28, about 5:20 PM, on Round 4: "Here's my feedback on the latest reply from the rogue lite game: UI17-1, m014-2 can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [m014-2 = MO14-2; bosse = bosses]
+  +L48: - Nov 28, about 5:20 PM: "Another big aspect of this game are the enemies, and we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress. Those are things. I think we should definitely plan for especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined an
+  +L50: ### The weapons and the effects
+  +L52: - Nov 28, about 12:50 PM, on Round 3: "After reviewing the weapons, I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool however, the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super powerful evolved weapon when you look at the icon."
+  +L53: - Nov 28, about 12:50 PM, on Round 3: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better."
+  +L54: - Nov 28, about 5:20 PM, on Round 4: "All the new effects, mutations look great to me! But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore. You just rename them to whatever makes sense and is appropriate for what the effect is and what brings it on"
+  +L56: ### The danger marks
+  +L58: - Nov 28, about 12:50 PM: "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent, and then we could have like an animated arrow like pointing direction the attacks gonna go or like an animated cylinder or someth
+  +L59: - Nov 30, about 2:15 PM: "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either 
+  +L61: How Project Planner reads the words of Nov 30 is ruling LR467 in `game-plan/LEAD-RULINGS.md`; the reading is not his.
+  +L63: ### The knight, the mount and its mutations
+  +L65: - Nov 27 (`PLAN.md`, `## What is built`): "you're like a night riding on a horse so there's like some mutations that could affect the horse maybe turning it into a different type of animal or shooting out stuff as well. I think that would be a really cool fun idea." [night = knight]
+  +L66: - Nov 27, about 4:43 PM: "if you choose like a fire spell, for example it changes the way your mouth looks, but it also could leave a small stream of fire behind your mouth that enemies can walk through and take damage. That's just an example as a lot of different things that we can do here to stack mutations on top of one another." [mouth = mount]
+  +L67: - Nov 28, about 12:50 PM: "For the night, my favorite is KN1-1" [night = knight]
+  +L68: - Nov 28, about 12:50 PM: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3"
+  +L69: - Nov 28, about 12:50 PM, on Round 3: "I do have some major issues with the mutations themselves. They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet for example, lightning can change the color of the hair of the horse on its main tail to white or yellow with like blue lightning coming around it. I do like the idea of fire being on the feet though, and leaving like a trail behind them when they run, we should 
+  +L71: His later words on the mutations of Round 4 are under The weapons and the effects, above.
+  +L73: ### Armour and dyes
+  +L75: - Nov 28, about 12:50 PM: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch. Why don't we double the number of dies we have here. Let's also add in three really unique color combinations like something like galaxy or multicolored one that's like Dedric looking." [dice, dies = dyes; Dedric = Daedric, the black armour with glowing red seams of th
+  +L77: ### The interface
+  +L79: - Nov 27, about 4:30 PM: "We also need to consider iPad to me being someone who owns a phone, an iPad, and a computer. I only play mobile games on iPad and I feel like a lot of people will be in the same boat."
+  +L80: - Nov 27, about 4:43 PM: "I agree on the iPad. It should be addressed as a custom experience from the start."
+  +L81: - Nov 27, about 7:20 PM: "I like the chest screen on vampire Survivor it's super polished. It does give you one reroll chance I think or maybe that's a perk you can add in." [vampire Survivor = Vampire Survivors]
+  +L82: - Nov 28, about 12:50 PM: "For the user interface, it's kind of a tie for me between UI1-1 and UI1-2 they both look really good! Which one do you think would max the vibe of our game a bit more?" [max = match]
+  +L83: - Nov 28, about 12:50 PM: "For the hood, my favorite is definitely UI2-1" [hood = HUD]
+  +L84: - Nov 28, about 12:50 PM: "For the level up screen, I like UI3-1 the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivors is a great job at this. Their chest opening is like super nice feeling in the animation. Looks great. I should be the same. The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together and you g
+  +L85: - Nov 28, about 12:50 PM: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set
+  +L86: - Nov 28, about 12:50 PM: "The load out screen looks great. I don't really have any complaints there."
+  +L87: - Nov 28, about 12:50 PM: "I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats." [Kodak = Codex; a armory of beastiary = an Armoury and a Bestiary; the beast to hell = the Bestiary to hold; slaying = slain]
+  +L88: - Nov 28, about 12:50 PM: "Stable cosmetics, and outfitter look really good."
+  +L89: - Nov 28, about 2:33 PM: "UI9-4 is my pick for the icon"
+  +L90: - Nov 28, about 2:33 PM: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?"
+  +L91: - Nov 28, about 5:20 PM: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog"
+  +L92: - Nov 28, about 5:20 PM: "The new treasure screens look great and the evolve cards"
+  +L93: - Nov 28, about 5:20 PM: "For the store, I might prefer a layout B"
+  +L94: - Nov 28, about 5:20 PM: "Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there." [the heights = the HUDs, UI18-1 on an iPad and UI18-2 on an upright phone]
+  +L95: - Nov 28, about 5:20 PM: "We just need to make sure these screens are accounting for the actual plan for the game."
+  +L97: The left and the right of his words of about 2:33 PM are `UI1-1` and `UI1-2` (reading of Project Planner in `PLAN.md`, that section). The interface kit he then picked is `UI17-1` (his words of about 5:20 PM, under The enemies, the lands and the attacks, above).
+  +L99: ### The approved pictures
+  +L101: His words on each group, and the keys they cover. The file of each key, what each shows and how the folder is checked: `kit/06-ASSETS.md`, The approved images. `PLAN.md` calls these his picks; the rule by which they stand in `references/approved/` is a PROPOSAL of Project Planner (`kit/06-ASSETS.md`).
+  +L103: In this table the square brackets also name the keys a group covers. Where `PLAN.md` names no code, the keys are the reading of Project Planner of Dec 2, 2026 (`references/approved/README.md`, The rule), and Brandon's to change.
+  +L105: | What | Keys | His words | Said |
+  +L106: | --- | --- | --- | --- |
+  +L107: | The knight (1) | `KN1-1` | "For the night, my favorite is KN1-1" [night = knight] | Nov 28, about 12:50 PM |
+  +L108: | Seven mounts (7) | `MO1-1` (to confirm), `MO4-1`, `MO5-3`, `MO7-1`, `MO9-3`, `MO2-2`, `MO12-3` | "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] | Nov 28, about 12:50 PM |
+  +L109: | The drake in red and the interface kit (2) | `MO14-2`, `UI17-1` | "UI17-1, m014-2 can we do LA7 and LA8?" [m014-2 = `MO14-2`] | Nov 28, about 5:20 PM |
+  +L110: | The enemies and the first six lands (33) | `EN1` to `EN27`, `LA1` to `LA6` | "All the enemies look really good, as well as the land areas" [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `LA6`] | Nov 28, about 12:50 PM |
+  +L111: | Two more lands (2) | `LA7`, `LA8` | "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses] | Nov 28, about 5:20 PM |
+  +L112: | The finished game views (6) | `SC1` to `SC6` | "The first views look really good" [first views = finished views, `SC1` to `SC6`] | Nov 28, about 12:50 PM |
+  +L113: | Armour sets and dyes (4) | `CO1`, `CO2`, `CO3`, `CO4` | "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch." [dice = dyes; the armour sets are on `CO1` and `CO2`, the dyes on `CO3` and `CO4`] | Nov 28, about 12:50 PM |
+  +L114: | The effects, the deaths, the danger marks and the mutations of Round 4 (88) | every picture of `FX4`, `FX5`, `FX6`, `FX7` and of `MU5` to `MU10` | "All the new effects, mutations look great to me!" [the new effects = `FX4` to `FX7`; the mutations = `MU5` to `MU10`] | Nov 28, about 5:20 PM |
+  +L115: | The HUD (1) | `UI2-1` | "For the hood, my favorite is definitely UI2-1" [hood = HUD] | Nov 28, about 12:50 PM |
+  +L116: | The HUD on the iPad and on the upright phone (2) | `UI18-1`, `UI18-2` | "Both the heights look good to me" [the heights = the HUDs, `UI18-1` and `UI18-2`] | Nov 28, about 5:20 PM |
+  +L117: | The Level up screen (1) | `UI3-1` | "For the level up screen, I like UI3-1" | Nov 28, about 12:50 PM |
+  +L118: | The main menu (1) | `UI5-1` | "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here." | Nov 28, about 12:50 PM |
+  +L119: | The Loadout screen (1) | `UI6-2` | "The load out screen looks great. I don't really have any complaints there." [the loadout screen is `UI6-2`] | Nov 28, about 12:50 PM |
+  +L120: | The Stable and the Outfitter (2) | `UI8-1`, `UI8-2` | "Stable cosmetics, and outfitter look really good." [the Stable is `UI8-1`, the Outfitter is `UI8-2`] | Nov 28, about 12:50 PM |
+  +L121: | The world map (1) | `UI12-1` | "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog" | Nov 28, about 5:20 PM |
+  +L122: | The chest opening, the evolution and the fusion (19) | every picture of `UI13` and `UI14` | "The new treasure screens look great and the evolve cards" [the new treasure screens = `UI13`; the evolve cards = `UI14`] | Nov 28, about 5:20 PM |
+  +L123: | The app icon (1) | `UI9-4` | "UI9-4 is my pick for the icon" | Nov 28, about 2:33 PM |
+  +L125: - 172 pictures in all. Nothing of Rounds 5, 6 and 7 is approved.
+  +L126: - The working pictures (every picture of Rounds 5, 6 and 7, everything of Rounds 1 to 4 that he did not name, the interface kit and the composed screens) are what a part is built from. They are shown to him in statuses and at the play reviews and are not critic targets until he approves them. Where a working picture and an approved picture of the same thing differ in look, the approved one wins (`kit/06-ASSETS.md`, Generated and working pictures).
+  +L127: - The settled differences are his alone. There are 8, each in his words in `kit/06-ASSETS.md`, Settled differences, by its id in config: `title`, `phone-boss-bar`, `main-menu`, `danger-marks-filled`, `which-attacks-get-a-mark`, `achievements`, `round3-effects`, `mutation-names`. On those points his words hold and the picture is not copied.
+  +L128: - The rejected directions are under Never, below.
+  +L130: ### What the bar means for the build
+  +L134: - The comparison sets are missing. `kit/shared/quality-bar.md`, rule 28, puts the comparison pictures in `anchors/` of the studio-workflow repo. MEASURED, Dec 2, 2026, by Project Planner: that repo at commit f3d58b2 has no `anchors/` folder. `kit/07-QUALITY-BAR.md` has the Builder ask Partner for the two sets in one line at Phase 0. Until they arrive the Builder uses rule 35 and Brandon's eye, as rule 37 says. The project's own bar is his words above and the approved pictures.
+  +L135: - The two games he named are the baseline in his words. Pictures of them are study references only: kept in `references/cache/`, never committed, never shipped (`kit/06-ASSETS.md`, Third-party files).
+  +L137: - The knight made in Blender. Nov 27, about 9:50 PM: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't settled on what the look of the night should be in the enemies and so on or the areas, but just pointing that out, comparing the two side-by-side, painted does look better." [a blender = in Blender; night = knight] Reading of Project Planner in `PLAN.md`: he judged the test's knight. He then chose the painted game (above).
+  +L138: - A game for children. Nov 27, about 4:07 PM: "It'll be more of a mature game than for kids. kids are welcome to play it, but we're building it with a specific vision in mind that isn't this is a kids game"
+  +L139: - Gore for its own sake. Nov 27, about 4:30 PM: "as long as the deaths look cool they don't have to be super gory"
+  +L140: - Effects as Round 3 drew them (`FX1`, `FX2`, and the effects on the finished views `SC1` to `SC6`). Nov 28, about 12:50 PM: "they're all pretty much lackluster. They need to look a lot better."
+  +L141: - An evolved weapon whose icon hardly changes. Nov 28, about 12:50 PM: "the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super powerful evolved weapon when you look at the icon."
+  +L142: - Mutations that all sit at the mount's feet, as Round 3 drew them (`MU1` to `MU4`). Nov 28, about 12:50 PM: "They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet"
+  +L143: - The world map as Round 3 drew it (`UI6-1`). Nov 28, about 12:50 PM: "The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that."
+  +L144: - The menu he asked to have made again. Nov 28, about 12:50 PM: "I feel like we should probably regenerate the menu. It definitely doesn't look as good as the main menu screen." Reading of Project Planner in `PLAN.md`: `UI5-4`, the pause menu, the results and the upgrades as three plain panels; the other reading is `UI5-2`.
+  +L145: - A danger mark on every enemy's attack. Nov 30, about 2:15 PM: "I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen."
+  +L146: - The easy way where it costs quality. Nov 27, about 7:20 PM: "I don't wanna look at something and be like huh? Let's just do this to make it easier and simpler of a build."
+  +L147: - The two first names, Steedshift and Hoofstorm (`PLAN.md`, `## Name`, which gives no date for his answer; the names were offered on Nov 27): "I think we can do a bit better than that!" The name is Dusk Knight.
+  +L148: - The evolution screen as Round 3 drew it (`UI4-2`). Nov 28, about 12:50 PM: "The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together"
+  +L149: - Either of the two first interface kits by itself (`UI1-1`, `UI1-2`). Nov 28, about 2:33 PM: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?" The interface kit he then named is `UI17-1`.
+  +L150: - A danger mark with no fill, as Round 3 drew them (`FX3`). Nov 28, about 12:50 PM: "I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color"
+  +L151: - The land `LA9`, not taken. Nov 28, about 5:20 PM, he asked for two of the three candidates: "can we do LA7 and LA8?" Reading of Project Planner in `PLAN.md`: `LA9`, which mixed the two, is not taken.
+  +L152: - The pictures these lines name stay in `references/drafts/` as the record. None is passed in as a look reference and none is a critic target (`kit/06-ASSETS.md`, Generated and working pictures).
+  +L156: The plan settles the look in words in these places. This file points to them and does not copy them. The order below is a PROPOSAL of Project Planner; Brandon has not ranked them.
+  +L158: - The look in motion he approved, read as ACE2: `research/motion-test/README.md` (what ACE2 is, and what the test did not include) and `references/SHEETS-PLAN.md`, section 2, Keeping Every Sheet in the Approved Look (the three style pictures and what each controls). What gives it away: a new style that none of those pictures shows, or a figure that looks made in another tool than its neighbours.
+  +L159: - A crowd that still reads at game size. STATED, `PLAN.md`, `## The look`: reviewers hold against Vampire Survivors that a crowded screen gets hard to read, and against Survivor.io that enemies and projectiles are very small. The plan's answer: body sizes and the play view in `game-plan/BALANCE-feel.md`, sections 1 and 4; one coded outline pair and a contact shadow on every body and the rider (LR323; `game-plan/BALANCE-feel.md`, Mounted rider edge and contact shadow, and Enemy body edge and cont
+  +L160: - Effects that are strong, by element. His words of Nov 28 on Round 3 and on Round 4 are in section 1. The statuses: `game-plan/GAME-PLAN-systems.md`, Status effects, and `game-plan/BALANCE-build.md`, Statuses and crowd control. Deaths by element: `game-plan/GAME-PLAN-systems.md` (the line on tone) and the death lines of `game-plan/ENEMIES-bosses.md` and `game-plan/boss-cards/`. What gives it away: an effect that reads as the Round 3 sheets did.
+  +L161: - Danger marks painted as he described and only where he said. How a mark is painted: `game-plan/GAME-PLAN-settings.md`, section 3, Danger marks in colour (the three colour sets under `danger_mark_palette`, the non-colour rule, the painted footprint under `mark_paint_outset_L`). Which attacks carry one: `game-plan/ENEMIES-behaviours.md`, `Show the area first`, with LR467 and the setting `regular_mark_min_travel_L`. What gives it away: marks all over the floor, or a mark that is an outline with n
+  +L162: - Enemies whose attacks look as their cards say. How a card becomes a moving attack: `game-plan/ENEMIES-animation.md`. The strips `AT1` to `AT92` are pose references only; where a strip and its card differ, the card wins (that file, section 1). What gives it away: an attack with no wind-up to read, or a body that slides between poses.
+  +L163: - Weapons that look good and feel powerful as they grow. `game-plan/BALANCE-weapons.md` for each weapon, evolved form and fusion; his words on the evolved icons are in section 1. What gives it away: an evolved form that looks like its base.
+  +L164: - A mount that changes as the run goes. The mutation lines, their stages and where each sits on the mount: `game-plan/GAME-PLAN-systems.md`, section 7, Mount mutations, and `game-plan/BALANCE-build.md`, Mount mutations. Whether a mount shows every line or at most three is open (`PLAN.md`, `## Open, for Brandon`). What gives it away: every mutation at the feet.
+  +L165: - An interface that feels like one painted set. The interface kit he picked, `UI17-1`, painted again part by part in `references/kit/` (`references/kit/KIT-PARTS.md`). Arrangement comes from the composed layouts (`research/round7/compose/`), which govern it (LR231; each screen section of `game-plan/SCREENS-run.md` and `game-plan/SCREENS-menus.md`). The look rules of each screen: `research/round7/compose/look/<module>/RULES.md`. Every word a player reads is set by code from `game-plan/GAME-PLAN-t
+  +L166: - The chest opening and the evolution feel animated. His words of Nov 28 are in section 1. The moments of each: `game-plan/SCREENS-run.md`, the Chest and Evolution screens. What Reduce Motion changes: `game-plan/GAME-PLAN-settings.md`, section 2. What gives it away: a still card where two things should be seen forming into one.
+  +L167: - The world map with the levels not yet opened under fog. His pick is Idea A, `UI12-1`. `game-plan/SCREENS-menus.md`, World map. The direction of its second row on the iPad and the computer is open for him (`PLAN.md`, `## Open, for Brandon`).
+  +L168: - The tone: medieval fantasy, mature, deaths that look cool without gore (section 1). The blood setting is `blood_effects` (`game-plan/GAME-PLAN-settings.md`, section 1).
+  +L169: - Study pictures in `references/drafts/` that the plan names as controls of style (`references/SHEETS-PLAN.md`, section 2): `references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 1672x941.png` (how figures are drawn), `research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png` (the brightness of the world, the light and the shadows), `references/drafts/round-2/Rougelite-Game - Round 2 Close Look - 1690x2470.jpg` (the knight's proportions and tri
+  +L171: No one file of the plan owns the look. `game-plan/README.md`, The files, names the owner of each part, and the research file `research/round2/visual_and_interface_bar.md` is a record of proposals from before the reference rounds, not the plan: `references/SHEETS-PLAN.md`, section 3, says that its option labels were replaced and never drawn. `research/round5/` holds reviewers' reports and no file on the look.
+  +L178: - The measure that goes with it: a body's edge against its floor, `game-plan/BALANCE-feel.md`, Mounted rider edge and contact shadow, the line Pass number. A shadow grounds a body; it does not stand in for the edge (that section).
+  +L182: The game has no lens. It is drawn from above, and what the template asks here reads for a game as its view and its camera.
+  +L185: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230, `game-plan/LEAD-RULINGS.md`). The land paintings `LA1` to `LA8` are approved for colour, materials and props, and their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his words of Nov 30, about 12:30 AM: "Keep working with the rogue light game chat any d
+  +L190: - Work in linear light with `the curve the Builder sets at the look sample and logs; the plan states none` and a single grade across the project, locked on the look sample unit. PROPOSAL of Project Planner: for this painted game what holds is one grade across the project, locked on the look sample. Whether the light, the marks and the effects blend in linear light or in the colour space of the pictures themselves is the Builder's to measure at the look sample, beside the approved pictures, and t
+  +L193: - The colours the plan fixes by name, each in its file and not typed here: the danger-mark colour sets (`game-plan/GAME-PLAN-settings.md`, section 3, Three danger-mark colour sets), which no weapon, body, prop, mutation or panel may use (the same section, Non-colour rule, with its body test), and the coded edge and shadow colours (`game-plan/BALANCE-feel.md`, section 4).
+  +L195: ## 6. The film
+  +L197: The template's film parts of this file are one section here: the hook, the lens of a film camera, motion blur, Glow, Grain and banding, and Samples (computed frames).
+  +L199: - Not stated by Brandon. He has given no track, no length, no cut list and no prompt text for the showcase film. Each of these is settled with him by Project Planner in a film addendum (`kit/addenda/`) before Phase 6 records anything. No hook time, shutter, glow list, grain amount or sample count is set here, and `tiers` in `config/showcase.json` stays empty until then.
+  +L200: - What holds from the start: every film frame is computed from the game itself in `capture` mode, from a replay of a logged run (`kit/05-ARCHITECTURE.md`). Nothing is a screen recording or the work of a video model. So the look of the film is the look of the game.
+  +L201: - What also holds from the start, for the game's own pictures and for the film alike, in the template's words:
+  +L202: - Never veil the subject or add decorative flares.
+  +L204: - Never lower `tiers.final` for speed; fix the technique instead. `tiers.final` is set by the film addendum.
+  +L205: - Skills, each loaded when its time comes: `film-finish` before any full render or delivery, `beat-sync` when his track is supplied, `film-sound` before any generated or mixed audio, `synthetic-query-typing` for the prompt opening of the With Prompt cut.
+  +L207: ## 7. Diagnostic views
+  +L216: | `marks`, `hits`, `light`, `edges`, `windows` | Danger marks alone at their painted footprints; the cards' hit shapes over them; the light pass alone; the coded outline pair and the contact shadows alone; the layout and the scale the window rule (LR515) picked for this window, with the hit rectangles |
+  +L218: How the template's views read for a painted, flat game (PROPOSAL of Project Planner; the Builder may add or rename a view and logs why): `albedo` is the painted pictures before the light pass, the coded edges and the shadows; `normals` is not used, because the plan has no normal maps (STATED, `research/motion-test/README.md`: the test lit its figures as flat cards); `depth` is the draw order from the floor up, since nothing has a distance from a camera.
+  +L220: ## 8. The ladder
+  +L229: Symptoms he has named himself. Each is in his words in section 1; a view that shows one is not finished.
+  +L231: - The effects look as the Round 3 sheets did.
+  +L232: - An evolved weapon's icon hardly changes from its base.
+  +L233: - Every mutation sits at the mount's feet.
+  +L234: - A danger mark is an outline with no fill, or does not move to show what is coming.
+  +L235: - Ground marks under every enemy, so that the screen is a mess.
+  +L236: - The chest opening or the evolution does not feel animated.
+  +L237: - On the upright phone the boss's health bar is pushed to the left against the weapons.
+  +L238: - A screen shows something the plan for the game does not hold.
+
+== 3. quotation marks: {'HIS': 70, 'HIS?': 15}
+  L11 HIS ok: "think vampire survivors or Survivor!.io" <- PLAN 37 [What is built]
+  L11 HIS ok: "we should take both of those games smash them together take what's best about both and imp" <- PLAN 39 [What is built]
+  L12 HIS ok: "The graphics should look better, it should have a bunch of levels, enemies should be reall" <- PLAN 40 [What is built]
+  L13 HIS ok: "One thing that I am worried about this project is quality, user experience, overall fun an" <- PLAN 159 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L14 HIS ok: "I don't really expect to make a lot of money on this game, but I think it will turn out re" <- PLAN 156 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L15 HIS ok: "What I want to convey you as I'm not trying to cheap out on this game I actually wanna mak" <- PLAN 229 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L16 HIS ok: "Make sure if you have to make a decision you really think about it. You do research and do" <- PLAN 504 [Brandon's words of about 5:42 PM MT, Nov 28, 2026]
+  L17 HIS ok: "Remember the easiest fastest option isn’t always the best. We really need to think what’s " <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+  L23 HIS ok: "our rouge lite game has finished the over overall looking feel of the game and it's lookin" <- PLAN 123 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+  L24 HIS ok: "The overall look and feel of our game will be like medieval fantasy. It'll be more of a ma" <- PLAN 124 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+  L25 HIS ok: "Darn, he sent me a couple videos. I approved the look of the videos." <- PLAN 225 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L26 HIS?: "These came out great. I love the look and feel I'm going to get with the project planner now" :: TIME DIFFERS: line has ['4:02 PM'], PLAN section ["Brandon's answers of about 7:20 PM MT, Nov 27, 2026"]
+       PLAN: [(244, "Brandon's answers of about 7:20 PM MT, Nov 27, 2026")]
+  L27 HIS ok: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't " <- PLAN 251 [Brandon's words of about 9:50 PM MT, Nov 27, 2026]
+  L28 HIS ok: "Let's just go with the painted game. I think that's totally fine!" <- PLAN 259 [Brandon's words of about 10:15 PM MT, Nov 27, 2026]
+  L34 HIS ok: "I'd also want a rough draft of what all of these should look like we should have character" <- PLAN 217 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L35 HIS ok: "I think the same goes for the weapons and all the cosmetics going forward we need characte" <- PLAN 218 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L36 HIS ok: "I'm just firm that we have to get reference photos on the visuals before we approve them a" <- PLAN 231 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L40 HIS ok: "For the blood, I'm all for blood, but we don't have to have it there, especially if that c" <- PLAN 141 [Brandon's answers of about 4:30 PM MT, Nov 27, 2026]
+  L41 HIS ok: "I like your proposal on the death scary show by element" <- PLAN 157 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L45 HIS ok: "All the enemies look really good, as well as the land areas" <- PLAN 81 [Counts]
+  L46 HIS ok: "The first views look really good, but it does kinda make me wish we had another environmen" <- PLAN 313 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L47 HIS ok: "Here's my feedback on the latest reply from the rogue lite game: UI17-1, m014-2 can we do " <- PLAN 429 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L48 HIS ok: "Another big aspect of this game are the enemies, and we have yet to find what all the enem" <- PLAN 457 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L52 HIS ok: "After reviewing the weapons, I don't really have an issue with like the evolved forms atta" <- PLAN 288 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L53 HIS ok: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a l" <- PLAN 289 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L54 HIS ok: "All the new effects, mutations look great to me! But we gotta rename those mutations. Ever" <- PLAN 433 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L58 HIS ok: "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish" <- PLAN 290 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L59 HIS ok: "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enem" <- PLAN 725 [Brandon's words of about 2:15 PM MT, Nov 30, 2026]
+  L65 HIS ok: "you're like a night riding on a horse so there's like some mutations that could affect the" <- PLAN 41 [What is built]
+  L66 HIS ok: "if you choose like a fire spell, for example it changes the way your mouth looks, but it a" <- PLAN 154 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L67 HIS ok: "For the night, my favorite is KN1-1" <- PLAN 282 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L68 HIS ok: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" <- PLAN 283 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L69 HIS ok: "I do have some major issues with the mutations themselves. They all seem to be related to " <- PLAN 294 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L75 HIS ok: "For the armor cosmetics that you picked out all of these look great I love if we could act" <- PLAN 298 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L79 HIS ok: "We also need to consider iPad to me being someone who owns a phone, an iPad, and a compute" <- PLAN 140 [Brandon's answers of about 4:30 PM MT, Nov 27, 2026]
+  L80 HIS ok: "I agree on the iPad. It should be addressed as a custom experience from the start." <- PLAN 155 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L81 HIS ok: "I like the chest screen on vampire Survivor it's super polished. It does give you one rero" <- PLAN 222 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L82 HIS ok: "For the user interface, it's kind of a tie for me between UI1-1 and UI1-2 they both look r" <- PLAN 302 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L83 HIS ok: "For the hood, my favorite is definitely UI2-1" <- PLAN 303 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L84 HIS ok: "For the level up screen, I like UI3-1 the opening in the chest and the evolution screens l" <- PLAN 304 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L85 HIS ok: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give yo" <- PLAN 305 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L86 HIS ok: "The load out screen looks great. I don't really have any complaints there." <- PLAN 308 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L87 HIS?: "I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats." :: READING [Kodak = Codex; a armory of beastiary = an Armoury and a Bestiary; the beast to hell = the Bestiary to hold; slaying = slain] not word for word in PLAN brackets (parts found)
+       PLAN: [(309, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L88 HIS ok: "Stable cosmetics, and outfitter look really good." <- PLAN 309 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L89 HIS ok: "UI9-4 is my pick for the icon" <- PLAN 357 [Brandon's words of about 2:33 PM MT, Nov 28, 2026]
+  L90 HIS ok: "We should have him generate a new UI kit. The one on the left looks better color wise, but" <- PLAN 358 [Brandon's words of about 2:33 PM MT, Nov 28, 2026]
+  L91 HIS ok: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you" <- PLAN 437 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L92 HIS ok: "The new treasure screens look great and the evolve cards" <- PLAN 441 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L93 HIS ok: "For the store, I might prefer a layout B" <- PLAN 445 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L94 HIS ok: "Both the heights look good to me, but on iPhone it's a bit weird that the bosses health ba" <- PLAN 449 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L95 HIS ok: "We just need to make sure these screens are accounting for the actual plan for the game." <- PLAN 453 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L107 HIS ok: "For the night, my favorite is KN1-1" <- PLAN 282 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L108 HIS?: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" :: READING [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(283, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L109 HIS?: "UI17-1, m014-2 can we do LA7 and LA8?" :: READING [m014-2 = `MO14-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(429, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L110 HIS?: "All the enemies look really good, as well as the land areas" :: READING [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `LA6`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(81, 'Counts'), (284, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L111 HIS?: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" :: READING [bosse = bosses] not word for word in PLAN brackets (parts found)
+       PLAN: [(429, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L112 HIS?: "The first views look really good" :: READING [first views = finished views, `SC1` to `SC6`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(313, "Brandon's words of about 12:50 PM MT, Nov 28, 2026"), (1116, 'Open, for Brandon')]
+  L113 HIS?: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch." :: READING [dice = dyes; the armour sets are on `CO1` and `CO2`, the dyes on `CO3` and `CO4`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(298, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L114 HIS?: "All the new effects, mutations look great to me!" :: READING [the new effects = `FX4` to `FX7`; the mutations = `MU5` to `MU10`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(84, 'Counts'), (433, "Brandon's words of about 5:20 PM MT, Nov 28, 2026"), (1133, 'Open, for Brandon')]
+  L115 HIS ok: "For the hood, my favorite is definitely UI2-1" <- PLAN 303 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L116 HIS?: "Both the heights look good to me" :: READING [the heights = the HUDs, `UI18-1` and `UI18-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(449, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L117 HIS ok: "For the level up screen, I like UI3-1" <- PLAN 304 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L118 HIS ok: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give yo" <- PLAN 305 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L119 HIS?: "The load out screen looks great. I don't really have any complaints there." :: READING [the loadout screen is `UI6-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(308, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L120 HIS?: "Stable cosmetics, and outfitter look really good." :: READING [the Stable is `UI8-1`, the Outfitter is `UI8-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(309, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L121 HIS ok: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you" <- PLAN 437 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L122 HIS?: "The new treasure screens look great and the evolve cards" :: READING [the new treasure screens = `UI13`; the evolve cards = `UI14`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(441, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L123 HIS ok: "UI9-4 is my pick for the icon" <- PLAN 357 [Brandon's words of about 2:33 PM MT, Nov 28, 2026]
+  L137 HIS?: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't settled on what the look of the night should be in the enemies and so on or the areas, but just pointing that out, comparing the two side-by-side, painted does look better." :: READING [a blender = in Blender; night = knight] not word for word in PLAN brackets (parts found)
+       PLAN: [(251, "Brandon's words of about 9:50 PM MT, Nov 27, 2026")]
+  L138 HIS ok: "It'll be more of a mature game than for kids. kids are welcome to play it, but we're build" <- PLAN 124 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+  L139 HIS ok: "as long as the deaths look cool they don't have to be super gory" <- PLAN 141 [Brandon's answers of about 4:30 PM MT, Nov 27, 2026]
+  L140 HIS ok: "they're all pretty much lackluster. They need to look a lot better." <- PLAN 289 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L141 HIS ok: "the icons for some of them are a bit bland like the sword for example, it hardly even chan" <- PLAN 288 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L142 HIS ok: "They all seem to be related to the mount's feet. This should not be the case mutations wil" <- PLAN 294 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L143 HIS ok: "The world map can definitely be better. I don't like the way it looks currently let's come" <- PLAN 307 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L144 HIS ok: "I feel like we should probably regenerate the menu. It definitely doesn't look as good as " <- PLAN 306 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L145 HIS ok: "I just wanna make sure we're not doing that for all enemies right? Cause if so, it would b" <- PLAN 725 [Brandon's words of about 2:15 PM MT, Nov 30, 2026]
+  L146 HIS ok: "I don't wanna look at something and be like huh? Let's just do this to make it easier and " <- PLAN 229 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L147 HIS?: "I think we can do a bit better than that!" :: DATE DIFFERS: line has ['Nov 27'], PLAN section ['Name']
+       PLAN: [(17, 'Name')]
+  L148 HIS ok: "The evolution screen is a bit mid to be honest it doesn't look bad but really what's going" <- PLAN 304 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L149 HIS ok: "We should have him generate a new UI kit. The one on the left looks better color wise, but" <- PLAN 358 [Brandon's words of about 2:33 PM MT, Nov 28, 2026]
+  L150 HIS ok: "I kinda wish they were like filled in though maybe not the same color as the border but a " <- PLAN 290 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L151 HIS ok: "can we do LA7 and LA8?" <- PLAN 77 [Counts]
+  L184 HIS ok: "Pick the Recommended view size for the Round 5 run screens" <- PLAN 526 [Brandon's words of about 12:24 PM MT, Nov 29, 2026]
+  L185 HIS ok: "Keep working with the rogue light game chat any decisions that come up? Let’s go with your" <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+
+== 4. numbers and limits: {'??': 9, 'T': 3}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L19 [??] ['ceiling'] :: Readings of Project Planner in `PLAN.md`, not his words: the competitors are Vampire Survivors and Survivor.io, and following them is the floor and not the ceiling (the section of about 5:42 PM, Nov 28).
+  L34 [??] ['within'] :: - Nov 27, about 7:20 PM: "I'd also want a rough draft of what all of these should look like we should have character sheets with multiple different enemies on them all within our art style generated so we can take a look and approve"
+  L82 [??] ['max', 'max'] :: - Nov 28, about 12:50 PM: "For the user interface, it's kind of a tie for me between UI1-1 and UI1-2 they both look really good! Which one do you think would max the vibe of our game a bit more?" [max = match]
+  L125 [??] ['172 pictures'] :: - 172 pictures in all. Nothing of Rounds 5, 6 and 7 is approved.
+  L162 [??] ['up to'] :: - Enemies whose attacks look as their cards say. How a card becomes a moving attack: `game-plan/ENEMIES-animation.md`. The strips `AT1` to `AT92` are pose references only; where a strip and its card differ, the card wins (that file, section 1). What gives it away: an attack with no wind-up to read, or a body that slides between poses.
+  L164 [??] ['at most'] :: - A mount that changes as the run goes. The mutation lines, their stages and where each sits on the mount: `game-plan/GAME-PLAN-systems.md`, section 7, Mount mutations, and `game-plan/BALANCE-build.md`, Mount mutations. Whether a mount shows every line or at most three is open (`PLAN.md`, `## Open, for Brandon`). What gives it away: every mutation at the feet.
+  L166 [??] ['a still'] :: - The chest opening and the evolution feel animated. His words of Nov 28 are in section 1. The moments of each: `game-plan/SCREENS-run.md`, the Chest and Evolution screens. What Reduce Motion changes: `game-plan/GAME-PLAN-settings.md`, section 2. What gives it away: a still card where two things should be seen forming into one.
+  L171 [??] ['one file'] :: No one file of the plan owns the look. `game-plan/README.md`, The files, names the owner of each part, and the research file `research/round2/visual_and_interface_bar.md` is a record of proposals from before the reference rounds, not the plan: `references/SHEETS-PLAN.md`, section 3, says that its option labels were replaced and never drawn. `research/round5/` holds reviewers' reports and no file o
+  L175 [??] ['04 still'] :: - Mood and rig: the plan settles the light as the ACE2 look in motion and not as a rig. STATED, `research/motion-test/README.md`, What it is: cast silhouette shadows, a light map multiplied over the world, and an ambient light lifted for ACE2 so that the field is brighter while weapons and explosions still light the ground and the enemies near them. STATED, `references/SHEETS-PLAN.md`, section 2: 
+
+== 7. pointers: 121 checked, 5 to read
+  L134 PATH anchors/ :: BARE NAME NOT FOUND
+  L185 PATH NOTE.md :: bare name, found 1x e.g. references/drafts/round-6/extra/ground/pair/NOTE.md
+  L204 KEY tiers.final :: config not present yet
+  ok: ## Name; ## Open, for Brandon; ## The look; ## What is built; PLAN.md; config/showcase.json; game-plan/BALANCE-build.md; game-plan/BALANCE-feel.md; game-plan/BALANCE-weapons.md; game-plan/ENEMIES-animation.md; game-plan/ENEMIES-behaviours.md; game-plan/ENEMIES-bosses.md; game-plan/GAME-PLAN-settings.md; game-plan/GAME-PLAN-systems.md; game-plan/GAME-PLAN-text.md; game-plan/LEAD-RULINGS.md; game-plan/README.md; game-plan/SCREENS-menus.md; game-plan/SCREENS-run.md; game-plan/boss-cards/; kit/03-METHOD.md; kit/05-ARCHITECTURE.md; kit/06-ASSETS.md; kit/07-QUALITY-BAR.md; kit/PROGRESS.md; kit/addenda/; kit/shared/HOUSE-RULES.md; kit/shared/quality-bar.md; references/SHEETS-PLAN.md; references/approved/; references/approved/README.md; references/cache/; references/drafts/; references/drafts/round-6/extra/ground/pair/; references/kit/; references/kit/KIT-PARTS.md; research/blender/AFTER-THE-TEST.md; research/motion-test/README.md; research/round2/visual_and_interface_bar.md; research/round5/; research/round7/compose/; research/round7/compose/look/<module>/RULES.md; game-plan/BALANCE-feel.md section 1; game-plan/BALANCE-feel.md section 3; game-plan/BALANCE-feel.md section 4; game-plan/GAME-PLAN-settings.md section 1; game-plan/GAME-PLAN-settings.md section 2; game-plan/GAME-PLAN-settings.md section 3; game-plan/GAME-PLAN-systems.md section 7; references/SHEETS-PLAN.md section 2; references/SHEETS-PLAN.md section 3; blood_effects; danger_mark_palette
+
+== 8. words: {'TIME-NO-MT': 83}
+  L13 TIME-NO-MT 4:43 PM :: - Nov 27, about 4:43 PM: "One thing that I am worried about this project is quality, user experience, overall fun and enjoyment of playing the game, and balancing all of these have to be done extremel
+  L14 TIME-NO-MT 4:43 PM :: - Nov 27, about 4:43 PM: "I don't really expect to make a lot of money on this game, but I think it will turn out really nice and premium, especially if we put in the work upfront."
+  L15 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "What I want to convey you as I'm not trying to cheap out on this game I actually wanna make a really good quality user experience if we can come up with something better than
+  L16 TIME-NO-MT 5:42 PM :: - Nov 28, about 5:42 PM: "Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't lookin
+  L17 TIME-NO-MT 12:30 AM :: - Nov 30, about 12:30 AM: "Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality."
+  L19 TIME-NO-MT 5:42 PM :: Readings of Project Planner in `PLAN.md`, not his words: the competitors are Vampire Survivors and Survivor.io, and following them is the floor and not the ceiling (the section of about 5:42 PM, Nov 2
+  L23 TIME-NO-MT 4:07 PM :: - Nov 27, about 4:07 PM: "our rouge lite game has finished the over overall looking feel of the game and it's looking really good. I'm happy where it is." [rouge lite = roguelite; over overall looking
+  L24 TIME-NO-MT 4:07 PM :: - Nov 27, about 4:07 PM: "The overall look and feel of our game will be like medieval fantasy. It'll be more of a mature game than for kids. kids are welcome to play it, but we're building it with a s
+  L25 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "Darn, he sent me a couple videos. I approved the look of the videos." [he = the reference chat, most likely; the first word is unclear]
+  L27 TIME-NO-MT 9:50 PM :: - Nov 27, about 9:50 PM, after the Blender test: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't settled on what the look of the night should be in the enemi
+  L28 TIME-NO-MT 10:15 PM :: - Nov 27, about 10:15 PM: "Let's just go with the painted game. I think that's totally fine!"
+  L30 TIME-NO-MT 7:20 PM :: Reading of Project Planner in `PLAN.md` (the end of the section of about 7:20 PM, Nov 27): the videos are the motion test clips, and the look he approved is read as ACE2 as seen in motion. His words a
+  L34 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "I'd also want a rough draft of what all of these should look like we should have character sheets with multiple different enemies on them all within our art style generated s
+  L35 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "I think the same goes for the weapons and all the cosmetics going forward we need character sheets, and item sheets, so there's no guessing on what something looks like we al
+  L36 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the we
+  L40 TIME-NO-MT 4:30 PM :: - Nov 27, about 4:30 PM: "For the blood, I'm all for blood, but we don't have to have it there, especially if that changes the rating because of Gore as long as the deaths look cool they don't have to
+  L41 TIME-NO-MT 4:43 PM :: - Nov 27, about 4:43 PM: "I like your proposal on the death scary show by element" [the proposal: deaths shown by element, with a short fading blood spray, no pools, no dismemberment, and a blood sett
+  L45 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM, on Round 3: "All the enemies look really good, as well as the land areas"
+  L46 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM, on Round 3: "The first views look really good, but it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes," [first views 
+  L47 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM, on Round 4: "Here's my feedback on the latest reply from the rogue lite game: UI17-1, m014-2 can we do LA7 and LA8? of course we would have to make some new enemies/bosse for 
+  L48 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "Another big aspect of this game are the enemies, and we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes int
+  L52 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM, on Round 3: "After reviewing the weapons, I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool however, the ic
+  L53 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM, on Round 3: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better."
+  L54 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM, on Round 4: "All the new effects, mutations look great to me! But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymo
+  L58 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a light
+  L59 TIME-NO-MT 2:15 PM :: - Nov 30, about 2:15 PM: "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks 
+  L66 TIME-NO-MT 4:43 PM :: - Nov 27, about 4:43 PM: "if you choose like a fire spell, for example it changes the way your mouth looks, but it also could leave a small stream of fire behind your mouth that enemies can walk throu
+  L67 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the night, my favorite is KN1-1" [night = knight]
+  L68 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3"
+  L69 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM, on Round 3: "I do have some major issues with the mutations themselves. They all seem to be related to the mount's feet. This should not be the case mutations will stack. The
+  L75 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really
+  L79 TIME-NO-MT 4:30 PM :: - Nov 27, about 4:30 PM: "We also need to consider iPad to me being someone who owns a phone, an iPad, and a computer. I only play mobile games on iPad and I feel like a lot of people will be in the s
+  L80 TIME-NO-MT 4:43 PM :: - Nov 27, about 4:43 PM: "I agree on the iPad. It should be addressed as a custom experience from the start."
+  L81 TIME-NO-MT 7:20 PM :: - Nov 27, about 7:20 PM: "I like the chest screen on vampire Survivor it's super polished. It does give you one reroll chance I think or maybe that's a perk you can add in." [vampire Survivor = Vampir
+  L82 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the user interface, it's kind of a tie for me between UI1-1 and UI1-2 they both look really good! Which one do you think would max the vibe of our game a bit more?" [max
+  L83 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the hood, my favorite is definitely UI2-1" [hood = HUD]
+  L84 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the level up screen, I like UI3-1 the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivor
+  L85 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I 
+  L86 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "The load out screen looks great. I don't really have any complaints there."
+  L87 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. Th
+  L88 TIME-NO-MT 12:50 PM :: - Nov 28, about 12:50 PM: "Stable cosmetics, and outfitter look really good."
+  L89 TIME-NO-MT 2:33 PM :: - Nov 28, about 2:33 PM: "UI9-4 is my pick for the icon"
+  L90 TIME-NO-MT 2:33 PM :: - Nov 28, about 2:33 PM: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it loo
+  L91 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog"
+  L92 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "The new treasure screens look great and the evolve cards"
+  L93 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "For the store, I might prefer a layout B"
+  L94 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left
+  L95 TIME-NO-MT 5:20 PM :: - Nov 28, about 5:20 PM: "We just need to make sure these screens are accounting for the actual plan for the game."
+  L97 TIME-NO-MT 2:33 PM :: The left and the right of his words of about 2:33 PM are `UI1-1` and `UI1-2` (reading of Project Planner in `PLAN.md`, that section). The interface kit he then picked is `UI17-1` (his words of about 5
+  L97 TIME-NO-MT 5:20 PM :: The left and the right of his words of about 2:33 PM are `UI1-1` and `UI1-2` (reading of Project Planner in `PLAN.md`, that section). The interface kit he then picked is `UI17-1` (his words of about 5
+  L107 TIME-NO-MT 12:50 PM :: | The knight (1) | `KN1-1` | "For the night, my favorite is KN1-1" [night = knight] | Nov 28, about 12:50 PM |
+  L108 TIME-NO-MT 12:50 PM :: | Seven mounts (7) | `MO1-1` (to confirm), `MO4-1`, `MO5-3`, `MO7-1`, `MO9-3`, `MO2-2`, `MO12-3` | "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no numbe
+  L109 TIME-NO-MT 5:20 PM :: | The drake in red and the interface kit (2) | `MO14-2`, `UI17-1` | "UI17-1, m014-2 can we do LA7 and LA8?" [m014-2 = `MO14-2`] | Nov 28, about 5:20 PM |
+  L110 TIME-NO-MT 12:50 PM :: | The enemies and the first six lands (33) | `EN1` to `EN27`, `LA1` to `LA6` | "All the enemies look really good, as well as the land areas" [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `
+  L111 TIME-NO-MT 5:20 PM :: | Two more lands (2) | `LA7`, `LA8` | "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses] | Nov 28, about 5:20 PM |
+  L112 TIME-NO-MT 12:50 PM :: | The finished game views (6) | `SC1` to `SC6` | "The first views look really good" [first views = finished views, `SC1` to `SC6`] | Nov 28, about 12:50 PM |
+  L113 TIME-NO-MT 12:50 PM :: | Armour sets and dyes (4) | `CO1`, `CO2`, `CO3`, `CO4` | "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here
+  L114 TIME-NO-MT 5:20 PM :: | The effects, the deaths, the danger marks and the mutations of Round 4 (88) | every picture of `FX4`, `FX5`, `FX6`, `FX7` and of `MU5` to `MU10` | "All the new effects, mutations look great to me!" 
+  L115 TIME-NO-MT 12:50 PM :: | The HUD (1) | `UI2-1` | "For the hood, my favorite is definitely UI2-1" [hood = HUD] | Nov 28, about 12:50 PM |
+  L116 TIME-NO-MT 5:20 PM :: | The HUD on the iPad and on the upright phone (2) | `UI18-1`, `UI18-2` | "Both the heights look good to me" [the heights = the HUDs, `UI18-1` and `UI18-2`] | Nov 28, about 5:20 PM |
+  L117 TIME-NO-MT 12:50 PM :: | The Level up screen (1) | `UI3-1` | "For the level up screen, I like UI3-1" | Nov 28, about 12:50 PM |
+  L118 TIME-NO-MT 12:50 PM :: | The main menu (1) | `UI5-1` | "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here." | Nov 28, about 12:50 PM |
+  L119 TIME-NO-MT 12:50 PM :: | The Loadout screen (1) | `UI6-2` | "The load out screen looks great. I don't really have any complaints there." [the loadout screen is `UI6-2`] | Nov 28, about 12:50 PM |
+  L120 TIME-NO-MT 12:50 PM :: | The Stable and the Outfitter (2) | `UI8-1`, `UI8-2` | "Stable cosmetics, and outfitter look really good." [the Stable is `UI8-1`, the Outfitter is `UI8-2`] | Nov 28, about 12:50 PM |
+  L121 TIME-NO-MT 5:20 PM :: | The world map (1) | `UI12-1` | "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog" | Nov 28, about 5:20 PM |
+  L122 TIME-NO-MT 5:20 PM :: | The chest opening, the evolution and the fusion (19) | every picture of `UI13` and `UI14` | "The new treasure screens look great and the evolve cards" [the new treasure screens = `UI13`; the evolve 
+  L123 TIME-NO-MT 2:33 PM :: | The app icon (1) | `UI9-4` | "UI9-4 is my pick for the icon" | Nov 28, about 2:33 PM |
+  L137 TIME-NO-MT 9:50 PM :: - The knight made in Blender. Nov 27, about 9:50 PM: "as of right now, what he gave me a blender doesn't really look amazing. I know we haven't settled on what the look of the night should be in the e
+  L138 TIME-NO-MT 4:07 PM :: - A game for children. Nov 27, about 4:07 PM: "It'll be more of a mature game than for kids. kids are welcome to play it, but we're building it with a specific vision in mind that isn't this is a kids
+  L139 TIME-NO-MT 4:30 PM :: - Gore for its own sake. Nov 27, about 4:30 PM: "as long as the deaths look cool they don't have to be super gory"
+  L140 TIME-NO-MT 12:50 PM :: - Effects as Round 3 drew them (`FX1`, `FX2`, and the effects on the finished views `SC1` to `SC6`). Nov 28, about 12:50 PM: "they're all pretty much lackluster. They need to look a lot better."
+  L141 TIME-NO-MT 12:50 PM :: - An evolved weapon whose icon hardly changes. Nov 28, about 12:50 PM: "the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super po
+  L142 TIME-NO-MT 12:50 PM :: - Mutations that all sit at the mount's feet, as Round 3 drew them (`MU1` to `MU4`). Nov 28, about 12:50 PM: "They all seem to be related to the mount's feet. This should not be the case mutations wil
+  L143 TIME-NO-MT 12:50 PM :: - The world map as Round 3 drew it (`UI6-1`). Nov 28, about 12:50 PM: "The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that."
+  L144 TIME-NO-MT 12:50 PM :: - The menu he asked to have made again. Nov 28, about 12:50 PM: "I feel like we should probably regenerate the menu. It definitely doesn't look as good as the main menu screen." Reading of Project Pla
+  L145 TIME-NO-MT 2:15 PM :: - A danger mark on every enemy's attack. Nov 30, about 2:15 PM: "I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen."
+  L146 TIME-NO-MT 7:20 PM :: - The easy way where it costs quality. Nov 27, about 7:20 PM: "I don't wanna look at something and be like huh? Let's just do this to make it easier and simpler of a build."
+  L148 TIME-NO-MT 12:50 PM :: - The evolution screen as Round 3 drew it (`UI4-2`). Nov 28, about 12:50 PM: "The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel l
+  L149 TIME-NO-MT 2:33 PM :: - Either of the two first interface kits by itself (`UI1-1`, `UI1-2`). Nov 28, about 2:33 PM: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the
+  L150 TIME-NO-MT 12:50 PM :: - A danger mark with no fill, as Round 3 drew them (`FX3`). Nov 28, about 12:50 PM: "I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency colo
+  L151 TIME-NO-MT 5:20 PM :: - The land `LA9`, not taken. Nov 28, about 5:20 PM, he asked for two of the three candidates: "can we do LA7 and LA8?" Reading of Project Planner in `PLAN.md`: `LA9`, which mixed the two, is not taken
+  L184 TIME-NO-MT 12:24 PM :: - Lens and focus: no depth of field and no focal length; everything in the play view is sharp. The size of the play view is his: Nov 29, about 12:24 PM, said in the reference chat, "Pick the Recommend
+  L185 TIME-NO-MT 12:30 AM :: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230,
+
+
+################ kit/06-ASSETS.md (379 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 5
+  angle <part> at L[280, 312, 349]
+  angle <module> at L[311]
+  angle <cue-id> at L[334]
+
+== 2. template: fixed lines gone or changed 2; slot lines whose fixed words changed 0; slot lines spread over lines 3; headings gone 0; lines added 235
+  T13 GONE: | `contact-sheet.jpg` | First-status overview; not a critic target |
+       nearest L271: | `contact-sheet-1.jpg` to `contact-sheet-6.jpg` | First-status overview; not a critic target |
+  T38 GONE: Remove if the project has no audio.
+  T27 slot line spread (fixed words all found): - Pass approved images as references. Cap: `<FILL: max takes per asset>` takes per asset.
+  T48 slot line spread (fixed words all found): - Textures: `<FILL: GPU-compressed format + fallback; colour sRGB, data linear; full vs. web sets>`.
+  T49 slot line spread (fixed words all found): - Size cap: every committed file under `<FILL: max committed file MB>` MB (`kit/shared/PERPLEXITY-FACTS.md`, Hosting limits).
+  -- added lines:
+  +L5: Brandon's words in this file are copied from `PLAN.md` at commit 5cf695e2, each with the date and the time `PLAN.md` gives. Times are Mountain Time, 2026.
+  +L9: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture below carries his words. Kept: 172 pictures, 58 of Round 3 and 114 of Round 4 (MEASURED from `references/approved/APPROVED.tsv`); nothing of Rounds 5, 6 and 7 is approved. The look in motion is approved in his words and has no picture here. Nov 27, about 7:20 PM: "I approved the look of the videos." 
+  +L12: The knight (1). Nov 28, about 12:50 PM: "For the night, my favorite is KN1-1" [night = knight] His words carry the id.
+  +L16: | `Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png` | `KN1-1`: Knight on the horse, game view, left figure of three on sheet KN1. |
+  +L18: Seven mounts (7). Nov 28, about 12:50 PM: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] His words carry the id.
+  +L22: | `Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png` | `MO1-1`: Destrier, top left of six on sheet MO1, reading to confirm. |
+  +L23: | `Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png` | `MO4-1`: Dire Wolf, option 1 of 3 on sheet MO4. |
+  +L24: | `Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png` | `MO5-3`: War Bear ivory white, option 3 of 3 on sheet MO5. |
+  +L25: | `Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png` | `MO7-1`: Giant Boar, option 1 of 3 on sheet MO7. |
+  +L26: | `Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png` | `MO9-3`: Sabre Cat spotted, option 3 of 3 on sheet MO9. |
+  +L27: | `Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png` | `MO2-2`: Aurochs, top middle of five on sheet MO2. |
+  +L28: | `Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png` | `MO12-3`: Gryphon pale grey, option 3 of 3 on sheet MO12. |
+  +L30: The drake in red and the interface kit (2). Nov 28, about 5:20 PM: "UI17-1, m014-2 can we do LA7 and LA8?" [m014-2 = `MO14-2`] His words carry the id.
+  +L34: | `Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png` | `MO14-2`: Wingless Drake, ember red. |
+  +L35: | `Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png` | `UI17-1`: Interface kit with the crimson wax seal. Settled: `title`. |
+  +L37: The enemies and the first six lands (33). Nov 28, about 12:50 PM: "All the enemies look really good, as well as the land areas" [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `LA6`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L41: | `Dusk Knight - Approved - EN1 - Borderland Keep regular enemies 1 to 5 - 1672x941.png` | `EN1`: Borderland Keep regular enemies 1 to 5. |
+  +L42: | `Dusk Knight - Approved - EN2 - Borderland Keep regular enemies 6 to 10 - 1672x941.png` | `EN2`: Borderland Keep regular enemies 6 to 10. |
+  +L43: | `Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png` | `EN3`: Borderland Keep elites and giants. |
+  +L44: | `Dusk Knight - Approved - EN4 - Borderland Keep bosses A - 1672x941.png` | `EN4`: Borderland Keep bosses A. |
+  +L45: | `Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png` | `EN5`: Borderland Keep bosses B. |
+  +L46: | `Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png` | `EN6`: Borderland Keep lord Castellan Vane, three phases. |
+  +L47: | `Dusk Knight - Approved - EN7 - Stronger tier of Borderland Keep regulars 1 to 5 - 1672x941.png` | `EN7`: Stronger tier of Borderland Keep regulars 1 to 5. |
+  +L48: | `Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png` | `EN8`: Stronger tier of Borderland Keep regulars 6 to 10. |
+  +L49: | `Dusk Knight - Approved - EN9 - Stronger forms of bosses A - 1672x941.png` | `EN9`: Stronger forms of bosses A. |
+  +L50: | `Dusk Knight - Approved - EN10 - Stronger forms of bosses B - 1672x941.png` | `EN10`: Stronger forms of bosses B. |
+  +L51: | `Dusk Knight - Approved - EN11 - Elite-version rule on four regulars - 1672x941.png` | `EN11`: Elite-version rule on four regulars. |
+  +L52: | `Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png` | `EN12`: Blackwood Weald regular enemies 1 to 5. |
+  +L53: | `Dusk Knight - Approved - EN13 - Blackwood Weald regular enemies 6 to 10 - 1672x941.png` | `EN13`: Blackwood Weald regular enemies 6 to 10. |
+  +L54: | `Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png` | `EN14`: Blighted Mire regular enemies 1 to 5. |
+  +L55: | `Dusk Knight - Approved - EN15 - Blighted Mire regular enemies 6 to 10 - 1672x941.png` | `EN15`: Blighted Mire regular enemies 6 to 10. |
+  +L56: | `Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png` | `EN16`: Scorched Wastes regular enemies 1 to 5. |
+  +L57: | `Dusk Knight - Approved - EN17 - Scorched Wastes regular enemies 6 to 10 - 1672x941.png` | `EN17`: Scorched Wastes regular enemies 6 to 10. |
+  +L58: | `Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png` | `EN18`: Frostpeak Pass regular enemies 1 to 5. |
+  +L59: | `Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png` | `EN19`: Frostpeak Pass regular enemies 6 to 10. |
+  +L60: | `Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png` | `EN20`: Ashen Citadel regular enemies 1 to 5. |
+  +L61: | `Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png` | `EN21`: Ashen Citadel regular enemies 6 to 10. |
+  +L62: | `Dusk Knight - Approved - EN22 - Blackwood Weald elites mid-boss and lord - 1672x941.png` | `EN22`: Blackwood Weald elites, mid-boss and lord. |
+  +L63: | `Dusk Knight - Approved - EN23 - Blighted Mire elites mid-boss and lord - 1672x941.png` | `EN23`: Blighted Mire elites, mid-boss and lord. |
+  +L64: | `Dusk Knight - Approved - EN24 - Scorched Wastes elites mid-boss and lord - 1672x941.png` | `EN24`: Scorched Wastes elites, mid-boss and lord. |
+  +L65: | `Dusk Knight - Approved - EN25 - Frostpeak Pass elites mid-boss and lord - 1672x941.png` | `EN25`: Frostpeak Pass elites, mid-boss and lord. |
+  +L66: | `Dusk Knight - Approved - EN26 - Ashen Citadel elites mid-boss and lord - 1672x941.png` | `EN26`: Ashen Citadel elites, mid-boss and lord. |
+  +L67: | `Dusk Knight - Approved - EN27 - Elite-version rule on the other four regulars - 1672x941.png` | `EN27`: Elite-version rule on the other four regulars. |
+  +L68: | `Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png` | `LA1`: Land 1, Borderland Keep. |
+  +L69: | `Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png` | `LA2`: Land 2, Blackwood Weald. |
+  +L70: | `Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png` | `LA3`: Land 3, Blighted Mire. |
+  +L71: | `Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png` | `LA4`: Land 4, Scorched Wastes. |
+  +L72: | `Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png` | `LA5`: Land 5, Frostpeak Pass. |
+  +L73: | `Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png` | `LA6`: Land 6, Ashen Citadel. |
+  +L75: Two more lands (2). Nov 28, about 5:20 PM: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses] His words carry the id.
+  +L79: | `Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png` | `LA7`: Land 7, the fae land. |
+  +L80: | `Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png` | `LA8`: Land 8, the heavenly land. |
+  +L82: The finished game views (6). Nov 28, about 12:50 PM: "The first views look really good" [first views = finished views, `SC1` to `SC6`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L86: | `Dusk Knight - Approved - SC1 - Finished game view Borderland Keep - 1672x941.png` | `SC1`: Finished game view, Borderland Keep. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L87: | `Dusk Knight - Approved - SC2 - Finished game view Blackwood Weald - 1672x941.png` | `SC2`: Finished game view, Blackwood Weald. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L88: | `Dusk Knight - Approved - SC3 - Finished game view Blighted Mire - 1672x941.png` | `SC3`: Finished game view, Blighted Mire. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L89: | `Dusk Knight - Approved - SC4 - Finished game view Scorched Wastes - 1672x941.png` | `SC4`: Finished game view, Scorched Wastes. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L90: | `Dusk Knight - Approved - SC5 - Finished game view Frostpeak Pass - 1672x941.png` | `SC5`: Finished game view, Frostpeak Pass. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L91: | `Dusk Knight - Approved - SC6 - Finished game view Ashen Citadel - 1672x941.png` | `SC6`: Finished game view, Ashen Citadel. Settled: `danger-marks-filled`, `round3-effects`. |
+  +L93: Armour sets and dyes (4). Nov 28, about 12:50 PM: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch." [dice = dyes; the armour sets are on `CO1` and `CO2`, the dyes on `CO3` and `CO4`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time
+  +L97: | `Dusk Knight - Approved - CO1 - Six landscape armour sets - 1672x941.png` | `CO1`: Six landscape armour sets. |
+  +L98: | `Dusk Knight - Approved - CO2 - Three prestige armour sets with two rider studies - 1672x941.png` | `CO2`: Three prestige armour sets, with two rider studies. |
+  +L99: | `Dusk Knight - Approved - CO3 - Six element armour dyes - 1672x941.png` | `CO3`: Six element armour dyes. |
+  +L100: | `Dusk Knight - Approved - CO4 - Four finish armour dyes - 1672x941.png` | `CO4`: Four finish armour dyes. |
+  +L102: The effects, the deaths, the danger marks and the mutations of Round 4 (88). Nov 28, about 5:20 PM: "All the new effects, mutations look great to me!" [the new effects = `FX4` to `FX7`; the mutations = `MU5` to `MU10`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L106: | `Dusk Knight - Approved - FX4-1 - Steel attack - 1672x941.png` | `FX4-1`: Steel attack. |
+  +L107: | `Dusk Knight - Approved - FX4-2_m1 - Steel death with blood off moment 1 of 3 - 1672x941.png` | `FX4-2_m1`: Steel death with blood off, moment 1 of 3. |
+  +L108: | `Dusk Knight - Approved - FX4-2_m2 - Steel death with blood off moment 2 of 3 - 1671x941.png` | `FX4-2_m2`: Steel death with blood off, moment 2 of 3. |
+  +L109: | `Dusk Knight - Approved - FX4-2_m3 - Steel death with blood off moment 3 of 3 - 1671x941.png` | `FX4-2_m3`: Steel death with blood off, moment 3 of 3. |
+  +L110: | `Dusk Knight - Approved - FX4-3_m1 - Steel death with blood on moment 1 of 3 - 1672x941.png` | `FX4-3_m1`: Steel death with blood on, moment 1 of 3. |
+  +L111: | `Dusk Knight - Approved - FX4-3_m2 - Steel death with blood on moment 2 of 3 - 1671x941.png` | `FX4-3_m2`: Steel death with blood on, moment 2 of 3. |
+  +L112: | `Dusk Knight - Approved - FX4-3_m3 - Steel death with blood on moment 3 of 3 - 1671x941.png` | `FX4-3_m3`: Steel death with blood on, moment 3 of 3. |
+  +L113: | `Dusk Knight - Approved - FX4-4 - Fire attack - 1672x941.png` | `FX4-4`: Fire attack. |
+  +L114: | `Dusk Knight - Approved - FX4-5_m1 - Fire death moment 1 of 3 - 1672x941.png` | `FX4-5_m1`: Fire death, moment 1 of 3. |
+  +L115: | `Dusk Knight - Approved - FX4-5_m2 - Fire death moment 2 of 3 - 1671x941.png` | `FX4-5_m2`: Fire death, moment 2 of 3. |
+  +L116: | `Dusk Knight - Approved - FX4-5_m3 - Fire death moment 3 of 3 - 1671x941.png` | `FX4-5_m3`: Fire death, moment 3 of 3. |
+  +L117: | `Dusk Knight - Approved - FX4-6 - Frost attack - 1672x941.png` | `FX4-6`: Frost attack. |
+  +L118: | `Dusk Knight - Approved - FX4-7_m1 - Frost death moment 1 of 3 - 1672x941.png` | `FX4-7_m1`: Frost death, moment 1 of 3. |
+  +L119: | `Dusk Knight - Approved - FX4-7_m2 - Frost death moment 2 of 3 - 1671x941.png` | `FX4-7_m2`: Frost death, moment 2 of 3. |
+  +L120: | `Dusk Knight - Approved - FX4-7_m3 - Frost death moment 3 of 3 - 1671x941.png` | `FX4-7_m3`: Frost death, moment 3 of 3. |
+  +L121: | `Dusk Knight - Approved - FX5-1 - Storm attack - 1672x941.png` | `FX5-1`: Storm attack. |
+  +L122: | `Dusk Knight - Approved - FX5-2_m1 - Storm death moment 1 of 3 - 1672x941.png` | `FX5-2_m1`: Storm death, moment 1 of 3. |
+  +L123: | `Dusk Knight - Approved - FX5-2_m2 - Storm death moment 2 of 3 - 1672x941.png` | `FX5-2_m2`: Storm death, moment 2 of 3. |
+  +L124: | `Dusk Knight - Approved - FX5-2_m3 - Storm death moment 3 of 3 - 1671x941.png` | `FX5-2_m3`: Storm death, moment 3 of 3. |
+  +L125: | `Dusk Knight - Approved - FX5-3 - Holy attack - 1672x941.png` | `FX5-3`: Holy attack. |
+  +L126: | `Dusk Knight - Approved - FX5-4_m1 - Holy death moment 1 of 3 - 1672x941.png` | `FX5-4_m1`: Holy death, moment 1 of 3. |
+  +L127: | `Dusk Knight - Approved - FX5-4_m2 - Holy death moment 2 of 3 - 1671x941.png` | `FX5-4_m2`: Holy death, moment 2 of 3. |
+  +L128: | `Dusk Knight - Approved - FX5-4_m3 - Holy death moment 3 of 3 - 1672x941.png` | `FX5-4_m3`: Holy death, moment 3 of 3. |
+  +L129: | `Dusk Knight - Approved - FX5-5 - Blight attack - 1672x941.png` | `FX5-5`: Blight attack. |
+  +L130: | `Dusk Knight - Approved - FX5-6_m1 - Blight death moment 1 of 3 - 1672x941.png` | `FX5-6_m1`: Blight death, moment 1 of 3. |
+  +L131: | `Dusk Knight - Approved - FX5-6_m2 - Blight death moment 2 of 3 - 1671x941.png` | `FX5-6_m2`: Blight death, moment 2 of 3. |
+  +L132: | `Dusk Knight - Approved - FX5-6_m3 - Blight death moment 3 of 3 - 1671x941.png` | `FX5-6_m3`: Blight death, moment 3 of 3. |
+  +L133: | `Dusk Knight - Approved - FX6-1_m1 - Danger mark the bolt moment 1 of 3 - 1672x941.png` | `FX6-1_m1`: Danger mark, the bolt, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L134: | `Dusk Knight - Approved - FX6-1_m2 - Danger mark the bolt moment 2 of 3 - 1672x941.png` | `FX6-1_m2`: Danger mark, the bolt, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L135: | `Dusk Knight - Approved - FX6-1_m3 - Danger mark the bolt moment 3 of 3 - 1672x941.png` | `FX6-1_m3`: Danger mark, the bolt, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L136: | `Dusk Knight - Approved - FX6-2_m1 - Danger mark charge line way A moment 1 of 3 - 1672x941.png` | `FX6-2_m1`: Danger mark, charge line way A, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L137: | `Dusk Knight - Approved - FX6-2_m2 - Danger mark charge line way A moment 2 of 3 - 1672x941.png` | `FX6-2_m2`: Danger mark, charge line way A, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L138: | `Dusk Knight - Approved - FX6-2_m3 - Danger mark charge line way A moment 3 of 3 - 1671x941.png` | `FX6-2_m3`: Danger mark, charge line way A, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L139: | `Dusk Knight - Approved - FX6-3_m1 - Danger mark charge line way B moment 1 of 3 - 1672x941.png` | `FX6-3_m1`: Danger mark, charge line way B, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L140: | `Dusk Knight - Approved - FX6-3_m2 - Danger mark charge line way B moment 2 of 3 - 1672x941.png` | `FX6-3_m2`: Danger mark, charge line way B, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L141: | `Dusk Knight - Approved - FX6-3_m3 - Danger mark charge line way B moment 3 of 3 - 1671x941.png` | `FX6-3_m3`: Danger mark, charge line way B, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L142: | `Dusk Knight - Approved - FX6-4_m1 - Danger mark stampede lane way A moment 1 of 3 - 1672x941.png` | `FX6-4_m1`: Danger mark, stampede lane way A, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L143: | `Dusk Knight - Approved - FX6-4_m2 - Danger mark stampede lane way A moment 2 of 3 - 1671x941.png` | `FX6-4_m2`: Danger mark, stampede lane way A, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L144: | `Dusk Knight - Approved - FX6-4_m3 - Danger mark stampede lane way A moment 3 of 3 - 1672x941.png` | `FX6-4_m3`: Danger mark, stampede lane way A, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L145: | `Dusk Knight - Approved - FX6-5_m1 - Danger mark stampede lane way B moment 1 of 3 - 1671x941.png` | `FX6-5_m1`: Danger mark, stampede lane way B, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L146: | `Dusk Knight - Approved - FX6-5_m2 - Danger mark stampede lane way B moment 2 of 3 - 1671x941.png` | `FX6-5_m2`: Danger mark, stampede lane way B, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L147: | `Dusk Knight - Approved - FX6-5_m3 - Danger mark stampede lane way B moment 3 of 3 - 1672x940.png` | `FX6-5_m3`: Danger mark, stampede lane way B, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L148: | `Dusk Knight - Approved - FX6-6_m1 - Danger mark airdrop ring way A moment 1 of 3 - 1672x941.png` | `FX6-6_m1`: Danger mark, airdrop ring way A, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L149: | `Dusk Knight - Approved - FX6-6_m2 - Danger mark airdrop ring way A moment 2 of 3 - 1672x941.png` | `FX6-6_m2`: Danger mark, airdrop ring way A, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L150: | `Dusk Knight - Approved - FX6-6_m3 - Danger mark airdrop ring way A moment 3 of 3 - 1672x941.png` | `FX6-6_m3`: Danger mark, airdrop ring way A, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L151: | `Dusk Knight - Approved - FX6-7_m1 - Danger mark airdrop ring way B moment 1 of 3 - 1672x941.png` | `FX6-7_m1`: Danger mark, airdrop ring way B, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L152: | `Dusk Knight - Approved - FX6-7_m2 - Danger mark airdrop ring way B moment 2 of 3 - 1672x941.png` | `FX6-7_m2`: Danger mark, airdrop ring way B, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L153: | `Dusk Knight - Approved - FX6-7_m3 - Danger mark airdrop ring way B moment 3 of 3 - 1672x941.png` | `FX6-7_m3`: Danger mark, airdrop ring way B, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L154: | `Dusk Knight - Approved - FX6-8_m1 - Danger mark boss shockwave way A moment 1 of 3 - 1671x941.png` | `FX6-8_m1`: Danger mark, boss shockwave way A, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L155: | `Dusk Knight - Approved - FX6-8_m2 - Danger mark boss shockwave way A moment 2 of 3 - 1671x941.png` | `FX6-8_m2`: Danger mark, boss shockwave way A, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L156: | `Dusk Knight - Approved - FX6-8_m3 - Danger mark boss shockwave way A moment 3 of 3 - 1672x941.png` | `FX6-8_m3`: Danger mark, boss shockwave way A, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L157: | `Dusk Knight - Approved - FX6-9_m1 - Danger mark boss shockwave way B moment 1 of 3 - 1671x941.png` | `FX6-9_m1`: Danger mark, boss shockwave way B, moment 1 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L158: | `Dusk Knight - Approved - FX6-9_m2 - Danger mark boss shockwave way B moment 2 of 3 - 1671x941.png` | `FX6-9_m2`: Danger mark, boss shockwave way B, moment 2 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L159: | `Dusk Knight - Approved - FX6-9_m3 - Danger mark boss shockwave way B moment 3 of 3 - 1671x941.png` | `FX6-9_m3`: Danger mark, boss shockwave way B, moment 3 of 3. Settled: `which-attacks-get-a-mark`. |
+  +L160: | `Dusk Knight - Approved - FX7-1 - Crowded test view Borderland Keep - 1672x941.png` | `FX7-1`: Crowded test view, Borderland Keep. Settled: `which-attacks-get-a-mark`. |
+  +L161: | `Dusk Knight - Approved - FX7-2 - Crowded test view Ashen Citadel - 1672x941.png` | `FX7-2`: Crowded test view, Ashen Citadel. Settled: `which-attacks-get-a-mark`. |
+  +L162: | `Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png` | `MU5-1`: Mutation on the horse, Steel step 1. Settled: `mutation-names`. |
+  +L163: | `Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png` | `MU5-2`: Mutation on the horse, Steel step 2. Settled: `mutation-names`. |
+  +L164: | `Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png` | `MU5-3`: Mutation on the horse, Steel step 3. Settled: `mutation-names`. |
+  +L165: | `Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png` | `MU5-4`: Mutation on the horse, Fire step 1. Settled: `mutation-names`. |
+  +L166: | `Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png` | `MU5-5`: Mutation on the horse, Fire step 2. Settled: `mutation-names`. |
+  +L167: | `Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png` | `MU5-6`: Mutation on the horse, Fire step 3. Settled: `mutation-names`. |
+  +L168: | `Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png` | `MU6-1`: Mutation on the horse, Frost step 1. Settled: `mutation-names`. |
+  +L169: | `Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png` | `MU6-2`: Mutation on the horse, Frost step 2. Settled: `mutation-names`. |
+  +L170: | `Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png` | `MU6-3`: Mutation on the horse, Frost step 3. Settled: `mutation-names`. |
+  +L171: | `Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png` | `MU6-4`: Mutation on the horse, Holy step 1. Settled: `mutation-names`. |
+  +L172: | `Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png` | `MU6-5`: Mutation on the horse, Holy step 2. Settled: `mutation-names`. |
+  +L173: | `Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png` | `MU6-6`: Mutation on the horse, Holy step 3. Settled: `mutation-names`. |
+  +L174: | `Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png` | `MU7-1`: Mutation on the horse, Blight step 1. Settled: `mutation-names`. |
+  +L175: | `Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png` | `MU7-2`: Mutation on the horse, Blight step 2. Settled: `mutation-names`. |
+  +L176: | `Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png` | `MU7-3`: Mutation on the horse, Blight step 3. Settled: `mutation-names`. |
+  +L177: | `Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png` | `MU7-4`: Mutation on the horse, Storm step 1. Settled: `mutation-names`. |
+  +L178: | `Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png` | `MU7-5`: Mutation on the horse, Storm step 2. Settled: `mutation-names`. |
+  +L179: | `Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png` | `MU7-6`: Mutation on the horse, Storm step 3. Settled: `mutation-names`. |
+  +L180: | `Dusk Knight - Approved - MU8-1 - Stacked mutations Fire 2 with Storm 2 - 1450x1085.png` | `MU8-1`: Stacked mutations, Fire 2 with Storm 2. Settled: `mutation-names`. |
+  +L181: | `Dusk Knight - Approved - MU8-2 - Stacked mutations four lines at mixed steps - 1450x1085.png` | `MU8-2`: Stacked mutations, four lines at mixed steps. Settled: `mutation-names`. |
+  +L182: | `Dusk Knight - Approved - MU8-3 - Stacked mutations all six lines at step 1 - 1450x1085.png` | `MU8-3`: Stacked mutations, all six lines at step 1. Settled: `mutation-names`. |
+  +L183: | `Dusk Knight - Approved - MU8-4 - Stacked mutations all six lines at step 3 - 1450x1085.png` | `MU8-4`: Stacked mutations, all six lines at step 3. Settled: `mutation-names`. |
+  +L184: | `Dusk Knight - Approved - MU9-1 - All six mutation lines at step 3 on the War Bear - 1448x1086.png` | `MU9-1`: All six mutation lines at step 3 on the War Bear. Settled: `mutation-names`. |
+  +L185: | `Dusk Knight - Approved - MU9-2 - All six mutation lines at step 3 on the Wingless Drake - 1448x1086.png` | `MU9-2`: All six mutation lines at step 3 on the Wingless Drake. Settled: `mutation-names`. |
+  +L186: | `Dusk Knight - Approved - MU9-3 - All six mutation lines at step 3 on the Gryphon - 1449x1085.png` | `MU9-3`: All six mutation lines at step 3 on the Gryphon. Settled: `mutation-names`. |
+  +L187: | `Dusk Knight - Approved - MU9-4 - All six mutation lines at step 3 on the Giant Boar - 1449x1086.png` | `MU9-4`: All six mutation lines at step 3 on the Giant Boar. Settled: `mutation-names`. |
+  +L188: | `Dusk Knight - Approved - MU10-1 - Mutation on the horse second idea for Frost step 1 - 1448x1086.png` | `MU10-1`: Mutation on the horse, second idea for Frost step 1. Settled: `mutation-names`. |
+  +L189: | `Dusk Knight - Approved - MU10-2 - Mutation on the horse second idea for Frost step 2 - 1448x1086.png` | `MU10-2`: Mutation on the horse, second idea for Frost step 2. Settled: `mutation-names`. |
+  +L190: | `Dusk Knight - Approved - MU10-3 - Mutation on the horse second idea for Frost step 3 - 1448x1086.png` | `MU10-3`: Mutation on the horse, second idea for Frost step 3. Settled: `mutation-names`. |
+  +L191: | `Dusk Knight - Approved - MU10-4 - Mutation on the horse second idea for Holy step 1 - 1448x1086.png` | `MU10-4`: Mutation on the horse, second idea for Holy step 1. Settled: `mutation-names`. |
+  +L192: | `Dusk Knight - Approved - MU10-5 - Mutation on the horse second idea for Holy step 2 - 1448x1086.png` | `MU10-5`: Mutation on the horse, second idea for Holy step 2. Settled: `mutation-names`. |
+  +L193: | `Dusk Knight - Approved - MU10-6 - Mutation on the horse second idea for Holy step 3 - 1448x1086.png` | `MU10-6`: Mutation on the horse, second idea for Holy step 3. Settled: `mutation-names`. |
+  +L195: The HUD (1). Nov 28, about 12:50 PM: "For the hood, my favorite is definitely UI2-1" [hood = HUD] His words carry the id.
+  +L199: | `Dusk Knight - Approved - UI2-1 - HUD in a run wide screen - 1672x941.png` | `UI2-1`: HUD in a run, wide screen. |
+  +L201: The HUD on the iPad and on the upright phone (2). Nov 28, about 5:20 PM: "Both the heights look good to me" [the heights = the HUDs, `UI18-1` and `UI18-2`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L205: | `Dusk Knight - Approved - UI18-1 - HUD in a run on an iPad - 1448x1086.png` | `UI18-1`: HUD in a run on an iPad. |
+  +L206: | `Dusk Knight - Approved - UI18-2 - HUD in a run on an upright phone - 941x1672.png` | `UI18-2`: HUD in a run on an upright phone. Settled: `phone-boss-bar`. |
+  +L208: The Level up screen (1). Nov 28, about 12:50 PM: "For the level up screen, I like UI3-1" His words carry the id.
+  +L212: | `Dusk Knight - Approved - UI3-1 - Level up screen - 1672x941.png` | `UI3-1`: Level up screen. |
+  +L214: The main menu (1). Nov 28, about 12:50 PM: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here." His words carry the id.
+  +L218: | `Dusk Knight - Approved - UI5-1 - Main menu - 1671x941.png` | `UI5-1`: Main menu. Settled: `title`, `main-menu`. |
+  +L220: The Loadout screen (1). Nov 28, about 12:50 PM: "The load out screen looks great. I don't really have any complaints there." [the loadout screen is `UI6-2`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L224: | `Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png` | `UI6-2`: Loadout screen. |
+  +L226: The Stable and the Outfitter (2). Nov 28, about 12:50 PM: "Stable cosmetics, and outfitter look really good." [the Stable is `UI8-1`, the Outfitter is `UI8-2`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L230: | `Dusk Knight - Approved - UI8-1 - Stable screen - 1672x941.png` | `UI8-1`: Stable screen. Settled: `mutation-names`. |
+  +L231: | `Dusk Knight - Approved - UI8-2 - Outfitter screen - 1672x941.png` | `UI8-2`: Outfitter screen. Settled: `achievements`. |
+  +L233: The world map (1). Nov 28, about 5:20 PM: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog" His words carry the id.
+  +L237: | `Dusk Knight - Approved - UI12-1 - World map idea A wide view of the realm - 1671x941.png` | `UI12-1`: World map idea A, wide view of the realm. |
+  +L239: The chest opening, the evolution and the fusion (19). Nov 28, about 5:20 PM: "The new treasure screens look great and the evolve cards" [the new treasure screens = `UI13`; the evolve cards = `UI14`] His words praise a group or a screen; which pictures they cover is the reading of Project Planner (`PLAN.md`, Settled by these words, in the section of that time; `references/approved/README.md`, The rule).
+  +L243: | `Dusk Knight - Approved - UI13-1_m1 - Chest opening moment 1 of 5 - 1672x941.png` | `UI13-1_m1`: Chest opening, moment 1 of 5. |
+  +L244: | `Dusk Knight - Approved - UI13-1_m2 - Chest opening moment 2 of 5 - 1671x941.png` | `UI13-1_m2`: Chest opening, moment 2 of 5. |
+  +L245: | `Dusk Knight - Approved - UI13-1_m3 - Chest opening moment 3 of 5 - 1671x941.png` | `UI13-1_m3`: Chest opening, moment 3 of 5. |
+  +L246: | `Dusk Knight - Approved - UI13-1_m4 - Chest opening moment 4 of 5 - 1670x941.png` | `UI13-1_m4`: Chest opening, moment 4 of 5. |
+  +L247: | `Dusk Knight - Approved - UI13-1_m5 - Chest opening moment 5 of 5 - 1671x941.png` | `UI13-1_m5`: Chest opening, moment 5 of 5. |
+  +L248: | `Dusk Knight - Approved - UI13-2 - Chest opening peak for one item - 1672x941.png` | `UI13-2`: Chest opening peak for one item. |
+  +L249: | `Dusk Knight - Approved - UI13-3 - Chest opening peak for three items - 1672x941.png` | `UI13-3`: Chest opening peak for three items. |
+  +L250: | `Dusk Knight - Approved - UI13-4 - Chest opening peak for five items - 1672x941.png` | `UI13-4`: Chest opening peak for five items. |
+  +L251: | `Dusk Knight - Approved - UI14-1_m1 - Evolution weapon and relic join moment 1 of 4 - 1672x941.png` | `UI14-1_m1`: Evolution, weapon and relic join, moment 1 of 4. |
+  +L252: | `Dusk Knight - Approved - UI14-1_m2 - Evolution weapon and relic join moment 2 of 4 - 1671x941.png` | `UI14-1_m2`: Evolution, weapon and relic join, moment 2 of 4. |
+  +L253: | `Dusk Knight - Approved - UI14-1_m3 - Evolution weapon and relic join moment 3 of 4 - 1671x941.png` | `UI14-1_m3`: Evolution, weapon and relic join, moment 3 of 4. |
+  +L254: | `Dusk Knight - Approved - UI14-1_m4 - Evolution weapon and relic join moment 4 of 4 - 1671x941.png` | `UI14-1_m4`: Evolution, weapon and relic join, moment 4 of 4. |
+  +L255: | `Dusk Knight - Approved - UI14-2_m1 - Fusion two weapons join moment 1 of 4 - 1672x941.png` | `UI14-2_m1`: Fusion, two weapons join, moment 1 of 4. |
+  +L256: | `Dusk Knight - Approved - UI14-2_m2 - Fusion two weapons join moment 2 of 4 - 1671x941.png` | `UI14-2_m2`: Fusion, two weapons join, moment 2 of 4. |
+  +L257: | `Dusk Knight - Approved - UI14-2_m3 - Fusion two weapons join moment 3 of 4 - 1672x941.png` | `UI14-2_m3`: Fusion, two weapons join, moment 3 of 4. |
+  +L258: | `Dusk Knight - Approved - UI14-2_m4 - Fusion two weapons join moment 4 of 4 - 1671x941.png` | `UI14-2_m4`: Fusion, two weapons join, moment 4 of 4. |
+  +L259: | `Dusk Knight - Approved - UI14-3_m1 - Evolved card moving frame moment 1 of 3 - 1670x941.png` | `UI14-3_m1`: Evolved card moving frame, moment 1 of 3. |
+  +L260: | `Dusk Knight - Approved - UI14-3_m2 - Evolved card moving frame moment 2 of 3 - 1670x941.png` | `UI14-3_m2`: Evolved card moving frame, moment 2 of 3. |
+  +L261: | `Dusk Knight - Approved - UI14-3_m3 - Evolved card moving frame moment 3 of 3 - 1670x941.png` | `UI14-3_m3`: Evolved card moving frame, moment 3 of 3. |
+  +L263: The app icon (1). Nov 28, about 2:33 PM: "UI9-4 is my pick for the icon" His words carry the id.
+  +L267: | `Dusk Knight - Approved - UI9-4 - App icon - 1254x1254.png` | `UI9-4`: App icon. |
+  +L271: | `contact-sheet-1.jpg` to `contact-sheet-6.jpg` | First-status overview; not a critic target |
+  +L272: | `README.md`, `APPROVED.tsv`, `keys.json`, `SETTLED-DIFFERENCES.md`, `REJECTED.tsv`, `MANIFEST.sha256` | The record of the folder; not critic targets |
+  +L274: - A sheet with more than one figure: on `KN1-1` and on the seven mounts of Round 3 one figure is approved and the others on the sheet are not; what each row shows says which, and `references/approved/README.md` has the table. A strip of Round 4 is here as its moments, one file each, with keys that end in `_m1`, `_m2` and so on.
+  +L275: - Where two approved pictures show two ways of one thing, the plan says which is built (for the danger marks, ways A and B of `FX6`: LR17 and `game-plan/ENEMIES-behaviours.md`), and it is Brandon's to change; neither picture is a fault of the other. The same holds for the second ideas for Frost and Holy on `MU10`: which picture a stage uses is the plan's to say (`game-plan/GAME-PLAN-systems.md`, section 7).
+  +L276: - Cautions on single pictures (readings of the helper that compiled the list, not his words) are in `references/approved/README.md`, Cautions. Two matter at every screen: the screens `UI2-1`, `UI3-1`, `UI5-1`, `UI6-2`, `UI8-1` and `UI8-2` were drawn before he named `UI17-1`, so they give the arrangement and the art and `UI17-1` gives the interface kit; and the words and numbers on every picture are placeholders, since every word a player reads is set by code.
+  +L279: - How they are checked: run `sha256sum -c MANIFEST.sha256` inside `references/approved/`; every line must end in `OK`, and there are 172 lines. `references/approved/keys.json` lists every key with its file, and `keys` in config holds the same keys. The contact sheets show every picture as a thumbnail with its key under it. The Builder does not write in this folder, so a hash that differs is always a fault: it is logged in `kit/PROGRESS.md` and the file is restored from the repo.
+  +L282: - The Builder edits no file the planning laid under `references/` (`AGENTS.md`); it adds its own pictures only as new files under `references/working/` and `references/items/`. The reference chat still lands interface kit parts under `references/` on `main`.
+  +L289: The eight settled lines, each his, with its date (Mountain Time, 2026) and its id in `settled`. Which pictures each touches is in the tables above and in `references/approved/SETTLED-DIFFERENCES.md`:
+  +L291: | Id | What differs from the pictures | His words | Said |
+  +L292: | --- | --- | --- | --- |
+  +L293: | `title` | The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code from `game-plan/GAME-PLAN-text.md`. It holds on every picture (`settledAll`). | "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's aware that the game title has changed and he's accounting for that. Just wanted to point that out in case it's something you missed." [rogue light = ro
+  +L294: | `phone-boss-bar` | On the upright phone the boss's health bar is centred in the open space, or uses all of it. | "on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there." | Nov 28, about 5:20 PM |
+  +L295: | `main-menu` | The main menu keeps the look of `UI5-1` with his changes: Resume stays, New Run becomes Level Select, Upgrades sits below it, the Settings button goes, a gold counter is added. | "I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a g
+  +L296: | `danger-marks-filled` | A danger mark has a dark border, a lighter and more see-through fill inside, and movement that shows what is coming. | "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent, and then w
+  +L297: | `which-attacks-get-a-mark` | Not every enemy's attack shows an outline on the ground. Elites and bosses do, and an attack that goes across the map. A swing in front of an enemy gets none, and a projectile gets none. | "We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict" | Nov 30, about 2:15 PM |
+  +L298: | `achievements` | The screen and the word are Achievements, not Deeds. | "Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users." | Nov 28, about 12:50 PM |
+  +L299: | `round3-effects` | The finished views `SC1` to `SC6` show the weapon effects of Round 3. The effects of the game are those of `FX4` and `FX5`. | "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better." | Nov 28, about 12:50 PM |
+  +L300: | `mutation-names` | The names of the mutations come from the plan (`game-plan/GAME-PLAN-systems.md`, section 7), not from a label on a picture. `UI8-1` shows older names and the older looks at the feet. | "But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore." | Nov 28, about 5:20 PM |
+  +L302: - How Project Planner reads each of these words is in `PLAN.md`, under Settled by these words and Readings in the section of that time, and in the rulings LR459 (the title word) and LR467 (which attacks get a mark) of `game-plan/LEAD-RULINGS.md`. A reading is not his and is his to change.
+  +L303: - Not settled differences: the working picks of Project Planner (`workingPicks` in config; `game-plan/README.md`, Working picks he can overrule). A working pick never beats an approved picture.
+  +L304: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230, `game-plan/LEAD-RULINGS.md`). The land paintings `LA1` to `LA8` are approved for colour, materials and props, and their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his words of Nov 30, about 12:30 AM: "Keep working with the rogue light game chat any d
+  +L309: - `references/drafts/round-1/` to `references/drafts/round-7/`: every reference round. Working: every picture of Rounds 5, 6 and 7 (the plan drawn, the fixes, the interface kit painted again) and everything of Rounds 1 to 4 that he did not name. They were drawn from his picks, under his words of Nov 29 and Nov 30 that Project Planner's recommendations stand (`PLAN.md`, the sections of about 3:48 PM, Nov 29, and of about 12:30 AM, Nov 30), and he has not seen them one by one. The codes: `referenc
+  +L310: - The interface kit, `references/kit/`: the order of the parts (`references/kit/KIT-PARTS.md`), the parts as data (`references/kit/kit_parts.json`) and the cut parts (`references/kit/parts/`, with its `README.md`). The screens are built from these parts. The reference chat's own count of the parts is `references/kit/parts/kit_parts_status.tsv`; it is a count and not an approval, and the pieces that wait for his look are named in `PLAN.md`, `## Open, for Brandon`.
+  +L311: - The composed screens, `research/round7/compose/` (`research/round7/compose/README.md`, `research/round7/compose/SCHEMA.md`, `research/round7/compose/list/`, `research/round7/compose/layouts/`, `research/round7/compose/gallery/`, `research/round7/compose/look/<module>/RULES.md`): every screen and state laid out by code on the four windows. The composed layouts govern arrangement (LR231). What on them is still a stand-in, and what ends it: `research/round7/compose/STAND-INS.md`. What the last dr
+  +L312: - The pictures the Builder draws itself: working keys in `references/working/` and item sheets in `references/items/` (the build makes both folders), each picture a new file with its recipe beside it. The Builder never changes, moves or removes a file the planning laid anywhere under `references/`. Material maps and sources stay in `assets-src/<part>/`.
+  +L313: - How each is used. A working picture is what a part is built from. It is shown to Brandon in statuses and at the play reviews. Where a working picture and an approved picture of the same thing differ in look, the approved one wins.
+  +L314: - A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status before it is built into the game. The build does not wait for his answer; his answer is logged in `kit/PROGRESS.md` when it comes. The skill is `reference-derby`. His words, Nov 27, about 7:20 PM: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+  +L315: - Pass approved images as references. Cap: `none stated` takes per asset. A loop ends by `kit/shared/quality-bar.md`, rules 16 and 17, or by the quality clock.
+  +L317: - When Brandon approves a working picture in the build chat, his words there make it a critic target at once (`kit/00-README.md`, Which file wins). The Builder logs his words, the date and the sha256 of the file in `kit/PROGRESS.md`, adds one entry for it to `keys` in `config/showcase.json` (the fields and the state are in `AGENTS.md`), and names it in the next status. It sends Partner one line that asks for an addendum (`kit/addenda/`) laying the file in `references/approved/` (`kit/shared/HOUS
+  +L319: - Rejected directions: `kit/04-LOOK.md`, section 1, What the bar means for the build, the bullet Never, holds each in his words. The pictures of those directions stay in `references/drafts/` as the record: `FX1`, `FX2` and `FX3` of Round 3, `MU1` to `MU4`, `UI6-1`, `UI4-2`, `UI1-1` and `UI1-2` each by itself, `UI5-4` (the reading of the menu he asked to have made again; the other reading is `UI5-2`), `LA9`, and the Blender test under `research/blender/`. None is passed in as a look reference and
+  +L321: ### The ledger of a generated asset
+  +L323: Each generated picture or sound that is kept gets one row in `ASSETS.md` at the repo root: the file, the source pictures passed in (each by its key or its path), the prompt, the tool and its model, the date, and the licence or the terms it was made under. The full recipe stands beside the asset (Recipes, below).
+  +L329: - For stage 2 the stores can ask for proof of rights, so the ledger also names the account and the plan a picture or a sound was made on (STATED, `game-plan/STORES.md`, the line Rights of its checklist). Whose ElevenLabs account makes the sound, and on which plan, is a question for Brandon there (its section 15).
+  +L335: - Music is Brandon's to supply. None is supplied yet. His words, Nov 27, about 4:07 PM: "I can use royalty, free music" Supplied music is treated as cleared (`kit/shared/HOUSE-RULES.md`, rule 16). The Builder asks once, in a status, which files he will supply, and carries on.
+  +L336: - Generated sound waits for his ElevenLabs number. His words, Dec 2, 10:49 AM: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] He has stated no number, so `sound.elevenLabsCredits` in config is 0 (`kit/shared/HOUSE-RULES.md`, rule 17). When he states a number in the build chat, the Builder logs his words and the date, sets `sound.elevenLabsCredits`, and says so in the next status. A number he states to Project Planner arrives as an adde
+  +L337: - Sound never holds a gate. A model cannot hear a mix (`kit/shared/PERPLEXITY-FACTS.md`): lengths, loudness and peaks are measured, and how a sound feels is UNKNOWN until he listens.
+  +L344: - Textures: `UNKNOWN: the plan names no packed format and no fallback; the Builder measures in Phase 0, picks, and logs why; colour sRGB as painted, no data maps; one set, for the web`. MEASURED with git ls-tree at commit 5cf695e2: the folder of the cut parts of the interface kit, `references/kit/parts/`, holds 169 PNG files and 89 WebP files (and 2 JSON, 2 TSV and 1 Markdown file).
+  +L345: - Size cap: every committed file under `50` MB (`kit/shared/PERPLEXITY-FACTS.md`, Hosting limits). The value is `repo.maxFileMb` in config: working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L356: - The typefaces. MEASURED at commit 5cf695e2 (the files are in the repo): `research/round7/compose/fonts/Vollkorn-wght.ttf` with its licence `research/round7/compose/fonts/Vollkorn-OFL.txt`, and `research/round7/compose/fonts/NotoSans-var.ttf` with its licence `research/round7/compose/fonts/NotoSans-OFL.txt`. MEASURED, Dec 2, 2026, by reading the first lines of each licence file at that commit: each says that the font software is licensed under the SIL Open Font License, Version 1.1; the first n
+  +L357: - Which typeface the game uses is still Brandon's to choose (`PLAN.md`, `## Open, for Brandon`, The typeface; `game-plan/README.md`, Still Brandon's to decide). PROPOSAL of Project Planner, the working pick: Vollkorn for every word, Bold or Medium by its use, with Noto Sans only for a character Vollkorn lacks (LR232, as amended by LR487, point 6). He has not seen the boards. The Builder ships the two font files and both licence texts under `public/fonts/`, and the Credits and the `Licences` row 
+  +L358: - No picture's painted lettering ships. The lettering on `UI17-1` and on the other pictures was made by the picture generator and is no font.
+  +L364: - Nothing under a GPL or an AGPL licence ships.
+  +L365: - A third-party code package is recorded by the Builder in `ASSETS.md` as it adds the package: name, version, licence, URL, date.
+  +L366: - Pictures of other games, Vampire Survivors and Survivor.io among them, are study references only. They stay in `references/cache/`, which git ignores. They are never committed, never passed off as the game's and never shipped.
+
+== 3. quotation marks: {'HIS': 19, 'HIS?': 12, 'TEMPLATE': 1}
+  L9 HIS ok: "I approved the look of the videos." <- PLAN 225 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L12 HIS ok: "For the night, my favorite is KN1-1" <- PLAN 282 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L18 HIS?: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" :: READING [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to confirm; mo1-6 (but red?) is the Wingless Drake, which he then named in red as `MO14-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(283, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L30 HIS?: "UI17-1, m014-2 can we do LA7 and LA8?" :: READING [m014-2 = `MO14-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(429, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L37 HIS?: "All the enemies look really good, as well as the land areas" :: READING [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `LA6`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(81, 'Counts'), (284, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L75 HIS?: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" :: READING [bosse = bosses] not word for word in PLAN brackets (parts found)
+       PLAN: [(429, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L82 HIS?: "The first views look really good" :: READING [first views = finished views, `SC1` to `SC6`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(313, "Brandon's words of about 12:50 PM MT, Nov 28, 2026"), (1116, 'Open, for Brandon')]
+  L93 HIS?: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch." :: READING [dice = dyes; the armour sets are on `CO1` and `CO2`, the dyes on `CO3` and `CO4`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(298, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L102 HIS?: "All the new effects, mutations look great to me!" :: READING [the new effects = `FX4` to `FX7`; the mutations = `MU5` to `MU10`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(84, 'Counts'), (433, "Brandon's words of about 5:20 PM MT, Nov 28, 2026"), (1133, 'Open, for Brandon')]
+  L195 HIS ok: "For the hood, my favorite is definitely UI2-1" <- PLAN 303 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L201 HIS?: "Both the heights look good to me" :: READING [the heights = the HUDs, `UI18-1` and `UI18-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(449, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L208 HIS ok: "For the level up screen, I like UI3-1" <- PLAN 304 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L214 HIS ok: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give yo" <- PLAN 305 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L220 HIS?: "The load out screen looks great. I don't really have any complaints there." :: READING [the loadout screen is `UI6-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(308, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L226 HIS?: "Stable cosmetics, and outfitter look really good." :: READING [the Stable is `UI8-1`, the Outfitter is `UI8-2`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(309, "Brandon's words of about 12:50 PM MT, Nov 28, 2026")]
+  L233 HIS ok: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you" <- PLAN 437 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L239 HIS?: "The new treasure screens look great and the evolve cards" :: READING [the new treasure screens = `UI13`; the evolve cards = `UI14`] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(441, "Brandon's words of about 5:20 PM MT, Nov 28, 2026")]
+  L263 HIS ok: "UI9-4 is my pick for the icon" <- PLAN 357 [Brandon's words of about 2:33 PM MT, Nov 28, 2026]
+  L293 HIS ok: "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wro" <- PLAN 677 [Brandon's words of about 10:10 AM MT, Nov 30, 2026]
+  L293 HIS ok: "Dusk Knight" <- PLAN 9 [Name]
+  L294 HIS ok: "on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it" <- PLAN 449 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L295 HIS ok: "I like the resume button, but instead of New run I think we should have it say like level " <- PLAN 305 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L296 HIS ok: "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish" <- PLAN 290 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L297 HIS ok: "We should only do that for like elite and bosses or attacks aren't just a swing in front o" <- PLAN 725 [Brandon's words of about 2:15 PM MT, Nov 30, 2026]
+  L298 HIS ok: "Deeds is a clever name for achievements, but I really think achievements is probably more " <- PLAN 309 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L299 HIS ok: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a l" <- PLAN 289 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L300 HIS ok: "But we gotta rename those mutations. Everything is just something step and they don't all " <- PLAN 433 [Brandon's words of about 5:20 PM MT, Nov 28, 2026]
+  L304 HIS ok: "Keep working with the rogue light game chat any decisions that come up? Let’s go with your" <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+  L314 HIS ok: "I'm just firm that we have to get reference photos on the visuals before we approve them a" <- PLAN 231 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L328 TEMPLATE: "For Brandon to decide" :: quotation marks kept from the template
+  L335 HIS ok: "I can use royalty, free music" <- PLAN 125 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+  L336 HIS?: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" :: READING [11 labs = ElevenLabs] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1052, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+
+== 4. numbers and limits: {'??': 4, 'N': 1, 'B?': 1, 'C': 1, 'T': 1}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L9 [??] ['172 pictures'] :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture below carries his words. Kept: 172 pictures, 58 of Round 3 and 114 of Round 4 (MEASURED from `references/approved/APPROVED.tsv`); nothing of Rounds 5, 6 and 7 is approved. The look in motion is approve
+  L274 [??] ['one file'] :: - A sheet with more than one figure: on `KN1-1` and on the seven mounts of Round 3 one figure is approved and the others on the sheet are not; what each row shows says which, and `references/approved/README.md` has the table. A strip of Round 4 is here as its moments, one file each, with keys that end in `_m1`, `_m2` and so on.
+  L312 [??] ['a file'] :: - The pictures the Builder draws itself: working keys in `references/working/` and item sheets in `references/items/` (the build makes both folders), each picture a new file with its recipe beside it. The Builder never changes, moves or removes a file the planning laid anywhere under `references/`. Material maps and sources stay in `assets-src/<part>/`.
+  L315 [N] ['Cap'] :: - Pass approved images as references. Cap: `none stated` takes per asset. A loop ends by `kit/shared/quality-bar.md`, rules 16 and 17, or by the quality clock.
+  L336 [B?] ['budget', 'budget'] :: - Generated sound waits for his ElevenLabs number. His words, Dec 2, 10:49 AM: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] He has stated no number, so `sound.elevenLabsCredits` in config is 0 (`kit/shared/HOUSE-RULES.md`, rule 17). When he states a number in the build chat, the Builder logs his words and the date, sets `sound.elevenLa
+  L345 [C] ['cap', 'limits'] :: - Size cap: every committed file under `50` MB (`kit/shared/PERPLEXITY-FACTS.md`, Hosting limits). The value is `repo.maxFileMb` in config: working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  L375 [??] ['cap'] :: | Loaded assets (`public/assets/`, `public/fonts/`, `public/audio/`) under cap | Large films and full clips (deliver via chat/review page) |
+
+== 7. pointers: 163 checked, 13 to read
+  L271 PATH contact-sheet-1.jpg :: BARE NAME NOT FOUND
+  L271 PATH contact-sheet-6.jpg :: BARE NAME NOT FOUND
+  L272 PATH APPROVED.tsv :: BARE NAME NOT FOUND
+  L272 PATH keys.json :: BARE NAME NOT FOUND
+  L272 PATH SETTLED-DIFFERENCES.md :: BARE NAME NOT FOUND
+  L272 PATH REJECTED.tsv :: BARE NAME NOT FOUND
+  L272 PATH MANIFEST.sha256 :: BARE NAME NOT FOUND
+  L304 PATH NOTE.md :: bare name, found 1x e.g. references/drafts/round-6/extra/ground/pair/NOTE.md
+  L319 SECTION kit/04-LOOK.md section 1 :: file not readable at the commit: by hand
+  L336 KEY sound.elevenLabsCredits :: config not present yet
+  L336 KEY plan.commit :: config not present yet
+  L345 KEY repo.maxFileMb :: config not present yet
+  ok: ## Open, for Brandon; AGENTS.md; ASSETS.md; PLAN.md; README.md; assets-src/<part>/; assets-src/<part>/RECIPE.md; audio/records/<cue-id>.md; config/showcase.json; game-plan/ENEMIES-behaviours.md; game-plan/GAME-PLAN-settings.md; game-plan/GAME-PLAN-systems.md; game-plan/GAME-PLAN-text.md; game-plan/LEAD-RULINGS.md; game-plan/README.md; game-plan/SOUND.md; game-plan/STORES.md; kit/00-README.md; kit/03-METHOD.md; kit/04-LOOK.md; kit/PROGRESS.md; kit/addenda/; kit/shared/HOUSE-RULES.md; kit/shared/PERPLEXITY-FACTS.md; kit/shared/quality-bar.md; out/work/; public/assets/; public/audio/; public/fonts/; references/; references/REFERENCE-PLAN.md; references/SHEETS-PLAN.md; references/approved/; references/approved/APPROVED.tsv; references/approved/MANIFEST.sha256; references/approved/README.md; references/approved/REJECTED.tsv; references/approved/SETTLED-DIFFERENCES.md; references/approved/keys.json; references/cache/; references/drafts/; references/drafts/README.md; references/drafts/round-1/; references/drafts/round-4/clean/; references/drafts/round-6/extra/ground/pair/; references/drafts/round-7/; references/drafts/round-7/kit/README.md; references/items/; references/kit/; references/kit/KIT-PARTS.md; references/kit/kit_parts.json; references/kit/parts/; references/kit/parts/kit_parts_status.tsv; references/working/; research/blender/; research/motion-test/README.md; research/round7/compose/; research/round7/compose/KNOWN-ITEMS.md; research/round7/compose/KNOWN.tsv; research/round7/compose/README.md; research/round7/compose/SCHEMA.md; research/round7/compose/STAND-INS.md; research/round7/compose/fonts/NotoSans-OFL.txt; research/round7/compose/fonts/NotoSans-var.ttf; research/round7/compose/fonts/Vollkorn-OFL.txt; research/round7/compose/fonts/Vollkorn-wght.ttf; research/round7/compose/gallery/; research/round7/compose/layouts/; research/round7/compose/list/; research/round7/compose/look/<module>/RULES.md; research/round7/reports/typeface_judge/notes.md; game-plan/GAME-PLAN-settings.md section 3; game-plan/GAME-PLAN-systems.md section 7; research/round7/reports/typeface_judge/notes.md section 4
+
+== 8. words: {'TIME-NO-MT': 37, 'TIME-24H?': 1}
+  L9 TIME-NO-MT 12:50 PM :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  L9 TIME-NO-MT 2:33 PM :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  L9 TIME-NO-MT 5:20 PM :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  L9 TIME-NO-MT 7:20 PM :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  L9 TIME-NO-MT 12:50 PM :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  L12 TIME-NO-MT 12:50 PM :: The knight (1). Nov 28, about 12:50 PM: "For the night, my favorite is KN1-1" [night = knight] His words carry the id.
+  L18 TIME-NO-MT 12:50 PM :: Seven mounts (7). Nov 28, about 12:50 PM: "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3" [`MO1` with no number is read by Project Planner as `MO1-1`, the Destrier, to
+  L30 TIME-NO-MT 5:20 PM :: The drake in red and the interface kit (2). Nov 28, about 5:20 PM: "UI17-1, m014-2 can we do LA7 and LA8?" [m014-2 = `MO14-2`] His words carry the id.
+  L37 TIME-NO-MT 12:50 PM :: The enemies and the first six lands (33). Nov 28, about 12:50 PM: "All the enemies look really good, as well as the land areas" [the enemies = `EN1` to `EN27`; the land areas = `LA1` to `LA6`] His wor
+  L75 TIME-NO-MT 5:20 PM :: Two more lands (2). Nov 28, about 5:20 PM: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses] His words carry the id.
+  L82 TIME-NO-MT 12:50 PM :: The finished game views (6). Nov 28, about 12:50 PM: "The first views look really good" [first views = finished views, `SC1` to `SC6`] His words praise a group or a screen; which pictures they cover i
+  L93 TIME-NO-MT 12:50 PM :: Armour sets and dyes (4). Nov 28, about 12:50 PM: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they ca
+  L102 TIME-NO-MT 5:20 PM :: The effects, the deaths, the danger marks and the mutations of Round 4 (88). Nov 28, about 5:20 PM: "All the new effects, mutations look great to me!" [the new effects = `FX4` to `FX7`; the mutations 
+  L195 TIME-NO-MT 12:50 PM :: The HUD (1). Nov 28, about 12:50 PM: "For the hood, my favorite is definitely UI2-1" [hood = HUD] His words carry the id.
+  L201 TIME-NO-MT 5:20 PM :: The HUD on the iPad and on the upright phone (2). Nov 28, about 5:20 PM: "Both the heights look good to me" [the heights = the HUDs, `UI18-1` and `UI18-2`] His words praise a group or a screen; which 
+  L208 TIME-NO-MT 12:50 PM :: The Level up screen (1). Nov 28, about 12:50 PM: "For the level up screen, I like UI3-1" His words carry the id.
+  L214 TIME-NO-MT 12:50 PM :: The main menu (1). Nov 28, about 12:50 PM: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here." His words carry the id.
+  L220 TIME-NO-MT 12:50 PM :: The Loadout screen (1). Nov 28, about 12:50 PM: "The load out screen looks great. I don't really have any complaints there." [the loadout screen is `UI6-2`] His words praise a group or a screen; which
+  L226 TIME-NO-MT 12:50 PM :: The Stable and the Outfitter (2). Nov 28, about 12:50 PM: "Stable cosmetics, and outfitter look really good." [the Stable is `UI8-1`, the Outfitter is `UI8-2`] His words praise a group or a screen; wh
+  L233 TIME-NO-MT 5:20 PM :: The world map (1). Nov 28, about 5:20 PM: "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog" His words carry the id.
+  L239 TIME-NO-MT 5:20 PM :: The chest opening, the evolution and the fusion (19). Nov 28, about 5:20 PM: "The new treasure screens look great and the evolve cards" [the new treasure screens = `UI13`; the evolve cards = `UI14`] H
+  L263 TIME-NO-MT 2:33 PM :: The app icon (1). Nov 28, about 2:33 PM: "UI9-4 is my pick for the icon" His words carry the id.
+  L293 TIME-NO-MT 10:10 AM :: | `title` | The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code from `game-plan/GAME-PLAN-text.md`. It holds on every picture (`settledAll`). |
+  L293 TIME-NO-MT 4:08 PM :: | `title` | The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code from `game-plan/GAME-PLAN-text.md`. It holds on every picture (`settledAll`). |
+  L293 TIME-24H? 4:05 :: | `title` | The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code from `game-plan/GAME-PLAN-text.md`. It holds on every picture (`settledAll`). |
+  L294 TIME-NO-MT 5:20 PM :: | `phone-boss-bar` | On the upright phone the boss's health bar is centred in the open space, or uses all of it. | "on iPhone it's a bit weird that the bosses health bar isn't centered in that open sp
+  L295 TIME-NO-MT 12:50 PM :: | `main-menu` | The main menu keeps the look of `UI5-1` with his changes: Resume stays, New Run becomes Level Select, Upgrades sits below it, the Settings button goes, a gold counter is added. | "I li
+  L296 TIME-NO-MT 12:50 PM :: | `danger-marks-filled` | A danger mark has a dark border, a lighter and more see-through fill inside, and movement that shows what is coming. | "The enemy danger marks are pretty cool and very helpfu
+  L297 TIME-NO-MT 2:15 PM :: | `which-attacks-get-a-mark` | Not every enemy's attack shows an outline on the ground. Elites and bosses do, and an attack that goes across the map. A swing in front of an enemy gets none, and a proj
+  L298 TIME-NO-MT 12:50 PM :: | `achievements` | The screen and the word are Achievements, not Deeds. | "Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users." | Nov 2
+  L299 TIME-NO-MT 12:50 PM :: | `round3-effects` | The finished views `SC1` to `SC6` show the weapon effects of Round 3. The effects of the game are those of `FX4` and `FX5`. | "Now, when we get to the effects, they're all pretty 
+  L300 TIME-NO-MT 5:20 PM :: | `mutation-names` | The names of the mutations come from the plan (`game-plan/GAME-PLAN-systems.md`, section 7), not from a label on a picture. `UI8-1` shows older names and the older looks at the fe
+  L304 TIME-NO-MT 12:30 AM :: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230,
+  L309 TIME-NO-MT 3:48 PM :: - `references/drafts/round-1/` to `references/drafts/round-7/`: every reference round. Working: every picture of Rounds 5, 6 and 7 (the plan drawn, the fixes, the interface kit painted again) and ever
+  L309 TIME-NO-MT 12:30 AM :: - `references/drafts/round-1/` to `references/drafts/round-7/`: every reference round. Working: every picture of Rounds 5, 6 and 7 (the plan drawn, the fixes, the interface kit painted again) and ever
+  L314 TIME-NO-MT 7:20 PM :: - A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status before it is built into the game. The build does not wait for his answer; his answer is logg
+  L335 TIME-NO-MT 4:07 PM :: - Music is Brandon's to supply. None is supplied yet. His words, Nov 27, about 4:07 PM: "I can use royalty, free music" Supplied music is treated as cleared (`kit/shared/HOUSE-RULES.md`, rule 16). The
+  L336 TIME-NO-MT 10:49 AM :: - Generated sound waits for his ElevenLabs number. His words, Dec 2, 10:49 AM: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] He has stated
+
+
+################ totals ################
+kit/04-LOOK.md {'slots': 0, 'gone': 6, 'slotchg': 3, 'headings': 5, 'added': 151, 'nothis': 0, 'hisq': 15, 'his': 70, 'odd': 0, 'lim_read': 9, 'ptr': 5, 'words': 83, 'long': 0}
+kit/06-ASSETS.md {'slots': 0, 'gone': 2, 'slotchg': 0, 'headings': 0, 'added': 235, 'nothis': 0, 'hisq': 12, 'his': 19, 'odd': 0, 'lim_read': 5, 'ptr': 13, 'words': 38, 'long': 0}

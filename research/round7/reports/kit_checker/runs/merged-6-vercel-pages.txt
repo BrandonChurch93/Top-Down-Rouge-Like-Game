@@ -1,0 +1,12 @@
+The two pages of Vercel that AGENTS.md lines 223 and 224 and kit/05-ARCHITECTURE.md line 222 quote, read by kit_checker on Dec 2, 2026, 2:36 PM MT.
+
+https://vercel.com/docs/project-configuration/git-configuration
+  The page says, under git.deploymentEnabled: Type: Object of key branch identifier String and value Boolean, or Boolean. Default: true.
+  The page says: Specify branches that should not trigger a deployment upon commits. By default, any unspecified branch is set to true.
+  The page says: To turn off automatic deployments for all branches, set the property value to false.
+  Result: the two quoted sentences of the kit stand on the page word for word (the page sets true and false in code marks; the kit does not). ok.
+
+https://vercel.com/docs/deployments/vercel-ignore
+  The page says: The .vercelignore file can be used to specify files and directories that should be excluded from the deployment process when using Vercel.
+  Result: the quoted sentence of the kit stands on the page word for word. ok.
+  The page does not say whether the file holds for a deploy that Vercel starts from a push. The kit says UNKNOWN. ok.

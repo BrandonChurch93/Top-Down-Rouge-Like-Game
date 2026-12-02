@@ -2,6 +2,7 @@
   "name": "Dusk Knight",
   "slug": "dusk-knight",
   "pageTitle": "Dusk Knight",
+  "chatTitle": "Dusk Knight (Building)",
   "packageName": "dusk-knight",
   "kind": "game (also gets a showcase film)",
   "seed": 20261202,
@@ -25,10 +26,10 @@
     "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project Planner."
   },
   "plan": {
-    "commit": "PLAN_COMMIT",
+    "commit": "540d55cd",
     "commitNote": "The commit of main that holds the whole plan, the sound list included. Project Planner fills it at the lay.",
     "quotesCheckedAt": "5cf695e2",
-    "quotesCheckedAtNote": "The commit at which the kit's quotes and paths were checked. PLAN.md is the same file at both commits; Project Planner measures that at the lay.",
+    "quotesCheckedAtNote": "The commit at which the kit's quotes and paths were checked. Lines 1 to 1200 of PLAN.md are the same at both commits. The commit that plan.commit names adds one last section to PLAN.md: his words of the afternoon of Dec 2, 2026. Project Planner measures that at the lay.",
     "record": "PLAN.md",
     "door": "game-plan/README.md",
     "rulings": "game-plan/LEAD-RULINGS.md",
@@ -1858,10 +1859,15 @@
     "hisWords": "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine",
     "hisWordsReading": "kid = kit",
     "said": "Dec 2, 2026, 10:48 AM MT",
-    "planLine": 1051
+    "planLine": 1051,
+    "gameHours": 18,
+    "filmHours": 18,
+    "splitWhose": "kit/shared/HOUSE-RULES.md, rule 3, holds half of the quality hours back for the finished film; that the game takes the first half and the film the second is Partner's reading of Dec 2, 2026, and a different split is Brandon's to state.",
+    "splitNote": "The build team has finished when the freeze of Phase 5 is logged. The game's quality check comes when gameHours are used. The film's hours start with the film's own quality work, after Play review 3 approved is logged and the film addendum is in kit/addenda/; they are not spent on the game without his word. Hours he adds go to the work his answer was about (a reading of Project Planner)."
   },
   "reviews": {
-    "whose": "PROPOSAL of Project Planner, sent to Brandon on Dec 2, 2026, about 10:58 AM MT, not answered when the kit was written. His to accept or change.",
+    "whose": "PROPOSAL of Project Planner, put to Brandon on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (AGENTS.md, Stop conditions, 3). The reading of Partner and of Project Planner: the review checks that need his eyes are the three play reviews. The three stay a PROPOSAL of Project Planner that he may change in the chat.",
+    "noAddressYet": "A play review whose live address does not exist yet is still delivered, with screenshots and a short clip; it says why and says that he can play when the address exists.",
     "blockCarries": "The live address, screenshots, and the save codes that open what that review covers: at the least a new save and a save with everything of that review open, one line each saying what it opens. The codes are taken in by the game's own import (game-plan/GAME-PLAN-exact-rules.md, H8). At Play review 1 the game is one level and a new save opens all of it. If the import is not built by then, the block says in one line that a new save opens everything the review covers, and carries no code. live holds nothing a visitor cannot see.",
     "stops": [
       {
@@ -1894,8 +1900,26 @@
     "hisWordsReading": "11 labs = ElevenLabs",
     "said": "Dec 2, 2026, 10:49 AM MT",
     "planLine": 1052,
+    "test": {
+      "hisWords": "Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget",
+      "hisWordsReading": "tokens = credits; side effects = sound effects",
+      "said": "Dec 2, 2026, 2:00 PM MT",
+      "source": "research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 2, its last sentence",
+      "note": "He wants a test first and states no number. The test is the first batch of game-plan/SOUND.md (28 calls, 2,560 credits at the published rate; the first number proposed for it is 3,000 credits, a PROPOSAL of Project Planner). The first status puts the list and the proposed budget to him plainly, as what he approves and what Project Planner recommends, from game-plan/SOUND.md, sections 3 and 9.5, and asks for the number of the test. elevenLabsCredits stays 0 until he states a number."
+    },
     "musicFiles": [],
-    "musicNote": "None supplied yet. His to supply; supplied music is cleared (kit/shared/HOUSE-RULES.md, rule 16).",
+    "musicSaid": {
+      "hisWords": "I'll be supplying royalty, free music that is completely allowed for this product",
+      "said": "Dec 2, 2026, 2:03 PM MT",
+      "source": "research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 3"
+    },
+    "musicPlan": {
+      "path": "game-plan/sound/MUSIC-PLAN.md",
+      "what": "Dusk Knight - Music Plan, version 2, by Partner with Project Planner: the one list of the places and of what each should sound like. A PROPOSAL; the picks are his.",
+      "sentToBrandon": "Dec 2, 2026, 2:30 PM MT, by Partner in Partner's chat. STATED by Partner in its mail to Project Planner.",
+      "note": "The file is a copy, word for word, of what he was sent. It comes in with the commit that plan.commit names."
+    },
+    "musicNote": "None supplied when this kit was written. The music is supplied by Brandon; supplied music is cleared (kit/shared/HOUSE-RULES.md, rule 16). No music is generated and no credit goes to music. He picks the tracks himself. The list of the places and of what each should sound like was put to him on Dec 2, 2026 (musicPlan). The route of his files: before the build chat exists he gives them to Project Planner, who lays them in the repo and names them in musicFiles; from the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of kit/06-ASSETS.md, Music and sounds. No addendum is needed for a music file. An entry of musicFiles holds: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it, and his words if he said any. The places are the rows of game-plan/SOUND.md, section 7, and game-plan/sound/music.tsv. The stingers are music and come with the tracks: supplied, or cut on the build machine from the head or the end of a track (game-plan/SOUND.md, 5.6). The first status tells him which places still have no file of his and asks for them once. A place with no file is silent or falls back as the rule of kit/06-ASSETS.md, Music and sounds, says, the status says which, and music never holds a gate.",
     "plan": "game-plan/SOUND.md",
     "ledger": "kit/PROGRESS.md, Sound"
   },
@@ -2000,11 +2024,13 @@
     "note": "The working path that the planning measured. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. Phase 0 pins every version and measures."
   },
   "working": {
-    "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's.",
+    "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's. No gate passes and no unit counts as done because tries ran out. When a guard of working trips, the thing is logged as failed or open and shows in the next status.",
     "tries": 3,
     "fallbackTries": 3,
     "fixAttempts": 3,
     "toolRetries": 3,
+    "pushRetryMinutes": 60,
+    "pushRetryNote": "A push that fails does not stop the work: the Builder keeps working and committing on the build machine and tries the push again after every commit. When this many minutes have passed since the first failed push and no push has gone through, it sends Project Planner one line and stops with the blocker line of AGENTS.md, Stop conditions, 4. A guard, not a limit of Brandon's. Its reason: STATED by Partner, Dec 2, 2026: GitHub's sign-in has dropped for over 15 minutes twice.",
     "overrunFactor": 2,
     "agentMinutes": 90,
     "agentPushMinutes": 30,
@@ -2026,7 +2052,16 @@
     "liveAddress": null,
     "workingReviewPage": null,
     "publicReviewPage": null,
-    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder chooses a static host in Phase 0, proves the address signed out and writes it here."
+    "host": "Vercel: a project of Brandon's. No other host stands in for it, and no link of the game points to an address of Perplexity.",
+    "hisWords": "how much rather host the review pages and things like that myself on sale that includes the interactive sites, the review pages, and so on everything should point of our sale and nothing to perplexity",
+    "hisWordsReading": "sale = Vercel (Partner's reading); dictated",
+    "said": "Dec 2, 2026, 1:23 PM MT, to Partner",
+    "relayedBy": "Partner, Dec 2, 2026, 1:52 PM MT, under kit/shared/HOUSE-RULES.md, rule 23",
+    "source": "research/round7/lead/mail/p196/PARTNER-KIT-CHECK.answer.txt, the line that begins C. The host.",
+    "deploys": "Partner's reading, Dec 2, 2026: from repo.branch only, from the built dist/, at a gate and at a status that has new play. No build for an agent's branch. A .vercelignore keeps the planning record out of every deploy. A new Vercel project, a domain or any paid extra is asked of Brandon first (kit/shared/HOUSE-RULES.md, rule 22) and holds nothing.",
+    "deployStart": "UNKNOWN which way his account allows. The Builder chooses and proves it in Phase 0 (AGENTS.md, The live address).",
+    "publicReviewPageNote": "Where the film's review page is published is under Partner's audit (Dec 2, 2026). The kit keeps its source in review/ and follows the house rule in force when the film is done.",
+    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. Until the address exists, a status carries screenshots and a short clip and says why."
   },
   "settled": [
     {
@@ -2115,10 +2150,15 @@
     "whiteHartPicture": "MO15-1 (LR233)",
     "list": "game-plan/README.md, Working picks he can overrule; game-plan/GAME-PLAN-systems.md, section 14"
   },
+  "contacts": {
+    "projectPlanner": "https://www.perplexity.ai/computer/tasks/145f5686-3531-413b-a454-e636ea548c81",
+    "partner": "https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1",
+    "note": "Who is mailed about what: AGENTS.md, Who decides and who is asked. A question about the game that the plan or the kit leaves open goes to Project Planner; a question about a house rule, another chat, an account, the host or a spend goes to Partner; a thing that would change the application itself goes to Brandon once, with a recommendation, through Partner. None stops the build and none is put to Brandon in the chat. Partner's ruling of Dec 2, 2026, 2:14 PM MT, under kit/shared/HOUSE-RULES.md, rule 23, on a proposal of Project Planner."
+  },
   "kit": {
     "commit": "291981f5",
-    "commitNote": "The token stands here and in kit/PROGRESS.md, Status. Project Planner replaces both at the lay.",
-    "sharedRulesCommit": "f3d58b2",
+    "commitNote": "The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one plan.commit names.",
+    "sharedRulesCommit": "7921650",
     "writtenOn": "2026-12-02"
   }
 }

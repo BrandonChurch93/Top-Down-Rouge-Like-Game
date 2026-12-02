@@ -1,0 +1,378 @@
+# kc.py on snap/method-4
+files present: kit/03-METHOD.md, kit/05-ARCHITECTURE.md
+kit files absent: AGENTS.md, kit/00-README.md, kit/01-BRIEF.md, kit/02-SUBJECT.md, kit/04-LOOK.md, kit/06-ASSETS.md, kit/07-QUALITY-BAR.md, kit/08-BUILD-ORDER.md, kit/09-QA-GAUNTLET.md, kit/10-KICKOFF.md, kit/PROGRESS.md, kit/CLOCK.json, kit/addenda/README.md, config/showcase.json
+files outside the kit list: NOTES.md
+
+
+################ kit/03-METHOD.md (201 lines) ################
+
+== 1. slots: 1 hits; angle tokens to read: 2
+  L138 TOKEN RUN_REACH :: - Planned: a screen is composed by code from painted parts (LR231); the composed layouts govern how it is arranged. A frame of the interface kit is sliced at th
+  angle <screen> at L[137]
+  angle <part> at L[196]
+
+== 2. template: fixed lines gone or changed 8; slot lines whose fixed words changed 12; slot lines spread over lines 1; headings gone 1; lines added 75
+  T12 GONE: - Real 3D and real motion (films and 3D): near things pass far things, surfaces react to light, and every judged frame has visible motion even with the camera still. Never slide a flat image in place of a 3D object except at the last resort of the fallback chain.
+  T36 GONE: 2. General fallback (visual parts): plain geometry in the right silhouette with generated colour, roughness, and height/normal maps, lit by the scene.
+  T43 GONE: Repeat one short block per major part or system.
+  T59 GONE: Remove if the project has no audio.
+  T67 GONE: ## The prompt opening (films with With Prompt cut only)
+  T69 GONE: - In Phase 0, locate the workspace skill that renders the product prompt screen and build screen (`synthetic-query-typing` or current workspace equivalent) and log its name.
+  T70 GONE: - Drive all typing and build steps from the film clock, never wall timers, so frame-by-frame rendering is exact.
+  T78 GONE: - Deployment: repo must build and deploy cleanly to Vercel (`npm run build` -> static `dist/`). See `kit/shared/HOUSE-RULES.md`, Repos (deploy check with Vercel ignore rules and commit status check).
+       nearest L185: - Deployment: repo must build and deploy cleanly to the static host the Builder chooses and proves in Phase 0 (`npm run build` -> static `dist/`). See `kit/shared/HOUSE-RULES.md`, Repos, and `kit/05-ARCHITECTURE.md`, Hosting and the live address.
+  T20 SLOT LINE CHANGED: `parts/PARTS.json` (or `<FILL: register path>`) lists every part, its unit, its state (`stand-in`, `built`, `fallback`), its files, and the hash of its stand-in files. Phase 2 creates it with every part as `stand-in`.
+       fixed words not found: `parts/PARTS.json` (or `
+       fixed words not found: `) lists every part, its unit, its state (`stand-in`, `built`, `fallback`), its files, and the hash of its stand-in files. Phase 2 creates it with every part as `stand-in`.
+  T33 SLOT LINE CHANGED: A fallback is taken only when the planned technique fails `<FILL: try limit>` tries, or when a scene has 2 rounds in a row with no gain and changing how it is made requires stepping down [quality-bar.md, rule 16]. Try in order, `<FILL: try limit>` tries each:
+       fixed words not found: A fallback is taken only when the planned technique fails `
+       fixed words not found: ` tries, or when a scene has 2 rounds in a row with no gain and changing how it is made requires stepping down [quality-bar.md, rule 16]. Try in order, `
+       fixed words not found: ` tries each:
+  T53 SLOT LINE CHANGED: - Any simulation (particles, liquid, debris, cloth, crowds) must either be closed-form in time or stepped at a fixed `<FILL: step Hz>` from a fixed seed and cached at `<FILL: checkpoint seconds>` intervals under `out/work/` (never committed), so any frame rend
+       fixed words not found: ` from a fixed seed and cached at `
+       fixed words not found: ` intervals under `out/work/` (never committed), so any frame renders standalone.
+  T63 SLOT LINE CHANGED: - Cut and mix (`npm run cut`, `npm run mix`): deterministic offline mix from `cut/CUTLIST.json` at `<FILL: sample rate>`, `<FILL: loudness LUFS>`, true peak under `<FILL: true peak dB>`.
+       fixed words not found: - Cut and mix (`npm run cut`, `npm run mix`): deterministic offline mix from `cut/CUTLIST.json` at `
+       fixed words not found: `, true peak under `
+  T64 SLOT LINE CHANGED: - Generated sound effects or music (only if ElevenLabs budget > 0): plan every cue and total cost at `<FILL: max takes per cue>` takes in `kit/PROGRESS.md` before the first call; cut from the bottom if over budget. Record every kept cue under `audio/records/` 
+       fixed words not found: - Generated sound effects or music (only if ElevenLabs budget > 0): plan every cue and total cost at `
+       fixed words not found: ` takes in `kit/PROGRESS.md` before the first call; cut from the bottom if over budget. Record every kept cue under `audio/records/` (`kit/06-ASSETS.md`).
+  T71 SLOT LINE CHANGED: - Named fallback if no skill is found after `<FILL: try limit>` checks: build a plain dark prompt and build-step page matching the product look and note it in `BUILD COMPLETE`.
+       fixed words not found: - Named fallback if no skill is found after `
+       fixed words not found: ` checks: build a plain dark prompt and build-step page matching the product look and note it in `BUILD COMPLETE`.
+  T76 SLOT LINE CHANGED: - Performance budgets: `<FILL: max triangles, draw calls, texture MB, and bundle size per quality level>`. Cloud sandboxes have no GPU (`PERPLEXITY-FACTS.md`), so build to budgets and provide a `<FILL: probe page or FPS readout>` for Brandon's machines.
+       fixed words not found: - Performance budgets: `
+       fixed words not found: `. Cloud sandboxes have no GPU (`PERPLEXITY-FACTS.md`), so build to budgets and provide a `
+       fixed words not found: ` for Brandon's machines.
+  T82 SLOT LINE CHANGED: - Stack: `<FILL: e.g. plain HTML/DOM and CSS Modules over canvas, or framework>`.
+       fixed words not found: - Stack: `
+  T89 SLOT LINE CHANGED: - Image generation: material sheets, relief/normal/light maps, backdrops, item references, and working keys (`references/working/`, never critic targets). Always pass approved images as references. Limit: `<FILL: max takes per asset>` takes per asset.
+       fixed words not found: - Image generation: material sheets, relief/normal/light maps, backdrops, item references, and working keys (`references/working/`, never critic targets). Always pass approved images as references. Li
+       fixed words not found: ` takes per asset.
+  T90 SLOT LINE CHANGED: - Study references: real photos or footage in `references/cache/` (never committed, never shipped), limit `<FILL: max study sources>`.
+       fixed words not found: - Study references: real photos or footage in `references/cache/` (never committed, never shipped), limit `
+  T92 SLOT LINE CHANGED: - Headless Blender or image-to-3D (3D only): `<FILL: allowed scope and failure limit>`.
+       fixed words not found: - Headless Blender or image-to-3D (3D only): `
+  T93 SLOT LINE CHANGED: - Tuning cap per part per round: `<FILL: max low-tier tuning looks>`.
+       fixed words not found: - Tuning cap per part per round: `
+  T7 slot line spread (fixed words all found): Starting baseline (if a spike or starter repo exists): <FILL: path to spike/starter scripts and notes to port before modifying, or "None — build from scratch">.
+  T67 HEADING GONE: ## The prompt opening (films with With Prompt cut only)
+  -- added lines:
+  +L7: The plan already rules how most things in this painted game are drawn. This file points to those rules by file, section and ruling number. It does not copy them. A ruling is a row of `game-plan/LEAD-RULINGS.md`; a long row stands whole in `game-plan/rulings/`. Which file is right where two differ is `kit/00-README.md`, Which file wins; a difference found between this file and the plan is logged under `Decisions made by the Builder` in `kit/PROGRESS.md`. No number of the game is typed here: each 
+  +L9: Starting baseline (if a spike or starter repo exists): None to port. Build from scratch. Four things of the planning are means that were used and measured, and they are the working path, not code to build on:
+  +L11: - `research/motion-test/`: the look in motion that Brandon approved is read by Project Planner as its style ACE2; the reading is Project Planner's, not his words (`PLAN.md`, the end of the section of about 7:20 PM MT, Nov 27, 2026). STATED in `research/motion-test/README.md`: `Nothing here is approved art and nothing here is game code to build on.` Its tools show a path that worked: `research/motion-test/tools/slice.py` (a generated sheet cut into aligned frames), `research/motion-test/tools/pac
+  +L12: - `research/round7/compose/`: the tool that draws a screen from a layout file and checks it on the pixels (`research/round7/compose/README.md`, `research/round7/compose/SCHEMA.md`). The build reads its layouts, its rules and the interface kit parts as data. It does not ship the tool.
+  +L13: - `research/round6/tools/mark_paint.py` and `research/round6/tools/arena_mark_plates.py`: how a danger mark is painted by code from a card's shape (LR160, LR164, LR465).
+  +L14: - `game-plan/model/`: the balance model and the check scripts beside it. They are the plan's own proof of its numbers (`game-plan/README.md`, `## How to check it`). The game's rules are written new in `src/sim/`.
+  +L24: True of this game as well. Each line is the plan's rule or Brandon's words, named so that it can be found:
+  +L26: - The game is painted. HIS, Nov 27, 2026, about 10:15 PM MT: "Let's just go with the painted game. I think that's totally fine!" (`PLAN.md`, the section of that time). So every body, floor, prop, weapon, effect and interface part is a painted picture, made by image generation with the approved and the working pictures of its sheet passed in as references. No Blender route. No shipped frame from a video model.
+  +L27: - Reference pictures come first. HIS, Nov 27, 2026, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status before it is built into the game. The skill is `reference-derby`. The build does not wait for his answer; his answer is logged when it comes.
+  +L28: - The ground is built flat to the screen as the working rule, and what lies on it is drawn at its true shape (LR230). The land paintings `LA1` to `LA8` are approved for colour, materials and props; their tilt is not built unless he says so. He had not said flat or tilted when this kit was written. It is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, the ground view). Project Planner decided flat with the pair open, under his words of about 12:30 AM
+  +L29: - The rules never read a picture. A hit is tested on the shape the attack card gives, in `src/sim/`. The drawing shows that shape and never decides it (LR230, LR333).
+  +L30: - A danger mark is laid by code, never painted into a floor or a body (LR230, LR333, LR465).
+  +L31: - Code places, scales, mirrors, sorts, tints and outlines. Code never paints a body (STATED, LR95: `Code lays marks, never bodies`). A rigid prop is painted once, alone, and code places and scales it; code never paints, bends or lights it (LR282). The two rulings were written for the reference pictures, and the build keeps them.
+  +L32: - Every word a player reads is set by code from `game-plan/GAME-PLAN-text.md` in real typefaces (LR231, LR246). The working pick of the plan: every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6; `PLAN.md`, `## Open, for Brandon`, the typeface). It is still Brandon's to choose. One exception is the plan's own: the lettering of the title, which is Brandon's to choose (LR246; `PLAN.md`, `## Open, for Brandon`, the 
+  +L33: - What must read at a glance stays whole at every setting: danger marks, enemy shots in flight and silhouettes are never dimmed and never thinned (`game-plan/GAME-PLAN-settings.md`, section 1, the rows `vfx_brightness_pct` and `graphics_quality`; LR83; LR86). The sizes that must read are `game-plan/BALANCE-feel.md`, sections 1, 2 and 4.
+  +L34: - Reduce Motion is a full path of the game, not an afterthought: `game-plan/GAME-PLAN-settings.md`, section 2, and `game-plan/ENEMIES-animation.md`, section 10.
+  +L35: - A test that only the running game can show is a check of the build, not of a picture (LR235).
+  +L39: `parts/PARTS.json` lists every part, its unit, its state (`stand-in`, `built`, `fallback`), its files, and the hash of its stand-in files. Phase 2 creates it with every part as `stand-in`.
+  +L47: | The shared look: light and colour over the field, the coded outline pair and contact shadow, the paint of the marks, the hit effects and the camera | `sample` | Light and colour over the field; Marks on the ground and warnings; Hit effects and the camera |
+  +L48: | The first level of Borderland Keep: its floor, the bodies of that level, the knight and the horse, the starting weapons, the screens a first run meets | `sample` | Each part's own section below |
+  +L49: | The floor and the props of a land | `land-1` to `land-8` | Floors and props |
+  +L50: | The bodies of a land and their motion: regular enemies, elites, giants, bosses, the lord | `land-1` to `land-8` | Bodies and their motion |
+  +L51: | The knight, the mounts, the armour looks and dyes | `rider` | The knight and the mounts |
+  +L52: | The mutation lines and their stages | `rider` | Mutations |
+  +L53: | The weapons, their evolved forms, the fusions, and their effects | `arsenal` | Weapons and their effects |
+  +L54: | Relics, pickups, chests on the field, statuses | `arsenal` | Statuses and pickups |
+  +L55: | The screens of a run | `screens-run` | The screens; The interface |
+  +L56: | The menu screens | `screens-menus` | The screens; The interface |
+  +L57: | Icons | `screens-run`, `screens-menus`; the icons of weapons and relics with `arsenal` | Icons |
+  +L58: | Sound events | `game` | Sound and music |
+  +L59: | The showcase film | `film` | The film |
+  +L61: One line of `parts/PARTS.json` is one thing the plan names by its id: one enemy, one prop, one weapon, one screen, one interface kit piece. The Builder makes the list in Phase 2 by script from `src/data/` and from `references/kit/kit_parts.json`, so that no part is typed by hand and none is missed. What each unit covers is `units` in `config/showcase.json`.
+  +L65: A fallback is taken only when the planned technique fails 3 tries (`working.fallbackTries` in `config/showcase.json`: working value, PROPOSAL of Project Planner, the Builder may change it and logs why), or when a scene has 2 rounds in a row with no gain and changing how it is made requires stepping down [quality-bar.md, rule 16]. Try in order, 3 tries each (the same working value):
+  +L68: 2. General fallback (visual parts): the part's approved or working picture cut whole as one painted piece at its size in the game, with no layers, placed, scaled, mirrored and shaded by code.
+  +L73: Brandon stated no limit on tries or takes. The working value above is a guard against a hang, not a limit of his. No third try is made the same way (LR229).
+  +L77: One block per kind of thing. Each says what it is made from, by what means, what proves it right, and its named fallback. Inner workings are the Builder's choice, logged.
+  +L79: ### Floors and props
+  +L81: - Made from: the land paintings `LA1` to `LA8`, which are references for colour, materials and props and are not the floor (LR230); the prop sheets `PR1` to `PR21` (`references/SHEETS-PLAN.md`); the flat floor made for the ground view pair and how it was made, `references/drafts/round-6/extra/ground/D1-floors/README-originals.md`. The map shapes of a level are `game-plan/BALANCE-feel.md`, section 6. The prop footprints are the same section, `Props, blocked ground, and pathing` and `Round 5 prop 
+  +L86: ### Bodies and their motion
+  +L88: - Made from: the body sheets (`EN`), the attack cards (`game-plan/ENEMIES-behaviours.md`, `game-plan/ENEMIES-elites.md`, `game-plan/ENEMIES-bosses.md`, `game-plan/ENEMIES-lords.md`, `game-plan/boss-cards/`), the attack strips `AT1` to `AT92` as pose references only, and the Round 6 cut-outs and tell keys (`references/drafts/round-6/extra/cutouts/`, `references/drafts/round-6/extra/tell-keys/`).
+  +L93: ### The knight and the mounts
+  +L95: - Made from: the knight's sheets (`KN`), the mount sheets (`MO`), the cosmetics sheets (`CO`), `game-plan/GAME-PLAN-systems.md`, sections 3 and 8, and `game-plan/GAME-PLAN-catalogue.md` for the ids. Which picture of the White Hart is used is a working pick, and the pick of the take is Brandon's (LR225, LR233; `workingPicks.whiteHartPicture` in `config/showcase.json`).
+  +L100: ### Mutations
+  +L102: - Made from: `game-plan/GAME-PLAN-systems.md`, section 7 (`The six lines`, `Six places on every mount`, `Stacking and limits`, `Animals with no mane (MU9)`), and the Round 4 sheets `MU5` to `MU10`. HIS, Nov 28, 2026, about 12:50 PM MT: "mutations will stack". HIS, Nov 28, 2026, about 5:20 PM MT, of the Round 4 pictures: "All the new effects, mutations look great to me!" The names of the stages are working names until he confirms them (LR443).
+  +L107: ### Weapons and their effects
+  +L109: - Made from: `game-plan/BALANCE-weapons.md` and `game-plan/GAME-PLAN-systems.md`, sections 4 and 6; the weapon sheets (`WE`, `WE-EV`, `WE-FU`); the Round 4 effect sheets `FX4` and `FX5` (each element's attack and its death) and `FX7` (the crowded test views). HIS, Nov 28, 2026, about 12:50 PM MT, of the effects before Round 4: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better." His words on Round 4 are in Mutations above.
+  +L114: ### Marks on the ground and warnings
+  +L116: - Made from: the attack card's shape, and `game-plan/GAME-PLAN-settings.md`, section 3, `Danger marks in colour`, whole (`The painted footprint`, `Paint dimensions and checks`, `The Bolt's track`, `Marks that overlap`, `A mark shown as a preview`, `Neutral cues and the HUD-safe edge`, `Three danger-mark colour sets`). The sheets show the look only: `FX6` (Round 4), `FX8` to `FX15`. HIS, Nov 28, 2026, about 12:50 PM MT: "The enemy danger marks are pretty cool and very helpful for a game like this
+  +L121: ### Hit effects and the camera
+  +L123: - Made from: `game-plan/BALANCE-feel.md`, section 3 (the camera) and section 4 (`Crowd separation, mount push-through, and hit recoil`); `game-plan/ENEMIES-animation.md`, section 7 (at impact); the settings `HitFlash`, `screen_shake_pct`, `flashing`, `damage_numbers`, `reduce_motion`.
+  +L128: ### Statuses and pickups
+  +L130: - Made from: `game-plan/GAME-PLAN-systems.md`, section 3 (`Pickups`) and section 4 (`Status effects`); the sheets `PA3` and `PA4`; `references/kit/KIT-PARTS.md`, section 3, the rows `Status marks` and `Roast Haunch`; `game-plan/BALANCE-feel.md`, `Knight circles and pickups`. The status words are written as `game-plan/GAME-PLAN-text.md` has them.
+  +L135: ### The screens
+  +L137: - Made from: the composed lists and layouts (`research/round7/compose/list/`, `research/round7/compose/layouts/`, the contract `research/round7/compose/SCHEMA.md`, the numbers `research/round7/compose/rules.json`, the type styles `research/round7/compose/styles.json`); the look rules of each screen, `research/round7/compose/look/<screen>/RULES.md`; the painted interface kit parts (`references/kit/KIT-PARTS.md`, `references/kit/kit_parts.json`, `references/kit/parts/`); the words of `game-plan/GA
+  +L142: ### Icons
+  +L144: - Made from: `references/kit/KIT-PARTS.md`, section 3 (each class of icon, what exists and what is ordered); the names and the plain marks of `research/round7/compose/icons.json`; the weapon and relic icons cut from their passed sheets (LR238, point 7); the cleaned icon set (LR330, point 5).
+  +L149: ### Light and colour over the field
+  +L151: - Made from: the look in motion Brandon approved, which Project Planner reads as style ACE2 of `research/motion-test/README.md` (the reading is Project Planner's; `PLAN.md`, the end of the section of about 7:20 PM MT, Nov 27, 2026) (a brighter field, a light map multiplied over the world, cast shadows, embers and smoke; figures lit as flat cards); the land paintings `LA1` to `LA8` for each land's colour; `game-plan/GAME-PLAN-settings.md`, section 3, `Measured contrast against the eight land medi
+  +L158: - Any simulation (particles, liquid, debris, cloth, crowds) must either be closed-form in time or stepped at a fixed `sim_step_hz` (the setting of `game-plan/BALANCE-feel.md`, section 7; LR86) from a fixed seed and cached at intervals the Builder measures and logs (the plan names none for a replay; `run_checkpoint_s` in `game-plan/GAME-PLAN-exact-rules.md`, H2, is the checkpoint of a save in live play, a different thing) under `out/work/` (never committed), so any frame renders standalone.
+  +L161: - The whole of it for this game is `kit/05-ARCHITECTURE.md`, The rules of the game and Determinism.
+  +L166: - The budget. HIS, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. He has stated no number, so `sound.elevenLabsCredits` in `config/showcase.json` is 0. He states it in the build chat (the Builder logs his words and the date, sets `sound.elevenLabsCredits` and says so in the next status), or to Project Planner (then it arrives as an addendum); until one of the two, no call, not even a test.
+  +L167: - Sound events, the part: the game's sound is planned whole in `game-plan/SOUND.md` (every sound, what it should sound like, the order of spending, the gate), which is the text for a reader. It was laid by Project Planner on Dec 2, 2026, after commit 5cf695e2; it is in the commit that `plan.commit` of `config/showcase.json` names. Made from: the sound events and the list of sounds in `src/data/`, which `npm run data` makes from `game-plan/sound/cues.tsv` and `game-plan/sound/music.tsv`, like eve
+  +L168: - Music: his to supply. HIS, Nov 27, 2026, about 4:07 PM MT: "I can use royalty, free music". No file yet. The Builder asks once, in a status, which files he will supply, and carries on.
+  +L170: - Cut and mix (`npm run cut`, `npm run mix`): deterministic offline mix from `cut/CUTLIST.json` at the sample rate, the loudness and the true peak that the film addendum sets (not stated by Brandon; the game's own levels are in `game-plan/SOUND.md`).
+  +L171: - Generated sound effects or music (only if ElevenLabs budget > 0): plan every cue and total cost in `kit/PROGRESS.md` before the first call (takes for each cue: none stated, no cap; the loop ends by his ElevenLabs budget); cut from the bottom if over budget. Record every kept cue under `audio/records/` (`kit/06-ASSETS.md`). The skill `film-sound` is loaded before any generated or mixed audio.
+  +L173: - Sound never holds a gate.
+  +L174: - Sound never holds a play review: a play review is delivered with the sound that exists then.
+  +L176: ## The film
+  +L178: Not stated by Brandon: its length, its cuts in detail, its track, its prompt text, its frame rate. All of it is settled with him by Project Planner in a film addendum (`kit/addenda/`) before Phase 6 records anything. This covers the template's section on the prompt opening. When the time comes the skills are `film-finish`, `beat-sync`, `film-sound` and `synthetic-query-typing`. What the build does for the film from the start is in `kit/05-ARCHITECTURE.md`: exact replay and `capture` mode. Every 
+  +L183: - Performance budgets: Brandon stated none, and none is typed here. The plan's own lines are named settings and checks: the crowd caps by device (`cap_phone`, `cap_ipad`, `cap_computer`, `cap_event_phone`, `cap_event_ipad`, `cap_event_computer`, `cap_toughness_convert` in `game-plan/BALANCE.md`), which the window rule picks at the start of a run (LR515); the limit on a sprite sheet's side, the ledger of picture memory with its danger line, and the tracked total size (`game-plan/STORES.md`, secti
+  +L185: - Deployment: repo must build and deploy cleanly to the static host the Builder chooses and proves in Phase 0 (`npm run build` -> static `dist/`). See `kit/shared/HOUSE-RULES.md`, Repos, and `kit/05-ARCHITECTURE.md`, Hosting and the live address.
+  +L189: - Stack: the working path is plain HTML and CSS laid over the game's canvas, built from the composed layout files; the compose tool drew every composed screen that way, as a page in a browser (`research/round7/compose/README.md`). The HUD's moving parts may be drawn on the canvas. No framework is named. The Builder's choice, logged.
+  +L196: - Image generation: every painted part of this game, and before it the references of things with no picture, and working keys (`references/working/`, never critic targets) and item sheets (`references/items/`). Each picture is a new file with its recipe beside it. The sources and recipes of built art are in `assets-src/<part>/`. Always pass approved images as references. Limit: none stated, no cap on takes. A loop ends by `kit/shared/quality-bar.md`, rules 16 and 17, or by the quality clock.
+  +L197: - Study references: real photos or footage in `references/cache/` (never committed, never shipped), limit: none stated. Pictures of the two games he named, Vampire Survivors and Survivor.io (`PLAN.md`, `## What is built`, his words there), are study references only.
+  +L199: - Tuning cap per part per round: none stated, no cap.
+
+== 3. quotation marks: {'HIS': 10, 'HIS?': 1}
+  L26 HIS ok: "Let's just go with the painted game. I think that's totally fine!" <- PLAN 259 [Brandon's words of about 10:15 PM MT, Nov 27, 2026]
+  L27 HIS ok: "I'm just firm that we have to get reference photos on the visuals before we approve them a" <- PLAN 231 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L28 HIS ok: "Keep working with the rogue light game chat any decisions that come up?" <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+  L28 HIS ok: "Just make sure you actually think it through and make the right decision." <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+  L102 HIS ok: "mutations will stack" <- PLAN 294 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L102 HIS ok: "All the new effects, mutations look great to me!" <- PLAN 84 [Counts]
+  L109 HIS ok: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a l" <- PLAN 289 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L116 HIS ok: "The enemy danger marks are pretty cool and very helpful for a game like this." <- PLAN 290 [Brandon's words of about 12:50 PM MT, Nov 28, 2026]
+  L117 HIS ok: "We should only do that for like elite and bosses or attacks aren't just a swing in front o" <- PLAN 725 [Brandon's words of about 2:15 PM MT, Nov 30, 2026]
+  L166 HIS?: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" :: READING [11 labs = ElevenLabs] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1052, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L168 HIS ok: "I can use royalty, free music" <- PLAN 125 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+
+== 4. numbers and limits: {'??': 10, 'B?': 1, 'T': 5, 'C': 1, 'N': 5}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L11 [??] ['a clip'] :: - `research/motion-test/`: the look in motion that Brandon approved is read by Project Planner as its style ACE2; the reading is Project Planner's, not his words (`PLAN.md`, the end of the section of about 7:20 PM MT, Nov 27, 2026). STATED in `research/motion-test/README.md`: `Nothing here is approved art and nothing here is game code to build on.` Its tools show a path that worked: `research/moti
+  L27 [B?] ['a file'] :: - Reference pictures come first. HIS, Nov 27, 2026, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status before it is built into the game. The ski
+  L65 [C] ['3 tries', '2 rounds', '3 tries'] :: A fallback is taken only when the planned technique fails 3 tries (`working.fallbackTries` in `config/showcase.json`: working value, PROPOSAL of Project Planner, the Builder may change it and logs why), or when a scene has 2 rounds in a row with no gain and changing how it is made requires stepping down [quality-bar.md, rule 16]. Try in order, 3 tries each (the same working value):
+  L73 [N] ['limit', 'limit'] :: Brandon stated no limit on tries or takes. The working value above is a guard against a hang, not a limit of his. No third try is made the same way (LR229).
+  L89 [??] ['A clip'] :: - Planned: as `game-plan/ENEMIES-animation.md` rules, whole. Who decides is its section 1: the card is right over the strip and over that file. Painted key poses, moved pose to pose (LR39). The layers of each body class are its section 3 (LR168). A clip is built from the card's times (section 4; LR79 for the longer tell of a boss's first loop, LR80 for Root and Freeze during an attack); a hold has
+  L96 [??] ['a second'] :: - Planned: the layers of `game-plan/ENEMIES-animation.md`, section 3, the row `The knight's mount`: the body and legs as painted gallop keys, the mane and tail on their own layer, the rider's upper body, lance and cape on theirs. Code drives the flip (`facing_flip_s`), the recoil (`rider_hit_recoil_L`), the rider's edge and contact shadow on every land (`game-plan/BALANCE-feel.md`, `Mounted rider 
+  L102 [??] ['4 pictures', 'limits'] :: - Made from: `game-plan/GAME-PLAN-systems.md`, section 7 (`The six lines`, `Six places on every mount`, `Stacking and limits`, `Animals with no mane (MU9)`), and the Round 4 sheets `MU5` to `MU10`. HIS, Nov 28, 2026, about 12:50 PM MT: "mutations will stack". HIS, Nov 28, 2026, about 5:20 PM MT, of the Round 4 pictures: "All the new effects, mutations look great to me!" The names of the stages are
+  L124 [??] ['two steps'] :: - Planned: all by code, read from `src/data/`. The camera's settings are named in `game-plan/BALANCE-feel.md`, section 8. The picture is drawn between two steps of the rules and never moves them (section 7).
+  L138 [??] ['A frame', 'a still', 'a file'] :: - Planned: a screen is composed by code from painted parts (LR231); the composed layouts govern how it is arranged. A frame of the interface kit is sliced at the interface kit's run (LR479, `RUN_REACH`); how each long piece is made is `references/kit/KIT-PARTS.md`, section 8, and LR238. States are made by code (LR239). The window picks the layout and the scale (LR515; `kit/05-ARCHITECTURE.md`, Win
+  L151 [??] ['limits'] :: - Made from: the look in motion Brandon approved, which Project Planner reads as style ACE2 of `research/motion-test/README.md` (the reading is Project Planner's; `PLAN.md`, the end of the section of about 7:20 PM MT, Nov 27, 2026) (a brighter field, a light map multiplied over the world, cast shadows, embers and smoke; figures lit as flat cards); the land paintings `LA1` to `LA8` for each land's 
+  L166 [??] ['budget', 'budget'] :: - The budget. HIS, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. He has stated no number, so `sound.elevenLabsCredits` in `config/showcase.json` is 0. He states it in the build chat (the Builder logs his words and the date, sets `sound.elevenLabsCredits` and says so in the next status), or to Project Planner (
+  L167 [??] ['a file', 'at least'] :: - Sound events, the part: the game's sound is planned whole in `game-plan/SOUND.md` (every sound, what it should sound like, the order of spending, the gate), which is the text for a reader. It was laid by Project Planner on Dec 2, 2026, after commit 5cf695e2; it is in the commit that `plan.commit` of `config/showcase.json` names. Made from: the sound events and the list of sounds in `src/data/`, 
+  L171 [N] ['budget', 'cap', 'budget', 'budget'] :: - Generated sound effects or music (only if ElevenLabs budget > 0): plan every cue and total cost in `kit/PROGRESS.md` before the first call (takes for each cue: none stated, no cap; the loop ends by his ElevenLabs budget); cut from the bottom if over budget. Record every kept cue under `audio/records/` (`kit/06-ASSETS.md`). The skill `film-sound` is loaded before any generated or mixed audio.
+  L183 [??] ['a frame', 'caps', 'limit'] :: - Performance budgets: Brandon stated none, and none is typed here. The plan's own lines are named settings and checks: the crowd caps by device (`cap_phone`, `cap_ipad`, `cap_computer`, `cap_event_phone`, `cap_event_ipad`, `cap_event_computer`, `cap_toughness_convert` in `game-plan/BALANCE.md`), which the window rule picks at the start of a run (LR515); the limit on a sprite sheet's side, the led
+  L196 [N] ['Limit', 'cap'] :: - Image generation: every painted part of this game, and before it the references of things with no picture, and working keys (`references/working/`, never critic targets) and item sheets (`references/items/`). Each picture is a new file with its recipe beside it. The sources and recipes of built art are in `assets-src/<part>/`. Always pass approved images as references. Limit: none stated, no cap
+  L197 [N] ['limit'] :: - Study references: real photos or footage in `references/cache/` (never committed, never shipped), limit: none stated. Pictures of the two games he named, Vampire Survivors and Survivor.io (`PLAN.md`, `## What is built`, his words there), are study references only.
+  L199 [N] ['cap', 'cap'] :: - Tuning cap per part per round: none stated, no cap.
+
+== 7. pointers: 254 checked, 10 to read
+  L28 PATH NOTE.md :: bare name, found 1x e.g. references/drafts/round-6/extra/ground/pair/NOTE.md
+  L65 KEY working.fallbackTries :: config not present yet
+  L95 KEY workingPicks.whiteHartPicture :: config not present yet
+  L166 KEY sound.elevenLabsCredits :: config not present yet
+  L167 KEY plan.commit :: config not present yet
+  L167 PATH game-plan/sound/cues.tsv :: NOT FOUND
+  L167 PATH game-plan/sound/music.tsv :: NOT FOUND
+  L172 PATH PERPLEXITY-FACTS.md :: BARE NAME NOT FOUND
+  ok: ## How to check it; ## Open, for Brandon; ## What is built; AGENTS.md; PLAN.md; assets-src/<part>/; audio/records/; config/showcase.json; cut/CUTLIST.json; cut/MAP.json; dist/; game-plan/BALANCE-feel.md; game-plan/BALANCE-weapons.md; game-plan/BALANCE.md; game-plan/ENEMIES-animation.md; game-plan/ENEMIES-behaviours.md; game-plan/ENEMIES-bosses.md; game-plan/ENEMIES-elites.md; game-plan/ENEMIES-lords.md; game-plan/GAME-PLAN-catalogue.md; game-plan/GAME-PLAN-exact-rules.md; game-plan/GAME-PLAN-settings.md; game-plan/GAME-PLAN-systems.md; game-plan/GAME-PLAN-text.md; game-plan/LEAD-RULINGS.md; game-plan/README.md; game-plan/SOUND.md; game-plan/STORES.md; game-plan/boss-cards/; game-plan/model/; game-plan/model/check_feel.py; game-plan/model/check_weapons.py; game-plan/rulings/; kit/00-README.md; kit/05-ARCHITECTURE.md; kit/06-ASSETS.md; kit/07-QUALITY-BAR.md; kit/PROGRESS.md; kit/REQUESTS.md; kit/addenda/; kit/shared/HOUSE-RULES.md; kit/shared/quality-bar.md; out/work/; parts/PARTS.json; pipeline/; pipeline/KNOWN-ITEMS.tsv; references/; references/SHEETS-PLAN.md; references/approved/; references/approved/MANIFEST.sha256; references/cache/; references/drafts/round-6/extra/cutouts/; references/drafts/round-6/extra/ground/D1-floors/README-originals.md; references/drafts/round-6/extra/ground/pair/; references/drafts/round-6/extra/tell-keys/; references/items/; references/kit/KIT-PARTS.md; references/kit/kit_parts.json; references/kit/parts/; references/working/; research/motion-test/; research/motion-test/README.md; research/motion-test/tools/measure.mjs; research/motion-test/tools/pack_atlas.py; research/motion-test/tools/record.mjs; research/motion-test/tools/slice.py; research/round6/tools/arena_mark_plates.py; research/round6/tools/mark_paint.py; research/round6/tools/six_place.py; research/round7/compose/; research/round7/compose/KNOWN-ITEMS.md; research/round7/compose/KNOWN.tsv; research/round7/compose/README.md; research/round7/compose/SCHEMA.md; research/round7/compose/STAND-INS.md; research/round7/compose/gallery/; research/round7/compose/icons.json; research/round7/compose/layouts/; research/round7/compose/list/; research/round7/compose/look/<screen>/RULES.md; research/round7/compose/rules.json; research/round7/compose/styles.json; src/core/; src/data/; src/sim/; src/world/; game-plan/BALANCE-feel.md section 1; game-plan/BALANCE-feel.md section 3; game-plan/BALANCE-feel.md section 5; game-plan/BALANCE-feel.md section 6; game-plan/BALANCE-feel.md section 7; game-plan/BALANCE-feel.md section 8; game-plan/ENEMIES-animation.md section 10; game-plan/ENEMIES-animation.md section 11; game-plan/ENEMIES-animation.md section 3; game-plan/ENEMIES-animation.md section 7; game-plan/GAME-PLAN-settings.md section 1; game-plan/GAME-PLAN-settings.md section 2; game-plan/GAME-PLAN-settings.md section 3; game-plan/GAME-PLAN-systems.md section 13; game-plan/GAME-PLAN-systems.md section 3; game-plan/GAME-PLAN-systems.md section 4; game-plan/GAME-PLAN-systems.md se
+
+== 8. words: {}
+
+
+################ kit/05-ARCHITECTURE.md (245 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 6
+  angle <group> at L[27, 52]
+  angle <unit> at L[28, 52]
+  angle <part> at L[34, 52]
+
+== 2. template: fixed lines gone or changed 8; slot lines whose fixed words changed 2; slot lines spread over lines 4; headings gone 0; lines added 111
+  T22 GONE: src/core/          renderer, sampler, seeded random, time, post  (quality team: look settings)
+       nearest L24: src/core/          renderer, seeded random, time, post           (quality team: look settings)
+  T23 GONE: src/world/<group>/ shared look: materials, light, effects        (quality team)
+       nearest L27: src/world/<group>/ how things look: floors, bodies, effects, marks, light (quality team)
+  T24 GONE: src/scenes/<unit>/ staging, cameras, timing                      (build team)
+       nearest L31: src/capture/       the frame interface                        (build team)
+  T25 GONE: src/film/          timeline, shots, portfolio loop    films      (build team)
+       nearest L30: src/film/          replays, the film's timeline                   (build team)
+  T26 GONE: src/ui/  src/app/  interface, state, copy             apps, games, interactive (build team)
+       nearest L31: src/capture/       the frame interface                        (build team)
+  T27 GONE: src/capture/       the frame interface
+       nearest L31: src/capture/       the frame interface                        (build team)
+  T29 GONE: audio/  cut/       music, sound, music map, cut list  films      (build team)
+       nearest L37: audio/  cut/       music, sound, the film's music map and cut list (build team)
+  T115 GONE: - `vercel.json` names build and output; `.vercelignore` lists what must not ship. Deploy check: kit/shared/HOUSE-RULES.md, Repos.
+  T60 SLOT LINE CHANGED: - A frame averages <FILL: samples per tier> samples (pixel, lens, shutter), accumulated in linear light, with grading once after.
+       fixed words not found: samples (pixel, lens, shutter), accumulated in linear light, with grading once after.
+  T109 SLOT LINE CHANGED: - Formats and encoding: <FILL: final and preview formats, rates, codecs>.
+       fixed words not found: - Formats and encoding:
+  T42 slot line spread (fixed words all found): - Startup fails loudly on a missing key, a reference to a unit, key or camera that does not exist, a missing approved picture, or <FILL: the project's own consi
+  T45 slot line spread (fixed words all found): - Keys the builder may tune, each change logged: <FILL: keys and limits>. Any other key changes only on Brandon's word.
+  T110 slot line spread (fixed words all found): - The rough cut needs no 3D: approved pictures on the cut list with a small shot label. The music map (beats, bars, sections) is checked two ways that need no e
+  T122 slot line spread (fixed words all found): Config failure cases; repeatable random, sampling and motion; the clock; films: no gap or overlap in the cut list; apps: saved states round-trip. <FILL: project
+  -- added lines:
+  +L7: No number of the game is typed in this file. Each is a named setting in the plan; the build reads it from `src/data/` (The data, below). A ruling (LR and a number) is a row of `game-plan/LEAD-RULINGS.md`; a long row stands whole in `game-plan/rulings/`.
+  +L11: - The working path, which the planning measured, for the Builder to confirm in Phase 0 with its own numbers and to change with a logged reason if a measurement says so (`stack` in `config/showcase.json`): TypeScript, Vite, PixiJS 8 on WebGL 2, a test runner of the Builder's choice. MEASURED, Nov 27, 2026, by Project Planner on a cloud machine (`research/Top-Down Roguelike - Planning research.md`): the toolchain works with a crowd of moving sprites under software drawing. That says nothing of a p
+  +L24: src/core/          renderer, seeded random, time, post           (quality team: look settings)
+  +L25: src/sim/           the rules: fixed step, seeded, headless        (build team)
+  +L26: src/data/          numbers, cards, levels, words, made by pipeline/ from game-plan/ (build team)
+  +L27: src/world/<group>/ how things look: floors, bodies, effects, marks, light (quality team)
+  +L28: src/scenes/<unit>/ what a unit stages: a land's levels, the fixed test views (build team)
+  +L29: src/ui/  src/app/  screens from the composed lists, state, saves, the doorways for a phone and for saving (build team)
+  +L30: src/film/          replays, the film's timeline                   (build team)
+  +L31: src/capture/       the frame interface                        (build team)
+  +L32: bots/              the automated riders and their runs            (build team)
+  +L33: pipeline/          build-time scripts: plan to data and ledgers (build team); cutting and packing pictures (quality team)
+  +L34: assets-src/<part>/ sources and recipes of built art               (quality team)
+  +L35: parts/             PARTS.json, the parts register
+  +L37: audio/  cut/       music, sound, the film's music map and cut list (build team)
+  +L42: review/            the review page
+  +L46: Three folders are added to the template's: `src/sim/`, `src/data/` and `bots/`. How their owners differ from kit/shared/quality-bar.md, rule 47, is said in `AGENTS.md`, Supporting agents.
+  +L48: Under `references/` the Builder adds new files in two folders only, `references/working/` (working keys) and `references/items/` (item sheets), each with its recipe beside it. It never changes, moves or removes a file the planning laid there, and it does not write `references/approved/` or `references/approved/MANIFEST.sha256`. When Brandon approves a picture in the build chat, the Builder logs his words, the date and the sha256 of the file in `kit/PROGRESS.md` and names it in the next status. I
+  +L50: The Builder does not edit the planning record: `PLAN.md`, `game-plan/`, `references/` (but for the two folders above), `research/`, `prompts/`.
+  +L52: How units split across agents: one build agent a unit in `src/scenes/<unit>/`, and for a screens unit in `src/ui/`; the quality team in `src/world/<group>/` and `assets-src/<part>/`, one group an agent; `src/sim/`, `src/data/`, `src/core/` and `src/capture/` each have one owner at a time, because every unit reads them. In `pipeline/` the build team owns the scripts that make the data and keep the ledgers, and the quality team owns the scripts that cut painted pieces and pack them into sheets; ea
+  +L54: ## The rules of the game (the sim)
+  +L56: This section is added to the template, because a game has rules and a film has none.
+  +L58: - The rules live in `src/sim/` as plain TypeScript. No drawing, no browser call, no clock of the machine, no sound. The same code runs in the page, headless for the automated riders (`bots/`), and for the film's replays. STATED, `PLAN.md`, `## The road to the stores`: `Build the browser game with web technology, with the game logic kept separate from the drawing.`
+  +L59: - A fixed step. The rate is the setting `sim_step_hz` (`game-plan/BALANCE-feel.md`, section 7, The clock of the simulation). Every length of time in the plan is counted in whole ticks by the rule of LR86, worked as that section shows. STATED, `game-plan/BALANCE-build.md`: `Use integer event timestamps at the engine's fixed timestep and first tick at or after continuous expiry.` The loop is the accumulator of that section, with its clamp (`sim_max_frame_dt_s`, `sim_max_steps_per_frame`) and its p
+  +L60: - A fast shot must not pass through the knight between two ticks: the swept test is a build requirement of the same section.
+  +L61: - Seeded streams by name. One generator in `src/core/`, one named stream for each system that draws a random number. A draw in one system never moves another. The plan's own words on this are for the choices a player sees. STATED, `game-plan/GAME-PLAN-exact-rules.md`, H3: `Derive card and chest decisions from the run seed, a stable object ID and its operation index.` and `Store both the outcomes and the indices, with separate draws for level-up, chest drop, rank assignment and redraw.` The plan 
+  +L62: - Logged inputs. Every input reaches the rules as an event with its tick: steering, a card picked, Reroll, Banish, Hold, Skip, pause, a prompt answered. Nothing else enters. So a run is its seed, its start and its inputs.
+  +L63: - A replay file holds: the seed; the hash of `src/data/` and the build's commit; the start (the save's ranks, the loadout, the land and the level); the on-screen cap row the window rule chose at the run's start (LR515, point (i)), because the rules read it; every input with its tick; and a hash of the state at checkpoints. `npm run replay` plays a file again headless and passes only when every checkpoint hash is equal. A replay made on an older `src/data/` is refused by name, never played wrong.
+  +L64: - The same recorded run played at each of the picture rates that `game-plan/STORES.md`, section 4, names ends with the same result. The soak test at several rates is the design goal of `game-plan/BALANCE-feel.md`, section 7.
+  +L65: - The plan's model is the first test of the rules, not their source. `game-plan/model/balance_model.py` runs on fixed seeds and repeats exactly (STATED, `game-plan/BALANCE.md`: `fixed seeds so the output repeats exactly`), and the check scripts beside it prove the plan's arithmetic. `npm run bots` prints the automated riders' numbers beside the model's. The model plays one rider a second at a time, so the two are compared by the measures the model reports, with the spread it states, and never ti
+  +L66: - A save is a different thing from a replay. A run's checkpoint in live play is `run_checkpoint_s` and the rest of `game-plan/GAME-PLAN-exact-rules.md`, section H.
+  +L68: ## The data
+  +L70: Also added to the template.
+  +L72: - Every number, card, level, wave, name, word and sound event of the game is data in `src/data/`, made from the plan by scripts under `pipeline/` (`npm run data`). Nothing in `src/data/` is typed by hand. Each value carries the plan file and the line it came from, at the commit `plan.commit` of `config/showcase.json`.
+  +L73: - Read as they stand, never copied by hand: the files of `game-plan/` (the door is `game-plan/README.md`, Reading the files), the words of `game-plan/GAME-PLAN-text.md` under their keys (LR76), the composed lists and layouts with `research/round7/compose/rules.json`, `research/round7/compose/styles.json` and `research/round7/compose/icons.json`, and the interface kit's list `references/kit/kit_parts.json`. The sound events and the list of sounds are made from `game-plan/sound/cues.tsv` and `game
+  +L74: - The data test fails when the plan and the data differ. It is part of `npm test` and of `gate`.
+  +L75: - Changed settings. The Builder never edits `game-plan/`. A setting it changes is one line of `pipeline/OVERRIDES.tsv`: the setting, the plan file and line, the plan's value, the new value, the reason, the date, who asked. `npm run data` lays the lines over the plan's values. The test is: data equals plan plus overrides. It fails on a line whose setting is gone from the plan or whose plan value has moved. Every line is also logged under `Decisions made by the Builder` in `kit/PROGRESS.md` and sh
+  +L76: - A fault or a gap the Builder finds in the plan is decided, logged in the same place, and built. The build does not stop for it.
+  +L81: - Startup fails loudly on a missing key, a reference to a unit, key or camera that does not exist, a missing approved picture, or: a hash in `references/approved/` that differs from `references/approved/MANIFEST.sha256`; a `plan.commit` that is not the commit `src/data/` was made from; a unit view that names a window, a replay or a level that does not exist; a path of `paths` or `plan` that is missing, but for one the build has yet to make; `build.packs` on in a showcase build; a number of the g
+  +L84: - Keys the builder may tune, each change logged: `seed`; the views of a unit under `units`, until that unit's first round and not after; every key of `working` (each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why; none is a limit of Brandon's); `hosting`; `stack`; `tiers`. Limits on them: none stated. Any other key changes only on Brandon's word. Named so that none is moved by mistake: `quality`, `sound.elevenLabsCredits`, `film`, `settled`, `approved`, `key
+  +L85: - The config holds what the kit sets. It holds no number of the game.
+  +L98: - For this game the committed inputs are a replay file. A frame of a replay is drawn alone: the rules are stepped from the nearest checkpoint to the frame's tick, and the picture is drawn from that state. How far apart the checkpoints lie is measured and logged by the Builder; they live under `out/work/` and are never committed.
+  +L101: - A frame averages a number of samples (pixel, lens, shutter) that `tiers` in `config/showcase.json` holds for its tier, accumulated in linear light, with grading once after. `tiers` is empty until the film addendum and the Builder's Phase 0 measurement. This game draws flat painted sprites, so the Builder measures what more samples change before it sets a count.
+  +L108: - The interface has stand-ins of the planning as well: `research/round7/compose/STAND-INS.md` lists them and says what ends each. Each is a line of `parts/PARTS.json` in the state `stand-in`.
+  +L114: The diagnostic views are named in `kit/04-LOOK.md`. This file adds one, `windows`: the layout family and the scale the window rule gives the window in use, with every hit rectangle drawn (LR515, point (f)).
+  +L133: | `data` | `src/data/` made from the plan, with `pipeline/OVERRIDES.tsv` laid over it, and its test: data equals plan plus overrides |
+  +L134: | `bots` | The automated riders, headless: their runs, their numbers beside the model's, and the count of every sound event fired |
+  +L135: | `replay` | A logged run played again and proved equal, checkpoint by checkpoint; with a picture rate, the same run at that rate |
+  +L136: | `probe` | The measurement page for real phones, built and checked to run by itself to its results screen |
+  +L137: | `packs` | The proof build with the pack pages on, and the tests of `game-plan/PACKS.md`, section 12, run on it. It is never the showcase build |
+  +L142: - `pack` is the template's command for reviewer packs. `packs` is this game's proof build. The two are not the same.
+  +L143: - No command is added for the fit of the text or for the sound events. The fit of every string is a test under Tests, below. The sound events are counted by `bots`, and `gate` reads the count.
+  +L153: ## Saves, settings and the store seams
+  +L155: Added to the template. The stores are stage 2, after the showcase (LR513). The showcase build carries the seams, so that the store build fills them in without touching the game. `game-plan/STORES.md`, section 4, `What the showcase build must already do`, is the list and gives the proof of each line. The Builder ticks a line only when its proof exists. Each seam, by its own name there:
+  +L157: 1. Every file ships with the game and is loaded by a relative path; no outside server at run time.
+  +L158: 2. The total size is tracked, against the line that section names.
+  +L159: 3. One doorway for saving, and it waits for an answer.
+  +L160: 4. One doorway for the phone: Back, pause and resume, haptics, keep awake, orientation, open a link, the extra try, purchases. For purchases the doorway is `PurchaseService` (`game-plan/PACKS.md`, section 10). In the browser each does nothing or answers no.
+  +L161: 5. The build setting `packs` is off in the showcase build (the test `packs_off_build_holds_no_purchase_code`).
+  +L162: 6. The simulation is apart from the drawing and plays right at the picture rates that section names.
+  +L163: 7. WebGL 2 is the base, and a lost graphics context is noticed and survived.
+  +L164: 8. Sprite sheets within the side that section names, loaded per land and released, with a written ledger of picture memory.
+  +L165: 9. Sound: Web Audio buffers only, a tap to start, and a gate that silences and restores the game's sound round anything that covers the whole screen.
+  +L166: 10. Layout: `viewport-fit=cover`, safe areas that can be set from outside, and any resize or turn during a run handled by the window rule (LR515).
+  +L167: 11. Input: pointer events and the standard Gamepad mapping.
+  +L168: 12. When the page is hidden the game pauses and saves.
+  +L169: 13. Rights: the licence files stand beside the fonts, and a ledger names every picture and every sound with its tool, account, plan and date.
+  +L170: 14. The icon exists at the size that section names.
+  +L171: 15. When the film is recorded, captures of real play are also taken at the stores' sizes (`game-plan/STORES.md`, section 9).
+  +L172: 16. Words: the strings that name keys, a mouse, a tab or a browser have wordings for touch and for an app, kept beside them (`run.ctrl.lost_body`, `menu.save.other_tab`, `menu.settings.save_browser`).
+  +L173: 17. The run save carries `extra_try_used`, and the code that raises the knight is one routine that takes its source.
+  +L175: The crowd cap is not a seam: the window rule chooses it at the run's start (the same section; LR515).
+  +L177: Saves and settings. Every read and write of a save or a setting goes through the one doorway of seam 3, in `src/app/`. No other code touches the browser's storage. What is saved, when, and what happens when storage fails is `game-plan/GAME-PLAN-exact-rules.md`, section H (H1 to H9; the settings `run_checkpoint_s`, `account_schema_version`, `run_schema_version`, `export_code_format`). The settings and their start values are `game-plan/GAME-PLAN-settings.md`, section 1.
+  +L179: ## The pack pages
+  +L181: Added to the template. HIS, Dec 1, 2026, about 3:58 PM MT: "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content" (LR516).
+  +L183: - The pages are built with the game and switched off in the showcase: `game-plan/PACKS.md`, section 2. The switch is the build setting `packs`; in the config it is `build.packs`, off. It is a setting of the build, never of a running game: nothing a player, a date or a server can do turns it on.
+  +L184: - The showcase build holds no pack door, no restore row and no purchase code, and no ad code. The test is `packs_off_build_holds_no_purchase_code`, run on the showcase build.
+  +L185: - The proof build is made by `npm run packs`, with the setting on and the test adapter of `PurchaseService`. The tests of `game-plan/PACKS.md`, section 12, run on it. It is not the showcase build, is never deployed to the live address, and is not shown to a visitor.
+  +L186: - The composed screens of the pack pages are ruled by LR517. The pack pages are not a unit; the interface review reads them in the proof build.
+  +L187: - What a pack holds is not in this project.
+  +L189: ## Windows and text sizes
+  +L191: Added to the template.
+  +L193: - The four windows a screen is judged in are `windows` in `config/showcase.json`: the wide screen, the iPad, the upright phone and the sideways phone, as `game-plan/SCREENS-run.md` gives them.
+  +L194: - A real window is seldom one of the four. Which layout family it gets, the one scale of the whole interface, the hit rectangle of a touch thing, and what a change of the window does in a run are the window rule: LR515, whole in `game-plan/rulings/LR515.md`. The numbers the tool used are `window_rule` in `research/round7/compose/rules.json`. The build makes the hit rectangles; the layouts carry none (LR515, point (f)).
+  +L195: - The on-screen cap is chosen from the window at the run's start and kept to its end (LR515, point (i)). The caps by device are the settings `cap_phone`, `cap_ipad`, `cap_computer`, `cap_event_phone`, `cap_event_ipad`, `cap_event_computer` and `cap_toughness_convert` in `game-plan/BALANCE.md`.
+  +L196: - Text size is the setting `text_size_pct` (`game-plan/GAME-PLAN-settings.md`, section 1), with the values its row gives. What grows, how a screen answers and how it is checked is LR321. Which run screens are shown at the larger sizes is LR336. What gives way on the upright hand is LR353, read with the rulings its row names. The scale of the window and the text size multiply (LR515, point (c)).
+  +L197: - Every layout is checked at every text size in every one of the four windows, and by the window rule on windows that are none of the four (Tests, below).
+  +L201: The film. Not stated by Brandon: its length, its cut list, its track, its prompt text, its formats, its rates and its codecs. All of it is settled with him by Project Planner in a film addendum (`kit/addenda/`) before Phase 6 records anything. So `film`, `tiers` and the film formats of `formats` in `config/showcase.json` are empty until then, and no music landmark or cut rule is written here. The skills, when the time comes: `film-finish`, `beat-sync`, `film-sound`, `synthetic-query-typing`.
+  +L203: What the build does for the film from the start, because it cannot be added late:
+  +L205: - The rules run in a fixed step from seeded streams with every input logged, so a run plays again exactly (The rules of the game, above).
+  +L206: - `capture` draws any frame of such a replay alone, with the interface or without it, at whatever rate the film is given.
+  +L207: - Every film frame is computed from the game itself. Nothing is a screen recording, and nothing is the work of a video model.
+  +L208: - Replays worth keeping are committed from Phase 1 on, with the fixed clips of each unit, so that the film can be cut from real play.
+  +L210: The template's rules for a film stand as they are:
+  +L217: - The rough cut needs no 3D: approved pictures on the cut list with a small shot label. The music map (beats, bars, sections) is checked two ways that need no ears, else falls back to a marked grid.
+  +L222: - The host's own file names the build and the output, and a list names what must not ship (`vercel.json` and `.vercelignore` if the Builder chooses that host). The planning record, `references/`, `research/`, `assets-src/`, `out/`, `deliver/` and the proof build never ship. Deploy check: kit/shared/HOUSE-RULES.md, Repos.
+  +L223: - Nothing is loaded from another site at run time: no font, no script, no picture, no sound, no counter. The game works from its own files with the network off (`game-plan/STORES.md`, section 4, the first line). `hostcheck` searches the built site for an outside address and fails on one.
+  +L230: Config failure cases; repeatable random, sampling and motion; the clock; films: no gap or overlap in the cut list; apps: saved states round-trip. For this game, each run by `npm test` and read by `gate`:
+  +L232: - The data: data equals plan plus `pipeline/OVERRIDES.tsv`; every value has its plan file and line.
+  +L233: - The rules: a replay played again is equal at every checkpoint; the same run at each picture rate ends the same; the swept test stops the fastest shot the data holds; every length of time is the tick count of LR86; the fixtures of `game-plan/model/` beside the automated riders.
+  +L234: - The streams: a draw added to one named stream moves no other; a hand or a chest opened, closed and opened again draws nothing new (`game-plan/GAME-PLAN-exact-rules.md`, H3).
+  +L235: - Saves: every case of section H of that file; the slow fake store behind the doorway; a save of an older version brought forward.
+  +L236: - The seams: the proof that `game-plan/STORES.md`, section 4, names for each line.
+  +L237: - The pack pages: `packs_off_build_holds_no_purchase_code` on the showcase build; the tests of `game-plan/PACKS.md`, section 12, on the proof build.
+  +L238: - The windows: for a table of windows, the family and the scale equal what LR515 gives; a resize in a run freezes it and loses nothing; no hit rectangle is under the size LR515 promises.
+  +L239: - The text: every string of `game-plan/GAME-PLAN-text.md` fits its room in every layout at every value of `text_size_pct` in the four windows, drawn in the real typefaces. The plan's own check of this is `research/round7/compose/dk/tests/check_text_real.py`.
+  +L240: - The marks: the drawn mark equals the card's shape grown by `mark_paint_outset_L`; an attack that LR467 gives no mark draws none.
+  +L241: - The known items: every row of `research/round7/compose/KNOWN.tsv` has its line in `pipeline/KNOWN-ITEMS.tsv`, cured or logged.
+  +L242: - The parts: the parts check of Placeholders; every id of `src/data/` that is drawn has a line in `parts/PARTS.json`.
+  +L243: - Nothing from outside: the built site holds no outside address and plays with the network off.
+  +L244: - Sound events: every event of `game-plan/sound/cues.tsv` fires in a headless run and is counted (`npm run bots`), or is named as not reached.
+
+== 3. quotation marks: {'HIS?': 1, 'HIS': 1}
+  L82 HIS?: "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" :: READING [kid = kit] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1051, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L181 HIS ok: "Let's go ahead and plan to add in those purchasable pages where users can actually buy pac" <- PLAN 963 [Brandon's words of about 3:58 PM MT, Dec 1, 2026]
+
+== 4. numbers and limits: {'??': 15, 'N': 1, 'A': 1, 'C': 1, 'T': 5}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L48 [??] ['a file'] :: Under `references/` the Builder adds new files in two folders only, `references/working/` (working keys) and `references/items/` (item sheets), each with its recipe beside it. It never changes, moves or removes a file the planning laid there, and it does not write `references/approved/` or `references/approved/MANIFEST.sha256`. When Brandon approves a picture in the build chat, the Builder logs hi
+  L52 [N] ['an agent', 'cap'] :: How units split across agents: one build agent a unit in `src/scenes/<unit>/`, and for a screens unit in `src/ui/`; the quality team in `src/world/<group>/` and `assets-src/<part>/`, one group an agent; `src/sim/`, `src/data/`, `src/core/` and `src/capture/` each have one owner at a time, because every unit reads them. In `pipeline/` the build team owns the scripts that make the data and keep the 
+  L59 [??] ['a second', 'cap'] :: - A fixed step. The rate is the setting `sim_step_hz` (`game-plan/BALANCE-feel.md`, section 7, The clock of the simulation). Every length of time in the plan is counted in whole ticks by the rule of LR86, worked as that section shows. STATED, `game-plan/BALANCE-build.md`: `Use integer event timestamps at the engine's fixed timestep and first tick at or after continuous expiry.` The loop is the acc
+  L63 [??] ['a file', 'cap'] :: - A replay file holds: the seed; the hash of `src/data/` and the build's commit; the start (the save's ranks, the loadout, the land and the level); the on-screen cap row the window rule chose at the run's start (LR515, point (i)), because the rules read it; every input with its tick; and a hash of the state at checkpoints. `npm run replay` plays a file again headless and passes only when every che
+  L65 [??] ['a second'] :: - The plan's model is the first test of the rules, not their source. `game-plan/model/balance_model.py` runs on fixed seeds and repeats exactly (STATED, `game-plan/BALANCE.md`: `fixed seeds so the output repeats exactly`), and the check scripts beside it prove the plan's arithmetic. `npm run bots` prints the automated riders' numbers beside the model's. The model plays one rider a second at a time
+  L82 [A] ['36 hours', 'minimum'] :: - `quality.aim` 9, `quality.minimum` 7 [HOUSE-RULES 3]. `quality.hours`: 36. HIS, Dec 2, 2026, 10:48 AM MT: "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" [kid = kit] [HOUSE-RULES 3].
+  L84 [C] ['limit', 'Limits'] :: - Keys the builder may tune, each change logged: `seed`; the views of a unit under `units`, until that unit's first round and not after; every key of `working` (each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why; none is a limit of Brandon's); `hosting`; `stack`; `tiers`. Limits on them: none stated. Any other key changes only on Brandon's word. Named so that
+  L90 [??] ['a frame', 'limit'] :: - Load order and memory: the title, the typefaces and the interface kit first; then a land's sheets when that land is entered, released when it is left (`game-plan/STORES.md`, section 4). The memory limit is the picture memory ledger of that section with its danger line; this file types no number. A lost graphics context is noticed and survived (the same section). In `capture`, everything is loade
+  L98 [??] ['A frame'] :: - For this game the committed inputs are a replay file. A frame of a replay is drawn alone: the rules are stepped from the nearest checkpoint to the frame's tick, and the picture is drawn from that state. How far apart the checkpoints lie is measured and logged by the Builder; they live under `out/work/` and are never committed.
+  L100 [??] ['a shot'] :: - Phase 0 measures cross-machine difference (same still, two machines, PSNR logged). Two machines share a shot only above a line the Builder sets from that measurement and logs. Brandon stated none and none is typed here.
+  L101 [??] ['A frame'] :: - A frame averages a number of samples (pixel, lens, shutter) that `tiers` in `config/showcase.json` holds for its tier, accumulated in linear light, with grading once after. `tiers` is empty until the film addendum and the Builder's Phase 0 measurement. This game draws flat painted sprites, so the Builder measures what more samples change before it sets a count.
+  L112 [??] ['a frame', 'at least'] :: One object on `window`, at least: `ready`; `info()` (frame rate, format, tier, hashes, versions, stand-ins); `setFormat`; `setDiagnostic`; a call that renders one clean frame or still and resolves when it is drawn; for films, `film()` (frame count, shots, key frames) and `filmState(frame)` (camera and shot, without drawing). For this game, calls that: load a replay by name; go to a tick of it; set
+  L140 [??] ['one step', 'one step'] :: - A command that can outrun one step (the Builder measures in Phase 0 how long one step of its workspace may run, and logs it; Brandon stated none) works in resumable chunks, detached, with a log.
+  L141 [??] ['one chunk'] :: - Every render checks free disk (against a floor the Builder sets in Phase 0 from the size of one chunk's frames, and logs; Brandon stated none) and deletes frames once their chunk is encoded.
+  L164 [??] ['within'] :: 8. Sprite sheets within the side that section names, loaded per land and released, with a written ledger of picture memory.
+  L175 [??] ['cap'] :: The crowd cap is not a seam: the window rule chooses it at the run's start (the same section; LR515).
+  L195 [??] ['cap', 'caps'] :: - The on-screen cap is chosen from the window at the run's start and kept to its end (LR515, point (i)). The caps by device are the settings `cap_phone`, `cap_ipad`, `cap_computer`, `cap_event_phone`, `cap_event_ipad`, `cap_event_computer` and `cap_toughness_convert` in `game-plan/BALANCE.md`.
+  L224 [??] ['one file', 'Limits', 'limits'] :: - Limits: Brandon stated none. The plan's lines are named, not typed: the total size and the side of a sprite sheet (`game-plan/STORES.md`, section 4), and the largest committed file (`repo.maxFileMb` in `config/showcase.json`; STATED, `PERPLEXITY-FACTS.md`, on what GitHub warns of and blocks). The limits of the chosen host (the size of the site, of one file, the minutes of a build) are read from 
+
+== 7. pointers: 221 checked, 23 to read
+  L72 KEY plan.commit :: config not present yet
+  L73 PATH game-plan/sound/cues.tsv :: NOT FOUND
+  L73 PATH game-plan/sound/music.tsv :: NOT FOUND
+  L81 KEY build.packs :: config not present yet
+  L82 KEY quality.aim :: config not present yet
+  L82 KEY quality.minimum :: config not present yet
+  L82 KEY quality.hours :: config not present yet
+  L84 KEY sound.elevenLabsCredits :: config not present yet
+  L96 KEY performance.now :: config not present yet
+  L122 KEY commands.added :: config not present yet
+  L172 KEY run.ctrl.lost_body :: config not present yet
+  L172 KEY menu.save.other_tab :: config not present yet
+  L172 KEY menu.settings.save_browser :: config not present yet
+  L221 KEY hosting.liveAddress :: config not present yet
+  L224 KEY repo.maxFileMb :: config not present yet
+  L224 PATH PERPLEXITY-FACTS.md :: BARE NAME NOT FOUND
+  L226 KEY export.liveButtonText :: config not present yet
+  ok: ## The road to the stores; AGENTS.md; PLAN.md; assets-src/; assets-src/<part>/; bots/; config/showcase.json; deliver/; game-plan/; game-plan/BALANCE-build.md; game-plan/BALANCE-feel.md; game-plan/BALANCE.md; game-plan/GAME-PLAN-exact-rules.md; game-plan/GAME-PLAN-settings.md; game-plan/GAME-PLAN-text.md; game-plan/LEAD-RULINGS.md; game-plan/PACKS.md; game-plan/README.md; game-plan/SCREENS-run.md; game-plan/SOUND.md; game-plan/STORES.md; game-plan/model/; game-plan/model/balance_model.py; game-plan/rulings/; game-plan/rulings/LR515.md; kit/03-METHOD.md; kit/04-LOOK.md; kit/08-BUILD-ORDER.md; kit/CLOCK.json; kit/PROGRESS.md; kit/REQUESTS.md; kit/addenda/; kit/shared/; kit/shared/status.md; out/; out/work/; parts/PARTS.json; pipeline/; pipeline/KNOWN-ITEMS.tsv; pipeline/OVERRIDES.tsv; prompts/; references/; references/approved/; references/approved/MANIFEST.sha256; references/cache/; references/items/; references/kit/kit_parts.json; references/working/; research/; research/motion-test/README.md; research/round7/compose/KNOWN.tsv; research/round7/compose/STAND-INS.md; research/round7/compose/dk/tests/check_text_real.py; research/round7/compose/icons.json; research/round7/compose/rules.json; research/round7/compose/styles.json; review/; src/app/; src/capture/; src/core/; src/data/; src/film/; src/scenes/<unit>/; src/sim/; src/ui/; src/world/<group>/; tools/; vercel.json; game-plan/BALANCE-feel.md section 7; game-plan/GAME-PLAN-settings.md section 1; game-plan/PACKS.md section 10; game-plan/PACKS.md section 12; game-plan/PACKS.md section 2; game-plan/STORES.md section 4; game-plan/STORES.md section 5; game-plan/STORES.md section 9; account_schema_version; cap_computer; cap_event_computer; cap_event_ipad; cap_event_phone; cap_ipad; cap_phone; cap_toughness_convert; export_code_format; extra_try_used; frame_cap; packs_off_build_holds_no_purchase_code; pause_on_focus_loss; run_checkpoint_s; run_schema_version; sim_max_frame_dt_s; sim_max_steps_per_frame; sim_step_hz; text_size_pct; window_rule
+
+== 8. words: {}
+
+
+################ totals ################
+kit/03-METHOD.md {'slots': 1, 'gone': 8, 'slotchg': 12, 'headings': 1, 'added': 75, 'nothis': 0, 'hisq': 1, 'his': 10, 'odd': 0, 'lim_read': 11, 'ptr': 10, 'words': 0, 'long': 0}
+kit/05-ARCHITECTURE.md {'slots': 0, 'gone': 8, 'slotchg': 2, 'headings': 0, 'added': 111, 'nothis': 0, 'hisq': 1, 'his': 1, 'odd': 0, 'lim_read': 15, 'ptr': 23, 'words': 0, 'long': 0}

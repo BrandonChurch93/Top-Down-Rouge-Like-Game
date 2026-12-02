@@ -1,0 +1,793 @@
+files: AGENTS.md, kit/00-README.md, kit/01-BRIEF.md, kit/02-SUBJECT.md, kit/03-METHOD.md, kit/04-LOOK.md, kit/05-ARCHITECTURE.md, kit/06-ASSETS.md, kit/07-QUALITY-BAR.md, kit/08-BUILD-ORDER.md, kit/09-QA-GAUNTLET.md, kit/10-KICKOFF.md, kit/PROGRESS.md, kit/CLOCK.json, kit/addenda/README.md, config/showcase.json
+absent: none
+
+== a. config: the keys the brief names, and their values
+  ok name = 'Dusk Knight'
+  ok slug = 'dusk-knight'
+  ok repo.url = 'https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game'
+  ok repo.branch = 'main'
+  ok quality.aim = 9
+  ok quality.minimum = 7
+  ok quality.hours = 36
+  ok sound.elevenLabsCredits = 0
+  present seed: 20261202
+  present repo.maxFileMb: 50
+  present units: {"sample": {"name": "The look sample", "covers": "Borderland Keep, level 1, finished: the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets", "builtInPhase": 3, "pictures": "the approved keys that i
+  present keys: [{"key": "KN1-1", "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png", "what": "Knight on the horse, game view, left figure of three on sheet KN1", "tier": "named"}, {"key": "MO1-1", "file": "references/approve
+  present export.files: {"filmWithPrompt": "Dusk Knight - With Prompt - <Resolution>", "filmWithoutPrompt": "Dusk Knight - Without Prompt - <Resolution>", "portfolioLoop": "Dusk Knight - Portfolio Looping Video - <Resolution>", "portfolioScreenshot": "Dusk Knight - Portfolio Screenshot - <Resolution>", "portfolioVideo": "D
+  present film: {"addendum": null, "cuts": null, "promptOpenerText": null, "musicFile": null, "finalResolution": null, "renderHost": null, "frameRate": null, "lengthSeconds": null, "hookSeconds": null, "shots": null, "card": null}
+  present formats: {"game": ["wide", "ipad", "phoneUpright", "phoneSideways"], "gameNote": "The names are the keys of windows.", "filmFinal": null, "filmPreview": null, "portfolioLoop": null, "portfolioScreenshot": null, "storeCaptures": null, "filmNote": "Null until the film addendum. The store sizes are game-plan/ST
+  present settled: [{"id": "title", "point": "The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code.", "hisWords": "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's a
+  ok units ids equal the brief, in order
+
+== b. unit ids in each file (backticked)
+  AGENTS.md: names 1 of 15; not named: ['sample', 'land-1', 'land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'land-8', 'rider', 'arsenal', 'screens-run', 'screens-menus', 'game']; OTHER TOKENS: ['film-sound', 'film-finish']
+  kit/00-README.md: names 9 of 15; not named: ['land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7']; OTHER TOKENS: ['units']
+  kit/01-BRIEF.md: names 3 of 15; not named: ['sample', 'land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'rider', 'arsenal', 'screens-run', 'screens-menus', 'game']; OTHER TOKENS: ['units', 'film-finish', 'film-sound']
+  kit/02-SUBJECT.md: names 9 of 15; not named: ['land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7']; OTHER TOKENS: ['rider_hurt_radius_L', 'land_rules', 'land_view', 'rider_accel_s', 'rider_stop_s', 'rider_turn_instant', 'units']
+  kit/03-METHOD.md: names 9 of 15; not named: ['land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7']; OTHER TOKENS: ['units', 'rider_hit_recoil_L', 'screen_shake_pct', 'film-sound', 'film-finish']
+  kit/04-LOOK.md: names 0 of 15; OTHER TOKENS: ['film-finish', 'film-sound']
+  kit/05-ARCHITECTURE.md: names 1 of 15; not named: ['sample', 'land-1', 'land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'land-8', 'rider', 'arsenal', 'screens-run', 'screens-menus', 'game']; OTHER TOKENS: ['units', 'look', 'gameHours', 'filmHours', 'film-finish', 'film-sound']
+  kit/06-ASSETS.md: names 0 of 15; OTHER TOKENS: ['film-sound']
+  kit/07-QUALITY-BAR.md: names 9 of 15; not named: ['land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7']; OTHER TOKENS: ['units', 'film-sound']
+  kit/08-BUILD-ORDER.md: names 9 of 15; not named: ['land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'film']; OTHER TOKENS: ['film-sound', 'units', 'film-finish']
+  kit/09-QA-GAUNTLET.md: names 1 of 15; not named: ['sample', 'land-1', 'land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'land-8', 'rider', 'arsenal', 'screens-run', 'screens-menus', 'film']; OTHER TOKENS: ['units']
+  kit/10-KICKOFF.md: names 0 of 15
+  kit/PROGRESS.md: names 15 of 15
+  kit/addenda/README.md: names 0 of 15
+  ok kit/PROGRESS.md Units rows equal the brief
+
+== c. phase names
+  READ AGENTS.md: Phase 1 followed by: 'Play review' (brief: 'The first playable run')
+  READ AGENTS.md: Phase 4 followed by: 'Play review' (brief: 'The remaining units (build team)')
+  READ AGENTS.md: Phase 0 followed by: 'UNKNOWN which of them his account allows' (brief: 'Ground truth')
+  READ kit/00-README.md: Phase 0 followed by: 'After that' (brief: 'Ground truth')
+  READ kit/03-METHOD.md: Phase 0 followed by: 'See' (brief: 'Ground truth')
+  READ kit/05-ARCHITECTURE.md: the words rough cut appear (the template name of Phase 1): lines [130, 217]
+  READ kit/07-QUALITY-BAR.md: Phase 0 followed by: 'Brandon receives)' (brief: 'Ground truth')
+  READ kit/07-QUALITY-BAR.md: Phase 2 followed by: 'Sound in this project)' (brief: 'Engine and blockout')
+  READ kit/07-QUALITY-BAR.md: Phase 6 followed by: 'What the opening is' (brief: 'Quality finish and delivery')
+  READ kit/08-BUILD-ORDER.md: Phase 6 followed by: 'The live address is a Vercel project of Brandon' (brief: 'Quality finish and delivery')
+  READ kit/08-BUILD-ORDER.md: Phase 2 followed by: 'Sound in this project)' (brief: 'Engine and blockout')
+  READ kit/08-BUILD-ORDER.md: Phase 0 followed by: 'Brandon receives)' (brief: 'Ground truth')
+
+== d. the play reviews and the approval lines
+  AGENTS.md: play review named 20x; exact approval lines [1, 1, 3]
+    read L107: 3. The review stop: three play reviews, at which Brandon plays the game in the browser at the live address and says what feels fun and what does not. Play review 1 is the first playable run, on stand-in art, at the end of Phase 1. Play review 2 is the first fi
+  kit/00-README.md: play review named 3x; exact approval lines [0, 0, 0]
+  kit/01-BRIEF.md: play review named 6x; exact approval lines [0, 0, 1]
+  kit/02-SUBJECT.md: play review named 3x; exact approval lines [0, 0, 0]
+  kit/03-METHOD.md: play review named 3x; exact approval lines [0, 0, 0]
+  kit/04-LOOK.md: play review named 2x; exact approval lines [0, 0, 0]
+  kit/05-ARCHITECTURE.md: play review named 6x; exact approval lines [0, 0, 1]
+  kit/06-ASSETS.md: play review named 3x; exact approval lines [0, 0, 0]
+  kit/07-QUALITY-BAR.md: play review named 15x; exact approval lines [0, 0, 0]
+  kit/08-BUILD-ORDER.md: play review named 39x; exact approval lines [1, 1, 2]
+    read L92: Review stop: yes, Play review 1. The build keeps working.
+    read L145: Review stop: yes, Play review 2. The build keeps working.
+    read L160: Review stop: yes, Play review 3. Only the film waits.
+  kit/09-QA-GAUNTLET.md: play review named 3x; exact approval lines [0, 0, 1]
+  kit/10-KICKOFF.md: play review named 28x; exact approval lines [1, 1, 2]
+    read L31: Review stops: Play review 1, the first playable run. Play review 2, the first finished land. Play review 3, the whole game, before the showcase film is recorded. The build keeps working at 1 and 2. Only the film waits at 3.
+    read L37: - `Review stops`: the three play reviews are a PROPOSAL of Project Planner, put to you on Dec 2, 2026, about 10:58 AM MT. Your words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them. The three stay a PROPOSAL that you may change in the chat
+    read L175: - The review stops. Your words, Nov 27, 2026, about 4:43 PM MT: "They'll probably need to be multiple review steps on this one where I actually played the game in the web browser and figure out what feels fun and what doesn't but the model itself should be abl
+  kit/PROGRESS.md: play review named 9x; exact approval lines [0, 0, 1]
+    read L129: - The review stops: the three play reviews are a PROPOSAL of Project Planner, put to him on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (`AGENTS.md`, Stop conditions, 3). The three stay a PROPO
+
+== e. helper commands
+
+== f. names of delivered files
+  'Dusk Knight - Approved - CO1 - Six landscape armour sets - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - CO2 - Three prestige armour sets with two rider studies - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - CO3 - Six element armour dyes - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - CO4 - Four finish armour dyes - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN1 - Borderland Keep regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN10 - Stronger forms of bosses B - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN11 - Elite-version rule on four regulars - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN13 - Blackwood Weald regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN15 - Blighted Mire regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN17 - Scorched Wastes regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN18 - Frostpeak Pass regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN19 - Frostpeak Pass regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN2 - Borderland Keep regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN22 - Blackwood Weald elites mid-boss': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN23 - Blighted Mire elites mid-boss': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN24 - Scorched Wastes elites mid-boss': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN25 - Frostpeak Pass elites mid-boss': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN26 - Ashen Citadel elites mid-boss': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN27 - Elite-version rule on the other four regulars - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN3 - Borderland Keep elites': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN4 - Borderland Keep bosses A - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN7 - Stronger tier of Borderland Keep regulars 1 to 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - EN9 - Stronger forms of bosses A - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-1 - Steel attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-2_m1 - Steel death with blood off moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-2_m2 - Steel death with blood off moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-2_m3 - Steel death with blood off moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-3_m1 - Steel death with blood on moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-3_m2 - Steel death with blood on moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-3_m3 - Steel death with blood on moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-4 - Fire attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-5_m1 - Fire death moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-5_m2 - Fire death moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-5_m3 - Fire death moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-6 - Frost attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-7_m1 - Frost death moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-7_m2 - Frost death moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX4-7_m3 - Frost death moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-1 - Storm attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-2_m1 - Storm death moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-2_m2 - Storm death moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-2_m3 - Storm death moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-3 - Holy attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-4_m1 - Holy death moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-4_m2 - Holy death moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-4_m3 - Holy death moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-5 - Blight attack - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-6_m1 - Blight death moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-6_m2 - Blight death moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX5-6_m3 - Blight death moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-1_m1 - Danger mark the bolt moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-1_m2 - Danger mark the bolt moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-1_m3 - Danger mark the bolt moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-2_m1 - Danger mark charge line way A moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-2_m2 - Danger mark charge line way A moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-2_m3 - Danger mark charge line way A moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-3_m1 - Danger mark charge line way B moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-3_m2 - Danger mark charge line way B moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-3_m3 - Danger mark charge line way B moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-4_m1 - Danger mark stampede lane way A moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-4_m2 - Danger mark stampede lane way A moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-4_m3 - Danger mark stampede lane way A moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-5_m1 - Danger mark stampede lane way B moment 1 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-5_m2 - Danger mark stampede lane way B moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-5_m3 - Danger mark stampede lane way B moment 3 of 3 - 1672x940.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-6_m1 - Danger mark airdrop ring way A moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-6_m2 - Danger mark airdrop ring way A moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-6_m3 - Danger mark airdrop ring way A moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-7_m1 - Danger mark airdrop ring way B moment 1 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-7_m2 - Danger mark airdrop ring way B moment 2 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-7_m3 - Danger mark airdrop ring way B moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-8_m1 - Danger mark boss shockwave way A moment 1 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-8_m2 - Danger mark boss shockwave way A moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-8_m3 - Danger mark boss shockwave way A moment 3 of 3 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-9_m1 - Danger mark boss shockwave way B moment 1 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-9_m2 - Danger mark boss shockwave way B moment 2 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX6-9_m3 - Danger mark boss shockwave way B moment 3 of 3 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX7-1 - Crowded test view Borderland Keep - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - FX7-2 - Crowded test view Ashen Citadel - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-1 - Mutation on the horse second idea for Frost step 1 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-2 - Mutation on the horse second idea for Frost step 2 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-3 - Mutation on the horse second idea for Frost step 3 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-4 - Mutation on the horse second idea for Holy step 1 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-5 - Mutation on the horse second idea for Holy step 2 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU10-6 - Mutation on the horse second idea for Holy step 3 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-1 - Mutation on the horse Steel step 1 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-2 - Mutation on the horse Steel step 2 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-3 - Mutation on the horse Steel step 3 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-4 - Mutation on the horse Fire step 1 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-5 - Mutation on the horse Fire step 2 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU5-6 - Mutation on the horse Fire step 3 - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-4 - Mutation on the horse Holy step 1 - 1449x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-5 - Mutation on the horse Holy step 2 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU6-6 - Mutation on the horse Holy step 3 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-1 - Mutation on the horse Blight step 1 - 1449x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-2 - Mutation on the horse Blight step 2 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-3 - Mutation on the horse Blight step 3 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-4 - Mutation on the horse Storm step 1 - 1449x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-5 - Mutation on the horse Storm step 2 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU7-6 - Mutation on the horse Storm step 3 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU8-1 - Stacked mutations Fire 2 with Storm 2 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU8-2 - Stacked mutations four lines at mixed steps - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU8-3 - Stacked mutations all six lines at step 1 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU8-4 - Stacked mutations all six lines at step 3 - 1450x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU9-1 - All six mutation lines at step 3 on the War Bear - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU9-2 - All six mutation lines at step 3 on the Wingless Drake - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU9-3 - All six mutation lines at step 3 on the Gryphon - 1449x1085.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - MU9-4 - All six mutation lines at step 3 on the Giant Boar - 1449x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC1 - Finished game view Borderland Keep - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC2 - Finished game view Blackwood Weald - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC3 - Finished game view Blighted Mire - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC4 - Finished game view Scorched Wastes - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC5 - Finished game view Frostpeak Pass - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - SC6 - Finished game view Ashen Citadel - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI12-1 - World map idea A wide view of the realm - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-1_m1 - Chest opening moment 1 of 5 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-1_m2 - Chest opening moment 2 of 5 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-1_m3 - Chest opening moment 3 of 5 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-1_m4 - Chest opening moment 4 of 5 - 1670x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-1_m5 - Chest opening moment 5 of 5 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-2 - Chest opening peak for one item - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-3 - Chest opening peak for three items - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI13-4 - Chest opening peak for five items - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-1_m1 - Evolution weapon': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-1_m2 - Evolution weapon': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-1_m3 - Evolution weapon': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-1_m4 - Evolution weapon': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-2_m1 - Fusion two weapons join moment 1 of 4 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-2_m2 - Fusion two weapons join moment 2 of 4 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-2_m3 - Fusion two weapons join moment 3 of 4 - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-2_m4 - Fusion two weapons join moment 4 of 4 - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-3_m1 - Evolved card moving frame moment 1 of 3 - 1670x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-3_m2 - Evolved card moving frame moment 2 of 3 - 1670x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI14-3_m3 - Evolved card moving frame moment 3 of 3 - 1670x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI18-1 - HUD in a run on an iPad - 1448x1086.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI18-2 - HUD in a run on an upright phone - 941x1672.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI2-1 - HUD in a run wide screen - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI3-1 - Level up screen - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI5-1 - Main menu - 1671x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI8-1 - Stable screen - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI8-2 - Outfitter screen - 1672x941.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Approved - UI9-4 - App icon - 1254x1254.png': ['kit/06-ASSETS.md', 'config/showcase.json']
+  'Dusk Knight - Music Plan': ['kit/08-BUILD-ORDER.md', 'config/showcase.json']  <- NOT <Project> - <What it is> - <Resolution>
+  'Dusk Knight - Portfolio Looping Video - <Resolution>': ['AGENTS.md', 'kit/01-BRIEF.md', 'kit/08-BUILD-ORDER.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Portfolio Screenshot - <Resolution>': ['AGENTS.md', 'kit/01-BRIEF.md', 'kit/08-BUILD-ORDER.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Portfolio Video - <Resolution>': ['kit/01-BRIEF.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Preview <NN> - <Description> - <Resolution>': ['kit/01-BRIEF.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Screenshot <NN> - <Description> - <Resolution>': ['kit/01-BRIEF.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Store Capture <NN> - <Description> - <Resolution>': ['kit/01-BRIEF.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - With Prompt - <Resolution>': ['AGENTS.md', 'kit/01-BRIEF.md', 'kit/08-BUILD-ORDER.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Without Prompt - <Resolution>': ['AGENTS.md', 'kit/01-BRIEF.md', 'kit/08-BUILD-ORDER.md', 'kit/09-QA-GAUNTLET.md', 'config/showcase.json', 'config export.files']
+  READ kit/10-KICKOFF.md: does not spell out ['Dusk Knight - Without Prompt - <Resolution>', 'Dusk Knight - With Prompt - <Resolution>', 'Dusk Knight - Portfolio Screenshot - <Resolution>', 'Dusk Knight - Portfolio Looping Video - <Resolution>']
+
+== g. the fixed views (brief 5a) in 02-SUBJECT and 07-QUALITY-BAR
+  READ kit/07-QUALITY-BAR.md: window 1920x1080 not named
+  READ kit/07-QUALITY-BAR.md: window 2048x1536 not named
+  READ kit/07-QUALITY-BAR.md: window 1179x2556 not named
+  READ kit/07-QUALITY-BAR.md: window 2556x1179 not named
+  READ AGENTS.md: size 800x600 is not one of the four windows of the brief
+  READ kit/04-LOOK.md: size 1280x720 is not one of the four windows of the brief
+  READ kit/04-LOOK.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/04-LOOK.md: size 1280x720 is not one of the four windows of the brief
+  READ kit/04-LOOK.md: size 1690x2470 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1280x720 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x940 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1450x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1085 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1449x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1448x1086 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 941x1672 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1670x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1672x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1671x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1670x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1670x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1670x941 is not one of the four windows of the brief
+  READ kit/06-ASSETS.md: size 1254x1254 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x940 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1450x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1085 is not one of the four windows of the brief
+  READ config/showcase.json: size 1449x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1448x1086 is not one of the four windows of the brief
+  READ config/showcase.json: size 941x1672 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1670x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1672x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1670x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1670x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1670x941 is not one of the four windows of the brief
+  READ config/showcase.json: size 1254x1254 is not one of the four windows of the brief
+  READ config/showcase.json: size 1671x941 is not one of the four windows of the brief
+
+== h. the opening prompt
+  FAULT: kit/10-KICKOFF.md opening prompt differs from the brief section 9
+      --- brief
+      +++ kickoff
+      @@ -7 +7 @@
+      -Render host: Cloud (the host of the film's final render is asked with the resolution)
+      +Render host: Cloud (not a choice of host: the host of the film's final render is asked with the resolution)
+      @@ -12 +12 @@
+      -Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. ElevenLabs stays at 0 until Brandon states a number in this chat; the list of sounds and the proposed budget are game-plan/SOUND.md. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; he may change them in this chat.
+      +Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. The build chat decides what the kit and the plan settle, and it asks Brandon only for what only he can give and for what would change the game; the route is in AGENTS.md, Who decides and who is asked. The quality clock is split: 18 hours for the game and 18 held back for the finished film (house rule 3; that the game takes t
+  ok: the fields and their order are those of the BUILD MODE opener of shared/openers.md
+
+== i. ElevenLabs: every line (must say 0, no call until he states a number)
+  AGENTS.md L32: - No ElevenLabs call, not even a test, until Brandon states a number.
+  AGENTS.md L75: - Brandon has stated no cap on rounds, QA passes, gauntlet passes, takes of a picture or a sound, tuning looks, study sources or agents, so the kit sets none. A loop ends by rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget.
+  AGENTS.md L182: - Music and ElevenLabs: see `kit/shared/HOUSE-RULES.md`, Music and sound, rules 16 and 17. ElevenLabs budget for this project: 0. Brandon has stated no number: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] (Brandon, Dec 2, 2026, 10:49 AM MT; the whole message is in `P  <- A NUMBER OF CREDITS OTHER THAN 0
+  AGENTS.md L213: 6. Some things stay with Brandon. They are asked of him in a status as the kit already says, because only he can give them. An account action of his (`kit/shared/HOUSE-RULES.md`, rule 22). A number of ElevenLabs credits (rule 17). His music files. The approval of a play review. The final resolution and the render host. The choic
+  AGENTS.md L241: See `kit/shared/quality-bar.md`, Never. Also: never replace an approved picture, cut scope, ship a stand-in, spend an ElevenLabs credit without a budget from Brandon, or report used-up hours as a pass.
+  kit/01-BRIEF.md L61: The film is not planned yet. Not stated by Brandon: the film's track, its length, its frame rate, its cut list, its opening picture, its hook time, its camera rules, whether the `With Prompt` cut has a prompt opening and its exact prompt text, and the portfolio card's length, crop and source. None of these is set in this kit, an
+  kit/01-BRIEF.md L78: - ElevenLabs credit budget: 0 (no calls). He has stated no number (`kit/shared/HOUSE-RULES.md`, rule 17). HIS, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. He wants a test first. HIS, Dec 2, 2026, 2:00 PM MT (`research/round7/lead/mail/p196
+  kit/03-METHOD.md L165: - See `kit/shared/HOUSE-RULES.md`, Music and sound (rule 16: Brandon's supplied music is royalty-free and cleared; rule 17: no ElevenLabs credits spent—not even tests—until Brandon sets a direct budget) and Voiceover (mandatory timed on-screen text when voiceover is used).
+  kit/03-METHOD.md L166: - The budget. HIS, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. He has stated no number, so `sound.elevenLabsCredits` in `config/showcase.json` is 0. He states it in the build chat (the Builder logs his words and the date, sets `sound.eleve
+  kit/03-METHOD.md L171: - Generated sound effects or music (only if ElevenLabs budget > 0): plan every cue and total cost in `kit/PROGRESS.md` before the first call (takes for each cue: none stated, no cap; the loop ends by his ElevenLabs budget); cut from the bottom if over budget. Record every kept cue under `audio/records/` (`kit/06-ASSETS.md`). The
+  kit/05-ARCHITECTURE.md L84: - Keys the builder may tune, each change logged: `seed`; the views of a unit under `units`, until that unit's first round and not after; every key of `working` (each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why; none is a limit of Brandon's); the addresses under `hosting` (the host itself 
+  kit/06-ASSETS.md L329: - For stage 2 the stores can ask for proof of rights, so the ledger also names the account and the plan a picture or a sound was made on (STATED, `game-plan/STORES.md`, the line Rights of its checklist). Whose ElevenLabs account makes the sound, and on which plan, is a question for Brandon there (its section 15).
+  kit/06-ASSETS.md L345: - Generated sound waits for his ElevenLabs number. His words, Dec 2, 10:49 AM: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] He has stated no number, so `sound.elevenLabsCredits` in config is 0 (`kit/shared/HOUSE-RULES.md`, rule 17). When he states a number in the bui
+  kit/07-QUALITY-BAR.md L85: - Budget: `sound.elevenLabsCredits` is 0. No ElevenLabs call is made until Brandon states a number (`kit/shared/HOUSE-RULES.md`, rule 17). HIS, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. The number is his to state. When he states a number
+  kit/08-BUILD-ORDER.md L80: Brandon receives: the first status with the approved contact sheets, the test scene's still, the ground view pair, and the live address or the reason it does not exist yet. The first status also puts the sound test to him. HIS, Dec 2, 2026, 2:00 PM MT (`research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt`, message 2): "Of cour
+  kit/08-BUILD-ORDER.md L114: - ElevenLabs stays at 0 (HOUSE-RULES 17; `sound.elevenLabsCredits`). When Brandon states a number in the build chat, the Builder logs his words and the date, sets `sound.elevenLabsCredits`, and says so in the next status. A number he states to Project Planner arrives as an addendum. Until one of the two, no call, not even a test
+  kit/08-BUILD-ORDER.md L170: Log his approval in his words with the date, and his choices (what felt fun and what did not, each setting he changed, the results from his phones, the music files he supplies, an ElevenLabs number if he states one), then carry on. A review item never causes a second stop; one not done is listed in the final block.
+  kit/09-QA-GAUNTLET.md L77: | S2 | ElevenLabs credits used are within the number Brandon stated. If he stated none, the count of calls is 0 (`sound.elevenLabsCredits`; `kit/shared/HOUSE-RULES.md`, rule 17) | `Sound` in `kit/PROGRESS.md`; the final block's credits line |
+  kit/10-KICKOFF.md L29: ElevenLabs budget: 0 (no calls)
+  kit/10-KICKOFF.md L32: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. The build chat decides what the kit and the plan settle, and it asks Brandon only for what only he can give and for what would change the game; the route is in AGENTS.md, Who decides and who is asked. The quality clock is split: 18 hours for the game and 18
+  kit/10-KICKOFF.md L38: - `ElevenLabs budget`: you have stated no number, so it is 0 and no call is made. You want a test first. Your words of Dec 2, 2026, 2:00 PM MT: "Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget" [tokens = credits; side effec  <- A NUMBER OF CREDITS OTHER THAN 0
+  kit/10-KICKOFF.md L65: - Some things you are still asked for in a status, because only you can give them. An account action of yours. The number of ElevenLabs credits. Your music files. The approval of a play review. The final resolution and the render host. The choices of the film. A run of the measurement page on your own phones, asked once and hold
+  kit/10-KICKOFF.md L119: The film is not planned yet: you have given no track, no length, no cut list and no prompt text. Project Planner settles it with you in a film addendum in `kit/addenda/` before the build records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` (the cuts, the prompt opene
+  kit/10-KICKOFF.md L127: | ElevenLabs credits | 0, until you state a number | `sound.elevenLabsCredits` |
+  kit/10-KICKOFF.md L173: - The ElevenLabs number. Your words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. The list and the proposed budget are `game-plan/SOUND.md`. Until you state a number, no call is made. You want a test first (your words of Dec 2, 2026, 2:00 P
+  kit/PROGRESS.md L69: - ElevenLabs budget: 0. Brandon has stated no number. His words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. No call is made, not even a test, until he states one. He wants a test first; the first status asks him for its number (`AGENTS.md
+  kit/PROGRESS.md L127: - The ElevenLabs number: not stated by Brandon. He wants a test first (his words of Dec 2, 2026, 2:00 PM MT: `AGENTS.md`, Sound). The first status puts the list and the proposed budget of `game-plan/SOUND.md`, sections 3 and 9.5, to him plainly and asks for the number of the test.
+  config/showcase.json L1897: "elevenLabsCredits": 0,
+  config/showcase.json L1899: "hisWords": "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan",
+  config/showcase.json L1900: "hisWordsReading": "11 labs = ElevenLabs",
+  config/showcase.json L1908: "note": "He wants a test first and states no number. The test is the first batch of game-plan/SOUND.md (28 calls, 2,560 credits at the published rate; the first number proposed for it is 3,000 credits, a PROPOSAL of Project Planner). The first status puts the list and the proposed budget to him plainly, as what he approves and w  <- A NUMBER OF CREDITS OTHER THAN 0
+  config/showcase.json L2049: "noCapNote": "Null means none stated: no cap. A loop ends by kit/shared/quality-bar.md, rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget."
+
+== j. the name
+  READ kit/02-SUBJECT.md L170: 'ROUGELITE' :: 1. The title. The title word painted on some pictures is the old placeholder; the game's title is DUSK KNIGHT, set by code. HIS (Nov 30, 2026, about 10:10 AM MT): "Regarding the rogue light game, I no
+  READ kit/02-SUBJECT.md L185: 'Steedshift' :: - The two first names, Steedshift and Hoofstorm. HIS, on the two names Project Planner offered on Nov 27, 2026 (`PLAN.md`, `## Name`, which gives no time for these words): "I think we can do a bit bet
+  READ kit/02-SUBJECT.md L185: 'Hoofstorm' :: - The two first names, Steedshift and Hoofstorm. HIS, on the two names Project Planner offered on Nov 27, 2026 (`PLAN.md`, `## Name`, which gives no time for these words): "I think we can do a bit bet
+  READ kit/04-LOOK.md L30: 'Rouge' :: Reading of Project Planner in `PLAN.md` (the end of the section of about 7:20 PM, Nov 27): the videos are the motion test clips, and the look he approved is read as ACE2 as seen in motion. His words a
+  READ kit/04-LOOK.md L147: 'Steedshift' :: - The two first names, Steedshift and Hoofstorm (`PLAN.md`, `## Name`, which gives no date for his answer; the names were offered on Nov 27): "I think we can do a bit better than that!" The name is Du
+  READ kit/04-LOOK.md L147: 'Hoofstorm' :: - The two first names, Steedshift and Hoofstorm (`PLAN.md`, `## Name`, which gives no date for his answer; the names were offered on Nov 27): "I think we can do a bit better than that!" The name is Du
+  READ kit/04-LOOK.md L169: 'Rouge' :: - Study pictures in `references/drafts/` that the plan names as controls of style (`references/SHEETS-PLAN.md`, section 2): `references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 167
+  READ kit/04-LOOK.md L169: 'Rouge' :: - Study pictures in `references/drafts/` that the plan names as controls of style (`references/SHEETS-PLAN.md`, section 2): `references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 167
+  READ kit/04-LOOK.md L169: 'Rouge' :: - Study pictures in `references/drafts/` that the plan names as controls of style (`references/SHEETS-PLAN.md`, section 2): `references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 167
+  READ kit/06-ASSETS.md L9: 'Rouge' :: He approved these over several messages, not on one date. Nov 28, about 12:50 PM, his picks of Round 3. Nov 28, about 2:33 PM, the app icon. Nov 28, about 5:20 PM, his picks of Round 4. Each picture b
+  config pageTitle = 'Dusk Knight'
+  config packageName = 'dusk-knight'
+
+== k. build kit against interface kit
+  read AGENTS.md L158: interface kit and kit/ on one line :: - Fetch and merge at the start of every phase, before reading `kit/addenda/`, and before every push. Merge, never rebase. A rejected push: fetch, merge, push once more, then log and retry at the next commit. A push that keeps failing: Stop conditions, 4. The reference chat still lands interface kit 
+  read AGENTS.md L175: build kit and references/kit on one line :: - Names: every name is Brandon's name for the project. See `kit/shared/HOUSE-RULES.md`, Project names, and File names, rules 11 to 15. The repo's name is not the project's name. The painted interface parts in `references/kit/` are the interface kit; `kit/` alone is the build kit.
+  READ kit/00-README.md L70: kit without the word interface on a line about the interface kit :: | Interface kit | The painted interface parts in `references/kit/` (`KIT-PARTS.md`, `kit_parts.json`, `parts/`). Never called the kit without the word interface |
+  read kit/04-LOOK.md L126: interface kit and kit/ on one line :: - The working pictures (every picture of Rounds 5, 6 and 7, everything of Rounds 1 to 4 that he did not name, the interface kit and the composed screens) are what a part is built from. They are shown to him in statuses and at the play reviews and are not critic targets until he approves them. Where 
+  read kit/05-ARCHITECTURE.md L48: interface kit and kit/ on one line :: Under `references/` the Builder adds new files in two folders only, `references/working/` (working keys) and `references/items/` (item sheets), each with its recipe beside it. It never changes, moves or removes a file the planning laid there, and it does not write `references/approved/` or `referenc
+  read kit/08-BUILD-ORDER.md L127: interface kit and kit/ on one line :: It writes "Look lock" in `kit/PROGRESS.md`: settings, what worked and its cost, recipes for what later units need. These are: a floor and its props; a body of each class with its key poses and layers (`game-plan/ENEMIES-animation.md`); a weapon effect; a ground mark; the light and the grade; an inte
+
+== l. KIT-1: part states and pipeline/OVERRIDES.tsv
+  ok AGENTS.md L123: - A status also shows what waits for his eye: a reference drawn for a thing that had no picture, and every line added to `pipeline/OVERRIDES.tsv` since the last status. It also lists the picks that are still open with Project Planner, one line each (Who decides and who is asked, 7).
+  ok AGENTS.md L193: - A setting of the plan that you change is one line in `pipeline/OVERRIDES.tsv`: the setting, the plan file and line, the plan's value, the new value, the reason, the date and who asked. `npm run data` lays the lines over the plan's values, and its test is that the data equals the plan plus the over
+  ok kit/00-README.md L38: | A setting of the plan that the Builder changed | `pipeline/OVERRIDES.tsv`, one line for each, over the plan's value |
+  ok kit/00-README.md L83: | Override | One line of `pipeline/OVERRIDES.tsv`: a setting of the plan that the Builder changed, with the reason. `AGENTS.md`, The planning record |
+  ok kit/01-BRIEF.md L128: - Open to tuning: the start value of any setting of the game. STATED, `game-plan/README.md`, Reading the files: `Every number is a named setting with a start value, to be judged at a play review. It is not a decision of Brandon's.` Also open: the inner workings of the build, the seed, the level, the
+  ok kit/05-ARCHITECTURE.md L14: - Build-time tools live under `pipeline/`: the scripts that make `src/data/` from the plan (`npm run data`), and the table of changed settings `pipeline/OVERRIDES.tsv`. Also there: the scripts that cut painted pieces and pack them into sheets for each land. Three ledgers are kept there: of picture m
+  ok kit/05-ARCHITECTURE.md L75: - Changed settings. The Builder never edits `game-plan/`. A setting it changes is one line of `pipeline/OVERRIDES.tsv`: the setting, the plan file and line, the plan's value, the new value, the reason, the date, who asked. `npm run data` lays the lines over the plan's values. The test is: data equal
+  ok kit/05-ARCHITECTURE.md L133: | `data` | `src/data/` made from the plan, with `pipeline/OVERRIDES.tsv` laid over it, and its test: data equals plan plus overrides |
+  ok kit/05-ARCHITECTURE.md L232: - The data: data equals plan plus `pipeline/OVERRIDES.tsv`; every value has its plan file and line.
+  ok kit/07-QUALITY-BAR.md L35: | M3 | The plan's numbers equal the built data: data equals plan plus `pipeline/OVERRIDES.tsv`. The test fails on an override whose setting is gone or whose plan value has moved (`kit/05-ARCHITECTURE.md`, The data, Changed settings). The first tests are the fixtures of the plan's own check scripts: 
+  ok kit/07-QUALITY-BAR.md L58: | The riders' table | the bands of `game-plan/BALANCE.md`, section 1, with the model's readings of section 10 | a level that drifted from the plan's curve; a number that was changed without a line in `pipeline/OVERRIDES.tsv` | `npm run bots` |
+  READ kit/08-BUILD-ORDER.md L14: a part state other than stand-in, built, fallback? :: - Machine check: met only when green. After `working.fixAttempts` attempts (`config/showcase.json`: working value, PROPOSAL of Project Planner, the Builder may change it and logs why) a check that is still red is logged as a severe open item. It shows in every status until it is green, and the work 
+  ok kit/08-BUILD-ORDER.md L75: 15. Build `npm run data`: scripts under `pipeline/` read the plan's numbers, cards, levels and words into `src/data/`, each with the plan file and line it came from. Nothing is typed by hand. The first tests are the fixtures of the plan's check scripts in `game-plan/model/` (M3). `pipeline/OVERRIDES
+  ok kit/08-BUILD-ORDER.md L166: A note of his that changes a number of the game is one row in `pipeline/OVERRIDES.tsv`, with the play review it came from (`kit/05-ARCHITECTURE.md`, The data, Changed settings). The Builder never edits `game-plan/`.
+  ok kit/09-QA-GAUNTLET.md L109: | R5 | Every changed setting is a row in `pipeline/OVERRIDES.tsv` and a line under `Decisions made by the Builder` in `kit/PROGRESS.md` (M3) | the two lists, equal |
+  ok kit/PROGRESS.md L99: Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Brandon in the next status.
+  files that name pipeline/OVERRIDES.tsv: ['AGENTS.md', 'kit/00-README.md', 'kit/01-BRIEF.md', 'kit/05-ARCHITECTURE.md', 'kit/07-QUALITY-BAR.md', 'kit/08-BUILD-ORDER.md', 'kit/09-QA-GAUNTLET.md', 'kit/PROGRESS.md']
+
+== m. folders and owners (lines to read against the brief section 6)
+  AGENTS.md L147: - Use them wherever they help. Two teams work at once from the blockout on: see `kit/shared/quality-bar.md`, Two teams, rules 46 to 54. Folder owners for this project differ from rule 47 in this way. The build team also owns `src/sim/` (the rules of the game),
+  kit/03-METHOD.md L152: - Planned: the ACE2 way as the working path, in `src/core/` and `src/world/`: the painted field, one light pass over it in which the player's weapons light the ground and the bodies near them, coded shadows, and a grade for each land. Marks, enemy shots and th
+  kit/05-ARCHITECTURE.md L24: src/core/          renderer, seeded random, time, post           (quality team: look settings)
+  kit/05-ARCHITECTURE.md L25: src/sim/           the rules: fixed step, seeded, headless        (build team)
+  kit/05-ARCHITECTURE.md L26: src/data/          numbers, cards, levels, words, made by pipeline/ from game-plan/ (build team)
+  kit/05-ARCHITECTURE.md L27: src/world/<group>/ how things look: floors, bodies, effects, marks, light (quality team)
+  kit/05-ARCHITECTURE.md L28: src/scenes/<unit>/ what a unit stages: a land's levels, the fixed test views (build team)
+  kit/05-ARCHITECTURE.md L29: src/ui/  src/app/  screens from the composed lists, state, saves, the doorways for a phone and for saving (build team)
+  kit/05-ARCHITECTURE.md L30: src/film/          replays, the film's timeline                   (build team)
+  kit/05-ARCHITECTURE.md L31: src/capture/       the frame interface                        (build team)
+  kit/05-ARCHITECTURE.md L32: bots/              the automated riders and their runs            (build team)
+  kit/05-ARCHITECTURE.md L33: pipeline/          build-time scripts: plan to data and ledgers (build team); cutting and packing pictures (quality team)
+  kit/05-ARCHITECTURE.md L34: assets-src/<part>/ sources and recipes of built art               (quality team)
+  kit/05-ARCHITECTURE.md L37: audio/  cut/       music, sound, the film's music map and cut list (build team)
+  kit/05-ARCHITECTURE.md L52: How units split across agents: one build agent a unit in `src/scenes/<unit>/`, and for a screens unit in `src/ui/`; the quality team in `src/world/<group>/` and `assets-src/<part>/`, one group an agent; `src/sim/`, `src/data/`, `src/core/` and `src/capture/` e
+
+== n. working values (lines with the required words) against the brief table
+  AGENTS.md L73: - Anything you find yourself repeating that the kit does not cover gets `working.tries` (3) tries. Then it becomes an open item and you move on. The number is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  AGENTS.md L95: - Jobs: log every long job under "Running jobs" with its expected time. Past `working.overrunFactor` (2) times that, stop it, log it, and start it once more in smaller chunks or on a sandbox agent. After a second overrun it becomes an open item and the best output that exists is used. The factor is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  AGENTS.md L96: - Agents: every agent goes under "Running agents" when it starts. Its brief states its time limit (`working.agentMinutes`, 90 minutes) and tells it to return what it has at the limit. A build agent pushes its work and its newest looks to its own branch at least every `working.agentPushMinutes` (30) minutes. A silent agent is replaced once, starting from what it pushed; then you do the work yourself or drop it and log
+  AGENTS.md L98: - A failing tool call gets `working.toolRetries` (3) tries, then a substitute or an open item. A failed publish is logged and retried at the next commit. A failed push is tried again after every commit (Stop conditions, 4). The number of tries is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  AGENTS.md L108: 4. A true blocker: a capability the kit depends on is missing with no substitute (a browser with WebGL 2 on the build machine; image generation that takes pictures as input; a headless browser that can draw a frame on request; a push to the repo). A push that fails does not stop the work: keep working and committing on the build machine and try the push again after every commit. A status sent meanwhile says that the 
+  AGENTS.md L120: - Rhythm: no longer than `working.statusMaxGapMinutes` (90) minutes apart while work runs and no closer than `working.statusMinGapMinutes` (20), plus one at every finished unit, round end and phase gate. The 90 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it and logs why. The 20 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  AGENTS.md L159: - No file over `repo.maxFileMb` MB (50; working value, PROPOSAL of Project Planner, the Builder may change it and logs why; STATED, `kit/shared/PERPLEXITY-FACTS.md`: GitHub warns above 50 MiB and blocks above 100 MiB). Every committed file is under that size: a file of exactly that size is not committed. Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen.
+  kit/03-METHOD.md L65: A fallback is taken only when the planned technique fails 3 tries (`working.fallbackTries` in `config/showcase.json`: working value, PROPOSAL of Project Planner, the Builder may change it and logs why), or when a scene has 2 rounds in a row with no gain and changing how it is made requires stepping down [quality-bar.md, rule 16]. Try in order, 3 tries each (the same working value):
+  READ (not the required words) kit/03-METHOD.md L73: Brandon stated no limit on tries or takes. The working value above is a guard against a hang, not a limit of his. No third try is made the same way (LR229). Partner's answer of Dec 2, 2026: no gate passes and no unit counts as done because tries ran out. When the guard trips, the part is logged as failed or open, with what was tried, and shows in the next status.
+  kit/05-ARCHITECTURE.md L84: - Keys the builder may tune, each change logged: `seed`; the views of a unit under `units`, until that unit's first round and not after; every key of `working` (each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why; none is a limit of Brandon's); the addresses under `hosting` (the host itself is his and is not the Builder's to change: Hosting and the live address, below); `stack`; 
+  kit/06-ASSETS.md L354: - Size cap: every committed file under `50` MB (`kit/shared/PERPLEXITY-FACTS.md`, Hosting limits). The value is `repo.maxFileMb` in config: working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  kit/07-QUALITY-BAR.md L47: | M15 | No committed file is as large as `repo.maxFileMb` (working value, PROPOSAL of Project Planner, the Builder may change it and logs why). No key or password is tracked | `config/showcase.json`; `kit/shared/PERPLEXITY-FACTS.md` | `npm run gate` | 0 | the largest tracked file and its size; the search's result |
+  kit/08-BUILD-ORDER.md L14: - Machine check: met only when green. After `working.fixAttempts` attempts (`config/showcase.json`: working value, PROPOSAL of Project Planner, the Builder may change it and logs why) a check that is still red is logged as a severe open item. It shows in every status until it is green, and the work goes on, into the next phase too, with that gate line written open, never met. The phase is marked `done` only when the 
+  kit/09-QA-GAUNTLET.md L111: | R7 | No committed file is as large as `repo.maxFileMb` (working value, PROPOSAL of Project Planner, the Builder may change it and logs why) (M15) | the largest tracked file and its size |
+  kit/10-KICKOFF.md L131: The quality clock is the only limit you have stated. The kit sets no cap on rounds, QA passes, takes or agents. The numbers under `working` in the config are guards against a hang, each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why. No gate passes and no unit counts as done because tries ran out: when a guard trips, the thing is logged as failed or open and shows in the next sta
+
+== p. KIT-2: typeface, self-drawn pictures, ground view
+  kit-2.2 AGENTS.md L25: - A reference picture comes before the thing is built. "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." (Brandon, Nov 27, 2026, about 7:20 PM MT). A thing the plan names that has no picture is drawn first as a reference. It is
+  ground AGENTS.md L173: - The ground view. The ground is built flat to the screen. That is the working rule of Project Planner (LR230, `game-plan/LEAD-RULINGS.md`): a PROPOSAL, open for Brandon, and not one of his settled differences. The land paintings LA1 to LA8 are approved for colour, materials and props; their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his words of about 12:30 AM MT, Nov
+  ok? AGENTS.md L176: - Text on the picture: in the game, the interface's words, each set by code from `game-plan/GAME-PLAN-text.md` in the real typefaces. The typeface is a working pick of the plan, still his to choose: every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6; `PLAN.md`, `## Open, fo
+  kit-2.2 AGENTS.md L189: - Pictures you draw yourself go in two folders of the template and nowhere else under `references/`: `references/working/` for working keys, which are never critic targets, and `references/items/` for item sheets. Each picture is a new file with its recipe beside it. Each is shown to Brandon in a status.
+  kit-2.2 AGENTS.md L190: - When Brandon approves a picture of yours in this chat, his words there make it a critic target at once (`kit/00-README.md`, Which file wins, line 1). Log his words, the date and the sha256 of the file in `kit/PROGRESS.md` under `Notes from Brandon`, and name the picture in the next status. Add one entry for it to `keys` in `config/showcase.json`: `key`, `f
+  READ AGENTS.md L236: folder references/cache/ :: - Web photographs are study references only, kept in git-ignored `references/cache/`.
+  kit-2.2 kit/00-README.md L76: | Working picture | Every other picture in `references/` and `research/`. It is what a part is built from and is shown to him in statuses and at the play reviews. It is not a critic target until he approves it. A picture you draw yourself is one too: a new file in `references/working/`, or `references/items/` for an item sheet (`AGENTS.md`, The planning reco
+  ground kit/02-SUBJECT.md L13: The single rule that holds the world together: there is one ground, and what is painted on it is true. Every body stands on the ground at its ground anchor, the middle of its contact shadow, and every circle the rules use for that body is centred there. Everything that stands (the knight, the mounts, the enemies, the props, the walls) is painted in three-quarter view, rises from its anchor and is drawn in the order o
+  ground kit/02-SUBJECT.md L15: The ground view is open for Brandon and is not one of his settled differences. The ground is built flat to the screen as the working rule (LR230). The land paintings LA1 to LA8 are approved for colour, materials and props, and their tilt is not built unless he says so. Project Planner decided flat, with the pair of pictures open, under his words of about 12:30 AM MT, Nov 30, 2026: "go with your best recommendation. J
+  ok? kit/02-SUBJECT.md L19: - Consistency: one knight and one mount at a time, steered the same way on every device. One length unit, `L`, for every distance of the game. The same area of ground in view on every window (the setting `view_area_L2` with its clamps `view_min_aspect` and `view_max_aspect`; `game-plan/BALANCE-feel.md`, section 1), chosen on his words of about 12:24 PM MT, N
+  ground kit/02-SUBJECT.md L21: - Backdrop and environment: there is no sky and no horizon; the backdrop is the floor of the land. A level has one of these map shapes: an open field without end, a walled courtyard, or a bridge that is endless along its length (`game-plan/GAME-PLAN-systems.md`, section 9, `### How the ten levels differ`; sizes and walls in `game-plan/BALANCE-feel.md`, section 6). So the floor of a land is painted to repeat without a
+  kit-2.2 kit/03-METHOD.md L27: - Reference pictures come first. HIS, Nov 27, 2026, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status b
+  ground kit/03-METHOD.md L28: - The ground is built flat to the screen as the working rule, and what lies on it is drawn at its true shape (LR230). The land paintings `LA1` to `LA8` are approved for colour, materials and props; their tilt is not built unless he says so. He had not said flat or tilted when this kit was written. It is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, the ground view). Pr
+  ground kit/03-METHOD.md L29: - The rules never read a picture. A hit is tested on the shape the attack card gives, in `src/sim/`. The drawing shows that shape and never decides it (LR230, LR333).
+  ground kit/03-METHOD.md L30: - A danger mark is laid by code, never painted into a floor or a body (LR230, LR333, LR465).
+  ok? kit/03-METHOD.md L32: - Every word a player reads is set by code from `game-plan/GAME-PLAN-text.md` in real typefaces (LR231, LR246). The working pick of the plan: every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6; `PLAN.md`, `## Open, for Brandon`, the typeface). It is still Brandon's to choos
+  ground kit/03-METHOD.md L81: - Made from: the land paintings `LA1` to `LA8`, which are references for colour, materials and props and are not the floor (LR230); the prop sheets `PR1` to `PR21` (`references/SHEETS-PLAN.md`); the flat floor made for the ground view pair and how it was made, `references/drafts/round-6/extra/ground/D1-floors/README-originals.md`. The map shapes of a level are `game-plan/BALANCE-feel.md`, section 6. The prop footprin
+  ground kit/03-METHOD.md L82: - Planned: one floor a land, painted flat and calm for play (LR323, point 4), by image generation with the land's painting and the flat floor passed in. A floor smaller than its field is mirrored and repeated, never stretched (LR330, point 1). The run floors are not drawn yet (LR323), so each is drawn first as a reference and shown to Brandon in a status. A prop is painted once, alone, as a cut-out with its shadow; c
+  ground kit/03-METHOD.md L89: - Planned: as `game-plan/ENEMIES-animation.md` rules, whole. Who decides is its section 1: the card is right over the strip and over that file. Painted key poses, moved pose to pose (LR39). The layers of each body class are its section 3 (LR168). A clip is built from the card's times (section 4; LR79 for the longer tell of a boss's first loop, LR80 for Root and Freeze during an attack); a hold has small motion (secti
+  ground kit/03-METHOD.md L91: - Named fallback: a body whose layers do not hold ships as whole painted keys, with squash and tilt by code, which the plan already gives the small bodies (`game-plan/ENEMIES-animation.md`, section 3, the row of the regulars). A lord whose back view cannot be painted to match ships in one facing with a turning weapon layer (LR39).
+  kit-2.2 kit/03-METHOD.md L196: - Image generation: every painted part of this game, and before it the references of things with no picture, and working keys (`references/working/`, never critic targets) and item sheets (`references/items/`). Each picture is a new file with its recipe beside it. The sources and recipes of built art are in `assets-src/<part>/`. Always pass approved images a
+  READ kit/03-METHOD.md L197: folder references/cache/ :: - Study references: real photos or footage in `references/cache/` (never committed, never shipped), limit: none stated. Pictures of the two games he named, Vampire Survivors and Survivor.io (`PLAN.md`, `## What is built`, his words there), are study references
+  READ kit/04-LOOK.md L135: folder references/cache/ :: - The two games he named are the baseline in his words. Pictures of them are study references only: kept in `references/cache/`, never committed, never shipped (`kit/06-ASSETS.md`, Third-party files).
+  ground kit/04-LOOK.md L185: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230, `game-plan/LEAD-RULINGS.md`). The land paintings `LA1` to `LA8` are approved for colour, materials and props, and their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his wor
+  READ kit/05-ARCHITECTURE.md L48: folder references/cache/ :: Under `references/` the Builder adds new files in two folders only, `references/working/` (working keys) and `references/items/` (item sheets), each with its recipe beside it. It never changes, moves or removes a file the planning laid there, and it does not w
+  kit-2.2 kit/05-ARCHITECTURE.md L48: Under `references/` the Builder adds new files in two folders only, `references/working/` (working keys) and `references/items/` (item sheets), each with its recipe beside it. It never changes, moves or removes a file the planning laid there, and it does not write `references/approved/` or `references/approved/MANIFEST.sha256`. When Brandon approves a pictur
+  kit-2.2 kit/06-ASSETS.md L282: - The Builder edits no file the planning laid under `references/` (`AGENTS.md`); it adds its own pictures only as new files under `references/working/` and `references/items/`. The reference chat still lands interface kit parts under `references/` on `main`.
+  ground kit/06-ASSETS.md L304: - The ground view is open for Brandon and is not one of his settled differences (`PLAN.md`, `## Open, for Brandon`, The ground view). The ground is built flat to the screen as the working rule (LR230, `game-plan/LEAD-RULINGS.md`). The land paintings `LA1` to `LA8` are approved for colour, materials and props, and their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his wor
+  kit-2.2 kit/06-ASSETS.md L312: - The pictures the Builder draws itself: working keys in `references/working/` and item sheets in `references/items/` (the build makes both folders), each picture a new file with its recipe beside it. The Builder never changes, moves or removes a file the planning laid anywhere under `references/`. Material maps and sources stay in `assets-src/<part>/`.
+  ok? kit/06-ASSETS.md L365: - The typefaces. MEASURED at commit 5cf695e2 (the files are in the repo): `research/round7/compose/fonts/Vollkorn-wght.ttf` with its licence `research/round7/compose/fonts/Vollkorn-OFL.txt`, and `research/round7/compose/fonts/NotoSans-var.ttf` with its licence `research/round7/compose/fonts/NotoSans-OFL.txt`. MEASURED, Dec 2, 2026, by reading the first lines
+  ok? kit/06-ASSETS.md L366: - Which typeface the game uses is still Brandon's to choose (`PLAN.md`, `## Open, for Brandon`, The typeface; `game-plan/README.md`, Still Brandon's to decide). PROPOSAL of Project Planner, the working pick: Vollkorn for every word, Bold or Medium by its use, with Noto Sans only for a character Vollkorn lacks (LR232, as amended by LR487, point 6). He has not
+  READ kit/06-ASSETS.md L375: folder references/cache/ :: - Pictures of other games, Vampire Survivors and Survivor.io among them, are study references only. They stay in `references/cache/`, which git ignores. They are never committed, never passed off as the game's and never shipped.
+  READ kit/06-ASSETS.md L385: folder references/cache/ :: | Working keys/sheets with manifests, kept stills, supplied music | Web study photos (`references/cache/`), files over cap |
+  kit-2.2 kit/07-QUALITY-BAR.md L110: - Approved pictures: `references/approved/`. Which approved key a view is compared with is `units.<id>.pictures` and `keys` in `config/showcase.json`. A view that shows nothing Brandon approved has no R1; it is shown to him beside its working picture in a status (`kit/06-ASSETS.md`). A picture the Builder draws itself is a new file under `references/working/
+  READ-SETTLED? kit/07-QUALITY-BAR.md L207: The ground view is open for Brandon and is not a settled difference (LR230; `PLAN.md`, `## Open, for Brandon`). The ground is built flat to the screen as the working rule. A critic's issue that asks for a tilted ground is neither fixed nor declined by rule 45: it is logged under `For Brandon to decide` in `kit/PROGRESS.md`. He had not said flat or tilted when this kit was written. The pair is attached in the first st
+  READ-SETTLED? kit/08-BUILD-ORDER.md L78: 18. The ground view is open for Brandon: flat or tilted (LR230; `PLAN.md`, `## Open, for Brandon`). It is not a settled difference. Project Planner decided flat with the pair open, under his words of about 12:30 AM MT, Nov 30, 2026: "Just make sure you actually think it through and make the right decision." He had not said flat or tilted when this kit was written. The pair is the folder `references/drafts/round-6/ext
+  ground kit/08-BUILD-ORDER.md L80: Brandon receives: the first status with the approved contact sheets, the test scene's still, the ground view pair, and the live address or the reason it does not exist yet. The first status also puts the sound test to him. HIS, Dec 2, 2026, 2:00 PM MT (`research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt`, message 2): "Of course I'd want to do a test first with a few tokens to get out some of the side effects to ma
+  kit-2.2 kit/08-BUILD-ORDER.md L141: A thing the plan names that has no picture is drawn first as a reference and shown to Brandon in a status before it is built into the game (`kit/03-METHOD.md`). Such a picture is a new file under `references/working/` or `references/items/` with its recipe beside it, and is not a critic target until he approves it (`kit/06-ASSETS.md`). What the Builder does 
+  kit-2.2 kit/09-QA-GAUNTLET.md L108: | R4 | The Builder changed nothing the planning laid: no commit of the build changes, moves or removes a file under `PLAN.md`, `game-plan/`, `research/`, `prompts/` or what the planning laid under `references/` (`repo.neverEdit`). The Builder's own pictures are new files under `references/working/` and `references/items/` | a script over the build's commits 
+  ground kit/PROGRESS.md L134: - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. Among them the ground view, flat or tilted (LR230): the pair in `references/drafts/round-6/extra/ground/pair/` is attached in the first status and the ground is built flat meanwhile.
+  kit-2.2 config/showcase.json L26: "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project 
+  kit-2.2 config/showcase.json L78: "workingKeys": "references/working/",
+  kit-2.2 config/showcase.json L79: "itemSheets": "references/items/",
+  kit-2.2 config/showcase.json L1825: "keysNote": "The final approved set, compiled on Dec 2, 2026 (ruling APPROVED-1 of Project Planner). Each entry is one approved picture in references/approved/, pinned in MANIFEST.sha256: key, file, what, tier (named: his words name it by its id; set: one of a group his words approve). A key that ends in _m1, _m2 and so on is one moment of a strip. A picture
+  ok? config/showcase.json L2146: "typeface": "Every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6). A working pick, still his to choose.",
+  READ-SETTLED? config/showcase.json L2147: "groundView": "The ground is built flat to the screen as the working rule (LR230). Open for Brandon; not a settled difference. He had not said flat or tilted when this kit was written. The pair he is shown is the folder references/drafts/round-6/extra/ground/pair/.",
+  ground config/showcase.json L2149: "groundViewPairNote": "The Flat picture, the Tilted picture, the board of both, and NOTE.md. Attached in the first status; the ground is built flat meanwhile. What changes if he says tilted is in LR230.",
+
+== o. CLOCK.json
+  READ: keys added to CLOCK.json: [] ['buildTeamDoneWhen', 'filmHours', 'gameHours', 'usedFilmHours', 'usedGameHours']
+  checked
+
+FAULTS counted by this script: 4

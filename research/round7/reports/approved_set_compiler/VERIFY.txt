@@ -1,0 +1,5 @@
+verify.py against /tmp/dk_integrate at 5cf695e21270211781189b97b2fd7da1a654f721
+rows: 172 (named 17, set 155); distinct quotes: 17; quotes inside changes checked: 66; rows with changes: 65
+total bytes of the 172 pictures: 424489791
+keys.json entries: 172; MANIFEST.sha256 lines: 172
+PASS: 172 rows checked, 0 failures; every source_path has its blob id, sha256, size and pixel size at 5cf695e2; every his_words is an exact part of PLAN.md; no new_name repeats

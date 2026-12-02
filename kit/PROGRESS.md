@@ -9,11 +9,11 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review: play review 1: not reached. Play review 2: not reached. Play review 3: not reached
 - Quality check: not reached
 - Extensions: 0
-- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: f3d58b2 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
-- Kit: laid at commit 291981f5
+- Shared rules: `kit/shared/` copied from `studio-workflow` at commit: 7921650 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
+- Kit: laid at commit 291981f5; the fixes after Partner's check of Dec 2, 2026, are in the commit that follows the one `plan.commit` in the config names
 - Plan: `PLAN.md` and `game-plan/` in the commit that `plan.commit` in the config names; the kit's quotes and paths were checked at commit 5cf695e2
 - Review page: none
-- Live address: none
+- Live address: none (a Vercel project of Brandon's: `AGENTS.md`, The live address)
 - Repo is private: no. The repo is public (MEASURED, Dec 2, 2026, by Project Planner). Measure it again in Phase 0
 
 ## Latest pictures
@@ -30,7 +30,7 @@ none
 
 | Phase | Plain summary (one line) | Brandon receives | Status |
 | --- | --- | --- | --- |
-| 0 | Ground truth: the approved pictures checked, the sparse clone, the stack pinned and measured, the host chosen and proven, the plan read into data | The first status with the six contact sheets of the approved pictures, the test scene's still and the live address | pending |
+| 0 | Ground truth: the approved pictures checked, the sparse clone, the stack pinned and measured, the deploy to his Vercel tested, the plan read into data | The first status with the six contact sheets of the approved pictures, the test scene's still and the live address | pending |
 | 1 | The first playable run: one level end to end on stand-in art, with the real rules | The live address, screenshots, and play review 1 (the build keeps working) | pending |
 | 2 | Engine and blockout: the whole game end to end on stand-ins, every part registered as `stand-in` | The live address with stand-ins; the judged list | pending |
 | 3 | The look sample (quality team): the first level of the first land, finished | The sample beside its approved pictures, a short clip, the live address | pending |
@@ -66,9 +66,9 @@ none
 
 ## Sound
 
-- ElevenLabs budget: 0. Brandon has stated no number. His words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. No call is made, not even a test, until he states one
+- ElevenLabs budget: 0. Brandon has stated no number. His words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. No call is made, not even a test, until he states one. He wants a test first; the first status asks him for its number (`AGENTS.md`, Sound)
 - Ledger: no calls made, 0 credits spent
-- Music files supplied: none
+- Music files supplied: none. The music is supplied by Brandon; none is generated and no credit goes to music (`AGENTS.md`, Sound). Each file he gives is taken in by the rule of `kit/06-ASSETS.md`, Music and sounds, and gets an entry in `sound.musicFiles`
 
 ## Workspace record
 
@@ -124,14 +124,16 @@ none
 
 Open when the kit was written. None holds the build.
 
-- The ElevenLabs number: not stated by Brandon. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
-- The music files: none supplied yet. Ask once, in a status, which files he will supply.
-- The review stops: the three play reviews are a PROPOSAL of Project Planner, sent to him on Dec 2, 2026, about 10:58 AM MT, and not answered.
+- The ElevenLabs number: not stated by Brandon. He wants a test first (his words of Dec 2, 2026, 2:00 PM MT: `AGENTS.md`, Sound). The first status puts the list and the proposed budget of `game-plan/SOUND.md`, sections 3 and 9.5, to him plainly and asks for the number of the test.
+- The music files: none supplied yet. He picks the tracks himself (`AGENTS.md`, Sound). The list of the places was put to him on Dec 2, 2026 (`game-plan/sound/MUSIC-PLAN.md`). He gives his files in this chat, and each is taken in by the rule of `kit/06-ASSETS.md`, Music and sounds; no addendum is needed. The first status tells him which places still have no file of his, from `game-plan/SOUND.md`, section 7, and `game-plan/sound/music.tsv`, and asks for them once. A place with no file is silent or falls back as the rule of `kit/06-ASSETS.md`, Music and sounds, says, the status says which, and music never holds a gate.
+- The review stops: the three play reviews are a PROPOSAL of Project Planner, put to him on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (`AGENTS.md`, Stop conditions, 3). The three stay a PROPOSAL that he may change in the chat.
 - The final resolution of the film and the render host: not stated by Brandon. Asked together before the final render.
 - What is cut: he has named nothing, so nothing is cut.
 - What the first build holds: PROPOSAL of Project Planner, a reading he is asked to confirm: the whole game the plan describes.
-- The comparison sets of the quality scale (`anchors/` of `studio-workflow`, missing at commit f3d58b2): asked of Partner in one line at Phase 0.
+- The comparison sets of the quality scale (`anchors/` of `studio-workflow`, missing at commit 7921650). STATED by Partner, Dec 2, 2026: the sets do not exist anywhere. They are chosen by Brandon (`kit/shared/quality-bar.md`, rule 28). Partner puts a proposed set to him on Dec 3, 2026. The build gets them by an addendum of Project Planner once he has picked. The Builder does not ask Partner for them. Until then every unit reads `not scored: no comparison sets`, no unit gets a critics' number, and his eye at the play reviews is the pass.
 - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. Among them the ground view, flat or tilted (LR230): the pair in `references/drafts/round-6/extra/ground/pair/` is attached in the first status and the ground is built flat meanwhile.
+- The split of the quality clock: 18 hours for the game's units and 18 held back for the finished film (`AGENTS.md`, The clock). A different split is his to state.
+- The host: if a deploy to his Vercel needs his hand, that is the one question of rule 22, asked with the exact steps for him (`AGENTS.md`, The live address). It holds nothing.
 
 ## Running jobs
 

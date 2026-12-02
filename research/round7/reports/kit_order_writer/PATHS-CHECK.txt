@@ -1,0 +1,337 @@
+PATHS-CHECK of out/kit/07, 08, 09 against the repo at 5cf695e2 and the config of kit_rules_writer
+lines: 333   FAIL: 0
+columns: result, kind, token, proof
+
+OK  	clock key	buildTeamDone	key of quality in kit/CLOCK.json (kit_rules_writer)
+OK  	clock key	buildTeamDoneWhen	key of quality in kit/CLOCK.json (kit_rules_writer)
+OK  	clock key	usedFilmHours	key of quality in kit/CLOCK.json (kit_rules_writer)
+OK  	clock key	usedGameHours	key of quality in kit/CLOCK.json (kit_rules_writer)
+OK  	command	npm run bots	 config commands
+OK  	command	npm run budget	template config commands
+OK  	command	npm run build	template config commands
+OK  	command	npm run caps	template config commands
+OK  	command	npm run clock	template config commands
+OK  	command	npm run clock -- --start	template config commands
+OK  	command	npm run compare	 config commands
+OK  	command	npm run data	 config commands
+OK  	command	npm run determinism	template config commands
+OK  	command	npm run gate	template config commands
+OK  	command	npm run gate -- --phase 6	template config commands
+OK  	command	npm run gate -- --phase N	template config commands
+OK  	command	npm run hostcheck	 config commands
+OK  	command	npm run look	template config commands
+OK  	command	npm run measure	 config commands
+OK  	command	npm run packs	 config commands
+OK  	command	npm run probe	 config commands
+OK  	command	npm run replay	 config commands
+OK  	config key	build.packs	key in config/showcase.json
+OK  	config key	export.files	key in config/showcase.json
+OK  	config key	export.files.storeCapture	key in config/showcase.json
+OK  	config key	export.liveButtonText	key in config/showcase.json
+OK  	config key	hosting.liveAddress	key in config/showcase.json
+OK  	config key	hosting.publicReviewPage	key in config/showcase.json
+OK  	config key	keys	key in config/showcase.json
+OK  	config key	paths.assetsLedger	key in config/showcase.json
+OK  	config key	paths.knownItemsLedger	key in config/showcase.json
+OK  	config key	quality.filmHours	key in config/showcase.json
+OK  	config key	quality.gameHours	key in config/showcase.json
+OK  	config key	quality.hours	key in config/showcase.json
+OK  	config key	repo.branch	key in config/showcase.json
+OK  	config key	repo.cloneCommand	key in config/showcase.json
+OK  	config key	repo.maxFileMb	key in config/showcase.json
+OK  	config key	repo.neverEdit	key in config/showcase.json
+OK  	config key	reviews.stops	key in config/showcase.json
+OK  	config key	settled	key in config/showcase.json
+OK  	config key	settledAll	key in config/showcase.json
+OK  	config key	sound.elevenLabsCredits	key in config/showcase.json
+OK  	config key	sound.musicFiles	key in config/showcase.json
+OK  	config key	stack	key in config/showcase.json
+OK  	config key	units	key in config/showcase.json
+OK  	config key	units.<id>.pictures	key in config/showcase.json
+OK  	config key	units.<id>.views	key in config/showcase.json
+OK  	config key	windows	key in config/showcase.json
+OK  	config key	working.agentsAtOnce	key in config/showcase.json
+OK  	config key	working.fixAttempts	key in config/showcase.json
+OK  	config key	working.gauntletPasses	key in config/showcase.json
+OK  	config key	working.label	key in config/showcase.json
+OK  	config key	working.pushRetryMinutes	key in config/showcase.json
+OK  	config key	working.qaPasses	key in config/showcase.json
+OK  	config key	working.renderProcessesPerMachine	key in config/showcase.json
+OK  	config key	workingPicks	key in config/showcase.json
+OK  	file by name	ENEMIES-bosses.md	tracked as game-plan/ENEMIES-bosses.md
+OK  	file by name	ENEMIES-elites.md	tracked as game-plan/ENEMIES-elites.md
+OK  	file by name	ENEMIES-lords.md	tracked as game-plan/ENEMIES-lords.md
+OK  	file by name	FIT-LAYOUT.md	tracked as research/round7/compose/list/FIT-LAYOUT.md
+OK  	file by name	KNOWN.tsv	tracked as research/round7/compose/KNOWN.tsv
+OK  	file by name	NOTE.md	tracked as references/drafts/round-6/extra/ground/pair/NOTE.md
+OK  	file by name	check_build.py	tracked as game-plan/model/check_build.py
+OK  	file by name	check_catalogue.py	tracked as game-plan/model/check_catalogue.py
+OK  	file by name	check_feel.py	tracked as game-plan/model/check_feel.py
+OK  	file by name	check_text_real_output.txt	tracked as research/round7/compose/list/check_text_real_output.txt
+OK  	file by name	check_weapons.py	tracked as game-plan/model/check_weapons.py
+OK  	file by name	screens_menus.json	tracked as research/round7/compose/list/screens_menus.json
+OK  	file by name	screens_run.json	tracked as research/round7/compose/list/screens_run.json
+OK  	file by name	text_fit.md	tracked as research/round7/compose/list/text_fit.md
+OK  	file name	Dusk Knight - Portfolio Looping Video - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Portfolio Screenshot - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Portfolio Video - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Preview <NN> - <Description> - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Screenshot <NN> - <Description> - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Store Capture <NN> - <Description> - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - With Prompt - <Resolution>	value in config export.files
+OK  	file name	Dusk Knight - Without Prompt - <Resolution>	value in config export.files
+OK  	folder	game-plan/	folder at 5cf695e2
+OK  	folder	game-plan/boss-cards/	folder at 5cf695e2
+OK  	folder	game-plan/model/	folder at 5cf695e2
+OK  	folder	prompts/	folder at 5cf695e2
+OK  	folder	references/	folder at 5cf695e2
+OK  	folder	references/approved/	folder at 5cf695e2
+OK  	folder	references/drafts/round-6/extra/ground/pair/	folder at 5cf695e2
+OK  	folder	references/kit/	folder at 5cf695e2
+OK  	folder	research/	folder at 5cf695e2
+OK  	folder	research/round7/compose/	folder at 5cf695e2
+OK  	folder	research/round7/compose/layouts/	folder at 5cf695e2
+OK  	folder	research/round7/compose/list/	folder at 5cf695e2
+OK  	heading	## Counts	heading in PLAN.md or game-plan/README.md
+OK  	heading	## Name	heading in PLAN.md or game-plan/README.md
+OK  	heading	## Open, for Brandon	heading in PLAN.md or game-plan/README.md
+OK  	heading	## The plan in brief	heading in PLAN.md or game-plan/README.md
+OK  	heading	## What is built	heading in PLAN.md or game-plan/README.md
+OK  	kit file	kit/00-README.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/01-BRIEF.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/02-SUBJECT.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/03-METHOD.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/05-ARCHITECTURE.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/06-ASSETS.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/07-QUALITY-BAR.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/08-BUILD-ORDER.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/09-QA-GAUNTLET.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/CLOCK.json	laid with the kit or made by the build under kit/
+OK  	kit file	kit/FAULTS.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/PROGRESS.md	laid with the kit or made by the build under kit/
+OK  	kit file	kit/addenda/	laid with the kit or made by the build under kit/
+OK  	kit file	kit/shared/	laid with the kit or made by the build under kit/
+OK  	made	.vercelignore	the build makes it (ruling KIT-15, C3)
+OK  	made	AGENTS.md	laid with the kit (kit_rules_writer)
+OK  	made	ASSETS.md	the build makes it (template 06; config paths.assetsLedger)
+OK  	made	HOUSE-RULES.md	file of studio-workflow
+OK  	made	PERPLEXITY-FACTS.md	file of studio-workflow
+OK  	made	README.md	the build writes it (template 08, Phase 6 step 5)
+OK  	made	anchors/	a folder of studio-workflow that is missing (the file says so)
+OK  	made	anchors/SENT-BACK.md	missing in studio-workflow (the file says so)
+OK  	made	bots/	the build makes it (config paths.bots)
+OK  	made	config/showcase.json	laid with the kit (kit_rules_writer)
+OK  	made	deliver/	the build makes it (config paths.deliver)
+OK  	made	dist/	the build makes it (ruling KIT-15, C3)
+OK  	made	game-plan/SOUND.md	laid by Project Planner on Dec 2, 2026, after commit 5cf695e2; it is in the commit that plan.commit names (ruling KIT-4 point 4)
+OK  	made	game-plan/sound/MUSIC-PLAN.md	laid by Project Planner with the sound commit, the commit that plan.commit names (ruling KIT-19, F2)
+OK  	made	game-plan/sound/music.tsv	laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, with game-plan/SOUND.md (ruling KIT-15, Q2)
+OK  	made	origin/main	the branch repo.branch of the config on the remote (ruling KIT-15, F1)
+OK  	made	parts/	the build makes it
+OK  	made	parts/PARTS.json	the build makes it (config paths.parts)
+OK  	made	pipeline/	the build makes it (config paths.pipeline)
+OK  	made	pipeline/KNOWN-ITEMS.tsv	the build makes it (MY CHOICE, see NOTES.md)
+OK  	made	pipeline/OVERRIDES.tsv	the build makes it (ruling KIT-1; config plan.overrides)
+OK  	made	references/approved/MANIFEST.sha256	laid by Project Planner with the kit (brief section 7; config paths.manifest)
+OK  	made	references/approved/contact-sheet-1.jpg	laid by Project Planner with the kit (ruling KIT-3 point 12; config paths.contactSheet)
+OK  	made	references/approved/contact-sheet-6.jpg	laid by Project Planner with the kit (ruling KIT-3 point 12; config paths.contactSheet)
+OK  	made	references/items/	the build makes it (ruling KIT-2; config paths.itemSheets)
+OK  	made	references/working/	the build makes it (ruling KIT-2; config paths.workingKeys)
+OK  	made	review/	the build makes it (config paths.review)
+OK  	made	shared/	folder of studio-workflow
+OK  	made	src/	the build makes it
+OK  	made	src/data/	the build makes it (config paths.data)
+OK  	made	src/sim/	the build makes it (config paths.sim)
+OK  	made	studio-workflow	the workflow repo
+OK  	made	tools/	the build makes it (template 05)
+OK  	path	PLAN.md	tracked at 5cf695e2
+OK  	path	game-plan/BALANCE-feel.md	tracked at 5cf695e2
+OK  	path	game-plan/BALANCE.md	tracked at 5cf695e2
+OK  	path	game-plan/ENEMIES-animation.md	tracked at 5cf695e2
+OK  	path	game-plan/ENEMIES-behaviours.md	tracked at 5cf695e2
+OK  	path	game-plan/GAME-PLAN-exact-rules.md	tracked at 5cf695e2
+OK  	path	game-plan/GAME-PLAN-settings.md	tracked at 5cf695e2
+OK  	path	game-plan/GAME-PLAN-text.md	tracked at 5cf695e2
+OK  	path	game-plan/PACKS.md	tracked at 5cf695e2
+OK  	path	game-plan/README.md	tracked at 5cf695e2
+OK  	path	game-plan/SCREENS-run.md	tracked at 5cf695e2
+OK  	path	game-plan/STORES.md	tracked at 5cf695e2
+OK  	path	game-plan/model/balance_model.py	tracked at 5cf695e2
+OK  	path	game-plan/model/balance_model_output.txt	tracked at 5cf695e2
+OK  	path	game-plan/model/check_settings.py	tracked at 5cf695e2
+OK  	path	game-plan/rulings/LR515.md	tracked at 5cf695e2
+OK  	path	research/round7/compose/KNOWN-ITEMS.md	tracked at 5cf695e2
+OK  	path	research/round7/compose/KNOWN.tsv	tracked at 5cf695e2
+OK  	path	research/round7/compose/SCHEMA.md	tracked at 5cf695e2
+OK  	path	research/round7/compose/STAND-INS.md	tracked at 5cf695e2
+OK  	path	research/round7/compose/dk/tests/check_text_real.py	tracked at 5cf695e2
+OK  	path	research/round7/compose/proof/touch_p2c141.py	tracked at 5cf695e2
+OK  	progress section or word	Decisions made by the Builder	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	Final scores	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	For Brandon to decide	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	Look lock	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	Probe results	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	Review	in kit/PROGRESS.md (kit_rules_writer)
+OK  	progress section or word	Sound	in kit/PROGRESS.md (kit_rules_writer)
+OK  	record	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt	laid by Project Planner after commit 5cf695e2 (ruling KIT-15); the file is in lead/mail/p196/ of the planning machine
+OK  	rule	H3 (07)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	H5 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	H7 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	H8 (07)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	H8 (08)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	H9 (07)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	I1 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	I2 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	rule	I4 (09)	rule in game-plan/GAME-PLAN-exact-rules.md
+OK  	ruling	LR223	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR230	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR232	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR241	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR302	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR307	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR311	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR331	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR467	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR473	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR474	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR479	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR487	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR513	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR515	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR516	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR517	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR85	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR86	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR88	row in game-plan/LEAD-RULINGS.md
+OK  	ruling	LR93	row in game-plan/LEAD-RULINGS.md
+OK  	section	game-plan/BALANCE-feel.md section 7	heading ## 7. present (07 line 36)
+OK  	section	game-plan/BALANCE.md section 1	heading ## 1. present (07 line 37)
+OK  	section	game-plan/BALANCE.md section 1	heading ## 1. present (07 line 37)
+OK  	section	game-plan/BALANCE.md section 1	heading ## 1. present (07 line 58)
+OK  	section	game-plan/BALANCE.md section 10	heading ## 10. present (07 line 37)
+OK  	section	game-plan/BALANCE.md section 10	heading ## 10. present (07 line 37)
+OK  	section	game-plan/BALANCE.md section 6	heading ## 6. present (07 line 38)
+OK  	section	game-plan/BALANCE.md section 6	heading ## 6. present (08 line 73)
+OK  	section	game-plan/BALANCE.md section 9	heading ## 9. present (07 line 37)
+OK  	section	game-plan/GAME-PLAN-exact-rules.md section H	heading ## H. present (07 line 43)
+OK  	section	game-plan/GAME-PLAN-exact-rules.md section I	heading ## I. present (09 line 21)
+OK  	section	game-plan/GAME-PLAN-settings.md section 1	heading ## 1. present (07 line 39)
+OK  	section	game-plan/GAME-PLAN-settings.md section 1	heading ## 1. present (09 line 28)
+OK  	section	game-plan/GAME-PLAN-settings.md section 2	heading ## 2. present (09 line 28)
+OK  	section	game-plan/GAME-PLAN-settings.md section 4	heading ## 4. present (09 line 25)
+OK  	section	game-plan/GAME-PLAN-settings.md section 5	heading ## 5. present (07 line 43)
+OK  	section	game-plan/PACKS.md section 12	heading ## 12. present (07 line 178)
+OK  	section	game-plan/PACKS.md section 12	heading ## 12. present (07 line 45)
+OK  	section	game-plan/PACKS.md section 12	heading ## 12. present (07 line 45)
+OK  	section	game-plan/PACKS.md section 12	heading ## 12. present (09 line 33)
+OK  	section	game-plan/PACKS.md section 2	heading ## 2. present (07 line 45)
+OK  	section	game-plan/PACKS.md section 2	heading ## 2. present (08 line 104)
+OK  	section	game-plan/SOUND.md section 3	SOUND.md was laid after 5cf695e2 (KIT-4 point 4); not checked here
+OK  	section	game-plan/SOUND.md section 7	SOUND.md was laid after 5cf695e2 (KIT-4 point 4); not checked here
+OK  	section	game-plan/SOUND.md section 7	SOUND.md was laid after 5cf695e2 (KIT-4 point 4); not checked here
+OK  	section	game-plan/SOUND.md section 9	SOUND.md was laid after 5cf695e2 (KIT-4 point 4); not checked here
+OK  	section	game-plan/STORES.md section 12	heading ## 12. present (07 line 43)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 36)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 36)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 44)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 44)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 59)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (07 line 60)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (08 line 103)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (08 line 188)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (09 line 106)
+OK  	section	game-plan/STORES.md section 4	heading ## 4. present (09 line 92)
+OK  	section	game-plan/STORES.md section 5	heading ## 5. present (07 line 38)
+OK  	section	game-plan/STORES.md section 5	heading ## 5. present (07 line 57)
+OK  	section	game-plan/STORES.md section 5	heading ## 5. present (08 line 155)
+OK  	section	game-plan/STORES.md section 5	heading ## 5. present (08 line 73)
+OK  	section	game-plan/STORES.md section 5	heading ## 5. present (09 line 30)
+OK  	section	game-plan/STORES.md section 9	heading ## 9. present (08 line 188)
+OK  	section	game-plan/STORES.md section 9	heading ## 9. present (09 line 67)
+OK  	setting	account_schema_version	in game-plan/GAME-PLAN-exact-rules.md, game-plan/GAME-PLAN-settings.md, game-plan/GAME-PLAN-text.md
+OK  	setting	attack.<card>.ground_mark_for_regular	in game-plan/ENEMIES-behaviours.md, game-plan/GAME-PLAN-settings.md, game-plan/LEAD-RULINGS.md
+OK  	setting	cap_computer	in game-plan/BALANCE.md
+OK  	setting	cap_event_computer	in game-plan/BALANCE.md
+OK  	setting	cap_event_ipad	in game-plan/BALANCE.md
+OK  	setting	cap_event_phone	in game-plan/BALANCE.md
+OK  	setting	cap_ipad	in game-plan/BALANCE.md
+OK  	setting	cap_phone	in game-plan/BALANCE.md
+OK  	setting	dodge_boss	in game-plan/BALANCE.md
+OK  	setting	dodge_contact	in game-plan/BALANCE.md
+OK  	setting	dodge_lord	in game-plan/BALANCE.md
+OK  	setting	dodge_tell	in game-plan/BALANCE.md
+OK  	setting	export_code_format	in game-plan/BALANCE.md, game-plan/GAME-PLAN-exact-rules.md, game-plan/GAME-PLAN-settings.md
+OK  	setting	highlight_enemy_attacks	in game-plan/BALANCE-feel.md, game-plan/ENEMIES-animation.md, game-plan/GAME-PLAN-settings.md
+OK  	setting	packs_off_build_holds_no_purchase_code	in game-plan/PACKS.md, game-plan/STORES.md
+OK  	setting	regular_mark_min_travel_L	in PLAN.md, game-plan/ENEMIES-behaviours.md, game-plan/GAME-PLAN-settings.md
+OK  	setting	run_schema_version	in game-plan/GAME-PLAN-exact-rules.md, game-plan/GAME-PLAN-settings.md, game-plan/GAME-PLAN-text.md
+OK  	setting	sim_step_hz	in game-plan/BALANCE-feel.md, game-plan/GAME-PLAN-settings.md, game-plan/model/check_feel.py
+OK  	setting	text_size_pct	in game-plan/GAME-PLAN-settings.md, game-plan/GAME-PLAN-text.md, game-plan/SCREENS-run.md
+OK  	setting	upgrade_spend_share	in game-plan/BALANCE.md
+OK  	shared file	kit/shared/HOUSE-RULES.md	file of studio-workflow copied into kit/shared/
+OK  	shared file	kit/shared/PERPLEXITY-FACTS.md	file of studio-workflow copied into kit/shared/
+OK  	shared file	kit/shared/closing-blocks.md	file of studio-workflow copied into kit/shared/
+OK  	shared file	kit/shared/openers.md	file of studio-workflow copied into kit/shared/
+OK  	shared file	kit/shared/quality-bar.md	file of studio-workflow copied into kit/shared/
+OK  	shared file	kit/shared/status.md	file of studio-workflow copied into kit/shared/
+OK  	shared words	A refused or blocked deploy is reported to Partner at once.	exact words of PERPLEXITY-FACTS.md of studio-workflow
+OK  	shared words	Do not cut needed deploys for it; do not multiply them either.	exact words of PERPLEXITY-FACTS.md of studio-workflow
+OK  	shared words	Every push that Vercel builds now costs build minutes.	exact words of PERPLEXITY-FACTS.md of studio-workflow
+OK  	shared words	Half of the quality hours are held back for the finished film.	exact words of HOUSE-RULES.md of studio-workflow
+OK  	shared words	Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.	exact words of PERPLEXITY-FACTS.md of studio-workflow
+OK  	shared words	the build shows Brandon where it stands and asks	exact words of HOUSE-RULES.md of studio-workflow
+OK  	skill	beat-sync	skill named in the brief
+OK  	skill	film-finish	skill named in the brief
+OK  	skill	film-sound	skill named in the brief
+OK  	skill	synthetic-query-typing	skill named in the brief
+OK  	stop line	BLOCKED: cannot push to the repo.	exact words of AGENTS.md (kit_rules_writer)
+OK  	stop line	BLOCKED: the reference images are not approved.	exact words of AGENTS.md (kit_rules_writer)
+OK  	unit	arsenal	config units
+OK  	unit	film	config units
+OK  	unit	game	config units
+OK  	unit	land-1	config units
+OK  	unit	land-2	config units
+OK  	unit	land-8	config units
+OK  	unit	rider	config units
+OK  	unit	sample	config units
+OK  	unit	screens-menus	config units
+OK  	unit	screens-run	config units
+OK  	word	<NN>	name token
+OK  	word	<Resolution>	name token
+OK  	word	?mode=probe	template 05 (Set by ?mode=) + config modes
+OK  	word	For the user to decide	line of the REVIEW block, shared/closing-blocks.md
+OK  	word	Play it	export.liveButtonText
+OK  	word	Play review 1 approved	reviews.stops
+OK  	word	Play review 2 approved	reviews.stops
+OK  	word	Play review 3 approved	reviews.stops
+OK  	word	REVIEW	closing block
+OK  	word	SHOWCASE FILM	opener
+OK  	word	approved	Review state (AGENTS.md)
+OK  	word	built	part state (KIT-1)
+OK  	word	capture	config modes
+OK  	word	complete	template 08
+OK  	word	cured	state in pipeline/KNOWN-ITEMS.tsv (MY CHOICE)
+OK  	word	done	template 08
+OK  	word	fallback	part state (KIT-1)
+OK  	word	ffmpeg	template 08
+OK  	word	git clone --filter=blob:none --sparse	repo.cloneCommand
+OK  	word	hours	CLOCK.json
+OK  	word	in progress	template 08
+OK  	word	logged	state in pipeline/KNOWN-ITEMS.tsv (MY CHOICE)
+OK  	word	main	repo.branch
+OK  	word	none	template
+OK  	word	not found	template 08
+OK  	word	not reached	Review state (AGENTS.md)
+OK  	word	not scored (no comparison sets)	the words in the first line of rule 19 (ruling KIT-5, C1)
+OK  	word	not scored: no comparison sets	status word (MY CHOICE)
+OK  	word	npm ci	npm
+OK  	word	npm test	npm
+OK  	word	packs	build setting, PACKS.md section 2
+OK  	word	pickedOn	CLOCK.json
+OK  	word	python3 -m dk.tests.check_text_real	the plan check (research/round7/compose/)
+OK  	word	stand-in	part state, template 05 (KIT-1)
+OK  	word	standins	template 05 debug view
+OK  	word	waiting	Review state (AGENTS.md)
+OK  	word of the plan	Known limits	in game-plan/BALANCE.md, game-plan/LEAD-RULINGS.md
+OK  	word of the plan	Proved by	in game-plan/STORES.md
+OK  	word of the plan	Targets met or not	in game-plan/BALANCE.md

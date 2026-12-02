@@ -1,0 +1,31 @@
+QUOTES-CHECK: every straight double-quoted string of out/kit/07, 08, 09 against PLAN.md at 5cf695e2 and the record of his words of Dec 2 (KIT-15)
+quotes of Brandon: 24   exact substrings: 24 (PLAN.md 22, the record of Dec 2: 2)   FAIL: 0   template strings kept: 4
+
+OK	07-QUALITY-BAR.md:9	PLAN.md line 229	"What I want to convey you as I'm not trying to cheap out on this game ..."
+OK	07-QUALITY-BAR.md:10	PLAN.md line 40	"The graphics should look better, it should have a bunch of levels, ene..."
+OK	07-QUALITY-BAR.md:11	PLAN.md line 159	"The user experience and the user interface has to be super tasteful an..."
+OK	07-QUALITY-BAR.md:11	PLAN.md line 159	"The balancing has to be right. The player actually has to have fun at ..."
+OK	07-QUALITY-BAR.md:12	PLAN.md line 504	"I think I explained the bar last time that I wasn't looking to take th..."
+OK	07-QUALITY-BAR.md:13	PLAN.md line 630	"Just make sure you actually think it through and make the right decisi..."
+OK	07-QUALITY-BAR.md:13	PLAN.md line 630	"the funnest best experience and the highest quality..."
+OK	07-QUALITY-BAR.md:85	PLAN.md line 1052	"Yes, there will be an 11 labs budget on this that needs to be detailed..."
+OK	07-QUALITY-BAR.md:188	PLAN.md line 1051	"We can go for 36 hours on the quality clock. And yes, I've given you m..."
+OK	07-QUALITY-BAR.md:196	PLAN.md line 677	"I noticed that he's still looking at UI menus with the wrong game titl..."
+OK	07-QUALITY-BAR.md:196	PLAN.md line 13 (also [403, 9, 11, 12, 21, 22, 27, 32, 384, 388, 393, 407, 412, 413, 519, 546, 685, 693, 760])	"Dusk Knight..."
+OK	07-QUALITY-BAR.md:197	PLAN.md line 449	"on iPhone it's a bit weird that the bosses health bar isn't centered i..."
+OK	07-QUALITY-BAR.md:198	PLAN.md line 305	"I like the resume button, but instead of New run I think we should hav..."
+OK	07-QUALITY-BAR.md:199	PLAN.md line 290	"The enemy danger marks are pretty cool and very helpful for a game lik..."
+OK	07-QUALITY-BAR.md:200	PLAN.md line 725	"I just wanna make sure we're not doing that for all enemies right? Cau..."
+OK	07-QUALITY-BAR.md:201	PLAN.md line 309	"Deeds is a clever name for achievements, but I really think achievemen..."
+OK	07-QUALITY-BAR.md:202	PLAN.md line 433	"But we gotta rename those mutations. Everything is just something step..."
+OK	07-QUALITY-BAR.md:203	PLAN.md line 289	"Now, when we get to the effects, they're all pretty much lackluster. T..."
+OK	07-QUALITY-BAR.md:213	PLAN.md line 160	"They'll probably need to be multiple review steps on this one where I ..."
+OK	08-BUILD-ORDER.md:9	PLAN.md line 1051	"We can go for 36 hours on the quality clock. And yes, I've given you m..."
+TEMPLATE	08-BUILD-ORDER.md:15	"rounds ran out"	the template's own quoted string, kept
+OK	08-BUILD-ORDER.md:28	PLAN.md line 160	"They'll probably need to be multiple review steps on this one where I ..."
+OK	08-BUILD-ORDER.md:78	PLAN.md line 630	"Just make sure you actually think it through and make the right decisi..."
+OK	08-BUILD-ORDER.md:80	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt line 8 (his words after 5cf695e2)	"Of course I'd want to do a test first with a few tokens to get out som..."
+OK	08-BUILD-ORDER.md:116	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt line 11 (his words after 5cf695e2)	"I'll be supplying royalty, free music that is completely allowed for t..."
+TEMPLATE	08-BUILD-ORDER.md:127	"Look lock"	the template's own quoted string, kept
+TEMPLATE	08-BUILD-ORDER.md:132	"Look lock"	the template's own quoted string, kept
+TEMPLATE	08-BUILD-ORDER.md:137	"Look lock"	the template's own quoted string, kept

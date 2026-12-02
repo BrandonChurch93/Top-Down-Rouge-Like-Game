@@ -2,12 +2,17 @@
   "version": 1,
   "quality": {
     "hours": 36,
+    "gameHours": 18,
+    "filmHours": 18,
     "pickedOn": "2026-12-02",
     "added": [],
     "usedHours": 0,
+    "usedGameHours": 0,
+    "usedFilmHours": 0,
     "startedAt": null,
     "running": false,
     "buildTeamDone": false,
+    "buildTeamDoneWhen": "True when the freeze of Phase 5 is logged, and at no other time.",
     "check": "not reached"
   },
   "lastTickAt": null,

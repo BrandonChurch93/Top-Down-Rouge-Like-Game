@@ -1,0 +1,45 @@
+template lines named as changed in the newer print and not in the older: 36
+  AGENTS.md template line 23 (GONE) -> kit line 36: kept whole, words added
+  AGENTS.md template line 57 (GONE) -> kit line 80: kept whole, words added
+  AGENTS.md template line 62 (GONE) -> kit line 85: kept whole, words added
+  AGENTS.md template line 73 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  AGENTS.md template line 74 (GONE) -> kit line 99: kept whole, words added
+  AGENTS.md template line 80 (GONE) -> kit line 105: WORDS CHANGED
+      template: 1. The approved pictures are missing or changed. Check first in every task: `references/approved/MANIFEST.sha256` exists, every image named in `keys` exists, every hash matches. If not, stop with exactly: `BLOCKED: the reference images are 
+      kit     : 1. The approved pictures are missing or changed. Check first in every task: `references/approved/MANIFEST.sha256` exists, every image named in `keys` exists, every hash matches. If not, restore `references/approved/` from `origin/main` once
+  AGENTS.md template line 83 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  AGENTS.md template line 96 (GONE) -> kit line 121: kept whole, words added
+  kit/00-README.md template line 24 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/01-BRIEF.md template line 63 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/02-SUBJECT.md template line 35 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/02-SUBJECT.md template line 37 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/02-SUBJECT.md template line 46 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/02-SUBJECT.md template line 57 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/02-SUBJECT.md template line 59 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/03-METHOD.md template line 23 (GONE) -> kit line 42: kept whole, words added
+  kit/05-ARCHITECTURE.md template line 96 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/05-ARCHITECTURE.md template line 100 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/05-ARCHITECTURE.md template line 117 (GONE) -> kit line 225: kept whole, words added
+  kit/06-ASSETS.md template line 27 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/06-ASSETS.md template line 59 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/07-QUALITY-BAR.md template line 27 (GONE) -> kit line 67: kept whole, words added
+  kit/08-BUILD-ORDER.md template line 11 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/08-BUILD-ORDER.md template line 17 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/08-BUILD-ORDER.md template line 29 (GONE) -> kit line 60: WORDS CHANGED
+      template: 3. Write `in progress` under Build and push. If the push fails twice, stop as `AGENTS.md` says.
+      kit     : 3. Write `in progress` under Build and push. If the push fails, keep working and committing, and try the push again after every commit (How a gate line is met, above; `AGENTS.md`, Stop conditions).
+  kit/08-BUILD-ORDER.md template line 36 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/08-BUILD-ORDER.md template line 61 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/08-BUILD-ORDER.md template line 104 (GONE) -> kit line 174: kept whole, words added
+  kit/08-BUILD-ORDER.md template line 105 (GONE) -> kit line 175: kept whole, words added
+  kit/08-BUILD-ORDER.md template line 106 (GONE) -> kit line 176: kept whole, words added
+  kit/10-KICKOFF.md template line 14 (GONE) -> kit line 18: kept whole, words added
+  kit/10-KICKOFF.md template line 33 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/10-KICKOFF.md template line 69 (SLOT LINE CHANGED) -> kit line 0: no nearest line printed; read by hand
+  kit/10-KICKOFF.md template line 78 (GONE) -> kit line 0: no nearest line printed; read by hand
+  kit/10-KICKOFF.md template line 93 (GONE) -> kit line 150: WORDS CHANGED
+      template: Post a status now as kit/shared/status.md says, with the newest screenshots and preview attached. Do not stop working.
+      kit     : Post a status now as kit/shared/status.md says, with the live address and the newest screenshots attached. Once the film is in work, attach its newest preview too. Do not stop working.
+  kit/PROGRESS.md template line 14 (GONE) -> kit line 8: WORDS CHANGED
+      template: - Live address: none
+      kit     : - Phase: none

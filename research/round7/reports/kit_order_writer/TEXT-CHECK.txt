@@ -1,0 +1,4 @@
+TEXT-CHECK of out/kit/07, 08, 09
+lines equal to a template line: 279   lines I wrote or changed: 274   of those, lines keeping template characters: 1   FAIL: 0
+
+KEPT	08-BUILD-ORDER.md:84	template characters ['·'] inside words copied from the template

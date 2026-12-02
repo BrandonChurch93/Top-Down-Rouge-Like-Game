@@ -1,0 +1,118 @@
+== F. the facts the ruling gives
+  FACT the Music Plan the lead holds has the sha256 that KIT-19 names: ok 
+  FACT the Music Plan has 136 lines: ok 136
+  FACT SOUND.md as it will be laid has ### 5.6 Music and how it changes: ok 
+  FACT SOUND.md as it will be laid has ### 5.8 Phones: ok 
+  FACT SOUND.md as it will be laid has ## 7. The music list: ok 
+  FACT SOUND.md 5.8 point 2 says every file is an MP3: ok 
+  FACT SOUND.md 5.8 point 3 says loop points are written beside the file: ok 
+
+== C1. the route of his music files
+  OLD his files are named to the build by an addendum: 0 line(s)
+  NEW before the build chat exists the files go to Project Planner: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 10-KICKOFF 43,174
+      NOTE kit/PROGRESS.md is kept in the build chat; it says the second half of the route alone
+  NEW from the start of the build chat on they go to the build chat: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 10-KICKOFF 43,174; PROGRESS 128
+  NEW no addendum is needed for a music file: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 10-KICKOFF 43
+  NEW the pointer to kit/06-ASSETS.md, Music and sounds: in AGENTS 183; config 1922; 01-BRIEF 76; 03-METHOD 168; 07-QUALITY-BAR 86; 08-BUILD-ORDER 45,116; 09-QA-GAUNTLET 79; 10-KICKOFF 174; PROGRESS 71,128
+  FACT kit/06-ASSETS.md has the heading Music and sounds: ok 06-ASSETS 331
+
+== C2. the list was put to him
+  OLD a list is being put to him: 0 line(s)
+  NEW put to him by Partner on Dec 2, 2026, 2:30 PM MT: in AGENTS 183; config 1919; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 08-BUILD-ORDER 116; 10-KICKOFF 174
+  NEW its copy is game-plan/sound/MUSIC-PLAN.md: in AGENTS 183; config 1917; 01-BRIEF 76; 03-METHOD 168; 06-ASSETS 335; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 10-KICKOFF 174; PROGRESS 128
+  FACT config sound.musicPlan exists and names the path: ok {"path": "game-plan/sound/MUSIC-PLAN.md", "what": "Dusk Knight - Music Plan, version 2, by Partner with Project Planner: the one list of the places and of what each should sound like. A PROPOSAL; the picks are his.", "sentToBrandon": "Dec 2, 2026, 2:30 PM MT, by Partner in Partner's chat. STATED by 
+  FACT config sound.musicFiles exists: ok []
+  READ PROPOSAL label near the Music Plan:
+      config/showcase.json:1918: "Dusk Knight - Music Plan, version 2, by Partner with Project Planner: the one list of the places and of what each should sound like.
+      kit/01-BRIEF.md:76: The list of the places was put to him as the Music Plan, sent by Partner on Dec 2, 2026, at 2:30 PM MT (STATED by Partner; a PROPOSAL, the picks are his); its copy is `game-plan/sound/MUSIC-PLAN.md`.
+      kit/06-ASSETS.md:335: STATED by Partner: on Dec 2, 2026, at 2:30 PM MT, Partner sent him the Music Plan, version 2, by Partner with Project Planner.
+      kit/06-ASSETS.md:335: The route of his files, as the Music Plan tells him (its section How to hand them over): before the build chat exists he gives them to Project Planner, who lays them in the repo and names them in `sound.musicFiles`; from the start of the build chat on he gives
+      kit/06-ASSETS.md:335: The rule for a music file of his is a PROPOSAL of Project Planner, Dec 2, 2026, from what the Music Plan tells him:
+      kit/06-ASSETS.md:336: The place of a file comes from the name he gives it (the Music Plan asks him:
+      kit/06-ASSETS.md:344: A place of the 13 of the Music Plan with no file is silent.
+      kit/08-BUILD-ORDER.md:116: STATED by Partner: on Dec 2, 2026, at 2:30 PM MT, Partner sent him the document Dusk Knight - Music Plan, version 2, by Partner with Project Planner, in Partner's chat.
+      kit/10-KICKOFF.md:174: Partner sent you the list of the places and of what each should sound like on Dec 2, 2026, at 2:30 PM MT: the Music Plan, version 2, a PROPOSAL of Partner and Project Planner.
+
+== The rule R1 to R9: one home
+  R2 audio/music/: in 06-ASSETS 337
+  R2 FLAC: in 06-ASSETS 337
+  R3 stems: in 06-ASSETS 338
+  R4 public/audio/: in 06-ASSETS 339,384
+  R4 a model cannot hear a join: in AGENTS 139,184; 01-BRIEF 77; 03-METHOD 172; 06-ASSETS 339,346; 07-QUALITY-BAR 63,87; 09-QA-GAUNTLET 80
+  R7 an entry of sound.musicFiles: in config 1922; 06-ASSETS 342
+  R8 a land track under 2 minutes: in 06-ASSETS 343
+  R9 the six extras fall back: in 06-ASSETS 344
+  READ every line outside 06 that carries a mark of the rule (repeats it, or only points):
+      R4 a model cannot hear a join: AGENTS.md:139: - STATED, `kit/shared/PERPLEXITY-FACTS.md`: cloud machines have no graphics card; a model cannot hear a mix;
+      R4 a model cannot hear a join: AGENTS.md:184: You cannot hear: measure timing;
+      R4 a model cannot hear a join: kit/01-BRIEF.md:77: Sound never holds a gate: a model cannot hear, so lengths, loudness and peaks are measured and the feel is UNKNOWN until he listens.
+      R4 a model cannot hear a join: kit/03-METHOD.md:172: - Listening limit: a model cannot hear a mix (`PERPLEXITY-FACTS.md`).
+      R4 a model cannot hear a join: kit/07-QUALITY-BAR.md:63: A model cannot hear: how it feels is UNKNOWN until Brandon listens | the sound ledger script of `pipeline/` |
+      R4 a model cannot hear a join: kit/07-QUALITY-BAR.md:87: - Listening: a model cannot hear a mix (`kit/shared/PERPLEXITY-FACTS.md`).
+      R4 a model cannot hear a join: kit/09-QA-GAUNTLET.md:80: | S5 | What a model cannot hear is said so: how the sound feels is UNKNOWN until Brandon listens | the final block |
+      R7 an entry of sound.musicFiles: config/showcase.json:1922: An entry of musicFiles holds: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it, and his words if he said any.
+
+== The words of the Music Plan in code marks
+      kit/06-ASSETS.md:336: in the Music Plan word for word: Name each one by its place
+  code spans with spaces on lines that name the Music Plan: 1; not found in it: 0
+
+== R9. a place with no file: silent (the 13) or falling back (the extras)
+  said with the fall back, or of the 13 alone: 06-ASSETS 344; 07-QUALITY-BAR 86; 08-BUILD-ORDER 116; 09-QA-GAUNTLET 79
+  OLD said flatly of every place: 0 line(s)
+
+== READ lines that say no music file is supplied (true when written; the lead looks at them at the lay if he gives files first)
+      AGENTS.md:20: Not supplied: any music file, any sound file, any starter code.
+      AGENTS.md:183: Music is his to supply, and none is supplied yet:
+      config/showcase.json:1922: "None supplied when this kit was written.
+      kit/01-BRIEF.md:76: He has supplied no file.
+      kit/03-METHOD.md:168: No file yet.
+      kit/10-KICKOFF.md:43: - `Music file`: it is `None` because no file of yours was in the repo when this page was written.
+      kit/PROGRESS.md:71: - Music files supplied: none.
+      kit/PROGRESS.md:128: - The music files: none supplied yet.
+
+== The prompt block: Music file stays None
+      kit/10-KICKOFF.md:28: Music file:
+      kit/10-KICKOFF.md:43: - `Music file`: it is `None` because no file of yours was in the repo when this page was written.
+      kit/PROGRESS.md:71: - Music files supplied: none.
+
+== No limit of the rule is a gate; no file of his is refused
+      READ kit/06-ASSETS.md:337: A file over `repo.maxFileMb`: a WAV is stored as FLAC (lossless; the Builder decodes both and compares the samples, MEASURED) and that is logged; one still over the cap is not committed, its name, size and sha256 are logged, and it stays in the chat where he gave it.
+      READ kit/06-ASSETS.md:343: What can be measured on a file is measured and told to him as a fact in the next status, and the file is used all the same: a land track under 2 minutes; a quiet opening (then the Builder cuts in where the level is full, and says where); a long quiet stretch in the middle.
+      READ kit/06-ASSETS.md:343: Nothing here is a gate, and no file of his is refused.
+      READ kit/07-QUALITY-BAR.md:47: | M15 | No committed file is as large as `repo.maxFileMb` (working value, PROPOSAL of Project Planner, the Builder may change it and logs why).
+      READ kit/09-QA-GAUNTLET.md:111: | R7 | No committed file is as large as `repo.maxFileMb` (working value, PROPOSAL of Project Planner, the Builder may change it and logs why) (M15) | the largest tracked file and its size |
+
+== Play reviews 2 and 3: what he listens for gains the joins and the cuts of the stingers
+      kit/06-ASSETS.md:339: A model cannot hear: whether a join is clean is UNKNOWN until he listens, and it is on the list of the next play review.
+      kit/08-BUILD-ORDER.md:45: At Play review 2 and at Play review 3 the block asks him to listen for the joins of his tracks, where each starts and where it loops, and for the cuts of the stingers.
+
+== KIT-20, point 1. the two lists of what stays with Brandon
+  an account action: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  a number of ElevenLabs credits: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  his music files: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  the approval of a play review: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  the final resolution and the render host: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  the choices of the film: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  a run of the measurement page on his phones: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  the approval of a picture drawn in the build: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  his answer to a quality check: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  an open choice of his that the plan records: AGENTS.md 213 yes; 10-KICKOFF 65 yes
+  things in item 6 of AGENTS.md: 10 of 10; in the list of 10-KICKOFF: 10 of 10
+  FACT item 6 keeps its closing sentence: ok 
+  FACT the closing sentence gains the clause on the quality check: ok 
+  FACT the quality check: rule 3 and rules 18 to 27 named: ok 
+  FACT the open choice: PLAN.md, Open, for Brandon; the ground view; shown once; holds nothing: ok 
+  FACT the other points of that list are not turned into questions: ok 
+  FACT 10-KICKOFF keeps You are asked for nothing else after the list: ok 
+  FACT AGENTS.md line 99 stands as it was: ok 99
+
+== KIT-20, point 2. kit/00-README.md, the order of which file wins
+      READ kit/00-README.md:26: 2. `kit/shared/HOUSE-RULES.md`, then the rest of `kit/shared/`. An answer of Partner under `AGENTS.md`, Who decides and who is asked, 3, is a reading of the house rules and stands here.
+      READ kit/00-README.md:28: 4. For what the game is, the plan, in this order: an answer of Project Planner under `AGENTS.md`, Who decides and who is asked, 2, the newest first, once you have logged it word for word with its time in `kit/PROGRESS.md`; then a ruling in `game-plan/LEAD-RULINGS.md` (the long rows are whole in `game-plan/rulings/`); then the plan file that owns the fact.
+      READ kit/00-README.md:37: | What the game is: its rules, numbers, levels, bodies, cards and words | A quote of Brandon's in `PLAN.md` (line 3 above), then the order of line 4 above: an answer of Project Planner, a ruling, the plan file that owns the fact |
+  FACT the order names an answer of Project Planner under item 2, before LEAD-RULINGS.md and the plan file: ok 
+  FACT logged word for word with its time in kit/PROGRESS.md: ok 
+  FACT an answer of Partner under item 3 stands with line 2: ok 
+  FACT the Builder still never edits the plan: ok 
+
+faults counted by the script: 0

@@ -1,0 +1,513 @@
+# kc.py on snap/rules-3
+files present: AGENTS.md, kit/00-README.md, kit/10-KICKOFF.md, kit/PROGRESS.md, kit/CLOCK.json, kit/addenda/README.md, config/showcase.json
+kit files absent: kit/01-BRIEF.md, kit/02-SUBJECT.md, kit/03-METHOD.md, kit/04-LOOK.md, kit/05-ARCHITECTURE.md, kit/06-ASSETS.md, kit/07-QUALITY-BAR.md, kit/08-BUILD-ORDER.md, kit/09-QA-GAUNTLET.md
+files outside the kit list: NOTES.md, QUOTES.tsv
+
+
+################ AGENTS.md (214 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 9
+  angle <Resolution> at L[13, 13, 15, 15]
+  angle <folder> at L[148]
+  angle <repo.url> at L[195]
+  angle <folders> at L[195]
+  angle <path> at L[195, 195]
+
+== 2. template: fixed lines gone or changed 12; slot lines whose fixed words changed 6; slot lines spread over lines 6; headings gone 0; lines added 87
+  T5 GONE: Phase 0 copies `studio-workflow`'s `HOUSE-RULES.md` and `shared/` into `kit/shared/` and records the commit in `kit/PROGRESS.md`. The house rule wins over this file. `kit/00-README.md`, "Which file wins", gives the order.
+       nearest L5: Phase 0 copies `studio-workflow`'s `HOUSE-RULES.md` and `shared/` into `kit/shared/` and records the commit in `kit/PROGRESS.md`. The kit already carries a copy, taken at commit f3d58b2, so that a dropped GitHub sign-in does not hold the start. The house rule wins over this file. `kit/00-README.md`,
+  T13 GONE: - Final resolution: asked before the final render. See `kit/shared/HOUSE-RULES.md`, Resolution and rendering, rule 8. (films only)
+       nearest L17: - Final resolution: asked before the final render. See `kit/shared/HOUSE-RULES.md`, Resolution and rendering, rule 8. (the showcase film)
+  T93 GONE: - Preview videos are made at milestones, not constantly. Keep working while one renders [rule 5]. (films, and the film part of an interactive 3D piece)
+       nearest L118: - Preview videos are made at milestones, not constantly. Keep working while one renders [rule 5]. (the showcase film, in Phase 6)
+  T94 GONE: - A hosted site or app gives its live address with screenshots instead of a preview video [rule 5a]. (apps, sites, games and interactive 3D pieces)
+       nearest L119: - A hosted site or app gives its live address with screenshots instead of a preview video [rule 5a]. (the game, in every phase)
+  T106 GONE: - Measure: machine, browser and WebGL2 rendering, frame time per tier, the largest image a reviewer sees unscaled, files per message, whether detached jobs and sandbox agents work, and how a large file reaches Brandon.
+       nearest L132: - Measure: machine, browser and WebGL2 rendering, frame time per tier, the largest image a reviewer sees unscaled, files per message, whether detached jobs and sandbox agents work, and how a large file reaches Brandon. Also: how many agents the workspace runs well at once, how many render processes 
+  T117 GONE: - Reviewers are fresh agents that get files only, with neutral names. See `kit/shared/quality-bar.md`, rule 30.
+       nearest L151: - Reviewers are fresh agents that get files only, with neutral names. See `kit/shared/quality-bar.md`, rule 30. A reviewer gets files, never the repo.
+  T124 GONE: - Fetch and merge at the start of every phase, before reading `kit/addenda/`, and before every push. Merge, never rebase. A rejected push: fetch, merge, push once more, then log and retry at the next commit.
+       nearest L158: - Fetch and merge at the start of every phase, before reading `kit/addenda/`, and before every push. Merge, never rebase. A rejected push: fetch, merge, push once more, then log and retry at the next commit. The reference chat still lands interface kit parts on `main`, so a push without a fetch and 
+  T128 GONE: - Repo visibility and the deploy check: see `kit/shared/HOUSE-RULES.md`, Repos.
+       nearest L164: - Repo visibility and the deploy check: see `kit/shared/HOUSE-RULES.md`, Repos. The repo is public (MEASURED, Dec 2, 2026) and stays public while the build runs.
+  T133 GONE: - Determinism: nothing random or clock-based affects a pixel of a computed frame. See `kit/05-ARCHITECTURE.md`. (films and anything rendered frame by frame)
+       nearest L174: - Determinism: nothing random or clock-based affects a pixel of a computed frame. See `kit/05-ARCHITECTURE.md`. (the replays and the showcase film)
+  T134 GONE: - Names: every name is Brandon's name for the project. See `kit/shared/HOUSE-RULES.md`, Project names, and File names, rules 11 to 15.
+       nearest L175: - Names: every name is Brandon's name for the project. See `kit/shared/HOUSE-RULES.md`, Project names, and File names, rules 11 to 15. The repo's name is not the project's name. The painted interface parts in `references/kit/` are the interface kit; `kit/` alone is the build kit.
+  T143 GONE: - Sound never blocks a gate or changes a pixel. You cannot hear: measure timing; Brandon judges the sound.
+       nearest L184: - Sound never blocks a gate or changes a pixel. You cannot hear: measure timing; Brandon judges the sound. Lengths, loudness and peaks are measured; the feel is UNKNOWN until he listens.
+  T150 GONE: - Nothing extracted from a game, a film or a paid pack.
+  T82 SLOT LINE CHANGED: 3. The review stop: <FILL: where it is and what Brandon sees there, or "none">. "Review" in `kit/PROGRESS.md` holds `not reached`, `waiting` or `approved`. Use the `REVIEW` block in `kit/shared/closing-blocks.md`. The prompt lines that answer it are in `kit/10
+       fixed words not found: . "Review" in `kit/PROGRESS.md` holds `not reached`, `waiting` or `approved`. Use the `REVIEW` block in `kit/shared/closing-blocks.md`. The prompt lines that answer it are in `kit/10-KICKOFF.md`.
+  T99 SLOT LINE CHANGED: - Review page: there are two. The working review page is published at Phase 0 and at every phase gate, from <FILL: where the working review page is hosted>, and can stay private to Brandon's organization. The public review page is made new at the end, while th
+       fixed words not found: , and can stay private to Brandon's organization. The public review page is made new at the end, while the final film renders: its source is in `review/` in this repo, the finished film is at the top,
+  T110 SLOT LINE CHANGED: - Render host for finals: <FILL: Cloud or MacBook Pro>. See `kit/shared/HOUSE-RULES.md`, rules 9 and 10. (films only)
+       fixed words not found: . See `kit/shared/HOUSE-RULES.md`, rules 9 and 10. (films only)
+  T114 SLOT LINE CHANGED: - Use them wherever they help. Two teams work at once from the blockout on: see `kit/shared/quality-bar.md`, Two teams, rules 46 to 54. Folder owners for this project: <FILL: which folders the build team owns and which the quality team owns, if they differ fro
+       fixed words not found: - Use them wherever they help. Two teams work at once from the blockout on: see `kit/shared/quality-bar.md`, Two teams, rules 46 to 54. Folder owners for this project:
+  T118 SLOT LINE CHANGED: - At most <FILL: agents at once> agents and <FILL: render processes per machine> render processes per machine.
+       fixed words not found: - At most
+       fixed words not found: agents and
+       fixed words not found: render processes per machine.
+  T125 SLOT LINE CHANGED: - No file over `repo.maxFileMb` MB (<FILL: value>). Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen.
+       fixed words not found: ). Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen.
+  T15 slot line spread (fixed words all found): - Approved pictures: <FILL: how many, what they show, and the date Brandon approved them>. They are in `references/approved/`. They are the look.
+  T50 slot line spread (fixed words all found): - Anything you find yourself repeating that the kit does not cover gets <FILL: number of tries> tries. Then it becomes an open item and you move on.
+  T70 slot line spread (fixed words all found): - Jobs: log every long job under "Running jobs" with its expected time. Past <FILL: overrun factor> times that, stop it, log it, and start it once more in small
+  T71 slot line spread (fixed words all found): - Agents: every agent goes under "Running agents" when it starts. Its brief states its time limit (<FILL: agent wait limit in minutes>) and tells it to return w
+  T73 slot line spread (fixed words all found): - A failing tool call gets <FILL: retries> tries, then a substitute or an open item. A failed push or publish after Phase 0 is logged and retried at the next co
+  T95 slot line spread (fixed words all found): - Rhythm: <FILL: longest gap between statuses, and the shortest, in minutes>, plus one at every finished unit, round end and phase gate.
+  -- added lines:
+  +L5: Phase 0 copies `studio-workflow`'s `HOUSE-RULES.md` and `shared/` into `kit/shared/` and records the commit in `kit/PROGRESS.md`. The kit already carries a copy, taken at commit f3d58b2, so that a dropped GitHub sign-in does not hold the start. The house rule wins over this file. `kit/00-README.md`, "Which file wins", gives the order.
+  +L9: - A painted top-down roguelite for the browser. A knight on a mount rides through hordes while his weapons fire on their own; the player steers. The game is lands of levels; how many of each is the plan's to say (`game-plan/README.md`, `## The plan in brief`). It runs in a browser, drawn by PixiJS on WebGL 2, on a wide screen, an iPad and a phone held upright or sideways, by keyboard, touch and controller. The kit points to the plan in brief and does not repeat it.
+  +L12: 1. The game, playable in a browser at a public address that opens signed out (`live` mode). The portfolio button for a game reads `Play it` (`export.liveButtonText`; `kit/shared/HOUSE-RULES.md`, Portfolio Live link).
+  +L13: 2. The showcase film of the game, as `Dusk Knight - With Prompt - <Resolution>` and `Dusk Knight - Without Prompt - <Resolution>`.
+  +L14: 3. The film's public review page, made new at the end from `review/` in this repo and opened signed out before it is reported.
+  +L15: 4. The portfolio package: `Dusk Knight - Portfolio Looping Video - <Resolution>`, `Dusk Knight - Portfolio Screenshot - <Resolution>`, the description, the tags and the review page address, sent to the chat that keeps the portfolio with a copy to Partner.
+  +L16: 5. Built in this build for stage 2 (the store release) and not shown in the showcase, four things. The store seams (`game-plan/STORES.md`, section 4). The pack pages, switched off in the showcase and proven in a proof build that is not the showcase build (`game-plan/PACKS.md`). The measurement page for real phones (`game-plan/STORES.md`, section 5). On the day the film is recorded, captures of real play at the stores' sizes (`game-plan/STORES.md`, section 9).
+  +L17: - Final resolution: asked before the final render. See `kit/shared/HOUSE-RULES.md`, Resolution and rendering, rule 8. (the showcase film)
+  +L19: - Approved pictures: as many as `keys` in the config lists. They show the knight, the mounts, the enemies, the lands, the effects, the mutations and the screens he picked. Each is a picture that his words name by its id as his pick or favourite, or one of a group that his words say look good, great or right. His words on them are of Nov 28, 2026, and are whole in `PLAN.md`; `kit/06-ASSETS.md` gives each picture with its quote and date. They are in `references/approved/`. They are the look. Every
+  +L20: - Already supplied: the plan, at commit 5cf695e2 (`PLAN.md`, `game-plan/`); the reference pictures of Rounds 1 to 7 and the painted interface kit (`references/`); the composed screens with their lists and the compose tool (`research/round7/compose/`); the balance model with its check scripts (`game-plan/model/`). Proven, as a record only: the look in motion on PixiJS 8.23.0 (`research/motion-test/README.md`). Not supplied: any music file, any sound file, any starter code.
+  +L24: - The game is painted. "Let's just go with the painted game. I think that's totally fine!" (Brandon, Nov 27, 2026, about 10:15 PM MT). There is no Blender route.
+  +L25: - A reference picture comes before the thing is built. "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." (Brandon, Nov 27, 2026, about 7:20 PM MT). A thing the plan names that has no picture is drawn first as a reference. It is saved as a new file in `references/working/` (an item sheet in `references/items/`) with its recipe beside it. It is shown to him in a stat
+  +L26: - The name is Dusk Knight, two words ("Dusk Knight", Brandon, Nov 28, 2026, between about 4:05 and 4:08 PM MT). The game's title and every word a player reads are set by code from `game-plan/GAME-PLAN-text.md`. No picture's painted lettering ships.
+  +L27: - The approved pictures, and the settled differences listed in `settled` in the config.
+  +L28: - What the game is: the plan. He has named nothing as cut, so nothing is cut.
+  +L29: - The showcase holds no purchase and no ad code, and the pack pages are switched off in it (`build.packs`). "We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content" (Brandon, Dec 1, 2026, about 3:58 PM MT).
+  +L30: - The rules of the game run in a fixed step from seeded streams, with every input logged, so that a run can be played again exactly. `capture` mode draws any frame of such a replay alone. Every film frame is computed from the game itself; nothing is a screen recording or the work of a video model. (PROPOSAL of Project Planner; it cannot be added late.)
+  +L31: - No film frame is recorded before `Play review 3 approved` stands in the chat and the film addendum exists in `kit/addenda/`. (PROPOSAL of Project Planner, with the play reviews; his to change.)
+  +L32: - No ElevenLabs call, not even a test, until Brandon states a number.
+  +L33: - The planning record is never edited. (PROPOSAL of Project Planner: it is the record of his words and of what the kit was written from.)
+  +L43: - A number of the game is not the kit's: it is a setting of the plan, read into `src/data/` by `npm run data`. Never type one by hand and never trust one you remember.
+  +L57: - The game at its live address, opened signed out on the wide screen, the iPad and the phone.
+  +L58: - The three play reviews, each delivered as a `REVIEW` block with the live address and screenshots.
+  +L59: - The automated riders through every level, with their numbers printed beside the model's.
+  +L60: - Every line of `game-plan/STORES.md`, section 4, ticked with its proof.
+  +L61: - The pack pages, off in the showcase build and passing the tests of `game-plan/PACKS.md` in the proof build.
+  +L62: - The measurement page for real phones, and the measurement on his phones asked for.
+  +L63: - The sound as far as his budget and his music allow, with the ledger. Sound never holds a gate.
+  +L64: - The With Prompt and Without Prompt cuts of the showcase film, the portfolio looping video and the portfolio screenshot, and the captures at the stores' sizes.
+  +L65: - The public review page, opened signed out.
+  +L66: - The QA gauntlet once (`kit/09-QA-GAUNTLET.md`), and the portfolio package sent.
+  +L73: - Anything you find yourself repeating that the kit does not cover gets `working.tries` (3) tries. Then it becomes an open item and you move on. The number is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L75: - Brandon has stated no cap on rounds, QA passes, gauntlet passes, takes of a picture or a sound, tuning looks, study sources or agents, so the kit sets none. A loop ends by rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget.
+  +L93: Every number in this section is a guard against a hang and not a limit of Brandon's. Each line says so, so that a line quoted alone into an agent's brief keeps its label.
+  +L95: - Jobs: log every long job under "Running jobs" with its expected time. Past `working.overrunFactor` (2) times that, stop it, log it, and start it once more in smaller chunks or on a sandbox agent. After a second overrun it becomes an open item and the best output that exists is used. The factor is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L96: - Agents: every agent goes under "Running agents" when it starts. Its brief states its time limit (`working.agentMinutes`, 90 minutes) and tells it to return what it has at the limit. A build agent pushes its work and its newest looks to its own branch at least every `working.agentPushMinutes` (30) minutes. A silent agent is replaced once, starting from what it pushed; then you do the work yourself or drop it and log it. The 90 minutes are a working value, PROPOSAL of Project Planner, the Builde
+  +L98: - A failing tool call gets `working.toolRetries` (3) tries, then a substitute or an open item. A failed push or publish after Phase 0 is logged and retried at the next commit. The number of tries is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L107: 3. The review stop: three play reviews, at which Brandon plays the game in the browser at the live address and says what feels fun and what does not. Play review 1 is the first playable run, on stand-in art, at the end of Phase 1. Play review 2 is the first finished land, with its art, effects and sound, in Phase 4. Play review 3 is the whole game, at the end of Phase 5, before the showcase film is recorded. At play reviews 1 and 2 nothing stops: deliver the block, make its last line say that th
+  +L118: - Preview videos are made at milestones, not constantly. Keep working while one renders [rule 5]. (the showcase film, in Phase 6)
+  +L119: - A hosted site or app gives its live address with screenshots instead of a preview video [rule 5a]. (the game, in every phase)
+  +L120: - Rhythm: no longer than `working.statusMaxGapMinutes` (90) minutes apart while work runs and no closer than `working.statusMinGapMinutes` (20), plus one at every finished unit, round end and phase gate. The 90 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it and logs why. The 20 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L123: - A status also shows what waits for his eye: a reference drawn for a thing that had no picture, and every line added to `pipeline/OVERRIDES.tsv` since the last status.
+  +L125: - Review page: there are two. The working review page is published at Phase 0 and at every phase gate, from the host that the Builder chooses and proves in Phase 0 for the live address (`hosting.workingReviewPage` in the config), and can stay private to Brandon's organization. The public review page is made new at the end, while the final film renders: its source is in `review/` in this repo, the finished film is at the top, it looks and reads like part of the project, and it must open signed ou
+  +L132: - Measure: machine, browser and WebGL2 rendering, frame time per tier, the largest image a reviewer sees unscaled, files per message, whether detached jobs and sandbox agents work, and how a large file reaches Brandon. Also: how many agents the workspace runs well at once, how many render processes one machine carries, and the size on disk of what a sparse clone checks out.
+  +L133: - Carried from the planning, each with its date and label:
+  +L134: - MEASURED, Dec 2, 2026, by Project Planner: the repo holds 52,277 tracked files at commit 5cf695e2 and about 7.6 GiB (`references/` about 5.4, `research/` about 2.2). A full checkout does not fit beside the work on a cloud machine of 25 GB. So the clone is sparse: see The planning record, below.
+  +L135: - MEASURED, Dec 2, 2026, by Project Planner: the repo is public, has no site of its own and no deploy status on its commits. No host is linked. The host of the live address is yours to choose and prove in Phase 0: a static site that opens signed out. If the host needs Brandon's hand, that is one question to him and one line to Partner (`kit/shared/HOUSE-RULES.md`, rules 22 and 23), and it never holds the build.
+  +L136: - MEASURED, Nov 27, 2026, by Project Planner on a cloud machine (`research/Top-Down Roguelike - Planning research.md`): PixiJS 8.23.0, 2,000 moving sprites, about 57 frames a second at 800x600 with software drawing. This says that the toolchain works, not how a phone performs.
+  +L137: - MEASURED, Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine (`PLAN.md`, `## The road to the stores`). A record for stage 2 only.
+  +L138: - UNKNOWN: how the game performs on a phone, until `game-plan/STORES.md`, section 5, is run on his phones.
+  +L139: - STATED, `PERPLEXITY-FACTS.md`: cloud machines have no graphics card; a model cannot hear a mix; GitHub sign-in can drop, so `kit/shared/` carries a copy of the shared rules from the start.
+  +L140: - STATED by Project Planner, Dec 2, 2026: the reference chat still lands interface kit parts in this repo on `main` (`references/kit/`, `references/drafts/round-7/`). So fetch and merge before every push, and never change a file the planning laid under `references/`.
+  +L143: - Render host for finals: not stated by Brandon. It is asked with the final resolution, before the final render. Until then the build runs in the cloud. See `kit/shared/HOUSE-RULES.md`, rules 9 and 10. (the showcase film)
+  +L147: - Use them wherever they help. Two teams work at once from the blockout on: see `kit/shared/quality-bar.md`, Two teams, rules 46 to 54. Folder owners for this project differ from rule 47 in this way. The build team also owns `src/sim/` (the rules of the game), `src/data/` (the plan as data), `src/ui/` and `src/app/` (the screens, state and saves), `src/capture/` and `bots/` (the automated riders). It keeps `src/scenes/`, `src/film/`, `cut/` and `audio/`. The quality team also owns `assets-src/` 
+  +L150: - Give every agent that clones the same sparse instruction as your own (The planning record, below), and name the folders its task needs.
+  +L151: - Reviewers are fresh agents that get files only, with neutral names. See `kit/shared/quality-bar.md`, rule 30. A reviewer gets files, never the repo.
+  +L152: - Agents at once: no cap. Brandon stated none, so the kit sets none; record in Phase 0 how many the workspace runs well (`working.agentsAtOnce`). Render processes per machine: measured in Phase 0 (`working.renderProcessesPerMachine`).
+  +L158: - Fetch and merge at the start of every phase, before reading `kit/addenda/`, and before every push. Merge, never rebase. A rejected push: fetch, merge, push once more, then log and retry at the next commit. The reference chat still lands interface kit parts on `main`, so a push without a fetch and merge first will often be rejected.
+  +L159: - No file over `repo.maxFileMb` MB (50; working value, PROPOSAL of Project Planner, the Builder may change it and logs why; STATED, `PERPLEXITY-FACTS.md`: GitHub warns above 50 MiB and blocks above 100 MiB). Every committed file is under that size: a file of exactly that size is not committed. Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen.
+  +L162: - Never write to `references/approved/` either: a hash that differs there is always a fault.
+  +L163: - Never change, move or remove a file the planning laid in the planning record: `PLAN.md`, `game-plan/`, `references/`, `research/`, `prompts/`.
+  +L164: - Repo visibility and the deploy check: see `kit/shared/HOUSE-RULES.md`, Repos. The repo is public (MEASURED, Dec 2, 2026) and stays public while the build runs.
+  +L169: - The rules of the game are plain TypeScript with no drawing and no browser call, in `src/sim/`: a fixed step (the setting `sim_step_hz` of `game-plan/BALANCE-feel.md`), seeded streams by name, every input logged. The same code runs headless for the automated riders and for the film's replays.
+  +L170: - The numbers, cards, levels and words are data made from the plan by scripts under `pipeline/`, never typed by hand, each with the plan file and line it came from. A test fails when the plan and the data differ.
+  +L171: - The screens are drawn from the composed lists (`research/round7/compose/list/`, `layouts/`, `SCHEMA.md`) with the painted interface kit parts and the window rule (LR515).
+  +L172: - Nothing is loaded from another site at run time. The game works from its own files.
+  +L173: - The ground view. The ground is built flat to the screen. That is the working rule of Project Planner (LR230, `game-plan/LEAD-RULINGS.md`): a PROPOSAL, open for Brandon, and not one of his settled differences. The land paintings LA1 to LA8 are approved for colour, materials and props; their tilt is not built unless he says so. Project Planner decided flat with the pair open, under his words of about 12:30 AM MT, Nov 30, 2026: "Just make sure you actually think it through and make the right deci
+  +L174: - Determinism: nothing random or clock-based affects a pixel of a computed frame. See `kit/05-ARCHITECTURE.md`. (the replays and the showcase film)
+  +L175: - Names: every name is Brandon's name for the project. See `kit/shared/HOUSE-RULES.md`, Project names, and File names, rules 11 to 15. The repo's name is not the project's name. The painted interface parts in `references/kit/` are the interface kit; `kit/` alone is the build kit.
+  +L177: - The interface, in his words: "The user experience and the user interface has to be super tasteful and Modern and feel like a AAA video game." (Brandon, Nov 27, 2026, about 4:43 PM MT).
+  +L183: - The game's sound is planned whole in `game-plan/SOUND.md`: every sound, what it should sound like, the order of spending, the gate. From Phase 2 on every sound event fires in code and is counted, with no file behind it until a file exists. Music is his to supply, and none is supplied yet ("I can use royalty, free music", Brandon, Nov 27, 2026, about 4:07 PM MT): ask once, in a status, which files he will supply, and carry on. Load the skill `film-sound` before any generated or mixed audio.
+  +L184: - Sound never blocks a gate or changes a pixel. You cannot hear: measure timing; Brandon judges the sound. Lengths, loudness and peaks are measured; the feel is UNKNOWN until he listens.
+  +L186: ## The planning record
+  +L188: - The planning record is `PLAN.md`, `game-plan/`, `references/`, `research/` and `prompts/`. You never edit it: you never change, move or remove a file the planning laid there. Your own work goes in the folders of `kit/05-ARCHITECTURE.md`.
+  +L189: - Pictures you draw yourself go in two folders of the template and nowhere else under `references/`: `references/working/` for working keys, which are never critic targets, and `references/items/` for item sheets. Each picture is a new file with its recipe beside it. Each is shown to Brandon in a status.
+  +L190: - When Brandon approves a picture of yours in this chat, his words there make it a critic target at once (`kit/00-README.md`, Which file wins, line 1). Log his words, the date and the sha256 of the file in `kit/PROGRESS.md` under `Notes from Brandon`, and name the picture in the next status. Send Partner one line that asks for an addendum laying the file in `references/approved/` (`kit/shared/HOUSE-RULES.md`, rule 22, is the route). Do not wait for the addendum. You do not write `references/appr
+  +L191: - What wins inside it, and between it and the kit: `kit/00-README.md`, Which file wins. The record of his words is `PLAN.md`. The rulings are `game-plan/LEAD-RULINGS.md` (LR1 to LR517; the long rows are whole in `game-plan/rulings/`). The door of the plan is `game-plan/README.md`.
+  +L192: - Every number of the plan is a named setting with a start value, to be judged at a play review (`game-plan/README.md`, Reading the files). A fault or a gap you find in the plan is decided, logged under `Decisions made by the Builder` in `kit/PROGRESS.md`, and built.
+  +L193: - A setting of the plan that you change is one line in `pipeline/OVERRIDES.tsv`: the setting, the plan file and line, the plan's value, the new value, the reason, the date and who asked. `npm run data` lays the lines over the plan's values, and its test is that the data equals the plan plus the overrides. Every line is also logged under `Decisions made by the Builder` in `kit/PROGRESS.md` and shown to Brandon in the next status. `kit/05-ARCHITECTURE.md` holds the rule.
+  +L194: - A part has one of three states in `parts/PARTS.json`: `stand-in`, `built` or `fallback`. A picture is approved or working. Do not use a picture's word for a part.
+  +L195: - The clone is sparse. Clone with `git clone --filter=blob:none --sparse <repo.url>` (`repo.cloneCommand`), then check out only the folders the task needs with `git sparse-checkout set <folders>`; the files at the repo's root come with it. Start from `kit/`, `config/`, `game-plan/` and `references/approved/`, and add a folder of `references/` or `research/` only for the task that reads it. A single file is read without checking its folder out: `git show origin/main:<path>`. Never check out all o
+  +L196: - The reference chat still lands interface kit parts on `main`. What it lands is a working picture until Brandon approves it.
+  +L198: ## The film and the chat
+  +L200: - The film is not planned. Brandon has given no track, no length, no cut list and no prompt text. Project Planner settles it with him in a film addendum in `kit/addenda/` before Phase 6 records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` and the film's plan. Until it exists every value of `film` in the config is null and you invent none.
+  +L201: - The film is made in this chat, after the game. Brandon keeps the chat's title; it carries the project's stage (`kit/shared/HOUSE-RULES.md`, Project stages).
+  +L202: - The store release is stage 2 and is not built here. What this build carries for it is deliverable 5.
+  +L207: - Nothing extracted from a game, a film or a paid pack. Pictures of Vampire Survivors and Survivor.io, the two games he named, are study references only: never shipped and never committed.
+
+== 3. quotation marks: {'TEMPLATE': 12, 'HIS': 9, 'HIS?': 5}
+  L5 TEMPLATE: "Which file wins" :: quotation marks kept from the template
+  L18 HIS ok: "What I want to convey you as I'm not trying to cheap out on this game I actually wanna mak" <- PLAN 229 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L24 HIS ok: "Let's just go with the painted game. I think that's totally fine!" <- PLAN 259 [Brandon's words of about 10:15 PM MT, Nov 27, 2026]
+  L25 HIS ok: "I'm just firm that we have to get reference photos on the visuals before we approve them a" <- PLAN 231 [Brandon's answers of about 7:20 PM MT, Nov 27, 2026]
+  L26 HIS ok: "Dusk Knight" <- PLAN 9 [Name]
+  L29 HIS ok: "We won't be including that in the showcase, but as soon as the showcase is approved, we ne" <- PLAN 963 [Brandon's words of about 3:58 PM MT, Dec 1, 2026]
+  L34 TEMPLATE: "Never" :: quotation marks kept from the template
+  L41 TEMPLATE: "Read first" :: quotation marks kept from the template
+  L46 TEMPLATE: "Decisions made by the Builder" :: quotation marks kept from the template
+  L71 TEMPLATE: "When a scene stops improving" :: quotation marks kept from the template
+  L79 HIS?: "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" :: READING [kid = kit] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1051, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L85 TEMPLATE: "The quality check" :: quotation marks kept from the template
+  L87 TEMPLATE: "Quality check" :: quotation marks kept from the template
+  L95 TEMPLATE: "Running jobs" :: quotation marks kept from the template
+  L96 TEMPLATE: "Running agents" :: quotation marks kept from the template
+  L107 HIS ok: "They'll probably need to be multiple review steps on this one where I actually played the " <- PLAN 160 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L107 HIS?: "Review" :: IN PLAN BUT NOT INSIDE QUOTATION MARKS THERE (not his words?)
+       PLAN: [(160, "Brandon's words of about 4:43 PM MT, Nov 27, 2026"), (551, "Brandon's words of about 1:55 PM MT, Nov 29, 2026"), (1079, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L109 HIS?: "Build" :: IN PLAN BUT NOT INSIDE QUOTATION MARKS THERE (not his words?); NO DATE ON THE LINE
+       PLAN: [(15, 'Name'), (96, 'The road to the stores')]
+  L124 TEMPLATE: "Latest pictures" :: quotation marks kept from the template
+  L126 TEMPLATE: "Notes from Brandon" :: quotation marks kept from the template
+  L130 TEMPLATE: "Workspace record" :: quotation marks kept from the template
+  L173 HIS ok: "Just make sure you actually think it through and make the right decision." <- PLAN 630 [Brandon's words of about 12:30 AM MT, Nov 30, 2026]
+  L177 HIS ok: "The user experience and the user interface has to be super tasteful and Modern and feel li" <- PLAN 159 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L182 HIS?: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" :: READING [11 labs = ElevenLabs] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1052, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L182 HIS?: "Sound" :: DATE DIFFERS: line has ['Dec 2', 'Dec 2'], PLAN section ["Brandon's answer of about 6:23 PM MT, Nov 27, 2026"]; TIME DIFFERS: line has ['10:49 AM', '10:48 AM', '10:49 AM'], PLAN section ["Brandon's answer of about 6:23 PM MT, Nov 27, 2026"]
+       PLAN: [(195, "Brandon's answer of about 6:23 PM MT, Nov 27, 2026")]
+  L183 HIS ok: "I can use royalty, free music" <- PLAN 125 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+
+== 4. numbers and limits: {'T': 10, '??': 11, 'N': 2, 'A': 1, 'C': 4, 'B?': 3}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L63 [??] ['budget'] :: - The sound as far as his budget and his music allow, with the ledger. Sound never holds a gate.
+  L75 [N] ['cap', 'budget'] :: - Brandon has stated no cap on rounds, QA passes, gauntlet passes, takes of a picture or a sound, tuning looks, study sources or agents, so the kit sets none. A loop ends by rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget.
+  L79 [A] ['36 hours', '36 hours', 'limit'] :: - The only clock is the quality clock: `quality.hours`, 36 hours, picked by Brandon on Dec 2, 2026, at 10:48 AM MT: "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" [kid = kit]. It is the only limit he has stated for this project. Its rules are `kit/shared/quality-bar.md`, rules 6 to 10: it runs only while the 
+  L93 [??] ['an agent', 'limit'] :: Every number in this section is a guard against a hang and not a limit of Brandon's. Each line says so, so that a line quoted alone into an agent's brief keeps its label.
+  L95 [C] ['a second'] :: - Jobs: log every long job under "Running jobs" with its expected time. Past `working.overrunFactor` (2) times that, stop it, log it, and start it once more in smaller chunks or on a sandbox agent. After a second overrun it becomes an open item and the best output that exists is used. The factor is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  L96 [C] ['90 minutes', '90 minutes', '30 minutes', 'limit', 'limit', 'at least'] :: - Agents: every agent goes under "Running agents" when it starts. Its brief states its time limit (`working.agentMinutes`, 90 minutes) and tells it to return what it has at the limit. A build agent pushes its work and its newest looks to its own branch at least every `working.agentPushMinutes` (30) minutes. A silent agent is replaced once, starting from what it pushed; then you do the work yoursel
+  L107 [B?] ['budget'] :: 3. The review stop: three play reviews, at which Brandon plays the game in the browser at the live address and says what feels fun and what does not. Play review 1 is the first playable run, on stand-in art, at the end of Phase 1. Play review 2 is the first finished land, with its art, effects and sound, in Phase 4. Play review 3 is the whole game, at the end of Phase 5, before the showcase film i
+  L108 [??] ['a frame', 'one retry'] :: 4. A true blocker: a capability the kit depends on is missing with no substitute (a browser with WebGL 2 on the build machine; image generation that takes pictures as input; a headless browser that can draw a frame on request; a push to the repo), or in Phase 0 you cannot push after one retry. Stop with exactly: `BLOCKED: cannot push to the repo.`
+  L120 [C] ['90 minutes', '20 minutes', 'no longer than', 'no closer than'] :: - Rhythm: no longer than `working.statusMaxGapMinutes` (90) minutes apart while work runs and no closer than `working.statusMinGapMinutes` (20), plus one at every finished unit, round end and phase gate. The 90 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it and logs why. The 20 minutes are a working value, PROPOSAL of Project Planner, the Builder may change it 
+  L132 [??] ['a reviewer'] :: - Measure: machine, browser and WebGL2 rendering, frame time per tier, the largest image a reviewer sees unscaled, files per message, whether detached jobs and sandbox agents work, and how a large file reaches Brandon. Also: how many agents the workspace runs well at once, how many render processes one machine carries, and the size on disk of what a sparse clone checks out.
+  L134 [??] ['7.6 GiB', '25 GB'] :: - MEASURED, Dec 2, 2026, by Project Planner: the repo holds 52,277 tracked files at commit 5cf695e2 and about 7.6 GiB (`references/` about 5.4, `research/` about 2.2). A full checkout does not fit beside the work on a cloud machine of 25 GB. So the clone is sparse: see The planning record, below.
+  L136 [??] ['57 frames', 'a second'] :: - MEASURED, Nov 27, 2026, by Project Planner on a cloud machine (`research/Top-Down Roguelike - Planning research.md`): PixiJS 8.23.0, 2,000 moving sprites, about 57 frames a second at 800x600 with software drawing. This says that the toolchain works, not how a phone performs.
+  L140 [??] ['a file'] :: - STATED by Project Planner, Dec 2, 2026: the reference chat still lands interface kit parts in this repo on `main` (`references/kit/`, `references/drafts/round-7/`). So fetch and merge before every push, and never change a file the planning laid under `references/`.
+  L151 [B?] ['A reviewer'] :: - Reviewers are fresh agents that get files only, with neutral names. See `kit/shared/quality-bar.md`, rule 30. A reviewer gets files, never the repo.
+  L152 [N] ['cap'] :: - Agents at once: no cap. Brandon stated none, so the kit sets none; record in Phase 0 how many the workspace runs well (`working.agentsAtOnce`). Render processes per machine: measured in Phase 0 (`working.renderProcessesPerMachine`).
+  L159 [C] ['50 MiB', '100 MiB', 'a file'] :: - No file over `repo.maxFileMb` MB (50; working value, PROPOSAL of Project Planner, the Builder may change it and logs why; STATED, `PERPLEXITY-FACTS.md`: GitHub warns above 50 MiB and blocks above 100 MiB). Every committed file is under that size: a file of exactly that size is not committed. Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen
+  L163 [??] ['a file'] :: - Never change, move or remove a file the planning laid in the planning record: `PLAN.md`, `game-plan/`, `references/`, `research/`, `prompts/`.
+  L182 [B?] ['budget', 'budget'] :: - Music and ElevenLabs: see `kit/shared/HOUSE-RULES.md`, Music and sound, rules 16 and 17. ElevenLabs budget for this project: 0. Brandon has stated no number: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] (Brandon, Dec 2, 2026, 10:49 AM MT; the whole message is in `PLAN.md`, `## Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026`
+  L183 [??] ['a file'] :: - The game's sound is planned whole in `game-plan/SOUND.md`: every sound, what it should sound like, the order of spending, the gate. From Phase 2 on every sound event fires in code and is counted, with no file behind it until a file exists. Music is his to supply, and none is supplied yet ("I can use royalty, free music", Brandon, Nov 27, 2026, about 4:07 PM MT): ask once, in a status, which file
+  L188 [??] ['a file'] :: - The planning record is `PLAN.md`, `game-plan/`, `references/`, `research/` and `prompts/`. You never edit it: you never change, move or remove a file the planning laid there. Your own work goes in the folders of `kit/05-ARCHITECTURE.md`.
+  L200 [??] ['at least'] :: - The film is not planned. Brandon has given no track, no length, no cut list and no prompt text. Project Planner settles it with him in a film addendum in `kit/addenda/` before Phase 6 records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` and the film's plan. Until it exists every value of `film` in the config is null and you invent no
+
+== 7. pointers: 211 checked, 8 to read
+  L5 PATH HOUSE-RULES.md :: BARE NAME NOT FOUND
+  L5 PATH shared/ :: BARE NAME NOT FOUND
+  L139 PATH PERPLEXITY-FACTS.md :: BARE NAME NOT FOUND
+  L148 PATH agent/<folder> :: pattern
+  L171 PATH layouts/ :: BARE NAME NOT FOUND
+  L171 PATH SCHEMA.md :: bare name, found 1x e.g. research/round7/compose/SCHEMA.md
+  L173 PATH NOTE.md :: bare name, found 1x e.g. references/drafts/round-6/extra/ground/pair/NOTE.md
+  ok: ## Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026; ## Open, for Brandon; ## The plan in brief; ## The road to the stores; approved; build.packs; export.files; export.liveButtonText; film; hosting.workingReviewPage; keys; quality.hours; repo.branch; repo.cloneCommand; repo.maxFileMb; repo.url; reviews.stops; settled; sound.elevenLabsCredits; working.agentMinutes; working.agentPushMinutes; working.agentsAtOnce; working.overrunFactor; working.renderProcessesPerMachine; working.statusMaxGapMinutes; working.statusMinGapMinutes; working.toolRetries; working.tries; workingPicks.groundViewPair; ASSETS.md; PLAN.md; assets-src/; audio/; bots/; config/; config/showcase.json; cut/; game-plan/; game-plan/BALANCE-feel.md; game-plan/GAME-PLAN-text.md; game-plan/LEAD-RULINGS.md; game-plan/PACKS.md; game-plan/README.md; game-plan/SOUND.md; game-plan/STORES.md; game-plan/model/; game-plan/rulings/; kit/; kit/00-README.md; kit/04-LOOK.md; kit/05-ARCHITECTURE.md; kit/06-ASSETS.md; kit/08-BUILD-ORDER.md; kit/09-QA-GAUNTLET.md; kit/10-KICKOFF.md; kit/CLOCK.json; kit/PROGRESS.md; kit/addenda/; kit/shared/; kit/shared/HOUSE-RULES.md; kit/shared/closing-blocks.md; kit/shared/openers.md; kit/shared/quality-bar.md; kit/shared/status.md; package.json; parts/PARTS.json; pipeline/; pipeline/OVERRIDES.tsv; prompts/; references/; references/approved/; references/approved/MANIFEST.sha256; references/cache/; references/drafts/round-6/extra/ground/pair/; references/drafts/round-7/; references/items/; references/kit/; references/working/; research/; research/motion-test/README.md; research/round7/compose/; research/round7/compose/list/; review/; src/app/; src/capture/; src/core/; src/data/; src/film/; src/scenes/; src/sim/; src/ui/; src/world/; game-plan/STORES.md section 4; game-plan/STORES.md section 5; game-plan/STORES.md section 9; sim_step_hz
+
+== 8. words: {'TIME-24H?': 1}
+  L26 TIME-24H? 4:05 :: - The name is Dusk Knight, two words ("Dusk Knight", Brandon, Nov 28, 2026, between about 4:05 and 4:08 PM MT). The game's title and every word a player reads are set by code from `game-plan/GAME-PLAN
+
+
+################ kit/00-README.md (89 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 0
+
+== 2. template: fixed lines gone or changed 4; slot lines whose fixed words changed 2; slot lines spread over lines 0; headings gone 0; lines added 33
+  T25 GONE: 3. The kit: the newest addendum in `kit/addenda/` first, then the table below.
+  T26 GONE: 4. Anything an assistant came up with.
+       nearest L29: 5. Anything an assistant came up with.
+  T32 GONE: | What the film or experience shows, and in what order | `kit/01-BRIEF.md` |
+       nearest L35: | What the film or experience shows, and in what order | `kit/01-BRIEF.md`; for the showcase film, the film addendum in `kit/addenda/` when it exists |
+  T33 GONE: | What a thing is, what it looks like, what moves | `kit/02-SUBJECT.md` |
+       nearest L36: | What a thing is, what it looks like, what moves | `kit/02-SUBJECT.md`, which points to the plan file that owns it |
+  T30 SLOT LINE CHANGED: | Any number, id, name or file path | <FILL: config file path> |
+       fixed words not found: | Any number, id, name or file path |
+  T56 SLOT LINE CHANGED: | Part | One thing that can be built on its own, listed in <FILL: parts register path> with the units that use it |
+       fixed words not found: with the units that use it |
+  -- added lines:
+  +L5: The kit is small and the plan is large. The kit says how the work is done and in what order; what the game is stands in the plan, and the kit points there by file and setting. It does not copy the plan.
+  +L17: 9. The plan, to which the kit sends you. First `game-plan/README.md`, the door of the plan: the plan in brief, the table of its files, what is still Brandon's to decide, the working picks. Then `PLAN.md`: the record of his words, one section for each of his messages, then `## Open, for Brandon` and `## Not decided here`. Read both whole before Phase 0. After that, read a plan file when the phase's `Read first` list or a kit file names it; the table of files in `game-plan/README.md` says which fi
+  +L27: 3. The kit: the newest addendum in `kit/addenda/` first, then the table below. Inside the kit and the plan, a quote of Brandon's with its date beats any other line on its point, and his newest quote beats an older one.
+  +L28: 4. For what the game is, the plan, in this order: a ruling in `game-plan/LEAD-RULINGS.md` (the long rows are whole in `game-plan/rulings/`), then the plan file that owns the fact.
+  +L29: 5. Anything an assistant came up with.
+  +L33: | Any number, id, name or file path of the kit | `config/showcase.json` |
+  +L35: | What the film or experience shows, and in what order | `kit/01-BRIEF.md`; for the showcase film, the film addendum in `kit/addenda/` when it exists |
+  +L36: | What a thing is, what it looks like, what moves | `kit/02-SUBJECT.md`, which points to the plan file that owns it |
+  +L37: | What the game is: its rules, numbers, levels, bodies, cards and words | A quote of Brandon's in `PLAN.md` (line 3 above), then the plan in the order of line 4 above |
+  +L38: | A setting of the plan that the Builder changed | `pipeline/OVERRIDES.tsv`, one line for each, over the plan's value |
+  +L47: - A kit line and a quote of Brandon's in `PLAN.md` disagree: that is a fault in the kit. Follow his words, log it under `Decisions made by the Builder`, and say it in the next status.
+  +L48: - You never edit the plan to make it agree with anything. See `AGENTS.md`, The planning record.
+  +L63: | Part | One thing that can be built on its own, listed in `parts/PARTS.json` with the units that use it. Its state is `stand-in`, `built` or `fallback` |
+  +L69: | Build kit | `AGENTS.md`, the folder `kit/`, `config/showcase.json` and `references/approved/`. `kit/` alone always means the build kit |
+  +L70: | Interface kit | The painted interface parts in `references/kit/` (`KIT-PARTS.md`, `kit_parts.json`, `parts/`). Never called the kit without the word interface |
+  +L71: | Land | One of the game's worlds, with its floor and props, its bodies, its lord and its levels. `PLAN.md` also says landscape. The names are under `units` in the config; the lands are in `game-plan/README.md`, `## The plan in brief` |
+  +L72: | Level | One run on a land. Not the run level, which is the rider's level inside one run and starts again on every run (`game-plan/GAME-PLAN-systems.md`, sections 1 and 5) |
+  +L73: | Body | One kind of enemy: a regular enemy, a named elite, a giant, a boss or a lord. The count for a land is in `game-plan/README.md`, `## The plan in brief` |
+  +L74: | Card | Two things, told apart by their first word. An attack card is one attack of a body: its warning, its strike and its recovery as key poses, with times, reach, danger mark and sound (`game-plan/ENEMIES-behaviours.md`, `game-plan/boss-cards/`). A Level up card is one of the hand shown at each rise of the run level (`game-plan/GAME-PLAN-systems.md`) |
+  +L75: | Approved picture | A picture that Brandon's words name by its id as his pick or favourite, or one of a group that his words say look good, great or right. It is a key. `kit/06-ASSETS.md` gives each with its quote and date |
+  +L76: | Working picture | Every other picture in `references/` and `research/`. It is what a part is built from and is shown to him in statuses and at the play reviews. It is not a critic target until he approves it. A picture you draw yourself is one too: a new file in `references/working/`, or `references/items/` for an item sheet (`AGENTS.md`, The planning record) |
+  +L77: | Stand-in on a screen | A piece of a composed screen that is not yet painted. The list is `research/round7/compose/STAND-INS.md` |
+  +L78: | Known item | A fault that the last drawing of a composed screen still shows and the layouts do not cure. It is cured while the screen is built, from the cure in words: `research/round7/compose/KNOWN-ITEMS.md` and `KNOWN.tsv` |
+  +L79: | Play review | One of the three times Brandon plays the game in the browser and says what feels fun and what does not. `AGENTS.md`, stop condition 3; `reviews.stops` in the config |
+  +L80: | L | The plan's unit of length. `1 L` is the length of the knight's horse from rump to muzzle. Defined in `game-plan/BALANCE-feel.md`, section 1, The screen in L; see also the row `knight_ride_speed_L_s` in `game-plan/BALANCE.md`. The plan gives its distances and speeds in L |
+  +L81: | The sim | The rules of the game as plain code with no drawing, in `src/sim/`: a fixed step (the setting `sim_step_hz`, `game-plan/BALANCE-feel.md`), seeded streams, every input logged. The same code runs in the browser, headless for the automated riders, and for the film's replays |
+  +L82: | Setting | A named number of the plan with a start value, judged at a play review (`game-plan/README.md`, Reading the files). A number of the game is never typed by hand: it is read from the plan into `src/data/` by `npm run data` |
+  +L83: | Override | One line of `pipeline/OVERRIDES.tsv`: a setting of the plan that the Builder changed, with the reason. `AGENTS.md`, The planning record |
+  +L84: | Ruling | A numbered decision of Project Planner on the plan, `LR1` and up, in `game-plan/LEAD-RULINGS.md`. It wins over a plan file; his words win over it |
+  +L85: | Automated riders | Scripts in `bots/` that play the sim headless and print their numbers beside the balance model's (`game-plan/model/`) |
+  +L86: | Proof build | The build with the pack pages on, made by `npm run packs`. It is not the showcase build (`game-plan/PACKS.md`) |
+  +L87: | Showcase | The game as it is shown at the live address and in the film: no purchase code, no ad code, the pack pages off |
+  +L88: | Stage 2 | The store release, after the showcase and its film. Not built here; what this build carries for it is in `AGENTS.md`, deliverable 5 |
+
+== 3. quotation marks: {'TEMPLATE': 1}
+  L54 TEMPLATE: "Read first" :: quotation marks kept from the template
+
+== 4. numbers and limits: {'T': 2, '??': 1}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L79 [??] ['three times'] :: | Play review | One of the three times Brandon plays the game in the browser and says what feels fun and what does not. `AGENTS.md`, stop condition 3; `reviews.stops` in the config |
+
+== 7. pointers: 98 checked, 8 to read
+  L11 PATH HOUSE-RULES.md :: BARE NAME NOT FOUND
+  L11 PATH quality-bar.md :: BARE NAME NOT FOUND
+  L11 PATH status.md :: BARE NAME NOT FOUND
+  L11 PATH openers.md :: BARE NAME NOT FOUND
+  L11 PATH closing-blocks.md :: BARE NAME NOT FOUND
+  L70 PATH KIT-PARTS.md :: bare name, found 2x e.g. research/round7/reports/kit_parts_lister/KIT-PARTS.md
+  L70 PATH kit_parts.json :: bare name, found 2x e.g. research/round7/reports/kit_parts_lister/kit_parts.json
+  L78 PATH KNOWN.tsv :: bare name, found 1x e.g. research/round7/compose/KNOWN.tsv
+  ok: ## Not decided here; ## Open, for Brandon; ## The plan in brief; film; keys; reviews.stops; units; AGENTS.md; PLAN.md; bots/; config/showcase.json; game-plan/BALANCE-feel.md; game-plan/BALANCE.md; game-plan/ENEMIES-behaviours.md; game-plan/GAME-PLAN-systems.md; game-plan/LEAD-RULINGS.md; game-plan/PACKS.md; game-plan/README.md; game-plan/boss-cards/; game-plan/model/; game-plan/rulings/; kit/; kit/01-BRIEF.md; kit/02-SUBJECT.md; kit/03-METHOD.md; kit/04-LOOK.md; kit/06-ASSETS.md; kit/07-QUALITY-BAR.md; kit/08-BUILD-ORDER.md; kit/09-QA-GAUNTLET.md; kit/10-KICKOFF.md; kit/PROGRESS.md; kit/addenda/; kit/shared/; kit/shared/HOUSE-RULES.md; kit/shared/quality-bar.md; parts/; parts/PARTS.json; pipeline/OVERRIDES.tsv; references/; references/approved/; references/items/; references/kit/; references/working/; research/; research/round7/compose/KNOWN-ITEMS.md; research/round7/compose/STAND-INS.md; src/data/; src/sim/; game-plan/BALANCE-feel.md section 1; game-plan/GAME-PLAN-systems.md section 1; game-plan/GAME-PLAN-systems.md section 5; sim_step_hz
+
+== 8. words: {}
+
+
+################ kit/10-KICKOFF.md (175 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 5
+  angle <your notes> at L[78, 160]
+  angle <your notes, or Nothing> at L[88, 98, 108]
+
+== 2. template: fixed lines gone or changed 3; slot lines whose fixed words changed 2; slot lines spread over lines 1; headings gone 0; lines added 44
+  T28 GONE: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order.
+  T35 GONE: 3. `BUILD COMPLETE`, with every delivered file listed.
+       nearest L51: 9. `BUILD COMPLETE`, with every delivered file listed.
+  T55 GONE: When it is right:
+  T45 SLOT LINE CHANGED: <FILL: what it shows and what to check; or "None" and delete the prompts below>. For changes, as often as you like:
+       fixed words not found: . For changes, as often as you like:
+  T99 SLOT LINE CHANGED: - Mac render prompt: <FILL, or delete>. (films only)
+       fixed words not found: . (films only)
+  T9 slot line spread (fixed words all found): 1. Check that GitHub <FILL: and any other connector needed> is connected in Computer.
+  -- added lines:
+  +L5: You gave your go on the kit on Dec 2, 2026, at 10:48 AM MT: "And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" [kid = kit]. Approved with it: the pictures you picked, which `kit/06-ASSETS.md` lists with your words, and the quality clock of 36 hours.
+  +L7: The build makes the game at a public address that opens signed out, the showcase film of it, the film's public review page and the portfolio package. It also makes what the store release needs later: the store seams, the pack pages switched off, the measurement page for real phones, the captures at the stores' sizes.
+  +L9: It does not stop for you at play reviews 1 and 2: it keeps working while you play. At play review 3 only the film waits for your answer. If a `QUALITY CHECK` or a blocker comes, it asks for your answer (for a `QUALITY CHECK`, the section below).
+  +L13: 1. Check that GitHub is connected in Computer.
+  +L32: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. ElevenLabs stays at 0 until Brandon states a number in this chat; the list of sounds and the proposed budget are game-plan/SOUND.md. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; he may change them in this chat.
+  +L35: Four lines of it are not your words, and each is yours to change by writing in the chat:
+  +L37: - `Review stops`: the three play reviews are a PROPOSAL of Project Planner, sent to you on Dec 2, 2026, about 10:58 AM MT, and not answered when the kit was written.
+  +L38: - `ElevenLabs budget`: you have stated no number, so it is 0 and no call is made. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+  +L39: - `Final resolution` and `Render host`: you have stated neither. Both are asked before the film's final render.
+  +L44: 2. Phase 0, Ground truth: in that first status, the six contact sheets of the approved pictures, a still of the test scene and the live address.
+  +L45: 3. Phase 1, The first playable run: the live address, screenshots, and play review 1. The build keeps working.
+  +L46: 4. Phase 2, Engine and blockout: the live address with the whole game on stand-ins, and the judged list.
+  +L47: 5. Phase 3, The look sample: the sample beside its approved pictures, a short clip, the live address.
+  +L48: 6. Phase 4, The remaining units: each unit's screenshots beside its pictures as it lands. When the first land is whole, with its art, effects and sound: play review 2. The build keeps working.
+  +L49: 7. Phase 5, The whole product: the live address, and play review 3. Only the film waits.
+  +L50: 8. Phase 6, Quality finish and delivery: the films, the review page, the portfolio files, the addresses.
+  +L51: 9. `BUILD COMPLETE`, with every delivered file listed.
+  +L53: Between these, a status comes at every finished unit, round end and phase gate.
+  +L63: There are three play reviews. At each you get a `REVIEW` message with the live address and screenshots, and you play the game in your browser, on your phone if you like.
+  +L65: - Play review 1 shows the first playable run: one level, end to end, on stand-in art, with the real rules.
+  +L66: - Play review 2 shows the first finished land, with its art, effects and sound. It comes with the sound that exists then; it does not wait for sound.
+  +L67: - Play review 3 shows the whole game, before the showcase film is recorded.
+  +L69: What to check at each: does it feel fun; what does not; anything that looks wrong. The build keeps working at 1 and 2 whether you answer or not. At 3 everything but the film carries on; the film is recorded only after your approval line and the film addendum.
+  +L71: For changes, as often as you like:
+  +L81: When it is right, send the one that fits. After play review 1:
+  +L86: Play review 1 approved
+  +L91: After play review 2:
+  +L96: Play review 2 approved
+  +L101: After play review 3:
+  +L106: Play review 3 approved
+  +L111: ## The film
+  +L113: The film is not planned yet: you have given no track, no length, no cut list and no prompt text. Project Planner settles it with you in a film addendum in `kit/addenda/` before the build records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` (the cuts, the prompt opener text, the music file, the final resolution, the ElevenLabs budget) and the film's plan. The film is made in this same chat, after the game.
+  +L125: The quality clock is the only limit you have stated. The kit sets no cap on rounds, QA passes, takes or agents. The numbers under `working` in the config are guards against a hang, each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  +L149: - The game stays at its live address; the portfolio button for it reads `Play it`. The repo stays public until the build says its machines no longer need it (`kit/shared/HOUSE-RULES.md`, Repos). The store release is stage 2: it is planned in `game-plan/STORES.md` and is new work, started with Project Planner.
+  +L150: - Mac render prompt: none yet. You have not stated the render host; it is asked with the final resolution. If you answer MacBook Pro, the Builder writes the prompt then (`kit/shared/HOUSE-RULES.md`, rules 9 and 10). (the showcase film)
+  +L165: Each is open: you have not stated it. None holds the build.
+  +L167: - The ElevenLabs number. Your words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. The list and the proposed budget are `game-plan/SOUND.md`. Until you state a number, no call is made.
+  +L168: - The music files. Your words, Nov 27, 2026, about 4:07 PM MT: "I can use royalty, free music". None is supplied yet. The Builder asks once, in a status, which files you will supply.
+  +L169: - The review stops. Your words, Nov 27, 2026, about 4:43 PM MT: "They'll probably need to be multiple review steps on this one where I actually played the game in the web browser and figure out what feels fun and what doesn't but the model itself should be able to do a lot of this testing also". PROPOSAL of Project Planner: the three play reviews above.
+  +L170: - The final resolution of the film and the render host. Asked before the final render.
+  +L171: - What is cut. You have named nothing, so nothing is cut.
+  +L172: - What the first build holds. Your words, Dec 1, 2026, about 10:21 AM MT: "I think pretty much all the content we've come up with up to this point should probably be free and included." PROPOSAL of Project Planner, a reading you are asked to confirm: the whole game the plan describes.
+  +L173: - The film: its track, length, cuts and prompt text, in the film addendum.
+  +L174: - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. The build works from the working picks until you say otherwise.
+
+== 3. quotation marks: {'HIS?': 2, 'HIS': 3}
+  L5 HIS?: "And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" :: READING [kid = kit] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1051, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L167 HIS?: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" :: READING [11 labs = ElevenLabs] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1052, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+  L168 HIS ok: "I can use royalty, free music" <- PLAN 125 [Brandon's words of about 4:07 PM MT, Nov 27, 2026]
+  L169 HIS ok: "They'll probably need to be multiple review steps on this one where I actually played the " <- PLAN 160 [Brandon's words of about 4:43 PM MT, Nov 27, 2026]
+  L172 HIS ok: "I think pretty much all the content we've come up with up to this point should probably be" <- PLAN 859 [Brandon's words of about 10:21 AM MT, Dec 1, 2026]
+
+== 4. numbers and limits: {'A': 2, '??': 7, 'T': 3, 'C': 1}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L5 [A] ['36 hours'] :: You gave your go on the kit on Dec 2, 2026, at 10:48 AM MT: "And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine" [kid = kit]. Approved with it: the pictures you picked, which `kit/06-ASSETS.md` lists with your words, and the quality clock of 36 hours.
+  L29 [??] ['budget'] :: ElevenLabs budget: 0 (no calls)
+  L30 [A] ['36 hours'] :: Quality clock: 36 hours
+  L32 [??] ['budget'] :: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. ElevenLabs stays at 0 until Brandon states a number in this chat; the list of sounds and the proposed budget are game-plan/SOUND.md. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; he may change them in this chat.
+  L38 [??] ['budget', 'budget'] :: - `ElevenLabs budget`: you have stated no number, so it is 0 and no call is made. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+  L44 [??] ['a still'] :: 2. Phase 0, Ground truth: in that first status, the six contact sheets of the approved pictures, a still of the test scene and the live address.
+  L113 [??] ['at least', 'budget'] :: The film is not planned yet: you have given no track, no length, no cut list and no prompt text. Project Planner settles it with you in a film addendum in `kit/addenda/` before the build records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` (the cuts, the prompt opener text, the music file, the final resolution, the ElevenLabs budget) a
+  L125 [C] ['limit', 'cap'] :: The quality clock is the only limit you have stated. The kit sets no cap on rounds, QA passes, takes or agents. The numbers under `working` in the config are guards against a hang, each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  L167 [??] ['budget', 'budget'] :: - The ElevenLabs number. Your words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. The list and the proposed budget are `game-plan/SOUND.md`. Until you state a number, no call is made.
+  L172 [??] ['up to'] :: - What the first build holds. Your words, Dec 1, 2026, about 10:21 AM MT: "I think pretty much all the content we've come up with up to this point should probably be free and included." PROPOSAL of Project Planner, a reading you are asked to confirm: the whole game the plan describes.
+
+== 7. pointers: 31 checked, 0 to read
+  ok: ## Open, for Brandon; ## Still Brandon's to decide; quality.aim; quality.hours; quality.minimum; sound.elevenLabsCredits; working; PLAN.md; game-plan/README.md; game-plan/SOUND.md; game-plan/SOUND.md.; game-plan/STORES.md; kit/00-README.md; kit/06-ASSETS.md; kit/PROGRESS.md.; kit/addenda/; kit/shared/HOUSE-RULES.md; kit/shared/closing-blocks.md; kit/shared/openers.md; kit/shared/quality-bar.md; kit/shared/status.md
+
+== 8. words: {}
+
+
+################ kit/PROGRESS.md (171 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 0
+
+== 2. template: fixed lines gone or changed 4; slot lines whose fixed words changed 1; slot lines spread over lines 0; headings gone 0; lines added 23
+  T9 GONE: - Review: not reached
+       nearest L10: - Quality check: not reached
+  T12 GONE: - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: not copied
+       nearest L12: - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: f3d58b2 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
+  T15 GONE: - Repo is private: not measured
+       nearest L15: - Review page: none
+  T42 GONE: Parts not built yet, with state and why.
+  T32 SLOT LINE CHANGED: | <FILL: one row per phase> | | | pending |
+       fixed words not found: | | | pending |
+  -- added lines:
+  +L9: - Review: play review 1: not reached. Play review 2: not reached. Play review 3: not reached
+  +L12: - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: f3d58b2 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
+  +L13: - Kit: laid at commit KIT_COMMIT
+  +L14: - Plan: read at commit 5cf695e2 (`PLAN.md`, `game-plan/`), the plan as the kit was written from it
+  +L17: - Repo is private: no. The repo is public (MEASURED, Dec 2, 2026, by Project Planner). Measure it again in Phase 0
+  +L34: | 1 | The first playable run: one level end to end on stand-in art, with the real rules | The live address, screenshots, and play review 1 (the build keeps working) | pending |
+  +L35: | 2 | Engine and blockout: the whole game end to end on stand-ins, every part registered as `stand-in` | The live address with stand-ins; the judged list | pending |
+  +L36: | 3 | The look sample (quality team): the first level of the first land, finished | The sample beside its approved pictures, a short clip, the live address | pending |
+  +L37: | 4 | The remaining units (build team): the first land whole, then the other lands, the rider, the arsenal and the screens | Each unit's screenshots beside its pictures as it lands; when the first land is whole, play review 2 (the build keeps working) | pending |
+  +L38: | 5 | The whole product: one whole game with no stand-in left, then the build freezes | The live address; play review 3 (only the film waits) | pending |
+  +L39: | 6 | Quality finish and delivery: the film, recorded only after `Play review 3 approved` and the film addendum | The films, the review page, the portfolio files, the addresses | pending |
+  +L63: Parts not built yet, with state and why. The register is `parts/PARTS.json`; a part's state is `stand-in`, `built` or `fallback`.
+  +L71: - Music files supplied: none
+  +L99: Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Brandon in the next status.
+  +L125: Open when the kit was written. None holds the build.
+  +L127: - The ElevenLabs number: not stated by Brandon. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+  +L128: - The music files: none supplied yet. Ask once, in a status, which files he will supply.
+  +L129: - The review stops: the three play reviews are a PROPOSAL of Project Planner, sent to him on Dec 2, 2026, about 10:58 AM MT, and not answered.
+  +L130: - The final resolution of the film and the render host: not stated by Brandon. Asked together before the final render.
+  +L131: - What is cut: he has named nothing, so nothing is cut.
+  +L132: - What the first build holds: PROPOSAL of Project Planner, a reading he is asked to confirm: the whole game the plan describes.
+  +L133: - The comparison sets of the quality scale (`anchors/` of `studio-workflow`, missing at commit f3d58b2): asked of Partner in one line at Phase 0.
+  +L134: - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. Among them the ground view, flat or tilted (LR230): the pair in `references/drafts/round-6/extra/ground/pair/` is attached in the first status and the ground is built flat meanwhile.
+
+== 3. quotation marks: {'HIS?': 1}
+  L69 HIS?: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" :: READING [11 labs = ElevenLabs] not word for word in PLAN brackets (NOT FOUND)
+       PLAN: [(1052, "Brandon's words of 10:48 AM and 10:49 AM MT, Dec 2, 2026")]
+
+== 4. numbers and limits: {'??': 2, 'T': 2}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L69 [??] ['budget', 'budget'] :: - ElevenLabs budget: 0. Brandon has stated no number. His words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. No call is made, not even a test, until he states one
+  L127 [??] ['budget'] :: - The ElevenLabs number: not stated by Brandon. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+
+== 7. pointers: 13 checked, 1 to read
+  L133 PATH anchors/ :: BARE NAME NOT FOUND
+  ok: ## Open, for Brandon; ## Still Brandon's to decide; film; PLAN.md; game-plan/; game-plan/README.md; game-plan/SOUND.md; kit/shared/; parts/PARTS.json; pipeline/OVERRIDES.tsv; references/drafts/round-6/extra/ground/pair/
+
+== 8. words: {}
+
+
+################ kit/CLOCK.json (17 lines) ################
+json: valid
+
+== 1. slots: 0 hits; angle tokens to read: 0
+
+== 2. template: fixed lines gone or changed 0; slot lines whose fixed words changed 1; slot lines spread over lines 0; headings gone 0; lines added 1
+  T4 SLOT LINE CHANGED: "hours": "<FILL: 12, 24 or 36, Brandon's pick>",
+       fixed words not found: "hours": "
+  -- added lines:
+  +L4: "hours": 36,
+
+== 3. quotation marks: {}
+
+== 4. numbers and limits: {}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+
+== 7. pointers: 0 checked, 0 to read
+  ok: 
+
+== 8. words: {}
+
+
+################ kit/addenda/README.md (6 lines) ################
+
+== 1. slots: 0 hits; angle tokens to read: 0
+
+== 2. template: fixed lines gone or changed 0; slot lines whose fixed words changed 0; slot lines spread over lines 0; headings gone 0; lines added 0
+  -- added lines:
+
+== 3. quotation marks: {}
+
+== 4. numbers and limits: {}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+
+== 7. pointers: 2 checked, 1 to read
+  L3 PATH NNN-topic.md :: pattern
+  ok: kit/PROGRESS.md
+
+== 8. words: {}
+
+
+################ config/showcase.json (2117 lines) ################
+json: valid
+
+== 1. slots: 1 hits; angle tokens to read: 17
+  L2111 KIT_COMMIT outside kit/PROGRESS.md KIT_COMMIT :: "commit": "KIT_COMMIT",
+  angle <Resolution> at L[1832, 1835, 1836, 1837, 1838, 1839, 1840, 1841]
+  angle <NN> at L[1840, 1841, 1842, 1844]
+  angle <Description> at L[1840, 1841, 1842, 1844]
+
+== 2. template: fixed lines gone or changed 0; slot lines whose fixed words changed 0; slot lines spread over lines 0; headings gone 0; lines added 0
+   no template file
+  -- added lines:
+
+== 3. quotation marks: {}
+
+== 4. numbers and limits: {'C': 2, '??': 5, 'A': 1, 'B?': 1, 'N': 2}  (T template line kept, A the 36 hours, B? cites a rule, C working value words, N says none, ?? read)
+  L13 [C] ['50 MiB', '100 MiB'] :: "maxFileMbNote": "Every committed file is under this size. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. STATED, PERPLEXITY-FACTS.md: GitHub warns above 50 MiB and blocks above 100 MiB.",
+  L25 [??] ['a file'] :: "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project Planner."
+  L1849 [??] ['minimum'] :: "minimum": 7,
+  L1852 [A] ['36 hours'] :: "hisWords": "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine",
+  L1885 [B?] ['budget'] :: "note": "0 means no call, not even a test (kit/shared/HOUSE-RULES.md, rule 17). Only a number that Brandon states changes this value. The list of sounds and the proposed budget are game-plan/SOUND.md.",
+  L1886 [??] ['budget'] :: "hisWords": "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan",
+  L1944 [??] ['caps'] :: "caps",
+  L1945 [??] ['budget'] :: "budget",
+  L1995 [C] ['limit'] :: "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's.",
+  L2006 [N] ['cap'] :: "agentsAtOnceNote": "No cap: Brandon stated none. The Builder records in Phase 0 how many the workspace runs well.",
+  L2015 [N] ['cap', 'budget'] :: "noCapNote": "Null means none stated: no cap. A loop ends by kit/shared/quality-bar.md, rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget."
+
+== 7. pointers: 0 checked, 0 to read
+  ok: 
+
+== 8. words: {}
+
+
+################ totals ################
+AGENTS.md {'slots': 0, 'gone': 12, 'slotchg': 6, 'headings': 0, 'added': 87, 'nothis': 0, 'hisq': 5, 'his': 9, 'odd': 0, 'lim_read': 14, 'ptr': 8, 'words': 1, 'long': 0}
+kit/00-README.md {'slots': 0, 'gone': 4, 'slotchg': 2, 'headings': 0, 'added': 33, 'nothis': 0, 'hisq': 0, 'his': 0, 'odd': 0, 'lim_read': 1, 'ptr': 8, 'words': 0, 'long': 0}
+kit/10-KICKOFF.md {'slots': 0, 'gone': 3, 'slotchg': 2, 'headings': 0, 'added': 44, 'nothis': 0, 'hisq': 2, 'his': 3, 'odd': 0, 'lim_read': 7, 'ptr': 0, 'words': 0, 'long': 0}
+kit/PROGRESS.md {'slots': 0, 'gone': 4, 'slotchg': 1, 'headings': 0, 'added': 23, 'nothis': 0, 'hisq': 1, 'his': 0, 'odd': 0, 'lim_read': 2, 'ptr': 1, 'words': 0, 'long': 0}
+kit/CLOCK.json {'slots': 0, 'gone': 0, 'slotchg': 1, 'headings': 0, 'added': 1, 'nothis': 0, 'hisq': 0, 'his': 0, 'odd': 0, 'lim_read': 0, 'ptr': 0, 'words': 0, 'long': 0}
+kit/addenda/README.md {'slots': 0, 'gone': 0, 'slotchg': 0, 'headings': 0, 'added': 0, 'nothis': 0, 'hisq': 0, 'his': 0, 'odd': 0, 'lim_read': 0, 'ptr': 1, 'words': 0, 'long': 0}
+config/showcase.json {'slots': 1, 'gone': 0, 'slotchg': 0, 'headings': 0, 'added': 0, 'nothis': 0, 'hisq': 0, 'his': 0, 'odd': 0, 'lim_read': 6, 'ptr': 0, 'words': 0, 'long': 0}

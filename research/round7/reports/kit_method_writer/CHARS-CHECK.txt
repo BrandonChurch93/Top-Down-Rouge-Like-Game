@@ -1,0 +1,5 @@
+Added lines (not verbatim in the template), with his quoted words taken out: non-ASCII, dashes, exclamation points.
+Faults: 0.
+
+
+rg -n <FILL out/ prints: nothing

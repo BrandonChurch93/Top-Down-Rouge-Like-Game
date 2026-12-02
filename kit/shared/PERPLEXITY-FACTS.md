@@ -2,7 +2,7 @@
 
 Written by Partner for whoever writes a handoff. Labels: MEASURED (checked directly), STATED (from Perplexity's documentation or an assistant's report), UNKNOWN (not tested).
 
-Last updated: November 26, 2026 (Mountain Time).
+Last updated: December 2, 2026 (Mountain Time).
 
 ## What Brandon can and cannot see
 
@@ -34,6 +34,44 @@ Last updated: November 26, 2026 (Mountain Time).
 
 - GitHub blocks any file over 100 MiB and warns above 50 MiB. STATED ([GitHub documentation](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)).
 - The portfolio site serves films as plain MP4 files stored in its repo. The largest today is 94.9 MB. MEASURED on November 26. A 4K film will not fit this way.
+
+## Vercel plan (added December 2, 2026)
+
+Brandon is on Vercel Pro since December 2, 2026, about 12:50 PM MT. STATED by Brandon, 12:51 PM MT: "All right, I've upgraded a pro." Partner cannot see his Vercel account, so every line below is STATED by Vercel's pages and UNKNOWN on his account until a deploy shows it. Why he upgraded: his account stood at 24 GB of Deployment Storage against the free plan's 10 GB.
+
+What it costs:
+
+- $20 a month for one seat, with $20 of usage credit each month that does not carry over. ([Pro plan](https://vercel.com/docs/plans/pro-plan))
+- Usage past the credit is billed. New Pro accounts start with a spend notice at $200. ([Pro plan](https://vercel.com/docs/plans/pro-plan))
+
+What changed against the free plan (Hobby):
+
+| Thing | Hobby | Pro |
+|---|---|---|
+| Deployment Storage (past deployments kept) | 10 GB, then deploys can be blocked | No cap, $0.10 per GB a month |
+| Builds | Included | Billed by the minute: $0.0035 per CPU minute on Elastic machines, $0.014 a minute on Standard |
+| Build machine | 2 CPUs, 8 GB | 4 CPUs, up to 30 CPUs and 60 GB |
+| Deployments a day | 100 | 6,000 |
+| Upload from the command line | 100 MB of source files | 1 GB |
+| Traffic | 100 GB of transfer a month | Flat rate: 1 million requests and 1 TB a month included |
+| Runtime logs | 1 hour | 1 day |
+| Projects | 200 | Unlimited |
+| Commercial use | Not allowed | Allowed |
+| Password Protection | Not available | $20 a month for each protected project |
+| Vercel Authentication | Free | Free |
+| Custom domain | Paid | One free for the first year on 16 endings (.app, .dev, .studio and others) |
+
+Sources: [Hobby plan](https://vercel.com/docs/plans/hobby), [pricing](https://vercel.com/pricing), [limits](https://vercel.com/docs/limits), [Pro plan](https://vercel.com/docs/plans/pro-plan), [terms](https://vercel.com/legal/terms).
+
+What a builder should know:
+
+- Every push that Vercel builds now costs build minutes. It is paid from the monthly credit first. Do not cut needed deploys for it; do not multiply them either.
+- On a private repo, Vercel deploys a commit only when its author is a member of his team. Keep commits authored as BrandonChurch93, as now. ([Vercel Git docs](https://vercel.com/docs/git))
+- A committer on a private repo who has a Vercel account can be added to his team as a paid seat ($20 a month) without a confirmation, unless he turns "Automatically add private repository committers as Developers" off under Settings, Members. ([Pro plan](https://vercel.com/docs/plans/pro-plan))
+- Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.
+- A refused or blocked deploy is reported to Partner at once.
+
+What his account showed on December 2, 2026 (STATED by his own browser report, 1:00 PM MT): Deployment Storage 22.18 GB, of which portfolio-website-v3 21.86 GB, snow-globe 159.37 MB and snow-globe-perplexity 159.37 MB, every other project 0 B. Team spend budget set to 20 USD with pause and webhook off. Auto-add of paid extras off. Billing cycle December 2 to January 2, next invoice January 2 for $20.00.
 
 ## Sound
 

@@ -23,9 +23,9 @@ The kit is small and the plan is large. The kit says how the work is done and in
 The first that covers the topic wins (`studio-workflow` README):
 
 1. What Brandon says in the chat today.
-2. `kit/shared/HOUSE-RULES.md`, then the rest of `kit/shared/`.
+2. `kit/shared/HOUSE-RULES.md`, then the rest of `kit/shared/`. An answer of Partner under `AGENTS.md`, Who decides and who is asked, 3, is a reading of the house rules and stands here, once you have logged it under `Open items` of `kit/PROGRESS.md`.
 3. The kit: the newest addendum in `kit/addenda/` first, then the table below. Inside the kit and the plan, a quote of Brandon's with its date beats any other line on its point, and his newest quote beats an older one.
-4. For what the game is, the plan, in this order: a ruling in `game-plan/LEAD-RULINGS.md` (the long rows are whole in `game-plan/rulings/`), then the plan file that owns the fact.
+4. For what the game is, the plan, in this order: an answer of Project Planner under `AGENTS.md`, Who decides and who is asked, 2, the newest first, once you have logged it word for word with its time in `kit/PROGRESS.md` under `Open items`; then a ruling in `game-plan/LEAD-RULINGS.md` (the long rows are whole in `game-plan/rulings/`); then the plan file that owns the fact.
 5. Anything an assistant came up with.
 
 | Topic | The file that wins |
@@ -34,7 +34,7 @@ The first that covers the topic wins (`studio-workflow` README):
 | Rules of work: memory, waits, stops, statuses, git | `AGENTS.md` |
 | What the film or experience shows, and in what order | `kit/01-BRIEF.md`; for the showcase film, the film addendum in `kit/addenda/` when it exists |
 | What a thing is, what it looks like, what moves | `kit/02-SUBJECT.md`, which points to the plan file that owns it |
-| What the game is: its rules, numbers, levels, bodies, cards and words | A quote of Brandon's in `PLAN.md` (line 3 above), then the plan in the order of line 4 above |
+| What the game is: its rules, numbers, levels, bodies, cards and words | A quote of Brandon's in `PLAN.md` (line 3 above), then the order of line 4 above: an answer of Project Planner, a ruling, the plan file that owns the fact |
 | A setting of the plan that the Builder changed | `pipeline/OVERRIDES.tsv`, one line for each, over the plan's value |
 | How a picture should look | The approved picture, then `kit/04-LOOK.md` |
 | A point listed as settled in the config | The kit. On that point it beats the approved picture |

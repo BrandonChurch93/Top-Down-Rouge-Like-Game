@@ -1,0 +1,59 @@
+Plan check. A: 52 headings against the file named before them. Failures in all parts: 0.
+OK   out/kit/01-BRIEF.md:12 game-plan/README.md holds a line that starts ## The plan in brief
+OK   out/kit/01-BRIEF.md:12 game-plan/GAME-PLAN-systems.md holds a line that starts ## The game on one page
+OK   out/kit/01-BRIEF.md:14 PLAN.md holds a line that starts ## Open, for Brandon
+OK   out/kit/01-BRIEF.md:20 PLAN.md holds a line that starts ## What is built
+OK   out/kit/01-BRIEF.md:31 PLAN.md holds a line that starts ## Where it runs and what Brandon receives
+OK   out/kit/01-BRIEF.md:119 game-plan/README.md holds a line that starts ## The plan in brief
+OK   out/kit/01-BRIEF.md:123 PLAN.md holds a line that starts ## The road to the stores
+OK   out/kit/02-SUBJECT.md:7 game-plan/README.md holds a line that starts ## The files
+OK   out/kit/02-SUBJECT.md:7 game-plan/README.md holds a line that starts ## The plan in brief
+OK   out/kit/02-SUBJECT.md:7 PLAN.md holds a line that starts ## Counts
+OK   out/kit/02-SUBJECT.md:11 game-plan/GAME-PLAN-systems.md holds a line that starts ## The game on one page
+OK   out/kit/02-SUBJECT.md:15 PLAN.md holds a line that starts ## Open, for Brandon
+OK   out/kit/02-SUBJECT.md:19 PLAN.md holds a line that starts ## Open, for Brandon
+OK   out/kit/02-SUBJECT.md:20 game-plan/BALANCE-feel.md holds a line that starts ## 1. The screen in L
+OK   out/kit/02-SUBJECT.md:20 game-plan/SCREENS-run.md holds a line that starts ## Canonical device sizes and true play-view scale
+OK   out/kit/02-SUBJECT.md:21 game-plan/GAME-PLAN-systems.md holds a line that starts ### How the ten levels differ
+OK   out/kit/02-SUBJECT.md:21 game-plan/ENEMIES-behaviours.md holds a line that starts ## What changes from one land to the next
+OK   out/kit/02-SUBJECT.md:52 game-plan/ENEMIES-rosters.md holds a line that starts ## Land 1: Borderland Keep
+OK   out/kit/02-SUBJECT.md:53 game-plan/ENEMIES-rosters.md holds a line that starts ## Land 1: Borderland Keep
+OK   out/kit/02-SUBJECT.md:53 references/SHEETS-PLAN.md holds a line that starts ### Group 3 in detail: what the attacks look like
+OK   out/kit/02-SUBJECT.md:54 game-plan/BALANCE-build.md holds a line that starts ## Mount mutations
+OK   out/kit/02-SUBJECT.md:54 game-plan/GAME-PLAN-catalogue.md holds a line that starts ## Stable
+OK   out/kit/02-SUBJECT.md:54 game-plan/GAME-PLAN-catalogue.md holds a line that starts ## Store and Outfitter
+OK   out/kit/02-SUBJECT.md:55 game-plan/BALANCE-build.md holds a line that starts ## Relics
+OK   out/kit/02-SUBJECT.md:55 game-plan/BALANCE-build.md holds a line that starts ## Statuses and crowd control
+OK   out/kit/02-SUBJECT.md:55 game-plan/BALANCE-build.md holds a line that starts ## Pickups
+OK   out/kit/02-SUBJECT.md:55 game-plan/GAME-PLAN-catalogue.md holds a line that starts ## Armoury and build IDs
+OK   out/kit/02-SUBJECT.md:55 game-plan/ENEMIES-behaviours.md holds a line that starts ## Rules every enemy follows
+OK   out/kit/02-SUBJECT.md:59 kit/01-BRIEF.md holds a line that starts ## The showcase film
+OK   out/kit/02-SUBJECT.md:80 game-plan/ENEMIES-lords.md holds a line that starts ## Rules every lord follows
+OK   out/kit/02-SUBJECT.md:81 game-plan/BALANCE-feel.md holds a line that starts ### Crowd separation, mount push-through, and hit recoil
+OK   out/kit/02-SUBJECT.md:82 game-plan/BALANCE-feel.md holds a line that starts ### Mounted rider edge and contact shadow
+OK   out/kit/02-SUBJECT.md:82 game-plan/SCREENS-run.md holds a line that starts ## Screen 3: HUD on an upright phone
+OK   out/kit/02-SUBJECT.md:95 game-plan/SCREENS-run.md holds a line that starts ## Screen 15 (New): First-run teaching captions
+OK   out/kit/02-SUBJECT.md:95 game-plan/BALANCE-weapons.md holds a line that starts ## The first minute
+OK   out/kit/02-SUBJECT.md:96 game-plan/SCREENS-run.md holds a line that starts ## Screen 1: HUD on a computer
+OK   out/kit/02-SUBJECT.md:97 game-plan/GAME-PLAN-settings.md holds a line that starts ### Touch controls
+OK   out/kit/02-SUBJECT.md:101 PLAN.md holds a line that starts ## The look
+OK   out/kit/02-SUBJECT.md:103 game-plan/BALANCE-feel.md holds a line that starts ### Mounted rider edge and contact shadow
+OK   out/kit/02-SUBJECT.md:106 game-plan/GAME-PLAN-systems.md holds a line that starts ### Pickups
+OK   out/kit/02-SUBJECT.md:108 game-plan/BALANCE-feel.md holds a line that starts ### Smallest geometric sizes on upright and sideways phones (legibility UNKNOWN until rendered)
+OK   out/kit/02-SUBJECT.md:108 game-plan/SCREENS-run.md holds a line that starts ## Screen 25 (New): Size check (true play-view scale across all four shapes)
+OK   out/kit/02-SUBJECT.md:129 game-plan/README.md holds a line that starts ## The plan in brief
+OK   out/kit/02-SUBJECT.md:129 PLAN.md holds a line that starts ## Counts
+OK   out/kit/02-SUBJECT.md:159 kit/01-BRIEF.md holds a line that starts ## The showcase film
+OK   out/kit/02-SUBJECT.md:162 game-plan/BALANCE-feel.md holds a line that starts ### Boss, Lord, and Runner rings across shapes (PROPOSAL, MEASURED)
+OK   out/kit/02-SUBJECT.md:163 game-plan/SCREENS-run.md holds a line that starts ## Screen 25 (New): Size check (true play-view scale across all four shapes)
+OK   out/kit/02-SUBJECT.md:165 game-plan/BALANCE-feel.md holds a line that starts ### How to verify
+OK   out/kit/02-SUBJECT.md:174 game-plan/ENEMIES-behaviours.md holds a line that starts ## Rules every enemy follows
+OK   out/kit/02-SUBJECT.md:179 game-plan/README.md holds a line that starts ## Working picks he can overrule
+OK   out/kit/02-SUBJECT.md:185 PLAN.md holds a line that starts ## Name
+OK   out/kit/02-SUBJECT.md:187 PLAN.md holds a line that starts ## Counts
+INFO B: 441 sheet codes named beside a round folder were looked for in that folder (a range is checked code by code)
+INFO C: 444 sheet codes of out/kit/02-SUBJECT.md (ranges opened) looked for in references/SHEETS-PLAN.md and in the picture names
+OK   D: modules in the repo 49, named in out/kit/02-SUBJECT.md 49; not named []; named and absent []
+OK   E: out/kit/01-BRIEF.md: template lines without a slot that are gone: []; lines with a slot whose fixed start is gone: []
+INFO E: out/kit/02-SUBJECT.md: reworded on KIT-15, point K: ['Remove this section for a film-only project.', 'See `kit/shared/HOUSE-RULES.md`, Portfolio Live link (interactive 3D + film Live link goes to this interactive page; every film still has its public review page).']
+OK   E: out/kit/02-SUBJECT.md: template lines without a slot that are gone: []; lines with a slot whose fixed start is gone: []

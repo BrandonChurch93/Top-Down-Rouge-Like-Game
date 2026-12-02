@@ -1,0 +1,18 @@
+Every text between double quotation marks in the two kit files, tested as an exact substring of the line of PLAN.md at 5cf695e2 that QUOTES.tsv gives for it, or, for his words of the afternoon of Dec 2, 2026, of the message of HIS-DEC2-AFTERNOON.txt that QUOTES.tsv gives.
+Quotes: 15. Faults: 0.
+
+OK	03-METHOD.md	PLAN.md line 259	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Let's just go with the painted game. I think that's totally fine!
+OK	03-METHOD.md	PLAN.md line 231	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.
+OK	03-METHOD.md	PLAN.md line 630	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Keep working with the rogue light game chat any decisions that come up?
+OK	03-METHOD.md	PLAN.md line 630	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Just make sure you actually think it through and make the right decision.
+OK	03-METHOD.md	PLAN.md line 294	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	mutations will stack
+OK	03-METHOD.md	PLAN.md line 433	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	All the new effects, mutations look great to me!
+OK	03-METHOD.md	PLAN.md line 289	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better.
+OK	03-METHOD.md	PLAN.md line 290	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	The enemy danger marks are pretty cool and very helpful for a game like this.
+OK	03-METHOD.md	PLAN.md line 725	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict
+OK	03-METHOD.md	PLAN.md line 1052	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Yes, there will be an 11 labs budget on this that needs to be detailed in the plan
+OK	03-METHOD.md	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 2	in QUOTES.tsv: yes; exact substring of that message of the file: yes	Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget
+OK	03-METHOD.md	PLAN.md line 125	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	I can use royalty, free music
+OK	03-METHOD.md	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 3	in QUOTES.tsv: yes; exact substring of that message of the file: yes	I'll be supplying royalty, free music that is completely allowed for this product
+OK	05-ARCHITECTURE.md	PLAN.md line 1051	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine
+OK	05-ARCHITECTURE.md	PLAN.md line 963	in QUOTES.tsv: yes; exact substring of that line of PLAN.md: yes	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content

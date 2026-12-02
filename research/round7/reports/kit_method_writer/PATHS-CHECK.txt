@@ -1,0 +1,528 @@
+Paths, rulings, settings, ids and config keys of the two kit files, checked against the repo at 5cf695e2, /tmp/dk_tree.txt and config/showcase.json.
+OK = exists. MADE = a path the build or the kit makes. ABSENT = named by the brief or a ruling, not in the tree at the commit. RULED = a key that ruling KIT-15 names and kit_rules_writer adds. FAULT = not found.
+Counts: ABSENT 8, MADE 89, OK 427
+
+ABSENT	path named by ruling KIT-15	research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt	03-METHOD.md:166	not in the tree at the commit; ruling KIT-15: Project Planner lays it in the repo under this name; read on the planning machine
+ABSENT	path named by ruling KIT-19	game-plan/sound/MUSIC-PLAN.md	03-METHOD.md:168	not in the tree at the commit; ruling KIT-19, F2: the copy of the Music Plan, laid in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/SOUND.md	03-METHOD.md:166	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/SOUND.md	05-ARCHITECTURE.md:73	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/sound/cues.tsv	03-METHOD.md:167	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/sound/cues.tsv	05-ARCHITECTURE.md:73	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/sound/music.tsv	03-METHOD.md:167	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+ABSENT	path the brief and PLAN.md name	game-plan/sound/music.tsv	05-ARCHITECTURE.md:73	not in the tree at the commit; expected by rulings KIT-3 point 11 and KIT-4 point 4: laid by Project Planner on Dec 2, 2026, after commit 5cf695e2, in the commit that plan.commit names
+MADE	folder of the block	assets-src/<part>/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	audio/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	bots/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	config/showcase.json	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	cut/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	deliver/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	kit/shared/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	out/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	parts/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	pipeline/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	public/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	review/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/app/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/capture/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/core/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/data/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/film/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/scenes/<unit>/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/sim/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/ui/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	src/world/<group>/	05-ARCHITECTURE.md	made by the build
+MADE	folder of the block	tools/	05-ARCHITECTURE.md	made by the build
+MADE	path not in the repo at the commit	.vercelignore	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	AGENTS.md	03-METHOD.md:27	laid by the kit
+MADE	path not in the repo at the commit	AGENTS.md	05-ARCHITECTURE.md:46	laid by the kit
+MADE	path not in the repo at the commit	assets-src/	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	assets-src/<part>/	03-METHOD.md:196	made by the build
+MADE	path not in the repo at the commit	assets-src/<part>/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	audio/records/	03-METHOD.md:171	made by the build
+MADE	path not in the repo at the commit	bots/	05-ARCHITECTURE.md:46	made by the build
+MADE	path not in the repo at the commit	config/showcase.json	03-METHOD.md:27	laid by the kit
+MADE	path not in the repo at the commit	config/showcase.json	05-ARCHITECTURE.md:11	laid by the kit
+MADE	path not in the repo at the commit	cut/CUTLIST.json	03-METHOD.md:170	made by the build
+MADE	path not in the repo at the commit	cut/MAP.json	03-METHOD.md:169	made by the build
+MADE	path not in the repo at the commit	deliver/	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	dist/	03-METHOD.md:185	made by the build
+MADE	path not in the repo at the commit	dist/	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	kit/00-README.md	03-METHOD.md:7	laid by the kit
+MADE	path not in the repo at the commit	kit/03-METHOD.md	05-ARCHITECTURE.md:14	laid by the kit
+MADE	path not in the repo at the commit	kit/04-LOOK.md	05-ARCHITECTURE.md:114	laid by the kit
+MADE	path not in the repo at the commit	kit/05-ARCHITECTURE.md	03-METHOD.md:7	laid by the kit
+MADE	path not in the repo at the commit	kit/06-ASSETS.md	03-METHOD.md:18	laid by the kit
+MADE	path not in the repo at the commit	kit/07-QUALITY-BAR.md	03-METHOD.md:97	laid by the kit
+MADE	path not in the repo at the commit	kit/07-QUALITY-BAR.md	05-ARCHITECTURE.md:147	laid by the kit
+MADE	path not in the repo at the commit	kit/08-BUILD-ORDER.md	05-ARCHITECTURE.md:52	laid by the kit
+MADE	path not in the repo at the commit	kit/CLOCK.json	05-ARCHITECTURE.md:147	laid by the kit
+MADE	path not in the repo at the commit	kit/PROGRESS.md	03-METHOD.md:5	laid by the kit
+MADE	path not in the repo at the commit	kit/PROGRESS.md	05-ARCHITECTURE.md:48	laid by the kit
+MADE	path not in the repo at the commit	kit/REQUESTS.md	03-METHOD.md:22	laid by the kit
+MADE	path not in the repo at the commit	kit/REQUESTS.md	05-ARCHITECTURE.md:20	laid by the kit
+MADE	path not in the repo at the commit	kit/addenda/	03-METHOD.md:178	laid by the kit
+MADE	path not in the repo at the commit	kit/addenda/	05-ARCHITECTURE.md:147	laid by the kit
+MADE	path not in the repo at the commit	kit/shared/HOUSE-RULES.md	03-METHOD.md:21	laid by the kit
+MADE	path not in the repo at the commit	kit/shared/PERPLEXITY-FACTS.md	05-ARCHITECTURE.md:222	laid by the kit
+MADE	path not in the repo at the commit	kit/shared/quality-bar.md	03-METHOD.md:22	laid by the kit
+MADE	path not in the repo at the commit	kit/shared/status.md	05-ARCHITECTURE.md:151	laid by the kit
+MADE	path not in the repo at the commit	out/	05-ARCHITECTURE.md:222	made by the build
+MADE	path not in the repo at the commit	out/work/	03-METHOD.md:158	made by the build
+MADE	path not in the repo at the commit	out/work/	05-ARCHITECTURE.md:98	made by the build
+MADE	path not in the repo at the commit	parts/PARTS.json	03-METHOD.md:39	made by the build
+MADE	path not in the repo at the commit	parts/PARTS.json	05-ARCHITECTURE.md:106	made by the build
+MADE	path not in the repo at the commit	pipeline/	03-METHOD.md:89	made by the build
+MADE	path not in the repo at the commit	pipeline/	05-ARCHITECTURE.md:14	made by the build
+MADE	path not in the repo at the commit	pipeline/KNOWN-ITEMS.tsv	03-METHOD.md:138	made by the build
+MADE	path not in the repo at the commit	pipeline/KNOWN-ITEMS.tsv	05-ARCHITECTURE.md:14	made by the build
+MADE	path not in the repo at the commit	pipeline/OVERRIDES.tsv	05-ARCHITECTURE.md:14	made by the build
+MADE	path not in the repo at the commit	references/approved/MANIFEST.sha256	03-METHOD.md:27	laid by the kit (the approved set), not by the build
+MADE	path not in the repo at the commit	references/approved/MANIFEST.sha256	05-ARCHITECTURE.md:48	laid by the kit (the approved set), not by the build
+MADE	path not in the repo at the commit	references/cache/	03-METHOD.md:197	made by the build
+MADE	path not in the repo at the commit	references/cache/	05-ARCHITECTURE.md:48	made by the build
+MADE	path not in the repo at the commit	references/items/	03-METHOD.md:27	made by the build
+MADE	path not in the repo at the commit	references/items/	05-ARCHITECTURE.md:48	made by the build
+MADE	path not in the repo at the commit	references/working/	03-METHOD.md:27	made by the build
+MADE	path not in the repo at the commit	references/working/	05-ARCHITECTURE.md:48	made by the build
+MADE	path not in the repo at the commit	review/	05-ARCHITECTURE.md:226	made by the build
+MADE	path not in the repo at the commit	src/app/	05-ARCHITECTURE.md:177	made by the build
+MADE	path not in the repo at the commit	src/capture/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	src/core/	03-METHOD.md:152	made by the build
+MADE	path not in the repo at the commit	src/core/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	src/data/	03-METHOD.md:7	made by the build
+MADE	path not in the repo at the commit	src/data/	05-ARCHITECTURE.md:7	made by the build
+MADE	path not in the repo at the commit	src/scenes/<unit>/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	src/sim/	03-METHOD.md:14	made by the build
+MADE	path not in the repo at the commit	src/sim/	05-ARCHITECTURE.md:46	made by the build
+MADE	path not in the repo at the commit	src/ui/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	src/world/	03-METHOD.md:152	made by the build
+MADE	path not in the repo at the commit	src/world/<group>/	05-ARCHITECTURE.md:52	made by the build
+MADE	path not in the repo at the commit	tools/	05-ARCHITECTURE.md:122	made by the build
+MADE	path not in the repo at the commit	vercel.json	05-ARCHITECTURE.md:222	made by the build
+OK	command	animatic	05-ARCHITECTURE.md:130	in commands of config/showcase.json
+OK	command	audiomap	05-ARCHITECTURE.md:130	in commands of config/showcase.json
+OK	command	bots	05-ARCHITECTURE.md:122	in commands of config/showcase.json
+OK	command	budget	05-ARCHITECTURE.md:126	in commands of config/showcase.json
+OK	command	build	05-ARCHITECTURE.md:126	in commands of config/showcase.json
+OK	command	caps	05-ARCHITECTURE.md:126	in commands of config/showcase.json
+OK	command	clock	05-ARCHITECTURE.md:127	in commands of config/showcase.json
+OK	command	compare	03-METHOD.md:27	in commands of config/showcase.json
+OK	command	compare	05-ARCHITECTURE.md:84	in commands of config/showcase.json
+OK	command	crops	05-ARCHITECTURE.md:128	in commands of config/showcase.json
+OK	command	cut	05-ARCHITECTURE.md:130	in commands of config/showcase.json
+OK	command	data	05-ARCHITECTURE.md:122	in commands of config/showcase.json
+OK	command	determinism	05-ARCHITECTURE.md:129	in commands of config/showcase.json
+OK	command	film	03-METHOD.md:59	in commands of config/showcase.json
+OK	command	film	05-ARCHITECTURE.md:84	in commands of config/showcase.json
+OK	command	gate	05-ARCHITECTURE.md:74	in commands of config/showcase.json
+OK	command	hostcheck	05-ARCHITECTURE.md:132	in commands of config/showcase.json
+OK	command	keep	05-ARCHITECTURE.md:132	in commands of config/showcase.json
+OK	command	look	05-ARCHITECTURE.md:127	in commands of config/showcase.json
+OK	command	loop	05-ARCHITECTURE.md:131	in commands of config/showcase.json
+OK	command	measure	05-ARCHITECTURE.md:129	in commands of config/showcase.json
+OK	command	mix	05-ARCHITECTURE.md:130	in commands of config/showcase.json
+OK	command	npm run audiomap	03-METHOD.md:169	in commands of config/showcase.json
+OK	command	npm run bots	03-METHOD.md:167	in commands of config/showcase.json
+OK	command	npm run bots	05-ARCHITECTURE.md:65	in commands of config/showcase.json
+OK	command	npm run build	03-METHOD.md:185	in commands of config/showcase.json
+OK	command	npm run build	05-ARCHITECTURE.md:221	in commands of config/showcase.json
+OK	command	npm run clock	05-ARCHITECTURE.md:147	in commands of config/showcase.json
+OK	command	npm run compare	03-METHOD.md:139	in commands of config/showcase.json
+OK	command	npm run cut	03-METHOD.md:170	in commands of config/showcase.json
+OK	command	npm run data	03-METHOD.md:167	in commands of config/showcase.json
+OK	command	npm run data	05-ARCHITECTURE.md:14	in commands of config/showcase.json
+OK	command	npm run determinism	05-ARCHITECTURE.md:99	in commands of config/showcase.json
+OK	command	npm run mix	03-METHOD.md:170	in commands of config/showcase.json
+OK	command	npm run packs	05-ARCHITECTURE.md:185	in commands of config/showcase.json
+OK	command	npm run probe	03-METHOD.md:183	in commands of config/showcase.json
+OK	command	npm run replay	03-METHOD.md:125	in commands of config/showcase.json
+OK	command	npm run replay	05-ARCHITECTURE.md:63	in commands of config/showcase.json
+OK	command	npm run status	05-ARCHITECTURE.md:151	in commands of config/showcase.json
+OK	command	pack	05-ARCHITECTURE.md:129	in commands of config/showcase.json
+OK	command	packs	05-ARCHITECTURE.md:118	in commands of config/showcase.json
+OK	command	probe	03-METHOD.md:153	in commands of config/showcase.json
+OK	command	probe	05-ARCHITECTURE.md:16	in commands of config/showcase.json
+OK	command	render:local	05-ARCHITECTURE.md:131	in commands of config/showcase.json
+OK	command	replay	05-ARCHITECTURE.md:122	in commands of config/showcase.json
+OK	command	review	05-ARCHITECTURE.md:132	in commands of config/showcase.json
+OK	command	seq	05-ARCHITECTURE.md:128	in commands of config/showcase.json
+OK	command	sheet	05-ARCHITECTURE.md:128	in commands of config/showcase.json
+OK	command	status	05-ARCHITECTURE.md:127	in commands of config/showcase.json
+OK	command	still	05-ARCHITECTURE.md:128	in commands of config/showcase.json
+OK	command	stress	05-ARCHITECTURE.md:131	in commands of config/showcase.json
+OK	config key	approved	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	build.packs	05-ARCHITECTURE.md:81	in config/showcase.json
+OK	config key	commands.added	05-ARCHITECTURE.md:122	in config/showcase.json
+OK	config key	export.liveButtonText	05-ARCHITECTURE.md:226	in config/showcase.json
+OK	config key	formats	05-ARCHITECTURE.md:112	in config/showcase.json
+OK	config key	hosting	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	hosting.hisWords	05-ARCHITECTURE.md:221	in config/showcase.json
+OK	config key	hosting.liveAddress	05-ARCHITECTURE.md:221	in config/showcase.json
+OK	config key	hosting.relayedBy	05-ARCHITECTURE.md:221	in config/showcase.json
+OK	config key	hosting.said	05-ARCHITECTURE.md:221	in config/showcase.json
+OK	config key	keys	03-METHOD.md:27	in config/showcase.json
+OK	config key	keys	05-ARCHITECTURE.md:81	in config/showcase.json
+OK	config key	name	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	paths	05-ARCHITECTURE.md:81	in config/showcase.json
+OK	config key	phases	05-ARCHITECTURE.md:52	in config/showcase.json
+OK	config key	plan	05-ARCHITECTURE.md:81	in config/showcase.json
+OK	config key	plan.commit	03-METHOD.md:167	in config/showcase.json
+OK	config key	plan.commit	05-ARCHITECTURE.md:72	in config/showcase.json
+OK	config key	quality	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	quality.aim	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	quality.filmHours	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	quality.gameHours	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	quality.hours	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	quality.minimum	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	quality.splitWhose	05-ARCHITECTURE.md:82	in config/showcase.json
+OK	config key	repo.branch	05-ARCHITECTURE.md:222	in config/showcase.json
+OK	config key	repo.maxFileMb	05-ARCHITECTURE.md:224	in config/showcase.json
+OK	config key	seed	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	settled	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	sound.elevenLabsCredits	03-METHOD.md:166	in config/showcase.json
+OK	config key	sound.elevenLabsCredits	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	sound.musicFiles	03-METHOD.md:168	in config/showcase.json
+OK	config key	stack	05-ARCHITECTURE.md:11	in config/showcase.json
+OK	config key	tiers	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	units	03-METHOD.md:61	in config/showcase.json
+OK	config key	units	05-ARCHITECTURE.md:52	in config/showcase.json
+OK	config key	working	05-ARCHITECTURE.md:84	in config/showcase.json
+OK	config key	working.fallbackTries	03-METHOD.md:65	in config/showcase.json
+OK	config key	workingPicks.whiteHartPicture	03-METHOD.md:95	in config/showcase.json
+OK	file in a folder named on the same line	NOTE.md	03-METHOD.md:28	references/drafts/round-6/extra/ground/pair/NOTE.md
+OK	folder of the block	references/	05-ARCHITECTURE.md	
+OK	key of kit/CLOCK.json, under quality	buildTeamDone	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	buildTeamDoneWhen	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	filmHours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	gameHours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	hours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	usedFilmHours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	usedGameHours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	key of kit/CLOCK.json, under quality	usedHours	05-ARCHITECTURE.md:147	in the CLOCK.json that kit_rules_writer keeps
+OK	kit or template word	--go	05-ARCHITECTURE.md:216	
+OK	kit or template word	--test	05-ARCHITECTURE.md:216	
+OK	kit or template word	?mode=	05-ARCHITECTURE.md:118	
+OK	kit or template word	?mode=probe	03-METHOD.md:183	
+OK	kit or template word	Date.now	05-ARCHITECTURE.md:96	
+OK	kit or template word	Decisions made by the Builder	03-METHOD.md:7	
+OK	kit or template word	Decisions made by the Builder	05-ARCHITECTURE.md:75	
+OK	kit or template word	Math.random	05-ARCHITECTURE.md:96	
+OK	kit or template word	PERPLEXITY-FACTS.md	03-METHOD.md:172	
+OK	kit or template word	PERPLEXITY-FACTS.md	05-ARCHITECTURE.md:224	
+OK	kit or template word	Sound	03-METHOD.md:167	
+OK	kit or template word	UNKNOWN	03-METHOD.md:172	
+OK	kit or template word	autopilot	05-ARCHITECTURE.md:16	
+OK	kit or template word	beat-sync	03-METHOD.md:178	
+OK	kit or template word	beat-sync	05-ARCHITECTURE.md:201	
+OK	kit or template word	built	03-METHOD.md:39	
+OK	kit or template word	built	05-ARCHITECTURE.md:106	
+OK	kit or template word	capture	03-METHOD.md:178	
+OK	kit or template word	capture	05-ARCHITECTURE.md:16	
+OK	kit or template word	fallback	03-METHOD.md:39	
+OK	kit or template word	fallback	05-ARCHITECTURE.md:106	
+OK	kit or template word	ffmpeg	05-ARCHITECTURE.md:13	
+OK	kit or template word	ffprobe	05-ARCHITECTURE.md:13	
+OK	kit or template word	film()	05-ARCHITECTURE.md:112	
+OK	kit or template word	film-finish	03-METHOD.md:178	
+OK	kit or template word	film-finish	05-ARCHITECTURE.md:201	
+OK	kit or template word	film-sound	03-METHOD.md:171	
+OK	kit or template word	film-sound	05-ARCHITECTURE.md:201	
+OK	kit or template word	filmState(frame)	05-ARCHITECTURE.md:112	
+OK	kit or template word	info()	05-ARCHITECTURE.md:112	
+OK	kit or template word	live	05-ARCHITECTURE.md:16	
+OK	kit or template word	mode	05-ARCHITECTURE.md:89	
+OK	kit or template word	npm test	05-ARCHITECTURE.md:74	
+OK	kit or template word	performance.now	05-ARCHITECTURE.md:96	
+OK	kit or template word	ready	05-ARCHITECTURE.md:112	
+OK	kit or template word	reference-derby	03-METHOD.md:27	
+OK	kit or template word	setDiagnostic	05-ARCHITECTURE.md:112	
+OK	kit or template word	setFormat	05-ARCHITECTURE.md:112	
+OK	kit or template word	stand-in	03-METHOD.md:39	
+OK	kit or template word	stand-in	05-ARCHITECTURE.md:106	
+OK	kit or template word	standins	03-METHOD.md:41	
+OK	kit or template word	standins	05-ARCHITECTURE.md:107	
+OK	kit or template word	synthetic-query-typing	03-METHOD.md:178	
+OK	kit or template word	synthetic-query-typing	05-ARCHITECTURE.md:201	
+OK	kit or template word	viewport-fit=cover	05-ARCHITECTURE.md:166	
+OK	kit or template word	window	05-ARCHITECTURE.md:112	
+OK	kit or template word	windows	05-ARCHITECTURE.md:112	
+OK	path in the tree	PLAN.md	03-METHOD.md:11	
+OK	path in the tree	PLAN.md	05-ARCHITECTURE.md:11	
+OK	path in the tree	game-plan/	05-ARCHITECTURE.md:50	
+OK	path in the tree	game-plan/BALANCE-build.md	05-ARCHITECTURE.md:59	
+OK	path in the tree	game-plan/BALANCE-feel.md	03-METHOD.md:33	
+OK	path in the tree	game-plan/BALANCE-feel.md	05-ARCHITECTURE.md:59	
+OK	path in the tree	game-plan/BALANCE-weapons.md	03-METHOD.md:109	
+OK	path in the tree	game-plan/BALANCE.md	03-METHOD.md:183	
+OK	path in the tree	game-plan/BALANCE.md	05-ARCHITECTURE.md:65	
+OK	path in the tree	game-plan/ENEMIES-animation.md	03-METHOD.md:34	
+OK	path in the tree	game-plan/ENEMIES-behaviours.md	03-METHOD.md:88	
+OK	path in the tree	game-plan/ENEMIES-bosses.md	03-METHOD.md:88	
+OK	path in the tree	game-plan/ENEMIES-elites.md	03-METHOD.md:88	
+OK	path in the tree	game-plan/ENEMIES-lords.md	03-METHOD.md:88	
+OK	path in the tree	game-plan/GAME-PLAN-catalogue.md	03-METHOD.md:95	
+OK	path in the tree	game-plan/GAME-PLAN-exact-rules.md	03-METHOD.md:158	
+OK	path in the tree	game-plan/GAME-PLAN-exact-rules.md	05-ARCHITECTURE.md:61	
+OK	path in the tree	game-plan/GAME-PLAN-settings.md	03-METHOD.md:33	
+OK	path in the tree	game-plan/GAME-PLAN-settings.md	05-ARCHITECTURE.md:177	
+OK	path in the tree	game-plan/GAME-PLAN-systems.md	03-METHOD.md:95	
+OK	path in the tree	game-plan/GAME-PLAN-text.md	03-METHOD.md:32	
+OK	path in the tree	game-plan/GAME-PLAN-text.md	05-ARCHITECTURE.md:73	
+OK	path in the tree	game-plan/LEAD-RULINGS.md	03-METHOD.md:7	
+OK	path in the tree	game-plan/LEAD-RULINGS.md	05-ARCHITECTURE.md:7	
+OK	path in the tree	game-plan/PACKS.md	05-ARCHITECTURE.md:137	
+OK	path in the tree	game-plan/README.md	03-METHOD.md:14	
+OK	path in the tree	game-plan/README.md	05-ARCHITECTURE.md:73	
+OK	path in the tree	game-plan/SCREENS-menus.md	05-ARCHITECTURE.md:186	
+OK	path in the tree	game-plan/SCREENS-run.md	05-ARCHITECTURE.md:193	
+OK	path in the tree	game-plan/STORES.md	03-METHOD.md:153	
+OK	path in the tree	game-plan/STORES.md	05-ARCHITECTURE.md:11	
+OK	path in the tree	game-plan/boss-cards/	03-METHOD.md:88	
+OK	path in the tree	game-plan/model/	03-METHOD.md:14	
+OK	path in the tree	game-plan/model/	05-ARCHITECTURE.md:233	
+OK	path in the tree	game-plan/model/balance_model.py	05-ARCHITECTURE.md:65	
+OK	path in the tree	game-plan/model/check_feel.py	03-METHOD.md:125	
+OK	path in the tree	game-plan/model/check_weapons.py	03-METHOD.md:111	
+OK	path in the tree	game-plan/rulings/	03-METHOD.md:7	
+OK	path in the tree	game-plan/rulings/	05-ARCHITECTURE.md:7	
+OK	path in the tree	game-plan/rulings/LR515.md	05-ARCHITECTURE.md:194	
+OK	path in the tree	prompts/	05-ARCHITECTURE.md:50	
+OK	path in the tree	references/	03-METHOD.md:27	
+OK	path in the tree	references/	05-ARCHITECTURE.md:48	
+OK	path in the tree	references/SHEETS-PLAN.md	03-METHOD.md:81	
+OK	path in the tree	references/approved/	03-METHOD.md:27	
+OK	path in the tree	references/approved/	05-ARCHITECTURE.md:48	
+OK	path in the tree	references/drafts/round-6/extra/cutouts/	03-METHOD.md:88	
+OK	path in the tree	references/drafts/round-6/extra/ground/D1-floors/README-originals.md	03-METHOD.md:81	
+OK	path in the tree	references/drafts/round-6/extra/ground/pair/	03-METHOD.md:28	
+OK	path in the tree	references/drafts/round-6/extra/tell-keys/	03-METHOD.md:88	
+OK	path in the tree	references/kit/KIT-PARTS.md	03-METHOD.md:130	
+OK	path in the tree	references/kit/kit_parts.json	03-METHOD.md:61	
+OK	path in the tree	references/kit/kit_parts.json	05-ARCHITECTURE.md:73	
+OK	path in the tree	references/kit/parts/	03-METHOD.md:137	
+OK	path in the tree	research/	05-ARCHITECTURE.md:50	
+OK	path in the tree	research/Top-Down Roguelike - Planning research.md	05-ARCHITECTURE.md:11	
+OK	path in the tree	research/motion-test/	03-METHOD.md:11	
+OK	path in the tree	research/motion-test/README.md	03-METHOD.md:11	
+OK	path in the tree	research/motion-test/README.md	05-ARCHITECTURE.md:11	
+OK	path in the tree	research/motion-test/tools/measure.mjs	03-METHOD.md:11	
+OK	path in the tree	research/motion-test/tools/pack_atlas.py	03-METHOD.md:11	
+OK	path in the tree	research/motion-test/tools/record.mjs	03-METHOD.md:11	
+OK	path in the tree	research/motion-test/tools/slice.py	03-METHOD.md:11	
+OK	path in the tree	research/round6/tools/arena_mark_plates.py	03-METHOD.md:13	
+OK	path in the tree	research/round6/tools/mark_paint.py	03-METHOD.md:13	
+OK	path in the tree	research/round6/tools/six_place.py	03-METHOD.md:97	
+OK	path in the tree	research/round7/compose/	03-METHOD.md:12	
+OK	path in the tree	research/round7/compose/KNOWN-ITEMS.md	03-METHOD.md:138	
+OK	path in the tree	research/round7/compose/KNOWN.tsv	03-METHOD.md:138	
+OK	path in the tree	research/round7/compose/KNOWN.tsv	05-ARCHITECTURE.md:241	
+OK	path in the tree	research/round7/compose/README.md	03-METHOD.md:12	
+OK	path in the tree	research/round7/compose/SCHEMA.md	03-METHOD.md:12	
+OK	path in the tree	research/round7/compose/STAND-INS.md	03-METHOD.md:138	
+OK	path in the tree	research/round7/compose/STAND-INS.md	05-ARCHITECTURE.md:108	
+OK	path in the tree	research/round7/compose/dk/tests/check_text_real.py	05-ARCHITECTURE.md:239	
+OK	path in the tree	research/round7/compose/gallery/	03-METHOD.md:139	
+OK	path in the tree	research/round7/compose/icons.json	03-METHOD.md:144	
+OK	path in the tree	research/round7/compose/icons.json	05-ARCHITECTURE.md:73	
+OK	path in the tree	research/round7/compose/layouts/	03-METHOD.md:137	
+OK	path in the tree	research/round7/compose/layouts/main_menu/	05-ARCHITECTURE.md:186	
+OK	path in the tree	research/round7/compose/layouts/pack_page/	05-ARCHITECTURE.md:186	
+OK	path in the tree	research/round7/compose/layouts/packs/	05-ARCHITECTURE.md:186	
+OK	path in the tree	research/round7/compose/list/	03-METHOD.md:137	
+OK	path in the tree	research/round7/compose/look/pack_page/RULES.md	05-ARCHITECTURE.md:186	
+OK	path in the tree	research/round7/compose/look/packs/RULES.md	05-ARCHITECTURE.md:186	
+OK	path in the tree	research/round7/compose/rules.json	03-METHOD.md:137	
+OK	path in the tree	research/round7/compose/rules.json	05-ARCHITECTURE.md:73	
+OK	path in the tree	research/round7/compose/styles.json	03-METHOD.md:137	
+OK	path in the tree	research/round7/compose/styles.json	05-ARCHITECTURE.md:73	
+OK	path with a placeholder	research/round7/compose/look/<screen>/RULES.md	03-METHOD.md:137	folder before the placeholder is in the tree
+OK	plan command	python3 -m dk.tests.check_text_real	03-METHOD.md:139	module file is in the tree
+OK	ruling	LR112	03-METHOD.md:97	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR113	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR114	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR160	03-METHOD.md:13	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR164	03-METHOD.md:13	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR168	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR194	03-METHOD.md:151	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR202	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR204	03-METHOD.md:81	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR225	03-METHOD.md:95	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR229	03-METHOD.md:73	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR230	03-METHOD.md:28	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR231	03-METHOD.md:32	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR232	03-METHOD.md:32	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR233	03-METHOD.md:95	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR235	03-METHOD.md:35	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR238	03-METHOD.md:138	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR239	03-METHOD.md:138	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR246	03-METHOD.md:32	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR282	03-METHOD.md:31	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR321	05-ARCHITECTURE.md:196	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR322	03-METHOD.md:96	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR323	03-METHOD.md:82	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR330	03-METHOD.md:82	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR333	03-METHOD.md:29	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR336	05-ARCHITECTURE.md:196	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR353	05-ARCHITECTURE.md:196	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR39	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR443	03-METHOD.md:102	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR464	03-METHOD.md:117	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR465	03-METHOD.md:13	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR467	03-METHOD.md:117	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR467	05-ARCHITECTURE.md:240	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR474	03-METHOD.md:117	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR479	03-METHOD.md:138	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR487	03-METHOD.md:32	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR491	03-METHOD.md:138	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR492	03-METHOD.md:137	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR500	05-ARCHITECTURE.md:186	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR510	03-METHOD.md:137	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR513	05-ARCHITECTURE.md:155	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR515	03-METHOD.md:138	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR515	05-ARCHITECTURE.md:63	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR516	05-ARCHITECTURE.md:181	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR517	03-METHOD.md:137	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR517	05-ARCHITECTURE.md:186	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR70	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR76	05-ARCHITECTURE.md:73	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR79	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR80	03-METHOD.md:89	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR83	03-METHOD.md:33	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR86	03-METHOD.md:33	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR86	05-ARCHITECTURE.md:59	row of game-plan/LEAD-RULINGS.md
+OK	ruling	LR95	03-METHOD.md:31	row of game-plan/LEAD-RULINGS.md
+OK	sentence of the plan	Nothing here is approved art and nothing here is game code to build on.	03-METHOD.md:11	exact string found once line breaks are read as spaces
+OK	sentence of the shared rules	A refused or blocked deploy is reported to Partner at once.	05-ARCHITECTURE.md:222	exact string in HOUSE-RULES.md or PERPLEXITY-FACTS.md of studio-workflow at 7921650
+OK	sentence of the shared rules	Do not cut needed deploys for it; do not multiply them either.	05-ARCHITECTURE.md:222	exact string in HOUSE-RULES.md or PERPLEXITY-FACTS.md of studio-workflow at 7921650
+OK	sentence of the shared rules	Every push that Vercel builds now costs build minutes.	05-ARCHITECTURE.md:222	exact string in HOUSE-RULES.md or PERPLEXITY-FACTS.md of studio-workflow at 7921650
+OK	sentence of the shared rules	Half of the quality hours are held back for the finished film.	05-ARCHITECTURE.md:82	exact string in HOUSE-RULES.md or PERPLEXITY-FACTS.md of studio-workflow at 7921650
+OK	sentence of the shared rules	Seats, add-ons, domains, budgets and plan settings are his spend. A builder asks him first.	05-ARCHITECTURE.md:222	exact string in HOUSE-RULES.md or PERPLEXITY-FACTS.md of studio-workflow at 7921650
+OK	unit id	arsenal	03-METHOD.md:53	in units of config/showcase.json
+OK	unit id	game	03-METHOD.md:58	in units of config/showcase.json
+OK	unit id	land-1	03-METHOD.md:49	in units of config/showcase.json
+OK	unit id	land-8	03-METHOD.md:49	in units of config/showcase.json
+OK	unit id	rider	03-METHOD.md:51	in units of config/showcase.json
+OK	unit id	sample	03-METHOD.md:47	in units of config/showcase.json
+OK	unit id	screens-menus	03-METHOD.md:56	in units of config/showcase.json
+OK	unit id	screens-run	03-METHOD.md:55	in units of config/showcase.json
+OK	word of the plan (setting, id, heading or sentence)	## How to check it	03-METHOD.md:14	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	## Open, for Brandon	03-METHOD.md:28	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	## The road to the stores	05-ARCHITECTURE.md:11	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	## What is built	03-METHOD.md:197	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	A mark shown as a preview	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	AT1	03-METHOD.md:88	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	AT92	03-METHOD.md:88	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Animals with no mane (MU9)	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Build the browser game with web technology, with the game logic kept separate from the drawing.	05-ARCHITECTURE.md:11	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	CO	03-METHOD.md:95	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Code lays marks, never bodies	03-METHOD.md:31	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Crowd separation, mount push-through, and hit recoil	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Danger marks in colour	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Derive card and chest decisions from the run seed, a stable object ID and its operation index.	05-ARCHITECTURE.md:61	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	EN	03-METHOD.md:88	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX1	03-METHOD.md:110	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX15	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX4	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX5	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX6	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX7	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	FX8	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	HitFlash	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	KN	03-METHOD.md:95	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Knight circles and pickups	03-METHOD.md:97	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	LA1	03-METHOD.md:28	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	LA8	03-METHOD.md:28	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MO	03-METHOD.md:95	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MU10	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MU5	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MU8	03-METHOD.md:104	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MU9	03-METHOD.md:104	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	MarkFill	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Marks that overlap	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Measured contrast against the eight land medians (scope and limits)	03-METHOD.md:151	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Mounted rider edge and contact shadow	03-METHOD.md:96	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Neutral cues and the HUD-safe edge	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Non-colour rule (STATED and mandatory)	03-METHOD.md:132	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	PA3	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	PA4	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	PR1	03-METHOD.md:81	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	PR21	03-METHOD.md:81	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Paint checks for the first build	03-METHOD.md:83	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Paint dimensions and checks	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Pickups	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Props, blocked ground, and pathing	03-METHOD.md:81	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	PurchaseService	05-ARCHITECTURE.md:160	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	RUN_REACH	03-METHOD.md:138	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Roast Haunch	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Round 5 prop and cue footprints in L (PR7 to PR21)	03-METHOD.md:81	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Six places on every mount	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Stacking and limits	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Status effects	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Status marks	03-METHOD.md:130	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Store both the outcomes and the indices, with separate draws for level-up, chest drop, rank assignment and redraw.	05-ARCHITECTURE.md:61	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	The Bolt's track	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	The knight's mount	03-METHOD.md:96	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	The painted footprint	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	The shot in flight	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	The six lines	03-METHOD.md:102	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Three danger-mark colour sets	03-METHOD.md:116	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	Use integer event timestamps at the engine's fixed timestep and first tick at or after continuous expiry.	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	WE	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	WE-EV	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	WE-FU	03-METHOD.md:109	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	What the showcase build must already do	05-ARCHITECTURE.md:155	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	account_schema_version	05-ARCHITECTURE.md:177	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	blood_effects	03-METHOD.md:110	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_computer	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_computer	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_computer	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_computer	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_ipad	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_ipad	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_phone	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_event_phone	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_ipad	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_ipad	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_phone	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_phone	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_toughness_convert	03-METHOD.md:183	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	cap_toughness_convert	05-ARCHITECTURE.md:195	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	damage_numbers	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	danger_mark_palette	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	enemy_facing_tilt_deg	03-METHOD.md:89	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	enemy_squash_height_share	03-METHOD.md:89	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	export_code_format	05-ARCHITECTURE.md:89	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	extra_try_used	05-ARCHITECTURE.md:173	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	facing_flip_s	03-METHOD.md:96	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	fixed seeds so the output repeats exactly	05-ARCHITECTURE.md:65	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	flashing	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	frame_cap	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	graphics_quality	03-METHOD.md:33	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	highlight_enemy_attacks	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	main	05-ARCHITECTURE.md:48	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	mark_paint_outset_L	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	mark_paint_outset_L	05-ARCHITECTURE.md:240	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	menu.save.other_tab	05-ARCHITECTURE.md:172	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	menu.settings.save_browser	05-ARCHITECTURE.md:172	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	offscreen_arrows	03-METHOD.md:117	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	packs_off_build_holds_no_purchase_code	05-ARCHITECTURE.md:161	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	pause_on_focus_loss	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	reduce_motion	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	rider_hit_recoil_L	03-METHOD.md:96	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	run.ctrl.lost_body	05-ARCHITECTURE.md:172	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	run_checkpoint_s	03-METHOD.md:158	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	run_checkpoint_s	05-ARCHITECTURE.md:66	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	run_schema_version	05-ARCHITECTURE.md:177	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	screen_shake_pct	03-METHOD.md:123	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	sim_max_frame_dt_s	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	sim_max_steps_per_frame	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	sim_step_hz	03-METHOD.md:158	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	sim_step_hz	05-ARCHITECTURE.md:59	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	text_size_pct	05-ARCHITECTURE.md:89	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	vfx_brightness_pct	03-METHOD.md:33	exact string found in the plan files read
+OK	word of the plan (setting, id, heading or sentence)	window_rule	05-ARCHITECTURE.md:194	exact string found in the plan files read
+OK	words given by ruling KIT-15	Play review 3 approved	05-ARCHITECTURE.md:147	exact string in the ruling as sent (lead/mail/p196/KIT-15.sent.txt)
+OK	words given by ruling KIT-15	Specify branches that should not trigger a deployment upon commits. By default, any unspecified branch is set to true.	05-ARCHITECTURE.md:222	exact string in the ruling as sent (lead/mail/p196/KIT-15.sent.txt)
+OK	words given by ruling KIT-15	The .vercelignore file can be used to specify files and directories that should be excluded from the deployment process when using Vercel.	05-ARCHITECTURE.md:222	exact string in the ruling as sent (lead/mail/p196/KIT-15.sent.txt)
+OK	words given by ruling KIT-15	To turn off automatic deployments for all branches, set the property value to false.	05-ARCHITECTURE.md:222	exact string in the ruling as sent (lead/mail/p196/KIT-15.sent.txt)
+OK	words given by ruling KIT-15	git.deploymentEnabled	05-ARCHITECTURE.md:222	exact string in the ruling as sent (lead/mail/p196/KIT-15.sent.txt)

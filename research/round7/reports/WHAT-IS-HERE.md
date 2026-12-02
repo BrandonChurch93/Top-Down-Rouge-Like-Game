@@ -54,3 +54,15 @@ These 19 folders are laid with the commit that lays the sound list (ruling LR518
 - `sound_ruling_drafter`: the drafter of ruling LR518 and of the edits that came with it to `game-plan/LEAD-RULINGS.md`, `game-plan/GAME-PLAN-systems.md`, `game-plan/README.md`, the front page `README.md` and this file. It holds `edits.json` (each edit with its reason), `apply_edits.py` (the script that applied them), `LR518.md` (the row alone) and `REPORT.md` (what was changed and why, what the drafter was not sure of, and where each count comes from).
 
 Two of these folders have a folder `record/` on the planning machine: `sound_numbers_checker` and `sound_coverage_checker`. Of these two, what is laid here is the content of `record/`, under the helper's name; each has a `README.md` that says what it holds. The other 17 have no `record/`. What is laid of `sound_plan_writer` is its record, as its `README.md` lists it.
+
+## The helpers of the kit, laid on Dec 2, 2026 with the kit's fixes
+
+These seven folders are new here with the commit that lays the kit's fixes after Partner's check. Each had a folder `record/` on the planning machine. What is laid is the content of that folder, under the helper's name, and each has a `README.md` that says what it holds. The kit's own files are not copied here: they stand once, at the top of the repo, as `AGENTS.md`, `kit/` and `config/showcase.json`.
+
+- `kit_rules_writer`: the record of the writer of `AGENTS.md`, `kit/00-README.md`, `kit/10-KICKOFF.md`, `kit/PROGRESS.md`, `kit/CLOCK.json`, `kit/addenda/README.md` and `config/showcase.json`.
+- `kit_subject_writer`: the record of the writer of `kit/01-BRIEF.md` and `kit/02-SUBJECT.md`.
+- `kit_method_writer`: the record of the writer of `kit/03-METHOD.md` and `kit/05-ARCHITECTURE.md`.
+- `kit_look_writer`: the record of the writer of `kit/04-LOOK.md` and `kit/06-ASSETS.md`.
+- `kit_order_writer`: the record of the writer of `kit/07-QUALITY-BAR.md`, `kit/08-BUILD-ORDER.md` and `kit/09-QA-GAUNTLET.md`.
+- `kit_checker`: the checker of the kit. It wrote no kit file and mended none. `CHECK.md` is its first check, before the kit was laid; `CHECK-2.md` is its check of the kit as this commit lays it, after the rulings of Project Planner that followed Partner's check; one sheet a helper holds every fault and how it was mended.
+- `approved_set_compiler`: the record of the compiler of `references/approved/`. The list, its `README.md` and the contact sheets are in `references/approved/` and are not copied here.

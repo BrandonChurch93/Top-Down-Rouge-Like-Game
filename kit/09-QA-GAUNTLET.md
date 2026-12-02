@@ -14,7 +14,7 @@ The machine checks M1 to M15 are in `kit/07-QUALITY-BAR.md`. A line below that n
 
 Verify startup, main tasks, input, layout and accessibility on the intended devices. Test state, reloads, links and fallback behavior where promised. Keep evidence from real use.
 
-The intended devices are the four windows of `windows` in `config/showcase.json`: the wide screen, the iPad, the upright phone and the sideways phone. Each line is run in the headless browser at the windows its row names, at the live address, signed out. A real phone is Brandon's alone to test (P10).
+The intended devices are the four windows of `windows` in `config/showcase.json`: the wide screen, the iPad, the upright phone and the sideways phone. Each line is run in the headless browser at the windows its row names, at the live address, signed out. A real phone is Brandon's alone to test (P10). While the live address waits on Brandon, a line is run on the build machine's own server and is written as run there. It is run again at the address when it exists, and H5 stays open until then (`kit/08-BUILD-ORDER.md`, before The play reviews).
 
 | Id | Critical path | Expected result | Where | Evidence |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ Every delivered file, with its exact name (`export.files` in `config/showcase.js
 | F6 | The captures of real play at the stores' sizes, taken on the day the film is recorded | `Dusk Knight - Store Capture <NN> - <Description> - <Resolution>` | one file at each size that `game-plan/STORES.md`, section 9, names; each is a real run on that shape, never a scaled picture |
 | F7 | Previews and screenshots made along the way | `Dusk Knight - Preview <NN> - <Description> - <Resolution>`, `Dusk Knight - Screenshot <NN> - <Description> - <Resolution>` | every name follows the pattern; `<NN>` never repeats |
 | F8 | No two exported files share a name (`kit/shared/HOUSE-RULES.md`, rule 11) | every file of `deliver/` | a script lists the names and finds no pair |
-| F9 | The portfolio package: the loop, the screenshot, a description, tags and the review page's address | F3 and F4 | sent to the chat that keeps the portfolio, with a copy to Partner; the files are taken from the build chat, not from the repo; the button for the game reads `Play it` (`export.liveButtonText`) |
+| F9 | The portfolio package: the loop, the screenshot, a description, tags, the review page's address and the live address that the `Play it` button needs | F3 and F4 | sent to the chat that keeps the portfolio, with a copy to Partner; the files are taken from the build chat, not from the repo; the button for the game reads `Play it` (`export.liveButtonText`) |
 
 Sound:
 
@@ -76,7 +76,7 @@ Sound:
 | S1 | Every sound event of `game-plan/SOUND.md` fires where the plan says (M10) | the counts from `npm run bots` |
 | S2 | ElevenLabs credits used are within the number Brandon stated. If he stated none, the count of calls is 0 (`sound.elevenLabsCredits`; `kit/shared/HOUSE-RULES.md`, rule 17) | `Sound` in `kit/PROGRESS.md`; the final block's credits line |
 | S3 | Every sound file that ships has a row in the ledger with its measured length, loudness and peaks, and every event with no file is listed as silent with the reason | the ledger |
-| S4 | Music: the files he supplied are the ones used (`sound.musicFiles`), or the line says none supplied | the ledger |
+| S4 | Music: the files he supplied are the ones used (`sound.musicFiles`), each taken in by the rule of `kit/06-ASSETS.md`, Music and sounds. No music was generated and no credit went to music. A place with no file of his is silent or falls back as that rule says, and is named | the ledger |
 | S5 | What a model cannot hear is said so: how the sound feels is UNKNOWN until Brandon listens | the final block |
 
 The card: not stated by Brandon; the film addendum.
@@ -90,9 +90,9 @@ Build from a clean clone and run the planned checks. If hosted, open the deploye
 | H1 | The game builds from a clean, sparse clone with only the repo's packages | `repo.cloneCommand`, then `npm ci`, `npm run build`, `npm test` | exit codes; the commit |
 | H2 | Every gate is green on the frozen build | `npm run gate -- --phase 6` | the gate's lines |
 | H3 | The shipped size fits the host, and the size line of `game-plan/STORES.md`, section 4, is reported | `npm run hostcheck` | the measured sizes |
-| H4 | The deploy check passes (`kit/shared/HOUSE-RULES.md`, Repos) | as the house rule says | the host's status for the pushed commit |
-| H5 | The live address, opened signed out in a fresh browser, plays the game. A sign-in wall means it is not public | the headless browser, with no stored sign-in | a still; the address (`hosting.liveAddress`) |
-| H6 | The public review page, made new from `review/`, opened signed out: the film plays at the top, and the page carries no link to a live version of the film (`kit/shared/HOUSE-RULES.md`, Portfolio Live link) | the headless browser, with no stored sign-in | a still with the film playing; the address (`hosting.publicReviewPage`) |
+| H4 | The deploy check passes (`kit/shared/HOUSE-RULES.md`, Repos). The deploy went to Brandon's Vercel project, from `repo.branch` only and from the built `dist/`, and `.vercelignore` kept the planning record out of it (`AGENTS.md`, The live address) | as the house rule says | the host's status for the pushed commit |
+| H5 | The live address, opened signed out in a fresh browser, plays the game. A sign-in wall means it is not public. The address is a Vercel project of Brandon's, and no link of the game points to an address of Perplexity (`AGENTS.md`, The live address) | the headless browser, with no stored sign-in; a search of `dist/` for an address of Perplexity | a still; the address (`hosting.liveAddress`); the search's result |
+| H6 | The public review page, made new from `review/`, opened signed out: the film plays at the top, and the page carries no link to a live version of the film (`kit/shared/HOUSE-RULES.md`, Portfolio Live link). Where the page is published is under Partner's audit (Dec 2, 2026): its source is `review/`, and it follows the house rule in force when the film is done | the headless browser, with no stored sign-in | a still with the film playing; the address (`hosting.publicReviewPage`) |
 | H7 | The final render's host and resolution were asked before the final render, and fine detail was checked at the delivery resolution first (`kit/shared/HOUSE-RULES.md`, rules 8 to 10) | the question and his answer in the chat | his words with the date |
 | H8 | A run plays again exactly on the frozen build (M4), so every film frame can be drawn again | `npm run replay`, `npm run determinism` | the hashes |
 
@@ -104,7 +104,7 @@ Verify the README, asset records, approved references, required files and the de
 |---|---|---|
 | R1 | `README.md` holds the addresses, the MacBook Pro render steps, the deploy and the credits | the file |
 | R2 | The rights ledger names every picture and every sound that ships, with its tool, account, plan and date, and the licence files stand beside the fonts (`game-plan/STORES.md`, section 4). The ledger is `ASSETS.md` at the root of the repo (`paths.assetsLedger`); `kit/06-ASSETS.md` says what goes in it | the ledger has a row for every shipped file |
-| R3 | The approved references are unchanged: every hash of `references/approved/MANIFEST.sha256` matches. A picture Brandon approved in the build chat is logged in `kit/PROGRESS.md` with his words, the date and its sha256, and Partner was asked for its addendum (`kit/07-QUALITY-BAR.md`, Judged stills and frames) | the hash check's result; the list of such pictures, or none |
+| R3 | The approved references are unchanged: every hash of `references/approved/MANIFEST.sha256` matches. A picture Brandon approved in the build chat is logged in `kit/PROGRESS.md` with his words, the date and its sha256, and Project Planner was asked for its addendum (`kit/07-QUALITY-BAR.md`, Judged stills and frames) | the hash check's result; the list of such pictures, or none |
 | R4 | The Builder changed nothing the planning laid: no commit of the build changes, moves or removes a file under `PLAN.md`, `game-plan/`, `research/`, `prompts/` or what the planning laid under `references/` (`repo.neverEdit`). The Builder's own pictures are new files under `references/working/` and `references/items/` | a script over the build's commits |
 | R5 | Every changed setting is a row in `pipeline/OVERRIDES.tsv` and a line under `Decisions made by the Builder` in `kit/PROGRESS.md` (M3) | the two lists, equal |
 | R6 | No key and no password is tracked (M15) | the search's result |

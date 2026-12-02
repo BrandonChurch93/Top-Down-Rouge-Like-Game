@@ -1,0 +1,105 @@
+{
+ "R3 EN1": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN1 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN1 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 2
+ },
+ "R3 EN6": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN6 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN6 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 2
+ },
+ "R3 EN10": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN10 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN10 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 2
+ },
+ "R3 EN26": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN26 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 EN26 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 2
+ },
+ "R4 MU6-4": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-4 - Clean - 1449x1085.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png"
+  },
+  "taken": 2
+ },
+ "R4 MU6-5": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-5 - Clean - 1450x1085.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png"
+  },
+  "taken": 2
+ },
+ "R4 MU6-6": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-6 - Clean - 1450x1085.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png"
+  },
+  "taken": 2
+ },
+ "R4 MU8-3": {
+  "candidates": {
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU8-3 take 2 - Clean - 1450x1085.png"
+  },
+  "taken": 2
+ },
+ "R4 MU8-4": {
+  "candidates": {
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU8-4 take 2 - Clean - 1450x1085.png"
+  },
+  "taken": 2
+ },
+ "R4 MU9-1": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU9-1 - Clean - 1448x1086.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU9-1 take 2 - Clean - 1448x1086.png"
+  },
+  "taken": 2
+ },
+ "R3 UI2-1": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI2-1 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI2-1 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 1
+ },
+ "R3 UI5-1": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI5-1 - Clean - 1671x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI5-1 take 2 - Clean - 1671x941.png"
+  },
+  "taken": 1
+ },
+ "R3 UI6-2": {
+  "candidates": {
+   "1": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI6-2 - Clean - 1672x941.png",
+   "2": "references/drafts/round-3/clean/Rouge lite Game - Round 3 UI6-2 take 2 - Clean - 1672x941.png"
+  },
+  "taken": 1
+ },
+ "R4 UI12-1": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI12-1 - Clean - 1672x941.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI12-1 take 2 - Clean - 1671x941.png"
+  },
+  "taken": 2
+ },
+ "R4 UI13-1_m4": {
+  "candidates": {
+   "1": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI13-1_m4 - Clean - 1671x941.png",
+   "2": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI13-1_m4 take 2 - Clean - 1670x941.png"
+  },
+  "taken": 2
+ }
+}

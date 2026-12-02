@@ -1,0 +1,30 @@
+Agreement check with KIT-BRIEF.md and the config of kit_rules_writer. Failures: 0.
+OK   the table of fixed views (brief, section 5a, 10 lines) stands in out/kit/02-SUBJECT.md as it stands in the brief
+OK   export.files.filmWithPrompt of the config is in out/kit/01-BRIEF.md: Dusk Knight - With Prompt - <Resolution>
+OK   export.files.filmWithoutPrompt of the config is in out/kit/01-BRIEF.md: Dusk Knight - Without Prompt - <Resolution>
+OK   export.files.portfolioLoop of the config is in out/kit/01-BRIEF.md: Dusk Knight - Portfolio Looping Video - <Resolution>
+OK   export.files.portfolioScreenshot of the config is in out/kit/01-BRIEF.md: Dusk Knight - Portfolio Screenshot - <Resolution>
+OK   export.files.portfolioVideo of the config is in out/kit/01-BRIEF.md: Dusk Knight - Portfolio Video - <Resolution>
+OK   export.files.preview of the config is in out/kit/01-BRIEF.md: Dusk Knight - Preview <NN> - <Description> - <Resolution>
+OK   export.files.screenshot of the config is in out/kit/01-BRIEF.md: Dusk Knight - Screenshot <NN> - <Description> - <Resolution>
+OK   export.files.storeCapture of the config is in out/kit/01-BRIEF.md: Dusk Knight - Store Capture <NN> - <Description> - <Resolution>
+OK   names in out/kit/01-BRIEF.md that the config lacks: []
+OK   settled differences: config 8, out/kit/02-SUBJECT.md 8
+OK   settled title: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled phone-boss-bar: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled main-menu: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled danger-marks-filled: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled which-attacks-get-a-mark: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled achievements: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled mutation-names: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   settled round3-effects: his words in the config and in out/kit/02-SUBJECT.md overlap (one holds the other)
+OK   every id in the two columns of approved references is in keys of the config (ids after the words working picture are left out)
+OK   unit sample in config units and in out/kit/02-SUBJECT.md
+OK   unit land-1 in config units and in out/kit/02-SUBJECT.md
+OK   unit land-8 in config units and in out/kit/02-SUBJECT.md
+OK   unit rider in config units and in out/kit/02-SUBJECT.md
+OK   unit arsenal in config units and in out/kit/02-SUBJECT.md
+OK   unit screens-run in config units and in out/kit/02-SUBJECT.md
+OK   unit screens-menus in config units and in out/kit/02-SUBJECT.md
+OK   unit game in config units and in out/kit/02-SUBJECT.md
+OK   unit film in config units and in out/kit/02-SUBJECT.md

@@ -1,0 +1,10 @@
+'·' MIDDLE DOT | OTHER 1
+'!' EXCLAMATION MARK | in his words 18
+'’' RIGHT SINGLE QUOTATION MARK | in his words 4
+'·' MIDDLE DOT | template has these words 27
+'–' EN DASH | template has these words 16
+'—' EM DASH | template has these words 2
+'“' LEFT DOUBLE QUOTATION MARK | template has these words 3
+'”' RIGHT DOUBLE QUOTATION MARK | template has these words 3
+OTHER: 1
+   ('merged/kit/08-BUILD-ORDER.md', 84, '·', '## Phase 1 · The first p')

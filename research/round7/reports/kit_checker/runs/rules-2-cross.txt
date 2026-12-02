@@ -1,0 +1,130 @@
+files: AGENTS.md, kit/00-README.md, kit/10-KICKOFF.md, kit/PROGRESS.md, kit/CLOCK.json, kit/addenda/README.md, config/showcase.json
+absent: kit/01-BRIEF.md, kit/02-SUBJECT.md, kit/03-METHOD.md, kit/04-LOOK.md, kit/05-ARCHITECTURE.md, kit/06-ASSETS.md, kit/07-QUALITY-BAR.md, kit/08-BUILD-ORDER.md, kit/09-QA-GAUNTLET.md
+
+== a. config: the keys the brief names, and their values
+  ok name = 'Dusk Knight'
+  ok slug = 'dusk-knight'
+  ok repo.url = 'https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game'
+  ok repo.branch = 'main'
+  ok quality.aim = 9
+  ok quality.minimum = 7
+  ok quality.hours = 36
+  ok sound.elevenLabsCredits = 0
+  present seed: 20261202
+  present repo.maxFileMb: 50
+  present units: {"sample": {"name": "The look sample", "covers": "Borderland Keep, level 1, finished: the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets", "builtInPhase": 3, "pictures": "the approved keys that i
+  present keys: []
+  present export.files: {"filmWithPrompt": "Dusk Knight - With Prompt - <Resolution>", "filmWithoutPrompt": "Dusk Knight - Without Prompt - <Resolution>", "portfolioLoop": "Dusk Knight - Portfolio Looping Video - <Resolution>", "portfolioScreenshot": "Dusk Knight - Portfolio Screenshot - <Resolution>", "portfolioVideo": "D
+  present film: {"addendum": null, "cuts": null, "promptOpenerText": null, "musicFile": null, "finalResolution": null, "renderHost": null, "frameRate": null, "lengthSeconds": null, "hookSeconds": null, "shots": null, "card": null}
+  present formats: {"game": ["wide", "ipad", "phoneUpright", "phoneSideways"], "gameNote": "The names are the keys of windows.", "filmFinal": null, "filmPreview": null, "portfolioLoop": null, "portfolioScreenshot": null, "storeCaptures": null, "filmNote": "Null until the film addendum. The store sizes are game-plan/ST
+  present settled: [{"id": "title", "point": "The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code.", "hisWords": "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's a
+  ok units ids equal the brief, in order
+
+== b. unit ids in each file (backticked)
+  AGENTS.md: names 1 of 15; not named: ['sample', 'land-1', 'land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7', 'land-8', 'rider', 'arsenal', 'screens-run', 'screens-menus', 'game']; OTHER TOKENS: ['film-sound', 'film-finish']
+  kit/00-README.md: names 9 of 15; not named: ['land-2', 'land-3', 'land-4', 'land-5', 'land-6', 'land-7']; OTHER TOKENS: ['units']
+  kit/10-KICKOFF.md: names 0 of 15
+  kit/PROGRESS.md: names 15 of 15
+  kit/addenda/README.md: names 0 of 15
+  ok kit/PROGRESS.md Units rows equal the brief
+
+== c. phase names
+  READ AGENTS.md: Phase 1 followed by: 'Play review' (brief: 'The first playable run')
+  READ AGENTS.md: Phase 4 followed by: 'Play review' (brief: 'The remaining units (build team)')
+  READ kit/00-README.md: Phase 0 followed by: 'After that' (brief: 'Ground truth')
+
+== d. the play reviews and the approval lines
+  AGENTS.md: play review named 13x; exact approval lines [1, 1, 2]
+    read L107: 3. The review stop: three play reviews, at which Brandon plays the game in the browser at the live address and says what feels fun and what does not. Play review 1 is the first playable run, on stand-in art, at the end of Phase 1. Play review 2 is the first fi
+  kit/00-README.md: play review named 3x; exact approval lines [0, 0, 0]
+  kit/10-KICKOFF.md: play review named 21x; exact approval lines [1, 1, 1]
+    read L27: Review stops: Play review 1, the first playable run. Play review 2, the first finished land. Play review 3, the whole game, before the showcase film is recorded. The build keeps working at 1 and 2. Only the film waits at 3.
+    read L33: - `Review stops`: the three play reviews are a PROPOSAL of Project Planner, sent to you on Dec 2, 2026, about 10:58 AM MT, and not answered when the kit was written.
+    read L165: - The review stops. Your words, Nov 27, 2026, about 4:43 PM MT: "They'll probably need to be multiple review steps on this one where I actually played the game in the web browser and figure out what feels fun and what doesn't but the model itself should be abl
+  kit/PROGRESS.md: play review named 8x; exact approval lines [0, 0, 1]
+    read L129: - The review stops: the three play reviews are a PROPOSAL of Project Planner, sent to him on Dec 2, 2026, about 10:58 AM MT, and not answered.
+
+== e. helper commands
+
+== f. names of delivered files
+  'Dusk Knight - Portfolio Looping Video - <Resolution>': ['AGENTS.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Portfolio Screenshot - <Resolution>': ['AGENTS.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Portfolio Video - <Resolution>': ['config/showcase.json', 'config export.files']
+  'Dusk Knight - Preview <NN> - <Description> - <Resolution>': ['config/showcase.json', 'config export.files']
+  'Dusk Knight - Screenshot <NN> - <Description> - <Resolution>': ['config/showcase.json', 'config export.files']
+  'Dusk Knight - Store Capture <NN> - <Description> - <Resolution>': ['config/showcase.json', 'config export.files']
+  'Dusk Knight - With Prompt - <Resolution>': ['AGENTS.md', 'config/showcase.json', 'config export.files']
+  'Dusk Knight - Without Prompt - <Resolution>': ['AGENTS.md', 'config/showcase.json', 'config export.files']
+  READ kit/10-KICKOFF.md: does not spell out ['Dusk Knight - Portfolio Screenshot - <Resolution>', 'Dusk Knight - With Prompt - <Resolution>', 'Dusk Knight - Without Prompt - <Resolution>', 'Dusk Knight - Portfolio Looping Video - <Resolution>']
+
+== g. the fixed views (brief 5a) in 02-SUBJECT and 07-QUALITY-BAR
+  kit/02-SUBJECT.md not present yet
+  kit/07-QUALITY-BAR.md not present yet
+  READ AGENTS.md: size 800x600 is not one of the four windows of the brief
+
+== h. the opening prompt
+  ok: the first BUILD MODE block equals the brief section 9 character for character
+  ok: the fields and their order are those of the BUILD MODE opener of shared/openers.md
+
+== i. ElevenLabs: every line (must say 0, no call until he states a number)
+  AGENTS.md L32: - No ElevenLabs call, not even a test, until Brandon states a number.
+  AGENTS.md L75: - Brandon has stated no cap on rounds, QA passes, gauntlet passes, takes of a picture or a sound, tuning looks, study sources or agents, so the kit sets none. A loop ends by rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget.
+  AGENTS.md L181: - Music and ElevenLabs: see `kit/shared/HOUSE-RULES.md`, Music and sound, rules 16 and 17. ElevenLabs budget for this project: 0. Brandon has stated no number: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs] (Brandon, Dec 2, 2026, 10:49 AM MT; the whole message is in `P
+  AGENTS.md L212: See `kit/shared/quality-bar.md`, Never. Also: never replace an approved picture, cut scope, ship a stand-in, spend an ElevenLabs credit without a budget from Brandon, or report used-up hours as a pass.
+  kit/10-KICKOFF.md L25: ElevenLabs budget: 0 (no calls)
+  kit/10-KICKOFF.md L28: Notes: Read AGENTS.md, then kit/00-README.md, then the kit in its order. ElevenLabs stays at 0 until Brandon states a number in this chat; the list of sounds and the proposed budget are game-plan/SOUND.md. The three play reviews are Project Planner's proposal on Brandon's words of Nov 27, 2026; he may change them in this chat.
+  kit/10-KICKOFF.md L34: - `ElevenLabs budget`: you have stated no number, so it is 0 and no call is made. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+  kit/10-KICKOFF.md L109: The film is not planned yet: you have given no track, no length, no cut list and no prompt text. Project Planner settles it with you in a film addendum in `kit/addenda/` before the build records anything. The addendum carries at least the fields of the `SHOWCASE FILM` opener of `kit/shared/openers.md` (the cuts, the prompt opene
+  kit/10-KICKOFF.md L117: | ElevenLabs credits | 0, until you state a number | `sound.elevenLabsCredits` |
+  kit/10-KICKOFF.md L163: - The ElevenLabs number. Your words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. The list and the proposed budget are `game-plan/SOUND.md`. Until you state a number, no call is made.
+  kit/PROGRESS.md L69: - ElevenLabs budget: 0. Brandon has stated no number. His words, Dec 2, 2026, 10:49 AM MT: "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan" [11 labs = ElevenLabs]. No call is made, not even a test, until he states one
+  kit/PROGRESS.md L127: - The ElevenLabs number: not stated by Brandon. The list of sounds and the proposed budget are `game-plan/SOUND.md`.
+  config/showcase.json L850: "elevenLabsCredits": 0,
+  config/showcase.json L852: "hisWords": "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan",
+  config/showcase.json L853: "hisWordsReading": "11 labs = ElevenLabs",
+  config/showcase.json L981: "noCapNote": "Null means none stated: no cap. A loop ends by kit/shared/quality-bar.md, rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget."
+
+== j. the name
+  config pageTitle = 'Dusk Knight'
+  config packageName = 'dusk-knight'
+
+== k. build kit against interface kit
+  read AGENTS.md L158: interface kit and kit/ on one line :: - Fetch and merge at the start of every phase, before reading `kit/addenda/`, and before every push. Merge, never rebase. A rejected push: fetch, merge, push once more, then log and retry at the next commit. The reference chat still lands interface kit parts on `main`, so a push without a fetch and 
+  read AGENTS.md L174: build kit and references/kit on one line :: - Names: every name is Brandon's name for the project. See `kit/shared/HOUSE-RULES.md`, Project names, and File names, rules 11 to 15. The repo's name is not the project's name. The painted interface parts in `references/kit/` are the interface kit; `kit/` alone is the build kit.
+  READ kit/00-README.md L70: kit without the word interface on a line about the interface kit :: | Interface kit | The painted interface parts in `references/kit/` (`KIT-PARTS.md`, `kit_parts.json`, `parts/`). Never called the kit without the word interface |
+
+== l. KIT-1: part states and pipeline/OVERRIDES.tsv
+  ok AGENTS.md L123: - A status also shows what waits for his eye: a reference drawn for a thing that had no picture, and every line added to `pipeline/OVERRIDES.tsv` since the last status.
+  ok AGENTS.md L192: - A setting of the plan that you change is one line in `pipeline/OVERRIDES.tsv`: the setting, the plan file and line, the plan's value, the new value, the reason, the date and who asked. `npm run data` lays the lines over the plan's values, and its test is that the data equals the plan plus the over
+  ok kit/00-README.md L38: | A setting of the plan that the Builder changed | `pipeline/OVERRIDES.tsv`, one line for each, over the plan's value |
+  ok kit/00-README.md L83: | Override | One line of `pipeline/OVERRIDES.tsv`: a setting of the plan that the Builder changed, with the reason. `AGENTS.md`, The planning record |
+  ok kit/PROGRESS.md L99: Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Brandon in the next status.
+  files that name pipeline/OVERRIDES.tsv: ['AGENTS.md', 'kit/00-README.md', 'kit/PROGRESS.md']
+
+== m. folders and owners (lines to read against the brief section 6)
+  AGENTS.md L147: - Use them wherever they help. Two teams work at once from the blockout on: see `kit/shared/quality-bar.md`, Two teams, rules 46 to 54. Folder owners for this project differ from rule 47 in this way: the build team also owns `src/sim/` (the rules of the game),
+
+== n. working values (lines with the required words) against the brief table
+  AGENTS.md L73: - Anything you find yourself repeating that the kit does not cover gets `working.tries` (3) tries. Then it becomes an open item and you move on. The number is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  AGENTS.md L93: Every number in this section is a guard against a hang and not a limit of Brandon's: each is a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+  READ (not the required words) AGENTS.md L120: - Rhythm: no longer than `working.statusMaxGapMinutes` (90) minutes apart while work runs and no closer than `working.statusMinGapMinutes` (20), plus one at every finished unit, round end and phase gate. Both numbers are working values, PROPOSAL of Project Planner, the Builder may change them and logs why.
+  AGENTS.md L159: - No file over `repo.maxFileMb` MB (50; working value, PROPOSAL of Project Planner, the Builder may change it and logs why; STATED, `PERPLEXITY-FACTS.md`: GitHub warns above 50 MiB and blocks above 100 MiB). Check staged sizes before every commit. Commit built assets once per round, after the best take is chosen.
+  kit/10-KICKOFF.md L121: The quality clock is the only limit you have stated. The kit sets no cap on rounds, QA passes, takes or agents. The numbers under `working` in the config are guards against a hang, each a working value, PROPOSAL of Project Planner, the Builder may change it and logs why.
+
+== p. KIT-2: typeface, self-drawn pictures, ground view
+  kit-2.2 AGENTS.md L25: - A reference picture comes before the thing is built. "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." (Brandon, Nov 27, 2026, about 7:20 PM MT). A thing the plan names that has no picture is drawn first as a reference, saved
+  ok? AGENTS.md L175: - Text on the picture: in the game, the interface's words, each set by code from `game-plan/GAME-PLAN-text.md` in the real typefaces (a working pick of the plan, still his to choose: every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks; LR232 as amended by LR487, point 6; `PLAN.md`, `## Open, for Brandon`, the 
+  kit-2.2 AGENTS.md L188: - Pictures you draw yourself go in two folders of the template and nowhere else under `references/`: `references/working/` for working keys, which are never critic targets, and `references/items/` for item sheets. Each picture is a new file with its recipe beside it. Each is shown to Brandon in a status.
+  READ AGENTS.md L207: folder references/cache/ :: - Web photographs are study references only, kept in git-ignored `references/cache/`.
+  kit-2.2 kit/00-README.md L76: | Working picture | Every other picture in `references/` and `research/`. It is what a part is built from and is shown to him in statuses and at the play reviews. It is not a critic target until he approves it. A picture you draw yourself is one too: a new file in `references/working/`, or `references/items/` for an item sheet (`AGENTS.md`, The planning reco
+  ground kit/PROGRESS.md L134: - What `PLAN.md` lists under `## Open, for Brandon` and `game-plan/README.md` under `## Still Brandon's to decide`. Among them the ground view, flat or tilted (LR230): the pair is attached in the first status and the ground is built flat meanwhile.
+  kit-2.2 config/showcase.json L25: "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project 
+  kit-2.2 config/showcase.json L71: "workingKeys": "references/working/",
+  kit-2.2 config/showcase.json L72: "itemSheets": "references/items/",
+  ok? config/showcase.json L1069: "typeface": "Every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6). A working pick, still his to choose.",
+  READ-SETTLED? config/showcase.json L1070: "groundView": "The ground is built flat to the screen as the working rule (LR230). Open for Brandon; not a settled difference.",
+
+== o. CLOCK.json
+  checked
+
+FAULTS counted by this script: 0
