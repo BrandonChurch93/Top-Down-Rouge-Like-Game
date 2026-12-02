@@ -1,0 +1,12 @@
+# root_p24_window13.py	r6/marks/inbox/x_kbb_P24_5_UI86-2	UI86-2_m6_t2	f1	maker: r6/marks/inbox/x_hbb_P24_3_UI86-2	h1	pad 20	clock 3:07:03 AM MT, Wed Dec 2 2026
+window	[927,300,1258,393)	30783 px	picture 1448x1086	second hand old mark [951,327,1230,365)	second hand footprint [948,320,1238,373)	maker old mark [953,331,1229,363)	maker footprint [947,323,1237,371)
+part	channel	second hand px in window	maker px in window	in both	only second hand	only maker	differing parts in window: all	of 20 px or more	thicker than 2 px	the parts of 20 px or more or thicker than 2 px (px, box, which set holds it)
+in the window	body_matte	2761	2625	2322	439	303	23	7	7	189 px [956,320,992,334) thick second hand 16 px, maker 173 px; 138 px [951,359,983,371) thick second hand; 122 px [972,300,993,321) thick second hand; 109 px [927,337,953,359) thick second hand 16 px, maker 93 px; 76 px [944,334,963,351) thick second hand; 30 px [935,300,948,303) thick second hand; 29 px [971,352,981,358) thick second hand
+in the window	old_mark	8649	8096	7666	983	430	7	5	3	587 px [960,328,1215,337) thick second hand; 544 px [953,338,1070,365) thick second hand 115 px, maker 429 px; 198 px [1104,362,1228,364) second hand; 40 px [1219,334,1230,360) second hand; 36 px [951,327,959,337) thick second hand
+in the window	paint_fp	13175	12301	12059	1116	242	14	8	4	725 px [962,320,1215,337) thick second hand; 198 px [1104,370,1228,372) second hand; 143 px [976,341,994,363) thick second hand 20 px, maker 123 px; 96 px [980,370,1070,373) second hand; 61 px [947,339,977,352) thick second hand 2 px, maker 59 px; 36 px [1228,336,1238,360) second hand; 31 px [951,327,957,336) thick second hand; 23 px [1217,323,1226,332) maker
+in the window	staying_cue	0	0	0	0	0	0	0	0	
+in the window	all four channels							20	14	20 parts of 20 px or more or thicker than 2 px, summed over the channels (a place can show in two channels)
+second hand unresolved	in the window	373	in maker body 92	in maker old mark 114	in maker footprint 115	in maker cue 0	in none of the maker four 166			
+second hand unresolved	whole picture	32055								
+second hand set, whole picture	old mark outside footprint	0	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	
+maker set, whole picture	old mark outside footprint	0	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	

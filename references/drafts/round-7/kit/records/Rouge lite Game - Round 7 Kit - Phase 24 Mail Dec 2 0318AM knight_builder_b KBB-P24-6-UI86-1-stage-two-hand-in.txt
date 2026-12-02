@@ -1,0 +1,43 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:18 AM MST (the reminder that came with it); saved by root, clock read 3:18:52 AM MT, Wed Dec 2 2026]
+KBB-P24-6 UI86-1 (row 48), stage two, delivered 03:18:14 MT, Wed Dec 2. 10 files attached. I read the maker's four _h1 masks only, and my frozen _f1 set is the base.
+
+MEASURED:
+- 01: all 8 maker files match your bytes and SHA-256; they are binary mode L at the parent sizes.
+- 02: comparer proved. Equal masks give 0, and a planted 5×5 block plus 5 removed px gives 30, with the block found as one place.
+- Window: [1112,279,1402,376), the same as yours.
+
+03, 15 places inside the window:
+- mine right: 11. These are places 1, 4, 5, 7 and 8–14.
+- maker right: 0.
+- cannot tell: 4 (places 2, 3, 6 and 15; 134 px; in no paint mask).
+- So the maker has 11 wrong places, under the stop at about 30.
+- STATED: most of the 11 are one difference. The maker's old mark leaves out the lane's outer pink fade (a* −14 / −7 against floor −27 to −33), and the maker's footprint follows from that.
+- Also mine: the leg's fur edge and outline, 2 boar snout tips, and lane px the maker put in body.
+- Cannot tell: the near-black band under the paw and beside the leg, where ink meets shadow. The maker's footprint would paint 15 px of that band.
+- Smaller places are counted in the tsv.
+
+04, outside the window (count only):
+- body mine-only: 1,831 places (289 big), 31,136 px.
+- body maker-only: 373 places (90 big), 7,427 px.
+- old mark and footprint: 0.
+- Maker's cue: 20 places, 1,607 px, none in the window. STATED: they are gold coin piles and blue gems on the floor.
+
+05: my unresolved in the window is 134 px. The maker holds 31 as body and 0 as old mark, footprint or cue, and leaves 103 out.
+
+07: the footprint is the old mark widened 8 px (the base's own widening), less body, cue and unresolved. It is 12,301 px in [1132,299,1382,356), maximum distance 8.00. It is identical to _f1. It stops at the wolf: 187 px meet the body in [1133,305,1152,330).
+
+r1 masks, with SHA-256:
+- body_matte_r1 a58c624b99ffe538e93f90d365b12a10514e0cd1d491f80eb8bbb782077893ce: 300,549 px, 119 changed.
+- old_mark_r1, paint_fp_r1 and staying_cue_r1: the same bytes as _f1.
+- unresolved_r1 52f1d2447af164ea7461f295d894eae4c051d9f5f43b7a3ff7795dbac8c989dd: 34,261 px.
+- All overlaps are 0.
+
+Not as written:
+- The sheet is at 200%.
+- The helpers and the decision list sit as comments in the runner, to stay within 10 files.
+- STATED: a Euclidean 8 px disc would add 118 corner px to the footprint. I kept the base's widening so that only resolved places change.
+
+Disk: / 361,058,304 B free; /dev/shm 4,034,764,800 B free. UI86-2 is next.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments named in the mail, 10: UI86-1_m6_t2_body_matte_r1.png; UI86-1_m6_t2_old_mark_r1.png; UI86-1_m6_t2_paint_fp_r1.png; UI86-1_m6_t2_staying_cue_r1.png; UI86-1_m6_t2_unresolved_r1.png; KBB-P24-6_UI86-1.md; KBB-P24-6_UI86-1.tsv; kbb_p24_6.py; KBB-P24-6_UI86-1_200pct_places_resolved.png; SHA256SUMS; all under /home/user/.perplexity/attachments/19028756114c4e00a1e480920d9c30f0/]

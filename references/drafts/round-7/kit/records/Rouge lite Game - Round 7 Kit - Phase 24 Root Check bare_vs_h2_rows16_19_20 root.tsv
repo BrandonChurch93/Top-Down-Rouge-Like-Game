@@ -1,0 +1,35 @@
+# root's own counts, by r6/tools/root_p24_checks9.py; a mask is 'on' where its value is over 127; a px is 'changed' where any of R, G, B differs between the parent and the earlier bare, both decoded; boxes are native, half-open; clock read 12:21:56 AM MT, Wed Dec 2 2026
+row	still	what	a	b	c
+16	AT3-1_m1_t1	parent	666388 B	082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480	1672x941
+16	AT3-1_m1_t1	earlier bare AT3-1_m1_t1_bare_d1_t1.webp	2348840 B	3d37000e79b6f216d72cfd4563d1b1b4ae9309e165c54dc7ff94d171ed23f2cb	
+16	AT3-1_m1_t1	paint_fp_h2 px	140280	[715,379,1236,833)	
+16	AT3-1_m1_t1	px the earlier bare changed against the parent	142425	[713,379,1236,833)	
+16	AT3-1_m1_t1	paint_fp_h2 px the earlier bare left unchanged	1	[751,682,752,683)	
+16	AT3-1_m1_t1	changed px outside paint_fp_h2	2146	[713,542,804,665)	
+16	AT3-1_m1_t1	of those: in body_matte_h1	1839	[733,542,804,614)	
+16	AT3-1_m1_t1	of those: in restore_h1	1839	[733,542,804,614)	
+16	AT3-1_m1_t1	of those: in staying_cue_h1 or paint_add_h1	0		
+16	AT3-1_m1_t1	of those: in no mask (the maker could not tell)	307	[713,605,751,665)	12 parts; largest: 159 px [713,648,731,665); 127 px [729,627,744,647); 9 px [740,606,749,611); 3 px [722,619,724,622)
+16	AT3-1_m1_t1	overlap of paint_fp_h2 with body_matte_h1, restore_h1, staying_cue_h1	0, 0, 0		
+19	AT3-1_m4_t1	parent	568786 B	6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982	1671x941
+19	AT3-1_m4_t1	earlier bare AT3-1_m4_t1_bare_d1_t1.webp	2225036 B	8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b	
+19	AT3-1_m4_t1	paint_fp_h2 px	137784	[714,379,1235,832)	
+19	AT3-1_m4_t1	px the earlier bare changed against the parent	138974	[714,379,1235,832)	
+19	AT3-1_m4_t1	paint_fp_h2 px the earlier bare left unchanged	2	[1142,546,1225,819)	
+19	AT3-1_m4_t1	changed px outside paint_fp_h2	1192	[714,524,855,665)	
+19	AT3-1_m4_t1	of those: in body_matte_h1	844	[728,524,855,627)	
+19	AT3-1_m4_t1	of those: in restore_h1	844	[728,524,855,627)	
+19	AT3-1_m4_t1	of those: in staying_cue_h1 or paint_add_h1	0		
+19	AT3-1_m4_t1	of those: in no mask (the maker could not tell)	348	[714,617,750,665)	10 parts; largest: 309 px [727,617,750,653); 22 px [714,659,722,665); 9 px [733,644,735,652); 2 px [736,633,738,635)
+19	AT3-1_m4_t1	overlap of paint_fp_h2 with body_matte_h1, restore_h1, staying_cue_h1	0, 0, 0		
+20	AT3-1_m5_t1	parent	583918 B	57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70	1672x941
+20	AT3-1_m5_t1	earlier bare AT3-1_m5_t1_bare_d2_t1.webp	2259098 B	e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a	
+20	AT3-1_m5_t1	paint_fp_h2 px	128643	[721,379,1234,832)	
+20	AT3-1_m5_t1	px the earlier bare changed against the parent	128835	[714,379,1234,832)	
+20	AT3-1_m5_t1	paint_fp_h2 px the earlier bare left unchanged	4	[910,627,1229,772)	
+20	AT3-1_m5_t1	changed px outside paint_fp_h2	196	[714,634,780,663)	
+20	AT3-1_m5_t1	of those: in body_matte_h1	0	none	
+20	AT3-1_m5_t1	of those: in restore_h1	0	none	
+20	AT3-1_m5_t1	of those: in staying_cue_h1 or paint_add_h1	0		
+20	AT3-1_m5_t1	of those: in no mask (the maker could not tell)	196	[714,634,780,663)	12 parts; largest: 127 px [714,652,732,663); 19 px [773,634,780,641); 18 px [737,650,747,653); 9 px [748,649,754,652)
+20	AT3-1_m5_t1	overlap of paint_fp_h2 with body_matte_h1, restore_h1, staying_cue_h1	0, 0, 0		

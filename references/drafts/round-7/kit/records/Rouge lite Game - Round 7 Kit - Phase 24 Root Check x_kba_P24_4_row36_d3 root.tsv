@@ -1,0 +1,27 @@
+# root's own count by r6/tools/root_p24_checks11.py of the _d3 mend of AT21-3_m1_t1 (row 36, KBA-P24-4) against the _d2 set; a mask is 'on' where its value is over 127; boxes native, half-open; the detector is the painter's (crimson: a*>20, a*-b*>15, R-G>28; pale: L*>76, a*>5, R-G>12, B-G>9) on the parent; clock read 1:07:27 AM MT, Wed Dec 2 2026
+what	a	b	c	d	e
+body_matte_d3 file	AT21-3_m1_t1_body_matte_d3.png	3864	cd9c76678c08f1e2c2548fc1451b22337caabae69d68f05818a9baa73f3d6776	L 1672x941	values 0,255
+paint_fp_d3 file	AT21-3_m1_t1_paint_fp_d3.png	2246	b14459bf3bac1f99b8405d88d1931f619ca2622812ff05100b7f943f69e3d039	L 1672x941	values 0,255
+px whole: body d2, d3	60654	60212	boxes	[126,343,625,551)	[126,343,622,551)
+px whole: paint_fp d2, d3	100309	100586	boxes	[579,424,1486,541)	[579,424,1486,541)
+px whole: staying_cue d2 (kept as d2)	0				
+px whole: no mask d2, d3	1412389	1412554			
+px in the box [581,461,625,529): body d2, d3	2464	2022	paint_fp d2, d3	528	805
+px in the box: no mask d2, d3	0	165			
+moved body to paint_fp	277	[581,462,625,529)	parts	3	205 px [589,494,618,529); 58 px [618,462,625,489); 14 px [581,526,587,529)
+moved body to no mask	165	[581,461,624,529)	parts	12	56 px [581,518,601,529); 48 px [619,461,624,482); 33 px [616,485,621,502); 9 px [602,510,608,518); 5 px [608,504,612,509); 4 px [615,506,617,509); 4 px [611,499,614,503); 2 px [621,481,623,482); 1 px [618,483,619,484); 1 px [614,496,615,497); 1 px [605,522,606,523); 1 px [583,528,584,529)
+moved paint_fp to body	0	none			
+moved paint_fp to no mask	0	none			
+moved no mask to body	0	none			
+moved no mask to paint_fp	0	none			
+px changed in any channel	442	[581,461,625,529)	outside the box (must be 0)	0	none
+px changed in the held window [612,440,630,460)	0	in the gum window [600,434,612,445)	0	in the 12 junction px and the 9 held body px	0, 0
+the 12 junction px [618,450,620,456): body d3, paint_fp d3, no mask d3	6	0	6	the 9 held body px: body d3	9
+d3 overlaps: body and paint_fp, body and cue, paint_fp and cue	0	0	0		
+of the px moved body to paint_fp: read as old mark colour (either branch), crimson, pale, both	277	268	10	1	
+of the px moved body to no mask: read as old mark colour, crimson, pale	15	15	0	box of those	[600,474,623,519)
+d3: old-mark-colour hits inside body_d3 within 12 px of paint_fp_d3, less the held window	73	[592,434,618,518)	parts	10	37 px [601,437,612,445); 13 px [599,508,604,514); 11 px [592,514,597,518); 3 px [610,503,611,506); 3 px [600,434,602,436); 2 px [612,483,613,485); 1 px [617,469,618,470); 1 px [602,516,603,517); 1 px [598,504,599,505); 1 px [594,512,595,513)
+d3: old-mark-colour hits on px in no mask in that ring	15	[600,474,623,519)	of those inside the box	15	[600,474,623,519)
+d3: old-mark-colour hits in body_d3 inside the box at any distance	107	[581,465,618,518)	in body_d2 inside the same box	399	
+d2 replay: hits inside body_d2 within 12 px of paint_fp_d2, less the held window	361	[581,434,625,529)			
+gum window [600,434,612,445): body d2, body d3, hits in it	132	132	42		

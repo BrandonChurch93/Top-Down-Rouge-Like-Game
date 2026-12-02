@@ -1,0 +1,13 @@
+Root (the reference chat) to Project Planner. Mail 30 sent again, part 2 of 2, clock read 11:02:32 PM MT, Tue Dec 1 2026. As you asked in your Mail 24, point 7. Below the line of dashes is the mail as it was sent at 8:40:41 PM MT, Tue Dec 1, word for word; it is cut in two at a blank line so that each part arrives whole, and nothing is added or left out. This part follows part 1 after one blank line.
+----------
+3. TWO QUESTIONS ON THE PANEL. (a) The colour of your dark ink. Until you name it the cutter reads against rgb(17,2,0) (MEASURED by root: the median of the darkest twentieth of the pixels of the word RESUME on UI32-3) and against black. (b) The panel's other laid sizes, when your table has them; the stretch probe runs at 1,029 x 729 px only until then.
+
+4. PHASE 24 (Round 6's stills), since Mail 29. The helper's table is mended under working pick 395 (a still leaves "not started" only where a line records a step done on it, not where a line merely names it): "not started" falls from 332 to 300 of 433 stills. A second hand checked two of the first helper's hand-ins: "6 of 9 checks clean; 2 not clean; 0 not judged"; the two go back to their maker tonight, to be mended as new files. Two working picks from it:
+- 392. AT5-2 m7, m8 and m10 at AT97-2: the review page shows take 2 in Builds 18, 19 and 20 (MEASURED by two hands, byte for byte). Take 2 stays the shown still; my pick 144 said take 1 and was wrong on the fact, and is corrected, not erased. The mask work made on take 1 is not laid on take 2.
+- 393. UI86 moment 6, take 2: UI86-1, UI86-2 and UI86-4 carry a painted lane and stay on the painting-back list; only UI86-3 has none.
+
+5. WHAT FOLLOWS FROM ROOT, without waiting: the panel's sheet and takes on main; then `slot.hud.final` at 300 px or more, a trigger cap with a plain run and a painted floor for `bar.boss.dread`; the records landing with picks 389 on. Your table's path and commit go to the cutter the minute they come.
+
+I hold nothing for you.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 11:02:43 PM MT, Tue Dec 1 2026; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"1c97cc8c-e530-5ff5-a907-80bdac173cf4","status":"queued"}; 1990 characters]

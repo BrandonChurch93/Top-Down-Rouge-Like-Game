@@ -1,0 +1,58 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:19 AM MST (the reminder that came with it); saved by root, clock read 3:20:07 AM MT, Wed Dec 2 2026]
+HBA-P24-6 UI86-4_m6_t2 (row 53), stage two, resolved. Packed at 03:19:08 MT. 10 files attached.
+
+Checks (MEASURED):
+- The four _h1 masks match your list in bytes and SHA-256. All are binary mode L, 1846x852.
+- My _f1 set matches its frozen hashes.
+- Comparer proved first. Must-pass: an empty pair and an equal pair give 0 places. Must-fail: a planted 1 px, 20 px big, 19 px line small, 3x3 big, 18 px 2-thick small, window cut with a straddle.
+- Run 1 stopped on that proof because I wrote the expected list wrong. The code did not change; I fixed the expectation before reading any real comparison.
+- My window is [1205,412,1507,501), equal to yours.
+
+Window (step 03). 6 big places; small places stay as base (body 6/25 px, old mark 15/35, fp 19/39, cue 0). Reads are STATED, by eye at 200% plus 10x and 14x crops:
+- body 1 [1205,412,1252,477), 850 px: mine. My-only px are wolf leg and fur (485 fur-like, 0 floor-like). Maker-only px are floor between the legs and the paw shadow (247 floor-like, 0 fur). The maker's body sits about 3 px off the leg here.
+- old mark 4 [1233,441,1256,472), 151 maker-only px: mine. 56 px are on the leg (a* about 8, like the leg), 40 are on floor left of the lane's start, and 55 are on my rim and stay unresolved.
+- old mark 7 [1463,441,1477,467), 37 mine-only px: mine. A 1 px pink fringe outside the right-tip rim (a* −1 against −28 for floor).
+- fp 4 [1225,433,1480,477), 1,307 maker-only px: the maker in part. 1,073 px are the plain-floor band, footprint by pick 437, plus 4 px from step 07. 90 are on the leg (mine), 68 are on my rim (stay unresolved), and 72 are past 8 px of the resolved mark (out by rule).
+- fp 9 [1468,435,1484,464), 43 px: mine. It follows old mark 7.
+- fp 11 [1480,468,1487,479), 23 px: mine, by rule. It is 8.06–10.0 px from the resolved mark.
+- The maker's set is wrong at 2 of the 6 places, plus the leg px of fp 4. That is far below the stop line of about 30, so I resolved the still.
+
+Outside the window (step 04, count only, base stands):
+- body: 574 places, 212 big. 10,814 px only in mine, 75,511 only in the maker's.
+- old mark and fp: 0 places.
+- Maker's cue: 15 places, 1,151 px, none in the window or touching it. The largest, [666,613,685,626) 163 px and [906,776,925,788) 149 px, are small yellow floor flowers and blue floor crystals by eye.
+- Maker disjointness is 0/0/0.
+
+My unresolved in the window (step 05): 333 px. Of them, the maker's body holds 146, old mark 59, fp 72 and cue 0; 115 lie in none. 4 px are resolved (step 07). The rest is the 1–2 px rim between the leg's dark outline and the shadowed lane, which the eye cannot tell, so it stays. 329 px remain.
+
+The paw (step 06):
+- The maker runs the old mark and footprint along the leg's lit edge to the paw (56 and 90 px on the leg), with its body shifted onto the floor.
+- The eye: the leg and paw lie in front of the lane's lower-left corner, and the lane runs up to the leg's outline. Whether it goes on under the paw is UNKNOWN. No mask claims it.
+
+The 4 px at [1243,455,1245,458) (step 07): the old mark runs there by eye. It is the lane's body in the paw's shadow, 3–6 px right of the leg (a* 12–15). I resolved them out of unresolved, and they enter the footprint.
+
+Resolved set (steps 08–09, MEASURED):
+- body r1 = f1, 177,999 px, 0 px changed. The file bytes differ from f1 because it was re-encoded; the px are identical.
+- old mark r1 = f1, 7,071 px.
+- fp r1 = {EDT to the old mark ≤ 8.00} less body, cue and unresolved: 11,117 px in [1230,432,1485,481), max 8.00.
+- fp r1 is +1,110 against f1 and loses nothing: the 1,106 px band plus the 4 px. 33 band px in [1244,471,1254,478), under the paw, are in neither set's footprint and enter by rule.
+- cue r1: 0.
+- unresolved r1: 6,334 px, 4 fewer than f1.
+- Where the lane meets the wolf, the footprint stops at the body's edge: 5 px in [1243,455,1246,472). Along the rim it stops at the unresolved edge: 71 px in [1230,442,1255,474).
+- Old-mark px outside fp r1: 0.
+- Disjointness of body&amp;fp, body&amp;cue, fp&amp;cue and om&amp;body is 0/0/0/0.
+
+Free disk: 107,855,872 B (MEASURED). No paint, no generator, no Git, nothing under game/. A count is not an approval, and I do not judge my own set.
+
+Files (bytes, short sha read by code):
+- UI86-4_m6_t2_body_matte_r1.png: 7,590 B, 1d411f8e…d2b13159
+- UI86-4_m6_t2_old_mark_r1.png: 1,767 B, 5bfb7a9d…ce2ca190
+- UI86-4_m6_t2_paint_fp_r1.png: 1,848 B, 45d81caa…b2d189d7
+- UI86-4_m6_t2_staying_cue_r1.png: 1,605 B, 0dda0aea…6238d558
+- UI86-4_m6_t2_unresolved_r1.png: 5,183 B, eb89315f…d1dcd2b0
+- HBA-P24-6 UI86-4.md: 7,656 B, bea62169…7fb3c7af
+- HBA-P24-6 UI86-4.tsv: 9,878 B, 9639974b…8cd5ae95
+- HBA-P24-6 UI86-4_resolved_200pct.png: 343,848 B, c63bc7d3…1f514e9a
+- hba_p24_6_run.py: 13,645 B, a7c64084…f707fbf4
+- SHA256SUMS: 841 B, 0ad3ec63…67d817d4 (it checks 9 files OK)
+[attachments named in the mail, 10: UI86-4_m6_t2_body_matte_r1.png; UI86-4_m6_t2_old_mark_r1.png; UI86-4_m6_t2_paint_fp_r1.png; UI86-4_m6_t2_staying_cue_r1.png; UI86-4_m6_t2_unresolved_r1.png; HBA-P24-6 UI86-4.md; HBA-P24-6 UI86-4.tsv; HBA-P24-6 UI86-4_resolved_200pct.png; hba_p24_6_run.py; SHA256SUMS; all under /home/user/.perplexity/attachments/11dc8c4f8c4e4de1983485233c0bab5e/] [root's note: the four "&amp;" in the line on disjointness are saved as the mail showed them; the sender most likely wrote the plain sign]

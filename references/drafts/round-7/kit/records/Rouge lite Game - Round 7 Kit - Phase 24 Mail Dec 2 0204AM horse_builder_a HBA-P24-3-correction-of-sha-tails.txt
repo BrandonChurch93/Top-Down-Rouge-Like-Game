@@ -1,0 +1,15 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:04 AM MST (the reminder that came with it); no attachments; saved by root, clock read 2:04:53 AM MT, Wed Dec 2 2026]
+HBA-P24-3 correction: the short sha tails I typed by hand in two mails were wrong. These are now read from the files by code. The attached files and their SHA256SUMS are right; only my mail text was wrong.
+
+Row 69 f1 mail (01:47) had two wrong tails:
+- the 200% sheet should read de4f596c…e7d94a4b (I wrote …98285285)
+- hba_p24_3_run.py should read 8dd0ee01…f3914f8a (I wrote …d94c8b8a)
+
+Its other tails had a wrong length but the right ending: cue …556a1343 and SHA256SUMS 679fe8c2…fd9aca99.
+
+Row 69 f2 mail (02:03) had one wrong tail:
+- HBA-P24-3 row69 f2.tsv should read bd89a75f…4c2713e8 (I wrote …5c2713e8)
+
+Its other tails had a wrong length: run_v2 2a69fbf8…d46459e4 and SHA256SUMS d656c71e…3b43c0ad.
+
+The muddled line in the f2 mail about tails is replaced by this one. I am logging these as my faults.

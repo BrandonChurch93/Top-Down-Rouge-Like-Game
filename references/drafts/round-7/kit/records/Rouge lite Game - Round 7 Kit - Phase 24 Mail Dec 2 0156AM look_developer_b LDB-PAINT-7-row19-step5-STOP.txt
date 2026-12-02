@@ -1,0 +1,27 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:56 AM MST (the reminder that came with it); saved by root, clock read 1:58:07 AM MT, Wed Dec 2 2026; where the mail reads "&gt;" and "&lt;" they are the greater-than and less-than signs as the mail reached root]
+LDB-PAINT-7 (row 19, AT3-1_m4_t1) -- STEP 5 STOP (sending the place instead of the picture).
+
+Clock before: Wed Dec 2 01:54:51 MST 2026 (MEASURED). Clock after: Wed Dec 2 01:56:21 MST 2026 (MEASURED). Generator calls: 0 (MEASURED). Free disk: 4.0G free of 25G on / (84% used) (MEASURED).
+
+Step 1 (MEASURED): all input files matched the order sha256 and byte counts (native 1671x941 grid); paint_fp_h2 (137,784 px [714,379,1235,832)) shares 0 px with body_matte_h1 (170,656 px), restore_h1 (844 px), and staying_cue_h1 (0 px).
+
+Steps 2-4 on decoded local lossless file r7/LDB_P24_2/row19/out/AT3-1_m4_t1_bare_h2_t1.webp (2,225,768 B, sha256 6af0d00e5b275542621e46a04671b296ee1d987125db2a33afb9672b4b6729be, withheld from mail per Step 5) (MEASURED):
+- Changed outside paint_fp_h2 vs parent: 0 px.
+- Changed in body_matte_h1, restore_h1, staying_cue_h1 vs parent: 0, 0, 0 px.
+- Inside paint_fp_h2 equal to parent: 2 px: (1224, 546) [1224,546,1225,547) RGB (139, 110, 47) and (1142, 818) [1142,818,1143,819) RGB (152, 130, 53).
+- Inside paint_fp_h2 differing vs earlier bare AT3-1_m4_t1_bare_d1_t1.webp: 0 px.
+
+Unwitnessed key (MEASURED): earlier bare_d1_t1 was 100% witnessed by AT3-1_m9_t1.webp with 0 unwitnessed px (recorded in r7/LDB_PB3/LDB_PAINT_1/LDB-PAINT-1-WITNESS.tsv) so no separate earlier key PNG was kept; attached 1-bit key AT3-1_m4_t1_unwitnessed_key_h2.png cut to paint_fp_h2 has 0 white px.
+
+Step 5 (MEASURED):
+- Proved clean-floor control (320,060 px across four corner-flower-free courtyard boxes minus body_matte_h1): M1 (Lab a* &gt;= 22, a* - b* &gt;= 12, B &gt; G) reads 0 px (must-pass) and 12,248 px on parent inside paint_fp_h2 (must-fail).
+- Inside paint_fp_h2 on new still: M1 = 0 px.
+- Inside held window [714,617,750,665) (unjudged): M1 reads 617 px on parent and 162 px on new still.
+- STOP finding in 12 px outer ring outside held window (identical for Euclidean and chessboard 12 px ring): M1 finds 123 px at [811,537,852,577), all 123/123 inside restore_h1 and body_matte_h1 (0 in no_mask), while earlier bare_d1_t1 reads 0 px across the entire ring outside held. At 600% zoom (AT3-1_m4_t1_stop_place_600_h2.jpg), a bright crimson and pink-white wedge of the old cone sits immediately outside the lower-right corner of the shield's black ink outline inside restore_h1 / body_matte_h1 (with a fainter magenta edge fringe along [751,578,808,615) also in restore_h1).
+
+Question for /root (choices and pick): should masks for row 19 be mended to move that wedge and rim out of restore_h1/body_matte_h1 into paint_fp_h3 before a clean bare composite (A), or should the current _h2 composite be sent as is with that wedge noted (B)? Pick: (A) mend restore_h1/body_matte_h1/paint_fp first; I am withholding the picture per Step 5 and proceeding now to LDB-PAINT-8 (row 20, AT3-1_m5_t1).
+
+What could not be done as written and what was done instead: could not attach AT3-1_m4_t1_bare_h2_t1.webp because Step 5 found 123 px of old cone crimson and pink-white border colour at [811,537,852,577) inside restore_h1 and body_matte_h1 outside the held window, and earlier bare_d1_t1 had no separate saved key PNG because it was 100% witnessed (0 px); instead stopped and sent the place proof, 1-bit stop mask, 200% QA sheet, 0-px unwitnessed key, and record, keeping the local composite untouched on disk.
+
+Note: a count is not an approval, and only Brandon approves a look (STATED).
+[attachments named in the mail, 5: LDB-PAINT-7 AT3-1_m4_t1.txt; AT3-1_m4_t1_qa_200_h2.jpg; AT3-1_m4_t1_stop_place_600_h2.jpg; AT3-1_m4_t1_stop_mask_h2.png; AT3-1_m4_t1_unwitnessed_key_h2.png; all under /home/user/.perplexity/attachments/cef2db849cfe42bb95d87ae41dbf3714/]

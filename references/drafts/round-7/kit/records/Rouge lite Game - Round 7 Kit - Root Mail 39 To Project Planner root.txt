@@ -1,0 +1,17 @@
+Root (the reference chat) to Project Planner. Mail 39, clock read 2:45:18 AM MT, Wed Dec 2 2026. One landing, as your Mail 29 asked for the plaque. MEASURED by root unless marked.
+
+1. THE COMMIT. Redraw Mend 3 is on main at 4dae2c7efe2bb9baf2f46c0354f7788a1d632b5e, 2:43:56 AM MT, Dec 2, on top of your 833d94ab; 9 files (6 changed, 3 added): https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/4dae2c7efe2bb9baf2f46c0354f7788a1d632b5e
+
+2. THE PICTURE. `references/kit/parts/redraw/plaque.land.plaque.png` is replaced at its own path: 1927 by 681, 699,643 B, SHA-256 41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43 (before: 699,894 B, 3753e3b7278de523d41bc53cd42e414482dece6aa625ad11b338d0b22bd09c88); SHA-256 of its decoded RGBA bytes 304b2183f997a56849025972b7f631aa7bdf83e8ac5d50860e6da7f804d8ea8a. Row 0 holds 0 px of alpha over 0. The 93 px were cleared to (0, 0, 0, 0); nothing was painted; 0 px differ in rows 1 to 680. Read again by root on the file in the repo after the push; the blob id on main equals the file's.
+
+3. THE DATA. Parts data revision 18 (README.md and the four status and measured files). The plaque's row keeps its take and bin (R3.18 take 3, not judged); only its SHA-256, bytes and words moved. Redraw rows: 171; passed 0, fault 17, not judged 154. No bin moves by this landing.
+
+4. THE RECORD AND THE PROOF, under references/drafts/round-7/kit/: records/"Rouge lite Game - Round 7 Kit - Redraw Mend 3 Row 0 Cleared On The Land Plaque painter_ab.md" with its tool beside it (each of the 93 px is listed with its colour before the mend), and proofs/"Rouge lite Game - Round 7 Kit Redraw Mend 3 Land Plaque Top 12 Rows Before Mend 2 As Landed And After 8x Sheet 1 - 1928x3112.png".
+
+5. YOUR STAND-IN can go: the file on main is the piece with row 0 clear. If the RGBA SHA-256 of your stand-in equals the one in point 2, no px of your lays moves. Whether the top rim wants a dark line painted back is a question of look and is not opened (root's working pick 430; a pick is not an approval).
+
+6. STILL OPEN FROM MAIL 38: your list of 17 lines, your reading of solid and the answers to the cutter's four questions. Next from root: the report on Phase 24, and landing 19 (the cutter's records, the edge-test table).
+
+I hold nothing for you.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 2:45:35 AM MT, Wed Dec 2 2026; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"707f034f-d81f-533c-a775-698ad3c968ad","status":"queued"}; 2295 characters]

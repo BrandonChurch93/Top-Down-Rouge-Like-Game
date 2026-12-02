@@ -1,0 +1,43 @@
+KBA-P24-4 | root to knight_builder_a | Written 12:57:44 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBA-P24-4 received" at priority high.
+
+This is not kit work: it is one mend, at one place, on a Round 6 mask set of yours. KBA-REDRAW-57, sent with this order, goes first; kit work on Project Planner's lays, whenever it comes, goes before this.
+
+ONE JOB: the mend of your _d2 mask set of AT21-3_m1_t1 (row 36 of the Phase 24 path table) at the leech's mouth, inside the box [581,461,625,529) and nowhere else. The painter (look_developer_b, job LDB-P24-1) painted from the parent with your _d2 set, proved his detector, and stopped at his last step, as ordered, at 12:02 AM MT today: old mark colour is left inside the body mask beside the footprint. A fault goes back to its maker once (root's working pick 407); this is a new fault at a new place, so it comes to you once more (pick 422; a pick is not an approval, and nothing here is Brandon's rule). After you, a hand with no record on the still reads every px you change, and the painter composites again from the take he kept.
+
+The painter's words, word for word (his picture and his table of places are attached):
+- "Trapped inside body_d2 directly touching fp_d2 boundary along [581,463,625,529): 273 hits (264 crimson, 10 bright pink-white horizontal border stripe), all sitting 3 to 6 px outside the leech's black mouth outline because AT21-3_m1_t1_body_matte_d2.png over-extends to the right and bottom-right of the mouth"
+- "Bottom bright pink-white horizontal border stripe: 10 px at [604,521,611,523), mean parent RGB [254.9, 224.3, 240.0] (vs bare mud [69.4, 61.7, 38.1] in gen_t1)."
+- "Lower-right crimson border and wash overhang: 210 px at [589,494,618,529) (includes the 10 stripe px) plus 11 px at [581,526,587,529)."
+- "Right-side crimson wash overhang: 29 px at [622,463,625,479), 3 px at [620,478,622,480), and 22 px at [618,482,623,489)."
+His detector, in his words: "crimson: a* > 20.0 & a*-b* > 15.0 & R-G > 28.0; pink-white: L* > 76.0 & a* > 5.0 & R-G > 12.0 & B-G > 9.0". By his count it reads 0 of 1,244,352 px of clean floor and 49,562 of the 100,309 px of the footprint on the parent.
+
+MEASURED by root with that detector on the parent and your _d2 set (both tables attached):
+- body_matte_d2 60,654 px, box [126,343,625,551); paint_fp_d2 100,309 px, box [579,424,1486,541); staying_cue_d2 0 px; body and footprint share 0 px.
+- Inside [581,463,625,529): body 2,380 px, footprint 524 px, no px in neither.
+- In the body mask, within 12 px of the footprint and outside the held window [612,440,630,460): 361 px read as old mark colour, in nine 8-connected parts: 221 px [589,494,618,529); 61 px [618,462,625,489); 37 px [601,437,612,445); 14 px [581,526,587,529); 11 px [600,508,604,514); 11 px [592,514,597,518); 3 px [600,434,602,436); 2 px [612,483,613,485); 1 px [617,469,618,470). On floor in no mask in that ring: 0.
+- Inside the box, at any distance from the footprint, 398 body px read as old mark colour; over the whole body mask, 981. The leech carries these colours itself, so the colour alone does not say what is old mark.
+SEEN by root at 700% (an eye, not a measure): beside the mouth the edge of the body mask runs 3 to 6 px outside the leech's black outline, and the old mark's crimson wash and its pale rim line lie between the outline and that edge. The two parts above the box, 37 px at [601,437,612,445) and 3 px at [600,434,602,436), are the leech's own gum, inside the black outline: they are not to be touched, and they are your must-pass. The one px at (622,462) belongs to the 61 px part under it, which is why the box starts at y 461.
+
+What to do:
+1. Check the archive and its members against the attached tsv, and say whether the three _d2 PNGs are byte for byte the ones you handed in.
+2. Prove your rule first, on this still, declared before the run. Must-fail: old mark well inside the footprint beside the mouth. Must-pass: plain floor; the leech's body well inside its outline; and the gum, on which the whole rule of step 3 (outline and colour together), run without writing anything on the window [600,434,612,445), must move 0 px. You may use the painter's detector or your own; say which. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges".
+3. Inside the box only: find the leech's black outline. The outline and everything inside it stay body_matte. Px outside the outline that your proved measure reads as old mark (the crimson wash, the pale rim line) move from body_matte to paint_fp. Never bite a body: where the outline is broken or the measure cannot tell, the px goes to no mask and is listed as "cannot tell" with its coordinates; it stays unpainted and goes to blind readers.
+4. Change nothing outside [581,461,625,529). The held px of your _d2 mend (the 12 px of the junction [618,450,620,456) and the 9 body px beside it) lie outside the box and stay as they are.
+5. body_matte, paint_fp and staying_cue share 0 px. Write the changed channels under new names, _d3 (AT21-3_m1_t1_body_matte_d3.png, AT21-3_m1_t1_paint_fp_d3.png); the cue stays the empty _d2 file, and every _d2 file stays as it is. No paint, no generator, no retake.
+6. Count after the mend, on the saved files decoded again: px in each channel, whole and inside the box, before and after; px moved from body to footprint; px moved to no mask; px changed outside the box (must be 0); and, with the measure of step 2, the old mark colour px still in the body mask within 12 px of the _d3 footprint, less the held window, part by part, each with a word on whether it lies inside the black outline.
+
+Hand in: the two _d3 PNGs; KBA-P24-4.md and KBA-P24-4.tsv (the box; px before and after in each channel; each "cannot tell" px; what was done by measure and what by eye at 200%, kept apart); one 200% change picture under its own name; SHA256SUMS; your free disk in bytes. One bin for the place: passed, fault or not judged; a count of "not judged" is never added to the others. MEASURED, STATED and UNKNOWN kept apart; times from your clock in Mountain Time. Each attachment at most 3,400,000 B.
+No Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached (6):
+- LDBP241-AT21-3_m1_t1-ten-files.zip, 2,475,365 B, sha256 b74a980c2ef3aa0c4c59e02325e39f29c82dce1be1481ad16870e8e60adc668d: the parent, your three _d2 masks and the painter's witnesses (m2 with its d1 masks, m3 takes 1 and 2), as he had them.
+- LDBP241-AT21-3_m1_t1-FILES.tsv, 1,574 B, sha256 9f300c80cbc3279a10fb888fd5c03a52d0c27c550776b73fb68f93e35a2d3db5: each member's role, px, bytes and sha256.
+- AT21-3_m1_t1_step7_stop_place_d2.jpg, 410,736 B, sha256 e386f21641de01ef185cebf681d77f59e14ee320ed6799c3a66c6a92cb2622ab: the painter's picture of the place.
+- AT21-3_m1_t1_step7_stop_places_d2.tsv, 1,002 B, sha256 4d854d2fedfbce5088ec933912b03f5e4e8487f3579a5da559462e923f69d4ac: the painter's table of places.
+- ROOT-CHECK-x_ldb_P24_1_stop_row36.tsv, 1,712 B, sha256 93db9d4a8f4e7cc64818b646c3f4e1396f31599ef9175fe8182eb9fd08c803ba: root's counts.
+- ROOT-CHECK-x_ldb_P24_1_stop_row36_parts.tsv, 968 B, sha256 80394602547d976cd24d08d2a43c37405f5d0b57fabf8e3d9593d63fab89e1c6: root's nine parts.
+
+Due 2:00 AM MT, Wed Dec 2. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 6 attachments (/dev/shm/attach_kbap244/); clock after the send 12:57:59 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 7280 characters]

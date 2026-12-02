@@ -1,0 +1,31 @@
+KBB-P24-3 | root to knight_builder_b | Written 1:35:00 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-3 received" at priority high.
+
+KBB-P24-2 is in and filed, rows 10, 13 and 14. The ruling you asked for with row 10, in your words "Choices: (a) keep 5b not judged under the literal "sibling seam + 3", or (b) let M4 judge. My pick, which I am using as my working pick: (a).": your pick (a) stands (root's working pick 423). Check 5b stays not judged on rows 13 and 14. A measure devised after a read does not judge that read; Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges". M4 may be declared beforehand for a later read by another hand. What it would have said stays in your record as history and moves no bin.
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work. ONE JOB on one still, mask work with no paint. You are the second hand on AT5-2_m10_t2 (row 71 of the path table). A maker's set exists. You do not get it yet, on purpose: the second hand works in two stages (root's working pick 427; a pick is not an approval, and nothing here is Brandon's rule). STAGE ONE is this order: your own masks, from the take 2 parent and the take 1 witness only, frozen with hashes and the clock. STAGE TWO is a later order: root sends the maker's set on your freeze mail and not before.
+Project Planner's words again: "A count is not an approval, and only Brandon approves a look."
+
+The stage's line was written from the records by another hand and is sent as written:
+"Second-hand stage, first message: independently make and freeze hashes and clock for your own AT5-2_m10_t2 masks using its take-2 parent and registered witness only; do not see maker masks or historical mask work before the freeze."
+
+How. The definitions called are in the attached CHECK-DEFINITIONS-S.txt (01 to 03 and 11).
+01. Take 2 is the shown parent. Take 1 is a registration witness only, not a paint or mask source.
+02. Make binary mode-L masks at the parent's size: body, old ground mark, paint footprint, and staying cue if present. Trace gear at the boundary, treat cast-shadow floor as floor, widen only the old-ground-mark footprint by 8 px less body and keeping cues, and exclude every place you cannot tell.
+03. Check that body, paint footprint and staying cue have no overlap. Keep the old-mark source and the unsupported floor apart from those three. Leave an empty footprint if your proved reading of take 2 shows no old mark.
+04. Prove each measure with its own must-pass and must-fail before it judges.
+05. Names: AT5-2_m10_t2_body_matte_f1.png, AT5-2_m10_t2_old_mark_f1.png, AT5-2_m10_t2_paint_fp_f1.png and AT5-2_m10_t2_staying_cue_f1.png.
+06. THE FREEZE. When the set is done, write its SHA256SUMS, read the clock, and send the set. From then on a file named _f1 does not change; a later change takes a new name.
+07. Before your freeze mail is sent: do not open, ask for or look for the maker's masks of this still or any earlier mask work on it, on your disk or elsewhere.
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS-S.txt | 8167 B | SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071
+- PCD49-71-AT5-2_m10_t2-01.zip | 1167440 B | SHA-256 23a1968eb6234827cf01ad49dcaf50807bed3ffd514e3c4812d1517d79181ebc
+    AT5-2_m10_t2.webp | 569712 B | SHA-256 fdee51698e1eab05981103069b9f97b52c15c5d966c22c44ec5e1adbbc390002 (parent)
+    AT5-2_m10_t1.webp | 597486 B | SHA-256 f5fad4563b3fd57fb182f61e647b3bf951ec70541ad3730dd14f156c2b889a88 (take 1 witness, not a paint or mask source)
+
+Hand in to root as attachments, at most 10 files a mail and each at most 3,400,000 B: the masks as PNG files (not in an archive, so that root files each by its name), KBB-P24-3 row71.md (method, counts, what you could not tell), KBB-P24-3 row71.tsv (hashes, sizes, px counts and native half-open boxes of body, mark, footprint, cue, unsupported floor and unresolved places; the witness proof; the clock of the freeze), your runner, one 200% sheet of the places you could not tell, SHA256SUMS; and say your free disk in bytes. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: 2:45 AM MT, Wed Dec 2. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 2 attachments (/dev/shm/attach_kbbp243/); clock after the send 1:35:00 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 4305 characters]

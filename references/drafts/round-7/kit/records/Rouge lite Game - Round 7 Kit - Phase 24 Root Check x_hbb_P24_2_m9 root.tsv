@@ -1,0 +1,13 @@
+measure	value	note
+body_matte: mode, size, values	L, 1672x941, [0, 255]	19610 B sha256 9f4c126d92237df1f574225635927af2aa8c56e6efe6e4f0b9df2f4c091a9a0d
+body_matte: px	256585	[0,0,1672,941)
+mark: mode, size, values	L, 1672x941, [0]	1604 B sha256 5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185
+mark: px	0	none
+cannot_tell: mode, size, values	L, 1672x941, [0, 255]	25286 B sha256 541239a58ff90d182252fad7604ebfc82beadc83d9b1b24282983bc2a630f9c4
+cannot_tell: px	50385	[0,0,1672,941)
+body_matte: px inside the priority box [736,405,1125,761)	1460	[736,405,1093,472)
+mark: px inside the priority box [736,405,1125,761)	0	none
+cannot_tell: px inside the priority box [736,405,1125,761)	249	[737,405,1096,472)
+overlaps: body and mark, body and cannot_tell, mark and cannot_tell	0, 0, 0	
+floor complement px: whole, priority box	1266382, 136775	
+clock	12:06:50 AM MT, Wed Dec 2 2026	root_p24_checks8.py m9

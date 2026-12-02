@@ -1,0 +1,41 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:49 AM MST (the reminder that came with it); saved by root, clock read 1:49:41 AM MT, Wed Dec 2 2026; where the mail reads "&lt;" it is the less-than sign as the mail reached root]
+LDA-P24-4 row 45 (AT23-6_m3_t1), read of the d1 to d2 mend, done 01:48:46 MT. Read only. I used definitions 01, 02, 03 and 11, did not use the maker's account, and did not judge the bare still. stamp.py has never been run.
+
+BIN (definition 02): FAULT (MEASURED, on proved calls).
+- Words: "body or gear left inside paint_fp_d2, and gear taken out of the footprint into no mask instead of into body_matte; plainly old ground mark taken out of the footprint."
+- Native box [687,304,733,352), 404 px, in 5 places. The largest is [687,311,733,347) with 392 px.
+- Part 1, gear still in paint_fp_d2 (paint would replace it): 106 px. The main places are [698,312,717,325) 52 px (the black ink line along the top of the toe), [707,340,720,347) 27 px (under the right of the sole) and [725,304,727,310) 7 px.
+- Part 2, gear out of the footprint into no mask: 278 px in [688,312,732,346). This is the curled toe's bronze rim and its ink line (18 bronze, 203 near-black, 57 other), and body_matte_d2 does not hold it. UNKNOWN: whether the maker listed these as held; by proof and by eye they are plainly gear.
+- Part 3, plainly old mark out of the footprint into no mask (paint would leave it): 20 px in [726,312,733,325).
+- Right in the mend: the 15 px moved into the body, [690,337,694,342), are all gear (13 bronze). The earlier reader's STATED 10 heel px [691,337,693,342) are 10 of 10 in body_matte_d2.
+- This is not a release and not an approval. Only Brandon approves a look.
+
+Changes (MEASURED):
+- body_matte: +15, -0, [690,337,694,342).
+- paint_fp: +0, -324, [688,312,733,346). Of those, 15 went into the body and 309 into no mask.
+- staying_cue: +0, -0, the same bytes.
+- 0 px changed outside [683,300,739,354).
+- body and cue share 856 px in d1 and d2; your fact is confirmed and kept out of the bin. Footprint and body share 0, footprint and cue share 0.
+
+Proof (MEASURED):
+- Detector: equal masks gave 0/0/0. Planted changes expected 10 added, 4 removed, 1 outside, and gave exactly that.
+- Register (witness AT23-6_m5_t1): (0,0), 200/200 anchors at residual 0, quiet-floor error 1.2491/255, support 1,573,352/1,573,352.
+- Attribution: k-nearest neighbours in CIELAB on this still's parent, with the rules fixed before each run.
+  - v1 FAILED its declared must-pass: held-out gear went to gear at 0.8232 and 0.8385, under 0.90. It is kept beside as read_mend_p244_v1.py and results_v1.json.
+  - v2 uses the same classifier (identical per-px output). Only gear calls may judge; floor calls never count as proved floor. Proved on fresh strips: gear to gear 0.75-0.93 (needed at least 0.50), floor to gear 0.0152 at most (needed at most 0.02).
+  - Dark px: dark floor to gear 18/696 = 0.0259 (needed at most 0.05), dark gear to gear at least 0.9556. The darkest floor is L* 6.67; the dark gear median is L* 5.49.
+  - Mark sub-split: known mark 4,921/4,921, clean floor 0/20,088, gear 0.0024.
+- Error rates carry over: up to about 2.6% of dark floor can be called gear, so a few single fault px may be floor. The main places are not single px.
+- Seen at 200% and 800% (STATED): the eye agrees with the calls. At the bottom edge, y 343-346 and x 700-715, I cannot tell ink from contact shadow by eye.
+- Outside the box: no paint_fp_d2 px lies within 6 px of the body. I saw no place there; not judged.
+
+QUESTION (one line): v1's declared gear must-pass failed (0.82 and 0.84 &lt; 0.90). Choices: (a) bin NOT JUDGED on v1, or (b) judge on v2, where only gear calls count, re-proved on fresh strips. My pick is (b), FAULT, taken as the working pick. Under (a) the bin is NOT JUDGED.
+
+sha256 (all in SHA256SUMS):
+- md ad4877e969c5ff06442466bd6cd77491642feb097ee9e146c19e7a9695df8140
+- tsv 68d03a1e5bb9f07bb183c82a07486572504e6ab33d80fc602568c0d73a55051c
+- read_mend_p244.py (v2) d06ed561469a0b3a39f374dc657feb359f3b94e3fcb5d568d6c6807b67a7ed39
+- sheet 8e611d322051f59ead6edad43dd06367505dc3f254ddb2e3d8e20c34724f2a7b
+
+Free disk: 1,324,785,664 B on /, 24,785,664 B over the line.
+[attachments named in the mail, 10: LDA-P24-4-row45.md; LDA-P24-4-row45.tsv; read_mend_p244.py; SHA256SUMS; Rouge lite Game - Round 6 AT23-6 m3 t1 Mend d1-d2 Changed Px 200pct - 874x782.png; results.json; dark_proof_p244.py; dark_proof.json; read_mend_p244_v1.py; results_v1.json; all under /home/user/.perplexity/attachments/6eb1eaed0c9044159ce38530926bd612/]

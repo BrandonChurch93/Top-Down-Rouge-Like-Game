@@ -1,0 +1,12 @@
+# root_p24_window13.py	r6/marks/inbox/x_hba_P24_5_UI86-4	UI86-4_m6_t2	f1	maker: r6/marks/inbox/x_hbb_P24_3_UI86-4	h1	pad 20	clock 3:07:04 AM MT, Wed Dec 2 2026
+window	[1205,412,1507,501)	26878 px	picture 1846x852	second hand old mark [1237,440,1477,473)	second hand footprint [1236,432,1485,481)	maker old mark [1233,441,1479,472)	maker footprint [1225,433,1487,480)
+part	channel	second hand px in window	maker px in window	in both	only second hand	only maker	differing parts in window: all	of 20 px or more	thicker than 2 px	the parts of 20 px or more or thicker than 2 px (px, box, which set holds it)
+in the window	body_matte	1007	728	430	577	298	7	1	1	850 px [1205,412,1252,477) thick second hand 577 px, maker 273 px
+in the window	old_mark	7071	7170	7009	62	161	17	2	1	151 px [1233,441,1256,472) thick maker; 37 px [1463,441,1477,467) second hand
+in the window	paint_fp	10007	11277	9936	71	1341	22	3	1	1307 px [1225,433,1480,477) thick maker; 43 px [1468,435,1484,464) second hand; 23 px [1480,468,1487,479) maker
+in the window	staying_cue	0	0	0	0	0	0	0	0	
+in the window	all four channels							6	3	6 parts of 20 px or more or thicker than 2 px, summed over the channels (a place can show in two channels)
+second hand unresolved	in the window	333	in maker body 146	in maker old mark 59	in maker footprint 72	in maker cue 0	in none of the maker four 115			
+second hand unresolved	whole picture	6338								
+second hand set, whole picture	old mark outside footprint	4	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	
+maker set, whole picture	old mark outside footprint	0	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	

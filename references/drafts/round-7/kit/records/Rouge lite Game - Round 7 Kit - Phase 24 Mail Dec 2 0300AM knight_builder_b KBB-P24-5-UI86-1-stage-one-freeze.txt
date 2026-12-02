@@ -1,0 +1,34 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:00 AM MST (the reminder that came with it); saved by root, clock read 3:02:37 AM MT, Wed Dec 2 2026]
+KBB-P24-5 UI86-1 (UI86-1_m6_t2, row 48), STAGE ONE freeze at 03:00:21 MT, Wed Dec 2. 10 files attached. Before this mail I did not open or look for the maker's masks or any earlier work on this still, and I laid none of the AT5-2 sets on it. The _f1 files will not change from here.
+
+FREEZE SHA-256, with px and native boxes:
+- body_matte_f1 2c4539cca2edcf5b287168d79f7291f4c33e3cfcc9cd3b5f5eff654b1aaf5aca, 300,668 px, (0,1,1670,941)
+- old_mark_f1 e9dfa0008b6b202a736c59c3a9b8536c61bf3f0044a7b1a3f011762e26fe7214, 8,288 px, (1140,307,1374,348)
+- paint_fp_f1 413300974bda0d9c140c786752b309a115eead576d27b79d202dd45b1dd34dca, 12,301 px, (1132,299,1382,356)
+- staying_cue_f1 9f5bea0b…a1ba, 0 px
+- unresolved_f1 88615d6a8a7314115f0f9d711d3f1b1c014cef7b1198e45a691a568ec8ad247e, 34,142 px
+- The md, tsv, runner and sheet are in SHA256SUMS.
+
+MEASURED:
+- Registration: no stretch (witness cols 0..1670). Translation (0,0), 8/8 anchors, residual 0.596 px, MAD 3.133/255. The rolled witness is found at (−3,−2).
+- Lane detector: proved. Lane px moved onto grass were found, 7546/8318. The still with its lane cleared gives 0.
+- Footprint: the lane +8 px, less body. It stops at the wolf's paw, where 260 px meet the body in box (1132,305,1155,335).
+- The witness carries the same lane (6982/8318 px). So 8,786 of the 12,301 fp px are floor the witness does not show; this is recorded in the tsv, not as a mask.
+- Masks are binary mode L at 1670×941, with all overlaps 0. Two runs give the same hashes.
+
+STATED limits:
+- Body is a colour rule plus interface rectangles and the top bar, read at 200% only near the lane.
+- Elsewhere, thin dark legs of small creatures are partly missed; the dark px beside bodies are in unresolved. A few white floor flowers are traced as body.
+- Precision away from the lane is UNKNOWN.
+
+Runner changes from KBB-P24-3 are listed in the md.
+
+QUESTION, one line: is the chevron lane (a) the old ground mark to remove or (b) a staying cue? My pick, used as my working pick, is (a).
+
+Not as written: the names use an underscore ("KBB-P24-5_UI86-1"). The sheet maker and tsv writer sit as comments inside the runner to stay within 10 files.
+
+Disk: / 361,127,936 B free; /dev/shm 4,064,714,752 B free. UI86-2 is next.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+
+[attachments named in the mail, 10: UI86-1_m6_t2_body_matte_f1.png, UI86-1_m6_t2_old_mark_f1.png, UI86-1_m6_t2_paint_fp_f1.png, UI86-1_m6_t2_staying_cue_f1.png, UI86-1_m6_t2_unresolved_f1.png, KBB-P24-5_UI86-1.md, KBB-P24-5_UI86-1.tsv, kbb_p24_5.py, KBB-P24-5_UI86-1_200pct_unresolved_1080-270-1440-380_and_1040-540-1400-650.png, SHA256SUMS; all under /home/user/.perplexity/attachments/234e963629584491b1e937c95d173721/]

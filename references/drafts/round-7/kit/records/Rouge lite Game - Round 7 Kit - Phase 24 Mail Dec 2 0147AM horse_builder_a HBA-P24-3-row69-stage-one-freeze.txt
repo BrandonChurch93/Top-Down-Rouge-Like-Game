@@ -1,0 +1,33 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:47 AM MST (the reminder that came with it); saved by root, clock read 1:47:39 AM MT, Wed Dec 2 2026]
+HBA-P24-3 row 69, AT5-2_m7_t2: stage one f1 frozen at 01:45:40 MT (clock read). Sent 01:47 MT. Before this mail I had not seen any maker masks or earlier mask work on this still. My m10 set was not used.
+
+MEASURED, all masks binary L 1671x941:
+- body_matte_f1: 97,143 px, [294,250,833,649), cd46833c…00697dd8
+- old_mark_f1: 50,952 px, [645,493,1173,617), c1fc2809…b41c2d59
+- paint_fp_f1: 57,131 px, [647,485,1181,625), d94c8b84…14af2aeb, max 8.00 px from the old mark
+- staying_cue_f1: 0 px, bc110cd8…c556a1343; no cue seen (STATED)
+- Overlaps body/fp/cue are 0/0/0. Unsupported floor in ownership masks is 0.
+- Unresolved union: 5,339 px. 0 are in fp or cue, 1,037 old-mark px are left out of the fp, and 2,655 lie in the body.
+
+Witness: t1 is 1672 wide and t2 1671. I used t1 columns 0..1670 at translation (0,0) with no stretch. Max residual 0.40 px on 8 anchors, dense max |dx| 0.80, quiet MAE 0.80/255. t1 shows a faint red strip outline, so it is not markless; I guarded it by 2 px. Each measure was proved with its must-pass and must-fail before it judged; the md and tsv have them.
+
+Said here because it departs from step 02:
+- The 2,655 unresolved px on the body's inner edge against cast shadow stay in body_matte so that the body is shielded from paint. I did not exclude them from the body.
+- cfg_m7 as sent has no "frozen" flag. I set it after this mail, and the file under that name changes then. The sent copy's hash is the one in SHA256SUMS.
+
+Free disk: 304,848,896 B.
+
+Attachments (10):
+- AT5-2_m7_t2_body_matte_f1.png: 5,868 B, cd46833c…00697dd8
+- AT5-2_m7_t2_old_mark_f1.png: 2,875 B, c1fc2809…b41c2d59
+- AT5-2_m7_t2_paint_fp_f1.png: 3,077 B, d94c8b84…14af2aeb
+- AT5-2_m7_t2_staying_cue_f1.png: 1,604 B, bc110cd8…c556a1343
+- HBA-P24-3 row69.md: 6,780 B, c44432af…85285b2c
+- HBA-P24-3 row69.tsv: 8,816 B, bbc99268…81071126
+- HBA-P24-3 row69_AT5-2_m7_t2_unresolved_200pct.png: 1,104,246 B, de4f596c…98285285
+- hba_p24_3_cfg_m7.json: 909 B, 7ea03c3d…1a535824
+- hba_p24_3_run.py: 15,014 B, 8dd0ee01…d94c8b8a
+- SHA256SUMS: 839 B, 679fe8c2…bfd9aca99
+
+Row 70 (m8) is next and due 03:15.
+[attachments named in the mail, 10: AT5-2_m7_t2_body_matte_f1.png; AT5-2_m7_t2_old_mark_f1.png; AT5-2_m7_t2_paint_fp_f1.png; AT5-2_m7_t2_staying_cue_f1.png; HBA-P24-3 row69.md; HBA-P24-3 row69.tsv; HBA-P24-3 row69_AT5-2_m7_t2_unresolved_200pct.png; hba_p24_3_cfg_m7.json; hba_p24_3_run.py; SHA256SUMS; all under /home/user/.perplexity/attachments/a1020297d43e492a9fefb9120f88e13c/]

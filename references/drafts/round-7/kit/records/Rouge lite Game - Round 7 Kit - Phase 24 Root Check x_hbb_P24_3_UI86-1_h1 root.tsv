@@ -1,0 +1,14 @@
+# root_p24_checks12.py	r6/marks/inbox/x_hbb_P24_3_UI86-1	UI86-1_m6_t2	h1	other: None	clock 1:49:07 AM MT, Wed Dec 2 2026
+part	channel	file bytes	sha256	mode	size	values	px	box	parts (8-joined)
+set	body_matte	19263	3e1b0b0e9564339c92155650be17baa65f9754332dfe59b68b23cc57227c5a34	L	1670x941	0,255	276742	[0,12,1670,941)	120
+set	old_mark	1732	52631d864945f6560a4287433ddedc213e8dcd6ccd9819d6e39fda49626605c1	L	1670x941	0,255	7486	[1144,309,1373,345)	1
+set	paint_fp	1789	6ed17b570c9cf17f974aada34130f0b3510f14c80036a0cc6324c9e84ee0dd44	L	1670x941	0,255	11530	[1136,301,1381,353)	1
+set	staying_cue	2525	d6ef91d9bb9ed73bec5ecb344c280134549411ebf276d063b97b58fed253828b	L	1670x941	0,255	1607	[357,39,1520,881)	20
+overlap	body_matte with old_mark						0	none	
+overlap	body_matte with paint_fp						0	none	
+overlap	body_matte with staying_cue						0	none	
+overlap	old_mark with paint_fp						7486	[1144,309,1373,345)	
+overlap	old_mark with staying_cue						0	none	
+overlap	paint_fp with staying_cue						0	none	
+old_mark outside paint_fp							0	none	
+paint_fp farther than 8 px from old_mark							0	none	max distance 8.00

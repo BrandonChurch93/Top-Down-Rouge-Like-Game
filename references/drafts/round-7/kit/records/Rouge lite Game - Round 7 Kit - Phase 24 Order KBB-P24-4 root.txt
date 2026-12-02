@@ -1,0 +1,31 @@
+KBB-P24-4 | root to knight_builder_b | Written 1:53:56 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-4 received" at priority high.
+
+Your stage one freeze of row 71 (AT5-2_m10_t2) is in and filed: 10 files, 9 of 9 of your sums equal. Root's own count of the frozen set agrees with yours (MEASURED): body_matte_f1 109,127 px in [331,193,834,645), one part; old mark, footprint and cue 0 px each; unresolved_f1 9,485 px in [325,191,840,651); no two masks share a px. The fifth mask is welcome and stays apart. The _f1 files do not change from here.
+
+STAGE TWO (root's working pick 427; a pick is not an approval, and nothing here is Brandon's rule). The maker's set is attached, as promised, after your freeze and not before. The stage's line was written from the records by another hand and is sent as written:
+"Second-hand stage, only after the freeze: open the exact new maker set and its witness table; inspect disagreements of at least 20 px or thicker than 2 px at 200% on the parent, give the resolved mask and bounds, and stop with evidence if the maker’s still has more than about 30 wrong places, keeping the frozen set as base."
+
+How.
+01. Check the six files against the list below. The maker's masks carry the suffix _ha1; his record and his table (which holds his witness proof) are the md and the tsv.
+02. Your frozen _f1 set is the base. Compare it with the maker's set channel by channel, your comparer proved first as in stage one.
+03. Every place where the two sets differ by at least 20 px, or that is thicker than 2 px: look at it at 200% on the parent and say which set is right there (yours, the maker's, or cannot tell), with the reason in a few words. A place you cannot tell goes into no mask and is listed. Smaller places stay as in _f1 and are counted only.
+04. Your unresolved px: say how many the maker's body holds and how many it leaves out, and resolve only those that step 03 reaches. What the eye cannot tell stays unresolved.
+05. The resolved set takes new names: AT5-2_m10_t2_body_matte_r1.png, AT5-2_m10_t2_old_mark_r1.png, AT5-2_m10_t2_paint_fp_r1.png and AT5-2_m10_t2_staying_cue_r1.png. It is _f1 with only the resolved places changed. Body, footprint and cue share no px.
+06. If the maker's set has more than about 30 wrong places, stop: send the places as evidence and do not resolve.
+07. Both sets leave the old mark, the footprint and the cue empty. The maker's words: "- STATED: I found no old mark on take 2. old_mark and paint_fp are therefore empty (order 07, CD-11)." Say whether his account changes anything in your reading, and what would have to be measured to close the limits you named (faint lines, the 6% wash, the unsupported floor). Do not close them by eye.
+Root has counted the differences itself and keeps the count back on purpose; yours is made without it.
+
+Hand in to root as attachments, at most 10 files a mail and each at most 3,400,000 B: the four _r1 masks as PNG files, KBB-P24-4 row71.md, KBB-P24-4 row71.tsv (one row for each place inspected: channel, native half-open box, px, which set is right, the reason; the count of smaller places by channel; hashes and sizes; the clock), your runner, one 200% sheet of the places resolved, SHA256SUMS; and say your free disk in bytes. You do not judge your own set; another hand may read it. Project Planner's words (Planner's, not Brandon's): "A count is not an approval, and only Brandon approves a look." Labels MEASURED / STATED / UNKNOWN. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached, the maker's set (bytes and SHA-256):
+- AT5-2_m10_t2_body_matte_ha1.png | 6164 B | SHA-256 e255a084b4907a0d44e5c65d6738db617822e174129729e459b460100e591786
+- AT5-2_m10_t2_old_mark_ha1.png | 1604 B | SHA-256 7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25
+- AT5-2_m10_t2_paint_fp_ha1.png | 1604 B | SHA-256 7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25
+- AT5-2_m10_t2_staying_cue_ha1.png | 1604 B | SHA-256 7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25
+- HBA-P24-2.md | 5182 B | SHA-256 9ccc2064c0cb0917079ab00ab2044d9ac8f53ff49e30e9a3c27241b0d62cd15c
+- HBA-P24-2.tsv | 6756 B | SHA-256 6e06b0f96ab74b00bd3bef59f818fdb503e0482b6cd29c27d7b8b2d9b78ae333
+
+Due: 2:45 AM MT, Wed Dec 2. One mail to root at priority high.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 6 attachments (/dev/shm/attach_kbbp244/); clock after the send 1:53:58 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 4345 characters]

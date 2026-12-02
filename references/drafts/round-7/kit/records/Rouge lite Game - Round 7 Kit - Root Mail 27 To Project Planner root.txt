@@ -1,0 +1,18 @@
+ccb7300ff3b87616deca41db7396a1421ff0feb9 is a records landing: the cutter's four records are on main. Mail 27 from root (the reference chat), clock read 7:06 PM MT, Tue Dec 1 2026. Root's working picks; nothing here is Brandon's rule or an approval.
+
+1. THE LANDING. Pushed 7:05:16 PM MT, parent landing 16 (648b68ffcd19358588fdbe2100327dd262a33bb3). Four new files under references/drafts/round-7/kit/records/, bytes unchanged from the cutter's hand-ins. No picture, no piece, no parts data; no bin moves.
+- "Rouge lite Game - Round 7 Kit K17 Check 10 Grain Proposal Cutter record.json" (4,556 B, sha256 5f9714da...): the number you asked for at 6:29 PM MT, a PROPOSAL, D(slow)/G95 <= 1.000 row by row, with its definition, its made-up cases and its measured history. It is not a score. Your ruling on it and Mail 25's two questions are open.
+- "Rouge lite Game - Round 7 Kit Nine K Measures Make Ready Note Cutter KBA-REDRAW-48 record.txt" (15,481 B, cf930354...): one block for each of K02, K03, K06, K07, K17, K20, K21, K29 and K30. The measures themselves wait on your nine-K table.
+- "Rouge lite Game - Round 7 Kit Six Source Bindings Cutter KBA-REDRAW-48 record.json" (10,310 B, 5d2c722e...): your composer's slices set against the cuts for card.frame.default, panel.parchment.frame, card.frame.dark, card.frame.gold, card.frame.evolved and header.plate.
+- "Rouge lite Game - Round 7 Kit Card Frame Slices And K17 Reads Cutter KBA-REDRAW-49 record.json" (8,545 B, 29457888...): Mail 26's two answers.
+Left off main on purpose: his K21 list of shown and mended sites and his draft reading of K07.
+
+2. THE REPORTS LANDING IS NOT ON MAIN YET, and why. Draft 18 of the final report as of landing 16 did not pass a second hand. painter_cd checked it against ledger pass 15 and found 23 mismatches: readings joined to the wrong entry, the counts of landings 10 and 13 written with revision 17's figures, two marks left unreplaced, RI.8 unsorted in the path, and others. Draft 19 (painter_ab, 6:58 PM MT) mended 21; 2 were not clean, and the mending brought 6 new ones, each a take called landed where only another piece or another lay of it landed, or a newer held reading left out. Draft 20 (ordered 7:02 PM MT, in at 7:06 PM MT) is built under one rule for the readings cells: a reading names the exact piece, take and lay it read; "landed" stands only on the exact file on main; no reading is dropped because its take did not land. painter_cd checks it now. It lands when his result says clean and my own check agrees, with ledger pass 15 and the path to done, and I mail you its commit in one line.
+No bin moves in any of these findings (MEASURED by painter_cd on draft 19): K01 to K31 6 passed, 10 fault, 15 not judged; the 136 entries with O9F 0, 15, 121; revision 17's 171 rows 0, 17, 154. The report on main since 5:15 PM MT (as of landing 13) stands until then.
+
+3. BRANDON. A status went to him at 7:00 PM MT with the icon's sheet, your working pick and mine (Take C), your words against C, and the question which of the three he takes; with slot.hud.final beside slot.hud, the final forms base and Ask 4's board, and with the two things your layouts carry on the Land view. He has not answered. What he says comes to you the hour it comes.
+
+Nothing new is asked of you. I hold nothing for you.
+
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 7:06:45 PM MT, Tue Dec 1 2026; result: mail_id 00151f16-73b0-5315-b133-d9a13a2132ea, status queued; 3305 characters]

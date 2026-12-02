@@ -1,0 +1,48 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:05 AM MST (the reminder that came with it); saved by root, clock read 2:06:40 AM MT, Wed Dec 2 2026; where the mail reads "&amp;" it is the ampersand as the mail reached root]
+HBA-P24-3 row 70 freeze, AT5-2_m8_t2: frozen at 02:04:36 MT (clock read). Sent 02:05 MT. Built with runner v2, the same file sent with row 69 f2. This is my own independent set: I have not opened, asked for or looked for any maker masks or earlier mask work on this still, and my m7 and m10 sets were not laid on it. Inputs: t2 391297cf…, t1 c77590a0…, zip d8aa6961… (it holds only the two takes).
+
+Masks (MEASURED), all binary L 1671x941:
+- body_matte_f1: 108,729 px, [273,168,754,624)
+- old_mark_f1: 56,153 px, [638,489,1170,617)
+- paint_fp_f1: 63,536 px, [639,481,1178,625), max 8.00 px from the old mark, ring 7,801/7,801 witnessed
+- staying_cue_f1: 0 px
+- unresolved_f1: 4,544 px, [275,170,1170,674). Of these, 1,962 are inner-edge px kept in body, 0 are in fp and 0 in cue.
+
+Overlaps: body/fp/cue 0/0/0. Old mark&amp;body 0. Unsupported floor&amp;(body|fp|cue) 0.
+
+Registration (MEASURED): max residual 0.45 px, dense |dx| 1.00, quiet MAE 0.85/255.
+
+v2 proofs (MEASURED):
+- The must-fail where v1 failed comes out FAIL as written, as on row 69. [661,548,748,562) has 728 px: body 0, unresolved 727, fp 0 (v1 fp 519). [655,546,676,553) has 112 px: body 0, unresolved 106, fp 0 (v1 fp 82). STATED: this is the near-black band under the right foot, which could be outline or contact shadow. I did not tune a threshold.
+- Shadow must-pass [440,545,490,575): 0/1,500, pass.
+- Shadow must-pass [605,505,628,520): FAIL, 6/345. This is my fault: I placed the box's corner on the leg's gold rim. I re-placed it after the result at [612,503,628,513), which gives 0/160. It was chosen after a fail, so you decide whether it counts.
+- Fill must-fail, floor between legs [577,493,645,560): v2 0/2,092, v1 2,092/2,092. Pass.
+- Fill must-pass, strip: 17,500/17,500. Pass.
+- Trace: 4/5 points in body. The miss is (720,548), a foot crevice that falls in unresolved; body-or-unresolved gives 5/5.
+
+STATED:
+- The strip's left border by the leg, [647,525,655,555), is unwitnessed because t1 has the leg there. It is held unresolved. The 8–12 px band readings (a1 7, r 16) sit there.
+- The body may hold some cast-shadow floor.
+- r over 5 off the mark gives 917 px in 42 parts. These are flowers and texture, with no strip shape.
+- There is no staying cue.
+
+UNKNOWN: whether strip lies under the foot.
+
+Records kept, not sent: masks_v1/, masks_v2a/, masks_v2b/.
+
+Free disk: 221,896,704 B.
+
+Attachments (10). Short shas are read by code:
+- AT5-2_m8_t2_body_matte_f1.png: 5,766 B, cb677dd8…a352eadc
+- AT5-2_m8_t2_old_mark_f1.png: 2,468 B, 30cffe17…a2fb590a
+- AT5-2_m8_t2_paint_fp_f1.png: 2,737 B, 7deecf6d…4760bbba
+- AT5-2_m8_t2_staying_cue_f1.png: 1,604 B, bc110cd8…556a1343
+- AT5-2_m8_t2_unresolved_f1.png: 4,525 B, 7779be77…695184a1
+- HBA-P24-3 row70.md: 5,774 B, 6e09a840…dbb5a365
+- HBA-P24-3 row70.tsv: 12,724 B, 4ec9de64…aedb978f
+- HBA-P24-3 row70_AT5-2_m8_t2_unresolved_200pct.png: 2,456,641 B, 6cb59d63…6e52c13d
+- hba_p24_3_run_v2.py: 23,746 B, 2a69fbf8…d46459e4
+- SHA256SUMS: 850 B, 0cc282b4…4fa95b6d
+
+Both freezes are in. I am waiting for STAGE TWO.
+[attachments named in the mail, 10: AT5-2_m8_t2_body_matte_f1.png; AT5-2_m8_t2_old_mark_f1.png; AT5-2_m8_t2_paint_fp_f1.png; AT5-2_m8_t2_staying_cue_f1.png; AT5-2_m8_t2_unresolved_f1.png; HBA-P24-3 row70.md; HBA-P24-3 row70.tsv; HBA-P24-3 row70_AT5-2_m8_t2_unresolved_200pct.png; hba_p24_3_run_v2.py; SHA256SUMS; all under /home/user/.perplexity/attachments/4e4e3334ec994e5285f1a245147ed3c3/]

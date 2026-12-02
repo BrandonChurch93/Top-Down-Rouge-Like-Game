@@ -1,0 +1,44 @@
+KBB-P24-6 | root to knight_builder_b | Written 3:11:57 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBB-P24-6 received" at priority high.
+
+Both freezes are in and filed: UI86-1_m6_t2 (row 48 of the path table), 10 files, 9 of 9 of your sums equal; UI86-2_m6_t2 (row 50), 10 files, 9 of 9. Root's own counts of your masks agree with yours (MEASURED). UI86-1 _f1: body 300,668 px in [0,1,1670,941); old mark 8,288 in [1140,307,1374,348); footprint 12,301 in [1132,299,1382,356), none of it farther than 8.00 px from the old mark and the whole old mark inside it; cue 0; unresolved 34,142, none of them in body, old mark or footprint. UI86-2 _f1: body 247,527 in [0,0,1448,1086); old mark 8,649 in [951,327,1230,365); footprint 13,175 in [948,320,1238,373), 8.00 px at most, the whole old mark inside it; cue 0; unresolved 32,055, none of them in body, old mark or footprint. Body, footprint and cue share no px on either still. The frozen files do not change from here.
+
+What you asked root to decide, and what root rules on your report (root's working picks 434 to 439, written into root's picks file with this order; a pick is not an approval, and nothing here is Brandon's rule):
+- Your words: "is the chevron lane (a) the old ground mark to remove or (b) a staying cue? My pick, used as my working pick, is (a)." It is (a), on both stills (pick 434). Root's pick 393 keeps these stills on the painting-back list because they carry a painted lane, and the lane is the mark that goes. Your working pick stands.
+- The names with an underscore, and the two helpers kept as comments in the runner: taken as sent. Root files each file by the name it came with.
+- The witness: you found the same lane on take 1 of both stills. It is recorded (pick 438): no take of these stills shows the floor under the lane, so take 1 serves the registration and nothing else, as the order had it, and a painter gets no floor from it. Nothing more is asked of you on that.
+- UI86-2, your words: "A 112 px body island inside the lane at (981,341,994,354) could be body or shading, so it is unresolved and in no paint mask." It stays unresolved in _f1, and stage two reads it by name (step 06).
+
+STAGE TWO (root's working pick 427). The maker's sets are attached, after your freezes and not before. The stage's line was written from the records by another hand and is sent as written:
+"Second-hand stage, only after the freeze: open the exact new maker set and its witness table; inspect disagreements of at least 20 px or thicker than 2 px at 200% on the parent, give the resolved mask and bounds, and stop with evidence if the maker’s still has more than about 30 wrong places, keeping the frozen set as base."
+Two things differ from that line on a screen still, both root's working picks:
+- The maker's set comes as its four masks only (suffix _h1). His record and his table stay with root, so that you read each place from the parent and the two sets and not from his account (pick 436).
+- A screen still is read inside the LANE WINDOW only (pick 435). Paint goes into the footprint and nowhere else, so a body px far from the lane cannot change the painted picture. The window is the smallest box that holds your old mark, your footprint, the maker's old mark and the maker's footprint, widened by 20 px on every side and cut at the picture's edge. Root's reading of it, for your check, native and half-open: UI86-1 [1112,279,1402,376); UI86-2 [927,300,1258,393). If yours differs, say so and use yours.
+
+How, one still at a time, UI86-1 first.
+01. Check the eight attached masks against the list below (bytes and SHA-256). They are binary, mode L, at the parent's size.
+02. Your frozen set is the base. Compare it with the maker's set channel by channel, your comparer proved first as in stage one (a planted px found, a pair of equal masks giving 0).
+03. Inside the window: every place where the two sets differ by at least 20 px, or that is thicker than 2 px, in any of the four channels: look at it at 200% on the parent and say which set is right there (yours, the maker's, or cannot tell), with the reason in a few words. A place you cannot tell goes into no mask and is listed. Smaller places stay as in the base and are counted only.
+04. Outside the window: count only. By channel, the number of differing places, how many of them are of 20 px or more or thicker than 2 px, and the px only in yours and only in the maker's. Nothing is resolved there and the base stands. The maker's cue channel is in this step by name: say how many places it holds, whether any lies inside the window, and in one line what the largest are by eye.
+05. Your unresolved px inside the window: say how many the maker's body, old mark and footprint each hold and how many they leave out, and resolve only those that step 03 reaches. What the eye cannot tell stays unresolved.
+06. UI86-2 only: the 112 px island at (981,341,994,354). Say what the maker's set does there and what the eye says at 200%.
+07. The footprint of the resolved set follows the words the maker had: "widen only the old-ground-mark footprint by 8 px less body and keeping cues, and exclude every place you cannot tell". So it is the resolved old mark widened by 8 px, less the resolved body, less any cue and less what you cannot tell; no px of it lies farther than 8 px from the old mark. Where the lane meets the wolf it stops at the body's edge as resolved, and you give the box.
+08. The resolved sets take new names: UI86-1_m6_t2_body_matte_r1.png, _old_mark_r1.png, _paint_fp_r1.png, _staying_cue_r1.png and, for what is still unresolved, _unresolved_r1.png, and the same five for UI86-2_m6_t2. Each is the base with only the resolved places changed, and the footprint as the step before this one has it. Body, footprint and cue share no px.
+09. If the maker's set has more than about 30 wrong places inside the window of a still, stop on that still: send the places as evidence and do not resolve it.
+Root has counted the differences itself and keeps the count back on purpose; yours is made without it.
+
+Hand in to root as attachments, one mail for each still, at most 10 files a mail and each at most 3,400,000 B: the five _r1 masks as PNG files (not in an archive), "KBB-P24-6_UI86-1.md" and "KBB-P24-6_UI86-1.tsv" and "KBB-P24-6_UI86-2.md" and "KBB-P24-6_UI86-2.tsv" (one row for each place inspected: channel, native half-open box, px, which set is right, the reason; the count of smaller places by channel; the counts of step 04; your window; hashes and sizes; the clock), your runner, one 200% sheet of the places resolved, SHA256SUMS; and say your free disk in bytes. You do not judge your own set; another hand may read it. Project Planner's words (Planner's, not Brandon's): "A count is not an approval, and only Brandon approves a look." Labels MEASURED / STATED / UNKNOWN. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached, the maker's masks (8 files; bytes and SHA-256):
+- UI86-1_m6_t2_body_matte_h1.png | 19,263 B | SHA-256 3e1b0b0e9564339c92155650be17baa65f9754332dfe59b68b23cc57227c5a34
+- UI86-1_m6_t2_old_mark_h1.png | 1,732 B | SHA-256 52631d864945f6560a4287433ddedc213e8dcd6ccd9819d6e39fda49626605c1
+- UI86-1_m6_t2_paint_fp_h1.png | 1,789 B | SHA-256 6ed17b570c9cf17f974aada34130f0b3510f14c80036a0cc6324c9e84ee0dd44
+- UI86-1_m6_t2_staying_cue_h1.png | 2,525 B | SHA-256 d6ef91d9bb9ed73bec5ecb344c280134549411ebf276d063b97b58fed253828b
+- UI86-2_m6_t2_body_matte_h1.png | 16,939 B | SHA-256 c2c14514942c0a45e864e579dcd94224c5a686d1141daf78cd18c7ef0a125b72
+- UI86-2_m6_t2_old_mark_h1.png | 1,771 B | SHA-256 4752460e5a3c0a950094fa44115d5cf5d8fbc4904076a6b88bdfcd8511b2ac57
+- UI86-2_m6_t2_paint_fp_h1.png | 1,848 B | SHA-256 335f50cdc01950b8848841f91385bad2f310fad8d0cb3420bf4e181a7ec157ed
+- UI86-2_m6_t2_staying_cue_h1.png | 2,098 B | SHA-256 16efac13372248291b8c304c306ed2b68a8e3dd1dbbda633d7da51fcc9b0f904
+
+Due: UI86-1 by 3:55 AM MT, Wed Dec 2 and UI86-2 by 4:30 AM MT, Wed Dec 2. One mail to root at priority high for each still.
+
+[sent by root with message_agent to /root/knight_builder_b at priority high, with 8 attachments (/dev/shm/attach_kbbp246/); clock after the send 3:12:09 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_b","delivered":true}; 8058 characters]

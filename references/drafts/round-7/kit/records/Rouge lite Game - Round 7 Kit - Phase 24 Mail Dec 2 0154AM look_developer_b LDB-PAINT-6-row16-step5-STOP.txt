@@ -1,0 +1,27 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:54 AM MST (the reminder that came with it); saved by root, clock read 1:54:52 AM MT, Wed Dec 2 2026; where the mail reads "&gt;" and "&lt;" they are the greater-than and less-than signs as the mail reached root]
+LDB-PAINT-6 (row 16, AT3-1_m1_t1) -- STEP 5 STOP (sending the place instead of the picture).
+
+Clock before: Wed Dec 2 01:47:22 MST 2026 (MEASURED). Clock after: Wed Dec 2 01:53:31 MST 2026 (MEASURED). Generator calls: 0 (MEASURED). Free disk: 4.0G free of 25G on / (84% used) (MEASURED).
+
+Step 1 (MEASURED): all input files matched the order sha256 and byte counts; paint_fp_h2 (140,280 px [715,379,1236,833)) shares 0 px with body_matte_h1 (154,862 px), restore_h1 (1,839 px), and staying_cue_h1 (0 px).
+
+Steps 2-4 on decoded local lossless file r7/LDB_P24_2/row16/out/AT3-1_m1_t1_bare_h2_t1.webp (2,349,638 B, sha256 1eb3130b6a697a0321ae3be33703cbd9a150d7021ff04d66c36ce3d3e5ca1c6f, withheld from mail per Step 5) (MEASURED):
+- Changed outside paint_fp_h2 vs parent: 0 px.
+- Changed in body_matte_h1, restore_h1, staying_cue_h1 vs parent: 0, 0, 0 px.
+- Inside paint_fp_h2 equal to parent: 1 px at (751, 682) [751,682,752,683), RGB (148, 123, 24).
+- Inside paint_fp_h2 differing vs earlier bare AT3-1_m1_t1_bare_d1_t1.webp: 0 px.
+
+Unwitnessed key (MEASURED): earlier bare_d1_t1 was 100% witnessed by AT3-1_m9_t1.webp with 0 unwitnessed px (recorded in r7/LDB_PB3/LDB_PAINT_1/LDB-PAINT-1-WITNESS.tsv) so no separate earlier key PNG was kept; attached 1-bit key AT3-1_m1_t1_unwitnessed_key_h2.png cut to paint_fp_h2 has 0 white px.
+
+Step 5 (MEASURED):
+- Proved clean-floor control (335,400 px across four corner-flower-free courtyard boxes): M1 (Lab a* &gt;= 22, a* - b* &gt;= 12, B &gt; G) reads 0 px (must-pass) and 13,686 px on parent inside paint_fp_h2 (must-fail); M2 (M1 or bright pink-white cone border L* &gt;= 75, a* &gt;= 3, b* &lt;= 6, R &gt;= G + 8, B &gt;= G - 2) reads 0 px on clean floor (must-pass) and 15,119 px on parent inside paint_fp_h2 (must-fail).
+- Inside paint_fp_h2 on new still: M1 = 0 px, M2 = 0 px.
+- Inside held window [713,605,751,665) (unjudged): M1 reads 802 px on parent and 16 px on new still; M2 reads 960 px on parent and 16 px on new still.
+- STOP finding in 12 px outer ring outside held window (identical for Euclidean and chessboard 12 px ring): M1 finds 16 px and M2 finds 24 px at [760,572,800,601), all 24/24 inside restore_h1 and body_matte_h1 (0 in no_mask), while earlier bare_d1_t1 reads 0 px across the entire ring outside held. At 600% zoom (AT3-1_m1_t1_stop_place_600_h2.jpg), a continuous 1-2 px bright white-pink and magenta-crimson stripe of the old cone border runs along [757,572,800,602) immediately outside the shield's black ink outline because restore_h1 / body_matte_h1 over-reached 1-2 px past the shield rim.
+
+Question for /root (choices and pick): should masks for row 16 be mended to move those ~24-50 rim px out of restore_h1/body_matte_h1 into paint_fp_h3 before a clean bare composite (A), or should the current _h2 composite be sent as is with that rim noted (B)? Pick: (A) mend restore_h1/body_matte_h1/paint_fp first; I am withholding the picture per Step 5 and proceeding now to LDB-PAINT-7 (row 19, AT3-1_m4_t1).
+
+What could not be done as written and what was done instead: could not attach AT3-1_m1_t1_bare_h2_t1.webp because Step 5 found 24 px of old cone rim colour at [760,572,800,601) inside restore_h1 and body_matte_h1 outside the held window, and earlier bare_d1_t1 had no separate saved key PNG because it was 100% witnessed (0 px); instead stopped and sent the place proof, 1-bit stop mask, 200% QA sheet, 0-px unwitnessed key, and record, keeping the local composite untouched on disk.
+
+Note: a count is not an approval, and only Brandon approves a look (STATED).
+[attachments named in the mail, 5: LDB-PAINT-6 AT3-1_m1_t1.txt; AT3-1_m1_t1_qa_200_h2.jpg; AT3-1_m1_t1_stop_place_600_h2.jpg; AT3-1_m1_t1_stop_mask_h2.png; AT3-1_m1_t1_unwitnessed_key_h2.png; all under /home/user/.perplexity/attachments/37ed77bfa4124f638a72790ef403326e/]

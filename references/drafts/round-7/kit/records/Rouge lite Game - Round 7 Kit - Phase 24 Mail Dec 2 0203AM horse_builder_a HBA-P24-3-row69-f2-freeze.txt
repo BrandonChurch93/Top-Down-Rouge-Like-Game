@@ -1,0 +1,39 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:03 AM MST (the reminder that came with it); saved by root, clock read 2:04:53 AM MT, Wed Dec 2 2026; where the mail reads "&amp;" it is the ampersand as the mail reached root]
+HBA-P24-3 row 69 f2 freeze, AT5-2_m7_t2: frozen at 02:02:18 MT (clock read). Sent 02:03 MT. This is still my own independent set: I have not opened, asked for or looked for the maker's set of row 69 or any earlier mask work on it, and my m10 set was not used. The f1 files are unchanged.
+
+Masks (MEASURED), all binary L 1671x941:
+- body_matte_f2: 98,807 px, [294,249,836,650), 613a0aa8…7f2bc2a3
+- old_mark_f2: 49,600 px, [659,493,1173,617), 4deb6c82…fac2d9cd
+- paint_fp_f2: 56,003 px, [661,485,1181,625), 425f8d91…3bbb2e1d, max 8.00 px from the old mark
+- staying_cue_f2: 0 px, bc110cd8…556a1343
+- unresolved_f2: 5,026 px, [307,444,1185,674), 9602dfb5…825813fe. It holds the whole unresolved union, including the 2,190 inner-edge px that stay in body.
+- Overlaps: body/fp/cue 0/0/0. Unresolved&amp;fp 0. Old mark&amp;body 0. Unsupported floor&amp;(body|fp|cue) 0.
+
+v2 proofs on this still (MEASURED), per your item 3:
+- Must-fail where v1 failed, near-black px in [758,549,799,576) and [805,569,826,587) coming out as body: FAIL as written. Of 508 px, 0 are in body and all 508 are in unresolved. 0 are in the footprint; v1 had 406 there. STATED, by eye at 1000%: the run holds the claw's black outline (L* 0–3) and the contact shadow under it (L* 5–10) as one piece. I could not split them with a proved measure, so I did not tune a threshold to pass. You decide whether that stands.
+- Must-pass, plain cast-shadow floor: [385,545,415,575) has body 0/900 and [505,580,545,600) has body 0/800. Pass. Both boxes are 7 to 11 px from the body.
+- Fill must-pass: the strip with its white lines is whole in the old mark, 10,500/10,500.
+- Fill must-fail: there is no clean between-legs floor box on m7. It is proved on m8 (row 70): v1 2,092 of 2,092, v2 0.
+- Rim fill added 1,664 body px. STATED: they are the spikes and rim inside the gold rim.
+
+Said here:
+- STATED: under the body between the legs, the trace runs below the gold rim through cast shadow, so the body matte holds some shadow floor there. It errs toward body and is 60 px or more from the strip.
+- The two-mask rule set changed the file count. The config is now embedded in hba_p24_3_run_v2.py, so it is one file; the sent cfg_m7 stays as sent. The flagged copy is now hba_p24_3_cfg_m7_f1_frozen.json.
+- Short sha tails in my 01:47 mail were 9 characters for two files, c556a1343 and b41c2d59 style mixed. The tails in this mail are 8.
+
+Free disk: 227,201,024 B.
+
+Attachments (10):
+- AT5-2_m7_t2_body_matte_f2.png: 5,726 B, 613a0aa8…7f2bc2a3
+- AT5-2_m7_t2_old_mark_f2.png: 2,635 B, 4deb6c82…fac2d9cd
+- AT5-2_m7_t2_paint_fp_f2.png: 2,884 B, 425f8d91…3bbb2e1d
+- AT5-2_m7_t2_staying_cue_f2.png: 1,604 B, bc110cd8…556a1343
+- AT5-2_m7_t2_unresolved_f2.png: 4,554 B, 9602dfb5…825813fe
+- HBA-P24-3 row69 f2.md: 6,277 B, 0178ca0d…5f92361c
+- HBA-P24-3 row69 f2.tsv: 11,716 B, bd89a75f…5c2713e8
+- HBA-P24-3 row69_AT5-2_m7_t2_unresolved_f2_200pct.png: 1,098,048 B, 71903a6d…63bfb6bf
+- hba_p24_3_run_v2.py: 23,746 B, 2a69fbf8…ad46459e4
+- SHA256SUMS: 859 B, d656c71e…b43c0ad
+
+Row 70 is next, before 03:15.
+[attachments named in the mail, 10: AT5-2_m7_t2_body_matte_f2.png; AT5-2_m7_t2_old_mark_f2.png; AT5-2_m7_t2_paint_fp_f2.png; AT5-2_m7_t2_staying_cue_f2.png; AT5-2_m7_t2_unresolved_f2.png; HBA-P24-3 row69 f2.md; HBA-P24-3 row69 f2.tsv; HBA-P24-3 row69_AT5-2_m7_t2_unresolved_f2_200pct.png; hba_p24_3_run_v2.py; SHA256SUMS; all under /home/user/.perplexity/attachments/868a86f09d27473cb214aaaa2e785abc/]

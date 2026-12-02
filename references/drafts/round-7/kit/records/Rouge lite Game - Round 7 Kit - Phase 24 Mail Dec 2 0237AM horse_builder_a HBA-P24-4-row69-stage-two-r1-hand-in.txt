@@ -1,0 +1,56 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:37 AM MST (the reminder that came with it); saved by root, clock read 2:39:04 AM MT, Wed Dec 2 2026]
+HBA-P24-4 row 69 (AT5-2_m7_t2), stage two. Packed at 02:37:35 MT (clock read).
+
+Inputs (MEASURED): the zip matches your list (677,772 B, d080e53e…3a31b40e). All 7 members match in bytes and SHA-256, all stored. The parent is the same file the maker lists. The base is my frozen _f2 set, and its 4 hashes match the freeze file.
+
+Comparer (MEASURED), proved first. Identical masks give 0 places. Planted shapes: a 20 px block and a 3x3 block read big; a 19 px line and an 18 px 2-thick band read small. A place is an 8-connected part of base XOR maker in one channel. It is big at 20 px or more, or if it holds a 3x3 square.
+- Body: 38 big places; 168 small (561 px).
+- Old mark: 5 big; 33 small (168 px).
+- Footprint: 18 big; 24 small (102 px).
+- Cue: 0.
+- Small places stay as in the base.
+
+The 61 big places (STATED, eye at 200–500% on the parent):
+- Maker's set right at 43. These are 26 places of dark outer line outside the gold rim (my trace stopped at the gold), body place 47 (507 px of textured cast-shadow floor that my body held), 2 gold rims, old-mark places 1 and 38 (the 1–2 px past the strip's dark edge are floor colour; mine took a faint tint), footprint places 1 and 28 that follow them, and 8 footprint places of red strip px at the rim that I had held as a rim band.
+- My set right at 10. These are 2 body spurs of the maker's into floor (places 29 and 44), 6 places of red strip in or beside the leg shadow that he left out (old mark 14 and 25; footprint 9, 12, 16 and 25), and 2 footprint places of unsupported floor that I kept out by the P24-3 step 03 rule (2 and 27; rule calls, not eye calls).
+- Cannot tell at 10, all near-black or deep shadow at the claw or foot underside or between the legs: body 48, 114, 77, 141, 161, 199 and 200; old mark 30; footprint 13 and 19. They go into no mask.
+
+Step 07: the maker's set is wrong at 10 places, counted by channel (2 of them by rule). That is under about 30, so I resolved the row.
+
+r1 (MEASURED). Short shas are read by code:
+- body 99,919 px, [294,248,836,650): +1,681 / −569 vs base
+- old mark 46,892 px, [659,496,1171,614): −2,708, of which 22 px left because gold rim place 65 is now body
+- footprint 53,779 px, [660,488,1179,622): +235 / −2,459, at most 8.00 px from the r1 old mark
+- cue 0
+- unresolved_r1 (extra; you did not ask for it): 5,233 px
+
+Checks (MEASURED):
+- Body&amp;fp, body&amp;cue and fp&amp;cue are 0/0/0, and old mark&amp;body is 0.
+- Footprint&amp;unsupported is 0; the rule removed 135 unsupported px of footprint place 1. Footprint&amp;unresolved is 0.
+
+Step 04 (MEASURED): of my 5,026 unresolved px, the maker holds 2,731 in body, 323 in the old mark, 328 in the footprint and 0 in the cue. He leaves 1,967 out of all four. Step 03 resolved 498 of them.
+
+The failed must-fail boxes:
+- [758,549,799,576): of my 501 unresolved px, the maker has 214 in body and 61 in the footprint. STATED by eye: there is a black outline along the claw underside with a maroon shadow below. His body edge runs through the px I read as L* 5–10, and I still cannot split outline from shadow, so those places stay cannot tell. In r1 the box holds body 542, footprint 126 and unresolved 535.
+- [805,569,826,587): of my 213 unresolved px, the maker has 94 in body and 2 in the footprint. It is the same reading by eye, and it stays cannot tell. In r1 the box holds body 125, footprint 18 and unresolved 287.
+
+Step 05: the 803 old-mark px outside my footprint fall in 2 parts.
+- STATED: the strip runs in the rim bands, and the step 03 maker places put 103 and 127 px of them into the footprint.
+- MEASURED: under the claws the hue cannot be read. 379 old-mark px remain outside the r1 footprint, all of them in r1 unresolved.
+
+Free disk: 188,674,048 B.
+
+Attachments (10). Short shas are read by code:
+- AT5-2_m7_t2_body_matte_r1.png: 4,411 B, 3b7090de…707da80a
+- AT5-2_m7_t2_old_mark_r1.png: 2,319 B, a53ca985…5bcea04f
+- AT5-2_m7_t2_paint_fp_r1.png: 2,448 B, ab73a9a8…aa66656f
+- AT5-2_m7_t2_staying_cue_r1.png: 1,604 B, 9ce2d1c4…074c4c1c
+- AT5-2_m7_t2_unresolved_r1.png: 4,015 B, 5c40e5a7…361e3358
+- HBA-P24-4 row69.md: 8,172 B, 5ed0c895…16143e07
+- HBA-P24-4 row69.tsv: 20,657 B, 97d5a3d7…66e31285
+- HBA-P24-4 row69_AT5-2_m7_t2_resolved_200pct.png: 1,902,816 B, d3cda3a6…38d7a49a
+- hba_p24_4_run_bundle.py: 24,222 B, f2c4b3ed…dca3cd87. The comparer and my decisions are embedded; run it as `python3 hba_p24_4_run_bundle.py m7`.
+- SHA256SUMS: 852 B, f5236811…2bcf142f
+
+I do not judge my own set. Row 70 is next, before 03:40.
+[attachments named in the mail, 10: AT5-2_m7_t2_body_matte_r1.png; AT5-2_m7_t2_old_mark_r1.png; AT5-2_m7_t2_paint_fp_r1.png; AT5-2_m7_t2_staying_cue_r1.png; AT5-2_m7_t2_unresolved_r1.png; HBA-P24-4 row69.md; HBA-P24-4 row69.tsv; HBA-P24-4 row69_AT5-2_m7_t2_resolved_200pct.png; hba_p24_4_run_bundle.py; SHA256SUMS; all under /home/user/.perplexity/attachments/287aa67311ea4333b93d5fdbc01a282a/]

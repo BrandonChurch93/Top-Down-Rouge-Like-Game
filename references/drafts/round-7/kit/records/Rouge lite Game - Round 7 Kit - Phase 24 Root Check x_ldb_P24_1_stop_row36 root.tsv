@@ -1,0 +1,25 @@
+measure	value	note
+input AT21-3_m1_t1.webp	665054 B	sha256 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54
+input AT21-3_m1_t1_body_matte_d2.png	3103 B	sha256 e41c1e25de7d09371eea13adaaf4641f42058af631edf794077b1e3343fc84b2
+input AT21-3_m1_t1_paint_fp_d2.png	1967 B	sha256 f75c705e41f72a11e25d8e6a4ccc5937bafd7442e6050cd27fd6d6673cfda12a
+body_d2 px	60654	[126,343,625,551)
+fp_d2 px	100309	[579,424,1486,541)
+body and fp overlap px	0	
+detector on the parent inside fp_d2 (must-fail)	51743	crimson 48603, pink-white 3555
+ring 12 px outside fp_d2 less the held window [612,440,630,460): px	24448	
+ring 12: detector hits on floor in no mask	0	none
+ring 12: detector hits inside body_d2	361	[581,434,625,529); crimson 352, pink-white 10
+ring 12: of those, inside [581,463,625,529)	320	the place look_developer_b sent
+ring 12: of those, outside [581,463,625,529)	41	[600,434,623,463)
+ring 12: hit component 1 (8-connected)	221	[589,494,618,529)
+ring 12: hit component 2 (8-connected)	61	[618,462,625,489)
+ring 12: hit component 3 (8-connected)	37	[601,437,612,445)
+ring 12: hit component 4 (8-connected)	14	[581,526,587,529)
+ring 12: hit component 5 (8-connected)	11	[600,508,604,514)
+ring 12: hit component 6 (8-connected)	11	[592,514,597,518)
+ring 12: hit component 7 (8-connected)	3	[600,434,602,436)
+ring 12: hit component 8 (8-connected)	2	[612,483,613,485)
+pink-white hits in body, mean parent RGB	254.9 224.3 240.0	[604,521,611,523)
+detector hits anywhere inside body_d2 (the leech itself may carry these colours)	981	[371,431,625,529)
+depth of the ring hits inside body_d2 from the body edge, px	min 1.0, median 3.0, max 11.7	
+clock	12:06:14 AM MT, Wed Dec 2 2026	root_p24_checks8.py row36stop

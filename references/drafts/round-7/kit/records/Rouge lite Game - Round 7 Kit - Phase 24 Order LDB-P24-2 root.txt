@@ -1,0 +1,46 @@
+LDB-P24-2 | root to look_developer_b | Written 1:46:10 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-2 received" at priority high.
+
+Your stop on LDB-P24-1 (row 36, AT21-3_m1_t1) is filed, and your choice (A) stands (root's working pick 422; a pick is not an approval, and nothing here is Brandon's rule). The mask set went back to its maker, who mended it inside [581,461,625,529) as _d3, and a hand with no record on the still is reading the changed px now. If that read passes, the composite from your kept take comes to you as its own order, with the _d3 masks and no new call. Keep the take as it is: r7/LDB_P24_1/gen_takes/AT21-3_m1_t1_gen_t1.png (1672x941, 3,249,045 B, sha256 7305879af2b474ba6d7bfc4344b854cec1bf560e867eecc7ebda3199dc4c2953). Your (B) is not taken.
+
+THREE JOBS, one after the other (LDB-PAINT-6, 7 and 8): a new bare still of AT3-1_m1_t1 (row 16 of the Phase 24 path table), AT3-1_m4_t1 (row 19) and AT3-1_m5_t1 (row 20), each put together from its parent and your own earlier bare still, with no generator call. Round 6 work on the attack strips, not kit work. Paint only; you do not cut and you do not push.
+Why. A second hand found a fault at the boot on each earlier bare still. The masks went back to their maker once; he mended one channel, the footprint, as _h2, and a third hand read the changed px: not judged on all three, none of the added px on body, cue or restore (root's working pick 421). MEASURED by root on your earlier bare stills against their parents (table attached): px changed outside the _h2 footprint: 2,146 on row 16, 1,192 on row 19 and 196 on row 20; 1,839 and 844 of them lie in the body mask. So each still is owed again from its parent.
+
+DO, for each still
+1. Check the files against the list below. Confirm that paint_fp_h2 shares 0 px with body_matte_h1, restore_h1 and staying_cue_h1.
+2. Start from the PARENT. Inside paint_fp_h2, and nowhere else, copy the px of your earlier bare still: same grid, no registration, no resampling. Outside paint_fp_h2 every px stays the parent's. No generator call, no witness copy, no retouch. Do not widen the footprint and do not put a held place back.
+3. Save lossless as AT3-1_m1_t1_bare_h2_t1.webp, AT3-1_m4_t1_bare_h2_t1.webp and AT3-1_m5_t1_bare_h2_t1.webp. Never write over a parent or an earlier take.
+4. Count on the saved file, decoded again. Against the PARENT: px changed outside paint_fp_h2 (must be 0); px changed in body_matte_h1, in restore_h1 and in staying_cue_h1 (0 each); px inside paint_fp_h2 that equal the parent (root reads 1 px at [751,682,752,683), 2 px in [1142,546,1225,819) and 4 px in [910,627,1229,772) on the earlier stills; say where they are and what colour). Against your earlier bare still: px that differ inside paint_fp_h2 (must be 0).
+5. Your own look for old mark colour, inside the footprint and in the 12 px ring outside it, the measure proved first: must-fail on the parent's mark, must-pass on clean floor. One window on each still is held: the px there that no hand could tell are in no mask, stay unpainted, and old mark may remain there: row 16 [713,605,751,665) (307 px in no mask that your earlier still had changed), row 19 [714,617,750,665) (348 px), row 20 [714,634,780,663) (196 px). Say what your measure reads in the window, on the parent and on the new still, and do not judge it. If the measure finds old mark colour anywhere else on the new still, stop and send the place instead of the picture.
+
+SEND BACK, one mail for each still as it is done (attachments, each at most 3,400,000 B, at most 10 a message)
+- the new bare still and its sha256;
+- the counts of step 4, MEASURED;
+- what step 5 read, and where;
+- the 1-bit key of the part no witness showed, from your earlier still, cut to paint_fp_h2 (AT3-1_m1_t1_unwitnessed_key_h2.png and so on), with its px; if you no longer hold the earlier key, say so;
+- one before and after sheet at 200% over the held window and the boot (AT3-1_m1_t1_qa_200_h2.jpg and so on);
+- one record, "LDB-PAINT-6 AT3-1_m1_t1.txt", "LDB-PAINT-7 AT3-1_m4_t1.txt", "LDB-PAINT-8 AT3-1_m5_t1.txt": the above, the clock before and after, generator calls made (0), and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it. A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (10 files; bytes and SHA-256):
+- row 16, AT3-1_m1_t1: PCD49-16-AT3-1_m1_t1-01.zip | 3015488 B | SHA-256 d5afbe665f7c3961b14c0ca88365e10f3c008f47532060e8d7dd99ca9c734edc
+    AT3-1_m1_t1.webp (PARENT) | 666388 B | SHA-256 082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480
+    AT3-1_m1_t1_bare_d1_t1.webp (your earlier bare still) | 2348840 B | SHA-256 3d37000e79b6f216d72cfd4563d1b1b4ae9309e165c54dc7ff94d171ed23f2cb
+  PCD49-16-AT3-1_m1_t1-02.zip | 577480 B | SHA-256 8792bf5276cf1c95ca9cfc69754e9304e3d7378f7f60e8d8a193718b112dcb83 (the five _h1 masks: body_matte, paint_add, paint_fp, restore, staying_cue; and AT3-1_m9_t1.webp, which this job does not use)
+  AT3-1_m1_t1_paint_fp_h2.png (the mended footprint, 140,280 px) | 3619 B | SHA-256 7975f766ea00c4c9930055538b2f29fab2c482564e521d09736ae87250fa3082
+- row 19, AT3-1_m4_t1: PCD49-19-AT3-1_m4_t1-01.zip | 2794082 B | SHA-256 4c7e381af7b71d850e9c13556c04c0e39107b9e27199ff45a0041367ad0e0cde
+    AT3-1_m4_t1.webp (PARENT) | 568786 B | SHA-256 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982
+    AT3-1_m4_t1_bare_d1_t1.webp (your earlier bare still) | 2225036 B | SHA-256 8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b
+  PCD49-19-AT3-1_m4_t1-02.zip | 578245 B | SHA-256 ffd974045d6992912810cc64420e9b001e3eb11bc123bbdf14e06b6c7c2c6bc2 (the five _h1 masks: body_matte, paint_add, paint_fp, restore, staying_cue; and AT3-1_m9_t1.webp, which this job does not use)
+  AT3-1_m4_t1_paint_fp_h2.png (the mended footprint, 137,784 px) | 3641 B | SHA-256 94f33d323e1031d07f55fde9ebae93de78d217b53ab4124e219d03f4cb26fda8
+- row 20, AT3-1_m5_t1: PCD49-20-AT3-1_m5_t1-01.zip | 2843276 B | SHA-256 63c0bee6879a0defbae694cf1d891cb013ff8c074bd88307dd769be755ca69a9
+    AT3-1_m5_t1.webp (PARENT) | 583918 B | SHA-256 57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70
+    AT3-1_m5_t1_bare_d2_t1.webp (your earlier bare still) | 2259098 B | SHA-256 e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a
+  PCD49-20-AT3-1_m5_t1-02.zip | 578309 B | SHA-256 2bd9f5ea03ceb41f91bbe03963b2a0a66915850351c823aa2257751025bf4b0a (the five _h1 masks: body_matte, paint_add, paint_fp, restore, staying_cue; and AT3-1_m9_t1.webp, which this job does not use)
+  AT3-1_m5_t1_paint_fp_h2.png (the mended footprint, 128,643 px) | 3637 B | SHA-256 f22e0a6fe3e89286c9aeef982aa90181d7de221b39356c981814a151328846d7
+- ROOT-CHECK-bare_vs_h2_rows16_19_20.tsv | 3337 B | SHA-256 90edb6a574aaf588f59a27646e85dcaf9f76feebd8cff684e86435a03b3d3e9d (root's counts)
+
+Due: row 16 by 2:25 AM MT, Wed Dec 2, row 19 by 2:45 AM MT, Wed Dec 2 and row 20 by 3:05 AM MT, Wed Dec 2.
+
+[sent by root with message_agent to /root/look_developer_b at priority high, with 10 attachments (/dev/shm/attach_ldbp242/); clock after the send 1:46:43 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 7174 characters]

@@ -1,0 +1,18 @@
+measure	value	note
+body_matte: d1 px, d2 px	63526, 63541	d2 3573 B sha256 f587a12d23cfdc6aa0c7548d227416df0fe45c0fc1193e4d8601cf1af6425650
+body_matte: added	15	[690,337,694,342)
+body_matte: removed	0	none
+body_matte: changed px outside [683,300,739,354)	0	the order allowed none
+paint_fp: d1 px, d2 px	33486, 33162	d2 2012 B sha256 5548486a912748e5191de3a98046fd5fa73f892b643e769f46642637f8ea2dc2
+paint_fp: added	0	none
+paint_fp: removed	324	[688,312,733,346)
+paint_fp: changed px outside [683,300,739,354)	0	the order allowed none
+staying_cue: d1 px, d2 px	6548, 6548	d2 3815 B sha256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+staying_cue: added	0	none
+staying_cue: removed	0	none
+staying_cue: changed px outside [683,300,739,354)	0	the order allowed none
+paint_fp px removed that went to body_matte	15	
+paint_fp px removed that are in no d2 mask (held)	309	[688,312,733,346)
+d2 overlaps: body and fp, body and cue, fp and cue	0, 856, 0	
+the reader's fault place [691,337,693,342): px in fp d1, fp d2, body d2, no d2 mask	10, 0, 10, 0	10 px named by the reader
+clock	12:06:49 AM MT, Wed Dec 2 2026	root_p24_checks8.py row45

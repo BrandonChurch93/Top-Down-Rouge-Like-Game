@@ -1,0 +1,12 @@
+# root_p24_window13.py	r6/marks/inbox/x_kbb_P24_5_UI86-1	UI86-1_m6_t2	f1	maker: r6/marks/inbox/x_hbb_P24_3_UI86-1	h1	pad 20	clock 3:07:02 AM MT, Wed Dec 2 2026
+window	[1112,279,1402,376)	28130 px	picture 1670x941	second hand old mark [1140,307,1374,348)	second hand footprint [1132,299,1382,356)	maker old mark [1144,309,1373,345)	maker footprint [1136,301,1381,353)
+part	channel	second hand px in window	maker px in window	in both	only second hand	only maker	differing parts in window: all	of 20 px or more	thicker than 2 px	the parts of 20 px or more or thicker than 2 px (px, box, which set holds it)
+in the window	body_matte	1800	1583	1498	302	85	17	4	5	118 px [1125,281,1144,310) thick second hand; 96 px [1124,323,1155,335) thick second hand; 43 px [1141,311,1150,322) thick maker; 23 px [1116,316,1124,325) second hand; 19 px [1397,323,1402,329) thick second hand; 15 px [1112,309,1116,315) thick maker
+in the window	old_mark	8288	7486	7484	804	2	5	3	3	496 px [1140,309,1374,348) thick second hand; 183 px [1141,308,1235,325) thick second hand; 119 px [1244,307,1350,310) thick second hand
+in the window	paint_fp	12301	11530	11500	801	30	17	5	5	399 px [1142,352,1374,356) thick second hand; 205 px [1140,300,1235,325) thick second hand; 120 px [1244,299,1350,302) thick second hand; 40 px [1132,333,1139,347) thick second hand; 21 px [1141,329,1152,335) thick second hand 6 px, maker 15 px
+in the window	staying_cue	0	0	0	0	0	0	0	0	
+in the window	all four channels							12	13	14 parts of 20 px or more or thicker than 2 px, summed over the channels (a place can show in two channels)
+second hand unresolved	in the window	134	in maker body 31	in maker old mark 0	in maker footprint 0	in maker cue 0	in none of the maker four 103			
+second hand unresolved	whole picture	34142								
+second hand set, whole picture	old mark outside footprint	0	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	
+maker set, whole picture	old mark outside footprint	0	body with footprint 0	body with old mark 0	cue with footprint 0	cue with body 0	cue px in window 0	footprint px outside window 0	old mark px outside window 0	

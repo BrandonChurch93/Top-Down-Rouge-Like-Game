@@ -1,0 +1,40 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:59 AM MST (the reminder that came with it); saved by root, clock read 2:00:25 AM MT, Wed Dec 2 2026]
+KBB-P24-4 row71 (AT5-2_m10_t2), stage two, done at 01:59:17 MT, Wed Dec 2. 10 files attached. The _f1 base is unchanged.
+
+MEASURED:
+- The 6 maker files match the order.
+- Comparer proved: equal masks give 0; a copy with 12 px added and 5 removed gives 17.
+- Body: 3,166 px f1-only, 1,208 px ha1-only, 105,961 px in both. Old mark, footprint and cue are empty in both sets.
+- Places (8-connected, at least 20 px or wider than 2 px): 34, all in body. Smaller places, kept as f1: 26 f1-only (123 px) and 5 ha1-only (9 px).
+
+STATED, read at 200–500% on the parent:
+- Maker right, 8 places (4, 5, 8, 10, 11, 13, 19, 29), 996 px: spike and claw tips and a notch in lit body texture that my f1 cut off.
+- Mine right: 0 places.
+- Cannot tell, 26 places, each listed and in no mask. On the f1-only side (3,043 px):
+  - places 1, 2 and 12 (1,644 px), the 1 px antialias step outside the gold rim;
+  - 12 places (1,208 px) under the legs, where the black ink outline and the contact shadow run together;
+  - places 7 and 21 (191 px), dark pockets between spike, shell and leg.
+- Cannot tell on the ha1-only side: 9 small dark nubs (203 px).
+- Maker-wrong count is 0, so I resolved rather than stopping.
+
+MEASURED, resolved set (f1 changed only at these places, nothing changed outside them):
+- body_matte_r1: 107,080 px, box (330,194,835,647), sha d2bb6f196d46573b8d2414152ecec1e6ba1136c11407d602ae5d2f046a24428d. It has 2 parts; one is a single px at (693,531) that both sets hold.
+- old_mark_r1, paint_fp_r1 and staying_cue_r1: empty, sha 5477eb4d…6185.
+- unresolved_r1 (extra): 11,799 px, sha 7b792509…bfd1c4.
+- No overlaps between any of them.
+- r1 against ha1: 123 px r1-only, 212 px ha1-only.
+- Two runs give the same hashes.
+
+Step 04, MEASURED: of my 9,485 unresolved px, the maker's body holds 941 and leaves out 8,544. Step 03 resolved 774 of them into body; the rest stay unresolved.
+
+Step 07: his account does not change my reading. His 12% wash proof and his tie at 1 px shifts (365 px against a spread of 1339–2082) are taken from his table, not re-run. Neither set proves faint lines. To close the limits by measure rather than by eye:
+- faint lines: a line or ridge detector proved on planted 1–3 px lines (40% brown, −20/255 and −10/255), with a must-pass of the witness after shift and resample and a 1 px shift spread;
+- the 6% wash: a region-mean test proved on 6% and 4% plants;
+- the unsupported floor: another registered take with the pose elsewhere, or a parent-alone measure proved on plants inside that region.
+
+Not as written: the names use "KBB-P24-4_row71" with an underscore, and the sheet maker is built into the runner to stay within 10 files.
+
+Disk: / 363,290,624 B free; /dev/shm 4,078,866,432 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments named in the mail, 10: AT5-2_m10_t2_body_matte_r1.png; AT5-2_m10_t2_old_mark_r1.png; AT5-2_m10_t2_paint_fp_r1.png; AT5-2_m10_t2_staying_cue_r1.png; AT5-2_m10_t2_unresolved_r1.png; KBB-P24-4_row71.md; KBB-P24-4_row71.tsv; kbb_p24_4.py; KBB-P24-4_row71_200pct_places_322-186-843-655.png; SHA256SUMS; all under /home/user/.perplexity/attachments/d55f04a38dab42eaa1ece84f028e6c23/]

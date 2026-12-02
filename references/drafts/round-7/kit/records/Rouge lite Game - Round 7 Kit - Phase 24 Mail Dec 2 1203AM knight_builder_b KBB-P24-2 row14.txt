@@ -1,0 +1,30 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 12:03 AM MST (the reminder that came with it); saved by root, clock read 12:04:13 AM MT, Wed Dec 2 2026]
+KBB-P24-2 row14 (AT2-5_m6_t1) done, 00:03 MT Wed Dec 2. 9 files attached. This is a scoped disposition for the outstanding lines only, not a release or a look approval. Rows 10, 13 and 14 are now all delivered.
+
+MEASURED:
+- 01/03: shas OK, all files 1672×941. Translation (0,0), 8 anchors, residual 0.124 px, MAD 1.217/255. fp supported on 160,636 of 160,929 px. Counter proved: 0 changed outside fp, 0 in body.
+- The old mark on this still sits at dE 41.2 or more from both fixed colours. The parent differs from the witness by more than 12/255 on 38,978 fp px. STATED: it is a faint brown line with a wash, and it is gone in the bare.
+- 3b (05): NOT JUDGED. The must-fail strip is 51 px; dark caught 51, NCC caught 29. Clean-floor false rates are dark 0.000122 and NCC 0.0000404; both are non-zero, so neither detector is proved. Locators read 0/0. STATED eye at 200%: boot and gear intact, nothing replaced. Separately, the bare cuts 252 px of the boot's cast shadow inside the fp, box (935,558,969,578).
+- a1 (06): NOT JUDGED. The marked parent reads 0 at dE&lt;20 (min dE 41.2), so the window's must-fail is not proved. Witness 0, bare 0. A zero does not clear a faint line.
+- 4o (09): NOT JUDGED. The parent has no fp px at dE&lt;20, so the row-9 plant is empty. The still's own nearest 200 mark px (dE 41.2–45.4), planted into the band, read 0/0, so the window is blind to this mark. Parent equals bare on all 5,696 band px; bare 0/0, witness 0/0.
+- 5b (10): NOT JUDGED.
+  - Sibling 2.743, limit 5.743, candidate 3.319, marked parent 0.463, tolerance 0.173.
+  - Plants that do not fail: +8 (5.257), +6 (3.257), +4 (1.687), candidate +6 (3.490), tint 6% (2.791), tint 10% (4.905). The −8, −6 and −4 plants fail.
+  - Both must-passes pass: the witness, and the moved bands (0.157 against 3.393).
+  - STATED local seam: a greener patch beyond the old tip at about (920,500,975,580), plus the shadow cut.
+  - The M4 diagnostic (not used) catches 9 of 9 plants and gives candidate 1.209, parent 3.145.
+- Pattern across all three stills (MEASURED): the sibling carries its own R step of −2.8 to −4.8 at this edge. Under the declared measure the plus plants and red tints cancel that step and never prove 5b.
+- The row-10 ruling question still stands: (a) keep literal, not judged, or (b) let M4 judge. My working pick is (a).
+
+Disk: / 364,515,328 B free; /dev/shm 4,129,619,968 B free.
+
+No git, no generator, no paint, no retake, and nothing addressed to Brandon or another helper.
+<attachment name="KBB-P24-2_row14.md" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/KBB-P24-2_row14.md" />
+<attachment name="KBB-P24-2_row14.tsv" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/KBB-P24-2_row14.tsv" />
+<attachment name="kbb_p24_2.py" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/kbb_p24_2.py" />
+<attachment name="sheets2.py" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/sheets2.py" />
+<attachment name="write_hand.py" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/write_hand.py" />
+<attachment name="KBB-P24-2_row14-results.json" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/KBB-P24-2_row14-results.json" />
+<attachment name="KBB-P24-2_row14_200pct_3b_5b_tip_body_870-460-1040-610.png" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/KBB-P24-2_row14_200pct_3b_5b_tip_body_870-460-1040-610.png" />
+<attachment name="KBB-P24-2_row14_200pct_a1_4o_faint_line_470-282-640-432.png" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/KBB-P24-2_row14_200pct_a1_4o_faint_line_470-282-640-432.png" />
+<attachment name="SHA256SUMS" path="/home/user/.perplexity/attachments/0ad5b4ffd8ad4e6eb0d90bc4e2ba4efc/SHA256SUMS" />

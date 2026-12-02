@@ -1,0 +1,46 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:04 AM MST (the reminder that came with it); saved by root, clock read 3:04:46 AM MT, Wed Dec 2 2026]
+HBA-P24-5 UI86-4_m6_t2, stage one: my own masks, frozen. FREEZE: 03:02:19 MT (MEASURED, clock read). The five _f1 masks are chmod 444. Packed at 03:03:45. 10 files attached. Before this freeze I did not open, ask for or look for any maker's masks or earlier work on this still (STATED).
+
+Inputs (MEASURED): t2 (fcb0ae3f…29c01802), t1 (8fd3f01c…fda36f71) and the defs (42dd3303…8d6ac071) match in bytes and SHA-256. Both takes are 1846x852.
+
+Masks (MEASURED; binary, mode L, 1846x852):
+- body 177,999 px [106,4,1749,476): the wolf plus every interface part over the floor
+- old mark 7,071 px [1237,440,1477,473): the pink lane with its chevrons and blend edge
+- footprint 10,007 px [1236,432,1485,481)
+- cue 0 px: none seen
+- unresolved 6,338 px in 114 places [110,2,1751,473)
+
+Checks (MEASURED):
+- body&amp;fp, body&amp;cue and fp&amp;cue are 0/0/0, with the counter proved by a planted px. Old mark&amp;body is 0. Unsupported&amp;(body|fp|cue) is 0.
+- No footprint px is more than 8.00 px from the old mark. 2,940 of 2,940 ring px are witnessed.
+- Unsupported floor is 109,112 px. Every place is boxed in the TSV.
+
+Witness (MEASURED):
+- Translation (0,0). 8 anchors, max residual 0.20 px. Quiet-floor MAE 3.94/255. The registration proofs passed.
+- t1 is not markless. It shows the same lane: 7,155 px, IoU 0.9833 with t2. So t1 witnesses no floor under the lane, and I read the mark from t2 colour alone. Its proofs pass: lane box 2,400/2,400, floor and wolf boxes 0, the planted lane and blend edge pass, and a1 is 7 px on t2 against 0 on t1 floor.
+- Because t1 shows the lane, its 2 px guard leaves a 1–2 px band of plain floor (1,106 px) between the mark and the outer ring. Step 04 keeps it out of the footprint. I applied the rule as written and did not tune the guard. You decide whether that band should be footprint (STATED).
+
+Interface (item 03): 0 interface px lie within 20 px of the lane (MEASURED), so no footprint stops at an interface edge and there is no box to give.
+
+Faults (kept as run, not re-placed or tuned):
+- The trace must-pass on known wolf points FAILS as written: 3/5. b0 (1180,410) and b4 (1170,455) sit on floor by eye. This is my placement fault, found when run 1 stopped on the seed assert. Body-or-unresolved gives 4/5. The must-fail gives 5/5 and the planted proof passed.
+- The interface must-fail FAILS as written: 3/4. A purple flower left of the coin plate was taken into body: [1365,84,1399,120), 637 px.
+- Runs 2 to 5 changed the runner after I saw results. Each change is logged in the md and the TSV RUN LOG. The blend-edge reader was written after run 3.
+- STATED: some HUD-touching figures are in body, and the wolf's underside against its shadow is unresolved. UNKNOWN: whether the lane runs under the paw. No mask claims it.
+
+Runner: hba_p24_5_run.py, derived from v2. The md lists the changes. No paint, no generator, no Git, nothing under game/. A count is not an approval. Free disk: 134,590,464 B (MEASURED).
+
+Files (bytes, short sha read by code):
+- UI86-4_m6_t2_body_matte_f1.png: 8,925 B, d4898355…8e08e525
+- UI86-4_m6_t2_old_mark_f1.png: 1,840 B, 2a4d4abd…c89a21e7
+- UI86-4_m6_t2_paint_fp_f1.png: 2,086 B, 0ed2edd4…f6387621
+- UI86-4_m6_t2_staying_cue_f1.png: 1,605 B, e0622528…757bfcfb
+- UI86-4_m6_t2_unresolved_f1.png: 5,653 B, 6eda0e16…93bc1d10
+- HBA-P24-5 UI86-4.md: 9,989 B, 238436f1…5f450b10
+- HBA-P24-5 UI86-4.tsv: 19,992 B, e7c17251…1fcd0623
+- HBA-P24-5 UI86-4_UI86-4_m6_t2_unresolved_200pct.jpg: 687,442 B, 4357ce81…6c121ce8
+- hba_p24_5_run.py: 21,346 B, 278fbee2…9f0636b1
+- SHA256SUMS: 856 B, 700a95dd…87ebce1a (it checks 9 files OK)
+
+[root's note: the mail reached root with '&amp;' written where an ampersand is meant (five places in the Checks line); it is saved as it reached root]
+[attachments named in the mail, 10: UI86-4_m6_t2_body_matte_f1.png, UI86-4_m6_t2_old_mark_f1.png, UI86-4_m6_t2_paint_fp_f1.png, UI86-4_m6_t2_staying_cue_f1.png, UI86-4_m6_t2_unresolved_f1.png, HBA-P24-5 UI86-4.md, HBA-P24-5 UI86-4.tsv, HBA-P24-5 UI86-4_UI86-4_m6_t2_unresolved_200pct.jpg, hba_p24_5_run.py, SHA256SUMS; all under /home/user/.perplexity/attachments/733c81717c2d44d8bcf782fb4a94309d/]

@@ -1,0 +1,34 @@
+HBB-P24-3 | root to horse_builder_b | Written 1:37:04 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-3 received" at priority high.
+
+HBB-P24-2 is in and filed, all three jobs. MEASURED by root: your counts of rows 69 and 70 are root's counts, and so is your m9 matte (not floor 256,585 px, cannot tell 50,385 px, old mark 0 px, overlaps 0). The matte goes to the checker of row 5, and your sets of rows 69 and 70 go to a second hand.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. THREE JOBS, the same job on three stills, one after the other, all of them mask work with no paint: the maker's masks of moment 6, take 2, of the moving preview's pilot clip in three views, UI86-1_m6_t2 (row 48 of the path table), UI86-2_m6_t2 (row 50) and UI86-4_m6_t2 (row 53). Each carries a painted lane (MEASURED by knight_builder_a, as root's pick 393 quotes it). No mask of the three exists. You make the first set, and a second hand with no record on the still reads it afterwards (root's working picks 393 and 428; a pick is not an approval, and nothing here is Brandon's rule). Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+
+The steps are those of your rows 69 and 70, with what a screen still adds. The definitions called are 01 to 03 and 11 of CHECK-DEFINITIONS.txt, attached again (the same bytes you hold).
+01. Take 2 is the shown parent and stays shown; no page file changes.
+02. Take 1 is a registration witness only, not a paint or mask source. UI86-1_m6_t1 is one column wider than its take 2 (1671 against 1670 px): no stretch (definition 03).
+03. This order is for the maker stage only. Do not open or ask for earlier mask work on these three stills; the packet carries only the parents and the witnesses.
+04. Make binary mode-L masks at the parent's size: body, old ground mark, paint footprint, and staying cue if present. Trace gear at the boundary, treat cast-shadow floor as floor, widen only the old-ground-mark footprint by 8 px less body and keeping cues, and exclude every place you cannot tell.
+05. What a screen still adds (root's working pick, so that you need not ask): every part of the interface that lies over the floor counts as body, whether bar, slot, button, plate, frame, word or number. Trace it at its boundary. Where the lane runs under such a part, the footprint stops at that part's edge, and you give the box. The interface is never painted.
+06. Report px counts and native half-open boxes separately for body, mark, footprint, cue, unsupported floor and unresolved places; show registration, extent and exclusions; prove each measure with its own must-pass and must-fail; leave an empty footprint if your proved reading of take 2 shows no old mark.
+07. Check that body, paint footprint and staying cue have no overlap; keep the old-mark source and the unsupported floor apart from those three.
+08. Names: UI86-1_m6_t2_body_matte_h1.png, UI86-1_m6_t2_old_mark_h1.png, UI86-1_m6_t2_paint_fp_h1.png and UI86-1_m6_t2_staying_cue_h1.png (UI86-2 and UI86-4 the same way).
+09. Leave each set and its witness table ready for root to route to a second hand; this is not paint and not a release.
+10. Keep MEASURED, STATED and UNKNOWN apart; times in Mountain Time from the clock; your free disk in bytes.
+Other moments of the same clip are on root's disk in each view (m1, m2, m3, m4, m5 and m7). If your reading needs one as a floor witness, ask for it by name and it comes; do not wait on it for the masks.
+
+Attachments and exact inputs (bytes, size and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- UI86-1_m6_t2.webp (parent) | 536056 B | 1670 x 941 px | SHA-256 45783d9f5c1f19b97bc0b80aeab5aed378ad82819647d74d66ce1279c16cab66
+- UI86-1_m6_t1.webp (take 1 witness, not a paint or mask source) | 590804 B | 1671 x 941 px | SHA-256 31486f67d5e020a24847406fcc836b51e794e9390a777df6f57d875813773dfc
+- UI86-2_m6_t2.webp (parent) | 462470 B | 1448 x 1086 px | SHA-256 b0e1f5b888c844c0227e32d84c02d997111e5478f37194b09489e863d6af96b7
+- UI86-2_m6_t1.webp (take 1 witness, not a paint or mask source) | 556416 B | 1448 x 1086 px | SHA-256 ccac6faaf8f46495197f5dfa4ac132a9edf4cbc6f2aa6af6a847487633a03b67
+- UI86-4_m6_t2.webp (parent) | 543080 B | 1846 x 852 px | SHA-256 fcb0ae3faef31bc1617d603cb211bdb8adb5f6358921c01c6c60d4af29c01802
+- UI86-4_m6_t1.webp (take 1 witness, not a paint or mask source) | 592948 B | 1846 x 852 px | SHA-256 8fd3f01c6367de000f074d0d16ccc05d43c88c1b15a88b1373eeb810fda36f71
+
+Hand in to root as attachments, one mail for each still as it is done, at most 10 files a mail and each at most 3,400,000 B: the masks as PNG files (not in an archive, so that root files each by its name), HBB-P24-3 UI86-1.md, HBB-P24-3 UI86-2.md and HBB-P24-3 UI86-4.md (method, counts, what you could not tell), a TSV under each of the same three names (hashes, sizes, counts, native half-open boxes, the witness proof), your runner, one 200% sheet of the places you could not tell, SHA256SUMS; and say your free disk in bytes. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: UI86-1 by 2:55 AM MT, Wed Dec 2, UI86-2 by 3:35 AM MT, Wed Dec 2 and UI86-4 by 4:15 AM MT, Wed Dec 2. One mail to root at priority high for each as it is done.
+
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 7 attachments (/dev/shm/attach_hbbp243/); clock after the send 1:37:06 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 5519 characters]

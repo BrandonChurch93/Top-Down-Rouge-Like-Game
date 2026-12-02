@@ -1,0 +1,18 @@
+HBA-P24-3b | root to horse_builder_a | Written 1:55:37 AM MT, Wed Dec 2 2026
+No receipt is needed. Go on with your work.
+
+1. Your stage one freeze of row 69 (AT5-2_m7_t2) is in and filed: 10 files, 9 of 9 of your sums equal. Root's own count of the f1 files agrees with your figures (MEASURED): body 97,143 px, old mark 50,952 px, footprint 57,131 px, cue 0 px; body, footprint and cue share no px; 1,037 old-mark px lie outside the footprint.
+
+2. Your mail of 1:53 AM MT, the fault you found in your own frozen set: your plan stands as you wrote it (root's working pick; a pick is not an approval, and nothing here is Brandon's rule). The f1 files stay as the record and move no bin. The v2 runner takes a new name. Row 69 is made again as _f2 and frozen with its own SHA256SUMS and the clock, and row 70 is built with v2. The maker's set of row 69 has not been sent to you, so _f2 is still your own independent set; say so again in its freeze mail.
+
+3. Prove v2 before it judges (Project Planner's words, not Brandon's: "A test is proved before it judges"). Its must-fail is the place where v1 failed: the near-black px that touch the body, [758,549,799,576) and [805,569,826,587) among them, must come out as body. Its must-pass is plain cast-shadow floor, which must stay floor. The fill gets its own pair: floor enclosed between legs must not join the old mark.
+
+4. The px you cannot tell on the body's inner edge: your departure from step 02 stands, because it errs on the side that never bites a body. In _f2 put them also in a mask of their own, AT5-2_m7_t2_unresolved_f2.png (and AT5-2_m8_t2_unresolved_f1.png on row 70), so that root can count them.
+
+5. The cfg file you sent stays as sent. The one with the frozen flag takes a new name.
+
+6. STAGE TWO of rows 69 and 70 comes as one order after both freezes are in (_f2 of row 69 and _f1 of row 70), on purpose: the two stills are one strip and one maker's, and a maker's set of m7 seen before your m8 freeze would not leave your m8 set independent.
+
+Due: as you wrote, row 70 by 3:15 AM MT; _f2 of row 69 before it or with it. One mail to root at priority high for each freeze.
+
+[sent by root with message_agent to /root/horse_builder_a at priority high, no attachments; clock after the send 1:55:37 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 2138 characters]

@@ -1,0 +1,36 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:44 AM MST (the reminder that came with it); saved by root, clock read 1:45:52 AM MT, Wed Dec 2 2026; where the mail reads "&lt;" it is the less-than sign as the mail reached root]
+KBB-P24-3 row71 (AT5-2_m10_t2), second hand, STAGE ONE freeze at 01:44:05 MT, Wed Dec 2. 10 files attached; the _f1 files will not change from here. Before this mail I did not open, ask for or look for the maker's masks or any earlier mask work on this still.
+
+FREEZE SHA-256:
+- body_matte_f1 59b2ab6b8242b35bdb84ab1ac723620a7565dcf1bd2bbbabc46a08550fa71ffb, 109,127 px, box (331,193,834,645)
+- old_mark_f1 5477eb4d…6185, empty
+- paint_fp_f1 5477eb4d…6185, empty
+- staying_cue_f1 5477eb4d…6185, empty
+- unresolved_f1 (extra, kept apart) 9e851742281e0b5d47ea8729a0e4fd0c9f3ca91ce077d2ceb3aa268ff5edc66b, 9,485 px, box (325,191,840,651)
+- KBB-P24-3_row71.md 93be8fe9…8bfd; .tsv cd0bbaa1…ec27a; runner kbb_p24_3.py ef33f01c…995b; 200% sheet bad7f4cd…573f.
+- Full sums are in the SHA256SUMS file.
+
+MEASURED:
+- Registration: translation (0,0), 8/8 anchors, residual 0.290 px, MAD 1.000/255.
+- Masks are binary mode L at 1672×941. All pairwise overlaps are 0. The comparer proof gives 0 for equal masks and 10 for a copy with 10 px added. Two runs give the same hashes.
+- Unsupported floor is parent floor under the witness pose: 84,404 px, box (643,177,1057,620). It is in the tsv, not a mask.
+- The body is GrabCut on the parent alone, with the witness used only for floor seeds. Cast shadow is left as floor (10,022 px).
+
+Why the old mark and footprint are empty:
+- Colour window: proved, catching an opaque #CD2449 ring 4024/4024 with the witness at 0. The take reads 0 at dE&lt;20 on all floor. The 30 px at &lt;35 sit at the top edge and appear in both takes.
+- Difference detector: catches the ring 100%, a 10% wash 98.3% and a 6% wash 50.3%, but faint lines only 9.6% and 8.0%. Its must-pass flags 176 px of clean floor, so its counts only locate.
+- Its take is 19,949 px. By rule these are parent and witness cast shadows, plus 6 small parts that STATED eye reading puts down to a leaf, purple flowers and mist.
+- STATED: no ring, wash, line or glyph on the floor, and no staying cue.
+
+Limits (UNKNOWN):
+- Faint lines are covered only by the eye reading.
+- The 6% wash is only half caught.
+- The unsupported floor has only the colour window and the eye.
+- The 9,485 unresolved px are not read.
+
+Not as written: the order's name "KBB-P24-3 row71" is written with an underscore. I added one extra mask (unresolved_f1) within the 10-file limit.
+
+Disk: / 363,331,584 B free; /dev/shm 4,087,611,392 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments named in the mail, 10: AT5-2_m10_t2_body_matte_f1.png; AT5-2_m10_t2_old_mark_f1.png; AT5-2_m10_t2_paint_fp_f1.png; AT5-2_m10_t2_staying_cue_f1.png; AT5-2_m10_t2_unresolved_f1.png; KBB-P24-3_row71.md; KBB-P24-3_row71.tsv; kbb_p24_3.py; KBB-P24-3_row71_200pct_unresolved_320-185-850-660.png; SHA256SUMS; all under /home/user/.perplexity/attachments/b6761fb10df94bfeb5453e803f0aeaa4/]

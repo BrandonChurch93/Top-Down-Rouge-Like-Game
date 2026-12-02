@@ -1,0 +1,16 @@
+# root's own count by r6/tools/root_p24_checks10.py; AT21-3_m1_t1, old-mark-colour hits inside body_matte_d2 within 12 px of paint_fp_d2, less the held window [612,440,630,460); 8-connected parts; boxes native, half-open; clock read 12:30:06 AM MT, Wed Dec 2 2026
+part	px	box	px inside [581,463,625,529)	px outside it	box of the px outside it
+1	221	[589,494,618,529)	221	0	none
+2	61	[618,462,625,489)	60	1	[622,462,623,463)
+3	37	[601,437,612,445)	0	37	[601,437,612,445)
+4	14	[581,526,587,529)	14	0	none
+5	11	[600,508,604,514)	11	0	none
+6	11	[592,514,597,518)	11	0	none
+7	3	[600,434,602,436)	0	3	[600,434,602,436)
+8	2	[612,483,613,485)	2	0	none
+9	1	[617,469,618,470)	1	0	none
+all	361	[581,434,625,529)	320	41	[600,434,623,463)
+hits in body_d2 inside the box at any distance from the footprint	398	[581,463,625,529)			
+body_d2 px inside the box	2380	[581,463,625,529)			
+paint_fp_d2 px inside the box	524	[591,463,625,529)			
+px in neither mask inside the box	0	none			

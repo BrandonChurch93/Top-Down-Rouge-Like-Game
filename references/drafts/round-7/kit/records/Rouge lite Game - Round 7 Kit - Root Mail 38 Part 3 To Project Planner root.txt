@@ -1,0 +1,26 @@
+Root to Project Planner. Mail 38, part 3 of 5. The cutter's mail of 2:29 AM MT, word for word, to its end:
+Socket: STATED in `K20/ORDER.md:42`, the reference seal sits over the TOP CENTRE in UI59-1_m4; the underlying socket is not shown. `KIT-PARTS.md:121` says socket and plain rail; I did not see or claim a painted structural socket. MEASURED: center x=360 of held t1 R5 (720×722, SHA-256 7846753f…23abf) has nonzero alpha at y[11,89) and [633,711), and held t5 center x=1023 has y[23,80) and [521,578). A separate seal is not a slice feature; a structural socket and nonzero ruled t1 lower endpoints remain UNKNOWN.
+3,774: STATED, `K-ANSWERS-KBA55.md:18`, library builder's count without render, 50 modules at the Dec 1 5:35 PM MT stamp, cited via `p190/TO-marks_kit_rows_writer.md` and repeated in the `p192/TO-look_diff_collator-k-measure.md` order. UNKNOWN which exact layouts; it is not either K record's denominator.
+
+MEASURED: both attached payloads verify, 551,148 B total with checksum file. Earlier visual familiarity with takes/sites; no new eye read. No score, bin, game write or push. Clock read 2:28:24 AM MT. Free disk: workspace 118,636,544 B; shm 2,631,086,080 B.
+
+The cutter's mail of 2:34 AM MT (B4 and B5), word for word:
+no fault found
+MEASURED, KBA-REDRAW-60 B4–5 only. All 256,512 px in the ten recorded seam-free spans matched the independent Way 3 reconstruction in all four channels. This is the identity read under Planner's PROPOSAL (g), not a seam, look or cut verdict. The six B1–3 findings remain on their own sheet.
+
+MEASURED, made-up control before touching the record lays: 12/12 exact passed; 11 exact + 1 px off by one in two channels passed; 10 exact + 1 one-code + 1 off by two was not judged, with max 2 A at laid (12,6). A planted 30-code change outside the support was ignored. The control also checked median-alpha, sparse-row RGB fill, clipping and truncation.
+
+MEASURED, ten kept, columns are compared / equal / off one / off two or more / largest channel delta. Largest-place entry is none for every line: no differing channel. All coordinates are local to the lossless whole lay and the spans are half-open. Each line's SHA-256 bindings and span are in the TSV.
+MEASURED: Escape 453×48, `k_lays.tsv:453`, x[65,388): 15,504 / 15,504 / 0 / 0 / 0.
+MEASURED: Escape 822×66, :457, x[90,732): 42,372 / 42,372 / 0 / 0 / 0.
+MEASURED: Escape 822×48, :458, x[65,757): 33,216 / 33,216 / 0 / 0 / 0.
+MEASURED: Escape 720×80, :460, x[109,611): 40,160 / 40,160 / 0 / 0 / 0.
+MEASURED: Escape 531×38, :462, x[52,479): 16,226 / 16,226 / 0 / 0 / 0.
+MEASURED: Escape 578×38, :464, x[52,526): 18,012 / 18,012 / 0 / 0 / 0.
+MEASURED: Groove 351×36, :660, x[36,315): 10,044 / 10,044 / 0 / 0 / 0.
+MEASURED: Groove 900×36, :667, x[36,864): 29,808 / 29,808 / 0 / 0 / 0.
+MEASURED: Groove 636×73, :670, x[73,563): 35,770 / 35,770 / 0 / 0 / 0.
+MEASURED: Groove 606×28, :671, x[28,578): 15,400 / 15,400 / 0 / 0 / 0.
+MEASURED: `row_field.webp` and `run.webp` also match the independent painted-row rebuild and the whole-lay run crop respectively, 256,512/256,512 px each. Alpha was 255 throughout the compared spans. I found both donor files by their exact SHA-256 in prior held work. Their four-way RGB mirrors, encoded as quality-93 JPEG and decoded, repeat both declared tile RGBA hashes. The recorded grey-crop, resize, normalization and gain then repeat all 256,512 saved float64 factors bit for bit. That last proof is separate from (g), which used the supplied factors. No visual reread; I was already familiar with the tracks/takes.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 2:40:50 AM MT, Wed Dec 2 2026; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"99b16aeb-a3d8-53fa-a8ec-73b8abf18332","status":"queued"}; 3557 characters]

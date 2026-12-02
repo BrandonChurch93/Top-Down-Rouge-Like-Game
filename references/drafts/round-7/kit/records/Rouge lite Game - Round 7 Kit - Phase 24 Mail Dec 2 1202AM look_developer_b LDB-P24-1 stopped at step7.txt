@@ -1,0 +1,42 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 12:02 AM MST (the reminder that came with it); saved by root, clock read 12:03:35 AM MT, Wed Dec 2 2026]
+LDB-P24-1 (LDB-PAINT-5 AT21-3_m1_t1) - STOPPED AT STEP 7; PLACE SENT INSTEAD OF PAINT
+
+Clock: Wed Dec 2 00:02:19 MST 2026 (MEASURED via TZ=America/Boise date; order received Tue Dec 1 23:44:12 MST 2026 STATED).
+Free disk: 4.1G available of 25G on / (84% used) (MEASURED).
+
+Per Step 7 ("If the measure finds old mark colour anywhere else on the new take, stop and send the place instead of the paint"), I stopped before delivering AT21-3_m1_t1_bare_d2_t1.webp and am sending the place proof instead.
+
+Summary (all counts MEASURED):
+1. Step 1 input check: all 10 files matched LDBP241-AT21-3_m1_t1-FILES.tsv 10/10 on bytes, sha256, and size. body_d2 = 60,654 px, fp_d2 = 100,309 px [579,424,1486,541), cue_d2 = 0 px; pairwise overlaps = 0 px. Only m1_t1, m2_t1, m3_t1, m3_t2 exist on disk for strip AT21-3.
+2. Step 3 witnesses: witness on 8.67% of the footprint (8,700 / 100,309 px), 91,609 px (91.33%) with no witness (1-bit key attached: AT21-3_m1_t1_unwitnessed_key_d2.png, sha256 826b8024b281fdd40b941d5d6cb91cdbbab1e19849c502eccb06348d34173293).
+   - AT21-3_m3_t1.webp (dx=+0.4161, dy=+0.0858, ECC=0.947540): 6,865 px (6.84%, left tail-arch bare mud; unmasked body/puddle/splash/shadow excluded by GrabCut + asymmetric guard 11 px radial and 24 px downward sweep).
+   - AT21-3_m2_t1.webp (dx=+0.5024, dy=-0.0166, ECC=0.964716): 1,835 px (1.83%, lower-right grass strip; d1 masks dilated 21x21 and 19x19 plus x&gt;=1320 splash guard).
+   - AT21-3_m3_t2.webp (dx=+0.1630, dy=-0.0778, ECC=0.946594): 0 px, rejected (only 8 isolated raw px remained after m3_t1 guard; heavier belly mud splash and larger acid puddle occlude more of fp_d2 than m3_t1).
+3. Step 4 generator: 1 call made, 0 failed calls, 1 raw take kept untouched at r7/LDB_P24_1/gen_takes/AT21-3_m1_t1_gen_t1.png (1672x941, 3,249,045 B, sha256 7305879af2b474ba6d7bfc4344b854cec1bf560e867eecc7ebda3199dc4c2953; ECC dx=+0.2302, dy=+0.0215, ECC=0.972578, clear_MAD=9.200 RGB). Ready on disk for immediate re-composite with 0 additional calls once masks are mended.
+4. Step 7 proved detector (crimson: a* &gt; 20.0 &amp; a*-b* &gt; 15.0 &amp; R-G &gt; 28.0; pink-white: L* &gt; 76.0 &amp; a* &gt; 5.0 &amp; R-G &gt; 12.0 &amp; B-G &gt; 9.0):
+   - Must-pass clean floor outside leech+lane (1,244,352 px): 0 hits (0.0000%). Static clear (879,576 px): 0 hits.
+   - Must-fail parent fp_d2 (100,309 px): 49,562 hits (49.41%: 46,354 crimson, 3,556 pink-white).
+   - Candidate paint inside fp_d2 (100,309 px): 0 hits.
+   - Held window [612,440,630,460) (reported without judgement): parent 165 hits (136 in fp_d2, 26 in body_d2, 3 in no mask; 3/12 in junction [618,450,620,456), 8/9 in the 9 body px); candidate 29 hits (0 in fp_d2, 26 in body_d2, 3 in no mask; 3/12 in junction, 8/9 in the 9 body px).
+   - 12 px ring outside fp_d2 and outside held window [612,440,630,460) on candidate:
+     - Unmasked floor (ring12 &amp; ~body_d2 &amp; ~held_win): 0 hits.
+     - Trapped inside body_d2 directly touching fp_d2 boundary along [581,463,625,529): 273 hits (264 crimson, 10 bright pink-white horizontal border stripe), all sitting 3 to 6 px outside the leech's black mouth outline because AT21-3_m1_t1_body_matte_d2.png over-extends to the right and bottom-right of the mouth:
+       - Bottom bright pink-white horizontal border stripe: 10 px at [604,521,611,523), mean parent RGB [254.9, 224.3, 240.0] (vs bare mud [69.4, 61.7, 38.1] in gen_t1).
+       - Lower-right crimson border and wash overhang: 210 px at [589,494,618,529) (includes the 10 stripe px) plus 11 px at [581,526,587,529).
+       - Right-side crimson wash overhang: 29 px at [622,463,625,479), 3 px at [620,478,622,480), and 22 px at [618,482,623,489).
+
+Path choice for /root: (A) mend body_d2/fp_d2 along [581,463,625,529) back to the leech's black mouth outline and resend d3 masks for an immediate 0-call re-composite from kept gen_t1, or (B) hold [581,463,625,529) as-is and direct me to save and deliver AT21-3_m1_t1_bare_d2_t1.webp under d2; my pick is (A) because the stuck bottom white-pink bar [604,521,611,523) and right-side crimson fringe sit outside the leech's outline.
+
+Attached (5 files, all &lt;= 410,736 B):
+- AT21-3_m1_t1_step7_stop_place_d2.jpg (410,736 B, sha256 e386f21641de01ef185cebf681d77f59e14ee320ed6799c3a66c6a92cb2622ab)
+- AT21-3_m1_t1_step7_stop_places_d2.tsv (1,002 B, sha256 4d854d2fedfbce5088ec933912b03f5e4e8487f3579a5da559462e923f69d4ac)
+- AT21-3_m1_t1_witnesses_d2.tsv (931 B, sha256 a427ba20c582484a20230c7fcd9d7abc507bedaf81a86f22324ad157eaede8b3)
+- AT21-3_m1_t1_unwitnessed_key_d2.png (1,257 B, sha256 826b8024b281fdd40b941d5d6cb91cdbbab1e19849c502eccb06348d34173293)
+- LDB-PAINT-5 AT21-3_m1_t1.txt (9,259 B, sha256 2cd04e4771d9f3e173fa60503130332bc1175e2b38e7f42f310fd775baca4702)
+
+Standing by. A count is not an approval, and only Brandon approves a look.
+<attachment name="AT21-3_m1_t1_step7_stop_place_d2.jpg" path="/home/user/.perplexity/attachments/6a961756f9984f26843a629161c2ee8b/AT21-3_m1_t1_step7_stop_place_d2.jpg" />
+<attachment name="AT21-3_m1_t1_step7_stop_places_d2.tsv" path="/home/user/.perplexity/attachments/6a961756f9984f26843a629161c2ee8b/AT21-3_m1_t1_step7_stop_places_d2.tsv" />
+<attachment name="AT21-3_m1_t1_witnesses_d2.tsv" path="/home/user/.perplexity/attachments/6a961756f9984f26843a629161c2ee8b/AT21-3_m1_t1_witnesses_d2.tsv" />
+<attachment name="AT21-3_m1_t1_unwitnessed_key_d2.png" path="/home/user/.perplexity/attachments/6a961756f9984f26843a629161c2ee8b/AT21-3_m1_t1_unwitnessed_key_d2.png" />
+<attachment name="LDB-PAINT-5 AT21-3_m1_t1.txt" path="/home/user/.perplexity/attachments/6a961756f9984f26843a629161c2ee8b/LDB-PAINT-5 AT21-3_m1_t1.txt" />

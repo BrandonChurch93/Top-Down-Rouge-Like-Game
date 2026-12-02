@@ -1,0 +1,31 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:59 AM MST (the reminder that came with it); saved by root, clock read 2:00:25 AM MT, Wed Dec 2 2026; where the mail reads "&gt;" and "&lt;" they are the greater-than and less-than signs as the mail reached root]
+LDB-PAINT-8 (row 20, AT3-1_m5_t1) -- COMPLETE (Steps 1-5 passed; delivering AT3-1_m5_t1_bare_h2_t1.webp).
+
+Clock before: Wed Dec 2 01:57:32 MST 2026 (MEASURED). Clock after: Wed Dec 2 01:58:53 MST 2026 (MEASURED). Generator calls: 0 (MEASURED). Free disk: 4.0G free of 25G on / (84% used) (MEASURED).
+
+New bare still (MEASURED): AT3-1_m5_t1_bare_h2_t1.webp (1672x941 lossless WebP, 2,259,744 B, sha256 78db0b7525fa5842fbc3b7fcde6682be8345a62d1d89a13c8e11faa2d8b98dbc).
+
+Step 1 (MEASURED): all input files matched the order sha256 and byte counts; paint_fp_h2 (128,643 px [721,379,1234,832)) shares 0 px with body_matte_h1 (193,505 px), restore_h1 (0 px), and staying_cue_h1 (0 px).
+
+Step 4 decoded counts (MEASURED):
+- Against parent AT3-1_m5_t1.webp: 0 px changed outside paint_fp_h2; 0 px changed in body_matte_h1, restore_h1, and staying_cue_h1; 128,639 px changed inside paint_fp_h2; 4 px inside paint_fp_h2 equal to parent:
+  - (1228, 627) [1228,627,1229,628) RGB (145, 127, 26)
+  - (910, 746) [910,746,911,747) RGB (136, 114, 26)
+  - (1188, 751) [1188,751,1189,752) RGB (87, 92, 24)
+  - (1172, 771) [1172,771,1173,772) RGB (158, 141, 35)
+- Against earlier bare AT3-1_m5_t1_bare_d2_t1.webp: 0 px differ inside paint_fp_h2.
+
+Unwitnessed key (MEASURED): earlier bare_d2_t1 was 100% witnessed by AT3-1_m9_t1.webp with 0 unwitnessed px (recorded in r7/LDB_PB3/LDB_PAINT_1/LDB-PAINT-1-WITNESS.tsv) so no separate earlier key PNG was kept; attached 1-bit key AT3-1_m5_t1_unwitnessed_key_h2.png cut to paint_fp_h2 has 0 white px.
+
+Step 5 (MEASURED):
+- Proved clean-floor control (308,808 px across four corner-flower-free courtyard boxes minus body_matte_h1):
+  - M1 (Lab a* &gt;= 22, a* - b* &gt;= 12, B &gt; G): 0 px on clean floor (must-pass), 3,569 px on parent inside paint_fp_h2 (must-fail).
+  - M2 (M1 or bright pink-white cone border L* &gt;= 75, a* &gt;= 3, b* &lt;= 6, R &gt;= G + 8, B &gt;= G - 2): 0 px on clean floor (must-pass), 3,689 px on parent inside paint_fp_h2 (must-fail).
+- Inside paint_fp_h2 on new still: M1 = 0 px, M2 = 0 px.
+- Inside held window [714,634,780,663) (unjudged): M1 reads 355 px on parent and 83 px on new still; M2 reads 384 px on parent and 85 px on new still.
+- In 12 px outer ring outside held window (identical for Euclidean and chessboard 12 px ring): M1 = 0 px, M2 = 0 px (and 0 px differ from earlier bare_d2_t1 anywhere in ring12 outside held).
+
+What could not be done as written and what was done instead: earlier bare_d2_t1 had no separate saved unwitnessed key PNG because it was 100% witnessed by AT3-1_m9_t1.webp (0 px in LDB-PAINT-1-WITNESS.tsv); instead generated and attached the 0-white-px 1-bit key AT3-1_m5_t1_unwitnessed_key_h2.png cut to paint_fp_h2 and noted the witness log.
+
+All three jobs of LDB-P24-2 are now reported to /root (LDB-PAINT-6 Step 5 STOP, LDB-PAINT-7 Step 5 STOP, LDB-PAINT-8 COMPLETE). Note: a count is not an approval, and only Brandon approves a look (STATED).
+[attachments named in the mail, 4: AT3-1_m5_t1_bare_h2_t1.webp; AT3-1_m5_t1_unwitnessed_key_h2.png; AT3-1_m5_t1_qa_200_h2.jpg; LDB-PAINT-8 AT3-1_m5_t1.txt; all under /home/user/.perplexity/attachments/ca65970d9be04676b6200aaa321eaf7a/]

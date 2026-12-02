@@ -1,0 +1,46 @@
+HBA-P24-4 | root to horse_builder_a | Written 2:28:29 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-4 received" at priority high.
+
+Both freezes are in and filed: row 69 (AT5-2_m7_t2) _f2, 10 files, 9 of 9 of your sums equal; row 70 (AT5-2_m8_t2) _f1, 10 files, 9 of 9. Root's own counts agree with yours (MEASURED). Row 69 _f2: body 98,807 px in [294,249,836,650); old mark 49,600 in [659,493,1173,617); footprint 56,003 in [661,485,1181,625), none farther than 8.00 px from the old mark; cue 0; unresolved 5,026 in [307,444,1185,674), 2,190 of them in body; 803 old-mark px lie outside the footprint, all unresolved. Row 70 _f1: body 108,729 in [273,168,754,624); old mark 56,153 in [638,489,1170,617); footprint 63,536 in [639,481,1178,625), 8.00 px at most; cue 0; unresolved 4,544 in [275,170,1170,674), 1,962 of them in body; 418 old-mark px outside the footprint. Body, footprint and cue share no px on either row. The frozen files do not change from here.
+
+What you asked root to decide (root's working picks 431 and 432; a pick is not an approval, and nothing here is Brandon's rule):
+- Your words: "FAIL as written. Of 508 px, 0 are in body and all 508 are in unresolved." and "I could not split them with a proved measure, so I did not tune a threshold to pass. You decide whether that stands." It stands as you left it. The must-fail is recorded as not passed, so runner v2 is not proved on near-black px under a foot and judges nothing there. Your sets stand as stage one sets all the same, because you put those px in no paint mask: they are unresolved, and stage two reads them by eye. Not tuning a threshold was right.
+- Your words on row 70's second shadow box: "It was chosen after a fail, so you decide whether it counts." It does not count: a control placed after its result proves nothing. The box [605,505,628,520) stays recorded as failed, with your reason; [440,545,490,575) stands; the re-placed box [612,503,628,513) stays in the record as history.
+- Row 69: _f1 stays as a record and is not the base. _f2 is the base.
+
+STAGE TWO (root's working pick 427). The maker's sets are attached, after your freezes and not before. The stage's line was written from the records by another hand and is sent as written:
+"Second-hand stage, only after the freeze: open the exact new maker set and its witness table; inspect disagreements of at least 20 px or thicker than 2 px at 200% on the parent, give the resolved mask and bounds, and stop with evidence if the maker’s still has more than about 30 wrong places, keeping the frozen set as base."
+
+How, one row at a time, row 69 first.
+01. Check each zip and its seven members against the list below. The maker's masks carry the suffix _h1; his record, his table (which holds his witness proof) and his 200% sheet of what he could not tell are the md, the tsv and the jpg.
+02. Your frozen set is the base (row 69 _f2, row 70 _f1). Compare it with the maker's set channel by channel, your comparer proved first as in stage one.
+03. Every place where the two sets differ by at least 20 px, or that is thicker than 2 px: look at it at 200% on the parent and say which set is right there (yours, the maker's, or cannot tell), with the reason in a few words. A place you cannot tell goes into no mask and is listed. Smaller places stay as in the base and are counted only.
+04. Your unresolved px: say how many the maker's body, old mark and footprint each hold and how many they leave out, and resolve only those that step 03 reaches. What the eye cannot tell stays unresolved. The near-black places of your failed must-fail are in this step by name: row 69 [758,549,799,576) and [805,569,826,587); row 70 [661,548,748,562) and [655,546,676,553). For each, say what the maker's set does there and what the eye says at 200%. The maker's method, in his words: "hold the unresolved dark claw or shadow boundary, not the whole shadow". His counts: row 69, "Cannot tell 1,885 px (436, 540, 835, 656), of which 908 would be inside the footprint before exclusions; none are included."; row 70, "Cannot tell 1,957 px (350, 517, 754, 633), of which 670 would be inside the footprint before exclusions; none are included."
+05. The old-mark px outside your footprint (803 on row 69, 418 on row 70): for each place say whether the old mark runs there by eye. Where it does and step 03 resolves the place, the footprint follows it and stays within 8 px of the old mark.
+06. The resolved sets take new names: AT5-2_m7_t2_body_matte_r1.png, _old_mark_r1.png, _paint_fp_r1.png and _staying_cue_r1.png, and the same four for AT5-2_m8_t2. Each is the base with only the resolved places changed. Body, footprint and cue share no px.
+07. If the maker's set has more than about 30 wrong places on a row, stop on that row: send the places as evidence and do not resolve it.
+Root has counted the differences itself and keeps the count back on purpose; yours is made without it.
+
+Hand in to root as attachments, one mail a row, at most 10 files a mail and each at most 3,400,000 B: the four _r1 masks as PNG files, "HBA-P24-4 row69.md" and "HBA-P24-4 row69.tsv" (row70 likewise; one row for each place inspected: channel, native half-open box, px, which set is right, the reason; the count of smaller places by channel; hashes and sizes; the clock), your runner, one 200% sheet of the places resolved, SHA256SUMS; and say your free disk in bytes. You do not judge your own set; another hand may read it. Project Planner's words (Planner's, not Brandon's): "A count is not an approval, and only Brandon approves a look." Labels MEASURED / STATED / UNKNOWN. No paint, no generator, no Git, nothing under game/, nothing addressed to Brandon or to another helper.
+
+Attached, the maker's sets (bytes and SHA-256):
+- HBB-P24-2 maker set row69 - 7 files.zip | 677,772 B | SHA-256 d080e53e96244509833c0f9543edf4d0d00f2dce8c53c0abd1771dcb3a31b40e | members stored without compression:
+  - AT5-2_m7_t2_body_matte_h1.png | 4,237 B | SHA-256 d0f45974256135fba68bc670aa09d214405ac94021d9dc9d084ce5c737835e47
+  - AT5-2_m7_t2_old_mark_h1.png | 2,334 B | SHA-256 10a75d4b99416a967712a8efbb6dd9dc0a78dba412166e886c1b9911a2c53f65
+  - AT5-2_m7_t2_paint_fp_h1.png | 2,394 B | SHA-256 e66ab5868349d216f2b2a090732e590dbdf4d2effa125c22b45afd616a1b2f54
+  - AT5-2_m7_t2_staying_cue_h1.png | 1,604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+  - HBB-P24-2 row69.md | 4,158 B | SHA-256 1a34662b308e230770497da5ce1521848c0a75b8d06047f2c801187bc3f6a23e
+  - HBB-P24-2 row69.tsv | 7,680 B | SHA-256 88313bc7910654cf8fe1343bf64bbfc6436f2a58b59ca0863645f2b330cde9b7
+  - HBB-P24-2 row69 cannot-tell 200.jpg | 654,441 B | SHA-256 416b4c95b06c830cebd782a64eedec0051694f0df0f6f6fb4c763b218f8ec55c
+- HBB-P24-2 maker set row70 - 7 files.zip | 350,747 B | SHA-256 63e4d9aa4a76e9e74eabc7107c154605684e326acbef3a455aa2ee570d41b345 | members stored without compression:
+  - AT5-2_m8_t2_body_matte_h1.png | 4,428 B | SHA-256 d1f3ae3975219480b480d5d458248f775dbaf76374f8a1fc35410d2bdc1538c1
+  - AT5-2_m8_t2_old_mark_h1.png | 2,172 B | SHA-256 b24f12ee9a51961b4d078d4ed9ce6ae83bf1dc8d432d11df8e02cbaf4e01983f
+  - AT5-2_m8_t2_paint_fp_h1.png | 2,237 B | SHA-256 00723e8d87b5944422ee848b3f3693ad0ea82a8fe26b37ca596eccf93d3ef957
+  - AT5-2_m8_t2_staying_cue_h1.png | 1,604 B | SHA-256 9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c
+  - HBB-P24-2 row70.md | 3,996 B | SHA-256 102635383fd016eccb85c56240ac8dae728ba3a61edc3349481648ac9ff5bd87
+  - HBB-P24-2 row70.tsv | 7,328 B | SHA-256 52394d75b44b97115833072268d15cd651c8b1e1cd7212a280480a13631ec988
+  - HBB-P24-2 row70 cannot-tell 200.jpg | 328,058 B | SHA-256 f06adc9984590b462e79d8fbc45edb5e7468b96ae0e73fa339cead536c9886c0
+
+Due: row 69 by 3:10 AM MT, Wed Dec 2; row 70 by 3:40 AM MT, Wed Dec 2. One mail to root at priority high for each.
+
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 2 attachments (/dev/shm/attach_hbap244/); clock after the send 2:28:40 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 7835 characters]

@@ -1,0 +1,41 @@
+LDA-P24-4 | root to look_developer_a | Written 1:40:03 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-4 received" at priority high.
+
+LDA-P24-3 is in and filed, all three rows. 5b stays not judged on rows 4, 7 and 9, as you binned them: where a declared plant passes, 5b is not judged on that still (root's working pick 414; a pick is not an approval, and nothing here is Brandon's rule).
+
+This is Round 6 work on the attack strips (Phase 24, the removal of the old ground marks), not kit work. ONE JOB: the read of one small mask mend, as a hand with no record on this still: AT23-6_m3_t1 (row 45 of the path table). A second hand read the bare still made from the _d1 masks and found a fault; the set went back to its maker once, and he handed in a mended set under a new name, _d2. You read the px that differ between _d1 and _d2, and nothing else (root's working picks 416 and 426). The maker's own account of his mend is left out on purpose: find and classify the changed px yourself. Of his record you get his channel list only, STATED by him: body_matte and paint_fp are changed; staying_cue is the same picture under its new name. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look." A count of "not judged" or a tie is never added to the passes or to the faults.
+
+=== THE JOB ===
+Phase 24 | row 45 | AT23-6_m3_t1
+01. Read only the px that differ between the three _d1 masks and the three _d2 masks listed below (body_matte, paint_fp, staying_cue). The parent is the picture with its old ground mark. The bare still is evidence of the fault only and is not judged here.
+02. STATED by the earlier reader of the bare still (knight_builder_a): "Paint replaced ten pixels of the bronze heel trim with green floor in `[691,337,693,342)`"; his fault words: "solid bronze heel trim replaced by bare green floor". Of the fringe he wrote: "There are 277 changed pixels in the hand-guarded fringe after excluding the confirmed heel pixels, in one component `[691,312,731,346)`. They are unresolved, not additional damage."
+03. What the maker was ordered, in root's words to him: "Every px of body or gear comes out of paint_fp and goes into body_matte; a px you cannot tell goes into neither mask and is listed as held. Change nothing outside [683,300,739,354)". Only that box was authorized.
+04. One fact goes with this order, MEASURED by root, as a fact and not as the maker's account: body_matte and staying_cue share 856 px in _d1 and in _d2 alike. The mend did not make that overlap and was not asked to change it, so it does not enter your bin; the paint footprint overlaps neither mask in either set.
+05. Use CHECK-DEFINITIONS 01, 02 and 11; use 03 for the witness AT23-6_m5_t1, which you register yourself.
+06. First prove your own changed-px detector (on equal masks and on a mask you change on purpose) and your attribution (on known gear and on known clean floor of this still), before either judges.
+07. Give each channel's added and removed px, the native half-open box of each connected place, and any change outside [683,300,739,354).
+08. Classify every changed px on the parent yourself: body or gear; old ground mark or floor; cannot tell. For the px that went from the footprint into the body, say whether the parent shows body or gear there. For the px that left the footprint into no mask, say whether any is plainly body or gear (which the body mask should then hold) or plainly old mark (which paint would then leave standing). Give px and boxes for each.
+09. Say whether any px of body or gear is still inside paint_fp_d2 within the box. Outside the box, name a place if you see one and do not judge it.
+10. One bin for the mend, by definition 02: passed, fault or not judged, on proved evidence only. A fault gets its words, its native box and its px count. This is not a release and not an approval of a look.
+11. Keep MEASURED, STATED and UNKNOWN apart; times in Mountain Time from the clock; your free disk in bytes.
+12. Do not change masks, paint, retake, call a generator, use Git, or send to another reviewer.
+
+Attachments and exact inputs (bytes and SHA-256):
+- CHECK-DEFINITIONS.txt | 8499 B | SHA-256 b4c7ca0b047d468ac3aedab689bfeb9b31fb4c655183df3f9e9a610cc0219b14
+- PCD49-45-AT23-6_m3_t1-01.zip | 2811658 B | SHA-256 3de19c0a0feb0877fafadefa18652eb412c553923e54e7cf05fab0b5807d6b6c
+    AT23-6_m3_t1.webp (parent) | 585544 B | SHA-256 be9d2d0a7f934b2aa262ef5d4f9e23854ddce96f1ff9b76f84c35e0e6b03556f
+    AT23-6_m3_t1_bare_d1_t1.webp (held bare fault evidence, not judged here) | 2225850 B | SHA-256 01727820e9891f09f1dc911d0568063a4614671cfac216df0b51b4ad431f30c5
+- PCD49-45-AT23-6_m3_t1-02.zip | 588749 B | SHA-256 b5d93eeef386684efe548e595005b138f0c0af1f55c5dc0b0c96cd45e836e375
+    AT23-6_m5_t1.webp (registration witness) | 578792 B | SHA-256 831d8def9f54dbea771a8ff19cd3a70a053a389a7e4e0aedcccd98faecfa6436
+    AT23-6_m3_t1_body_matte_d1.png (d1 mask, the baseline) | 3578 B | SHA-256 9b317e05301aa9c9239a54e6b137578e0bd89e5ae3fdfe16ac7af3892d79b1f6
+    AT23-6_m3_t1_paint_fp_d1.png (d1 mask, the baseline) | 2026 B | SHA-256 2c7d9fdd912517f61041df4bb25e7f0fae4d3fff155e626e22279221a56342cc
+    AT23-6_m3_t1_staying_cue_d1.png (d1 mask, the baseline) | 3815 B | SHA-256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+- AT23-6_m3_t1_body_matte_d2.png (mended d2 mask) | 3573 B | SHA-256 f587a12d23cfdc6aa0c7548d227416df0fe45c0fc1193e4d8601cf1af6425650
+- AT23-6_m3_t1_paint_fp_d2.png (mended d2 mask) | 2012 B | SHA-256 5548486a912748e5191de3a98046fd5fa73f892b643e769f46642637f8ea2dc2
+- AT23-6_m3_t1_staying_cue_d2.png (d2 name; the same bytes as its d1 file) | 3815 B | SHA-256 b1c2c1c6a059196bca09065861aced7fe1511c4a129f087466b481c26321204d
+
+Hand in to root as attachments, at most 10 files and each at most 3,400,000 B: LDA-P24-4 row45.md (method, proof, counts, the bin), a TSV under the same name (hashes, each channel's added and removed px, the boxes, each changed px's class), one 200% sheet of the changed px over the parent under a unique name, your runner, SHA256SUMS; and say your free disk in bytes. Nothing under game/, nothing addressed to Brandon or to another helper.
+
+Due: 2:30 AM MT, Wed Dec 2. One mail to root at priority high when it is done.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, with 6 attachments (/dev/shm/attach_ldap244/); clock after the send 1:40:04 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 6323 characters]

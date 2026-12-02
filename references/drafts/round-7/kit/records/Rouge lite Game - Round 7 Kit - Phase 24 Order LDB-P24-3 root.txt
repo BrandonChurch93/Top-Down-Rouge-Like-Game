@@ -1,0 +1,42 @@
+LDB-P24-3 | root to look_developer_b | Written 4:32:44 AM MT, Wed Dec 2 2026
+Receipt first: answer "LDB-P24-3 received" at priority high.
+
+Your three mails on LDB-P24-2 are filed: row 20 (AT3-1_m5_t1_bare_h2_t1) is in and goes to another hand; your stops on rows 16 and 19 stand, and your choice (A) on both is taken: their masks go back to their maker for the shield rim and the wedge, and each still comes back to you afterwards. Nothing more is asked of you on those three now.
+
+ONE JOB (LDB-PAINT-9): the bare still of AT21-3_m1_t1 (row 36 of the Phase 24 path table) on the mended _d3 masks, put together from the parent, your witnesses and your kept generator take. NO generator call. Round 6 work on the attack strips, not kit work. Paint only; you do not cut and you do not push. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+What happened since your stop. The maker mended two channels inside [581,461,625,529) only, as _d3. MEASURED by root (table attached): body 60,654 to 60,212 px; footprint 100,309 to 100,586 px, box [579,424,1486,541); 442 px changed, all inside the box: 277 went from body to footprint and 165 from body to no mask; nothing went the other way; body, footprint and cue share 0 px. A hand with no record on the still then read the changed px: not judged, no fault shown. By that hand's own measure (not your detector): of the 277 px, 245 old mark, 32 cannot tell, 0 body, 0 floor; of the 165 px, 114 old mark on the light side of the outline's edge (L* 12 to 39), 45 cannot tell and 6 as dark as outline ink. So the 165 px are in no mask: no hand could prove them, they stay the parent's, and old mark may remain there. Root's working pick: the _d3 set goes to paint as it is, and the places below are reported, not judged.
+
+DO
+1. Check the two masks against the list below. Confirm that body_matte_d3, paint_fp_d3 and the cue (0 px, as before) share 0 px. The staying cue, the witnesses' masks and every other input are the ones you hold from LDB-P24-1.
+2. Start from the PARENT, AT21-3_m1_t1.webp. Inside paint_fp_d3, and nowhere else: your registered witnesses where they show the floor, as in your stopped run; everywhere else your kept take r7/LDB_P24_1/gen_takes/AT21-3_m1_t1_gen_t1.png (1672x941, 3,249,045 B, sha256 7305879af2b474ba6d7bfc4344b854cec1bf560e867eecc7ebda3199dc4c2953), at the registration you measured. The 277 px that are new in the footprint are fed by the same rule; say which source fed them. No new call, no retouch. Do not widen the footprint and do not put a held place back.
+3. Save lossless as AT21-3_m1_t1_bare_d3_t1.webp. Never write over a parent or an earlier take.
+4. Count on the saved file, decoded again, against the PARENT: px changed outside paint_fp_d3 (must be 0); px changed in body_matte_d3 (0); cue px changed (0).
+5. Your own detector, proved as before (must-fail on the parent's mark, must-pass on clean floor), on the new still:
+ - inside paint_fp_d3: any hit is a STOP;
+ - on px in no mask in the 12 px ring outside the footprint, outside the box [581,461,625,529) and outside the window [612,440,630,460): any hit is a STOP;
+ - reported and NOT a stop, with px and boxes, not judged by you:
+   a. the window [612,440,630,460), with the 12 junction px [618,450,620,456) (6 in body_d3, 6 in no mask) and the 9 body px beside it;
+   b. the 165 px in no mask inside the box (root reads 15 hits of your detector on them, in [600,474,623,519));
+   c. hits inside body_matte_d3 (root reads 73 within 12 px of the footprint less the window, in 10 parts, 40 of them at the gum, [601,437,612,445) and [600,434,602,436); and 107 inside the box at any distance). The gum [600,434,612,445) is the leech's own body: your detector fires on 42 of its px, so it cannot tell the mouth's own colour from old mark there;
+   d. the 32 px of the footprint that the reading hand could not tell from outline in shadow: [581,526,587,529) 14, [589,524,596,529) 13, [603,516,606,518) 4 and [606,512,607,513) 1. They are painted like the rest of the footprint; give the parent's and the new colour at each place.
+ If a STOP is met, send the place instead of the picture, as you did.
+
+SEND BACK, one mail at priority high (attachments, each at most 3,400,000 B, at most 10 a message)
+- AT21-3_m1_t1_bare_d3_t1.webp and its sha256;
+- the counts of step 4, MEASURED;
+- "witness on N% of the footprint" on paint_fp_d3, the px with no witness, and the 1-bit key of that part (AT21-3_m1_t1_unwitnessed_key_d3.png);
+- as a small tsv: which source (still, dx, dy, px covered) fed which part;
+- what step 5 read at a. to d., beside root's figures, and anything it read elsewhere;
+- generator calls made (0) and takes kept;
+- one before and after sheet at 200% over the mouth and the footprint's left end (AT21-3_m1_t1_qa_200_d3.jpg);
+- one record, "LDB-PAINT-9 AT21-3_m1_t1.txt": the above, the clock before and after, and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it, and the part with no witness goes to proved blind seats. A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+
+Attached (3 files; bytes and SHA-256):
+- AT21-3_m1_t1_body_matte_d3.png | 3864 B | SHA-256 cd9c76678c08f1e2c2548fc1451b22337caabae69d68f05818a9baa73f3d6776
+- AT21-3_m1_t1_paint_fp_d3.png | 2246 B | SHA-256 b14459bf3bac1f99b8405d88d1931f619ca2622812ff05100b7f943f69e3d039
+- ROOT-CHECK-x_kba_P24_4_row36_d3.tsv | 3027 B | SHA-256 123931f0fe8986afda16f2d8a3c3df44f34b51ea348d3edef626824634f9e264 (root's counts; the detector in it is yours, replayed by root)
+
+Due: 5:05 AM MT, Wed Dec 2.
+[sent by root with message_agent to /root/look_developer_b at priority high, with 3 attachments (/dev/shm/attach_ldbp243/); clock after the send 4:32:44 AM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_b","delivered":true}; 5805 characters]

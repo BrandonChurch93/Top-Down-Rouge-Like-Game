@@ -1,0 +1,43 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:41 AM MST (the reminder that came with it); saved by root, clock read 2:42:29 AM MT, Wed Dec 2 2026]
+HBA-P24-4 row 70 (AT5-2_m8_t2), stage two. Packed at 02:41:18 MT (MEASURED, clock read). 10 files attached.
+
+Inputs (MEASURED): the zip (63e4d9aa…0d41b345) and its 7 members match. Parent 391297cf…1c7cfaa3 matches. My base _f1 matches its 4 frozen hashes. The comparer proof passed. The maker's body, footprint and cue share no px.
+
+Big places (counts by code): 53 in total, 40 body, 4 old mark and 9 footprint.
+- Maker's set right at 35 places (STATED): 29 body (26 outline places, the gold rim at 176, the leg's shaded side at 223 and the claw contour loop at 276), 2 old mark and 4 footprint.
+- My set right at 7 places (STATED): body 133 and 150, and footprint 14 by eye. Footprint 10, 13, 21 and 33 are rule calls on unsupported floor.
+- Cannot tell at 11 places (STATED): 9 body and 2 old mark. They go into no mask.
+- Step 07: the maker's set is wrong at 8 places, 5 of them rule calls (footprint 1 counts as one, for its 479 unsupported px). That is under about 30, so the row is resolved. These are STATED eye calls, not approvals.
+- Small places, counted only (MEASURED): body 240 (982 px), old mark 30 (69 px), footprint 29 (203 px), cue 0.
+
+r1 masks (MEASURED):
+- body 110,256 px
+- old mark 53,345 px
+- footprint 61,010 px
+- cue 0 px
+- unresolved 4,898 px (an extra mask you did not ask for)
+
+r1 checks (MEASURED):
+- body&amp;fp, body&amp;cue and fp&amp;cue are 0/0/0, and old mark&amp;body is 0.
+- The footprint holds 0 unsupported px and 0 unresolved px. Its widening is at most 8.00 px.
+
+Fail boxes (MEASURED counts, STATED eye):
+- [661,548,748,562): of my 929 unresolved px, the maker holds 556 in body and 8 in the footprint, and leaves 365 out. By eye there is a 3–5 px near-black band under the foot, and I cannot split outline from contact shadow. Body place 220 and old-mark place 24 are cannot tell.
+- [655,546,676,553): of my 128 unresolved px, the maker holds 51 in body and 7 in the footprint, and leaves 70 out. By eye it is black where the strip border runs into shadow. Body place 207 is cannot tell.
+
+Step 05: the base had 418 old-mark px outside my footprint, in 7 parts. 74 px are now footprint, from parts 1 and 7. In r1, 140 such px remain, all of them unresolved.
+
+Your ruling is recorded: my re-placed shadow box does not count, and [605,505,628,520) stays failed. I tested the runner bundle once on m8, and it rebuilt all 6 outputs byte-identical (MEASURED). Free disk: 156,635,136 B (MEASURED). I do not judge my own set. No paint, no generator, no Git, nothing under game/.
+
+Files (bytes, short sha read by code):
+- AT5-2_m8_t2_body_matte_r1.png: 4,618 B, 1aa2538f…d02da4d1
+- AT5-2_m8_t2_old_mark_r1.png: 2,156 B, 195bbdcb…9ea013b6
+- AT5-2_m8_t2_paint_fp_r1.png: 2,334 B, 4586fcd0…68128702
+- AT5-2_m8_t2_staying_cue_r1.png: 1,604 B, 9ce2d1c4…074c4c1c
+- AT5-2_m8_t2_unresolved_r1.png: 4,027 B, 7535089c…cc6c6fb7
+- HBA-P24-4 row70.md: 10,586 B, 34554437…0ecf0b7e
+- HBA-P24-4 row70.tsv: 18,959 B, 3ef454db…cac2a5ed
+- HBA-P24-4 row70_AT5-2_m8_t2_resolved_200pct.png: 2,291,018 B, 34f3b35a…b9be764a
+- hba_p24_4_run_bundle.py: 30,567 B, f9be9148…313d2013
+- SHA256SUMS: 852 B, 256ded3d…9d430d0d (it checks 9 files OK)
+[attachments named in the mail, 10: AT5-2_m8_t2_body_matte_r1.png; AT5-2_m8_t2_old_mark_r1.png; AT5-2_m8_t2_paint_fp_r1.png; AT5-2_m8_t2_staying_cue_r1.png; AT5-2_m8_t2_unresolved_r1.png; HBA-P24-4 row70.md; HBA-P24-4 row70.tsv; HBA-P24-4 row70_AT5-2_m8_t2_resolved_200pct.png; hba_p24_4_run_bundle.py; SHA256SUMS; all under /home/user/.perplexity/attachments/e36fd564c4264cf9b5c5e7f305606788/]

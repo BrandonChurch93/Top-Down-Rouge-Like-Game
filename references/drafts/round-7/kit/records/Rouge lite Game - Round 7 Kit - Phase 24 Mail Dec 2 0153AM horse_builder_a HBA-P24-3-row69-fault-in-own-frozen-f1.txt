@@ -1,0 +1,13 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 1:53 AM MST (the reminder that came with it); no attachments; saved by root, clock read 1:53:41 AM MT, Wed Dec 2 2026; where the mail reads "&amp;" it is the ampersand as the mail reached root]
+HBA-P24-3 row 69: fault in my frozen m7 f1 set, found by me at 01:53 MT while building m8. The files I sent stay unchanged.
+
+What I found:
+- The body trace in hba_p24_3_run.py (v1) drops dark, low-chroma px as cast shadow. On m7 this cuts the dark underside of the sphere, the spikes and the right-foot outline out of body_matte_f1. MEASURED: 956 near-black px (L* under 16, C* under 12) touch the body inside the mark zone, and 550 of them are in paint_fp_f1. The largest parts are [758,549,799,576) 293 px and [805,569,826,587) 113 px.
+- STATED, by my eye at 500%: the trace edge runs up to about 20 px inside the gold rim from about x 690 to 830, y 525 to 580. So paint_fp_f1 covers some body px there, and the 0 for body&amp;fp is true only against my own wrong trace.
+- A second v1 flaw: the hole fill ran over mark plus body, so floor enclosed between legs could join the old mark. MEASURED: 980 m7 old-mark px are neither red-hued nor r over 5, and 477 of them are in the footprint. I have not yet told which of these are fill-only.
+
+My plan unless you say otherwise:
+- I keep the f1 files as they are, as the record.
+- I fix the trace and fill in a v2 runner (a new name; v1 stays as sent).
+- I make m7 as _f2 and mail it with its own SHA256SUMS. I do not count the f1 against anything.
+- Row 70 (m8) is built with v2 and stays on time for 03:15.

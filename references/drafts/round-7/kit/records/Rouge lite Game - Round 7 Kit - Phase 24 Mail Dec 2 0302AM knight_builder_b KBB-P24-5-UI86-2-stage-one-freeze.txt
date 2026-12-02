@@ -1,0 +1,32 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:02 AM MST (the reminder that came with it); saved by root, clock read 3:03:15 AM MT, Wed Dec 2 2026]
+KBB-P24-5 UI86-2 (UI86-2_m6_t2, row 50), STAGE ONE freeze at 03:02:32 MT, Wed Dec 2. 10 files attached. Before this mail I did not open or look for the maker's masks or any earlier work on this still, and I laid neither the AT5-2 sets nor UI86-1 on it. The _f1 files will not change from here.
+
+FREEZE SHA-256, with px and native boxes:
+- body_matte_f1 6a56a51afd27112f9ef11e0a03ceb0a95bfdd32cf612f640c0655823e37c52ba, 247,527 px, (0,0,1448,1086)
+- old_mark_f1 e62bd9975ca3be3ee6683af29c252342ed8c93e00fe91f2688a6ef62bc102001, 8,649 px, (951,327,1230,365)
+- paint_fp_f1 1666c12a7a004e4c6cdf1a45c29985a504099288ba46bb1ee251950857e74307, 13,175 px, (948,320,1238,373)
+- staying_cue_f1 023bbae8…23db, 0 px
+- unresolved_f1 b5557e362046317d978540ad63c3c512ad351dd957c7a3c1c14d2da25b595a0f, 32,055 px
+- The md, tsv, runner and sheet are in SHA256SUMS.
+
+MEASURED:
+- Registration: same grid, translation (0,0), 8/8 anchors, residual 0.317 px, MAD 3.853/255. The rolled witness is found at (−3,−2).
+- Lane detector: proved. Lane px moved onto grass were found, 7427/8695. The still with its lane cleared gives 0.
+- Footprint: lane +8 px, less body. It stops at the wolf's neck, leg and paw, where 390 px meet the body in (943,319,963,340), (970,352,983,368) and (971,320,992,329).
+- A 112 px body island inside the lane at (981,341,994,354) could be body or shading, so it is unresolved and in no paint mask.
+- The witness carries the same lane (7130/8695 px), so 9,509 fp px are floor the witness does not show. This is in the tsv, not a mask.
+- All overlaps are 0.
+
+STATED limits: the same as UI86-1. In addition, edge scenery (the water and lilies at top right, the plants at bottom left) is partly traced as body. Precision away from the lane is UNKNOWN.
+
+Runner: one rule added (lane islands go to unresolved). A UI86-1 rerun with it gives the same five frozen hashes.
+
+Same question as UI86-1: is the lane (a) the old mark or (b) a staying cue? My working pick is (a).
+
+Not as written: the names use underscores, and the helpers sit as comments in the runner.
+
+Disk: / 361,127,936 B free; /dev/shm 4,060,917,760 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+
+[attachments named in the mail, 10: UI86-2_m6_t2_body_matte_f1.png, UI86-2_m6_t2_old_mark_f1.png, UI86-2_m6_t2_paint_fp_f1.png, UI86-2_m6_t2_staying_cue_f1.png, UI86-2_m6_t2_unresolved_f1.png, KBB-P24-5_UI86-2.md, KBB-P24-5_UI86-2.tsv, kbb_p24_5.py, KBB-P24-5_UI86-2_200pct_unresolved_800-280-1250-390_and_640-470-1090-580.png, SHA256SUMS; all under /home/user/.perplexity/attachments/8903b7f52ed54e7ba8513b0d0822e8f9/]

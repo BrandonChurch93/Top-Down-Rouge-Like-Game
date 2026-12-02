@@ -1,0 +1,27 @@
+# root_p24_checks12.py	r6/marks/inbox/x_hba_P24_3_row69	AT5-2_m7_t2	f1	other: r6/marks/inbox/x_hbb_P24_2_row69	clock 1:49:06 AM MT, Wed Dec 2 2026
+part	channel	file bytes	sha256	mode	size	values	px	box	parts (8-joined)
+set	body_matte	5868	cd46833cc004ddc97d1854eb5a7d3ff0cb44c5edd827bb07118151cb00697dd8	L	1671x941	0,255	97143	[294,250,833,649)	1
+set	old_mark	2875	c1fc2809b09e4b411cade39c6409fa51d65b360090ffc0de717fa32bb41c2d59	L	1671x941	0,255	50952	[645,493,1173,617)	1
+set	paint_fp	3077	d94c8b8403dd7fc1323ee889d1c04725194901011cb0aabdad7487d114af2aeb	L	1671x941	0,255	57131	[647,485,1181,625)	4
+set	staying_cue	1604	bc110cd87867da04e0b7c69282430ac07068956813cf154cf9e1970c556a1343	L	1671x941	0	0	none	0
+overlap	body_matte with old_mark						0	none	
+overlap	body_matte with paint_fp						0	none	
+overlap	body_matte with staying_cue						0	none	
+overlap	old_mark with paint_fp						49915	[647,493,1173,617)	
+overlap	old_mark with staying_cue						0	none	
+overlap	paint_fp with staying_cue						0	none	
+old_mark outside paint_fp							1037	[645,498,835,614)	
+paint_fp farther than 8 px from old_mark							0	none	max distance 8.00
+part	channel	other file bytes	other sha256	other size	other px	in both	only in this set	only in the other	differing parts: all | of 20 px or more | thicker than 2 px | the ten largest
+against the other set	body_matte	4237	d0f45974256135fba68bc670aa09d214405ac94021d9dc9d084ce5c737835e47	1671x941	101420	96447	696	4973	145 | 22 | 20 | 684 px [693,527,777,569) thick; 602 px [546,248,722,351) thick; 565 px [391,348,500,464) thick; 543 px [463,266,570,344) thick; 507 px [365,517,425,539) thick; 378 px [614,624,671,653) thick; 377 px [456,518,498,550) thick; 269 px [745,421,784,501) thick; 193 px [730,373,780,418) thick; 184 px [645,554,673,573) thick
+  only in this set	body_matte						696	[309,509,805,647)	71 | 2 | 2 | 507 px [365,517,425,539) thick; 58 px [447,561,457,570) thick; 10 px [436,561,443,567); 9 px [338,551,344,553); 7 px [624,610,629,612); 5 px [612,642,614,647); 4 px [500,535,503,538); 4 px [485,552,489,556); 3 px [493,518,495,520); 3 px [496,520,498,522)
+  only in the other	body_matte						4973	[293,248,836,653)	77 | 20 | 18 | 684 px [693,527,777,569) thick; 602 px [546,248,722,351) thick; 565 px [391,348,500,464) thick; 543 px [463,266,570,344) thick; 378 px [614,624,671,653) thick; 373 px [456,518,498,550) thick; 269 px [745,421,784,501) thick; 193 px [730,373,780,418) thick; 184 px [645,554,673,573) thick; 171 px [813,551,836,594) thick
+against the other set	old_mark	2334	10a75d4b99416a967712a8efbb6dd9dc0a78dba412166e886c1b9911a2c53f65	1671x941	46352	46347	4605	5	13 | 6 | 5 | 1578 px [693,527,836,595) thick; 1431 px [790,493,1173,617) thick; 908 px [683,589,1055,617) thick; 402 px [661,557,709,575) thick; 184 px [645,554,673,573) thick; 78 px [787,509,822,549); 13 px [672,576,683,586); 4 px [782,496,786,497); 4 px [784,502,787,506); 4 px [663,574,667,575)
+  only in this set	old_mark						4605	[645,493,1173,617)	12 | 6 | 5 | 1578 px [693,527,836,595) thick; 1431 px [790,493,1173,617) thick; 908 px [683,589,1055,617) thick; 402 px [661,557,709,575) thick; 184 px [645,554,673,573) thick; 77 px [787,510,822,549); 13 px [672,576,683,586); 4 px [784,502,787,506); 4 px [663,574,667,575); 2 px [669,575,671,576)
+  only in the other	old_mark						5	[782,496,789,510)	2 | 0 | 0 | 4 px [782,496,786,497); 1 px [788,509,789,510)
+against the other set	paint_fp	2394	e66ab5868349d216f2b2a090732e590dbdf4d2effa125c22b45afd616a1b2f54	1671x941	54095	53469	3662	626	49 | 11 | 9 | 1533 px [822,485,1181,625) thick; 906 px [733,529,836,595) thick; 854 px [682,615,1055,625) thick; 300 px [666,557,709,575) thick; 269 px [777,488,821,497) thick; 79 px [695,533,707,550) thick; 52 px [647,556,671,569) thick; 33 px [683,605,689,614) thick; 26 px [1049,614,1066,616); 24 px [720,534,729,542) thick
+  only in this set	paint_fp						3662	[647,485,1181,625)	17 | 9 | 9 | 1339 px [862,485,1181,625) thick; 904 px [733,529,836,595) thick; 854 px [682,615,1055,625) thick; 300 px [666,557,709,575) thick; 79 px [695,533,707,550) thick; 54 px [822,485,848,488) thick; 52 px [647,556,671,569) thick; 33 px [683,605,689,614) thick; 24 px [720,534,729,542) thick; 8 px [717,543,721,547)
+  only in the other	paint_fp						626	[660,488,1175,620)	38 | 4 | 2 | 269 px [777,488,821,497) thick; 135 px [841,488,869,494) thick; 26 px [1049,614,1066,616); 23 px [783,498,791,513); 19 px [660,570,675,577); 19 px [772,615,791,616); 17 px [694,550,704,560); 16 px [676,577,687,591); 10 px [821,547,826,555); 10 px [800,614,808,616)
+against the other set	staying_cue	1604	9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	1671x941	0	0	0	0	0 | 0 | 0 | 
+  only in this set	staying_cue						0	none	0 | 0 | 0 | 
+  only in the other	staying_cue						0	none	0 | 0 | 0 | 

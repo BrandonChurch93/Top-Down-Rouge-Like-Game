@@ -1,0 +1,44 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: Wednesday, December 02, 2026, 3:22 AM MST (the reminder that came with it); saved by root, clock read 3:23:01 AM MT, Wed Dec 2 2026]
+KBB-P24-6 UI86-2 (row 50), stage two, delivered 03:22:21 MT, Wed Dec 2. 10 files attached. I read the maker's four _h1 masks only, and my frozen _f1 set is the base.
+
+MEASURED:
+- 01: all four maker files match your bytes and SHA-256.
+- 02: comparer proved (0 equal; 30 with the planted block found as one place).
+- Window: [927,300,1258,393), the same as yours.
+
+03, 27 places inside the window. STATED readings:
+- Mine right: 16. Two of these (23, 26) are only the widening's corner shape on plain floor, so the maker has 14 wrong places, under the stop at about 30.
+- The maker's wrong places: it leaves out the lane's outer pink fade (5 old-mark and 6 footprint places follow from that). Its body cuts into the wolf's white head, leg and toe fur and takes the dark floor under the jaw.
+- Maker right: 5. The lane's tail runs on behind the chest (places 16, 24 and 25). A gold mane tuft over the lane's top-left tip is not lane (places 11 and 18); neither set has it as body, so it goes into no paint mask.
+- Cannot tell: 6, near-black ink-or-shadow bands under the leg and paw. The maker's footprint would paint 19 px of them (place 27).
+- 314 px go into no mask.
+
+04, outside the window (count only):
+- body mine-only: 1,519 places (192 big), 31,528 px.
+- body maker-only: 617 places (142 big), 8,891 px.
+- old mark and footprint: 0.
+- Maker's cue: 17 places, 888 px, none in the window. STATED: blue gems and gold coins on the floor.
+
+05: my unresolved in the window is 373 px. The maker holds 92 as body, 114 as old mark, 115 as footprint and 0 as cue, and leaves 166 out. Of these, 113 resolve to old mark; place 9's 80 px stay unresolved.
+
+06, the island: 113 of my unresolved px lie in the box. The maker holds all 113 as old mark and footprint. STATED: at 200%–500% the island is the lane's own maroon fill fading behind the chest, so the maker is right. In _r1 it is old mark and footprint, 0 unresolved.
+
+07: footprint 13,336 px in [948,320,1238,373), max distance 8.00, the whole old mark inside it. Against _f1: +197 px (tail) and −36 (mane). It stops at the wolf: 426 px in [971,320,992,329) (jaw, 88) and [945,321,981,365) (chest, leg and paw, 338).
+
+r1 masks, with SHA-256:
+- body_matte_r1 1d427a3aa3d86dec89930abd645eba029f2eabb45e62102313368acc6c9bff95: 247,357 px.
+- old_mark_r1 03e534a93e784ccfe884025c83eb8f5050249406ee9d40ee23f5668a324aa944: 9,033 px, [953,328,1230,365).
+- paint_fp_r1 887369c3720f37dd4ad14f3c3ab880432549e2bba543137acfd55fde1ce8b150: 13,336 px.
+- staying_cue_r1: the same bytes as _f1.
+- unresolved_r1 e9c525621bd2bd941deb38d8bf5fd6d83a1528983778d16bdc38f10795a4ad3c: 32,175 px.
+- All overlaps are 0.
+
+Not as written:
+- The runner in this mail adds an "into no mask" choice and supersedes the UI86-1 copy. MEASURED: a UI86-1 rerun with it gives the same five _r1 hashes.
+- The helpers and both decision lists sit as comments in the runner.
+- The sheet is at 200%.
+
+Disk: / 361,058,304 B free; /dev/shm 4,008,632,320 B free.
+
+No git, no generator, no paint, nothing under game/, and nothing addressed to Brandon or another helper.
+[attachments named in the mail, 10: UI86-2_m6_t2_body_matte_r1.png; UI86-2_m6_t2_old_mark_r1.png; UI86-2_m6_t2_paint_fp_r1.png; UI86-2_m6_t2_staying_cue_r1.png; UI86-2_m6_t2_unresolved_r1.png; KBB-P24-6_UI86-2.md; KBB-P24-6_UI86-2.tsv; kbb_p24_6.py; KBB-P24-6_UI86-2_200pct_places_resolved.png; SHA256SUMS; all under /home/user/.perplexity/attachments/75632012c1de47d3a0872cb801c0b9c2/]

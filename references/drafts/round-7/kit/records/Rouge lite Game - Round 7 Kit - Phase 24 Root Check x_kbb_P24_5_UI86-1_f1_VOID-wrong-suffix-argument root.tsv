@@ -1,0 +1,12 @@
+# root_p24_checks12.py	r6/marks/inbox/x_kbb_P24_5_UI86-1	UI86-1_m6_t2	_f1	other: r6/marks/inbox/x_hbb_P24_3_UI86-1	clock 3:04:09 AM MT, Wed Dec 2 2026
+part	channel	file bytes	sha256	mode	size	values	px	box	parts (8-joined)
+set	body_matte	ABSENT	r6/marks/inbox/x_kbb_P24_5_UI86-1/UI86-1_m6_t2_body_matte__f1.png
+set	old_mark	ABSENT	r6/marks/inbox/x_kbb_P24_5_UI86-1/UI86-1_m6_t2_old_mark__f1.png
+set	paint_fp	ABSENT	r6/marks/inbox/x_kbb_P24_5_UI86-1/UI86-1_m6_t2_paint_fp__f1.png
+set	staying_cue	ABSENT	r6/marks/inbox/x_kbb_P24_5_UI86-1/UI86-1_m6_t2_staying_cue__f1.png
+set	unresolved	ABSENT	r6/marks/inbox/x_kbb_P24_5_UI86-1/UI86-1_m6_t2_unresolved__f1.png
+part	channel	other file bytes	other sha256	other size	other px	in both	only in this set	only in the other	differing parts: all | of 20 px or more | thicker than 2 px | the ten largest
+against the other set	body_matte	ABSENT	r6/marks/inbox/x_hbb_P24_3_UI86-1/UI86-1_m6_t2_body_matte__h1.png
+against the other set	old_mark	ABSENT	r6/marks/inbox/x_hbb_P24_3_UI86-1/UI86-1_m6_t2_old_mark__h1.png
+against the other set	paint_fp	ABSENT	r6/marks/inbox/x_hbb_P24_3_UI86-1/UI86-1_m6_t2_paint_fp__h1.png
+against the other set	staying_cue	ABSENT	r6/marks/inbox/x_hbb_P24_3_UI86-1/UI86-1_m6_t2_staying_cue__h1.png

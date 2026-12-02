@@ -1,0 +1,3 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:38 AM MST (the reminder that came with it); saved by root, clock read 2:39:04 AM MT, Wed Dec 2 2026]
+HBA-P24-4 row 69 correction to my mail: the maker's set is right at 41 places, not 43. Body 29, old mark 2 and footprint 10 make 41. With my set right at 10 and cannot tell at 10, that gives 61 big places. The md and TSV are right; only my mail was wrong. I'm logging this as my fault.
+[no attachments]
