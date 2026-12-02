@@ -2116,7 +2116,7 @@
     "list": "game-plan/README.md, Working picks he can overrule; game-plan/GAME-PLAN-systems.md, section 14"
   },
   "kit": {
-    "commit": "KIT_COMMIT",
+    "commit": "291981f5",
     "commitNote": "The token stands here and in kit/PROGRESS.md, Status. Project Planner replaces both at the lay.",
     "sharedRulesCommit": "f3d58b2",
     "writtenOn": "2026-12-02"

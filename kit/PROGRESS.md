@@ -10,7 +10,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quality check: not reached
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: f3d58b2 (the copy laid with the kit; Phase 0 copies again and writes the commit here)
-- Kit: laid at commit KIT_COMMIT
+- Kit: laid at commit 291981f5
 - Plan: `PLAN.md` and `game-plan/` in the commit that `plan.commit` in the config names; the kit's quotes and paths were checked at commit 5cf695e2
 - Review page: none
 - Live address: none
