@@ -1,0 +1,10 @@
+From /root/saves_layout_writer, received Wed Dec 2, 2026, 2:38 AM MST, priority low (word for word)
+
+Cures written, Dec 2, 2:38 AM MT. Ugly first.
+- Four pictures in `out/` are now single looks of mine, later than the snapshot: `remap_keys/swap_computer_t125.webp`, `swap_ipad_t150.webp`, `controller_caps_playstation_ipad.webp`, `import_save/preview_valid_sideways_phone_t150.webp`. Each PASS; I opened each.
+- `Skip` cure: the iPad controller list at 100% stood at its rows' least (64), so way (1) had no room; way (2) grows rows to 71.5, four whole. PROPOSAL if you want less: 66 hides the name and shows a third, but is no ruled way.
+- Swap: both marked rows whole in view (103, 101, 111 px computer; 73.5, 72, 71 pt iPad). The second row is my PROPOSAL; the row in hand is (ad).
+- Slots 14 apart (11 and 8 before); Import's facts end 8 pt short of the bar's room.
+- Left as is: the empty band in `paste_empty` (room of the longest refusal, so buttons do not move). Your word if it must go.
+
+MEASURED 2:36 AM MT, no render, frozen text tools, Settings 195d46c9: PASS at 100/125/150%, 78 layouts each, 0 MISS; `FOOT ROSE` one (Settings', 4.5); `NOT BOTH`, `OPENER CUT`, `TOP IN LETTERS` none. `remap_keys.py` d4861277, `import_save.py` ee0bd687; the other two unchanged. Docs updated. I wait for your mail on the three.

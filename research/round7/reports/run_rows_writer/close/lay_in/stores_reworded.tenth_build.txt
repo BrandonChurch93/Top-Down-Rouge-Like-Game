@@ -1,0 +1,145 @@
+Dusk Knight:
+ruling on the stores part of the plan (the road to the App Store and Google Play).
+Project Planner (lead).
+Started 11:35 AM MT, Tue Dec 1, 2026 (clock read).
+We really need to think what's going to give the user the funnest best experience and the highest quality." His words of Dec 1, 2026 on the stores and on money are verbatim in `lead/integrate3/BRANDON-STORES-WORDS.md`.
+Rules on the six research files of this morning, read by me:
+`dk_decisions/round7/<name>/FINDINGS.md` and `claims.tsv` of `apple_store_researcher`, `google_play_researcher`, `store_route_researcher`, `ads_and_purchases_researcher`, `rights_and_name_researcher` and `store_fit_reader`.
+Labels:
+Row LR513.
+I am not a lawyer;
+What is his and is not ruled here
+HIS, Dec 1, 2026, about 10:16 AM MT:
+`PLAN.md` lines 90 to 101 and `README.md` line 130, which put a store release outside the plan, change.
+The version is the newest one for which every plugin the game needs has a full release.
+today the ad plugin and the purchase plugin are still on 8 (`store_route_researcher/FINDINGS.md`).
+So the store build starts on the version that holds all of them on its day, and that is written down then, not now.
+So the route is not taken on trust.
+It is measured first (S4), and it has a way out (S5).
+Each is cheap now and costly later.
+This changes what I told Brandon at about 10:29 AM ("The first store release adds the optional ad").
+MEASURED by me on [AdMob's app readiness page](https://support.google.com/admob/answer/10564477?hl=en), Dec 1:
+Survivor.io shows both).
+There is no ad for gold after a run:
+the baseline has one, his words name the extra try only, and it is his to add.
+sound lost after an ad on the plugin's own fault list ([the plugin's releases](https://github.com/capacitor-community/admob/releases));
+My recommendation is a registered company.
+So a company costs a registration and some days, and keeps his home address and phone off two stores.
+So every sound that goes to the stores is made on a paid plan of the account that publishes the game, and the ledger of S6 proves it.
+Whether to file a trademark (US$350 a class, STATED by the researcher) and whether to ask a lawyer are his.
+13+ is expected (STATED:
+Vampire Survivors is 13+ on the App Store).
+[Android Developers](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)).
+A privacy policy page and a support page exist before the first test build (STATED:
+Google asks for the policy "even if your app doesn't access personal or sensitive user data").
+The plan's words that say the game is a browser game only, that a store release is outside the plan, that name keys or a browser on a phone, or that fix the fall with no second way to rise, are edited by the plan's writer with ids `ST-001` on (the list is `store_fit_reader/FINDINGS.md`;
+lines of `/tmp/plan_stage1/v0/game-plan/`):
+`SPINE.md` 44;
+`GAME-PLAN-systems.md` 17, 57, 72, 112 to 115, 561, 749;
+`README.md` 42, 130;
+`SCREENS-menus.md` 485;
+`GAME-PLAN-exact-rules.md` 93, 95, 121, 125, 149, 168;
+`SCREENS-run.md` 1077 to 1105, 1226;
+`GAME-PLAN-text.md` 250, 264 to 267, 269, 371;
+`GAME-PLAN-settings.md` 61 to 71, 287;
+`GAME-PLAN-catalogue.md` 168;
+`BALANCE.md` 117;
+Corrections 1 (P2C-142, 11:57 AM MT, Dec 1, 2026)
+P2C-142 (11:57 AM).
+Corrections to the stores ruling S1 to S24 (row LR513;
+the run rows writer's nine points in `run_rows_writer/close/READING.md`, section LR513, and the store plan writer's early note of 11:41 AM MT;
+read by me against `apple_store_researcher/FINDINGS.md` lines 64, 80, 81 and 134, `ads_and_purchases_researcher/FINDINGS.md` lines 37, 48 and 197, `google_play_researcher/FINDINGS.md` line 245, and S18, S20 and S24 of `lead/integrate3/RULING-STORES.md`).
+"Make sure we include the App Store plan as well." S1 reads:
+S24's Mac.
+The ground is STATED on Apple's Xcode support table as the Apple researcher read it (line 64):
+S24's age laws.
+What they ask of a free game for 13 and up, with or without one chosen ad, is UNKNOWN, and I do not judge it:
+I am not a lawyer.
+Times.
+`lead/integrate3/BRANDON-STORES-WORDS.md` says "between about 10:25 and 10:29 AM MT" in both places.
+The store plan writer's early note is taken.
+What the stores ask on the day he starts charging is written in `STORES.md` so that it is known, not so that it is built.
+the phone crowd cap of 150 (`BALANCE.md`), every effect, the sound on.
+lower the phone's effects and its crowd, by the measured speed of the device, not by its name (the crowd caps of `BALANCE.md` lines 299 to 301 name devices;
+In the browser each does nothing or answers no.
+A rise by an ad counts as a use for the Unbroken Oath (`GAME-PLAN-catalogue.md` line 168).
+Android's Back on the Title hands to the system, as Android apps do (`GAME-PLAN-exact-rules.md` line 149 says it stays on Title).
+Screen 23 in the showcase is as painted, with the seam behind it answering no.
+P2C-146 (12:20 PM).
+The stores, corrections 2:
+the checker's findings on `game-plan/STORES.md` (row LR513;
+the store plan checker's `reports/store_plan_checker/CHECK.md`, sections A to E read whole by me, the table of links not;
+the writer's `READING.md` (d) and (e) read by me;
+`STORES.md` section 3 read by me).
+The differences.
+section 10 says that the ad in 1.1 changes what I told Brandon at about 10:29 AM MT ("The first store release adds the optional ad").
+after LR499-10's words on `SCREENS-run.md` line 1090, "Store build from version 1.1:
+C11 is taken as mine:
+the sentence "Nothing paid sells gold, strength or a shortcut" leaves sections 1 and 13's rules and stands once, in "For the pack brainstorm", as my starting line of this morning and his to change.
+P2C-148 (12:37 PM).
+The stores, corrections 3:
+where the three pages live, a time, two things that stood on my word (row LR513;
+the store plan writer's mail on P2C-146, which reached me between 12:35 and 12:37 PM MT (after P2C-141 was laid and before this ruling was), read by me;
+`game-plan/STORES.md` lines 70, 71, 116 and 428 to 433 as mended, read by me;
+no page opened by me).
+The time of my sentence `The first store release adds the optional ad.` is written as the words file has it:
+Two things in P2C-146 (d) and (e) stood on my word.
+P2C-149 (12:43 PM).
+The stores, corrections 4:
+the checker's second read, and the host after the writer's look (row LR513;
+the store plan checker's mail on its `CHECK2.md` and the store plan writer's mail on P2C-148, both of which reached me after P2C-148 was laid;
+`CHECK2.md` not opened by me;
+Google Play gets its own captures, each a real run laid by the window rule (LR515) on a 9:16 window where the rule gives a scale of 0.916 or more, for instance 432 by 768 pt at 2.5 px a pt, which is 1080 by 1920 px (scale 0.972 by my arithmetic:
+P2C-150 (12:44 PM).
+The stores, corrections 5:
+the measurement runs the event cap;
+two small things (row LR513, also LR515;
+the store plan checker's second mail on its `CHECK2.md`, findings 4 and 5, which reached me after P2C-149 was laid;
+`game-plan/STORES.md` section 5 as mended and `game-plan/BALANCE.md` lines 297 to 301 read by me).
+The checker is right and S4's words were mine and wrong:
+a game that earns from ads makes him a trader, whose address and phone are shown in public, worldwide from March 1, 2027 ([Google](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en)).
+iPhone 1179 by 2556 px, iPad 2064 by 2752 or 2048 by 2732 px:
+A cloud machine makes only unsigned test builds;
+The writer adds the capture to section 9 and to the step that makes the listing set, and reads on the same page whether sideways pictures have a like line (16:9, 1920 by 1080 px);
+if so one sideways capture plan stands beside it, else nothing.
+where he has no Mac that runs what Capacitor asks, the Android measurement comes first, from an unsigned test build made on a cloud machine (`PLAN.md` line 95 records that such a build was made there on Nov 27, 2026) and put on his Android phone;
+P2C-157 (1:22 PM).
+The stores, corrections 6:
+the test build's kind and how it reaches his phone, which way up the store pictures are, and whether an ad alone shows his address (row LR513;
+the Google Play researcher's `reports/google_play_researcher/LOOKUP-6.md`, parts A to D, and the Apple researcher's `reports/apple_store_researcher/LOOKUP-6.md`, both read whole by me;
+read by me:
+`PLAN.md` line 95, `STORES.md` lines 400 to 446, Android's pages named in (a) and (b), and Apple's screenshot page for the iPad's sizes).
+Corrects P2C-149 (b) and (c).
+"Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated." (STATED, read by me, [Android Developers, Sign your app](https://developer.android.com/studio/publish/app-signing)).
+"Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing." How such a build is made is STATED by [Android Developers, Build your app from the command line](https://developer.android.com/build/building-cmdline), read by me:
+STATED, read by me:
+"Android blocks such installs until the user opts into allowing the installation of apps from other sources." (STATED, read by me, [Android Developers, Alternative distribution options](https://developer.android.com/distribute/marketing-tools/alternative-distribution)).
+`STORES.md` gives the iPad's capture as 2064 by 2752 px, which is Apple's upright size.
+"2752 x 2064 pixels (landscape)" (STATED, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications), read by me at about 1:18 PM MT through a page fetch, not a stored copy), a real run on that shape laid by the window rule (LR515).
+`STORES.md`'s sentence "Which direction is the game's primary one is not ruled" gives way to (c).
+The researcher softened `FINDINGS.md` and row A17 to match (1:13 PM MT).
+the account's type cannot be changed later ([Google](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en));
+the account's type never changes).
+The inner display is a window of the iPad family by the window rule (P2C-141 (i)), and upright it shows the phone's column with ground at both sides (P2C-141 (k)), so its picture is sideways where the store's form takes it beside an upright outer one.
+Before 1.1 the store chat asks Google's support in writing whether an ad alone counts, and Brandon chooses the account's kind knowing the answer.
+P2C-158 (1:34 PM).
+The stores, corrections 7:
+the account's kind is chosen before 1.0, so the letter to Google goes out first and the ad waits for its answer;
+the folding phone's family (row LR513;
+the store plan checker's CHECK4.md of 1:31 PM MT and the store plan writer's mail of 1:28 PM MT;
+Google's two pages opened by me between 1:32 and 1:33 PM MT;
+P2C-141 (c), (d) and (k) read again).
+The sentence "This selection determines the verifications you're required to complete, and cannot be changed later." stands on [Verifying your Play Console developer account (for accounts created before September, 2023)](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en), a page for old accounts (read by the checker at 1:30 PM MT, not by me).
+STATED by [Google, Transfer apps to a different developer account](https://support.google.com/googleplay/android-developer/answer/6230247?hl=en), read by me:
+`STORES.md` row A25 says of its sentence which page it stands on.
+"Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play." ([Required information to create a Play Console developer account](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en), read by me).
+That is my inference;
+`STORES.md` line 438 marks "2752 x 2064 pixels (landscape)" as read by the writer at this mend;
+it was read by the writer earlier, by me at about 1:18 PM MT and by the checker at 1:30 PM MT.
+the 26 steps of section 3, ST-025 on `PLAN.md` line 95, the seven lookups, the UNKNOWNs it names (Idaho's yearly fee, Apple's non-trader way for a developer outside the EU, a restore test on one iPhone, the cost and time of making the Mac ready), and the lookups that came from a stored copy, marked as such.
+P2C-171 (3:05 PM).
+Row LR513:
+the run rows writer's four points on its ninth build, and the changes it made unasked (row LR513;
+the writer's `close/READING.md`, "Corrections 6 and 7 laid in", points 1 to 4;
+`store_plan_writer/STORES.md` section 15 as it stands, and the edit ST-025 in `store_plan_writer/edits.json`).
+MEASURED by me in `store_plan_writer/edits.json` at 3:04 PM MT:

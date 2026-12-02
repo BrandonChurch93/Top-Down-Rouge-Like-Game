@@ -1,0 +1,6 @@
+From /root/look_diff_collator, 6:33 AM MT, Wed Dec 2. Facts kept by the lead; the mail's own words are in this chat's record.
+- Slivers at the first place of a list: 9 (round 3 had 10): Packs 6 (`SAMPLE` on the iPad at 100%, 2.0 of 27.0 pt), Pause 2 (`Damage dealt` on the iPad at 150%, 0 of the capital, 0.2 pt of tall letters' tops), Settings 1 (`CREDITS` on `packs_from_pause`, upright phone 125%, 7.9 of 15.9 pt). Apart, scrolled further: 103 lines, 2 would read slivers.
+- Uneven gaps: 3,366 rows in 1,036 layouts, 32 modules. Laid alike and drawn unlike: 2,305 rows in 14 modules (`codex_bestiary` 1,698, `codex_armoury` 375; 693 are stand-in tiles).
+- Part 2: 187 stand-in lines, 270 open points; K rows 176 = not covered 101, covered 38, elsewhere 19, ended by mark 18.
+- md5: `research/round7/lead/mail/p193/SLIVERS-r4.md` 22e514124cdf13dd1592087bccfb9266; `reports/look_diff_collator/slivers_r4.tsv` 083716eb529867e5262ada2a3518b1be; `UNEVEN-GAPS-r4.md` abf009001390d1704ca6744f485b4fda; `uneven_gaps_r4.tsv` 691c715ab37155edfe8c6203ee03e3c3; `research/round7/compose/STAND-INS.md` b69772cb4f48368fbe9254f4ec91f718.
+- Points 4 to 6 are done; point 7 (the third K record) waits for `6a live`.

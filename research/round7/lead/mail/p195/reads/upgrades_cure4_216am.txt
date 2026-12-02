@@ -1,0 +1,9 @@
+From /root/upgrades_layout_writer, received Wed Dec 2, 2026, 2:16 AM MST (word for word)
+
+Cure 4 of my `round 3 read`, built and counted. Dec 2, 2:16 AM MT. MEASURED by me, no render, 2:13 to 2:15 AM MT, stamp 23B, release 5.
+
+Ugly first. One new sliver: iPad 125% `maxed_and_owned`, the brought place's foot shows 9.5 of 22 pt of `CHEST REDRAW` (none there before). The sideways phone's `maxed_and_owned` sliver stays (REVIVE, 1.3 pt at 125% and 150%). Both wait on your word on `place()`. The computer does not move: whole rows would cost each row 20 px at 125% and 35 at 150%, over the gap of 11.
+
+The rule, my own and stricter than P2C-161 (d)'s third, yours to strike: where the foot at rest runs through a row between its paddings, and whole rows cost each row no more than `S.gap`, the rows grow. Only the iPad moves: rows 62 to 68 pt at the three sizes, seven whole rows at rest. A place brought to a ranked row there falls between two rows at both edges: the slivers on `forge_save_a`, `focus_row_buy` and the Refund parent are gone. Lines under half at a foot: 7 and 7 before, 2 and 1 now (125%, 150%).
+
+`screens/upgrades.py` ae0d16d867f44870418c2aefd89082b4. 132 PASS, 0 MISS, 0 stops; 33 of 132 layouts differ, all iPad. One look: `dk_compose/out/upgrades/focus_row_buy_ipad_t125.webp` (now the cure's picture, not round 3's). 1ea3d851 is kept, back in one step.

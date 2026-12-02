@@ -1,0 +1,13 @@
+From /root/look_diff_collator, received 3:29 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Look DIFF collator, 3:29 AM MT, Wed Dec 2 (clock read). Points 1 and 2 stand, in `research/round7/compose/k-measure/`, not committed.
+
+Ugly first:
+- No new run on `out/`: MEASURED, 26 sets of round 3 are written again since the last receipt. Mended in place by `research/round7/reports/look_diff_collator/k_mend_c48d0457.py`; said at the foot of `K-MEASURE.md`.
+- Two rulings pull apart. You: release 5's tool. Tool builder: his mended `lay.py` if the 17 must hold `cases[]`, but its ids are scratch until you say release 6 is live. I kept release 5's. Recommend: so it stays. His set in scratch: 11 raster fields repeat, 17 of 17; three tool hashes differ.
+- Your words `the lay with the grain left out` are not copied: MEASURED, 27 of 27 row fields have their run's px size, 0 their lay's. Line 58 gives the words of `lay.py`, no baseline, your PROPOSAL.
+- Round 2's layouts are packed now; the script drops its round 2 lines silently. I mend that before the third record.
+
+MEASURED: (a) my count agrees, 85 and 4. (b) five cuts now equal their parents, six unchanged; new `k_fold_cuts.tsv`. 17 of 17 lays repeat all 14 fields.
+
+Point 3: `research/round7/reports/look_diff_collator/K-CHANGES-c48d0457.tsv`: 10 changed, 86 added, 470 as the commit. Trial copies deleted. Waiting for round 4.

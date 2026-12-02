@@ -1,0 +1,90 @@
+[
+ {
+  "id": "LR496-01",
+  "ruling": "LR496 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 17 (New): Boss warning\n",
+  "new": "## Screen 17 (New): Boss warning\n\nRead with LR496 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/boss_warning/`, with the rules in words in `research/round7/compose/look/boss_warning/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR496 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 17, the Boss warning (v0 line 905). The screen folder is `boss_warning`."
+ },
+ {
+  "id": "LR496-02",
+  "ruling": "LR496 (2); P2-33",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`BOSS`, `GIANT`, `DREAD BOSS`, `RUNNER`, or `LORD`, on its own row above the name.",
+  "new": "`BOSS`, `GIANT`, `DREAD BOSS`, `RUNNER`, or `LORD`, on its own row under the name (LR496; LR345 is changed in the order and, by edit LR496-11, in the name's size on the iPad).",
+  "note": "Screen 17, the kind word (v0 line 914). P2-33: the painted order, the name and then the kind word; R12 (LR345) is amended in the order here, and in the name's size on the iPad by edit LR496-11. One word changes and the row is named."
+ },
+ {
+  "id": "LR496-03",
+  "ruling": "LR496 (2); P2C-51 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "banner occupies the boss-bar zone to the right of the slots (`x = 389` to `927`, `art y = 194` to `272` on the 941 px audit grid, below the `LR35` kill pill) so it never touches the slots or Gold;",
+  "new": "banner stands under the slots across the design box, from y 176 pt (a name of one line in a plate 53 pt high; the longest name on two lines 361 by 82.5 pt, its foot at y 258.5 pt), not in the boss-bar zone to the right of the slots, which the bar takes at `3.0 s` (LR496), so it never touches the slots or Gold;",
+  "note": "Screen 17, the upright phone layout line (v0 line 927). P2C-51 (a): the warning stands under the slots across the design box; the place beside the slots falls for the warning and the bar keeps it. The entry arrow's words after the semicolon are not touched (see READING (b)). The one-line figure is the plate's height only: its width follows the name (260 pt for `GIANT BOAR RAIDER` on the plate painted again with the name clear of its corner studs, MEASURED by the writer Dec 1, 3:33 PM MT; P2C-51 (a) printed 255, the plate before the switch). The entry arrow goes on the build's list (P2C-143 (c), item 46)."
+ },
+ {
+  "id": "LR496-04",
+  "ruling": "LR496 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 18 (New): Boss bar variants and Live lord overlays (`UI51`)\n",
+  "new": "## Screen 18 (New): Boss bar variants and Live lord overlays (`UI51`)\n\nRead with LR496 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/boss_bar/`, with the rules in words in `research/round7/compose/look/boss_bar/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR496 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 18, the Boss bar (v0 line 930). The screen folder is `boss_bar`."
+ },
+ {
+  "id": "LR496-05",
+  "ruling": "LR496 (3); P2-5, P2C-4",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "stands where the boss's name stood on its bar, in `ribbon.caption`, as the bar empties, and follows rule PN (LR346);",
+  "new": "stands where the boss's name stood on its bar, on the notice plate (skin `plate.notice`), as the bar empties, and follows rule PN (LR346, changed in its piece by LR496);",
+  "note": "Screen 18, the Runner bullet (v0 line 939). P2-5 and P2C-4: the got-away line stands on the notice plate, skin `plate.notice`; R13 (LR346) changes in the piece only."
+ },
+ {
+  "id": "LR496-06",
+  "ruling": "LR496 (3); P2C-51 (c), P2C-143 (j)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "On the upright phone `Guarded` starts at the bar's left end and the phase tag ends at its right end; only `Level clear` is centred (`LR109`).",
+  "new": "On every shape `Guarded` starts at the bar's left end and the phase tag ends at its right end, on one row (on the upright phone on the dark pill with no rivets, `pill.dark.plain`, which lets one row hold both), or the state over the phase where one row does not hold both (LR496); only `Level clear` is centred (`LR109`).",
+  "note": "Screen 18, Shared treatment (v0 line 945). P2C-51 (c): two tags on one line under the bar stand at the bar's two ends; where giving up side padding is not enough they stack, the state over the phase. P2C-143 (j), item 41: P2C-51 (c) governs on all four shapes, which changes LR109's last sentence. The lead's ruling to this writer of Dec 1 (by mail, a PROPOSAL of the lead): on the upright phone only the two tags take `pill.dark.plain` and stand on one row, each side giving what the row lacks (1.5 pt as counted); the stack stays as the last step. `Level clear` and `One health for both` wear the same plain pill there."
+ },
+ {
+  "id": "LR496-07",
+  "ruling": "LR496 (3); Part 2, hud_boss.md, boss_warning 6",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "phase badge and both underbar captions use 14 pt, at least 42 px nominal at 1179 px wide.",
+  "new": "phase badge and both underbar captions use 16 pt, at least 48 px nominal at 1179 px wide (LR496; 14 pt and 42 px before).",
+  "note": "Screen 18, Upright UI51 proof (v0 line 946). Block boss_warning 6: the tags are 16, 16, 26 pt and 32 px on pills 24, 22, 40 pt and 47 px high. 48 px is 16 pt at the line's own 3 px a pt (its 42 px for 14 pt)."
+ },
+ {
+  "id": "LR496-08",
+  "ruling": "LR496 (3); P2C-51 (c), P2C-143 (j)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Runner escape bar or `UI51` underbar caption (`Guarded` / `Level clear`) sits centered directly beneath the health bar (no extra `UI51` tile requested).",
+  "new": "Runner escape bar or `UI51` underbar caption sits directly beneath the health bar, `Guarded` from the bar's left end and `Level clear` centred (LR496; no extra `UI51` tile requested).",
+  "note": "Screen 18, the computer layout line (v0 line 959). P2C-51 (c) governs on all four shapes (P2C-143 (j), item 41), as edit LR496-06."
+ },
+ {
+  "id": "LR496-09",
+  "ruling": "LR496 (3); P2C-51 (c), P2C-143 (j)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "- iPad (`2048x1536`, `UI18-1`, `UI51` strip): centered directly below the parked run clock (`LR11`, no seal per `LR57`); Runner escape bar or `UI51` underbar caption sits centered directly beneath the health bar.",
+  "new": "- iPad (`2048x1536`, `UI18-1`, `UI51` strip): centered directly below the parked run clock (`LR11`, no seal per `LR57`); Runner escape bar or `UI51` underbar caption sits directly beneath the health bar, `Guarded` from the bar's left end and `Level clear` centred (LR496).",
+  "note": "Screen 18, the iPad layout line (v0 line 960). P2C-51 (c) governs on all four shapes (P2C-143 (j), item 41), as edit LR496-06."
+ },
+ {
+  "id": "LR496-10",
+  "ruling": "LR496 (3); P2C-51 (c), P2C-143 (j)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with Runner escape bar or `UI51` underbar caption centered directly beneath the health bar so the center combat lane",
+  "new": "with Runner escape bar or `UI51` underbar caption directly beneath the health bar, `Guarded` from the bar's left end and `Level clear` centred (LR496), so the center combat lane",
+  "note": "Screen 18, the sideways phone layout line (v0 line 962). P2C-51 (c) governs on all four shapes (P2C-143 (j), item 41), as edit LR496-06."
+ },
+ {
+  "id": "LR496-11",
+  "ruling": "LR496 (2); P2C-194 (l)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "the name is never shortened and never under its size; the room grows, then wraps to a second line (LR345).",
+  "new": "the name is never shortened and never under its size; the room grows, then wraps to a second line (LR345). On the iPad alone a name that misses one line at its size and holds on one line one step down the display face's ladder (26 pt, the kind word's size) stands there on one line; a name that step does not hold keeps its two lines at full size, and no name stands under the kind word's size (LR496).",
+  "note": "Screen 17, the kind word's bullet, its last sentence (v0 line 914). The lead's ruling of Dec 2, 2:57 AM MT, on round 3's reading (`research/round7/lead/mail/p196/R4-RULINGS-A.txt`), taken as built at 3:06 AM MT (`research/round7/lead/mail/p196/R4-CORR-A.txt`): the display face's ladder (0.87), on the iPad only, one step, where one line then holds; it amends R12 (LR345) alone, there. Added by the writer on Dec 2 beside the ten edits of Dec 1; the lead was told by mail."
+ }
+]

@@ -1,0 +1,7 @@
+ready for round 4 (Dec 2, 5:12 AM MT, clock read). MEASURED, no render, stamp 24a.
+`level_up.py` 2d9df3c570e8538e4812ed2e40dc5ed6; `banish_confirm.py` ef001aace59ee67958aea28d356c9dbf.
+100%, 125%, 150%: level_up 72, 76, 80 layouts; banish_confirm 8, 8, 8. Lint PASS, MISS 0; my design box test 0 outside.
+A passed: the pane's name is its first line, sideways 125% and 150% hold. F read. Six cosmetic moments build, all shapes and sizes.
+No own place, bring or foot cure: 0 layouts moved. No trial rise. No STUD AIR.
+Not cured, for `round 4 read`: upright first hand badges 2 pt; G.
+Your word: `w.build_strip` has no hook for `slot.hud.final`; my strip's final slot stays a STAND-IN (note reworded only).

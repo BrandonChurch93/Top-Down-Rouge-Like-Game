@@ -1,0 +1,21 @@
+NOTE LR467: worked-out count, see READING.md: Of its 25 rows, eight regular attacks lose their ground mark
+NOTE LR467: worked-out count, see READING.md: Eleven keep their danger mark
+NOTE LR467: worked-out count, see READING.md: Six keep their neutral cue
+NOTE LR467: worked-out count, see READING.md: Two never had a mark and have none
+NOTE LR469: worked-out count, see READING.md: (45 picks)
+NOTE LR469: worked-out count, see READING.md: (3 picks)
+NOTE LR469: worked-out count, see READING.md: (6 picks)
+NOTE LR471: worked-out count, see READING.md: 5 in B (lines 320, 568, 572, 693, 831), 2 in Beh (255, 571), 3 in LA1 (line 67 once, line 
+NOTE LR471: worked-out count, see READING.md: five more strings change (lines 349, 353, 733, 1205, 1228
+NOTE LR471: worked-out count, see READING.md: on eight land cards (LA1 145, LA2 137, LA3 137, LA4 154, LA5 129, LA6 129, LA7 162, LA8 16
+NOTE LR471: worked-out count, see READING.md: 6 in B (line 280 twice, lines 397, 401, 470, 659) and 5 on the land cards (LA3 81, LA4 95,
+NOTE LR471: worked-out count, see READING.md: 4 in LA2 (line 113 once, line 115 twice, line 168 once) and 1 in B (line 557)
+NOTE LR471: worked-out count, see READING.md: 8 in LA4 (lines 41, 42, 44, 70, 73 and 294 once each, line 43 twice), 1 in LA3 (line 85), 
+NOTE LR471: worked-out count, see READING.md: 7 in LA7 (line 53 three times, lines 56, 165, 166, 265), 3 in LA8 (lines 52, 170, 246), 1 
+NOTE LR471: worked-out count, see READING.md: 2 in B (line 144), 1 in Beh (line 38), 1 in Lords (line 30), 6 in `game-plan/BALANCE-feel.
+NOTE LR471: worked-out count, see READING.md: 15 on 14 lines of Lords (85, 142, 147, 158, 196, 252, 258, 263, 298, 352, 419, 519 twice, 
+NOTE LR471: worked-out count, see READING.md: 2 in Beh (line 554, and one sentence added under the table at line 717)
+NOTE LR471: worked-out count, see READING.md: 11 on 7 lines of E (line 339 three times, 344, 345 twice, 332, 600, 577 twice, 610) and 1 
+NOTE LR471: worked-out count, see READING.md: Three cards change, and the Troll's first pool moves
+NOTE LR471: worked-out count, see READING.md: and the three of (2a)
+5 rows, 0 misses, 20 worked-out numbers noted

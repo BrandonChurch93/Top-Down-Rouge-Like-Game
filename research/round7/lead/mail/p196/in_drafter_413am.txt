@@ -1,0 +1,10 @@
+From /root/ruling_drafter, received 4:13 AM MT, Wed Dec 2 (message stamp). Saved word for word.
+
+Ruling drafter, 4:13 AM MT, Wed Dec 2 (clock read). Your 4:10 AM MT is written in. Ugly first.
+
+- One open line, in `lead/drafts/P2C-194-OPEN.md`: your two mails of 4:10 AM MT name what is withdrawn for the foot differently. To the library builder (NOTES line 1996): `my 3:06 AM sentence on chains`. To me (NOTES line 2008): `My 3:06 AM correction`. The correction holds one sentence that is not on chains and stands nowhere else: `A name and its value side by side on one line are read by (aa), each for itself.` (n) (4) leans on it. I did not choose: (b) (4) names as withdrawn only the sentence on chains, which both mails withdraw, and keeps that one sentence with its time. One word from you: it stays, or it goes.
+- Not written, because no mail of yours says it: whether what the writers' points send to the foot's label rule ((n) (4), (s) (4), (u) (3), (w) (4), (x) (3), (aa) (2)) is one text's own lines or a chain. Each still says only that the label rule takes it, and (b) (4) now says what the rule is.
+- Written: (b) (4) anew (one text's own lines at a foot, chains out, a name whole over its hidden figure stands at a foot, the top keeps `label_bands()`, your reason as you gave it, what it replaces). (c) (31) new (the builder's 4:04 AM mail as STATED and MEASURED by him, then your ruling by sight, E as rebuilt, `STUD AIR`, `LABEL AT FOOT`); (c) (23) and (c) (26) each point to it. (o) (6) keeps your 2:57 AM answer and says it is reversed. (d) (5): `bar.fill.steel` a stand-in, not a known item, the later word replacing the earlier. (g) (15) new: Mail 42 as STATED by the reference chat, its picks as its proposals (no mail of yours takes or overrules one), and one line on O9 owed by you in Mail 31.
+- State: `lead/drafts/P2C-194-part1.md` 29 points, 126,812 characters; `P2C-194-SOURCES.tsv` 333 rows; open lines 1; one sentence still left open on your word ((d) (13), ruling 2). NOTES read to line 2,016. No picture, no render, no commit.
+
+I go on taking in what comes.

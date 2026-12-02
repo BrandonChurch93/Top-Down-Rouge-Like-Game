@@ -1,0 +1,3989 @@
+{
+ "layout": "pause_stats_computer_t150",
+ "file": "layouts/pause/pause_stats_computer.json",
+ "screen": "Pause, pause_stats",
+ "screen_id": "UI61",
+ "shape": "computer",
+ "pt": [
+  1920,
+  1080
+ ],
+ "px": [
+  1920,
+  1080
+ ],
+ "px_per_pt": 1,
+ "text_scale": 1.5,
+ "design_box": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "touch_checked": false,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1920,
+    1080
+   ],
+   "asked": [
+    1920,
+    1080
+   ],
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab BUILD",
+   "measured": "left 47.1, right 48.2 (content 120.7 wide; 216.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab STATS",
+   "measured": "left 50.4, right 48.8 (content 115.8 wide; 215.1 between the ends' art, which stops 23.4 and 25.0 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "RESUME",
+   "measured": "left 42.8, right 42.8 (content 298.8 wide; 384.4 between the ends' art, which stops 28.6 and 28.6 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "SETTINGS",
+   "measured": "left 47.4, right 47.4 (content 276.3 wide; 371.1 between the ends' art, which stops 35.2 and 35.2 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "RESTART",
+   "measured": "left 55.6, right 55.6 (content 260.0 wide; 371.1 between the ends' art, which stops 35.2 and 35.2 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "LEAVE",
+   "measured": "left 93.8, right 93.8 (content 183.5 wide; 371.1 between the ends' art, which stops 35.2 and 35.2 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "contrast of text",
+   "element": "health",
+   "measured": "letters #f3e6c7 on their own outline #0c0906: 16.03 to 1; on the nearest tenth of what lies within 2.04 px of the letters: 16.03 to 1",
+   "asked": ">= 3.0 to 1 out to 2.04 px around the letters (an outlined style: its outline is its ground)",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "level",
+   "measured": "30 px, capitals 20.28 px (Vollkorn-wght.ttf)",
+   "asked": ">= 26 px and capitals >= 10.5 px",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "tab BUILD",
+   "measured": "5.6 to 1",
+   "asked": ">= 3.0 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1920, y 0 to 1080 px; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Pause",
+   "measured": "76.00 x 76.00",
+   "asked": "pause: wide 76 or more, high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "Pause at its box",
+   "element": "Pause",
+   "measured": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "asked": "x 1825 to 1901, y 61 to 137",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab BUILD",
+   "measured": "264.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab STATS",
+   "measured": "263.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "RESUME",
+   "measured": "442.00 x 102.00",
+   "asked": "primary: high 102 or more, wide 168 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "SETTINGS",
+   "measured": "442.00 x 90.00",
+   "asked": "secondary: high 90 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "RESTART",
+   "measured": "442.00 x 90.00",
+   "asked": "secondary: high 90 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "LEAVE",
+   "measured": "442.00 x 90.00",
+   "asked": "secondary: high 90 or more",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between controls, px",
+   "element": "screen",
+   "measured": 11.0,
+   "asked": ">= 11",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab BUILD",
+   "measured": "left 71.7, right 71.7 px (plate 264 wide, label 120.7)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab STATS",
+   "measured": "left 73.8, right 73.8 px (plate 263.5 wide, label 115.8)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab widths in one row",
+   "element": "tab BUILD / tab STATS",
+   "measured": "equal: 264, 263.5 (labels 120.7, 115.8)",
+   "asked": "equal where every label fits (RULINGS-3 F2)",
+   "ok": true
+  },
+  {
+   "check": "tab row fills its box",
+   "element": "tab BUILD / tab STATS",
+   "measured": "0.0 left and 0.0 right of the row inside its group \"tabs\" (538.5 wide)",
+   "asked": "the row fills its box (RULINGS-3 F2)",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run laid from its cross-section (G22 way 3)",
+   "element": "element \"experience bar\"",
+   "text": "bar.xp.track: way 3: the run (1806 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Pause panel\"",
+   "text": "panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (1108 by 854 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Pause panel\"",
+   "text": "floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1159 by 890 pt; it is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "tab BUILD",
+   "text": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 2, equal widths (263.5, 264); every label 38 px on one line; 71.7 px or more beside every label; rows allowed: 1 (the writer named none)"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab BUILD\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 214 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"RESUME\"",
+   "text": "button.gold: its plain run is 225 pt long at this height and this use needs 380 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "outline read as the ground",
+   "element": "health",
+   "text": "letters #f3e6c7 on their own outline #0c0906: 16.03 to 1; on the nearest tenth of what lies within 2.04 px of the letters: 16.03 to 1"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "screen",
+   "text": "2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96"
+  },
+  {
+   "note": "controls under a dim layer",
+   "element": "screen",
+   "text": "1 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: Pause"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"stat Hits taken value\"",
+   "text": "icon.hits_taken: drawn 46.29 by 50.5 px; its height is 50.5 px on this shape (1 px per pt) and the picture has 36 px there: factor 1.40"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"stat Gold so far value\"",
+   "text": "icon.coin: drawn 69.74 by 50.5 px; its height is 50.5 px on this shape (1 px per pt) and the picture has 42 px there: factor 1.20; 1 of its 2 draws on this page are over 1"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"run so far\"",
+   "text": "plate.stat: drawn 441.5 by 255 px; its height is 255 px on this shape (1 px per pt) and the picture has 229 px there: factor 1.11"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "29 kit parts used, 25 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.gold, button.iconbox.pause, button.iron, icon.coin, icon.gear, icon.hits_taken, icon.pause, panel.crest, pill.dark.plain, pips.diamond.filled, plate.level, seal, seal.star.pale, seal.star.wax, tab.selected, tab.unselected; placeholder: icon.boss_skull, icon.quit, icon.restart, icon.resume"
+  }
+ ],
+ "proposals": [
+  "Pause draws no X. Why: RESUME is its way out and its main action; an X beside the title would be a second control for the same thing (LR-K5 (2) would give it one).",
+  "A Build row shows no stat tags. Why: the tags are what one rank adds, not a total, and twelve rows must stay short enough to read under the thumb.",
+  "With a keyboard or a controller the tab keys stand at the two ends of the tab row and a legend with RESUME and CONFIRM stands at the foot of the panel at the left. Why: M25 puts the legend at the foot at the left; a cap beside the thing it changes needs no word.",
+  "On the sideways phone at Text size 100% the head's rule is not drawn. Why: N5 keeps it where the height holds it; with the key legend under the actions the left column has not the height, and the head is one in every moment, with touch or keys.",
+  "On the sideways phone at Text size 100% the left column is as wide as the actions ask, with their icons, at the highest step that leaves a Build row its figure at the right end of the marks' line: 372 pt, where RESTART and LEAVE stand at equal widths at the 0.72 step (P2-24). Why: `pause 2` gives the group the higher step where the column has more; the list is what the player came to read.",
+  "`Damage dealt` over the Build list stands half a small pad above the first row, and the list gives it that line; the Stats tab has no such line, so its list begins higher. Why: P2C-59 sets the head on a line of its own over the list; a line kept empty on Stats would cost its rows.",
+  "At Text size 150% the label on a weapon's damage line takes two lines beside the figure; on the sideways phone, where its first word alone is wider than that room, it takes the line above the figure. Why: the label and a figure of seven digits do not stand on one line there; the figure keeps the row's right end, so the figures stay in one column (P2C-59).",
+  "On the iPad and the computer the key legend stands under the actions where the left column has the height, else at the foot of the list's column. Why: the four actions keep their icons, one under the other as painted. The panel is as high as the fourteen Stats rows ask, up to the page (P2C-30); on the computer the page (984 px) is taken, not the screen less two pads (1,040 px).",
+  "The moment with the focus on the tab is built on the upright phone too. Why: a controller can be paired with a phone, and the ring must be seen clear of the tab row at its narrowest.",
+  "The scrolled moment carries six weapons and six relics as an illustration, not the fixture's build. Why: the fixture carries four items; the list must be shown full and moved, with its last rows in view.",
+  "Time has no icon in the run's numbers; gold, kills and hits have theirs. Why: the kit has no clock icon and the HUD shows the clock as bare digits; the label says it."
+ ],
+ "controls": [
+  {
+   "id": "1",
+   "name": "Pause",
+   "role": "pause",
+   "box": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "states": [
+    "dimmed"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    76.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 76 or more, high 76 or more",
+   "touch": [
+    [
+     1825,
+     61,
+     76,
+     76
+    ]
+   ],
+   "live": false
+  },
+  {
+   "id": "20.0",
+   "name": "tab BUILD",
+   "role": "tab",
+   "box": [
+    921.5,
+    280,
+    264,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    264.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     921.5,
+     280,
+     264,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "20.1",
+   "name": "tab STATS",
+   "role": "tab",
+   "box": [
+    1196.5,
+    280,
+    263.5,
+    75
+   ],
+   "states": [
+    "selected",
+    "focused"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    263.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     1196.5,
+     280,
+     263.5,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "22",
+   "name": "RESUME",
+   "role": "primary",
+   "box": [
+    398,
+    566,
+    441.5,
+    102
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    442.0,
+    102.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 102 or more, wide 168 or more",
+   "touch": [
+    [
+     398,
+     566,
+     441.5,
+     102
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "23",
+   "name": "SETTINGS",
+   "role": "secondary",
+   "box": [
+    398,
+    690,
+    441.5,
+    90
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    442.0,
+    90.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 90 or more",
+   "touch": [
+    [
+     398,
+     690,
+     441.5,
+     90
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "24",
+   "name": "RESTART",
+   "role": "secondary",
+   "box": [
+    398,
+    802,
+    441.5,
+    90
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    442.0,
+    90.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 90 or more",
+   "touch": [
+    [
+     398,
+     802,
+     441.5,
+     90
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "25",
+   "name": "LEAVE",
+   "role": "secondary",
+   "box": [
+    398,
+    914,
+    441.5,
+    90
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    442.0,
+    90.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 90 or more",
+   "touch": [
+    [
+     398,
+     914,
+     441.5,
+     90
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "Pause",
+   "control": "1",
+   "rect": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    1825,
+    61,
+    76,
+    76
+   ]
+  },
+  {
+   "name": "tab BUILD",
+   "control": "20.0",
+   "rect": [
+    921.5,
+    280,
+    264,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    921.5,
+    280,
+    264,
+    75
+   ],
+   "nearest": [
+    "tab STATS",
+    11.0
+   ]
+  },
+  {
+   "name": "tab STATS",
+   "control": "20.1",
+   "rect": [
+    1196.5,
+    280,
+    263.5,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    1196.5,
+    280,
+    263.5,
+    75
+   ],
+   "nearest": [
+    "tab BUILD",
+    11.0
+   ]
+  },
+  {
+   "name": "RESUME",
+   "control": "22",
+   "rect": [
+    398,
+    566,
+    441.5,
+    102
+   ],
+   "cut": false,
+   "plate": [
+    398,
+    566,
+    441.5,
+    102
+   ],
+   "nearest": [
+    "SETTINGS",
+    22
+   ]
+  },
+  {
+   "name": "SETTINGS",
+   "control": "23",
+   "rect": [
+    398,
+    690,
+    441.5,
+    90
+   ],
+   "cut": false,
+   "plate": [
+    398,
+    690,
+    441.5,
+    90
+   ],
+   "nearest": [
+    "RESUME",
+    22
+   ]
+  },
+  {
+   "name": "RESTART",
+   "control": "24",
+   "rect": [
+    398,
+    802,
+    441.5,
+    90
+   ],
+   "cut": false,
+   "plate": [
+    398,
+    802,
+    441.5,
+    90
+   ],
+   "nearest": [
+    "SETTINGS",
+    22
+   ]
+  },
+  {
+   "name": "LEAVE",
+   "control": "25",
+   "rect": [
+    398,
+    914,
+    441.5,
+    90
+   ],
+   "cut": false,
+   "plate": [
+    398,
+    914,
+    441.5,
+    90
+   ],
+   "nearest": [
+    "RESTART",
+    22
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "0.30",
+   "name": "damage number 164",
+   "text": "164",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1028.438,
+    127.594,
+    56.109,
+    40.797
+   ],
+   "room_w": 61,
+   "width": 56.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1028.438,
+    127.594,
+    56.109,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1028.438,
+    1084.547
+   ],
+   "group": [
+    1028.438,
+    1084.547
+   ]
+  },
+  {
+   "id": "0.32",
+   "name": "damage number 96",
+   "text": "96",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1285.297,
+    364.594,
+    37.406,
+    40.797
+   ],
+   "room_w": 42,
+   "width": 37.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1285.297,
+    364.594,
+    37.406,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1285.297,
+    1322.703
+   ],
+   "group": [
+    1285.297,
+    1322.703
+   ]
+  },
+  {
+   "id": "5",
+   "name": "health",
+   "text": "79 / 100",
+   "key": "run.hud.health",
+   "free": false,
+   "style": "hud_clock_outline",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    301.922,
+    58.594,
+    120.156,
+    40.797
+   ],
+   "room_w": 218,
+   "width": 120.16,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 16.03,
+    "worst": 16.03,
+    "face": "#f3e6c7",
+    "ground": "#0c0906",
+    "halo": 2.04
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    301.922,
+    58.594,
+    120.156,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    301.922,
+    422.078
+   ],
+   "group": [
+    301.922,
+    422.078
+   ]
+  },
+  {
+   "id": "8",
+   "name": "level",
+   "text": "Level 21",
+   "key": "run.hud.level",
+   "free": false,
+   "style": "small",
+   "pt": 30,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.28,
+   "cap_px": 20.3,
+   "box": [
+    97,
+    61,
+    113.844,
+    36
+   ],
+   "room_w": 114,
+   "width": 113.84,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.85,
+    "worst": 13.7,
+    "face": "#f4ecd8",
+    "ground": "#21201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    97,
+    61,
+    113.844,
+    36
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    97,
+    210.844
+   ],
+   "group": [
+    97,
+    210.844
+   ]
+  },
+  {
+   "id": "12",
+   "name": "gold",
+   "text": "624",
+   "key": "run.hud.gold",
+   "free": false,
+   "style": "number",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1476,
+    58.594,
+    56.109,
+    40.797
+   ],
+   "room_w": 103.5,
+   "width": 56.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.7,
+    "worst": 15.61,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1476,
+    58.594,
+    56.109,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1476,
+    1532.109
+   ],
+   "group": [
+    1476,
+    1532.109
+   ]
+  },
+  {
+   "id": "15",
+   "name": "kills",
+   "text": "2,504",
+   "key": "run.hud.kills",
+   "free": false,
+   "style": "number",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1684.5,
+    58.594,
+    84.641,
+    40.797
+   ],
+   "room_w": 103.5,
+   "width": 84.64,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.7,
+    "worst": 15.61,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1684.5,
+    58.594,
+    84.641,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1684.5,
+    1769.141
+   ],
+   "group": [
+    1684.5,
+    1769.141
+   ]
+  },
+  {
+   "id": "16.1",
+   "name": "Pause panel head word",
+   "text": "PAUSED",
+   "key": "run.pause.title",
+   "free": false,
+   "style": "title",
+   "pt": 82,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 55.43,
+   "cap_px": 55.4,
+   "box": [
+    799.531,
+    184.5,
+    320.922,
+    82
+   ],
+   "room_w": 323,
+   "width": 320.92,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.66,
+    "worst": 9.03,
+    "face": "#fabe3c",
+    "ground": "#24201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    799.531,
+    184.5,
+    320.922,
+    82
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    799.531,
+    1120.453
+   ],
+   "group": [
+    799.531,
+    1120.453
+   ]
+  },
+  {
+   "id": "17.0",
+   "name": "stat Time label",
+   "text": "Time",
+   "key": "run.pause.stat_time",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    414.5,
+    291.094,
+    165,
+    46.797
+   ],
+   "room_w": 165,
+   "width": 165,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.72,
+    "worst": 10.13,
+    "face": "#f4ecd8",
+    "ground": "#1e1a15"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    414.5,
+    291.094,
+    165,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    449.797,
+    544.203
+   ],
+   "group": [
+    449.797,
+    544.203
+   ]
+  },
+  {
+   "id": "17.1",
+   "name": "stat Time value",
+   "text": "07:42",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 53,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 35.83,
+   "cap_px": 35.8,
+   "box": [
+    414.5,
+    338.203,
+    165,
+    63.594
+   ],
+   "room_w": 165,
+   "width": 165,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.38,
+    "worst": 12.48,
+    "face": "#f4ecd8",
+    "ground": "#262221"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    414.5,
+    338.203,
+    165,
+    63.594
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    431.172,
+    562.828
+   ],
+   "group": [
+    431.172,
+    562.828
+   ]
+  },
+  {
+   "id": "17.2",
+   "name": "stat Gold so far label",
+   "text": "Gold so far",
+   "key": "run.pause.stat_gold",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    591,
+    291.094,
+    232,
+    46.797
+   ],
+   "room_w": 232,
+   "width": 232,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.92,
+    "worst": 8.95,
+    "face": "#f4ecd8",
+    "ground": "#1c1814"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    591,
+    291.094,
+    232,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    607.969,
+    806.031
+   ],
+   "group": [
+    607.969,
+    806.031
+   ]
+  },
+  {
+   "id": "17.3",
+   "name": "stat Gold so far value",
+   "text": "624",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 53,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 35.83,
+   "cap_px": 35.8,
+   "box": [
+    700.875,
+    338.203,
+    87.469,
+    63.594
+   ],
+   "room_w": 232,
+   "width": 162.7,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.87,
+    "worst": 13.08,
+    "face": "#f4ecd8",
+    "ground": "#221f1e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    700.875,
+    338.203,
+    87.469,
+    63.594
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    700.875,
+    788.328
+   ],
+   "group": [
+    625.641,
+    788.328
+   ]
+  },
+  {
+   "id": "17.5",
+   "name": "stat Hits taken label",
+   "text": "Hits taken",
+   "key": "run.pause.stat_hits",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    414.5,
+    413.094,
+    199.5,
+    46.797
+   ],
+   "room_w": 199.5,
+   "width": 199.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.46,
+    "worst": 12.48,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    414.5,
+    413.094,
+    199.5,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    419.609,
+    608.891
+   ],
+   "group": [
+    419.609,
+    608.891
+   ]
+  },
+  {
+   "id": "17.6",
+   "name": "stat Hits taken value",
+   "text": "\u2014",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 53,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 35.83,
+   "cap_px": 35.8,
+   "box": [
+    512.984,
+    460.203,
+    54.297,
+    63.594
+   ],
+   "room_w": 199.5,
+   "width": 106.08,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.03,
+    "worst": 13.46,
+    "face": "#f4ecd8",
+    "ground": "#221e1d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    512.984,
+    460.203,
+    54.297,
+    63.594
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    512.984,
+    567.266
+   ],
+   "group": [
+    461.203,
+    567.266
+   ]
+  },
+  {
+   "id": "17.7",
+   "name": "stat Kills label",
+   "text": "Kills",
+   "key": "run.pause.stat_kills",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    625.5,
+    413.094,
+    197.5,
+    46.797
+   ],
+   "room_w": 197.5,
+   "width": 197.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.74,
+    "worst": 12.93,
+    "face": "#f4ecd8",
+    "ground": "#23201f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    625.5,
+    413.094,
+    197.5,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    680.969,
+    767.516
+   ],
+   "group": [
+    680.969,
+    767.516
+   ]
+  },
+  {
+   "id": "17.8",
+   "name": "stat Kills value",
+   "text": "2,504",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 53,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 35.83,
+   "cap_px": 35.8,
+   "box": [
+    682.672,
+    460.203,
+    131.938,
+    63.594
+   ],
+   "room_w": 197.5,
+   "width": 180.72,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.4,
+    "worst": 13.06,
+    "face": "#f4ecd8",
+    "ground": "#1f1c1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    682.672,
+    460.203,
+    131.938,
+    63.594
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    682.672,
+    814.594
+   ],
+   "group": [
+    633.891,
+    814.594
+   ]
+  },
+  {
+   "id": "18",
+   "name": "cap previous tab",
+   "text": "Q",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    859.5,
+    294.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.58,
+    "worst": 13.14,
+    "face": "#f4ecd8",
+    "ground": "#242120"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    294.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    870.422,
+    899.563
+   ],
+   "group": [
+    870.422,
+    899.563
+   ]
+  },
+  {
+   "id": "19",
+   "name": "cap next tab",
+   "text": "E",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1471,
+    294.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.43,
+    "worst": 13.06,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1471,
+    294.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1484.297,
+    1508.688
+   ],
+   "group": [
+    1484.297,
+    1508.688
+   ]
+  },
+  {
+   "id": "20.0",
+   "name": "tab BUILD",
+   "text": "BUILD",
+   "key": "run.pause.tab_build",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    993.172,
+    294.703,
+    120.656,
+    45.594
+   ],
+   "room_w": 214,
+   "width": 120.66,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab BUILD",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.6,
+    "worst": 5.58,
+    "face": "#bcb6aa",
+    "ground": "#42392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    993.172,
+    294.703,
+    120.656,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    993.172,
+    1113.828
+   ],
+   "group": [
+    993.172,
+    1113.828
+   ]
+  },
+  {
+   "id": "20.1",
+   "name": "tab STATS",
+   "text": "STATS",
+   "key": "run.pause.tab_stats",
+   "free": false,
+   "style": "tab_selected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    1270.328,
+    294.703,
+    115.844,
+    45.594
+   ],
+   "room_w": 213.5,
+   "width": 115.84,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab STATS",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 9.55,
+    "worst": 9.29,
+    "face": "#1f1306",
+    "ground": "#ffaa1e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1270.328,
+    294.703,
+    115.844,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1270.328,
+    1386.172
+   ],
+   "group": [
+    1270.328,
+    1386.172
+   ]
+  },
+  {
+   "id": "21.0.0.0",
+   "name": "stats row 1 label",
+   "text": "Health",
+   "key": "run.pause.stat_health",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    368.375,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.07,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    368.375,
+    299.5,
+    51.75
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1003.688
+   ],
+   "group": [
+    859.5,
+    1003.688
+   ]
+  },
+  {
+   "id": "21.0.0.1",
+   "name": "stats row 1 value",
+   "text": "79 / 100",
+   "key": "run.hud.health",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    366.078,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.43,
+    "worst": 9.84,
+    "face": "#f6c95a",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    366.078,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1324.828,
+    1498
+   ],
+   "group": [
+    1324.828,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.2.0",
+   "name": "stats row 2 label",
+   "text": "Armour",
+   "key": "run.pause.stat_armour",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    431.375,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.95,
+    "worst": 13.13,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    431.375,
+    299.5,
+    51.75
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1030.016
+   ],
+   "group": [
+    859.5,
+    1030.016
+   ]
+  },
+  {
+   "id": "21.0.2.1",
+   "name": "stats row 2 value",
+   "text": "0 HP",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    429.078,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.43,
+    "worst": 9.81,
+    "face": "#f6c95a",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    429.078,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1391.766,
+    1498
+   ],
+   "group": [
+    1391.766,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.4.0",
+   "name": "stats row 3 label",
+   "text": "Ride speed",
+   "key": "run.pause.stat_speed",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    494.375,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.07,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    494.375,
+    299.5,
+    51.75
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1087.781
+   ],
+   "group": [
+    859.5,
+    1087.781
+   ]
+  },
+  {
+   "id": "21.0.4.1",
+   "name": "stats row 3 value",
+   "text": "4.20 L/s",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    492.078,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.43,
+    "worst": 9.81,
+    "face": "#f6c95a",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    492.078,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1326.141,
+    1498
+   ],
+   "group": [
+    1326.141,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.6.0",
+   "name": "stats row 4 label",
+   "text": "Damage multiplier",
+   "key": "run.pause.stat_might",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    555,
+    299.5,
+    103.5
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.85,
+    "worst": 13.04,
+    "face": "#f4ecd8",
+    "ground": "#241f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    555,
+    299.5,
+    103.5
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1080.906
+   ],
+   "group": [
+    859.5,
+    1080.906
+   ]
+  },
+  {
+   "id": "21.0.6.1",
+   "name": "stats row 4 value",
+   "text": "1.08\u00d7",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    578.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.44,
+    "worst": 9.79,
+    "face": "#f6c95a",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    578.578,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1376.281,
+    1498
+   ],
+   "group": [
+    1376.281,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.8.0",
+   "name": "stats row 5 label",
+   "text": "Area multiplier",
+   "key": "run.pause.stat_area",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    665,
+    299.5,
+    103.5
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.88,
+    "worst": 13.09,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    665,
+    299.5,
+    103.5
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1080.906
+   ],
+   "group": [
+    859.5,
+    1080.906
+   ]
+  },
+  {
+   "id": "21.0.8.1",
+   "name": "stats row 5 value",
+   "text": "1.00\u00d7",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    688.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.45,
+    "worst": 9.93,
+    "face": "#f6c95a",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    688.578,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1376.281,
+    1498
+   ],
+   "group": [
+    1376.281,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.10.0",
+   "name": "stats row 6 label",
+   "text": "Attack rate",
+   "key": "run.pause.stat_attack_rate",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    777.375,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.95,
+    "worst": 13.21,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    777.375,
+    299.5,
+    51.75
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1090.203
+   ],
+   "group": [
+    859.5,
+    1090.203
+   ]
+  },
+  {
+   "id": "21.0.10.1",
+   "name": "stats row 6 value",
+   "text": "1.00\u00d7",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    775.078,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.55,
+    "worst": 10.06,
+    "face": "#f6c95a",
+    "ground": "#231e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    775.078,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1376.281,
+    1498
+   ],
+   "group": [
+    1376.281,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.12.0",
+   "name": "stats row 7 label",
+   "text": "Critical chance",
+   "key": "run.pause.stat_crit",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    838,
+    299.5,
+    103.5
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.02,
+    "worst": 13.21,
+    "face": "#f4ecd8",
+    "ground": "#231e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    838,
+    299.5,
+    103.5
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1018.641
+   ],
+   "group": [
+    859.5,
+    1018.641
+   ]
+  },
+  {
+   "id": "21.0.12.1",
+   "name": "stats row 7 value",
+   "text": "5%",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    861.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.55,
+    "worst": 10.06,
+    "face": "#f6c95a",
+    "ground": "#231e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1179,
+    861.578,
+    319,
+    56.344
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1428.75,
+    1498
+   ],
+   "group": [
+    1428.75,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.14.0",
+   "name": "stats row 8 label",
+   "text": "Chest luck bonus",
+   "key": "run.pause.stat_chest_luck",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    952.75,
+    299.5,
+    103.5
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    952.75,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1088.656
+   ],
+   "group": [
+    859.5,
+    1088.656
+   ]
+  },
+  {
+   "id": "21.0.14.1",
+   "name": "stats row 8 value",
+   "text": "0 percentage points",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    948.156,
+    319,
+    112.688
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    948.156,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1205.109,
+    1498
+   ],
+   "group": [
+    1205.109,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.16.0",
+   "name": "stats row 9 label",
+   "text": "Pickup range",
+   "key": "run.pause.stat_pickup",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1069.875,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1069.875,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1139.297
+   ],
+   "group": [
+    859.5,
+    1139.297
+   ]
+  },
+  {
+   "id": "21.0.16.1",
+   "name": "stats row 9 value",
+   "text": "1.50 L",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1067.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1067.578,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1363.922,
+    1498
+   ],
+   "group": [
+    1363.922,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.18.0",
+   "name": "stats row 10 label",
+   "text": "Rerolls left",
+   "key": "run.pause.stat_reroll_left",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1132.875,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1132.875,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1093.344
+   ],
+   "group": [
+    859.5,
+    1093.344
+   ]
+  },
+  {
+   "id": "21.0.18.1",
+   "name": "stats row 10 value",
+   "text": "1",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1130.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1130.578,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1471.047,
+    1498
+   ],
+   "group": [
+    1471.047,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.20.0",
+   "name": "stats row 11 label",
+   "text": "Banishes left",
+   "key": "run.pause.stat_banish_left",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1195.875,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1195.875,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1134.828
+   ],
+   "group": [
+    859.5,
+    1134.828
+   ]
+  },
+  {
+   "id": "21.0.20.1",
+   "name": "stats row 11 value",
+   "text": "1",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1193.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1193.578,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1471.047,
+    1498
+   ],
+   "group": [
+    1471.047,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.22.0",
+   "name": "stats row 12 label",
+   "text": "Holds left",
+   "key": "run.pause.stat_hold_left",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1258.875,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1258.875,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1065.438
+   ],
+   "group": [
+    859.5,
+    1065.438
+   ]
+  },
+  {
+   "id": "21.0.22.1",
+   "name": "stats row 12 value",
+   "text": "1",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1256.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1256.578,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1471.047,
+    1498
+   ],
+   "group": [
+    1471.047,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.24.0",
+   "name": "stats row 13 label",
+   "text": "Chest redraws left",
+   "key": "run.pause.stat_redraw_left",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1319.5,
+    299.5,
+    103.5
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1319.5,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1113.891
+   ],
+   "group": [
+    859.5,
+    1113.891
+   ]
+  },
+  {
+   "id": "21.0.24.1",
+   "name": "stats row 13 value",
+   "text": "0",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1343.078,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1343.078,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1471.047,
+    1498
+   ],
+   "group": [
+    1471.047,
+    1498
+   ]
+  },
+  {
+   "id": "21.0.26.0",
+   "name": "stats row 14 label",
+   "text": "Revives left",
+   "key": "run.pause.stat_revive_left",
+   "free": false,
+   "style": "small",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    859.5,
+    1431.875,
+    299.5,
+    51.75
+   ],
+   "room_w": 299.5,
+   "width": 299.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    859.5,
+    1431.875,
+    299.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    859.5,
+    1103.672
+   ],
+   "group": [
+    859.5,
+    1103.672
+   ]
+  },
+  {
+   "id": "21.0.26.1",
+   "name": "stats row 14 value",
+   "text": "0",
+   "key": "run.pause.stat_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1179,
+    1429.578,
+    319,
+    56.344
+   ],
+   "room_w": 319,
+   "width": 319,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1179,
+    1429.578,
+    319,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1471.047,
+    1498
+   ],
+   "group": [
+    1471.047,
+    1498
+   ]
+  },
+  {
+   "id": "22",
+   "name": "RESUME",
+   "text": "RESUME",
+   "key": "run.pause.resume",
+   "free": false,
+   "style": "button_on_gold",
+   "pt": 56,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 37.86,
+   "cap_px": 37.9,
+   "box": [
+    528.344,
+    583.406,
+    239.797,
+    67.188
+   ],
+   "room_w": 425.5,
+   "width": 298.8,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "RESUME",
+   "label_role": "primary",
+   "contrast": {
+    "ratio": 10.09,
+    "worst": 8.86,
+    "face": "#1f1306",
+    "ground": "#ffb21c"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    528.344,
+    583.406,
+    239.797,
+    67.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    528.344,
+    768.141
+   ],
+   "group": [
+    469.344,
+    768.141
+   ]
+  },
+  {
+   "id": "23",
+   "name": "SETTINGS",
+   "text": "SETTINGS",
+   "key": "run.pause.settings",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    532.734,
+    708,
+    224.188,
+    54
+   ],
+   "room_w": 425.5,
+   "width": 276.34,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "SETTINGS",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.95,
+    "worst": 11.35,
+    "face": "#f1e4c4",
+    "ground": "#282622"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    532.734,
+    708,
+    224.188,
+    54
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    532.734,
+    756.922
+   ],
+   "group": [
+    480.578,
+    756.922
+   ]
+  },
+  {
+   "id": "24",
+   "name": "RESTART",
+   "text": "RESTART",
+   "key": "run.pause.restart",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    541.75,
+    820,
+    206.984,
+    54
+   ],
+   "room_w": 425.5,
+   "width": 259.98,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "RESTART",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.93,
+    "worst": 11.34,
+    "face": "#f1e4c4",
+    "ground": "#282622"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    541.75,
+    820,
+    206.984,
+    54
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    541.75,
+    748.734
+   ],
+   "group": [
+    488.75,
+    748.734
+   ]
+  },
+  {
+   "id": "25",
+   "name": "LEAVE",
+   "text": "LEAVE",
+   "key": "run.pause.leave",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 45,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 30.42,
+   "cap_px": 30.4,
+   "box": [
+    566,
+    932,
+    144.484,
+    54
+   ],
+   "room_w": 425.5,
+   "width": 183.48,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "LEAVE",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.83,
+    "worst": 11.27,
+    "face": "#f1e3c2",
+    "ground": "#282622"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    566,
+    932,
+    144.484,
+    54
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    566,
+    710.484
+   ],
+   "group": [
+    527,
+    710.484
+   ]
+  },
+  {
+   "id": "26.0",
+   "name": "cap Esc",
+   "text": "Esc",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    859.5,
+    955.094,
+    83,
+    46.797
+   ],
+   "room_w": 83,
+   "width": 83,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.7,
+    "worst": 11.23,
+    "face": "#f4ecd8",
+    "ground": "#2e2d2a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    859.5,
+    955.094,
+    83,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    870.703,
+    931.281
+   ],
+   "group": [
+    870.703,
+    931.281
+   ]
+  },
+  {
+   "id": "26.1",
+   "name": "legend RESUME",
+   "text": "RESUME",
+   "key": "run.pause.resume",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    948,
+    955.094,
+    165,
+    46.797
+   ],
+   "room_w": 165,
+   "width": 165,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.04,
+    "face": "#f4ecd8",
+    "ground": "#241f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    948,
+    955.094,
+    165,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    948,
+    1110.328
+   ],
+   "group": [
+    948,
+    1110.328
+   ]
+  },
+  {
+   "id": "26.2",
+   "name": "cap Enter",
+   "text": "Enter",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1133,
+    955.094,
+    125,
+    46.797
+   ],
+   "room_w": 125,
+   "width": 125,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.66,
+    "worst": 11.2,
+    "face": "#f4ecd8",
+    "ground": "#2e2d2b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1133,
+    955.094,
+    125,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1144.141,
+    1246.844
+   ],
+   "group": [
+    1144.141,
+    1246.844
+   ]
+  },
+  {
+   "id": "26.3",
+   "name": "legend CONFIRM",
+   "text": "CONFIRM",
+   "key": "menu.common.confirm",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1263.5,
+    955.094,
+    188,
+    46.797
+   ],
+   "room_w": 188,
+   "width": 188,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.04,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1263.5,
+    955.094,
+    188,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1263.5,
+    1448.625
+   ],
+   "group": [
+    1263.5,
+    1448.625
+   ]
+  }
+ ],
+ "scrollbars": [
+  {
+   "name": "stats list",
+   "w": 12,
+   "track_h": 575.5,
+   "thumb_h": 295.71,
+   "thumb_y": 0.0,
+   "content_h": 1120.0,
+   "scroll": 0.0
+  }
+ ],
+ "parts_used": [
+  "bar.fill.cyan",
+  "bar.fill.red",
+  "bar.health.track",
+  "bar.xp.track",
+  "button.gold",
+  "button.iconbox.pause",
+  "button.iron",
+  "floor.iron",
+  "icon.boss_skull",
+  "icon.coin",
+  "icon.gear",
+  "icon.hits_taken",
+  "icon.pause",
+  "icon.quit",
+  "icon.restart",
+  "icon.resume",
+  "key.square",
+  "key.wide",
+  "panel.crest",
+  "panel.frame",
+  "pill.dark.plain",
+  "pips.diamond.filled",
+  "plate.level",
+  "plate.stat",
+  "seal",
+  "seal.star.pale",
+  "seal.star.wax",
+  "tab.selected",
+  "tab.unselected"
+ ],
+ "placeholders_used": [
+  "icon.boss_skull",
+  "icon.quit",
+  "icon.restart",
+  "icon.resume"
+ ],
+ "parts": [
+  {
+   "id": "bar.fill.cyan",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    967.2,
+    16.0
+   ],
+   "widest": [
+    967.2,
+    16.0
+   ]
+  },
+  {
+   "id": "bar.fill.red",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    229.61,
+    37.0
+   ],
+   "widest": [
+    229.61,
+    37.0
+   ]
+  },
+  {
+   "id": "bar.health.track",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    303.0,
+    52.0
+   ],
+   "widest": [
+    303.0,
+    52.0
+   ]
+  },
+  {
+   "id": "bar.xp.track",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    1880.0,
+    27.0
+   ],
+   "widest": [
+    1880.0,
+    27.0
+   ]
+  },
+  {
+   "id": "button.gold",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    441.5,
+    102.0
+   ],
+   "widest": [
+    441.5,
+    102.0
+   ]
+  },
+  {
+   "id": "button.iconbox.pause",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    76.0,
+    76.0
+   ],
+   "widest": [
+    76.0,
+    76.0
+   ]
+  },
+  {
+   "id": "button.iron",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    441.5,
+    90.0
+   ],
+   "widest": [
+    441.5,
+    90.0
+   ]
+  },
+  {
+   "id": "floor.iron",
+   "status": "passed"
+  },
+  {
+   "id": "icon.boss_skull",
+   "status": "placeholder",
+   "uses": 1,
+   "narrowest": [
+    39.0,
+    39.0
+   ],
+   "widest": [
+    39.0,
+    39.0
+   ]
+  },
+  {
+   "id": "icon.coin",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    39.0,
+    39.0
+   ],
+   "widest": [
+    39.0,
+    39.0
+   ]
+  },
+  {
+   "id": "icon.gear",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.hits_taken",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.pause",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.quit",
+   "status": "placeholder"
+  },
+  {
+   "id": "icon.restart",
+   "status": "placeholder"
+  },
+  {
+   "id": "icon.resume",
+   "status": "placeholder"
+  },
+  {
+   "id": "key.square",
+   "status": "passed",
+   "uses": 2,
+   "narrowest": [
+    51.0,
+    51.0
+   ],
+   "widest": [
+    51.0,
+    51.0
+   ]
+  },
+  {
+   "id": "key.wide",
+   "status": "passed",
+   "uses": 2,
+   "narrowest": [
+    83.0,
+    51.0
+   ],
+   "widest": [
+    125.0,
+    51.0
+   ]
+  },
+  {
+   "id": "panel.crest",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    175.5,
+    48.5
+   ],
+   "widest": [
+    175.5,
+    48.5
+   ]
+  },
+  {
+   "id": "panel.frame",
+   "status": "fault",
+   "fault": "The joins failed the phone-size test.",
+   "uses": 1,
+   "narrowest": [
+    1180.0,
+    911.0
+   ],
+   "widest": [
+    1180.0,
+    911.0
+   ]
+  },
+  {
+   "id": "pill.dark.plain",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    197.5,
+    52.0
+   ],
+   "widest": [
+    197.5,
+    52.0
+   ]
+  },
+  {
+   "id": "pips.diamond.filled",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    12.0,
+    12.0
+   ],
+   "widest": [
+    12.0,
+    12.0
+   ]
+  },
+  {
+   "id": "plate.level",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    176.0,
+    52.0
+   ],
+   "widest": [
+    176.0,
+    52.0
+   ]
+  },
+  {
+   "id": "plate.stat",
+   "status": "passed",
+   "uses": 1,
+   "narrowest": [
+    441.5,
+    255.0
+   ],
+   "widest": [
+    441.5,
+    255.0
+   ]
+  },
+  {
+   "id": "seal",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    72.0,
+    72.0
+   ],
+   "widest": [
+    112.0,
+    112.0
+   ]
+  },
+  {
+   "id": "seal.star.pale",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    34.5,
+    36.0
+   ],
+   "widest": [
+    34.5,
+    36.0
+   ]
+  },
+  {
+   "id": "seal.star.wax",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    53.5,
+    56.0
+   ],
+   "widest": [
+    53.5,
+    56.0
+   ]
+  },
+  {
+   "id": "tab.selected",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    263.5,
+    75.0
+   ],
+   "widest": [
+    263.5,
+    75.0
+   ]
+  },
+  {
+   "id": "tab.unselected",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    264.0,
+    75.0
+   ],
+   "widest": [
+    264.0,
+    75.0
+   ]
+  }
+ ],
+ "stretched": [
+  {
+   "id": "icon.hits_taken",
+   "factor": 1.403,
+   "drawn": [
+    46.29,
+    50.5
+   ],
+   "axis": "height",
+   "drawn_px": 50.5,
+   "source_px": 36.0,
+   "element": "element \"stat Hits taken value\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "icon.coin",
+   "factor": 1.202,
+   "drawn": [
+    69.74,
+    50.5
+   ],
+   "axis": "height",
+   "drawn_px": 50.5,
+   "source_px": 42.0,
+   "element": "element \"stat Gold so far value\"",
+   "draws": 2,
+   "over": 1
+  },
+  {
+   "id": "plate.stat",
+   "factor": 1.114,
+   "drawn": [
+    441.5,
+    255.0
+   ],
+   "axis": "height",
+   "drawn_px": 255.0,
+   "source_px": 229.0,
+   "element": "element \"run so far\"",
+   "draws": 1,
+   "over": 1
+  }
+ ],
+ "parts_not_passed": [
+  "bar.fill.cyan",
+  "bar.fill.red",
+  "bar.health.track",
+  "bar.xp.track",
+  "button.gold",
+  "button.iconbox.pause",
+  "button.iron",
+  "icon.boss_skull",
+  "icon.coin",
+  "icon.gear",
+  "icon.hits_taken",
+  "icon.pause",
+  "icon.quit",
+  "icon.restart",
+  "icon.resume",
+  "panel.crest",
+  "panel.frame",
+  "pill.dark.plain",
+  "pips.diamond.filled",
+  "plate.level",
+  "seal",
+  "seal.star.pale",
+  "seal.star.wax",
+  "tab.selected",
+  "tab.unselected"
+ ],
+ "tab_rows": [
+  {
+   "tabs": [
+    "tab BUILD",
+    "tab STATS"
+   ],
+   "label_size": 38,
+   "widths": [
+    264,
+    263.5
+   ]
+  }
+ ],
+ "stand_ins_used": [],
+ "picture": "pause_stats_computer_t150.webp",
+ "seconds": 21.79
+}

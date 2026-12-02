@@ -1,0 +1,6 @@
+FINAL, settings_layout_writer, 8:13 AM MT, Wed Dec 2 (clock read): `out/settings/look/RULES.md` 263e65ba9b1409c882d3b96cb2ae72ac; `close/row.md` 89fceeb9e6b33d6ef4e8ba502bfca571; `close/edits.json` f29a099c2b3e2f788ef64bb4059356d0 (unchanged, check_edits exit 0); `close/READING.md` d9cfee3dce0a51c0d0418c7cf493e1ad; known items: settings 6.
+Ugly parts:
+1. Item 6's cure changed. His three lines ended `menu.` alone; the text tools builder's table lays `Not during a run.`, `Open Settings from the`, `main menu.`. The item now gives the table's lines.
+2. His 7:24 AM claim that the other two-sentence texts meet the rule everywhere was too wide. STATED by the table: the help under `Guide arrows` breaks otherwise in two layouts on the upright phone at 150% (`focus_group_tab`, `focus_rail_and_row`), out of view in both pictures. Point 58 and READING.md now say so. No item: no picture shows it.
+3. The table also holds 14 places where a label parts `Touch stick`. Named in point 58 and the row, not listed as items; the table is the build's list.
+Point 58: the old lore sentence is gone, the lead's 8:10 words quoted, the balance rule at four words. Row still one line. Nothing built, nothing drawn. Files not touched again.

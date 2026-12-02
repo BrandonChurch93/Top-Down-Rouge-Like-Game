@@ -1,0 +1,6 @@
+ready for round 4, 5:14 AM MT. Ugly first: one edit after the load: my two-line head (computer, 150%) was not marked; now `w.at_edge(.., 'whole')`.
+Modules: upgrades 9ba4cb98d72009bd45005aaa93d10bbd, refund_confirm 416da79c33aea244b0d244675f8459bf.
+MEASURED by me, no render, 5:10 to 5:14 AM MT: 100%, 125%, 150%: 44 PASS, 0 MISS each.
+Moved against my own: 5 layouts (125% and 150%); slivers 0, were 3. No own place to take out. No `STUD AIR`, no note.
+`rows_in` reads `lst.rise` from a trial and gives the room up; no trial rose.
+Your word: computer 150%, four moments: the top hides a row's name whole and shows its price; the library reads two labels. I hold it as a known item unless you say otherwise.

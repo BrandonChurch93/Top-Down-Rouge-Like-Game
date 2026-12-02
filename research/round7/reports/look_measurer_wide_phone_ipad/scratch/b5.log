@@ -1,0 +1,40 @@
+banner box[494, 102, 954, 330] z2
+stats box[182, 322, 636, 434] z2
+resume box[194, 439, 624, 569] z2
+settings box[194, 565, 624, 685] z2
+leave box[194, 800, 624, 924] z2
+tabs box[641, 313, 1242, 418] z2
+row box[653, 402, 1248, 544] z2
+scratch/mt_ipad_UI66-2m3_c_banner_0.png (1012, 864)
+scratch/mt_ipad_UI66-2m3_c_banner_1.png (952, 1024)
+scratch/mt_ipad_UI66-2m3_c_banner_2.png (1294, 678)
+banner box[445, 4, 1003, 342] z2
+stat box[200, 310, 563, 416] z2
+goldhead box[304, 414, 642, 508] z2
+goldrows box[224, 494, 710, 703] z2
+total box[224, 714, 716, 832] z2
+dmghead box[781, 414, 1205, 495] z2
+dmgrow box[751, 484, 1236, 563] z2
+next box[194, 846, 516, 969] z2
+upg box[500, 855, 758, 960] z2
+retry box[751, 855, 993, 960] z2
+mainmenu box[986, 855, 1254, 960] z2
+scratch/mt_ipad_UI66-2m4_c_banner_0.png (1208, 768)
+scratch/mt_ipad_UI66-2m4_c_banner_1.png (1064, 1094)
+scratch/mt_ipad_UI66-2m4_c_banner_2.png (1076, 832)
+scratch/mt_ipad_UI66-2m4_c_banner_3.png (1344, 640)
+back box[16, 2, 171, 128] z2
+title box[494, -2, 905, 128] z2
+coin box[1161, 10, 1432, 116] z2
+tabactive box[2, 124, 271, 244] z2
+tabidle box[251, 124, 514, 244] z2
+tabtwo box[953, 124, 1214, 244] z2
+tilename box[29, 469, 397, 605] z2
+sechead box[23, 606, 736, 687] z2
+pvname box[922, 628, 1285, 722] z2
+pvdesc box[812, 708, 1413, 832] z2
+buy box[800, 855, 1419, 1009] z2
+scratch/mt_ipad_UI75-2m1_back_0.png (1316, 680)
+scratch/mt_ipad_UI75-2m1_back_1.png (1232, 696)
+scratch/mt_ipad_UI75-2m1_back_2.png (1518, 534)
+scratch/mt_ipad_UI75-2m1_back_3.png (1330, 740)

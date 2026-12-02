@@ -1,0 +1,10 @@
+[
+ {
+  "id": "LR517-01",
+  "ruling": "P2C-185 (c)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "## Kit and app icon\n",
+  "new": "## Packs\n\nRead with LR517 of Dec 1, 2026: these two screens, the list of packs and a pack's page, were composed on the four shapes at the three Text sizes; no section of this file described them before, and no painting of them exists. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/packs/` and `research/round7/compose/layouts/pack_page/`, with the rules in words in `research/round7/compose/look/packs/RULES.md` and `research/round7/compose/look/pack_page/RULES.md`. What the screens hold and do is said in `game-plan/PACKS.md`, sections 4 to 7.\n\n## Kit and app icon\n",
+  "note": "PROPOSAL of the packs layout writer, NOT one of the two kinds of CLOSE-TASK A3: a new heading with the pointer line. `game-plan/PACKS.md` says three times that the layout is in `game-plan/SCREENS-menus.md` (LR517), and that file has no heading for the pack pages. Laid only on the lead's word; `edits.json` is empty without it."
+ }
+]

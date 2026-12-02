@@ -1,0 +1,47 @@
+== start: 1:52 PM MT, Tue Dec 1, 2026
+== the stage 1 state is proved: git diff has the hash of stage1.patch (9a3b22b0fea3d77492ad968043ae6971834a7d59e95899a04835e1d68a35b392), 34 files
+== the inputs: 80 files (four of them the assembler's own), the hash of their list of hashes 69a76654e93750283dc8c305370dbd858fe0d958c3534342b1a467c1943db5fa
+== step 0: the plan record integrator's list against the stage 1 state
+   39 of 39 already stand in the stage 1 state
+== step 1: the rows LR478 to LR515
+   LR514: the file 12490 characters, 32 paragraphs; the row 2035 characters, its Ruling cell 1210 (limit 1,500); 3 + 16 points proved letter for letter
+   38 rows laid at lines 635 to 672; 9 long rows as files: LR487, LR489, LR490, LR491, LR511, LR512, LR513, LR514, LR515; the longest line of the section 11292 characters
+== step 2: the cures
+   laid 163, already true 2, refused 0, dropped 12, for the lead 0
+== step 3: the notes on older rows
+   laid 103, already true 2, refused 0, left out 1, for the lead 2
+== step 4: the edit lists
+   the shared check over 280 edits of 21 lists (the stores' among them): exit 1, 2 lines of misses
+   laid 255, already true 0, refused 0, for the lead 0
+== step 5: the stores
+   laid 26, already true 0, refused 0, for the lead 0
+== step 6: the pointers of P2C-144 (o)
+== fates by step
+   1 head           laid 3
+   1 rows           laid 38
+   2 P2C-144        already true 1, laid 33
+   2 item 89        laid 59
+   2 row cures      dropped 12, laid 39
+   2 taken          already true 1, laid 32
+   3 new rows       already true 2, for the lead 2, laid 1
+   3 note changes   laid 5
+   3 notes          laid 97, left out 1
+   4 lists          laid 255
+   4 record         already true 39
+   5 stores         laid 26
+   6 pointers       laid 4
+== refused or for the lead: 2
+   [3 new rows] S-LR492 for the lead: LR492 | the row does not say that it changes LR335 (the count on the seal, CB-LR335-1); nothing is laid
+   [3 new rows] S-LR495 for the lead: LR495 | the row does not say that three or more ready changes keep the scroll of LR360 (P2C-144 (e) 65); nothing is laid
+== check_text.py exit 0
+== check_settings.py exit 0
+== check_feel.py exit 0
+== check_build.py exit 0
+== check_catalogue.py exit 0
+== check_weapons.py exit 0
+== style_check.py exit 0 on 45 Markdown files
+== verify_quotes.py exit 1
+the barred sound word in 42 files: 0 outside code marks, 8 inside code marks; the second barred word: 8
+== files changed against HEAD: 39; files added: 11
+== stage2.patch: 3395952 bytes, sha256 208ff5e3a58fe0a0c478234a0b9c9d9c78c57e9d17457b6ec0c01d46ef58f16e
+== end: 1:53 PM MT, Tue Dec 1, 2026

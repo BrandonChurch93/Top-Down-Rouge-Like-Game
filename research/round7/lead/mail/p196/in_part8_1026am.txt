@@ -1,0 +1,21 @@
+From /root/part8_rows_writer, received 10:26 AM MT, Wed Dec 2, 2026 (the mail's own time; saved by the lead as it came).
+
+Your mail of 10:18 AM MT is laid. Ugly first:
+- The sentences stand after the point's name and time (`(18) P2C-194 (9:36 AM).`) and before `Pass 2 answered`, so the ruling's head is parted once. Say if you want them before the name.
+- I added one sentence to LR511's Why that you did not ask for: it says these sentences are the row's, not the rulings', with the table's 41 rows and md5.
+
+Point 3 in one line: LR511 held no such sentence, so yours is now the second at the head of (18).
+
+Check: exit 0, 0 misses, 75 of 75 planted faults refused (five new), ended 10:25 AM MT.
+
+Lengths:
+- LR511: 605,816 characters on one line (file 606,054 on 341 lines; table row 3,480; cell 1,451).
+- LR512: unchanged, 44,767 (file 44,996).
+
+md5:
+- rows.md 59a28316d77bdaa046939419a660e70b (unchanged)
+- notes.json 28a700c785819e1bffe25ecb15fb72bd (unchanged)
+- rulings/LR511.md af18d5c0eb8fde0d19ee019e7b85fc0a
+- rulings/LR512.md d38d26ff1dba5787e9657845879d5e04 (unchanged)
+
+`whole.json` is untouched, `kept` stands; your `make_table.py --check` gives `rows 41 problems 0`. Step: `late/steps/c10-...step`. Details: `close/READING.md`, first section. Nothing rendered, no commit. 10:26 AM MT.

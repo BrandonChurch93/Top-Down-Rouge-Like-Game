@@ -1,0 +1,12 @@
+Indicates to the App Store that the app delivered the purchased content or enabled the service to finish the transaction. func finish () async StoreKit iOS iPadOS Mac Catalyst macOS tvOS visionOS watchOS Instance Method finish() func finish () async Discussion Call finish() to complete a transaction after you deliver the purchased content or enable the purchased service. For on-demand resources, don’t finish the transaction until the app completes downloading the resource or you’ve otherwise delivered the resource. Finishing the transaction 
+ REFERENCES ON THE PAGE (title: abstract): Technologies:  [] 
+ StoreKit: Support Apple In-App Purchases and interactions with the App Store. [] 
+ Transaction: Information that represents the customer’s purchase of a product in your app. [struct Transaction] 
+ finish(): Indicates to the App Store that the app delivered the purchased content or enabled the service to finish the transaction. [func finish() async] 
+ unfinished: A sequence that emits unfinished transactions for the customer. [static var unfinished: Transaction.Transactions] 
+ Supporting offer codes in your app: Enable customers to redeem offer codes through the App Store or within your app. [] 
+ Supporting promoted Apple In-App Purchases in your app: Display promoted Apple In-App Purchases on your product page and handle purchases that users initiate on the App Store. [] 
+ Supporting subscription offer codes in your app: Provide subscription service for customers who redeem offer codes through the App Store or within your app. [] 
+ Supporting win-back offers in your app: Re-engage previous subscribers with a free or discounted offer for an auto-renewable subscription, for a specific duration. [] 
+ Testing Ask to Buy in the sandbox environment: Verify that your app handles Ask to Buy purchases, including those made outside your app. [] 
+ Testing at all stages of development with Xcode and the sandbox: Verify your implementation of Apple In-App Purchases by testing your code throughout its development. []

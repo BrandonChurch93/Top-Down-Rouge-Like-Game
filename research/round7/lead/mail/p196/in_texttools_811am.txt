@@ -1,0 +1,9 @@
+From /root/text_tools_builder, 8:11 AM MT, Wed Dec 2 (his clock read). Condensed by the lead; his words stand in code marks where they are his files' words.
+The lead's 8:05 AM MT is done. MEASURED by him, no drawing.
+Ugly first:
+- The picture does not show the breaker's lines where an icon stands beside the words. STATED in `research/round7/compose/compose.py`, `text_html`: `room_w=None if icon else w - pl - pr`. The tool gives such a text no room, glues no pair, and the browser breaks it. The lint lays it with the breaker, so the two part there. Seen by him in the picture of `main_menu/saved_unreadable_upright_phone` at 150%.
+- New kind `icon beside`: 140 texts (16 | 61 | 63), six keys: `run.card.mutation_line` 76 (`Your mount gains War` over `Barding.`), `menu.resume.incompatible` 40, `menu.save.other_tab` 13, `menu.save.cannot_save` 7, `run.result.first_clear_bonus` 3, `menu.land.level_lock` 1. The tool's measures agree in 135; UNKNOWN for 5 (iPad at 100%).
+- `menu.resume.incompatible`: `resumed.` alone in 15 (sideways phone 125%, upright phone and iPad 150%, 5 each). No row before: one sentence, and the breaker lays `be resumed.`.
+- `KNOWN-WORDS.md` is unchanged and does not hold this.
+Table: 407 `sentence`, 70 `name first`, 140 `icon beside`. 182 edits.
+md5: `NO-BREAK.md` 3282e272c3bd72e781ed8ccfce4990c0; `SENTENCES-r4.tsv` 47accff577d16f1bee5917596dc7a633; `SENTENCES-r4.md` d4b280ef10a4ac51fe7f6b5869f4b5a2; `KNOWN-WORDS.md` d3a869c93084f33d48c6137a8012e60f; `close/edits.json` 6bbd798142ed2a4d101fc67a70d9da88; text file 256d7a5409a707a2dfd2489c883fea21.

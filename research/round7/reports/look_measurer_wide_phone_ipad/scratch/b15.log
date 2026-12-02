@@ -1,0 +1,25 @@
+level box[41, 29, 269, 122] z2
+health box[243, 35, 502, 122] z2
+timer box[763, 23, 1083, 112] z2
+bossname box[677, 84, 1169, 202] z2
+coin box[1302, 35, 1487, 125] z2
+kills box[1479, 35, 1670, 125] z2
+pause box[1656, 23, 1805, 165] z2
+slots box[41, 102, 287, 257] z2
+xp box[41, 0, 379, 46] z2
+scratch/mt_side_UI57-4m2_level_0.png (1158, 876)
+scratch/mt_side_UI57-4m2_level_1.png (1352, 778)
+warn box[133, 200, 905, 318] z2
+retry box[983, 212, 1340, 312] z2
+export box[1326, 212, 1719, 312] z2
+tabsound box[133, 322, 526, 459] z2
+tabdisplay box[133, 457, 526, 593] z2
+rowlabel box[586, 359, 1052, 446] z2
+stepper box[1197, 347, 1652, 459] z2
+toggle box[1350, 469, 1591, 569] z2
+helper box[592, 543, 1640, 612] z2
+focus box[561, 455, 1664, 626] z1
+scratch/mt_side_UI69-4m6_warn_0.png (1636, 620)
+scratch/mt_side_UI69-4m6_warn_1.png (878, 1022)
+scratch/mt_side_UI69-4m6_warn_2.png (1024, 874)
+scratch/mt_side_UI69-4m6_warn_3.png (2188, 493)

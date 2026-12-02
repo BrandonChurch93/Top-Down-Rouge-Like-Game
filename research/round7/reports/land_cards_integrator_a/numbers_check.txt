@@ -1,0 +1,78 @@
+numbers_check: every number in `new` against `old` and the cited ruling lines
+rulings folder: /home/user/workspace/dk_decisions/round7/lead
+A1  LR471 (3) point 5  g23/RULING-WIDTHS.md lines 43 to 47
+      2.5 L [old]
+A2  LR471 (5)          g23/RULING-WIDTHS.md lines 90 to 121
+      2.1 L [ruling]
+A3  LR471 (3) point 5  g23/RULING-WIDTHS.md lines 43 to 47
+      no number in new
+A4  LR471 (3) point 5  g23/RULING-WIDTHS.md lines 43 to 47
+      no number in new
+B1  LR471 (4)          g23/RULING-WIDTHS.md lines 51 to 88
+      no number in new
+B2  LR471 (7) point 1  g23/RULING-WIDTHS.md lines 143 to 150
+      67 [ruling], 90 [ruling], 113 degrees [ruling], 23 [ruling], 134 degrees [ruling]
+B3  LR471 (7) point 1  g23/RULING-WIDTHS.md lines 143 to 150
+      no number in new
+B4  LR471 (7) point 1  g23/RULING-WIDTHS.md lines 143 to 150
+      no number in new
+B5  LR471 (5)          g23/RULING-WIDTHS.md lines 90 to 121
+      2.1 L [ruling]
+B6  LR471 (7) point 2  g23/RULING-WIDTHS.md lines 147 to 153
+      1.16 L [ruling], 1.63 L [ruling]
+B7  LR471 (7) point 2  g23/RULING-WIDTHS.md lines 147 to 153
+      6.0 L [ruling]
+B8  LR471 (7) point 2  g23/RULING-WIDTHS.md lines 147 to 153
+      0.9 s [ruling], 2.4 L [ruling], 0.58 L [ruling]
+B9  LR471 (7) point 2  g23/RULING-WIDTHS.md lines 147 to 153
+      0.58 L [ruling]
+B10 LR471 (6) point 3  g23/RULING-WIDTHS.md lines 132 to 136
+      no number in new
+B11 LR467 (6)          g23/RULING-MARKS-WHO.md lines 44 to 44
+      no number in new
+C1  LR471 (4)          g23/RULING-WIDTHS.md lines 51 to 88
+      no number in new
+C2  LR471 (3) point 4  g23/RULING-WIDTHS.md lines 42 to 42
+      no number in new
+C3  LR471 (4)          g23/RULING-WIDTHS.md lines 51 to 88
+      no number in new
+C4  LR471 (6) point 3  g23/RULING-WIDTHS.md lines 132 to 136
+      no number in new
+C5  LR471 (8) point 3  g23/RULING-WIDTHS.md lines 167 to 167
+      2.9 L [ruling], 120 degrees [ruling]
+C6  LR471 (5)          g23/RULING-WIDTHS.md lines 90 to 121
+      2.1 L [ruling]
+C7  LR467 (6)          g23/RULING-MARKS-WHO.md lines 19 to 29; g23/RULING-MARKS-WHO.md lines 44 to 44
+      no number in new
+C8  LR467 (6)          g23/RULING-MARKS-WHO.md lines 44 to 44
+      no number in new
+C9  LR467 (6)          g23/RULING-MARKS-WHO.md lines 44 to 44
+      no number in new
+D1  LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      22.5 degrees [ruling]
+D2  LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      3.1 L [ruling], 45 degrees [old], 2.12 L [ruling], 2.1 L [ruling]
+D3  LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      3.1 L [ruling], 2.5 L [old]
+D4  LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      2.5 L [ruling], 1.2 s [old]
+D5  LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      2.1 L [ruling]
+D6  LR471 (4)          g23/RULING-WIDTHS.md lines 51 to 88
+      no number in new
+D7  LR471 (4)          g23/RULING-WIDTHS.md lines 51 to 88
+      12 [old], 120 degrees [old]
+D8  LR471 (8) point 2  g23/RULING-WIDTHS.md lines 166 to 166
+      2.0 L [old]
+D9  LR471 (8) point 2  g23/RULING-WIDTHS.md lines 166 to 166
+      no number in new
+D10 LR471 (6) point 3  g23/RULING-WIDTHS.md lines 132 to 136
+      2.0 s [old]
+D11 LR471 (5)          g23/RULING-WIDTHS.md lines 90 to 121
+      2.1 L [ruling]
+D12 LR471 (5)          g23/RULING-WIDTHS.md lines 90 to 121
+      2.1 L [ruling]
+D13 LR471 (8) point 1  g23/RULING-WIDTHS.md lines 160 to 165
+      2.12 L [ruling], 3.1 L [ruling]
+
+RESULT: 37 edits, 0 numbers left over

@@ -1,0 +1,52 @@
+DUSK KNIGHT BUILD CHECK | exact arithmetic on proposal fixtures, not play data
+
+Stats: hit 22.40, period 1.3913s, radius 2.52L, 5 shots, flight 10.88L/s, 3 pierce, life 2.40s
+Hit with crit/opening/Shock/Rot 60.96384; speed 4.00/4.66/4.80L/s compared with 4.40L/s Sprint; 140HP max, 10HP incoming minus 3.2HP armour becomes 6.8HP.
+  Example uses 6.53184 of 7.5HP mutation allowance; 100HP target ends at 39.03616HP.
+Caps: 0.12s cadence floor, 1.65x geometry with 5.8704L phone short-side clamp, 3 extra shots, 3 extra pierce; 1HP/s regen, 3.75L collection, 1.45x XP.
+  Gold fixture: land 4 with rank 2 gold upgrade gives 1.96x credit.
+
+Luck: rank / crit% / ordinary 1,3,5 / later middle 1,3,5 / ordinary positions
+  0 /  5% / (80, 17, 3) / (60, 30, 10) / 1.46
+  1 /  7% / (76, 20, 4) / (56, 33, 11) / 1.56
+  2 /  9% / (72, 23, 5) / (52, 36, 12) / 1.66
+  3 / 11% / (68, 26, 6) / (48, 39, 13) / 1.76
+  4 / 13% / (64, 29, 7) / (44, 42, 14) / 1.86
+  5 / 15% / (60, 32, 8) / (40, 45, 15) / 1.96
+  Bones at 1.50x crit: 5% to 15% chance gives 1.025x to 1.075x expected eligible damage, +5 percentage points of base.
+  Runner unchanged; teaching override and no other Luck effects are rules, not random trials.
+
+Statuses: isolated steady fixture, direct plus enabled DPS and share of total
+  Bleed       :  9 + 1.080 = 10.080 HP/s; 10.7%
+  Burn        :  3 + 0.360 = 3.360 HP/s; 10.7%
+  Chill/Freeze: 17 + 0.000 = 17.000 HP/s;  0.0%
+  Shock       :  8 + 0.480 = 8.480 HP/s;  5.7%
+  Smite       : 17 + 2.040 = 19.040 HP/s; 10.7%
+  Rot         : 17 + 1.360 = 18.360 HP/s;  7.4%
+  Standalone Bleed/Burn lifetime damage 12%/18% of snapshot; no Chill/Freeze HP.
+  Base regular/elite durations: root 0.80/0.40s, Freeze 0.75/0.375s (timing only, not attack behavior).
+
+Pickups: 3 expected raw gold per standard prop; Horn/Keg/Phial/none odds 8/6/4/82% sum to 100%.
+  Merge arithmetic fixtures: 401 gems into 400 objects preserve 407 XP; 129 gold drops into 128 objects preserve 178 gold. Base Keg elite/giant/boss/lord hits (78, 132, 110, 300)HP.
+
+Mutation arithmetic versus 17 HP/s reference: targets 0.510/1.020/1.700 HP/s. Contact and coverage are assumptions, UNKNOWN until play.
+  Steel : 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Fire  : 0.510/1.021/1.700 HP/s (3.0%/6.0%/10.0%)
+  Storm : 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Blight: 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Fixture assumptions: all Frost stages and Holy stages 1 and 2 have no direct damage credit; Blight 3 assumes full mutation-only mark coverage.
+  Holy 3: 1.700 HP/s against regulars; 1.904 HP/s before the cap when all targets qualify for Smite, 1.700 HP/s after the sustained line cap.
+  Utility numbers: Frost 12% / 24% slow and 0.75s base Freeze; Holy 0.25HP/s capped, 4 small targets across two pushes of 0.65L each.
+  LR56 at 100 DPS: one stage-3 line allows 10HP/s; six stage-3 lines scale by 5/12, allowing 4.1667HP/s per line and 250HP per rolling 10s total.
+  Ledger arithmetic: after prior spending and a build DPS drop, a fresh line with 41.67HP room receives only 10HP; both ledgers record only paid HP and release matching expired entries.
+  CC settings: 30% slow, 0.75L push in 1s, 0.75s Freeze.
+
+LR89 arithmetic: synthetic saturating burst of six helper kills every 0.05s
+  Halo 15 + weapon 9 = 24 maximum HP in 60s.
+  Pooled model comparison: smallest reported ratio 1.19x in land 2, all upgrades; 29 HP/min damage (rounded) versus the 24 HP/min cap.
+  Per caller UNKNOWN; first play test measures incoming damage and credited healing by caller. If waiting pays too well, lower both heal caps.
+
+Achievements: 6 distinct parents/lines in 3 catalogue recipes. Route is conditional on unlocks, legal picks and chest access; no reachability simulation.
+  Rank fixture with 7 usable chests: 1 starter + 25 weapon cards + 4 chest ranks = 30 parent ranks, leaving 3 chests for transformations.
+  Scale fixture: 250,000 eligible kills / 4,192 = 59.6 equivalent clears. Denominator: BALANCE.md section 7, low end of the model median kills in a 10 minute clear; not a played run or a forecast.
+PASS: arithmetic and source-row checks only.

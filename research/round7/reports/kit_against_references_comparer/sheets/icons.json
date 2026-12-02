@@ -1,0 +1,212 @@
+[
+{
+"label": "HUD coin stack (kit: icon.coin, a placeholder)",
+"ref": "UI56-1",
+"box": [
+261.0,
+29.0,
+281.0,
+46.0
+],
+"ref_stats": {
+"mean": [
+126,
+102,
+32
+],
+"sd": 70.9,
+"rim_top": 0,
+"rim_bot": 0,
+"H": 37,
+"profile": "0:4d320c 0.5:3b280c 1:1b1005 1.5:0c0603 2:0a0604 2.5:110f0f 3:1c1814 3.5:1f1913 4:261f16 4.5:282116"
+},
+"kit": "icon.coin",
+"kit_stats": {
+"mean": [
+196,
+163,
+65
+],
+"sd": 63.4,
+"rim_top": 13,
+"rim_bot": 4,
+"H": 37,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:181a1a 2.5:181a1a 3:181a1a 3.5:181a1a 4:181a1a 4.5:191a1a"
+}
+},
+{
+"label": "HUD pause bars (kit: icon.pause, a placeholder)",
+"ref": "UI56-1",
+"box": [
+349.0,
+33.0,
+375.0,
+62.0
+],
+"ref_stats": {
+"mean": [
+245,
+235,
+214
+],
+"sd": 12.7,
+"rim_top": 12,
+"rim_bot": 13,
+"H": 62,
+"profile": "0:2a241d 0.5:2b261c 1:2c271d 1.5:2e281f 2:302b21 2.5:302a21 3:352f27 3.5:0b0500 4:736f6b 4.5:f1f2ef 5:fffffc 5.5:f8f8f3 6:f9f6ea 6.5:f6edd9 7:f5e7d0 7.5:f5e9cf"
+},
+"kit": "icon.pause",
+"kit_stats": {
+"mean": [
+247,
+237,
+213
+],
+"sd": 10.4,
+"rim_top": 7,
+"rim_bot": 17,
+"H": 63,
+"profile": "0:181a1a 0.5:181a1a 1:191b1b 1.5:181a1a 2:1f1f1e 2.5:d6d4d2 3:f8f6f1 3.5:fcf7ee 4:fbf1e5 4.5:f2ebdb 5:f2ead7 5.5:f4ebd4 6:f5ecd3 6.5:f6edd5 7:f9efd8 7.5:f9f0db"
+}
+},
+{
+"label": "HUD kills skull (kit: icon.boss_skull, a placeholder)",
+"ref": "UI83-1_m2",
+"box": [
+337.0,
+60.0,
+355.0,
+76.0
+],
+"ref_stats": {
+"mean": [
+150,
+102,
+48
+],
+"sd": 52.7,
+"rim_top": 6,
+"rim_bot": 0,
+"H": 35,
+"profile": "0:210e00 0.5:191101 1:151204 1.5:141202 2:191101 2.5:493b13 3:c2a75a 3.5:d3a148 4:be8839"
+},
+"kit": "icon.boss_skull",
+"kit_stats": {
+"mean": [
+183,
+134,
+63
+],
+"sd": 59.3,
+"rim_top": 6,
+"rim_bot": 11,
+"H": 35,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:1b1d1a 2.5:9a8f4c 3:d9c565 3.5:f7d571 4:e5bb60"
+}
+},
+{
+"label": "HUD slot rank stars, 4 of them (kit: one pips.star.filled)",
+"ref": "UI83-1_m2",
+"box": [
+10.0,
+78.5,
+29.0,
+86.5
+],
+"ref_stats": {
+"mean": [
+167,
+126,
+45
+],
+"sd": 63.3,
+"rim_top": 6,
+"rim_bot": 5,
+"H": 18,
+"profile": "0:232317 0.5:222314 1:242110 1.5:28210f 2:241605"
+},
+"kit": "pips.star.filled",
+"kit_stats": {
+"mean": [
+82,
+65,
+39
+],
+"sd": 52.1,
+"rim_top": 0,
+"rim_bot": 0,
+"H": 9,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a"
+}
+},
+{
+"label": "HUD ready slot with its tag (kit: frame.ready)",
+"ref": "UI83-1_m2",
+"box": [
+33.0,
+56.0,
+58.0,
+88.0
+],
+"ref_stats": {
+"mean": [
+44,
+37,
+22
+],
+"sd": 6.6,
+"rim_top": 23,
+"rim_bot": 15,
+"H": 70,
+"profile": "0:777705 0.5:817e08 1:92880a 1.5:a7940d 2:b99b0d 2.5:e4bc2c 3:eab94d 3.5:724300 4:5e3800 4.5:62431e 5:5d3807 5.5:543205 6:583606 6.5:513900 7:5e4100 7.5:634005 8:644300 8.5:c79c39"
+},
+"kit": "frame.ready",
+"kit_stats": {
+"mean": [
+24,
+26,
+26
+],
+"sd": 0.0,
+"rim_top": 0,
+"rim_bot": 5,
+"H": 53,
+"profile": "0:181a1a 0.5:181a1a 1:1b1d1c 1.5:181a1a 2:7b774f 2.5:c1893e 3:88561f 3.5:141616 4:181a1a 4.5:181a1a 5:181a1a 5.5:181a1a 6:181a1a 6.5:181a1a"
+}
+},
+{
+"label": "Land view path between levels 1 and 2 (kit: one path.dash.travelled)",
+"ref": "UI71-3_m1",
+"box": [
+90.0,
+330.0,
+170.0,
+372.0
+],
+"ref_stats": {
+"mean": [
+154,
+137,
+56
+],
+"sd": 41.8,
+"rim_top": 0,
+"rim_bot": 0,
+"H": 85,
+"profile": "0:6c7680 0.5:626e77 1:636e77 1.5:656f7a 2:667078 2.5:657076 3:657170 3.5:67736f 4:68746e 4.5:6b766f 5:69756d 5.5:65706a 6:626e68 6.5:626d66 7:636d61 7.5:656c5b 8:656e57 8.5:6a6f56 9:6c6f54 9.5:696c50 10:6a6c4b 10.5:6e7147 11:737344"
+},
+"kit": "path.dash.travelled",
+"kit_stats": {
+"mean": [
+245,
+180,
+9
+],
+"sd": 3.8,
+"rim_top": 2,
+"rim_bot": 1,
+"H": 11,
+"profile": "0:978351 0.5:db9d16 1:fcbd09"
+}
+}
+]

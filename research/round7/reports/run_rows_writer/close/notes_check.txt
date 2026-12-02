@@ -1,0 +1,1 @@
+25 notes written to notes.json: 11 change words of the old row, 14 add to it; every quoted word found in its old row; 24 at the head of the old Ruling cell, 1 at its end

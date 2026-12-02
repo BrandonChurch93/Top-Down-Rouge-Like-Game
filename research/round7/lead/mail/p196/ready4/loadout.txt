@@ -1,0 +1,5 @@
+ready for round 4. 5:11 AM MT (clock read).
+`screens/loadout.py` d20678ddc0025af3729b8cb9f5d1927c, `screens/outfitter.py` ca864859c04c03333d3b315f1819433a.
+MEASURED by me, no render, 5:07 to 5:11 AM MT, stamp 24a: lint PASS at 100%, 125%, 150% (19 and 33 layouts each); MISS 0; `STUD AIR` 0; `FOOT IN LETTERS` 0.
+Needs your word: `bring()` is out, 29 layouts move against my own (Loadout 1, Outfitter 28). 13 Outfitter brought tops now show under a third of a picture, some a padlock stub; mine showed none. It stands by (ac) unless you rule.
+Your cure holds: 8 Outfitter windows fill their room with whole rows (your three: 695, 702.5, 702.5 pt). Loadout's `column()` reads a trial rise too; no window stands lower than round 3.

@@ -1,0 +1,622 @@
+{
+ "hud": [
+  {
+   "module": "hud",
+   "letter": "D",
+   "drawn": 58,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "level_up": [
+  {
+   "module": "level_up",
+   "letter": "D",
+   "drawn": 56,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "banish_confirm",
+   "letter": "A",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "chest": [
+  {
+   "module": "chest",
+   "letter": "C",
+   "drawn": 56,
+   "held": [],
+   "lines": [
+    [
+     "computer",
+     "r1/logs_C/chest__computer.log",
+     [
+      "MISS  chest_peak_three_computer_t150  1920x1080 px  2 controls, 16 texts, 13 checks, 17 notes, 5.25 s",
+      "   MISS  words clear of other words, px: Knight's Lance line 1: \"Rank 4 to 5\" and \"Knight's Lance\" of \"Knight's Lance name\" cross by 202.9 sideways and 5.8 down (word boxes x 302.9 to 505.8, y 646.0 to 706.7 and x 199.2 to 604.8, y 567.5 to 651.9) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 1.00 both ways (1 px of the picture))",
+      "   MISS  words clear of other words, px: Gilded Spurs line 1: \"Rank 1 to 2\" and \"Gilded Spurs\" of \"Gilded Spurs name\" cross by 202.9 sideways and 5.8 down (word boxes x 1414.2 to 1617.1, y 646.0 to 706.7 and x 1340.2 to 1695.7, y 567.5 to 651.9) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 1.00 both ways (1 px of the picture))",
+      "MISS  chest_peak_five_computer_t150  1920x1080 px  2 controls, 20 texts, 13 checks, 26 notes, 5.06 s",
+      "   MISS  words clear of other words, px: Longbow line 1: \"Rank 2 to 3\" and \"Longbow\" of \"Longbow name\" cross by 171.1 sideways and 4.3 down (word boxes x 204.0 to 407.7, y 772.0 to 829.5 and x 217.4 to 388.4, y 713.5 to 776.3) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 1.00 both ways (1 px of the picture))",
+      "   MISS  words clear of other words, px: Whetstone line 1: \"Rank 1 to 2\" and \"Whetstone\" of \"Whetstone name\" cross by 199.0 sideways and 4.3 down (word boxes x 1512.3 to 1716.0, y 772.0 to 829.5 and x 1517.0 to 1717.2, y 713.5 to 776.3) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 1.00 both ways (1 px of the picture))",
+      "MISS: chest, 14 picture(s) in out/chest/, tool exit 1, 76 s"
+     ]
+    ],
+    [
+     "ipad",
+     "r1/logs_C/chest__ipad.log",
+     [
+      "MISS  chest_peak_three_ipad_t150  2048x1536 px  2 controls, 15 texts, 14 checks, 26 notes, 7.88 s",
+      "   MISS  words clear of other words, pt: Knight's Lance line 1: \"Rank 4 to 5\" and \"Knight's Lance\" of \"Knight's Lance name\" cross by 140.7 sideways and 3.8 down (word boxes x 124.3 to 265.1, y 468.7 to 510.8 and x 79.1 to 307.1, y 422.9 to 472.5) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 0.50 both ways (1 px of the picture))",
+      "   MISS  words clear of other words, pt: Gilded Spurs line 1: \"Rank 1 to 2\" and \"Gilded Spurs\" of \"Gilded Spurs name\" cross by 140.7 sideways and 3.8 down (word boxes x 758.9 to 899.7, y 468.7 to 510.8 and x 731.4 to 931.3, y 422.9 to 472.5) (asked no two elements with words, neither the other's parent, have word boxes that cross by more than 0.50 both ways (1 px of the picture))",
+      "MISS: chest, 14 picture(s) in out/chest/, tool exit 1, 109 s"
+     ]
+    ]
+   ]
+  }
+ ],
+ "evolve": [
+  {
+   "module": "evolve_fuse_choice",
+   "letter": "D",
+   "drawn": 20,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "evolution",
+   "letter": "B",
+   "drawn": 20,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "fusion",
+   "letter": "D",
+   "drawn": 16,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "boss": [
+  {
+   "module": "boss_bar",
+   "letter": "A",
+   "drawn": 52,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "boss_warning",
+   "letter": "D",
+   "drawn": 24,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "lessons": [
+  {
+   "module": "found_banner",
+   "letter": "A",
+   "drawn": 4,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "teach_captions",
+   "letter": "B",
+   "drawn": 32,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "land_rules",
+   "letter": "A",
+   "drawn": 28,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "pause": [
+  {
+   "module": "pause",
+   "letter": "B",
+   "drawn": 17,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "leave_prompt",
+   "letter": "A",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "end_run_confirm",
+   "letter": "C",
+   "drawn": 4,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "restart_confirm",
+   "letter": "B",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "controller_lost",
+   "letter": "D",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "results": [
+  {
+   "module": "victory",
+   "letter": "B",
+   "drawn": 24,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "defeat",
+   "letter": "D",
+   "drawn": 23,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "revive_prompt",
+   "letter": "B",
+   "drawn": 4,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "post_revive",
+   "letter": "D",
+   "drawn": 4,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "title": [
+  {
+   "module": "title",
+   "letter": "B",
+   "drawn": 28,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "main_menu",
+   "letter": "B",
+   "drawn": 73,
+   "held": [],
+   "lines": [
+    [
+     "computer",
+     "r1/logs_B/logs/r1/main_menu__computer.log",
+     [
+      "MISS  packs_saved_computer_t150  1920x1080 px  8 controls, 14 texts, 21 checks, 16 notes, 2.19 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_early_locked_computer_t150  1920x1080 px  7 controls, 9 texts, 20 checks, 12 notes, 1.96 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_locked_row_tooltip_computer_t150  1920x1080 px  7 controls, 10 texts, 20 checks, 13 notes, 1.83 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_locked_row_tooltip_codex_computer_t150  1920x1080 px  7 controls, 10 texts, 20 checks, 13 notes, 2.16 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_second_tab_computer_t150  1920x1080 px  9 controls, 15 texts, 23 checks, 15 notes, 2.75 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_focus_wide_door_computer_t150  1920x1080 px  8 controls, 14 texts, 21 checks, 16 notes, 2.3 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS  packs_saved_unreadable_computer_t150  1920x1080 px  8 controls, 12 texts, 21 checks, 17 notes, 2.26 s",
+      "   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)",
+      "   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)",
+      "MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 44 s"
+     ]
+    ],
+    [
+     "ipad",
+     "r1/logs_B/logs/r1/main_menu__ipad.log",
+     [
+      "MISS  packs_saved_ipad_t150  2048x1536 px  8 controls, 15 texts, 29 checks, 15 notes, 3.7 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_early_locked_ipad_t150  2048x1536 px  7 controls, 10 texts, 27 checks, 14 notes, 2.97 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_locked_row_tooltip_ipad_t150  2048x1536 px  7 controls, 11 texts, 27 checks, 15 notes, 2.98 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_locked_row_tooltip_codex_ipad_t150  2048x1536 px  7 controls, 11 texts, 27 checks, 15 notes, 3.05 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_second_tab_ipad_t150  2048x1536 px  9 controls, 16 texts, 32 checks, 17 notes, 3.72 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -2.2, right -2.2 (content 141.0 wide; 136.7 between the ends' art, which stops 10.7 and 10.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -2.5, right -2.5 (content 139.7 wide; 134.7 between the ends' art, which stops 10.7 and 10.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_focus_wide_door_ipad_t150  2048x1536 px  8 controls, 15 texts, 29 checks, 15 notes, 3.9 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS  packs_saved_unreadable_ipad_t150  2048x1536 px  8 controls, 13 texts, 29 checks, 16 notes, 3.81 s",
+      "   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)",
+      "MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 67 s"
+     ]
+    ]
+   ]
+  },
+  {
+   "module": "resume_panel",
+   "letter": "C",
+   "drawn": 22,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "abandon_confirm",
+   "letter": "C",
+   "drawn": 12,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "world_map": [
+  {
+   "module": "world_map",
+   "letter": "A",
+   "drawn": 26,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "land_view": [
+  {
+   "module": "land_view",
+   "letter": "C",
+   "drawn": 48,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "loadout": [
+  {
+   "module": "loadout",
+   "letter": "A",
+   "drawn": 19,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "outfitter",
+   "letter": "A",
+   "drawn": 33,
+   "held": [],
+   "lines": [
+    [
+     "upright_phone",
+     "r1/logs_A/outfitter__upright_phone.log",
+     [
+      "MISS  owned_equip_upright_phone_t150  1179x2556 px  28 controls, 35 texts, 44 checks, 34 notes, 6.13 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  locked_look_upright_phone_t150  1179x2556 px  27 controls, 35 texts, 41 checks, 34 notes, 5.51 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  locked_look_lord_upright_phone_t150  1179x2556 px  27 controls, 36 texts, 39 checks, 33 notes, 5.55 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  tab_dyes_upright_phone_t150  1179x2556 px  32 controls, 37 texts, 39 checks, 40 notes, 5.7 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  tab_banners_upright_phone_t150  1179x2556 px  21 controls, 23 texts, 39 checks, 27 notes, 5.54 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  tab_card_frames_upright_phone_t150  1179x2556 px  15 controls, 17 texts, 39 checks, 20 notes, 5.56 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  tab_horse_cloth_upright_phone_t150  1179x2556 px  14 controls, 16 texts, 38 checks, 23 notes, 5.73 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  grid_scrolled_upright_phone_t150  1179x2556 px  32 controls, 38 texts, 39 checks, 40 notes, 5.5 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS  focus_tab_grid_upright_phone_t150  1179x2556 px  28 controls, 43 texts, 42 checks, 34 notes, 6.01 s",
+      "   MISS  tab widths in one row: tab CARD FRAMES / tab HORSE CLOTH: 177.5, 175.5, not equal; yet every label fits an equal width of 176.5 (labels 132.4, 129.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))",
+      "MISS: outfitter, 9 picture(s) in out/outfitter/, tool exit 1, 53 s"
+     ]
+    ]
+   ]
+  }
+ ],
+ "stable": [
+  {
+   "module": "stable",
+   "letter": "B",
+   "drawn": 36,
+   "held": [
+    "earned_mount_computer_t150.webp",
+    "earned_mount_ipad_t150.webp",
+    "earned_mount_sideways_phone_t150.webp",
+    "earned_mount_upright_phone_t150.webp",
+    "focus_tile_row_b_computer_t150.webp",
+    "focus_tile_row_b_ipad_t150.webp",
+    "focus_tile_row_b_sideways_phone_t150.webp",
+    "focus_tile_row_b_upright_phone_t150.webp",
+    "focus_tile_row_computer_t150.webp",
+    "focus_tile_row_ipad_t150.webp",
+    "focus_tile_row_sideways_phone_t150.webp",
+    "focus_tile_row_upright_phone_t150.webp",
+    "horse_cloth_computer_t150.webp",
+    "horse_cloth_ipad_t150.webp",
+    "horse_cloth_sideways_phone_t150.webp",
+    "horse_cloth_stepper_computer_t150.webp",
+    "horse_cloth_stepper_ipad_t150.webp",
+    "horse_cloth_stepper_sideways_phone_t150.webp",
+    "horse_cloth_stepper_upright_phone_t150.webp",
+    "horse_cloth_upright_phone_t150.webp",
+    "locked_mount_computer_t150.webp",
+    "locked_mount_ipad_t150.webp",
+    "locked_mount_sideways_phone_t150.webp",
+    "locked_mount_upright_phone_t150.webp",
+    "mutation_preview_computer_t150.webp",
+    "mutation_preview_ipad_t150.webp",
+    "mutation_preview_sideways_phone_t150.webp",
+    "mutation_preview_upright_phone_t150.webp",
+    "preview_scrolled_ipad_t150.webp",
+    "stall_save_a_computer_t150.webp",
+    "tiles_scrolled_sideways_phone_t150.webp",
+    "tiles_scrolled_upright_phone_t150.webp",
+    "widest_mount_computer_t150.webp"
+   ],
+   "lines": []
+  },
+  {
+   "module": "mount_won",
+   "letter": "B",
+   "drawn": 16,
+   "held": [
+    "giant_boar_computer_t150.webp",
+    "giant_boar_ipad_t150.webp",
+    "giant_boar_sideways_phone_t150.webp",
+    "giant_boar_upright_phone_t150.webp",
+    "gryphon_computer_t150.webp",
+    "gryphon_ipad_t150.webp",
+    "gryphon_sideways_phone_t150.webp",
+    "gryphon_upright_phone_t150.webp",
+    "white_hart_upright_phone_t150.webp"
+   ],
+   "lines": []
+  }
+ ],
+ "upgrades": [
+  {
+   "module": "upgrades",
+   "letter": "D",
+   "drawn": 36,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "refund_confirm",
+   "letter": "D",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "store": [
+  {
+   "module": "store",
+   "letter": "C",
+   "drawn": 62,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "buy_confirm",
+   "letter": "C",
+   "drawn": 28,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "codex": [
+  {
+   "module": "codex_achievements",
+   "letter": "C",
+   "drawn": 14,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "codex_armoury",
+   "letter": "A",
+   "drawn": 22,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "codex_bestiary",
+   "letter": "D",
+   "drawn": 36,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "settings": [
+  {
+   "module": "settings",
+   "letter": "A",
+   "drawn": 105,
+   "held": [
+    "focus_group_tab_computer_t150.webp",
+    "focus_group_tab_ipad_t150.webp",
+    "focus_group_tab_sideways_phone_t150.webp",
+    "focus_group_tab_upright_phone_t150.webp",
+    "focus_rail_and_row_computer_t150.webp",
+    "focus_rail_and_row_ipad_t150.webp",
+    "focus_rail_and_row_sideways_phone_t150.webp",
+    "focus_rail_and_row_upright_phone_t150.webp",
+    "packs_restore_answer_computer_t150.webp",
+    "packs_restore_answer_ipad_t150.webp",
+    "packs_restore_answer_sideways_phone_t150.webp",
+    "packs_restore_answer_upright_phone_t150.webp",
+    "packs_restore_running_computer_t150.webp",
+    "packs_restore_running_ipad_t150.webp",
+    "packs_restore_running_sideways_phone_t150.webp",
+    "packs_restore_running_upright_phone_t150.webp",
+    "packs_save_computer_t150.webp",
+    "packs_save_ipad_t150.webp",
+    "packs_save_sideways_phone_t150.webp",
+    "packs_save_upright_phone_t150.webp",
+    "save_cannot_save_computer_t150.webp",
+    "save_cannot_save_ipad_t150.webp",
+    "save_cannot_save_sideways_phone_t150.webp",
+    "scrolled_list_ipad_t150.webp",
+    "scrolled_list_sideways_phone_t150.webp",
+    "scrolled_list_upright_phone_t150.webp",
+    "slider_forced_zero_computer_t150.webp",
+    "slider_forced_zero_ipad_t150.webp",
+    "slider_forced_zero_sideways_phone_t150.webp",
+    "slider_forced_zero_upright_phone_t150.webp",
+    "slider_part_full_computer_t150.webp",
+    "slider_part_full_ipad_t150.webp",
+    "slider_part_full_sideways_phone_t150.webp",
+    "slider_part_full_upright_phone_t150.webp",
+    "stepper_choice_computer_t150.webp",
+    "stepper_choice_ipad_t150.webp",
+    "stepper_choice_sideways_phone_t150.webp",
+    "stepper_choice_upright_phone_t150.webp",
+    "text_size_125_computer_t150.webp",
+    "text_size_125_ipad_t150.webp",
+    "text_size_125_sideways_phone_t150.webp",
+    "text_size_125_upright_phone_t150.webp",
+    "text_size_150_computer_t150.webp",
+    "text_size_150_ipad_t150.webp",
+    "text_size_150_sideways_phone_t150.webp",
+    "text_size_150_upright_phone_t150.webp",
+    "toggle_off_computer_t150.webp",
+    "toggle_off_ipad_t150.webp",
+    "toggle_off_sideways_phone_t150.webp",
+    "toggle_off_upright_phone_t150.webp"
+   ],
+   "lines": [
+    [
+     "ipad",
+     "r1/logs_A/settings__ipad.log",
+     [
+      "MISS  text_size_125_ipad_t150  2048x1536 px  21 controls, 30 texts, 54 checks, 28 notes, 6.41 s",
+      "   MISS  drawn size, pt: Guide arrows toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)",
+      "MISS  text_size_150_ipad_t150  2048x1536 px  21 controls, 30 texts, 54 checks, 29 notes, 6.72 s",
+      "   MISS  drawn size, pt: Guide arrows toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)",
+      "MISS: settings, 27 picture(s) in out/settings/, tool exit 1, 185 s"
+     ]
+    ]
+   ]
+  }
+ ],
+ "saves": [
+  {
+   "module": "delete_save",
+   "letter": "B",
+   "drawn": 8,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "import_save",
+   "letter": "C",
+   "drawn": 24,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "save_notices",
+   "letter": "C",
+   "drawn": 28,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "remap_keys",
+   "letter": "C",
+   "drawn": 18,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "ending": [
+  {
+   "module": "campaign_ending",
+   "letter": "C",
+   "drawn": 4,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "credits",
+   "letter": "A",
+   "drawn": 16,
+   "held": [
+    "first_viewing_computer_t150.webp",
+    "first_viewing_ipad_t150.webp",
+    "first_viewing_sideways_phone_t150.webp",
+    "first_viewing_upright_phone_t150.webp",
+    "from_settings_computer_t150.webp",
+    "from_settings_ipad_t150.webp",
+    "from_settings_paused_computer_t150.webp",
+    "from_settings_paused_ipad_t150.webp",
+    "from_settings_paused_sideways_phone_t150.webp",
+    "from_settings_paused_upright_phone_t150.webp",
+    "from_settings_sideways_phone_t150.webp",
+    "from_settings_upright_phone_t150.webp"
+   ],
+   "lines": []
+  },
+  {
+   "module": "app_icon",
+   "letter": "C",
+   "drawn": 1,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "packs": [
+  {
+   "module": "packs",
+   "letter": "D",
+   "drawn": 28,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "pack_page",
+   "letter": "B",
+   "drawn": 56,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "library": [
+  {
+   "module": "kit_swatch",
+   "letter": "A",
+   "drawn": 1,
+   "held": [],
+   "lines": []
+  }
+ ]
+}

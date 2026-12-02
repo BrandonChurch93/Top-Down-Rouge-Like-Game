@@ -1,0 +1,8 @@
+A later FINAL line of /root/level_up_layout_writer, taken 9:15 AM MT, Wed Dec 2 (clock read). The mail as received: `in_level_up_914am.txt`. His earlier line: `finals/level_up_prev1.txt`.
+Its first line (md5s cut to eight figures): Level up writer, 9:14 AM MT, Wed Dec 2 (clock read). FINAL. Your four places are changed as worded, nothing else.
+The owed files as they stand on the disk, each md5 stated by the writer:
+8cdc96672d9c3a942d9ba9c8e936fddc out/level_up/look/RULES.md (given in full in this mail)
+4307ee31d9bb4a5506215f78a66eb256 out/banish_confirm/look/RULES.md (given in full in this mail)
+188cc9b0dc82e633d2a53c2fd719d8ba close/row.md (not named in this mail; as in his earlier FINAL line)
+a5e78f86ca9d7977b3f7d8dc12738c5d close/edits.json (not named in this mail; as in his earlier FINAL line)
+3822fae6b3aebe79965a9c3e678ce619 close/READING.md (not named in this mail; as in his earlier FINAL line)

@@ -1,0 +1,1 @@
+Scratch tools that wrote apply.py (build.py fills apply_template.py with the list of edits, read from the base copy and from Part A of the lead's file). Not needed to run apply.py, which stands alone. Kept so a correction can be made the same way.

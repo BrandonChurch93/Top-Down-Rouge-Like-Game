@@ -1,0 +1,8 @@
+Collator, 7:55 AM MT, Wed Dec 2 (clock read). Your 7:53 AM MT.
+
+Ugly first, your point 4: Part 2 does read lines of both writers that can still change, so the word after Title alone would not do. In the list as it stands (7:22 AM MT), MEASURED:
+- Title writer: 34 lines of Part 2 (`title` 12, `main_menu` 17, `resume_panel` 3, `abandon_confirm` 2). His `DIFF.md` and `RULES.md` for `title` were written at 7:47 and 7:51 AM MT.
+- Level up writer: 37 lines (`level_up` 30, `banish_confirm` 7); 3 of the 4 lines that say not landed where Part 1 says landed are his.
+My recommendation: one run, after the Level up writer, so the tool builder copies the list once.
+
+Point 3, in the script, tested on a scratch copy; the list is untouched (95939527fa73db8283a6dce461754e11). The head note says it from `research/round7/lead/farm/r4/KIT-AT-ROUND4.md` (md5 3ead590c3023dd4ae8559710bc720bf8, read by me): 208 of 208 files as main holds them at 519f7bb1, 204 and 4, the four draft takes by id; a file changed on main after is not in the pictures; the landing's number stays with the record. The Sources line on the dry load gives way to that file.

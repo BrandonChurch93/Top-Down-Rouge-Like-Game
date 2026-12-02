@@ -1,0 +1,484 @@
+{
+ "controls": [
+  {
+   "name": "Pause box",
+   "box": [
+    333,
+    59,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "stat plate (read only)",
+   "box": [
+    30,
+    230,
+    333,
+    56
+   ]
+  },
+  {
+   "name": "tab BUILD",
+   "box": [
+    30,
+    296,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "tab STATS",
+   "box": [
+    200.5,
+    296,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "row 1 (read only)",
+   "box": [
+    30,
+    356,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 2 (read only)",
+   "box": [
+    30,
+    436,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 3 (read only)",
+   "box": [
+    30,
+    516,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 4 (read only)",
+   "box": [
+    30,
+    596,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "RESUME (primary)",
+   "box": [
+    30,
+    686,
+    162.5,
+    56
+   ]
+  },
+  {
+   "name": "SETTINGS",
+   "box": [
+    200.5,
+    688,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "RESTART",
+   "box": [
+    30,
+    750,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "LEAVE",
+   "box": [
+    200.5,
+    750,
+    162.5,
+    52
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "name": "title",
+   "pt": 50,
+   "box": [
+    98.66,
+    167,
+    195.69,
+    40
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 353,
+   "over": 0
+  },
+  {
+   "name": "stat Time label",
+   "pt": 13,
+   "box": [
+    56.63,
+    240.09,
+    92.58,
+    14.55
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 92.58,
+   "over": 0
+  },
+  {
+   "name": "stat Time value",
+   "pt": 19,
+   "box": [
+    56.63,
+    254.64,
+    92.58,
+    21.27
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 92.58,
+   "over": 0
+  },
+  {
+   "name": "stat Gold so far label",
+   "pt": 13,
+   "box": [
+    150.2,
+    240.09,
+    92.59,
+    14.55
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 92.59,
+   "over": 0
+  },
+  {
+   "name": "stat Gold so far value",
+   "pt": 19,
+   "box": [
+    150.2,
+    254.64,
+    92.59,
+    21.27
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 92.59,
+   "over": 0
+  },
+  {
+   "name": "stat Kills label",
+   "pt": 13,
+   "box": [
+    243.8,
+    240.09,
+    92.58,
+    14.55
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 92.58,
+   "over": 0
+  },
+  {
+   "name": "stat Kills value",
+   "pt": 19,
+   "box": [
+    243.8,
+    254.64,
+    92.58,
+    21.27
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 92.58,
+   "over": 0
+  },
+  {
+   "name": "tab BUILD label",
+   "pt": 19,
+   "box": [
+    81.08,
+    309,
+    60.33,
+    26
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  },
+  {
+   "name": "tab STATS label",
+   "pt": 19,
+   "box": [
+    252.78,
+    309,
+    57.92,
+    26
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  },
+  {
+   "name": "row1 name",
+   "pt": 18,
+   "box": [
+    114,
+    366.05,
+    98.44,
+    21.23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row1 rank",
+   "pt": 13,
+   "box": [
+    114,
+    387.28,
+    87.94,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row1 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    402.61,
+    144.58,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row2 name",
+   "pt": 18,
+   "box": [
+    114,
+    446.05,
+    125.73,
+    21.23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row2 rank",
+   "pt": 13,
+   "box": [
+    114,
+    467.28,
+    113.78,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row2 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    482.61,
+    155.92,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row3 name",
+   "pt": 18,
+   "box": [
+    114,
+    526.05,
+    109.3,
+    21.23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row3 rank",
+   "pt": 13,
+   "box": [
+    114,
+    547.28,
+    75.02,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row3 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    562.61,
+    136.22,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row4 name",
+   "pt": 18,
+   "box": [
+    114,
+    606.05,
+    91.22,
+    21.23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row4 rank",
+   "pt": 13,
+   "box": [
+    114,
+    627.28,
+    62.09,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "row4 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    642.61,
+    208.14,
+    15.33
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 317,
+   "over": 0
+  },
+  {
+   "name": "RESUME (primary) label",
+   "pt": 19,
+   "box": [
+    88.56,
+    701,
+    81.36,
+    26
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  },
+  {
+   "name": "SETTINGS label",
+   "pt": 17,
+   "box": [
+    255.83,
+    702.5,
+    84.7,
+    23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  },
+  {
+   "name": "RESTART label",
+   "pt": 17,
+   "box": [
+    88.14,
+    764.5,
+    78.2,
+    23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  },
+  {
+   "name": "LEAVE label",
+   "pt": 17,
+   "box": [
+    267.75,
+    764.5,
+    54.58,
+    23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 146.5,
+   "over": 0
+  }
+ ],
+ "fontsLoaded": [
+  "DK loaded",
+  "DKT loaded"
+ ],
+ "shape": "upright",
+ "pt": [
+  393,
+  852
+ ],
+ "safe": {
+  "top": 59,
+  "bottom": 34,
+  "left": 0,
+  "right": 0
+ },
+ "px": [
+  1179,
+  2556
+ ],
+ "face": "B. Vollkorn Bold + Noto Sans"
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "RC-LR435-1",
+  "row": "LR435",
+  "old": "(Read with LR472 (1).)",
+  "new": "(Read with LR472 (1).) (Changed by LR506 (P2-44, `store 8`): one order of reading in every moment, the title, the price, the lines, `CANCEL` at the left and `BUY` at the right, not one arrangement on every shape; the sideways phone, the iPad and the computer take the painted arrangement, with the title at the tile's right, and the upright phone stays as it is.)",
+  "note": "MISSED, check 6. `research/round7/lead/g2/RULINGS-G2.md` line 593 (G2R-13 Part 2, P2-44, 1:09 AM MT, Dec 1, 2026): 'M58 is amended'. Not in the lists of COMMON.md or ENDGAME.md. LR506 confirmed by Project Planner's mail of 10:17 AM MT, Dec 1, 2026. Drop this cure if a closing writer's READING (d) note for LR435 is applied instead."
+ },
+ {
+  "id": "RC-LR439-1",
+  "row": "LR439",
+  "old": "in BUY's place, with no padlock.",
+  "new": "in BUY's place, with no padlock. (Changed by LR489 (N11 of `research/round7/lead/g2/part2/SHARED.md`): the `BUY` plate keeps its place and its size in every state of a thing that can be bought; short of gold it is dead, with the disabled look, and still reads its price, and the line stands straight over it, centred, in `small`, in a line's room that is kept in every state, over the pair on Upgrades.)",
+  "note": "MISSED, check 6. `research/round7/lead/g2/part2/SHARED.md` line 82 (written 11:31 PM MT, Nov 30, 2026): 'It re-rules M62 (LR439)'; what holds now is its line 84. Not in the lists of COMMON.md or ENDGAME.md. LR489 by ENDGAME.md's table (SHARED.md). Drop this cure if the menu rows writer's READING (d) note for LR439 is applied instead."
+ },
+ {
+  "id": "RC-LR441-1",
+  "row": "LR441",
+  "old": "(Read with LR472 (2) point 5.)",
+  "new": "(Read with LR472 (2) point 5.) (Changed by LR504 (P2-48): on the upright phone `EQUIP` stands at the trailing end of the foot bar pinned at the screen's foot, and the `Equipped` pill stands in that bar for the mount that is ridden.)",
+  "note": "MISSED, check 6, point (1) of the row. `research/round7/lead/g2/RULINGS-G2.md` line 629 on (P2-48). STATED by Project Planner, mail of 10:17 AM MT, Dec 1, 2026: on the upright phone the Stable's foot bar is the place of `EQUIP`, of the `Equipped` pill and of a locked mount's two lock lines (P2-48, kept by P2C-65 (b)); 'M65 holds' means the two lines themselves, not their place; LR504 for P2-48."
+ },
+ {
+  "id": "RC-LR442-1",
+  "row": "LR442",
+  "old": "(Read with LR472 (2) point 5.)",
+  "new": "(Read with LR472 (2) point 5.) (Changed by LR504 (P2-48): on the upright phone a locked mount's two lock lines stand centred in the foot bar pinned at the screen's foot, not in the pinned name line; the name plate stays pinned at the top, and the two lines themselves hold.)",
+  "note": "MISSED, check 6. `research/round7/lead/g2/RULINGS-G2.md` line 629 on (P2-48). STATED by Project Planner, mail of 10:17 AM MT, Dec 1, 2026: on the upright phone the Stable's foot bar is the place of `EQUIP`, of the `Equipped` pill and of a locked mount's two lock lines (P2-48, kept by P2C-65 (b)); 'M65 holds' means the two lines themselves, not their place; LR504 for P2-48."
+ },
+ {
+  "id": "RC-LR444-1",
+  "row": "LR444",
+  "old": "Owed: the Codex rows of `game-plan/SCREENS-menus.md`.",
+  "new": "Owed: the Codex rows of `game-plan/SCREENS-menus.md`. (Changed by LR487 (G2R-13 Part 1, corrections of 10:27 PM MT, Nov 30, 2026, point 9): the three tabs are as wide as their words ask, at 15 pt, in one row; the 13 pt no longer holds.)",
+  "note": "MISSED, check 6. `research/round7/lead/g2/RULINGS-G2.md` line 301: 'it re-rules M67 (LR444) on its 13 pt'. Not in the lists of COMMON.md or ENDGAME.md. LR487 by ROWS-TASK-2.md (Part 1 with its lists of corrections, lines 289 to 328). Drop this cure if the board rows writer's READING (d) note for LR444 is applied instead."
+ },
+ {
+  "id": "RC-LR449-1",
+  "row": "LR449",
+  "old": "the task of the catalogue's list with the lowest count",
+  "new": "the task of the list in `game-plan/GAME-PLAN-catalogue.md` with the lowest count",
+  "note": "UNCLEAR, checks 1 and 7. The draft's row 72 names the file (`catalogue.md`, which its head gives as `GAME-PLAN-catalogue.md` in `game-plan/`); the row names no file, in either cell."
+ }
+]

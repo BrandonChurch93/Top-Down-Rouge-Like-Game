@@ -1,0 +1,202 @@
+{
+ "screen": "Mount won, gryphon",
+ "screen_id": "UI81",
+ "shape": "upright_phone",
+ "ref": "/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 UI81-3_m3 - Clean - 851x1848.webp",
+ "proposals": [
+  "STAND-IN: the scene is drawn from art that exists: the land's painting, the placeholder's wash over it, and the mount's own picture. The eight reveal paintings are owed (the mount in its lord's land, lit by a low sun).",
+  "P2C-161 (b), P2C-170 (b) (2): the placeholder's wash over the scene is marked `bleed` by the library's placeholder; here the scene lies inside the panel, so the wash goes with the page's one block. The land's painting under it carries no `bleed` on this shape: it is a picture in the panel, not ground.",
+  "P2C-161 (b), P2C-170 (b) (2): the head's seal and sprigs are marked `bleed` by the library (they rise over the top edge of the head's plate or panel); they lie inside the design box and go with the page's one block.",
+  "The name is a head (SHARED N6): `display` by fit on one line, one step for all eight mounts, never above the title's step. Why: the reveal looks the same whichever mount is won."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop (painted art)",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "picture": "art/cache/LA8_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "reveal panel",
+   "box": [
+    35.0,
+    83.0,
+    323.0,
+    735.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "reveal panel head crest",
+     "box": [
+      53.0,
+      -23.0,
+      216.5,
+      57.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "reveal panel head crest sprig left",
+       "box": [
+        0.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "reveal panel head crest sprig right",
+       "box": [
+        127.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "reveal panel head crest seal",
+       "box": [
+        80.0,
+        0.0,
+        57.0,
+        57.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "reveal panel head crest seal star",
+         "box": [
+          15.0,
+          14.0,
+          27.5,
+          28.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "reveal panel head word",
+     "box": [
+      31.0,
+      38.5,
+      261.0,
+      40.0
+     ],
+     "style": "title",
+     "size": 40.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.mount_won.title"
+    }
+   ]
+  },
+  {
+   "name": "scene: land painting LA8",
+   "box": [
+    50.0,
+    160.0,
+    293.0,
+    503.5
+   ],
+   "picture": "art/cache/LA8_2560.webp",
+   "fit": "cover",
+   "note": "STAND-IN: the land's painting, until the reveal painting of this mount lands (K)"
+  },
+  {
+   "name": "PLACEHOLDER reveal painting owed: Gryphon in its lord's land",
+   "box": [
+    50.0,
+    160.0,
+    293.0,
+    503.5
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount art mount_gryphon",
+   "box": [
+    58.0,
+    438.0,
+    277.0,
+    217.5
+   ],
+   "picture": "art/cache/mount_gryphon.webp",
+   "fit": "contain",
+   "note": "STAND-IN: the mount's own picture marks the room the painted mount keeps"
+  },
+  {
+   "name": "mount name word",
+   "box": [
+    60.5,
+    677.0,
+    272.0,
+    30.0
+   ],
+   "style": "title",
+   "size": 30.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.mount_won.name",
+   "vars": {
+    "mount_caps": "GRYPHON"
+   }
+  },
+  {
+   "name": "rule under the name",
+   "box": [
+    54.0,
+    713.0,
+    285.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    54.0,
+    743.0,
+    285.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "menu.mount_won.continue"
+  }
+ ]
+}

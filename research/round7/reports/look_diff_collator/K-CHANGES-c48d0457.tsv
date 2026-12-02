@@ -1,0 +1,97 @@
+file	against commit c48d0457	SHA-256 in the commit	bytes in the commit	SHA-256 now	bytes now
+research/round7/compose/k-measure/K-ANSWERS-KBA55.md	changed	a5dd3ccf799207bfb83063b14f5d8a7adcb80e35e004d92ae6c2e990d7a50260	109769	d37f1432177fd50cc632c3db426be031cbdaf23c2aaf0bd1e00edca06b1f03c5	110712
+research/round7/compose/k-measure/K-MEASURE.md	changed	04cb531f73e5fb817c25f7f31cd0a78d5a271a90b5483aee17119b4337fd0d35	204583	37b273dffc6b850e884817da12ba3acb11004a5e0adbc0af26fe057831cffdc3	211607
+research/round7/compose/k-measure/cuts/fold_on_the_lay__K02_header.plate.plate__header.plate__500x76pt__k2.webp	changed	2c30e2e90f694d4a4ce4192b7c6d20a33f1407ed03bef20018a838c14c3a398e	4494	2bf69a8c584b0b57b51096b9cb9ce2ad75f309e255932e71d4323d89703d8cb0	4494
+research/round7/compose/k-measure/cuts/fold_on_the_lay__K06_panel.parchment.frame.frame__panel.parchment.frame__323x300.5pt__k3.webp	changed	9787cbb807a2fe514347970dc4bc05272d96d1e6c60393095779e2234d20b8d8	1200	295fc27f930b725b2482a6e300395d649d7011ef56b0410d6aa4c1e73d58e81a	1208
+research/round7/compose/k-measure/cuts/fold_on_the_lay__K07_card.frame.dark.frame__card.frame.dark__710x107.5pt__k3.webp	changed	70dd5880150a48e0ea8453c71dec1e6d941810f9f72f1e46b6ea28ab49713a48	760	b9c3e2d7d555e7a3a5733f535a078211acc32d940c1bcb3d7048a0dd26ffa2b9	752
+research/round7/compose/k-measure/cuts/fold_on_the_lay__K07_card.frame.gold.frame__card.frame.gold__566x171.5pt__k3.webp	changed	5fe54132a274e30a7e5642c6417388737ce39e7aed35ca19c14bdffd5d13bfc8	1056	d8ad73472e209abf1b00ce0da98695e04e7f82565f3c2cf1e7642b9837dbb264	1056
+research/round7/compose/k-measure/cuts/fold_on_the_lay__K20_card.frame.evolved.frame__card.frame.evolved__734x154.5pt__k3.webp	changed	ef98e7d312c2aa6565579e11944303a8729513fd892074063a135be84132fedb	1914	173236f65d18d474ea134437fe62f9a246a2e11585c0933705c1e9fdb9bc72d9	1912
+research/round7/compose/k-measure/k_lays.tsv	changed	a0be277596617615005c1445344f2349785091b7d3dfb21b43c55e0699084a89	1606965	2ea8acaeb3335ca518a8e7df16aa5117f523c3f1269b9c3aca9c032839397be0	1607524
+research/round7/compose/k-measure/k_measure.py	changed	76a79f6c048e1694b6239daa3f3bb3d86cfdb3396ae9e1d1670e2a372c33ad2a	206815	d06c22e618177e6b4374dc9667269e26bbfe2c2e3d60ccd321b68791f69d827f	211375
+research/round7/compose/k-measure/k_measure.tsv	changed	bf200b3e3375eadc4db43601ee0a522e21b0dfe6a16161e347c16911a1ad01f6	3448740	693ca0da8b1ed17ba7d938981954548457cc5a8c0ac5c72ac9fdd569bcd98ba9	3449126
+research/round7/compose/k-measure/k_fold_cuts.tsv	added			66ee4719e74a88ddf17593aad6bc8f2997f5e57d21a07649ce10b544d6d2a427	7582
+research/round7/compose/k-measure/lays/bar.escape.track__175x16pt__k3.grain.npy	added			1c122a81b1b912b03cfe6b2dd3301f5de2d42944b96e0324dc4cee1efc772d5e	151808
+research/round7/compose/k-measure/lays/bar.escape.track__175x16pt__k3.lay.json	added			d57403dab3e4bef082a187530478338cdf363159e376e1eda20f27112e088021	9126
+research/round7/compose/k-measure/lays/bar.escape.track__175x16pt__k3.lay.webp	added			78f64d8a9ebb10952a872c9bae234af77e33ef7496adcad887ae2b97b0485f1d	14560
+research/round7/compose/k-measure/lays/bar.escape.track__175x16pt__k3.row_field.webp	added			26f3444709c0f4406d58ab9a6b7514d1a939dbe696c5cdc0d92c98d3662bfee2	202
+research/round7/compose/k-measure/lays/bar.escape.track__175x16pt__k3.run.webp	added			9cfa8de04fcbfd6a4aa289ef76de770d6c5c73d4e713bd1284c63d1ef7ead8e6	7464
+research/round7/compose/k-measure/lays/bar.escape.track__175x24pt__k3.grain.npy	added			2a21db14d49fdf1bc9060affa060355d7c3016397ed526deb400cbefd02111d9	189632
+research/round7/compose/k-measure/lays/bar.escape.track__175x24pt__k3.lay.json	added			95dc3d020ba21b2cf50a10ca30cf0eb1fadf519ec5bda222e02547961133cf4d	9126
+research/round7/compose/k-measure/lays/bar.escape.track__175x24pt__k3.lay.webp	added			186eb0fe0dc550f85a3c33759578c89422c546213053dd93b4d2ebc13252a4cf	22286
+research/round7/compose/k-measure/lays/bar.escape.track__175x24pt__k3.row_field.webp	added			4c1b5bad531673cf2d1a7e98272970782559f7e333625f710e7fdd100a964563	268
+research/round7/compose/k-measure/lays/bar.escape.track__175x24pt__k3.run.webp	added			4eddae87bf91be635e3335c191688081837a8e698186baf31a87184963b25dd7	9516
+research/round7/compose/k-measure/lays/bar.escape.track__252x16pt__k3.grain.npy	added			bc48c24e329b12592c7da1ae1a1f6fcf439901dd55fc0744e2cc07f41d502ff6	240512
+research/round7/compose/k-measure/lays/bar.escape.track__252x16pt__k3.lay.json	added			be81d70378b596ac97d5933f785795a0526d6510261049063436935fc7943922	9125
+research/round7/compose/k-measure/lays/bar.escape.track__252x16pt__k3.lay.webp	added			1d376cc2c74bac59adc289cfcc95f419da31936a2d7b08a1dca5fbb8e5b5d169	18672
+research/round7/compose/k-measure/lays/bar.escape.track__252x16pt__k3.row_field.webp	added			ae5cb5723abb022e0f2528f553bc3a7dbbec9c992ad735d71ee8e00cc95db505	204
+research/round7/compose/k-measure/lays/bar.escape.track__252x16pt__k3.run.webp	added			94d4cc1f345dc7f8dc0d1bab906631ec069889d6a43bcff26b35f6dd6f3b4975	11654
+research/round7/compose/k-measure/lays/bar.escape.track__320x24pt__k2.grain.npy	added			1413d7d326ee300804b18c0d3e18e6023b612da1baec87c660192e810e760170	195968
+research/round7/compose/k-measure/lays/bar.escape.track__320x24pt__k2.lay.json	added			14d86b5396be3189a4db25949e7cf9dd09a1a67aa959bcbd4132f78c35ddbb9a	9126
+research/round7/compose/k-measure/lays/bar.escape.track__320x24pt__k2.lay.webp	added			9e4d939e52da00aaf07beb3662cd4f573e79af43be5396562fc6ff4ecbe53177	18134
+research/round7/compose/k-measure/lays/bar.escape.track__320x24pt__k2.row_field.webp	added			6a88782cb18efc2abe832f63826bd5aef04e803b89c1d875c1c677b5ea81f91a	202
+research/round7/compose/k-measure/lays/bar.escape.track__320x24pt__k2.run.webp	added			ab60b4adba727ee90a03feb7eb9ed54b30e9a924f0043d0a379ed560ff790234	11100
+research/round7/compose/k-measure/lays/bar.escape.track__360x24pt__k2.grain.npy	added			9f59fe3c8b6912a2a5c5d6ddda14378f79fe1aaae282bdff85b1e1d79d482dcc	226688
+research/round7/compose/k-measure/lays/bar.escape.track__360x24pt__k2.lay.json	added			c2f83551bf97bca16d8cf61498bc2ef8743ee819fadd3d81af74a7b5ef79b664	9125
+research/round7/compose/k-measure/lays/bar.escape.track__360x24pt__k2.lay.webp	added			ec6cb04a0ee4c8b4574029c5cece4bcc6390d11099f770347ccf4183d98e2bd2	19888
+research/round7/compose/k-measure/lays/bar.escape.track__360x24pt__k2.row_field.webp	added			557de8de3d4144b6de3011be69bf677918619bcf4b5c9ec22e2746f276363b9a	204
+research/round7/compose/k-measure/lays/bar.escape.track__360x24pt__k2.run.webp	added			98c1f9b2b572dcbe83d659b455088f583de853aa245bd0c02775385ddeeb1ca0	12824
+research/round7/compose/k-measure/lays/bar.escape.track__578x47pt__k1.grain.npy	added			f6b5e125f4b74413c3ee3bde6e24511ea8ad1c8d7fc5ddbe4448c06587c2e646	169328
+research/round7/compose/k-measure/lays/bar.escape.track__578x47pt__k1.lay.json	added			2e9ce16a0a2a1bc609de5162c46233d612ed8c2f7bc392c2a56f3368ee6b24c7	9125
+research/round7/compose/k-measure/lays/bar.escape.track__578x47pt__k1.lay.webp	added			78255c28c9be98559edeae8b14beb5d21f5b832e69176397c43a3721b2e1530d	16216
+research/round7/compose/k-measure/lays/bar.escape.track__578x47pt__k1.row_field.webp	added			4dd50135ae33d28c2a267e4ab0b70f0a2ecf99ddb0a035460d18e7787a67c207	198
+research/round7/compose/k-measure/lays/bar.escape.track__578x47pt__k1.run.webp	added			bec577288b56255269851e5b0f96eeacbefff0fe05e7fb2d2f7f1ccf28f6b71d	9508
+research/round7/compose/k-measure/lays/bar.groove.track__132x12pt__k3.grain.npy	added			958c1b4db9f56268deb54fced0230c03dc0e7a23cd39152188f9797e36552835	93440
+research/round7/compose/k-measure/lays/bar.groove.track__132x12pt__k3.lay.json	added			fb3e0274b5ffe6d3e384ad0879cbaf07a48bbd2fecb52a30e069ed7ea3d994e4	9090
+research/round7/compose/k-measure/lays/bar.groove.track__132x12pt__k3.lay.webp	added			d21804141ca0d1ff70e6dac3925143f5e698a6bb74e1fcbe19bac45fd8bc718d	12864
+research/round7/compose/k-measure/lays/bar.groove.track__132x12pt__k3.row_field.webp	added			5864bc1f6abe7d6d01373c193bad3bbe89311fa83d26745a13b4c3d5e5fd9eb5	192
+research/round7/compose/k-measure/lays/bar.groove.track__132x12pt__k3.run.webp	added			b266e1dc1478fab1ffb3e93c665bdc61d5b95b23d2bd097e480b88336529f462	8862
+research/round7/compose/k-measure/lays/bar.groove.track__170x12pt__k3.grain.npy	added			966e965daf1bde2f08fb1c5e7590acb46b4ba7e8f366e7155de999721f40987b	126272
+research/round7/compose/k-measure/lays/bar.groove.track__170x12pt__k3.lay.json	added			4804271055e3913bd5dd209a6e65ac233c9a6186c40695729d4bb54d5fa4f000	9090
+research/round7/compose/k-measure/lays/bar.groove.track__170x12pt__k3.lay.webp	added			30ff5aed7f42282a8e6138affbe6987230332c871f168f0e61394df8e700972a	16348
+research/round7/compose/k-measure/lays/bar.groove.track__170x12pt__k3.row_field.webp	added			7a09f7a5214507d340fcf384d9a408f9ab8a886952200523276af6c646f9f2cb	194
+research/round7/compose/k-measure/lays/bar.groove.track__170x12pt__k3.run.webp	added			80e55e59c5226afa43b346eac4cb0d193f7dddbf842989f17cfef00197977176	12418
+research/round7/compose/k-measure/lays/bar.groove.track__182x12pt__k3.grain.npy	added			373c2b5d9449c949d8d5ca5e9476fb4c31042d71007c6dcf2a39fc42dc80ee50	136640
+research/round7/compose/k-measure/lays/bar.groove.track__182x12pt__k3.lay.json	added			dde60c1f0bf659b6e27d1797b6c2c249d26648ffddce083126f1b6c6be7e1a91	9090
+research/round7/compose/k-measure/lays/bar.groove.track__182x12pt__k3.lay.webp	added			af2f557e9d365a188773ad628cda659535093527ccf9c930e4008e43abe50392	17266
+research/round7/compose/k-measure/lays/bar.groove.track__182x12pt__k3.row_field.webp	added			9cbe77312c38f6d1df6cbdd406103cb7b5fbbfe375fc7a31b60481f594e3fd75	194
+research/round7/compose/k-measure/lays/bar.groove.track__182x12pt__k3.run.webp	added			8560955cbe4e3d1ce2d8778b972386175dec101b02252d814a920bd0898d623c	13376
+research/round7/compose/k-measure/lays/bar.groove.track__188x12pt__k3.grain.npy	added			64d5fce1f3e37c79c36a75722646f3a7f6552ea165cba5cfede7715ba4a23e1a	141824
+research/round7/compose/k-measure/lays/bar.groove.track__188x12pt__k3.lay.json	added			c00219278f44647d8f62bc4fcaa31a724821ccd9d407927c9edb6679596c6259	9090
+research/round7/compose/k-measure/lays/bar.groove.track__188x12pt__k3.lay.webp	added			2c85ddb0ae8021baaf9bab806119c0d40945fc0395ef91273c233d90b084cf1b	17716
+research/round7/compose/k-measure/lays/bar.groove.track__188x12pt__k3.row_field.webp	added			4d49a44cbe544d1ed6443456ea3afd8a023e9e62c48f3612838ba326b36e7a1c	194
+research/round7/compose/k-measure/lays/bar.groove.track__188x12pt__k3.run.webp	added			2f00477b80710eb5bbee56d1ddc12daba22bd9a7e0b36674c5b06e9ecaf4acb8	13908
+research/round7/compose/k-measure/lays/bar.groove.track__201x12pt__k3.grain.npy	added			8456b57fce5ea066811ad9aff734c1a08bc927d29b2eec54f02e6a619dc460ca	153056
+research/round7/compose/k-measure/lays/bar.groove.track__201x12pt__k3.lay.json	added			edb36cfdf53ce639d575bfa5f900ee069465c4e534243e0ac64d1fe9c2542614	9090
+research/round7/compose/k-measure/lays/bar.groove.track__201x12pt__k3.lay.webp	added			14715edf2d2609513cdbf190030c4344d707f006827cffbf6a10e525f14bd809	18966
+research/round7/compose/k-measure/lays/bar.groove.track__201x12pt__k3.row_field.webp	added			48c708f4087cecf09c3b839f3390f9309c985ff5e2872dc67acd072256daa5ed	196
+research/round7/compose/k-measure/lays/bar.groove.track__201x12pt__k3.run.webp	added			8de63427af23a767dca43319a6189a339cfdb6fac02d376390043ec0699c8c07	14982
+research/round7/compose/k-measure/lays/bar.groove.track__240x12pt__k3.grain.npy	added			5da30970c895aea6c97e3ce4a6ef77a7336e7237bcf5d26a55462c62e41b5cbe	186752
+research/round7/compose/k-measure/lays/bar.groove.track__240x12pt__k3.lay.json	added			b0cba3f71c074e5ee1594c8a82af392edee7cd0b3b2cf9ca6946a44080290701	9090
+research/round7/compose/k-measure/lays/bar.groove.track__240x12pt__k3.lay.webp	added			22ce68f6ce64269a23500de58838fc27cc505d4cb70a01f39923ccf4fec0c510	21854
+research/round7/compose/k-measure/lays/bar.groove.track__240x12pt__k3.row_field.webp	added			1602315e773e60e00f9f013e2f6114ffaedf8e53a1660fa79f58dd82152ba9cf	196
+research/round7/compose/k-measure/lays/bar.groove.track__240x12pt__k3.run.webp	added			fa573dbe28d1ef626c975b0271c1d92a3521637a78a712c135a7d91cafb6286f	18036
+research/round7/compose/k-measure/lays/bar.groove.track__288x12pt__k3.grain.npy	added			afaf603427652a45948ef2f8fb58dc0f7da4f68341c4136123aea18736e5eb57	228224
+research/round7/compose/k-measure/lays/bar.groove.track__288x12pt__k3.lay.json	added			1070961b75e9907f1d02646d5a9894a792d3b3cf1a26e49fe648302591bf1033	9090
+research/round7/compose/k-measure/lays/bar.groove.track__288x12pt__k3.lay.webp	added			4bfea47cbd21824f692169fe44a79654177a2af6ea4c8d5e5554052173772eda	25960
+research/round7/compose/k-measure/lays/bar.groove.track__288x12pt__k3.row_field.webp	added			71d16ed142f5f5bc7ccfc01dc337260bff8f16446300a4d66d121bad02b5e5c0	196
+research/round7/compose/k-measure/lays/bar.groove.track__288x12pt__k3.run.webp	added			090aae5e85876cb258ed1a80082c2132b29c43ea03a01ac3d655f1152b1dd427	21764
+research/round7/compose/k-measure/lays/bar.groove.track__319x30.5pt__k2.grain.npy	added			fd5f24bd07baba59428a9c7c43ff8f7da2f1b566f71adf57ea7495a12b577b45	251936
+research/round7/compose/k-measure/lays/bar.groove.track__319x30.5pt__k2.lay.json	added			b4e4b1b7d92aef4b7df8d8b81bfe710a4d9cae41e676785fe305c38b159bd32c	9126
+research/round7/compose/k-measure/lays/bar.groove.track__319x30.5pt__k2.lay.webp	added			83443cb1d8035108d9fc2856aba8a5b35aeb4534f3e5aaa55af60a4a8d241fd9	36388
+research/round7/compose/k-measure/lays/bar.groove.track__319x30.5pt__k2.row_field.webp	added			f50c6a03f40d75a5015e494f25169556d2787737b88c84981e455301572cf6b6	274
+research/round7/compose/k-measure/lays/bar.groove.track__319x30.5pt__k2.run.webp	added			b276ed72e5ca6f01d4be446fbaff4912560bc48b085625cb70a0d760f9ce41ad	26806
+research/round7/compose/k-measure/lays/bar.groove.track__408x46.5pt__k1.grain.npy	added			0390e02091f4edaddd6bf91c87e7da65b63bbe2421d316d4260c338e9f2f123d	116416
+research/round7/compose/k-measure/lays/bar.groove.track__408x46.5pt__k1.lay.json	added			ad721ea6f02813357eebedb6e12f63306a4be231eca97a3f91a489e384d34221	9258
+research/round7/compose/k-measure/lays/bar.groove.track__408x46.5pt__k1.lay.webp	added			4604af61b2d4e458468b37101db474feb54e5af77a09890f6b5c24cd1d5a0f2a	18122
+research/round7/compose/k-measure/lays/bar.groove.track__408x46.5pt__k1.row_field.webp	added			1758a8deccb9f012c1054b5d6a1eec595ce24c528d86841cc279b4b0ab73332d	218
+research/round7/compose/k-measure/lays/bar.groove.track__408x46.5pt__k1.run.webp	added			7ee0a0d2c95c70540c19686f9ed1b476a54ee349303f7ce54d173e37136ffe02	12142
+research/round7/compose/k-measure/lays/bar.groove.track__450x55.5pt__k1.grain.npy	added			50a715cb9b35ba15f9e1e8f01d1addf2187fbe755fdc72e035b6d0e2a5c9f3f7	151552
+research/round7/compose/k-measure/lays/bar.groove.track__450x55.5pt__k1.lay.json	added			f34d7c4737522a6ecce466e2810529ad56869607c67d29e0bceb65db40cedb3f	9260
+research/round7/compose/k-measure/lays/bar.groove.track__450x55.5pt__k1.lay.webp	added			895e53a4dd74ad487b1e62cbcbd64620587b63214e886b35234439c3d7386c1a	24134
+research/round7/compose/k-measure/lays/bar.groove.track__450x55.5pt__k1.row_field.webp	added			80f4d8846a79f29d22838158319b001449dc96b22a264269118f794253ebc07e	250
+research/round7/compose/k-measure/lays/bar.groove.track__450x55.5pt__k1.run.webp	added			5cce18e0ab92a59f8cd2c43165badf6f4e64f395f38e3773b05d8fef4e528fb1	15686
+research/round7/compose/k-measure/lays/bar.groove.track__631x64.5pt__k1.grain.npy	added			fad3457db7866d70275d95caa8ac6c370eddeb24eb4e165dd584d6713ef79de0	257664
+research/round7/compose/k-measure/lays/bar.groove.track__631x64.5pt__k1.lay.json	added			1ce2bee29866a63ceb84ed6fa704bbfd3862d09da332e5c5f708fe4cc58b1c45	9253
+research/round7/compose/k-measure/lays/bar.groove.track__631x64.5pt__k1.lay.webp	added			b218599412072ea03f4cae0466d1be1c2265929a83dd6e427fc21dc88cd09dd1	35598
+research/round7/compose/k-measure/lays/bar.groove.track__631x64.5pt__k1.row_field.webp	added			f80d06648e334b7e3baf9e07b6b737b87eaabf3b6844251e638236dd1d8ea781	268
+research/round7/compose/k-measure/lays/bar.groove.track__631x64.5pt__k1.run.webp	added			adeaaa9a3a631bcaef30a947f4ba00860156ba1eb487c85bfd160e03968ebf9b	25582

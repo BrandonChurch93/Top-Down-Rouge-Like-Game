@@ -1,0 +1,75 @@
+writer	module	moment	shape	size	window	foot rose	unit	place of the list
+codex	codex_achievements	list_save_a	computer	100	tasks	6	px	first place
+codex	codex_achievements	list_save_a	computer	125	tasks	20	px	first place
+codex	codex_achievements	list_save_b	computer	100	tasks	6	px	first place
+codex	codex_achievements	list_save_b	computer	125	tasks	20	px	first place
+codex	codex_achievements	one_done	computer	100	tasks	6	px	first place
+codex	codex_achievements	one_done	computer	125	tasks	20	px	first place
+codex	codex_bestiary	entry	sideways_phone	100	entry words	4	pt	first place
+codex	codex_bestiary	entry	upright_phone	100	entry	2	pt	first place
+codex	codex_bestiary	land_filter_selected	computer	100	bodies	2	px	first place
+codex	codex_bestiary	lord_entry	ipad	100	entry	1	pt	first place
+pause	controller_lost	ctrl_lost_over_overlay	computer	150	build list	9	px	first place
+pause	controller_lost	ctrl_lost_over_overlay	ipad	150	build list	1	pt	first place
+results	defeat	defeat_boss_ring	sideways_phone	100	results list	0.5	pt	first place
+results	defeat	defeat_lord_ring	sideways_phone	100	results list	4	pt	first place
+results	defeat	defeat_standard	sideways_phone	125	results list	2	pt	first place
+results	defeat	defeat_weapon_revealed	ipad	150	damage rows list	2	pt	first place
+results	defeat	defeat_weapon_revealed	sideways_phone	125	results list	9	pt	first place
+pause	end_run_confirm	end_run_confirm	computer	150	build list	9	px	first place
+pause	end_run_confirm	end_run_confirm	ipad	125	build list	1	pt	first place
+pause	leave_prompt	leave_prompt	computer	150	build list	9	px	first place
+pause	leave_prompt	leave_prompt	ipad	125	build list	1	pt	first place
+pause	leave_prompt	leave_save_failed	computer	150	build list	9	px	first place
+pause	leave_prompt	leave_save_failed	ipad	125	build list	1	pt	first place
+loadout	outfitter	focus_tab_grid	computer	125	looks	6	px	first place
+loadout	outfitter	grid_scrolled	upright_phone	150	looks	2	pt	end of the list
+loadout	outfitter	locked_look	computer	125	looks	6	px	between
+loadout	outfitter	locked_look	ipad	125	looks	4	pt	between
+loadout	outfitter	owned_equip	computer	125	looks	6	px	first place
+loadout	outfitter	owned_equip	ipad	125	looks	4	pt	between
+loadout	outfitter	tab_banners	computer	125	looks	4	px	first place
+loadout	outfitter	tab_banners	ipad	125	looks	4	pt	first place
+loadout	outfitter	tab_dyes	upright_phone	150	looks	2	pt	between
+packs	pack_page	long_pack	sideways_phone	125	contents	7	pt	first place
+packs	pack_page	opened_with_controller	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s01_price_not_read	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s02_store_not_reached	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s03_purchases_off	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s04_pressed	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s05_bought	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s06_cancelled	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s07_failed	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s08_waiting_approval	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	s10_refunded	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	thing_in_focus	sideways_phone	125	contents	7.5	pt	first place
+packs	pack_page	thing_tapped	sideways_phone	125	contents	7.5	pt	first place
+packs	packs	focus_first_card	ipad	100	packs	2	pt	first place
+packs	packs	focus_first_card	upright_phone	150	packs	1.5	pt	first place
+packs	packs	prices_not_read	ipad	100	packs	2	pt	first place
+packs	packs	prices_not_read	upright_phone	150	packs	2.5	pt	first place
+packs	packs	restore_failed	ipad	100	packs	2	pt	first place
+packs	packs	restore_failed	upright_phone	150	packs	2.5	pt	first place
+packs	packs	restore_none	ipad	100	packs	2	pt	first place
+packs	packs	restore_none	upright_phone	150	packs	2.5	pt	first place
+packs	packs	restore_restored	ipad	100	packs	2	pt	first place
+packs	packs	restore_restored	upright_phone	150	packs	2.5	pt	first place
+packs	packs	store_not_reached	sideways_phone	100	packs	3	pt	first place
+packs	packs	store_not_reached	sideways_phone	125	packs	1	pt	first place
+packs	packs	three_packs	ipad	100	packs	2	pt	first place
+packs	packs	three_packs	upright_phone	150	packs	2.5	pt	first place
+pause	pause	pause_build	computer	150	build list	9	px	first place
+pause	pause	pause_build	ipad	125	build list	1	pt	first place
+pause	pause	pause_focus_tab	computer	150	build list	9	px	first place
+pause	pause	pause_focus_tab	ipad	150	build list	1	pt	first place
+pause	pause	pause_key_caps	computer	125	build list	3	px	first place
+pause	pause	pause_stats	sideways_phone	150	stats list	6	pt	first place
+pause	restart_confirm	restart_confirm	computer	150	build list	9	px	first place
+pause	restart_confirm	restart_confirm	ipad	125	build list	1	pt	first place
+saves	save_notices	controller_lost_menu	upright_phone	100	display rows	4.5	pt	first place
+settings	settings	group_controls_touch	upright_phone	100	controls rows	3	pt	first place
+settings	settings	group_display	upright_phone	100	display rows	0.5	pt	first place
+settings	settings	scrolled_list	upright_phone	100	display rows	0.5	pt	end of the list
+settings	settings	slider_forced_zero	upright_phone	100	display rows	0.5	pt	first place
+settings	settings	stepper_choice	upright_phone	100	display rows	0.5	pt	end of the list
+results	victory	victory_achievement_lines	sideways_phone	100	results list	7	pt	between

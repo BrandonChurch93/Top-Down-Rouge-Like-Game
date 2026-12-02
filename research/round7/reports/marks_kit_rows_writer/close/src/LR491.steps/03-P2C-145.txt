@@ -1,0 +1,11 @@
+# P2C-145, Dec 1, 12:21 PM MT. First row LR491: written whole, under (16) where the kit switch stands.
+@@INPART RULING (16)
+The kit switch, step 5: the dash ahead on the land's route (P2C-145, Dec 1, 12:21 PM MT; it also names row LR502, and this row writes it whole).
+P2C-145 (a) The `ahead` state of `path.dash` takes brightness 0.94 in `styles.json`, the number of P2C-47 point 2 (LR511).
+P2C-145 (b) P2C-67 (c)'s 1.23 is withdrawn (P2C-67 belongs to LR511).
+P2C-145 (c) No way back was taken: one state of one part, cured by one number.
+The layouts of `layouts/land_view/` change nothing; they draw the dash grey from now.
+P2C-145 (d) A rule for every later switch, laid in `SWITCH-STEPS.md` by the tool builder: a proof run on a copy reads the parts folder that will be live after the switch, not the copy's own.
+@@WHY
+For (16), P2C-145 (a): the dash that landed with the redraw is the cream one, and 0.94 was made for the cream; MEASURED by the tool builder at 12:11 PM MT and 12:12 PM MT on the live folder, the dash ahead draws rgb(222, 222, 222) against the painted (220, 219, 221), and `proof/check_p2c47.py` exits 0 with 11 lines.
+For (16), P2C-145 (b): the 1.23 was fitted to the first, orange dash, which the redraw replaced; through 1.23 the cream dash drew white (255).

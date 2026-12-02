@@ -1,0 +1,37 @@
+From /root/render_farm_scout, received 6:00 AM MT, Wed Dec 2, 2026 (word for word)
+
+Worker A, job 4, size 100% (t100) done; 125% is drawing now. All MEASURED by me; clock read 5:59 AM MT.
+
+UGLY PARTS FIRST
+- Three zero-layout commands, whole and not run again: `app_icon upright_phone`, `app_icon sideways_phone`, `app_icon ipad`. Each ended in under a second with exit 0 and the last line `0 layout file(s) in layouts/app_icon/`. `app_icon computer` drew the module's one picture (`icon_computer.webp`).
+- Slower than job 3: 32.5 pictures per minute (job 3 at 100% was 36.7).
+- Otherwise nothing. 48 commands, every exit code 0. No line starts with MISS, ERROR or OWED (0, and 0 indented). No second run, no retry, none killed, no git line in any log.
+- Counts match your table in every module: 324 pictures, 324 layouts kept, 324 expected.
+- No file written under another size's name in this run (0 names with `_t125` or `_t150`). No new file cut into `art/cache` (0 newer than the unpack; it holds 807).
+
+FILES (plain tar)
+- r4_A_t100_01.tar, 44,881,920 bytes, 8049067453db13a28840c0796b460722 (270 members)
+- r4_A_t100_02.tar, 44,636,160 bytes, 089dff64229ad564d3e7764edf148576 (183)
+- r4_A_t100_03.tar, 44,697,600 bytes, 7acea2d6c87812443e3948d090086ef1 (273)
+- r4_A_t100_04.tar, 44,666,880 bytes, 2280a2eeb1f7c3ab500c633aca434b82 (234)
+- r4_A_t100_05.tar, 2,652,160 bytes, 9e5be5f82d3641b779bf9ffe87134d0e (12)
+- r4_A_t100_layouts.tar, 8,693,760 bytes, 2ffc3bab80a19ddd4d4c39828d053419 (324 members, `t100/&lt;module&gt;/...json`)
+The five picture tars hold 972 members: 324 pictures, each with its two measures files.
+
+PICTURES at 100%: module | drawn | layouts kept | expected | (upright_phone, sideways_phone, ipad, computer)
+abandon_confirm | 12 | 12 | 12 | (3, 3, 3, 3)
+app_icon | 1 | 1 | 1 | (0, 0, 0, 1)
+campaign_ending | 4 | 4 | 4 | (1, 1, 1, 1)
+credits | 16 | 16 | 16 | (4, 4, 4, 4)
+defeat | 23 | 23 | 23 | (5, 6, 6, 6)
+end_run_confirm | 4 | 4 | 4 | (1, 1, 1, 1)
+evolve_fuse_choice | 20 | 20 | 20 | (5, 5, 5, 5)
+land_rules | 28 | 28 | 28 | (7, 7, 7, 7)
+pack_page | 56 | 56 | 56 | (14, 14, 14, 14)
+settings | 98 | 98 | 98 | (24, 27, 25, 22)
+upgrades | 36 | 36 | 36 | (9, 9, 9, 9)
+world_map | 26 | 26 | 26 | (7, 7, 6, 6)
+total | 324 | 324 | 324 | (80, 84, 81, 79)
+
+TIME
+- 5:49:49 to 5:59:49 AM, wall 599.0 s; 324 pictures, 32.5 per minute.

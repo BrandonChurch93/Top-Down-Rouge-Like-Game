@@ -1,0 +1,99 @@
+Dusk Knight settings verification (check_settings.py)
+========================================================================
+
+1. Sampled playable ground colours (central 60% per axis = 36% of area)
+Land                     Median Hex   Med Lum p15 Hex (Lum)      p85 Hex (Lum)     
+LA1 Borderland Keep      #95842F        0.231 #71742F (0.162)  #C19638 (0.334)
+LA2 Blackwood Weald      #484A49        0.068 #383639 (0.038)  #6C6668 (0.137)
+LA3 Blighted Mire        #5D523B        0.087 #453F31 (0.050)  #866D44 (0.164)
+LA4 Scorched Wastes      #DD9960        0.390 #C78759 (0.302)  #E7AC80 (0.481)
+LA5 Frostpeak Pass       #9CAAC1        0.397 #7387A0 (0.235)  #B7C6DD (0.557)
+LA6 Ashen Citadel        #61514E        0.090 #504241 (0.060)  #7B6663 (0.146)
+LA7 Gloaming Glade       #376C53        0.122 #2B5631 (0.074)  #648468 (0.202)
+LA8 Highdawn Terrace     #9BA4B3        0.368 #9195A0 (0.301)  #B0B5C5 (0.463)
+
+2. Danger-mark palette contrast ratios (WCAG 2.1 relative luminance)
+
+Palette: Default (Magenta Crimson) (default)
+  Outer rim #240812 | Core #CD2449 | Fill #E63962 (25-35%) | Motion #FF9EB5
+  Internal contrast: Core vs Outer rim = 3.53:1 | Motion vs Outer rim = 9.66:1 | Theoretical opaque floor over any floor luminance = 3.109:1
+  Land                      Rim/Ground  Core/Ground  Motion/Ground  Best Edge
+  LA1 Borderland Keep            5.02:1        1.42:1          1.92:1      5.02:1
+  LA2 Blackwood Weald            2.10:1        1.68:1          4.60:1      4.60:1
+  LA3 Blighted Mire              2.45:1        1.44:1          3.95:1      3.95:1
+  LA4 Scorched Wastes            7.87:1        2.23:1          1.23:1      7.87:1
+  LA5 Frostpeak Pass             7.99:1        2.26:1          1.21:1      7.99:1
+  LA6 Ashen Citadel              2.50:1        1.41:1          3.87:1      3.87:1
+  LA7 Gloaming Glade             3.07:1        1.15:1          3.15:1      3.15:1
+  LA8 Highdawn Terrace           7.47:1        2.12:1          1.29:1      7.47:1
+  Worst-case 8-median best-edge: 3.15:1 | Theoretical floor: 3.109:1 -> PASS (>= 3.00:1)
+
+Palette: Red-Green Colour Blind (Cobalt and Ice) (red_green)
+  Outer rim #0A1633 | Core #1A75FF | Fill #2E86FF (25-35%) | Motion #A6E9FF
+  Internal contrast: Core vs Outer rim = 4.28:1 | Motion vs Outer rim = 13.37:1 | Theoretical opaque floor over any floor luminance = 3.657:1
+  Land                      Rim/Ground  Core/Ground  Motion/Ground  Best Edge
+  LA1 Borderland Keep            4.78:1        1.12:1          2.80:1      4.78:1
+  LA2 Blackwood Weald            2.00:1        2.14:1          6.69:1      6.69:1
+  LA3 Blighted Mire              2.33:1        1.84:1          5.75:1      5.75:1
+  LA4 Scorched Wastes            7.49:1        1.75:1          1.79:1      7.49:1
+  LA5 Frostpeak Pass             7.60:1        1.78:1          1.76:1      7.60:1
+  LA6 Ashen Citadel              2.38:1        1.80:1          5.62:1      5.62:1
+  LA7 Gloaming Glade             2.92:1        1.47:1          4.58:1      4.58:1
+  LA8 Highdawn Terrace           7.11:1        1.66:1          1.88:1      7.11:1
+  Worst-case 8-median best-edge: 4.58:1 | Theoretical floor: 3.657:1 -> PASS (>= 3.00:1)
+
+Palette: Blue-Yellow Colour Blind (Vermilion and Cream) (blue_yellow)
+  Outer rim #260904 | Core #E03A14 | Fill #F05024 (25-35%) | Motion #FFD6C2
+  Internal contrast: Core vs Outer rim = 4.26:1 | Motion vs Outer rim = 13.93:1 | Theoretical opaque floor over any floor luminance = 3.733:1
+  Land                      Rim/Ground  Core/Ground  Motion/Ground  Best Edge
+  LA1 Borderland Keep            5.00:1        1.17:1          2.78:1      5.00:1
+  LA2 Blackwood Weald            2.09:1        2.03:1          6.66:1      6.66:1
+  LA3 Blighted Mire              2.44:1        1.75:1          5.72:1      5.72:1
+  LA4 Scorched Wastes            7.83:1        1.84:1          1.78:1      7.83:1
+  LA5 Frostpeak Pass             7.95:1        1.87:1          1.75:1      7.95:1
+  LA6 Ashen Citadel              2.49:1        1.71:1          5.60:1      5.60:1
+  LA7 Gloaming Glade             3.06:1        1.39:1          4.56:1      4.56:1
+  LA8 Highdawn Terrace           7.44:1        1.75:1          1.87:1      7.44:1
+  Worst-case 8-median best-edge: 4.56:1 | Theoretical floor: 3.733:1 -> PASS (>= 3.00:1)
+
+3. Export code format (DK1.<payload>.<check>) and schema version tests
+  CRC32C standard vector ('123456789'): 0xe3069283 -> PASS
+  Sample code length: 229 chars | Round-trip decode: PASS
+  Sample code: DK1.eyJhY2NvdW50X3NjaGVtYV92ZXJzaW9uIjoxLCJjbGVhcnMiOnsiTEExIjpbMSwyLDNdfSwiZ29sZCI6MTI0MCwic2V0dGluZ3MiOnsiYXVkaW9fbWFzdGVyX3BjdCI6MTAwLCJkYW5nZXJfbWFya19wYWxldHRlIjoiZGVmYXVsdCIsInNob3dfbW91bnRfaGVhbHRoX2JhciI6dHJ1ZX19.97d2eab4
+  Canonical transport check (DK1.eyJ4IjoxfQ.bda3d084): PASS (transport ok, schema checked next)
+  Audit non-canonical trailing bits (DK1.eyJ4IjoxfR.bda3d084): PASS (rejected: Non-canonical base64url payload (re-encoded payload does not match letter for letter))
+  Audit minimal JSON missing schema (DK1.eyJ4IjoxfQ.bda3d084): PASS (rejected: Missing account_schema_version)
+  Edited payload character: PASS (rejected: Checksum mismatch: got 97d2eab4, expected a4107fd8)
+  Edited check value: PASS (rejected: Checksum mismatch: got 97d2eab0, expected 97d2eab4)
+  Uppercase check value: PASS (rejected: Invalid checksum format)
+  Padded base64url payload: PASS (rejected: Invalid unpadded base64url payload length)
+  Wrong account_schema_version lower (0): PASS (rejected: Invalid lower account_schema_version: 0)
+  Wrong account_schema_version higher (2): PASS (rejected: Unsupported newer account_schema_version: 2 (> 1))
+  Wrong account_schema_version string ('1'): PASS (rejected: Non-integer account_schema_version: '1')
+  Valid run_schema_version (1): PASS
+  Wrong run_schema_version lower (0): PASS (rejected: Invalid lower run_schema_version: 0)
+  Wrong run_schema_version higher (2): PASS (rejected: Unsupported newer run_schema_version: 2 (> 1))
+  Unknown land ID (LA99): PASS (rejected: Unknown land ID: LA99)
+  Unknown setting key (effect_brightness_pct): PASS (rejected: Unknown or non-portable setting key: effect_brightness_pct)
+
+4. Markdown document count and consistency checks (game-plan/GAME-PLAN-settings.md)
+  Master settings rows == 32: PASS (got 32)
+  Active settings in English browser build == 31: PASS (got 31)
+  Setting groups == 6: PASS (got 6 (Sound, Display, Danger marks, Controls, Gameplay, Language))
+  Save and About action rows == 5: PASS (got 5)
+  Binding rows == 20: PASS (got 20)
+  Sample code length 229 stated in doc: PASS (checked text)
+  Palette default outer_rim (#240812) in doc: PASS (#240812)
+  Palette default core (#CD2449) in doc: PASS (#CD2449)
+  Palette default fill (#E63962) in doc: PASS (#E63962)
+  Palette default motion (#FF9EB5) in doc: PASS (#FF9EB5)
+  Palette red_green outer_rim (#0A1633) in doc: PASS (#0A1633)
+  Palette red_green core (#1A75FF) in doc: PASS (#1A75FF)
+  Palette red_green fill (#2E86FF) in doc: PASS (#2E86FF)
+  Palette red_green motion (#A6E9FF) in doc: PASS (#A6E9FF)
+  Palette blue_yellow outer_rim (#260904) in doc: PASS (#260904)
+  Palette blue_yellow core (#E03A14) in doc: PASS (#E03A14)
+  Palette blue_yellow fill (#F05024) in doc: PASS (#F05024)
+  Palette blue_yellow motion (#FFD6C2) in doc: PASS (#FFD6C2)
+
+OVERALL: ALL CHECKS PASSED

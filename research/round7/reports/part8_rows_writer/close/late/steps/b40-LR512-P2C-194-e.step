@@ -1,0 +1,49 @@
+LR512: P2C-194 under `also`, by its point (e) (the lead's mail of 9:40 AM MT, Dec 2, point 4): one
+sentence for each rule of (e) the row speaks of, seven closing notes, each naming LR511, where the
+ruling is whole as (18). The sentences of the row that (e) changes are changed where they stand.
+
+== replace LR512.ruling
+(c) No break marks in the text list. Where a line breaks
+== with
+(c) No break marks in the text list, but for one key since P2C-194 (e) (LR511, 9:36 AM, Dec 2), in its part (20): `run.teach.first_chest` starts each of its sentences on a new line by a mark in the text file's row, for this key only. Where a line breaks
+== refuse
+(c) No break marks in the text list. Where a line breaks
+
+== replace LR512.ruling
+and only a text the library lays with `brk='sentence'` takes one line more for it.
+== with
+and, as round 4 was drawn, only a text the library lays with `brk='sentence'` took one line more for it. For the build the sentence rule of P2C-194 (e) (LR511, 9:36 AM, Dec 2), in its part (28), goes further: a text of two or three sentences starts each sentence on a new line unless the whole text holds one line, the plate or the panel takes the lines, and a plate with a ruled count of lines takes up to one line more; and by the balance rule of the same part a text of two lines breaks so that no line is one word alone where a more even break holds the width.
+== refuse
+and only a text the library lays with `brk='sentence'` takes one line more for it.
+
+== replace LR512.ruling
+are held together by no-break spaces in the text file and by no rule in the breaker, `menu.app.name` stands at its 100% size at every Text size, and the rule that no line ends on `or`, `and`, `the`, `a`, `of`, `to` or `at` goes into round 4.)
+== with
+are held together by no-break spaces in the text file and, as round 4 was drawn, by no rule in the breaker, `menu.app.name` stands at its 100% size at every Text size, and the rule that no line ends on a little word went into round 4, with the thirteen little words of P2C-194 (e) (LR511) in the place of the seven named then.)
+(Changed by LR511 (P2C-194 (e)): by its parts (2) and (3), whole in LR511 (18)(e), an element may carry the key `longest_key` with a text key as its value, the bound the lint's `--longest` fills the element's blanks with where it is not the element's own `text_key`, and under (1) `run.chest.gold` takes a bound of its own, `{amount}` filled with `9,999`, the most one chest pays being 2,413 gold, where until then the chest's block was laid for `+999,999`.)
+(Changed by LR511 (P2C-194 (e)): by its parts (5) to (14), whole in LR511 (18)(e), the line rule, that no line ends on a little word where a way without it holds, reaches every text on two lines or more, and the little words are thirteen and not seven, `a`, `an`, `the`, `and`, `or`, `but`, `of`, `to`, `at`, `in`, `on`, `by` and `for`, with `with`, `from`, `up`, `off` and `out` left out.)
+(Changed by LR511 (P2C-194 (e)): by its parts (15), (16), (18), (33), (34) and (37), whole in LR511 (18)(e), a name is kept whole where a way holds, a name of the catalogue being one name with the little words inside it (`Horn of the Long Winter`), a hyphened word of a name staying whole where the name has a space to break at, and a name of two words, or a stat's name of two or of three words before its figure, not being parted where another break holds the width (`Attack speed` over `+100%`), which stays the breaker's rule beside the glue of (6) and (7) and asks no edit of the text file.)
+(Changed by LR511 (P2C-194 (e)): by its parts (28), (32) and (35), whole in LR511 (18)(e), the sentence rule is the breaker's rule for the build and (8)(c) is changed where it stands, a text of two or three sentences starting each sentence on a new line unless the whole text holds one line, a plate with a ruled count of lines taking up to one line more, lore running as prose whatever its count of sentences, and a task's count after the separator dot of (7) standing as a sentence of its own on a new line without its dot.)
+(Changed by LR511 (P2C-194 (e)): by its parts (28) and (32), whole in LR511 (18)(e), the balance rule is the breaker's rule for the build beside the sentence rule, a text of two lines breaking so that no line is one word alone where a more even break holds the width, the rule beginning at four words and asking nothing where every break leaves a word alone, so that a text of three words keeps its last two words together as (6) has it.)
+(Changed by LR511 (P2C-194 (e)): by its part (20), whole in LR511 (18)(e), one key, `run.teach.first_chest`, starts each of its sentences on a new line by a mark in the text file's row (`Skip the show` / `any time.` / `The reward` / `is the same.`), for this key only, which makes it the one exception to (8)(c), changed where it stands.)
+(Changed by LR511 (P2C-194 (e)): by its parts (34) and (41), whole in LR511 (18)(e), a figure before the word it counts (`8 lords`) is not left at a line's end where a way that the breaker's order allows is without it, a rule for the build with the rank of a little word at a line's end that asks no line more and stands beside the no-break spaces of (17)(ag) there, 82 texts of round 4 being of that kind, and by its parts (38) to (40) the text tools builder's table `research/round7/reports/text_tools_builder/SENTENCES-r4.tsv` (md5 cac3bced8b26997a65e04da25bf985fe, 667 lines) is these rules measured in round 4's rooms, while the rule in words governs.)
+== refuse
+and the rule that no line ends on `or`, `and`, `the`, `a`, `of`, `to` or `at` goes into round 4.
+are held together by no-break spaces in the text file and by no rule in the breaker, `menu.app.name`
+
+== replace LR512.why
+Vampire Survivors: as cited for (4). Survivor.io: UNKNOWN, not looked for.
+== with
+For the seven notes of P2C-194 (e): STATED by Project Planner at 9:36 AM MT, Dec 2, 2026, the ruling mended once at 9:55 AM MT in a figure of its point (a) (the same file, and `research/round7/lead/integrate3/rulings_out/P2C-194.md`); it is written whole in LR511 as its point (18), and each rule of its point (e) that this row speaks of stands here in one sentence, with the sentences of (8)(c) and of the note of P2C-193 that it changes changed where they stand. Its rules are PROPOSALS of Project Planner where they go past the text tools builder's own, and the sentence rule, the balance rule and the figure rule are words for the build: nothing was drawn again for them. That the key by a mark is the one exception to (8)(c), and that the figure rule stands beside the no-break spaces as a rule of the same rank as a little word at a line's end, is STATED by Project Planner by mail at 9:56 AM MT, Dec 2, answering the row's writer's line of 9:50 AM MT. Not said again here, and whole in LR511 (18)(e): the text tools' pair for round 4 with its md5, the builder's counts, and the 182 edits to the text file.
+Vampire Survivors: as cited for (4). Survivor.io: UNKNOWN, not looked for.
+
+== replace LR512.sum_ruling
+Ten notes close the cell, and P2C-137 (b) (LR511) says the first two stand:
+== with
+Seventeen notes close the cell, and P2C-137 (b) (LR511) says the first two stand:
+
+== replace LR512.sum_ruling
+by LR511 (P2C-193) on (6), (8)(c) and where a text breaks.
+== with
+by LR511 (P2C-193) on (6), (8)(c) and where a text breaks; by LR511 (P2C-194 (e)), seven, on (1), (6), (7), (8)(c) and the breaker's rules for the build.
+== end

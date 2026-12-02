@@ -1,0 +1,113 @@
+--- research/round6/tools/stag_coat.py	2026-11-30 03:22:42.563261384 +0000
++++ /home/user/workspace/dk_decisions/round7/stag_coat_judge/stag_coat_v2.py	2026-11-30 07:02:06.595272251 +0000
+@@ -36,10 +36,51 @@
+     a, b = max(y1, y2), min(y1, y2)
+     return (a + 0.05) / (b + 0.05)
+ 
+-def coat_mask(lab, alpha):
++def white_mask(lab, alpha):
++    """The Round 6 mask: white fur only. Kept for the White Hart mount and for the recolour of a white stag."""
+     ch = np.hypot(lab[..., 1], lab[..., 2])
+     return (alpha > 128) & (lab[..., 0] > 45) & (ch < 22)
+ 
++HIDE_L_MIN, HIDE_AB_R, HIDE_L_R = 45.0, 12.0, 22.0   # 45 as the Round 6 white mask, so its numbers and the 3.0 line stay comparable
++
++def hide_mask(lab, alpha, near=None):
++    """The hide of any colour: the body's own largest lit colour, found from the picture.
++    1. candidates = opaque pixels with L* > 45 (ink, hooves, dark wood and iron fall out);
++    2. the hide colour = the highest peak of the candidates' a*b* histogram (2-unit bins, smoothed);
++       with --near L,a,b the peak is looked for only within 25 a*b* units of that colour
++       (use it when moss or gold covers more of the body than hide does);
++    3. hide = candidates within 12 a*b* units of that peak and within 22 L* of the peak's median L*
++       (moss, gold, cream belly, straps and antlers fall out);
++    4. opened with a 3 px square, so thin strokes of other parts are dropped;
++    5. pieces smaller than 3% of the mask are dropped (antler tips, chest iron, coins).
++    Returns the mask and the peak (a*, b*)."""
++    from scipy import ndimage as ndi
++    cand = (alpha > 128) & (lab[..., 0] > HIDE_L_MIN)
++    a, b = lab[..., 1][cand], lab[..., 2][cand]
++    H, ae, be = np.histogram2d(a, b, bins=[np.arange(-60, 62, 2), np.arange(-60, 82, 2)])
++    H = ndi.gaussian_filter(H, 1.0)
++    ac, bc = (ae[:-1] + ae[1:]) / 2, (be[:-1] + be[1:]) / 2
++    if near is not None:
++        A, B = np.meshgrid(ac, bc, indexing='ij')
++        H = np.where(np.hypot(A - near[1], B - near[2]) <= 25, H, 0)
++    i, j = np.unravel_index(np.argmax(H), H.shape)
++    pa, pb = ac[i], bc[j]
++    for _ in range(3):                                   # settle the peak on the local median
++        sel = cand & (np.hypot(lab[..., 1] - pa, lab[..., 2] - pb) < HIDE_AB_R / 2)
++        pa, pb = np.median(lab[..., 1][sel]), np.median(lab[..., 2][sel])
++    m = cand & (np.hypot(lab[..., 1] - pa, lab[..., 2] - pb) < HIDE_AB_R)
++    mL = np.median(lab[..., 0][m])
++    m &= np.abs(lab[..., 0] - mL) < HIDE_L_R
++    m = ndi.binary_opening(m, np.ones((3, 3), bool))
++    lb, n = ndi.label(m)                                  # 5. drop small islands (antler tips, chest iron, coins):
++    if n:                                                 #    keep pieces of at least 3% of the mask
++        sz = ndi.sum(m, lb, range(1, n + 1))
++        m = np.isin(lb, 1 + np.where(sz >= 0.03 * m.sum())[0])
++    return m, (float(pa), float(pb))
++
++def coat_mask(lab, alpha, near=None):
++    return hide_mask(lab, alpha, near)[0]
++
+ def load(p):
+     m = re.fullmatch(r'(.+)@(\d+),(\d+),(\d+),(\d+)', p)   # PATH@x0,y0,x1,y1: one body cut from a sheet
+     im = Image.open(m.group(1) if m else p).convert('RGBA')
+@@ -49,7 +90,7 @@
+ 
+ def recolour(rgb, alpha, target):
+     lab = color.rgb2lab(rgb)
+-    m = coat_mask(lab, alpha)
++    m = white_mask(lab, alpha)
+     mL = np.median(lab[..., 0][m])
+     tL, ta, tb = target
+     nl = lab.copy()
+@@ -66,16 +107,24 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument('mode', choices=['measure']); ap.add_argument('cut'); ap.add_argument('floor'); ap.add_argument('mount')
+     ap.add_argument('--target'); ap.add_argument('--len_px', type=int, default=101); ap.add_argument('--out')
++    ap.add_argument('--near', help='L,a,b: look for the hide colour near this (the coat the entry asks for)')
++    ap.add_argument('--want', help='L,a,b: the coat the entry asks for; prints dE00 of the hide median from it')
++    ap.add_argument('--ref', help='cut-out of another body; prints dE00 between the two hide medians (the same-coat line)')
++    ap.add_argument('--ref_near', help='L,a,b for --ref, as --near')
++    ap.add_argument('--white', action='store_true', help='use the Round 6 white-fur mask on the cut-out')
++    ap.add_argument('--show', help='write the cut-out with the hide mask painted magenta')
+     o = ap.parse_args()
+     rgb, al = load(o.cut)
+     if o.target:
+         t = [float(v) for v in o.target.split(',')]
+         rgb, m = recolour(rgb, al, t)
+     lab = color.rgb2lab(rgb)
+-    m = coat_mask(lab, al) if not o.target else m
++    P = lambda v: [float(x) for x in v.split(',')] if v else None
++    if not o.target:
++        m = white_mask(lab, al) if o.white else coat_mask(lab, al, P(o.near))
+     body = al > 128
+     cm = np.median(lab[m], 0)
+-    mr, ma = load(o.mount); mlab = color.rgb2lab(mr); mm = np.median(mlab[coat_mask(mlab, ma)], 0)
++    mr, ma = load(o.mount); mlab = color.rgb2lab(mr); mm = np.median(mlab[white_mask(mlab, ma)], 0)
+     fl = np.asarray(Image.open(o.floor).convert('RGB')).astype(float) / 255.
+     h, w = fl.shape[:2]; fc = fl[int(h * .2):int(h * .8), int(w * .2):int(w * .8)]
+     fy = np.median(lum(fc)); flab = np.median(color.rgb2lab(fc).reshape(-1, 3), 0)
+@@ -94,10 +143,20 @@
+     sa = small[..., 3:4]; comp = small[..., :3] * sa + patch * (1 - sa)
+     sb = small[..., 3] > .5
+     lost = float((np.abs(color.rgb2lab(comp)[..., 0] - color.rgb2lab(patch)[..., 0])[sb] < 10).mean())
+-    print(f'coat share of body {m.sum() / body.sum():.3f} | coat median Lab {cm.round(1).tolist()} | floor median Lab {flab.round(1).tolist()}')
++    print(f'mask {"white" if (o.white or o.target) else "hide"} | coat share of body {m.sum() / body.sum():.3f} | coat median Lab {cm.round(1).tolist()} | floor median Lab {flab.round(1).tolist()}')
+     print(f'contrast coat:floor {wcag(cy, fy):.2f} | dE00 from mount coat {dE_m:.1f} | dE00 from danger #CD2449 {dE_d:.1f} | danger-range coat px {dang}')
+     ok = wcag(cy, fy) >= 3.0 and dE_m >= 14 and dE_g >= 12 and dang == 0
+     print(f'dE00 from chest gold (Lab 64.5, -5.2, 55.4) {dE_g:.1f} | LR115 lines {"PASS" if ok else "FAIL"}')
++    hs = color.rgb2hsv(rgb)[m]
++    print(f'hide spread: L* p10..p90 {np.percentile(lab[m][:, 0], 10):.1f}..{np.percentile(lab[m][:, 0], 90):.1f} | hide px with WCAG contrast >= 3.0 against floor median {float(((lum(rgb[m]) + .05) / (fy + .05) >= 3.0).mean()):.3f}')
++    if o.want:
++        print(f'dE00 of hide median from the coat asked for {o.want}: {color.deltaE_ciede2000(cm, np.array(P(o.want))):.1f}')
++    if o.ref:
++        rr, ra = load(o.ref); rlab = color.rgb2lab(rr); rm = np.median(rlab[coat_mask(rlab, ra, P(o.ref_near))], 0)
++        print(f'reference hide median Lab {rm.round(1).tolist()} | dE00 hide to reference hide {color.deltaE_ciede2000(cm, rm):.1f}')
++    if o.show:
++        sh = rgb.copy(); sh[m] = [1, 0, 1]
++        Image.fromarray((np.dstack([sh, al / 255.]) * 255).astype(np.uint8)).save(o.show)
+     print(f'game size {nw}x{nh} px on floor: body pixels lost (|dL*|<10) {lost:.3f}')
+     if o.out:
+         Image.fromarray((np.dstack([rgb, al / 255.]) * 255).astype(np.uint8)).save(o.out)

@@ -1,0 +1,9 @@
+FINAL. /root/title_layout_writer, 8:34 AM MT, Wed Dec 2, 2026 (clock read; his third FINAL line, after his lines of 8:12 AM MT (kept as `finals/title_812am.txt`) and 8:32 AM MT (kept as `in_title_832am.txt`)). The lead's word of 8:34 AM MT on P2C-147 (f) and P2C-194 (b) (19) stands as one line under his note of the lead's amendment in Main's `RULES.md`, marked a PROPOSAL of Project Planner for P2C-194 (p). Known items: Title 4, Main menu 7, Resume panel 5, Abandon confirm none. Nothing built, nothing drawn.
+d08bbb59b9c8d6eb596a49c16d8b8897 out/title/look/RULES.md (unchanged since 8:12 AM MT)
+1d137c335b660a9c45c43749c8592536 out/main_menu/look/RULES.md (was 0451bccd at 8:32 AM MT, 624fd669 at 8:12 AM MT)
+e4d29cf761df76dc9caba8085f238d80 out/resume_panel/look/RULES.md (unchanged)
+ca9bf842ded7824f6a951a48881493c1 out/abandon_confirm/look/RULES.md (unchanged)
+1da4c6356829c774267eec7e647105ee close/row.md (unchanged)
+bf577801f86efdcda0927c1f461a1be7 close/edits.json (unchanged; 7 edits)
+162759a75fae08855b3ca1fb5156571e close/READING.md (changed at 8:32 AM MT: item 42, the recital of M2's cure)
+The full md5s of the unchanged files are taken from his line of 8:12 AM MT; his mails of 8:32 and 8:34 AM MT give their first eight figures, which agree.

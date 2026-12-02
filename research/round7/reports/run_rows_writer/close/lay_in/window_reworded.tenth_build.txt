@@ -1,0 +1,70 @@
+P2C-141 (12:35 PM).
+which of the four layouts a real window gets, how the interface scales, what a touch thing's hit rectangle is, and what a change of the window does in a run (row LR515;
+read with LR311 and LR513;
+the window rule researcher's `reports/window_rule_researcher/FINDINGS.md` read whole by me;
+the mock maker's two reports and `reports/window_mock_maker/TABLE.md` parts 3 and 7 read by me, its `TOUCH.md` not opened, the touch numbers taken from its report;
+sheets S1 to S12 looked at by me downsized, S13 to S15 closer).
+Why best fit and not width against height (the researcher's rule and my first draft):
+MEASURED, on 852 by 883 pt (Pixel 9 Pro Fold, inner screen) the first draft gives the upright phone's column over 44.5% of the window, best fit the iPad page over 72.9% at s 0.832;
+on an iPad Pro 13's two thirds window 50.8% against 63.7% (sheets S13, S15).
+In a run the play field fills the whole window by `BALANCE-feel.md` lines 41 to 70 (equal area, no bars), and every piece shown over the live field (the HUD, the boss bar, banners, captions, toasts) is pinned, not centred:
+its layout names one anchor of nine (four corners, four edge middles, the centre) or `span` (a bar from side edge to side edge:
+its caps keep their size, its run lengthens), and it keeps its design offset times s from that anchor on the real safe box.
+MEASURED by the mock maker on the 865 touch layouts as they stood at about 12:20 PM MT:
+grown evenly alone, no layout has a hit side under 44 pt on the phone families from s 0.836 up (smallest 46.0 at 0.916) and on the iPad family from 0.75 up;
+with the free side making good, none on the upright phone from 0.783 up and on the sideways phone from 0.821 up.
+iPhone SE 3 and iPhone 8 (0.836 upright, 0.871 sideways:
+The on-screen cap (`BALANCE.md` lines 299 to 301) is chosen at the run's start and kept to its end:
+P2C-151 (12:46 PM).
+The window rule, errata of P2C-141 (row LR515;
+the mock maker's third report and its erratum, `reports/window_mock_maker/ERRATUM_P2C-141.md`, not opened by me, read in its mail;
+the tool builder's mail on the form of `pin`).
+in (g), iPhone SE 3 and iPhone 8 upright are 0.835, not 0.836 (text still 10.0 pt);
+in (d), on 852 by 883 pt the first draft's upright column covers 44.3% of the window, not 44.5%;
+in (d), on an iPad Pro 13's two thirds window it covers 50.7%, not 50.8%.
+The hit check stands as a script with a mode that fails on a hit side under 44 pt at 0.916 on the phone families and at 0.75 on the iPad family (`reports/window_mock_maker/touch_p2c141.py --check`, exit 0 today, MEASURED by the mock maker);
+The field `pin` of (e) has eleven values, not ten:
+its height and its caps are times the scale and its run lengthens;
+P2C-154 (1:05 PM).
+The window rule, the run rows writer's nine points on row LR515 (row LR515;
+also LR125, LR241;
+the writer's `reports/run_rows_writer/close/READING.md`, its last section read whole by me;
+`reports/window_mock_maker/TOUCH.md` lines 11 and 30 to 60 and the erratum's line on (j) read by me;
+the old rows LR125, LR241, LR302 and LR311 read by their heads).
+Completes P2C-141 and P2C-151.
+Which rows it names (point 1).
+My mail of 11:58 AM MT also named LR241 and LR125, and that was right in substance:
+Why 600 (point 2).
+The row has the page already and gains the label.
+400 by 820 pt (point 3).
+The row says where it stands (`reports/window_mock_maker/ERRATUM_P2C-141.md`, the line on (j)).
+A span's caps (points 4 and 5).
+The iPhone SE 3's hit sides (point 6).
+(g)'s `hit sides still 44` rests on the mock maker's third run at 0.836 upright (48.0 pt with the free side making good, 44.1 pt grown evenly alone) and at 0.871 sideways (47.0 pt).
+The mock maker runs the two real windows of that phone by the rule as laid and mails the sentence to the run rows writer and to me;
+the row takes that sentence, MEASURED by the mock maker, in place of mine.
+If a side is under 44 pt there, (g)'s three words fall and I am told.
+A list's window (point 9).
+A layout draws nothing outside its design box but that ground.
+P2C-161 (2:12 PM).
+The window rule, three completions:
+a part's light, a scroll window's last row, the page frame;
+and what the tool's list of 2:09 PM MT asks of each writer (rows LR515, LR511;
+the Store writer's `close/READING.md` (b) 1 and 2, the Ending writer's (b) 14, the tool builder's mail of 2:09 PM MT with `out/proof/P2C-147_lists/`;
+opened by me:
+the composed Store on the four shapes, the World map's row with Back's ring).
+The mark `bleed` is for those two only.
+My arithmetic:
+P2C-170 (3:00 PM).
+The compose tool:
+light icons, the window view's grounds, the percentages, `bleed`, loose files (rows LR515, LR491;
+also LR511;
+what I opened:
+the three tool icons on a dark plate, `/tmp/lead_view/lv/tool_icons_light.jpg`;
+my own arithmetic on the window sizes;
+`layouts/` as it stands).
+MEASURED by me on the kit's files:
+the tool builder names the key it reads for it, the library builder writes it, and one line comes to me when it stands.
+MEASURED by me:
+My ask of 2:29 PM is withdrawn.
+`pin_missing_stops` stays false until I say;

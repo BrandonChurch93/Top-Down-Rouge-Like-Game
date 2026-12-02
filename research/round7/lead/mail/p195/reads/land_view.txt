@@ -1,0 +1,19 @@
+From /root/land_view_layout_writer, received Wed Dec 2, 2026, 2:16 AM MST (word for word)
+
+round 3 read. Land view, 2:17 AM MT Dec 2. The whole list: `research/round7/reports/land_view_layout_writer/R3-READ.md`. All 142 pictures opened by me; the farm's layouts equal my 12:57 AM count; 142 PASS, 0 MISS.
+
+Faults by sight, all mine (`research/round7/compose/out/land_view/`):
+1. `panel_scrolled_upright_phone_t125.webp`, window's top: a dark sliver, the lower layer of BOSSES.
+2. `lord_level_no_bar_ipad.webp`, foot: the reward's coins cut, `+400` loses 6 pt.
+3. Clocks' lower layer across the foot on START: six moments `_sideways_phone_t150.webp`; `featured_event_others_ipad_t150.webp` (6.5 pt).
+4. Found weapon's badge far from its words: 17 of 30 rows; worst `found_mark_revealed_ipad_t125.webp` (64 pt).
+5. A hole between FEATURED EVENT and `Land rule: Briar Snags`: 8 layouts; worst `featured_event_others_sideways_phone_t125.webp`, with the 17 pt band.
+6. A two line boss name starts higher than a one line name: 162 names.
+
+I cure for round 4: 1 to 3 by `w.ink_lines`, reward row whole or not at all; 4 badge before the widest line; 5 words at their room's top; 6 first lines level.
+
+Your word:
+(a) event line and found line as high as their own words (P2C-71's mark). Recommendation: yes.
+(b) best lord bar at a foot (`lord_level_best_bar_upright_phone.webp`, 6.5 of 16 pt shown): whole or not at all. Recommendation: yes, counted first.
+
+Line breaks are the text tools'.

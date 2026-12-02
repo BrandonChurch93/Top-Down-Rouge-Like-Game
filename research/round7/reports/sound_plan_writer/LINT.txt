@@ -1,0 +1,10 @@
+LINT of the sound plan writer build. Made by build.py. 9 lines.
+READER  WPN: events.tsv not there yet
+READER  RID: events.tsv not there yet
+READER  ENM: events.tsv not there yet
+READER  ELB: events.tsv not there yet
+READER  LRD: events.tsv not there yet
+READER  LND: events.tsv not there yet
+READER  RUN: events.tsv not there yet
+READER  MNU: events.tsv not there yet
+READER  STO: events.tsv not there yet

@@ -1,0 +1,3 @@
+exec(open('edit522.py').read())
+run(('n5',),[('y',11,r'''The known item's form stands (5:58 AM MT). He is right and the fault was in my tool, not in the form. The form stands as mailed at 5:00 AM MT ((a) (11)): `- KNOWN` and five fields after it (picture, place, what is wrong, the cure in words, the ruling or none). `lead/farm/collect_known.py` is mended (it counted six after `- KNOWN`); MEASURED by me after the mend on every `RULES.md` that has the head: 11 items read, 12 modules with `None.`, 0 refused, 26 modules without the head yet. He changes nothing of his. His note of 5:56 AM MT on `save_notices/controller_lost_menu_upright_phone` is taken: I look at it on the farm's picture.''',"; the known item's form, 5:58 AM MT")],
+"A('y',11,n(2403))")

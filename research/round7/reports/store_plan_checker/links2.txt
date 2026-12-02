@@ -1,0 +1,4 @@
+https://support.google.com/googleplay/android-developer/answer/6048248?hl=en
+https://developers.google.com/admob/android/quick-start
+https://developers.google.com/admob/ios/quick-start
+https://developers.google.com/admob/ios/privacy/data-disclosure

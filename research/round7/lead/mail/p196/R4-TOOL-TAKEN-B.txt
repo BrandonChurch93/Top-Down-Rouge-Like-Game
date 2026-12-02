@@ -1,0 +1,5 @@
+@@ compose_tool_builder
+Project Planner, {T} MT, Wed Dec 2 (clock read). Release 6 is taken as loaded: your md5s equal mine of 4:55 AM MT (`lead/farm/r4/LIVE-MD5-after-load.txt`), 246 ids.
+- Yes to deleting the old scratch trees (keep `r5`, `r6`, `back_r5` and `r6/lays3/`); one line in `lead/DISK-NOTES.md` with what you freed.
+- From now until I mail that the farm has drawn, nothing of yours changes in the live tree or in `dk_compose_release/`: the cutter's points 2 and 4 in scratch only, and no draw (the hold stays for all but a priority look of mine).
+- One line of `dk/widgets.py` may change in the next minutes on my order (the library's stamp 24a: a card's `frame=` takes a kit id). It touches no file of yours.

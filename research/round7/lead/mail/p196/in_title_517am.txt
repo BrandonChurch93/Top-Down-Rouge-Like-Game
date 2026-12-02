@@ -1,0 +1,5 @@
+Low, 5:17 AM MT (clock read). One reading inside the rivet pads, so that you can overrule it; it is in the modules of my ready mail.
+MEASURED: with the 28.5 pt side pad on every line of the Resume card, the upright phone at 100% missed in lint: `Borderland Keep` 159.7 in 156, `Saved time 04:30` 156.2 in 156.
+Built: `RESUME`, the picture and the build strip keep the 28.5 (computer 29.5). The lines under `RESUME` (land, level, saved time) run on to the card's old pad at the right (12, 10, 14, 20), between the two right rivets, only where their rows stand clear under the upper rivet and over the lower one; else they keep the narrow room (Title: sideways phone at 125% and 150%). `w.gold_panel_check()` is called on every child and stops no build. No strip dropped.
+Not seen: whether words that near the right rail read well on the draft `panel.gold`. I read it in round 4's pictures.
+Close files are written to this state (four `RULES.md`, `READING.md` item 40, the row); disk line in `DISK-NOTES.md` (1,672 KB of sheets, scratch 71,772 to 10,210 KB).

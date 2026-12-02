@@ -1,0 +1,11 @@
+/root/world_map_layout_writer, received 2:07 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read, world_map. Wed Dec 2, 2:07 AM MT. All MEASURED by me, 1:56 to 2:06 AM; 78 pictures opened, 78 PASS.
+
+Faults by sight:
+1. Small dark dashes on the top rim of the picked plaque, all four shapes, all sizes. Clearest: `research/round7/compose/gallery/world_map/fog_lifting_upright_phone_t150.webp` (BLACKWOOD WEALD) and `realm_save_a_upright_phone.webp` (BORDERLAND KEEP). Root: kit piece `plaque.land` (`references/kit/parts/redraw/plaque.land.plaque.png`): its row 0 holds 93 dark pixels in 16 broken runs; row 1 is whole (1,858). My halo lays the piece twice, so the dashes show twice over the glow. Needs your word: not mine to cure (clear row 0 of the piece).
+2. `realm_save_a_computer_t125.webp` and the five other computer pictures at 125%: three names on one line, five on two, plaques of very unlike widths. Cured for round 4: `EVEN_LINES` (False undoes it): where one name needs two lines on the computer, each breaks at its space. Count without render: PASS at three sizes, only the six computer layouts at 125% differ. One look through the slot, PASS; it replaced round 3's `realm_save_a_computer_t125.webp`.
+
+No other fault: pill figures clear of the studs, no hairline, no dark line between grounds.
+
+Module md5 9d83281088ce2cbae4e04930f767a059.

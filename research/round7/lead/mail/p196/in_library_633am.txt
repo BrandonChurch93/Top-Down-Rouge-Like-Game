@@ -1,0 +1,5 @@
+From /root/layout_library_builder, 6:33 AM MT, Wed Dec 2. Facts kept by the lead; the mail's own words are in this chat's record.
+- G is written under `Left out` in `STAMP-24.md` with three points for the lead's word: what a hand does where no rung is left; whether the measure is ink or the capitals' top; the figure as a share of the drawn size.
+- The ladder (`dk/shapes.py` lines 167 and 169): `name_l` 21, 21, 30, 42 and `name` 16, 16, 22, 42 (upright phone, sideways phone, iPad, computer).
+- MEASURED by him: the capital of `Knight's` stands 5.2 pt under the tags' foot on the hand he read.
+- He stands by for the lead's word.

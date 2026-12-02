@@ -1,0 +1,155 @@
+{
+ "by_group": {
+  "M": {
+   "cues": 0,
+   "takes": 0
+  },
+  "W": {
+   "cues": 0,
+   "takes": 0
+  },
+  "X": {
+   "cues": 0,
+   "takes": 0
+  },
+  "E": {
+   "cues": 0,
+   "takes": 0
+  },
+  "L": {
+   "cues": 0,
+   "takes": 0
+  },
+  "B": {
+   "cues": 0,
+   "takes": 0
+  },
+  "D": {
+   "cues": 0,
+   "takes": 0
+  },
+  "P": {
+   "cues": 0,
+   "takes": 0
+  },
+  "U": {
+   "cues": 0,
+   "takes": 0
+  },
+  "R": {
+   "cues": 0,
+   "takes": 0
+  },
+  "A": {
+   "cues": 0,
+   "takes": 0
+  },
+  "S": {
+   "cues": 0,
+   "takes": 0
+  }
+ },
+ "by_tier": {
+  "must": {
+   "cues": 0,
+   "takes": 0
+  },
+  "should": {
+   "cues": 0,
+   "takes": 0
+  },
+  "could": {
+   "cues": 0,
+   "takes": 0
+  }
+ },
+ "sfx_cues": 0,
+ "sfx_takes": 0,
+ "music_tracks": 0,
+ "loops": 0,
+ "one_shots": 0,
+ "from_old_list": 0,
+ "writer_added": 0,
+ "coverage": {
+  "M": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "W": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "X": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "E": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "L": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "B": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "D": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "P": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "U": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "R": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "A": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  },
+  "S": {
+   "events": 0,
+   "members": 0,
+   "left_out": 0,
+   "no_cue": 0
+  }
+ },
+ "coverage_all": {
+  "events": 0,
+  "members": 0,
+  "things": 0,
+  "left_out": 0,
+  "no_cue": 0
+ },
+ "reader_rows": {}
+}

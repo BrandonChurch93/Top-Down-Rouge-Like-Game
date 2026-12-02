@@ -1,0 +1,7 @@
+ready for round 4. MEASURED 5:07 to 5:14 AM MT, stamp 24.
+md5: title.py bcc60c78add68ed9ae58f16f942805fa; main_menu.py 3599ec83cf3a33563008fa2e2cf485a6; _title_parts.py 38370d6effd5dc303250a258c316255f; resume_panel.py e399d3380f94c8e11155ef965e628842; abandon_confirm.py 7998756c2bd6834f0c80c3b9ba538f18.
+Count: 135 layouts a size; 100%, 125%, 150% each exit 0, lint PASS, 0 MISS; the eight lands also (Title, Main, Resume).
+Resume card and saved run plate: side pad 28.5 (computer 29.5); the library's stop line passes; 165 of 405 layouts moved.
+Foot: Resume panel and the menu column read the window's rise from a trial and give the room up; changed nothing. Trial without my foot rules: 16 of 66 panel layouts differ. No own place() or bring().
+STUD AIR: reason plate (18), boss note (3), lock notice (2, Main).
+Needs your word: nothing.

@@ -1,0 +1,3370 @@
+{
+ "note": "Kit parts order for the composed screens. Sizes in pt (computer in px at 1x on 1920 x 1080). Paint sizes in px. See KIT-PARTS.md for labels, icons, art, words for the generator and gaps.",
+ "shapes": {
+  "upright_phone": "393 x 852 pt at 3x",
+  "sideways_phone": "852 x 393 pt at 3x",
+  "ipad": "1024 x 768 pt at 2x",
+  "computer": "1920 x 1080 px at 1x"
+ },
+ "paint_rule": "about 6 px per pt of the largest drawn size (twice the phone's 3 px per pt); never under 180 px on the short side",
+ "summary": {
+  "parts": 68,
+  "states": 174,
+  "states_painted": 89,
+  "states_by_code": 85,
+  "painted_pieces": 90,
+  "kit_pictures": 27
+ },
+ "pictures": [
+  {
+   "sheet": "K01",
+   "family": "panels",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.8,
+   "pieces": [
+    "panel.frame:frame 1400x900"
+   ]
+  },
+  {
+   "sheet": "K02",
+   "family": "panels",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.61,
+   "pieces": [
+    "divider:divider 1100x100",
+    "header.plate:plate 1100x340",
+    "header.bar:bar 1400x340"
+   ]
+  },
+  {
+   "sheet": "K03",
+   "family": "panels+map+ribbons",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.54,
+   "pieces": [
+    "section.strip:iron 900x200",
+    "section.strip:gold 900x200",
+    "node.badge:badge 230x230",
+    "path.dash:travelled 240x110",
+    "path.dash:ahead 240x110",
+    "ribbon.caption:ribbon 1300x300"
+   ]
+  },
+  {
+   "sheet": "K04",
+   "family": "floors",
+   "key_colour": "none (painted edge to edge)",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 1.0,
+   "pieces": [
+    "floor.iron:floor 1536x1024"
+   ]
+  },
+  {
+   "sheet": "K05",
+   "family": "floors",
+   "key_colour": "none (painted edge to edge)",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 1.0,
+   "pieces": [
+    "floor.parchment:floor 1536x1024"
+   ]
+  },
+  {
+   "sheet": "K06",
+   "family": "cards",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "panel.parchment.frame:frame 720x720",
+    "card.frame.default:frame 720x720"
+   ]
+  },
+  {
+   "sheet": "K07",
+   "family": "cards",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.dark:frame 720x720",
+    "card.frame.gold:frame 720x720"
+   ]
+  },
+  {
+   "sheet": "K08",
+   "family": "cards",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.46,
+   "pieces": [
+    "slot:slot 400x400",
+    "well.art:well 400x400",
+    "plate.row:row 1200x340"
+   ]
+  },
+  {
+   "sheet": "K09",
+   "family": "cards",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1024,
+    1536
+   ],
+   "filled": 0.51,
+   "pieces": [
+    "plate.stat:plate 900x340",
+    "ring.medallion:ring 700x700"
+   ]
+  },
+  {
+   "sheet": "K10",
+   "family": "seals+bars+buttons",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.67,
+   "pieces": [
+    "panel.crest:crest 1400x380",
+    "seal:seal 320x320",
+    "bar.fill.red:fill 900x110",
+    "button.danger:normal 1000x320"
+   ]
+  },
+  {
+   "sheet": "K11",
+   "family": "pills",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1024,
+    1536
+   ],
+   "filled": 0.59,
+   "pieces": [
+    "tooltip:plate 760x320",
+    "tooltip:pointer 170x120",
+    "pill.dark:pill 760x230",
+    "badge:iron 560x190",
+    "badge:gold 560x190",
+    "plaque.land:plaque 900x300"
+   ]
+  },
+  {
+   "sheet": "K12",
+   "family": "pills",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.28,
+   "pieces": [
+    "plate.pointed:plate 1100x240",
+    "frame.ready:frame 360x360",
+    "bubble.count:bubble 230x230"
+   ]
+  },
+  {
+   "sheet": "K13",
+   "family": "buttons",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.5,
+   "pieces": [
+    "button.gold:normal 1200x340",
+    "button.iron:normal 1200x320"
+   ]
+  },
+  {
+   "sheet": "K14",
+   "family": "buttons",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.44,
+   "pieces": [
+    "button.small:iron 700x230",
+    "button.small:gold 700x230",
+    "button.iconbox:normal 340x340",
+    "chip:unselected 620x200",
+    "chip:selected 620x200"
+   ]
+  },
+  {
+   "sheet": "K15",
+   "family": "buttons+bars",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1024,
+    1536
+   ],
+   "filled": 0.61,
+   "pieces": [
+    "tab:unselected 900x320",
+    "tab:selected 900x320",
+    "bar.groove.track:track 900x140",
+    "timer.flourish:flourish 340x200",
+    "pips:diamond_filled 180x180",
+    "pips:diamond_empty 180x180",
+    "pips:star_filled 180x180",
+    "pips:star_empty 180x180",
+    "pips:dot_filled 180x180",
+    "pips:dot_empty 180x180"
+   ]
+  },
+  {
+   "sheet": "K16",
+   "family": "bars",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.49,
+   "pieces": [
+    "bar.health.track:track 1000x180",
+    "bar.xp.track:track 1400x150",
+    "bar.fill.cyan:fill 900x90",
+    "bar.boss.track:track 1300x200",
+    "bar.boss.notch:notch 150x280"
+   ]
+  },
+  {
+   "sheet": "K17",
+   "family": "bars",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.43,
+   "pieces": [
+    "bar.boss.dread:band 1300x290",
+    "bar.boss.twin:divider 230x290",
+    "bar.escape.track:track 1100x140",
+    "bar.fill.gold:fill 900x90"
+   ]
+  },
+  {
+   "sheet": "K18",
+   "family": "controls",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.51,
+   "pieces": [
+    "knob.round:knob 280x280",
+    "toggle.track:off 460x250",
+    "toggle.track:on 460x250",
+    "stepper.plate:plate 800x260",
+    "field.text:field 900x320"
+   ]
+  },
+  {
+   "sheet": "K19",
+   "family": "ribbons",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.5,
+   "pieces": [
+    "ribbon.red:ribbon 1300x280",
+    "banner.danger:banner 1300x320"
+   ]
+  },
+  {
+   "sheet": "K20",
+   "family": "cards",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.33,
+   "pieces": [
+    "card.frame.evolved:frame 720x720"
+   ]
+  },
+  {
+   "sheet": "K21",
+   "family": "cards_cosmetic",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_1 720x720",
+    "card.frame.cosmetic:frame_2 720x720"
+   ]
+  },
+  {
+   "sheet": "K22",
+   "family": "cards_cosmetic",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_3 720x720",
+    "card.frame.cosmetic:frame_4 720x720"
+   ]
+  },
+  {
+   "sheet": "K23",
+   "family": "cards_cosmetic",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_5 720x720",
+    "card.frame.cosmetic:frame_6 720x720"
+   ]
+  },
+  {
+   "sheet": "K24",
+   "family": "map",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.29,
+   "pieces": [
+    "node:cleared 340x340",
+    "node:current 340x340",
+    "node:open 340x340",
+    "node:locked 340x340"
+   ]
+  },
+  {
+   "sheet": "K25",
+   "family": "touch",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "stick.ring:ring 920x920",
+    "stick.knob:knob 440x440"
+   ]
+  },
+  {
+   "sheet": "K26",
+   "family": "glyphs",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.44,
+   "pieces": [
+    "cap.round:cap 300x300",
+    "cap.bumper:cap 440x250",
+    "cap.trigger:cap 320x380",
+    "cap.small:cap 320x220",
+    "cap.stick:cap 320x320",
+    "cap.dpad:cap 320x320",
+    "key.square:cap 300x300"
+   ]
+  },
+  {
+   "sheet": "K27",
+   "family": "glyphs+controls",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.22,
+   "pieces": [
+    "key.wide:cap 600x300",
+    "scroll:track 120x900",
+    "scroll:thumb 120x520"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "panel.frame",
+   "family": "panels",
+   "what": "Border of a modal panel: iron band, thin gold inner line, a rivet at each corner. The centre is empty.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Settings, every confirm prompt, Revive, Controller lost, Level detail, Lock tip, Resume, Store and Outfitter preview, Import and Export, Remap keys",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 759",
+    "sideways_phone": "up to 734 x 372",
+    "ipad": "up to 720 x 640",
+    "computer_px": "up to 1100 x 900"
+   },
+   "size_label": "PROPOSAL (panel = safe area less 16 pt). Border band about 25 pt: MEASURED by the pilot (slice 76 px on its 852 px wide source).",
+   "stretch": "nine-slice, hollow; floor.iron is cropped in behind it",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      1400,
+      900
+     ],
+     "plain_centre": "corner blocks 160 px; straight edge runs at least 1000 px long (top, bottom) and 560 px (sides); centre is key colour",
+     "sheet": "K01"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (48,48,750,632); pilot parts.json panel_frame",
+   "exists": "only with words on it; the pilot cut one (mostly clean)"
+  },
+  {
+   "id": "floor.iron",
+   "family": "floors",
+   "what": "The dark field inside panels, dark cards, rows: even dark iron and leather, no darker edges.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "inside every dark panel, card, tile and row",
+   "drawn_pt": {
+    "upright_phone": "cropped to the panel",
+    "sideways_phone": "cropped",
+    "ipad": "cropped",
+    "computer_px": "cropped"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "never stretched: code crops it; mirror-repeat only past 1536 px",
+   "pieces": [
+    {
+     "piece": "floor",
+     "paint_px": [
+      1536,
+      1024
+     ],
+     "plain_centre": "the whole picture is plain field",
+     "sheet": "K04"
+    }
+   ],
+   "key_colour": "none (painted edge to edge)",
+   "look": "UI17-1 inside box (48,48,750,632), between the words",
+   "exists": "never drawn alone"
+  },
+  {
+   "id": "floor.parchment",
+   "family": "floors",
+   "what": "The parchment field inside level-up cards, the Upgrades detail panel, note strips, Armoury art tile.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Evolution, Upgrades, Codex Armoury, Store preview notes",
+   "drawn_pt": {
+    "upright_phone": "cropped to the card",
+    "sideways_phone": "cropped",
+    "ipad": "cropped",
+    "computer_px": "cropped"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "never stretched: code crops it",
+   "pieces": [
+    {
+     "piece": "floor",
+     "paint_px": [
+      1536,
+      1024
+     ],
+     "plain_centre": "the whole picture is plain parchment",
+     "sheet": "K05"
+    }
+   ],
+   "key_colour": "none (painted edge to edge)",
+   "look": "UI17-1 inside box (790,490,1110,880)",
+   "exists": "never drawn alone"
+  },
+  {
+   "id": "panel.parchment.frame",
+   "family": "cards",
+   "what": "Thin border for parchment panels that are not cards (detail panel, note strip, art tile).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Upgrades detail, Evolution note strip, Armoury detail, Level detail notes",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 300",
+    "sideways_phone": "up to 380 x 300",
+    "ipad": "up to 420 x 520",
+    "computer_px": "up to 520 x 640"
+   },
+   "size_label": "MEASURED by eye on UI72-1_m1 and UI77-1_m1, plus or minus 20%",
+   "stretch": "nine-slice, hollow; floor.parchment behind",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 90 px; edge runs at least 500 px; centre is key colour",
+     "sheet": "K06"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI72-1_m1 right panel; UI77-1_m1 art tile",
+   "exists": "only with words and art"
+  },
+  {
+   "id": "panel.crest",
+   "family": "seals",
+   "what": "Wax seal with a laurel spray each side; sits on the top edge of a panel or header.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Level-up, Chest, Evolution, Store, Settings, Controller lost, Victory",
+   "drawn_pt": {
+    "upright_phone": "255 x 67",
+    "sideways_phone": "200 x 53",
+    "ipad": "300 x 80",
+    "computer_px": "420 x 110"
+   },
+   "size_label": "upright MEASURED by the pilot (552 x 146 px on an 852 px source); the rest PROPOSAL",
+   "stretch": "fixed piece, scaled whole",
+   "pieces": [
+    {
+     "piece": "crest",
+     "paint_px": [
+      1400,
+      380
+     ],
+     "plain_centre": "no plain centre needed",
+     "sheet": "K10"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "pilot parts.json crest (150,226,702,372); UI17-1 top of box (48,48,750,632)",
+   "exists": "exists, patched by the pilot"
+  },
+  {
+   "id": "seal",
+   "family": "seals",
+   "what": "Round crimson wax seal, blank face. Carries the level number, a card mark or a star by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD level badge, level-up cards, evolved card, headers",
+   "drawn_pt": {
+    "upright_phone": "28 to 44",
+    "sideways_phone": "28 to 44",
+    "ipad": "32 to 56",
+    "computer_px": "36 to 64"
+   },
+   "size_label": "MEASURED by eye on UI56-1 take 2 and UI58, plus or minus 20%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "seal",
+     "paint_px": [
+      320,
+      320
+     ],
+     "plain_centre": "blank face at least 160 px across",
+     "sheet": "K10"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "UI17-1 level pill box (1415,130,1620,186), left end",
+   "exists": "only with a number or star on it"
+  },
+  {
+   "id": "divider",
+   "family": "panels",
+   "what": "Thin gold rule with a small diamond ornament in the middle.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Level detail, Settings, cards, Victory, Defeat",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 18",
+    "sideways_phone": "up to 400 x 18",
+    "ipad": "up to 480 x 20",
+    "computer_px": "up to 640 x 24"
+   },
+   "size_label": "upright MEASURED by the pilot (534 x 40 px source); the rest PROPOSAL",
+   "stretch": "three-slice with a fixed middle (ornament fixed, the two lines stretch)",
+   "pieces": [
+    {
+     "piece": "divider",
+     "paint_px": [
+      1100,
+      100
+     ],
+     "plain_centre": "ornament 170 px; a plain line run of at least 420 px each side",
+     "sheet": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json divider (160,462,694,502)",
+   "exists": "exists (pilot cut, rough edges)"
+  },
+  {
+   "id": "header.plate",
+   "family": "panels",
+   "what": "Title plate behind a screen's name (LEVEL UP, TREASURE, EVOLUTION). Ornate ends, plain middle.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Chest, Evolution and Fusion, Victory, Defeat, Revive",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 56",
+    "sideways_phone": "up to 360 x 48",
+    "ipad": "up to 480 x 72",
+    "computer_px": "up to 560 x 88"
+   },
+   "size_label": "MEASURED by eye on UI58 and UI59-3_m1, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "plate",
+     "paint_px": [
+      1100,
+      340
+     ],
+     "plain_centre": "end caps 180 px; plain centre 740 px",
+     "sheet": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI59-3_m1 (EVOLUTION plate); UI58-1_m1",
+   "exists": "only with words"
+  },
+  {
+   "id": "header.bar",
+   "family": "panels",
+   "what": "Full-width strip across the top of a menu screen; holds Back, the name and the coin pill.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Store, Outfitter (Upgrades, Loadout, Stable), Codex, Settings, World map, Land view",
+   "drawn_pt": {
+    "upright_phone": "393 x 56",
+    "sideways_phone": "852 x 44",
+    "ipad": "1024 x 64",
+    "computer_px": "1920 x 72"
+   },
+   "size_label": "PROPOSAL (height MEASURED by eye on UI75-3_m2 and UI75-1_m1)",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "bar",
+     "paint_px": [
+      1400,
+      340
+     ],
+     "plain_centre": "end caps 120 px; plain centre 1160 px",
+     "sheet": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI75-1_m1 top strip; UI75-3_m2",
+   "exists": "only with words"
+  },
+  {
+   "id": "section.strip",
+   "family": "panels",
+   "what": "Short heading strip inside a list. Two looks: dark iron and gold.",
+   "states": [
+    {
+     "state": "iron",
+     "how": "painted"
+    },
+    {
+     "state": "gold",
+     "how": "painted"
+    }
+   ],
+   "screens": "Victory (GOLD, Damage by weapon), Store (Found weapons), Level detail, Settings groups, Codex",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 32",
+    "sideways_phone": "up to 400 x 28",
+    "ipad": "up to 480 x 36",
+    "computer_px": "up to 560 x 40"
+   },
+   "size_label": "MEASURED by eye on UI62-1 and UI75-1_m1, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "iron",
+     "paint_px": [
+      900,
+      200
+     ],
+     "plain_centre": "plain centre 700 px",
+     "sheet": "K03"
+    },
+    {
+     "piece": "gold",
+     "paint_px": [
+      900,
+      200
+     ],
+     "plain_centre": "plain centre 700 px",
+     "sheet": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI62-1 (GOLD header, Damage by weapon); UI75-1_m1 (Found weapons)",
+   "exists": "only with words"
+  },
+  {
+   "id": "tooltip",
+   "family": "pills",
+   "what": "Small dark plate with a pointer, for lock tips and control help.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "World map lock tip, Stable lock tip, Store locked card, Settings help",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 44 to 96",
+    "sideways_phone": "up to 329 x 44 to 96",
+    "ipad": "up to 360 x 44 to 96",
+    "computer_px": "up to 420 x 48 to 110"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "plate nine-slice; pointer is a fixed piece placed by code on any side",
+   "pieces": [
+    {
+     "piece": "plate",
+     "paint_px": [
+      760,
+      320
+     ],
+     "plain_centre": "corner 70 px; plain centre 620 px",
+     "sheet": "K11"
+    },
+    {
+     "piece": "pointer",
+     "paint_px": [
+      170,
+      120
+     ],
+     "plain_centre": "none",
+     "sheet": "K11"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI70 lock plate (entry UI70-2 asks for a dark-iron UI17-1 lock plate); UI76-1_m1 lock tip",
+   "exists": "only with words; drawn with hanging chains on computer and as a bottom panel on the phone"
+  },
+  {
+   "id": "button.gold",
+   "family": "buttons",
+   "what": "Main action plate: gold face, iron rim, rivets at the ends.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "every screen with a main action: Resume, Collect, Continue, Next level, Start, Buy, Ride out, Rise again, Take over, Play",
+   "drawn_pt": {
+    "upright_phone": "120 to 361 x 56",
+    "sideways_phone": "120 to 272 x 52",
+    "ipad": "120 or more x 56",
+    "computer_px": "160 or more x 56"
+   },
+   "size_label": "STATED LR223 (56 pt upright and iPad, 52 pt sideways, 120 pt wide or more); Buy 361 x 56 and 272 x 56 STATED SCREENS-menus line 541. Computer PROPOSAL. A two-line version (Level select) up to 72 high: MEASURED by eye.",
+   "stretch": "nine-slice (caps fixed, centre stretches, height may grow)",
+   "pieces": [
+    {
+     "piece": "normal",
+     "paint_px": [
+      1200,
+      340
+     ],
+     "plain_centre": "end caps 100 px; plain centre 1000 px",
+     "sheet": "K13"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (157,361,650,468); Round 5 UI47-1 for focused, disabled, locked",
+   "exists": "only with words; the pilot cut clean end caps"
+  },
+  {
+   "id": "button.iron",
+   "family": "buttons",
+   "what": "Second action plate: dark iron face, thin gold line.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Pause (Restart, Settings, Quit), Skip, Not now, Fall, Abandon run, Back, footer buttons, Redraw",
+   "drawn_pt": {
+    "upright_phone": "120 to 361 x 52",
+    "sideways_phone": "120 to 272 x 52",
+    "ipad": "120 or more x 52",
+    "computer_px": "160 or more x 52"
+   },
+   "size_label": "STATED LR223; computer PROPOSAL",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "normal",
+     "paint_px": [
+      1200,
+      320
+     ],
+     "plain_centre": "end caps 90 px; plain centre 1020 px",
+     "sheet": "K13"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (182,488,622,572); pilot btn_iron (436,1651,776,1757)",
+   "exists": "only with words"
+  },
+  {
+   "id": "button.danger",
+   "family": "buttons",
+   "what": "Destroying action plate: orange-red face.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "armed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings Save (Delete save, both steps)",
+   "drawn_pt": {
+    "upright_phone": "120 to 329 x 52",
+    "sideways_phone": "120 to 272 x 52",
+    "ipad": "120 or more x 52",
+    "computer_px": "160 or more x 52"
+   },
+   "size_label": "STATED LR223 (secondary size); computer PROPOSAL",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "normal",
+     "paint_px": [
+      1000,
+      320
+     ],
+     "plain_centre": "end caps 90 px; plain centre 820 px",
+     "sheet": "K10"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI69-3_m6_c take 2 (DELETE SAVE)",
+   "exists": "only with words"
+  },
+  {
+   "id": "button.small",
+   "family": "buttons",
+   "what": "Small plate for actions inside a row or banner. Two looks: iron and gold. No rivets.",
+   "states": [
+    {
+     "state": "iron",
+     "how": "painted"
+    },
+    {
+     "state": "gold",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "used up",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Level-up tools (Reroll, Hold, Banish), Chest Redraw and Skip, Loadout small Buy, Refund, Retry save, Export code, Reset to defaults",
+   "drawn_pt": {
+    "upright_phone": "64 to 170 x 36, touch 48 high",
+    "sideways_phone": "64 to 170 x 36, touch 48 high",
+    "ipad": "64 to 200 x 40, touch 48 high",
+    "computer_px": "72 to 220 x 40"
+   },
+   "size_label": "STATED LR223 for the 48 pt touch space; the drawn 36 to 40 is PROPOSAL (MEASURED by eye on UI58 and UI69-2_m6 take 2)",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "iron",
+     "paint_px": [
+      700,
+      230
+     ],
+     "plain_centre": "plain centre 520 px",
+     "sheet": "K14"
+    },
+    {
+     "piece": "gold",
+     "paint_px": [
+      700,
+      230
+     ],
+     "plain_centre": "plain centre 520 px",
+     "sheet": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI58-3_m1 tool row; UI69-2_m6 take 2 banner buttons; Round 5 UI22-1 Redraw",
+   "exists": "only with words and icons"
+  },
+  {
+   "id": "button.iconbox",
+   "family": "buttons",
+   "what": "Square iron box with a gold line and cut corners; holds one icon (Pause, gear, back arrow, close, info).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD Pause, Main menu gear, Back on every menu, close and info on panels",
+   "drawn_pt": {
+    "upright_phone": "48 x 48 Pause; others drawn 40, touch 48 x 48",
+    "sideways_phone": "48 x 48; others drawn 40",
+    "ipad": "48 x 48; others drawn 44",
+    "computer_px": "64 x 64 Pause; others 44"
+   },
+   "size_label": "STATED LR223 (Pause 48 x 48; small controls drawn smaller with 48 x 48 touch). Computer MEASURED by eye.",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "normal",
+     "paint_px": [
+      340,
+      340
+     ],
+     "plain_centre": "corner 70 px; plain centre 200 px",
+     "sheet": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json pause_box (731,50,841,156) on the HUD source; Round 6 UI68-3_m1_c gear box",
+   "exists": "only with a glyph (pilot patched one)"
+  },
+  {
+   "id": "tab",
+   "family": "buttons",
+   "what": "Tab plate. Unselected is dark iron; selected is gold-faced.",
+   "states": [
+    {
+     "state": "unselected",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Pause, Store (six), Settings groups, Outfitter, Codex",
+   "drawn_pt": {
+    "upright_phone": "88 or more x 52 (Store fixture 115 x 48)",
+    "sideways_phone": "88 or more x 52 (Store row 48 high)",
+    "ipad": "88 or more x 52",
+    "computer_px": "120 or more x 52"
+   },
+   "size_label": "STATED LR223 (52 high, 88 wide). The Store fixture 115 x 48 is STATED in SCREENS-menus line 541 and is under LR223: see Gaps. Computer PROPOSAL.",
+   "stretch": "three-slice (height fixed per shape, scaled whole)",
+   "pieces": [
+    {
+     "piece": "unselected",
+     "paint_px": [
+      900,
+      320
+     ],
+     "plain_centre": "plain centre 700 px",
+     "sheet": "K15"
+    },
+    {
+     "piece": "selected",
+     "paint_px": [
+      900,
+      320
+     ],
+     "plain_centre": "plain centre 700 px",
+     "sheet": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json tab_selected (106,660,426,737) and tab_unselected (440,658,756,737)",
+   "exists": "only with words"
+  },
+  {
+   "id": "chip",
+   "family": "buttons",
+   "what": "Small pill button for filters and sub-tabs.",
+   "states": [
+    {
+     "state": "unselected",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Codex (land filters, sub-tabs), Store sub-filters",
+   "drawn_pt": {
+    "upright_phone": "56 or more x 32, touch 48 high",
+    "sideways_phone": "56 or more x 32",
+    "ipad": "64 or more x 36",
+    "computer_px": "72 or more x 36"
+   },
+   "size_label": "PROPOSAL (MEASURED by eye on UI78-1_m1)",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "unselected",
+     "paint_px": [
+      620,
+      200
+     ],
+     "plain_centre": "plain centre 440 px",
+     "sheet": "K14"
+    },
+    {
+     "piece": "selected",
+     "paint_px": [
+      620,
+      200
+     ],
+     "plain_centre": "plain centre 440 px",
+     "sheet": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI78-1_m1 filter row; UI79-1_m1 sub-tabs",
+   "exists": "only with words"
+  },
+  {
+   "id": "bar.health.track",
+   "family": "bars",
+   "what": "Health bar frame: iron with pointed ends and a dark well. No fill, no numbers.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD, Pause, Defeat",
+   "drawn_pt": {
+    "upright_phone": "about 120 x 20",
+    "sideways_phone": "about 130 x 20",
+    "ipad": "about 200 x 26",
+    "computer_px": "about 300 x 34"
+   },
+   "size_label": "MEASURED by eye, plus or minus 20%. STATED: level badge and health span x 15 to 504 of 1179 px (SCREENS-run Screen 3).",
+   "stretch": "three-slice; the fill is masked to the well by code",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      1000,
+      180
+     ],
+     "plain_centre": "end caps 110 px; plain centre 780 px",
+     "sheet": "K16"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (785,45,1625,118)",
+   "exists": "only with fill and numbers"
+  },
+  {
+   "id": "bar.fill.red",
+   "family": "bars",
+   "what": "Red fill strip with a soft gloss line and a bright leading edge. One strip serves health, boss and best-lord bars.",
+   "states": [
+    {
+     "state": "full",
+     "how": "painted"
+    },
+    {
+     "state": "lag ghost",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "low pulse",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD health, boss bar and every variant, Defeat snapshot, Level detail best-lord bar",
+   "drawn_pt": {
+    "upright_phone": "cut to the well",
+    "sideways_phone": "cut to the well",
+    "ipad": "cut to the well",
+    "computer_px": "cut to the well"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "three-slice sideways (body stretches, leading edge fixed); amount set by code",
+   "pieces": [
+    {
+     "piece": "fill",
+     "paint_px": [
+      900,
+      110
+     ],
+     "plain_centre": "plain run 760 px; leading edge 60 px",
+     "sheet": "K10"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "UI17-1 inside box (785,45,1625,118)",
+   "exists": "only inside a frame"
+  },
+  {
+   "id": "bar.xp.track",
+   "family": "bars",
+   "what": "Experience bar frame: thin iron channel with a diamond at each end.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD",
+   "drawn_pt": {
+    "upright_phone": "386 x 12",
+    "sideways_phone": "about 836 x 12",
+    "ipad": "about 1008 x 14",
+    "computer_px": "about 1900 x 16"
+   },
+   "size_label": "upright STATED (x 10 to 1168 of 1179 px, about 35 px high, SCREENS-run Screen 3); the rest PROPOSAL from the same rule",
+   "stretch": "three-slice; on the wide shapes the plain channel stretches up to 2.2 times (it is a plain line, so nothing is tiled)",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      1400,
+      150
+     ],
+     "plain_centre": "end caps 120 px; plain centre 1160 px",
+     "sheet": "K16"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (785,140,1420,175); Round 6 UI56-1 take 2 top edge",
+   "exists": "only with fill"
+  },
+  {
+   "id": "bar.fill.cyan",
+   "family": "bars",
+   "what": "Cyan experience fill strip.",
+   "states": [
+    {
+     "state": "full",
+     "how": "painted"
+    },
+    {
+     "state": "gain flash",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD",
+   "drawn_pt": {
+    "upright_phone": "cut to the channel",
+    "sideways_phone": "cut to the channel",
+    "ipad": "cut to the channel",
+    "computer_px": "cut to the channel"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "three-slice sideways; amount by code",
+   "pieces": [
+    {
+     "piece": "fill",
+     "paint_px": [
+      900,
+      90
+     ],
+     "plain_centre": "plain run 780 px",
+     "sheet": "K16"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 inside box (785,140,1420,175)",
+   "exists": "only inside a frame"
+  },
+  {
+   "id": "bar.boss.track",
+   "family": "bars",
+   "what": "Boss bar frame: heavier iron and gold, blunt end caps, dark well. No notches, no fill.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss fight, Defeat snapshot",
+   "drawn_pt": {
+    "upright_phone": "225 x 16",
+    "sideways_phone": "about 300 x 16",
+    "ipad": "about 420 x 20",
+    "computer_px": "about 760 x 26"
+   },
+   "size_label": "width STATED (674 of 1179 px, SCREENS-run Screen 3); heights and other shapes MEASURED by eye, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      1300,
+      200
+     ],
+     "plain_centre": "end caps 130 px; plain centre 1040 px",
+     "sheet": "K16"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (boss bar); UI57-1_m2 (plain bar)",
+   "exists": "only with fill, notches and a name"
+  },
+  {
+   "id": "bar.boss.notch",
+   "family": "bars",
+   "what": "Gold tick that straddles the boss bar at a phase mark. Code places it at 2/3 and 1/3.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD lord fight, Defeat snapshot, Level detail best-lord bar",
+   "drawn_pt": {
+    "upright_phone": "about 4 x 22",
+    "sideways_phone": "about 4 x 22",
+    "ipad": "about 5 x 26",
+    "computer_px": "about 6 x 34"
+   },
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "notch",
+     "paint_px": [
+      150,
+      280
+     ],
+     "plain_centre": "none",
+     "sheet": "K16"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2; UI83-1_m2",
+   "exists": "only on a filled bar"
+  },
+  {
+   "id": "bar.boss.dread",
+   "family": "bars",
+   "what": "Second outer band for a Dread boss: wider frame with riveted end blocks, empty window for the plain bar.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Dread boss fight",
+   "drawn_pt": {
+    "upright_phone": "about 241 x 28",
+    "sideways_phone": "about 316 x 28",
+    "ipad": "about 440 x 34",
+    "computer_px": "about 790 x 44"
+   },
+   "size_label": "MEASURED by eye on UI57-1_m3, plus or minus 20%",
+   "stretch": "three-slice, hollow",
+   "pieces": [
+    {
+     "piece": "band",
+     "paint_px": [
+      1300,
+      290
+     ],
+     "plain_centre": "end blocks 150 px; plain run 1000 px; window is key colour",
+     "sheet": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m3 (Dread bar)",
+   "exists": "only around a filled bar"
+  },
+  {
+   "id": "bar.boss.twin",
+   "family": "bars",
+   "what": "Gold diamond divider for the middle of a Twin bar.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Twin boss fight",
+   "drawn_pt": {
+    "upright_phone": "about 14 x 24",
+    "sideways_phone": "about 14 x 24",
+    "ipad": "about 18 x 30",
+    "computer_px": "about 24 x 40"
+   },
+   "size_label": "MEASURED by eye on UI57-1_m7, plus or minus 30%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "divider",
+     "paint_px": [
+      230,
+      290
+     ],
+     "plain_centre": "none",
+     "sheet": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m7 (Twin bar)",
+   "exists": "only on a filled bar"
+  },
+  {
+   "id": "bar.escape.track",
+   "family": "bars",
+   "what": "Thin Runner escape bar frame: gold line channel with small diamond ends.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Runner fight",
+   "drawn_pt": {
+    "upright_phone": "225 x 8",
+    "sideways_phone": "about 300 x 8",
+    "ipad": "about 420 x 10",
+    "computer_px": "about 760 x 12"
+   },
+   "size_label": "MEASURED by eye on UI57-1_m4, plus or minus 30%; width follows the boss bar (STATED)",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      1100,
+      140
+     ],
+     "plain_centre": "end caps 90 px; plain centre 920 px",
+     "sheet": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m4 (escape bar)",
+   "exists": "only with fill"
+  },
+  {
+   "id": "bar.fill.gold",
+   "family": "bars",
+   "what": "Gold fill strip. One strip serves the escape bar, progress bars and sliders.",
+   "states": [
+    {
+     "state": "full",
+     "how": "painted"
+    },
+    {
+     "state": "paused stripes",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD Runner fight, Achievements, Settings sliders, Level detail",
+   "drawn_pt": {
+    "upright_phone": "cut to the channel",
+    "sideways_phone": "cut to the channel",
+    "ipad": "cut to the channel",
+    "computer_px": "cut to the channel"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "three-slice sideways; amount by code",
+   "pieces": [
+    {
+     "piece": "fill",
+     "paint_px": [
+      900,
+      90
+     ],
+     "plain_centre": "plain run 780 px",
+     "sheet": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m4; UI69-2_m6 take 2 slider",
+   "exists": "only inside a frame"
+  },
+  {
+   "id": "bar.groove.track",
+   "family": "bars",
+   "what": "Plain rounded groove: the track for sliders and progress bars.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings sliders, Achievements progress, Level detail",
+   "drawn_pt": {
+    "upright_phone": "up to 240 x 10",
+    "sideways_phone": "up to 240 x 10",
+    "ipad": "up to 320 x 12",
+    "computer_px": "up to 400 x 12"
+   },
+   "size_label": "PROPOSAL (MEASURED by eye on UI69-2_m6 take 2 and UI79-1_m1)",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      900,
+      140
+     ],
+     "plain_centre": "end caps 70 px; plain centre 760 px",
+     "sheet": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (slider); UI79-1_m1 (progress)",
+   "exists": "only with fill and knob"
+  },
+  {
+   "id": "timer.flourish",
+   "family": "bars",
+   "what": "Small gold sparkle that sits each side of the run clock on computer. Painted once, mirrored by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD (computer, and iPad if room)",
+   "drawn_pt": {
+    "upright_phone": "not used",
+    "sideways_phone": "not used",
+    "ipad": "about 22 x 14",
+    "computer_px": "about 44 x 26"
+   },
+   "size_label": "MEASURED by eye on UI65-1_m3, plus or minus 30%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "flourish",
+     "paint_px": [
+      340,
+      200
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI65-1_m3 beside 07:42",
+   "exists": "only beside numbers"
+  },
+  {
+   "id": "pips",
+   "family": "bars",
+   "what": "Small marks that count: rank diamond, rank star, stage dot. Each as filled and empty.",
+   "states": [
+    {
+     "state": "diamond filled",
+     "how": "painted"
+    },
+    {
+     "state": "diamond empty",
+     "how": "painted"
+    },
+    {
+     "state": "star filled",
+     "how": "painted"
+    },
+    {
+     "state": "star empty",
+     "how": "painted"
+    },
+    {
+     "state": "dot filled",
+     "how": "painted"
+    },
+    {
+     "state": "dot empty",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up cards, HUD slots, Pause, Upgrades rows, Stable mutation rows, Chest tiles",
+   "drawn_pt": {
+    "upright_phone": "6 to 10",
+    "sideways_phone": "6 to 10",
+    "ipad": "8 to 12",
+    "computer_px": "10 to 16"
+   },
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "stretch": "fixed pieces",
+   "pieces": [
+    {
+     "piece": "diamond_filled",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    },
+    {
+     "piece": "diamond_empty",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    },
+    {
+     "piece": "star_filled",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    },
+    {
+     "piece": "star_empty",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    },
+    {
+     "piece": "dot_filled",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    },
+    {
+     "piece": "dot_empty",
+     "paint_px": [
+      180,
+      180
+     ],
+     "plain_centre": "none",
+     "sheet": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json pip (304,838,333,868); Round 6 UI58 (diamonds); UI76-1_m1 (dots)",
+   "exists": "exists small (pilot cut, rough)"
+  },
+  {
+   "id": "knob.round",
+   "family": "controls",
+   "what": "Round gold knob. One knob serves the slider and the toggle.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings",
+   "drawn_pt": {
+    "upright_phone": "28, touch 48 x 48",
+    "sideways_phone": "28, touch 48 x 48",
+    "ipad": "32, touch 48 x 48",
+    "computer_px": "32"
+   },
+   "size_label": "PROPOSAL; touch space STATED LR223",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "knob",
+     "paint_px": [
+      280,
+      280
+     ],
+     "plain_centre": "none",
+     "sheet": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (slider knob, toggle knob)",
+   "exists": "exists only on a full slider and an On toggle"
+  },
+  {
+   "id": "toggle.track",
+   "family": "controls",
+   "what": "Toggle pill, blank. Off is dark iron; on is gold-faced. The word On or Off is set by code beside it.",
+   "states": [
+    {
+     "state": "off",
+     "how": "painted"
+    },
+    {
+     "state": "on",
+     "how": "painted"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings (10 on-off rows)",
+   "drawn_pt": {
+    "upright_phone": "60 x 32 inside a row 52 or more high",
+    "sideways_phone": "60 x 32",
+    "ipad": "64 x 34",
+    "computer_px": "64 x 34"
+   },
+   "size_label": "PROPOSAL. The picture draws it about 44 x 20 pt (MEASURED by eye on UI69-3_m6_c take 2), with the word inside.",
+   "stretch": "fixed pieces",
+   "pieces": [
+    {
+     "piece": "off",
+     "paint_px": [
+      460,
+      250
+     ],
+     "plain_centre": "none",
+     "sheet": "K18"
+    },
+    {
+     "piece": "on",
+     "paint_px": [
+      460,
+      250
+     ],
+     "plain_centre": "none",
+     "sheet": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 and UI69-3_m6_c take 2 (On only)",
+   "exists": "On exists with a word inside; Off has never been drawn"
+  },
+  {
+   "id": "stepper.plate",
+   "family": "controls",
+   "what": "Value plate for a stepper: iron plate with room for an arrow at each end. Arrows are icons.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "arrow pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "arrow at end",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings (12 choice rows), Remap keys",
+   "drawn_pt": {
+    "upright_phone": "150 to 220 x 40; each arrow touch 48 x 48",
+    "sideways_phone": "150 to 220 x 40",
+    "ipad": "180 to 260 x 44",
+    "computer_px": "180 to 280 x 44"
+   },
+   "size_label": "PROPOSAL (MEASURED by eye on UI69-2_m6 take 2); arrow touch space STATED LR223",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "plate",
+     "paint_px": [
+      800,
+      260
+     ],
+     "plain_centre": "plain centre 560 px",
+     "sheet": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (Text size row)",
+   "exists": "only with arrows and a value"
+  },
+  {
+   "id": "scroll",
+   "family": "controls",
+   "what": "Scroll bar: thin dark track and a gold thumb. No arrow caps.",
+   "states": [
+    {
+     "state": "track",
+     "how": "painted"
+    },
+    {
+     "state": "thumb",
+     "how": "painted"
+    },
+    {
+     "state": "thumb held",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings, Store, Outfitter, Codex, Level detail, Victory damage list, Pause list",
+   "drawn_pt": {
+    "upright_phone": "6 wide (not grabbed: the list is dragged)",
+    "sideways_phone": "6 wide",
+    "ipad": "8 wide",
+    "computer_px": "12 wide, grab 16"
+   },
+   "size_label": "PROPOSAL (MEASURED by eye on UI69 and UI75-1_m1)",
+   "stretch": "three-slice, upright",
+   "pieces": [
+    {
+     "piece": "track",
+     "paint_px": [
+      120,
+      900
+     ],
+     "plain_centre": "plain run 760 px",
+     "sheet": "K27"
+    },
+    {
+     "piece": "thumb",
+     "paint_px": [
+      120,
+      520
+     ],
+     "plain_centre": "plain run 380 px",
+     "sheet": "K27"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (no caps); UI75-1_m1 (with arrow caps)",
+   "exists": "exists; two looks disagree (see Gaps)"
+  },
+  {
+   "id": "field.text",
+   "family": "controls",
+   "what": "Text box: sunk dark well with a thin gold line.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "error",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings Save (Import paste box, Export code box)",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 52 to 160",
+    "sideways_phone": "up to 400 x 52 to 120",
+    "ipad": "up to 480 x 52 to 200",
+    "computer_px": "up to 560 x 52 to 200"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "field",
+     "paint_px": [
+      900,
+      320
+     ],
+     "plain_centre": "corner 50 px; plain centre 780 x 200 px",
+     "sheet": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-3_m7 (import code box); Round 5 UI34-1 m2",
+   "exists": "only with text"
+  },
+  {
+   "id": "pill.dark",
+   "family": "pills",
+   "what": "Dark pill with a gold line: holds an icon and a number or a short count.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD gold and kills, Main menu coins, Store balance, Level-up 1 of 3, World map 3/10, Codex counts, Chest +150",
+   "drawn_pt": {
+    "upright_phone": "61 to 120 x 28",
+    "sideways_phone": "61 to 120 x 28",
+    "ipad": "up to 140 x 32",
+    "computer_px": "up to 200 x 40"
+   },
+   "size_label": "widths STATED (gold pill 214 px, kill pill 184 px of 1179, SCREENS-run Screen 3); heights MEASURED by eye",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "pill",
+     "paint_px": [
+      760,
+      230
+     ],
+     "plain_centre": "end caps 110 px; plain centre 540 px",
+     "sheet": "K11"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (1150,780,1388,865)",
+   "exists": "only with a coin and number"
+  },
+  {
+   "id": "badge",
+   "family": "pills",
+   "what": "Small label tab on a card. Two looks: dark iron (Weapon, Relic) and gold (New, Mutation, Evolve Ready, Found, Supplies, Evolution, Fusion, Equipped, Owned).",
+   "states": [
+    {
+     "state": "iron",
+     "how": "painted"
+    },
+    {
+     "state": "gold",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Chest, Evolution choice, Store, Stable, Loadout, Main menu (New)",
+   "drawn_pt": {
+    "upright_phone": "44 to 120 x 20",
+    "sideways_phone": "44 to 120 x 20",
+    "ipad": "52 to 140 x 24",
+    "computer_px": "56 to 160 x 28"
+   },
+   "size_label": "MEASURED by eye on UI58, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "iron",
+     "paint_px": [
+      560,
+      190
+     ],
+     "plain_centre": "plain centre 400 px",
+     "sheet": "K11"
+    },
+    {
+     "piece": "gold",
+     "paint_px": [
+      560,
+      190
+     ],
+     "plain_centre": "plain centre 400 px",
+     "sheet": "K11"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 parchment card tab inside (790,490,1110,880); Round 6 UI58-1_m1",
+   "exists": "only with words"
+  },
+  {
+   "id": "ribbon.red",
+   "family": "ribbons",
+   "what": "Red cloth ribbon with forked tails, for the line under a big title.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Victory, Title (if used), Credits",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 40",
+    "sideways_phone": "up to 420 x 36",
+    "ipad": "up to 520 x 52",
+    "computer_px": "up to 600 x 64"
+   },
+   "size_label": "MEASURED by eye on UI62-1, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "ribbon",
+     "paint_px": [
+      1300,
+      280
+     ],
+     "plain_centre": "tails 190 px each; plain centre 920 px",
+     "sheet": "K19"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI62-1 under the title",
+   "exists": "only with words"
+  },
+  {
+   "id": "plate.pointed",
+   "family": "pills",
+   "what": "Name plate with pointed ends: boss name, phase tag, item name, One health for both.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss fight, Chest tiles, Store item name, Stable name, Evolution",
+   "drawn_pt": {
+    "upright_phone": "117 to 225 x 26; phase tag about 100 x 20",
+    "sideways_phone": "117 to 300 x 26",
+    "ipad": "up to 420 x 30",
+    "computer_px": "up to 760 x 36"
+   },
+   "size_label": "widths STATED (351 px growing to 674 px of 1179, SCREENS-run Screen 3); heights MEASURED by eye",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "plate",
+     "paint_px": [
+      1100,
+      240
+     ],
+     "plain_centre": "pointed caps 130 px; plain centre 840 px",
+     "sheet": "K12"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (boss name plate, Phase 1 of 3 tag); UI17-1 box (1415,130,1620,186)",
+   "exists": "only with words"
+  },
+  {
+   "id": "ribbon.caption",
+   "family": "ribbons",
+   "what": "Iron ribbon with gold trim and light text room, one or two lines. The game's only passing notice.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Teaching captions, Found-weapon banner, Level clear, boss got away, chest guide plate, Storage notice, helper lines",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 36 to 64",
+    "sideways_phone": "up to 520 x 36 to 52",
+    "ipad": "up to 560 x 44 to 72",
+    "computer_px": "up to 720 x 48 to 80"
+   },
+   "size_label": "PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "ribbon",
+     "paint_px": [
+      1300,
+      300
+     ],
+     "plain_centre": "corner 80 px; plain centre 1140 px",
+     "sheet": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI86-3_m2 (Hits can leave pools...); UI64-1_m2 found banner; UI85-3_m1_c",
+   "exists": "only with words"
+  },
+  {
+   "id": "banner.danger",
+   "family": "ribbons",
+   "what": "Boss warning banner: danger-red plate with chevron ends. Also the Escaping plate.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss warning (Boss, Giant, Dread boss, Runner, Lord), Runner Escaping",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 64",
+    "sideways_phone": "up to 520 x 56",
+    "ipad": "up to 600 x 76",
+    "computer_px": "up to 800 x 96"
+   },
+   "size_label": "MEASURED by eye on Round 5 UI29-3 and UI57-1_m6, plus or minus 20%",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "banner",
+     "paint_px": [
+      1300,
+      320
+     ],
+     "plain_centre": "chevron caps 170 px; plain centre 960 px",
+     "sheet": "K19"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 5 UI29-3 (GIANT BOAR RAIDER); Round 6 UI57-1_m6 (Escaping)",
+   "exists": "only with words"
+  },
+  {
+   "id": "plaque.land",
+   "family": "pills",
+   "what": "Land name plaque on the world map.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "selected",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "World map (8 lands)",
+   "drawn_pt": {
+    "upright_phone": "120 or more x 48",
+    "sideways_phone": "120 or more x 48",
+    "ipad": "140 or more x 52",
+    "computer_px": "160 or more x 56"
+   },
+   "size_label": "PROPOSAL; 48 pt floor STATED LR223 (tapped row)",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "plaque",
+     "paint_px": [
+      900,
+      300
+     ],
+     "plain_centre": "plain centre 660 px",
+     "sheet": "K11"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI70-1 and UI70-3",
+   "exists": "only with words"
+  },
+  {
+   "id": "frame.ready",
+   "family": "pills",
+   "what": "Gold double frame with a corner star that sits over a slot when its item can evolve.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD slots, Pause, Level-up tray",
+   "drawn_pt": {
+    "upright_phone": "24 to 64, as the slot",
+    "sideways_phone": "24 to 64",
+    "ipad": "28 to 72",
+    "computer_px": "36 to 80"
+   },
+   "size_label": "STATED: on phones Ready is a gold double frame and corner star, the word only on computer and iPad (SCREENS-run Screen 3)",
+   "stretch": "nine-slice, hollow",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      360,
+      360
+     ],
+     "plain_centre": "corner 90 px; centre is key colour",
+     "sheet": "K12"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (slot with Ready)",
+   "exists": "only over a filled slot"
+  },
+  {
+   "id": "bubble.count",
+   "family": "pills",
+   "what": "Small round counter plate (tool charges, a count on an icon).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up tools, Chest Redraw, Main menu",
+   "drawn_pt": {
+    "upright_phone": "18 to 22",
+    "sideways_phone": "18 to 22",
+    "ipad": "22 to 26",
+    "computer_px": "24 to 28"
+   },
+   "size_label": "MEASURED by eye on UI58, plus or minus 30%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "bubble",
+     "paint_px": [
+      230,
+      230
+     ],
+     "plain_centre": "none",
+     "sheet": "K12"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI58-3_m1 tool counters",
+   "exists": "only with a number"
+  },
+  {
+   "id": "card.frame.default",
+   "family": "cards",
+   "what": "The standard level-up card border (the default Card Frame). One border serves the tall card and the wide row card.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "dimmed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "held",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Level-up, Chest (as item card), Pause card view, Codex Armoury",
+   "drawn_pt": {
+    "upright_phone": "361 x 112 to 140 (row card)",
+    "sideways_phone": "about 250 x 300",
+    "ipad": "about 300 x 480",
+    "computer_px": "about 340 x 520"
+   },
+   "size_label": "MEASURED by eye on UI58-3_m1, UI58-4_m1, UI58-1_m1, plus or minus 20%. STATED: all cards wear one frame; kind shows in badges (LR8, SCREENS-run line 81).",
+   "stretch": "nine-slice, hollow; floor.parchment behind",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K06"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (790,490,1110,880)",
+   "exists": "only with art and words"
+  },
+  {
+   "id": "card.frame.dark",
+   "family": "cards",
+   "what": "Dark card and tile border: iron with a gold line. Serves relic cards, choice cards, Store stock cards, chest tiles, mount tiles, Bestiary and Armoury tiles.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "owned",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Level-up (relic), Evolution choice, Store, Chest, Loadout, Stable, Codex",
+   "drawn_pt": {
+    "upright_phone": "any, 96 x 96 or more",
+    "sideways_phone": "any",
+    "ipad": "any",
+    "computer_px": "any"
+   },
+   "size_label": "PROPOSAL",
+   "stretch": "nine-slice, hollow; floor.iron behind",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 100 px; edge runs 520 px; centre is key colour",
+     "sheet": "K07"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (1150,545,1612,705); Round 6 UI75-1_m1 stock card",
+   "exists": "only with art and words"
+  },
+  {
+   "id": "card.frame.gold",
+   "family": "cards",
+   "what": "Gold card border for the one card that leads a screen (Resume card).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Main menu Resume card, Resume panel",
+   "drawn_pt": {
+    "upright_phone": "361 x 96 to 160",
+    "sideways_phone": "up to 400 x 120",
+    "ipad": "up to 520 x 200",
+    "computer_px": "up to 640 x 220"
+   },
+   "size_label": "MEASURED by eye on UI68-3_m1_c and UI82-1_m1_c, plus or minus 20%",
+   "stretch": "nine-slice, hollow",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 110 px; edge runs 500 px; centre is key colour",
+     "sheet": "K07"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI82-1_m1_c; UI68-3_m1_c",
+   "exists": "only with art and words"
+  },
+  {
+   "id": "card.frame.evolved",
+   "family": "cards",
+   "what": "Evolved-form card border: red and gold, ornate, with a socket for the seal. The moving glow is an effect, not this part.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Evolution and Fusion result, Chest (evolved item)",
+   "drawn_pt": {
+    "upright_phone": "about 300 x 360",
+    "sideways_phone": "about 240 x 280",
+    "ipad": "about 340 x 440",
+    "computer_px": "about 380 x 480"
+   },
+   "size_label": "MEASURED by eye on UI59-1_m4, plus or minus 20%",
+   "stretch": "nine-slice, hollow",
+   "pieces": [
+    {
+     "piece": "frame",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 150 px; edge runs 420 px; centre is key colour",
+     "sheet": "K20"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI59-1_m4",
+   "exists": "only with art and words"
+  },
+  {
+   "id": "card.frame.cosmetic",
+   "family": "cards_cosmetic",
+   "what": "The six bought Card Frames (Store tab Card Frames). Same cut as the default frame so any card can wear any of them.",
+   "states": [
+    {
+     "state": "frame 1",
+     "how": "painted"
+    },
+    {
+     "state": "frame 2",
+     "how": "painted"
+    },
+    {
+     "state": "frame 3",
+     "how": "painted"
+    },
+    {
+     "state": "frame 4",
+     "how": "painted"
+    },
+    {
+     "state": "frame 5",
+     "how": "painted"
+    },
+    {
+     "state": "frame 6",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Store (Card Frames tab), Pause card view",
+   "drawn_pt": {
+    "upright_phone": "as card.frame.default",
+    "sideways_phone": "as card.frame.default",
+    "ipad": "as card.frame.default",
+    "computer_px": "as card.frame.default"
+   },
+   "size_label": "STATED: six cosmetic borders (SHEETS-PLAN CO7); their names and colours UNKNOWN (not read)",
+   "stretch": "nine-slice, hollow",
+   "pieces": [
+    {
+     "piece": "frame_1",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K21"
+    },
+    {
+     "piece": "frame_2",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K21"
+    },
+    {
+     "piece": "frame_3",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K22"
+    },
+    {
+     "piece": "frame_4",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K22"
+    },
+    {
+     "piece": "frame_5",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K23"
+    },
+    {
+     "piece": "frame_6",
+     "paint_px": [
+      720,
+      720
+     ],
+     "plain_centre": "corner 120 px; edge runs 480 px; centre is key colour",
+     "sheet": "K23"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 3 CO7 clean sheet (1672 x 941), not opened by me",
+   "exists": "drawn as whole cards on one Round 3 sheet; no blank border exists"
+  },
+  {
+   "id": "slot",
+   "family": "cards",
+   "what": "Item slot: dark square with a thin iron and gold edge, empty.",
+   "states": [
+    {
+     "state": "empty",
+     "how": "painted"
+    },
+    {
+     "state": "filled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "ready",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD (6 + 6), Pause, Level-up tray, Resume trays, Defeat, Victory",
+   "drawn_pt": {
+    "upright_phone": "24 HUD; up to 64 in Pause",
+    "sideways_phone": "24 HUD; up to 56",
+    "ipad": "28 HUD; up to 72",
+    "computer_px": "36 HUD; up to 80"
+   },
+   "size_label": "HUD 24 pt STATED (about 73 px of 1179, SCREENS-run Screen 3); Pause MEASURED by the pilot (144 x 136 px on an 852 px source)",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "slot",
+     "paint_px": [
+      400,
+      400
+     ],
+     "plain_centre": "corner 60 px; plain centre 280 px",
+     "sheet": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (792,208,910,325); pilot slot (115,783,259,919)",
+   "exists": "only with an item in it (pilot patched one)"
+  },
+  {
+   "id": "well.art",
+   "family": "cards",
+   "what": "Sunk square that holds a card's picture.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up cards, Store cards, Upgrades rows, Achievements rows",
+   "drawn_pt": {
+    "upright_phone": "48 to 96",
+    "sideways_phone": "48 to 96",
+    "ipad": "64 to 140",
+    "computer_px": "64 to 160"
+   },
+   "size_label": "MEASURED by eye on UI58, plus or minus 20%",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "well",
+     "paint_px": [
+      400,
+      400
+     ],
+     "plain_centre": "corner 70 px; plain centre 260 px",
+     "sheet": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI58-3_m1 (dark iron square on each card)",
+   "exists": "only with art"
+  },
+  {
+   "id": "plate.row",
+   "family": "cards",
+   "what": "Row plate for lists: setting row, stat row, damage row, upgrade row, achievement row, boss row.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "disabled",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Settings, Pause, Victory, Defeat, Upgrades, Loadout, Codex, Level detail",
+   "drawn_pt": {
+    "upright_phone": "361 x 52 to 80",
+    "sideways_phone": "up to 500 x 52",
+    "ipad": "up to 640 x 56 to 80",
+    "computer_px": "up to 800 x 56 to 88"
+   },
+   "size_label": "52 pt floor STATED LR223 (tapped row); widths PROPOSAL",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "row",
+     "paint_px": [
+      1200,
+      340
+     ],
+     "plain_centre": "corner 60 px; plain centre 1080 px",
+     "sheet": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json row_plate (90,764,733,936); Round 6 UI69-3_m6_c take 2",
+   "exists": "only with words"
+  },
+  {
+   "id": "plate.stat",
+   "family": "cards",
+   "what": "Stat plate with shaped ends: a short plate that holds an icon and a number.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause stats, Victory stat tiles, Defeat",
+   "drawn_pt": {
+    "upright_phone": "up to 313 x 53",
+    "sideways_phone": "up to 360 x 48",
+    "ipad": "up to 420 x 60",
+    "computer_px": "up to 520 x 72"
+   },
+   "size_label": "upright MEASURED by the pilot (678 x 115 px on an 852 px source); the rest PROPOSAL",
+   "stretch": "nine-slice",
+   "pieces": [
+    {
+     "piece": "plate",
+     "paint_px": [
+      900,
+      340
+     ],
+     "plain_centre": "end caps 110 px; plain centre 680 px",
+     "sheet": "K09"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json stat_plate (88,513,766,628)",
+   "exists": "only with words"
+  },
+  {
+   "id": "ring.medallion",
+   "family": "cards",
+   "what": "Round gold frame, empty: holds the Store preview picture and the achievement medals.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Store preview, Achievements, Stable",
+   "drawn_pt": {
+    "upright_phone": "44 to 160",
+    "sideways_phone": "44 to 140",
+    "ipad": "56 to 220",
+    "computer_px": "56 to 260"
+   },
+   "size_label": "MEASURED by eye on UI75-1_m1 and UI79-1_m1, plus or minus 20%",
+   "stretch": "fixed piece, hollow",
+   "pieces": [
+    {
+     "piece": "ring",
+     "paint_px": [
+      700,
+      700
+     ],
+     "plain_centre": "centre is key colour",
+     "sheet": "K09"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI75-1_m1 preview; UI79-1_m1 medals",
+   "exists": "only with art"
+  },
+  {
+   "id": "node",
+   "family": "map",
+   "what": "Level node on a land view, blank face. Four looks: cleared (red wax), current (gold), open (iron and gold), locked (dark iron).",
+   "states": [
+    {
+     "state": "cleared",
+     "how": "painted"
+    },
+    {
+     "state": "current",
+     "how": "painted"
+    },
+    {
+     "state": "open",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "focused",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "Land view (80 levels over 8 lands)",
+   "drawn_pt": {
+    "upright_phone": "48 to 56",
+    "sideways_phone": "48 to 56",
+    "ipad": "52 to 64",
+    "computer_px": "56 to 72"
+   },
+   "size_label": "48 pt floor STATED LR223; sizes MEASURED by eye on UI71-3_m1_c, plus or minus 20%",
+   "stretch": "fixed pieces; number, tick and padlock are set by code",
+   "pieces": [
+    {
+     "piece": "cleared",
+     "paint_px": [
+      340,
+      340
+     ],
+     "plain_centre": "none",
+     "sheet": "K24"
+    },
+    {
+     "piece": "current",
+     "paint_px": [
+      340,
+      340
+     ],
+     "plain_centre": "none",
+     "sheet": "K24"
+    },
+    {
+     "piece": "open",
+     "paint_px": [
+      340,
+      340
+     ],
+     "plain_centre": "none",
+     "sheet": "K24"
+    },
+    {
+     "piece": "locked",
+     "paint_px": [
+      340,
+      340
+     ],
+     "plain_centre": "none",
+     "sheet": "K24"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI71-1_m2; UI71-3_m1_c; UI81-3_m2_c",
+   "exists": "only with numbers, ticks and padlocks"
+  },
+  {
+   "id": "node.badge",
+   "family": "map",
+   "what": "Small round plate that hangs on a node and holds one mark (found weapon, lord crown, boss).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Land view",
+   "drawn_pt": {
+    "upright_phone": "18 to 22",
+    "sideways_phone": "18 to 22",
+    "ipad": "22 to 26",
+    "computer_px": "24 to 30"
+   },
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "badge",
+     "paint_px": [
+      230,
+      230
+     ],
+     "plain_centre": "none",
+     "sheet": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI71-1_m2 beside the nodes",
+   "exists": "only with a mark"
+  },
+  {
+   "id": "path.dash",
+   "family": "map",
+   "what": "One dash of the dotted road between nodes. Two looks: travelled (gold) and ahead (dark). Code lays dashes along the road.",
+   "states": [
+    {
+     "state": "travelled",
+     "how": "painted"
+    },
+    {
+     "state": "ahead",
+     "how": "painted"
+    }
+   ],
+   "screens": "Land view",
+   "drawn_pt": {
+    "upright_phone": "about 10 x 4 each",
+    "sideways_phone": "about 10 x 4 each",
+    "ipad": "about 10 x 4 each",
+    "computer_px": "about 14 x 5 each"
+   },
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "stretch": "fixed pieces, repeated along a curve by code",
+   "pieces": [
+    {
+     "piece": "travelled",
+     "paint_px": [
+      240,
+      110
+     ],
+     "plain_centre": "none",
+     "sheet": "K03"
+    },
+    {
+     "piece": "ahead",
+     "paint_px": [
+      240,
+      110
+     ],
+     "plain_centre": "none",
+     "sheet": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI71-1_m2 dashed path",
+   "exists": "only painted into the land view"
+  },
+  {
+   "id": "stick.ring",
+   "family": "touch",
+   "what": "Touch steering ring (the base). Iron and gold, see-through in play (opacity by code).",
+   "states": [
+    {
+     "state": "idle",
+     "how": "painted"
+    },
+    {
+     "state": "active",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD on touch (upright phone, sideways phone, iPad)",
+   "drawn_pt": {
+    "upright_phone": "116 / 145 / 174 across (small, medium, large)",
+    "sideways_phone": "116 / 145 / 174",
+    "ipad": "116 / 145 / 174",
+    "computer_px": "not used"
+   },
+   "size_label": "STATED BALANCE-feel section 5 (radius 58.0, 72.4, 86.9 pt; lower 40% of the screen)",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "ring",
+     "paint_px": [
+      920,
+      920
+     ],
+     "plain_centre": "none (1.76 times the largest drawn size: the most one picture holds)",
+     "sheet": "K25"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI59-3_m1 and UI65-1_m3 show a plain red see-through disc",
+   "exists": "exists only as a flat red disc, not in the kit's look"
+  },
+  {
+   "id": "stick.knob",
+   "family": "touch",
+   "what": "Touch steering knob (the thumb).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "held",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "HUD on touch",
+   "drawn_pt": {
+    "upright_phone": "46 / 58 / 70 across",
+    "sideways_phone": "46 / 58 / 70",
+    "ipad": "46 / 58 / 70",
+    "computer_px": "not used"
+   },
+   "size_label": "PROPOSAL (40% of the ring). The plan gives no knob size: UNKNOWN.",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "knob",
+     "paint_px": [
+      440,
+      440
+     ],
+     "plain_centre": "none",
+     "sheet": "K25"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI65-1_m3 (inner circle of the red disc)",
+   "exists": "exists only as a flat red inner circle"
+  },
+  {
+   "id": "cap.round",
+   "family": "glyphs",
+   "what": "Round controller face-button cap, blank. Letter or shape set by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      300,
+      300
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "cap.bumper",
+   "family": "glyphs",
+   "what": "Bumper cap (LB, RB, L1, R1, L, R), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      440,
+      250
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "cap.trigger",
+   "family": "glyphs",
+   "what": "Trigger cap (LT, RT, L2, R2, ZL, ZR), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      320,
+      380
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "cap.small",
+   "family": "glyphs",
+   "what": "Small oval cap (Menu, Options, +), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      320,
+      220
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "cap.stick",
+   "family": "glyphs",
+   "what": "Stick-top cap (left stick, right stick), blank; direction arrows by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      320,
+      320
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "cap.dpad",
+   "family": "glyphs",
+   "what": "D-pad cross, blank; the lit arm is tinted by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      320,
+      320
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "key.square",
+   "family": "glyphs",
+   "what": "Keyboard key cap, square, blank. Letter set by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "fixed piece",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      300,
+      300
+     ],
+     "plain_centre": "none",
+     "sheet": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  },
+  {
+   "id": "key.wide",
+   "family": "glyphs",
+   "what": "Keyboard key cap, wide (Enter, Space, Esc, Tab, PageUp), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code from the painted piece"
+    },
+    {
+     "state": "listening",
+     "how": "by code from the painted piece"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "stretch": "three-slice",
+   "pieces": [
+    {
+     "piece": "cap",
+     "paint_px": [
+      600,
+      300
+     ],
+     "plain_centre": "plain centre 300 px",
+     "sheet": "K27"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn"
+  }
+ ]
+}

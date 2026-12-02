@@ -1,0 +1,10 @@
+A later FINAL line of /root/results_layout_writer, taken 8:40 AM MT, Wed Dec 2 (clock read). The mail as received: `in_results_839am.txt`. His earlier line: `finals/results_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. /root/results_layout_writer, 8:39 AM MT, Wed Dec 2, 2026 (clock read). Two files changed, brought level with the final table (md5 cac3bced, 667 lines, six of `victory`, all `run.result.first_clear_bonus`; MEASURED by me, 8:39 AM MT): victory `RULES.md` d3eea01a; `close/READING.md` 9f174e4f. Ugly part: for that text the 
+The owed files as they stand on the disk, each md5 stated by the writer:
+a986d9c470bd1035d1c5d58da90ab7a9 out/defeat/look/RULES.md (given in full in this mail)
+d3eea01a022929345e3de70b4cab3ee8 out/victory/look/RULES.md (given in full in this mail)
+8303702f161119492a65e60659418084 out/post_revive/look/RULES.md (given in full in this mail)
+a30fe3f5431b52e35864c2bbe973a1b4 out/revive_prompt/look/RULES.md (given in full in this mail)
+e038b21343c80483ca81d766232938eb close/row.md (given in full in this mail)
+08cb3508b733e32beb537b7920ffbdf0 close/edits.json (given in full in this mail)
+9f174e4ff8bdfad37ba06a24bcceecb2 close/READING.md (given in full in this mail)

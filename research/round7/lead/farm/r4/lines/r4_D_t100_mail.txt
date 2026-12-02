@@ -1,0 +1,51 @@
+From /root/render_farm_d, received 6:00 AM MT, Wed Dec 2, 2026 (word for word)
+
+Worker D, job r4, size 100% (t100) done, 6:00 AM MT (clock read). Six files attached. 125% is drawing now.
+
+UGLY PARTS FIRST
+1. MEASURED: one command ended with exit 1, a MISS: `chest --shape ipad` at 100%. Four of its 15 moments have MISS lines; all 15 pictures were still drawn and are in the tars. Lines below, word for word. I did not judge or run it again (it ended with the tool's own last line).
+2. Setup, one thing not in your steps: I renamed job 3's `farm/dk_tree.tar` to `farm/dk_tree_r3.tar` before joining the new one, rather than writing over it.
+3. Counts: MEASURED, every module equals your table at 100% (326 pictures, 326 layouts kept, every layout has its picture, no file drawn under another size's tag). No WARN or LINT lines; all 48 lint lines are plain PASS.
+
+SETUP (MEASURED): all three attachment md5s matched; joined tree tar md5 2c46e67a616e47b3b74dbf709ee8ecc4, 56,412,160 bytes; new tree had no `out` and no `art/cache`; cache moved in from the round 3 tree, 807 files; `md5sum -c --quiet kit_md5.tsv` printed nothing, exit 0 (208 lines); `.git` in tdr_r6 left as it was and still answers (950261). Free disk after the move 13,484 MB, so nothing deleted: the trees of rounds 1, 2 and 3 are kept. Versions unchanged: python 3.14.8, playwright 1.65.2, uharfbuzz 0.57.0, greenlet 3.5.6, fonttools 4.69.1, scipy 1.18.1, numpy 2.5.5, pillow 13.0.0, Chromium folder 1255.
+
+FILES (name, bytes, md5)
+- r4_D_t100_01.tar, 44,349,440, 5e6146e61a3a130546e1f3e17118659d (285 members)
+- r4_D_t100_02.tar, 44,359,680, a1ee96ec6483c6b0f96cac0573679683 (204 members)
+- r4_D_t100_03.tar, 44,564,480, 8c3a82b702da661c985369f278945f33 (210 members)
+- r4_D_t100_04.tar, 44,789,760, 3a5973f4a79a8bb3781d68e8dcb9f6b6 (264 members)
+- r4_D_t100_05.tar, 3,133,440, 5ce6a801ceca62da244a3ce0294635bf (15 members)
+- r4_D_t100_layouts.tar, 8,263,680, cf0cc16cec9098a240709e4f467c1941 (326 members)
+The five picture tars hold 978 members: 326 webp, 326 measures.json, 326 measures.md.
+
+PICTURES DRAWN at 100% (MEASURED)
+| module | upright_phone | sideways_phone | ipad | computer | total | your table |
+|---|---|---|---|---|---|---|
+| chest | 15 | 15 | 15 (exit 1) | 15 | 60 | 60 |
+| delete_save | 2 | 2 | 2 | 2 | 8 | 8 |
+| evolution | 5 | 5 | 5 | 5 | 20 | 20 |
+| land_view | 16 | 10 | 10 | 11 | 47 | 47 |
+| loadout | 6 | 5 | 4 | 4 | 19 | 19 |
+| mount_won | 4 | 4 | 4 | 4 | 16 | 16 |
+| restart_confirm | 2 | 2 | 2 | 2 | 8 | 8 |
+| revive_prompt | 1 | 1 | 1 | 1 | 4 | 4 |
+| store | 15 | 15 | 15 | 15 | 60 | 60 |
+| teach_captions | 7 | 8 | 7 | 10 | 32 | 32 |
+| title | 7 | 7 | 7 | 7 | 28 | 28 |
+| victory | 6 | 6 | 6 | 6 | 24 | 24 |
+Total 326, as expected. No module differs.
+
+EXIT CODES (MEASURED): 47 are 0; one is not 0: chest ipad, exit 1. No command run twice, none killed, no git line in any log. No command with `0 layout file(s)`.
+
+MISS, ERROR, OWED LINES (MEASURED): 5 lines start with MISS, all in `t100/chest__ipad.log`; no ERROR, no OWED.
+- `MISS  chest_summary_redraw_1_ipad  2048x1536 px  3 controls, 23 texts, 17 checks, 30 notes, 7.82 s`
+- `MISS  chest_summary_redraw_0_ipad  2048x1536 px  3 controls, 24 texts, 16 checks, 30 notes, 7.34 s`
+- `MISS  chest_summary_redraw_1_dim_ipad  2048x1536 px  3 controls, 24 texts, 16 checks, 30 notes, 8.35 s`
+- `MISS  chest_summary_one_ipad  2048x1536 px  3 controls, 14 texts, 17 checks, 30 notes, 8.48 s`
+- `MISS: chest, 15 picture(s) in out/chest/, tool exit 1, 130 s`
+Correction to the fourth line as I typed it: the log says `24 notes`, not 30: `MISS  chest_summary_one_ipad  2048x1536 px  3 controls, 14 texts, 17 checks, 24 notes, 8.48 s`.
+Under them the log has 6 indented MISS lines (they start with spaces, so outside your rule; given because they say what missed). Two kinds, word for word:
+- `   MISS  text inside its box: Redraw (1): "Redraw (1)" is 202.7 wide in 201 of room; over by 0.86 sideways, 0 down (1 lines, 1 allowed) (asked no overflow)` (under redraw_1, redraw_1_dim and one; under redraw_0 the same line with `Redraw (0)`)
+- `   MISS  button content clear of its rivets, pt: Redraw (1): left 0.1, right 0.1 (content 202.7 wide; 202.8 between the ends' art, which stops 7.1 and 7.1 in) (asked &gt;= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)` (under redraw_1 and one)
+
+TIME (MEASURED): 5:50 AM to 5:59 AM, 574 s (9.6 minutes); 34.1 pictures per minute. Sum of the commands' own seconds 2,274; longest chest ipad, 131 s.

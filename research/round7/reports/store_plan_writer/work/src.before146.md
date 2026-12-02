@@ -1,0 +1,704 @@
+# Dusk Knight: the stores (stage 2 of the plan)
+
+Written Dec 1, 2026 by store_plan_writer for Project Planner, under the ruling LR513 (`RULING-STORES.md`, points S1 to S24) and its corrections P2C-142 of 11:57 AM MT. Every page named here was read on Dec 1, 2026. Times are Mountain Time.
+
+Labels used in this file:
+
+- HIS: Brandon's own words, quoted exactly.
+- STATED: a page says it. The page is linked by its name. "Read by me" means this file's writer opened the page on Dec 1, 2026. Without those words the claim was taken from a research file of the same day, with the page's own words kept in `claims_used.tsv`.
+- MEASURED: somebody counted or tested it. How is said.
+- UNKNOWN: nobody found it. Where it was looked for is said.
+- PROPOSAL: decided by Project Planner for Brandon. He can turn any of them.
+
+## 1. What this file is
+
+This file is stage 2 of the plan. Stage 1 is the showcase: the browser game and its film. Stage 2 is the same game on the App Store and on Google Play (S1). Two lines of the plan, `PLAN.md` line 101 at the top of the repo and `game-plan/README.md` line 130, left open whether a store release belongs to this project. His words below settle it (P2C-142 a).
+
+His words that made it part of the plan. HIS, Dec 1, 2026, about 10:16 AM MT: "Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan".
+
+What is HIS:
+
+- The stores are part of the plan, after the showcase and its film (the words above).
+- He has no developer account yet. HIS, Dec 1, 2026, about 10:21 AM MT: "No, I do not have paid developer account so I'd have to purchase one."
+- The content so far is free. HIS, Dec 1, 2026, about 10:21 AM MT: "I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route".
+- Nobody pays to play. Ads and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: "I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs".
+- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: "ads are completely optional if they die they don't have to watch it."
+- A pack does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: "I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off."
+- Packs are thought up later. HIS, Dec 1, 2026, about 10:29 AM MT: "after V one is finished and the showcase video has been approved in the Slack channel".
+
+What is PROPOSAL of Project Planner, each one his to turn:
+
+- The route onto phones: a shell round the browser game, measured on real phones before it is relied on, with a way out (S3 to S5).
+- Version 1.0 has no ad code. The extra try by an ad comes in version 1.1 (S7).
+- English only, and the United States and Canada first (S8).
+- The ad button is iron and both ways to rise are shown together (S10).
+- The game does not contact the ad network before the player's first press, and ads are not personalised (S12).
+- There is no ad for gold after a run (S13).
+- A registered company is recommended over his own name (S14). The decision is his.
+- Nothing paid sells gold, strength or a shortcut. Told to him Dec 1, 2026.
+
+Nobody who wrote this file is a lawyer. Where a lawyer is needed, section 7 and section 15 say so.
+
+## 2. The ugly parts first
+
+What can stop the release:
+
+- Who owns the pictures. The pictures were made in a work seat of the organisation "Perplexity AI" ({{H:PX08}}). The terms of that seat give the output to the organisation ({{H:PX04}}). Apple wants the app sent in by the owner of the rights ({{M:gl_521}}). His employer's rule on side projects is UNKNOWN ({{H:PX18}}). Until he has an answer in writing, nothing of stage 2 is bought (S15).
+- The sound. Sound made outside a paid plan can never be used commercially ({{H:EL07}}). Whose account made the sounds, and on which plan, is UNKNOWN ({{H:EL26}}). Sound made the wrong way is made twice.
+- The phone itself. Nothing of Dusk Knight has run on a phone: UNKNOWN until section 5 is done. The maker of Vampire Survivors said its first phone version, built on web technology, was unplayable ({{R:SR30}}), and the game was moved to another engine ({{R:SR31}}). No web built horde game with hundreds of enemies was found in the stores ({{R:SR40}}).
+- A Mac. The iPhone build needs a Mac ({{R:SR05}}). Xcode 27 needs macOS Tahoe 26.6 or later ({{A:B04}}). Apple describes no way to build and sign with no Mac at all ({{A:B08}}). Whether he has such a Mac is UNKNOWN: his to say.
+- Apple's guideline 4.2. Apple names "Websites served in an iOS app" as a common reason for refusal ({{M:apple_webclip}}). Section 10 gives the plan's answer.
+
+What costs weeks:
+
+- Google Play on a personal account: 12 testers, opted in for 14 days in a row, before the game may go public ({{M:g_testers}}). Then a review of about seven days or less ({{M:g_prodreview}}). The account's type cannot be changed later ({{G:A25}}).
+- A company: the state's filing takes about 3 to 5 days ({{M:idaho_time}}). The D-U-N-S number normally takes up to 30 business days ({{M:dnb}}). How long Apple then takes to verify a company is UNKNOWN ({{A:J12}}).
+- The ad network reviews the app only after it is published, typically 2 to 3 days, and ads may be limited meanwhile ({{M:admob}}). This is why the ad is in version 1.1.
+- An engine port, if the measurement fails and the two cheaper answers do not hold. It is a new project in cost and time and is Brandon's decision (S5).
+
+What costs money (every price STATED, read Dec 1, 2026):
+
+| What | Cost | Page |
+|---|---|---|
+| Apple Developer Program | 99 USD a year | {{M:apple_fee}} |
+| Google Play developer account | US$25 once | {{M:g_fee}} |
+| A limited liability company in Idaho, filed online | US$100 | {{M:idaho_fee}} |
+| D-U-N-S number | nothing; the faster service has a price that is UNKNOWN | {{M:dnb}} |
+| A .com web address | 11.81 dollars a year at one registrar | {{H:PR12}} |
+| ElevenLabs, the cheapest paid plan | 6 dollars a month | {{H:EL22}} |
+| A US trademark application, if he files | 350 dollars for each class | {{H:NA16}} |
+| A lawyer, if he asks one | UNKNOWN: no price was looked for | |
+| A Mac, if he has none that runs macOS Tahoe 26.6 | UNKNOWN: no price was looked for | |
+
+What his name and address would show:
+
+- On Google Play a game that earns from ads points to trader status ({{G:A17}}). From March 1, 2027 users everywhere see a trader's contact details, and for a personal account that is a phone number and an address ({{M:g_trader}}).
+- On the App Store a person is shown by his own name as the seller ({{M:apple_seller}}). In the European Union a person who is a trader has an address or P.O. box, a phone number and an email shown ({{A:L22}}).
+
+What is new and may bite:
+
+- Capacitor 9 came out on Nov 30, 2026, one day before this file ({{R:SR01}}). The ad plugin has only a prerelease for it ({{R:SR09}}).
+- Apple's rule against hidden or dormant features is new in the Oct 16, 2026 revision ({{A:N01}}).
+- From April 2027 Apple asks for the iOS 27 tools ({{M:apple_2027}}) and for screenshots of the folding iPhone ({{M:duo_news}}). From August 2027 Google Play asks games to survive folding, turning and resizing ({{M:g_tier3}}). Section 14 has every date.
+- A Google Play account more than a year old that has never sent an app for review is closed and the fee is kept ({{G:A20}}). So no account is opened long before the store build.
+
+What is weak and stays weak:
+
+- Pictures made from prompts alone may carry no copyright ({{H:CO01}}). The name, the code, the text and the layouts carry the protection (S16).
+- The holder of the trademark DUSK is publishing a dungeon role-playing game called Dungeons of DUSK ({{H:NA08}}), for phones too ({{H:NA09}}).
+
+What is UNKNOWN is listed whole in section 15 and in `READING.md`.
+
+## 3. The road in order
+
+The order is S2 of the ruling. "Showcase chat" is the build chat that builds the showcase. "Store chat" is the build chat that builds the store version. Brandon signs and uploads. Costs and waits are STATED on the pages named in sections 6 to 10.
+
+| Step | Who acts | Cost | Wait | What it needs first |
+|---|---|---|---|---|
+| 1. Ask his employer, in writing, whether the game is his to publish (S15) | Brandon | none | UNKNOWN | nothing |
+| 2. Say whose ElevenLabs account makes the sound and on which plan (S16) | Brandon | 6 dollars a month for the cheapest paid plan | none | nothing |
+| 3. Build the store seams into the showcase (section 4) | Showcase chat | none | none | nothing |
+| 4. Measure the densest scene on real phones in the browser (section 5) | Showcase chat builds it, Brandon runs it on his phones | none | 20 minutes a phone | the scene exists; he says which phones he owns |
+| 5. Record the film and, on the same day, take captures of real play at the stores' sizes (section 9) | Showcase chat | none | none | the showcase is finished |
+| 6. The film is approved in the Slack channel | Brandon | none | UNKNOWN | which channel: his to say |
+| 7. Decide: own name or a registered company (section 6) | Brandon | none | none | the employer's answer of step 1 |
+| 8. If a company: file it with the State of Idaho | Brandon | US$100 online | about 3 to 5 days | a name, a registered agent in Idaho |
+| 9. If a company: get its D-U-N-S number | Brandon | nothing | up to 30 business days | the company exists |
+| 10. A web address, an email at it, a privacy policy page and a support page | Brandon buys the address, store chat writes the pages | 11.81 dollars a year for the address at one registrar | none | the name on the pages: his or the company's |
+| 11. The Apple developer account | Brandon | 99 USD a year | a person can buy at once; a company waits for Apple, time UNKNOWN | steps 7 to 10 |
+| 12. The Google Play developer account | Brandon | US$25 once | identity checks, time not stated | steps 7 to 10; an Android phone if the account is personal |
+| 13. The store build: the shell, icon, launch screen, the phone doorways (section 8) | Store chat; Brandon signs and uploads | none | none | the accounts; a Mac |
+| 14. The measurement again, inside the shell (section 5) | Store chat builds, Brandon runs | none | 20 minutes a phone | step 13 |
+| 15. The store pictures are made and shown to him: the launch screen, the Settings rows, the listing set (S23) | Store chat | none | his answer | step 13 |
+| 16. The listings and the forms (section 9) | Store chat writes, Brandon enters | none | none | the pages of step 10 |
+| 17. Test builds: TestFlight and Google Play's tests (section 8) | Brandon uploads | none | personal Google account: 14 days with 12 testers, then about seven days or less | steps 13 and 16 |
+| 18. Version 1.0 in the United States and Canada (section 10) | Brandon | none | Apple: nine in ten within 48 hours; Google: up to seven days or longer for some accounts | step 17 |
+| 19. Version 1.0 everywhere else the stores sell, where no licence is needed | Brandon | none | at least seven days after step 18, and only under the lines of section 10 | step 18 |
+| 20. The ad network account, its review of the published app, the pictures of the FALLEN prompt with the ad way shown to him | Brandon opens the account, store chat makes the pictures | none | typically 2 to 3 days for the app's review | step 18 |
+| 21. Version 1.1: the extra try by an ad, released in phases (section 11) | Store chat; Brandon uploads | none | review as in step 18; Apple's phases run 7 days | step 20 |
+| 22. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS) |
+
+Steps 1 and 2 do not stop the showcase build (S2).
+
+## 4. What the showcase build must already do
+
+Each line is cheap now and costly later. None adds a store feature to the showcase (S6). The build chat ticks a line only when its proof exists.
+
+- [ ] Every file ships with the game and is loaded by a relative path. No outside server at run time. Why: the app must be whole in its bundle ({{M:gl_252}}) and must play with no network (S3). Proved by: the game plays from a folder with the network off, and a search of the code finds no outside address.
+- [ ] The total size is tracked and stays under 200 MB. Why: Google Play warns players on mobile data above 200 MB ({{G:B02}}). Proved by: a size line in every build's report.
+- [ ] One doorway for saving, and it waits for an answer. Why: web storage inside an app can be reclaimed by the system ({{R:SR72}}), so the store build puts the phone's own storage behind the doorway (section 12). Proved by: a test that swaps a slow fake store behind the doorway and the game still saves and loads.
+- [ ] One doorway for the phone: Back, pause and resume, haptics, keep awake, orientation, open a link, the extra try, purchases. In the browser each does nothing or answers no. Why: the store build fills these in without touching the game. Proved by: a list of the doorway's calls, and a test in which each answers no and the game goes on.
+- [ ] The simulation is apart from the drawing and plays right at 30, 60 and 120 pictures a second. Why: the iPhone's web view gives 60 at most ({{R:SR41}}) and 30 in Low Power Mode ({{R:SR44}}). Proved by: the same recorded run, played at the three speeds, ends with the same result.
+- [ ] WebGL 2 is the base. A lost graphics context is noticed and survived: the pictures load again and the run goes on. Why: iOS can end the web view's graphics process when memory is tight and the game keeps running with a black world ({{R:SR39}}); Android can do the same ({{R:SR100}}). Proved by: a test that forces the loss in the middle of a run.
+- [ ] Sprite sheets are 4096 px a side at most, loaded per land and released. A written ledger of picture memory, with a danger line at about 300 MB. Why: one developer measured iOS ending the graphics process at about 300 MB ({{R:SR67}}). Proved by: the ledger file, and the peak shown on the measurement's results screen.
+- [ ] Sound: Web Audio buffers only, a tap to start, and a gate that silences and restores the game's sound round anything that covers the whole screen. Why: sound staying silent after a full screen ad is on the ad plugin's own fault list ({{D:N05}}). Proved by: a test that covers the screen and uncovers it, with the sound back.
+- [ ] Layout: `viewport-fit=cover`, safe areas that can be set from outside, and any resize or turn during a run handled by the window rule (P2C-141, row LR515). Why: the page fills the iPhone's screen only with that setting ({{R:SR60}}), and old Android web views report wrong safe areas ({{R:SR58}}). Proved by: the four shapes with safe areas forced to test values.
+- [ ] Input: pointer events and the standard Gamepad mapping. Why: one path for touch, mouse and pen. Proved by: the input test on touch and on a controller.
+- [ ] When the page is hidden the game pauses and saves. Why: a phone hides an app without asking. Proved by: a test that hides the page in a run, ends it and opens it again.
+- [ ] Rights: the licence files stand beside the fonts. A ledger names every picture and every sound with its tool, account, plan and date. Why: the Open Font Licence asks that the notice and licence travel with the font ({{H:FO01}}), and both stores can ask for proof of rights ({{H:ST04}}, {{G:P16}}). Proved by: the ledger file has a row for every file that ships.
+- [ ] The icon exists at 1024 px square with no transparency. Why: Apple's icon is 1024 by 1024 px ({{A:S11}}). Proved by: the file.
+- [ ] When the film is recorded, captures of real play are also taken at the stores' sizes. Why: section 9. Proved by: the files at the sizes of section 9.
+- [ ] Words: the strings that name keys, a mouse, a tab or a browser have wordings for touch and for an app, kept beside them (`run.ctrl.lost_body`, `menu.save.other_tab`, `menu.settings.save_browser`). The showcase shows its own words unchanged. Why: section 16. Proved by: the text file holds both wordings.
+- [ ] The run save carries `extra_try_used` from day one, false when the Ride starts. The code that raises the knight is one routine that takes its source. Why: section 11. Proved by: a test that calls the routine with each source and gets the same rise.
+
+The crowd cap by the measured speed of the device is not in this list. It waits for the window rule (P2C-141, row LR515), which was not ruled when this file was written.
+
+Why a seam is not a hidden or dormant feature (P2C-142 b). Apple's guideline 2.5.19, read on the page by me with that number, says: "Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review." ({{M:gl_2519}}). In version 1.0 nothing that a player, a date or a server can do makes an ad or a purchase appear. The build holds no ad code and no purchase code. It reads no remote switch of any kind. The ad button is not drawn. The one implementation behind the doorway answers "not on offer". The extra try by an ad arrives only in a new build, version 1.1, which both stores review and whose notes for review name it. `extra_try_used` is a field of the run save, not a feature. PROPOSAL for the notes for review of 1.0, one sentence: `Dusk Knight holds no ads and no purchases.`
+
+## 5. The measurement on real phones, and what follows a fail
+
+Nothing of Dusk Knight has run on a phone. Whether the route holds is UNKNOWN until this is done (S4).
+
+What runs:
+
+- The densest scene the plan allows on a phone, playing by itself for 20 minutes: the phone crowd cap of 150 (`BALANCE.md`), every effect, the sound on.
+- At its end a results screen that Brandon can photograph: pictures shown, the share shown within 16.7 ms of the one before, the slowest second, picture memory at its peak, whether the graphics context was lost.
+
+Where and when:
+
+- In Safari on an iPhone and in Chrome on an Android phone, as soon as the scene exists in the showcase build.
+- Again inside the shell, at the start of the store build.
+
+The pass line, on the weakest phone tested (PROPOSAL, S4):
+
+- 95 of every 100 pictures within 16.7 ms.
+- The page is never reloaded or ended by the system.
+- No heat warning and no dimming by the phone in the 20 minutes. Apple's guideline 2.4.2 forbids excessive heat and battery drain ({{A:G26}}).
+
+Which phones: UNKNOWN until Brandon says which he owns. PROPOSAL: one iPhone about five years old and one cheap Android phone with 4 GB of memory tell the most. A new phone proves little.
+
+What is known before measuring (STATED):
+
+- The iPhone's web view does not reach 120 pictures a second ({{R:SR41}}). One developer measured that Apple's high refresh switch made no difference in the web view ({{R:SR42}}).
+- In Low Power Mode the iPhone's web view runs the game loop at 30 pictures a second ({{R:SR44}}).
+- One developer reports iOS ending the web content process at 2048 MB on a phone with 12 GB ({{R:SR66}}).
+- A roguelite built with a web engine and Capacitor is in both stores ({{R:SR37}}). Capacitor's own guide says it suits games ({{R:SR12}}).
+
+If the measurement fails, in this order (S5):
+
+1. Lower the phone's effects and its crowd, by the measured speed of the device, not by its name. The crowd caps of `BALANCE.md` change with the window rule (P2C-141, row LR515), not here.
+2. Raise the lowest phones the stores offer the game to.
+3. A port to a game engine, which is what Vampire Survivors did ({{R:SR31}}). Survivor.io's engine is not stated by its maker ({{R:SR36}}). This is a new project in cost and time. It is Brandon's decision, with the measurement in hand.
+
+## 6. Own name or a company
+
+The decision is Brandon's (S14). Project Planner recommends a registered company (PROPOSAL). The two, side by side:
+
+| | His own name | A registered company |
+|---|---|---|
+| Apple: who can join | A person. A one person business with no registered company must join as a person ({{A:J05}}) | A legal entity. Trade names are refused ({{M:apple_org}}) |
+| Apple: what it needs | His legal name and a street address; a P.O. box is refused ({{A:J14}}). Apple may ask for a government ID ({{A:J13}}) | A D-U-N-S number, a working website on the company's own address, a work email at that address ({{M:apple_org}}) |
+| Apple: cost | 99 USD a year ({{M:apple_fee}}) | 99 USD a year ({{M:apple_fee}}) |
+| Apple: wait | He can buy the membership at the time of enrolling ({{A:J10}}) | He waits for Apple to verify the company first ({{A:J10}}). How long: UNKNOWN ({{A:J12}}) |
+| Apple: shown in public | His legal name as the seller ({{M:apple_seller}}). In the European Union, if he is a trader: an address or P.O. box, a phone number and an email ({{A:L22}}) | The company's name. In the European Union, if a trader: the address tied to the D-U-N-S number, a phone and an email ({{A:L23}}) |
+| Apple: changing later | A person's account can later be changed into a company's by contacting Apple ({{A:J17}}) | |
+| Google Play: cost | US$25 once ({{M:g_fee}}) | US$25 once ({{M:g_fee}}) |
+| Google Play: what it needs | A government ID and a card in the same legal name may be asked; a real Android phone must be proved ({{M:g_id}}) | A D-U-N-S number ({{G:A06}}); a document check and a website check ({{G:A24}}) |
+| Google Play: before going public | A closed test with at least 12 testers opted in for 14 days in a row ({{M:g_testers}}), then a review of about seven days or less ({{M:g_prodreview}}) | The rule is written only for personal accounts. No page says in so many words that a company is free of it: UNKNOWN ({{G:A14}}) |
+| Google Play: shown in public | His legal name, country and developer email; the full address once money is made ({{G:A04}}). As a trader, from March 1, 2027, a phone number and an address, to users everywhere ({{M:g_trader}}) | The legal name, D-U-N-S number, legal address, developer email and developer phone ({{G:A29}}) |
+| Google Play: changing later | The account type is chosen at sign up and cannot be changed later ({{G:A25}}) | The same ({{G:A25}}) |
+| Extra cost | none | US$100 to the State of Idaho; a registered agent if he does not serve as his own; a yearly report |
+| Extra wait | none | about 3 to 5 days for the state, then up to 30 business days for the D-U-N-S number |
+
+Is he a trader. Google's words: a trader is anyone "acting for purposes relating to their trade, business, craft or profession", and a hobby with no commercial purpose is unlikely to be one ({{M:g_trader_def}}). Showing ads or selling in the app counts towards being a trader on Google Play ({{G:A17}}) and on Apple ({{A:L20}}). So version 1.0, free and with no ads, and version 1.1, with an ad, may be answered differently. A false answer can remove the app worldwide ({{G:A27}}). This question is one for a lawyer (section 7).
+
+What a company costs in Idaho, from the state's own pages (read by me):
+
+- A limited liability company is started with a Certificate of Organization. The fee is US$100 filed online. On paper it is US$120 ({{M:idaho_fee}}).
+- Filings are processed in about 3 to 5 days. A faster service is typically done within 8 business hours; its price is UNKNOWN on the two pages opened ({{M:idaho_time}}).
+- The steps: register online through the state's SOSBiz site with a business name, a registered agent in Idaho and a business structure ({{M:idaho_steps}}).
+- He can serve as his own registered agent if he has a street address in Idaho. A P.O. box cannot be the registered office ({{M:idaho_agent}}). Whether the agent's street address is shown in the state's public search is UNKNOWN (not on the two pages opened). If it is, serving as his own agent puts his home address in public by another road, which is the thing the company was meant to avoid. A hired agent's price is UNKNOWN (not looked for).
+- A yearly report is filed online. Its fee and its due date are UNKNOWN on the two pages opened ({{M:idaho_annual}}).
+- A trade name alone (Idaho calls it an assumed business name, US$25 online, {{M:idaho_abn}}) does not help: Apple does not accept trade names ({{M:apple_org}}).
+- The state itself says: "Consider consulting a legal or tax professional." ({{M:idaho_legal}}). What a company means for his taxes is not in this file and is a question for a tax professional.
+
+The D-U-N-S number, from Dun & Bradstreet's own page (read by me):
+
+- It costs nothing. Normal processing can take up to 30 business days. A paid faster service gives it within 8 business days ({{M:dnb}}). The price of the faster service is UNKNOWN ({{M:dnb_price}}).
+- Apple's page gives a shorter wait: up to 5 business days for the number and up to 2 more before Apple has it ({{M:apple_duns}}). The two pages disagree. The plan counts on 30 business days.
+
+## 7. Rights
+
+Nobody who wrote this file is a lawyer. Each part says what the pages state and where a lawyer is needed.
+
+The employer question (S15). It is the first question and it is his to ask.
+
+- MEASURED by the researcher: the pictures are made in a member seat of the organisation named Perplexity AI ({{H:PX08}}).
+- STATED: under the Enterprise Terms the organisation owns the output ({{H:PX04}}), and enterprise use is for the organisation's business purposes ({{H:PX05}}).
+- STATED: pictures made on personal plans are for personal non-commercial use only ({{H:PX01}}). So moving the picture work to a personal plan does not cure it.
+- STATED: Apple wants the app sent in by whoever owns or has licensed the rights ({{M:gl_521}}). Google Play may ask a developer to prove his rights ({{G:P16}}).
+- UNKNOWN: his employer's rule on side projects made with company tools ({{H:PX18}}).
+- Until he has an answer in writing, nothing of stage 2 is bought. The showcase build goes on.
+- A lawyer is needed if the answer is unclear, or if it comes with conditions about ownership or income.
+
+Sound (S16):
+
+- STATED: free users may use ElevenLabs for non-commercial purposes only ({{H:EL01}}). Content made outside a paid subscription can never be used commercially ({{H:EL07}}). Rights to content made during a paid subscription last after it ends ({{H:EL10}}).
+- STATED: paid accounts may use sound effects royalty-free in commercial projects, and the page names video games ({{H:EL11}}).
+- STATED: music has limits of its own. Music on every plan below Enterprise Music excludes film, TV, radio and Studio Games ({{H:EL13}}). An Indie Game has earned under 500,000 dollars since release ({{H:EL14}}). The music plans Free, Starter, Creator and Pro are for individual use only ({{H:EL17}}). The Music Terms do not define the word film ({{H:EL19}}), so whether the showcase film may carry the music is UNKNOWN and is a question for ElevenLabs or a lawyer.
+- STATED: content made with beta services cannot be used commercially ({{H:EL08}}). Which services are in beta today is UNKNOWN ({{H:EL09}}).
+- So every sound that goes to the stores is made on a paid plan of the account that publishes the game, and the ledger of section 4 proves it. If a company publishes, a plan for individual use may not fit: UNKNOWN, to ask ElevenLabs.
+- Whose account and which plan: UNKNOWN, his to say ({{H:EL26}}).
+
+The name (S16):
+
+- MEASURED by the researcher: no game titled Dusk Knight on Steam ({{H:NA01}}), on the App Store in four countries ({{H:NA02}}), on Google Play ({{H:NA03}}) or on itch.io ({{H:NA04}}). No US trademark record for Dusk Knight in any spelling tried ({{H:NA05}}). duskknight.com is not registered ({{H:NA11}}).
+- UNKNOWN: the EU trademark register could not be read ({{H:NA07}}). Whether the name is free on the App Store cannot be known before he has an account and creates the app record ({{A:L04}}).
+- STATED: the owner of the DUSK mark is publishing Dungeons of DUSK ({{H:NA08}}). Another game on Steam has a character named Dusk Knight ({{H:NA14}}).
+- STATED: on Apple a trademark owner can claim a name from another developer ({{H:NA19}}). Google Play forbids titles so close to existing products that users may be misled ({{H:NA20}}).
+- A US trademark application costs 350 dollars for each class ({{H:NA16}}). Whether to file is his.
+- A lawyer is needed to say whether Dusk Knight is too near DUSK for games, before money is spent on the name. That is a legal judgment and this file does not make it.
+
+Copyright:
+
+- STATED: the US Copyright Office says generated output is protected only where a human determined enough of the expression, and prompts alone do not do it ({{H:CO01}}).
+- So the pictures and sounds may carry no copyright. The name, the code, the text and the layouts carry the protection (S16).
+- The listing's copyright line names the owner ({{A:L11}}). Who that is follows the employer's answer.
+- Neither store asks that art made beforehand with such tools be disclosed ({{H:ST01}}, {{H:ST06}}). Google Play requires that all content is original or licensed ({{H:ST07}}).
+
+Fonts and other people's code:
+
+- Vollkorn and Noto Sans are under the Open Font Licence 1.1 ({{H:FO04}}, {{H:FO05}}). For a phone app the minimum is the copyright statement, the licence notice and the licence text ({{H:FO02}}). A trimmed font file is a changed version ({{H:FO03}}).
+- Google says the developer must display open-source notices ({{H:OS03}}). Where Apple wants them shown is UNKNOWN ({{H:OS05}}). The `Licences` row of section 16 holds them.
+
+Age laws (P2C-142 d):
+
+- STATED: age rules for new Apple accounts took effect in Texas on June 4, 2026 ({{D:P21}}), and like rules in Utah on May 6, 2026 and in Louisiana on July 1, 2026 ({{D:P22}}).
+- STATED, Apple: in those regions "you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel." ({{A:R10}}).
+- STATED, Google: "Google Play doesn't mandate the use of these features." ({{G:D08}}). Google leaves the legal duty with the developer ({{D:P23}}).
+- UNKNOWN: what these laws ask of a free game for 13 and up, with or without one chosen ad ({{A:R11}}). This file does not judge it.
+- The first countries are the United States and Canada (section 10). So the question stands before version 1.0 is sent, not only before 1.1.
+- A lawyer is needed here. The question to Brandon is whether a lawyer looks at the age laws before the first store build is sent (section 15).
+
+## 8. The store build
+
+The shell and its version rule (S3):
+
+- The route is Capacitor: the whole game inside the app, playable with no network. Capacitor shows the game in Apple's own web view on iPhone ({{R:SR02}}), which is what guideline 2.5.6 asks of web content ({{A:G04}}).
+- The version is the newest one for which every plugin the game needs has a full release. It is written down on the day the store build starts, not now.
+- Today, STATED: Capacitor 9 became available on Nov 30, 2026 ({{R:SR01}}). It needs iOS 16 or later and Xcode 27 or later ({{R:SR02}}), Android 8 or later ({{R:SR03}}) and Node 24 ({{R:SR96}}). Capacitor 8 is kept up until May 30, 2027 ({{R:SR06}}).
+- Today, MEASURED by the researcher on the npm registry: plugins made by others are still on version 8 ({{R:SR08}}). The ad plugin has a prerelease for Capacitor 9 ({{R:SR09}}).
+- Capacitor 9 drops CocoaPods, whose index is expected to go read only on Dec 2, 2026 ({{R:SR10}}).
+- The game is served from the shell's own local address ({{R:SR99}}), so every path in the game is relative (section 4).
+
+What the shell adds, each behind the doorways of section 4:
+
+- Back, pause and resume: Capacitor's App plugin ({{R:SR78}}). Targeting Android 16, the old Back key event is no longer sent ({{G:B13}}).
+- Haptics ({{R:SR80}}), keep awake (a community plugin, {{R:SR83}}), the launch screen ({{R:SR81}}).
+- Saving in the phone's own storage (section 12).
+- From version 1.1: the ad plugin ({{R:SR84}}). With the first pack: a purchase plugin ({{R:SR85}}, {{R:SR86}}).
+
+What a Mac must run:
+
+- Today every upload must be built with Xcode 26 or later ({{A:B01}}). From April 2027 it must be built with the iOS 27 tools ({{M:apple_2027}}), and Capacitor 9 already asks for Xcode 27.
+- Xcode 27 needs "macOS Tahoe 26.6 or later", by Apple's Xcode support table ({{A:B04}}). This is the ground of the question about his Mac in section 15 (P2C-142 c). Apple lists which Macs can run it; the oldest laptops on the list are from 2019 and 2020 ({{A:B05}}).
+- Apple names four ways to upload a build, all Apple tools ({{A:B06}}). Xcode Cloud builds in Apple's cloud with 25 hours a month included, but it must first be set up from Xcode ({{A:B07}}). A way with no Mac at all is UNKNOWN ({{A:B08}}).
+- The Android build needs no Mac.
+
+Signing, in plain words:
+
+- Signing is the proof that a build comes from him and was not changed on the way.
+- Apple: a development certificate lets a build run on his test devices. A distribution certificate belongs to the account, and only the Account Holder or an Admin can make it ({{A:B10}}). Xcode can manage both. The bundle ID is the game's permanent name inside the store and cannot be changed after the first upload ({{A:B11}}).
+- Google: with Play App Signing, Google holds the real signing key. He holds an upload key, and a lost upload key can be reset by Google ({{G:B04}}). The package name is permanent and can never be used again ({{G:B05}}).
+- PROPOSAL: the bundle ID and the package name are the same reversed web address, chosen once, after the web address of section 3, step 10 is bought.
+- Without paying, Xcode can still put a build on his own iPhone for testing ({{A:J19}}). So the shell can be tried on his phone before the account is bought.
+
+Other things the upload asks:
+
+- Apple: a launch screen, or the upload is refused ({{A:B12}}). A privacy manifest for certain kits, Capacitor among them ({{A:B14}}), and for the Preferences plugin ({{R:SR77}}). A statement on encryption; using only the system's own is normally exempt ({{A:B16}}).
+- Apple: the game is kept off Macs ({{A:P05}}) and off Apple Vision Pro ({{A:P06}}) by unticking a box each. PROPOSAL: both are unticked at 1.0.
+- Google: an Android App Bundle ({{G:B01}}). Limits: 500 MB for the base part and a warning on mobile data above 200 MB ({{G:B02}}); another Google page words the limit as 200 MB ({{G:B03}}). The plan's line of 200 MB (section 4) is under both.
+- Google: apps that target Android 15 or higher must support 16 KB memory pages, and from Feb 1, 2027 updates that do not are refused ({{G:B09}}). The rule bites when the app carries native libraries ({{G:B10}}), which a plugin can bring.
+- Google: targeting Android 16, drawing from edge to edge cannot be switched off ({{G:B12}}).
+
+Test builds on both stores:
+
+| | Apple, TestFlight | Google Play |
+|---|---|---|
+| Inside testers | Up to 100 people who are users on the account. No review ({{A:T01}}) | Internal testing: up to 100 testers, builds arrive within minutes ({{G:T01}}), may skip review ({{G:T02}}) |
+| Outside testers | Up to 10,000 people by email or public link ({{A:T02}}). The first build must pass a review ({{A:T03}}); how long that takes is UNKNOWN ({{A:T05}}) | Closed test. On a personal account this is the test of 12 testers for 14 days ({{M:g_testers}}). The privacy and content forms must be complete first ({{G:T09}}) |
+| How long a build lasts | 90 days ({{A:T04}}) | not stated on the pages read |
+| What else | | A person in the internal test cannot also be in the closed test ({{G:T03}}). A report runs by itself on upload: Google installs the build on real devices and tries it for several minutes ({{G:T07}}) |
+
+Google names two reasons for refusing the request to go public: fewer than 12 opted in testers, or testers who did not really use the app ({{G:A12}}). So the 12 are people who will play.
+
+The dated minimums:
+
+| What | The rule | Page |
+|---|---|---|
+| Apple, today | Built with Xcode 26 or later | {{A:B01}} |
+| Apple, from April 2027 (no day given) | Built with the iOS 27 tools; runs on iOS 15 or later | {{M:apple_2027}} |
+| Apple, from April 2027 | Screenshots for the folding iPhone with every submission | {{M:duo_news}} |
+| Google, today | A new app targets Android 16, API level 36 | {{G:B07}} |
+| Google, from Feb 1, 2027 | 16 KB memory pages, or the update is refused | {{G:B09}} |
+| Google, from August 2027 | Targets Android 17, API level 37 | {{M:g_api37}} |
+| Google, from August 2027 | Games keep their state through folding, turning and resizing | {{M:g_tier3}} |
+| The shell's floor today | iOS 16 and Android 8 (Capacitor 9) | {{R:SR02}}, {{R:SR03}} |
+
+The shell's floor is not a promise. The measurement of section 5 sets the real floor (S19).
+
+## 9. The listings, field by field
+
+Words for the listings are PROPOSAL until Brandon has read them. Pictures are shown to him first (S23).
+
+| Field | App Store | Google Play |
+|---|---|---|
+| Name | 2 to 30 characters ({{A:L01}}); one name, one app in each language ({{A:L02}}). `Dusk Knight` | 30 characters ({{G:L01}}); no emojis, no capitals for effect, no ranking or price words ({{G:L14}}). `Dusk Knight` |
+| Short line | Subtitle, at most 30 characters ({{A:L05}}) | Short description, at most 80 characters ({{G:L01}}) |
+| Description | At most 4000 characters, plain text ({{A:L07}}) | At most 4,000 characters ({{G:L01}}) |
+| Keywords or tags | Keywords, 100 bytes, no names of other apps or companies ({{A:L06}}) | At most five tags ({{G:L12}}) |
+| Category | A main and a second category, and up to two game subcategories ({{A:L12}}). Vampire Survivors is Games with Casual and Action ({{A:L13}}) | Chosen in the Console; the list was not read: UNKNOWN |
+| Age rating | A questionnaire. Frequent cartoon or fantasy violence, or frequent weapons, gives 13+ ({{A:R01}}); swords count as weapons ({{A:R02}}). New questions must be answered by Jan 12, 2027 ({{A:R08}}) | A questionnaire in the Console; unrated apps may be removed ({{G:D15}}). The exact questions are not on a public page: UNKNOWN ({{G:D09}}) |
+| Audience | Never Made for Kids: once approved there an app can never leave ({{A:R09}}) | Age groups 13 and up only. If any chosen group includes children, the Families policy applies ({{G:D12}}); ages 13 to 15 may count as children in some places ({{G:D13}}) |
+| Privacy answers | Required for every new app and must cover partners' code ({{A:L29}}). 1.0: collects no data ({{A:L30}}) | The Data safety form, required from the closed test on ({{G:D04}}). 1.0: collects nothing |
+| Privacy answers at 1.1 | What the ad network's code collects ({{D:P16}}) | What the ad code collects ({{G:D05}}, {{G:D06}}); the ads declaration, which puts a Contains ads label on the listing ({{G:D10}}) |
+| Privacy policy | A web address, required ({{A:L09}}), and reachable inside the game ({{M:gl_511}}) | A public web address, not a PDF ({{G:D02}}), required even if nothing is collected, and inside the app ({{G:D01}}). It names the developer shown in the listing ({{G:D03}}) |
+| Support | A support web address with real contact details ({{A:L08}}) | A contact email, shown on the store page ({{H:PR08}}) |
+| Copyright | A line with the owner's name ({{A:L11}}) | not asked as a field on the pages read |
+| Icon | 1024 by 1024 px, square; the system rounds the corners ({{A:S11}}) | 512 by 512 px, 32-bit PNG, at most 1024 KB ({{M:g_listing}}) |
+| Wide picture | not asked | Feature graphic, 1024 by 500 px, no transparency ({{M:g_listing}}) |
+| Phone pictures | 1 to 10. Required: the 6.9 inch size, which the plan captures at 1290 by 2796 px upright, or else the 6.5 inch size ({{M:apple_shots}}). No transparency ({{A:S04}}) | 2 to 8, each side 320 to 3,840 px ({{M:g_listing}}). For a game at least three of real play at 9:16, 1080 by 1920 px or more, or at 16:9 ({{M:g_listing_games}}) |
+| Tablet pictures | 13 inch iPad, 2064 by 2752 or 2048 by 2732 px, required if the app runs on iPad ({{M:apple_shots_ipad}}) | At least 4, each side 1,080 to 7,680 px ({{M:g_listing_large}}) |
+| Folding phone pictures | From April 2027: 1398 by 2034 px outer screen, 2007 by 2853 px inner screen ({{M:duo_sizes}}) | From April 2027: at least 3 ({{M:g_fold}}); today's shapes are one at 1:1, one at 4:3 or 3:4, one at 16:10 or 10:16 ({{G:L17}}) |
+| Film | App preview: up to three per size, 15 to 30 seconds, at most 500 MB and 30 pictures a second ({{M:apple_preview}}); iPhone 886 by 1920 px upright ({{M:apple_preview_size}}) | One YouTube address, public or unlisted, ads off ({{M:g_video}}); only the first 30 seconds play by themselves ({{G:L07}}) |
+| Notes to the reviewer | Up to 4000 bytes ({{A:L14}}) | none; sign in details only where parts are locked ({{G:D18}}) |
+
+What the pictures may show (S20):
+
+- Apple: screenshots show the app in use ({{M:gl_233}}). Icon, screenshots and previews hold to a 4+ rating even if the game is rated higher ({{M:gl_238}}). So the listing shows no gruesome death.
+- Apple: no names or pictures of other mobile platforms in the app or its listing ({{M:gl_2310}}). So no picture shows a browser frame, keys, or the word Android.
+- Google: art and words that look aimed at children can change Google's view of the audience ({{G:D14}}).
+
+The size of the iPhone captures (P2C-142 h). Apple's page accepts 1179 by 2556 px but does not require it; the set that is required is the 6.9 inch size or, without it, the 6.5 inch size ({{M:apple_shots}}, {{M:apple_shots63}}). So:
+
+- The iPhone's store pictures are captured at 1290 by 2796 px, the 6.9 inch size.
+- Each is a real run on a window of 430 by 932 pt, laid out by the window rule (P2C-141, row LR515). None is a scaled picture.
+- 1179 by 2556 px stays the layout's own size in the plan.
+- The iPad's are captured at 2064 by 2752 px ({{M:apple_shots_ipad}}).
+- For Google Play the same iPhone captures serve: each side is within 320 to 3,840 px ({{M:g_listing}}), and the long side is 2.17 times the short side, under the 2.3 times of one research line ({{G:L04}}).
+
+The preview and the store cut (S21):
+
+- Apple's preview may only show footage captured from the app itself ({{A:S08}}) and must show more play than cutscenes ({{A:S10}}). So the showcase film is not a preview as it stands.
+- The store cut is made from play footage: 15 to 30 seconds, 886 by 1920 px, at most 30 pictures a second ({{M:apple_preview}}, {{M:apple_preview_size}}).
+- Google highly recommends that at least 80% of the video shows the real experience, with play in the first 10 seconds ({{G:L08}}). The same cut, put on YouTube, serves.
+- A preview is optional on Apple ({{A:S07}}). On Google a game needs one to be shown in certain parts of the store ({{G:L15}}).
+
+Other choices in the listings:
+
+- Countries: section 10.
+- Google Play Games on PC: not at 1.0 (S8). Two Google pages disagree on whether a free game is put there by default ({{G:L09}}, {{G:L10}}); the form factor is removed in the Console ({{G:L11}}) and this is checked on the day.
+- Third party US Android stores: listings are handed to them unless the developer opts out in the Console ({{G:M09}}). Not at 1.0 (S8), so he opts out.
+- Game Center and Play Games Services: neither is required on any page read ({{A:K02}}, {{G:G07}}). Not at 1.0.
+- Trader status: both stores ask every developer ({{A:L18}}, {{M:g_trader}}). Section 6.
+
+## 10. Releases
+
+Version 1.0 (S7): the whole game, free, with no ad code and no purchases.
+
+- Why no ad at 1.0. The ad network reviews an app only once it is published ({{M:admob}}). So an ad button in 1.0 would often have no ad behind it in the first days. Whether that review can finish before any ad code is in the published app is UNKNOWN ({{M:admob_unknown}}).
+- Why the ad is not hidden in 1.0 and switched on later. Apple's guideline 2.5.19 forbids hidden or dormant features ({{M:gl_2519}}).
+- What 1.0 gains: it collects nothing, shows no consent form, carries no Contains ads label and gives the first review the least to refuse.
+- A free game needs only Apple's standard agreement ({{A:M01}}).
+
+Language and countries (S8):
+
+- English only at 1.0.
+- Version 1.0 opens first in the United States and Canada, for at least seven days. Then everywhere the stores sell, except where a game needs a licence of its own: China mainland ({{A:L16}}) and Vietnam ({{A:L17}}).
+- Why a short list first. Apple's phased release is only for updates ({{A:V06}}). Google's staged roll out is only for updates ({{G:T05}}). So a short list of countries is the only brake on a first release.
+- Brazil forbids loot boxes in games that children or teenagers are likely to play ({{G:M06}}). The game sells nothing random, so this does not bite at 1.0; it is kept for the day packs are thought up.
+
+The line for widening from the first two countries (PROPOSAL, from Google's own bad behaviour lines, read by me):
+
+- On Google Play, after at least seven days, the game is under Google's lines: fewer than 1.09% of daily users with a crash over all phones and fewer than 8% on any one phone model ({{M:vitals_crash}}); fewer than 0.47% with an app that stops responding over all phones and fewer than 8% on any one model ({{M:vitals_anr}}).
+- Why these lines: an app over them is harder to find on Google Play and may carry a warning on its page ({{M:vitals_effect}}).
+- On the App Store there is no such published line on the pages read: UNKNOWN. PROPOSAL: the same crash share, read from Xcode's and App Store Connect's own crash counts, is held to there too.
+- If a line is crossed, the fault is fixed in an update first and the seven days start again.
+- With few players in the first days the shares say little. PROPOSAL: the lines are read only once Android vitals shows figures for the game at all.
+
+Version 1.1 (S7): the extra try by an ad (section 11). It is an update released in phases on both stores. Apple's phases run over 7 days ({{A:V06}}).
+
+Review times, by the stores' own words (read by me):
+
+| Store | What is reviewed | The store's words |
+|---|---|---|
+| Apple | A submission | "typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours" ({{M:apple_review}}) |
+| Apple | The first build for outside testers | UNKNOWN ({{A:T05}}) |
+| Google | The request of a personal account to go public | "Review usually takes seven days or less, but can occasionally take longer." ({{M:g_prodreview}}) |
+| Google | An app or update | "review times of up to seven days or longer in exceptional cases", for certain accounts ({{M:g_review}}) |
+| The ad network | The published app | "Reviews typically take 2-3 days, but in some cases we may require more time" ({{M:admob}}) |
+
+After a refusal Apple names the rule and he can reply before sending a new build ({{A:V02}}). One appeal is allowed for each refused app ({{A:V04}}). Apple says more than four in ten unresolved issues are about guideline 2.1 ({{M:apple_21share}}).
+
+Each guideline that could get this game refused, with the plan's answer. Apple's guidelines were last revised on Oct 16, 2026 ({{A:G29}}); Google's policy set is dated Oct 29, 2026 ({{G:P15}}).
+
+| Rule | Its words | The plan's answer |
+|---|---|---|
+| Apple 4.2, Minimum Functionality | "Your app should include features, content, and UI that elevate it beyond a repackaged website." ({{M:gl_42}}) | The whole game is inside the app and plays with no network. It is not a site in a frame: no address bar, no links out except Settings rows, Back and haptics by the phone, saving in the phone's own storage. The notes to the reviewer say so |
+| Apple 2.5.2 | "Apps should be self-contained in their bundles" ({{M:gl_252}}) | Every file ships in the app. No code is downloaded. No live update service is used |
+| Apple 2.5.6 | Web content in an app must use Apple's own WebKit ({{A:G04}}) | Capacitor uses Apple's web view |
+| Apple 2.5.19 (the number as the page gives it) | "Don’t include any hidden, dormant, or undocumented features in your app" ({{M:gl_2519}}) | 1.0 carries no ad code and no purchase code and reads no remote switch (section 4, the paragraph on seams). The notes for review of 1.0 say that the game holds no ads and no purchases. Each new feature of a later build is named in its notes ({{A:G07}}) |
+| Apple 2.1(a), App Completeness | Final versions, working links, no placeholder, tested on device ({{M:gl_21}}) | The privacy and support pages are live before the first test build. The measurement of section 5 and the test builds come first |
+| Apple 2.4.2 | No excessive heat or battery drain ({{A:G26}}) | The pass line of section 5 names heat |
+| Apple 4.1, Copycats | "Don’t simply copy the latest popular app on the App Store" ({{M:gl_41}}) | The game has its own name, look, mount and lands. No other game's name stands in the name, icon or keywords |
+| Apple 4.3(b), Spam | "Don’t submit apps that are indistinguishable from what's already widely available." ({{M:gl_43}}) | The listing's first pictures show what is its own: the rider and the mount |
+| Apple 5.2.1 | Sent in by whoever "owns or has licensed the intellectual property" ({{M:gl_521}}) | Section 7: the employer's answer in writing and the ledger of rights |
+| Apple 2.3.3, 2.3.8, 2.3.10 | Screenshots show the app in use; 4+ pictures; no other platforms ({{M:gl_233}}, {{M:gl_238}}, {{M:gl_2310}}) | Section 9 |
+| Apple 1.1.2 | No realistic killing or torture; enemies may not be a real group ({{A:G23}}) | The enemies are made up creatures of a made up land, not a real group of people |
+| Apple 5.1.1(i) | A privacy policy link in the listing and inside the app ({{M:gl_511}}) | The `Privacy policy` row of section 16 |
+| Apple 5.1.4 | An app outside the Kids Category may not suggest children are its main audience ({{A:G17}}) | The audience is 13 and up (S20) |
+| Apple 4.2.3 | A first launch download must be announced with its size ({{A:G05}}) | There is none |
+| Apple 2.5.18, from 1.1 | Ads fit the age rating, can be closed, and can be reported ({{M:gl_2518}}) | Section 11; the `Report an ad` row |
+| Apple 3.2.2, from 1.1 | A reward for watching an ad is allowed; an app made mainly for ads is not ({{M:gl_322}}) | One ad a run at most, only by the player's press |
+| Apple 5.1.2(i), from 1.1 | Tracking needs permission, and nothing may depend on allowing it ({{M:gl_512}}) | No tracking and no advertising identifier (S12) |
+| Google, web views | An app whose main purpose is a web view of a website is not allowed without the owner's permission ({{G:P08}}) | The game is his own and is bundled, not a site |
+| Google, code | No executable code from outside Google Play; JavaScript in a web view is exempt ({{G:P10}}) | Nothing is downloaded |
+| Google, quality | Apps that crash or give a poor experience are not allowed ({{G:P09}}) | Sections 5 and 8; the report on upload |
+| Google, names | Titles and icons so close to existing products that users may be misled are forbidden ({{G:P12}}) | Section 7, the name |
+| Google, violence | Fictional violence in a game is generally allowed; gratuitous violence is not ({{G:P13}}) | The fighting is fantasy fighting; the rating forms are answered as the game is |
+| Google, ads, from 1.1 | Full screen ads that appear unexpectedly are forbidden ({{G:P01}}); ads the player chooses are outside that rule ({{G:P02}}) | The ad plays only after the press |
+| Google, children | A listing that looks made for children when it says it is not may be rejected ({{D:R11}}) | Section 9, audience |
+
+Whether Apple's reviewer tests with the network off is UNKNOWN ({{A:G27}}). The game plays with the network off in any case.
+
+## 11. The extra try (version 1.1)
+
+HIS, Dec 1, 2026, about 10:25 AM MT: "ads are completely optional if they die they don't have to watch it." Everything below is PROPOSAL of Project Planner under those words (S9 to S13). None of it is in the showcase.
+
+The rules:
+
+- Once a run. `extra_try_used` is in the run save, false when the Ride starts, true the moment the reward is written (S9).
+- The rise is the Revive's own: `revive_health` 0.50, the 2.0 s of safety, the boss's rest (Screen 23). Baseline, STATED: the ad revive in Vampire Survivors works once and refills part of the health ({{D:B04}}); players say Survivor.io's ad revive gives 50% health ({{D:S04}}).
+- Every rider is offered it, whether or not the Revive is bought (S10).
+- The FALLEN prompt opens when any way to rise is on offer: a Revive charge is left, or the ad is on offer. The ad is on offer when the build carries it, `extra_try_used` is false and the phone reports a network. With nothing on offer no prompt opens and the knight falls, as today.
+- Both ways are shown together when both are on offer. So a rider who owns the Revive can rise twice in a run, once by each. The grounds and their labels (P2C-142 e): HIS, Dec 1, 2026, about 10:29 AM MT: "It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad". STATED by players only: in Survivor.io an ad revives to 50% and coins or gems to 100% ({{D:S04}}), and the ads researcher's finding is that Survivor.io shows ad and paid choices together (`ads_and_purchases_researcher/FINDINGS.md` line 197). No page by its maker states the revive rules ({{D:S10}}). Nobody on this plan MEASURED it on the game itself.
+- The game makes no contact with the ad network until the player has pressed the ad button once on that device. From then on one ad is kept ready during a run (S12). A loaded ad goes stale after an hour ({{D:N13}}), so it is loaded again.
+- No tracking prompt and no advertising identifier: ads are not personalised (S12). Apple requires its tracking prompt only to track or to read the advertising identifier ({{D:P12}}). Whether ads still serve when the prompt is never shown is not said in plain words on any page read: UNKNOWN ({{D:P14}}). By how much income per ad is lower is UNKNOWN (not looked for).
+- Ad content is capped at the game's own age rating, by a setting in the app ({{D:R14}}). Both stores require ads to fit the rating ({{M:gl_2518}}, {{D:R06}}).
+- The reward is the rise and nothing else. The ad network forbids money as a reward ({{D:R03}}) and requires that the promised reward is given ({{D:R05}}).
+- A rise by an ad counts as a use for the Unbroken Oath. Pause's `Revives left` counts bought charges only. The game is balanced as if the ad did not exist. There is no ad for gold after a run (S13).
+
+The prompt's states. The buttons are fixed as the prompt opens: a button never appears while the prompt is open (S11).
+
+| State | When | What shows, top to bottom |
+|---|---|---|
+| Both ways | A Revive charge is left and the ad is on offer | `RISE AGAIN` (gold, holds the focus), the ad button (iron, with a small ad mark), `FALL` (iron) |
+| The ad alone | No charge is left and the ad is on offer | The ad button (iron, with a small ad mark), `FALL` (iron). No control holds the focus as the prompt opens, and the input guard of the card hands applies, so a press meant for the fight starts nothing |
+| The Revive alone | A charge is left and the ad is not on offer | As in the showcase: `RISE AGAIN`, `FALL` |
+| Waiting | After a press on the ad button | The ad button shows the waiting words and takes no press. `FALL` still works. Where the law asks, the consent form comes first and can be cancelled |
+| The line | No ad came | In place of the ad button, the line `No ad is ready right now.` It appears only in answer to a press. The other buttons stay where they were |
+
+After the ad:
+
+- The reward is given only on the ad network's own reward signal. The plugin's closed event does not say whether the reward was earned ({{D:N03}}), so the closed event is never used as the proof.
+- The reward is written to the run save before the knight rises.
+- An ad closed early, or one that failed: back on the prompt, nothing spent, `extra_try_used` still false.
+- Back does nothing on the prompt, as today.
+
+Where a consent form is asked: Google's rule covers players in the European Economic Area, the United Kingdom and Switzerland ({{D:P01}}), with a certified consent tool, of which Google's own free one counts ({{D:P02}}). The game must ask the tool before requesting any ad ({{D:P06}}) and must offer a way back into the choices ({{D:P05}}): the `Privacy choices` row of section 16. For US states a stored flag serves only non-personal ads ({{D:P09}}, {{D:P10}}); which states are covered is UNKNOWN ({{D:P11}}).
+
+The save field:
+
+| Field | Where | Values | Set |
+|---|---|---|---|
+| `extra_try_used` | The run save (exact rules H1) | false, true | false when the Ride starts; true the moment the reward is written, before the rise. In the showcase it stays false |
+
+The words it adds. Every row is PROPOSAL and "picture first": by his rule of Nov 27, 2026 ("we have to get reference photos on the visuals before we approve them and that means the UI") the prompt is painted with these words on the four shapes, in its states, and shown to him before stage 2 builds it. The current buttons are in capitals (`RISE AGAIN`, `FALL`, LR512), so the new button is too.
+
+| New text key | Proposed words | Where | Label |
+|---|---|---|---|
+| `run.revive.ad` | `WATCH AN AD TO RISE` | The ad button | PROPOSAL, picture first |
+| `run.revive.ad_mark` | `AD` | The small mark on the ad button | PROPOSAL, picture first |
+| `run.revive.ad_subline` | `One ad, one rise with {pct}% health. Once a run.` | Under the title when the ad is the only way | PROPOSAL, picture first |
+| `run.revive.ad_wait` | `Getting an ad ready` | The ad button while waiting | PROPOSAL, picture first |
+| `run.revive.ad_none` | `No ad is ready right now.` | The line, after a press that got no ad (the words are S11's) | PROPOSAL, picture first |
+| `menu.settings.privacy_choices` | `Privacy choices` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |
+| `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |
+
+Why the button's words: the ad network asks that the button say clearly what the player must do and what they get, before each rewarded ad ({{D:R02}}), and that the ad start only after a clear yes ({{D:R01}}).
+
+What is tested, on an iPhone and on an Android phone:
+
+- Each state of the table opens as written, on the four shapes.
+- A press meant for the fight starts no ad when the ad is the only way.
+- The network is switched off before the death, during the prompt, and during the ad. Players of another game report an ad that will not load if the network dropped during the run ({{D:O04}}).
+- An ad closed early gives nothing and spends nothing.
+- The reward arrives, the save is written, the app is ended at that moment and opened again: the rise is not given twice and not lost.
+- The sound returns after the ad (S13). A plugin release fixed web sound staying silent after a full screen ad on iPhone ({{D:N05}}); the sound gate of section 4 is the cure and is tested on both phones.
+- The faults players report in Vampire Survivors: an ad button that did nothing and stayed on screen ({{D:B18}}); counts that stopped moving after an ad revive ({{D:B21}}).
+- The consent form: shown, cancelled, accepted, and opened again from `Privacy choices`.
+- With the Revive bought: two rises in one run, once by each way, and the Unbroken Oath counts the ad rise as a use.
+- Test ads only, with Google's fixed test ad units ({{D:N11}}, {{D:N12}}), until the release.
+
+What the ad network asks of Brandon before 1.1:
+
+- An account; the holder must be 18 or older ({{D:N14}}); its country cannot be changed later ({{D:N15}}). Account checks usually take a day but can take two weeks ({{D:N16}}).
+- The app published in a store ({{M:admob}}).
+- A file named app-ads.txt at the root of the developer website, which is linked in the store listing ({{D:N19}}, {{D:N20}}). On Apple the website goes in the marketing address field ({{D:N23}}).
+- It pays once the balance reaches 100 US dollars ({{D:N21}}).
+
+## 12. Saves and the phone's own behaviour
+
+Saves (S17):
+
+- In the app the save lives in the phone's own storage, through the doorway of section 4. Why: web storage inside an app can be reclaimed by the system when space is low ({{R:SR72}}).
+- The export code stays. There is no cloud save at launch.
+- When packs exist they are restored from the store's own record, never from the export code.
+
+What the phone's own backup carries (read by me):
+
+- iPhone. The phone's backup carries the data of installed apps, games among them ({{M:apple_backup}}). Inside an app, the Documents folder and the Library folder, except Caches, are backed up; Caches and tmp are not ({{M:apple_backup_dirs}}, {{M:apple_backup_excl}}).
+- Android. The system backs up an app's data by itself, up to 25 MB, and restores it when the app is installed, on a new phone too ({{M:android_backup}}). It carries shared preferences and the files in the app's own files folder, and leaves out the cache folders and the no-backup folder ({{M:android_backup_files}}). It also covers a direct transfer from phone to phone, and it is on unless the app switches it off ({{M:android_backup_d2d}}).
+
+Where the save must live to be carried to a new phone (PROPOSAL from those pages):
+
+- The save is one file in the shell's `Data` folder. That folder is the Documents folder on iPhone and the app's own files folder on Android ({{M:cap_fs}}), and both are in the phones' backups.
+- Never in the `Cache` folder and never in the folder marked as without cloud backup ({{M:cap_fs}}).
+- Small settings may sit in the Preferences plugin, which uses UserDefaults on iPhone and SharedPreferences on Android ({{M:cap_prefs}}); both are in the backups too.
+- On Android the app does not switch backup off.
+- The save must stay under Android's 25 MB. The build reports its size.
+- Proved by: a restore onto a second phone, on each store's phones, before 1.0. Until that test the carry is STATED by the pages and not MEASURED.
+- The backup is the player's own setting. A player with backup off loses the save with the phone. So the export code stays, and Settings says where the save is.
+- Removing the app removes the save on both phones ({{M:cap_fs}}).
+
+The phone's own behaviour (S18):
+
+- Android's Back on the Title hands to the system, as Android apps do. In the showcase Back on Title stays on Title.
+- On the iPhone the settings for 120 and for unlimited pictures a second are hidden: the web view cannot honour them (section 5).
+- Sound follows the iPhone's silent switch, as its web view does ({{R:SR54}}), and Settings says so in one line.
+- Phones play upright and sideways, as designed. What tablets and folding phones do when they are turned, folded or resized is ruled by the window rule, P2C-141, row LR515. That row was not ruled when this file was written. Whatever it says holds here, and the two store rules below are the ground it must stand on.
+- STATED: from the iOS 27 tools on, an app can no longer refuse to be resized on iPad or iPhone ({{A:P01}}), and a locked direction is not guaranteed to be honoured ({{A:P02}}). Apple expects iPhone apps to run on iPad ({{A:P03}}).
+- STATED, read by me: from August 2027 Google Play asks games to keep their state and their touch alignment through folding, turning and resizing; a game may letterbox itself in a direction it does not support ({{M:g_tier3}}). So on Android a game may still decline a direction, but a resize may never end or restart the run ({{G:B19}}). These words of Google's go to the window rule (P2C-142 h).
+- Android 17 ends apps that pass a memory limit set by the phone's memory ({{G:B20}}). The ledger of section 4 is the guard.
+
+The lowest phones (S19): iOS 16 and Android 8 are the shell's floor today, not a promise. The measurement of section 5 sets the real floor.
+
+## 13. Later, packs
+
+No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack channel". PROPOSAL of Project Planner, told to him Dec 1, 2026: nothing paid sells gold, strength or a shortcut. HIS: buying a pack does not turn ads off (section 1).
+
+This section holds only what the stores ask on the day he starts charging, so that it is known.
+
+| What | App Store | Google Play |
+|---|---|---|
+| Agreement | The Paid Apps Agreement; without it the app can only be free ({{A:M01}}, {{A:M08}}) | A payments profile, which is the merchant account ({{G:M01}}, {{G:M02}}). A Console and a payments profile can be linked once only and never unlinked ({{G:A23}}) |
+| Tax form | A US developer fills in a W-9, after the agreement ({{A:M02}}) | A W-9 inside the payments profile ({{G:M03}}) |
+| Bank | Bank details, after the tax forms ({{A:M03}}) | In the payments profile ({{G:M11}}) |
+| The kind of product | A pack bought once and kept is a Non-Consumable ({{A:G21}}) | A one-time product that is not used up; the name of the kind was not read: UNKNOWN |
+| The store's own purchase system | Required to unlock content in the app ({{M:gl_311}}) | Required for digital goods ({{G:M04}}); in the US not while a court order stands ({{G:M08}}). Play Billing Library version 8 or later ({{G:M12}}) |
+| Restoring | Lasting purchases must be restorable ({{M:gl_311}}); Apple requires a restore button ({{D:K02}}); the store returns every such purchase the account owns ({{D:K03}}) | The billing code can list what the account owns ({{D:K14}}). A purchase not acknowledged within three days is refunded ({{D:K13}}) |
+| The store's share | 15 percent in the Small Business Program, which must be applied for ({{A:M06}}, {{A:M07}}) | 10% service fee plus 5% billing fee on the first 1 million US dollars a year, where it has rolled out ({{G:M07}}) |
+| Random items | Odds shown before purchase ({{A:G20}}) | Odds shown before purchase ({{G:M05}}) |
+| Review | Purchases must be complete and visible to the reviewer ({{A:G22}}) | Support answers expected within three business days ({{H:PR09}}) |
+| In the game | The `Restore purchases` row (section 16) | The same |
+
+For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:
+
+- What Refund on the Upgrades screen does once packs exist.
+- Whether `BUY` stays the Store's word once real money is in the game.
+- Nothing of a pack is designed before that brainstorm.
+
+What holds until then: nothing in versions 1.0 and 1.1 takes real money (S7), so `BUY` and Refund speak of gold only.
+
+Known fault to test for on that day: a Vampire Survivors player could not get packs back on a new phone with restore purchases ({{D:B22}}).
+
+Whether income from an ad network needs any Apple agreement is not stated ({{A:M04}}): UNKNOWN.
+
+## 14. Dates that are coming
+
+Soonest first. Each is STATED on the page named; "read by me" pages are marked.
+
+| Date | What | Whom it touches | Page |
+|---|---|---|---|
+| Dec 2, 2026 | The CocoaPods index is expected to go read only | The store build: Capacitor 9 no longer uses it | {{R:SR10}} |
+| Jan 12, 2027 | Apple's new age questions must be answered for every app | The App Store listing, if the app record exists by then | {{A:R08}} |
+| January 2027 | Android developer verification starts its worldwide roll out | The Google Play account; registered through Play Console | {{G:A21}}, {{G:A22}} |
+| Feb 1, 2027 | Google's trader declaration must be completed | The Google Play account, if it exists by then | {{M:g_trader}} |
+| Feb 1, 2027 | Google Play refuses updates without 16 KB memory pages | The store build and its plugins | {{G:B09}} |
+| February 2027 | Google Play requires code optimisation for larger apps, by Capacitor's words | The store build | {{R:SR11}} |
+| March 1, 2027 | A trader's contact details are shown to Google Play users everywhere | Own name or company (section 6) | {{M:g_trader}} |
+| April 2027 (no day given) | Apple: built with the iOS 27 tools | The Mac and Xcode | {{M:apple_2027}} |
+| April 2027 | Apple: screenshots for the folding iPhone | The listing | {{M:duo_news}}, {{M:duo_sizes}} |
+| April 2027 | Google Play: at least 3 screenshots of a folding phone for games | The listing | {{M:g_fold}} |
+| May 30, 2027 | Capacitor 8's maintenance ends | The shell's version rule | {{R:SR06}} |
+| June 16, 2027 | dusknight.com (one k) is registered to another party until this day | The name; nothing to do | {{H:NA13}} |
+| August 2027 | Google Play: games keep their state through folding, turning and resizing | The window rule | {{M:g_tier3}} |
+| August 2027 | Google Play: new and updated apps target Android 17, API level 37 | The store build | {{M:g_api37}} |
+| Fixed dates set by Google | Old versions of the billing code are retired | Packs only | {{D:K15}} |
+
+Dates already past that still bind: Apple's guidelines of Oct 16, 2026 ({{A:G29}}); Google's policy set of Oct 29, 2026 ({{G:P15}}); Apple's new age rating system ({{D:A06}}); the age rules of Texas, Utah and Louisiana on Apple ({{D:P21}}, {{D:P22}}).
+
+## 15. What Brandon does himself, and what only he can answer
+
+What he does, in order:
+
+1. Asks his employer, in writing, whether Dusk Knight is his to publish and to earn from, given that its pictures were made in a work seat. Nothing of stage 2 is bought before the answer.
+2. Says whose ElevenLabs account makes the sound, and on which plan.
+3. Says which phones he owns, and runs the 20 minute measurement on them when the build chat hands him the scene.
+4. Approves the film in the Slack channel.
+5. Decides: his own name or a registered company.
+6. If a company: files it with the State of Idaho, then asks for its D-U-N-S number.
+7. Buys the web address and sets up the email at it.
+8. Opens the Apple developer account and the Google Play developer account, with his own identity papers and card.
+9. Signs the stores' agreements and answers the trader question on both.
+10. Looks at the store pictures before they are built: the launch screen, the Settings rows, the listing set.
+11. On a personal Google account: finds 12 people who will play for 14 days.
+12. Signs and uploads the builds, enters the listings and presses the release.
+13. Reads the first week's figures with Project Planner before the game opens beyond the United States and Canada.
+14. For 1.1: opens the ad network account, looks at the pictures of the FALLEN prompt with the ad way, and uploads the update.
+
+Questions only Brandon can answer (S24):
+
+- Own name or a registered company (section 6).
+- What his employer says (section 7).
+- Whose ElevenLabs account and which plan (section 7).
+- Whether to file a trademark (section 7).
+- Whether a lawyer looks at the age laws before the first store build is sent, and at the name and the trader question (sections 6 and 7).
+- Whether he has a Mac that runs macOS Tahoe 26.6 and Xcode 27, or none (section 8).
+- Which phones he owns, and whether an Android phone is among them (section 5; a personal Google account also needs one).
+- Which Slack channel approves the film.
+
+Decisions made for him that he can turn (S24): the route and its measurement (S3 to S5), the ad in version 1.1 (S7), English and two countries first (S8), the iron ad button with both ways shown (S10), no contact with the ad network before the first press and ads not personalised (S12), no ad for gold (S13).
+
+Every UNKNOWN left in this file:
+
+- Whether the game holds 60 pictures a second on a phone (section 5).
+- His employer's rule on side projects (section 7).
+- Whose ElevenLabs account made the sounds and on which plan; which ElevenLabs services are in beta; whether the film may carry ElevenLabs music; whether an individual plan fits a company (section 7).
+- Which phones he owns; whether he has a fitting Mac; which Slack channel (this section).
+- How long Apple takes to verify a company; how long TestFlight's first review takes (sections 6 and 8).
+- Whether a company account on Google Play is free of the 12 tester rule (section 6).
+- The price of the faster D-U-N-S service; the price of Idaho's faster service; the fee and due date of Idaho's yearly report; the price of a hired registered agent, of a lawyer and of a Mac (sections 2 and 6).
+- Whether Idaho shows a registered agent's street address in its public search (section 6).
+- Whether the name is free on the App Store before the app record is made; the EU trademark register (section 7).
+- What the state age laws ask of this game (section 7).
+- Where Apple wants open-source notices shown (section 7).
+- A way to build for iPhone with no Mac (section 8).
+- Google Play's category list and the exact rating questions; Google's name for the kind of product (sections 9 and 13).
+- A published crash line on the App Store (section 10).
+- Whether the ad network's review can finish before ad code is in the published app; whether ads serve when the tracking prompt is never shown; by how much income per ad is lower without personal ads; which US states the restricted setting covers (sections 10 and 11).
+- Whether Apple's reviewer tests with the network off (section 10).
+- Whether income from an ad network needs an Apple agreement (section 13).
+- Whether the phones' backups carry the save in practice: STATED by the pages, not yet MEASURED (section 12).
+
+## 16. What stage 2 adds to each other plan file
+
+These are the store-only changes. They are not edited into the other plan files now: the showcase's screens and words do not change. Each store picture is made and shown to Brandon before it is built (S23).
+
+| File and section | What holds in the showcase | What holds in the store build |
+|---|---|---|
+| `GAME-PLAN-settings.md` and `SCREENS-*.md`, the four shapes | The layouts' own sizes, 1179 by 2556 px for the upright phone | The same layouts. The store pictures are real runs on a 430 by 932 pt window, captured at 1290 by 2796 px (section 9). Turning, folding and resizing follow row LR515 |
+| `SCREENS-run.md`, Screen 23 (FALLEN prompt) | Two buttons, `RISE AGAIN` and `FALL`. The prompt opens only when a Revive charge is left. The extra try doorway answers no | From 1.1 the ad way: the states, the order and the iron ad button of section 11. At 1.0 as in the showcase |
+| `GAME-PLAN-settings.md`, Save and About rows | Five rows, ending with Credits | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`. From 1.1: `Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |
+| `GAME-PLAN-settings.md`, Save status row | `Saved in this browser` (`menu.settings.save_browser`) where it applies | `Saved on this device`. One more line on iPhone: sound follows the silent switch. PROPOSAL for its words, picture first: `Sound follows the silent switch.` |
+| `GAME-PLAN-text.md`, `run.ctrl.lost_body` | `Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.` | PROPOSAL, picture first: `Connect it again, or carry on by touch. The run waits until you press a button.` |
+| `GAME-PLAN-text.md`, `menu.save.other_tab` | `Dusk Knight is open in another tab` | Not shown: an app has no second tab |
+| `GAME-PLAN-text.md`, strings that name keys or a mouse | As written | The touch wording, or the controller wording when one is connected. No key name is shown on a phone |
+| `GAME-PLAN-exact-rules.md`, the Back table, Title row | Back on Title stays on Title | Android: Back on Title hands to the system (S18). iPhone has no Back |
+| `GAME-PLAN-settings.md`, the frame settings | As written | iPhone: the settings for 120 and for unlimited are hidden (S18). Android: as measured in section 5 |
+| `GAME-PLAN-exact-rules.md`, H1 (saves) | Saved in the browser, with an export code | Saved in the phone's own storage, in the folder the phone's backup carries (section 12). The export code stays |
+| `GAME-PLAN-exact-rules.md`, I6 (hidden page) | The game pauses and saves when the page is hidden | The same, driven by the phone's pause and resume through the doorway |
+| `GAME-PLAN-catalogue.md`, the Unbroken Oath | Using the Revive counts as a use | A rise by an ad counts as a use too (S13) |
+| `BALANCE.md` | Every number as written | Unchanged: the game is balanced as if the ad did not exist (S13) |
+| `SCREENS-menus.md`, Title | As painted | A launch screen before it (section 8), painted and shown to him first |
+| `GAME-PLAN-systems.md`, "no ads" lines | True | True at 1.0. From 1.1 one ad a run, by the player's press only. Still no energy, daily rewards, mail, events or second currency |

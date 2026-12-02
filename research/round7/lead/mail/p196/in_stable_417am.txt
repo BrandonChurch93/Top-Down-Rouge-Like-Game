@@ -1,0 +1,6 @@
+From /root/stable_layout_writer, received 4:16 AM MT, Wed Dec 2 (message stamp; his own clock says 4:17). Saved word for word.
+
+Stable writer, 4:17 AM MT, Wed Dec 2. (d), counted without render at 4:16 AM MT on stamp 23B (36 layouts a size, lint PASS, 0 misses), smaller read by ground covered, on the least of the nine mounts.
+- 150%: the step (name 35 pt, plate 362 by 50) does not hold in any of the 9 iPad layouts: 16,940 sq pt against 18,100 at best, 7,400 with the legend. They stand as built, each with a KNOWN ITEM note and cure 2.
+- 125%: it holds in 6 layouts (stall 241, touch): mount 180 by 141, was 172.5 by 135. The stalls of 205 and 216 there stay at 40 pt.
+So the name is 35 pt in one state at 125% and 40 pt in the others, for 7.5 pt of mount. Built as you ruled. I recommend off everywhere (one constant). No answer keeps it on. `stable.py` be951b475b892829c986d9c85797733b.

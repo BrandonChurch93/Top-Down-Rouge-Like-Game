@@ -1,0 +1,50 @@
+[
+ {
+  "id": "LR500-01",
+  "ruling": "LR500 (1); CLOSE-TASK A3, kind 1",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "\n## Main menu\n",
+  "new": "\n## Main menu\n\nRead with LR500 of Dec 1, 2026: this screen and the Title, which this section describes with it, were composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/main_menu/` and `research/round7/compose/layouts/title/`, with the rules in words in `research/round7/compose/look/main_menu/RULES.md` and `research/round7/compose/look/title/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screens hold and do stands, except where LR500 says otherwise.\n",
+  "note": "The pointer line. The plan file has no `## Screen` heading; `## Main menu` is the section of Main (UI10) and the one place under a heading that describes the Title (the paragraph PLAN HAS IT, PICTURE DOES NOT of UI10-3). The fixed sentence is changed in three places only, to name two screens: \"this screen and the Title, which this section describes with it, were composed\", the two folders and two RULES.md paths, and \"the screens hold and do\"."
+ },
+ {
+  "id": "LR500-02",
+  "ruling": "P2C-88 (c); P2-26 (Part 2, menus_a.md, title 8 and title 9)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "show quiet `View victory` returning to saved Victory",
+  "new": "show `VIEW VICTORY` (`menu.main.view_victory`, in capitals on a gold `main` plate with the seal at its left, the one gold control of that view; LR500) returning to saved Victory",
+  "note": "Row `Main menu, approved B (LR123)` of the redraw brief. The word is in capitals (P2C-88 (c)) and the control is not quiet: with no Resume card it is the one gold control on Main (P2-26)."
+ },
+ {
+  "id": "LR500-03",
+  "ruling": "P2C-88 (c)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "`CODEX`, `View victory` for a pending earned presentation",
+  "new": "`CODEX`, `VIEW VICTORY` (LR500) for a pending earned presentation",
+  "note": "Row `Title and Main` of `### Copy for new screens and states`: the button's word."
+ },
+ {
+  "id": "LR500-04",
+  "ruling": "P2C-88 (c)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "`View victory` returns to the oldest deferred earned presentation",
+  "new": "`VIEW VICTORY` (LR500) returns to the oldest deferred earned presentation",
+  "note": "Row `Main menu` of `### Parent and Back`: the button's word."
+ },
+ {
+  "id": "LR500-05",
+  "ruling": "P2C-26; P2C-43 (f)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "No survival or clear bonuses.`; `CANCEL`, `CONFIRM`.",
+  "new": "No survival or clear bonuses.`; `CANCEL`, `ABANDON` (`menu.abandon.action`, on both titles; LR500).",
+  "note": "Row `Abandon or replacing a ride` of `### Copy for new screens and states`: the action's word and its key."
+ },
+ {
+  "id": "LR500-06",
+  "ruling": "P2C-81 (d); P2C-91 (d)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "named weapon and relic strip with ranks, `RESUME` (gold) and `ABANDON` (iron).",
+  "new": "named weapon and relic strip with ranks (on the sideways phone no name is drawn under a tile: a tap on a tile, or the focus on it, shows its name in the `tooltip` part; LR500), `RESUME` (gold) and `ABANDON` (iron).",
+  "note": "Row `Resume panel` of `### Copy for new screens and states`: which control shows the names on the sideways phone."
+ }
+]

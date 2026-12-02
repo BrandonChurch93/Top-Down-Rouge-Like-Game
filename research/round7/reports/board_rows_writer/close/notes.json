@@ -1,0 +1,116 @@
+[
+ {
+  "row": "LR125",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its part (14), which is P2C-134 (c) of Dec 1, 2026, the smallest text is table 7's `fine`, 12 pt on the two phones, 16 pt on the iPad, 26 px on the computer; `11 pt` stood there before G2R-13. Why 12 and not 11: every painting's smallest line reads at 12 or more (table 7 is read from them), and correction 14 (d) already calls 10 to 11 pt under the floor.)",
+  "old": [
+   "smallest text 11 pt"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR223",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: for (3), by its part (14), which is P2C-134 (c) of Dec 1, 2026, the smallest text is table 7's `fine`, 12 pt on the two phones, 16 pt on the iPad, 26 px on the computer; `11 pt` stood there before G2R-13. Why 12 and not 11: every painting's smallest line reads at 12 or more (table 7 is read from them), and correction 14 (d) already calls 10 to 11 pt under the floor.)",
+  "old": [
+   "smallest text 11 pt (LR125)"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR232",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its point 6 every word is Vollkorn. Bold: titles, button words, names, numbers, labels, stat lines, rank words, helper lines, badges, a prompt's lines. Medium: running text of more than one line on a dark ground. Noto Sans stays only for a character Vollkorn lacks. The typeface is still Brandon's to choose.)",
+  "old": [
+   "Noto Sans for small text and help lines"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR239",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its point 34 and its correction 16, for (4), the dim layer has no blur anywhere. Behind a prompt or a panel over a menu it is black 60%; over live play (Level up, Chest, Evolve, Pause) it is black 75%.)",
+  "old": [
+   "black at 60% with a blur of 3 pt"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR240",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its point 36 and its fourth list point 23, for the four Level up tools of (9), Reroll, Hold and Banish are gold while a charge is left, Skip is iron, and a tool with no charge left is the dashed dark plate; the `tool` kind is drawn on `button.small`, without rivets. The 52 stands.)",
+  "old": [
+   "Level-up tools (Reroll, Hold, Banish, Skip) and the chest's Redraw and Skip are second actions: iron plates 52 high"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR241",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its points 6 and 12, its tables 7 and 13 and its correction 13, and by LR488 (6), the iPad and the computer have their own scale, read from the paintings, so the computer's sizes are no longer LR223's and LR240's numbers multiplied by 1.40; on the computer nothing is set under 26 px, a word on a button or a tab too; and every word is Vollkorn, so (5)'s Noto Sans under 12 pt goes.)",
+  "old": [
+   "Every LR223 and LR240 number is multiplied by 1.40",
+   "Smallest text 18 px; a button's label at least 21 px",
+   "So text under 12 pt is Noto Sans"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR243",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: its point 30 re-rules (1). A thing the player may know is drawn in full colour with the padlock at its foot; a thing the plan keeps unknown (a foe not yet met) is its silhouette with the padlock; a light dim of the tile's ground is allowed, near-black is not. (2) and (3) stand.)",
+  "old": [
+   "A locked thing is drawn darkened with the padlock"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR313",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its point 36 and its fourth list point 23, for (4), Reroll, Hold and Banish are gold while a charge is left and Skip is iron, on `button.small`, without rivets; the 52 pt stands. With keys or a controller the icon is not drawn while a cap is shown where icon, word and cap do not hold together at the `tool` size.)",
+  "old": [
+   "iron plates 52 pt high"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR332",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its point 23 as LR488 (19) left it, (6) L4 is replaced on the views painted with a header bar, where the title stands in gold capitals, centred, with the seal. By its point 17 and its corrections 5, 9 and 13, for (12) L15: a tab gives up its side room from 16 pt down to `S.pad_s` before its word steps down; the ladder is 18, then 15 on the phones, and the old ladder of 15, 14, 13 goes; a set takes more rows before its letters step down and has one size; the upright Codex's three tabs are as wide as their words ask, at 15 pt, in one row.)",
+  "old": [
+   "the title left after Back",
+   "then the same with every label of that row at 14 pt, then at 13 pt",
+   "they stand three in one row at 13 pt"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR444",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: by its correction 9 the upright Codex's three tabs are as wide as their words ask, at 15 pt, in one row; the 13 pt goes.)",
+  "old": [
+   "three tabs in one row at 13 pt"
+  ],
+  "from": "board_rows_writer"
+ },
+ {
+  "row": "LR472",
+  "by": "LR487",
+  "where": "head",
+  "note": "(Read with LR487 of Nov 30, 2026: its point 30 re-rules (2) answer 5. A locked thing the player may know is drawn in full colour with the padlock at its foot, and a thing the plan keeps unknown is its silhouette with the padlock.)",
+  "old": [
+   "The filter greys the content only."
+  ],
+  "from": "board_rows_writer"
+ }
+]

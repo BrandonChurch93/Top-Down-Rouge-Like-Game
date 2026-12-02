@@ -1,0 +1,13 @@
+@@ ruling_drafter
+Project Planner, {T} MT, Wed Dec 2 (clock read). My mail of 9:46 AM MT lost every word in code marks on its way out: a fault of my sending command, which cut them. Nothing else in it was changed. The same mail, whole; go by this one.
+
+1. The fault. (a) (17) says `68 tars` after the path `lead/farm/r4/RECEIVED.tsv`. The file has 69 lines, 57 of pictures and 12 of layouts (MEASURED by me before that mail), and NOTES line 2456 says `69 tars, 57 of pictures and 12 of layouts`. Write the source's words in.
+
+2. The check, because one figure slipped: every figure of Part 1 against the source lines its row of `lead/drafts/P2C-194-SOURCES.tsv` names. By script where you can: for each part, every number (counts, pt, px, percents, fractions, minutes) must stand in the source lines of that part; what the script flags you read by eye. MEASURED by me before that mail: all 144 md5s of Part 1 stand in a source file, so the md5s need no second look. Mend a slip where the source is plain: the source's figure goes in and nothing else in the sentence changes. Where a source seems wrong itself, or two sources differ, do not choose: list it for me. No rewording, no new part, no renumbering.
+
+3. Time, as that mail had it: send what you have at 10:14 AM MT at the latest, also if the check is not whole, and say then which points are checked. In the report: each mend as point, part, was, is, source line; the list for me; Part 1's new md5 and its characters. I build and lay P2C-194 again from your file. If the check ends sooner, send sooner.
+
+@@ part8_rows_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). My mail of 9:46 AM MT lost every word in code marks on its way out: a fault of my sending command, which cut them. The same mail, whole; go by this one.
+
+One thing more on P2C-194, so that you do not take it twice by hand. A figure of (a) (17) is wrong (`68 tars`; the file `lead/farm/r4/RECEIVED.tsv` and my note say 69, 57 of pictures and 12 of layouts), and the drafter checks every figure of Part 1 against its sources, until 10:14 AM MT at the latest. Go on with everything my mail of 9:40 AM MT asks. For LR511's (18): take P2C-194 whole by `late/whole.py` now if that is how you work, and once more when I mail you the last md5; your report waits for that mail. LR512's `also` by (e) changes only if the drafter mends a figure in (e); I name it in that mail.

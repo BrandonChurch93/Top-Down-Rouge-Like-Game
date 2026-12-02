@@ -1,0 +1,106 @@
+[
+ {
+  "id": "CU01",
+  "ruling": "LR333, LR474 (8)",
+  "file": "game-plan/BALANCE-feel.md",
+  "old": "the dark rim doubles to `0.062 L`, as a mark's does.",
+  "new": "the dark rim doubles to `0.062 L`.",
+  "note": "Feel check, F06: answer A19 point 2 takes the words `as a mark's does` out. The lead's words."
+ },
+ {
+  "id": "CU02",
+  "ruling": "LR333 point 2",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "against the card's shape, as written (LR333 point 2)",
+  "new": "against the card's shape or the other body's circle, as written (LR333 point 2)",
+  "note": "Mark settings check, E07: the hit of a body against a body was left out. The checker's words."
+ },
+ {
+  "id": "CU03",
+  "ruling": "LR333",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "PROPOSAL. A Bolt line's footprint is the path swept",
+  "new": "PROPOSAL of Project Planner. A Bolt line's footprint is the path swept",
+  "note": "Mark settings check, E11: a new line carried a bare PROPOSAL. Worded by the assembler. The older bare PROPOSAL lines of the section are left."
+ },
+ {
+  "id": "CU04",
+  "ruling": "LR456",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "The first viewing's Continue opens the fully open World Map.",
+  "new": "The first viewing's `WORLD MAP` button opens the fully open World Map (LR456).",
+  "note": "Menu screens check: the Credits row of the Back table still named Continue. The form of answer A5 point 6. Worded by the assembler."
+ },
+ {
+  "id": "CU05",
+  "ruling": "LR390",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| Only with a valid saved run |",
+  "new": "| Only with a valid saved run, or as the heading of the dark card of a run this build cannot read (LR390) |",
+  "note": "Menu screens check, ORPHAN: the row of `menu.title.resume`. Small ruling N15 point 1; the clause is the one `game-plan/SCREENS-menus.md` carries in its row Title and Main. Worded by the assembler."
+ },
+ {
+  "id": "CU06",
+  "ruling": "LR471 (9) point 1",
+  "file": "references/SHEETS-PLAN.md",
+  "old": "- `PR18-1`: Planted spiral stone and its ivory-edged lee strip.",
+  "new": "- `PR18-1`: Planted spiral stone and its ivory-edged lee strip, the strip laid 2.1 L wide (LR471 (9) point 1).",
+  "note": "Land cards check b, ORPHAN: the sheet's line gave no width. The words land_cards_integrator_b offered."
+ },
+ {
+  "id": "CU07",
+  "ruling": "LR467 (8)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "before his first marked attack",
+  "new": "before his first authored attack (LR467 (8))",
+  "note": "Elites check, E 439: LR467 (8) names this phrase, and the card in `game-plan/ENEMIES-behaviours.md` reads `first authored attack`. The ruling's words."
+ },
+ {
+  "id": "CU08",
+  "ruling": "LR408",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "so the sound is never heard without its picture.",
+  "new": "so the sound is never heard without its picture (PROPOSAL of Project Planner, Nov 30, 2026).",
+  "note": "Systems check, SY12: the sentence is small ruling N2 and carried no label. Worded by the assembler; the row's number is cited once N2 has one."
+ },
+ {
+  "id": "CU09",
+  "ruling": "LR151",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`UPGRADES`, `RETRY`, and `MAIN MENU` (`LR26`, `DR-14`).",
+  "new": "`UPGRADES`, `RETRY`, and `MAIN MENU` (`LR151`, `DR-14`).",
+  "note": "Run screens check, A21: the third place that cited LR26 for the four buttons. The same change as answer A17 points 8 and 9. Applied by the assembler on the lead's reason there."
+ },
+ {
+  "id": "CU10",
+  "ruling": "LR333 to LR477",
+  "file": "PLAN.md",
+  "old": "`<the heading of the new section there; the lead fills this in>`",
+  "new": "`Rulings of Nov 30, 2026, 10:12 AM to 4:57 PM MT: the questions about the screens, the title word, where a danger mark is painted, which attacks get one, and the way out`",
+  "note": "Plan record, P02: the marker left for the heading of the new section of `game-plan/LEAD-RULINGS.md` (answer A12 (10)). The heading is the first line of the head the lead made."
+ },
+ {
+  "id": "CU11",
+  "ruling": "LR468",
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "| LR238 | The kit: what is painted, how it is cut, how it is sized | (1) Screens are composed",
+  "new": "| LR238 | The kit: what is painted, how it is cut, how it is sized | (Read with LR468 of Nov 30, 2026, where way 2 is (3b), way 3 is (3c) and way 4 is (3d): a border's painted edges are laid as painted and joined by a short cross-fade with no flip, not mirrored; (3c) is used for a border only where its grain is of the rail's own material; for `header.bar` and `plate.pointed` both the piece's own run and (3b) are laid and read blind.) (1) Screens are composed",
+  "note": "The note on old row LR238, in the lead's words (answer A10 point 7). Its opening does not fit the notes tool, so it is laid here."
+ },
+ {
+  "id": "CU12",
+  "ruling": "LR333, LR465",
+  "file": "references/ROUND6-marks.md",
+  "old": "never a choice of Brandon's.\n\n## `FX11`, follows `FX6`:",
+  "new": "never a choice of Brandon's.\n- Read with LR333 and LR465 of Nov 30, 2026: the footprint these entries test is the card's shape; the paint is that shape grown outward by `mark_paint_outset_L` = 0.47 L on every side, and the marks of `FX11` and `FX12` are laid again by code under LR465 (5). `FX6` and `FX8` are records for the look of marks (LR466). No entry below is edited by hand.\n\n## `FX11`, follows `FX6`:",
+  "note": "Sheets plan FOR-OTHERS part 2, the head note under `How to read it` (answer A18). The integrator's words, with code marks on the names."
+ },
+ {
+  "id": "CU13",
+  "ruling": "LR333, LR466",
+  "file": "references/ROUND6-plates.md",
+  "old": "never a choice of Brandon's.\n\nA plate here is a picture made by code",
+  "new": "never a choice of Brandon's.\n- Read with LR333 and LR466 of Nov 30, 2026: a danger mark on a plate is laid by code as the card's shape grown outward by `mark_paint_outset_L` = 0.47 L on every side; harmless cues stay at the card's size (LR333 point 9). No entry below is edited by hand.\n\nA plate here is a picture made by code",
+  "note": "Sheets plan FOR-OTHERS part 2, the head note under `How to read it` (answer A18). The integrator's words, with code marks on the names."
+ }
+]

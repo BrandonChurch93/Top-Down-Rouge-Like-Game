@@ -1,0 +1,37 @@
+PROOF OF THE MEASURE {
+ "ladder_self_test_ok": 5,
+ "outset_px": 45.308,
+ "box_card_depth_N": -30.848,
+ "box_card_depth_W": -30.848,
+ "box_paint_depth_N": 14.152,
+ "box_paint_depth_W": 14.152,
+ "ideal_paint_depth": 14.46,
+ "whole_pixel_outline_px": 45,
+ "corner_reach_px_on_diagonal": 45.25,
+ "corner_reach_if_square": 63.64,
+ "must_fail_3px_shift_reads": 17.152,
+ "must_fail_old_0445_outset_reads": 12.152
+}
+PAIR MEASURE: dummy 37 px reads 37 axis 78.0 ; 2 px slip reads 39
+BOARD D
+  {'cell': 1, 'kind': 'disk', 'direction': 'across', 'G': 2.1, 'gap_px': 202, 'strip_px': 112, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 140, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.83, 'pivot_outside_paint_px': 73.8, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 2, 'kind': 'disk', 'direction': 'up', 'G': 2.1, 'gap_px': 202, 'strip_px': 112, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 140, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 95.995, 'pivot_outside_paint_px': 73.8, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 3, 'kind': 'disk', 'direction': 'across', 'G': 1.25, 'gap_px': 120, 'strip_px': 30, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 58, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.83, 'pivot_outside_paint_px': 36.6, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 4, 'kind': 'disk', 'direction': 'up', 'G': 1.7, 'gap_px': 164, 'strip_px': 74, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 102, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 95.995, 'pivot_outside_paint_px': 56.3, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 5, 'kind': 'lane', 'direction': 'up', 'G': 0.94, 'gap_px': 90, 'strip_px': 0, 'floor': 'LA8', 'catch': 'touching', 'pivot_free_channel_px': 28, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 96.495, 'pivot_outside_paint_px': 60.8, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 6, 'kind': 'lane', 'direction': 'across', 'G': 2.1, 'gap_px': 202, 'strip_px': 112, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 140, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.33, 'pivot_outside_paint_px': 94.3, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 7, 'kind': 'lane', 'direction': 'up', 'G': 1.7, 'gap_px': 164, 'strip_px': 74, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 102, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 96.495, 'pivot_outside_paint_px': 80.9, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 8, 'kind': 'lane', 'direction': 'across', 'G': 1.25, 'gap_px': 120, 'strip_px': 30, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 58, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.33, 'pivot_outside_paint_px': 67.8, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 9, 'kind': 'lane', 'direction': 'across', 'G': 1.5, 'gap_px': 145, 'strip_px': 55, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 83, 'pivot_off_axis_px': np.float64(-0.005), 'pivot_before_tightest_px': 96.33, 'pivot_outside_paint_px': 75.1, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 10, 'kind': 'lane', 'direction': 'across', 'G': 3.0, 'gap_px': 289, 'strip_px': 199, 'floor': 'LA1', 'catch': 'wide', 'pivot_free_channel_px': 227, 'pivot_off_axis_px': np.float64(-0.005), 'pivot_before_tightest_px': 96.33, 'pivot_outside_paint_px': 128.2, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 11, 'kind': 'disk', 'direction': 'across', 'G': 1.5, 'gap_px': 145, 'strip_px': 55, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 83, 'pivot_off_axis_px': np.float64(-0.005), 'pivot_before_tightest_px': 96.83, 'pivot_outside_paint_px': 48.3, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 12, 'kind': 'disk', 'direction': 'across', 'G': 0.94, 'gap_px': 90, 'strip_px': 0, 'floor': 'LA1', 'catch': 'touching', 'pivot_free_channel_px': 28, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.83, 'pivot_outside_paint_px': 23.2, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 13, 'kind': 'disk', 'direction': 'up', 'G': 1.5, 'gap_px': 145, 'strip_px': 55, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 83, 'pivot_off_axis_px': np.float64(0.17), 'pivot_before_tightest_px': 95.995, 'pivot_outside_paint_px': 48.3, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 14, 'kind': 'disk', 'direction': 'up', 'G': 1.25, 'gap_px': 120, 'strip_px': 30, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 58, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 95.995, 'pivot_outside_paint_px': 36.6, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 15, 'kind': 'lane', 'direction': 'up', 'G': 2.1, 'gap_px': 202, 'strip_px': 112, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 140, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 96.495, 'pivot_outside_paint_px': 94.3, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 16, 'kind': 'disk', 'direction': 'up', 'G': 3.0, 'gap_px': 289, 'strip_px': 199, 'floor': 'LA8', 'catch': 'wide', 'pivot_free_channel_px': 227, 'pivot_off_axis_px': np.float64(0.17), 'pivot_before_tightest_px': 95.995, 'pivot_outside_paint_px': 114.9, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 17, 'kind': 'lane', 'direction': 'up', 'G': 1.25, 'gap_px': 120, 'strip_px': 30, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 58, 'pivot_off_axis_px': np.float64(-0.33), 'pivot_before_tightest_px': 96.495, 'pivot_outside_paint_px': 67.8, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 18, 'kind': 'lane', 'direction': 'across', 'G': 1.7, 'gap_px': 164, 'strip_px': 74, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 102, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.33, 'pivot_outside_paint_px': 80.9, 'paint_clipped_px': 0, 'goal_side': 'right'}
+  {'cell': 19, 'kind': 'lane', 'direction': 'up', 'G': 1.5, 'gap_px': 145, 'strip_px': 55, 'floor': 'LA8', 'catch': '', 'pivot_free_channel_px': 83, 'pivot_off_axis_px': np.float64(0.17), 'pivot_before_tightest_px': 96.495, 'pivot_outside_paint_px': 75.1, 'paint_clipped_px': 0, 'goal_side': 'top'}
+  {'cell': 20, 'kind': 'disk', 'direction': 'across', 'G': 1.7, 'gap_px': 164, 'strip_px': 74, 'floor': 'LA1', 'catch': '', 'pivot_free_channel_px': 102, 'pivot_off_axis_px': np.float64(0.495), 'pivot_before_tightest_px': 96.83, 'pivot_outside_paint_px': 56.3, 'paint_clipped_px': 0, 'goal_side': 'right'}
+worst pivot off axis px 0.495 ; pivot before tightest px [95.995, 96.33, 96.495, 96.83] ; clipped px 0

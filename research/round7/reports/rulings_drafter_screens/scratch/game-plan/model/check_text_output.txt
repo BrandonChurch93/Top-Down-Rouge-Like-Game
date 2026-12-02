@@ -1,0 +1,11 @@
+Placeholders declared: 48
+Keys with text: 710; rank card keys: 72; total keys: 782
+Tightest five strings (lines used / lines allowed): run.victory.title 1/1; run.victory.next 1/1; run.teach.ride 1/1; run.teach.first_chest_collect 1/1; run.teach.first_card 1/1
+Weapon settings in the weapons file closing table: 312
+Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
+Existing Bestiary entries checked: 104 (104 expected), longest 8 lines of 8
+Lore keys: 72; catalogue lore IDs: 72
+Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
+
+ERRORS: 1
+- line 526 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 68/13/1: `BESTIARY`

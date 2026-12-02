@@ -1,0 +1,1085 @@
+THE FOOT LINE'S TWO RATIOS AGAINST BOARD C5'S TABLE {
+ "from_board_C5_table": {
+  "LA4": {
+   "faint_strength": 0.5,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 70.4,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 70.42,
+   "W2_core_against_faint": 2.04,
+   "W2_core_itself_against_faint": 2.05,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 8.29,
+   "the_leads": [
+    2.05,
+    8.28
+   ],
+   "differs_from_the_leads_by": [
+    -0.01,
+    0.01
+   ],
+   "core_stood_out_less": true
+  },
+  "LA5": {
+   "faint_strength": 0.5,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 67.06,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 67.04,
+   "W2_core_against_faint": 2.27,
+   "W2_core_itself_against_faint": 2.28,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 7.45,
+   "the_leads": [
+    2.28,
+    7.46
+   ],
+   "differs_from_the_leads_by": [
+    -0.01,
+    -0.01
+   ],
+   "core_stood_out_less": true
+  },
+  "LA8": {
+   "faint_strength": 0.5,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 66.79,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 66.75,
+   "W2_core_against_faint": 2.28,
+   "W2_core_itself_against_faint": 2.3,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 7.39,
+   "the_leads": [
+    2.3,
+    7.39
+   ],
+   "differs_from_the_leads_by": [
+    -0.02,
+    0.0
+   ],
+   "core_stood_out_less": true
+  },
+  "LA1": {
+   "faint_strength": 0.34,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 59.85,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 59.88,
+   "W2_core_against_faint": 2.87,
+   "W2_core_itself_against_faint": 2.89,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 5.9,
+   "the_leads": null,
+   "differs_from_the_leads_by": null,
+   "core_stood_out_less": true
+  },
+  "LA2": {
+   "faint_strength": 0.24,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 47.65,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 47.59,
+   "W2_core_against_faint": 4.39,
+   "W2_core_itself_against_faint": 4.42,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 3.84,
+   "the_leads": null,
+   "differs_from_the_leads_by": null,
+   "core_stood_out_less": false
+  },
+  "LA6": {
+   "faint_strength": 0.22,
+   "W2_core_L": 95.78,
+   "W2_faint_L": 45.95,
+   "W1_surround_L": 5.35,
+   "W1_faint_L": 46.02,
+   "W2_core_against_faint": 4.67,
+   "W2_core_itself_against_faint": 4.7,
+   "W2_core_itself_L": 96.04,
+   "W1_surround_against_faint": 3.63,
+   "the_leads": null,
+   "differs_from_the_leads_by": null,
+   "core_stood_out_less": false
+  }
+ },
+ "pale_lands_W2_core_against_faint": [
+  2.04,
+  2.28
+ ],
+ "pale_lands_W1_surround_against_faint": [
+  7.39,
+  8.29
+ ],
+ "pale_lands_W2_core_itself_against_faint": [
+  2.05,
+  2.3
+ ],
+ "largest_difference_from_the_leads": 0.02,
+ "the_leads_ranges": {
+  "W2": [
+   2.05,
+   2.3
+  ],
+  "W1": [
+   7.39,
+   8.28
+  ]
+ },
+ "snow_at_0.65": {
+  "W2_core_against_faint": 2.09,
+  "W1_surround_against_faint": 8.07
+ },
+ "white_over_bright_colour": {
+  "default #FF9EB5": 1.94,
+  "red_green #A6E9FF": 1.34,
+  "blue_yellow #FFD6C2": 1.34
+ },
+ "white_core_FFF0F4_over_bright_colour": {
+  "default #FF9EB5": 1.76,
+  "red_green #A6E9FF": 1.21,
+  "blue_yellow #FFD6C2": 1.22
+ },
+ "default_bright_is_the_paint_s": true,
+ "must_fail_white_over_black": 21.0,
+ "agrees_with_the_lead": {
+  "W2_range": false,
+  "W1_range": false,
+  "white_1_34": true
+ },
+ "the_line_is_true": true
+}
+CELLS AGAINST THE BOARDS {
+ "snow, W1": {
+  "land": "LA5",
+  "strength": 0.65,
+  "painted": "W1, tip at half way",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": 0,
+  "half_size_px_differing_from_board_C6_half_size_file": 0,
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ },
+ "snow, W0": {
+  "land": "LA5",
+  "strength": 0.65,
+  "painted": "W0, tip at half way",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": "not on Board C6 (W0); see the W0 chain",
+  "half_size_px_differing_from_board_C6_half_size_file": "not on Board C6 (W0)",
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ },
+ "snow, first": {
+  "land": "LA5",
+  "strength": 0.65,
+  "painted": "first frame, nothing lit",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": 0,
+  "half_size_px_differing_from_board_C6_half_size_file": 0,
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ },
+ "dark ground, W1": {
+  "land": "LA2",
+  "strength": 0.5,
+  "painted": "W1, tip at half way",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": 0,
+  "half_size_px_differing_from_board_C6_half_size_file": 0,
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ },
+ "dark ground, W0": {
+  "land": "LA2",
+  "strength": 0.5,
+  "painted": "W0, tip at half way",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": "not on Board C6 (W0); see the W0 chain",
+  "half_size_px_differing_from_board_C6_half_size_file": "not on Board C6 (W0)",
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ },
+ "dark ground, first": {
+  "land": "LA2",
+  "strength": 0.5,
+  "painted": "first frame, nothing lit",
+  "px_differing_from_the_painter_of_the_boards": 0,
+  "px_differing_from_board_C6_file": 0,
+  "half_size_px_differing_from_board_C6_half_size_file": 0,
+  "board_cross_left_out": {
+   "px_differing": 185,
+   "bbox": [
+    79,
+    144,
+    99,
+    164
+   ],
+   "all_inside_the_cross_box": true,
+   "px_on_the_rider": 0,
+   "half_size_px_differing": 57,
+   "half_size_bbox": [
+    39,
+    72,
+    49,
+    82
+   ]
+  },
+  "shooter_spot_in_cell": [
+   89.0,
+   154.0
+  ],
+  "band_px_outside_the_cell": 0
+ }
+}
+W0 AND W1 CHAIN TO BOARD C5'S FILE {"LA5 W0 at 0.50 against boardC5_half_way.png": 0, "LA5 W1 at 0.50 against boardC5_half_way.png": 0, "LA2 W0 at 0.24 against boardC5_half_way.png": 0, "LA2 W1 at 0.24 against boardC5_half_way.png": 0} | must-fails: {"snow_W0_against_board_C6_W1_cell": 1116, "snow_W1_at_065_against_board_C6_cell_at_050": 5242, "dark_first_frame_against_board_C6_cell_at_043": 10795, "snow_W0_at_065_against_board_C5_W0_cell_at_050": 5302}
+LEFT AGAINST RIGHT (W1 against W0) {
+ "LA5": {
+  "px_differing": 1116,
+  "surround_px": 1116,
+  "px_differing_outside_the_surround": 0,
+  "surround_px_not_differing": 0,
+  "surround_px_on_the_track": 60,
+  "surround_px_on_the_wash_beside_the_track": 1056,
+  "surround_px_outside_the_band": 0,
+  "surround_px_under_the_rider": 0,
+  "half_size_px_differing": 546,
+  "half_size_px_differing_that_hold_no_surround_px": 0,
+  "must_fail_W1_against_first_frame_px_differing_outside_the_surround": 5678
+ },
+ "LA2": {
+  "px_differing": 1116,
+  "surround_px": 1116,
+  "px_differing_outside_the_surround": 0,
+  "surround_px_not_differing": 0,
+  "surround_px_on_the_track": 60,
+  "surround_px_on_the_wash_beside_the_track": 1056,
+  "surround_px_outside_the_band": 0,
+  "surround_px_under_the_rider": 0,
+  "half_size_px_differing": 546,
+  "half_size_px_differing_that_hold_no_surround_px": 0,
+  "must_fail_W1_against_first_frame_px_differing_outside_the_surround": 5678
+ }
+}
+ROW 2 WINDOW {
+ "x0": 10,
+ "w": 640,
+ "h": 300,
+ "cut_columns_left": [
+  0,
+  9
+ ],
+ "cut_columns_right": [
+  650,
+  659
+ ],
+ "band_bbox_in_cell": [
+  33,
+  98,
+  626,
+  209
+ ],
+ "band_px_cut": 0,
+ "track_px_cut": 0,
+ "rider_bbox_in_cell": [
+  265,
+  25,
+  397,
+  123
+ ],
+ "rider_px_cut": 0,
+ "tip_x_in_cell": 340,
+ "track_far_end_x_in_cell": 581,
+ "shooter_spot_in_cell": [
+  89.0,
+  154.0
+ ],
+ "tip_x_in_window": 330,
+ "track_far_end_x_in_window": 571,
+ "floor_columns_left_of_the_band_in_window": 23,
+ "floor_columns_right_of_the_band_in_window": 23,
+ "px_differing_W1_against_W0_in_cut_columns": 0
+}
+PAGE {
+ "file": "brandon_bolt_line.jpg",
+ "size_px": [
+  1318,
+  1350
+ ],
+ "megapixels": 1.779,
+ "cells_x": [
+  14,
+  664
+ ],
+ "cell_width": 640,
+ "jpeg_quality": 93,
+ "jpeg_largest_channel_error": 31,
+ "jpeg_mean_channel_error": 1.351,
+ "head_y_range": [
+  0,
+  143
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "heading": "On snow, at phone size",
+   "y_range": [
+    144,
+    346
+   ],
+   "heading_y": 144,
+   "pictures_y": [
+    176,
+    325
+   ],
+   "labels_y": null,
+   "picture_px": [
+    330,
+    150
+   ],
+   "pictures_x": [
+    [
+     169,
+     498
+    ],
+    [
+     819,
+     1148
+    ]
+   ]
+  },
+  {
+   "row": 2,
+   "heading": "On snow, at computer size",
+   "y_range": [
+    363,
+    715
+   ],
+   "heading_y": 363,
+   "pictures_y": [
+    395,
+    694
+   ],
+   "labels_y": null,
+   "picture_px": [
+    640,
+    300
+   ],
+   "pictures_x": [
+    [
+     14,
+     653
+    ],
+    [
+     664,
+     1303
+    ]
+   ]
+  },
+  {
+   "row": 3,
+   "heading": "On dark ground, at phone size",
+   "y_range": [
+    732,
+    934
+   ],
+   "heading_y": 732,
+   "pictures_y": [
+    764,
+    913
+   ],
+   "labels_y": null,
+   "picture_px": [
+    330,
+    150
+   ],
+   "pictures_x": [
+    [
+     169,
+     498
+    ],
+    [
+     819,
+     1148
+    ]
+   ]
+  },
+  {
+   "row": 4,
+   "heading": "The first moment, before any part is bright (phone size)",
+   "y_range": [
+    951,
+    1176
+   ],
+   "heading_y": 951,
+   "pictures_y": [
+    983,
+    1132
+   ],
+   "labels_y": [
+    1142,
+    1164
+   ],
+   "picture_px": [
+    330,
+    150
+   ],
+   "pictures_x": [
+    [
+     169,
+     498
+    ],
+    [
+     819,
+     1148
+    ]
+   ]
+  }
+ ],
+ "rules_y": [
+  347,
+  716,
+  935,
+  1177
+ ],
+ "foot_y_range": [
+  1193,
+  1349
+ ],
+ "pictures": {
+  "row 1 left": {
+   "land": "LA5",
+   "strength": 0.65,
+   "painted": "W1",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    169,
+    176
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 546
+  },
+  "row 1 right": {
+   "land": "LA5",
+   "strength": 0.65,
+   "painted": "W0",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    819,
+    176
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 546
+  },
+  "row 2 left": {
+   "land": "LA5",
+   "strength": 0.65,
+   "painted": "W1",
+   "size": "one to one, window",
+   "px": [
+    640,
+    300
+   ],
+   "at": [
+    14,
+    395
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 1116
+  },
+  "row 2 right": {
+   "land": "LA5",
+   "strength": 0.65,
+   "painted": "W0",
+   "size": "one to one, window",
+   "px": [
+    640,
+    300
+   ],
+   "at": [
+    664,
+    395
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 1116
+  },
+  "row 3 left": {
+   "land": "LA2",
+   "strength": 0.5,
+   "painted": "W1",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    169,
+    764
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 546
+  },
+  "row 3 right": {
+   "land": "LA2",
+   "strength": 0.5,
+   "painted": "W0",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    819,
+    764
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 546
+  },
+  "row 4 left": {
+   "land": "LA5",
+   "strength": 0.65,
+   "painted": "first",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    169,
+    983
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 1832
+  },
+  "row 4 right": {
+   "land": "LA2",
+   "strength": 0.5,
+   "painted": "first",
+   "size": "half size, whole cell",
+   "px": [
+    330,
+    150
+   ],
+   "at": [
+    819,
+    983
+   ],
+   "px_differing_from_its_cell": 0,
+   "must_fail_px_differing_from_another_cell": 1832
+  }
+ },
+ "crosses": [
+  {
+   "picture": "row 1 left",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    213,
+    253
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  },
+  {
+   "picture": "row 1 right",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    863,
+    253
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  },
+  {
+   "picture": "row 2 left",
+   "at_in_picture": [
+    79,
+    154
+   ],
+   "at_on_page": [
+    93,
+    549
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 185,
+   "board_cross_px_the_small_cross_would_not_cover": 80
+  },
+  {
+   "picture": "row 2 right",
+   "at_in_picture": [
+    79,
+    154
+   ],
+   "at_on_page": [
+    743,
+    549
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 185,
+   "board_cross_px_the_small_cross_would_not_cover": 80
+  },
+  {
+   "picture": "row 3 left",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    213,
+    841
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  },
+  {
+   "picture": "row 3 right",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    863,
+    841
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  },
+  {
+   "picture": "row 4 left",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    213,
+    1060
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  },
+  {
+   "picture": "row 4 right",
+   "at_in_picture": [
+    44,
+    77
+   ],
+   "at_on_page": [
+    863,
+    1060
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "board_cross_px_here": 57,
+   "board_cross_px_the_small_cross_would_not_cover": 0
+  }
+ ],
+ "cross_arm": 5,
+ "text_lines": [
+  {
+   "text": "Dusk Knight: the warning line of a shot",
+   "x": 14,
+   "y": 14,
+   "drawn_width_px": 598,
+   "room_px": 1290,
+   "spare_px": 692,
+   "rows": [
+    19,
+    45
+   ],
+   "spare_to_page_edge_px": 706
+  },
+  {
+   "text": "A regular enemy's shot gets no line. An elite's, a giant's, a boss's or a lord's shot gets this one.",
+   "x": 14,
+   "y": 52,
+   "drawn_width_px": 807,
+   "room_px": 1290,
+   "spare_px": 483,
+   "rows": [
+    55,
+    71
+   ],
+   "spare_to_page_edge_px": 497
+  },
+  {
+   "text": "It shows the whole path at once. The bright part runs out from the shooter; when it reaches the far end, the shot flies.",
+   "x": 14,
+   "y": 75,
+   "drawn_width_px": 1007,
+   "room_px": 1290,
+   "spare_px": 283,
+   "rows": [
+    78,
+    94
+   ],
+   "spare_to_page_edge_px": 297
+  },
+  {
+   "text": "Chosen: the bright part has a thin dark edge.",
+   "x": 14,
+   "y": 111,
+   "drawn_width_px": 435,
+   "room_px": 640,
+   "spare_px": 205,
+   "rows": [
+    114,
+    130
+   ],
+   "spare_to_page_edge_px": 869
+  },
+  {
+   "text": "Not chosen: no edge.",
+   "x": 664,
+   "y": 111,
+   "drawn_width_px": 204,
+   "room_px": 640,
+   "spare_px": 436,
+   "rows": [
+    114,
+    130
+   ],
+   "spare_to_page_edge_px": 450
+  },
+  {
+   "text": "On snow, at phone size",
+   "x": 14,
+   "y": 144,
+   "drawn_width_px": 235,
+   "room_px": 1290,
+   "spare_px": 1055,
+   "rows": [
+    147,
+    164
+   ],
+   "spare_to_page_edge_px": 1069
+  },
+  {
+   "text": "On snow, at computer size",
+   "x": 14,
+   "y": 363,
+   "drawn_width_px": 269,
+   "room_px": 1290,
+   "spare_px": 1021,
+   "rows": [
+    366,
+    383
+   ],
+   "spare_to_page_edge_px": 1035
+  },
+  {
+   "text": "On dark ground, at phone size",
+   "x": 14,
+   "y": 732,
+   "drawn_width_px": 308,
+   "room_px": 1290,
+   "spare_px": 982,
+   "rows": [
+    735,
+    752
+   ],
+   "spare_to_page_edge_px": 996
+  },
+  {
+   "text": "The first moment, before any part is bright (phone size)",
+   "x": 14,
+   "y": 951,
+   "drawn_width_px": 569,
+   "room_px": 1290,
+   "spare_px": 721,
+   "rows": [
+    954,
+    971
+   ],
+   "spare_to_page_edge_px": 735
+  },
+  {
+   "text": "Snow",
+   "x": 311,
+   "y": 1142,
+   "drawn_width_px": 46,
+   "room_px": 50,
+   "spare_px": 4,
+   "rows": [
+    1146,
+    1157
+   ],
+   "spare_to_page_edge_px": 961
+  },
+  {
+   "text": "Dark ground",
+   "x": 931,
+   "y": 1142,
+   "drawn_width_px": 106,
+   "room_px": 110,
+   "spare_px": 4,
+   "rows": [
+    1145,
+    1161
+   ],
+   "spare_to_page_edge_px": 281
+  },
+  {
+   "text": "How it was chosen",
+   "x": 14,
+   "y": 1193,
+   "drawn_width_px": 189,
+   "room_px": 1290,
+   "spare_px": 1101,
+   "rows": [
+    1196,
+    1209
+   ],
+   "spare_to_page_edge_px": 1115
+  },
+  {
+   "text": "On pale ground the bright part and the path behind it are nearly one colour. The thin dark edge shows where the bright part ends on every ground.",
+   "x": 14,
+   "y": 1220,
+   "drawn_width_px": 1257,
+   "room_px": 1290,
+   "spare_px": 33,
+   "rows": [
+    1223,
+    1239
+   ],
+   "spare_to_page_edge_px": 47
+  },
+  {
+   "text": "Also tried and not chosen: a white core down the middle of the bright part. On pale ground it stood out less than the dark edge does,",
+   "x": 14,
+   "y": 1244,
+   "drawn_width_px": 1136,
+   "room_px": 1290,
+   "spare_px": 154,
+   "rows": [
+    1247,
+    1263
+   ],
+   "spare_to_page_edge_px": 168
+  },
+  {
+   "text": "and it cannot work in the two colour-blind palettes, whose bright colours are nearly white already.",
+   "x": 14,
+   "y": 1268,
+   "drawn_width_px": 833,
+   "room_px": 1290,
+   "spare_px": 457,
+   "rows": [
+    1271,
+    1287
+   ],
+   "spare_to_page_edge_px": 471
+  },
+  {
+   "text": "How strongly the path shows before it is bright was set by eye, land by land, at phone size. It is a setting; the first build checks it on real floors.",
+   "x": 14,
+   "y": 1292,
+   "drawn_width_px": 1222,
+   "room_px": 1290,
+   "spare_px": 68,
+   "rows": [
+    1295,
+    1311
+   ],
+   "spare_to_page_edge_px": 82
+  },
+  {
+   "text": "Small cross: where the shooter stands.",
+   "x": 14,
+   "y": 1316,
+   "drawn_width_px": 331,
+   "room_px": 1290,
+   "spare_px": 959,
+   "rows": [
+    1319,
+    1331
+   ],
+   "spare_to_page_edge_px": 973
+  }
+ ],
+ "text_line_count": 17,
+ "least_spare_px": 33,
+ "lines_under_a_picture": [],
+ "lines_on_each_other": [],
+ "lines_on_a_rule": [],
+ "words": [
+  "Dusk Knight: the warning line of a shot",
+  "A regular enemy's shot gets no line. An elite's, a giant's, a boss's or a lord's shot gets this one.",
+  "It shows the whole path at once. The bright part runs out from the shooter; when it reaches the far end, the shot flies.",
+  "Chosen: the bright part has a thin dark edge.",
+  "Not chosen: no edge.",
+  "On snow, at phone size",
+  "On snow, at computer size",
+  "On dark ground, at phone size",
+  "The first moment, before any part is bright (phone size)",
+  "Snow",
+  "Dark ground",
+  "How it was chosen",
+  "On pale ground the bright part and the path behind it are nearly one colour. The thin dark edge shows where the bright part ends on every ground.",
+  "Also tried and not chosen: a white core down the middle of the bright part. On pale ground it stood out less than the dark edge does, and it cannot work in the two colour-blind palettes, whose bright colours are nearly white already.",
+  "How strongly the path shows before it is bright was set by eye, land by land, at phone size. It is a setting; the first build checks it on real floors.",
+  "Small cross: where the shooter stands."
+ ]
+}

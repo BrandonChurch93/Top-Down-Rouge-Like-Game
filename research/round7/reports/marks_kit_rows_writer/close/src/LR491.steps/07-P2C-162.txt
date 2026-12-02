@@ -1,0 +1,3 @@
+# P2C-162, Dec 1, 2:12 PM MT. First row LR510; LR491 under also: one sentence.
+@@INPART RULING (17)
+P2C-162 (f) (Dec 1, 2:12 PM MT, written whole in LR510), for this row: on the Ending `panel.frame`, `divider` and `button.disabled`, drawn from kit pieces that carry the status `fault`, are listed as stand-ins.

@@ -1,0 +1,2600 @@
+{
+ "screen": "Codex: Armoury, later_reveal",
+ "screen_id": "codex_armoury",
+ "shape": "ipad",
+ "proposals": [
+  "Upright phone: the list's window is as high as a section's head and 2 rows of tiles and its bar says that it scrolls; the detail has the rest of the height, so the chosen entry and every line of its first recipe are in view; it scrolls where more follows. The first section has no head on any shape, the lit chip names it (P2C-97 (d), P2C-116 (c)), so on the upright phone two rows and about 0.6 of a third are in view.",
+  "The four section chips stand in view at once in one row on every shape (P2C-97 (c) names the upright phone; the one-line row scrolled sideways on the sideways phone and the iPad too): the words at one size, `Evolved` over `Forms` where the row asks. At a larger Text size, where they do not hold one row: on the iPad and the computer the chips flow onto rows (the library's rule); on the phones they stay one row that scrolls sideways (G19; taken, P2C-116 (b); the lit chip is brought whole into view), because the rows take 56 and 112 pt from the detail on the upright phone and from the list on the sideways phone (203 to 147 and 91 pt).",
+  "A recipe is three picture tiles in a line with a plus and an arrow, as painted; the name of what is made stands under the line in `name`, then the recipe and `Rank 5 and a chest` in `body` Bold, centred. A name inside each tile, under its picture, holds on no shape at `name` (MEASURED: a word of a name is wider than 48 pt, 86 pt, 191 px), and a name under a tile's rim is not a ruled place (third list, 19 (a)).",
+  "The line `Revealed. Buy it in the Store or Loadout.` stands on the notice plate (P2-5): a pill holds one short count, and the sentence takes two lines at a larger Text size.",
+  "The next weapon to find (Q4) stands under the detail of every entry the player knows, not under Greatsword alone; under a dark entry it is left out, as that entry says where it is found itself.",
+  "A found weapon that is still dark keeps its relic, its evolved form and its fusion partner dark too. Why: a reveal stays a reveal."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    96.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    38.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    825.5,
+    68.0,
+    160.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 30.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "4,825",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    385.0,
+    63.0,
+    62.0,
+    62.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      16.0,
+      15.5,
+      29.5,
+      31.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    455.0,
+    63.0,
+    184.0,
+    62.5
+   ],
+   "style": "title",
+   "size": 52.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    24.0,
+    150.0,
+    976.0,
+    64.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      320.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 3, equal widths (320); every label 26 pt on one line; 53.8 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      328.0,
+      0.0,
+      320.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      656.0,
+      0.0,
+      320.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "list panel",
+   "box": [
+    24.0,
+    222.0,
+    481.0,
+    507.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "sections",
+   "box": [
+    44.0,
+    242.0,
+    441.0,
+    61.0
+   ],
+   "children": [
+    {
+     "name": "chip Weapons",
+     "box": [
+      0.0,
+      0.0,
+      119.0,
+      61.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "selected",
+     "style": "tab_selected",
+     "size": 22.0,
+     "scales": true,
+     "pad": 10.5,
+     "text_key": "menu.codex.section_weapons",
+     "note": "chips in one row (P2C-97 (c)): the words at 22 (the role is 26), 1 on two lines, 10.5 pt of side air"
+    },
+    {
+     "name": "chip Evolved Forms",
+     "box": [
+      127.0,
+      0.0,
+      107.0,
+      61.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 22.0,
+     "scales": true,
+     "lines": 2,
+     "pad": 10.5,
+     "text_key": "menu.codex.section_evolved"
+    },
+    {
+     "name": "chip Relics",
+     "box": [
+      242.0,
+      0.0,
+      86.0,
+      61.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 22.0,
+     "scales": true,
+     "pad": 10.5,
+     "text_key": "menu.codex.section_relics"
+    },
+    {
+     "name": "chip Fusions",
+     "box": [
+      336.0,
+      0.0,
+      105.0,
+      61.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 22.0,
+     "scales": true,
+     "pad": 10.5,
+     "text_key": "menu.codex.section_fusions"
+    }
+   ]
+  },
+  {
+   "name": "list",
+   "clip": "y",
+   "box": [
+    37.0,
+    311.0,
+    452.0,
+    398.0
+   ],
+   "content_h": 1293.0,
+   "children": [
+    {
+     "name": "tile Greatsword",
+     "box": [
+      7.0,
+      7.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Greatsword picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/greatsword.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Knight's Lance",
+     "box": [
+      94.0,
+      7.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Knight's Lance picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/knight_lance.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Spiked Flail",
+     "box": [
+      181.0,
+      7.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Spiked Flail picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/spiked_flail.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Longbow",
+     "box": [
+      268.0,
+      7.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Longbow picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/longbow.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Fireball",
+     "box": [
+      355.0,
+      7.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Fireball picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/fireball.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met cinder_hatchets",
+     "box": [
+      7.0,
+      92.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met cinder_hatchets picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/cinder_hatchets.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met cinder_hatchets padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile Pyre Nova",
+     "box": [
+      94.0,
+      92.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Pyre Nova picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/pyre_nova.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Frost Horn",
+     "box": [
+      181.0,
+      92.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Frost Horn picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/frost_horn.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met rime_glaive",
+     "box": [
+      268.0,
+      92.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met rime_glaive picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/rime_glaive.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met rime_glaive padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile Iron Bulwark",
+     "box": [
+      355.0,
+      92.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Iron Bulwark picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/iron_bulwark.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met iron_snares",
+     "box": [
+      7.0,
+      178.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met iron_snares picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/iron_snares.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met iron_snares padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile Thunder Bell",
+     "box": [
+      94.0,
+      178.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Thunder Bell picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/thunder_bell.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Rune Stones",
+     "box": [
+      181.0,
+      178.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Rune Stones picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/rune_stones.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met storm_falcons",
+     "box": [
+      268.0,
+      178.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met storm_falcons picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/storm_falcons.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met storm_falcons padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile Censer",
+     "box": [
+      355.0,
+      178.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Censer picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/censer.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met saints_ray",
+     "box": [
+      7.0,
+      263.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met saints_ray picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/saints_ray.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met saints_ray padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile Blight Curse",
+     "box": [
+      94.0,
+      263.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Blight Curse picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/blight_curse.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile not met plague_mire",
+     "box": [
+      181.0,
+      263.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met plague_mire picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/plague_mire.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met plague_mire padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "section evolved rule 1",
+     "box": [
+      7.0,
+      377.0,
+      113.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "section evolved",
+     "box": [
+      128.5,
+      357.5,
+      183.0,
+      40.0
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_evolved"
+    },
+    {
+     "name": "section evolved rule 2",
+     "box": [
+      319.5,
+      377.0,
+      113.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "tile not met evolved_crimson_oath",
+     "box": [
+      7.0,
+      408.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_crimson_oath picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_crimson_oath.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_crimson_oath padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_sunderlance",
+     "box": [
+      94.0,
+      408.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_sunderlance picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_sunderlance.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_sunderlance padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_morning_star_of_ruin",
+     "box": [
+      181.0,
+      408.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_morning_star_of_ruin picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_morning_star_of_ruin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_morning_star_of_ruin padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_bow_of_the_long_winter",
+     "box": [
+      268.0,
+      408.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_bow_of_the_long_winter picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_bow_of_the_long_winter.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_bow_of_the_long_winter padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_hellfire_barrage",
+     "box": [
+      355.0,
+      408.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_hellfire_barrage picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_hellfire_barrage.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_hellfire_barrage padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_wildfire_volley",
+     "box": [
+      7.0,
+      494.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_wildfire_volley picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_wildfire_volley.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_wildfire_volley padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_pyre_of_kings",
+     "box": [
+      94.0,
+      494.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_pyre_of_kings picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_pyre_of_kings.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_pyre_of_kings padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_horn_of_the_long_winter",
+     "box": [
+      181.0,
+      494.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_horn_of_the_long_winter picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_horn_of_the_long_winter.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_horn_of_the_long_winter padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_winters_crescent",
+     "box": [
+      268.0,
+      494.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_winters_crescent picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_winters_crescent.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_winters_crescent padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_aegis_of_the_last_keep",
+     "box": [
+      355.0,
+      494.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_aegis_of_the_last_keep picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_aegis_of_the_last_keep.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_aegis_of_the_last_keep padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_maw_of_the_pit",
+     "box": [
+      7.0,
+      579.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_maw_of_the_pit picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_maw_of_the_pit.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_maw_of_the_pit padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_doom_bell",
+     "box": [
+      94.0,
+      579.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_doom_bell picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_doom_bell.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_doom_bell padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_wyrd_stones",
+     "box": [
+      181.0,
+      579.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_wyrd_stones picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_wyrd_stones.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_wyrd_stones padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_storm_eagles",
+     "box": [
+      268.0,
+      579.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_storm_eagles picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_storm_eagles.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_storm_eagles padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_thurible_of_judgement",
+     "box": [
+      355.0,
+      579.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_thurible_of_judgement picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_thurible_of_judgement.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_thurible_of_judgement padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_eye_of_dawn",
+     "box": [
+      7.0,
+      665.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_eye_of_dawn picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_eye_of_dawn.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_eye_of_dawn padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_pestilence",
+     "box": [
+      94.0,
+      665.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_pestilence picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_pestilence.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_pestilence padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met evolved_drowned_fen",
+     "box": [
+      181.0,
+      665.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met evolved_drowned_fen picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/evolved_drowned_fen.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met evolved_drowned_fen padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "section relics rule 1",
+     "box": [
+      113.0,
+      778.5,
+      61.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "section relics",
+     "box": [
+      182.5,
+      759.0,
+      75.0,
+      40.0
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_relics"
+    },
+    {
+     "name": "section relics rule 2",
+     "box": [
+      265.5,
+      778.5,
+      61.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "tile Whetstone",
+     "box": [
+      7.0,
+      810.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Whetstone picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_whetstone.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Barding",
+     "box": [
+      94.0,
+      810.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Barding picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_barding.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Gilded Spurs",
+     "box": [
+      181.0,
+      810.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Gilded Spurs picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_gilded_spurs.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Quiver",
+     "box": [
+      268.0,
+      810.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Quiver picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_quiver.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Hourglass",
+     "box": [
+      355.0,
+      810.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Hourglass picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_hourglass.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Grimoire",
+     "box": [
+      7.0,
+      895.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Grimoire picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_grimoire.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Reliquary",
+     "box": [
+      94.0,
+      895.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Reliquary picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_reliquary.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Fletching",
+     "box": [
+      181.0,
+      895.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Fletching picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_fletching.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Troll's Heart",
+     "box": [
+      268.0,
+      895.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Troll's Heart picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_trolls_heart.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Lodestone",
+     "box": [
+      355.0,
+      895.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Lodestone picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_lodestone.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Gambler's Bones",
+     "box": [
+      7.0,
+      981.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Gambler's Bones picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_gamblers_bones.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Scholar's Crown",
+     "box": [
+      94.0,
+      981.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Scholar's Crown picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/relic_scholars_crown.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "section fusions rule 1",
+     "box": [
+      91.0,
+      1094.5,
+      72.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "section fusions",
+     "box": [
+      171.5,
+      1075.0,
+      97.0,
+      40.0
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_fusions"
+    },
+    {
+     "name": "section fusions rule 2",
+     "box": [
+      276.5,
+      1094.5,
+      72.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "tile not met unbroken_charge",
+     "box": [
+      7.0,
+      1126.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met unbroken_charge picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/unbroken_charge.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met unbroken_charge padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met stormward_snares",
+     "box": [
+      94.0,
+      1126.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met stormward_snares picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/stormward_snares.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met stormward_snares padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met frostfire_maelstrom",
+     "box": [
+      181.0,
+      1126.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met frostfire_maelstrom picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/frostfire_maelstrom.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met frostfire_maelstrom padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met the_wild_hunt",
+     "box": [
+      268.0,
+      1126.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met the_wild_hunt picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/the_wild_hunt.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met the_wild_hunt padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met cathedral_of_dawn",
+     "box": [
+      355.0,
+      1126.0,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met cathedral_of_dawn picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/cathedral_of_dawn.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met cathedral_of_dawn padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile not met comet_flail",
+     "box": [
+      7.0,
+      1211.5,
+      78.0,
+      74.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "not met comet_flail picture",
+       "box": [
+        6.0,
+        6.0,
+        66.0,
+        62.5
+       ],
+       "picture": "art/cache/comet_flail.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "not met comet_flail padlock",
+       "box": [
+        32.0,
+        55.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "detail panel",
+   "box": [
+    519.0,
+    222.0,
+    481.0,
+    507.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "detail",
+   "clip": "y",
+   "box": [
+    539.0,
+    242.0,
+    441.0,
+    467.0
+   ],
+   "content_h": 1069.0,
+   "children": [
+    {
+     "name": "tile Pyre Nova picture",
+     "box": [
+      143.5,
+      0.0,
+      138.0,
+      132.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Pyre Nova picture picture",
+       "box": [
+        7.0,
+        7.0,
+        124.0,
+        118.0
+       ],
+       "picture": "art/cache/pyre_nova.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "entry name",
+     "box": [
+      0.0,
+      148.0,
+      425.0,
+      96.0
+     ],
+     "style": "item_name",
+     "size": 40,
+     "scales": false,
+     "valign": "bottom",
+     "lines": 3,
+     "text_key": "menu.codex.entry_name",
+     "vars": {
+      "item_caps": "PYRE NOVA"
+     }
+    },
+    {
+     "name": "entry rule",
+     "box": [
+      0.0,
+      244.0,
+      425.0,
+      20.0
+     ],
+     "part": "divider"
+    },
+    {
+     "name": "entry material",
+     "box": [
+      188.0,
+      268.0,
+      49.0,
+      24.0
+     ],
+     "part": "pill.pale",
+     "style": "ink_tag",
+     "size": 16,
+     "scales": true,
+     "text_key": "card.element.fire"
+    },
+    {
+     "name": "entry words",
+     "box": [
+      0.0,
+      296.0,
+      425.0,
+      48.0
+     ],
+     "style": "small",
+     "size": 20,
+     "scales": true,
+     "lines": 8,
+     "text_key": "card.weapon.pyre_nova.desc"
+    },
+    {
+     "name": "revealed",
+     "box": [
+      0.0,
+      372.0,
+      425.0,
+      36.0
+     ],
+     "part": "plate.notice",
+     "role": "read",
+     "children": [
+      {
+       "name": "revealed stud 1",
+       "box": [
+        5.5,
+        16.5,
+        3.0,
+        3.0
+       ],
+       "part": "plate.notice.stud"
+      },
+      {
+       "name": "revealed stud 2",
+       "box": [
+        416.5,
+        16.5,
+        3.0,
+        3.0
+       ],
+       "part": "plate.notice.stud"
+      },
+      {
+       "name": "revealed words",
+       "box": [
+        14.0,
+        0.0,
+        397.0,
+        36.0
+       ],
+       "style": "small_bold",
+       "size": 20,
+       "scales": true,
+       "text_key": "menu.codex.found_on_sale"
+      }
+     ]
+    },
+    {
+     "name": "evolve pyre_nova box",
+     "box": [
+      0.0,
+      456.0,
+      425.0,
+      238.5
+     ],
+     "part": "panel.frame",
+     "effect": "panel_shadow"
+    },
+    {
+     "name": "evolve pyre_nova head",
+     "box": [
+      96.5,
+      436.0,
+      232.0,
+      40.0
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_evolved"
+    },
+    {
+     "name": "tile evolve pyre_nova link 1",
+     "box": [
+      38.5,
+      480.0,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "evolve pyre_nova link 1 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/pyre_nova.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "evolve pyre_nova plus",
+     "box": [
+      138.5,
+      514.0,
+      20.0,
+      20.0
+     ],
+     "icon": "icon.plus",
+     "icon_h": 20.0
+    },
+    {
+     "name": "tile evolve pyre_nova link 2",
+     "box": [
+      166.5,
+      480.0,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "evolve pyre_nova link 2 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/relic_hourglass.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "evolve pyre_nova arrow",
+     "box": [
+      266.5,
+      514.0,
+      20.0,
+      20.0
+     ],
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    },
+    {
+     "name": "tile evolve pyre_nova link 3",
+     "box": [
+      294.5,
+      480.0,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "evolve pyre_nova link 3 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/evolved_pyre_of_kings.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "evolve pyre_nova line 1",
+     "box": [
+      20.0,
+      576.0,
+      385.0,
+      26.5
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "lines": 2,
+     "name_id": "evolved_pyre_of_kings"
+    },
+    {
+     "name": "evolve pyre_nova line 2",
+     "box": [
+      20.0,
+      602.5,
+      385.0,
+      48.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 4,
+     "text_key": "menu.codex.recipe_evolve",
+     "vars": {
+      "weapon": "Pyre Nova",
+      "relic": "Hourglass"
+     },
+     "valign": "bottom"
+    },
+    {
+     "name": "evolve pyre_nova line 3",
+     "box": [
+      20.0,
+      650.5,
+      385.0,
+      24.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.codex.rank_note"
+    },
+    {
+     "name": "fuse frostfire_maelstrom box",
+     "box": [
+      0.0,
+      742.5,
+      425.0,
+      190.5
+     ],
+     "part": "panel.frame",
+     "effect": "panel_shadow"
+    },
+    {
+     "name": "fuse frostfire_maelstrom head",
+     "box": [
+      140.0,
+      722.5,
+      145.0,
+      40.0
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_fusions"
+    },
+    {
+     "name": "tile fuse frostfire_maelstrom link 1",
+     "box": [
+      38.5,
+      766.5,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "fuse frostfire_maelstrom link 1 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/pyre_nova.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "fuse frostfire_maelstrom plus",
+     "box": [
+      138.5,
+      800.5,
+      20.0,
+      20.0
+     ],
+     "icon": "icon.plus",
+     "icon_h": 20.0
+    },
+    {
+     "name": "tile fuse frostfire_maelstrom link 2",
+     "box": [
+      166.5,
+      766.5,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "fuse frostfire_maelstrom link 2 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/frost_horn.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "fuse frostfire_maelstrom arrow",
+     "box": [
+      266.5,
+      800.5,
+      20.0,
+      20.0
+     ],
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    },
+    {
+     "name": "tile fuse frostfire_maelstrom link 3",
+     "box": [
+      294.5,
+      766.5,
+      92.0,
+      88.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "fuse frostfire_maelstrom link 3 picture",
+       "box": [
+        6.0,
+        6.0,
+        80.0,
+        76.0
+       ],
+       "picture": "art/cache/frostfire_maelstrom.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "fuse frostfire_maelstrom link 3 padlock",
+       "box": [
+        38.0,
+        66.0,
+        16.0,
+        16.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 16.0
+      }
+     ]
+    },
+    {
+     "name": "fuse frostfire_maelstrom line 1",
+     "box": [
+      20.0,
+      862.5,
+      385.0,
+      26.5
+     ],
+     "style": "heading",
+     "size": 22,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.codex.unmet"
+    },
+    {
+     "name": "fuse frostfire_maelstrom line 2",
+     "box": [
+      20.0,
+      889.0,
+      385.0,
+      24.0
+     ],
+     "style": "small",
+     "size": 20,
+     "scales": true,
+     "lines": 4,
+     "text_key": "menu.codex.hint_fuse"
+    },
+    {
+     "name": "row next to find",
+     "box": [
+      0.0,
+      961.0,
+      425.0,
+      104.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "tile next to find picture",
+       "box": [
+        14.0,
+        8.0,
+        92.0,
+        88.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "next to find picture picture",
+         "box": [
+          6.0,
+          6.0,
+          80.0,
+          76.0
+         ],
+         "picture": "art/cache/iron_snares.webp",
+         "fit": "contain",
+         "darken": 0.9
+        },
+        {
+         "name": "next to find picture padlock",
+         "box": [
+          38.0,
+          66.0,
+          16.0,
+          16.0
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 16.0
+        }
+       ]
+      },
+      {
+       "name": "next to find hairline",
+       "box": [
+        113.5,
+        8.0,
+        1.0,
+        88.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "next to find words 1",
+       "box": [
+        122.0,
+        16.0,
+        289.0,
+        24.0
+       ],
+       "style": "small",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.codex.unmet"
+      },
+      {
+       "name": "next to find words 2",
+       "box": [
+        122.0,
+        40.0,
+        289.0,
+        48.0
+       ],
+       "style": "small_dim",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "text_key": "menu.codex.found_where",
+       "vars": {
+        "land": "Blackwood Weald",
+        "level": "3"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

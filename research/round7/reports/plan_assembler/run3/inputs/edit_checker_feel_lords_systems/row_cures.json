@@ -1,0 +1,58 @@
+[
+ {
+  "id": "RC-LR460-1",
+  "row": "LR460",
+  "old": "; the count of 17 action keys and the count of 28 keys without a room are STATED there as the builder's.",
+  "new": "; the 17 action keys are written there as the builder named them, and the file names nobody for the count of 28 keys without a room.",
+  "note": "ADDED, small. TX3 says the builder named the keys; TX6 gives the 28 with no name behind it (research/round7/lead/RULINGS-7.md lines 9 and 12)."
+ },
+ {
+  "id": "RC-LR462-1",
+  "row": "LR462",
+  "old": "For L1, seen by Project Planner: W1 is the first key of the tell and it holds",
+  "new": "For L1, seen by Project Planner: W1 take 2's chains stand out level behind him, off the moss. STATED by the lead: W1 is the first key of the tell and it holds",
+  "note": "WRONG, label, small. What the lead saw is the chains; the sentence on the first key is his reason (research/round7/lead/RULINGS-7.md line 33)."
+ },
+ {
+  "id": "RC-LR468-1",
+  "row": "LR468",
+  "old": "(the cutter's rule of 10:37 AM MT)",
+  "new": "(the reference chat's rule of 10:37 AM MT)",
+  "note": "WRONG, small. The file says `your rule of 10:37 AM` to the reference chat (research/round7/lead/KIT-RULINGS-2.md line 71; the rule stands in research/round7/lead/mail/REF-CHAT-1054-part1.md line 12)."
+ },
+ {
+  "id": "RC-LR468-2",
+  "row": "LR468",
+  "old": "The cutter sends one line each: what is unruled, the reading, its pick. Its picks stand meanwhile.",
+  "new": "The reference chat sends one line each: what is unruled, the reading, its pick. Its picks stand meanwhile.",
+  "note": "WRONG, small. The file says `Send one line each ... your pick. Your picks stand meanwhile.` to the reference chat, whose picks LR469 rules (research/round7/lead/KIT-RULINGS-2.md line 75)."
+ },
+ {
+  "id": "RC-LR468-3",
+  "row": "LR468",
+  "old": "15.3 at 10%; the range by channel of K29 plaque take 1's fifty gives",
+  "new": "15.3 at 10%. From the proof's own words, which carry no label: the range by channel of K29 plaque take 1's fifty gives",
+  "note": "WRONG, label, small. The MEASURED sentence of the file (line 19) ends at 15.3 at 10%; the range of the fifty stands in the proof (line 21) with no label."
+ },
+ {
+  "id": "RC-LR469-1",
+  "row": "LR469",
+  "old": "Bin 2, shown with a fault: a piece with a row that fails.",
+  "new": "Bin 2, shown with a fault: the file gives this bin no sentence of its own; its status line is `fault` with the fault's words beside it.",
+  "note": "ADDED, small. `a piece with a row that fails` is the writer's sentence; the file defines bins 1 and 3 only (research/round7/lead/KIT-RULINGS-2.md lines 45 to 53)."
+ },
+ {
+  "id": "RC-LR470-1",
+  "row": "LR470",
+  "old": "(6c) Landed: beaeda0 is origin/main.",
+  "new": "(6c) The proposal was landing 18 as soon as the disk allows, then a status to Brandon. Landed: beaeda0 is origin/main.",
+  "note": "UNCLEAR, small. The row gives the answer and not what was proposed, as it does for (6b) and (6d); the proposal's words are in research/round7/lead/mail/REF-CHAT-1000.md line 83."
+ },
+ {
+  "id": "RC-LR472-1",
+  "row": "LR472",
+  "old": "one retry, then the error.",
+  "new": "one retry, then the error. (Changed by LR487 (Part 1 point 30): for locked things, answer 5 of (2) is re-ruled. A thing the player may know is drawn in full colour with the padlock at its foot; the lock line stands where LR243 (2) and (3) put it. A thing the plan keeps unknown (a foe not yet met) is its silhouette with the padlock, as painted. A light dim of the tile's ground is allowed; near-black is not.)",
+  "note": "MISSED. research/round7/lead/g2/RULINGS-G2.md line 253 re-rules G2R-2 point 5 by name; the row says `The filter greys the content only` and ends with no note. LR487 names LR472 (2) answer 5 in its Point cell. The change is in neither list of later rulings."
+ }
+]

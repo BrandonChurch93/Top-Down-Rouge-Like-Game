@@ -1,0 +1,60 @@
+# The lead's second mail of 7:21 PM MT (kept in src/mail-in/LEAD-0721PM-fourteen-letters.md): all fourteen letters of P2C-190
+# stand whole in LR491, the ruling's first row by the map. Step 22 laid in (h), (i), (j) and (k); this step lays in the other
+# ten, letter for letter, as part (25), and changes the two sentences that said the row carried four letters only.
+@@REPLACE RULING
+Four points of P2C-190 are laid into this row
+P2C-190 stands whole in this row, by its letters, in three places: three points here, the fourth at the foot of (23) and the other ten in part (25) (P2C-190, Dec 1, 5:58 PM MT; its first row is LR491 by the map, the lead's mail of 5:58 PM MT names h, i, j and k as this row's own, and his second mail of 7:21 PM MT decides that all fourteen letters stand whole in LR491, so all fourteen are laid in by its letters).
+@@REPLACE RULING
+Load 3 is the last load: landings 14, 15 and 16, the compose tool's release 4
+Load 3 is the last load: landings 14, 15 and 16, the compose tool's release 4 and the library's twenty-second stamp, in one minute that the lead announces, 7:30 PM MT as planned (P2C-190 (l), which stands whole in part (25)).
+@@NEWPART RULING
+(25) The ten other points of P2C-190, which this row writes whole as the ruling's first row by the map: the Stable's head on its own plate, the clock on the iPad's Chest, the World map's cure, Main with four doors corrected, the unreadable run's card, the store plan's two rows and nine mends, the mark of LR513, load 3 and pass 2's three tickets, the render slots and the text rows.
+The ruling's head names rows LR491, LR504, LR494, LR497, LR501, LR500, LR513, LR516, LR508, LR512 and LR511.
+Its (h), (i) and (j) stand at the foot of (17) and its (k) at the foot of (23).
+Of the ten only (l) touches a sentence this row carried before: its first sentence stands in (15).
+P2C-190 (a) The Stable (LR504).
+A head that stands inside its own panel's frame is that panel's plate and is left as it falls, as a row is.
+The sentence of P2C-186 (b), `A head never stands alone at a list's foot`, speaks of a head on a list's bare ground.
+P2C-186 (e) stands: the cut head is cured whole or hidden whole.
+The module's `HEAD_ALONE_IS_CUT` is off.
+The gaps of 16 pt with the head hidden (upright phone at 125% with the stepper, sideways phone at 125% by touch) stand, and so do the computer's legend rows of 83 px at 125% and 85 px at 150% (STATED by the writer).
+P2C-190 (b) The Chest (LR494) and the Lessons (LR497).
+On the iPad the clock and its sparks are not drawn in any of the Chest's 14 moments: by P2C-188 (d) (2) the head's seal covers the clock's foot there, and a clock that comes and goes between the moments of one overlay reads as a fault.
+The two Lessons layouts built on the Chest, `teach_first_chest_reveal_ipad` and `teach_first_chest_summary_ipad`, lose the clock with it.
+On the upright phone the crest's box and the clock's box share 3 pt and no ink touches (STATED by the writer): the clock stays.
+The line for the arcs flatter than painted stands in the Chest's `RULES.md` as its writer wrote it and goes into `STAND-INS.md` from there.
+P2C-190 (c) The World map (LR501).
+The iPad's cure at 125% and 150% under P2C-186 (b) stands as built, with the writer's two readings: the place the window takes for a focused land counts as a place of rest, and a cut that falls 4.5 pt into a plaque's upper padding is a cut in a plate's padding. 4 layouts changed and 48 of the 52 pictures stand under P2C-186 (a) (STATED by the writer).
+Seen by the lead in pass 2.
+P2C-190 (d) Main with four doors (LR500; corrects three figures of P2C-189 (a), all STATED by the writer after its own count).
+On the iPad the four doors are 158, 172, 163 and 156 pt wide, each as its content asks, all 80 high, in a row of 673 pt; P2C-189 (a) said each was 158 by 80.
+On the computer the four words stand at 26 px (with three doors: 36).
+On the phones the words' size is the library's `dock` ladder scaled to the door's height.
+The icon stands at 0.36 of the door's named height as the working form: at 0.4 the read-only second tab on the upright phone at 125% lost the Resume card's slots.
+Whether 0.36 or 0.32 stands (0.32 keeps the rider at 125% with a saved run, the icon at 18 pt) is ruled by the lead on five pictures the writer draws through the priority lane.
+The six moments `packs_saved`, `packs_early_locked`, `packs_locked_row_tooltip`, `packs_locked_row_tooltip_codex`, `packs_second_tab` and `packs_focus_wide_door` (23 layouts) are the moments of Main with packs; the older moments are counted in scratch with `packs` on and are not drawn twice.
+P2C-190 (e) The unreadable run's card (completes P2C-186 (f)).
+The text tools cannot lay a first line shorter than the rest (STATED by the Title writer and the text tools builder), so P2C-186 (f) (1) cannot be built as written.
+The form to try, (B): wherever the reason beside the `warning` icon would take more than four lines, the icon stands at the head of the card's heading line and the reason takes the card's full measure under it.
+Ruled by the lead on two pictures of the sideways phone at 150%, the Title and Main, drawn through the priority lane.
+If (B) does not read right the lead rules again before load 3.
+P2C-186 (f) (2) stands after it.
+P2C-190 (f) The store plan (LR513; `game-plan/STORES.md`, `game-plan/PACKS.md`).
+The rows `PRIVACY CHOICES` and `REPORT AN AD` stand in the plan as PROPOSAL of the file: P2C-189 (e) names the six rows' names and takes none of them out.
+The nine mends after the checker's eighth check are in and were read by the checker by diff (its ninth check, 5:47 PM MT: three lines changed in `STORES.md`; six changed, one in and one out in `PACKS.md`; nothing else moved; 82 of 82 checkable quoted passages found on their pages at the eighth).
+B5-07 and V3.3 stay UNKNOWN, and the line with `the stricter of the two` is out.
+Opened by the lead at about 5:44 PM MT: California's AB 2426 (the four passages the plan quotes stand on the page, and the page states no operative date, as the plan now says), TouchArcade on the Legacy of the Moonspell on mobile, and GameLootDB on Dead Cells (each holds the sentence the plan gives it).
+One time is corrected on the checker's word: line 188 of `PACKS.md` gives 5:37 PM MT for a find whose fetch is logged at 5:28 PM MT.
+P2C-190 (g) LR513's mark after S22 names both rows that carry P2C-189: LR516 for its (c) and LR508 for its (b).
+P2C-190 (l) Load 3 and pass 2's three tickets (`research/round7/lead/integrate3/KIT-LOAD-3.md`, `PASS-2-START.md` with its section of 5:49 PM MT).
+Load 3 is the last load: landings 14, 15 and 16, release 4 and the twenty-second stamp, in one minute that the lead announces, 7:30 PM MT as planned.
+The clone is moved by nobody before it.
+Because the mended pieces stand in nearly every picture, the whole set at 100% is drawn once, after the load (ticket C); before it the writers draw 150% (ticket A, with only those pictures at 100% that a cure needs) and 125% (ticket B).
+What the library has not counted by 7:10 PM MT is named in `STAND-INS.md` with the module that keeps its own form.
+P2C-190 (m) The render slots (`research/round7/lead/g2/slot.sh`).
+Two slots are kept for priority callers, and an ordinary ticket's command runs at nice 10.
+The priority lane is for the two tool builders' proofs and counts for the load, for the lead's looks, and for pictures the lead orders by name; nothing else.
+P2C-190 (n) The text rows (LR512).
+The rows of `menu.main.store`, `menu.main.stable` and `menu.main.codex` keep 90/16/1 and gain the clause the text tools builder wrote: with the build setting `packs` on, the word stands in the room the row of `menu.main.packs` gives (63.5/16.5/1).
+@@WHY
+For (25), P2C-190 (a) to (g) and (l) to (n) (the lead's second mail to this row's writer of Dec 1, 2026, 7:21 PM MT, which is not among the lead's files and is kept as `research/round7/reports/marks_kit_rows_writer/close/src/mail-in/LEAD-0721PM-fourteen-letters.md`, decides that all fourteen letters stand whole in LR491): the ten are other rows' subjects and stand here because the map gives LR491 as the ruling's first row; their reasons, measures and labels stand in the letters themselves, whole. Opened by the lead for the ruling, as its head says: three pages the store plan quotes, the reference chat's final kit report and its edge scan's result, the commits of landings 2 to 5 in the clone, the live parts list against the composed layouts; no picture of this lot is ruled unseen: where a look is owed the point says so.

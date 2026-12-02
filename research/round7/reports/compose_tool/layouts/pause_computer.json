@@ -1,0 +1,738 @@
+{
+ "screen": "Pause (UI26 / UI61), Build selected",
+ "shape": "computer",
+ "elements": [
+  {
+   "name": "field (painted art)",
+   "picture": "art/field_computer.jpg",
+   "box": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "bleed": true
+  },
+  {
+   "name": "scrim",
+   "fill": "rgba(6,5,3,0.6)",
+   "box": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "bleed": true
+  },
+  {
+   "name": "Pause box",
+   "role": "pause",
+   "part": "pause_box",
+   "state": "dimmed",
+   "box": [
+    1836,
+    46,
+    64,
+    64
+   ],
+   "icon": "pause_glyph",
+   "icon_h": 32.0
+  },
+  {
+   "name": "panel",
+   "part": "panel_frame",
+   "box": [
+    498.0,
+    210,
+    923.9999999999999,
+    700.0
+   ],
+   "slice_pt": 42.0
+  },
+  {
+   "name": "crest",
+   "part": "crest",
+   "box": [
+    807.47,
+    182.37,
+    305.05,
+    80.68
+   ]
+  },
+  {
+   "name": "title",
+   "text": "PAUSED",
+   "style": "title",
+   "size": 56.0,
+   "box": [
+    498.0,
+    271.6,
+    923.9999999999999,
+    50.4
+   ]
+  },
+  {
+   "name": "stat plate",
+   "role": "read",
+   "part": "stat_plate",
+   "box": [
+    528.8,
+    347.2,
+    378.0,
+    84.0
+   ],
+   "children": [
+    {
+     "name": "stat Time label",
+     "text": "Time",
+     "style": "small",
+     "size": 18.2,
+     "box": [
+      30.24,
+      14.67,
+      105.84,
+      22.2
+     ]
+    },
+    {
+     "name": "stat Time value",
+     "text": "07:42",
+     "style": "number",
+     "size": 26.6,
+     "box": [
+      30.24,
+      36.88,
+      105.84,
+      32.45
+     ],
+     "gap": 4
+    },
+    {
+     "name": "stat Gold so far label",
+     "text": "Gold so far",
+     "style": "small",
+     "size": 18.2,
+     "box": [
+      136.08,
+      14.67,
+      105.84,
+      22.2
+     ]
+    },
+    {
+     "name": "stat Gold so far value",
+     "text": "624",
+     "style": "number",
+     "size": 26.6,
+     "box": [
+      136.08,
+      36.88,
+      105.84,
+      32.45
+     ],
+     "gap": 4,
+     "icon": "icon_coin",
+     "icon_h": 25.27
+    },
+    {
+     "name": "stat rule 1",
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)",
+     "box": [
+      136.08,
+      17.64,
+      1,
+      48.72
+     ]
+    },
+    {
+     "name": "stat Kills label",
+     "text": "Kills",
+     "style": "small",
+     "size": 18.2,
+     "box": [
+      241.92,
+      14.67,
+      105.84,
+      22.2
+     ]
+    },
+    {
+     "name": "stat Kills value",
+     "text": "2,504",
+     "style": "number",
+     "size": 26.6,
+     "box": [
+      241.92,
+      36.88,
+      105.84,
+      32.45
+     ],
+     "gap": 4,
+     "icon": "icon_skull",
+     "icon_h": 25.27
+    },
+    {
+     "name": "stat rule 2",
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)",
+     "box": [
+      241.92,
+      17.64,
+      1,
+      48.72
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RESUME",
+   "role": "primary",
+   "part": "btn_gold",
+   "box": [
+    528.8,
+    448.0,
+    378.0,
+    78.4
+   ],
+   "text": "RESUME",
+   "style": "button_on_gold",
+   "size": 28.0,
+   "icon": "icon_play",
+   "icon_h": 39.2
+  },
+  {
+   "name": "SETTINGS",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    528.8,
+    543.2,
+    378.0,
+    72.8
+   ],
+   "text": "SETTINGS",
+   "style": "button_on_iron",
+   "size": 25.2,
+   "icon": "icon_gear",
+   "icon_h": 36.4
+  },
+  {
+   "name": "left rule",
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)",
+   "box": [
+    528.8,
+    662.2,
+    378.0,
+    1
+   ]
+  },
+  {
+   "name": "RESTART",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    528.8,
+    708.4,
+    378.0,
+    72.8
+   ],
+   "text": "RESTART",
+   "style": "button_on_iron",
+   "size": 25.2,
+   "icon": "icon_restart",
+   "icon_h": 33.6
+  },
+  {
+   "name": "LEAVE",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    528.8,
+    798.0,
+    378.0,
+    72.8
+   ],
+   "text": "LEAVE",
+   "style": "button_on_iron",
+   "size": 25.2,
+   "icon": "icon_door",
+   "icon_h": 37.8
+  },
+  {
+   "name": "tab BUILD",
+   "role": "tab",
+   "part": "tab",
+   "state": "selected",
+   "box": [
+    929.2,
+    347.2,
+    225.4,
+    72.8
+   ],
+   "text": "BUILD",
+   "style": "tab_selected",
+   "size": 26.6,
+   "focus": true
+  },
+  {
+   "name": "tab STATS",
+   "role": "tab",
+   "part": "tab",
+   "state": "unselected",
+   "box": [
+    1165.8,
+    347.2,
+    225.4,
+    72.8
+   ],
+   "text": "STATS",
+   "style": "tab_unselected",
+   "size": 26.6
+  },
+  {
+   "name": "row 1",
+   "role": "read",
+   "part": "row_plate",
+   "box": [
+    929.2,
+    434.0,
+    462.0,
+    100.8
+   ],
+   "children": [
+    {
+     "name": "row 1 slot",
+     "part": "slot",
+     "box": [
+      5,
+      5,
+      90.8,
+      90.8
+     ],
+     "children": [
+      {
+       "name": "row 1 art",
+       "part": "icon_weapon1",
+       "box": [
+        3,
+        3,
+        84.8,
+        84.8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row 1 rule",
+     "fill": "linear-gradient(#0000,#9a7526,#0000)",
+     "box": [
+      102.8,
+      14.11,
+      1,
+      72.58
+     ]
+    },
+    {
+     "name": "row 1 name",
+     "text": "Greatsword",
+     "style": "item_name",
+     "size": 25.2,
+     "align": "left",
+     "box": [
+      112.8,
+      13.44,
+      341.2000000000001,
+      30.24
+     ]
+    },
+    {
+     "name": "row 1 pip 1",
+     "part": "pip",
+     "box": [
+      112.8,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 1 pip 2",
+     "part": "pip",
+     "box": [
+      131.09,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 1 pip 3",
+     "part": "pip",
+     "box": [
+      149.38,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 1 rank",
+     "text": "Rank 3",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      173.67,
+      43.68,
+      65.52,
+      21.84
+     ]
+    },
+    {
+     "name": "row 1 evolves",
+     "text": "Evolves with Whetstone",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      112.8,
+      65.52,
+      341.2000000000001,
+      21.84
+     ]
+    }
+   ]
+  },
+  {
+   "name": "row 2",
+   "role": "read",
+   "part": "row_plate",
+   "box": [
+    929.2,
+    546.0,
+    462.0,
+    100.8
+   ],
+   "children": [
+    {
+     "name": "row 2 slot",
+     "part": "slot",
+     "box": [
+      5,
+      5,
+      90.8,
+      90.8
+     ],
+     "children": [
+      {
+       "name": "row 2 art",
+       "part": "icon_weapon2",
+       "box": [
+        3,
+        3,
+        84.8,
+        84.8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row 2 rule",
+     "fill": "linear-gradient(#0000,#9a7526,#0000)",
+     "box": [
+      102.8,
+      14.11,
+      1,
+      72.58
+     ]
+    },
+    {
+     "name": "row 2 name",
+     "text": "Knight’s Lance",
+     "style": "item_name",
+     "size": 25.2,
+     "align": "left",
+     "box": [
+      112.8,
+      13.44,
+      341.2000000000001,
+      30.24
+     ]
+    },
+    {
+     "name": "row 2 pip 1",
+     "part": "pip",
+     "box": [
+      112.8,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 2 pip 2",
+     "part": "pip",
+     "box": [
+      131.09,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 2 pip 3",
+     "part": "pip",
+     "box": [
+      149.38,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 2 pip 4",
+     "part": "pip",
+     "box": [
+      167.67,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 2 pip 5",
+     "part": "pip",
+     "box": [
+      185.96,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 2 rank",
+     "text": "Rank 5",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      210.25,
+      43.68,
+      65.52,
+      21.84
+     ]
+    },
+    {
+     "name": "row 2 evolves",
+     "text": "Evolves with Gilded Spurs",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      112.8,
+      65.52,
+      341.2000000000001,
+      21.84
+     ]
+    }
+   ]
+  },
+  {
+   "name": "row 3",
+   "role": "read",
+   "part": "row_plate",
+   "box": [
+    929.2,
+    658.0,
+    462.0,
+    100.8
+   ],
+   "children": [
+    {
+     "name": "row 3 slot",
+     "part": "slot",
+     "box": [
+      5,
+      5,
+      90.8,
+      90.8
+     ],
+     "children": [
+      {
+       "name": "row 3 art",
+       "part": "icon_weapon3",
+       "box": [
+        3,
+        3,
+        84.8,
+        84.8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row 3 rule",
+     "fill": "linear-gradient(#0000,#9a7526,#0000)",
+     "box": [
+      102.8,
+      14.11,
+      1,
+      72.58
+     ]
+    },
+    {
+     "name": "row 3 name",
+     "text": "Gilded Spurs",
+     "style": "item_name",
+     "size": 25.2,
+     "align": "left",
+     "box": [
+      112.8,
+      13.44,
+      341.2000000000001,
+      30.24
+     ]
+    },
+    {
+     "name": "row 3 pip 1",
+     "part": "pip",
+     "box": [
+      112.8,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 3 pip 2",
+     "part": "pip",
+     "box": [
+      131.09,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 3 rank",
+     "text": "Rank 2",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      155.38,
+      43.68,
+      65.52,
+      21.84
+     ]
+    },
+    {
+     "name": "row 3 evolves",
+     "text": "Evolves Knight’s Lance",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      112.8,
+      65.52,
+      341.2000000000001,
+      21.84
+     ]
+    }
+   ]
+  },
+  {
+   "name": "row 4",
+   "role": "read",
+   "part": "row_plate",
+   "box": [
+    929.2,
+    770.0,
+    462.0,
+    100.8
+   ],
+   "children": [
+    {
+     "name": "row 4 slot",
+     "part": "slot",
+     "box": [
+      5,
+      5,
+      90.8,
+      90.8
+     ],
+     "children": [
+      {
+       "name": "row 4 art",
+       "part": "icon_weapon4",
+       "box": [
+        3,
+        3,
+        84.8,
+        84.8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row 4 rule",
+     "fill": "linear-gradient(#0000,#9a7526,#0000)",
+     "box": [
+      102.8,
+      14.11,
+      1,
+      72.58
+     ]
+    },
+    {
+     "name": "row 4 name",
+     "text": "Whetstone",
+     "style": "item_name",
+     "size": 25.2,
+     "align": "left",
+     "box": [
+      112.8,
+      13.44,
+      341.2000000000001,
+      30.24
+     ]
+    },
+    {
+     "name": "row 4 pip 1",
+     "part": "pip",
+     "box": [
+      112.8,
+      45.86,
+      17.29,
+      17.29
+     ]
+    },
+    {
+     "name": "row 4 rank",
+     "text": "Rank 1",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      137.09,
+      43.68,
+      65.52,
+      21.84
+     ]
+    },
+    {
+     "name": "row 4 evolves",
+     "text": "Evolves Greatsword or Spiked Flail",
+     "style": "small",
+     "size": 18.2,
+     "align": "left",
+     "box": [
+      112.8,
+      65.52,
+      341.2000000000001,
+      21.84
+     ]
+    }
+   ]
+  }
+ ]
+}

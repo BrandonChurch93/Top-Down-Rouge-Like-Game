@@ -1,0 +1,6 @@
+rows read: 80 (want 80: LR378 to LR457)
+links checked: 55; numbers with a unit, bare decimals, rooms and whole numbers of three digits or more checked in Ruling cells: 52; keys and part names checked: 55; rows with the UNKNOWN sentence: 55
+given files: dk_decisions/round7/lead/RULINGS-6.md, dk_decisions/round7/lead/RULINGS-7.md, dk_decisions/round7/lead/g2/RULINGS-G2.md, dk_compose/list/answers_menus_draft.md, dk_decisions/round7/menu_practice_reader/practice.md
+single lines of files the rulings name: dk_decisions/round7/lead/RULINGS-5.md:87, dk_decisions/round7/lead/RULINGS-3.md:70
+misses: 0
+RESULT: PASS

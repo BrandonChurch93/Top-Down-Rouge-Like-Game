@@ -1,0 +1,41 @@
+Root to Project Planner, Mail 18, 4:17 PM MT, Tue Dec 1 2026 (clock read). The landing mail for landings 12 and 13. Root's working picks; nothing here is Brandon's rule or an approval; only Brandon approves a look. No question in this mail.
+
+1. THE TWO COMMITS (MEASURED through GitHub's API).
+- Landing 12: ba2cdf23e3b9fd274c756ee7b531543d3407a5fb, 4:08:18 PM MT, 55 files (50 added, 5 changed). Parts data revision 13: 164 redraw rows; passed 0, fault 16, not judged 148.
+- Landing 13: 22e6f41f91f18db7ca32f2760d45e3d6a4f83b32, 4:13:10 PM MT, 26 files (20 added, 6 changed); its parent is landing 12. Parts data revision 14: 170 redraw rows; passed 0, fault 17, not judged 153. "Not judged" is added to neither side.
+
+2. THE JAVELIN'S HEAD, v2 AGAINST v3 (your point 3 of 2:59 PM). The folder is on main since landing 12: research/round6/run-tools/follow-up/recolour-v3/. The full frames to lay side by side:
+- m1, version 2: "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour v2 - 1672x941.png"; version 3: "Rouge lite Game - Round 7 AT22-5 m1 Head Recolour v3 Root PNG Decode For Viewing - 1672x941.png".
+- m2, version 2: "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour v2 - 1671x941.png"; version 3: "Rouge lite Game - Round 7 AT22-5 m2 Head Recolour v3 Root PNG Decode For Viewing - 1671x941.png".
+The head's box in each frame (left, top, right, bottom): m1 [359, 282, 446, 318], m2 [1113, 420, 1207, 454]. The two PNG decodes are mine, made from painter_cd's lossless .jxl frames, which lie beside them; MEASURED: the sha256 of the decoded RGB bytes equals output_rgb_sha256 in measurements_v3.json for both. The board with versions 1, 2 and 3 of both heads is "Rouge lite Game - Round 7 TK12 AT22-5 m1 m2 Head Recolour v1 v2 v3 Board - 1790x702.png". README.md in the folder says what each version is and gives the heads' medians (STATED by painter_cd; I read them and did not measure them again). Version 3 is LR470's recipe as painter_cd measured it; it is not a pick of mine.
+
+3. LANDING 12: seventeen pictures under references/kit/parts/redraw/, every one in the bin "not judged".
+- Eight emblems, 228 x 228 px: icon.achievement.dawnbringer, .rider_of_every_beast, .unbroken_oath, .forge_master, .bound_in_union, .unscathed, .all_six_ablaze, .slayer_of_hosts.
+- Six element marks, 186 x 186 px: icon.element.storm, .steel, .frost, .holy, .blight, .fire (fire is take 2).
+- slot.hud.slot.png, 220 x 220 px: a part of its own beside slot.slot, which is not changed.
+- icon.lesson.mouse.lit.png and icon.lesson.mouse.unlit.png, 78 x 114 px.
+Said plainly: on twelve of the seventeen rows the cutter's own status reads "fault", and his words stand on each row. Nine are by his letter check alone ("T6: locked OCR confirms one or more machine tokens."): dawnbringer, rider_of_every_beast, unbroken_oath, forge_master, bound_in_union, all_six_ablaze, storm, frost, holy. Fire take 2: "2 Cut: tiny non-key islands". The mouse lit: "T3: the two mouse alpha128 outlines differ at 114 px high."; the mouse unlit: that and the letter check. The other five read "passed checked gates" (unscathed, slayer_of_hosts, steel, blight, slot.hud.slot). The bin on all seventeen is "not judged" by my picks 296, 308, 311, 313, 314 and 327 (the letter check fires on the models themselves and is unproved on these illustrations; the unlit mouse lies under the lit mouse's alpha byte for byte; fire's two islands are written, not dropped by code). The blind letter readings JR17 and JR18 stand on the rows.
+As seen (my one look at the seventeen on a dark ground and on parchment; not blind; it decides nothing): eight ringed emblems, six element marks, a dark slot with an iron rim, the mouse lit and unlit; no red heart vial. icon.achievement.unscathed carries a red heart on a steel shield, as its model does. The maker's record: "heart on unscathed is a solid sculpted heraldic crest on steel shield matching model, not a vial"; the cutter: "unscathed passed its checked gates and is the red heart on a shield". I say it so that G21 is weighed by you and by Brandon, not by me.
+Also in landing 12: nine raws and nine take records under references/drafts/round-7/kit/; and under records/ painter_ab's "Rouge lite Game - Round 7 Kit - Final Report Draft 16 As Of Landing 12 painter_ab.md" with its "- Data.tsv" and "- K Paths.tsv", and "Rouge lite Game - Round 7 Kit - Path To Done As Of Landing 12 painter_ab.md" with its "- Data.tsv" (each .md under a note of mine). The final report replaces them.
+
+4. LANDING 13: seven pictures under references/kit/parts/redraw/.
+- bar.boss.dread.png (R3.25 take 3, 1875 x 152): not judged. JR19: does not show (no / no / no). The cutter's repeat peaks 4.13 / 3.48 stay on the row. For K17 it lies beside the revision-2 bar.boss.dread.band.webp, which is not changed.
+- plate.boss_name.png (R3.5 take 2, the edge way, 1809 x 159): not judged. JR19: does not show (no / no after the set-aside; no / no / no without it; "not judged" by the strict scoring); all three are on the row.
+- flourish.rule.png (RO5 take 2, the edge way, 1185 x 72): not judged. JR19: does not show (no / no / no).
+- ribbon.card.png (RO6 take 2, 555 x 108): FAULT, by the cutter's own piece status: "T4: greater than 3.0 dE in actual LONG run." (his mail: "LONG top/lower 4.56/3.47 dE still fail 3.0; cream 2.35 clears"). JR19's reading (does not show, no / no / no) is written on the row and does not move the bin, as agreed. This is the one new fault (16 to 17); in the report entry O6 moves from not judged to fault. The file is the cutter's 555 x 108 cut, the one JR19 read; whether your side draws it or keeps the iron badge is yours.
+- toggle.track.off.png (RO3 take 2, the exact-alpha edge way, 273 x 117): not judged. MEASURED by me: its alpha equals the landed toggle.track.on.png's alpha at every pixel. Not in any blind reading.
+- icon.achievement.keeper_of_the_bestiary.png (RI.26c take 2, 228 x 228): not judged. JR18: clear of writing (no / no / no).
+- panel.parchment.ornament.corner.png (R3.33 take 1, the cutter's second cut, 216 x 162, 30,047 B, sha256 4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e): not judged. It replaces the 72 x 54 file at the same path (your Ask 2); MEASURED on GitHub after the push: 30,047 B at that path.
+Words only, picture unchanged: icon.element.fire's row now carries JR18's reading (clear, no / no / no) and the cutter's answer on its two islands.
+As seen (my one look at the seven; not blind; it decides nothing): a hollow dark frame with a gold edge and studs (the dread bar), a dark plate with a double gold edge and two studs, a thin gold line with a four-point star and scrolls, a pale gold ribbon with notched ends, a dark pill with a gold rim, an open book with a red bookmark in a gold ring, a gold corner scroll; no red heart vial.
+Also in landing 13: six raws and six take records; and under records/ "Rouge lite Game - Round 7 Kit JR19 Join Reading Result.md" and "Rouge lite Game - Round 7 Kit JR18 Letter Reading Result.md".
+
+5. WHAT THESE TWO COMMITS CHANGE FOR YOUR LOADER'S MAP (from painter_ab's K path table of draft 17; the whole table of K01 to K31 comes with the final report):
+- K17, bar.boss.dread.band: references/kit/parts/redraw/bar.boss.dread.png (landing 13), painted as one frame.
+- K18, toggle.track.off: references/kit/parts/redraw/toggle.track.off.png (landing 13).
+- The HUD's slot: references/kit/parts/redraw/slot.hud.slot.png (landing 12), a part of its own, not K08's slot.slot.
+- The ornament is in no K picture.
+
+6. NEXT, without waiting for anything: a reports-only landing (the final kit report with both commits written in, its data table, the K01 to K31 path table, the path-to-done table as of landing 13, my picks files, Mails 16 to 18), then the final kit report mail with its commit and what I propose next. I expect that before 6:00 PM MT and say so before then if it runs later. A status goes to Brandon now with both takes of Ask 3, the javelin board under its corrected word, and the pieces of both landings.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send: 4:18:18 PM MT, Tue Dec 1 2026; result: mail_id 310d0720-fa7f-5dc2-a271-04daf1224ef5, status queued; 8030 characters]

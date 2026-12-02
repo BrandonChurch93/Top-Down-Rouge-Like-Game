@@ -1,0 +1,989 @@
+{
+ "layout": "pause_ipad",
+ "screen": "Pause (UI26 / UI61), Build selected",
+ "shape": "ipad",
+ "pt": [
+  1024,
+  768
+ ],
+ "px": [
+  2048,
+  1536
+ ],
+ "px_per_pt": 2,
+ "safe": {
+  "top": 24,
+  "bottom": 20,
+  "left": 0,
+  "right": 0
+ },
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    2048,
+    1536
+   ],
+   "asked": [
+    2048,
+    1536
+   ],
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "stat Time label",
+   "measured": "13 pt, capitals 9.28 pt = 18.6 px (NotoSans-var.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_text",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the safe area",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1024, y 24 to 748 pt",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Pause box",
+   "measured": "48.00 x 48.00",
+   "asked": "pause: 48 by 48 or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Pause box",
+   "measured": "48.00 x 48.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "RESUME",
+   "measured": "270.00 x 56.00",
+   "asked": "primary: 56 high or more, 120 wide or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "RESUME",
+   "measured": "270.00 x 56.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "SETTINGS",
+   "measured": "270.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "SETTINGS",
+   "measured": "270.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "RESTART",
+   "measured": "270.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "RESTART",
+   "measured": "270.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "LEAVE",
+   "measured": "270.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "LEAVE",
+   "measured": "270.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab BUILD",
+   "measured": "161.00 x 52.00",
+   "asked": "tab: 52 high or more, 88 wide or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab BUILD",
+   "measured": "161.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab STATS",
+   "measured": "161.00 x 52.00",
+   "asked": "tab: 52 high or more, 88 wide or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab STATS",
+   "measured": "161.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": 8,
+   "asked": ">= 8",
+   "ok": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "2",
+   "name": "Pause box",
+   "role": "pause",
+   "box": [
+    966,
+    37,
+    48,
+    48
+   ],
+   "drawn": [
+    48.0,
+    48.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "48 by 48 or more",
+   "touch": [
+    966,
+    37,
+    48,
+    48
+   ],
+   "nearest": [
+    "tab STATS",
+    161
+   ]
+  },
+  {
+   "id": "7",
+   "name": "RESUME",
+   "role": "primary",
+   "box": [
+    204,
+    318,
+    270,
+    56
+   ],
+   "drawn": [
+    270.0,
+    56.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "56 high or more, 120 wide or more",
+   "touch": [
+    204,
+    318,
+    270,
+    56
+   ],
+   "nearest": [
+    "SETTINGS",
+    12
+   ]
+  },
+  {
+   "id": "8",
+   "name": "SETTINGS",
+   "role": "secondary",
+   "box": [
+    204,
+    386,
+    270,
+    52
+   ],
+   "drawn": [
+    270.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    204,
+    386,
+    270,
+    52
+   ],
+   "nearest": [
+    "RESUME",
+    12
+   ]
+  },
+  {
+   "id": "10",
+   "name": "RESTART",
+   "role": "secondary",
+   "box": [
+    204,
+    504,
+    270,
+    52
+   ],
+   "drawn": [
+    270.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    204,
+    504,
+    270,
+    52
+   ],
+   "nearest": [
+    "LEAVE",
+    12
+   ]
+  },
+  {
+   "id": "11",
+   "name": "LEAVE",
+   "role": "secondary",
+   "box": [
+    204,
+    568,
+    270,
+    52
+   ],
+   "drawn": [
+    270.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    204,
+    568,
+    270,
+    52
+   ],
+   "nearest": [
+    "RESTART",
+    12
+   ]
+  },
+  {
+   "id": "12",
+   "name": "tab BUILD",
+   "role": "tab",
+   "box": [
+    490,
+    246,
+    161,
+    52
+   ],
+   "drawn": [
+    161.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more, 88 wide or more",
+   "touch": [
+    490,
+    246,
+    161,
+    52
+   ],
+   "nearest": [
+    "tab STATS",
+    8
+   ]
+  },
+  {
+   "id": "13",
+   "name": "tab STATS",
+   "role": "tab",
+   "box": [
+    659,
+    246,
+    161,
+    52
+   ],
+   "drawn": [
+    161.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more, 88 wide or more",
+   "touch": [
+    659,
+    246,
+    161,
+    52
+   ],
+   "nearest": [
+    "tab BUILD",
+    8
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "5",
+   "name": "title",
+   "text": "PAUSED",
+   "style": "title",
+   "pt": 40,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 27.04,
+   "cap_px": 54.1,
+   "box": [
+    433.719,
+    186,
+    156.547,
+    48
+   ],
+   "room_w": 660,
+   "width": 156.55,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.0",
+   "name": "stat Time label",
+   "text": "Time",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    248.344,
+    256.594,
+    30.078,
+    15.594
+   ],
+   "room_w": 75.59,
+   "width": 30.08,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.1",
+   "name": "stat Time value",
+   "text": "07:42",
+   "style": "number",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 25.7,
+   "box": [
+    239.781,
+    272.516,
+    47.203,
+    22.797
+   ],
+   "room_w": 75.59,
+   "width": 47.2,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.2",
+   "name": "stat Gold so far label",
+   "text": "Gold so far",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    305.641,
+    256.594,
+    66.672,
+    15.594
+   ],
+   "room_w": 75.59,
+   "width": 66.67,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.3",
+   "name": "stat Gold so far value",
+   "text": "624",
+   "style": "number",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 25.7,
+   "box": [
+    335.797,
+    272.516,
+    31.359,
+    22.797
+   ],
+   "room_w": 75.59,
+   "width": 56.34,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.5",
+   "name": "stat Kills label",
+   "text": "Kills",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    402.422,
+    256.594,
+    24.344,
+    15.594
+   ],
+   "room_w": 75.59,
+   "width": 24.34,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.6",
+   "name": "stat Kills value",
+   "text": "2,504",
+   "style": "number",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 25.7,
+   "box": [
+    400.672,
+    272.516,
+    47.297,
+    22.797
+   ],
+   "room_w": 75.59,
+   "width": 66.77,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "7",
+   "name": "RESUME",
+   "text": "RESUME",
+   "style": "button_on_gold",
+   "pt": 20,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 13.52,
+   "cap_px": 27.0,
+   "box": [
+    314.172,
+    334,
+    85.641,
+    24
+   ],
+   "room_w": 254,
+   "width": 121.64,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "RESUME",
+   "label_role": "primary"
+  },
+  {
+   "id": "8",
+   "name": "SETTINGS",
+   "text": "SETTINGS",
+   "style": "button_on_iron",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    310.594,
+    401.203,
+    89.672,
+    21.594
+   ],
+   "room_w": 254,
+   "width": 122.55,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "SETTINGS",
+   "label_role": "secondary"
+  },
+  {
+   "id": "10",
+   "name": "RESTART",
+   "text": "RESTART",
+   "style": "button_on_iron",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    313.594,
+    519.203,
+    82.797,
+    21.594
+   ],
+   "room_w": 254,
+   "width": 114.8,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "RESTART",
+   "label_role": "secondary"
+  },
+  {
+   "id": "11",
+   "name": "LEAVE",
+   "text": "LEAVE",
+   "style": "button_on_iron",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    323.391,
+    583.203,
+    57.797,
+    21.594
+   ],
+   "room_w": 254,
+   "width": 84.39,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "LEAVE",
+   "label_role": "secondary"
+  },
+  {
+   "id": "12",
+   "name": "tab BUILD",
+   "text": "BUILD",
+   "style": "tab_selected",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 25.7,
+   "box": [
+    540.328,
+    260.594,
+    60.328,
+    22.797
+   ],
+   "room_w": 145,
+   "width": 60.33,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab BUILD",
+   "label_role": "tab"
+  },
+  {
+   "id": "13",
+   "name": "tab STATS",
+   "text": "STATS",
+   "style": "tab_unselected",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 25.7,
+   "box": [
+    710.531,
+    260.594,
+    57.922,
+    22.797
+   ],
+   "room_w": 145,
+   "width": 57.92,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab STATS",
+   "label_role": "tab"
+  },
+  {
+   "id": "14.2",
+   "name": "row 1 name",
+   "text": "Greatsword",
+   "style": "item_name",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    574,
+    317.594,
+    98.438,
+    21.594
+   ],
+   "room_w": 238,
+   "width": 98.44,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "14.6",
+   "name": "row 1 rank",
+   "text": "Rank 3",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    620.047,
+    339.188,
+    41.172,
+    15.594
+   ],
+   "room_w": 46.8,
+   "width": 41.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "14.7",
+   "name": "row 1 evolves",
+   "text": "Evolves with Whetstone",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    574,
+    354.797,
+    144.578,
+    15.594
+   ],
+   "room_w": 238,
+   "width": 144.58,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "15.2",
+   "name": "row 2 name",
+   "text": "Knight\u2019s Lance",
+   "style": "item_name",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    574,
+    397.594,
+    125.734,
+    21.594
+   ],
+   "room_w": 238,
+   "width": 125.73,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "15.8",
+   "name": "row 2 rank",
+   "text": "Rank 5",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    646.75,
+    419.188,
+    41.172,
+    15.594
+   ],
+   "room_w": 46.8,
+   "width": 41.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "15.9",
+   "name": "row 2 evolves",
+   "text": "Evolves with Gilded Spurs",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    574,
+    434.797,
+    155.922,
+    15.594
+   ],
+   "room_w": 238,
+   "width": 155.92,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "16.2",
+   "name": "row 3 name",
+   "text": "Gilded Spurs",
+   "style": "item_name",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    574,
+    477.594,
+    109.297,
+    21.594
+   ],
+   "room_w": 238,
+   "width": 109.3,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "16.5",
+   "name": "row 3 rank",
+   "text": "Rank 2",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    606.688,
+    499.188,
+    41.172,
+    15.594
+   ],
+   "room_w": 46.8,
+   "width": 41.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "16.6",
+   "name": "row 3 evolves",
+   "text": "Evolves Knight\u2019s Lance",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    574,
+    514.797,
+    136.219,
+    15.594
+   ],
+   "room_w": 238,
+   "width": 136.22,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "17.2",
+   "name": "row 4 name",
+   "text": "Whetstone",
+   "style": "item_name",
+   "pt": 18,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.17,
+   "cap_px": 24.3,
+   "box": [
+    574,
+    557.594,
+    91.219,
+    21.594
+   ],
+   "room_w": 238,
+   "width": 91.22,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "17.4",
+   "name": "row 4 rank",
+   "text": "Rank 1",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    593.344,
+    579.188,
+    41.172,
+    15.594
+   ],
+   "room_w": 46.8,
+   "width": 41.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "17.5",
+   "name": "row 4 evolves",
+   "text": "Evolves Greatsword or Spiked Flail",
+   "style": "small",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 9.28,
+   "cap_px": 18.6,
+   "box": [
+    574,
+    594.797,
+    208.141,
+    15.594
+   ],
+   "room_w": 238,
+   "width": 208.14,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+From /root/layout_library_builder, received Wed Dec 2, 2026, 2:38 AM MST (word for word)
+
+Library builder, 2:38 AM MT, Dec 2 (clock read). Stamp 24, items 1 to 15, stands in scratch since 2:06 AM (`/tmp/layout_library_builder/B24dk/`, `widgets.py` 38599526). Nothing live.
+
+Ugly first:
+- The count is slow (machine load 6 to 9): 23 of 52 modules at 2:38. So far stops 0, new MISS 0, new lint 0. The text tools' pair changed at 2:22; I swapped real copies in at 2:25, so the modules before `defeat` are counted again on it.
+- The collator's count for item 15 needs a draw. I give my own count without pictures.
+
+Two rulings asked:
+1. The HUD writer changed the READY slot in `dk/hud.py` at 2:14 (whole points of the page). PROPOSAL: `w.ready_frame` follows (your word of Dec 1, 9:12 PM: one drawing). Not in the stamp; a variant stands ready (`Hdk/widgets.py` 175be337; MEASURED: equal to `hud._slot` on 15,967 slots). It moves every full frame by up to a point. In or out?
+2. Item 14: no measure is off. Step (a) asked 18 pt beside a label (rivets reach 17.33), the lint 16. Cured: (a) asks 17.67; 193 pt holds, no wider set. PROPOSAL: the lint asks the rivets' reach too (tool builder's key).
+
+Item 15 cause: the display face's first figures are old style, 0.506 high; the tool draws lining ones, 0.68. One cause for Defeat and Store; cured in the library.

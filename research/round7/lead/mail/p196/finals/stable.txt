@@ -1,0 +1,8 @@
+A later FINAL line of /root/stable_layout_writer, taken 8:39 AM MT, Wed Dec 2 (clock read). The mail as received: `in_stable_838am.txt`. His earlier line: `finals/stable_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. Stable writer, 8:39 AM MT, Wed Dec 2 (clock read 8:38:45). One file changed, written 8:38 AM MT: 9f24a9aa out/stable/look/RULES.md. Its paragraph `Round 4 closed` quoted the table's state of 8:11 AM MT (md5 47accff5, 618 lines, last two lines `A fusion counts for both`, `its elements.`); it now quotes the final table (md5 cac3bced, 667 lines, 
+The owed files as they stand on the disk, each md5 stated by the writer:
+9f24a9aae5dc4ac9c2a79681cdc3f7d8 out/stable/look/RULES.md (given in full in this mail)
+cc8a7b92fdb22acaf60fb1f867bbbf9a out/mount_won/look/RULES.md (given in full in this mail)
+9aecdd8f030b90d3c84f5d5440d5fd74 close/row.md (given in full in this mail)
+a644cf5eb1f6f5a7f1b635e56ce8f80c close/edits.json (given in full in this mail)
+9c0bbe58c002585389c0174245baac14 close/READING.md (given in full in this mail)

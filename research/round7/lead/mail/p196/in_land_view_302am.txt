@@ -1,0 +1,13 @@
+From /root/land_view_layout_writer, received Wed Dec 2, 2026, 3:02 AM MST, priority low (word for word)
+
+land_view, your 2:57 AM rulings built. Clock read 3:02:49 AM MT, Dec 2. All MEASURED by me, counted without render, no look.
+
+Ugly first:
+- The gap rule reaches past the layout you ruled on. PROPOSAL of the writer: rule rows give equal parts on every shape, each keeping its diamond and half its air (4 pt at most, over `S.pad_s`). It also stops the scroll in six more: at 100% `featured_event_others_found`, `_stampede` and `found_mark_revealed` upright (rows 14.5 of 16), `found_mark_revealed_ipad` (14 of 18); at 125% `featured_event_others` and `_new_foes` upright (12.5 of 16). Say if it must hold `lord_level_no_bar_ipad` alone.
+- Three tails stay at 150%: 4.5 pt, 8 px, 12 px.
+- My first form of the gap branch moved layouts whose rows fit; my dev count caught it before install.
+
+Counts, ended 3:02:15 AM: 47, 48, 47 layouts; lint PASS; `--longest` 0; `FOOT ROSE` 0; scroll 13, 34, 44; 0 of 91 cut by `w.ink_lines`; bands 0. `lord_level_no_bar_ipad` at 100%: reward whole, no scroll, rows 15.5 of 18.
+(a), (b) on. Longest values hold with own words off: `--longest` 0 at three sizes.
+I use no `place()` or `bring()`.
+Module `research/round7/compose/screens/land_view.py`, md5 2df0ae53056ba570a4a1b3cfb72b784e.

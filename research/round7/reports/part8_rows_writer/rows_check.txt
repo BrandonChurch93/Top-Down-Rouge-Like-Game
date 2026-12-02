@@ -1,0 +1,9 @@
+rows_check.py on rows.md: 5 lines, rows LR473 to LR477
+  LR473: 7406 characters; Ruling 4004, Why 3195; 0 links; 10 numbers with a unit and 8 decimals in the Ruling cell; points opened with a short name: 0
+  LR474: 13614 characters; Ruling 8415, Why 4867; 6 links; 23 numbers with a unit and 26 decimals in the Ruling cell; points opened with a short name: 8
+  LR475: 2955 characters; Ruling 1200, Why 1575; 0 links; 0 numbers with a unit and 1 decimals in the Ruling cell; points opened with a short name: 0
+  LR476: 8894 characters; Ruling 5908, Why 2726; 0 links; 4 numbers with a unit and 0 decimals in the Ruling cell; points opened with a short name: 5
+  LR477: 7398 characters; Ruling 4839, Why 2232; 0 links; 9 numbers with a unit and 4 decimals in the Ruling cell; points opened with a short name: 4
+  ruling file: 26 names with an underscore, 6 links, 44 numbers with a unit, 46 decimals; all looked for in the rows
+  proof of the check: 19 faults planted in a copy in memory, 19 refused
+PASS: every check holds, 0 misses

@@ -1,0 +1,4176 @@
+{
+ "screen": "Land-rule lessons, land_rule_la3",
+ "screen_id": "land_rules",
+ "shape": "computer",
+ "proposals": [
+  "P2-57: the rule of Land 3 breaks at its sentence end by the tool's key: \"Hits can leave pools. / Stay clear until they dry.\".",
+  "At a larger Text size the plate grows as wide as its words grew, up to its room, before it takes a line more. Why: the lines then break where they do at 100%.",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "floor of Land 3 (stand-in: the land painting LA3; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "picture": "art/cache/LA3_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    840.0,
+    362.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    832.0,
+    311.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1391.5,
+    364.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1380.5,
+    313.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    78.5,
+    378.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    70.5,
+    327.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1165.0,
+    380.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1157.0,
+    330.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    1714.5,
+    383.5,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    1702.0,
+    311.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    895.5,
+    386.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    887.5,
+    335.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    398.0,
+    400.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    387.0,
+    350.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    244.5,
+    403.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    234.0,
+    352.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1268.5,
+    410.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1257.5,
+    359.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    670.0,
+    410.5,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    657.5,
+    338.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    1489.5,
+    414.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    1477.5,
+    341.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    150.5,
+    419.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    142.5,
+    368.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    510.5,
+    422.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    499.5,
+    371.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    453.5,
+    423.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    445.5,
+    372.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1408.0,
+    425.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1400.5,
+    374.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    1606.0,
+    426.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    1594.0,
+    353.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    771.0,
+    430.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    763.0,
+    379.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1311.5,
+    448.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1303.5,
+    397.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    978.0,
+    458.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    963.5,
+    407.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    658.0,
+    467.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    643.5,
+    416.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    484.5,
+    475.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    473.5,
+    424.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1603.5,
+    487.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1592.5,
+    436.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    -14.5,
+    496.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    -22.5,
+    445.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1386.5,
+    524.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1371.5,
+    473.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1273.5,
+    531.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1265.5,
+    480.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    526.0,
+    535.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    514.0,
+    462.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    766.0,
+    546.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    758.0,
+    495.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    595.0,
+    559.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    583.0,
+    486.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1632.0,
+    563.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1624.0,
+    513.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    118.5,
+    571.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    108.0,
+    520.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1313.0,
+    584.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1305.5,
+    533.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    271.0,
+    584.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    263.0,
+    533.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    522.0,
+    589.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    514.0,
+    538.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1469.5,
+    591.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1458.5,
+    540.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    1237.5,
+    598.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    1225.0,
+    525.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    35.5,
+    607.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    27.5,
+    556.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1592.5,
+    614.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1581.5,
+    563.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1177.0,
+    628.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1162.5,
+    577.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    492.5,
+    644.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    480.5,
+    571.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1513.0,
+    646.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1502.0,
+    595.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1128.0,
+    653.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1120.0,
+    602.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    18.0,
+    658.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    10.0,
+    607.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    394.5,
+    669.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    380.0,
+    618.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    240.5,
+    670.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    226.0,
+    619.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1067.5,
+    672.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1056.5,
+    621.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1218.0,
+    675.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1203.5,
+    624.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1858.0,
+    677.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1847.5,
+    626.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    177.5,
+    683.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    163.0,
+    632.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1402.5,
+    697.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1394.5,
+    646.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    899.5,
+    716.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    888.5,
+    665.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1272.5,
+    722.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1258.0,
+    671.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    765.5,
+    729.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    754.5,
+    678.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    490.5,
+    734.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    478.5,
+    661.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1493.0,
+    737.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1478.5,
+    686.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1778.0,
+    739.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1770.5,
+    688.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    628.0,
+    757.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    617.5,
+    706.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1201.0,
+    758.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1186.0,
+    707.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    25.0,
+    758.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    17.0,
+    707.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1352.5,
+    759.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1341.5,
+    708.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    693.0,
+    771.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    678.5,
+    720.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    213.5,
+    778.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    205.5,
+    727.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    937.0,
+    782.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    926.0,
+    731.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    746.5,
+    784.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    731.5,
+    733.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1326.5,
+    803.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1319.0,
+    752.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    674.5,
+    806.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    667.0,
+    755.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    3.5,
+    808.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    -4.5,
+    757.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    477.5,
+    818.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    463.0,
+    767.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1679.0,
+    819.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1671.0,
+    768.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1402.5,
+    825.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1394.5,
+    774.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    589.5,
+    832.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    581.5,
+    781.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1787.0,
+    837.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1772.5,
+    786.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1211.0,
+    845.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1203.5,
+    794.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    921.0,
+    848.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    906.5,
+    797.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    370.0,
+    851.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    359.5,
+    800.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    253.5,
+    868.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    242.5,
+    817.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1898.0,
+    874.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1890.0,
+    823.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    71.0,
+    877.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    63.0,
+    827.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1081.5,
+    895.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1073.5,
+    844.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    733.5,
+    906.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    725.5,
+    855.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    790.0,
+    910.5,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    778.0,
+    838.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1661.0,
+    918.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1646.5,
+    867.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1143.0,
+    942.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1128.5,
+    892.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1028.0,
+    948.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1020.0,
+    898.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    504.0,
+    952.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    496.0,
+    901.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    304.0,
+    962.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    293.0,
+    911.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1277.0,
+    969.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1266.0,
+    918.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    563.5,
+    970.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    556.0,
+    919.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    446.0,
+    982.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    438.5,
+    931.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    42.5,
+    984.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    34.5,
+    933.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1412.0,
+    992.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1401.0,
+    941.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    -10.5,
+    997.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    -18.0,
+    946.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1502.0,
+    1001.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1494.0,
+    950.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    185.5,
+    1001.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    177.5,
+    950.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    872.5,
+    1002.0,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    860.0,
+    929.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    824.0,
+    1005.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    816.0,
+    954.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    1129.0,
+    1006.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    1121.0,
+    955.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1708.0,
+    1013.5,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1693.5,
+    962.5,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad ground shadow",
+   "box": [
+    1320.0,
+    1016.5,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Venom Toad",
+   "box": [
+    1309.0,
+    965.5,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll ground shadow",
+   "box": [
+    1664.0,
+    1020.5,
+    62.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Mire Troll",
+   "box": [
+    1651.5,
+    948.0,
+    87.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la3_mire_troll.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    520.0,
+    479.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    735.5,
+    1035.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    727.5,
+    984.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    549.5,
+    1053.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    542.0,
+    1002.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    678.0,
+    1062.0,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    670.5,
+    1011.0,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned ground shadow",
+   "box": [
+    414.0,
+    1064.5,
+    40.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Bog Drowned",
+   "box": [
+    406.5,
+    1013.5,
+    56.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_bog_drowned.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    438.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1842.5,
+    1065.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1828.0,
+    1014.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech ground shadow",
+   "box": [
+    1603.0,
+    1068.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marsh Leech",
+   "box": [
+    1588.5,
+    1017.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "pool dark border",
+   "box": [
+    777.0,
+    583.0,
+    86.0,
+    86.0
+   ],
+   "shape": "ellipse",
+   "stroke": "#240812",
+   "stroke_w": 7.6,
+   "bleed": true
+  },
+  {
+   "name": "olive pool, crimson rim (stand-in)",
+   "box": [
+    780.0,
+    586.0,
+    80.0,
+    80.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(122,138,46,.78)",
+   "stroke": "#CD2449",
+   "stroke_w": 4.8,
+   "bleed": true
+  },
+  {
+   "name": "pool bubble",
+   "box": [
+    801.5,
+    611.0,
+    14.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(176,190,84,.9)",
+   "bleed": true
+  },
+  {
+   "name": "pool bubble",
+   "box": [
+    829.0,
+    631.0,
+    9.5,
+    9.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(176,190,84,.9)",
+   "bleed": true
+  },
+  {
+   "name": "enemy_la3_marsh_leech ground shadow",
+   "box": [
+    702.5,
+    637.0,
+    75.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Marsh Leech",
+   "box": [
+    688.0,
+    586.0,
+    104.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_marsh_leech.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    490.0,
+    264.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "pool dark border",
+   "box": [
+    1065.0,
+    439.0,
+    86.0,
+    86.0
+   ],
+   "shape": "ellipse",
+   "stroke": "#240812",
+   "stroke_w": 7.6,
+   "bleed": true
+  },
+  {
+   "name": "olive pool, crimson rim (stand-in)",
+   "box": [
+    1068.0,
+    442.0,
+    80.0,
+    80.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(122,138,46,.78)",
+   "stroke": "#CD2449",
+   "stroke_w": 4.8,
+   "bleed": true
+  },
+  {
+   "name": "pool bubble",
+   "box": [
+    1089.5,
+    467.0,
+    14.5,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(176,190,84,.9)",
+   "bleed": true
+  },
+  {
+   "name": "pool bubble",
+   "box": [
+    1117.0,
+    487.0,
+    9.5,
+    9.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(176,190,84,.9)",
+   "bleed": true
+  },
+  {
+   "name": "enemy_la3_venom_toad ground shadow",
+   "box": [
+    1164.0,
+    493.0,
+    55.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Venom Toad",
+   "box": [
+    1153.5,
+    442.0,
+    77.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la3_venom_toad.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    499.0,
+    361.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    907.0,
+    562.0,
+    106.5,
+    33.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    890.0,
+    472.5,
+    140.0,
+    109.0
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    918.0,
+    585.5,
+    84.0,
+    7.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    919.0,
+    586.5,
+    65.0,
+    5.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    20.0,
+    12.0,
+    1880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    189.0,
+    53.0,
+    303.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      303.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142021276595746
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    253.0,
+    53.0,
+    218.0,
+    52.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    56.0,
+    53.0,
+    176.0,
+    52.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    20.0,
+    43.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    97.0,
+    53.0,
+    114.0,
+    52.0
+   ],
+   "style": "small",
+   "size": 30,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    39.0,
+    61.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    887.0,
+    44.5,
+    146.5,
+    69.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 55,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    820.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    1044.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    1403.0,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    1424.0,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    1476.0,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    1611.5,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    1632.5,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    1684.5,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    20.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    98.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    95.0,
+    117.5,
+    83.5,
+    82.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    155.5,
+    115.5,
+    27.0,
+    27.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    176.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    254.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    332.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    410.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    20.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    98.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    176.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    254.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    332.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    410.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1825.0,
+    61.0,
+    76.0,
+    76.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 38.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 3",
+   "box": [
+    493.0,
+    126.0,
+    554.0,
+    125.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 3 stud 1",
+     "box": [
+      8.0,
+      60.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 3 stud 2",
+     "box": [
+      542.0,
+      60.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 3 words",
+     "box": [
+      20.5,
+      0.0,
+      513.0,
+      125.0
+     ],
+     "style": "small_bold",
+     "size": 30,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la3"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

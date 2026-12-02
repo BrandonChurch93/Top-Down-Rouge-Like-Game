@@ -1,0 +1,194 @@
+[
+ {
+  "id": "BK01",
+  "ruling": "LR471 (10) point 1; LR458; LR333 point 8",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "Every tell leaves a way out at least 1.5 L wide (the same width the lords file uses, `boss_safe_gap_L` = 1.5 L).",
+  "new": "Every tell leaves a way out the player can see (LR458): at least `boss_safe_gap_L` = 2.1 L wide between two danger marks, `way_out_solid_L` = 1.63 L between a danger mark and a solid, `way_out_clear_L` = 1.16 L between two solids, the same widths the lords file and the regulars use (LR471 (10) point 1). A place counts when a clear disk 1.16 L across fits there. Which shape a test uses (LR333 point 8): tests of what the game does (hits, the way-out check, `EscapeGap`, `boss_safe_gap_L`, triggers, ranges) use the card's shape and the circles, as written; tests of what the player must be able to see (the whole shape on screen and clear of the HUD before a tell starts, marks that may not overlap or hide one another, the 12 px between marks that must read apart) use the painted footprint.",
+  "note": "Section 1, the way-out bullet. The first two sentences are WD10 point 1's words, with the citation added before the first full stop. The third sentence is mine, built from LR333 point 8's two sentences joined by a semicolon, because WD10's words do not say which shape a test uses (task file)."
+ },
+ {
+  "id": "BK02",
+  "ruling": "LR471 (10) point 1",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "must be able to reach a safe place",
+  "new": "must be able to reach such a place",
+  "note": "Same bullet as BK01. WD10 point 1: 'In the same line \"must be able to reach a safe place\" -> \"must be able to reach such a place\".' The bullet's citation stands in BK01."
+ },
+ {
+  "id": "BK03",
+  "ruling": "LR471 (6) point 1",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "If the way-out check finds the gap's near edge out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns",
+  "new": "The gap counts as the way out from 1.83 L from the Ogre's centre, where it is 2.1 L wide (LR471 (6) point 1). If the way-out check finds that part of the gap off the floor or out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns",
+  "note": "Card B3 Quake Stomp, Tell. WD6 point 1, first Old and New, letter for letter; it also carries WD1 point 3 (what 'the gap's near edge' means)."
+ },
+ {
+  "id": "BK04",
+  "ruling": "LR471 (6) point 1",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "The ground inside 1 L of the Ogre and beyond the ring wall's band is not hit, so standing against the Ogre is also safe.",
+  "new": "The ground inside 1 L of the Ogre and beyond the ring wall's band is not struck, but there is no room against the Ogre for a rider to stand clear of the band; the gap is the way out (LR471 (6) point 1).",
+  "note": "Card B3 Quake Stomp, Tell. WD6 point 1, second Old and New: the strip against the Ogre is not called safe."
+ },
+ {
+  "id": "BK05",
+  "ruling": "LR471 (3) point 1",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "ride across the lines through one of the gaps, or ride wide of the whole fan.",
+  "new": "ride out of the fan to the side before the bolts fly; the fan is narrowest near the bow. The gaps between the lines are too tight to count as a way out (LR471 (3) point 1).",
+  "note": "Card M1 Fan Volley, What the rider does. WD3 point 1, letter for letter."
+ },
+ {
+  "id": "BK06",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "The fan spans 120 degrees centred on the rider and has 12 evenly spaced slots (`marksman.wall.fan_deg` = 120, `marksman.wall.slots` = 12); two slots are left empty as the gaps, so ten lines show. Each gap is at least 1.6 L wide at the rider's distance (`marksman.wall.gap_L` = 1.6); the gaps are the two empty slots nearest the rider that pass the way-out check (2.8 L in 0.9 s for this 1.2 s tell).",
+  "new": "The fan spans 120 degrees and has 12 evenly spaced slots (`marksman.wall.fan_deg` = 120, `marksman.wall.slots` = 12). Two neighbouring slots are left empty as the one gap, so ten lines show. Counting from the end of the fan away from the gap, the line in slot 6 is aimed at the rider, slots 7 and 8 are filled, slots 9 and 10 are the gap and slots 11 and 12 are filled: the gap lies two lines over from the rider (`marksman.wall.gap_lines_over` = 2), to his left as the bow sees him in odd loops and to his right in even ones. The gap is at least 2.1 L clear at the rider's distance (`marksman.wall.gap_L` = 2.1): two slots give that from 4.17 L from the bow, and when the rider is nearer the two lines beyond the gap swing outward until it is, no farther than the fit for a rider at 2.5 L (`marksman.wall.gap_fit_min_range_L` = 2.5). If the way-out check finds no counted part of the gap in reach (3.6 L in 0.9 s for this 1.2 s tell), the gap is tried on the other side, then one line over on each side, and if none passes the attack is swapped (section 1; LR471 (4)).",
+  "note": "Card M4 Bolt Wall, Tell. WD4, 'New words for B 349 (Tell), replacing from \"The fan spans\" to \"for this 1.2 s tell).\"', letter for letter; the citation is added inside the ruling's last bracket."
+ },
+ {
+  "id": "BK07",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "if the gaps never move",
+  "new": "if the gap never moves",
+  "note": "Card M4 Bolt Wall, Tell, same bullet as BK06 (its citation stands there). WD4, 'Other words that move with it'."
+ },
+ {
+  "id": "BK08",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "ride to a gap.",
+  "new": "ride to the gap (LR471 (4)).",
+  "note": "Card M4 Bolt Wall, What the rider does. WD4, 'Other words that move with it'."
+ },
+ {
+  "id": "BK09",
+  "ruling": "LR471 (6) point 3",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "The middle, at the Bombardier's feet, is safe.",
+  "new": "The middle is the Bombardier's own: it cowers there clear of its four blasts. There is no room beside it that a rider can count on (LR471 (6) point 3).",
+  "note": "Card Bo3 Powder Ring, Tell. WD6 point 3, 'B 397 old ... New', letter for letter."
+ },
+ {
+  "id": "BK10",
+  "ruling": "LR471 (6) point 3",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "either ride out of the square, or ride in to the safe middle and strike the Bombardier while it cowers.",
+  "new": "ride out of the square before the fuses end. A bold rider rides in first, strikes the Bombardier while it cowers, and leaves in time: from its feet the way out along a diagonal is 2.2 L, a little over half a second, and the spinning fuses show the time left (LR471 (6) point 3).",
+  "note": "Card Bo3 Powder Ring, What the rider does. WD6 point 3, 'B 401 old ... New', letter for letter."
+ },
+ {
+  "id": "BK11",
+  "ruling": "LR471 (6) point 4; LR471 (2) point 2",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "Both are outlined from the first moment and locked there.",
+  "new": "Both are outlined from the first moment and locked there. The second lane is a preview until its own fill starts (`mark_state` = `preview`): its outline alone, drawn in separate dashes, with no wash, no solid edge and no front (LR471 (6) point 4; LR471 (2) point 2).",
+  "note": "Card S4 Cross Swoop, Tell. An added sentence, mine: WD6 point 4 says the second lane 'is a preview in WD2's sense (`mark_state` = `preview`) until its own fill starts' and gives no words for the card; the look is WD2 point 2's words."
+ },
+ {
+  "id": "BK12",
+  "ruling": "LR471 (6) point 4",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "the safe floor is the four wedges between the arms of the X.",
+  "new": "the safe floor is the four wedges between the arms of the X, from about 2.8 L from the crossing (LR471 (6) point 4).",
+  "note": "Card S4 Cross Swoop, What the rider does. WD6 point 4, letter for letter."
+ },
+ {
+  "id": "BK13",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "and has one gap 2 L wide placed on the rider's own line of march or the nearest place that passes the way-out check. The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2 L wide, the gap's path;",
+  "new": "and has one gap 2.1 L wide. Where the gap goes (LR29): its centre lies 2.5 L along the row from the rider's ground point (`warlord.muster.gap_offset_L` = 2.5), to the left of the march in odd loops and to the right in even ones. If the way-out check finds no counted part of the aisle in reach (3.6 L in 0.9 s for this 1.2 s tell), the aisle is tried on the other side, then brought toward the rider in steps of 0.5 L, at the last through his own ground point (LR471 (5)). The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2.1 L wide, the gap's path;",
+  "note": "Card W4 Muster Line, Tell. WD5, 'New words for B 522', letter for letter; the citation is added before the full stop of the placement rule."
+ },
+ {
+  "id": "BK14",
+  "ruling": "LR471 (7) point 3",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "five Landing rings of radius 0.6 L in a line behind it, filling in 0.9 s.",
+  "new": "five Landing rings of radius 0.6 L in a line behind it, touching rim to rim (`runner.caltrop.spacing_L` = 1.2, centre to centre), a line 6.0 L long (LR471 (7) point 3), filling in 0.9 s.",
+  "note": "Card R1 Caltrop Spill, Tell. WD7 point 3, letter for letter."
+ },
+ {
+  "id": "BK15",
+  "ruling": "LR471 (3) point 2",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "three Bolt lines in a fan of 30 degrees backward at the rider, 0.9 s.",
+  "new": "three Bolt lines in a fan of 30 degrees backward at the rider, each 0.25 L wide (LR471 (3) point 2), 0.9 s.",
+  "note": "Card R2 Knife Flick, Tell. WD3 point 2: 'The card gives no line width; it takes M1's: \"each 0.25 L wide\".' The place in the sentence is mine, after the fan's angle as card M1 has it."
+ },
+ {
+  "id": "BK16",
+  "ruling": "LR471 (3) point 2",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "weave across the lines while keeping up the chase.",
+  "new": "swing wide of the three lines while keeping up the chase; the gaps between them are too tight to count as a way out (LR471 (3) point 2).",
+  "note": "Card R2 Knife Flick, What the rider does. WD3 point 2, 'B 572 old ... New', letter for letter."
+ },
+ {
+  "id": "BK17",
+  "ruling": "LR471 (6) point 2",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "The ground inside 1 L and beyond 4 L is also safe; for a rider in front",
+  "new": "The ground inside 1 L and beyond 4 L is not struck. Inside 1 L there is no room against the giant for a rider to stand clear of the band; beyond 4 L counts, and the gap behind the giant counts from 1.49 L from its centre (LR471 (6) point 2); for a rider in front",
+  "note": "Card G4 Bulwark Slam, Tell. WD6 point 2, letter for letter; 'The rest of the sentence stands.'"
+ },
+ {
+  "id": "BK18",
+  "ruling": "LR471 (3) point 5",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "Crank Wind: a dash through the fan as the bolts pass jams the crank (PROPOSAL, card sets it)",
+  "new": "Crank Wind: a dash in past the fan as the bolts pass jams the crank (PROPOSAL, card sets it; LR471 (3) point 5)",
+  "note": "Section 4.1 table, the Quarrelmaster's row. WD3 point 5: '\"dash through fan\" becomes \"dash in past the fan\" (the integrator reads the two lines and keeps their form)'."
+ },
+ {
+  "id": "BK19",
+  "ruling": "LR471 (3) point 5",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "| 1 | Brigand Quarrelmaster | Crank Wind | dash through fan, jam the crank | Keeps |",
+  "new": "| 1 | Brigand Quarrelmaster | Crank Wind | dash in past the fan, jam the crank | Keeps (reworded under LR471 (3) point 5) |",
+  "note": "Section 4.9 table, the Quarrelmaster's row. WD3 point 5, as BK18. The Status cell follows the form of its neighbours ('Keeps (rewritten under LR51)'). The play is now eight words; the rows of that table run from five to eight."
+ },
+ {
+  "id": "BK20",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "with the gaps fixed (`hydra.wall.first_globs`",
+  "new": "with the gap fixed (LR471 (4); `hydra.wall.first_globs`",
+  "note": "Section 4.3, the Fen Hydra-Spawn's kit override. WD4, 'Other words that move with it'."
+ },
+ {
+  "id": "BK21",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "Bolt Wall: ten lines with two gaps",
+  "new": "Bolt Wall: ten lines with one gap (LR471 (4))",
+  "note": "Attack sheets table, the Marksman's row. WD4, 'Other words that move with it'."
+ },
+ {
+  "id": "BK22",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "keep the gaps fixed",
+  "new": "keep the gap fixed (LR471 (4))",
+  "note": "Review findings closed, row 12. WD4, 'Other words that move with it'."
+ },
+ {
+  "id": "BK23",
+  "ruling": "LR467 (6)",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "- Helpers use their regular moves and tells, never shorter.",
+  "new": "- Helpers use their regular moves and tells, never shorter; a helper acting on its own plain card gets a ground mark only where the regular rule gives one (LR467 (6)).",
+  "note": "Section 1, the helper bullet. The lead's words, letter for letter, from LEAD-ANSWERS.md block A2 point 3 (6:06 PM MT, Nov 30)."
+ },
+ {
+  "id": "BK24",
+  "ruling": "LR471 (9) point 3",
+  "file": "game-plan/ENEMIES-bosses.md",
+  "old": "Walking into a resting boss gives a soft shove, no damage.",
+  "new": "Walking into a resting boss gives a soft shove, no damage. One case gives no shove: the Herald of LA7 while its stilts are planted wide (its card; LR471 (9) point 3).",
+  "note": "Section 1, the contact bullet. The sentence added is the lead's, letter for letter, from LEAD-ANSWERS.md block A2 point 2 (6:06 PM MT, Nov 30). The old words stay and stand at the head of the new words."
+ }
+]

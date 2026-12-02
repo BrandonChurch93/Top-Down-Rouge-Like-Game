@@ -1,0 +1,43 @@
+resume box[322, 200, 710, 404] z2
+slot box[63, 390, 293, 520] z3
+levelsel box[38, 653, 710, 793] z2
+upgrades box[38, 778, 710, 911] z2
+store box[16, 891, 318, 1052] z2
+stable box[304, 910, 587, 1052] z2
+codex box[573, 910, 875, 1052] z2
+coin box[1057, 10, 1328, 134] z2
+gear box[1308, 10, 1444, 134] z2
+logo box[371, 71, 1064, 208] z2
+scratch/mt_ipad_UI68-2m1_resume_0.png (868, 982)
+scratch/mt_ipad_UI68-2m1_resume_1.png (1436, 730)
+scratch/mt_ipad_UI68-2m1_resume_2.png (1354, 790)
+scratch/mt_ipad_UI68-2m1_resume_3.png (1478, 706)
+resume box[200, 390, 563, 477] z3
+lines box[286, 463, 648, 624] z2
+mainmenu box[35, 898, 581, 1040] z2
+gear box[1301, 10, 1438, 134] z2
+logo box[261, 127, 1187, 257] z2
+slot box[53, 622, 269, 752] z3
+scratch/mt_ipad_UI67-2m3_resume_0.png (1181, 767)
+scratch/mt_ipad_UI67-2m3_resume_1.png (1184, 716)
+scratch/mt_ipad_UI67-2m3_resume_2.png (1944, 352)
+scratch/mt_ipad_UI67-2m3_resume_3.png (740, 482)
+reroll box[65, 873, 416, 1003] z2
+helper box[90, 977, 404, 1064] z3
+hold box[402, 873, 724, 1003] z2
+banish box[714, 873, 1052, 1003] z2
+skip box[1038, 873, 1383, 1003] z2
+cardtop box[71, 371, 520, 624] z2
+cardlines box[71, 604, 520, 881] z2
+strip box[322, 163, 1132, 385] z2
+counter box[891, 108, 1064, 189] z3
+hudL box[4, 35, 416, 281] z2
+hudR box[1057, 29, 1450, 134] z2
+whet box[946, 439, 1370, 856] z2
+scratch/mt_ipad_UI58-2m1_reroll_0.png (1034, 1057)
+scratch/mt_ipad_UI58-2m1_reroll_1.png (782, 704)
+scratch/mt_ipad_UI58-2m1_reroll_2.png (990, 598)
+scratch/mt_ipad_UI58-2m1_reroll_3.png (990, 646)
+scratch/mt_ipad_UI58-2m1_reroll_4.png (1712, 536)
+scratch/mt_ipad_UI58-2m1_reroll_5.png (916, 1221)
+scratch/mt_ipad_UI58-2m1_reroll_6.png (940, 926)

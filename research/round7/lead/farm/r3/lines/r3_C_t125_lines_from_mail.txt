@@ -1,0 +1,12 @@
+Worker C, job 3, 125%, from its mail of 1:30 AM MT (clock read by it), word for word as it gave them:
+save_notices ipad, exit 1 (in job 2 this command passed at 125%, STATED by worker C).
+MISS  cannot_save_banner_ipad_t125  2048x1536 px  23 controls, 33 texts, 60 checks, 22 notes, 6.79 s
+MISS  controller_lost_menu_ipad_t125  2048x1536 px  21 controls, 30 texts, 58 checks, 20 notes, 5.93 s
+MISS: save_notices, 7 picture(s) in out/save_notices/, tool exit 1, 37 s
+under cannot_save_banner_ipad_t125:
+   MISS  drawn size, pt: Health bar under mount toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)
+   MISS  drawn size, pt: Blood toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)
+under controller_lost_menu_ipad_t125:
+   MISS  drawn size, pt: Health bar under mount toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)
+   MISS  drawn size, pt: Blood toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)
+   MISS  drawn size, pt: Guide arrows toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)

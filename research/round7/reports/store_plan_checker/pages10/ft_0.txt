@@ -1,0 +1,326 @@
+Overview for configuring In-App Purchases - Configure In-App Purchase settings - App Store Connect - Help - Apple Developer
+
+- If you have any questions about membership, your account, or App Store Connect, please review developer support.
+
+### App Store Connect Help
+
+App Store Connect / Configure In-App Purchase settings / Overview for configuring In-App Purchases
+
+- Configure In-App Purchase settings
+- - Overview for configuring In-App Purchases
+  -
+  - Generate keys for In-App Purchases
+  -
+  - Generate a shared secret to verify receipts
+  -
+  - Enter server URLs for App Store Server Notifications
+  -
+  - Set a tax category for In-App Purchases
+  -
+  - Turn on Family Sharing for In-App Purchases
+  -
+  - Promote In-App Purchases
+  -
+-
+- Manage In-App Purchases
+- - Create consumable or non-consumable In-App Purchases
+  -
+  - View and edit In-App Purchase information
+  -
+  - Set a price for an In-App Purchase
+  -
+  - Schedule price changes for In-App Purchases
+  -
+  - Set availability for In-App Purchases
+  -
+  - Create offer codes for In-App Purchases
+  -
+-
+- Manage subscriptions
+- - Offer auto-renewable subscriptions
+  -
+  - Set availability for an auto-renewable subscription
+  -
+  - Manage pricing for auto-renewable subscriptions
+  -
+  - Manage purchase options for an auto-renewable subscription
+  -
+  - Set up introductory offers for auto-renewable subscriptions
+  -
+  - Set up promotional offers for auto-renewable subscriptions
+  -
+  - Set up subscription offer codes
+  -
+  - Set up win-back offers
+  -
+  - Manage Streamlined Purchasing
+  -
+  - Enable billing grace period for auto-renewable subscriptions
+  -
+  - Create non-renewing subscriptions
+  -
+  - Configure retention messages
+  -
+-
+- Test In-App Purchases
+- - Overview of testing in sandbox
+  -
+  - Create Sandbox Apple Account
+  -
+  - Manage Sandbox Apple Account settings
+  -
+-
+- Configure Game Center
+- - Overview of Game Center
+  -
+  - Manage leaderboards
+  -
+  - Manage leaderboard sets
+  -
+  - Manage achievements
+  -
+  - Manage challenges
+  -
+  - Manage activities
+  -
+  - Overview of Game Center groups
+  -
+  - Manage groups
+  -
+  - Overview of testing Game Center
+  -
+  - Remove leaderboard test data
+  -
+  - Manage an app version for Game Center
+  -
+  - Add multiplayer compatibility
+  -
+  - Manage scores and players
+  -
+-
+- Managing alternative distribution
+- - Manage distribution on an alternative app marketplace
+  -
+  - Get an alternative distribution package ID
+  -
+  - Submit for Notarization
+  -
+  - Create a marketplace app
+  -
+-
+- Reference
+- - Account management
+  - - Role permissions
+  -
+  - User notifications
+  -
+  - Compliance review
+  -
+  - Tax ID formats
+  -
+  -
+  - App information
+  - - App and submission statuses
+  -
+  - App and compliance information
+  -
+  - Platform version information
+  -
+  - App Store asset statuses
+  -
+  - App preview specifications
+  -
+  - Screenshot specifications
+  -
+  - Creative assets specifications
+  -
+  - Required, localizable, and editable properties
+  -
+  - App Store localizations
+  -
+  - App privacy
+  -
+  - Age ratings values and definitions
+  -
+  - Provide app motion information
+  -
+  - Export compliance documentation for encryption
+  -
+  - App bundle information
+  -
+  -
+  - Pricing and availability
+  - - App pricing and availability
+  -
+  - App Store pricing and availability start times by country or region
+  -
+  - In-App Purchase and subscriptions pricing and availability
+  -
+  -
+  - App uploads
+  - - Build upload statuses
+  -
+  - App build statuses
+  -
+  - Maximum build file sizes
+  -
+  - On-Demand Resources size limits
+  -
+  - App Sandbox information
+  -
+  - Apple-hosted asset pack statuses
+  -
+  - Apple-hosted asset pack size limits
+  -
+  -
+  - TestFlight
+  - - TestFlight tester information
+  -
+  - Beta tester feedback
+  -
+  -
+  - In-App Purchases and subscriptions
+  - - In-App Purchase types
+  -
+  - In-App Purchase information
+  -
+  - In-App Purchase statuses
+  -
+  - In-App Purchase localization statuses
+  -
+  - Auto-renewable subscription information
+  -
+  - Auto-renewable subscription price increase thresholds
+  -
+  - Consent for subscription offer conversions
+  -
+  - Retention message statuses
+  -
+  -
+  - Game Center
+  - - Leaderboards
+  -
+  - Achievements
+  -
+  - Challenges
+  -
+  - Game activities
+  -
+  - Group properties
+  -
+  - Game Center properties
+  -
+  -
+  - Nominations
+  - - Nominations template
+  -
+  -
+  - In-App Events
+  - - In-App Event statuses
+  -
+  - In-App Event badges
+  -
+  - In-App Event media specifications
+  -
+  -
+  - Reporting
+  - - Payment information
+  -
+  - Financial report fields
+  -
+  - Transaction tax report fields
+  -
+  - Apple legal entities
+  -
+  - Currency codes
+  -
+  - Financial report regions and currencies
+  -
+  - Minimum payment threshold
+  -
+  - Summary Sales Report
+  -
+  - Pre-Order Report
+  -
+  - Subscription Report
+  -
+  - Subscription Event Report
+  -
+  - Subscriber Report
+  -
+  - Subscription Offer Redemption Report
+  -
+  - Win-back eligibility report
+  -
+  - Report file names
+  -
+  - Subscription events
+  -
+  - Promotional codes
+  -
+  - Product type identifiers
+  -
+  - Cancellation reasons
+  -
+  - Sales and Trends metrics and dimensions
+  -
+  - Sales and Trends reports availability
+  -
+  - Banking information
+  -
+  -
+-
+Configure In-App Purchase settings
+
+# Overview for configuring In-App Purchases
+
+In-App Purchases let you offer extra content and features in your apps distributed on the App Store — including digital goods, subscriptions, and premium content — directly within your app on all Apple platforms. To make an In-App Purchase available in multiple platform versions of your app, create a single In-App Purchase under the Distribution tab in App Store Connect, then use StoreKit to implement the In-App Purchase in the various platform versions of your app.
+
+**Note:** It may take up to 1 hour for changes you make to product metadata to appear in the sandbox environment.
+
+There are four types of In-App Purchases:
+
+|Type|Description|
+|--|--|
+|Consumable|A product that is used once, after which it becomes depleted and must be purchased again. Example: fish food in a fishing app.|
+|Non-consumable|A product that is purchased once and does not expire or decrease with use. Example: race track for a game app.|
+|Auto-renewable subscriptions|A product that allows users to purchase dynamic content for a set period. This type of Subscription renews automatically unless canceled by the user. Example: Monthly subscriptions for an app offering streaming services.|
+|Non-renewing subscriptions|A product that allows users to access content for a limited duration of time. This type of Subscription does not renew automatically. Example: One year subscription to view live gaming content.|
+
+You can create up to 10,000 In-App Purchase products per app. Every In-App Purchase must be associated with an app and can be shared across multiple platform versions (iOS, macOS, tvOS). In-App Purchases are not shareable between different apps.
+
+Implementing In-App Purchases in your app requires configuration between your apps’ server and Apple’s servers, as well as set up and ongoing management in App Store Connect. The following workflow can be used:
+
+1. **Accept the Paid Apps Agreement**
+
+   To offer In-App Purchases, the membership Account Holder must accept the Paid Apps Agreement in the Business section of App Store Connect and provide banking and tax information.
+
+   **Note:** The agreement must be Active to test In-App Purchases in the sandbox environment.
+2. **Design your In-App Purchase**
+
+   To ensure your In-App Purchase experience fits well with the rest of your app and effectively showcases your products, review the Human Interface Guidelines and App Review Guidelines.
+3. **Configure In-App Purchases in App Store Connect**
+
+   Create In-App Purchases and add metadata, such as product name, description, price, and availability. You’ll also need to generate In-App Purchase keys and set a tax category, which will allow Apple to calculate the appropriate tax on customer transactions.
+4. **Implement StoreKit**
+
+   Sign your app with a provisioning profile that includes your app's bundle identifier and the In-App Purchase capability. Make sure the bundle identifier and product identifiers in Xcode match those configured for your app and In-App Purchases in App Store Connect.
+5. **Test your In-App Purchases**
+
+   Apple provides a testing environment, called sandbox, which allows you to test In-App Purchases without incurring charges using test accounts. Test each part of your code to verify that you’ve implemented it correctly by using your app to make In-App Purchases.
+
+   You can further test your app and In-App Purchases using either TestFlight, or Xcode.
+6. **Use App Store Server Notifications**
+
+   App Store Server Notifications provide near real-time updates about transaction status and key events related to In-App Purchases, such as a refund or a change in subscription status or Family Sharing access. To leverage these notifications, you’ll need to enter URLs for your production and sandbox server environments in App Store Connect.
+7. **Submit your In-App Purchases for review**
+
+   Before you publish your In-App Purchase on the App Store it must be submitted for review. If you’re submitting your first In-App Purchase, you must submit it with a new version of your app. Ensure you aren't missing any required information before submitting. Monitor In-App Purchase statuses to understand if your In-App Purchase is available or if it needs your attention.
+
+**Related** Developer Videos Marketing In-App Purchases Auto-renewable subscriptions In-App Purchase programming guide
+
+1. Developer
+2. Help
+3. App Store Connect
+4. Configure In-App Purchase settings
+5. Overview for configuring In-App Purchases

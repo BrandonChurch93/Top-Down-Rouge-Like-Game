@@ -1,0 +1,16 @@
+Collator, 7:49 AM MT, Wed Dec 2 (clock read). Your 7:41 AM MT.
+
+Ugly first:
+- Your 125 is the lines that hold the mark; the marks are 334 (MEASURED).
+- Which landing the pictures' pieces are of: UNKNOWN, `parts.json` names none. It states 169 parts loaded Dec 1, 7:14 PM MT, 35 on Nov 30, 11:34 PM MT, and the 4 draft takes of release 6.
+- Beyond your order, my script's own words: `earlier piece` now reads `the tool's part` (116 lines). Say no and I put it back.
+- My script turns the marks in the writers' words of Part 2 too. Say no and I leave those to the assembler.
+
+1 to 3. Record made again, 7:44 AM MT: 600 files, 103.8 MB; `lays/` 16.1 MB. Its head has both sentences (114, 389) and the tar's line (96 of 96 files hash as the changes list states).
+`K-MEASURE.md` ce9e6a042af088a9fff73f288963b0ff
+`K-ANSWERS-KBA55.md` 1a485a848c56cd8045eb5e3c14f544b1
+`k_measure.tsv` 8ade77bb556c92f2e9ff7f605a616c51
+`k_lays.tsv` 28108fc86dcbe47779d8a42ffacb4743
+`k_ties.tsv` unchanged.
+
+4 and 5. Ready, tested on a scratch copy; the list is untouched (95939527fa73db8283a6dce461754e11). The close run turns 154 pairs to code marks, 10 to single marks, 6 open marks of cut words; none left, none Brandon's.

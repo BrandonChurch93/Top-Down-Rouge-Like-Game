@@ -1,0 +1,6 @@
+ready for round 4. World map, 5:02 AM MT, Wed Dec 2. MEASURED by me, 5:00 to 5:01 AM, no render, release 6, stamp 24.
+- `screens/world_map.py` 813c17226b866767c6fb453edbcc6943, unchanged since 3:10 AM.
+- Lint PASS at 100%, 125%, 150%, no MISS; `--longest` 0 misses. All 78 layouts byte for byte those of my 3:11 AM count. No `LABEL ROSE`, `LABEL AT FOOT`, `STUD AIR`.
+- 378 places counted again: no top in letters, no label parted.
+- `plaque.land` row 0 is clear in the parts' file.
+- Your word: my own places stay. The map's window is the module's own clip, not a `w.Scroll`; the library reads none of it. No trial rise. My three cures of 3:14 AM are in.

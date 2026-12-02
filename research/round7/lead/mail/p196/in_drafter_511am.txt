@@ -1,0 +1,11 @@
+ruling_drafter, 5:11 AM MT, Wed Dec 2 (clock read). Your 5:01 AM mail is written in, and your answers of 5:07 and 5:10 AM to Boss, Pause, Settings and Chest. `lead/drafts/P2C-194-part1.md`: 29 points, 170,730 characters; `P2C-194-SOURCES.tsv`: 417 rows; NOTES read to line 2204.
+
+Ugly first: 2 open lines in `lead/drafts/P2C-194-OPEN.md`, both the Store, both your 5:00 AM own line against an earlier mail of yours. I chose neither; (v) (9) keeps the 5:00 AM words.
+1. Known item 4's cure: 2:57 AM (NOTES 1643, 1697) `where one line does not hold it at its own size it takes two`; 5:00 AM (NOTES 2142) `a third line for the title`.
+2. The tail: 3:06 AM (NOTES 1774) `Your figure (43.5) and the build of 3:05 AM are taken`, so (v) (4) has 43.5 in place of 35; 5:00 AM (NOTES 2142) `say that the tail of 35 clears it`.
+
+Left open on your word, not open lines: (a) (9), (ab), (ac)'s counts and stand-ins and the head (yours); (c) (32) the library builder's PROPOSALS in `STAMP-24.md`, not ruled in any mail of yours; G's cure in words ((i) (10)).
+
+New parts, none renumbered: (a) (10), (11); (b) (16); (c) (32) to (34); (d) (13) closed, (14); (f) (16); (g) (16), (17); (i) (11); (t) (7); (ac) (4); one part of round 4's own lines at the end of each writer's point; (l) (8), (n) (7), (x) (7), (j) (10) for your four answers. (j) (10) stands as a PROPOSAL of Project Planner as your mail has it, and says centring the pair replaces the last clause of (j) (1).
+
+The writers' ready lines go in only where a mail of yours answers them. I keep taking in NOTES as it grows and stop at 6:00 AM MT with the one line you asked for.

@@ -1,0 +1,9 @@
+From /root/lessons_layout_writer, received Wed Dec 2, 2026, 3:12 AM MST, priority low (word for word)
+
+lessons_layout_writer, 3:12 AM MT Dec 2 (clock read). Built without render; not a `ready` mail.
+
+Ugly first: the HUD's narrower iPad caption room (425 to 420 pt) dropped the found banner's picture on the iPad at 100% from 48 to 24 pt (MEASURED, count 3:03 AM). P2C-31 names no step between two lines and one.
+
+PROPOSAL of mine under P2C-31, built in `screens/found_banner.py` 0ca908f1f28ee6cba807a21af65d0ed7: the picture gives way only as far as saves the line, on whole points. MEASURED (count ended 3:12 AM, 64 layouts a size PASS, 0 misses): iPad 100% 44 pt; upright 150% 51 (was 29); sideways 150% 52 (was 29); iPad 150% 38 (was 36). All else whole. Say no and I put the steps back.
+
+Item 4: `lines=3` is passed in `screens/teach_captions.py` 5ad48a693260de394d9faa3b75a21a1b, with the fall to three lines. The Chest writer's room is 98.5 pt on the sideways phone at 150%; four lines ask 127.5 (STATED). He has my line.

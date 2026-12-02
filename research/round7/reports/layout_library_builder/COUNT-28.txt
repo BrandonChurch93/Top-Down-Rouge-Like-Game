@@ -1,0 +1,51 @@
+Count s28, MEASURED by layout_library_builder, 4:11:36 to 4:39:50 AM MT, Dec 2: live 23B (widgets.py 9537e322) against W5dk (widgets.py 92213d80), no render, 52 modules, 4,081 layouts, live text tools pair, screens as live at 4:02 AM MT plus three lines (stable.py reach(), packs.py line 107, victory.py lines 248 and 271).
+modules 52 layouts 4081 moved 1537 in 43
+moved by module: _example_parts 62, _example_pause 12, _example_store 5, abandon_confirm 36, banish_confirm 18, boss_bar 93, boss_warning 36, buy_confirm 28, chest 63, codex_achievements 5, codex_armoury 26, codex_bestiary 82, controller_lost 8, credits 6, defeat 69, end_run_confirm 1, evolution 30, evolve_fuse_choice 15, found_banner 12, fusion 24, hud 90, land_rules 82, land_view 33, leave_prompt 2, level_up 94, loadout 57, main_menu 55, outfitter 35, pack_page 48, packs 6, pause 13, post_revive 6, restart_confirm 13, resume_panel 48, revive_prompt 6, save_notices 3, settings 14, stable 108, store 12, teach_captions 89, title 16, upgrades 4, victory 72
+moved, rank marks and slot art alone (I): 124 _example_parts 3, boss_bar 50, boss_warning 36, found_banner 1, level_up 4, pause 9, post_revive 6, restart_confirm 1, revive_prompt 6, teach_captions 2, title 6
+moved otherwise: 1413 _example_parts 59, _example_pause 12, _example_store 5, abandon_confirm 36, banish_confirm 18, boss_bar 43, buy_confirm 28, chest 63, codex_achievements 5, codex_armoury 26, codex_bestiary 82, controller_lost 8, credits 6, defeat 69, end_run_confirm 1, evolution 30, evolve_fuse_choice 15, found_banner 11, fusion 24, hud 90, land_rules 82, land_view 33, leave_prompt 2, level_up 90, loadout 57, main_menu 55, outfitter 35, pack_page 48, packs 6, pause 4, restart_confirm 12, resume_panel 48, save_notices 3, settings 14, stable 108, store 12, teach_captions 87, title 10, upgrades 4, victory 72
+STOPS new 0
+stops gone 0 []
+new MISS layouts 0 
+new LINT layouts 0 
+LABEL ROSE layouts 36 _example_parts 3, _example_pause 6, _example_store 2, codex_bestiary 2, controller_lost 1, defeat 2, end_run_confirm 1, evolve_fuse_choice 1, leave_prompt 2, pack_page 13, pause 2, restart_confirm 1
+LABEL ROSE by 2 lines or more 3 _example_pause 2, pack_page 1
+LABEL AT FOOT 1 _example_parts 1
+FOOT IN LETTERS 0 
+TOP IN LETTERS change 
+examples {'_example_parts AT': '_example_parts|results|computer|1.5', '_example_pause': '_example_pause|build|sideways_phone|1.0', 'pack_page': 'pack_page|long_pack|sideways_phone|1.25'}
+
+Windows lower than live by more than one line of body (w25.py; last two flags: the layout carries LABEL ROSE, LABEL AT FOOT):
+layouts with a window lower than live by more than one line of body: 21 _example_parts 2, _example_pause 2, _example_store 2, codex_bestiary 1, defeat 2, evolve_fuse_choice 1, outfitter 3, pack_page 1, settings 7
+   ('_example_parts', 'buy2', 'ipad', '1.5', 'stock', 496.5, 456.5, 36.0, True, False)
+   ('_example_pause', 'build', 'sideways_phone', '1.0', 'build list', 184.5, 163.0, 19.5, True, False)
+   ('_example_store', 'buy', 'ipad', '1.5', 'stock', 496.5, 456.5, 36.0, True, False)
+   ('codex_bestiary', 'land_filter_selected', 'computer', '1.0', 'bodies', 698.0, 647.0, 36.0, True, False)
+   ('defeat', 'defeat_standard', 'sideways_phone', '1.25', 'results list', 118.0, 87.5, 24.0, False, False)
+   ('evolve_fuse_choice', 'choice_many_scrolling', 'ipad', '1.5', 'ready changes', 401.0, 353.0, 36.0, True, False)
+   ('outfitter', 'grid_scrolled', 'computer', '1.0', 'looks', 702.5, 655.0, 36.0, False, False)
+   ('pack_page', 'long_pack', 'sideways_phone', '1.25', 'contents', 186.0, 161.5, 24.0, True, False)
+   ('settings', 'controls_touch_only', 'upright_phone', '1.5', 'controls rows', 442.0, 408.0, 29.0, False, False)
+largest falls:
+   ('outfitter', 'tab_banners', 'computer', '1.25', 'looks', 691.0, 626.5, 45.0, False, False)
+   ('codex_bestiary', 'land_filter_selected', 'computer', '1.0', 'bodies', 698.0, 647.0, 36.0, True, False)
+   ('defeat', 'defeat_weapon_revealed', 'ipad', '1.25', 'damage rows list', 227.0, 185.5, 30.0, False, False)
+   ('evolve_fuse_choice', 'choice_many_scrolling', 'ipad', '1.5', 'ready changes', 401.0, 353.0, 36.0, True, False)
+   ('outfitter', 'grid_scrolled', 'computer', '1.0', 'looks', 702.5, 655.0, 36.0, False, False)
+   ('outfitter', 'tab_dyes', 'computer', '1.0', 'looks', 702.5, 655.0, 36.0, False, False)
+   ('settings', 'group_display', 'upright_phone', '1.0', 'display rows', 451.0, 426.0, 19.5, False, False)
+   ('settings', 'scrolled_list', 'upright_phone', '1.0', 'display rows', 451.0, 426.0, 19.5, False, False)
+
+kept layouts with a notice plate: 341 _example_parts 47, boss_bar 21, codex_armoury 12, found_banner 12, land_rules 82, main_menu 12, pack_page 39, restart_confirm 12, resume_panel 18, teach_captions 86
+a plate higher: 0 
+a plate wider: 207 _example_parts 19, boss_bar 6, found_banner 8, land_rules 71, main_menu 12, pack_page 18, restart_confirm 6, teach_captions 67
+
+STUD AIR layouts by module:
+      4 _example_parts
+      3 boss_bar
+      1 found_banner
+      4 land_rules
+      2 main_menu
+      5 pack_page
+      1 restart_confirm
+      3 resume_panel
+      1 teach_captions

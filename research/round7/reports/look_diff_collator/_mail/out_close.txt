@@ -1,0 +1,10 @@
+Collator, 9:04 AM MT, Wed Dec 2 (clock read). The list is run once, 9:02 AM MT. All MEASURED.
+
+Ugly first:
+- Lines 759 and 761 hold a scratch path, in the stable writer's own words.
+- `level_up` 131: his line names the iron badge as stand-in, his layout's note the plain dark pill.
+
+`research/round7/compose/STAND-INS.md` md5 2755fb6d9affe999914d0c7502cd5113; 1,004 lines: head 10, Part 1 226, Part 2 768.
+Part 1: 135 entries, 46 parts no entry covers. Part 2: 187 writers' stand-in lines, 4 of the lead, 1 shared (`panel.gold`), 268 open points.
+Not landed where Part 1 says landed, 4: Level up writer 3 (`banish_confirm` 78, `level_up` 131 and 132), Land view writer 1 (`land_view` 188). Each with its picture: `research/round7/reports/look_diff_collator/NOT-LANDED-4.md`.
+Could not read: nothing. 3,913 measures files, 49 screens; 4 screens have no stand-in table. Quotation marks: 0.

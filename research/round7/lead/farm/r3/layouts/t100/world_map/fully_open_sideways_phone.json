@@ -1,0 +1,2553 @@
+{
+ "screen": "World Map, fully_open",
+ "screen_id": "world_map",
+ "shape": "sideways_phone",
+ "ref": "/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 UI81-1_m6_c - Clean - 1672x941.webp",
+ "proposals": [
+  "At a larger Text size the plaque grows with its name and its count; the flag's pole gives way first (down to the cloth), then the map scrolls or pans (a pan bar on its foot), as it does on the phones. Why: a name is never cut or made smaller, and M34 already makes the map a thing that scrolls or pans.",
+  "The knight stands at the right of the current land's flag, his feet on the road; the flag's pole is decoration. Why: SHARED S4 (at the right of the current site, never over a control) and UI70.",
+  "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened land into view. Why: a map that slides under the finger makes the next tap miss.",
+  "P2C-160 (a), a PROPOSAL of Project Planner: on the sideways phone each plaque is as wide as its own name asks, as on the computer, not one width for the eight. Why: with the studs of P2C-96 (c) one width is 261 pt and two plaques with their gap of 14.5 ask 536.5 of the window's 508, so the second plaque at rest would be cut through its name again (the fault P2C-78 (b) cured); as wide as their names the first two stand whole. A plaque keeps its width when its land opens (the padlock's room stays and the name is centred, as on the upright phone), so no land moves. To turn it back: ROW_OWN_WIDTHS = False.",
+  "After the Dawn Archon every count reads 10/10 and the wallet is a dash. Layout fixture: values not modelled. Why: ten of ten follows from the rules once the last lord has fallen; the wallet is a fact no sample holds."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "realm (the painted map, edge to edge)",
+   "clip": true,
+   "bleed": true,
+   "scrollbar": false,
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "children": [
+    {
+     "name": "realm ground LA1 (STAND-IN: the land's painting)",
+     "box": [
+      0.0,
+      0.0,
+      287.0,
+      393.0
+     ],
+     "picture": "art/cache/LA1_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA2 (STAND-IN: the land's painting)",
+     "box": [
+      287.0,
+      0.0,
+      274.0,
+      393.0
+     ],
+     "picture": "art/cache/LA2_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA3 (STAND-IN: the land's painting)",
+     "box": [
+      561.0,
+      0.0,
+      227.0,
+      393.0
+     ],
+     "picture": "art/cache/LA3_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA4 (STAND-IN: the land's painting)",
+     "box": [
+      788.0,
+      0.0,
+      257.0,
+      393.0
+     ],
+     "picture": "art/cache/LA4_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA5 (STAND-IN: the land's painting)",
+     "box": [
+      1045.0,
+      0.0,
+      237.0,
+      393.0
+     ],
+     "picture": "art/cache/LA5_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA6 (STAND-IN: the land's painting)",
+     "box": [
+      1282.0,
+      0.0,
+      224.0,
+      393.0
+     ],
+     "picture": "art/cache/LA6_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA7 (STAND-IN: the land's painting)",
+     "box": [
+      1506.0,
+      0.0,
+      250.0,
+      393.0
+     ],
+     "picture": "art/cache/LA7_1280.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "realm ground LA8 (STAND-IN: the land's painting)",
+     "box": [
+      1756.0,
+      0.0,
+      553.5,
+      393.0
+     ],
+     "picture": "art/cache/LA8_2560.webp",
+     "bleed": true,
+     "note": "STAND-IN, art owed (the realm painting): the land's own painting stands here; painter order: the clean realm painting, Idea A, top-down, with the road"
+    },
+    {
+     "name": "road piece 1 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      178.5,
+      240.0,
+      191.5,
+      241.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true,
+     "note": "STAND-IN, art owed (road): drawn by code in pieces; it belongs to the realm painting"
+    },
+    {
+     "name": "road piece 2 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      191.5,
+      241.5,
+      209.0,
+      243.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 3 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      209.0,
+      243.5,
+      230.0,
+      245.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 4 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      230.0,
+      245.5,
+      252.5,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 5 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      252.5,
+      248.0,
+      275.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 6 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      275.5,
+      249.5,
+      296.0,
+      250.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 7 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      296.0,
+      250.0,
+      315.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 8 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      315.5,
+      249.5,
+      335.0,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 9 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      335.0,
+      248.0,
+      354.0,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 10 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      354.0,
+      246.0,
+      373.5,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 11 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      373.5,
+      244.0,
+      393.0,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 12 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      393.0,
+      242.0,
+      414.0,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 13 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      414.0,
+      240.0,
+      435.5,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 14 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      435.5,
+      238.0,
+      458.5,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 15 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      458.5,
+      236.0,
+      481.5,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 16 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      481.5,
+      234.0,
+      505.0,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 17 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      505.0,
+      232.0,
+      528.0,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 18 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      528.0,
+      230.5,
+      551.0,
+      230.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 19 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      551.0,
+      230.0,
+      574.5,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 20 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      574.5,
+      230.5,
+      598.0,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 21 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      598.0,
+      232.0,
+      621.5,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 22 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      621.5,
+      234.0,
+      644.5,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 23 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      644.5,
+      236.0,
+      667.0,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 24 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      667.0,
+      238.0,
+      688.5,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 25 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      688.5,
+      240.0,
+      709.0,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 26 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      709.0,
+      242.0,
+      728.0,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 27 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      728.0,
+      244.0,
+      746.5,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 28 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      746.5,
+      246.0,
+      765.0,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 29 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      765.0,
+      248.0,
+      783.0,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 30 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      783.0,
+      249.5,
+      802.0,
+      250.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 31 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      802.0,
+      250.0,
+      820.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 32 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      820.5,
+      249.5,
+      839.0,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 33 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      839.0,
+      248.0,
+      857.5,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 34 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      857.5,
+      246.0,
+      876.0,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 35 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      876.0,
+      244.0,
+      895.0,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 36 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      895.0,
+      242.0,
+      915.0,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 37 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      915.0,
+      240.0,
+      935.5,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 38 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      935.5,
+      238.0,
+      957.0,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 39 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      957.0,
+      236.0,
+      978.5,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 40 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      978.5,
+      234.0,
+      1000.5,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 41 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1000.5,
+      232.0,
+      1022.0,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 42 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1022.0,
+      230.5,
+      1044.0,
+      230.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 43 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1044.0,
+      230.0,
+      1065.5,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 44 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1065.5,
+      230.5,
+      1087.0,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 45 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1087.0,
+      232.0,
+      1109.0,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 46 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1109.0,
+      234.0,
+      1130.5,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 47 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1130.5,
+      236.0,
+      1151.5,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 48 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1151.5,
+      238.0,
+      1172.5,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 49 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1172.5,
+      240.0,
+      1193.0,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 50 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1193.0,
+      242.0,
+      1212.5,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 51 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1212.5,
+      244.0,
+      1232.5,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 52 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1232.5,
+      246.0,
+      1251.5,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 53 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1251.5,
+      248.0,
+      1271.0,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 54 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1271.0,
+      249.5,
+      1291.0,
+      250.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 55 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1291.0,
+      250.0,
+      1310.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 56 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1310.5,
+      249.5,
+      1330.5,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 57 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1330.5,
+      248.0,
+      1350.0,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 58 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1350.0,
+      246.0,
+      1370.0,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 59 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1370.0,
+      244.0,
+      1389.5,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 60 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1389.5,
+      242.0,
+      1409.0,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 61 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1409.0,
+      240.0,
+      1428.0,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 62 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1428.0,
+      238.0,
+      1447.0,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 63 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1447.0,
+      236.0,
+      1465.5,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 64 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1465.5,
+      234.0,
+      1484.0,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 65 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1484.0,
+      232.0,
+      1502.5,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 66 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1502.5,
+      230.5,
+      1521.0,
+      230.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 67 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1521.0,
+      230.0,
+      1540.0,
+      230.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 68 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1540.0,
+      230.5,
+      1558.0,
+      232.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 69 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1558.0,
+      232.0,
+      1576.5,
+      234.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 70 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1576.5,
+      234.0,
+      1595.0,
+      236.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 71 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1595.0,
+      236.0,
+      1614.0,
+      238.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 72 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1614.0,
+      238.0,
+      1633.5,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 73 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1633.5,
+      240.0,
+      1653.5,
+      242.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 74 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1653.5,
+      242.0,
+      1674.0,
+      244.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 75 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1674.0,
+      244.0,
+      1695.0,
+      246.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 76 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1695.0,
+      246.0,
+      1716.0,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 77 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1716.0,
+      248.0,
+      1737.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 78 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1737.5,
+      249.5,
+      1758.0,
+      250.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 79 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1758.0,
+      250.0,
+      1780.5,
+      249.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 80 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1780.5,
+      249.5,
+      1804.5,
+      248.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 81 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1804.5,
+      248.0,
+      1828.5,
+      245.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 82 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1828.5,
+      245.5,
+      1850.5,
+      243.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 83 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1850.5,
+      243.5,
+      1869.5,
+      241.5
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    },
+    {
+     "name": "road piece 84 (STAND-IN by code)",
+     "shape": "line",
+     "points": [
+      1869.5,
+      241.5,
+      1883.0,
+      240.0
+     ],
+     "stroke": "rgba(214,188,132,.96)",
+     "stroke_w": 10,
+     "cap": "round",
+     "bleed": true
+    }
+   ],
+   "content_w": 2309.5,
+   "scroll_x": 1457.5
+  },
+  {
+   "name": "picked plaque's halo and the focus ring (under the lands; cut a little outside the map's window)",
+   "clip": "x",
+   "bleed": true,
+   "box": [
+    49.0,
+    72.0,
+    528.0,
+    283.0
+   ],
+   "children": [
+    {
+     "name": "picked halo of plaque LA8",
+     "box": [
+      1713.0,
+      6.5,
+      264.0,
+      35.0
+     ],
+     "part": "plaque.land",
+     "effect": "glow_gold",
+     "slice_pt": 9.0
+    }
+   ],
+   "note": "A light, not ground (P2C-161 (a); P2C-83 stands): the halo and the focus ring of a plaque at the row's end reach their own reach at the most outside the design box (P2C-172 (b): the ring 7 pt, the gold glow 10). This layout is a page, one block: the layer goes with its block (P2C-170 (b) (2)). Its mark `bleed` is the layer's only; the halo and the ring carry none.",
+   "content_w": 1985.5,
+   "scroll_x": 1457.5
+  },
+  {
+   "name": "realm lands (the controls on the map)",
+   "clip": "x",
+   "box": [
+    59.0,
+    72.0,
+    508.0,
+    283.0
+   ],
+   "children": [
+    {
+     "name": "plaque LA1",
+     "box": [
+      0.0,
+      8.0,
+      220.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA1",
+       "box": [
+        0.0,
+        0.0,
+        220.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA1",
+         "box": [
+          11.0,
+          0.0,
+          198.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "BORDERLAND KEEP"
+         }
+        },
+        {
+         "name": "plaque stud LA1 left",
+         "box": [
+          6.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA1 right",
+         "box": [
+          211.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA1",
+       "box": [
+        73.0,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA1 (STAND-IN by code)",
+     "box": [
+      10.0,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA1",
+     "box": [
+      10.0,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA1 (white tower on blue-brass), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA1 (white tower on blue-brass): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        124,
+        240,
+        78,
+        78
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA2",
+     "box": [
+      235.5,
+      8.0,
+      259.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA2",
+       "box": [
+        0.0,
+        0.0,
+        259.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA2",
+         "box": [
+          11.0,
+          0.0,
+          237.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "BLACKWOOD WEALD"
+         }
+        },
+        {
+         "name": "plaque stud LA2 left",
+         "box": [
+          5.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA2 right",
+         "box": [
+          249.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA2",
+       "box": [
+        92.5,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA2 (STAND-IN by code)",
+     "box": [
+      245.5,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA2",
+     "box": [
+      245.5,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA2 (bone stag antlers on moss-bronze), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA2 (bone stag antlers on moss-bronze): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        533,
+        255,
+        78,
+        78
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA3",
+     "box": [
+      510.0,
+      8.0,
+      211.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA3",
+       "box": [
+        0.0,
+        0.0,
+        211.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA3",
+         "box": [
+          11.0,
+          0.0,
+          189.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "BLIGHTED MIRE"
+         }
+        },
+        {
+         "name": "plaque stud LA3 left",
+         "box": [
+          6.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA3 right",
+         "box": [
+          202.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA3",
+       "box": [
+        68.5,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA3 (STAND-IN by code)",
+     "box": [
+      520.0,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA3",
+     "box": [
+      520.0,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA3 (rusted two-fluke anchor on green-bronze), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA3 (rusted two-fluke anchor on green-bronze): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        934,
+        248,
+        81,
+        81
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA4",
+     "box": [
+      736.5,
+      8.0,
+      242.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA4",
+       "box": [
+        0.0,
+        0.0,
+        242.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA4",
+         "box": [
+          11.0,
+          0.0,
+          220.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "SCORCHED WASTES"
+         }
+        },
+        {
+         "name": "plaque stud LA4 left",
+         "box": [
+          5.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA4 right",
+         "box": [
+          232.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA4",
+       "box": [
+        84.0,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA4 (STAND-IN by code)",
+     "box": [
+      746.5,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA4",
+     "box": [
+      746.5,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA4 (gold-turquoise split crown mask on sand-ochre), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA4 (gold-turquoise split crown mask on sand-ochre): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        1327,
+        248,
+        81,
+        81
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA5",
+     "box": [
+      994.0,
+      8.0,
+      221.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA5",
+       "box": [
+        0.0,
+        0.0,
+        221.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA5",
+         "box": [
+          11.0,
+          0.0,
+          199.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "FROSTPEAK PASS"
+         }
+        },
+        {
+         "name": "plaque stud LA5 left",
+         "box": [
+          6.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA5 right",
+         "box": [
+          212.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA5",
+       "box": [
+        73.5,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA5 (STAND-IN by code)",
+     "box": [
+      1004.0,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA5",
+     "box": [
+      1004.0,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA5 (ice-spire crown on frost blue), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA5 (ice-spire crown on frost blue): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        1327,
+        635,
+        86,
+        86
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA6",
+     "box": [
+      1230.5,
+      8.0,
+      209.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA6",
+       "box": [
+        0.0,
+        0.0,
+        209.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA6",
+         "box": [
+          11.0,
+          0.0,
+          187.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "ASHEN CITADEL"
+         }
+        },
+        {
+         "name": "plaque stud LA6 left",
+         "box": [
+          5.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA6 right",
+         "box": [
+          199.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA6",
+       "box": [
+        67.5,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA6 (STAND-IN by code)",
+     "box": [
+      1240.5,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA6",
+     "box": [
+      1240.5,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA6 (spiked iron censer on blackened steel), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA6 (spiked iron censer on blackened steel): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        918,
+        635,
+        89,
+        89
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA7",
+     "box": [
+      1455.0,
+      8.0,
+      234.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA7",
+       "box": [
+        0.0,
+        0.0,
+        234.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "children": [
+        {
+         "name": "name LA7",
+         "box": [
+          11.0,
+          0.0,
+          212.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "GLOAMING GLADE"
+         }
+        },
+        {
+         "name": "plaque stud LA7 left",
+         "box": [
+          6.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA7 right",
+         "box": [
+          225.0,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA7",
+       "box": [
+        80.0,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA7 (STAND-IN by code)",
+     "box": [
+      1465.0,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA7",
+     "box": [
+      1465.0,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA7 (silver-birch split crown on bruised teal), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA7 (silver-birch split crown on bruised teal): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        524,
+        632,
+        89,
+        89
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "plaque LA8",
+     "box": [
+      1704.5,
+      8.0,
+      261.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "plaque plate LA8",
+       "box": [
+        0.0,
+        0.0,
+        261.0,
+        32.0
+       ],
+       "part": "plaque.land",
+       "slice_pt": 9.0,
+       "state": "selected",
+       "children": [
+        {
+         "name": "name LA8",
+         "box": [
+          11.0,
+          0.0,
+          239.0,
+          32.0
+         ],
+         "style": "item_name",
+         "size": 20,
+         "scales": true,
+         "own_words": true,
+         "note": "P2C-160 (a), on a row (ROW_OWN_WIDTHS): this plaque is as wide as its own land's name; P2C-71: marked as sized to its own words",
+         "text_key": "menu.map.land_name",
+         "vars": {
+          "land_caps": "HIGHDAWN TERRACE"
+         }
+        },
+        {
+         "name": "plaque stud LA8 left",
+         "box": [
+          5.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        },
+        {
+         "name": "plaque stud LA8 right",
+         "box": [
+          251.5,
+          14.0,
+          3.5,
+          3.5
+         ],
+         "part": "plate.lesson.stud"
+        }
+       ]
+      },
+      {
+       "name": "count LA8",
+       "box": [
+        93.5,
+        28.0,
+        74.0,
+        28.0
+       ],
+       "role": "read",
+       "part": "pill.dark",
+       "style": "number_gold",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.map.land_count",
+       "vars": {
+        "n": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "flag pole LA8 (STAND-IN by code)",
+     "box": [
+      1714.5,
+      72.0,
+      4.0,
+      104.0
+     ],
+     "fill": "#4a3524",
+     "note": "STAND-IN, art owed (lord flags): the pole, drawn by code"
+    },
+    {
+     "name": "flag LA8",
+     "box": [
+      1714.5,
+      72.0,
+      52.0,
+      52.0
+     ],
+     "role": "seal",
+     "note": "STAND-IN, art owed (lord flags): cut from Round 6 UI70-1; painter order: lord flag LA8 (aged-gold double halo and stone wing on marble white-grey), a cut-out with a clear ground on its pole, the cloth 52 across or more",
+     "children": [
+      {
+       "name": "lord flag LA8 (aged-gold double halo and stone wing on marble white-grey): STAND-IN cut from Round 6 UI70-1",
+       "box": [
+        0.0,
+        0.0,
+        52.0,
+        52.0
+       ],
+       "picture": "art/cache/map_computer_2560.webp",
+       "crop": [
+        131,
+        632,
+        94,
+        94
+       ],
+       "radius": 13.0
+      }
+     ]
+    },
+    {
+     "name": "knight marker (KN1-1): you are here",
+     "box": [
+      1774.5,
+      108.0,
+      99.0,
+      68.0
+     ],
+     "picture": "art/cache/knight.webp",
+     "fit": "contain"
+    }
+   ],
+   "content_w": 1965.5,
+   "scroll_x": 1457.5
+  },
+  {
+   "name": "header plate",
+   "box": [
+    273.5,
+    12.0,
+    305.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header seal",
+   "box": [
+    310.5,
+    17.0,
+    42.0,
+    42.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      11.0,
+      10.5,
+      20.0,
+      21.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    360.5,
+    21.0,
+    181.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.map.title"
+  },
+  {
+   "name": "Back",
+   "box": [
+    59.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    724.0,
+    21.0,
+    69.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "–",
+   "free": true
+  },
+  {
+   "name": "pan bar track",
+   "box": [
+    59.0,
+    363.0,
+    508.0,
+    6.0
+   ],
+   "part": "scroll.track"
+  },
+  {
+   "name": "pan bar thumb",
+   "box": [
+    435.5,
+    363.0,
+    131.5,
+    6.0
+   ],
+   "part": "scroll.thumb"
+  },
+  {
+   "name": "land tip",
+   "box": [
+    577.0,
+    72.0,
+    216.0,
+    297.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "tip land name",
+   "box": [
+    596.0,
+    91.0,
+    178.0,
+    58.0
+   ],
+   "style": "item_name",
+   "size": 24,
+   "scales": false,
+   "lines": 2,
+   "text_key": "menu.map.land_name",
+   "vars": {
+    "land_caps": "HIGHDAWN TERRACE"
+   }
+  },
+  {
+   "name": "tip rule",
+   "box": [
+    596.0,
+    153.0,
+    178.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "tip rule left",
+     "box": [
+      0.0,
+      3.5,
+      81.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "tip rule right",
+     "box": [
+      97.0,
+      3.5,
+      81.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "tip rule diamond",
+     "box": [
+      85.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tip count",
+   "box": [
+    596.0,
+    268.0,
+    178.0,
+    22.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text_key": "menu.map.land_count",
+   "vars": {
+    "n": 10
+   }
+  },
+  {
+   "name": "ENTER",
+   "box": [
+    596.0,
+    298.0,
+    178.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "menu.map.enter"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (rule FX): the wallet is a dash; the counts follow from the last lord being beaten."
+ ]
+}

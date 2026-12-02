@@ -1,0 +1,22 @@
+post_r6a, 6:35:01 AM MT, Dec 2
+81d9ebdc95243f123d00176288e94449  compose.py
+9af7567b502671e82ca07fb3445b0358  lay.py
+f63baa0174641fa36d22ab18be06c710  rules.json
+8ada74b6805562dc0dee50dc68a34da3  parts/parts.json
+files of the tool with another md5 than before the load: ./README.md ./lay.py 
+10 lays, 0 with another RGBA SHA-256
+lay_guard: exit 0, as it must be
+the tree of the proof before the load is not as live: ./README.md
+the tree of the proof before the load is not as live: ./list/STAND-INS.md
+tree against live: 2 files differ, NOT README.md alone
+calls 84 (--quick); the same to the pixel 57 (of 19 ids); no lay (kind piece) 27 (of 9 ids); not as they should be 0; 30 seconds; the largest output of one call 238551 bytes
+RESULT PASS
+check_lay_quick: exit 0, as it must be
+8 records, 0 not as they must be
+remake_lays4: exit 0, as it must be
+26 files of lays4 that lay.py or the remake writes: 22 the same byte for byte, 4 records the same as JSON less "path_from_the_tool_folder", 0 other or missing; files made that lays4 does not list: none
+cmp_lays4: exit 0, as it must be
+RESULT PASS
+replay_way3: exit 0, as it must be
+end 6:36:06 AM MT; RESULT FAIL
+exit 1

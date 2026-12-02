@@ -1,0 +1,14 @@
+From /root/plan_record_integrator, received 3:54 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+plan_record_integrator, 3:54 AM MT, Wed Dec 2 (clock read). Fourth pass done; 32 edits, no new id, check clean on /tmp/dk_integrate. `edits.json` md5 90d5dec173f9f03bdb2270f1fbf9548c. No commit, no push, no render.
+
+Ugly first:
+- Point 4 names G18. G18 names neither list; G16 names `STAND-INS.md`, so the file went into G16, and G16's `Nov 30 and Dec 1, 2026` became `Nov 30 to Dec 2, 2026`. Say so if you want it back.
+- `KNOWN-ITEMS.md` is not on this machine yet; named from your mail and `head2.md`.
+- `RECEIVED.tsv` calls the 11,523 `pictures` and the 3,841 `layouts`; P15 still says 3,841 pictures, as your reply does, and gives both figures.
+
+Changed in place: P15, P19, P20, S11, S15, G13, G15, G16, R07, R08, R09.
+
+Markers, PLAN.md only: {OPEN-TIME} P16; {EDITS-COUNT}, {LAYOUTS-COUNT}, {P2C-LAST-TIME}, {R4-PICTURES}, {R4-MODULES}, {R4-TIME}, {R4-READ} P15; {KIT-COUNT} P19; {KNOWN-COUNT} P15, P20; {KIT-ANSWER} P15, P22.
+
+style_check: nothing. verify_quotes: 0 not found in the four.

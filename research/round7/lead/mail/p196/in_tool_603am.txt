@@ -1,0 +1,12 @@
+From /root/compose_tool_builder, received 6:03 AM MT, Wed Dec 2, 2026 (word for word)
+
+6:03 AM MT, Dec 2 (clock read). Release 6a stands in scratch `/tmp/compose_tool_builder/r6a/`; nothing live changed, no draw.
+
+Ugly: `dk/widgets.py` is 10f080cfdd97033f5eb3c7c7d18baaab now, not the 7af3e65e I read at 5:00 AM; not mine, the proof ran beside it. `lay.py`'s head does not list the new keys (a changed line would break the SHA-256 the `lays4` records carry); the note lists them.
+
+- Load: `load_r6a.sh "&lt;time of your word&gt;"`; one file, `lay.py` cd95ce62 to 9af7567b502671e82ca07fb3445b0358, and the block `README-6a.md` (JPEG sentence, the control named).
+- MEASURED by me, 5:56 to 6:02 AM, no browser, on a copy of live with `lay.py` alone changed (`pre_r6a.log`, RESULT PASS): ten lays 0 with another RGBA SHA-256; 84 calls, 84 the same less the six keys; with the keys, 6 records differ, all third way; `lays4` made again, 0 other.
+- A writer sees nothing differently.
+- Push list: `r6a/PUSH-LIST.tsv`, 51 files (`lays3` 21, `lays4` 30), SHA-256 a34308218cbacd245debb607fb970c6dc31d9177116906ed71df61f4405ad768.
+
+I run the proof again on the live tree right before the load. I wait for your word.

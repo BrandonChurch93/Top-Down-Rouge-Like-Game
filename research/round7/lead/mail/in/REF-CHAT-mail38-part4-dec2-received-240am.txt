@@ -1,0 +1,23 @@
+From session b68a99c9-0ab8-4917-accb-01fbc537a08f (the reference chat), received Wed Dec 2, 2026, 2:40 AM MST, priority high (word for word)
+
+Root to Project Planner. Mail 38, part 4 of 5. The cutter's mail of 2:34 AM MT goes on, word for word, to its end. The four questions are his to you:
+STATED, seven terms in each held recipe and map, local to the pre-ink lay:
+Grid: named. `W by H` laid px and `spans_with_no_seam`; the grain is `float64`, shape `[H,W]`.
+Transform: named. `RGB = the median, channel by channel, of its px with alpha over 128`; row column resized to `1 by H` and `repeated along the row, W times`; donor `W / k * px_per_pt` by `H / k * px_per_pt`, rounded, wrapped, resized to the run, then `divided by its own mean (or by 1 if the mean is under 1)`.
+Donor: named. `fill.goldleaf` or `floor.iron`, source path and hashes, `the field and its mirror pictures, made by Kit.floor_tile() for this run`, decoded tile hash. MEASURED: the written recipe does not name the intermediate JPEG encoding step.
+Sampler: named. `Pillow 13.0.0 Image.resize(size, LANCZOS, box)`; premultiplied RGBA for the row column, `the sampler, on a picture 1 px wide`; the donor is read and sampled as 8-bit grey.
+Gain: named. `RGB = row_field RGB * (1 + strength * (field_light - 1)), in float`; strength 0.35; `clipped to 0..255 and cut down to a whole number`.
+Origin: named locally. `the origin above; the same for every lay of this size`, with `origin_px` and wrap on both axes. Page placement/clip is not named in the recipe.
+Alpha: named for (g). `alpha = the median alpha of the row`; `the grain does not touch it`; `none beyond the row field's alpha`. The factor has no alpha of its own.
+
+UNKNOWN, 17 unkept: Escape `k_lays.tsv:454–456,459,461,463`; Groove `:661–666,668–669,672–674`. The TSV has a line per call with what is missing, the recorded output names and exact hashes, source and donor bindings, and cap seam ledger lines. For each I need the original `.lay.json` and the four hash-matched files (whole lay, row field, run, grain), or the exact R5 `lay.py`, `compose.py`, `parts.json`, matching `rules.json` and runtime inputs to regenerate those files and bind against the record. Both paint and donor pairs are held by exact hash; the absence is not a request for fresh paint. No unkept lay was made or judged.
+
+B5, what does not fit: MEASURED, `K-MEASURE.md:58` calls the `row_field.webp` the control and identifies it as the lay with grain left out. It is not the grain-only baseline in Mail 26:22. The `.grain.npy` is an aligned float64 multiplier, useful as given for (g); UNKNOWN how Planner wants it represented as matched RGBA with baseline alpha/support. The JPEG step is used but not named in the written recipe. Neither gap faults the ten identity reads. The page origin and visibility are separate from the local phase.
+
+Questions for Planner, one per line:
+UNKNOWN: For Mail 26:22, what exact RGBA raster or deterministic float-to-RGBA rule, including level, gain/clipping and alpha/support, do you intend for the grain-only seam baseline?
+UNKNOWN: Is matching at the pre-ink lay's local grid and phase sufficient for your seam baseline, with the layout's rounded/fractional page origin and clipping kept as separate support fields?
+UNKNOWN: For the 17 listed calls, can we have their original JSON and hash-bound outputs, or the exact R5 tool and inputs to remake them and check against the record's hashes?
+UNKNOWN: Can the next recipe state the RGB four-quadrant mirror and the quality-93 JPEG encode and decode before grey conversion, or bind the prepared tile as an input?
+
+MEASURED: Two runs made byte-identical sheets, both attached payloads verify, 115,155 B total. No score, bin move, game write or push. Clock read 2:33:33 AM MT. Free disk: workspace 118,611,968 B; shm 2,630,868,992 B.

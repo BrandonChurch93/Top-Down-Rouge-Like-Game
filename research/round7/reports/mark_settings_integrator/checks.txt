@@ -1,0 +1,34 @@
+Checks of /root/mark_settings_integrator after A19 (18 edits), run from each copy's root. Mon Nov 30 2026, 07:28 PM MT
+
+===== base
+check_feel.py: exit 1 ; last line:   FAIL: Art file missing on disk and in git: research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png
+check_text.py: exit 1 ; last line: - line 528 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 68/13/1: `BESTIARY`
+check_build.py: exit 0 ; last line: PASS: arithmetic and source-row checks only.
+check_catalogue.py: exit 0 ; last line: MEASURED Names candidates: 0 unresolved notices.
+check_weapons.py: exit 0 ; last line: Sum of the six largest estimates: 71 weapon bodies (estimate).
+check_settings.py (plain, from the copy): exit 1 ; last line: subprocess.CalledProcessError: Command '['git', '-C', '/tmp/mark_settings_integrator/base', 'show', 'HEAD:references/drafts/round-3/Rouge lite Game - Round 3 LA1 - 1672x941.jpg']' returned non-zero ex
+check_settings.py (through run_check_settings.py, the eight land pictures read from git): exit 0 ; last line: OVERALL: ALL CHECKS PASSED
+style_check.py: exit 0 ; == game-plan/GAME-PLAN-settings.md: 306 lines, 57261 bytes
+verify_quotes.py: exit 0 ; == game-plan/GAME-PLAN-settings.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+
+===== work
+check_feel.py: exit 1 ; last line:   FAIL: Art file missing on disk and in git: research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png
+check_text.py: exit 1 ; last line: - line 528 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 68/13/1: `BESTIARY`
+check_build.py: exit 0 ; last line: PASS: arithmetic and source-row checks only.
+check_catalogue.py: exit 0 ; last line: MEASURED Names candidates: 0 unresolved notices.
+check_weapons.py: exit 0 ; last line: Sum of the six largest estimates: 71 weapon bodies (estimate).
+check_settings.py (plain, from the copy): exit 1 ; last line: subprocess.CalledProcessError: Command '['git', '-C', '/tmp/mark_settings_integrator/work', 'show', 'HEAD:references/drafts/round-3/Rouge lite Game - Round 3 LA1 - 1672x941.jpg']' returned non-zero ex
+check_settings.py (through run_check_settings.py, the eight land pictures read from git): exit 0 ; last line: OVERALL: ALL CHECKS PASSED
+style_check.py: exit 0 ; == game-plan/GAME-PLAN-settings.md: 373 lines, 79876 bytes
+verify_quotes.py: exit 0 ; == game-plan/GAME-PLAN-settings.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+
+===== base against work, whole outputs
+check_feel: output the same on base and work
+check_text: output the same on base and work
+check_build: output the same on base and work
+check_catalogue: output the same on base and work
+check_weapons: output the same on base and work
+check_settings_wrap: output the same on base and work
+
+===== after A19a (19 edits, 373 lines), 7:36 PM MT
+Run again on the 19-edit copy: check_settings.py through run_check_settings.py (exit 0, output the same on base and work, OVERALL: ALL CHECKS PASSED; check_settings_before.txt and check_settings_after.txt are of this run), style_check.py (exit 0, 374 lines counted) and verify_quotes.py (0 quoted strings). The other scripts above were not run again after E19; their lines are of the 18-edit copy.

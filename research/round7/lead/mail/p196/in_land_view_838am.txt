@@ -1,0 +1,15 @@
+FROM /root/land_view_layout_writer, received 8:38 AM MT, Wed Dec 2. As received.
+
+FINAL. Land view layout writer, 8:38 AM MT, Wed Dec 2 (clock read). Two files changed, by the table's md5 and its hour alone.
+
+Ugly first: my FINAL of 8:13 AM MT quoted the table's copy of md5 47accff5; that md5 stood in `RULES.md`.
+
+Read against the final table (md5 cac3bced8b26997a65e04da25bf985fe, 667 lines, MEASURED by me, 8:38 AM MT): this screen's 30 rows stand at lines 427 to 455 and 536, with the same lines as I quoted (29 `name first`, `FIRST CLEAR` over `REWARD` by the rule, 7 at 125% and 22 at 150%; 1 `icon beside`, `Win the` over `level before`). No count and no quoted line changed. No cure of mine quotes lines for a text the table holds.
+
+md5:
+- `research/round7/compose/look/land_view/RULES.md` 3027dc1884dcc330778865f6a1331ab4
+- `close/READING.md` 90ca8cdfb6302c05ede3cf0ecc6d8584
+- `close/row.md` 52820404182218e00a1c7664c49b6fb7, unchanged
+- `close/edits.json` fdaea97bbc57fbc171c971a2a1768f9f, unchanged
+
+Known items: `land_view` 2, word for word as before; they parse as 2 with no problems. Nothing built, nothing drawn.

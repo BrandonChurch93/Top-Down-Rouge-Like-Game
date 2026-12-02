@@ -1,0 +1,31 @@
+# P2C-182, Dec 1, 4:32 PM MT. The map's first row is LR470, a row of this writer's first set, which is closed and takes a note
+# (notes.json); the map also names LR491. Laid in by its letters in (18), at P2C-135 (d), the letter it changes.
+@@REPLACE RULING
+The recoloured head takes hue and chroma from EN18-4's head and its median
+The recoloured head takes its hue and chroma from EN18-4's head, and its lightness is laid onto the lightness of EN18-4's head by quantiles (version 2's recipe, 21 quantiles). (Changed by LR470 (P2C-182): the sentence before this bracket is the one that holds now; as ruled at 10:55 AM MT this letter moved the head's median lightness to EN18-4's head median and kept the head's own shading round that median, and P2C-182 (d), below, gives both sentences.)
+@@AFTER RULING
+The reference chat is told, and asked which recipe its recoloured moments used.
+The javelin's head is ruled since (P2C-182, Dec 1, 4:32 PM MT; its first row is LR470, a closed row of this writer's first set, which takes its note; the map also names this row, which lays it in by its letters here, at the letter it changes); it changes P2C-135 (d) and LR470's sentence on the recoloured head.
+P2C-182 (a) Version 2 stands on both moments of AT22-5 (m1 and m2).
+Version 3 is not taken.
+Versions 1 and 3 stay in the folder as takes.
+P2C-182 (b) Seen by the lead: version 2's head is a deep crimson with its white glint kept and its dark facets dark, as EN18-4's head beside it on the board.
+Version 3's head is paler and pinker: its lights fall to a grey pink, the glint is gone and the facets flatten.
+At the size the game draws it the two stand near one another; enlarged three times version 3 reads as another red than EN18-4's.
+P2C-182 (c) Why the numbers did not say so, STATED by the reference chat's painter in `measurements_v3.json`: the head's median on m1 is `L*` 34.37 in version 2 and 34.40 in version 3, against 34.35 for EN18-4; the medians are alike.
+Version 3 moves every pixel of the head by one offset (22.38 down on m1, 21.12 down on m2), and 372 of 1,538 and 377 of 1,621 pixels meet the limit of the scale; version 2 lays the head's lightness onto EN18-4's by 21 quantiles, so that its lights and its darks land where EN18-4's do.
+Its median `a*` is also the nearer to EN18-4's (28.84 against 29.03; version 3: 27.00).
+P2C-182 (d) LR470's sentence is changed.
+It read: `Move the head's median L* to EN18-4's head median and keep its own shading round that median.` (so this ruling gives it; LR470's own line says the same with the verbs in the passive).
+It reads: the recoloured head takes its hue and chroma from EN18-4's head, and its lightness is laid onto the lightness of EN18-4's head by quantiles (version 2's recipe, 21 quantiles).
+LR470's reason stands and is why: `The danger colour is one colour everywhere`, and a median alone does not make two heads one colour.
+Fault of the lead: he worded a recipe without a picture of what it gives; version 3 is that recipe done faithfully.
+P2C-182 (e) Nothing is painted or generated for this.
+The recoloured moments in the references are version 2's.
+The board of the three versions goes on Brandon's list of looks as a small one, his to turn.
+# (21): the answer of 2:59 PM MT said the lead would rule by eye; he has.
+@@APPEND RULING
+Mail 13, 3. The javelin's head, v2 against v3
+He ruled at 4:32 PM MT: version 2 stands on both moments and version 3 is not taken (P2C-182, in (18)).
+@@WHY
+For (18), P2C-182 (the javelin's head), read whole by the lead: the reference chat's folder `research/round6/run-tools/follow-up/recolour-v3/` at main 22e6f41f with its README and `measurements_v3.json`; opened by him at 4:31 PM MT: the board of versions 1, 2 and 3 at its own pixels, and the two moments m1 and m2 of versions 2 and 3 with the head enlarged eight times and its surroundings three times.

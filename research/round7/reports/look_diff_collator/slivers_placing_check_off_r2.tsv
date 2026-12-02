@@ -1,0 +1,17 @@
+module	set	shape	the words	style	face	type size	device px to the unit	picture foot less the page placing, device px	less whole px	less exact	structure
+evolution	evolution_m3_computer_t125	computer	Sunderlance	title	Vollkorn-wght.ttf	56	1	+13.00	+13.09	+12.19	a box over it is turned; layered letters (`.fx`, treatment `gold`)
+evolution	evolution_m3_ipad_t125	ipad	Sunderlance	title	Vollkorn-wght.ttf	44	2	+19.00	+19.50	+18.09	a box over it is turned; layered letters (`.fx`, treatment `gold`)
+examples	build_computer	computer	BUILD	tab_selected	Vollkorn-wght.ttf	21	1	+5.00	+4.59	+4.63	layered letters (`.fx`, treatment `cut_in`); the layout file is not read
+examples	locked_upright_phone_t125	upright_phone	ARMOUR	tab_selected	Vollkorn-wght.ttf	18.75	3	+1.00	+0.25	+0.13	layered letters (`.fx`, treatment `cut_in`); the layout file is not read
+fusion	fusion_m2_computer_t150	computer	Fireball	ink_name	Vollkorn-wght.ttf	57	1	+13.00	+13.09	+12.24	a box over it is turned
+land_view	featured_event_others_gold_runner_upright_phone_t125	upright_phone	START	button_on_gold	Vollkorn-wght.ttf	44	3	+1.00	+2.22	+0.30	layered letters (`.fx`, treatment `cut_in`)
+land_view	featured_event_others_stampede_upright_phone_t125	upright_phone	START	button_on_gold	Vollkorn-wght.ttf	44	3	+1.00	+2.22	+0.30	layered letters (`.fx`, treatment `cut_in`)
+land_view	featured_event_others_stampede_upright_phone_t150	upright_phone	START	button_on_gold	Vollkorn-wght.ttf	44	3	+1.00	+2.22	+0.30	layered letters (`.fx`, treatment `cut_in`)
+land_view	featured_event_others_upright_phone_t125	upright_phone	START	button_on_gold	Vollkorn-wght.ttf	44	3	+1.00	+2.22	+0.30	layered letters (`.fx`, treatment `cut_in`)
+land_view	route_fog_upright_phone_t125	upright_phone	START	button_on_gold	Vollkorn-wght.ttf	44	3	+1.00	+2.22	+0.30	layered letters (`.fx`, treatment `cut_in`)
+proof	pause_computer_t125	computer	Greatsword	item_name	Vollkorn-wght.ttf	31.5	1	+10.00	+10.34	+9.40	layered letters (`.fx`, treatment `gold`); the layout file is not read
+proof	pause_computer_t125	computer	Whetstone	item_name	Vollkorn-wght.ttf	31.5	1	+10.00	+10.34	+9.40	layered letters (`.fx`, treatment `gold`); the layout file is not read
+proof	pause_ipad_t125	ipad	Greatsword	item_name	Vollkorn-wght.ttf	22.5	2	+12.00	+12.22	+11.72	layered letters (`.fx`, treatment `gold`); the layout file is not read
+proof	pause_ipad_t125	ipad	Whetstone	item_name	Vollkorn-wght.ttf	22.5	2	+12.00	+12.22	+11.72	layered letters (`.fx`, treatment `gold`); the layout file is not read
+proof	pause_sideways_phone_t125	sideways_phone	Greatsword	item_name	Vollkorn-wght.ttf	18.75	3	+15.00	+16.36	+16.24	layered letters (`.fx`, treatment `gold`); the layout file is not read
+proof	pause_sideways_phone_t125	sideways_phone	Whetstone	item_name	Vollkorn-wght.ttf	18.75	3	+15.00	+16.36	+16.24	layered letters (`.fx`, treatment `gold`); the layout file is not read

@@ -1,0 +1,13 @@
+From /root/saves_layout_writer, received Wed Dec 2, 2026, 2:26 AM MST (word for word)
+
+round 3 read. Dec 2, 2:26 AM MT. All 234 pictures read. Full list with every path: `/home/user/workspace/dk_decisions/round7/saves_layout_writer/close/ROUND3-READ.md`. No count cited (Settings changed 2:15 AM; recount not yet run).
+
+Ugliest, MEASURED by sight:
+- `delete_save/step1_sideways_phone_t150.webp`, `step2_...`: the library moved the panel 6 pt up for the opener; the prompt's seal now covers the feet of `SETTINGS`. Same family in `import_save/preview_valid_computer.webp` (seal on the middle of `SETTINGS`), `preview_valid_upright_phone_t125.webp` (top cuts `SETTINGS`).
+- Parent words cut through letters under prompts (`CREDITS`, `EXPORT SAVE CODE`, the Save note): `delete_save/step2_computer_t125.webp`, `step1_ipad.webp`. (ah) says it stands.
+- `delete_save/step1_upright_phone.webp` (100%): opener wholly hidden.
+- Mine: `remap_keys/swap_*`: `Banish` marked but out of view; `swap_computer_t150.webp` cuts the marked `Reroll` row. `controller_caps_ipad.webp`: foot cuts `Skip` at mid letter.
+
+I cure for round 4: swap brings both marked rows into view; `Skip` whole or hidden (P2C-186 (b), S1); ring 4 from the next slot; Import's scroll bar off the values.
+
+Needs your word: seal on the head word (library, or I with `box=`); does (ah) stand by sight; `other_tab` says its sentence twice (banner and status); the list moving after a swap.

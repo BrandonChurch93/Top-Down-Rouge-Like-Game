@@ -1,0 +1,7 @@
+FROM /root/hud_layout_writer, received 8:38 AM MT, Wed Dec 2. As received.
+
+FINAL, hud_layout_writer, 8:38 AM MT, Wed Dec 2 (clock read). One file changed, one quote in it.
+- Changed: `dk_compose/out/hud/look/RULES.md`, point 70. It quoted the table's count of rows (`0 of its 477 rows`, the copy of 8:11 AM MT). It now reads the final table: md5 cac3bced8b26997a65e04da25bf985fe, 667 lines, 0 of its 666 rows of the module `hud` (MEASURED 8:38 AM MT), and keeps the earlier count as the earlier copy's. New md5 03c1dc7067ec3fa2a45e8c9e6b9f02b7 (was d5a1dc044f6b31c170fc099c68a945a0).
+- Unchanged (MEASURED 8:38 AM MT): `close/row.md` 43212d34fe9503063433e3c21983c831, `close/edits.json` 0e5789b296077c57c9de6920196ceb69, `close/READING.md` 44503161926b2e9071e48eed27b84d1a, `DIFF.md` 4f79f62a9ec4ba92badfe5aa58fd8371. None quotes the table's lines, counts or md5.
+- No cure of mine quotes lines for a text the table holds. The three known lines are untouched. Known items: `hud` 3.
+- For your eye only, no change of mine: 45 rows of the table carry keys `run.hud.land_rule_*`, drawn on the Codex (19) and Lessons (26) screens, not on the HUD (MEASURED).

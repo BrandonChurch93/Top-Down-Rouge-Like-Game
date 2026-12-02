@@ -1,0 +1,59 @@
+the code this run reads (research/round7/compose/): dk/measure.py 934a860806393c29b8ac3b006636653d; dk/strings.py dc9c1034570dea68cb40622561c07cd8; rules.json f63baa0174641fa36d22ab18be06c710; 
+== 1. check_edits.py against v0
+OK: 182 edits over 9 files (check only)
+exit 0
+== 2. applied on the copy
+OK: 182 edits over 9 files
+exit 0
+== 3. the copy's text file against the lead's copy for the assembler, research/round7/lead/integrate3/text/GAME-PLAN-text.md (the lead's holds TX-001 to TX-174; the rows that differ are named)
+the copy: 256d7a5409a707a2dfd2489c883fea21, 1210 lines; the lead's: c26423f70b6d7f8bbf63dae9677df246, 1207 lines
+`run.card.tool_dim_hold` `run.card.tool_dim_banish` `run.card.tool_dim_skip` >Buttonglyphwords(thesettingswriter):theprompticonsshowthedevice'sownbuttonnames,keptasthehardwareprintsthem,sotheyarenottranslatedandarenotkeyshere:keyboard`W`,`A`,`S`,`D`,`Arrows`,`Tab`,`Shift+Tab`,`Enter`,`Space`,`Esc`,`P`,`R`,`B`,`H`,`1`,`2`,`3`,`Q`,`E`,`[`,`]`,`J`,`L`,`G`,`PageUp`,`PageDown`;Xbox`A`,`B`,`X`,`Y`,`LB`,`RB`,`LT`,`RT`,`Menu`;PlayStation`Cross`,`Circle`,`Square`,`Triangle`,`L1`,`R1`,`L2`,`R2`,`Options`;Nintendo`A`,`B`,`Y`,`X`,`L`,`R`,`ZL`,`ZR`,`+`.Oneexceptioniskeyed:`menu.glyph.arrows`below,because`Arrows`isanEnglishword. (rows that differ: 4)
+== 4. no-break spaces in the copy's text file
+61 rows hold U+00A0 in their words: run.hud.level, run.card.queue, run.card.rank_change, run.card.fallback_gold_text, run.card.tool_skip_xp, run.boss.phase, run.chest.rank_change, run.chest.choice_uses_evolve, run.pause.item_rank, run.pause.leave_end_desc, run.pause.restart_desc, run.pause.restart_kept, run.revive.subline, run.ctrl.lost_body, run.result.damage_dps, run.result.survival_bonus, run.result.weapon_price, run.result.achievement_moved, run.defeat.ring_heading_lord, menu.app.name, menu.main.land_line, menu.resume.level, menu.resume.clock, menu.abandon.body, menu.abandon.receipt, menu.save.import_newer, menu.save.other_tab, menu.map.lock_place, menu.land.level, menu.upgrades.rank, menu.upgrades.single_revive_desc, menu.upgrades.refund_body, menu.store.achievement_task, menu.stable.trigger_2, menu.stable.trigger_3, menu.stable.trigger_1_fire, menu.stable.trigger_1_storm, menu.stable.trigger_1_steel, menu.stable.trigger_1_blight, menu.stable.trigger_1_frost, menu.stable.trigger_1_holy, menu.codex.recipe_evolve, menu.codex.recipe_fuse, menu.codex.hint_evolve, menu.codex.hint_fuse, menu.codex.found_where, menu.codex.rank_note, menu.codex.bestiary_count, menu.codex.phases, menu.achievements.count, menu.settings.choice.delay_s, card.stat.arc, card.stat.root, card.stat.bleed, card.stat.rot, card.stat.lasts, card.stat.couch_time, card.stat.recharge, card.relic.trolls_heart.mend, card.mutation.stage, achievement.progress ; U+00A0 in the file: 80
+== 5. game-plan/model/check_text.py from the copy's root
+exit 0
+10:NOTES (the length model refuses these; it is an estimate, and the gate for fit is research/round7/compose/dk/tests/check_text_real.py): 22
+11-- line 107 run.hud.level: 1 lines at 6 chars a line, room 76/20/1: `Level 199`
+12-- line 108 run.hud.health: 2 lines at 7 chars a line, room 57.5/14/1: `9,999 / 9,999`
+13-- line 109 run.hud.clock: 1 lines at 4 chars a line, room 52.5/21/1: `15:00`
+14-- line 110 run.hud.gold: 1 lines at 5 chars a line, room 103.5/34/1: `9,999,999`
+15-- line 111 run.hud.kills: 1 lines at 5 chars a line, room 103.5/34/1: `99,999`
+16-- line 115 run.teach.ride_point: 2 lines at 10 chars a line, room 331/55/1: `Point to ride`
+17-- line 233 run.evolve.recipe: 2 lines at 32 chars a line, room 250/14/1: `Cinder Hatchets + Gambler's Bones`
+18-- line 395 menu.save.incompatible_title: 2 lines at 14 chars a line, room 312/32/1: `SAVE NOT LOADED`
+19-- line 398 menu.save.play_unsaved: 3 lines at 11 chars a line, room 132/16/2: `PLAY WITHOUT SAVING`
+20-- line 510 menu.store.tab_card_frames: 2 lines at 10 chars a line, room 111/15/1: `CARD FRAMES`
+21-- line 511 menu.store.tab_horse_cloth: 2 lines at 10 chars a line, room 108.5/15/1: `HORSE CLOTH`
+22-- line 517 menu.store.achievement_task: 3 lines at 40 chars a line, room 312/14/2: `Beat a lord riding each of the 9 mounts, your first horse too. • 250,000 of 25
+23-- line 528 menu.packs.try_again: 2 lines at 8 chars a line, room 107/18/1: `TRY AGAIN`
+24-- line 531 menu.packs.waiting: 3 lines at 36 chars a line, room 320/16/2: `Waiting for approval. The pack arrives when the purchase is approved.`
+Placeholders declared: 58
+Keys with text: 792; rank card keys: 72; total keys: 864
+== 6. the gate, dk.tests.check_text_real on the copy
+exit 0
+Placeholders declared: 58
+Keys with text: 792; rank card keys: 72; total keys: 864
+ERRORS: none
+ERRORS: none
+old against new: 968 fits, verdict differs in 22; wrote /tmp/text_tools_builder/out/check_text_real_output.txt and /tmp/text_tools_builder/out/check_text_diff.md
+== 7. dk.tests.test_strings on the copy
+exit 0
+
+PASS: 0 misses
+== 8. dk.measure --fit-all on the copy, and on v0 to compare
+exit 0
+864 keys checked (694 grow); miss at 100% / 125% / 150%: 0 | 5 | 14; one line more: 0 | 19 | 73; 0 rows not parsed; wrote /tmp/text_tools_builder/out/text_fit.md
+v0: 862 keys checked (692 grow); miss at 100% / 125% / 150%: 0 | 5 | 14; one line more: 0 | 19 | 73; 0 rows not parsed; wrote /tmp/text_tools_builder/out/text_fit_v0.md
+keys that miss on the copy and not on v0: 
+keys that miss at 100% on the copy (v0's run adds the keys new by a ruling, so the line above cannot show a miss of theirs): 
+== 9. the lint of round 3's layouts with the longest values, on the copy: research/round7/lead/farm/r3/layouts/t100, t125, t150, each layout at the Text size it carries (a root of links to the live code, with layouts/ the set)
+t100: exit 0; files: 1272; layouts linted: 1272; with 0 misses: 1272; MISS lines: 0; could not be read: 0
+t125: exit 0; files: 1282; layouts linted: 1282; with 0 misses: 1282; MISS lines: 0; could not be read: 0
+t150: exit 0; files: 1287; layouts linted: 1287; with 0 misses: 1287; MISS lines: 0; could not be read: 0
+== 10. strings.py on the copy: pending, ruled keys, retired
+pending entries: 196 landed: 196 not landed: []
+keys new by a ruling: 84 in the file with the ruled words and room: 84 differ: []
+retired keys with a row left: []
+rows not parsed: 0 ; keys: 864
+run.result.total raises UnknownKey
+7:27 AM MT, Wed Dec 2, 2026

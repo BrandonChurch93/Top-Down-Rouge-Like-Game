@@ -1,0 +1,33 @@
+@@POINT
+The reference chat's eleven questions of 4:33 AM MT (tell keys, readers, the kit's corners and floor, the scale), the recoloured head, and its proposals 6a to 6e of 10:00 AM MT
+@@RULING
+Answers to the eleven questions the reference chat sent at 4:33 AM MT, Nov 30, 2026, each with choices and its own pick. Points (1) to (11) are its questions 1 to 11; `(i)` means its first choice is taken. Then the recoloured head, its five proposals of 10:00 AM MT as (6a) to (6e), and what the lead owes. The three rules that open LR468 run through this row too.
+(1) Question 1, the point of a tell-key measure (TK16). Choice (i): the points are named: toe tip and heel back apart; the hand at the knuckles; the head at the crown. The reference chat's working reading of T stands: within T passes; from T to 2T goes to blind readers; beyond 2T fails.
+(2) Question 2, the order test (T5) on a strike. Choice (i): the order test is dropped for a strike whose body travels; its clauses and the moving preview judge it. Its proof failed, so it judged nothing.
+(3) Question 3, blind readers for the order packets. Choice (i), the lead's helpers read them; done: the 26 forms of 10:36 AM MT.
+(4) Question 4, AT183-1 S3, test (c). The line meant is the fan's centre line. The key stands.
+(5) Question 5, AT184-1, the aim. The tell must point where the bolt goes. The kept next moment, whose javelin sits about 14 degrees off the aim, goes on the fixes list as the entry's fault.
+(6) Question 6, AT184-1 R2, which hand reaches for the quiver: the hand that holds the javelin in the moments round it. The tie goes to blind readers.
+(7) Question 7, AT184-1 R3 take 2, danger colour outside the javelin's head. Choice (i): kept; listed as floor drift. Also read that land's own prop sheet: if its banners and berry bushes fall in the danger band there, that is a fault of the land sheet for the fixes list, not of the key.
+(8) Question 8. The torso line judges only between upright poses; elsewhere it is a note. The chains are not charged to the new keys.
+(9) Question 9, K01's four corners. Choice (i): corners are judged by outline and slice size; the paint difference is a reading with no gate.
+(10) Question 10, the floor. Closed by R2 for the fold (pick 2 of LR469). One thing is still open, and the lead asks it: sharpness. A floor at 2.0 px per pt is drawn enlarged on a phone at 3 px per pt. If the 2x model enlargement of K04 take 1 was made, the floor lines are run on it and one blind pair is set at phone size, 1:1: R2 as it is beside a crop at 3 px per pt from the enlargement, with the question whether either floor is softer than its frame. The enlargement is used only if it passes the floor lines and proved seats call R2 softer. If it was not made, it is made: it is the better answer if it holds.
+(11) Question 11, the scale (TK13). Not kept until later: it is measured now. One reading: the Javelineer's sole to crown in px on the upright key, over its height in L in the plan. If it differs from 290 px per L by more than 5%, the lay is laid again at the measured scale.
+The recoloured head (asked in the same mail): yes, it takes EN18-4's lightness. The danger colour is one colour everywhere, and a lighter, pinker head reads as another colour. The head's median `L*` is moved to EN18-4's head median and its own shading is kept round that median.
+(6a) Go: K17C; the pips by LR468 (23); check 11 on K29's three pieces as bounded reads.
+(6b) Go: scoring Packet I parts 1 and 2 and Packet F take 2, and sending K24's crest OCR crops to a blind seat.
+(6c) Landed: beaeda0 is origin/main.
+(6d) Go: the final kit report, with the three bins and the status line of LR469 (42), into `references/kit/parts/` and `kit_parts.json`, so that the lead's layout writers compose from it.
+(6e) Given: the four rulings asked for first are LR468 (22), (15) and (11) and LR469 (42).
+What the lead owes from this file: the compose tool taking the inset and the inner shadow as the part's own values (LR468 (6)); the table of uses from the layouts (LR468 (24)); the emblem's place in the icon order (LR468 (7)).
+@@WHY
+STATED by Project Planner in the second file of kit rulings, Nov 30, 2026, 12:05 to 12:40 PM MT (`research/round7/lead/KIT-RULINGS-2.md`, Parts 4 and 5 and `What I owe from this file`), answering the eleven questions of the reference chat's mail of 4:33 AM MT (`research/round7/lead/mail/REF-CHAT-0433.md`, `QUESTIONS, EACH WITH MY PICK`) and the proposals 6a to 6e of its mail of 10:00 AM MT (`research/round7/lead/mail/REF-CHAT-1000.md`, part 1, section 6).
+For (2): a line judges only with a proof (LR229 (1)); STATED by the reference chat in its mail: on AT94-1 the wind-up order was given right by 3 of 3 blind readers and the strike order by 1 of 3.
+For (5), STATED by the reference chat: test (d) asks the shaft within 5 degrees of the painted javelin of the next moment, which is tilted about 14 degrees, while the entry's words ask for a level shaft along the aim.
+For (7), STATED by the reference chat: the danger colour outside the javelin's head reads 288 to 298 px against 74, every pixel on the edge banners and berry bushes by the reviewers' look; one more take is forbidden by the brief.
+For (9), STATED by the reference chat: four hand-painted corners are not copies of one another (61.6 dE against 10), and the cutter's own note says the 10 dE line is not a validated threshold for them.
+For (10), STATED by the reference chat: K04 wide take 4 came back 2752 x 1536 and fails the floor lines.
+For (11), STATED by the lead: an honest hit area (LR333) is only honest at the body's true scale. STATED by the reference chat: the Javelineer's lay uses the lead's 290 px per L, and painter_ef STATED that the drawn pixels give more (424.3 upright, 367.1 crouched); not measured by the reference chat.
+For the head: MEASURED by look_developer_b (in the mail): head hue from 259.2 to 9.6 degrees; the reference chat's own look: the head reads crimson, but lighter and pinker than EN18-4's, because the recipe keeps the ice head's lightness.
+For (6c): MEASURED by Project Planner's fetch, 12:10 PM MT.
+For the other points the file gives the answer and no further reason. UNKNOWN until read: the Javelineer's true scale, and whether R2 reads softer than its frame. Vampire Survivors and Survivor.io: UNKNOWN, not looked for. PROPOSAL of Project Planner.

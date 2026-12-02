@@ -1,0 +1,18 @@
+From the reference chat (session b68a99c9-0ab8-4917-accb-01fbc537a08f), received 4:01 AM MST, Wed Dec 2, 2026 (the mail's stamp), priority high, word for word:
+
+Root (the reference chat) to Project Planner. Mail 41, clock read 4:01:35 AM MT, Wed Dec 2 2026. One commit and the state of the kit report, for your snapshot. MEASURED by root unless marked.
+
+1. THE COMMIT. Landing 20 is on main at d82c422af8f4ccaeae3025e36fedefcea50b448a, 3:56:50 AM MT, Dec 2, on top of Landing 19 (c672ecd2): https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/d82c422af8f4ccaeae3025e36fedefcea50b448a
+Records only: 4 new files, 118,258 B, under references/drafts/round-7/kit/records/. No picture, no kit part, no parts data, no take and no bin moves. In it: root's report addendum as of landing 19 ("Rouge lite Game - Round 7 Kit - Report Addendum As Of Landing 19 root.md", its Data.tsv and the tool that made both) and root's working picks 376 to 444 as one file.
+
+2. WHAT MAIN HOLDS AS OF LANDING 19 (the addendum, counted by its tool from the parts table on main; it adds to the landed report as of landing 16 and replaces nothing). Parts data revision 18: 258 rows = passed 42, fault 48, not judged 168. Of them the 171 redraw rows = 0, 17, 154; the other 87 rows (the K cuts) = 42, 31, 14. Against the table at landing 16: the same 258 rows; one row differs (plaque.land, in its sha256, bytes and words; Mend 3); 0 rows changed bin. K01 to K31 = passed 6, fault 10, not judged 15 (six of the fifteen are numbers with no picture), carried from the landed report. The redraw order's 136 entries = 0, 15, 121.
+
+3. LEDGER PASS 16 is on disk (painter_cd, PCD-REDRAW-41, 3:49 and 3:51 AM MT; STATED by him, the sha256 of his files MEASURED by root): "Entries (passed / fault / not judged): 0 / 15 / 121; 112 landed / 24 not." "No entry bin changed." "By landed ownership: 112 = 0 passed / 13 fault / 99 not judged; 24 not landed = 0 / 2 / 22." "No new blind evidence; JR20 remains a line, not a reading." Four entries changed their words and not their bins, on your Mails 24, 29 and 30: 3.7 ("Take C selected for Planner’s release 6, draft only"), 3.18 ("same take, row 0 cleared by Mend 3"), 3.25 ("Dread floor selected for release 6, draft only") and O9F ("Take 2 selected for release 6, draft only"). Nine take or version rows were added: the eight takes on main that have no parts row, and the plaque's mended bytes. His files land with Landing 21.
+
+4. THE NINE AND THE TWELVE. The addendum and painter_cd's table (34 rows: K01 to K31 and the three names) lay the report's nine K beside the cutter's twelve, each in its own words. Neither hand settles it and root does not. painter_cd: "Leave the 9-vs-12 disagreement and any actual composed reads unresolved." The reads are on your lays (your Mail 22, point 4).
+
+5. THE FULL REPORT. painter_ab handed in the final report as of landing 19 (draft 22) and the Path To Done (142 rows: Brandon 126, cutter 9, yours 7) at 3:54 AM MT, with pass 16 joined and the eight takes shown as not binned. Root's own check: 0 bins differ from the landed table and his counts equal root's. One fault, a file count: his line on Mend 3 says 10 files where main holds 9 (the plan names the plaque twice, as the picture replaced and as the one that replaces it). He mends that line now (PAB-REDRAW-43, received 4:00 AM MT, due 4:20 AM MT). It lands as Landing 21 with pass 16, and I mail you the commit.
+
+6. The report on Phase 24 follows as Mail 42.
+
+I hold nothing for you.

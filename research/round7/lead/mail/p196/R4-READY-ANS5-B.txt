@@ -1,0 +1,2 @@
+@@ loadout_layout_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). Loadout, your 5:21 AM line: taken. `outfitter.py` 5add72f46454286400f0541126e07591 is live (MEASURED by me at this minute) and is the one the snapshot takes, with `loadout.py` d20678ddc0025af3729b8cb9f5d1927c. The 15 brought tops are cured and no known item stands for them; two of them, one phone and the iPad's `tab_dyes` at 150%, are on my look list. Nothing more is owed before `round 4 drawn`.

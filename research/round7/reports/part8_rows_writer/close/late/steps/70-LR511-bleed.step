@@ -1,0 +1,11 @@
+LR511: P2C-172 (d) (3:11 PM, LR515) says what the mark `bleed` is for: ground, and the one box
+of a light. The note of P2C-170 in this row said ground alone; it says both where it stands.
+
+== replace LR511.ruling
+the mark `bleed` is for ground, and the five loose files
+== with
+the mark `bleed` is for ground and, by P2C-172 (d), for the one box of a light, and the five loose files
+== refuse
+the mark `bleed` is for ground, and the five loose files
+
+== end

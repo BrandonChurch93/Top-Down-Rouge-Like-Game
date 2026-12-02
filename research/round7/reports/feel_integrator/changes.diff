@@ -1,0 +1,303 @@
+diff -ru /tmp/feel_integrator/base/game-plan/BALANCE-feel.md /tmp/feel_integrator/work/game-plan/BALANCE-feel.md
+--- /tmp/feel_integrator/base/game-plan/BALANCE-feel.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/feel_integrator/work/game-plan/BALANCE-feel.md	2026-12-01 01:29:46.922636021 +0000
+@@ -104,7 +104,7 @@
+ 
+ Regular enemies (`ENEMIES-behaviours.md`) cannot start a Bolt, Ram, Dive, or Erupt tell while off screen (and must wait `arrival_grace_s = 0.40 s` after entering view). Only bosses, lords, and authored cross-screen events (Stampede, Crow Sweep) can originate off screen, and every off-screen attack MUST paint an always-on HUD-safe attack-entry chevron plus its lane/line danger mark for the full tell duration.
+ 
+-Scope limit (`LR90`): the table below models a **centred full-speed scenario** (`4.0 L/s` rider at HUD-clear centre, zero camera lead, zero crowd slowdown, zero wall pinning), NOT an absolute worst case. Distance used is `min(shortest_half_axis, max_travel_L)` whenever an attack has a finite travel cap (`3.2 L` Regular Ram, `4.8 L` Giant Ram, `5.0 L` Skirmisher Bolt and Lord Vane Last Gate). Because an enemy or boss can also attack at point-blank range or while the camera is leading away (`-1.00 L` rear sightline), `check_feel.py` verifies the tighter zero-distance condition **`tell_s >= dodge_need_from_rest`**, where `dodge_need_from_rest = (lane_width / 2 + rider_hurt_radius_L 0.32 + clearance_pad 0.15) / 4.0 + 0.30 s margin + rider_accel_s 0.08 s`.
++Scope limit (`LR90`): the table below models a **centred full-speed scenario** (`4.0 L/s` rider at HUD-clear centre, zero camera lead, zero crowd slowdown, zero wall pinning), NOT an absolute worst case. Distance used is `min(shortest_half_axis, max_travel_L)` whenever an attack has a finite travel cap (`3.2 L` Regular Ram, `4.8 L` Giant Ram, `5.0 L` Skirmisher Bolt and Lord Vane Last Gate). Because an enemy or boss can also attack at point-blank range or while the camera is leading away (`-1.00 L` rear sightline), `check_feel.py` verifies the tighter zero-distance condition **`tell_s >= dodge_need_from_rest`**, where `dodge_need_from_rest = (lane_width / 2 + rider_hurt_radius_L 0.32 + clearance_pad 0.15) / 4.0 + 0.30 s margin + rider_accel_s 0.08 s`. The ride out this measures ends at the painted edge of the mark, the card's shape grown by `mark_paint_outset_L` (`0.32 + 0.15 = 0.47 L`, Knight circles below), so floor shown clear is floor the game counts as clear (LR333 point 4).
+ 
+ | Attack / speed class (max travel cap) | Speed (L/s) | Tell (s) | Need from rest (s) | Computer 16:9 (5.94 L) | iPad 4:3 (6.94 L) | Upright phone (6.11 L) | Sideways phone (5.26 L) | Cue rule (`LR83`) |
+ |---|---|---|---|---|---|---|---|---|
+@@ -120,7 +120,7 @@
+ | Marksman Fan Volley (`40 L/s` bolt) | 40.00 | 0.90 | 0.53 | 1.05 s (tell PASS) | 1.07 s (tell PASS) | 1.05 s (tell PASS) | 1.03 s (tell PASS) | Always-on chevron |
+ | Marksman Bolt Wall (`30 L/s` bolt) | 30.00 | 1.20 | 0.53 | 1.40 s (tell PASS) | 1.43 s (tell PASS) | 1.40 s (tell PASS) | 1.38 s (tell PASS) | Always-on chevron |
+ 
+-Every telegraphed attack above passes `tell_s >= dodge_need_from_rest` even at zero travel distance (smallest spare tell margin is `+0.23 s` on Skirmisher Single Bolt `0.75 s` vs `0.52 s` needed from rest, provided the ground danger mark and always-on entry chevron appear on frame 1 of the tell). Under crowd slowdown (`rider_small_crowd_floor = 0.75`, `3.0 L/s`) or Heavy flank slide (`2.2 L/s`), dodge time grows and actual in-play survival must still be playtested (`UNKNOWN` until playtested).
++Every telegraphed attack above passes `tell_s >= dodge_need_from_rest` even at zero travel distance (smallest spare tell margin is `+0.23 s` on Skirmisher Single Bolt `0.75 s` vs `0.52 s` needed from rest, provided the warning appears on frame 1 of the tell: the wind-up's first key and its sound for a regular's close strike or shot, which has no ground mark (LR467 (2)), and the ground danger mark with the always-on entry chevron where LR467 (1) gives a mark; no tell time, margin or result in this table moves (LR467 (3))). Under crowd slowdown (`rider_small_crowd_floor = 0.75`, `3.0 L/s`) or Heavy flank slide (`2.2 L/s`), dodge time grows and actual in-play survival must still be playtested (`UNKNOWN` until playtested).
+ 
+ Off-screen edge markers split (`LR83`; `GAME-PLAN-settings.md` owns this split, mirrored here):
+ 
+@@ -183,14 +183,30 @@
+ 
+ ### Knight circles and pickups
+ 
+-Read by eye on the `UI2-1` play-art crop (`STATED`, horse torso core `122 x 105 px` = `0.64 x 0.55 L` at `190 px/L`), the rider's hurt circle sits tightly inside the horse's chest and rider's waist while forgiving hooves, muzzle, tail, and lance tip.
++(Read with LR333 of Nov 30, 2026: one ground plane. Every circle of every body is centred on that body's ground pivot, the middle of its contact shadow; for the rider that is the hurt circle (`0.32 L`) and the body circle (`0.36 L`) alike. The words `sits tightly inside the horse's chest` in this line describe the circle's size, not its place (LR333 point 1, `PROPOSAL` of Project Planner).) Read by eye on the `UI2-1` play-art crop (`STATED`, horse torso core `122 x 105 px` = `0.64 x 0.55 L` at `190 px/L`), the rider's hurt circle sits tightly inside the horse's chest and rider's waist while forgiving hooves, muzzle, tail, and lance tip.
+ 
+ - `rider_hurt_radius_L = 0.32 L` (`STATED` in `ENEMIES-behaviours.md`): used for all enemy damage hits, projectiles, danger marks, and ordinary enemy body-touch checks.
+-- `rider_body_radius_L = 0.36 L` (`PROPOSAL`, agreed with the behaviours designer): used for solid wall, prop, Sand Ridge, and soft crowd push-through collision. Verified against `EscapeGap = 1.25 L` and `ClearancePad = 0.15 L`: `2 * (0.36 + 0.15) = 1.02 L < 1.25 L`, leaving clean corridor clearance.
++- `mark_paint_outset_L = 0.47 L` (derived; `PROPOSAL` of Project Planner, LR333 point 3): `rider_hurt_radius_L + ClearancePad` = `0.32 + 0.15 = 0.47 L` (`45.3 px` at `96.4 px` per L). Every floor mark that can hurt the rider is painted as the card's shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners). The dark outer edge and the pale inner edge are painted inward from that outline, as `GAME-PLAN-settings.md` (Danger marks in colour) says. Holes and safe wedges shrink by the same amount. Clipping at walls is done after growing.
++- Why that number (LR333 point 4, `PROPOSAL` of Project Planner): a hit can then land only with the rider's ground pivot at least `0.15 L` (`14.5 px`) inside the painted edge, deeper than the `12 px` at which every ladder answer said hurt (the ladder sheet read for LR333). The painted edge is also exactly the line the way-out check and the dodge check already use, so floor shown clear is floor the game counts as clear. `ClearancePad` may not be set below `0.125 L` (`12 px`, the ladder's figure); a check line in `check_feel.py` says so.
++- `rider_body_radius_L = 0.36 L` (`PROPOSAL`, agreed with the behaviours designer): used for solid wall, prop, Sand Ridge, and soft crowd push-through collision. Verified against `way_out_clear_L = 1.16 L` (LR458, the least width between two solids) and `ClearancePad = 0.15 L`: `2 * (0.36 + 0.15) = 1.02 L < 1.16 L`, leaving clean corridor clearance.
+ - `pickup_reach_L = 1.5 L` (`STATED` in `BALANCE.md`): magnet radius at which XP gems and gold coins start flying toward the mount.
+ - `pickup_collect_radius_L = 0.40 L` (`PROPOSAL`, synced with `BALANCE-build.md`): touch/absorb radius for pulled XP/coins and direct floor pickups (food, chests, magnet orb, bomb).
+ - `pickup_pull_speed_L_s = 10.0 L/s` (`PROPOSAL`, accelerating to `16.0 L/s` after `0.25 s` of flight): always overtakes a `4.8 L/s` max-speed knight so magnetized gems never orbit behind him.
+ 
++### The shot in flight (PROPOSAL of Project Planner, start values; LR333 point 7, LR474 (8))
++
++Shots in flight are drawn lifted above their ground shadow by `shot_flight_height_L`, start value `0.38 L` (LR333 point 7). A drawn shot then meets the drawn body when the ground circles meet. The shadow marks the ground point. One look for every enemy missile that can hurt while it flies (Single Bolt, Fan Shot, Acid Glob, the Cantor's bolt, Shatter Shards, boss and lord bolts), LR474 (8):
++
++- **Shadow** (LR474 (8) point 1): on the centre of the collision disk, as wide as the disk and half as tall (`shot_shadow_w_share = 1.0`, `shot_shadow_h_share = 0.5`: 0.22 by 0.11 L for a bolt, 0.18 by 0.09 L for a shard). Colour the plan's contact-shadow colour `#101112`, strength `shot_shadow_alpha = 0.45`, soft edge `shot_shadow_feather_L = 0.02 L`. Side to side, the shadow is what can hit.
++- **Two lines round the painted missile, laid by code, never painted** (LR474 (8) point 2): outside, a dark rim `shot_rim_dark_L = 0.031 L` (3 px at 96.4 px per L; never under 2 px on any device) in the palette's rim colour; just inside it, a bright line `shot_rim_bright_L = 0.021 L` (2 px) in the palette's bright colour. Both lie outside the missile's own outline and both follow `danger_mark_palette`. The painted missile itself carries no danger colour. With `highlight_enemy_attacks` on, the dark rim doubles to `0.062 L`, as a mark's does.
++- **Tail** (LR474 (8) point 3): `shot_tail_len_L = 0.45 L` behind the missile, in the palette's core colour, strength `shot_tail_alpha = 0.60` at the missile falling to nothing, as wide as the missile at its start and a third of that at its end, no rim. Nothing in the shot pulses or flashes.
++- **The hit is never bigger than the picture** (LR474 (8) point 4): with the collision disk lifted to the flight height, every point of it lies within `shot_fit_tolerance_L = 0.04 L` of a drawn pixel of the shot (missile or lines). The disk sits under the middle of the missile, and a painted missile is at most `shot_body_max_len_L = 0.50 L` long, so its tip leads the disk by `0.14 L` at most.
++- **Leaving the weapon** (LR474 (8) point 5): the shot appears at the painted muzzle of the S1 key, over the weapon's ground point, and its height eases to the flight height within its first `shot_settle_L = 0.50 L` of travel. A shot born on the floor (a shard) starts at height 0 and rises the same way. At the end of its travel the picture may outlive the disk by a fade of `0.10 s`; the disk never outlives the picture.
++- **Order of drawing** (LR474 (8) point 6): the shadow is drawn with the other contact shadows, over floor and ground marks. The missile, its lines and its tail are drawn above every body and every weapon effect, under the HUD only. It is not sorted behind a body or a prop: a shot that can hurt is never hidden.
++- **The player's own effects give way** (LR474 (8) point 7): within `shot_clear_radius_L = 0.45 L` of the drawn missile, the weapons listed for `effect_in_mark_alpha` (`BALANCE-weapons.md`) draw at that share (`0.40`), as they do inside a mark. `vfx_brightness_pct` and `graphics_quality` never dim or thin a shot.
++- **An elite's, giant's, boss's or lord's shot** (LR474 (8) point 8): wears the same look and keeps its line; the line still fades from the tail of the projectile as it travels, as the card says.
++- Whether a shot is seen in flight on a phone is `UNKNOWN` until the first build (LR467 (9) point 3).
++
+ ### Mounted rider edge and contact shadow
+ 
+ **PROPOSAL, approved direction from the Nov 29 Round 5 recommendations; sizes below are new start values.** Give every ridden mount and knight the same non-emissive, neutral outline and soft ground shadow, composited in code on all eight lands before the combat render. Keep the alpha cut-out clean; neither layer changes collision, armour colours, mutations, danger marks or enemy cues. Render floor, contact shadow, mounted rig with outline, then the separate gameplay visuals in their existing draw order. Keep the shadow on the rider's ground pivot, not the lowest animated hoof; the body root is the one used by the rider circles. Do not cast shadow or outline from cape/mutation effects independently.
+@@ -286,7 +302,7 @@
+ 
+ - **Open Field** (levels 1, 2, 4, 7, 10): seamless endless tiling in X and Y. Note that every land's level 10 Lord fight is an Open Field, so a Lord's `8 L` ring never collides with a map wall.
+ - **Walled Courtyard** (levels 3, 6, 9): closed square of clear interior width `courtyard_size_L = 36.0 L` (`1,296 L^2`, `4x` the visible screen area, `9.0 s` to ride wall-to-wall at `4.0 L/s`), with interior walls at `x = +/- 18.0 L` and `y = +/- 18.0 L` around player start `(0, 0)`. Verified in `check_feel.py`: fits `6 L` boss (`23.2 L` spare) and `9 L` Runner (`17.2 L` spare) rings with full room for `boss_arena_slide_keep_inside_L = 2.0 L`.
+-- **Pinned Walled Courtyard pillar layout (`LR91`)**: every Walled Courtyard level places exactly `courtyard_pillar_count = 8` pillars using the named **`Small solid`** size class (`prop_small_radius_L = 0.55 L`, diameter `1.10 L`; collider flags `blocks_ground_bodies = true`, `blocks_flyers = false`, `blocks_shots_and_marks = false`), arranged symmetrically in two diagonal rings measured in `L` from centre `(0, 0)`: inner 4 at `(-7.5, +7.5)`, `(+7.5, +7.5)`, `(+7.5, -7.5)`, `(-7.5, -7.5)` and outer 4 at `(-12.5, +12.5)`, `(+12.5, +12.5)`, `(+12.5, -12.5)`, `(-12.5, -12.5)`. Verified programmatically by `check_feel.py`: nearest pillar edge to player start `(0, 0)` is `10.06 L` (`>= prop_start_clear_L = 5.0 L`); nearest pillar edge to any of the four `2.0 L` perimeter gates (`G1` to `G4`) is `11.80 L` (`>= prop_min_gap_L = 3.5 L`, leaving `13.9 L` clear axial lanes to all four gates); minimum pairwise pillar-to-pillar gap is `5.97 L` (`>= 3.5 L`); minimum pillar-to-wall gap is `4.95 L` (`>= 3.5 L`); and every corridor around every pillar (`>= 4.95 L`) exceeds `boss_safe_gap_L (1.50 L) + 2 * (rider_body_radius_L 0.36 L + 0.15 L) = 2.52 L`, guaranteeing LR29 safe way-out clearance on every side.
++- **Pinned Walled Courtyard pillar layout (`LR91`)**: every Walled Courtyard level places exactly `courtyard_pillar_count = 8` pillars using the named **`Small solid`** size class (`prop_small_radius_L = 0.55 L`, diameter `1.10 L`; collider flags `blocks_ground_bodies = true`, `blocks_flyers = false`, `blocks_shots_and_marks = false`), arranged symmetrically in two diagonal rings measured in `L` from centre `(0, 0)`: inner 4 at `(-7.5, +7.5)`, `(+7.5, +7.5)`, `(+7.5, -7.5)`, `(-7.5, -7.5)` and outer 4 at `(-12.5, +12.5)`, `(+12.5, +12.5)`, `(+12.5, -12.5)`, `(-12.5, -12.5)`. Verified programmatically by `check_feel.py`: nearest pillar edge to player start `(0, 0)` is `10.06 L` (`>= prop_start_clear_L = 5.0 L`); nearest pillar edge to any of the four `2.0 L` perimeter gates (`G1` to `G4`) is `11.80 L` (`>= prop_min_gap_L = 3.5 L`, leaving `13.9 L` clear axial lanes to all four gates); minimum pairwise pillar-to-pillar gap is `5.97 L` (`>= 3.5 L`); minimum pillar-to-wall gap is `4.95 L` (`>= 3.5 L`); and every corridor around every pillar (`>= 4.95 L`) exceeds `boss_safe_gap_L (2.10 L) + 2 * (rider_body_radius_L 0.36 L + 0.15 L) = 3.12 L` (LR458, LR471 (10) point 6), guaranteeing LR29 safe way-out clearance on every side.
+ - **Bridge** (levels 5, 8): endless along X, walled top and bottom at clear interior width `bridge_width_L = 22.0 L`. Verified in `check_feel.py`: fits a `6 L` boss ring (`12.8 L` outer, `9.2 L` spare), an `8 L` lord ring (`16.8 L` outer, `5.2 L` spare), and a `9 L` Runner ring (`18.8 L` outer, `3.2 L` spare, satisfying LR29 so no boss ring can ever fail placement on a Bridge).
+ - **Authored NPC escape gates (`LR71`)**: Walled Courtyard and Bridge place permanent NPC-only barred perimeter gates (`escape_gate_width_L = 2.0 L`, distinct from temporary Runner ring gates; solid to the knight and ordinary enemies, passable only by an escaping Plunderer once its chase timer ends). Walled Courtyard places `courtyard_escape_gate_count = 4` gates centred on its four walls (IDs `G1` North at `(0, +18)`, `G2` East at `(+18, 0)`, `G3` South at `(0, -18)`, `G4` West at `(-18, 0)`); Bridge places side-wall gates every `bridge_escape_gate_spacing_L = 24.0 L` along both parapets, staggered `12.0 L` between top and bottom walls so a reachable gate away from the knight always lies nearby. Every gate keeps at least `prop_min_gap_L = 3.5 L` clear of interior pillars and props.
+ - XP gem merging (`GAME-PLAN-systems.md` section 3, `### Pickups`) runs on all three map shapes.
+@@ -305,7 +321,7 @@
+ Prop placement rules (`PROPOSAL`):
+ 
+ - Density: `prop_density_per_100L2 = 0.70` solid props per `100 L^2` on Open Field (`~2.3` solid props visible at once), `0.40` per `100 L^2` on Bridge (placed near rails so the central lane stays wide), and the pinned `courtyard_pillar_count = 8` `Small solid` pillars at `(+-7.5, +-7.5)` and `(+-12.5, +-12.5)` on Walled Courtyard (`LR91`).
+-- Minimum clear gap between any two solid props (or between any solid prop and a map wall): `prop_min_gap_L = 3.5 L` (more than `2x` `boss_safe_gap_L = 1.5 L`, nearly `3x` `EscapeGap = 1.25 L`, and wider than a Giant's `1.20 L` body), guaranteeing no dead-end pockets and ensuring no `1.5 L` safe gap is ever blocked on both sides.
++- Minimum clear gap between any two solid props (or between any solid prop and a map wall): `prop_min_gap_L = 3.5 L` (more than `boss_safe_gap_L = 2.1 L` with the rider's body and pad on each side, `3.12 L`, and wider than a Giant's `1.20 L` body), guaranteeing no dead-end pockets and ensuring no `2.1 L` safe gap is ever blocked on both sides (LR458, LR471 (10) point 7).
+ - Clear start radius: `prop_start_clear_L = 5.0 L` around the knight's spawn point contains zero solid props.
+ - Boss ring interaction (`LR71`): pillars and solid props stay in place when a boss ring forms. Every interior prop (Small, Medium, and Long) uses the same collider flags (`blocks_ground_bodies = true`, `blocks_flyers = false`, `blocks_shots_and_marks = false`): they stop ground bodies only (the knight, ground enemies, and bosses) and never block shots, danger marks, player weapons, or flyers. A Breaker boss whose charge hits a pillar is stunned just as on the ring wall, and boss way-out checks treat pillars as solid so an attack's only safe gap never hides behind one.
+ 
+@@ -325,7 +341,7 @@
+ |---|---|---|---|
+ | PR7-1 | Spiral-carved standing stone | 0.85 × 0.53 art for the scenery cut-out | PROPOSAL body: 0.85 knight long; retain Round 5 README's SC7 nominal length. STATED card: LA7 `Briar Boggart (Breaker)` / Standing Stone sets 1.50 across for the separate PR18-1 boss obstacle, not this scenery cut-out. |
+ | PR7-2 | Glowing toadstool cluster | 0.45 × 0.35 art | PROPOSAL body: 0.45 knight long; retain the Round 5 README's SC7 nominal length; keep below the size of the mobile Sapper. |
+-| PR7-3 | Vine arch | 1.00 clear opening; 1.30 × 1.20 art envelope | STATED card: LA7 `Lantern Courtier (Marksman)` / Follow Her Through gives 0.50 mouth radius; PROPOSAL body/kit silhouette: scenery arch art frames that opening but is not a portal. |
++| PR7-3 | Vine arch | 1.00 clear opening; 1.30 × 1.20 art envelope | STATED card: LA7 `Lantern Courtier (Marksman)` / Follow Her Through gives 0.50 mouth radius; PROPOSAL body/kit silhouette: scenery arch art frames that opening but is not a portal. No collider; the knight enters by coming within 0.50 L of its centre (the card's mouth radius). (LR471 (10) point 10) |
+ | PR7-4 | Lily pool edge | 2.00 × 1.20 | PROPOSAL body: two knight lengths along the edge; LA7 floor reference, not an attack shape. |
+ | PR7-5 | Silver-barked root | 2.00 × 0.90 | PROPOSAL body: two knight lengths on the root's long axis; LA7 floor reference. |
+ | PR7-6 | Bluebell and moss decals | 0.50 × 0.45 art | PROPOSAL body: half a knight long; retain the Round 5 README's SC7 nominal decal length. |
+@@ -364,7 +380,7 @@
+ | PR19-4 | Horse-Thief stretched shadow | 3.00 long × 1.00 max across; last 1.00 L is the head | STATED card: LA7 `Hob Horse-Thief (Runner)` / Pin the Shadow gives 3.00 straight stretch and last 1.00 as disc; 1.00 D derived from disc along that axis. The glints are neutral and the centre is the pin test. Form (LR291): a soft cast shadow, plum-charcoal, no solid black; the last 1.00 L is the shadow of the Hob's own head and ears, a tone darker than the stretch, with three to five separated silver glints on its edge that never join into a rim. |
+ | PR20-1 | Dawn Compass floor inlay | 7.00 D on ring centreline; each star centred on that line | STATED card: LA8 `The arena floor` opening, radius 3.50 L and four compass stars. PROPOSAL: 0.05 line and 0.25 D stars, same visual sizes as PR8-6. Do not use the wider bodied arena wall as the inlay. |
+ | PR20-2 | Loose drum and its neutral roll line | 1.00 × 0.70 drum; roll line 4.00 long on the reference picture × 0.08 visual stroke, at a right angle to the axle | STATED card: LA8 `Gold-Seam Titan (Breaker)` / Loose Drum; LR208. 4.00 is an example, not a cap on travel. |
+-| PR20-3 | Four-gap Quake band | 0.60 radial thickness, travelling from 1.00 to 6.00, clipped at the ring wall; four 40-degree gaps centred on the compass points | STATED card: LA8 `Gold-Seam Titan (Breaker)` / Quake Stomp overrides the gaps; kit B3 Quake Stomp gives wave thickness, travel and wall clipping. Tell shows the full swept path; only the travelling band hurts. |
++| PR20-3 | Four-gap Quake band | 0.60 radial thickness, travelling from 1.00 to 6.00, clipped at the ring wall; four 40-degree gaps centred on the compass points; a gap counts from 3.07 L from its feet (LR471 (9) point 5) | STATED card: LA8 `Gold-Seam Titan (Breaker)` / Quake Stomp overrides the gaps; kit B3 Quake Stomp gives wave thickness, travel and wall clipping. Tell shows the full swept path; only the travelling band hurts. |
+ | PR20-4 | Compass bearing glints on the halo | 1.85 D art-envelope for whole halo; 0.22 × 0.22 art per glint; eight bearings 45 degrees apart | PROPOSAL body: 1 boss length across halo, 12% for glint; STATED card: LA8 `Arbiter of Rays (Marksman)` / Fixed Angles gives eight bearings. 0.45 L rider tolerance does not size the halo. |
+ | PR20-6 | Watch hand line | 12.00 long × 0.08 visual stroke; measure axis between ring contacts, not end glow | STATED card: LA8 `Seraph of the Long Watch (Skylord)` / Keep the Head, wall-to-wall diameter; STATED kit: `The arena ring` section 1, 6.00 radius. PROPOSAL body: stroke about 4% of boss body. Do not inherit PR9-2's drawn scale. Form (LR291): one inlaid hand through the centre, wall to wall, no orb and no end glow. |
+ | PR21-2 | Guard square posts and shield gap | 3.00 × 3.00 on square axes; six 0.25 D visual post glyphs, absent on open side | STATED card: LA8 `Hierarch of the Host (Warlord)` / Break the Square. PROPOSAL body: glyphs a quarter of a Heavy body; their size does not choose a guard type or size a shield. |
+@@ -451,6 +467,20 @@
+ | `reduce_motion` | auto | flag | Reads OS Reduce Motion on frame 1; disables shake, lead, swoops, squash-flip | No |
+ | `rider_hurt_radius_L` | 0.32 | L | Knight damage and enemy-touch circle (`STATED` in behaviours) | No |
+ | `rider_body_radius_L` | 0.36 | L | Knight wall, prop, and soft crowd collision circle | No |
++| `mark_paint_outset_L` | 0.47 | L | Derived, `rider_hurt_radius_L` + `ClearancePad`: every floor mark that can hurt the rider is painted as the card's shape grown outward by this (LR333 point 3) | No |
++| `shot_flight_height_L` | 0.38 | L | Height at which a shot in flight is drawn above its ground shadow (LR333 point 7) | No |
++| `shot_shadow_w_share` | 1.0 | ratio | Width of a shot's ground shadow as a share of its collision disk (LR474 (8) point 1) | No |
++| `shot_shadow_h_share` | 0.5 | ratio | Height of a shot's ground shadow as a share of its collision disk (LR474 (8) point 1) | No |
++| `shot_shadow_alpha` | 0.45 | ratio | Strength of a shot's ground shadow, colour `#101112` (LR474 (8) point 1) | No |
++| `shot_shadow_feather_L` | 0.02 | L | Soft edge of a shot's ground shadow (LR474 (8) point 1) | No |
++| `shot_rim_dark_L` | 0.031 | L | Dark rim laid by code round a painted missile, never under 2 px; doubles to 0.062 L with `highlight_enemy_attacks` on (LR474 (8) point 2) | No |
++| `shot_rim_bright_L` | 0.021 | L | Bright line laid by code just inside the dark rim (LR474 (8) point 2) | No |
++| `shot_tail_len_L` | 0.45 | L | Length of the tail behind a missile (LR474 (8) point 3) | No |
++| `shot_tail_alpha` | 0.60 | ratio | Strength of the tail at the missile, falling to nothing (LR474 (8) point 3) | No |
++| `shot_fit_tolerance_L` | 0.04 | L | Every point of the lifted collision disk lies within this of a drawn pixel of the shot (LR474 (8) point 4) | No |
++| `shot_body_max_len_L` | 0.50 | L | Longest painted missile (LR474 (8) point 4) | No |
++| `shot_settle_L` | 0.50 | L | Travel within which a shot's height eases to the flight height (LR474 (8) point 5) | No |
++| `shot_clear_radius_L` | 0.45 | L | Round a drawn missile the listed weapons draw at `effect_in_mark_alpha` (LR474 (8) point 7) | No |
+ | `pickup_reach_L` | 1.5 | L | Magnet pull radius for XP and gold (`STATED` in `BALANCE.md`) | No |
+ | `pickup_collect_radius_L` | 0.40 | L | Touch/absorb radius for pickups (`BALANCE-build.md` join) | No |
+ | `pickup_pull_speed_L_s` | 10.0 | L/s | Initial fly-in speed of magnetized pickups (ramps to 16.0 L/s) | No |
+@@ -533,7 +563,7 @@
+ | Screen zoom rule | Targets `16:10` aspect ratio on PC with pillarboxing ([PCGamingWiki](https://www.pcgamingwiki.com/wiki/Vampire_Survivors)); mobile scales portrait/landscape (`UNKNOWN` exact L count; [Patch 1.10](https://vampire.survivors.wiki/w/Updates/Patch_1.10:_Laborratory)) | Portrait only; close camera for readable crowds (`UNKNOWN` exact L count; [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)) | Equal visible area `view_area_L2 = 324 L^2` (clamped aspect `0.42` to `2.35`) | Keeps enemy density identical on all four shapes while giving upright phone `12.23 L` width and big `165x91 px` knight sprites |
+ | Boss ring framing | No fixed boss-ring camera zoom (bosses fight in open/stage camera; `STATED` at [Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/)) | Bounded boss box fits inside portrait width (`UNKNOWN` exact zoom rule) | `boss_camera_fit = on` up to `1.25x` on landscape/iPad; `1.00x` with edge markers on upright phone | Fits `6 L` boss ring completely on computer/iPad/sideways phone while keeping D4 large figures on upright phone |
+ | Camera centering and lead | Fixed player-centred camera ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)) | Camera centred near hero in portrait ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)) | Slight vertical offset (`0.54` landscape, `0.47` upright phone) plus `0.25 s` velocity lead capped at `1.20 L` (disabled in boss fit / Reduce motion) | Clears the top HUD and upright phone thumb zone and grants `+1.0 L` forward sightline without starving rear warning |
+-| Body and hurt circles | Fixed circle player collision ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)); exact enemy radii `UNKNOWN` | `UNKNOWN` | Tiered body (`0.20` to `0.72 L`) and larger weapon hurt (`0.24` to `0.90 L`) circles; knight `0.32 L` hurt / `0.36 L` body (peer precedent: Brotato tiered circles at [Game Design Lab Brotato](https://teemo.dev/game-design/brotato/systems/world-arena-and-units-reference/)) | Keeps feet/corridor collision tight against `1.25 L` safe routes while letting player weapons land generously on painted torsos |
++| Body and hurt circles | Fixed circle player collision ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)); exact enemy radii `UNKNOWN` | `UNKNOWN` | Tiered body (`0.20` to `0.72 L`) and larger weapon hurt (`0.24` to `0.90 L`) circles; knight `0.32 L` hurt / `0.36 L` body (peer precedent: Brotato tiered circles at [Game Design Lab Brotato](https://teemo.dev/game-design/brotato/systems/world-arena-and-units-reference/)) | Keeps feet/corridor collision tight against `1.16 L` clear routes (LR458) while letting player weapons land generously on painted torsos |
+ | Rider hit knockback | No player position knockback on hit; brief invulnerability grace only (`UNKNOWN` exact frame count) | `UNKNOWN` | `0.00 L` forced world push plus `0.18 L` / `0.12 s` visual flinch; full steering kept | Prevents dense crowds from shoving the rider into a boss lane or breaking `ENEMIES-behaviours.md` no-knock guarantees |
+ | Steering speed and turn | Instant fixed speed with no accel curve on PC; virtual stick (`Legacy`/`Default`) on mobile ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/); [VS Wiki Options](https://vampire.survivors.wiki/w/Options)) | One-thumb floating virtual joystick with adjustable sensitivity ([BulletHaven](https://bullethaven.com/mobile-reviews/survivor-io); [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); analog speed scaling `UNKNOWN` | Analog speed scaling on touch/gamepad (`0.25` to `1.00` by `85%` tilt), normalized 8-way on keyboard, instant turning, `0.08 s` accel / `0.06 s` stop | Combines micro-dodge precision inside boss rings with zero drift and instant directional responsiveness |
+ | Map shapes | Mix of open wrapping maps, horizontal/vertical corridors, and small bounded boss arena ([Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/)) | Open city stages ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); exact corridor/square sizes `UNKNOWN` | Three shapes per `GAME-PLAN-systems.md` section 9: Open Field (endless), Walled Courtyard (`36.0 L` square), Bridge (`22.0 L` wide endless corridor) | Gives visual and tactical variety across every 10-level land while guaranteeing every boss and `9 L` Runner ring fits cleanly |
+diff -ru /tmp/feel_integrator/base/game-plan/BALANCE-weapons.md /tmp/feel_integrator/work/game-plan/BALANCE-weapons.md
+--- /tmp/feel_integrator/base/game-plan/BALANCE-weapons.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/feel_integrator/work/game-plan/BALANCE-weapons.md	2026-12-01 01:29:46.922636021 +0000
+@@ -1207,7 +1207,7 @@
+ - Caps added: `w_snares_max_alive` 12, `w_runestones_max_alive` 12, `w_curse_max_threads` 6, `w_mire_max_pools` 8; Cinder Hatchets reach 12 and Doom Bell 16 for 0.18 s without a cap (estimates); every other weapon stays under 12.
+ - Enemy danger marks must stay readable over every weapon effect. These weapons draw large or bright shapes and must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, Storm Falcons (Storm Eagles' bolts), Censer, Saint's Ray, Plague Mire, and all six fusions.
+ - Brightness: every weapon effect's opacity is multiplied by the player's slider `vfx_brightness_pct` (owner `GAME-PLAN-settings.md`, LR86), then inside a mark by `effect_in_mark_alpha`.
+-- `effect_in_mark_alpha` = 0.40 (share): inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed.
++- `effect_in_mark_alpha` = 0.40 (share): inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. Within `shot_clear_radius_L` (`BALANCE-feel.md`) of a drawn enemy missile the listed weapons draw at this share too, as they do inside a mark (LR474 (8) point 7).
+ - `weapon_ground_alpha_max` = 0.35 (share): ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads.
+ - `weapon_mark_colour_rule` = never the danger colour (rule): no weapon effect uses the enemy danger mark colour or its dark outer border (`BALANCE-feel.md`, `danger_border_min_pt`).
+ 
+@@ -1330,7 +1330,7 @@
+ | `w_mire_max_pools` | 8 | count | the oldest pool closes when a new one would pass this. |
+ | `w_mire_join_evolved` | touching pools draw one outline | rule | joining is a look only; ticks stay per pool. |
+ | `fusion_budget_share` | 0.75 | share | a fusion's budget is this share of the sum of both parents' evolved budgets, on one target, crowd and boss (agreed with the balance modeller). It is less than two evolved weapons because it frees a slot. |
+-| `effect_in_mark_alpha` | 0.40 | share | inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. |
++| `effect_in_mark_alpha` | 0.40 | share | inside an enemy danger mark, the listed weapons draw at this share of their opacity (after `vfx_brightness_pct`); the mark itself is never dimmed. Within `shot_clear_radius_L` (`BALANCE-feel.md`) of a drawn enemy missile the listed weapons draw at this share too, as they do inside a mark (LR474 (8) point 7). |
+ | `weapon_ground_alpha_max` | 0.35 | share | ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads. |
+ | `weapon_mark_colour_rule` | never the danger colour | rule | no weapon effect uses the enemy danger mark colour or its dark outer border (`BALANCE-feel.md`, `danger_border_min_pt`). |
+ | `w_greatsword_windup_s` | 0.12 | s | greatsword: time from attack start to the first live frame |
+diff -ru /tmp/feel_integrator/base/game-plan/BALANCE.md /tmp/feel_integrator/work/game-plan/BALANCE.md
+--- /tmp/feel_integrator/base/game-plan/BALANCE.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/feel_integrator/work/game-plan/BALANCE.md	2026-12-01 01:29:46.922636021 +0000
+@@ -326,7 +326,7 @@
+ | Gold runner (Plunderer or loot runner) | 2:15 and 8:00 in 10 minute levels; 3:00, 8:30 and 11:15 in the lord level | | an edge glint, gold not danger red | 1 | `ev_gold_runner_times_s`, `gold_runner_escape_s` = 20 |
+ 
+ - No two events within 20 s of each other (`ev_min_gap_s`). No event in the 20 s before a boss warning (`ev_boss_clear_s`).
+-- Events use one separate event warning place, outside the behaviours file's `WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land). All active marks still count in its safe-path check.
++- Events use one separate event warning place, outside the behaviours file's `WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land). All active marks still count in its safe-path check. So does the hit shape of an unmarked authored strike (LR467 (3)).
+ - Event-only lessons (Crow Sweep in land 1 level 5, Plunderer on its first level) use the first eligible event time above, as the behaviours file asks.
+ - Mad Forest's Flower Wall ring at 5:00 and 10:00 is the model for the ring ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)); HoloCure's formations and Brotato's 1 s red-cross spawn warning are the models for the other events (`research/systems/enemy_spawn_researcher.md`) (D19).
+ 
+@@ -483,14 +483,14 @@
+ 
+ ## 10. The model
+ 
+-What it is: `game-plan/model/balance_model.py` simulates one rider in one level, one second at a time, many times with different random seeds. Each second the director adds enemies; the rider's build deals damage to them (crowd DPS limited by how many are near, single-target DPS on elites and bosses); enemies try to touch or hit the rider and he dodges a fixed share (contact 80%, marked attacks 85%, boss attacks 86%, lord attacks 88%); kills drop experience that gives cards; chests give ranks and gold; food heals. Cards are chosen by a simple rule (new weapons first, then ranks of weapons with their relic, then relics). Weapons are modelled by kind; the names the script prints are stand-ins, not the authored weapons. The campaign plays the 80 levels in order as the expected rider, spending 75% of gold earned before each attempt.
++What it is: `game-plan/model/balance_model.py` simulates one rider in one level, one second at a time, many times with different random seeds. Each second the director adds enemies; the rider's build deals damage to them (crowd DPS limited by how many are near, single-target DPS on elites and bosses); enemies try to touch or hit the rider and he dodges a fixed share (contact 80%, attacks with a tell 85%, whether a ground mark or a regular's wind-up alone gives the warning (LR467 (2)), boss attacks 86%, lord attacks 88%); kills drop experience that gives cards; chests give ranks and gold; food heals. Cards are chosen by a simple rule (new weapons first, then ranks of weapons with their relic, then relics). Weapons are modelled by kind; the names the script prints are stand-ins, not the authored weapons. The campaign plays the 80 levels in order as the expected rider, spending 75% of gold earned before each attempt.
+ 
+ What it is not: a game. It knows nothing about attack shapes, the ground, how a crowd moves, how readable a mark is, or how a person learns. A model is not play: what only real play can tell is UNKNOWN. That includes whether the game is fun, whether the dodge shares are right, how much better a real rider gets from land 1 to land 8, how a phone's smaller screen changes dodging, and whether a lord's fight feels fair. Every number here is a start for the play tests Brandon asked for.
+ 
+ ### What the model assumes (LR90)
+ 
+ - What the script reads: no file. Every setting is typed into the script's settings block by hand and printed back at the end of the output under Settings used. Section 11 lists the same values; the script does not read BALANCE.md, so a change in one must be typed into the other.
+-- Model assumptions, typed in by hand and UNKNOWN until play, in one place: the dodge shares (contact 80% `dodge_contact`, marked attacks 85% `dodge_tell`, boss attacks 86% `dodge_boss`, lord attacks 88% `dodge_lord`); each kind's share on a boss (single 1.0, line 1.0, sweep 0.9, burst 0.8, orbit 0.6, field 1.0, chain 0.7; section 3, LR82); the share of a fight a boss or lord is open (`open_time_share_boss` 0.18 and the lord shares by land); the land rule damage shares (section 5); the efficiencies (`crowd_eff` 0.7, `boss_eff` 0.8, `elite_eff` 0.55); the share of loot runners caught (`loot_catch_share` 0.7); the card choice rule and the 75% spend rule.
++- Model assumptions, typed in by hand and UNKNOWN until play, in one place: the dodge shares (contact 80% `dodge_contact`, attacks with a tell 85% `dodge_tell` (marked, or for a regular's close strike or shot warned by the wind-up alone, LR467 (2)), boss attacks 86% `dodge_boss`, lord attacks 88% `dodge_lord`); each kind's share on a boss (single 1.0, line 1.0, sweep 0.9, burst 0.8, orbit 0.6, field 1.0, chain 0.7; section 3, LR82); the share of a fight a boss or lord is open (`open_time_share_boss` 0.18 and the lord shares by land); the land rule damage shares (section 5); the efficiencies (`crowd_eff` 0.7, `boss_eff` 0.8, `elite_eff` 0.55); the share of loot runners caught (`loot_catch_share` 0.7); the card choice rule and the 75% spend rule.
+ - Per-caller damage is not in the model at all: every boss fight of a land is one pooled fight and every lord fight is its land's pooled lord fight, so any per-caller figure is UNKNOWN (LR89).
+ - MEASURED in this file means a figure the script computes from those rows, nothing more (LR90).
+ - What the model does not test: attack shapes, the ground, how a crowd moves, how readable a mark is, how a person learns, per-caller fight damage, Runner spill gold (section 11) and Runner escapes, and whether it is fun.
+@@ -975,7 +975,7 @@
+ | `loot_catch_share` | 0.7 | Model only: share of gold runners caught. |
+ | `ev_min_gap_s`, `ev_boss_clear_s` | 20, 20 | Spacing of events from each other and from a boss warning. |
+ | `contact_rate`, `crowd_ref` | 0.0016, 180 | Model only: touch attempts per alive enemy per second, rising with crowding. |
+-| `special_rate` | 0.0030 | Model only: marked attacks per special enemy per second. |
++| `special_rate` | 0.0030 | Model only: attacks with a tell per special enemy per second. A regular's close strike or shot has no ground mark and its wind-up is the warning, with the same tell length, so the rate does not move and the model needs no new run (LR467 (2), LR467 (3)). |
+ | `boss_attack_every_s`, `lord_attack_every_s`, `lord_attack_every_s_land8` | 3.0, 3.2, 2.85 | Model only: how often a boss or lord attack can land; lords quicken in even steps from land 1 to land 8 (LR40). |
+ | `dodge_contact`, `dodge_tell`, `dodge_boss`, `dodge_lord` | 0.80, 0.85, 0.86, 0.88 | Model only: the test rider's skill. |
+ | `food_every_s`, `food_heal` | 70, 30 | Food pickups. |
+@@ -1028,6 +1028,7 @@
+ | `open_time_share_boss`, `open_time_share_lord` | 0.18; 0.133, 0.110, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074 by land | Model only: share of a fight the boss or lord is open. The lord shares are the lords file's averages over its three phases; the boss share is a model assumption (UNKNOWN until the bosses file reports it). |
+ | `bombardier.self_blast_share` | 0.06 | Share of its health a Bombardier loses to its own blast (not modelled). |
+ | `warlord.banner_guard_share` | 0.35 | Damage guards near the Warlord's banner do not take (not modelled). |
++| `warlord.muster.gap_offset_L` | 2.5 | Bosses file: how far along the Muster Line's row the centre of its gap lies from the rider's ground point at lock; 0 gives the card as it stood (LR471 (5)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `boss_kill_proc_every_share`, `boss_crowd_count` | 0.04, 5 | The bosses file's other two D14 rules, as numbers (not modelled). A chain or bounce weapon on a lone target follows each weapon's `lone_return_total_share` in `BALANCE-weapons.md` (LR78); `boss_chain_rehit_share` is removed. |
+ | `lord_hit_grace_s` | 0.75 | The lords file's own hit grace. Mirror: the owner is `ENEMIES-lords.md`, and the value matches it. |
+ | `lord_phases` | 3 | Lord phases (LR41); the gates are the lords file's `lord_three_phase_gate_first_share` and `lord_three_phase_gate_second_share`. |
+@@ -1057,6 +1058,7 @@
+ | `victory_settle_s` | 1.2 | The fly-in of the last gems and coins before Victory shows (the exact rules' F4). |
+ | `export_code_format` | `DK1.<payload>.<check>` | Not a number: the exact rules' H8 owns it (base64url UTF-8 JSON without padding, CRC32C check); listed so every file has one name. Mirror: the owner is `GAME-PLAN-settings.md` and the exact rules' H8, and the value matches it. |
+ | `show_mount_health_bar` | on | The thin health bar under the mount, on by default, with a switch (LR10). Mirror: the owner is `GAME-PLAN-settings.md`, and the value matches it. |
++| `mark_state` | `live` or `preview` | Not a number: the painter's name for how a danger mark is drawn. A preview is the later mark's outline alone, at the footprint it will have when live, drawn in separate dashes, with no wash, no solid edge and no front; a mark shown only as a preview does not close floor on an earlier beat (LR471 (2)). Listed so every file has one name (LR471 (14) point 4). Mirror: the owner is `GAME-PLAN-settings.md` (Danger marks in colour), and the value matches it. |
+ | Keeper of the Bestiary (roster count, no setting key) | 176 body IDs | Not a setting: the catalogue derives the count from the roster (80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords; LR65). Mirror: the owner is `GAME-PLAN-catalogue.md`, and the count matches it. |
+ | `boss_rest_by_land_s` | 0.80, 0.764, 0.729, 0.693, 0.657, 0.621, 0.586, 0.55 by land | Owner the bosses file (LR64): the rest between a boss's attacks, even steps. The model shortens its boss attack cycle (3.0 s in land 1) by the same amount. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `coin`, `pouch`, `purse` (coin sizes) | 1, 10, 50 | The only coin sizes, times the land factor; there is no 5 gold coin. There is no default Runner spill (LR91): each Runner card sets its own spill with `<runner>.spill.pouches` and `<runner>.spill.coins`, dropped each time the Runner loses a fifth of its health (`runner.spill_every_share`, owned by `ENEMIES-bosses.md`). The cards' values are in the appendix below. A card may change the mix, never `runner.trail_gold_cap` (LR63). The model does not count spilled Runner gold: it pays every boss, a Runner too, the same boss gold pile (`boss_gold_pile` 40 times the land factor), and adds 0 for spill, so the campaign gold totals leave out up to 120 gold times the land factor per Runner fight. |
+@@ -1067,6 +1069,7 @@
+ | `war_chest_odds` | 3 items 85%, 5 items 15% | A caught Runner's war chest: 3 or 5 items, never 1, plus `war_chest_gold` (LR66). |
+ | `runner.dread_chest` | 5 | Items in the stronger Runner's chest, always 5 (LR66). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `runner.trail_gold_cap` | 120 | Most gold a Runner fight can spill as coins, times the land factor. |
++| `runner.caltrop.spacing_L` | 1.2 | Bosses file: centre to centre between the five Landing rings of the Runner's Caltrop Spill, which touch rim to rim, a line 6.0 L long (LR471 (7) point 3). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `status_bleed_*`, `status_burn_*`, `status_chill_*`, `status_freeze_*`, `status_shock_*`, `status_smite_bonus`, `status_rot_*`, `snare_root_s` | no value here | Owner `BALANCE-build.md` (its status table and LR80): every status time, stack count, slow, bonus and root time is set there and only there (LR81). Per-rank root overrides are `w_snares_root_s` in `BALANCE-weapons.md`. The balance model does not use any of them: status damage sits inside each weapon's DPS budget. |
+ | Status and crowd control on elites | no value here | Pointer only: how long Chill, Freeze, push and root last on a named elite is the named elite row of the LR67 table in `BALANCE-build.md` (0.50 x duration there, under `boss_freeze_resistance`). This file sets no key of its own for it; the name `elite_cc_share` is retired here (LR81). The model does not use it. |
+ | `achievement_all_lines_count` | 6 | Lines at stage 3 in one run for All Six Ablaze (D42). This file owns it; `BALANCE-build.md` lists the same value. |
+@@ -1074,9 +1077,13 @@
+ | `bridge_width_L`, `courtyard_size_L` | 22.0, 36.0 | Owner `game-plan/BALANCE-feel.md`; mirrored here for the systems file. |
+ | `touch_stick_deadzone`, `gamepad_deadzone`, comfort defaults | `game-plan/BALANCE-feel.md` | Owner the feel file (and `GAME-PLAN-settings.md` for the switches); no value here. |
+ | `boss_entry_min_L`, `boss_reach_margin_s`, `boss_arena_slide_keep_inside_L` | 4, 0.3, 2 | Bosses file: entry distance, reach margin, arena slide (not modelled). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
++| `boss_safe_gap_L` | 2.1 | Bosses file: the least width of a way out between two danger marks, measured between the cards' shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
++| `EscapeGap` | 2.1 | The regulars' file's name for the same width, between two damage shapes (LR458, LR471 (10)). Not modelled. Mirror: the owner is `ENEMIES-behaviours.md`, and the value matches it. |
++| `way_out_solid_L` | 1.63 | The least width of a way out between a damage shape and a solid (a wall, a pillar, a ring wall, a body that blocks): 1.16 plus one 0.47 L paint outset (LR458, named by LR471 (10)). Not modelled. Mirror: `ENEMIES-bosses.md` and `ENEMIES-behaviours.md` state it, and the value matches them. |
++| `way_out_clear_L` | 1.16 | The least width of a way out between two solids, and the floor neither painted nor solid that each of the other widths leaves: wider than the rider's own picture (LR458, LR471 (10)). Not modelled. Mirror: `ENEMIES-bosses.md` and `ENEMIES-behaviours.md` state it, and the value matches them. |
+ | `boss_tell_pose_every_s`, `boss_tell_pose_min`, `boss_max_still_s`, `boss_leading_edge_L` | 0.35, 3, 0.25, 1 | Bosses file: poses per tell, longest still hold, leading edge (LR39). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it (`boss_leading_edge_L` is also listed in `BALANCE-feel.md`). |
+ | `boss_entry_key_s`, `boss_flinch_s` | 0.25, 0.18 | Bosses file: seconds per entry key and the flinch (LR108). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+-| `marksman.wall.fan_deg`, `marksman.wall.slots`, `marksman.wall.gap_L` | 120, 12, 1.6 | Bosses file: the Marksman's wall. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
++| `marksman.wall.fan_deg`, `marksman.wall.slots`, `marksman.wall.gap_L`, `marksman.wall.gap_lines_over`, `marksman.wall.gap_fit_min_range_L` | 120, 12, 2.1, 2, 2.5 | Bosses file: the Marksman's wall. The one gap is at least 2.1 L clear at the rider's distance and lies two lines over from the rider; the two lines beyond it swing outward no farther than the fit for a rider at 2.5 L (LR471 (4)). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `breaker.quake.gap_offset_deg`, `skylord.cross.angle_deg` | 90, 90 | Bosses file. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
+ | `warchief.standard_topple_share` | 0.06 | Share of the Skull-Banner Warchief's health the standard must take before it topples. This file owns it; the Keep card reads it from here. Not modelled. |
+ | `wolfmother.hunt.tell_s`, `breaker.wall_stun_s`, `runner.opening_s`, `skylord.block_life_s` | 0.9, 1.8, 1.5, 6.0 | Boss kit and card settings (not modelled). Mirror: the owners are `ENEMIES-bosses.md` and `boss-cards/LA2-blackwood-weald.md` (the hunt tell), and the values match them. |
+@@ -1086,7 +1093,7 @@
+ 
+ ### Appendix: per-boss card settings by land
+ 
+-Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this file mirrors the start values exactly as the cards write them (PROPOSAL), and a card that changes a value wins (LR81). One row per setting, 190 in all, read from the eight current card files (LR51, LR63, LR73). The table is regenerated by script from `game-plan/boss-cards/LA*.md` (R3): 190 land and setting pairs in the cards, 190 rows here. The role kit values shared across lands (`runner.escape_s` and the other `runner.*` rows, `bombardier.self_blast_share`, `warlord.banner_guard_share`, `breaker.wall_stun_s`, `breaker.quake.gap_offset_deg`, `skylord.block_life_s`, `skylord.cross.angle_deg`, `marksman.wall.*`) and `warchief.standard_topple_share` are in the table above, not repeated here.
++Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this file mirrors the start values exactly as the cards write them (PROPOSAL), and a card that changes a value wins (LR81). One row per setting, 194 in all, read from the eight current card files (LR51, LR63, LR73). The table is regenerated by script from `game-plan/boss-cards/LA*.md` (R3): 194 land and setting pairs in the cards, 194 rows here. Read with LR471 of Nov 30, 2026: four of the rows are sizes LR471 gave where a card had none (`owl.feather.bank_step_deg`, LR471 (7) point 1; `ferryman.pocket_ring_L`, LR471 (8) point 3; `ettin.chunk.dist_L`, LR471 (8) point 4; `hierarch.post_offset_L`, LR471 (9) point 4), and `boggart.lee_width_L` is 2.1 L (LR471 (9) point 1). The role kit values shared across lands (`runner.escape_s` and the other `runner.*` rows, `bombardier.self_blast_share`, `warlord.banner_guard_share`, `warlord.muster.gap_offset_L` (LR471 (5)), `breaker.wall_stun_s`, `breaker.quake.gap_offset_deg`, `skylord.block_life_s`, `skylord.cross.angle_deg`, `marksman.wall.*`) and `warchief.standard_topple_share` are in the table above, not repeated here.
+ 
+ | Land | Setting | Start value |
+ |---|---|---|
+@@ -1124,6 +1131,7 @@
+ | 2 Blackwood Weald | `owl.feather.travel_s` | 0.3 s |
+ | 2 Blackwood Weald | `owl.feather.counter_s` | 0.60 s |
+ | 2 Blackwood Weald | `owl.feather.open_s` | 1.6 s |
++| 2 Blackwood Weald | `owl.feather.bank_step_deg` | 23 |
+ | 2 Blackwood Weald | `wolfmother.hunt.tell_s` | 0.9 s |
+ | 2 Blackwood Weald | `wolfmother.hunt.max_wolves` | 2 |
+ | 2 Blackwood Weald | `wolfmother.hunt.open_s` | 1.6 s |
+@@ -1145,6 +1153,7 @@
+ | 3 Blighted Mire | `ferryman.pocket_count` | 3 |
+ | 3 Blighted Mire | `ferryman.pocket_tell_s` | 1.0 s |
+ | 3 Blighted Mire | `ferryman.pocket_radius_L` | 1.4 L |
++| 3 Blighted Mire | `ferryman.pocket_ring_L` | 2.9 L |
+ | 3 Blighted Mire | `ferryman.pocket_beat_s` | 0.15 s |
+ | 3 Blighted Mire | `ferryman.pocket_open_s` | 1.8 s |
+ | 3 Blighted Mire | `queen.meal.cone_L` | 2.4 L |
+@@ -1194,6 +1203,7 @@
+ | 4 Scorched Wastes | `goldthief.sledge_thump.coins` | 5 |
+ | 5 Frostpeak Pass | `ettin.blind_hold_s` | 1.5 |
+ | 5 Frostpeak Pass | `ettin.quarrel_open_s` | 1.8 |
++| 5 Frostpeak Pass | `ettin.chunk.dist_L` | 3.5 L |
+ | 5 Frostpeak Pass | `marksman.keep_L` | 4.5 |
+ | 5 Frostpeak Pass | `frostbow.shard_tell_s` | 0.90 s |
+ | 5 Frostpeak Pass | `frostbow.rebound_stun_s` | 1.6 |
+@@ -1231,7 +1241,7 @@
+ | 6 Ashen Citadel | `tithe_rider.spill.coins` | 5 |
+ | 6 Ashen Citadel | `tithe_rider.trail_puddle.coins` | 1 |
+ | 6 Ashen Citadel | `tithe_rider.whip.coins` | 5 |
+-| 7 Gloaming Glade | `boggart.lee_width_L` | 1.5 L |
++| 7 Gloaming Glade | `boggart.lee_width_L` | 2.1 L |
+ | 7 Gloaming Glade | `boggart.tantrum_open_s` | 1.5 s |
+ | 7 Gloaming Glade | `courtier.lure_bulge_L` | 1.0 L |
+ | 7 Gloaming Glade | `marksman.burst.line_shape` | arc |
+@@ -1272,6 +1282,7 @@
+ | 8 Highdawn Terrace | `seraph.guard_range_L` | 1.2 L |
+ | 8 Highdawn Terrace | `seraph.reach_open_s` | 2.0 s |
+ | 8 Highdawn Terrace | `hierarch.square_L` | 3.0 L |
++| 8 Highdawn Terrace | `hierarch.post_offset_L` | 0.75 L |
+ | 8 Highdawn Terrace | `hierarch.align_every_s` | 5.0 s |
+ | 8 Highdawn Terrace | `hierarch.inside_L` | 1.5 L |
+ | 8 Highdawn Terrace | `hierarch.broken_open_s` | 2.0 s |
+diff -ru /tmp/feel_integrator/base/game-plan/model/check_feel.py /tmp/feel_integrator/work/game-plan/model/check_feel.py
+--- /tmp/feel_integrator/base/game-plan/model/check_feel.py	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/feel_integrator/work/game-plan/model/check_feel.py	2026-12-01 01:29:46.922636021 +0000
+@@ -52,8 +52,9 @@
+ KNIGHT_SPEED_L_S = 4.0
+ KNIGHT_MAX_SPEED_L_S = 4.8
+ CLEARANCE_PAD_L = 0.15
++CLEARANCE_PAD_FLOOR_L = 0.125  # LR333 point 4: ClearancePad may not be set below 0.125 L (12 px)
+ BOSS_REACH_MARGIN_S = 0.30
+-BOSS_SAFE_GAP_L = 1.50
++BOSS_SAFE_GAP_L = 2.10  # LR458, LR471 (10) point 9
+ ARENA_BAND_WIDTH_L = 0.40
+ 
+ # Manually read proportions from UI2-1 crop (0, 113, 1672, 1054): horse body = 190 px = 1.00 L (STATED)
+@@ -358,6 +359,9 @@
+     print("Uses eff_dist = min(shortest_half_axis, max_travel_L) when max_travel_L > 0.")
+     print("Checks tell_s >= dodge_need_from_rest (includes rider_accel_s = 0.08 s startup + 0.30 s margin).")
+     print("Off-screen attack-entry chevrons are ALWAYS ON under LR83 (never hidden by offscreen_arrows).")
++    pad_ok = CLEARANCE_PAD_L >= CLEARANCE_PAD_FLOOR_L  # LR333 point 4
++    check(pad_ok, f"ClearancePad {CLEARANCE_PAD_L:.3f} L < floor {CLEARANCE_PAD_FLOOR_L:.3f} L (LR333 point 4)")
++    print(f"ClearancePad floor (LR333 point 4): {CLEARANCE_PAD_L:.3f} L >= {CLEARANCE_PAD_FLOOR_L:.3f} L -> {'PASS' if pad_ok else 'FAIL'}")
+     for name, pw, ph, dpr, ppi, hud, is_port in DEVICES:
+         wL, hL, clearH, pxL, ptL = compute_view(pw, ph, dpr, hud, view_area_L2, view_min_ar, view_max_ar)
+         half_w = wL / 2.0
+@@ -467,7 +471,7 @@
+     print(f"    Min pillar-to-wall gap    : {min_wall_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
+     print(f"    Min pillar-to-pillar gap  : {min_pair_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
+     print(f"    Min pillar-to-gate gap    : {min_gate_gap:.2f} L >= {prop_min_gap:.2f} L -> PASS")
+-    print(f"    Min LR29 corridor width   : {min_lr29_corridor:.2f} L >= {lr29_need:.2f} L (1.50 safe gap + 2x0.51) -> PASS")
++    print(f"    Min LR29 corridor width   : {min_lr29_corridor:.2f} L >= {lr29_need:.2f} L (2.10 safe gap + 2x0.51) -> PASS")  # LR471 (10) point 9
+ 
+     for spd_name, spd in [("Base 4.0 L/s", KNIGHT_SPEED_L_S), ("Max build 4.8 L/s", KNIGHT_MAX_SPEED_L_S)]:
+         lead = min(spd * cam_lead_s, cam_lead_max)
+Only in /tmp/feel_integrator/work/references: drafts
+Only in /tmp/feel_integrator/work/research: motion-test

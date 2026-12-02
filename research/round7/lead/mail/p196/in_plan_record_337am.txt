@@ -1,0 +1,16 @@
+From /root/plan_record_integrator, received 3:37 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+plan_record_integrator, 3:37 AM MT, Wed Dec 2 (clock read). Third list checks clean on /tmp/dk_integrate: 32 edits (PLAN.md 13, systems 8, game-plan/README.md 7, README.md 4). One new id, P25. No commit, no push, nothing rendered.
+
+Ugly first:
+- P15 says the fourth drawing `was read by the same twenty writers`. Written ahead of the fact, from your task; change it if it does not hold.
+- 3,841: SNAPSHOT.txt calls it `expected layouts`. Received and opened is from your reply, not MEASURED by me.
+- LR516, LR517 and the rows for P2C-179 to P2C-194 are not in the assembled copy; rows named from P2C-MAP.tsv.
+- Working list, not found in a ruling: Main `with its picture beside two rows of two` as a showing to him. Not added, the task does not name them: `slot.hud` pick 311, landings 12 and 13, the reference chat's count.
+- The 2:38 AM reply named four of the needed things; the sentence says `Four of these`.
+- Rulings heading still says `to Dec 1, 2026`.
+- Known items block stands before `Not asked again:`.
+
+Markers, PLAN.md only: {OPEN-TIME} P16; {EDITS-COUNT}, {LAYOUTS-COUNT}, {P2C-LAST-TIME}, {R4-PICTURES}, {R4-MODULES}, {R4-TIME} P15; {KNOWN-COUNT} P15, P20; {KIT-ANSWER} P15, P22.
+
+style_check: nothing. verify_quotes: 0 not found in the four. More in close/READING.md.

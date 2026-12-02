@@ -1,0 +1,1549 @@
+VOTES COUNTED FROM THE SEATS {
+ "reading_1": {
+  "seats": 9,
+  "easiest_by_way": {
+   "3": 9
+  },
+  "hardest_by_way": {
+   "1": 7,
+   "2": 2
+  },
+  "votes": 9,
+  "page_px": [
+   1000,
+   944
+  ],
+  "asks": [
+   "ATTACKS",
+   "DANGER",
+   "RIDE"
+  ]
+ },
+ "reading_2": {
+  "seats": 12,
+  "votes": 24,
+  "easiest": {
+   "S1 way 1": 8,
+   "S1 way 2": 4,
+   "S3 way 1": 11,
+   "S3 way 2": 1
+  },
+  "hardest": {
+   "S1 way 3": 11,
+   "S1 way 4": 1,
+   "S3 way 3": 12
+  },
+  "way_1_easiest": 19,
+  "way_3_hardest": 23,
+  "page_px": [
+   500,
+   472
+  ],
+  "asks": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ]
+ },
+ "reading_3": {
+  "seats": 24,
+  "votes": 48,
+  "easiest": {
+   "set 1 S1 way 1c": 6,
+   "set 1 S1 way 3": 3,
+   "set 1 S1 way 5c": 3,
+   "set 1 S3 way 1c": 11,
+   "set 1 S3 way 5": 1,
+   "set 2 S1 way 1c": 8,
+   "set 2 S1 way 5": 2,
+   "set 2 S1 way 5c": 2,
+   "set 2 S3 way 1c": 10,
+   "set 2 S3 way 5": 1,
+   "set 2 S3 way 5c": 1
+  },
+  "hardest": {
+   "set 1 S1 way 1c": 4,
+   "set 1 S1 way 3": 7,
+   "set 1 S1 way 5c": 1,
+   "set 1 S3 way 3": 11,
+   "set 1 S3 way 5c": 1,
+   "set 2 S1 way 1c": 2,
+   "set 2 S1 way 3": 10,
+   "set 2 S3 way 3": 12
+  },
+  "easiest_all": {
+   "1c": 35,
+   "5": 4,
+   "5c": 6,
+   "3": 3
+  },
+  "hardest_all": {
+   "1c": 6,
+   "5": 0,
+   "5c": 2,
+   "3": 40
+  },
+  "easiest_S1": {
+   "1c": 14,
+   "5": 2,
+   "5c": 5,
+   "3": 3
+  },
+  "hardest_S1": {
+   "1c": 6,
+   "5": 0,
+   "5c": 1,
+   "3": 17
+  },
+  "easiest_S3": {
+   "1c": 21,
+   "5": 2,
+   "5c": 1,
+   "3": 0
+  },
+  "hardest_S3": {
+   "1c": 0,
+   "5": 0,
+   "5c": 1,
+   "3": 23
+  },
+  "page_px": {
+   "1": [
+    500,
+    472
+   ],
+   "2": [
+    1000,
+    944
+   ]
+  },
+  "asks": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ]
+ }
+}
+NUMBERS PRINTED ON THE PAGE {
+ "reading 1: 9 readers": {
+  "counted": 9,
+  "printed": 9,
+  "agree": true
+ },
+ "reading 1: one outline easiest 9 of 9": {
+  "counted": [
+   9,
+   9
+  ],
+  "printed": [
+   9,
+   9
+  ],
+  "agree": true
+ },
+ "reading 1: computer size (page px)": {
+  "counted": [
+   1000,
+   944
+  ],
+  "printed": [
+   1000,
+   944
+  ],
+  "agree": true
+ },
+ "reading 1 asked": {
+  "counted": [
+   "ATTACKS",
+   "DANGER",
+   "RIDE"
+  ],
+  "printed": [
+   "ATTACKS",
+   "DANGER",
+   "RIDE"
+  ],
+  "agree": true
+ },
+ "reading 2: 12 readers": {
+  "counted": 12,
+  "printed": 12,
+  "agree": true
+ },
+ "reading 2: whole outlines easiest 19 of 24": {
+  "counted": [
+   19,
+   24
+  ],
+  "printed": [
+   19,
+   24
+  ],
+  "agree": true
+ },
+ "reading 2: one outline hardest 23 of 24": {
+  "counted": 23,
+  "printed": 23,
+  "agree": true
+ },
+ "reading 2: phone size (page px)": {
+  "counted": [
+   500,
+   472
+  ],
+  "printed": [
+   500,
+   472
+  ],
+  "agree": true
+ },
+ "reading 2 asked": {
+  "counted": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ],
+  "printed": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ],
+  "agree": true
+ },
+ "reading 3: 24 readers": {
+  "counted": 24,
+  "printed": 24,
+  "agree": true
+ },
+ "reading 3: whole outlines easiest 35 of 48": {
+  "counted": [
+   35,
+   48
+  ],
+  "printed": [
+   35,
+   48
+  ],
+  "agree": true
+ },
+ "reading 3: one outline hardest 40 of 48": {
+  "counted": 40,
+  "printed": 40,
+  "agree": true
+ },
+ "reading 3: in-between paints easiest 4 and 6 of 48": {
+  "counted": [
+   4,
+   6
+  ],
+  "printed": [
+   4,
+   6
+  ],
+  "agree": true
+ },
+ "reading 3: both sizes (page px)": {
+  "counted": {
+   "1": [
+    500,
+    472
+   ],
+   "2": [
+    1000,
+    944
+   ]
+  },
+  "printed": {
+   "1": [
+    500,
+    472
+   ],
+   "2": [
+    1000,
+    944
+   ]
+  },
+  "agree": true
+ },
+ "reading 3 asked": {
+  "counted": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ],
+  "printed": [
+   "DANGER",
+   "RIDE",
+   "UNDER",
+   "FIRST"
+  ],
+  "agree": true
+ },
+ "stress test: whole outlines easiest 14 of 24, hardest 6": {
+  "counted": [
+   14,
+   6,
+   24
+  ],
+  "printed": [
+   14,
+   6,
+   24
+  ],
+  "agree": true
+ },
+ "stress test: one outline easiest 3, hardest 17": {
+  "counted": [
+   3,
+   17
+  ],
+  "printed": [
+   3,
+   17
+  ],
+  "agree": true
+ }
+}
+PAINTINGS AGAINST THE FILES THE READERS SAW {
+ "S3 way 1c set 1": {
+  "file": "pictures_1/picture_05.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 5239,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 1271,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.6,
+  "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+  "painting_px": [
+   500,
+   450
+  ]
+ },
+ "S3 way 1c set 2": {
+  "file": "pictures_2/picture_12.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 19479,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 4423,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 22.7,
+  "half_side_of_the_square_a_disk_is_pasted_in": 22.5,
+  "painting_px": [
+   1000,
+   900
+  ]
+ },
+ "S3 way 3 set 1": {
+  "file": "pictures_1/picture_08.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 5239,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 1255,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.4,
+  "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+  "painting_px": [
+   500,
+   450
+  ]
+ },
+ "S3 way 3 set 2": {
+  "file": "pictures_2/picture_05.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 19479,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 4402,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 22.7,
+  "half_side_of_the_square_a_disk_is_pasted_in": 22.5,
+  "painting_px": [
+   1000,
+   900
+  ]
+ },
+ "S1 way 1c set 1": {
+  "file": "pictures_1/picture_03.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 7271,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 2105,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.7,
+  "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+  "painting_px": [
+   500,
+   450
+  ]
+ },
+ "S1 way 3 set 1": {
+  "file": "pictures_1/picture_11.png",
+  "page_built_from_this_painting_px_differing_from_the_file": 0,
+  "must_fail_page_built_from_the_other_way_px_differing": 7271,
+  "file_under_its_strip_px_differing_from_the_bare_painting": 2123,
+  "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.7,
+  "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+  "painting_px": [
+   500,
+   450
+  ]
+ }
+}
+SCENES {
+ "S3": {
+  "floor": "LA6",
+  "marks": 3,
+  "mark_list": "Lit Fuse disk + Hook cone + Ram lane",
+  "first_to_land": "Hook cone",
+  "first_share": 0.935,
+  "rider_under": "Lit Fuse disk",
+  "rider_bbox": [
+   406,
+   394,
+   536,
+   484
+  ],
+  "mark_bboxes": {
+   "disk0": [
+    294,
+    193,
+    645,
+    544
+   ],
+   "cone1": [
+    338,
+    232,
+    491,
+    394
+   ],
+   "lane2": [
+    449,
+    481,
+    842,
+    789
+   ]
+  },
+  "most_washes_on_one_px": 2,
+  "draw_order_soonest_last": "2 0 1",
+  "shares": [
+   0.37,
+   0.935,
+   0.35
+  ]
+ },
+ "small_swing_outline": {
+  "dark_ring_px_clear_of_the_rider": 2806,
+  "of_those_outside_every_other_mark": 0,
+  "dark_px_on_the_ring_left_painting": 2806,
+  "dark_px_on_the_ring_right_painting": 72,
+  "of_those_where_another_attack_s_clock_line_crosses_the_ring": 72,
+  "dark_px_on_the_ring_right_painting_off_those_crossings": 0,
+  "pale_line_px_clear_of_the_rider": 1359,
+  "pale_colour_px_on_it_left": 1359,
+  "pale_colour_px_on_it_right": 1359,
+  "pale_line_width_px": 3,
+  "must_fail_dark_px_on_the_disk_s_ring_right_painting": 5644
+ },
+ "row_2_window": {
+  "x0": 240,
+  "y0": 180,
+  "w": 640,
+  "h": 500,
+  "holds": {
+   "rider": {
+    "px": 4876,
+    "px_in_window": 4876,
+    "whole": true,
+    "bbox": [
+     406,
+     394,
+     536,
+     484
+    ]
+   },
+   "cone": {
+    "px": 18865,
+    "px_in_window": 18865,
+    "whole": true,
+    "bbox": [
+     338,
+     232,
+     491,
+     394
+    ]
+   },
+   "place where the lane crosses the disk": {
+    "px": 4316,
+    "px_in_window": 4316,
+    "whole": true,
+    "bbox": [
+     467,
+     481,
+     582,
+     544
+    ]
+   },
+   "disk": {
+    "px": 97956,
+    "px_in_window": 97956,
+    "whole": true,
+    "bbox": [
+     294,
+     193,
+     645,
+     544
+    ]
+   },
+   "lane": {
+    "px": 64491,
+    "px_in_window": 46259,
+    "whole": false,
+    "bbox": [
+     449,
+     481,
+     842,
+     789
+    ]
+   }
+  },
+  "lane_rows_cut_below": [
+   680,
+   789
+  ],
+  "attackers_spots_full_px": {
+   "Lit Fuse disk": [
+    470.1,
+    369.1
+   ],
+   "Hook cone": [
+    395.7,
+    349.1
+   ],
+   "Ram lane": [
+    778.7,
+    711.3
+   ]
+  },
+  "attackers_spots_in_window": {
+   "Lit Fuse disk": true,
+   "Hook cone": true,
+   "Ram lane": false
+  }
+ },
+ "S1": {
+  "floor": "LA1",
+  "marks": 5,
+  "mark_list": "Lit Fuse disk + Ram lane + Single Bolt line + Hook cone + Hook cone",
+  "first_to_land": "Single Bolt line",
+  "first_share": 0.8,
+  "rider_under": "Lit Fuse disk + Single Bolt line + Hook cone + Hook cone",
+  "rider_bbox": [
+   336,
+   474,
+   466,
+   564
+  ],
+  "mark_bboxes": {
+   "disk0": [
+    166,
+    284,
+    517,
+    635
+   ],
+   "lane1": [
+    436,
+    84,
+    763,
+    468
+   ],
+   "bolt2": [
+    249,
+    471,
+    840,
+    624
+   ],
+   "cone3": [
+    288,
+    498,
+    449,
+    652
+   ],
+   "cone4": [
+    344,
+    504,
+    503,
+    663
+   ]
+  },
+  "most_washes_on_one_px": 2,
+  "draw_order_soonest_last": "1 0 3 4 2",
+  "shares": [
+   0.37,
+   0.35,
+   0.8,
+   0.482,
+   0.482
+  ]
+ }
+}
+PAGE {
+ "file": "brandon_overlap_paint.jpg",
+ "size_px": [
+  1318,
+  2120
+ ],
+ "megapixels": 2.794,
+ "cells_x": [
+  14,
+  664
+ ],
+ "cell_width": 640,
+ "jpeg_quality": 93,
+ "jpeg_largest_channel_error": 31,
+ "jpeg_mean_channel_error": 1.642,
+ "head_y_range": [
+  0,
+  120
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "heading": "A moment from the game, at phone size",
+   "y_range": [
+    121,
+    669
+   ],
+   "heading_y": 121,
+   "pictures_y": [
+    153,
+    602
+   ],
+   "caption_y": [
+    612,
+    657
+   ],
+   "picture_px": [
+    500,
+    450
+   ],
+   "pictures_x": [
+    [
+     84,
+     583
+    ],
+    [
+     734,
+     1233
+    ]
+   ]
+  },
+  {
+   "row": 2,
+   "heading": "The same moment at computer size (part of the screen)",
+   "y_range": [
+    686,
+    1238
+   ],
+   "heading_y": 686,
+   "pictures_y": [
+    718,
+    1217
+   ],
+   "caption_y": null,
+   "picture_px": [
+    640,
+    500
+   ],
+   "pictures_x": [
+    [
+     14,
+     653
+    ],
+    [
+     664,
+     1303
+    ]
+   ]
+  },
+  {
+   "row": 3,
+   "heading": "A stress test, not a moment from the game",
+   "y_range": [
+    1255,
+    1826
+   ],
+   "heading_y": 1255,
+   "pictures_y": [
+    1310,
+    1759
+   ],
+   "caption_y": [
+    1769,
+    1814
+   ],
+   "picture_px": [
+    500,
+    450
+   ],
+   "pictures_x": [
+    [
+     84,
+     583
+    ],
+    [
+     734,
+     1233
+    ]
+   ]
+  }
+ ],
+ "rules_y": [
+  670,
+  1239,
+  1827
+ ],
+ "foot_y_range": [
+  1843,
+  2119
+ ],
+ "pictures": {
+  "row 1 left": {
+   "scene": "S3",
+   "way": "1c",
+   "size": "half size, whole",
+   "px": [
+    500,
+    450
+   ],
+   "at": [
+    84,
+    153
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 5484
+  },
+  "row 1 right": {
+   "scene": "S3",
+   "way": "3",
+   "size": "half size, whole",
+   "px": [
+    500,
+    450
+   ],
+   "at": [
+    734,
+    153
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 5484
+  },
+  "row 2 left": {
+   "scene": "S3",
+   "way": "1c",
+   "size": "one to one, window",
+   "px": [
+    640,
+    500
+   ],
+   "at": [
+    14,
+    718
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 20611
+  },
+  "row 2 right": {
+   "scene": "S3",
+   "way": "3",
+   "size": "one to one, window",
+   "px": [
+    640,
+    500
+   ],
+   "at": [
+    664,
+    718
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 20611
+  },
+  "row 3 left": {
+   "scene": "S1",
+   "way": "1c",
+   "size": "half size, whole",
+   "px": [
+    500,
+    450
+   ],
+   "at": [
+    84,
+    1310
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 7576
+  },
+  "row 3 right": {
+   "scene": "S1",
+   "way": "3",
+   "size": "half size, whole",
+   "px": [
+    500,
+    450
+   ],
+   "at": [
+    734,
+    1310
+   ],
+   "px_differing_from_reading_3s_painting": 0,
+   "must_fail_px_differing_from_the_other_way": 7576
+  }
+ },
+ "crosses": [
+  {
+   "picture": "row 1 left",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    235,
+    184
+   ],
+   "at_on_page": [
+    319,
+    337
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 1 left",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    198,
+    174
+   ],
+   "at_on_page": [
+    282,
+    327
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 1 left",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    389,
+    355
+   ],
+   "at_on_page": [
+    473,
+    508
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 1 right",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    235,
+    184
+   ],
+   "at_on_page": [
+    969,
+    337
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 1 right",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    198,
+    174
+   ],
+   "at_on_page": [
+    932,
+    327
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 1 right",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    389,
+    355
+   ],
+   "at_on_page": [
+    1123,
+    508
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 2 left",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    230,
+    189
+   ],
+   "at_on_page": [
+    244,
+    907
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 2 left",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    156,
+    169
+   ],
+   "at_on_page": [
+    170,
+    887
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 2 left",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    539,
+    531
+   ],
+   "at_on_page": [
+    553,
+    1249
+   ],
+   "span_px": null,
+   "px_changed": 0,
+   "px_on_the_rider": 0,
+   "whole": false
+  },
+  {
+   "picture": "row 2 right",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    230,
+    189
+   ],
+   "at_on_page": [
+    894,
+    907
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 2 right",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    156,
+    169
+   ],
+   "at_on_page": [
+    820,
+    887
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 2 right",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    539,
+    531
+   ],
+   "at_on_page": [
+    1203,
+    1249
+   ],
+   "span_px": null,
+   "px_changed": 0,
+   "px_on_the_rider": 0,
+   "whole": false
+  },
+  {
+   "picture": "row 3 left",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    171,
+    230
+   ],
+   "at_on_page": [
+    255,
+    1540
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 left",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    344,
+    74
+   ],
+   "at_on_page": [
+    428,
+    1384
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 left",
+   "attacker": "Single Bolt line",
+   "at_in_picture": [
+    392,
+    263
+   ],
+   "at_on_page": [
+    476,
+    1573
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 left",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    166,
+    303
+   ],
+   "at_on_page": [
+    250,
+    1613
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 left",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    229,
+    309
+   ],
+   "at_on_page": [
+    313,
+    1619
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 right",
+   "attacker": "Lit Fuse disk",
+   "at_in_picture": [
+    171,
+    230
+   ],
+   "at_on_page": [
+    905,
+    1540
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 right",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    344,
+    74
+   ],
+   "at_on_page": [
+    1078,
+    1384
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 right",
+   "attacker": "Single Bolt line",
+   "at_in_picture": [
+    392,
+    263
+   ],
+   "at_on_page": [
+    1126,
+    1573
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 right",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    166,
+    303
+   ],
+   "at_on_page": [
+    900,
+    1613
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  },
+  {
+   "picture": "row 3 right",
+   "attacker": "Hook cone",
+   "at_in_picture": [
+    229,
+    309
+   ],
+   "at_on_page": [
+    963,
+    1619
+   ],
+   "span_px": [
+    13,
+    13
+   ],
+   "px_changed": 105,
+   "px_on_the_rider": 0,
+   "whole": true
+  }
+ ],
+ "cross_arm": 5,
+ "cross_span_px_of_every_whole_cross": [
+  13,
+  13
+ ],
+ "crosses_cut_or_missing": [
+  {
+   "picture": "row 2 left",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    539,
+    531
+   ],
+   "at_on_page": [
+    553,
+    1249
+   ],
+   "span_px": null,
+   "px_changed": 0,
+   "px_on_the_rider": 0,
+   "whole": false
+  },
+  {
+   "picture": "row 2 right",
+   "attacker": "Ram lane",
+   "at_in_picture": [
+    539,
+    531
+   ],
+   "at_on_page": [
+    1203,
+    1249
+   ],
+   "span_px": null,
+   "px_changed": 0,
+   "px_on_the_rider": 0,
+   "whole": false
+  }
+ ],
+ "text_lines": [
+  {
+   "text": "Dusk Knight: when attacks overlap",
+   "x": 14,
+   "y": 14,
+   "drawn_width_px": 533,
+   "room_px": 1290,
+   "spare_px": 757,
+   "rows": [
+    19,
+    45
+   ]
+  },
+  {
+   "text": "Every attack keeps its whole outline. The one that lands soonest is drawn on top. A pile never gets darker than two attacks deep.",
+   "x": 14,
+   "y": 52,
+   "drawn_width_px": 1104,
+   "room_px": 1290,
+   "spare_px": 186,
+   "rows": [
+    55,
+    71
+   ]
+  },
+  {
+   "text": "Chosen: every attack keeps its whole outline.",
+   "x": 14,
+   "y": 88,
+   "drawn_width_px": 437,
+   "room_px": 640,
+   "spare_px": 203,
+   "rows": [
+    91,
+    107
+   ]
+  },
+  {
+   "text": "Not chosen: one outline round everything.",
+   "x": 664,
+   "y": 88,
+   "drawn_width_px": 407,
+   "room_px": 640,
+   "spare_px": 233,
+   "rows": [
+    91,
+    107
+   ]
+  },
+  {
+   "text": "A moment from the game, at phone size",
+   "x": 14,
+   "y": 121,
+   "drawn_width_px": 409,
+   "room_px": 1290,
+   "spare_px": 881,
+   "rows": [
+    124,
+    141
+   ]
+  },
+  {
+   "text": "An elite's swing inside a Sapper's blast, with a Charger's lane across. The small swing is the next attack to land.",
+   "x": 14,
+   "y": 612,
+   "drawn_width_px": 954,
+   "room_px": 1290,
+   "spare_px": 336,
+   "rows": [
+    615,
+    631
+   ]
+  },
+  {
+   "text": "In the right-hand picture it has no dark outline left, only a thin pale line.",
+   "x": 14,
+   "y": 635,
+   "drawn_width_px": 612,
+   "room_px": 1290,
+   "spare_px": 678,
+   "rows": [
+    638,
+    654
+   ]
+  },
+  {
+   "text": "The same moment at computer size (part of the screen)",
+   "x": 14,
+   "y": 686,
+   "drawn_width_px": 569,
+   "room_px": 1290,
+   "spare_px": 721,
+   "rows": [
+    689,
+    706
+   ]
+  },
+  {
+   "text": "A stress test, not a moment from the game",
+   "x": 14,
+   "y": 1255,
+   "drawn_width_px": 440,
+   "room_px": 1290,
+   "spare_px": 850,
+   "rows": [
+    1258,
+    1275
+   ]
+  },
+  {
+   "text": "Five attacks at once on the first land, where the plan allows two, and a third in a set-piece. Phone size.",
+   "x": 14,
+   "y": 1280,
+   "drawn_width_px": 875,
+   "room_px": 1290,
+   "spare_px": 415,
+   "rows": [
+    1283,
+    1299
+   ]
+  },
+  {
+   "text": "This is where the chosen paint is heaviest. On this pile the readers called whole outlines easiest 14 times of 24 and hardest 6 times;",
+   "x": 14,
+   "y": 1769,
+   "drawn_width_px": 1129,
+   "room_px": 1290,
+   "spare_px": 162,
+   "rows": [
+    1772,
+    1788
+   ]
+  },
+  {
+   "text": "one outline easiest 3 times and hardest 17 times.",
+   "x": 14,
+   "y": 1792,
+   "drawn_width_px": 423,
+   "room_px": 1290,
+   "spare_px": 867,
+   "rows": [
+    1795,
+    1807
+   ]
+  },
+  {
+   "text": "How it was chosen",
+   "x": 14,
+   "y": 1843,
+   "drawn_width_px": 189,
+   "room_px": 1290,
+   "spare_px": 1101,
+   "rows": [
+    1846,
+    1859
+   ]
+  },
+  {
+   "text": "Reading 1: 9 readers, computer size. Asked: how many attacks, is he in danger, which way out. One outline called easiest 9 of 9.",
+   "x": 14,
+   "y": 1870,
+   "drawn_width_px": 1099,
+   "room_px": 1290,
+   "spare_px": 191,
+   "rows": [
+    1873,
+    1889
+   ]
+  },
+  {
+   "text": "Reading 2: 12 readers, phone size. Asked also: which attacks cover him, and which lands first.",
+   "x": 14,
+   "y": 1894,
+   "drawn_width_px": 803,
+   "room_px": 1290,
+   "spare_px": 487,
+   "rows": [
+    1897,
+    1913
+   ]
+  },
+  {
+   "text": "Whole outlines called easiest 19 of 24; one outline hardest 23 of 24.",
+   "x": 110,
+   "y": 1918,
+   "drawn_width_px": 582,
+   "room_px": 1194,
+   "spare_px": 612,
+   "rows": [
+    1921,
+    1935
+   ]
+  },
+  {
+   "text": "Reading 3: 24 readers, both sizes, the same questions as Reading 2, four paints. Whole outlines as chosen called easiest 35 of 48;",
+   "x": 14,
+   "y": 1942,
+   "drawn_width_px": 1112,
+   "room_px": 1290,
+   "spare_px": 178,
+   "rows": [
+    1945,
+    1961
+   ]
+  },
+  {
+   "text": "one outline hardest 40 of 48. Two in-between paints: easiest 4 and 6 of 48.",
+   "x": 110,
+   "y": 1966,
+   "drawn_width_px": 638,
+   "room_px": 1194,
+   "spare_px": 556,
+   "rows": [
+    1969,
+    1985
+   ]
+  },
+  {
+   "text": "Reading 1 went the other way. It differed in several things: it did not ask which attacks cover him or which lands first,",
+   "x": 14,
+   "y": 1990,
+   "drawn_width_px": 1001,
+   "room_px": 1290,
+   "spare_px": 289,
+   "rows": [
+    1993,
+    2009
+   ]
+  },
+  {
+   "text": "it showed three paints, and its attackers had no letters. Why the vote turned is not proven.",
+   "x": 110,
+   "y": 2014,
+   "drawn_width_px": 776,
+   "room_px": 1194,
+   "spare_px": 418,
+   "rows": [
+    2017,
+    2033
+   ]
+  },
+  {
+   "text": "The readers are AI readers. Each saw only a picture and the questions.",
+   "x": 14,
+   "y": 2038,
+   "drawn_width_px": 604,
+   "room_px": 1290,
+   "spare_px": 687,
+   "rows": [
+    2041,
+    2057
+   ]
+  },
+  {
+   "text": "Since Nov 30 an ordinary enemy's close swing or shot has no ground mark. Piles come from elites, bosses, charges, dives and blasts.",
+   "x": 14,
+   "y": 2062,
+   "drawn_width_px": 1137,
+   "room_px": 1290,
+   "spare_px": 153,
+   "rows": [
+    2065,
+    2081
+   ]
+  },
+  {
+   "text": "Small cross: where an attacker stands.",
+   "x": 14,
+   "y": 2086,
+   "drawn_width_px": 329,
+   "room_px": 1290,
+   "spare_px": 961,
+   "rows": [
+    2089,
+    2101
+   ]
+  }
+ ],
+ "least_spare_px": 153,
+ "lines_under_a_picture": [],
+ "lines_on_each_other": [],
+ "words": [
+  "Dusk Knight: when attacks overlap",
+  "Every attack keeps its whole outline. The one that lands soonest is drawn on top. A pile never gets darker than two attacks deep.",
+  "Chosen: every attack keeps its whole outline.",
+  "Not chosen: one outline round everything.",
+  "A moment from the game, at phone size",
+  "An elite's swing inside a Sapper's blast, with a Charger's lane across. The small swing is the next attack to land. In the right-hand picture it has no dark outline left, only a thin pale line.",
+  "The same moment at computer size (part of the screen)",
+  "A stress test, not a moment from the game",
+  "Five attacks at once on the first land, where the plan allows two, and a third in a set-piece. Phone size.",
+  "This is where the chosen paint is heaviest. On this pile the readers called whole outlines easiest 14 times of 24 and hardest 6 times; one outline easiest 3 times and hardest 17 times.",
+  "How it was chosen",
+  "Reading 1: 9 readers, computer size. Asked: how many attacks, is he in danger, which way out. One outline called easiest 9 of 9.",
+  "Reading 2: 12 readers, phone size. Asked also: which attacks cover him, and which lands first.\nWhole outlines called easiest 19 of 24; one outline hardest 23 of 24.",
+  "Reading 3: 24 readers, both sizes, the same questions as Reading 2, four paints. Whole outlines as chosen called easiest 35 of 48;\none outline hardest 40 of 48. Two in-between paints: easiest 4 and 6 of 48.",
+  "Reading 1 went the other way. It differed in several things: it did not ask which attacks cover him or which lands first,\nit showed three paints, and its attackers had no letters. Why the vote turned is not proven.",
+  "The readers are AI readers. Each saw only a picture and the questions.",
+  "Since Nov 30 an ordinary enemy's close swing or shot has no ground mark. Piles come from elites, bosses, charges, dives and blasts.",
+  "Small cross: where an attacker stands."
+ ]
+}

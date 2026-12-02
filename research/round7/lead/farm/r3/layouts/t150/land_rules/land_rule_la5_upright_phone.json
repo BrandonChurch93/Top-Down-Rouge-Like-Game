@@ -1,0 +1,4456 @@
+{
+ "screen": "Land-rule lessons, land_rule_la5",
+ "screen_id": "land_rules",
+ "shape": "upright_phone",
+ "proposals": [
+  "P2C-167 (c): the rule of Land 5 stands on 2 balanced lines, a sentence's end kept at a line's end where the breaker gives one, by the width of the words' box: \"Ice shards fly on after a / strike. Leave on a slant.\".",
+  "At a larger Text size the plate grows as wide as its words grew, up to its room, before it takes a line more. Why: the lines then break where they do at 100%.",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "floor of Land 5 (stand-in: the land painting LA5; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "picture": "art/cache/LA5_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    219.0,
+    198.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    215.5,
+    178.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    352.5,
+    205.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    349.0,
+    184.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    382.0,
+    205.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    378.0,
+    185.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    121.0,
+    206.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    117.0,
+    185.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    101.0,
+    208.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    97.0,
+    188.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    179.0,
+    212.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    175.0,
+    191.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    219.5,
+    224.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    216.0,
+    204.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    100.0,
+    266.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    96.0,
+    246.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    274.0,
+    268.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    270.5,
+    248.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    159.0,
+    272.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    152.5,
+    252.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    210.5,
+    278.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    207.5,
+    258.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    341.5,
+    279.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    338.0,
+    258.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    -0.5,
+    287.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    -7.0,
+    267.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    53.0,
+    290.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    46.5,
+    270.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    184.0,
+    295.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    180.5,
+    275.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    238.5,
+    302.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    235.0,
+    281.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    278.5,
+    303.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    274.5,
+    283.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    92.0,
+    307.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    88.5,
+    287.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    160.5,
+    308.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    154.0,
+    288.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    44.0,
+    316.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    40.5,
+    295.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    201.0,
+    317.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    195.0,
+    296.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    347.5,
+    326.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    341.0,
+    305.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    61.0,
+    330.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    54.5,
+    310.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    312.0,
+    333.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    308.0,
+    313.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    379.0,
+    333.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    374.5,
+    304.0,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    108.5,
+    338.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    104.5,
+    318.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    200.0,
+    340.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    196.0,
+    320.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    265.0,
+    342.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    258.5,
+    322.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    355.5,
+    349.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    351.5,
+    328.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    175.5,
+    366.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    171.0,
+    337.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    368.5,
+    372.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    362.0,
+    352.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    111.0,
+    375.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    107.0,
+    354.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    136.5,
+    375.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    133.0,
+    355.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    14.5,
+    391.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    11.0,
+    370.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    65.5,
+    393.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    62.0,
+    372.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    146.5,
+    405.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    142.5,
+    384.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    355.5,
+    412.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    349.0,
+    392.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    242.5,
+    413.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    239.0,
+    393.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    62.0,
+    413.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    57.5,
+    384.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    -6.0,
+    424.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    -12.5,
+    404.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    72.5,
+    438.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    69.5,
+    417.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    25.0,
+    447.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    19.0,
+    426.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    83.5,
+    449.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    77.0,
+    429.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    377.5,
+    451.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    374.0,
+    430.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    300.5,
+    461.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    294.0,
+    441.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    374.5,
+    474.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    370.5,
+    453.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    53.0,
+    476.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    49.0,
+    456.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    242.0,
+    481.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    235.5,
+    460.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    65.5,
+    497.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    61.0,
+    468.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    288.5,
+    501.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    285.0,
+    481.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    266.0,
+    509.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    262.0,
+    489.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    345.0,
+    510.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    341.0,
+    490.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    102.5,
+    523.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    96.5,
+    502.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    186.5,
+    526.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    183.5,
+    506.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    222.5,
+    528.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    218.5,
+    508.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    81.0,
+    537.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    77.0,
+    517.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    301.5,
+    544.0,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    297.0,
+    514.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    65.5,
+    562.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    62.5,
+    541.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    104.0,
+    566.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    101.0,
+    546.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    227.5,
+    569.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    223.5,
+    548.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    -4.0,
+    575.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    -10.5,
+    555.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    277.0,
+    582.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    273.0,
+    561.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    150.5,
+    586.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    147.0,
+    566.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    312.5,
+    588.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    308.5,
+    567.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    237.0,
+    589.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    233.0,
+    569.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    19.0,
+    600.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    15.0,
+    571.0,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    270.5,
+    603.0,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    266.0,
+    573.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    297.5,
+    607.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    291.0,
+    587.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    133.5,
+    611.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    130.5,
+    590.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    106.0,
+    611.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    102.0,
+    590.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    341.5,
+    616.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    337.5,
+    595.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    360.0,
+    636.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    356.5,
+    616.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    192.0,
+    637.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    188.0,
+    617.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    282.5,
+    641.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    278.5,
+    621.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    160.5,
+    649.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    157.0,
+    629.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    32.0,
+    651.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    25.5,
+    631.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    261.0,
+    653.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    257.0,
+    632.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    110.0,
+    659.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    107.0,
+    639.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    96.0,
+    686.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    92.0,
+    666.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    232.5,
+    691.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    228.5,
+    670.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    206.5,
+    692.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    203.0,
+    672.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    24.5,
+    693.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    21.0,
+    673.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    146.5,
+    696.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    142.5,
+    676.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    288.5,
+    707.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    284.5,
+    686.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    217.0,
+    713.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    210.5,
+    692.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    375.0,
+    723.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    368.5,
+    702.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    126.0,
+    735.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    123.0,
+    714.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    336.5,
+    736.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    332.5,
+    716.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    84.5,
+    752.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    81.5,
+    732.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    215.0,
+    765.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    208.5,
+    744.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    167.0,
+    766.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    163.0,
+    745.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    34.5,
+    778.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    28.0,
+    757.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl ground shadow",
+   "box": [
+    373.0,
+    777.5,
+    22.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Icebound Huskarl",
+   "box": [
+    369.0,
+    748.5,
+    31.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    462.0,
+    470.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    343.0,
+    778.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    339.5,
+    758.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    70.0,
+    781.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    66.5,
+    760.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    299.5,
+    781.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    296.5,
+    761.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    216.0,
+    797.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    213.0,
+    777.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    379.0,
+    807.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    375.0,
+    786.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    168.0,
+    819.5,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    165.0,
+    799.0,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    191.5,
+    820.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    185.0,
+    800.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    20.5,
+    825.0,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    17.0,
+    804.5,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr ground shadow",
+   "box": [
+    -8.5,
+    831.5,
+    20.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Frost Draugr",
+   "box": [
+    -12.0,
+    811.0,
+    27.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_frost_draugr.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    450.0,
+    367.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    210.5,
+    837.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    204.0,
+    817.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker ground shadow",
+   "box": [
+    136.5,
+    837.5,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Snow Stalker",
+   "box": [
+    130.0,
+    817.0,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer ground shadow",
+   "box": [
+    341.0,
+    847.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Rime Javelineer",
+   "box": [
+    338.0,
+    826.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "shard line 1 fill",
+   "box": [
+    96.5,
+    453.0,
+    74.0,
+    6.0
+   ],
+   "fill": "rgba(230,57,98,.30)",
+   "rotate": -47,
+   "bleed": true
+  },
+  {
+   "name": "shard line 1 dark border side 1",
+   "shape": "line",
+   "points": [
+    110.5,
+    485.0,
+    160.5,
+    431.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 dark border side 2",
+   "shape": "line",
+   "points": [
+    160.5,
+    431.0,
+    156.5,
+    427.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 dark border side 3",
+   "shape": "line",
+   "points": [
+    156.5,
+    427.0,
+    106.0,
+    481.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 dark border side 4",
+   "shape": "line",
+   "points": [
+    106.0,
+    481.0,
+    110.5,
+    485.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 core side 1",
+   "shape": "line",
+   "points": [
+    110.5,
+    485.0,
+    160.5,
+    431.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 core side 2",
+   "shape": "line",
+   "points": [
+    160.5,
+    431.0,
+    156.5,
+    427.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 core side 3",
+   "shape": "line",
+   "points": [
+    156.5,
+    427.0,
+    106.0,
+    481.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 1 core side 4",
+   "shape": "line",
+   "points": [
+    106.0,
+    481.0,
+    110.5,
+    485.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "bright tip",
+   "box": [
+    137.0,
+    447.0,
+    5.0,
+    5.0
+   ],
+   "shape": "ellipse",
+   "fill": "#E6F6FF",
+   "bleed": true
+  },
+  {
+   "name": "shard line 2 fill",
+   "box": [
+    107.5,
+    472.5,
+    74.0,
+    6.0
+   ],
+   "fill": "rgba(230,57,98,.30)",
+   "rotate": -12,
+   "bleed": true
+  },
+  {
+   "name": "shard line 2 dark border side 1",
+   "shape": "line",
+   "points": [
+    109.0,
+    486.0,
+    181.0,
+    470.5
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 dark border side 2",
+   "shape": "line",
+   "points": [
+    181.0,
+    470.5,
+    180.0,
+    465.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 dark border side 3",
+   "shape": "line",
+   "points": [
+    180.0,
+    465.0,
+    107.5,
+    480.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 dark border side 4",
+   "shape": "line",
+   "points": [
+    107.5,
+    480.0,
+    109.0,
+    486.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 core side 1",
+   "shape": "line",
+   "points": [
+    109.0,
+    486.0,
+    181.0,
+    470.5
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 core side 2",
+   "shape": "line",
+   "points": [
+    181.0,
+    470.5,
+    180.0,
+    465.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 core side 3",
+   "shape": "line",
+   "points": [
+    180.0,
+    465.0,
+    107.5,
+    480.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 2 core side 4",
+   "shape": "line",
+   "points": [
+    107.5,
+    480.0,
+    109.0,
+    486.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "bright tip",
+   "box": [
+    150.5,
+    471.0,
+    5.0,
+    5.0
+   ],
+   "shape": "ellipse",
+   "fill": "#E6F6FF",
+   "bleed": true
+  },
+  {
+   "name": "shard line 3 fill",
+   "box": [
+    105.5,
+    494.5,
+    74.0,
+    6.0
+   ],
+   "fill": "rgba(230,57,98,.30)",
+   "rotate": 23,
+   "bleed": true
+  },
+  {
+   "name": "shard line 3 dark border side 1",
+   "shape": "line",
+   "points": [
+    107.0,
+    485.5,
+    175.0,
+    514.5
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 dark border side 2",
+   "shape": "line",
+   "points": [
+    175.0,
+    514.5,
+    177.5,
+    509.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 dark border side 3",
+   "shape": "line",
+   "points": [
+    177.5,
+    509.0,
+    109.5,
+    480.5
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 dark border side 4",
+   "shape": "line",
+   "points": [
+    109.5,
+    480.5,
+    107.0,
+    485.5
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 core side 1",
+   "shape": "line",
+   "points": [
+    107.0,
+    485.5,
+    175.0,
+    514.5
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 core side 2",
+   "shape": "line",
+   "points": [
+    175.0,
+    514.5,
+    177.5,
+    509.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 core side 3",
+   "shape": "line",
+   "points": [
+    177.5,
+    509.0,
+    109.5,
+    480.5
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "shard line 3 core side 4",
+   "shape": "line",
+   "points": [
+    109.5,
+    480.5,
+    107.0,
+    485.5
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "bright tip",
+   "box": [
+    148.0,
+    498.5,
+    5.0,
+    5.0
+   ],
+   "shape": "ellipse",
+   "fill": "#E6F6FF",
+   "bleed": true
+  },
+  {
+   "name": "enemy_la5_snow_stalker ground shadow",
+   "box": [
+    88.5,
+    484.0,
+    33.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Snow Stalker",
+   "box": [
+    82.0,
+    463.5,
+    46.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_snow_stalker.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    538.0,
+    263.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la5_rime_javelineer ground shadow",
+   "box": [
+    278.5,
+    396.0,
+    16.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Rime Javelineer",
+   "box": [
+    275.0,
+    375.5,
+    22.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    433.0,
+    434.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    175.0,
+    434.5,
+    42.5,
+    13.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    168.5,
+    399.0,
+    56.0,
+    43.5
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    179.5,
+    445.5,
+    33.5,
+    5.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    180.5,
+    446.5,
+    25.0,
+    3.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    16.0,
+    60.0,
+    309.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    91.0,
+    82.0,
+    91.0,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8243636363636363
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    116.5,
+    82.0,
+    57.5,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    30.5,
+    82.0,
+    78.0,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    16.0,
+    78.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    47.0,
+    82.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.5,
+    85.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    190.0,
+    79.0,
+    52.5,
+    27.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 21,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    250.5,
+    82.0,
+    74.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    256.5,
+    85.0,
+    14.5,
+    14.5
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    274.0,
+    82.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    250.5,
+    105.0,
+    74.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    256.5,
+    108.0,
+    14.5,
+    14.5
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    274.0,
+    105.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    16.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      20.0,
+      20.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      5.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      9.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      13.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      17.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    42.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      20.0,
+      20.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      1.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      5.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      9.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      13.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      17.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    41.0,
+    114.0,
+    27.5,
+    27.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    61.0,
+    113.0,
+    9.0,
+    9.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    68.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    94.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    120.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    146.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    16.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      20.0,
+      20.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      1.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      5.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      9.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      13.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      17.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    42.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      20.0,
+      20.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      1.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      5.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      9.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      13.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      17.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    68.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    94.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    120.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    146.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    329.0,
+    60.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 5",
+   "box": [
+    16.0,
+    176.0,
+    290.0,
+    70.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 5 stud 1",
+     "box": [
+      5.5,
+      33.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 5 stud 2",
+     "box": [
+      281.5,
+      33.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 5 words",
+     "box": [
+      12.5,
+      0.0,
+      265.0,
+      70.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la5"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

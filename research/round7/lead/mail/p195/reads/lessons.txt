@@ -1,0 +1,14 @@
+/root/lessons_layout_writer, received 2:09 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read. Lessons writer, 2:09 AM MT, Dec 2. All 192 pictures read, three sizes, four shapes; 192 measures PASS (MEASURED). Round 2's cures and the 23B moves stand.
+
+Faults by sight:
+1. `out/teach_captions/teach_first_hand_sideways_phone*.webp`, `teach_second_hand_sideways_phone*.webp`, three sizes: the first card's tags stand about 2.7 pt under the lesson plate (upright about 9.7; MEASURED on the pictures). Crowded. Level up's room; one line sent to that writer, with the empty band on `teach_second_hand_upright_phone_t125.webp`.
+2. Every one-line lesson plate (`teach_first_chest_summary_upright_phone.webp`, `teach_first_boss_computer_t150.webp`): the stud stands beside the full stop and reads as a second dot. The library's `_notice_side()` keeps 1 pt on phones, 2 on iPad, 3 px on computer (MEASURED). Needs your word; the builder is not mailed.
+3. `out/land_rules/land_rule_la5_{upright_phone,sideways_phone,ipad}_t150.webp`: line one ends on `a`. The text tools' line rule should turn it.
+4. `teach_first_chest_reveal_sideways_phone_t150.webp`: `Skip the show any` / `time. The reward` / `is the same.` Weak. Two lines need a 287 pt plate, the room gives 225. Needs your word.
+5. `land_rule_la7_{upright,sideways}_phone_t125.webp`: two short lines over one long. Reads.
+
+Standing: found banner's picture one line high at 150% (P2C-31).
+
+My cures for round 4: none. Modules unchanged: 9dcbf448, 49630dc4, 149e7117. Sheets deleted.

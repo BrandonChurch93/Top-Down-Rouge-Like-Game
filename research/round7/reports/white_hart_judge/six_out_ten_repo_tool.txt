@@ -1,0 +1,104 @@
+
+MO7-1  Giant Boar  B = 76 px  picture 117x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked       9   found      21   PASS  [fire_hind]
+  Fire, near fore limb end         asked       9   found      19   PASS  [fire_fore]
+  Fire, rear ground lane           asked      27   found      43   PASS  [fire_ground]
+  Storm, ridge                     asked    12x4   found    19x6   PASS  [storm_ridge]   other site storm_ridge_croup: 15x5 PASS
+  Storm, free tail                 asked       5   found      18   PASS  [storm_tail]
+  Steel, breast                    asked    11x7   found    10x7   TIE   [steel_breast]
+  Steel, high rump                 asked    11x7   found    13x8   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked     9x6   found    14x9   PASS  [blight_flank]
+  Blight, bare coat in all         asked  347 px   found  771 px   PASS  [blight_area]
+  Frost, muzzle                    asked       9   found      21   PASS  [frost_muzzle]
+  Frost, brow air                  asked    11x8   found   30x22   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 22x16 PASS
+  Frost, breath lane               asked      19   found      42   PASS  [frost_breath]
+  Holy, shoulder root              asked     9x8   found   15x14   PASS  [holy_root]
+  Holy, halo place                 asked    11x7   found   30x19   PASS  [holy_air_above_lance]   other site holy_air: 15x10 PASS
+  13 PASS, 1 TIE, 0 FAIL of 14
+
+MO2-2  Aurochs  B = 88 px  picture 120x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked      11   found      24   PASS  [fire_hind]
+  Fire, near fore limb end         asked      11   found      24   PASS  [fire_fore]
+  Fire, rear ground lane           asked      31   found      36   PASS  [fire_ground]
+  Storm, ridge                     asked    14x4   found    24x7   PASS  [storm_ridge]   other site storm_ridge_croup: 19x5 PASS
+  Storm, free tail                 asked       5   found      10   PASS  [storm_tail]
+  Steel, breast                    asked    12x8   found   18x12   PASS  [steel_breast]
+  Steel, high rump                 asked    12x8   found   20x14   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked    11x7   found   19x12   PASS  [blight_flank]
+  Blight, bare coat in all         asked  465 px   found  828 px   PASS  [blight_area]
+  Frost, muzzle                    asked      11   found      26   PASS  [frost_muzzle]
+  Frost, brow air                  asked    12x9   found   29x22   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 13x10 PASS
+  Frost, breath lane               asked      22   found      40   PASS  [frost_breath]
+  Holy, shoulder root              asked    11x9   found   17x14   PASS  [holy_root]
+  Holy, halo place                 asked    13x8   found   32x20   PASS  [holy_air_above_lance]   other site holy_air: 16x10 PASS
+  14 PASS, 0 TIE, 0 FAIL of 14
+
+MO9-3  Sabre Cat  B = 72 px  picture 112x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked       9   found      26   PASS  [fire_hind]
+  Fire, near fore limb end         asked       9   found      16   PASS  [fire_fore]
+  Fire, rear ground lane           asked      25   found      37   PASS  [fire_ground]
+  Storm, ridge                     asked    12x4   found    18x6   PASS  [storm_ridge]   other site storm_ridge_croup: 15x5 PASS
+  Storm, free tail                 asked       4   found       9   PASS  [storm_tail]
+  Steel, breast                    asked    10x6   found    11x7   PASS  [steel_breast]
+  Steel, high rump                 asked    10x6   found    14x9   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked     9x6   found    12x8   PASS  [blight_flank]
+  Blight, bare coat in all         asked  311 px   found  689 px   PASS  [blight_area]
+  Frost, muzzle                    asked       9   found      19   PASS  [frost_muzzle]
+  Frost, brow air                  asked    10x7   found   34x24   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 20x14 PASS
+  Frost, breath lane               asked      18   found      39   PASS  [frost_breath]
+  Holy, shoulder root              asked     9x7   found     9x7   TIE   [holy_root]
+  Holy, halo place                 asked    11x6   found   27x15   PASS  [holy_air_above_lance]   other site holy_air: 20x11 PASS
+  13 PASS, 1 TIE, 0 FAIL of 14
+
+MO5-3  Ivory War Bear  B = 93 px  picture 106x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked      11   found      23   PASS  [fire_hind]
+  Fire, near fore limb end         asked      11   found      20   PASS  [fire_fore]
+  Fire, rear ground lane           asked      33   found      48   PASS  [fire_ground]
+  Storm, ridge                     asked    15x5   found   29x10   PASS  [storm_ridge]   other site storm_ridge_croup: 16x5 TIE
+  Storm, free tail                 asked       6   found      10   PASS  [storm_tail]
+  Steel, breast                    asked    13x8   found   26x16   PASS  [steel_breast]
+  Steel, high rump                 asked    13x8   found   16x10   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked    11x7   found   22x14   PASS  [blight_flank]
+  Blight, bare coat in all         asked  519 px   found  883 px   PASS  [blight_area]
+  Frost, muzzle                    asked      11   found      24   PASS  [frost_muzzle]
+  Frost, brow air                  asked    13x9   found   34x24   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 19x13 PASS
+  Frost, breath lane               asked      23   found      40   PASS  [frost_breath]
+  Holy, shoulder root              asked    11x9   found   22x18   PASS  [holy_root]
+  Holy, halo place                 asked    14x8   found   40x23   PASS  [holy_air_above_lance]   other site holy_air: 24x14 PASS
+  14 PASS, 0 TIE, 0 FAIL of 14
+
+MO14-2  Ember Wingless Drake  B = 93 px  picture 126x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked      11   found       8   FAIL  [fire_hind]
+  Fire, near fore limb end         asked      11   found       9   FAIL  [fire_fore]
+  Fire, rear ground lane           asked      33   found      45   PASS  [fire_ground]
+  Storm, ridge                     asked    15x5   found    13x4   FAIL  [storm_ridge]   other site storm_ridge_croup: 11x4 FAIL
+  Storm, free tail                 asked       6   found       8   PASS  [storm_tail]
+  Steel, breast                    asked    13x8   found     7x4   FAIL  [steel_breast]
+  Steel, high rump                 asked    13x8   found     6x4   FAIL  [steel_rump]
+  Blight, one piece of bare coat   asked    11x7   found     7x5   FAIL  [blight_flank]
+  Blight, bare coat in all         asked  519 px   found  346 px   FAIL  [blight_area]
+  Frost, muzzle                    asked      11   found       8   FAIL  [frost_muzzle]
+  Frost, brow air                  asked    13x9   found   29x20   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 18x12 PASS
+  Frost, breath lane               asked      23   found      41   PASS  [frost_breath]
+  Holy, shoulder root              asked    11x9   found     5x4   FAIL  [holy_root]
+  Holy, halo place                 asked    14x8   found   31x18   PASS  [holy_air_above_lance]   other site holy_air: 13x8 TIE
+  5 PASS, 0 TIE, 9 FAIL of 14
+
+MO12-3  Pale Grey Gryphon  B = 86 px  picture 116x91  (sizes of the replacement words)
+  Fire, near hind limb end         asked      10   found      22   PASS  [fire_hind]
+  Fire, near fore limb end         asked      10   found      16   PASS  [fire_fore]
+  Fire, rear ground lane           asked      30   found      43   PASS  [fire_ground]
+  Storm, ridge                     asked    14x4   found    31x9   PASS  [storm_ridge_croup]   other site storm_ridge: 27x8 PASS
+  Storm, free tail                 asked       5   found      15   PASS  [storm_tail]
+  Steel, breast                    asked    12x8   found   23x16   PASS  [steel_breast]
+  Steel, high rump                 asked    12x8   found   20x14   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked    10x7   found   23x16   PASS  [blight_flank]
+  Blight, bare coat in all         asked  444 px   found  997 px   PASS  [blight_area]
+  Frost, muzzle                    asked      10   found      16   PASS  [frost_muzzle]
+  Frost, brow air                  asked    12x9   found   29x22   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 19x14 PASS
+  Frost, breath lane               asked      22   found      41   PASS  [frost_breath]
+  Holy, shoulder root              asked    10x9   found   19x18   PASS  [holy_root]
+  Holy, halo place                 asked    13x8   found   34x21   PASS  [holy_air_above_lance]   other site holy_air: 13x8 TIE
+  14 PASS, 0 TIE, 0 FAIL of 14
+
+wrote /home/user/workspace/dk_decisions/round7/white_hart_judge/six_out_ten/six_place.json

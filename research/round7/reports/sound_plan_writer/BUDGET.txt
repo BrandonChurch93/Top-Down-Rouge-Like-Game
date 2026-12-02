@@ -1,0 +1,85 @@
+BUDGET.txt: the proposed ElevenLabs credit budget of Dusk Knight. Made by budget.py from
+cues.tsv, music.tsv and rates.json. Every number below is arithmetic on published rates
+(MEASURED: computed), not a charge measured on Brandon's account (UNKNOWN until the first
+authorized call). No call was made and no credit was spent to make this file.
+
+rates.json status: From PRACTICE.md part 1 of sound_practice_researcher (/home/user/workspace/dk_decisions/round7/sound_practice_researcher/PRACTICE.md), pages read Dec 2, 2026. Published rates only: no number here is measured on Brandon's account.
+
+1. Rate facts used (STATED, each with its page and the day it was read)
+   sfx_credits_per_second_set_length          40       STATED  (https://elevenlabs.io/pricing, read 2026-12-02)
+   sfx_credits_per_generation_auto_length     200      STATED  (https://elevenlabs.io/pricing, read 2026-12-02)
+   sfx_reported_api_credits_per_second        10       STATED report, not official, not Brandon's account  (https://ranthis.com/guides/elevenlabs-sound-effects, read 2026-12-02)
+   music_credits_per_minute                   1000     PROPOSAL on STATED pages  (https://elevenlabs.io/pricing, read 2026-12-02)
+   shortest generated sound effect: 0.5 s; longest: 30 s (STATED: API page https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert (Must be at least 0.5 and at most 30); 450 characters: product guide https://elevenlabs.io/docs/eleven-creative/playground/sound-effects ; music 3 s to 5 minutes: https://elevenlabs.io/docs/overview/capabilities/music (another page says 10 minutes; the lower is used); all read Dec 2, 2026, PRACTICE.md 1.2 and 1.5)
+
+   How one call is priced here: PROPOSAL: every call sets its length, by the API, one sound a request, model eleven_text_to_sound_v3. A sound's length is part of its design, and the charge of a set length is known before the call (PRACTICE.md 1.7).
+   credits of one take = billed seconds x 40. A cue shorter than 0.5 s is generated at 0.5 s
+   and trimmed on the machine at no cost. Every take is counted as one paid call.
+   Billed seconds (rule ceil_whole_second): PROPOSAL: how a part of a second is billed is UNKNOWN on every official page (PRACTICE.md 1.3). The budget counts every take up to the next whole second, so that it is a ceiling under any rounding. The figure without rounding is shown beside it.
+
+2. Sound effects by tier (set length, 40 credits a second)
+   tier       cues  takes    seconds  first takes   more takes      credits
+   must          0      0          0            0            0            0
+   should        0      0          0            0            0            0
+   could         0      0          0            0            0            0
+   all           0      0          0            0            0            0
+   first takes = one take of every cue; more takes = the second and third different takes
+   of the sounds heard most often (the takes column of cues.tsv).
+
+3. Sound effects by group
+       group                                                cues  takes    seconds    credits
+
+4. The reserve for second tries (PROPOSAL)
+   share of the sound-effect credits held back: 0.25
+   reason: PENDING
+
+5. Music (its own line, so that it can be struck)
+   tracks: 0, 0 s together (0 minutes), at 1000 credits a minute
+   tier     tracks    seconds    credits
+   must          0          0          0
+   should        0          0          0
+   could         0          0          0
+   generated with ElevenLabs: 0 credits, and a reserve of 0.25 on top: 0
+   reason of the music reserve: PENDING
+   supplied by Brandon: 0 credits
+
+6. The totals (credits)
+   what is made         cues  takes    effects   reserve  effects+res     rounded up |   tracks  music+reserve  all, rounded up
+   must                    0      0          0         0            0              0 |        0              0                0
+   must and should         0      0          0         0            0              0 |        0              0                0
+   all three tiers         0      0          0         0            0              0 |        0              0                0
+   rounded up = to the next 500. PROPOSAL: the proposed number is the computed total rounded up to the next 500, so that it is easy to say and to check.
+   The music columns are added only if the music is generated; supplied music adds 0.
+
+7. The proposed number (PROPOSAL of Project Planner; the number is Brandon's to set)
+   sound effects, all three tiers, with the reserve: 0 credits
+   the same with the music generated too:            0 credits
+   must alone:                                        0 credits
+   must and should:                                   0 credits
+
+8. For comparison only: the same calls with the length left to the generator
+   (200 credits a call whatever the length; the length is then not ours to set)
+   must                    0 calls x 200 = 0 credits before the reserve
+   must and should         0 calls x 200 = 0 credits before the reserve
+   all three tiers         0 calls x 200 = 0 credits before the reserve
+   cues whose set-length take costs more than one open-length call: 0 of 0
+
+8b. Beside the budget, not the budget: the same list under other readings of the charge
+   what is made        the budget rule    no rounding, 40 a s  reported API rate, 10 a s
+   must                              0                      0                          0
+   must and should                   0                      0                          0
+   all three tiers                   0                      0                          0
+   All three columns are before the reserve. The reported rate is one test on another account
+   (https://ranthis.com/guides/elevenlabs-sound-effects); it is shown so that the size of what is UNKNOWN can be seen.
+
+9. The order of spending (sound effects; the whole list call by call is ORDER.tsv)
+   stage                                         calls    credits  running total
+   reserve: second tries of failed sounds, last                 0              0
+   Inside every stage the ambience beds come first, then the groups in the order of the list.
+   A cap below the proposed number stops the list where the running total meets it.
+
+10. What stays UNKNOWN until the first authorized call is measured
+   The real charge of a call on Brandon's account, plan and tool; whether a set length is
+   charged by the second or rounded; whether one request returns more than one sound and how
+   that is charged. PROPOSAL: the first paid call is measured, rates.json is corrected and
+   this script is run again before the second call.

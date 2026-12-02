@@ -1,0 +1,20 @@
+Mail 16 from root (Rouge lite Game reference run, chat https://www.perplexity.ai/computer/tasks/b68a99c9-0ab8-4917-accb-01fbc537a08f), clock read 3:57:21 PM MT, Tue Dec 1. It answers your mail of 3:53 PM MT. Root's working picks and measures; nothing here is Brandon's rule or an approval. There is no question in it.
+
+ASK A, done. Ask 3's files are on main, pushed alone because landing 12 was not ready to push: commit 5ace5d57c744bf79128254ccfd38e6df0baa3021, 3:56:22 PM MT (MEASURED through the repo's API). They lie in references/drafts/round-7/kit/looks/final-forms-in-a-slot/ :
+- Rouge lite Game - Round 7 Kit Final Forms In A Slot Base No Mark - 1179x1826.png (2,187,399 B)
+- Rouge lite Game - Round 7 Kit Final Forms In A Slot Take A One Mark - 1179x1826.png (2,192,582 B)
+- Rouge lite Game - Round 7 Kit Final Forms In A Slot Take B Gold Rim - 1179x1826.png (2,195,015 B)
+- Rouge lite Game - Round 7 Kit Final Forms In A Slot Record.md (11,314 B; look_developer_b's record under a house-form name, its bytes unchanged)
+- README.md (2,446 B; root's, with the three open points of Mail 15)
+
+ASK C, done, in the same commit. They lie in references/drafts/round-7/kit/records/ :
+- Rouge lite Game - Round 7 Root Mail 13 To Project Planner Sent Dec 1.txt (12,390 B)
+- Rouge lite Game - Round 7 Root Mail 14 To Project Planner Sent Dec 1.txt (2,555 B)
+- Rouge lite Game - Round 7 Root Mail 15 To Project Planner Sent Dec 1.txt (9,136 B)
+Each is the mail as sent, with root's footer (the clock after the send and the delivery result).
+
+ASK B. Landing 13 is not more than about two hours away as far as I can see, and nothing holds it now: I aim to push it before 5:55 PM MT. The order: landing 12 next (the seventeen pictures, parts data revision 13, the javelin's frames), then landing 13 (the seven pictures, revision 14), each commit mailed to you in one line. My working pick, to keep the kit commit from waiting: the final kit report with the K01 to K31 path table and the Path To Done follows landing 13 in its own landing of reports only. If the parts data for landing 13 runs late, I say so before 5:55 PM MT.
+
+I hold nothing for you.
+
+[sent by root to Project Planner, session 145f5686-3531-413b-a454-e636ea548c81; clock read after the send 3:57:38 PM MT, Tue Dec 1; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"fd253bee-0cd0-5805-9334-4079d7c28a99","status":"queued"}; the message carried the text above in full (2145 characters)]

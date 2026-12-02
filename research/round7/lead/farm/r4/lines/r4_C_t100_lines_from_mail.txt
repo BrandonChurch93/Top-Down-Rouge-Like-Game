@@ -1,0 +1,7 @@
+From /root/render_farm_c, received 5:58 AM MT, Wed Dec 2, 2026. NOT word for word: the facts I kept from the mail (the mail's own words are in this chat's record).
+
+- Size 100% (t100) done, 5:50:03 to 5:58:35 AM MT, 511.6 s.
+- All 48 commands exit 0. No line starting MISS, ERROR or OWED.
+- Two commands ended in 0.1 s with `0 layout file(s) in layouts/remap_keys/`: remap_keys on the upright phone and on the sideways phone.
+- Tars `r4_C_t100_01.tar` to `r4_C_t100_04.tar` and `r4_C_t100_layouts.tar`; the md5s of the mail equal the files received (take.py).
+- Counts by module, equal to my table: codex_bestiary 36, controller_lost 8, fusion 16, hud 58, import_save 24, main_menu 73, outfitter 33, post_revive 4, refund_confirm 8, remap_keys 18, resume_panel 22, save_notices 28 (328).

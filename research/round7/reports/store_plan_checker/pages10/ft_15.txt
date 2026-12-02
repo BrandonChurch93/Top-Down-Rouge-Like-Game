@@ -1,0 +1,52 @@
+Link a Google Play developer account to your payments profile - Play Console Help
+
+You can now request help from the Help page in your Play Console account. If you don't have access to Play Console, ask your account admin for an invite.
+
+# Link a Google Play developer account to your payments profile
+
+To sell paid apps and in-app purchases on Google Play, you need to set up a profile in the Google payments center. After you create a payments center profile, it's automatically linked to Play Console. You can then manage app sales, view sales reports, receive payments from sales, and more.
+
+**Note**: If you've previously set up a payments profile or Merchant Center account, it's already linked to Play Console.
+
+To link Play Console to a payments profile:
+
+1. Sign in to Play Console.
+2. Go to the **Download financial reports** page (**Manage account > Play apps reports >** **Financial**).
+3. Click **Set up a merchant account now**.
+4. Enter your business information to complete the setup.
+
+After you've set up your payments profile, make sure that your apps are sold using the proper tax for your location.
+
+If you aren't located in any of the supported locations for merchants and don't own the required bank account for receiving payments, Google may not be able to pay for the sales in that account by any other means.
+
+You can link a Play Console and payments profile only once. After they're linked, they can't be unlinked or changed. If you need to unlink them or make changes, you'll need to sign up for a new developer account using a new payments profile, pay another registration fee, and transfer any existing apps to the new developer account.
+
+## Need more help?
+
+### Try these next steps:
+
+Post to the help community Get answers from community members
+
+Contact us Tell us more and we’ll help you get there
+
+## Play Console Help
+- 1 of 10
+  Set up your developer account
+- 2 of 10
+  Transfer apps to a different developer account
+- 3 of 10
+  Protect your developer account
+- 4 of 10
+  Link your developer account to Google services
+- 5 of 10
+  Link a Google Play developer account to your payments profile
+- 6 of 10
+  View changes with your Activity log
+- 7 of 10
+  Transferring ownership of a Play Console developer account
+- 8 of 10
+  Closure of inactive developer accounts
+- 9 of 10
+  Google Play contacting developers by phone
+- 10 of 10
+  Retain and reward users with Google Play Points

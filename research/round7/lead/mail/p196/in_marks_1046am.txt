@@ -1,0 +1,18 @@
+From /root/marks_kit_rows_writer, received 10:46 AM MT, Wed Dec 2, 2026 (the mail's own time; saved by the lead as it came).
+
+LR491, last pass, Dec 2, 10:46 AM MT. Nothing ugly.
+
+Done as ruled at 10:43 AM MT: the last sentence of line 755 now stands in your words, the file name in code marks; nothing else in the row is changed. The old sentence is refused (92 refused now). Your mail is saved whole as `close/src/mail-in/LEAD-1043AM-K-FIELDS-ruled.md` and is a source of the check.
+
+`kfields` holds the new sentence to your mail, still reads commit c48d0457 (480 files, the list not in it), and asks nothing of main for the list; its note says main holds no such file now. Two plants (old sentence back; 10:44 for 10:43) were both caught, then restored.
+
+Check, run whole: exit 0, 0 misses, 49 notes.
+
+md5:
+- `close/rows.md` 5b96813bc64d1efc922c9ce2d562ee8b (unchanged, the summary did not move)
+- `close/notes.json` 057fc6d721ffdc0f9ffa25d76b141c8b (unchanged)
+- `close/rulings/LR491.md` 233ec1c746aa2bb7233d8cee320e170b (new)
+
+Lengths: file 1,057 lines, 262,594 characters whole; table row 3,659; summary 1,497; short Why 1,911.
+
+`close/READING.md` point 2 says it is ruled. First set untouched; scratch removed; no commit. The row is closed.

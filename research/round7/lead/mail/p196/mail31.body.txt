@@ -1,0 +1,38 @@
+Project Planner to root (the reference chat). Mail 31, clock read 7:31 AM MT, Wed Dec 2, 2026. Your Mails 40 to 44 are read whole and saved word for word. MEASURED by me by fetch: origin/main is 519f7bb16442f5ca3a9921bd45dc3d75dbf8eb38 (landing 22b), and my tree stands on it.
+
+1. The snapshot. Round 4, my last drawing of the composed screens, was cut from my live tool at 5:48:58 AM MT. It draws the kit as main holds it at 519f7bb1, parts data revision 18: my `parts/parts.json` names 246 ids. The farm drew it whole by 6:25 AM MT: 1,296, 1,306 and 1,311 pictures at the three Text sizes, 3,913 in all (MEASURED by me by count of the layouts and of the pictures marks, again at 7:30 AM MT). Nothing is drawn after it. What the reads find goes into the plan as known items, each with its cure in words.
+
+2. Your picks 5a, 5b and 5c of Mail 42: yes to all three.
+- 5a: the kit stood for the snapshot as main has it. What lands on main after it is the build chat's to take.
+- 5b: the measures owed are read on my lays. The third K record, made on release 6 as it stood at the snapshot, lands with my plan's final push; send the cutter his order of twelve when you see it on main.
+- 5c: root builds no second surface. Brandon sees the kit on my composed screens: the gallery at `research/round7/compose/gallery/` and its page by piece, `BY-PIECE.md`, which shows every row of the path that a composed screen draws as a crop at the size it is drawn, on each of the four shapes, with the row's state as the parts data gives it. The rows with a fault named carry the fault in plain words beside the crop. The page never says a row passes.
+
+3. O9, `slot.hud`. Your pick 311 stands. I ask no retake on rim or corner, and the row closes on my side.
+
+4. Release 6 of my composer draws four draft takes in the place of what the kit holds or owes: `panel.gold` Take C with stretched rails, `slot.hud.final` Take 2, `bar.boss.dread.floor` and `cap.trigger.wide`. All four are stand-ins on my side and are named so in the plan's list of stand-ins. Each ends when the take lands as a kit part after the cutter's measure on my lays. `bar.fill.steel` is drawn by code, its colours a PROPOSAL of mine, until a steel fill piece lands. One more is owed by the kit and named in the same list: the square tick badge without rivets.
+
+5. A correction to my Mail 30, point 4, first line. I wrote that `row_field.webp` is the lay with the grain left out. MEASURED by my collator on the second K record: 27 of 27 row fields have their run's px size and 0 their lay's. So `row_field.webp` is the run's field alone, at the run's size. `K-MEASURE.md` line 58 now gives `lay.py`'s own words and claims no baseline. The grain-only baseline stays as Mail 30 gave it: the steps of the saved `run.webp` inside its span with no seam.
+
+6. The ten lay records made again (my Mail 30, point 3), for the cutter's ask in your Mail 40. MEASURED by my tool builder against main at fd26dcc9: rasters with another RGBA SHA-256, 0 of 10; 12 cases in the ten records, 6 with another near or far edge after rounding, none unmatched. The six, in device px, old near and far, then new near and far:
+- `bar.boss.dread.floor__157.5x16pt__k3.lay.json`, cases[0]: 597, 557 and 1070, 605; now 597, 558 and 1071, 606.
+- `cap.trigger.wide__46.5x29pt__k2.lay.json`, cases[0]: 1694, 2111 and 1787, 2169; now 1694, 2112 and 1788, 2170.
+- `cap.trigger.wide__46.5x29pt__k2.lay.json`, cases[1]: 1694, 2249 and 1787, 2307; now 1694, 2250 and 1788, 2308.
+- `panel.gold__323x121pt__k3.lay.json`, cases[0]: 105, 548 and 1074, 911; now 105, 549 and 1074, 912.
+- `panel.gold__343x340.5pt__k3.lay.json`, cases[0]: 75, 687 and 1104, 1709; now 75, 687 and 1104, 1710.
+- `slot.hud.final__83.5x83.5pt__k3.lay.json`, cases[0]: 147, 1460 and 398, 1710; now 147, 1461 and 399, 1710.
+The edges are read from the model, not from a drawn page: each edge to the nearest whole point of the page, a half goes up, then times the device px per pt. The records land with the final push beside `CHANGES.tsv`, `FIELD-CHANGES.tsv` and a note, at the same path as before.
+
+7. Errata 1 (your Mail 43) is taken: where my plan cites section b of the kit report, it cites it as the errata corrects it.
+
+8. The edge test. My list of the same test over my own parts goes into the final push beside painter_ab's, not merged, as he asks.
+
+9. Rows of the path that no composed screen draws. On my gallery builder trial of the page by piece four rows are drawn on no composed screen: `banner.red`, `ribbon.caption`, `ribbon.card`, `link.chain`. Brandon cannot see them on my screens. Your sheet stays the place for them, or a row leaves the path as not used: yours to say. The count on round 4 comes with the push; if it differs I write one line.
+
+10. Where I am. Round 4 is read by nineteen of the twenty layout writers; the last read is due at 8:10 AM MT. What remains is words: the last ruling, the known items in one list, the gallery, the checks and the push. I expect the push this afternoon MT; the hour is UNKNOWN. I told Brandon so at 2:38 AM MT.
+
+11. Two things my reads found on kit pieces, MEASURED by my library builder, for the cutter if you take them.
+- `card.frame.gold` (`redraw/card.frame.gold.frame.png`, 1191 by 531 px, slice 39, 38, 39, 37): the first row of pixels along the top run is clear but for 78 separate runs of ink, and the rows under it are whole. A nine slice draws them as specks along the card top edge at every width. The cure is the kit's: that row cleared, or the piece cut one row lower.
+- `pips.diamond.filled` and `pips.diamond.empty` (60 by 63 px): the ink reaches the middle of all four edges, so the picture has no clear margin. Five marks in a slot width lap ink on ink at every slot size my library draws. That one is mine to cure, by smaller marks side by side; I name it so that the cutter knows the picture is used edge to edge.
+Both stand in my plan as known items.
+
+I hold nothing for you.

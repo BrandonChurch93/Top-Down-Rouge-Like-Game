@@ -1,0 +1,389 @@
+Dusk Knight balance model: every result below is MEASURED from this model, not from play.
+Same dodge shares for all three test riders: contact 0.8, tells 0.85, bosses 0.86, lords 0.88.
+Riders: none = no permanent upgrades; expected = the ranks the campaign below can afford; all = every rank of all 10 kinds plus the revive.
+
+XP needed for each level-up (level 1 to 30): 8, 18, 30, 43, 57, 73, 89, 107, 126, 146, 168, 190, 214, 239, 265, 293, 321, 351, 382, 414, 448, 482, 518, 555, 593, 633, 673, 715, 758, 802
+Total XP to reach rider level: 5: 99, 10: 551, 15: 1,508, 20: 3,120, 25: 5,537, 30: 8,909, 35: 13,386, 40: 19,118, 50: 34,947, 60: 57,596
+
+Campaign, expected rider, 40 seeds per attempt. First-attempt clear rate by level (%). 95% interval: about 15 points either way near 50% for one level at 40 seeds, about 6 to 7 for a land mean of five levels.
+| Land | Ranks on arrival | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | L9 | Lord | Attempts at lord | Attempts, whole land | Gold banked by land end | Play hours in land |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 100 | 100 | 98 | 100 | 88 | 95 | 92 | 75 | 80 | 42 | 2.3 | 12.2 | 16,029 | 2.6 |
+| 2 | 14 | 100 | 100 | 98 | 100 | 98 | 88 | 95 | 82 | 78 | 48 | 1.9 | 11.6 | 35,288 | 2.4 |
+| 3 | 20 | 100 | 98 | 100 | 95 | 90 | 92 | 90 | 68 | 72 | 32 | 2.6 | 12.7 | 60,251 | 2.7 |
+| 4 | 25 | 100 | 100 | 95 | 100 | 85 | 88 | 72 | 70 | 57 | 45 | 2.3 | 13.1 | 91,048 | 2.7 |
+| 5 | 31 | 100 | 98 | 100 | 95 | 75 | 82 | 70 | 70 | 50 | 42 | 2.4 | 13.5 | 127,414 | 2.8 |
+| 6 | 37 | 100 | 100 | 95 | 95 | 92 | 75 | 65 | 65 | 30 | 40 | 2.1 | 14.6 | 171,550 | 2.9 |
+| 7 | 43 | 100 | 100 | 98 | 98 | 78 | 75 | 62 | 57 | 55 | 38 | 2.5 | 14.2 | 219,810 | 2.9 |
+| 8 | 49 | 100 | 100 | 100 | 92 | 78 | 65 | 60 | 57 | 45 | 42 | 2.3 | 14.8 | 274,363 | 2.9 |
+Whole campaign: 274,363 gold banked, 107 attempts, 21.9 hours of play (2 minutes of menus counted per cleared attempt, 1 per defeat).
+
+Results by cell, 300 seeds each (clear rate 95% interval about 6 points either way near 50%, less near 0 or 100%).
+| Land | Level | Rider | Ranks | Clear rate | Median death min | Health lost per min (% of max) | Worst minute (%) | Cards | Chests | First evolution min (share of runs) | Boss kill s (1st, 2nd, last) | Gold on clear | Gold on defeat | Rank points of 60 | Weapons maxed / evolved |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | none | 0 | 99% | 10.8 | 15.5 | 40.0 | 27 | 6 | 6.5 (96%) | 31, 28, - | 1260 | 591 | 35 | 3 / 2 |
+| 1 | 1 | expected | 0 | 99% | 10.8 | 15.5 | 40.0 | 27 | 6 | 6.5 (96%) | 31, 28, - | 1260 | 591 | 35 | 3 / 2 |
+| 1 | 1 | all | 50 | 100% | - | 4.6 | 14.0 | 34 | 6 | 5.0 (100%) | 17, 15, - | 1547 | - | 41 | 5 / 3 |
+| 1 | 5 | none | 0 | 53% | 4.6 | 27.8 | 61.2 | 27 | 7 | 6.5 (63%) | 53, 43, 38 | 1386 | 270 | 36 | 3 / 2 |
+| 1 | 5 | expected | 10 | 92% | 4.4 | 21.3 | 49.0 | 29 | 7 | 6.5 (93%) | 51, 38, 35 | 1434 | 214 | 38 | 4 / 2 |
+| 1 | 5 | all | 50 | 100% | - | 7.7 | 21.1 | 35 | 7 | 5.2 (100%) | 30, 23, 21 | 1683 | - | 43 | 5 / 3 |
+| 1 | 10 | none | 0 | 7% | 10.9 | 29.3 | 75.4 | 31 | 7 | 8.2 (58%) | 64, 52, 160 | 1855 | 541 | 38 | 4 / 3 |
+| 1 | 10 | expected | 13 | 45% | 15.8 | 23.9 | 83.0 | 36 | 7 | 7.9 (91%) | 51, 40, 116 | 1959 | 857 | 43 | 5 / 4 |
+| 1 | 10 | all | 50 | 100% | 15.5 | 12.3 | 56.0 | 43 | 7 | 7.7 (100%) | 34, 28, 91 | 2246 | 979 | 50 | 6 / 4 |
+| 4 | 5 | none | 0 | 0% | 4.0 | 37.6 | 72.2 | 25 | 7 | 5.5 (5%) | 77, 50, 35 | 2495 | 261 | 35 | 2 / 2 |
+| 4 | 5 | expected | 27 | 92% | 10.2 | 32.1 | 75.4 | 31 | 7 | 5.6 (98%) | 53, 42, 37 | 2570 | 1222 | 39 | 4 / 2 |
+| 4 | 5 | all | 50 | 100% | - | 19.4 | 50.2 | 35 | 7 | 5.3 (100%) | 41, 31, 28 | 2930 | - | 43 | 5 / 3 |
+| 8 | 1 | none | 0 | 0% | 5.2 | 39.2 | 77.9 | 11 | - | 5.0 (7%) | 47, -, - | - | 584 | - | - / - |
+| 8 | 1 | expected | 49 | 100% | 5.8 | 19.5 | 48.7 | 34 | 6 | 5.0 (100%) | 28, 25, - | 4239 | 758 | 41 | 5 / 3 |
+| 8 | 1 | all | 50 | 100% | 5.8 | 19.5 | 49.8 | 34 | 6 | 5.0 (99%) | 28, 24, - | 4253 | 758 | 41 | 5 / 3 |
+| 8 | 10 | none | 0 | 0% | 4.1 | 42.9 | 85.0 | 6 | - | - (0%) | -, -, - | - | 270 | - | - / - |
+| 8 | 10 | expected | 50 | 48% | 16.4 | 39.3 | 147.6 | 36 | 7 | 8.1 (99%) | 69, 56, 181 | 5891 | 2840 | 44 | 5 / 3 |
+| 8 | 10 | all | 50 | 48% | 16.4 | 39.3 | 147.6 | 36 | 7 | 8.1 (99%) | 69, 56, 181 | 5891 | 2840 | 44 | 5 / 3 |
+
+Rider level by minute (median of all runs; a run that has ended counts as 0), expected rider:
+| Cell | 0:00 | 1:00 | 2:00 | 3:00 | 4:00 | 5:00 | 6:00 | 7:00 | 8:00 | 9:00 | 10:00 | 11:00 | 12:00 | 13:00 | 14:00 | 15:00 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1 level 1 | 1 | 4 | 7 | 10 | 13 | 17 | 18 | 21 | 23 | 25 | 28 | 0 | 0 | 0 | 0 | 0 |
+| L1 level 5 | 1 | 4 | 7 | 10 | 14 | 16 | 18 | 22 | 24 | 26 | 30 | 0 | 0 | 0 | 0 | 0 |
+| L1 level 10 | 1 | 4 | 6 | 9 | 11 | 15 | 17 | 18 | 20 | 22 | 26 | 27 | 29 | 31 | 32 | 35 |
+| L4 level 5 | 1 | 4 | 7 | 10 | 15 | 17 | 19 | 24 | 26 | 28 | 31 | 0 | 0 | 0 | 0 | 0 |
+| L8 level 1 | 1 | 5 | 9 | 12 | 15 | 20 | 22 | 25 | 28 | 31 | 35 | 0 | 0 | 0 | 0 | 0 |
+| L8 level 10 | 1 | 4 | 6 | 9 | 11 | 16 | 17 | 19 | 21 | 23 | 26 | 28 | 30 | 31 | 33 | 36 |
+
+Kills counted on the HUD by minute (median of clearing runs), expected rider:
+| Cell | 1:00 | 2:00 | 3:00 | 4:00 | 5:00 | 6:00 | 7:00 | 8:00 | 9:00 | 10:00 | 11:00 | 12:00 | 13:00 | 14:00 | 15:00 | Kills at clear |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1 level 1 | 99 | 291 | 567 | 922 | 1,335 | 1,756 | 2,341 | 2,973 | 3,645 | 4,374 | - | - | - | - | - | 4,374 |
+| L1 level 5 | 80 | 248 | 500 | 780 | 1,195 | 1,686 | 2,246 | 2,826 | 3,545 | 4,285 | - | - | - | - | - | 4,285 |
+| L1 level 10 | 66 | 208 | 414 | 696 | 1,035 | 1,418 | 1,890 | 2,392 | 2,970 | 3,560 | 4,168 | 4,900 | 5,756 | 6,581 | 7,505 | 7,505 |
+| L4 level 5 | 83 | 260 | 515 | 796 | 1,218 | 1,689 | 2,211 | 2,780 | 3,457 | 4,192 | - | - | - | - | - | 4,192 |
+| L8 level 1 | 111 | 341 | 681 | 1,098 | 1,590 | 2,102 | 2,801 | 3,587 | 4,470 | 5,464 | - | - | - | - | - | 5,464 |
+| L8 level 10 | 59 | 179 | 348 | 577 | 843 | 1,145 | 1,531 | 1,917 | 2,360 | 2,812 | 3,325 | 3,865 | 4,509 | 5,164 | 5,844 | 5,844 |
+
+Lords (level 10 of each land): clear rate of one attempt. Expected and No Revive 600 seeds (95% interval about 4 points either way near 50%); No upgrades and All upgrades 150 seeds (about 8 points near 50%, less near 0 or 100%).
+No Revive = the expected rider's gold, but the 15,000 of the Revive goes into ranks instead (reported only, LR87).
+Ranks and Revive owned are read from the campaign: the expected rider's state at his first attempt at each lord.
+| Land | No upgrades | Expected (ranks, Revive owned) | Expected, 95% interval | No Revive (ranks) | All upgrades | Attempts at lord, campaign | Lord kill s, expected (target) |
+|---|---|---|---|---|---|---|---|
+| 1 | 5% | 44.7% (13, no) | 40.7 to 48.6% | 44.7% (13) | 100% | 2.3 | 126 (130) |
+| 2 | 2% | 46.0% (19, no) | 42.0 to 50.0% | 46.0% (19) | 100% | 1.9 | 145 (135) |
+| 3 | 1% | 44.3% (24, no) | 40.4 to 48.3% | 44.3% (24) | 100% | 2.6 | 130 (130) |
+| 4 | 0% | 42.8% (30, yes) | 38.9 to 46.8% | 27.8% (34) | 87% | 2.3 | 155 (155) |
+| 5 | 0% | 52.2% (36, yes) | 48.2 to 56.2% | 28.2% (39) | 81% | 2.4 | 154 (145) |
+| 6 | 0% | 51.7% (42, yes) | 47.7 to 55.7% | 23.8% (44) | 70% | 2.1 | 154 (160) |
+| 7 | 0% | 48.0% (47, yes) | 44.0 to 52.0% | 19.7% (50) | 51% | 2.5 | 149 (150) |
+| 8 | 0% | 45.8% (50, yes) | 41.8 to 49.8% | 20.8% (50) | 46% | 2.3 | 185 (180) |
+
+No-Revive check on the levels, lands 4 to 8, 80 seeds a cell: first-attempt clear rate, expected rider / no Revive (95% interval about 11 points either way near 50% for one cell, about 5 for a mean of five).
+| Land | L5 | L6 | L7 | L8 | L9 | Mean L5 to L9 |
+|---|---|---|---|---|---|---|
+| 4 | 91 / 78 | 81 / 54 | 72 / 62 | 62 / 49 | 50 / 36 | 72 / 56 |
+| 5 | 81 / 74 | 79 / 57 | 70 / 48 | 61 / 39 | 46 / 42 | 68 / 52 |
+| 6 | 90 / 66 | 78 / 54 | 60 / 40 | 66 / 32 | 59 / 29 | 70 / 44 |
+| 7 | 70 / 65 | 76 / 56 | 76 / 32 | 61 / 32 | 48 / 19 | 66 / 41 |
+| 8 | 85 / 57 | 74 / 41 | 60 / 30 | 52 / 26 | 38 / 10 | 62 / 33 |
+
+What the Revive is worth in ranks: the no-Revive rider's lord clear rate if he had this much more gold in ranks instead (150 seeds; 95% interval about 8 points either way near 50%).
+| Land | +15,000 (the price) | +45,000 | +90,000 | Ranks at +15,000 / +45,000 / +90,000 | Expected, Revive owned |
+|---|---|---|---|---|---|
+| 4 | 30% | 45% | 59% | 34 / 40 / 47 | 43% |
+| 5 | 26% | 32% | 51% | 39 / 44 / 50 | 52% |
+| 6 | 20% | 32% | 32% | 44 / 49 / 50 | 52% |
+| 7 | 17% | 17% | 17% | 50 / 50 / 50 | 48% |
+| 8 | 21% | 21% | 21% | 50 / 50 / 50 | 46% |
+
+Where first attempts end, expected rider, 150 seeds: share of runs that die in the waves, a boss fight or the lord fight; Revive spent where (95% interval about 8 points either way near 50%).
+| Land | Lord level: waves / boss / lord / clear | Revive spent in waves / fights | Level 7: waves / boss / clear |
+|---|---|---|---|
+| 1 | 1% / 7% / 47% / 44% | 0% / 0% | 0% / 11% / 89% |
+| 2 | 3% / 4% / 39% / 54% | 0% / 0% | 0% / 9% / 91% |
+| 3 | 4% / 9% / 48% / 39% | 0% / 0% | 1% / 17% / 83% |
+| 4 | 1% / 3% / 49% / 48% | 6% / 71% | 0% / 13% / 87% |
+| 5 | 1% / 3% / 39% / 57% | 3% / 71% | 1% / 29% / 70% |
+| 6 | 1% / 1% / 49% / 50% | 7% / 74% | 1% / 23% / 76% |
+| 7 | 3% / 4% / 48% / 45% | 7% / 76% | 1% / 30% / 69% |
+| 8 | 3% / 1% / 51% / 45% | 16% / 65% | 5% / 31% / 64% |
+
+LR44 opening bonus: median fight seconds, expected rider, 80 seeds, with the start values (0.50) and with none (0) (clear rate 95% interval about 11 points either way near 50%).
+Boss = the first middle boss of level 5; lord = the lord of the land (from the entrance).
+| Land | Boss, bonus 0.50 | Boss, none | Lord, bonus 0.50 | Lord, none | Lord clear rate 0.50 / none |
+|---|---|---|---|---|---|
+| 1 | 49 | 54 | 125 | 144 | 40% / 49% |
+| 2 | 53 | 58 | 140 | 144 | 52% / 48% |
+| 3 | 49 | 54 | 122 | 133 | 34% / 44% |
+| 4 | 50 | 54 | 159 | 151 | 56% / 46% |
+| 5 | 53 | 58 | 167 | 166 | 61% / 56% |
+| 6 | 56 | 61 | 149 | 165 | 54% / 56% |
+| 7 | 57 | 62 | 137 | 145 | 41% / 46% |
+| 8 | 60 | 66 | 182 | 197 | 55% / 49% |
+
+LR48 helper heal check. Most health a rider can regain from helper kills at the caps: 60 x (0.25 + 0.15) = 24 health a minute.
+Damage a fight deals per minute, 80 seeds (median of runs that spend 20 s or more in such fights):
+| Land | Rider | Boss fights, levels 1 to 4 | Boss fights, levels 5 to 9 | Lord fight | Smallest, as a multiple of the cap |
+|---|---|---|---|---|---|
+| 1 | expected | 43 | 47 | 80 | 1.80 |
+| 1 | all | 30 | 36 | 53 | 1.26 |
+| 2 | expected | 39 | 45 | 74 | 1.62 |
+| 2 | all | 29 | 39 | 58 | 1.19 |
+| 3 | expected | 40 | 54 | 68 | 1.65 |
+| 3 | all | 38 | 47 | 65 | 1.58 |
+| 4 | expected | 72 | 86 | 111 | 3.02 |
+| 4 | all | 74 | 77 | 87 | 3.06 |
+| 5 | expected | 78 | 95 | 107 | 3.25 |
+| 5 | all | 80 | 90 | 97 | 3.32 |
+| 6 | expected | 90 | 107 | 88 | 3.65 |
+| 6 | all | 85 | 93 | 94 | 3.54 |
+| 7 | expected | 87 | 116 | 117 | 3.62 |
+| 7 | all | 91 | 110 | 109 | 3.77 |
+| 8 | expected | 87 | 110 | 98 | 3.62 |
+| 8 | all | 88 | 110 | 98 | 3.65 |
+
+Checked samples for the screens (fixed seeds; Borderland Keep; gold rounded down per line as the exact rules' G3 says):
+- Borderland Keep level 1 clear: seed 20015, rider none (0 ranks), time 10:00, kills 3,846, level reached 27, chests 6, boss kill s 29, 23
+  Collected 825; kept 825; not kept 0; survival bonuses 3 x 25 = 75; clear bonus 150; first-clear bonus 200; defeat floor 0; total banked 1,250
+  At 07:42: health 79 / 100, kills 2,504, gold collected 624, level 21, chests 5
+  Build at the end: Greatsword rank 5, Longbow evolved, Fireball rank 4, Frost Horn rank 2, Blight Curse rank 4, Censer rank 1
+  Damage by weapon over the run: Longbow 38,077 (65 DPS); Greatsword 22,095 (37 DPS); Fireball 18,059 (31 DPS); Blight Curse 13,277 (31 DPS); Frost Horn 11,007 (20 DPS); Censer 4,066 (14 DPS)
+- Borderland Keep level 1 defeat near 06:40: seed 21329, rider none (0 ranks), time 06:39, kills 2,014, level reached 19, chests 4, boss kill s 41
+  Collected 535; kept 401; not kept 134; survival bonuses 2 x 25 = 50; clear bonus 0; first-clear bonus 0; defeat floor 10; total banked 461
+  Build at the end: Greatsword rank 4, Spiked Flail evolved, Knight's Lance rank 3, Censer rank 1, Frost Horn rank 1, Iron Bulwark rank 1
+  Damage by weapon over the run: Greatsword 13,913 (35 DPS); Knight's Lance 9,004 (24 DPS); Spiked Flail 8,404 (22 DPS); Frost Horn 4,483 (17 DPS); Iron Bulwark 3,306 (19 DPS); Censer 2,609 (8 DPS)
+- Borderland Keep level 10 (Castellan Vane) clear: seed 20069, rider expected (13 ranks), time 16:59, kills 7,989, level reached 38, chests 7, boss kill s 56, 43, 119
+  Collected 1,160; kept 1,160; not kept 0; survival bonuses 3 x 25 = 75; clear bonus 300; first-clear bonus 400; defeat floor 0; total banked 1,935
+  At 07:42: health 91 / 120, kills 2,234, gold collected 560, level 21, chests 3
+  At 15:00: health 112 / 120, kills 7,989, gold collected 1,118, level 36, chests 7
+  Build at the end: Greatsword evolved, Thunder Bell rank 5, Fireball evolved, Blight Curse evolved, Frost Horn evolved, Spiked Flail rank 5
+  Damage by weapon over the run: Greatsword 100,025 (98 DPS); Fireball 91,590 (93 DPS); Blight Curse 84,510 (90 DPS); Frost Horn 66,132 (74 DPS); Thunder Bell 50,796 (51 DPS); Spiked Flail 35,001 (43 DPS)
+- Borderland Keep level 10 (Castellan Vane) defeat in the lord fight: seed 20072, rider expected (13 ranks), time 15:55, kills 7,021, level reached 36, chests 7, boss kill s 53, 52
+  Collected 991; kept 743; not kept 248; survival bonuses 3 x 25 = 75; clear bonus 0; first-clear bonus 0; defeat floor 10; total banked 828
+  At 07:42: health 92 / 120, kills 1,977, gold collected 353, level 19, chests 3
+  At 15:00: health 16 / 120, kills 7,021, gold collected 991, level 35, chests 7
+  Defeat inside the lord's ring (LR68): its health left 62% of the bar, phase 2 of 3 (marks at two thirds and one third)
+  Build at the end: Greatsword evolved, Spiked Flail evolved, Frost Horn evolved, Thunder Bell evolved, Longbow rank 5, Iron Bulwark rank 5
+  Damage by weapon over the run: Greatsword 98,708 (103 DPS); Spiked Flail 71,354 (76 DPS); Frost Horn 65,693 (72 DPS); Thunder Bell 59,291 (66 DPS); Longbow 33,175 (43 DPS); Iron Bulwark 33,048 (45 DPS)
+
+Opening minute, land 1 level 1, no upgrades, 200 seeds: first card at 11 s median (11 to 11 s); bodies alive (least, median, most): 00:15 13 / 15 / 15; 00:30 11 / 16 / 19; 01:00 14 / 20 / 23; 01:30 18 / 23 / 28
+First chest, same runs (D45): earliest 01:49, median 02:06, latest 02:47; opened by 2:00 in 32% of runs (95% interval about 7 points either way near 50% at 200 seeds); no chest in 0 runs
+First defeat on land 1 level 1 at or after the first boss (5:00), no upgrades, 200 seeds (LR58): gold banked by a defeat at that second.
+Rank 1 prices: pickup 160, gold 180, mount_speed 180, xp 200, healing 220, area 240, health 240, armour 280, attack_speed 280, damage 280
+| Defeat at | Runs alive then | Least | Median | Most | Kinds whose rank 1 costs less than the least |
+|---|---|---|---|---|---|
+| 05:00 | 200 | 280 | 328 | 537 | 7 |
+| 06:00 | 199 | 289 | 340 | 550 | 10 |
+| 07:00 | 199 | 353 | 458 | 684 | 10 |
+| 08:00 | 199 | 447 | 591 | 816 | 10 |
+| 09:00 | 199 | 461 | 658 | 914 | 10 |
+| 09:59 | 198 | 531 | 679 | 933 | 10 |
+
+Checked menu snapshots, one player's lands 1 and 2 on fixed seeds (30000 onward, one seed per attempt; 75% of banked gold into ranks before each attempt, the rest kept; ranks bought in the buy order):
+- Land 1 level 1, seed 30000, 0 ranks: clear at 10:00, banked 1,363, total banked 1,363
+- Land 1 level 2, seed 30001, 4 ranks: clear at 10:00, banked 1,631, total banked 2,994
+- Land 1 level 3, seed 30002, 9 ranks: clear at 10:00, banked 1,263, total banked 4,257
+- Land 1 level 4, seed 30003, 10 ranks: clear at 10:00, banked 1,408, total banked 5,665
+- Land 1 level 5, seed 30004, 10 ranks: defeat at 03:57, banked 288, total banked 5,953
+- Land 1 level 5, seed 30005, 10 ranks: defeat at 07:48, banked 427, total banked 6,380
+- Land 1 level 5, seed 30006, 10 ranks: defeat at 08:43, banked 597, total banked 6,977
+- Land 1 level 5, seed 30007, 11 ranks: clear at 10:00, banked 1,438, total banked 8,415
+- Land 1 level 6, seed 30008, 11 ranks: clear at 10:00, banked 1,350, total banked 9,765
+- Land 1 level 7, seed 30009, 11 ranks: clear at 10:00, banked 1,506, total banked 11,271
+- Land 1 level 8, seed 30010, 12 ranks: clear at 10:00, banked 1,304, total banked 12,575
+- Land 1 level 9, seed 30011, 13 ranks: clear at 10:00, banked 1,310, total banked 13,885
+- Land 1 level 10, seed 30012, 13 ranks: clear at 17:06, banked 1,708, total banked 15,593
+- Land 2 level 1, seed 30013, 14 ranks: clear at 10:00, banked 1,578, total banked 17,171
+- Land 2 level 2, seed 30014, 14 ranks: clear at 10:00, banked 1,570, total banked 18,741
+- Land 2 level 3, seed 30015, 15 ranks: clear at 10:00, banked 1,956, total banked 20,697
+- Land 2 level 4, seed 30016, 15 ranks: clear at 10:00, banked 1,922, total banked 22,619
+- Land 2 level 5, seed 30017, 16 ranks: clear at 10:00, banked 1,993, total banked 24,612
+- Land 2 level 6, seed 30018, 16 ranks: clear at 10:00, banked 1,626, total banked 26,238
+- Land 2 level 7, seed 30019, 17 ranks: clear at 10:00, banked 1,605, total banked 27,843
+- Land 2 level 8, seed 30020, 17 ranks: clear at 10:00, banked 1,629, total banked 29,472
+- Land 2 level 9, seed 30021, 18 ranks: clear at 10:00, banked 1,549, total banked 31,021
+- Land 2 level 10, seed 30022, 19 ranks: defeat at 16:04, banked 1,183, total banked 32,204
+- Land 2 level 10, seed 30023, 19 ranks: defeat at 16:48, banked 1,375, total banked 33,579
+- Land 2 level 10, seed 30024, 20 ranks: clear at 17:15, banked 2,225, total banked 35,804
+Snapshot A (levels 1 to 3 cleared, level 4 open and uncleared, ride saved at 04:30, seed 30003): total banked 4,257; ranks 10 (2,260 spent); wallet 1,997; level 4 longest survived before this ride none (first attempt); ride: health 74 / 110, kills 787, gold collected 355 (End the run keeps 266), rider level 14, chests 3; build Greatsword rank 3, Spiked Flail rank 2, Fireball rank 3, Longbow rank 1, Frost Horn rank 1, Thunder Bell rank 1; relics: Fletching rank 2, Barding rank 1, Grimoire rank 2, Whetstone rank 1
+Snapshot B (levels 1 to 9 cleared, level 10 open): total banked 13,885; ranks 13 (9,060 spent); wallet 4,825; revealed and not bought: Pyre Nova (400), Rune Stones (400)
+Snapshot C (lands 1 and 2 cleared, land 3 level 1 open): total banked 35,804; ranks 20 (24,860 spent); wallet 10,944; revealed and not bought: Pyre Nova (400), Rune Stones (400), Iron Snares (550)
+Lord defeats inside the ring in the checked story, every land (LR68): 2
+  Land 2 lord, seed 30022: 19 ranks (23,060 spent), 31,021 banked before it, wallet 7,961 before it; the defeat banks 1,183 (32,204 banked after it, wallet 9,144 before the next buy); lord health left 55% of the bar, phase 2 of 3
+  Land 2 lord, seed 30023: 19 ranks (23,060 spent), 32,204 banked before it, wallet 9,144 before it; the defeat banks 1,375 (33,579 banked after it, wallet 10,519 before the next buy); lord health left 34% of the bar, phase 2 of 3
+  Land 2 lord, best bar on the level card after these defeats: 34% left
+Ranks held, in the buy order (rank of each kind): A damage 1, health 1, armour 1, healing 1, attack_speed 1, area 1, mount_speed 1, pickup 1, xp 1, gold 1; B damage 2, health 2, armour 1, healing 1, attack_speed 1, area 1, mount_speed 1, pickup 2, xp 1, gold 1; C damage 2, health 2, armour 2, healing 2, attack_speed 2, area 2, mount_speed 2, pickup 2, xp 2, gold 2
+
+Price sheet (gold): upgrades 169,500, singles 27,000, weapons 6,950, armour 13,500, dyes 6,500, special_dyes 0, banners 2,400, frames 2,400, horse_cloths 1,500, total 229,750
+Upgrade rank prices (LR58): rank r of a kind costs base x weight r; weights 0.2, 2.0, 3.0, 4.2, 5.6 (they add up to 15). Ranks 1 to 5 by kind: damage 280, 2,800, 4,200, 5,880, 7,840; health 240, 2,400, 3,600, 5,040, 6,720; armour 280, 2,800, 4,200, 5,880, 7,840; healing 220, 2,200, 3,300, 4,620, 6,160; attack_speed 280, 2,800, 4,200, 5,880, 7,840; area 240, 2,400, 3,600, 5,040, 6,720; mount_speed 180, 1,800, 2,700, 3,780, 5,040; pickup 160, 1,600, 2,400, 3,360, 4,480; xp 200, 2,000, 3,000, 4,200, 5,600; gold 180, 1,800, 2,700, 3,780, 5,040
+Bases: damage 1,400, health 1,200, armour 1,400, healing 1,100, attack_speed 1,400, area 1,200, mount_speed 900, pickup 800, xp 1,000, gold 900
+All 50 ranks: 169,500 | Singles: extra_reroll 6,000, revive 15,000, chest_redraw 6,000
+Gold banked by the expected rider over the whole campaign: 274,363
+Everything in the store plus every upgrade and single: 229,750
+Same total if the eight weapons were revealed one per land in lands 1 to 8: 230,800
+Revive (bought once, LR21): the expected rider owns it from land 3 level 10, attempt 6 (gold earned so far 60,009).
+  He is beaten 5 times at land 3 level 10, buys the Revive between attempts with the gold those defeats paid, and comes back with a second life. The lords table reads the first attempt of each lord, so it shows land 3's lord without it.
+A replay of land 8 level 5 with all upgrades (no first-clear bonus) pays 4,192 gold in about 12 minutes
+The campaign alone pays for everything.
+
+Where the expected rider's gold goes (75% to upgrades before anything else):
+| Land end | Gold banked so far | Spent on upgrades | Ranks owned | Left for singles, weapons and looks |
+|---|---|---|---|---|
+| 1 | 16,029 | 11,060 | 14 | 4,969 |
+| 2 | 35,288 | 24,860 | 20 | 10,428 |
+| 3 | 60,251 | 42,260 | 25 | 17,991 |
+| 4 | 91,048 | 64,640 | 31 | 26,408 |
+| 5 | 127,414 | 93,620 | 37 | 33,794 |
+| 6 | 171,550 | 125,260 | 43 | 46,290 |
+| 7 | 219,810 | 164,460 | 49 | 55,350 |
+| 8 | 274,363 | 169,500 | 50 | 104,863 |
+
+Weapon budgets: damage per second at ranks 1 to 5 and evolved, before any upgrade or relic
+| Kind | Per target r1 | r2 | r3 | r4 | r5 | Evolved | Typical targets | Crowd DPS r1 | Crowd DPS evolved | Boss DPS r1 | Boss DPS evolved |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 14.0 | 18.9 | 24.5 | 30.8 | 37.8 | 63.0 | 1.2 | 17 | 98 | 14.0 | 63 |
+| line | 9.0 | 12.2 | 15.8 | 19.8 | 24.3 | 40.5 | 2.5 | 22 | 132 | 9.0 | 40 |
+| sweep | 9.0 | 12.2 | 15.8 | 19.8 | 24.3 | 40.5 | 3.0 | 27 | 158 | 8.1 | 36 |
+| burst | 6.0 | 8.1 | 10.5 | 13.2 | 16.2 | 27.0 | 4.5 | 27 | 158 | 4.8 | 22 |
+| orbit | 5.0 | 6.8 | 8.8 | 11.0 | 13.5 | 22.5 | 4.0 | 20 | 117 | 3.0 | 14 |
+| field | 3.0 | 4.1 | 5.2 | 6.6 | 8.1 | 13.5 | 7.0 | 21 | 123 | 3.0 | 14 |
+| chain | 6.0 | 8.1 | 10.5 | 13.2 | 16.2 | 27.0 | 4.0 | 24 | 140 | 4.2 | 19 |
+Full build at minute 10 (6 weapons rank 5 with 2 evolved, 6 relics rank 5), no upgrades: crowd 1,677 DPS, boss 335 DPS
+Full build at minute 10 (6 weapons rank 5 with 2 evolved, 6 relics rank 5), all upgrades: crowd 2,835 DPS, boss 480 DPS
+Ceiling (all six evolved, all upgrades): crowd 3,960 DPS, boss 633 DPS
+Start of a run (Greatsword rank 1, no upgrades, 15 enemies alive): crowd 9.3 DPS, boss 8.3 DPS
+
+Settings used:
+  LEVEL_LENGTH_S = 600
+  LORD_LEVEL_LENGTH_S = 900
+  KNIGHT_HEALTH = 100
+  SAFETY_TIME_S = 0.5
+  BASE_PICKUP_SHARE = 0.85
+  GRAZE = 5
+  HIT = 10
+  HEAVY = 20
+  CRUSHING = 35
+  ARMOUR_FLOOR_SHARE = 0.5
+  HP_FODDER = 8
+  HP_LIGHT = 20
+  HP_MEDIUM = 45
+  HP_HEAVY = 110
+  HP_ELITE = 650
+  HP_BOSS = 2200
+  HP_LORD = 20000
+  LORD_LAND_STEP = 0.0
+  BOSS_SLOT_MULT = (1.0, 1.5, 2.1)
+  LAST_BOSS_HP_MULT_L12 = 1.35
+  STRONG_BOSS_MULT = 1.25
+  LORD_PHASES = 3
+  OPEN_BONUS_BOSS = 0.5
+  OPEN_BONUS_GIANT = 0.5
+  OPEN_BONUS_LORD = 0.5
+  OPEN_TIME_SHARE_BOSS = 0.18
+  OPEN_TIME_SHARE_LORD = (0.133, 0.11, 0.109, 0.088, 0.089, 0.078, 0.087, 0.074)
+  LORD_KILL_TARGET_S = (130, 135, 130, 155, 145, 160, 150, 180)
+  SKIP_REVIVE_GOLD = 15000
+  LORD_NO_DAMAGE_S = 7
+  LORD_HP_LAND_MULT = (1.096, 1.108, 1.0, 1.068, 1.102, 1.142, 1.023, 1.191)
+  BOSS_SCALING_SHARE = 0.6
+  XP_FODDER = 1
+  XP_LIGHT = 2
+  XP_MEDIUM = 4
+  XP_HEAVY = 8
+  XP_ELITE = 30
+  BOSS_PAYOUT_LEVELS = 1.5
+  LAST_BOSS_PAYOUT_LEVELS = 1.0
+  LORD_PAYOUT_LEVELS = 1.0
+  XP_FIRST = 8
+  XP_STEP = 10
+  XP_CURVE = 0.6
+  HP_CLOCK_GROWTH = 0.7
+  LEVEL_HP_STEP = 0.09
+  LAND_HP_STEP = 0.15
+  LEVEL_DMG_STEP = 0.03
+  LAND_DMG_STEP = 0.07
+  LEVEL_COUNT_STEP = 0.02
+  LAND_COUNT_STEP = 0.03
+  ALIVE_MIN_START = 15
+  ALIVE_MIN_END = 130
+  LORD_ALIVE_MIN_END = 140
+  FLOW_START_PER_MIN = 40
+  FLOW_END_PER_MIN = 200
+  LORD_FLOW_END_PER_MIN = 210
+  PRE_BOSS_RAMP_S = 45
+  PRE_BOSS_RAMP = 1.2
+  POST_BOSS_DIP_S = 30
+  POST_BOSS_DIP = 0.6
+  TOPUP_SHARE = 0.25
+  REACH_SHARE_PER_S = 0.2
+  CAP_PHONE = 150
+  CAP_IPAD = 220
+  CAP_COMPUTER = 300
+  CONTACT_RATE = 0.0016
+  CROWD_REF = 180
+  SPECIAL_RATE = 0.003
+  BOSS_ATTACK_EVERY_S = 3.0
+  LORD_ATTACK_EVERY_S = 3.2
+  BOSS_REST_BY_LAND_S = (0.8, 0.764, 0.729, 0.693, 0.657, 0.621, 0.586, 0.55)
+  LORD_ATTACK_EVERY_S_LAND8 = 2.85
+  LAND_RULE_DAMAGE_SHARE = (0.0, 0.03, 0.06, 0.03, 0.06, 0.06, 0.03, 0.04)
+  WAVE_DMG_LAND_MULT = (1, 1, 1, 1.15, 1.18, 1.18, 1.2, 1.18)
+  CROWD_LAND_MULT = (1, 1, 1, 1.08, 1.09, 1.09, 1.1, 1.09)
+  BOSS_HIT_LAND_MULT = (1, 1, 1, 1.5, 1.55, 1.55, 1.6, 1.5)
+  LORD_WAVE_DMG_LAND_MULT = (1, 1, 1, 1.05, 1.06, 1.08, 1.08, 1.08)
+  LORD_CROWD_LAND_MULT = (1, 1, 1, 1.0, 1.0, 1.0, 1.0, 1.0)
+  LORD_HIT_LAND_MULT = (1.08, 1, 1, 1.3, 1.22, 1.17, 1.3, 1.04)
+  DODGE_CONTACT = 0.8
+  DODGE_TELL = 0.85
+  DODGE_BOSS = 0.86
+  DODGE_LORD = 0.88
+  FOOD_EVERY_S = 70
+  FOOD_HEAL = 30
+  RANK_MULT = (1.0, 1.35, 1.75, 2.2, 2.7)
+  EVOLVED_MULT = 4.5
+  EVOLVED_TARGETS = 1.3
+  DENSITY_PER_ENEMY = 0.05
+  CROWD_EFF = 0.7
+  BOSS_EFF = 0.8
+  ELITE_EFF = 0.55
+  MUTATION_HEAL_CAP_PER_S = 0.25
+  KILL_HEAL_CAP_PER_S = 0.15
+  MUT_STAGE_SHARE = (0.0, 0.03, 0.06, 0.1)
+  MUTATION_DAMAGE_CAP = 0.25
+  RELIC_DAMAGE = 0.08
+  RELIC_HASTE = 0.06
+  RELIC_AREA = 0.08
+  RELIC_HEALTH = 0.1
+  RELIC_ARMOUR = 1
+  RELIC_MEND = 0.1
+  RELIC_MAGNET = 0.03
+  RELIC_GROWTH = 0.05
+  CHEST_ODDS = ((1, 0.8), (3, 0.17), (5, 0.03))
+  COIN = 1
+  POUCH = 10
+  PURSE = 50
+  GOLD_CARRIER_SHARE = 0.02
+  BREAKABLE_EVERY_S = 25
+  BREAKABLE_AVG_GOLD = 3
+  LOOT_RUNNER_TIMES_10MIN = (135, 480)
+  LOOT_RUNNER_TIMES_15MIN = (180, 510, 675)
+  LOOT_CATCH_SHARE = 0.7
+  BOSS_GOLD_PILE = 40
+  CHEST_GOLD = (60, 150, 250)
+  QUARTER_BONUS = 25
+  CLEAR_BONUS = 150
+  FIRST_CLEAR_BONUS = 200
+  LORD_CLEAR_BONUS = 300
+  LORD_FIRST_CLEAR_BONUS = 400
+  DEFEAT_KEEP = 0.75
+  DEFEAT_FLOOR = 10
+  LAND_GOLD_STEP = 0.25
+  UP_DAMAGE = 0.08
+  UP_HEALTH = 0.1
+  UP_ARMOUR = 0.6
+  UP_HEALING = 0.1
+  UP_ATTACK_SPEED = 0.03
+  UP_AREA = 0.05
+  UP_MOUNT_SPEED = 0.03
+  UP_PICKUP = 0.1
+  UP_XP = 0.04
+  UP_GOLD = 0.06
+  REVIVE_HEALTH = 0.5
+  REVIVE_SAFETY_S = 2.0
+  UPGRADE_SPEND_SHARE = 0.75

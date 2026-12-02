@@ -1,0 +1,117 @@
+{
+ "references/drafts/round-5/clean/Rouge lite Game - Round 5 UI21-1_m4 - Clean - 1672x941.webp": [
+  [
+   "gold6",
+   "LITE",
+   583,
+   280,
+   805,
+   356,
+   0.08
+  ]
+ ],
+ "references/drafts/round-5/clean/Rouge lite Game - Round 5 UI25-1_m3 - Clean - 1717x916.webp": [
+  [
+   "inv2x11",
+   "LITE",
+   430,
+   531,
+   522,
+   554,
+   0.025
+  ]
+ ],
+ "references/drafts/round-5/clean/Rouge lite Game - Round 5 UI32-3_m4 - Clean - 794x1981.webp": [
+  [
+   "grey11",
+   "LITE",
+   185,
+   249,
+   326,
+   283,
+   0.017
+  ]
+ ],
+ "references/drafts/round-5/clean/Rouge lite Game - Round 5 UI49-2 - Clean - 2048x1536.webp": [
+  [
+   "grey11",
+   "ELITE",
+   1052,
+   954,
+   1103,
+   970,
+   0.011
+  ],
+  [
+   "inv11",
+   "ELITE",
+   1052,
+   954,
+   1103,
+   970,
+   0.011
+  ],
+  [
+   "inv2x11",
+   "LITE",
+   1062,
+   954,
+   1103,
+   970,
+   0.011
+  ]
+ ],
+ "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI69-3_m8 - Clean - 794x1981.webp": [
+  [
+   "gold11",
+   "LITE",
+   257,
+   1688,
+   516,
+   1694,
+   0.003
+  ]
+ ],
+ "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI69-4_m6 take 2 - Clean - 1846x852.webp": [
+  [
+   "gold11",
+   "LITE",
+   175,
+   781,
+   332,
+   794,
+   0.015
+  ],
+  [
+   "red6",
+   "ELITES",
+   1174,
+   558,
+   1238,
+   584,
+   0.03
+  ]
+ ],
+ "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI75-3_m2 - Clean - 852x1846.webp": [
+  [
+   "goldhalf11",
+   "LITE",
+   417,
+   383,
+   471,
+   403,
+   0.011
+  ]
+ ],
+ "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI75-3_m4 - Clean - 852x1846.webp": [
+  [
+   "gold11",
+   "LITE",
+   452,
+   56,
+   539,
+   73,
+   0.009
+  ]
+ ]
+}

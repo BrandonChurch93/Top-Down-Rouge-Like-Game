@@ -1,0 +1,13 @@
+The localized string representation of the product price, suitable for display. let displayPrice : String StoreKit iOS iPadOS Mac Catalyst macOS tvOS visionOS watchOS Instance Property displayPrice let displayPrice : String Discussion Use this string to display the price, formatted for the locale. The storefront that the user’s device is connected to determines the locale. For more information, see Storefront. To perform arithmetic calculations with the price, use the price property instead. Displaying a product description and price 
+ REFERENCES ON THE PAGE (title: abstract): String: A Unicode string value that is a collection of characters. [struct String] 
+ Technologies:  [] 
+ StoreKit: Support Apple In-App Purchases and interactions with the App Store. [] 
+ Product: Information about a product that you configure in App Store Connect. [struct Product] 
+ description: The localized description of the product. [let description: String] 
+ displayName: The localized display name of the product, if it exists. [let displayName: String] 
+ displayPrice: The localized string representation of the product price, suitable for display. [let displayPrice: String] 
+ price: The decimal representation of the cost of the product, in local currency. [let price: Decimal] 
+ priceFormatStyle: The format style for the numbers in the price of the product. [var priceFormatStyle: Decimal.FormatStyle.Currency] 
+ subscriptionPeriodFormatStyle: The format style for the date components related to a subscription’s duration. [var subscriptionPeriodFormatStyle: Date.ComponentsFormatStyle] 
+ subscriptionPeriodUnitFormatStyle: The format style for subscription period units, such as week, month, or year. [var subscriptionPeriodUnitFormatStyle: Product.SubscriptionPeriod.Unit.FormatStyle] 
+ Storefront: The region and unique identifier of the App Store storefront for the device. [struct Storefront]

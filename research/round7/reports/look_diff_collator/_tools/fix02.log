@@ -1,0 +1,46 @@
+bad ids: []
+1a 20 Title banner as one part (`chrome.title_banner`; c
+1b 13 Menu header (`chrome.header`) in the painted form
+1c 10 Prompt head inside `chrome.prompt`
+2 32 Button kinds with height and word size per shape (
+3 15 Rules and dividers by argument
+4 12 Dim layer under a prompt, panel or overlay
+5 12 Section head (heading on a rule, pill on a top edg
+6 10 Shared card part (item card, choice card, look car
+7 10 Panels and wells
+8 8 Picture tile (`w.picture_tile`)
+9 8 Rows (`w.setting_row`, `w.row`)
+10 7 Prompt width (`chrome.prompt(..., width=)`)
+11 7 Back as a worded plate, or the Back box in the hea
+12 7 Gold block and stat plate
+13 7 Scroll (`w.Scroll`)
+14 6 Tile strip or build strip (one shared strip part)
+15 6 Tabs
+16 5 Gold card face `card.gold` and gold plate
+17 5 Warning line and note plate
+18 5 Warn button and Cancel in a prompt
+19 4 Wallet plate (`chrome.wallet`)
+20 4 Prompt forms
+21 4 Pills, tabs on an edge, tags
+22 4 Light effects
+23 3 Fact row (`w.fact_row(label, value)`)
+24 3 Name plate and name line
+25 3 Foot bar, dock bar, bottom pane
+26 3 Button with a price
+27 3 `button.iconbox` at the ruled sizes; `S.pause_box`
+28 3 Bar fills and tracks
+29 3 Pips (`w.pips`)
+30 3 Notice ribbon or caption plate (`w.caption`, `ribb
+31 2 Banner part `chrome.banner`
+32 2 Spent or used-up button face, and icon-and-divider
+33 2 Where the run HUD ends (`chrome.hud_foot(S)` or a 
+34 2 Turned boxes
+35 2 Codex's own asks
+36 1 Ribbon and parchment strip
+37 1 Doors and LEVEL SELECT on Main
+38 1 Stable's own asks
+39 1 World Map's own asks
+40 1 Land view's own asks
+41 1 HUD's own asks
+42 1 Boss plate
+43 1 Other single asks

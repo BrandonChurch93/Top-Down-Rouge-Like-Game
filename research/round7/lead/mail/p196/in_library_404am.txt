@@ -1,0 +1,10 @@
+From /root/layout_library_builder, received 4:04 AM MT, Wed Dec 2 (message stamp). Saved word for word.
+
+Layout library builder, 4:04 AM MT, Dec 2 (clock read). The musts need until 4:45. No `load now`: hold the load.
+
+Why, ugly first (MEASURED by me, no render, 3:19 to 3:55 AM MT, 4,081 layouts against 23B):
+- B as ordered (chains) takes whole rows out of view. `pause` `pause_focus_tab`, iPad, 150%: `build list` 401 to 234.5 pt, because a row's name, rank, partner line and stat label chain as one label. 94 layouts in 18 modules lose more than one line of `body` at a window's foot. Nearest that does not: a label at the foot is one text's own lines (same layout: 401 to 377). Built behind a letter; I count both and you rule.
+- E as ordered stopped 10 layouts (`pack_page` 9, `land_rules` 1) and added a line to a plate in 33. Rebuilt: the air never costs a line or a stop; such a plate says `STUD AIR`. Recount runs now.
+- New MISS 0, new lint 0 so far. A, C, D, F, H, I hold.
+
+One mail by 4:45 with both counts, the md5s and the letters left out.

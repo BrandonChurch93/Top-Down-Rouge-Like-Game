@@ -1,0 +1,17 @@
+From /root/render_farm_scout, received 6:24 AM MT, Wed Dec 2, 2026. The ugly part and the MISS lines word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Worker A, job 4, size 150% (t150) done, and the whole job is done. All MEASURED by me; clock read 6:23 AM MT.
+
+UGLY PARTS FIRST
+- One exit code not 0 at 150%: `settings sideways_phone`, exit 1. It drew all 28 of its pictures; one carries a MISS. The other 47 commands ended with exit 0.
+- Lines that start with MISS, ERROR or OWED: 2, both in `logs/r4/t150/settings__sideways_phone.log`, word for word:
+MISS  packs_restore_running_sideways_phone_t150  2556x1179 px  12 controls, 16 texts, 49 checks, 8 notes, 6.93 s
+MISS: settings, 28 picture(s) in out/settings/, tool exit 1, 194 s
+- The reason under it (the 1 indented line), word for word: `MISS  drawn size, pt: CREDITS: 324.00 x 51.33 (asked secondary: high 52 or more)`. This is the same sentence job 3 gave at 150% on this shape, there under `save_from_pause_reason_delete`; here it sits under `packs_restore_running`.
+- Slow again: 704.3 s, 27.9 pictures per minute (job 3 at 150%: 35.7). Longest commands: `settings ipad` 205 s, `settings sideways_phone` 196 s, `settings upright_phone` 194 s, `evolve_fuse_choice computer` 128 s, `settings computer` 110 s. I did not find the cause; none came near the 20 minute limit.
+- Three zero-layout commands, whole and not run again: `app_icon upright_phone`, `app_icon sideways_phone`, `app_icon ipad` (each under a second, exit 0, last line `0 layout file(s) in layouts/app_icon/`).
+- Nothing else at 150%: no ERROR or OWED line, no second run, no retry, none killed, no git line in any log.
+- Counts match your table in every module: 328 pictures, 328 layouts kept, 328 expected. No file written under another size's name. No new file cut into `art/cache` (0; it holds 807).
+- Whole job: one exit code not 0 in 144 commands (the one above). Nine zero-layout commands (the three `app_icon` shapes at each size). No count differed from your table at any size. No log of the job holds `not a git repository`, `CalledProcessError` or `cat-file`; no command was run twice.
+
+Facts kept: abandon_confirm 12, app_icon 1, campaign_ending 4, credits 16, defeat 23, end_run_confirm 4, evolve_fuse_choice 20, land_rules 28, pack_page 56, settings 102, upgrades 36, world_map 26 (328); 150%: 6:11:44 to 6:23:28 AM MT, 704.3 s; whole job 5:49:49 to 6:23:29 AM MT, 2,019.6 s, 980 pictures, 144 commands, 143 exit 0 and 1 exit 1. Logs tar r4_A_logs.tar (7,987,200 bytes, 8da2cbfc3bd9816dc446de689e78f0fd) unpacked under lead/farm/r4/logs/A/ (144 logs and summary.tsv).

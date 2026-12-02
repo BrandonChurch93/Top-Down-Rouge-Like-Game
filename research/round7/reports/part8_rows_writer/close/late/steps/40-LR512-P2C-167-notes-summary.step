@@ -1,0 +1,73 @@
+LR512: (8) P2C-167 (2:32 PM) written whole; one sentence each for P2C-143 and P2C-166;
+three sentences changed or added to where they stand (P2C-143 (s) item 100, P2C-170 (f),
+the line on the notes that follow); its title and the summary of the table.
+
+== replace LR512.point
+which tool judges a string's fit, and the glue of a paragraph's last two words where a no-break space stands (the corrections P2C-24, P2C-43, P2C-61, P2C-88, P2C-94, P2C-114 and P2C-117 to G2R-13 Part 2; amends P2C-16 in LR503,
+== with
+which tool judges a string's fit, the glue of a paragraph's last two words where a no-break space stands, a key for the ride lesson on the computer, and where a caption breaks (the corrections P2C-24, P2C-43, P2C-61, P2C-88, P2C-94, P2C-114, P2C-117 and P2C-167 to G2R-13 Part 2; by P2C-143 (c) this is also the row of Part 2's P2-54, the one order of text keys to the text tools builder, and P2-60, the fill of a relic's foot line, which stay whole in `research/round7/lead/g2/part2/PART2-RULING.md`; amends P2C-16 in LR503,
+
+== replace LR512.ruling
+`button_case` skips them, and no list takes a room from them:
+== with
+`button_case` skips them, and no list takes a room from them (since P2C-170 (f), LR515, 3:00 PM, the tool builder moves the five under an `_example_` folder or takes them out, so that the lists count modules only):
+
+== replace LR512.ruling
+(LR487: no last word alone on the last line of a centred paragraph; the breaker brings a second word down with it).
+== with
+(LR487: no last word alone on the last line of a centred paragraph; the breaker brings a second word down with it). Point 41 is widened since by P2C-143 (s) (LR492, 12:14 PM, item 100 of the writers' asks): no wrapped paragraph of two or more lines ends on a lone last word, centred or not; the word before comes down with it, and the line count never changes.
+
+== replace LR512.ruling
+P2C-137 (b) (LR511 (13)(b), 10:55 AM): the two notes that follow, which complete (4)(g), stand.
+== with
+P2C-137 (b) (LR511 (13)(b), 10:55 AM): the first two notes that follow, which complete (4)(g), stand.
+== refuse
+the two notes that follow, which complete (4)(g), stand.
+
+== before LR512.ruling
+P2C-137 (b) (LR511 (13)(b), 10:55 AM): the first two notes that follow, which complete (4)(g), stand.
+== put
+(8) P2C-167 (2:32 PM), three asks on the text file: TX-113, a key for the ride lesson on the computer, and where a caption breaks (the text tools builder's and the Lessons writer's asks; read by the lead: the text file's rows of `run.found.banner`, `run.hud.land_rule_la2` and `run.card.partner_none`, P2C-64 (d), P2C-131 (e)). The ruling's head names LR497 beside this row, and the map LR478 as well.
+(a) TX-113 is accepted as the text tools builder wrote it: `A final form has no rank card and is never offered on a hand`, with its sentence on the Build row (P2C-166 (c), LR492).
+(b) A new key, `run.teach.ride_point` = `Point to ride`: the ride lesson's caption on the computer, where the mouse steers (P2C-131 (e), LR491). One line in `call` Bold at 55 px; MEASURED by the Lessons writer: 331 px. The phones and the iPad keep their key.
+(c) No break marks in the text list. Where a line breaks is the layout's to decide; a mark set in the English says nothing for another language, whose words fall elsewhere. The rule instead, for every caption and notice: the lines of a caption are balanced, and a caption made of whole sentences breaks at a sentence's end before it breaks inside one (the library's `brk='sentence'`, P2C-64 (d), LR509). So `run.found.banner` breaks after `found` where it takes two lines (`A weapon can be found` over `on this level: {weapon}`), and `run.hud.land_rule_la2` stands one sentence to a line where its three sentences take three lines. The Lessons writer and the Run rows writer use the library's key; no key in the text file changes for it.
+
+== append LR512.ruling
+(Changed by LR492 (P2C-143): the writers' asks, all 121, are ruled, and for this row item 89 makes it the row of P2-54 and P2-60, which its title now names; item 87 carries `Judgement` of (3)(b) into every file that the build or a painter reads for a shown name; item 88 has `### Attacks` of (3)(a) written only if attack names are shown anywhere; item 100 widens point 41 of (6), as said there; items 92 and 94 leave the gate's row of (5)(a) with the lead and the second reading of the two rooms of (5)(b) with the Level up writer and the Saves writer at Part B; and item 86 gives the text file's edits from TX-111 on to one hand, the text tools builder.)
+(Changed by LR492 (P2C-166): a final form, an evolved or a fused weapon, has no ranks and no rank card and is never offered on a hand, which TX-113 of (8)(a) says, so the Pause's Build row of a final form shows its name, no pips, no `Rank N` and the partner line `run.card.partner_none` (`Does not evolve`), and that key's note in the text file changes from Fused weapon card (D11) to Build row of a final form on the Pause.)
+
+== replace LR512.why
+from 4:11 AM to 8:48 AM MT, P2C-43 with no time of its own (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-43, P2C-61, P2C-88, P2C-94, P2C-114 and P2C-117), answering the mails, the lists and the audit of the text tools builder.
+== with
+from 4:11 AM to 8:48 AM MT and the last at 2:32 PM MT, P2C-43 with no time of its own (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-43, P2C-61, P2C-88, P2C-94, P2C-114, P2C-117 and P2C-167), answering the mails, the lists and the audit of the text tools builder, and in (8) its asks and the Lessons writer's.
+
+== replace LR512.why
+For the two notes at the end of the Ruling cell: STATED by Project Planner at 10:55 AM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-137 (b), written whole in LR511 (13)): both stand.
+== with
+For (8)(c): the reason is the ruling's own and stands in the Ruling cell: a mark set in the English says nothing for another language. The ruling gives (8)(a) and (8)(b) no further reason.
+For the first two notes at the end of the Ruling cell: STATED by Project Planner at 10:55 AM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-137 (b), written whole in LR511 (13)): both stand.
+For the notes of P2C-143 and P2C-166: STATED by Project Planner at 12:14 PM and 2:32 PM MT (the same file); both are written whole in LR492 and stand here in one sentence each. P2C-166 (d) cites both competitors for the mark of a final form; the links are in LR492.
+== refuse
+For the two notes at the end of the Ruling cell: STATED
+
+== write LR512.sum_ruling
+Eight corrections to G2R-13 Part 2 on the words of the composed screens, one numbered point each, in this order.
+(1) P2C-24, a key's longest value is its own where a rule or a measure bounds it.
+(2) P2C-43, keys the writers asked for.
+(3) P2C-61, the text tools builder's open asks: the attacks' IDs, the spelling `Judgement`, the attack each phase of a lord names, the rooms of the 28 keys, `menu.store.achievement_task`, the middle dot at a line's end.
+(4) P2C-88, the case of the words on buttons and tabs: the rule goes by the plate; 21 keys change to capitals, 15 stay, two keys are new, and a button's or a tab's word keeps its size at every Text size.
+(5) P2C-94, the text tools after (4): a string's fit is judged by the real measure; the rooms of the two new keys; a tab key's room.
+(6) P2C-114, the last-two-words glue and a no-break space.
+(7) P2C-117, the glue and the count after a separator dot.
+(8) P2C-167, three asks on the text file: TX-113, the key `run.teach.ride_point`, where a caption breaks.
+Four notes close the cell, and P2C-137 (b) (LR511) says the first two stand: Changed by LR509 (P2C-110) for `PLAY WITHOUT SAVING`; by LR500 (P2C-111 (i)) for `VIEW VICTORY`; by LR492 (P2C-143) on the title, (3), (5) and (6); by LR492 (P2C-166) on `run.card.partner_none`.
+This summary rules nothing by itself.
+Whole in game-plan/rulings/LR512.md.
+
+== write LR512.sum_why
+STATED by Project Planner in the two lists of corrections to G2R-13 Part 2, Dec 1, 2026: P2C-24 in the first list, 2:01 AM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-1.md`), and the rest in the second list, begun 2:13 AM MT, from 4:11 AM to 8:48 AM MT, with one line of 10:55 AM MT on the closing notes and the last ruling at 2:32 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`), answering the mails, the lists and the audit of the text tools builder.
+The reasons, with their labels and two links, are in the file.
+PROPOSAL of Project Planner.
+Whole in game-plan/rulings/LR512.md.
+
+== end

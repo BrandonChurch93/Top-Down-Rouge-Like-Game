@@ -1,0 +1,19 @@
+From /root/packs_layout_writer, received Wed Dec 2, 2026, 2:23 AM MST, priority low (word for word)
+
+round 3 cures built, 2:23 AM MT (packs_layout_writer). Needs none of the three.
+
+Ugly first:
+- NOT SOLVED, F4 (13 `pack_page` layouts, sideways phone 125%): the foot still rests between the two lines of a name. Whole rows would leave 27 pt of bare floor (a grown tile's name does not hold) and I move no foot by hand. Stands as round 3 with a `NOT SOLVED` sentence. Needs your word (Q1: the library's `settle()` or mine).
+- NOT SOLVED, F2 (`packs` `store_not_reached` sideways 150%): no move cures it. Stands on (aa).
+- F1 cured with a cost: the picture is 549 by 309, not 562 by 316, about 6.5 px inside the name's edge each side (Q2).
+
+Cured (MEASURED, count without render, 2:22 AM MT): PASS 28 and 56 layouts at 100/125/150%, MISS 0. Five layouts moved against round 3:
+- `packs` `store_not_reached` computer 150%: three cards whole, no scroll.
+- `pack_page` `opened_with_controller`, `thing_in_focus` upright 125% and 150%: picture's box 186 pt, not 194; `Charging Boar` and `DYE` whole with ground under them.
+Fourteen layouts changed in sentences only.
+
+Looks through the slot, opened by me (2:20 to 2:23 AM MT): all five, judged good. Look files deleted.
+
+md5: `screens/packs.py` 6d0ece86b1b800e1e20db38e8d475630, `screens/pack_page.py` d586aa5c2a0d2cbcd3cd8d3ac0972ff7. `dk/` untouched.
+
+Waiting for Q1 to Q4 and the `three loaded` mail.

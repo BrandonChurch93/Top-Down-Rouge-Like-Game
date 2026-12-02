@@ -1,0 +1,244 @@
+[
+ {
+  "row": "LR321",
+  "by": "LR481 (3)",
+  "where": "head",
+  "note": "(Read with LR481 (3) of Nov 30, 2026: spare padding down to the frame's band plus 2 pt, never under 8 pt.)",
+  "old": [
+   "spare padding down to 8 pt"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR314",
+  "by": "LR481 (4)",
+  "where": "head",
+  "note": "(Read with LR481 (4) of Nov 30, 2026: the ribbon keeps its band plus 2 pt (13 pt) on all four sides of what it holds, a picture included, and one line of 12 pt stands in a ribbon 40.5 pt high; since the notices moved to a notice plate these numbers bind nothing drawn today and stand for a later use of the piece.)",
+  "old": [
+   "at least 36 pt high",
+   "The ribbon grows to keep 8 pt above and below its words",
+   "one line of 12 pt stands in the 36 pt ribbon"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR240",
+  "by": "LR481 (4)",
+  "where": "head",
+  "note": "(Read with LR481 (4) of Nov 30, 2026: the ribbon keeps its band plus 2 pt (13 pt) on all four sides of what it holds, a picture included, and one line of 12 pt stands in a ribbon 40.5 pt high; since the notices moved to a notice plate these numbers bind nothing drawn today and stand for a later use of the piece.)",
+  "old": [
+   "`ribbon.caption` is at least 36 pt high and grows to keep 8 pt above and below its words"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR351",
+  "by": "LR485",
+  "where": "head",
+  "note": "(Read with LR485 of Nov 30, 2026: by its closing note, which is of LR487, the cap stands at the plate's trailing end, inside the frame's band; where icon, word and cap do not hold together the icon is not drawn while a cap is shown, and where the word and the cap still do not hold the word takes its next step in that state only; the plate's size and place never change with the device.)",
+  "old": [
+   "The cap never takes room from the word or the count."
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR473",
+  "by": "LR490 (7)",
+  "where": "head",
+  "note": "(Read with LR490 (7) of Nov 30, 2026: the line of words names the row and not the lead's file: Who gets one is in LR467.)",
+  "old": [
+   "Who gets one is in RULING-MARKS-WHO MW1:"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR477",
+  "by": "LR490 (10)",
+  "where": "head",
+  "note": "(Read with LR490 (10) of Nov 30, 2026: it is one setting for every front, `front_surround_L` = 0.031 L, never under 2 px; `cone_arc_surround_L` is the same setting under its first name, and the plan uses `front_surround_L`.)",
+  "old": [
+   "`cone_arc_surround_L` = 0.031 L"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR354",
+  "by": "LR490 (5)",
+  "where": "head",
+  "note": "(Read with LR490 (5) of Nov 30, 2026: where the two words do not stand whole side by side the buttons are stacked, the confirm above and the cancel at the bottom; the focus rule does not change.)",
+  "old": [
+   "cancel left and confirm right"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR407",
+  "by": "LR490 (5)",
+  "where": "head",
+  "note": "(Read with LR490 (5) of Nov 30, 2026: where the two words do not stand whole side by side the buttons are stacked, the confirm above and the cancel at the bottom; the focus rule does not change.)",
+  "old": [
+   "cancel on the left"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR341",
+  "by": "LR490 (6)",
+  "where": "head",
+  "note": "(Read with LR490 (6) of Nov 30, 2026: the mouse is the keyboard's device; and, by its closing note of LR491, on the computer, while `Mouse control` is `Steer`, the `Hold to ride` lesson shows the painted mouse in place of the W A S D caps, a movement key turns it to the caps and a mouse press turns it back; with `Hold click to steer` off the mouse is unlit and the words are `Point to ride`; for touch the ring and knob stay.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR394",
+  "by": "LR490 (16)",
+  "where": "head",
+  "note": "(Read with LR490 (16) of Nov 30, 2026: while LR403 (a) stays, the row shows while a keyboard or a controller is attached; with one of the two the view holds that one list and no tabs.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR403",
+  "by": "LR490 (16)",
+  "where": "head",
+  "note": "(Read with LR490 (16) of Nov 30, 2026: with a controller and no keyboard the row still shows and the view holds the controller's list alone, no tabs; if (a) is kept, the lead's proposal for the row and the view's title is `Remap controls`.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR409",
+  "by": "LR490 (1) and (3)",
+  "where": "head",
+  "note": "(Read with LR490 (1) and (3) of Nov 30, 2026: Back does nothing on this view; a save that is broken and not of a newer version shows the sentence `menu.save.unreadable` in the place of `menu.save.incompatible`, and the three buttons are the same in both cases.)",
+  "old": [
+   "the sentence `menu.save.incompatible`"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR408",
+  "by": "LR490 (2)",
+  "where": "head",
+  "note": "(Read with LR490 (2) of Nov 30, 2026: a save that fails in live play gives no cue at that moment; the cue, sound and banner together, is given on the first screen after it where the banner stands.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR390",
+  "by": "LR490 (15)",
+  "where": "head",
+  "note": "(Read with LR490 (15) of Nov 30, 2026: in the Resume card's place stands a dark card with the heading `RESUME` and the warning line, not gold and without a glow, which can be pressed and opens this panel; after `DISCARD` it is gone and no receipt stands in its place.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR465",
+  "by": "LR490 (8) and (11)",
+  "where": "head",
+  "note": "(Read with LR490 (8) and (11) of Nov 30, 2026: `FX11-1` is laid again with its missile drawn by the shot's values once the lead has confirmed them; and what a front is painted in, with the one way to move a fixture onto the painted footprint.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR474",
+  "by": "LR490 (8) and (14)",
+  "where": "head",
+  "note": "(Read with LR490 (8) and (14) of Nov 30, 2026: `FX11-1` is laid again with the game's shot once the shot's start values are confirmed; and what Highlight enemy attacks widens and what keeps its width.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR464",
+  "by": "LR490 (9), (10), (11) and (14)",
+  "where": "head",
+  "note": "(Read with LR490 (9), (10), (11) and (14) of Nov 30, 2026: `bolt_track_ghost_strength` is an opacity from 0 to 1 in the blend the boards were painted with; the surround of a front's pale line is one setting for every front, `front_surround_L`; what a front is painted in and where the three built fronts stand; and what Highlight enemy attacks widens.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR333",
+  "by": "LR490 (12)",
+  "where": "head",
+  "note": "(Read with LR490 (12) of Nov 30, 2026: where growing by 0.47 L closes a hole or a safe wedge, any place narrower than 0.94 L, the footprint is painted closed there; the hit rule does not change; the Bolt's track has round ends.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR458",
+  "by": "LR490 (12)",
+  "where": "head",
+  "note": "(Read with LR490 (12) of Nov 30, 2026: where growing by 0.47 L closes a hole or a safe wedge, any place narrower than 0.94 L, the footprint is painted closed there and nothing is drawn to mark where the opening was; the hit rule does not change.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR471",
+  "by": "LR490 (13)",
+  "where": "head",
+  "note": "(Read with LR490 (13) of Nov 30, 2026: how the preview's dashes are fitted to the outline, where a preview stands in the order, and how it closes in the first 0.15 s of the later mark's own tell.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR302",
+  "by": "LR515",
+  "where": "end",
+  "note": "(Changed by LR515 of Dec 1, 2026 (P2C-141 (g)): the last sentence of point (2) falls; the floors are measured on the reference window and scale with the window.)",
+  "old": [
+   "Room that a larger phone gives goes to the play field and to flexible gaps, never to scaling a control."
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR311",
+  "by": "LR515",
+  "where": "head",
+  "note": "(Read with LR515 of Dec 1, 2026 (P2C-141 (e)): a piece shown over the live field names its anchor.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR432",
+  "by": "LR515",
+  "where": "head",
+  "note": "(Read with LR515 of Dec 1, 2026 (P2C-161 (d)) and LR506 (P2C-163 (c)): where the cut row cannot show a third of its height with the rows 6% lower or less, whole rows fill the window and the scroll bar alone says there is more; there is never a bare band under the last whole row.)",
+  "old": [
+   "The stock frame never shows less than one whole row of cards and one cut row"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR381",
+  "by": "LR516",
+  "where": "head",
+  "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c)): in a build with the setting `packs` on, Main has a fourth door, `PACKS`, after `STORE`, `STABLE` and `CODEX`, which keep their places; with the setting off, as in the showcase build, the three doors stand as here.)",
+  "old": [
+   "a full three-door footer"
+  ],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR410",
+  "by": "LR516",
+  "where": "head",
+  "note": "(Read with LR516 of Dec 1, 2026 (P2C-184 (c), with P2C-189 (d)): in a build with the setting `packs` on, `PACKS` is one of the doors that buy on Main and is shown disabled in the read-only second tab with the others.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR125",
+  "by": "LR515",
+  "where": "head",
+  "note": "(Read with LR515 of Dec 1, 2026: the sizes of this row are those of the reference window; in a real window each is multiplied by the window's scale.)",
+  "old": [],
+  "from": "run_rows_writer"
+ },
+ {
+  "row": "LR241",
+  "by": "LR515",
+  "where": "head",
+  "note": "(Read with LR515 of Dec 1, 2026: the sizes of this row are those of the reference window; in a real window each is multiplied by the window's scale.)",
+  "old": [],
+  "from": "run_rows_writer"
+ }
+]

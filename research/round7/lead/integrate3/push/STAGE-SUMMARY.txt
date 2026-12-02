@@ -1,0 +1,39 @@
+stage_push.py APPLY at 11:12 AM MT, Wed Dec 2, 2026; worktree /tmp/dk_integrate at c34ab152; plan tree /tmp/lead_cite/tree
+group                                            files        MB     new changed    same new+chg MB of it pics
+compose k-measure                                  601     103.8       0       0     601        0.0        0.0
+compose lays (records of release 6a)                51       2.7       0       0      51        0.0        0.0
+compose list                                        17       1.3       0       0      17        0.0        0.0
+compose parts                                      105       1.0       0       0     105        0.0        0.0
+compose screens                                     54       2.1       0       0      54        0.0        0.0
+compose tool (release 6a)                           75       5.3       0       0      75        0.0        0.0
+lead                                             19308     344.9   18692       7     609      321.6       92.2
+records in place (README.md)                         1       0.0       1       0       0        0.0        0.0
+records in place (lead/farm)                         1       0.0       1       0       0        0.0        0.0
+records in place (reports/WHAT-IS-HERE.md)           1       0.0       1       0       0        0.0        0.0
+reports                                           3878     610.9    3511       4     363      583.9      502.5
+top files                                           33       0.5       2       0      31        0.0        0.0
+written by the lead for the push                     7       0.0       3       0       4        0.0        0.0
+ALL                                              24132    1072.5   22211      11    1910      905.6      594.7
+files over 50 MB: 0 
+paths git would ignore: 0 
+stayed out, lead: 4 files 30.6 MB: a packed copy of the logs that lie unpacked beside it
+stayed out, lead: 7 files 0.0 MB: laid in its own place by this script
+stayed out, lead: 12 files 19.8 MB: pages of sheets, pictures only, the sheets themselves are under references/
+stayed out, lead: 3913 files 100.0 MB: the layouts of round 4 are in compose/layouts/
+stayed out, reports: 203 files 9.6 MB: a backup copy (.bak)
+stayed out, reports: 292 files 22.9 MB: a cache
+stayed out, reports: 25 files 19.0 MB: a font file
+stayed out, reports: 1 files 9.6 MB: a packed or binary file
+stayed out, reports: 271 files 147.2 MB: a picture no text names
+stayed out, reports: 114 files 136.0 MB: a picture of another game or of a store page, not cited by its whole path
+stayed out, reports: 446 files 17.5 MB: a raw copy of a store page
+helpers' pictures in: in a folder a report the plan cites gives as its evidence: 239 files 91.9 MB
+helpers' pictures in: in a folder the plan names: 68 files 101.2 MB
+helpers' pictures in: named in a file of the lead: 125 files 47.8 MB
+helpers' pictures in: named in a text of its own helper: 1024 files 241.7 MB
+helpers' pictures in: named in the plan: 26 files 19.9 MB
+helpers' pictures in: tracked already: 64 files 21.6 MB
+tracked under compose/ that no source holds: 7556 compose/KNOWN-ITEMS.md 1; compose/KNOWN.tsv 1; compose/RELEASE-NOTE.md 1; compose/STAND-INS.md 1; compose/edge-test 2; compose/gallery 3246; compose/known 76; compose/layouts 3914; compose/lays-scratch-r6 11; compose/look 299; compose/proof 4
+removed by this run (--remove): 0
+the tree as it will stand under research/round7/: 31750 files, 1971.8 MB
+APPLIED: laid 26, already in place 24103, removed 0

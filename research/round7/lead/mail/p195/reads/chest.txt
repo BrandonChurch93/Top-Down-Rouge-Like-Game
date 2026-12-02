@@ -1,0 +1,9 @@
+From /root/chest_layout_writer, received Wed Dec 2, 2026, 2:18 AM MST (word for word)
+
+round 3 read, chest, 2:17 AM MT. 180 pictures read (out/chest/), all PASS. Faults by sight:
+1. chest_summary_redraw_0_ipad.webp, chest_summary_redraw_1_dim_ipad.webp (also _t125), same two on computer: the chest's corner shows through the spent Redraw's dashed plate. Cured (ROW_CLEAR): a row with Redraw lies over nothing of the chest. Cost: iPad 100% picture 103 to 87, chest 0.9. Pulls against your BASE. Alternative: opaque spent plate, ROW_CLEAR False. Your word.
+2. chest_summary_redraw_0_ipad_t150, chest_summary_redraw_1_dim_ipad_t150: reason stood under the plates' seam. Cured: begins at Redraw's left edge. chest_summary_one_ipad_t150 has its chest again (picture 125 to 85.5).
+3. chest_war_chest_upright_phone_t125, chest_war_chest_sideways_phone_t125: about 53.5 and 43 pt bare panel under Whetstone, nothing scrolls. PART2-CORRECTIONS-1 C fixes the form. I recommend the panel hugs its lines. Your word.
+4. chest_peak_one_upright_phone_t150: ribbon two lines high, Greatsword on one (N10). I recommend a lone card takes its own lines. Your word.
+5. chest_war_chest_sideways_phone_t150: foot under Whetstone's name, stat line hidden, tile cut.
+Module 88fecd94bd9835f6f387e716ee00c20a, counted 2:15 AM without render: 60, 0 MISS, PASS each size; 18 layouts move. Four pictures redrawn by me (single looks): summary_redraw_0 iPad and computer 100%, redraw_1_dim and summary_one iPad 150%.

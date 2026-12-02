@@ -1,0 +1,13 @@
+From /root/marks_kit_rows_writer, received 10:40 AM MT, Wed Dec 2, 2026 (the mail's own time; saved by the lead as it came).
+
+LR491 closed, Dec 2, 10:40 AM MT. Ugly parts first.
+
+1. Paper against your mail: Mail 31 is answered in part. The reference chat's Mail 45 (9:53:11 AM MT, `lead/mail/p196/in_ref_mail45_953am.txt`) answers its points 9 and 11 and gives landings 23 to 26 (main at 8514252f). The row carries it; UNKNOWN only for the other points.
+
+2. Pull-apart, not chosen: (g) (1) and Mail 25 point 5 land `K-FIELDS-mail29.md` with the second K record; commit c48d0457 (480 files) and main hold no such file. The row says so and `not ruled`. Recommendation: the assembler puts the collator's file at `research/round7/compose/k-measure/K-FIELDS-mail29.md` in the final push.
+
+3. Check limits: a bite test of 22 plants first let 3 through; mended, now 22 of 22. Two labels MEASURED/STATED of 21 are not held.
+
+Check: exit 0, 0 misses, 49 notes, P2C-194 read at md5 dc67ef8c. Eleven sentences, 27 parts. File 1,057 lines (262,340 characters whole); table row 3,659; summary 1,497.
+
+md5: `close/rows.md` 5b96813bc64d1efc922c9ce2d562ee8b; `close/notes.json` 057fc6d721ffdc0f9ffa25d76b141c8b (unchanged); `close/rulings/LR491.md` b6144a08fb1ed0584c268af885c369a4. First set untouched. `close/READING.md` has the rest. No commit; scratch removed.

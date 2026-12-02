@@ -1,0 +1,9 @@
+ok point 2 panel.gold__796x530.5pt__k1: [796, 530] px; cases 1 (Resume card); way: a frame: four corners at their own shape, each rail resample; third way: False; K: line 113 title, 1 lines
+ok point 2 panel.gold__456x437.5pt__k2: [912, 875] px; cases 1 (Resume card); way: a frame: four corners at their own shape, each rail resample; third way: False; K: none
+ok point 2 cap.trigger.wide__58.5x36.5pt__k2: [117, 73] px; cases 2 (Turn Knight Left slot 1 cap LT, Turn Knight Right slot 1 cap RT); way: shorter than the run (RULINGS-5 L16 (b)): the run's two ends; third way: False; K: line 11155 remap_keys, 13 lines
+ok point 2 cap.trigger.wide__69x43pt__k1: [69, 43] px; cases 2 (Turn Knight Left slot 1 cap LT, Turn Knight Right slot 1 cap RT); way: shorter than the run (RULINGS-5 L16 (b)): the run's two ends; third way: False; K: line 11339 remap_keys, 74 lines
+ok point 2 cap.trigger.wide__42x26pt__k3: [126, 78] px; cases 2 (turn cap LT, turn cap RT); way: shorter than the run (RULINGS-5 L16 (b)): the run's two ends; third way: False; K: line 10812 loadout, 66 lines
+ok point 2 bar.boss.dread.floor__254.5x16pt__k3: [764, 48] px; cases 1 (Dread bar floor (bar.boss.dread.floor, stretched once under the frame's clear we); way: the whole picture resampled once to the laid size: nothing c; third way: False; K: none
+ok point 4 bar.boss.track__199x16pt__k3: [597, 48] px; cases 1 (boss health bar); way: way 3 of G22: the run is not cut from the painting; it is ge; third way: True; K: none
+ok point 4 bar.xp.track__932x17pt__k2: [1864, 34] px; cases 1 (experience bar); way: way 3 of G22: the run is not cut from the painting; it is ge; third way: True; K: none
+8 records, 0 not as they must be

@@ -1,0 +1,1109 @@
+{
+ "screen": "Buy confirm (shared), found_weapon_over_store",
+ "screen_id": "buy_confirm",
+ "shape": "ipad",
+ "proposals": [
+  "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
+  "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
+  "Upright phone, a thing with a picture: no rule under the title, one rule under the tile and the pill. Why: the head part takes no rule where a picture follows at once, and two rules 100 pt apart would cut the panel in three."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    96.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    38.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    786.5,
+    68.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "4,825",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    390.0,
+    63.0,
+    62.0,
+    62.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      16.0,
+      15.5,
+      29.5,
+      31.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    460.0,
+    63.0,
+    174.0,
+    62.5
+   ],
+   "style": "title",
+   "size": 52.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.store.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    24.0,
+    150.0,
+    976.0,
+    64.0
+   ],
+   "children": [
+    {
+     "name": "tab WEAPONS",
+     "box": [
+      0.0,
+      0.0,
+      153.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_weapons",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 18 pt on one line; 30.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      161.0,
+      0.0,
+      144.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_armour"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      313.0,
+      0.0,
+      107.5,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      428.5,
+      0.0,
+      148.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      584.5,
+      0.0,
+      193.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      785.5,
+      0.0,
+      190.5,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 18,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    572.5,
+    222.0,
+    427.5,
+    507.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "preview ring",
+   "box": [
+    696.0,
+    232.0,
+    180.5,
+    180.5
+   ],
+   "part": "ring.medallion"
+  },
+  {
+   "name": "preview art pyre_nova",
+   "box": [
+    730.5,
+    266.5,
+    112.0,
+    112.0
+   ],
+   "picture": "art/cache/pyre_nova.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "preview words 1",
+   "box": [
+    582.5,
+    468.5,
+    407.5,
+    65.0
+   ],
+   "style": "text",
+   "size": 18,
+   "scales": true,
+   "lines": 3,
+   "text_key": "card.weapon.pyre_nova.desc"
+  },
+  {
+   "name": "preview words 2",
+   "box": [
+    582.5,
+    533.5,
+    407.5,
+    65.0
+   ],
+   "style": "text",
+   "size": 18,
+   "scales": true,
+   "lines": 3,
+   "text_key": "menu.store.found_note"
+  },
+  {
+   "name": "card stock frame",
+   "box": [
+    24.0,
+    222.0,
+    534.0,
+    507.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "stock",
+   "clip": "y",
+   "box": [
+    34.0,
+    232.0,
+    514.0,
+    487.0
+   ],
+   "content_h": 623.0,
+   "children": [
+    {
+     "name": "tile Greatsword",
+     "box": [
+      7.0,
+      7.0,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Greatsword picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/greatsword.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Greatsword name",
+       "box": [
+        84.5,
+        5.0,
+        398.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "greatsword"
+      },
+      {
+       "name": "Greatsword line 1",
+       "box": [
+        84.5,
+        43.5,
+        398.5,
+        32.5
+       ],
+       "style": "small",
+       "size": 18,
+       "scales": true,
+       "text_key": "menu.store.owned"
+      }
+     ]
+    },
+    {
+     "name": "tile Knight's Lance",
+     "box": [
+      7.0,
+      96.5,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Knight's Lance picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/knight_lance.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Knight's Lance name",
+       "box": [
+        84.5,
+        1.0,
+        398.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "knight_lance"
+      },
+      {
+       "name": "Knight's Lance line 1",
+       "box": [
+        84.5,
+        39.5,
+        398.5,
+        41.0
+       ],
+       "style": "number",
+       "size": 24,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 32.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Spiked Flail",
+     "box": [
+      7.0,
+      186.0,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Spiked Flail picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/spiked_flail.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Spiked Flail name",
+       "box": [
+        84.5,
+        1.0,
+        398.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "spiked_flail"
+      },
+      {
+       "name": "Spiked Flail line 1",
+       "box": [
+        84.5,
+        39.5,
+        398.5,
+        41.0
+       ],
+       "style": "number",
+       "size": 24,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 32.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Longbow",
+     "box": [
+      7.0,
+      275.5,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Longbow picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/longbow.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Longbow name",
+       "box": [
+        84.5,
+        1.0,
+        398.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "longbow"
+      },
+      {
+       "name": "Longbow line 1",
+       "box": [
+        84.5,
+        39.5,
+        398.5,
+        41.0
+       ],
+       "style": "number",
+       "size": 24,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 32.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "head Found weapons rule",
+     "box": [
+      7.0,
+      388.0,
+      488.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "head Found weapons",
+     "box": [
+      90.0,
+      365.0,
+      322.0,
+      47.5
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.store.found_heading"
+    },
+    {
+     "name": "tile Pyre Nova",
+     "box": [
+      7.0,
+      420.5,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Pyre Nova picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/pyre_nova.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Pyre Nova gold rim",
+       "box": [
+        0.0,
+        0.0,
+        488.0,
+        81.5
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Pyre Nova name",
+       "box": [
+        84.5,
+        1.0,
+        398.5,
+        38.5
+       ],
+       "style": "item_name",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "pyre_nova"
+      },
+      {
+       "name": "Pyre Nova line 1",
+       "box": [
+        84.5,
+        39.5,
+        398.5,
+        41.0
+       ],
+       "style": "number",
+       "size": 24,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 32.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Rune Stones",
+     "box": [
+      7.0,
+      510.0,
+      488.0,
+      81.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Rune Stones picture",
+       "box": [
+        1.0,
+        1.0,
+        79.5,
+        79.5
+       ],
+       "picture": "art/cache/rune_stones.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Rune Stones name",
+       "box": [
+        84.5,
+        1.0,
+        398.5,
+        38.5
+       ],
+       "style": "heading",
+       "size": 22,
+       "scales": true,
+       "lines": 2,
+       "name_id": "rune_stones"
+      },
+      {
+       "name": "Rune Stones line 1",
+       "box": [
+        84.5,
+        39.5,
+        398.5,
+        41.0
+       ],
+       "style": "number",
+       "size": 24,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 32.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    }
+   ],
+   "scroll": 136.0
+  },
+  {
+   "name": "selected thing",
+   "box": [
+    582.5,
+    416.5,
+    407.5,
+    48.0
+   ],
+   "style": "item_name",
+   "size": 40,
+   "scales": false,
+   "lines": 2,
+   "name_id": "pyre_nova"
+  },
+  {
+   "name": "buy",
+   "box": [
+    582.5,
+    639.0,
+    407.5,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "children": [
+    {
+     "name": "buy word",
+     "box": [
+      97.0,
+      0,
+      80,
+      80.0
+     ],
+     "style": "button_on_gold",
+     "size": 38.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.store.buy"
+    },
+    {
+     "name": "buy price",
+     "box": [
+      187.5,
+      0,
+      180,
+      80.0
+     ],
+     "style": "button_on_gold",
+     "size": 38.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "400"
+     },
+     "icon_h": 36.0,
+     "gap": 7.5
+    }
+   ]
+  },
+  {
+   "name": "pane rule",
+   "box": [
+    582.5,
+    614.0,
+    407.5,
+    10.0
+   ],
+   "children": [
+    {
+     "name": "pane rule left",
+     "box": [
+      0.0,
+      4.5,
+      195.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "pane rule right",
+     "box": [
+      212.5,
+      4.5,
+      195.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "pane rule diamond",
+     "box": [
+      198.5,
+      0.0,
+      10.0,
+      10.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "buy prompt",
+   "box": [
+    194.5,
+    174.0,
+    635.0,
+    459.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "buy prompt crest",
+     "box": [
+      165.5,
+      -32.0,
+      304.0,
+      80.0
+     ],
+     "children": [
+      {
+       "name": "buy prompt crest sprig left",
+       "box": [
+        0.0,
+        44.5,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest"
+      },
+      {
+       "name": "buy prompt crest sprig right",
+       "box": [
+        178.5,
+        44.5,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h"
+      },
+      {
+       "name": "buy prompt crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "children": [
+        {
+         "name": "buy prompt crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred"
+  },
+  {
+   "name": "thing well",
+   "box": [
+    214.5,
+    241.5,
+    125.5,
+    120.0
+   ],
+   "part": "well.art"
+  },
+  {
+   "name": "thing art",
+   "box": [
+    216.5,
+    243.5,
+    121.5,
+    116.0
+   ],
+   "picture": "art/cache/pyre_nova.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "buy prompt title word",
+   "box": [
+    354.0,
+    222.0,
+    455.5,
+    81.0
+   ],
+   "style": "title",
+   "size": 38.5,
+   "scales": false,
+   "line_height": 1.05,
+   "lines": 2,
+   "text_key": "menu.upgrades.buy_title",
+   "vars": {
+    "item_caps": "PYRE NOVA"
+   }
+  },
+  {
+   "name": "price",
+   "box": [
+    452.0,
+    308.0,
+    259.0,
+    69.0
+   ],
+   "children": [
+    {
+     "name": "price plate",
+     "box": [
+      0.0,
+      0.0,
+      259.0,
+      69.0
+     ],
+     "role": "read",
+     "part": "pill.dark.riveted",
+     "children": [
+      {
+       "name": "price coin",
+       "box": [
+        38.0,
+        17.0,
+        48.0,
+        34.5
+       ],
+       "icon": "icon.coin",
+       "icon_h": 34.5
+      },
+      {
+       "name": "price line",
+       "box": [
+        94.0,
+        17.0,
+        1.0,
+        35.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "price amount",
+       "box": [
+        103.0,
+        0.0,
+        118.0,
+        69.0
+       ],
+       "style": "number_gold",
+       "size": 38,
+       "scales": false,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "price rule",
+   "box": [
+    214.5,
+    385.0,
+    595.0,
+    10.0
+   ],
+   "children": [
+    {
+     "name": "price rule left",
+     "box": [
+      0.0,
+      4.5,
+      288.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "price rule right",
+     "box": [
+      306.5,
+      4.5,
+      288.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "price rule diamond",
+     "box": [
+      292.5,
+      0.0,
+      10.0,
+      10.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "buy prompt line 1",
+   "box": [
+    214.5,
+    403.0,
+    595.0,
+    72.0
+   ],
+   "style": "small_bold",
+   "size": 20,
+   "scales": true,
+   "lines": 4,
+   "break": "sentence",
+   "text_key": "menu.store.found_note"
+  },
+  {
+   "name": "buy prompt line 2",
+   "box": [
+    214.5,
+    483.0,
+    595.0,
+    36.0
+   ],
+   "style": "small_bold",
+   "size": 20,
+   "scales": true,
+   "lines": 4,
+   "text_key": "menu.upgrades.buy_final"
+  },
+  {
+   "name": "buy prompt cancel",
+   "box": [
+    214.5,
+    533.0,
+    293.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 35.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "buy prompt buy",
+   "box": [
+    516.0,
+    533.0,
+    293.5,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "text_key": "menu.store.buy"
+  },
+  {
+   "name": "wallet above the dim",
+   "box": [
+    786.5,
+    68.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "4,825",
+   "free": true
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+[
+{
+"label": "Settings toggle, On, lying phone picture (kit: toggle.track.on, its knob not laid on)",
+"ref": "UI69-4_m6",
+"box": [
+633.0,
+224.0,
+724.0,
+263.0
+],
+"ref_stats": {
+"mean": [
+210,
+127,
+9
+],
+"sd": 42.9,
+"rim_top": 6,
+"rim_bot": 25,
+"H": 84,
+"profile": "0:27190a 0.5:1a1000 1:cec586 1.5:ffe79f 2:965d21 2.5:7c2f00 3:bb6813 3.5:c36b08 4:c56a00 4.5:c66e02 5:ca7001 5.5:cf7303 6:d27602 6.5:d87b02 7:dc7f02 7.5:e18503 8:e68908 8.5:e5890b 9:e88e11 9.5:e88c0e 10:ee911f"
+},
+"kit": "toggle.track.on",
+"kit_stats": {
+"mean": [
+228,
+152,
+21
+],
+"sd": 9.0,
+"rim_top": 12,
+"rim_bot": 18,
+"H": 85,
+"profile": "0:181a1a 0.5:191b1b 1:8a8286 1.5:bbb4b4 2:aea49f 2.5:665e5a 3:5c5044 3.5:635f52 4:85502c 4.5:704610 5:a75f0a 5.5:df9a10 6:e09a17 6.5:e09718 7:e79e19 7.5:e89f19 8:eca31a 8.5:eea51c 9:eea61b 9.5:efa71d 10:f0a81d 10.5:efa81c"
+}
+},
+{
+"label": "Toggle knob (kit: knob.round)",
+"ref": "UI69-4_m6",
+"box": [
+647.0,
+225.0,
+684.0,
+262.0
+],
+"ref_stats": {
+"mean": [
+199,
+117,
+12
+],
+"sd": 51.5,
+"rim_top": 2,
+"rim_bot": 30,
+"H": 80,
+"profile": "0:cabf82 0.5:ffe6a0 1:965d22 1.5:6c2200 2:893e00 2.5:b1650c 3:c16b0d 3.5:c78432 4:e2c87b 4.5:f2dd93 5:f3e095 5.5:fae697 6:ffeb9a 6.5:fee897 7:ffe889 7.5:ffe884 8:fde376 8.5:fddb65 9:fdd966 9.5:fdd961"
+},
+"kit": "knob.round",
+"kit_stats": {
+"mean": [
+235,
+163,
+26
+],
+"sd": 12.4,
+"rim_top": 15,
+"rim_bot": 17,
+"H": 80,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:181a1a 2.5:181a1a 3:181a1a 3.5:181a1a 4:181a1a 4.5:aa9c54 5:e6cc69 5.5:dfbc69 6:daaf6a 6.5:d6ab4a 7:d9ac16 7.5:e7a513 8:efa815 8.5:efa81e 9:fab628 9.5:f9b822"
+}
+},
+{
+"label": "Settings stepper \"Big hits\" (kit: stepper.plate, arrows not laid on)",
+"ref": "UI69-4_m6",
+"box": [
+563.7,
+167.0,
+751.4,
+204.8
+],
+"ref_stats": {
+"mean": [
+129,
+120,
+107
+],
+"sd": 93.4,
+"rim_top": 0,
+"rim_bot": 2,
+"H": 82,
+"profile": "0:8a7d7b 0.5:dacaca 1:b8a5a3 1.5:cebdb6 2:f6e5e0 2.5:a39990 3:060000 3.5:282019 4:615a52 4.5:473e39 5:372c27 5.5:3e3530 6:3c322d 6.5:3b322e 7:3b322d 7.5:3b322e 8:3c3430 8.5:3c3330 9:3c342e 9.5:3c332d 10:3c342d"
+},
+"kit": "stepper.plate",
+"kit_stats": {
+"mean": [
+38,
+36,
+32
+],
+"sd": 2.1,
+"rim_top": 9,
+"rim_bot": 9,
+"H": 82,
+"profile": "0:2d292b 0.5:9b9492 1:c4b6b2 1.5:5d5a51 2:5d605a 2.5:6e4f1e 3:472a07 3.5:020404 4:16140e 4.5:191712 5:1c1b15 5.5:201f19 6:23211c 6.5:24221d 7:26241f 7.5:26241f 8:272520 8.5:262521 9:25241f 9.5:272521 10:272521"
+}
+},
+{
+"label": "Settings slider, tablet picture, sizes not true pt (kit: bar.groove.track at the track height + nothing else)",
+"ref": "UI69-2_m6",
+"box": [
+340.0,
+139.0,
+446.0,
+171.0
+],
+"ref_stats": {
+"mean": [
+153,
+116,
+38
+],
+"sd": 86.1,
+"rim_top": 35,
+"rim_bot": 35,
+"H": 89,
+"profile": "0:200c03 0.5:080100 1:090502 1.5:0a0703 2:0e0a04 2.5:0f0c07 3:110f0b 3.5:14130f 4:151410 4.5:181411 5:1a1613 5.5:1a1814 6:1b1915 6.5:1c1916 7:1c1a16 7.5:1d1a17 8:1d1a17 8.5:1d1a16"
+},
+"kit": "bar.groove.track",
+"kit_stats": {
+"mean": [
+32,
+30,
+29
+],
+"sd": 0.5,
+"rim_top": 2,
+"rim_bot": 2,
+"H": 22,
+"profile": "0:656366 0.5:2e2b28 1:15130f 1.5:1d1c1a 2:201e1d"
+}
+},
+{
+"label": "Slider knob (kit: knob.round)",
+"ref": "UI69-2_m6",
+"box": [
+420.0,
+139.0,
+446.0,
+171.0
+],
+"ref_stats": {
+"mean": [
+252,
+211,
+78
+],
+"sd": 32.9,
+"rim_top": 23,
+"rim_bot": 3,
+"H": 89,
+"profile": "0:120903 0.5:030100 1:050503 1.5:080504 2:0b0704 2.5:0e0a06 3:100d07 3.5:13100a 4:15110b 4.5:18140f 5:1a1711 5.5:1f0c02 6:997d5d 6.5:faebcd 7:ceb9a1 7.5:491500 8:390300 8.5:bc9b61"
+},
+"kit": "knob.round",
+"kit_stats": {
+"mean": [
+235,
+163,
+26
+],
+"sd": 12.1,
+"rim_top": 16,
+"rim_bot": 20,
+"H": 88,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:181a1a 2.5:181a1a 3:181a1a 3.5:29251b 4:9e863d 4.5:ebc963 5:e6bc5b 5.5:dfac44 6:dba219 6.5:e4a315 7:e59f18 7.5:f6b01c 8:f9b626 8.5:f9b722"
+}
+},
+{
+"label": "Settings toggle, tablet picture (kit: toggle.track.on)",
+"ref": "UI69-2_m6",
+"box": [
+384.0,
+201.0,
+463.0,
+239.0
+],
+"ref_stats": {
+"mean": [
+206,
+146,
+34
+],
+"sd": 66.7,
+"rim_top": 5,
+"rim_bot": 11,
+"H": 105,
+"profile": "0:1c1812 0.5:1c1813 1:1f1b16 1.5:271601 2:dec29a 2.5:fffcd4 3:b29171 3.5:451000 4:4b1400 4.5:dda445 5:fbc236 5.5:fac130 6:fdc130 6.5:fdc130 7:fec231 7.5:fdc335 8:fdc335 8.5:fdc235 9:fdc133 9.5:fdc132 10:fec231"
+},
+"kit": "toggle.track.on",
+"kit_stats": {
+"mean": [
+228,
+152,
+21
+],
+"sd": 9.7,
+"rim_top": 15,
+"rim_bot": 22,
+"H": 105,
+"profile": "0:181a1a 0.5:332e34 1:a09693 1.5:aea9aa 2:827f85 2.5:625644 3:554e42 3.5:625e4d 4:9c5130 4.5:7c4809 5:c07809 5.5:e09812 6:de9716 6.5:e69b19 7:e9a01a 7.5:eca31a 8:eea31b 8.5:eea61c 9:eea51c 9.5:eea71d 10:f1a91c"
+}
+}
+]

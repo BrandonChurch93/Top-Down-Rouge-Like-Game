@@ -1,0 +1,11 @@
+bar.boss.track__199x16pt__k3.lay.json : run 517 by 48 px from source box [79, 0, 1995, 94]; strength 0.35; donor floor.iron
+  row field built here against the file "row_field": 0 px differ, the largest difference 0
+  run built here (medians times the control) against the file "run": 0 px differ, the largest difference 0
+  run built here against the lay at x = 40 to 557: 0 px differ, the largest difference 0
+  the grain built here from its donor (through a JPEG, quality 93, this machine's library) against the control: the largest difference 0.0
+bar.xp.track__932x17pt__k2.lay.json : run 1770 by 34 px from source box [72, 0, 1984, 52]; strength 0.35; donor floor.iron
+  row field built here against the file "row_field": 0 px differ, the largest difference 0
+  run built here (medians times the control) against the file "run": 0 px differ, the largest difference 0
+  run built here against the lay at x = 47 to 1817: 0 px differ, the largest difference 0
+  the grain built here from its donor (through a JPEG, quality 93, this machine's library) against the control: the largest difference 0.0
+RESULT PASS

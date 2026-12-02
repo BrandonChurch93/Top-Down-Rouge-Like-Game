@@ -1,0 +1,107 @@
+[
+{
+"label": "Rank pip, filled",
+"ref": "UI58-3_m1",
+"box": [
+127.5,
+362.0,
+140.8,
+375.6
+],
+"ref_stats": {
+"mean": [
+181,
+128,
+19
+],
+"sd": 64.3,
+"rim_top": 8,
+"rim_bot": 6,
+"H": 29,
+"profile": "0:fddd80 0.5:fcdd7a 1:fcdc72 1.5:fcdc66 2:fbdb5a 2.5:f8d745 3:fbd82e 3.5:f6d022"
+},
+"kit": "pips.diamond.filled",
+"kit_stats": {
+"mean": [
+189,
+134,
+46
+],
+"sd": 47.8,
+"rim_top": 9,
+"rim_bot": 10,
+"H": 29,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:181a1a 2.5:181a1a 3:191b1b 3.5:191b1b"
+}
+},
+{
+"label": "Rank pip, empty",
+"ref": "UI58-3_m1",
+"box": [
+184.7,
+362.0,
+198.6,
+375.6
+],
+"ref_stats": {
+"mean": [
+59,
+56,
+49
+],
+"sd": 66.9,
+"rim_top": 10,
+"rim_bot": 8,
+"H": 29,
+"profile": "0:fddf9c 0.5:fde09f 1:fbe1a1 1.5:fbe2a3 2:fae2a3 2.5:fae4a9 3:f8e1b1 3.5:feefc7"
+},
+"kit": "pips.diamond.empty",
+"kit_stats": {
+"mean": [
+149,
+110,
+48
+],
+"sd": 66.3,
+"rim_top": 9,
+"rim_bot": 9,
+"H": 29,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:181a1a 2.5:181a1a 3:191b1b 3.5:191b1b"
+}
+},
+{
+"label": "Build strip pip (slot)",
+"ref": "UI58-3_m1",
+"box": [
+75.0,
+215.5,
+84.0,
+224.5
+],
+"ref_stats": {
+"mean": [
+129,
+118,
+68
+],
+"sd": 96.3,
+"rim_top": 0,
+"rim_bot": null,
+"H": 20,
+"profile": "0:110307 0.5:0c0503 1:0c0801 1.5:0e0d01 2:131304"
+},
+"kit": "pips.diamond.filled",
+"kit_stats": {
+"mean": [
+165,
+119,
+45
+],
+"sd": 54.7,
+"rim_top": 7,
+"rim_bot": 7,
+"H": 20,
+"profile": "0:181a1a 0.5:181a1a 1:181a1a 1.5:181a1a 2:1a1c1b"
+}
+}
+]

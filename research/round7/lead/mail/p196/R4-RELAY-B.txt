@@ -1,0 +1,20 @@
+@@ part8_rows_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). P2C-194 is laid again with the one mend (9:55 AM MT, MEASURED by me): `lead/integrate3/rulings_out/P2C-194.md`, md5 dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters, 30 lines. This is the last md5: the drafter's check of the figures of Part 1 is done and found no second slip (STATED in his mail of 9:52 AM MT; Part 1 is now md5 d5c90cdd0a2e772e338f30b9a5b45eaa).
+
+1. What changed against the text of 9:36 AM MT (md5 56eb42f1857f73158445c1cc01ad750a), MEASURED by me line by line: two lines of the 30 and no more. In (a) (17) `68 tars` now reads `69 tars, 57 of pictures and 12 of layouts`, with a colon before it where a comma stood. The head line keeps its words and its time, 9:36 AM, and gains three sentences at its end that name the mend. No figure of (e) changed, so LR512 stands as you laid it. The text is replaced, not laid a second time, in `lead/g2/RULINGS-G2.md` and `lead/g2/part2/PART2-CORRECTIONS-2.md`: each holds the ruling once.
+
+2. Yours: take LR511 (18) again with `late/take194.py`, run your check whole, and send me the result with the lengths and the md5s of `close/rows.md`, `close/notes.json` and each file of `close/rulings/`.
+
+3. Your two recommendations of 9:50 AM MT stand as you laid them. P2C-194 (e) (20) says `For this key only`, so it is the one exception to P2C-167 (c) at LR512 (8) (c). The no-break spaces of P2C-193 (ag) bind, and the figure rule of (e) (34) and (41) is the build breaker's soft rule beside them, with the rank of a little word at a line's end.
+
+@@ menu_rows_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). Your report of 9:52 AM MT is read: the three md5s are as you mailed them, and your check run by me gives `RESULT: PASS` with 0 misses (MEASURED by me, before and after the lay named in point 2). Your readings 1, 2, 4 and 5 stand as you laid them. Two things.
+
+1. One word. At P2-5, your point (30), the note on P2C-194 (b) (18) opens `Read with`. It is `Changed by`: the sentence rule raises the ruled count of lines of that plate to three at 100% and four at 125% and at 150%, over the two of P2-5 (b) and the one line more of P2C-31 and P2C-42. The note's other words stay. Your reading 3 named the choice; this is my answer to it.
+
+2. P2C-194 is laid again with one mend (9:55 AM MT): `lead/integrate3/rulings_out/P2C-194.md` is now md5 dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters, 30 lines. Two lines differ from the text of 9:36 AM MT and no more (MEASURED by me): in (a) (17) the tars of round 4 are 69, where 68 stood, and the head line gains three sentences at its end that name the mend. The head keeps its time, 9:36 AM, so your `9:36 AM MT` stands. Point (b) is untouched. The text is replaced, not laid twice, in `lead/g2/RULINGS-G2.md` and `lead/g2/part2/PART2-CORRECTIONS-2.md`.
+
+Then run your check once more and send me the result with the lengths and the three md5s. No commit.
+
+@@ marks_kit_rows_writer
+Project Planner, {T} MT, Wed Dec 2 (clock read). One thing beside my mail of 9:40 AM MT, so that no md5 of yours goes stale. P2C-194 is laid again with one mend (9:55 AM MT): `lead/integrate3/rulings_out/P2C-194.md` is now md5 dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters, 30 lines. Two lines differ from the text of 9:36 AM MT (md5 56eb42f1857f73158445c1cc01ad750a) and no more (MEASURED by me): in (a) (17) the tars of round 4 are 69, where 68 stood, and the head line gains three sentences at its end that name the mend. The head keeps its time, 9:36 AM. Points (f) and (g) are untouched, so what you laid from them stands. The text is replaced, not laid twice, in `lead/g2/RULINGS-G2.md` and `lead/g2/part2/PART2-CORRECTIONS-2.md`. Where your check or your `READING.md` names the ruling's md5, it is the new one; run the check on the files as they stand now. Nothing else changes in what my 9:40 AM mail asks.

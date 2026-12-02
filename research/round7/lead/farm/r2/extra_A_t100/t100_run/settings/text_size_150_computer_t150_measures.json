@@ -1,0 +1,3608 @@
+{
+ "layout": "text_size_150_computer_t150",
+ "file": "layouts/settings/text_size_150_computer.json",
+ "screen": "Settings, text_size_150",
+ "screen_id": "settings",
+ "shape": "computer",
+ "pt": [
+  1920,
+  1080
+ ],
+ "px": [
+  1920,
+  1080
+ ],
+ "px_per_pt": 1,
+ "text_scale": 1.5,
+ "design_box": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "touch_checked": false,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1920,
+    1080
+   ],
+   "asked": [
+    1920,
+    1080
+   ],
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Sound",
+   "measured": "left 77.6, right 78.8 (content 117.5 wide; 274.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Display",
+   "measured": "left 66.8, right 65.3 (content 141.5 wide; 273.6 between the ends' art, which stops 23.4 and 25.0 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Danger Marks",
+   "measured": "left 4.0, right 5.1 (content 264.9 wide; 274.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Controls",
+   "measured": "left 55.8, right 57.0 (content 161.2 wide; 274.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Gameplay",
+   "measured": "left 42.8, right 44.0 (content 187.2 wide; 274.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, px",
+   "element": "tab Save",
+   "measured": "left 94.5, right 95.6 (content 83.9 wide; 274.0 between the ends' art, which stops 24.6 and 23.4 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "tab Sound",
+   "measured": "38 px, capitals 25.69 px (Vollkorn-wght.ttf)",
+   "asked": ">= 26 px and capitals >= 10.5 px",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "tab Gameplay",
+   "measured": "5.05 to 1",
+   "asked": ">= 3.0 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1920, y 0 to 1080 px; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Back",
+   "measured": "76.00 x 76.00",
+   "asked": "iconbox: wide 76 or more, high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Sound",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Display",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Danger Marks",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Controls",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Gameplay",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tab Save",
+   "measured": "322.00 x 75.00",
+   "asked": "tab: high 75 or more, wide 123 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Screen shake slider",
+   "measured": "336.00 x 11.00, knob 39",
+   "asked": "slider: groove high 11 or more, knob 39 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Flashing stepper",
+   "measured": "338.00 x 59.00",
+   "asked": "stepper: high 56 or more, wide 210 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Reduce motion stepper",
+   "measured": "338.00 x 59.00",
+   "asked": "stepper: high 56 or more, wide 210 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Damage numbers stepper",
+   "measured": "338.00 x 59.00",
+   "asked": "stepper: high 56 or more, wide 210 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "row Guide arrows",
+   "measured": "999.50 x 77.00 (layout box, no plate)",
+   "asked": "row: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Guide arrows toggle",
+   "measured": "105.00 x 45.00, knob 39",
+   "asked": "toggle: track wide 84 or more, track high 45 or more, knob 39 or more",
+   "ok": true
+  },
+  {
+   "check": "toggle sits in a row that is tapped",
+   "element": "Guide arrows toggle",
+   "measured": "row \"row Guide arrows\", 77 high",
+   "asked": "a \"row\" 73 or more high (LR-K3 (1))",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Text size stepper",
+   "measured": "338.00 x 59.00",
+   "asked": "stepper: high 56 or more, wide 210 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Graphics quality stepper",
+   "measured": "338.00 x 59.00",
+   "asked": "stepper: high 56 or more, wide 210 or more",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between controls, px",
+   "element": "screen",
+   "measured": 11,
+   "asked": ">= 11",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Sound",
+   "measured": "left 102.2, right 102.2 px (plate 322 wide, label 117.5)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Display",
+   "measured": "left 90.3, right 90.3 px (plate 322 wide, label 141.5)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Danger Marks",
+   "measured": "left 28.6, right 28.6 px (plate 322 wide, label 264.9)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Controls",
+   "measured": "left 80.4, right 80.4 px (plate 322 wide, label 161.2)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Gameplay",
+   "measured": "left 67.4, right 67.4 px (plate 322 wide, label 187.2)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Save",
+   "measured": "left 119.1, right 119.1 px (plate 322 wide, label 83.9)",
+   "asked": ">= 11 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label size in one set",
+   "element": "tabs",
+   "measured": "rows at 38, 38, 38, 38, 38, 38 px",
+   "asked": "one size for every row of the set (G2R-13 corrections, point 13)",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Settings panel\"",
+   "text": "panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (1368 by 883 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Settings panel\"",
+   "text": "floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1419 by 919 pt; it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Back\"",
+   "text": "button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (56 by 56 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "Settings panel head crest",
+   "text": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+  },
+  {
+   "note": "note of the layout",
+   "element": "tab Sound",
+   "text": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): a rail of 6 tabs one under the other, 322 wide; every label 38 px on one line; 28.6 px or more beside every label"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Sound\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 272 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Display\"",
+   "text": "tab.selected: its plain run is 216 pt long at this height and this use needs 274 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Danger Marks\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 272 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Controls\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 272 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Gameplay\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 272 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tab Save\"",
+   "text": "tab.unselected: its plain run is 212 pt long at this height and this use needs 272 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Effect brightness slider\"",
+   "text": "slider.track: its plain run is 119 pt long at this height and this use needs 310 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Screen shake slider\"",
+   "text": "slider.track: its plain run is 119 pt long at this height and this use needs 310 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "faint icon",
+   "element": "Flashing stepper",
+   "text": "icon.step_left stands 2.18 to 1 against the ground under it (the icon's opaque pixels as drawn: median #6f5417; the ground under them: #272521); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "Reduce motion stepper",
+   "text": "icon.step_left stands 2.17 to 1 against the ground under it (the icon's opaque pixels as drawn: median #6f5417; the ground under them: #272521); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "Text size stepper",
+   "text": "icon.step_right stands 2.18 to 1 against the ground under it (the icon's opaque pixels as drawn: median #6f5416; the ground under them: #262420); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "Graphics quality stepper",
+   "text": "icon.step_right stands 2.18 to 1 against the ground under it (the icon's opaque pixels as drawn: median #6f5416; the ground under them: #262420); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "row Health bar under mount",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "Health bar under mount toggle",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "row Blood",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "Blood toggle",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "Effect brightness slider",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Flashing stepper",
+   "text": "stepper drawn high 59 (standard 56); wide 338 (standard 210 to 308)"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Reduce motion stepper",
+   "text": "stepper drawn high 59 (standard 56); wide 338 (standard 210 to 308)"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Damage numbers stepper",
+   "text": "stepper drawn high 59 (standard 56); wide 338 (standard 210 to 308)"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Guide arrows toggle",
+   "text": "toggle drawn track wide 105 (standard 84)"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Text size stepper",
+   "text": "stepper drawn high 59 (standard 56); wide 338 (standard 210 to 308)"
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Graphics quality stepper",
+   "text": "stepper drawn high 59 (standard 56); wide 338 (standard 210 to 308)"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "Frame cap stepper",
+   "text": "100% of it is cut off by its list; it is not measured"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "19 kit parts used, 15 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: bar.fill.gold, button.iconbox, icon.back, icon.step_left, icon.step_right, knob.round, panel.crest, pips.diamond.filled, seal, seal.star.wax, slider.track, tab.selected, tab.unselected, toggle.track.on"
+  }
+ ],
+ "proposals": [
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "controls": [
+  {
+   "id": "2.0",
+   "name": "Back",
+   "role": "iconbox",
+   "box": [
+    268,
+    136.5,
+    76,
+    76
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    76.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 76 or more, high 76 or more",
+   "touch": [
+    [
+     268,
+     136.5,
+     76,
+     76
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.0",
+   "name": "tab Sound",
+   "role": "tab",
+   "box": [
+    268,
+    229,
+    322,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     229,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.1",
+   "name": "tab Display",
+   "role": "tab",
+   "box": [
+    268,
+    315,
+    322,
+    75
+   ],
+   "states": [
+    "selected",
+    "focused"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     315,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.2",
+   "name": "tab Danger Marks",
+   "role": "tab",
+   "box": [
+    268,
+    401,
+    322,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     401,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.3",
+   "name": "tab Controls",
+   "role": "tab",
+   "box": [
+    268,
+    487,
+    322,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     487,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.4",
+   "name": "tab Gameplay",
+   "role": "tab",
+   "box": [
+    268,
+    573,
+    322,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     573,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4.5",
+   "name": "tab Save",
+   "role": "tab",
+   "box": [
+    268,
+    659,
+    322,
+    75
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    322.0,
+    75.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 75 or more, wide 123 or more",
+   "touch": [
+    [
+     268,
+     659,
+     322,
+     75
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.0",
+   "name": "row Health bar under mount",
+   "role": "row",
+   "box": [
+    622.5,
+    -10,
+    999.5,
+    79
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  },
+  {
+   "id": "6.0.3",
+   "name": "Health bar under mount toggle",
+   "role": "toggle",
+   "box": [
+    1497,
+    7,
+    105,
+    45
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  },
+  {
+   "id": "6.1",
+   "name": "row Blood",
+   "role": "row",
+   "box": [
+    622.5,
+    80,
+    999.5,
+    79
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  },
+  {
+   "id": "6.1.3",
+   "name": "Blood toggle",
+   "role": "toggle",
+   "box": [
+    1497,
+    97,
+    105,
+    45
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  },
+  {
+   "id": "6.2.2",
+   "name": "Effect brightness slider",
+   "role": "slider",
+   "box": [
+    1120,
+    184.5,
+    336,
+    39
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  },
+  {
+   "id": "6.3.2",
+   "name": "Screen shake slider",
+   "role": "slider",
+   "box": [
+    1120,
+    264.5,
+    336,
+    39
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    336.0,
+    11.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "knob": [
+    39.0,
+    39.0
+   ],
+   "asked": "groove high 11 or more, knob 39 or more",
+   "touch": [
+    [
+     1120.0,
+     250.5,
+     336,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.4.2",
+   "name": "Flashing stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    335,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    338.0,
+    59.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 56 or more, wide 210 or more",
+   "touch": [
+    [
+     1258.5,
+     331.0,
+     67,
+     67
+    ],
+    [
+     1540.5,
+     331.0,
+     67,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.5.2",
+   "name": "Reduce motion stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    415,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    338.0,
+    59.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 56 or more, wide 210 or more",
+   "touch": [
+    [
+     1258.5,
+     411.0,
+     67,
+     67
+    ],
+    [
+     1540.5,
+     411.0,
+     67,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.6.2",
+   "name": "Damage numbers stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    494,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    338.0,
+    59.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 56 or more, wide 210 or more",
+   "touch": [
+    [
+     1258.5,
+     490.0,
+     67,
+     67
+    ],
+    [
+     1540.5,
+     490.0,
+     67,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.7",
+   "name": "row Guide arrows",
+   "role": "row",
+   "box": [
+    622.5,
+    568,
+    999.5,
+    77
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    999.5,
+    77
+   ],
+   "drawn_from": "layout box (no plate to measure)",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     622.5,
+     568,
+     999.5,
+     77
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.7.2",
+   "name": "Guide arrows toggle",
+   "role": "toggle",
+   "box": [
+    1497,
+    584,
+    105,
+    45
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    105.0,
+    45.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "knob": [
+    39.0,
+    39.0
+   ],
+   "asked": "track wide 84 or more, track high 45 or more, knob 39 or more",
+   "touch": [],
+   "live": true
+  },
+  {
+   "id": "6.10.2",
+   "name": "Text size stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    766,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    338.0,
+    59.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 56 or more, wide 210 or more",
+   "touch": [
+    [
+     1258.5,
+     762.0,
+     67,
+     67
+    ],
+    [
+     1540.5,
+     762.0,
+     67,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.11.2",
+   "name": "Graphics quality stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    844,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    338.0,
+    59.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 56 or more, wide 210 or more",
+   "touch": [
+    [
+     1258.5,
+     840.0,
+     67,
+     67
+    ],
+    [
+     1540.5,
+     840.0,
+     67,
+     67
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6.12.1",
+   "name": "Frame cap stepper",
+   "role": "stepper",
+   "box": [
+    1264,
+    922,
+    338,
+    59
+   ],
+   "states": [],
+   "cut": 1.0,
+   "measured": false,
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "Back",
+   "control": "2.0",
+   "rect": [
+    268,
+    136.5,
+    76,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    136.5,
+    76,
+    76
+   ],
+   "nearest": [
+    "tab Sound",
+    16.5
+   ]
+  },
+  {
+   "name": "tab Sound",
+   "control": "4.0",
+   "rect": [
+    268,
+    229,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    229,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Display",
+    11
+   ]
+  },
+  {
+   "name": "tab Display",
+   "control": "4.1",
+   "rect": [
+    268,
+    315,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    315,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Sound",
+    11
+   ]
+  },
+  {
+   "name": "tab Danger Marks",
+   "control": "4.2",
+   "rect": [
+    268,
+    401,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    401,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Display",
+    11
+   ]
+  },
+  {
+   "name": "tab Controls",
+   "control": "4.3",
+   "rect": [
+    268,
+    487,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    487,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Danger Marks",
+    11
+   ]
+  },
+  {
+   "name": "tab Gameplay",
+   "control": "4.4",
+   "rect": [
+    268,
+    573,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    573,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Controls",
+    11
+   ]
+  },
+  {
+   "name": "tab Save",
+   "control": "4.5",
+   "rect": [
+    268,
+    659,
+    322,
+    75
+   ],
+   "cut": false,
+   "plate": [
+    268,
+    659,
+    322,
+    75
+   ],
+   "nearest": [
+    "tab Gameplay",
+    11
+   ]
+  },
+  {
+   "name": "Screen shake slider",
+   "control": "6.3.2",
+   "rect": [
+    1120.0,
+    250.5,
+    336,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1120,
+    264.5,
+    336,
+    39
+   ],
+   "nearest": [
+    "Flashing stepper, left arrow",
+    31.5
+   ]
+  },
+  {
+   "name": "Flashing stepper, left arrow",
+   "control": "6.4.2",
+   "rect": [
+    1258.5,
+    331.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    335,
+    338,
+    59
+   ],
+   "nearest": [
+    "Reduce motion stepper, left arrow",
+    21
+   ]
+  },
+  {
+   "name": "Flashing stepper, right arrow",
+   "control": "6.4.2",
+   "rect": [
+    1540.5,
+    331.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    335,
+    338,
+    59
+   ]
+  },
+  {
+   "name": "Reduce motion stepper, left arrow",
+   "control": "6.5.2",
+   "rect": [
+    1258.5,
+    411.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    415,
+    338,
+    59
+   ],
+   "nearest": [
+    "Damage numbers stepper, left arrow",
+    20
+   ]
+  },
+  {
+   "name": "Reduce motion stepper, right arrow",
+   "control": "6.5.2",
+   "rect": [
+    1540.5,
+    411.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    415,
+    338,
+    59
+   ]
+  },
+  {
+   "name": "Damage numbers stepper, left arrow",
+   "control": "6.6.2",
+   "rect": [
+    1258.5,
+    490.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    494,
+    338,
+    59
+   ],
+   "nearest": [
+    "row Guide arrows",
+    15
+   ]
+  },
+  {
+   "name": "Damage numbers stepper, right arrow",
+   "control": "6.6.2",
+   "rect": [
+    1540.5,
+    490.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    494,
+    338,
+    59
+   ]
+  },
+  {
+   "name": "row Guide arrows",
+   "control": "6.7",
+   "rect": [
+    622.5,
+    568,
+    999.5,
+    77
+   ],
+   "cut": false,
+   "plate": [
+    622.5,
+    568,
+    999.5,
+    77
+   ],
+   "nearest": [
+    "Damage numbers stepper, left arrow",
+    15
+   ]
+  },
+  {
+   "name": "Text size stepper, left arrow",
+   "control": "6.10.2",
+   "rect": [
+    1258.5,
+    762.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    766,
+    338,
+    59
+   ],
+   "nearest": [
+    "Graphics quality stepper, left arrow",
+    19
+   ]
+  },
+  {
+   "name": "Text size stepper, right arrow",
+   "control": "6.10.2",
+   "rect": [
+    1540.5,
+    762.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    766,
+    338,
+    59
+   ]
+  },
+  {
+   "name": "Graphics quality stepper, left arrow",
+   "control": "6.11.2",
+   "rect": [
+    1258.5,
+    840.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    844,
+    338,
+    59
+   ],
+   "nearest": [
+    "Text size stepper, left arrow",
+    19
+   ]
+  },
+  {
+   "name": "Graphics quality stepper, right arrow",
+   "control": "6.11.2",
+   "rect": [
+    1540.5,
+    840.0,
+    67,
+    67
+   ],
+   "cut": false,
+   "plate": [
+    1264,
+    844,
+    338,
+    59
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "2.2",
+   "name": "Settings panel head word",
+   "text": "SETTINGS",
+   "key": "menu.settings.title",
+   "free": false,
+   "style": "title",
+   "pt": 82,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 55.43,
+   "cap_px": 55.4,
+   "box": [
+    759.016,
+    133.5,
+    401.953,
+    82
+   ],
+   "room_w": 404,
+   "width": 401.95,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.89,
+    "worst": 9.24,
+    "face": "#fbc13f",
+    "ground": "#24201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    759.016,
+    133.5,
+    401.953,
+    82
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    759.016,
+    1160.969
+   ],
+   "group": [
+    759.016,
+    1160.969
+   ]
+  },
+  {
+   "id": "3.0",
+   "name": "cap Q",
+   "text": "Q",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    268,
+    933.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.58,
+    "worst": 13.12,
+    "face": "#f4ecd8",
+    "ground": "#242120"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    268,
+    933.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    278.922,
+    308.063
+   ],
+   "group": [
+    278.922,
+    308.063
+   ]
+  },
+  {
+   "id": "3.1",
+   "name": "legend Previous Tab",
+   "text": "Previous Tab",
+   "key": "menu.remap.previous_tab",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    324.5,
+    933.094,
+    239,
+    46.797
+   ],
+   "room_w": 239,
+   "width": 239,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.95,
+    "worst": 13.21,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    324.5,
+    933.094,
+    239,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    324.5,
+    561.734
+   ],
+   "group": [
+    324.5,
+    561.734
+   ]
+  },
+  {
+   "id": "3.2",
+   "name": "cap E",
+   "text": "E",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    583.5,
+    933.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.45,
+    "worst": 13.09,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    583.5,
+    933.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    596.797,
+    621.188
+   ],
+   "group": [
+    596.797,
+    621.188
+   ]
+  },
+  {
+   "id": "3.3",
+   "name": "legend Next Tab",
+   "text": "Next Tab",
+   "key": "menu.remap.next_tab",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    640,
+    933.094,
+    162,
+    46.797
+   ],
+   "room_w": 162,
+   "width": 162,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.08,
+    "face": "#f4ecd8",
+    "ground": "#241f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    640,
+    933.094,
+    162,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    640,
+    800.281
+   ],
+   "group": [
+    640,
+    800.281
+   ]
+  },
+  {
+   "id": "3.4",
+   "name": "cap Esc",
+   "text": "Esc",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    822,
+    933.094,
+    83,
+    46.797
+   ],
+   "room_w": 83,
+   "width": 83,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.7,
+    "worst": 11.21,
+    "face": "#f4ecd8",
+    "ground": "#2e2d2b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    822,
+    933.094,
+    83,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    833.203,
+    893.781
+   ],
+   "group": [
+    833.203,
+    893.781
+   ]
+  },
+  {
+   "id": "3.5",
+   "name": "legend BACK",
+   "text": "BACK",
+   "key": "menu.common.back",
+   "free": false,
+   "style": "small",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    910.5,
+    933.094,
+    108,
+    46.797
+   ],
+   "room_w": 108,
+   "width": 108,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.9,
+    "worst": 13.21,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    910.5,
+    933.094,
+    108,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    910.5,
+    1015.938
+   ],
+   "group": [
+    910.5,
+    1015.938
+   ]
+  },
+  {
+   "id": "4.0",
+   "name": "tab Sound",
+   "text": "Sound",
+   "key": "menu.settings.group_sound",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    370.234,
+    243.703,
+    117.516,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 117.52,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Sound",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.18,
+    "worst": 5.16,
+    "face": "#b5afa2",
+    "ground": "#42392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    370.234,
+    243.703,
+    117.516,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    370.234,
+    487.75
+   ],
+   "group": [
+    370.234,
+    487.75
+   ]
+  },
+  {
+   "id": "4.1",
+   "name": "tab Display",
+   "text": "Display",
+   "key": "menu.settings.group_display",
+   "free": false,
+   "style": "tab_selected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    358.266,
+    329.703,
+    141.469,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 141.47,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Display",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 9.59,
+    "worst": 9.33,
+    "face": "#1d1205",
+    "ground": "#ffa91d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    358.266,
+    329.703,
+    141.469,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    358.266,
+    499.734
+   ],
+   "group": [
+    358.266,
+    499.734
+   ]
+  },
+  {
+   "id": "4.2",
+   "name": "tab Danger Marks",
+   "text": "Danger Marks",
+   "key": "menu.settings.group_danger",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    296.563,
+    415.703,
+    264.875,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 264.88,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Danger Marks",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.18,
+    "worst": 5.14,
+    "face": "#b5afa2",
+    "ground": "#43392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    296.563,
+    415.703,
+    264.875,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    296.563,
+    561.438
+   ],
+   "group": [
+    296.563,
+    561.438
+   ]
+  },
+  {
+   "id": "4.3",
+   "name": "tab Controls",
+   "text": "Controls",
+   "key": "menu.settings.group_controls",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    348.406,
+    501.703,
+    161.172,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 161.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Controls",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.18,
+    "worst": 5.16,
+    "face": "#b5afa3",
+    "ground": "#42392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    348.406,
+    501.703,
+    161.172,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    348.406,
+    509.578
+   ],
+   "group": [
+    348.406,
+    509.578
+   ]
+  },
+  {
+   "id": "4.4",
+   "name": "tab Gameplay",
+   "text": "Gameplay",
+   "key": "menu.settings.group_gameplay",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    335.406,
+    587.703,
+    187.172,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 187.17,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Gameplay",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.05,
+    "worst": 5.03,
+    "face": "#b2ada0",
+    "ground": "#42392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    335.406,
+    587.703,
+    187.172,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    335.406,
+    522.578
+   ],
+   "group": [
+    335.406,
+    522.578
+   ]
+  },
+  {
+   "id": "4.5",
+   "name": "tab Save",
+   "text": "Save",
+   "key": "menu.settings.group_save",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 38,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 25.69,
+   "cap_px": 25.7,
+   "box": [
+    387.063,
+    673.703,
+    83.859,
+    45.594
+   ],
+   "room_w": 272,
+   "width": 83.86,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Save",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.3,
+    "worst": 5.27,
+    "face": "#b7b1a4",
+    "ground": "#42392e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    387.063,
+    673.703,
+    83.859,
+    45.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    387.063,
+    470.922
+   ],
+   "group": [
+    387.063,
+    470.922
+   ]
+  },
+  {
+   "id": "6.0.0",
+   "name": "Health bar under mount label",
+   "text": "Health bar under mount",
+   "key": "menu.settings.show_mount_health_bar.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    1.547,
+    750.5,
+    56.391
+   ],
+   "room_w": 750.5,
+   "width": 750.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    642.5,
+    234.5,
+    750.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    1179.891
+   ],
+   "group": [
+    642.5,
+    1179.891
+   ]
+  },
+  {
+   "id": "6.0.2",
+   "name": "Health bar under mount word",
+   "text": "On",
+   "key": "menu.settings.choice.on",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    1413,
+    1.297,
+    73,
+    56.391
+   ],
+   "room_w": 73,
+   "width": 73,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1413,
+    234.5,
+    73,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1419.906,
+    1486
+   ],
+   "group": [
+    1419.906,
+    1486
+   ]
+  },
+  {
+   "id": "6.1.0",
+   "name": "Blood label",
+   "text": "Blood",
+   "key": "menu.settings.blood_effects.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    91.547,
+    750.5,
+    56.391
+   ],
+   "room_w": 750.5,
+   "width": 750.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    642.5,
+    234.5,
+    750.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    772.375
+   ],
+   "group": [
+    642.5,
+    772.375
+   ]
+  },
+  {
+   "id": "6.1.2",
+   "name": "Blood word",
+   "text": "On",
+   "key": "menu.settings.choice.on",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    1413,
+    91.297,
+    73,
+    56.391
+   ],
+   "room_w": 73,
+   "width": 73,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1413,
+    234.5,
+    73,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1419.906,
+    1486
+   ],
+   "group": [
+    1419.906,
+    1486
+   ]
+  },
+  {
+   "id": "6.2.0",
+   "name": "Effect brightness label",
+   "text": "Effect brightness",
+   "key": "menu.settings.vfx_brightness_pct.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    176.547,
+    457.5,
+    56.391
+   ],
+   "room_w": 457.5,
+   "width": 457.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    642.5,
+    234.5,
+    457.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    1018.234
+   ],
+   "group": [
+    642.5,
+    1018.234
+   ]
+  },
+  {
+   "id": "6.2.3",
+   "name": "Effect brightness value",
+   "text": "100%",
+   "key": "menu.settings.choice.text_100",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1476,
+    175.094,
+    126,
+    58.797
+   ],
+   "room_w": 126,
+   "width": 126,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1476,
+    234.5,
+    126,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1478.859,
+    1602
+   ],
+   "group": [
+    1478.859,
+    1602
+   ]
+  },
+  {
+   "id": "6.3.0",
+   "name": "Screen shake label",
+   "text": "Screen shake",
+   "key": "menu.settings.screen_shake_pct.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    256.547,
+    457.5,
+    56.391
+   ],
+   "room_w": 457.5,
+   "width": 457.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.69,
+    "worst": 15.42,
+    "face": "#f4ecd8",
+    "ground": "#17130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    256.547,
+    457.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    931.188
+   ],
+   "group": [
+    642.5,
+    931.188
+   ]
+  },
+  {
+   "id": "6.3.3",
+   "name": "Screen shake value",
+   "text": "100%",
+   "key": "menu.settings.choice.text_100",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1476,
+    255.094,
+    126,
+    58.797
+   ],
+   "room_w": 126,
+   "width": 126,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.69,
+    "worst": 15.42,
+    "face": "#f4ecd8",
+    "ground": "#17130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1476,
+    255.094,
+    126,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1478.859,
+    1602
+   ],
+   "group": [
+    1478.859,
+    1602
+   ]
+  },
+  {
+   "id": "6.4.0",
+   "name": "Flashing label",
+   "text": "Flashing",
+   "key": "menu.settings.flashing.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    336.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.42,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    336.547,
+    601.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    837.609
+   ],
+   "group": [
+    642.5,
+    837.609
+   ]
+  },
+  {
+   "id": "6.4.2",
+   "name": "Flashing stepper",
+   "text": "On",
+   "key": "menu.settings.choice.on",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    335.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Flashing stepper",
+   "label_role": "stepper",
+   "contrast": {
+    "ratio": 13.16,
+    "worst": 12.78,
+    "face": "#f4ecd8",
+    "ground": "#262420"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1320,
+    335.094,
+    226,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1398.547,
+    1467.453
+   ],
+   "group": [
+    1398.547,
+    1467.453
+   ]
+  },
+  {
+   "id": "6.5.0",
+   "name": "Reduce motion label",
+   "text": "Reduce motion",
+   "key": "menu.settings.reduce_motion.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    416.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.45,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    416.547,
+    601.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    973.922
+   ],
+   "group": [
+    642.5,
+    973.922
+   ]
+  },
+  {
+   "id": "6.5.2",
+   "name": "Reduce motion stepper",
+   "text": "Auto",
+   "key": "menu.settings.choice.auto",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    415.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Reduce motion stepper",
+   "label_role": "stepper",
+   "contrast": {
+    "ratio": 13.15,
+    "worst": 12.78,
+    "face": "#f4ecd8",
+    "ground": "#262420"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1320,
+    415.094,
+    226,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1378.266,
+    1487.734
+   ],
+   "group": [
+    1378.266,
+    1487.734
+   ]
+  },
+  {
+   "id": "6.6.0",
+   "name": "Damage numbers label",
+   "text": "Damage numbers",
+   "key": "menu.settings.damage_numbers.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    495.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.42,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    495.547,
+    601.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    1033.656
+   ],
+   "group": [
+    642.5,
+    1033.656
+   ]
+  },
+  {
+   "id": "6.6.2",
+   "name": "Damage numbers stepper",
+   "text": "Big hits",
+   "key": "menu.settings.choice.big_hits",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    494.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Damage numbers stepper",
+   "label_role": "stepper",
+   "contrast": {
+    "ratio": 13.17,
+    "worst": 12.82,
+    "face": "#f4ecd8",
+    "ground": "#262420"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1320,
+    494.094,
+    226,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1344.422,
+    1521.563
+   ],
+   "group": [
+    1344.422,
+    1521.563
+   ]
+  },
+  {
+   "id": "6.7.0",
+   "name": "Guide arrows label",
+   "text": "Guide arrows",
+   "key": "menu.settings.offscreen_arrows.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    578.547,
+    750.5,
+    56.391
+   ],
+   "room_w": 750.5,
+   "width": 750.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.69,
+    "worst": 15.42,
+    "face": "#f4ecd8",
+    "ground": "#17130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    578.547,
+    750.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    937.766
+   ],
+   "group": [
+    642.5,
+    937.766
+   ]
+  },
+  {
+   "id": "6.7.1",
+   "name": "Guide arrows word",
+   "text": "On",
+   "key": "menu.settings.choice.on",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    1413,
+    578.297,
+    73,
+    56.391
+   ],
+   "room_w": 73,
+   "width": 73,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.69,
+    "worst": 15.39,
+    "face": "#f4ecd8",
+    "ground": "#17130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1413,
+    578.297,
+    73,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1419.906,
+    1486
+   ],
+   "group": [
+    1419.906,
+    1486
+   ]
+  },
+  {
+   "id": "6.8",
+   "name": "line offscreen_arrows_help",
+   "text": "Arrows at the screen edge to chests and elites. Danger warnings always show.",
+   "key": "menu.settings.offscreen_arrows.help",
+   "free": false,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    642.5,
+    656.203,
+    959.5,
+    93.594
+   ],
+   "room_w": 959.5,
+   "width": 959.5,
+   "lines_used": 2,
+   "lines_allowed": 4,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.45,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    656.203,
+    959.5,
+    93.594
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    1470.172
+   ],
+   "group": [
+    642.5,
+    1470.172
+   ]
+  },
+  {
+   "id": "6.10.0",
+   "name": "Text size label",
+   "text": "Text size",
+   "key": "menu.settings.text_size_pct.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    767.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.52,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    767.547,
+    601.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    832.766
+   ],
+   "group": [
+    642.5,
+    832.766
+   ]
+  },
+  {
+   "id": "6.10.2",
+   "name": "Text size stepper",
+   "text": "150%",
+   "key": "menu.settings.choice.text_150",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    766.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Text size stepper",
+   "label_role": "stepper",
+   "contrast": {
+    "ratio": 13.15,
+    "worst": 12.78,
+    "face": "#f4ecd8",
+    "ground": "#262420"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1320,
+    766.094,
+    226,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1371.422,
+    1494.563
+   ],
+   "group": [
+    1371.422,
+    1494.563
+   ]
+  },
+  {
+   "id": "6.11.0",
+   "name": "Graphics quality label",
+   "text": "Graphics quality",
+   "key": "menu.settings.graphics_quality.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    845.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.73,
+    "worst": 15.52,
+    "face": "#f4ecd8",
+    "ground": "#16130f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    642.5,
+    845.547,
+    601.5,
+    56.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    1012.094
+   ],
+   "group": [
+    642.5,
+    1012.094
+   ]
+  },
+  {
+   "id": "6.11.2",
+   "name": "Graphics quality stepper",
+   "text": "High",
+   "key": "menu.settings.choice.high",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    844.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Graphics quality stepper",
+   "label_role": "stepper",
+   "contrast": {
+    "ratio": 13.16,
+    "worst": 12.81,
+    "face": "#f4ecd8",
+    "ground": "#262420"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1320,
+    844.094,
+    226,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1375.828,
+    1490.156
+   ],
+   "group": [
+    1375.828,
+    1490.156
+   ]
+  },
+  {
+   "id": "6.12.0",
+   "name": "Frame cap label",
+   "text": "Frame cap",
+   "key": "menu.settings.frame_cap.label",
+   "free": false,
+   "style": "label",
+   "pt": 47,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 31.77,
+   "cap_px": 31.8,
+   "box": [
+    642.5,
+    923.547,
+    601.5,
+    56.391
+   ],
+   "room_w": 601.5,
+   "width": 601.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    642.5,
+    923.547,
+    601.5,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    642.5,
+    871.672
+   ],
+   "group": [
+    642.5,
+    871.672
+   ]
+  },
+  {
+   "id": "6.12.1",
+   "name": "Frame cap stepper",
+   "text": "60",
+   "key": "menu.settings.choice.fps_60",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1320,
+    922.094,
+    226,
+    58.797
+   ],
+   "room_w": 226,
+   "width": 226,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Frame cap stepper",
+   "label_role": "stepper",
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    1320,
+    922.094,
+    226,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1406.047,
+    1459.953
+   ],
+   "group": [
+    1406.047,
+    1459.953
+   ]
+  }
+ ],
+ "scrollbars": [
+  {
+   "name": "display rows",
+   "w": 12,
+   "track_h": 678.5,
+   "thumb_h": 451.34,
+   "thumb_y": 170.96,
+   "content_h": 1020.0,
+   "scroll": 257.0
+  }
+ ],
+ "parts_used": [
+  "bar.fill.gold",
+  "button.iconbox",
+  "floor.iron",
+  "icon.back",
+  "icon.step_left",
+  "icon.step_right",
+  "key.square",
+  "key.wide",
+  "knob.round",
+  "panel.crest",
+  "panel.frame",
+  "pips.diamond.filled",
+  "seal",
+  "seal.star.wax",
+  "slider.track",
+  "stepper.plate",
+  "tab.selected",
+  "tab.unselected",
+  "toggle.track.on"
+ ],
+ "placeholders_used": [],
+ "parts": [
+  {
+   "id": "bar.fill.gold",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    316.5,
+    9.0
+   ],
+   "widest": [
+    316.5,
+    9.0
+   ]
+  },
+  {
+   "id": "button.iconbox",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    76.0,
+    76.0
+   ],
+   "widest": [
+    76.0,
+    76.0
+   ]
+  },
+  {
+   "id": "floor.iron",
+   "status": "passed"
+  },
+  {
+   "id": "icon.back",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.step_left",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.step_right",
+   "status": "not judged"
+  },
+  {
+   "id": "key.square",
+   "status": "passed",
+   "uses": 2,
+   "narrowest": [
+    51.0,
+    51.0
+   ],
+   "widest": [
+    51.0,
+    51.0
+   ]
+  },
+  {
+   "id": "key.wide",
+   "status": "passed",
+   "uses": 1,
+   "narrowest": [
+    83.0,
+    51.0
+   ],
+   "widest": [
+    83.0,
+    51.0
+   ]
+  },
+  {
+   "id": "knob.round",
+   "status": "not judged",
+   "uses": 5,
+   "narrowest": [
+    39.0,
+    39.0
+   ],
+   "widest": [
+    39.0,
+    39.0
+   ]
+  },
+  {
+   "id": "panel.crest",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    175.5,
+    48.5
+   ],
+   "widest": [
+    175.5,
+    48.5
+   ]
+  },
+  {
+   "id": "panel.frame",
+   "status": "fault",
+   "fault": "The joins failed the phone-size test.",
+   "uses": 1,
+   "narrowest": [
+    1440.0,
+    940.0
+   ],
+   "widest": [
+    1440.0,
+    940.0
+   ]
+  },
+  {
+   "id": "pips.diamond.filled",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    12.0,
+    12.0
+   ],
+   "widest": [
+    12.0,
+    12.0
+   ]
+  },
+  {
+   "id": "seal",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    112.0,
+    112.0
+   ],
+   "widest": [
+    112.0,
+    112.0
+   ]
+  },
+  {
+   "id": "seal.star.wax",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    53.5,
+    56.0
+   ],
+   "widest": [
+    53.5,
+    56.0
+   ]
+  },
+  {
+   "id": "slider.track",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    336.0,
+    11.0
+   ],
+   "widest": [
+    336.0,
+    11.0
+   ]
+  },
+  {
+   "id": "stepper.plate",
+   "status": "passed",
+   "uses": 6,
+   "narrowest": [
+    338.0,
+    59.0
+   ],
+   "widest": [
+    338.0,
+    59.0
+   ]
+  },
+  {
+   "id": "tab.selected",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    322.0,
+    75.0
+   ],
+   "widest": [
+    322.0,
+    75.0
+   ]
+  },
+  {
+   "id": "tab.unselected",
+   "status": "not judged",
+   "uses": 5,
+   "narrowest": [
+    322.0,
+    75.0
+   ],
+   "widest": [
+    322.0,
+    75.0
+   ]
+  },
+  {
+   "id": "toggle.track.on",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    105.0,
+    45.0
+   ],
+   "widest": [
+    105.0,
+    45.0
+   ]
+  }
+ ],
+ "stretched": [],
+ "parts_not_passed": [
+  "bar.fill.gold",
+  "button.iconbox",
+  "icon.back",
+  "icon.step_left",
+  "icon.step_right",
+  "knob.round",
+  "panel.crest",
+  "panel.frame",
+  "pips.diamond.filled",
+  "seal",
+  "seal.star.wax",
+  "slider.track",
+  "tab.selected",
+  "tab.unselected",
+  "toggle.track.on"
+ ],
+ "tab_rows": [
+  {
+   "tabs": [
+    "tab Sound"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  },
+  {
+   "tabs": [
+    "tab Display"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  },
+  {
+   "tabs": [
+    "tab Danger Marks"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  },
+  {
+   "tabs": [
+    "tab Controls"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  },
+  {
+   "tabs": [
+    "tab Gameplay"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  },
+  {
+   "tabs": [
+    "tab Save"
+   ],
+   "label_size": 38,
+   "widths": [
+    322
+   ]
+  }
+ ],
+ "stand_ins_used": [],
+ "picture": "text_size_150_computer_t150.webp",
+ "seconds": 3.78
+}

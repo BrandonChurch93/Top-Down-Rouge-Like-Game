@@ -1,0 +1,21 @@
+From /root/render_farm_d, received 6:11 AM MT, Wed Dec 2, 2026. The ugly part and the MISS lines word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Worker D, job r4, size 125% (t125) done, 6:11 AM MT (clock read). Six files attached. 150% is drawing now.
+
+UGLY PARTS FIRST
+1. MEASURED: the same command as at 100% ended with exit 1, a MISS: `chest --shape ipad` at 125%, the same four moments. All 15 pictures were drawn and are in the tars. Lines below, word for word. Not judged, not run again.
+2. In my t100 message I first typed one MISS line with a wrong number (30 notes) and corrected it in the next sentence (24 notes). The logs tar will carry the log itself; the lines in this message were copied, not typed.
+3. Counts: MEASURED, every module equals your table at 125% (328 pictures, 328 layouts kept, every layout has its `_t125` picture, no file drawn under another size's tag). No WARN or LINT lines; all 48 lint lines are plain PASS.
+
+MISS, ERROR, OWED LINES (MEASURED): 5 lines start with MISS, all in `t125/chest__ipad.log`; no ERROR, no OWED.
+- `MISS  chest_summary_redraw_1_ipad_t125  2048x1536 px  3 controls, 23 texts, 17 checks, 30 notes, 7.9 s`
+- `MISS  chest_summary_redraw_0_ipad_t125  2048x1536 px  3 controls, 24 texts, 16 checks, 30 notes, 8.12 s`
+- `MISS  chest_summary_redraw_1_dim_ipad_t125  2048x1536 px  3 controls, 24 texts, 16 checks, 30 notes, 10.02 s`
+- `MISS  chest_summary_one_ipad_t125  2048x1536 px  3 controls, 14 texts, 17 checks, 24 notes, 8.32 s`
+- `MISS: chest, 15 picture(s) in out/chest/, tool exit 1, 132 s`
+Under them, 6 indented MISS lines (outside your rule, given because they say what missed), three different texts:
+- 3 times: `   MISS  text inside its box: Redraw (1): "Redraw (1)" is 202.7 wide in 201 of room; over by 0.86 sideways, 0 down (1 lines, 1 allowed) (asked no overflow)`
+- 1 time: `   MISS  text inside its box: Redraw (0): "Redraw (0)" is 202.7 wide in 201 of room; over by 0.86 sideways, 0 down (1 lines, 1 allowed) (asked no overflow)`
+- 2 times: `   MISS  button content clear of its rivets, pt: Redraw (1): left 0.1, right 0.1 (content 202.7 wide; 202.8 between the ends' art, which stops 7.1 and 7.1 in) (asked &gt;= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)`
+
+Facts kept: 328 pictures and 328 layouts, every module equal to my table (chest 60, delete_save 8, evolution 20, land_view 48, loadout 19, mount_won 16, restart_confirm 8, revive_prompt 4, store 61, teach_captions 32, title 28, victory 24); 47 exit codes 0 and one 1 (chest ipad); no command run twice, none killed; 5:59 to 6:10 AM MT, 623 s. Tars r4_D_t125_01 to _05 and _layouts, md5s equal to the files received (take.py).

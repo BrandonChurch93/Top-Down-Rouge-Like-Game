@@ -1,0 +1,4 @@
+1 layout file(s) in layouts/app_icon/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  icon_computer_t125  1920x1080 px  0 controls, 18 texts, 5 checks, 0 notes, 1.87 s
+PASS: app_icon, 1 picture(s) in out/app_icon/, tool exit 0, 5 s

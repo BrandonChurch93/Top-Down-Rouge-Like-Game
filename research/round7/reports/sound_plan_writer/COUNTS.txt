@@ -1,0 +1,37 @@
+COUNTS.txt: made by counts.py from cues.tsv, music.tsv and coverage.tsv.
+
+1. Cues and takes by group and tier (music tracks counted apart in the last line)
+       group                                               cues takes | must        should      could      
+       all sound effects (cues / takes in each tier)          0     0 | 0 / 0       0 / 0       0 / 0      
+   S   music tracks (in music.tsv)                            0     0 | 0           0           0          
+
+   loops: 0; one-shots: 0; cues that continue a cue of the Nov 27 list: 0; cues with no reader row (added by the writer): 0
+
+2. Things in the plan that make sound, by group (coverage.tsv)
+       group                                               events  members   things  left out   no cue
+   M   Knight and mount                                         0        0        0         0        0
+   W   Weapons                                                  0        0        0         0        0
+   X   Mutations, relics and other effects on the rider         0        0        0         0        0
+   E   Regular enemies                                          0        0        0         0        0
+   L   Elites                                                   0        0        0         0        0
+   B   Bosses and giants                                        0        0        0         0        0
+   D   Lords                                                    0        0        0         0        0
+   P   Pickups                                                  0        0        0         0        0
+   U   Interface                                                0        0        0         0        0
+   R   Cards, chests, rewards and milestones                    0        0        0         0        0
+   A   Ambience of a place                                      0        0        0         0        0
+   S   Music and stingers                                       0        0        0         0        0
+       all                                                      0        0        0         0        0
+   left out = a reader row the writer did not turn into a sound, with the reason in coverage.tsv;
+   no cue = a fault.
+
+3. Reader rows by reader
+   WPN  weapon_sound_reader              0
+   RID  rider_sound_reader               0
+   ENM  enemy_sound_reader               0
+   ELB  elite_boss_sound_reader          0
+   LRD  lord_sound_reader                0
+   LND  land_sound_reader                0
+   RUN  run_screen_sound_reader          0
+   MNU  menu_sound_reader                0
+   STO  store_sound_reader               0

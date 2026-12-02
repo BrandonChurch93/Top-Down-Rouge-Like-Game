@@ -1,0 +1,4 @@
+# P2C-161, Dec 1, 2:12 PM MT. First row LR515; LR491 under also: one sentence, where `frame.page` stands in (11)(d).
+@@AFTER RULING
+(d) `frame.page` is drawn on the iPad and the computer only.
+P2C-161 (c) (Dec 1, 2:12 PM MT, written whole in LR515), for `frame.page`: the page frame is ground and stands at the window's edge, not at the design box's, its rail and its corner multiplied by the window's scale s and its run lengthened to the window.

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "RC-LR465-1",
+  "row": "LR465",
+  "old": "a dodge at least 1.62 L away when the strike begins.)",
+  "new": "a dodge at least 1.62 L away when the strike begins. Changed by LR467 (which attacks get a ground mark at all): the order stands and applies to the marks that remain; the lists of marks in (2) to (5) shrink for regulars by LR467 (1) points 3 and 4 (a regular enemy's close strike has no ground mark; a regular enemy's shot has no ground mark before release); the families stay.)",
+  "note": "MISSED, check 6. The closing note names LR464, LR477 and LR466 but not LR467. Ruling's words: lead/g23/RULING-MARKS-WHO.md line 118, with MW1 points 3 and 4 at lines 27 and 28. The new words go inside the row's one closing note."
+ },
+ {
+  "id": "RC-LR466-1",
+  "row": "LR466",
+  "old": "carries the records line of (2)(d).",
+  "new": "carries the records line of (2)(d). (Changed by LR467 (which attacks get a ground mark at all): this ruling stands and applies to the marks that remain; a picture that shows a regular enemy's close strike, or a regular enemy's shot before release, carries no ground mark (LR467 (1) points 3 and 4), and a panel already made that shows one is repainted without it before Brandon sees it again: under this ruling the mark is code paint over mark-free art, so this is leaving the paint out (LR467 (7)). Changed by LR474 (1): (2)(c) kept the 88 screens as records of layout; it does not let a screen teach a mark the game will not paint. Changed by LR476 (1): LR226 (5)(a), which decides in (1) and applies in (2)(a) step 1, is rewritten in three lines.)",
+  "note": "MISSED, check 6. The row has no closing note at all. Ruling's words: lead/g23/RULING-MARKS-WHO.md lines 46 and 118; lead/g23/RULING-PART8.md line 40 (P8-B1) and lines 109 to 117 (P8-D1). The old words end the Ruling cell, so the note becomes the cell's end."
+ },
+ {
+  "id": "RC-LR471-1",
+  "row": "LR471",
+  "old": "The wing is stripped for 0.60 s.",
+  "new": "What it asks, so no builder softens it: a rider who waits beside the perch, where the Swoop lane told him it would land, is standing in a bank and must come round to the front. A rider in front is invited in and is on a clock: the wing is stripped for 0.60 s.",
+  "note": "MISSED (small). (7) point 1, the Owl. Ruling's words: lead/g23/RULING-WIDTHS.md line 149, given whole in the new words."
+ },
+ {
+  "id": "RC-LR474-1",
+  "row": "LR474",
+  "old": "the dark rim doubles to 0.062 L, as a mark's does.",
+  "new": "the dark rim doubles to 0.062 L. (Corrected 7:15 PM MT, Nov 30, 2026: this line ended `as a mark's does`. A mark's dark edge does not double; it gains 1.0 pt, 6 px to 9 px on the upright phone (`GAME-PLAN-settings.md`, the row `highlight_enemy_attacks`). The shot's rim gains the same 3 px at 96.4 px per L, 0.031 L, which for it is a doubling. The value stands. Found by the mark settings integrator.)",
+  "note": "WRONG. (8) point 2. The ruling struck `as a mark's does` at 7:15 PM MT, Nov 30, 2026; the row was written at 6:15 PM MT and still has it. Ruling's words: lead/g23/RULING-PART8.md line 81, given whole in the new words."
+ },
+ {
+  "id": "RC-LR474-2",
+  "row": "LR474",
+  "old": "`The 88 screens: kept as they are`, LR466)",
+  "new": "`The 88 screens: kept as they are`; in the row LR466 these words are (2)(c), and LR466 (5) is the correction of M3)",
+  "note": "UNCLEAR. Why cell, for (1). The row keeps the ruling's `point 5` (lead/g23/RULING-PART8.md line 40), but by the lead's row map (lead/integrate2/COMMON.md line 58) LR466 (5) is R5, the M3 correction; the 88 screens are R2 c (lead/g23/RULING-M5b.md line 35), LR466 (2)(c)."
+ }
+]

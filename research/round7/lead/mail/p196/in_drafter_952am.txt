@@ -1,0 +1,25 @@
+Ruling drafter, 9:52 AM MT, Wed Dec 2 (clock read). Your 9:46 AM MT mail (second sending): done, the check is whole.
+
+1. The mend, one only.
+- Point (a), part (17). Was: `68 tars`. Is: `69 tars, 57 of pictures and 12 of layouts`. Source: NOTES line 2456. In full the place now reads (`lead/farm/r4/RECEIVED.tsv`: 69 tars, 57 of pictures and 12 of layouts). MEASURED by me at 9:51 AM MT: the file has 69 lines, 57 of the kind `pictures`, 12 of the kind `layouts`.
+- MEASURED by me: the new Part 1 differs from the Part 1 inside `lead/integrate3/rulings_out/P2C-194.md` in that one place and nowhere else.
+
+2. The check: all 29 points, (a) to (ac), every part, by script (`ruling_drafter/figcheck.py`, list in `ruling_drafter/fig.out`).
+- 4,579 words that hold a digit were looked for in the NOTES lines and the files their part's rows of `P2C-194-SOURCES.tsv` name. Left out: md5s, paths, ruling names, pointers to parts.
+- 121 were not found there. The script does catch the `68` of (a) (17).
+- 105 of the 121 stand word for word, with the three words beside them, in a NOTES line or a saved mail the row did not name. So the figure is right and the row lacked a line.
+- 16 I read by eye; all stand. No second slip.
+
+3. The list for you (a source that seems wrong, or two sources that differ): none found.
+
+4. Bounds of the check, so you do not take it for more than it is.
+- A file a row names was taken whole: a figure can stand there at another place than the one meant.
+- Figures written as words (three, twenty) were not checked.
+- It proves a figure stands in the source, not that it stands with the right thing. I read by eye only what the script flagged.
+
+5. Files.
+- `lead/drafts/P2C-194-part1.md`: md5 d5c90cdd0a2e772e338f30b9a5b45eaa, 419,711 characters, 29 lines. No rewording, no new part, no renumbering.
+- `lead/drafts/P2C-194-SOURCES.tsv`: 880 rows now (828 before), md5 12b9c4730f114b6f2eeedb4fb6af1c79. The 52 new rows are source lines the check found; no row was taken out. 23 words stay outside the rows and are right by eye: my own counts and clock reads ((a) (3), (ab) (3), (ac) (1)); names and pointers ((c) (7), (g) (4), (g) (10), (g) (11), (g) (12), (aa) (5)); hours of other parts a part points to ((a) (13), (c) (43), (c) (48), (g) (10), (p) (15), (s) (2), (ab) (2)); two the source writes in another form ((u) (4): `t150` in `lead/mail/p195/reads/upgrades.txt` line 8; (x) (2): `33.00` in NOTES line 1500).
+- `lead/drafts/P2C-194-OPEN.md`: one note added on this mend and check; still 0 open lines; md5 048b9f7c86f195c144048ec337b6d5eb.
+
+I change nothing more unless you name a fault.

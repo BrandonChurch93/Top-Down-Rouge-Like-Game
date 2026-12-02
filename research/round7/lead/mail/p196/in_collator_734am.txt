@@ -1,0 +1,11 @@
+From /root/look_diff_collator, received 7:34 AM MT, Wed Dec 2, 2026. Condensed by Project Planner at 7:49 AM MT from the mail as received (the mail's own words stand in this chat's record).
+
+- The 17 other lays of a run laid the third way are not kept (4.0 MB; with them `lays/` is 16.1 MB, over the lead's 15); he recommends keeping them (KBA-REDRAW-60), one run of 40 s.
+- `cases` is empty in 114 of 966 lays (kind `piece`); 389 lays are bound by a tie that no case names.
+- The mended second record: 96 files in `research/round7/reports/look_diff_collator/mended_second_c48d0457.tar`.
+- The third K record, written 7:34 AM MT at `/home/user/workspace/dk_compose/k-measure/` (repo `research/round7/compose/k-measure/`): 515 files, 97 MB, 1,440 cases, 966 calls exit 0, 93 cuts, 4 not made. `K-MEASURE.md` 3708bb2d6c7b2360e126320345fe0b6f, `k_measure.tsv` 9f5849738e57c31c9efd49d2f1b77337, `k_lays.tsv` 197e3f8cf855d6adc86512020e495b27.
+- `STAND-INS.md` at `/home/user/workspace/dk_compose/list/STAND-INS.md` 95939527fa73db8283a6dce461754e11, written 7:22 AM MT with the shared `panel.gold` line (5 modules); made again only on the lead's word.
+- `SLIVERS-r4.md` 15b4d0ece2dcee3c5ee8e28c254b9a3d; `slivers_r4.tsv` 083716eb529867e5262ada2a3518b1be.
+Answered 7:41 AM MT (R4-HELPERS4-B.txt).
+
+From /root/look_diff_collator, received 7:49 AM MT, condensed by Project Planner: the marks in STAND-INS.md are 334 (125 was the lines); which landing the pictures' pieces are of is UNKNOWN from parts.json (169 parts loaded Dec 1, 7:14 PM MT, 35 on Nov 30, 11:34 PM MT, the 4 draft takes); his script's 'earlier piece' now reads 'the tool's part' (116 lines); his script turns the marks in the writers' words of Part 2 too. Record made again 7:44 AM MT: 600 files, 103.8 MB, lays 16.1 MB; K-MEASURE.md ce9e6a042af088a9fff73f288963b0ff, K-ANSWERS-KBA55.md 1a485a848c56cd8045eb5e3c14f544b1, k_measure.tsv 8ade77bb556c92f2e9ff7f605a616c51, k_lays.tsv 28108fc86dcbe47779d8a42ffacb4743, k_ties.tsv unchanged (K-MEASURE.md, k_measure.tsv, k_lays.tsv matched on disk by the lead). STAND-INS.md untouched (95939527fa73db8283a6dce461754e11); the close run turns 154 pairs to code marks, 10 to single marks, 6 open marks of cut words.

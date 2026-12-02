@@ -1,0 +1,58 @@
+back box[151, 90, 495, 226] z2
+banner box[616, -8, 1260, 238] z2
+tabidle box[151, 218, 563, 367] z2
+tabactive box[145, 573, 569, 734] z2
+savestatus box[610, 261, 991, 367] z2
+savedon box[1167, 267, 1670, 361] z2
+export box[592, 384, 1150, 557] z2
+scratch/mt_side_UI69-4m1_back_0.png (780, 364)
+scratch/mt_side_UI69-4m1_back_1.png (1380, 568)
+scratch/mt_side_UI69-4m1_back_2.png (940, 1108)
+scratch/mt_side_UI69-4m1_back_3.png (1208, 718)
+back box[59, -8, 244, 147] z2
+title box[763, -19, 1077, 147] z2
+coin box[1412, 4, 1793, 140] z2
+tabactive box[38, 127, 373, 267] z2
+tabidle box[347, 127, 667, 267] z2
+tabtwoline box[1216, 127, 1517, 267] z2
+pvname box[224, 506, 575, 606] z2
+pvdesc box[78, 586, 728, 697] z2
+buy box[59, 668, 734, 826] z2
+tilename box[885, 359, 1150, 489] z2
+tileprice box[1351, 359, 1689, 489] z2
+sechead box[1057, 475, 1468, 557] z2
+scratch/mt_side_UI75-4m1_back_0.png (1182, 750)
+scratch/mt_side_UI75-4m1_back_1.png (1494, 744)
+scratch/mt_side_UI75-4m1_back_2.png (1442, 722)
+scratch/mt_side_UI75-4m1_back_3.png (1390, 608)
+back box[16, -10, 189, 116] z2
+title box[720, -17, 1107, 112] z2
+destrier box[29, 114, 654, 232] z2
+tiles box[677, 96, 1107, 306] z2
+line box[677, 582, 1291, 654] z2
+info box[812, 641, 1297, 795] z2
+mutprev box[1326, 96, 1823, 183] z2
+mutrow box[1302, 163, 1842, 287] z2
+cloth box[10, 671, 673, 793] z2
+scratch/mt_side_UI76-4m1_back_0.png (1342, 652)
+scratch/mt_side_UI76-4m1_back_1.png (1320, 748)
+scratch/mt_side_UI76-4m1_back_2.png (1172, 1006)
+scratch/mt_side_UI76-4m1_back_3.png (1418, 336)
+back box[23, -2, 198, 144] z2
+title box[188, -8, 710, 147] z2
+tabactive box[757, -2, 1132, 144] z2
+tabidle box[1112, -2, 1462, 144] z2
+subtabs box[23, 149, 532, 287] z2
+tile box[47, 292, 397, 477] z2
+name box[1204, 163, 1652, 257] z2
+steel box[1204, 227, 1799, 342] z2
+evhead box[1204, 322, 1560, 404] z2
+smallnames box[1038, 494, 1762, 557] z2
+lines box[1063, 549, 1725, 658] z2
+notfound box[1191, 677, 1787, 789] z2
+scratch/mt_side_UI77-2m1_back_0.png (1136, 766)
+scratch/mt_side_UI77-2m1_back_1.png (842, 760)
+scratch/mt_side_UI77-2m1_back_2.png (1110, 830)
+scratch/mt_side_UI77-2m1_back_3.png (1282, 858)
+scratch/mt_side_UI77-2m1_back_4.png (1540, 528)
+scratch/mt_side_UI77-2m1_back_5.png (1284, 316)

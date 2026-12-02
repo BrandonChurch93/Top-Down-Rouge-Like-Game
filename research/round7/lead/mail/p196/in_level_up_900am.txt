@@ -1,0 +1,26 @@
+FROM /root/level_up_layout_writer, received 9:00 AM MT, Wed Dec 2. As received.
+
+Level up writer, 9:00 AM MT, Wed Dec 2 (clock read). FINAL. My files are not touched after this line. Nothing built, nothing drawn; both modules unchanged (`level_up.py` 2d9df3c570e8538e4812ed2e40dc5ed6, `banish_confirm.py` ef001aace59ee67958aea28d356c9dbf).
+MD5
+- `out/level_up/look/RULES.md` 1bf763f728f3c5712207d987a119a2a7
+- `out/banish_confirm/look/RULES.md` dceb32fbfe70ed9978bb58c88ab1fd32
+- `close/row.md` 188cc9b0dc82e633d2a53c2fd719d8ba (as at 7:41 AM MT)
+- `close/edits.json` a5e78f86ca9d7977b3f7d8dc12738c5d (unchanged)
+- `close/READING.md` 3822fae6b3aebe79965a9c3e678ce619
+- `out/level_up/look/DIFF.md` bc459adb22d7d8a1ecd67977a6a0a7fc and `out/banish_confirm/look/DIFF.md` 7a89b2e6968ae361191e7c5c3649a49b: only the hour in their top section changed, my tool writes it anew each time.
+Known items by screen: `level_up` 10, `banish_confirm` 0 (`None.`). The collector reads 10 and 0 with no problem; `check_edits.py` exit 0; the row 11,981 letters.
+The table my lines quote: `SENTENCES-r4.tsv`, md5 cac3bced8b26997a65e04da25bf985fe (120 rows of `level_up`, 14 of `banish_confirm`, counted by me; the same as your count).
+
+UGLY PARTS FIRST
+1. The count of every legal hand did not end. Stopped by me at 9:00:15 AM MT on your word. MEASURED, 5 of 12 cells ended, each 0 miss, pick miss 0, change on press 0: sideways phone at 150% (15,663 hands), at 125% (8,364), at 100% (566); iPad at 150% (6,594); upright phone at 150% (12,684; strips lost 7,860, risen 3,411; ended 8:28:00 AM MT). Not ended: the upright phone at 125% (begun 8:28:00 AM MT). Not begun: the upright phone at 100%, the iPad at 100% and 125%, the computer at the three sizes. For those seven, whether every legal hand holds on this module is UNKNOWN. My own runs for the lesson's count took cores from it between 7:41 and 8:25 AM MT.
+2. The lesson's third line at 150% (upright phone, second hand, the tools' plate alone, 98.5 pt high; every one of the 3,360 legal second hands laid twice without render). 135 draw no plate as built (it waits). 513 stand the same and take the third line. 2,712 pay and keep two lines: the names a rung down on 1,674, the pictures smaller on 1,506, the air under the badges lost on 843, risen with the HUD not drawn on 195 (as built 3,165 of the 3,360 already stand risen). No miss either way. The names' rung is a cost I counted beside your three; how many hands pay by it alone I did not count. At 125% as mailed at 8:13: none of the 1,008.
+3. The line on one word alone counts 65 pictures, not 68: the table's 6 `Couched` rows are 3 pictures of the sideways phone at 150%, two stat lines each (`+10%` and `+100%`). 62 pictures with the mount's line and those 3.
+
+WHAT CHANGED SINCE 7:41 AM MT
+- Lines 1 and 2 (the name's air): your bound of 7:50, a quarter of the rung's size at 100%. 28 and 18 pictures, 15 in both, 31 in all.
+- Line 6 (one word alone): the mount's line and `Couched` / `damage +10%`, with the table's lines as the cure; `Evolves` / `with Whetstone` is out (three words). Last field `P2C-194 (e) (28)` as amended by (32) and (33).
+- Line 9 (Banish's helper): the table's lines `Remove an item` / `for this run.` / `You still choose.`; the iPad at 100% takes them; on the computer the step by your bound, 5 pictures at each size take it and 12 of 17 and 13 of 18 keep the breaker's two lines.
+- `lu` point 13: (a) the new first sentence with your reasons and two links, which I did not open; (b) and (c) brought to your closing word; (g) the lesson as a guest with both cells; (h) the bare band, one wording, by the picture.
+- `banish_confirm/look/RULES.md`: one sentence that the hand's two faults under the prompt stand once, in `level_up`'s list, by your word of 8:19.
+- `READING.md`: the same, in short.
+Done unless you write.

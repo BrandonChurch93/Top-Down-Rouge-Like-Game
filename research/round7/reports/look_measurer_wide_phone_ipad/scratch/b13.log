@@ -1,0 +1,17 @@
+title box[555, 322, 1126, 428] z2
+seal box[481, 200, 966, 342] z1
+price box[622, 410, 1003, 532] z2
+lines box[322, 561, 1132, 673] z1
+cancel box[310, 665, 728, 814] z2
+buy box[720, 665, 1132, 814] z2
+pic box[347, 310, 563, 538] z1
+scratch/mt_ipad_UI80-2m2_title_0.png (1431, 640)
+scratch/mt_ipad_UI80-2m2_title_1.png (928, 984)
+scratch/mt_ipad_UI80-2m2_title_2.png (308, 320)
+back box[4, 2, 183, 112] z2
+header box[255, 0, 1236, 112] z1
+hdrword box[439, 0, 1058, 112] z2
+land box[71, 127, 397, 238] z2
+locked box[1057, 127, 1383, 238] z2
+scratch/mt_ipad_UI81-2m2_c_back_0.png (1330, 832)
+scratch/mt_ipad_UI81-2m2_c_back_1.png (1488, 314)

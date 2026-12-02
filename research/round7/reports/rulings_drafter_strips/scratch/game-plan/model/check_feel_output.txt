@@ -1,0 +1,261 @@
+========================================================================================
+DUSK KNIGHT FEEL CHECK (check_feel.py)
+========================================================================================
+
+0. PARSED OWNER FILE: game-plan/BALANCE-feel.md (98 Section 8 settings)
+----------------------------------------------------------------------------------------
+  Verified 25 numeric settings parsed directly from BALANCE-feel.md.
+
+1. REFERENCE ART FILES (Disk size MEASURED by Pillow; horse body px STATED by eye)
+----------------------------------------------------------------------------------------
+Picture                Disk px     Crop (L,T,R,B)     Crop px    Body px  View W x H (L)   Area  
+UI2-1 Computer 16:9    1672x1054   (0, 113, 1672, 1054) 1672x941    190 px   8.80 x  4.95 L   43.6
+UI18-1 iPad 4:3        1448x1178   (0, 92, 1448, 1178) 1448x1086   188 px   7.70 x  5.78 L   44.5
+UI18-2 Upright phone    941x1764   (0, 92, 941, 1764)  941x1672   195 px   4.83 x  8.57 L   41.4
+KN1 Game Size 16:9     1280x720    (0, 0, 1280, 720)  1280x720    105 px  12.19 x  6.86 L   83.6
+Motion Test 04 ACE2    1280x720    (0, 0, 1280, 720)  1280x720    125 px  10.24 x  5.76 L   59.0
+
+2. VISIBLE PLAY AREA IN L (Equal-area rule: view_area_L2 = 324.0)
+----------------------------------------------------------------------------------------
+Device shape                        View W x H (L)   Clear H  Area    px/L    pt/L    mm/L  
+Computer 16:9 (1920x1080)           24.00 x 13.50 L  11.88 L  324.0    80.0    80.0  22.09
+iPad 4:3 (2048x1536 @2x)            20.78 x 15.59 L  13.87 L  324.0    98.5    49.3   9.48
+Upright phone 9:19.5 (1179x2556)    12.23 x 26.50 L  22.26 L  324.0    96.4    32.1   5.33
+Sideways phone 19.5:9 (2556x1179)   26.50 x 12.23 L  10.51 L  324.0    96.4    32.1   5.33
+  -- Extra aspect/size checks --
+Android upright 9:19.5 (1080x2340)  12.23 x 26.50 L  22.26 L  324.0    88.3    29.4   5.32
+Computer 16:9 720p (1280x720)       24.00 x 13.50 L  11.88 L  324.0    53.3    53.3  14.72
+Ultrawide 21:9 (2560x1080)          27.83 x 11.74 L  10.33 L  326.8    92.0    92.0  24.34
+
+3. ARENA RING FIT & BOSS CAMERA PULL-BACK (required zoom vs applied cap)
+----------------------------------------------------------------------------------------
+Caps: landscape/iPad max zoom-out = 1.25x; upright phone max zoom-out = 1.00x
+
+  Computer 16:9 (1920x1080) (base 24.00 x 13.50 L, HUD-clear H = 11.88 L, 80.0 px/L / 80.0 pt/L):
+    Standard boss ring (6 L)  : need=1.08x, cap=1.25x -> applied=1.08x | 25.86x12.80 L | outer=True  floor=True  | 1L= 74.2 px (74.2 pt) | knight=127.0x70.3 px | Full ring in view
+    Lord arena ring (8 L)     : need=1.41x, cap=1.25x -> applied=1.25x | 30.00x14.85 L | outer=False floor=False | 1L= 64.0 px (64.0 pt) | knight=109.5x60.6 px | Always-on boss/gate/lane chevrons (if clipped)
+    Runner boss ring (9 L)    : need=1.58x, cap=1.25x -> applied=1.25x | 30.00x14.85 L | outer=False floor=False | 1L= 64.0 px (64.0 pt) | knight=109.5x60.6 px | Always-on boss/gate/lane chevrons (if clipped)
+
+  iPad 4:3 (2048x1536 @2x) (base 20.78 x 15.59 L, HUD-clear H = 13.87 L, 98.5 px/L / 49.3 pt/L):
+    Standard boss ring (6 L)  : need=1.00x, cap=1.25x -> applied=1.00x | 20.78x13.87 L | outer=True  floor=True  | 1L= 98.5 px (49.3 pt) | knight=168.5x93.3 px | Full ring in view
+    Lord arena ring (8 L)     : need=1.21x, cap=1.25x -> applied=1.21x | 25.17x16.80 L | outer=True  floor=True  | 1L= 81.4 px (40.7 pt) | knight=139.2x77.1 px | Full ring in view
+    Runner boss ring (9 L)    : need=1.36x, cap=1.25x -> applied=1.25x | 25.98x17.34 L | outer=False floor=False | 1L= 78.8 px (39.4 pt) | knight=134.8x74.7 px | Always-on boss/gate/lane chevrons (if clipped)
+
+  Upright phone 9:19.5 (1179x2556) (base 12.23 x 26.50 L, HUD-clear H = 22.26 L, 96.4 px/L / 32.1 pt/L):
+    Standard boss ring (6 L)  : need=1.05x, cap=1.00x -> applied=1.00x | 12.23x22.26 L | outer=False floor=True  | 1L= 96.4 px (32.1 pt) | knight=165.0x91.4 px | Always-on boss/gate/lane chevrons (if clipped)
+    Lord arena ring (8 L)     : need=1.37x, cap=1.00x -> applied=1.00x | 12.23x22.26 L | outer=False floor=False | 1L= 96.4 px (32.1 pt) | knight=165.0x91.4 px | Always-on boss/gate/lane chevrons (if clipped)
+    Runner boss ring (9 L)    : need=1.54x, cap=1.00x -> applied=1.00x | 12.23x22.26 L | outer=False floor=False | 1L= 96.4 px (32.1 pt) | knight=165.0x91.4 px | Always-on boss/gate/lane chevrons (if clipped)
+
+  Sideways phone 19.5:9 (2556x1179) (base 26.50 x 12.23 L, HUD-clear H = 10.51 L, 96.4 px/L / 32.1 pt/L):
+    Standard boss ring (6 L)  : need=1.22x, cap=1.25x -> applied=1.22x | 32.27x12.80 L | outer=True  floor=True  | 1L= 79.2 px (26.4 pt) | knight=135.5x75.0 px | Full ring in view
+    Lord arena ring (8 L)     : need=1.60x, cap=1.25x -> applied=1.25x | 33.13x13.14 L | outer=False floor=False | 1L= 77.2 px (25.7 pt) | knight=132.0x73.1 px | Always-on boss/gate/lane chevrons (if clipped)
+    Runner boss ring (9 L)    : need=1.79x, cap=1.25x -> applied=1.25x | 33.13x13.14 L | outer=False floor=False | 1L= 77.2 px (25.7 pt) | knight=132.0x73.1 px | Always-on boss/gate/lane chevrons (if clipped)
+
+4. CENTRED FULL-SPEED WARNING SCENARIO (rider = 4.0 L/s at HUD-clear centre; NOT worst-case)
+----------------------------------------------------------------------------------------
+Uses eff_dist = min(shortest_half_axis, max_travel_L) when max_travel_L > 0.
+Checks tell_s >= dodge_need_from_rest (includes rider_accel_s = 0.08 s startup + 0.30 s margin).
+Off-screen attack-entry chevrons are ALWAYS ON under LR83 (never hidden by offscreen_arrows).
+
+  Computer 16:9 (1920x1080): half-W = 12.00 L, half-clear-H = 5.94 L (tighter axis: top/bot (Y) = 5.94 L)
+    Attack / speed class         Spd   Dist  Tell   Travel Centred Need(+acc) Tell>=Need
+    Slow enemy approach           1.80 5.94L  0.00s  3.30s    3.30s  n/a (gait) n/a       
+    Walk enemy approach           2.40 5.94L  0.00s  2.48s    2.48s  n/a (gait) n/a       
+    Run enemy approach            3.20 5.94L  0.00s  1.86s    1.86s  n/a (gait) n/a       
+    Sprint burst approach         4.40 5.94L  0.00s  1.35s    1.35s  n/a (gait) n/a       
+    Regular Ram (on-screen)       5.82 3.20L  0.90s  0.55s    1.45s  0.59 s     PASS      
+    Giant Ram (on-screen)         6.86 4.80L  1.00s  0.70s    1.70s  0.73 s     PASS      
+    Crow Sweep (off-screen)       6.96 5.94L  1.50s  0.85s    2.35s  0.67 s     PASS      
+    Event Stampede (off-screen)   4.40 5.94L  1.50s  1.35s    2.85s  0.75 s     PASS      
+    Skirmisher Single Bolt        7.69 5.00L  0.75s  0.65s    1.40s  0.52 s     PASS      
+    Breaker Charge (boss)         8.00 5.94L  1.10s  0.74s    1.84s  0.70 s     PASS      
+    Skylord Swoop (boss)         10.00 5.94L  1.20s  0.59s    1.79s  0.72 s     PASS      
+    Lord Vane Last Gate          10.00 5.00L  1.45s  0.50s    1.95s  0.68 s     PASS      
+    Marksman Fan Volley (boss)   40.00 5.94L  0.90s  0.15s    1.05s  0.53 s     PASS      
+    Marksman Bolt Wall (boss)    30.00 5.94L  1.20s  0.20s    1.40s  0.53 s     PASS      
+
+  iPad 4:3 (2048x1536 @2x): half-W = 10.39 L, half-clear-H = 6.94 L (tighter axis: top/bot (Y) = 6.94 L)
+    Attack / speed class         Spd   Dist  Tell   Travel Centred Need(+acc) Tell>=Need
+    Slow enemy approach           1.80 6.94L  0.00s  3.85s    3.85s  n/a (gait) n/a       
+    Walk enemy approach           2.40 6.94L  0.00s  2.89s    2.89s  n/a (gait) n/a       
+    Run enemy approach            3.20 6.94L  0.00s  2.17s    2.17s  n/a (gait) n/a       
+    Sprint burst approach         4.40 6.94L  0.00s  1.58s    1.58s  n/a (gait) n/a       
+    Regular Ram (on-screen)       5.82 3.20L  0.90s  0.55s    1.45s  0.59 s     PASS      
+    Giant Ram (on-screen)         6.86 4.80L  1.00s  0.70s    1.70s  0.73 s     PASS      
+    Crow Sweep (off-screen)       6.96 6.94L  1.50s  1.00s    2.50s  0.67 s     PASS      
+    Event Stampede (off-screen)   4.40 6.94L  1.50s  1.58s    3.08s  0.75 s     PASS      
+    Skirmisher Single Bolt        7.69 5.00L  0.75s  0.65s    1.40s  0.52 s     PASS      
+    Breaker Charge (boss)         8.00 6.94L  1.10s  0.87s    1.97s  0.70 s     PASS      
+    Skylord Swoop (boss)         10.00 6.94L  1.20s  0.69s    1.89s  0.72 s     PASS      
+    Lord Vane Last Gate          10.00 5.00L  1.45s  0.50s    1.95s  0.68 s     PASS      
+    Marksman Fan Volley (boss)   40.00 6.94L  0.90s  0.17s    1.07s  0.53 s     PASS      
+    Marksman Bolt Wall (boss)    30.00 6.94L  1.20s  0.23s    1.43s  0.53 s     PASS      
+
+  Upright phone 9:19.5 (1179x2556): half-W = 6.11 L, half-clear-H = 11.13 L (tighter axis: side (X) = 6.11 L)
+    Attack / speed class         Spd   Dist  Tell   Travel Centred Need(+acc) Tell>=Need
+    Slow enemy approach           1.80 6.11L  0.00s  3.40s    3.40s  n/a (gait) n/a       
+    Walk enemy approach           2.40 6.11L  0.00s  2.55s    2.55s  n/a (gait) n/a       
+    Run enemy approach            3.20 6.11L  0.00s  1.91s    1.91s  n/a (gait) n/a       
+    Sprint burst approach         4.40 6.11L  0.00s  1.39s    1.39s  n/a (gait) n/a       
+    Regular Ram (on-screen)       5.82 3.20L  0.90s  0.55s    1.45s  0.59 s     PASS      
+    Giant Ram (on-screen)         6.86 4.80L  1.00s  0.70s    1.70s  0.73 s     PASS      
+    Crow Sweep (off-screen)       6.96 6.11L  1.50s  0.88s    2.38s  0.67 s     PASS      
+    Event Stampede (off-screen)   4.40 6.11L  1.50s  1.39s    2.89s  0.75 s     PASS      
+    Skirmisher Single Bolt        7.69 5.00L  0.75s  0.65s    1.40s  0.52 s     PASS      
+    Breaker Charge (boss)         8.00 6.11L  1.10s  0.76s    1.86s  0.70 s     PASS      
+    Skylord Swoop (boss)         10.00 6.11L  1.20s  0.61s    1.81s  0.72 s     PASS      
+    Lord Vane Last Gate          10.00 5.00L  1.45s  0.50s    1.95s  0.68 s     PASS      
+    Marksman Fan Volley (boss)   40.00 6.11L  0.90s  0.15s    1.05s  0.53 s     PASS      
+    Marksman Bolt Wall (boss)    30.00 6.11L  1.20s  0.20s    1.40s  0.53 s     PASS      
+
+  Sideways phone 19.5:9 (2556x1179): half-W = 13.25 L, half-clear-H = 5.26 L (tighter axis: top/bot (Y) = 5.26 L)
+    Attack / speed class         Spd   Dist  Tell   Travel Centred Need(+acc) Tell>=Need
+    Slow enemy approach           1.80 5.26L  0.00s  2.92s    2.92s  n/a (gait) n/a       
+    Walk enemy approach           2.40 5.26L  0.00s  2.19s    2.19s  n/a (gait) n/a       
+    Run enemy approach            3.20 5.26L  0.00s  1.64s    1.64s  n/a (gait) n/a       
+    Sprint burst approach         4.40 5.26L  0.00s  1.19s    1.19s  n/a (gait) n/a       
+    Regular Ram (on-screen)       5.82 3.20L  0.90s  0.55s    1.45s  0.59 s     PASS      
+    Giant Ram (on-screen)         6.86 4.80L  1.00s  0.70s    1.70s  0.73 s     PASS      
+    Crow Sweep (off-screen)       6.96 5.26L  1.50s  0.76s    2.26s  0.67 s     PASS      
+    Event Stampede (off-screen)   4.40 5.26L  1.50s  1.19s    2.69s  0.75 s     PASS      
+    Skirmisher Single Bolt        7.69 5.00L  0.75s  0.65s    1.40s  0.52 s     PASS      
+    Breaker Charge (boss)         8.00 5.26L  1.10s  0.66s    1.76s  0.70 s     PASS      
+    Skylord Swoop (boss)         10.00 5.26L  1.20s  0.53s    1.73s  0.72 s     PASS      
+    Lord Vane Last Gate          10.00 5.00L  1.45s  0.50s    1.95s  0.68 s     PASS      
+    Marksman Fan Volley (boss)   40.00 5.26L  0.90s  0.13s    1.03s  0.53 s     PASS      
+    Marksman Bolt Wall (boss)    30.00 5.26L  1.20s  0.18s    1.38s  0.53 s     PASS      
+
+5. GEOMETRIC PIXEL / POINT ESTIMATES (optical legibility at 30 cm is UNKNOWN until rendered)
+----------------------------------------------------------------------------------------
+
+  Computer 16:9 default (1.00x) (80.0 px/L, 80.0 pt/L):
+    Fodder regular drawn height         :  44.0 px |  44.0 pt | 12.15 mm
+    Regular enemy wind-up pose span     :  44.0 px |  44.0 pt | 12.15 mm
+    Light regular drawn height (1x)     :  56.0 px |  56.0 pt | 15.46 mm
+    Knight hurt circle diameter         :  51.2 px |  51.2 pt | 14.14 mm
+    Danger mark dark outer border       :   4.8 px |   4.8 pt | 1.33 mm
+    Enemy status icon (overhead)        :  32.0 px |  32.0 pt | 8.83 mm
+    HUD status / buff chip              :  16.0 px |  16.0 pt | 4.42 mm (floored)
+
+  iPad 4:3 default (1.00x) (98.5 px/L, 49.3 pt/L):
+    Fodder regular drawn height         :  54.2 px |  27.1 pt | 5.21 mm
+    Regular enemy wind-up pose span     :  54.2 px |  27.1 pt | 5.21 mm
+    Light regular drawn height (1x)     :  69.0 px |  34.5 pt | 6.64 mm
+    Knight hurt circle diameter         :  63.1 px |  31.5 pt | 6.07 mm
+    Danger mark dark outer border       :   5.9 px |   3.0 pt | 0.57 mm
+    Enemy status icon (overhead)        :  39.4 px |  19.7 pt | 3.79 mm
+    HUD status / buff chip              :  32.0 px |  16.0 pt | 3.08 mm (floored)
+
+  Upright phone default & boss (1.00x) (96.4 px/L, 32.1 pt/L):
+    Fodder regular drawn height         :  53.0 px |  17.7 pt | 2.93 mm
+    Regular enemy wind-up pose span     :  53.0 px |  17.7 pt | 2.93 mm
+    Light regular drawn height (1x)     :  67.5 px |  22.5 pt | 3.73 mm
+    Knight hurt circle diameter         :  61.7 px |  20.6 pt | 3.41 mm
+    Danger mark dark outer border       :   6.0 px |   2.0 pt | 0.33 mm (floored)
+    Enemy status icon (overhead)        :  42.0 px |  14.0 pt | 2.32 mm (floored)
+    HUD status / buff chip              :  48.0 px |  16.0 pt | 2.65 mm (floored)
+
+  Sideways phone 6 L boss (1.22x) (79.1 px/L, 26.4 pt/L):
+    Fodder regular drawn height         :  43.5 px |  14.5 pt | 2.40 mm
+    Regular enemy wind-up pose span     :  43.5 px |  14.5 pt | 2.40 mm
+    Light regular drawn height (1x)     :  55.3 px |  18.4 pt | 3.06 mm
+    Knight hurt circle diameter         :  50.6 px |  16.9 pt | 2.79 mm
+    Danger mark dark outer border       :   6.0 px |   2.0 pt | 0.33 mm (floored)
+    Enemy status icon (overhead)        :  42.0 px |  14.0 pt | 2.32 mm (floored)
+    HUD status / buff chip              :  48.0 px |  16.0 pt | 2.65 mm (floored)
+
+  Sideways phone cap (1.25x) (77.2 px/L, 25.7 pt/L):
+    Fodder regular drawn height         :  42.4 px |  14.1 pt | 2.34 mm
+    Regular enemy wind-up pose span     :  42.4 px |  14.1 pt | 2.34 mm
+    Light regular drawn height (1x)     :  54.0 px |  18.0 pt | 2.98 mm
+    Knight hurt circle diameter         :  49.4 px |  16.5 pt | 2.73 mm
+    Danger mark dark outer border       :   6.0 px |   2.0 pt | 0.33 mm (floored)
+    Enemy status icon (overhead)        :  42.0 px |  14.0 pt | 2.32 mm (floored)
+    HUD status / buff chip              :  48.0 px |  16.0 pt | 2.65 mm (floored)
+
+  Android upright default (1.00x) (88.3 px/L, 29.4 pt/L):
+    Fodder regular drawn height         :  48.6 px |  16.2 pt | 2.92 mm
+    Regular enemy wind-up pose span     :  48.6 px |  16.2 pt | 2.92 mm
+    Light regular drawn height (1x)     :  61.8 px |  20.6 pt | 3.72 mm
+    Knight hurt circle diameter         :  56.5 px |  18.8 pt | 3.40 mm
+    Danger mark dark outer border       :   6.0 px |   2.0 pt | 0.36 mm (floored)
+    Enemy status icon (overhead)        :  42.0 px |  14.0 pt | 2.53 mm (floored)
+    HUD status / buff chip              :  48.0 px |  16.0 pt | 2.89 mm (floored)
+
+6. TOUCH STICK GEOMETRY (iPhone 15/16: 393x852 pt, 1179x2556 px @3x, 460 ppi)
+----------------------------------------------------------------------------------------
+  Small (0.8x)            : radius  9.6 mm (58.0 pt, 173.9 px) | diameter 19.2 mm (115.9 pt, 347.7 px) | dead zone 14% = 1.34 mm ( 8.1 pt, 24.3 px)
+  Medium / Default (1.0x) : radius 12.0 mm (72.4 pt, 217.3 px) | diameter 24.0 mm (144.9 pt, 434.6 px) | dead zone 14% = 1.68 mm (10.1 pt, 30.4 px)
+  Large (1.2x)            : radius 14.4 mm (86.9 pt, 260.8 px) | diameter 28.8 mm (173.9 pt, 521.6 px) | dead zone 14% = 2.02 mm (12.2 pt, 36.5 px)
+
+7. MAP SHAPE RING-FIT, WALLED COURTYARD PILLAR LAYOUT (LR91) & CAMERA LEAD
+----------------------------------------------------------------------------------------
+  Bridge width           (22.0 L) vs Standard boss ring (6 L)   (outer 12.8 L): spare =   9.2 L -> PASS
+  Bridge width           (22.0 L) vs Lord arena ring (8 L)      (outer 16.8 L): spare =   5.2 L -> PASS
+  Bridge width           (22.0 L) vs Runner boss ring (9 L)     (outer 18.8 L): spare =   3.2 L -> PASS
+  Walled Courtyard side  (36.0 L) vs Standard boss ring (6 L)   (outer 12.8 L): spare =  23.2 L -> PASS
+  Walled Courtyard side  (36.0 L) vs Lord arena ring (8 L)      (outer 16.8 L): spare =  19.2 L -> PASS
+  Walled Courtyard side  (36.0 L) vs Runner boss ring (9 L)     (outer 18.8 L): spare =  17.2 L -> PASS
+
+  Pinned Walled Courtyard (36.0x36.0 L, 8 Small solid pillars r=0.55 L):
+    Coordinates: [(-7.5, 7.5), (7.5, 7.5), (7.5, -7.5), (-7.5, -7.5), (-12.5, 12.5), (12.5, 12.5), (12.5, -12.5), (-12.5, -12.5)]
+    Min start clearance (0,0) : 10.06 L >= 5.00 L -> PASS
+    Min pillar-to-wall gap    : 4.95 L >= 3.50 L -> PASS
+    Min pillar-to-pillar gap  : 5.97 L >= 3.50 L -> PASS
+    Min pillar-to-gate gap    : 11.80 L >= 3.50 L -> PASS
+    Min LR29 corridor width   : 4.95 L >= 2.52 L (1.50 safe gap + 2x0.51) -> PASS
+  Camera lead at Base 4.0 L/s: raw 1.00 L -> clamped 1.00 L
+  Camera lead at Max build 4.8 L/s: raw 1.20 L -> clamped 1.20 L
+
+8. FIXED-STEP SIMULATION CLOCK (60 Hz; LR86 ticks = ceil(T_ms * 60 / 1000) in whole ms)
+----------------------------------------------------------------------------------------
+  Timing label                             T_ms   Ticks  Actual s  Delta ms 
+  0.05 s tell step (3 ticks)                 50ms     3    0.0500s  +  0.00ms
+  rider_stop_s (0.06 s)                      60ms     4    0.0667s  +  6.67ms
+  rider_accel_s / chain jump (0.08 s)        80ms     5    0.0833s  +  3.33ms
+  facing_flip_s / RouteProbeStep (0.10 s)   100ms     6    0.1000s  +  0.00ms
+  rider_hit_recoil_s (0.12 s)               120ms     8    0.1333s  + 13.33ms
+  camera_shake_decay_s (0.22 s)             220ms    14    0.2333s  + 13.33ms
+  card_input_delay_s (0.35 s)               350ms    21    0.3500s  +  0.00ms
+  Freeze elite/big (0.375 s)                375ms    23    0.3833s  +  8.33ms
+  arrival_grace_s (0.40 s)                  400ms    24    0.4000s  +  0.00ms
+  safety_after_hit_s (0.50 s)               500ms    30    0.5000s  +  0.00ms
+  LR64 Lord Land 8 rest (0.586 s)           586ms    36    0.6000s  + 14.00ms
+  LR64 Lord Land 7 rest (0.621 s)           621ms    38    0.6333s  + 12.33ms
+  LR64 Lord Land 6 rest (0.657 s)           657ms    40    0.6667s  +  9.67ms
+  LR64 Lord Land 5 rest (0.693 s)           693ms    42    0.7000s  +  7.00ms
+  LR64 Lord Land 4 rest (0.729 s)           729ms    44    0.7333s  +  4.33ms
+  LR64 Lord Land 3 rest (0.764 s)           764ms    46    0.7667s  +  2.67ms
+  Single Bolt tell (0.75 s)                 750ms    45    0.7500s  +  0.00ms
+  Ram / Marksman Fan tell (0.90 s)          900ms    54    0.9000s  +  0.00ms
+  Breaker Charge tell (1.10 s)             1100ms    66    1.1000s  +  0.00ms
+  Skylord Swoop tell (1.20 s)              1200ms    72    1.2000s  +  0.00ms
+  Lord Vane Last Gate tell (1.45 s)        1450ms    87    1.4500s  +  0.00ms
+  Crow Sweep / Stampede tell (1.50 s)      1500ms    90    1.5000s  +  0.00ms
+  Slow-frame clamp: 100 ms (6 ticks max per render frame)
+  Swept collision note: 40 L/s bolt moves 0.667 L/tick (> rider_hurt_radius 0.32 L); swept segment test REQUIRED in build.
+
+9. VIEW-CHOICE ARITHMETIC TARGETS FOR FUTURE RENDER (225 / 324 / 400 L^2)
+----------------------------------------------------------------------------------------
+
+  Option A: Close (225 L^2) | density at 150/220/300 = 0.67/0.98/1.33 per L^2 (exact rounded same-density caps: 104/153/208):
+    Computer 16:9 (1920x1080)          : 20.00x11.25 L |  96.0 px/L (96.0 pt/L) | knight 164.2x90.9 px | fodder 52.8 px | sprint 1.12s | swoop 1.69s | 6L req=1.29x app=1.25x
+    iPad 4:3 (2048x1536 @2x)           : 17.32x12.99 L | 118.2 px/L (59.1 pt/L) | knight 202.3x112.0 px | fodder 65.0 px | sprint 1.31s | swoop 1.78s | 6L req=1.11x app=1.11x
+    Upright phone 9:19.5 (1179x2556)   : 10.19x22.09 L | 115.7 px/L (38.6 pt/L) | knight 198.0x109.6 px | fodder 63.7 px | sprint 1.16s | swoop 1.71s | 6L req=1.26x app=1.00x
+    Sideways phone 19.5:9 (2556x1179)  : 22.09x10.19 L | 115.7 px/L (38.6 pt/L) | knight 198.0x109.6 px | fodder 63.7 px | sprint 1.00s | swoop 1.64s | 6L req=1.46x app=1.25x
+
+  Option B: Recommended (324 L^2) | density at 150/220/300 = 0.46/0.68/0.93 per L^2 (exact rounded same-density caps: 150/220/300):
+    Computer 16:9 (1920x1080)          : 24.00x13.50 L |  80.0 px/L (80.0 pt/L) | knight 136.8x75.8 px | fodder 44.0 px | sprint 1.35s | swoop 1.79s | 6L req=1.08x app=1.08x
+    iPad 4:3 (2048x1536 @2x)           : 20.78x15.59 L |  98.5 px/L (49.3 pt/L) | knight 168.5x93.3 px | fodder 54.2 px | sprint 1.58s | swoop 1.89s | 6L req=1.00x app=1.00x
+    Upright phone 9:19.5 (1179x2556)   : 12.23x26.50 L |  96.4 px/L (32.1 pt/L) | knight 165.0x91.4 px | fodder 53.0 px | sprint 1.39s | swoop 1.81s | 6L req=1.05x app=1.00x
+    Sideways phone 19.5:9 (2556x1179)  : 26.50x12.23 L |  96.4 px/L (32.1 pt/L) | knight 165.0x91.4 px | fodder 53.0 px | sprint 1.19s | swoop 1.73s | 6L req=1.22x app=1.22x
+
+  Option C: Wide (400 L^2) | density at 150/220/300 = 0.38/0.55/0.75 per L^2 (exact rounded same-density caps: 185/272/370):
+    Computer 16:9 (1920x1080)          : 26.67x15.00 L |  72.0 px/L (72.0 pt/L) | knight 123.2x68.2 px | fodder 39.6 px | sprint 1.50s | swoop 1.86s | 6L req=1.00x app=1.00x
+    iPad 4:3 (2048x1536 @2x)           : 23.09x17.32 L |  88.7 px/L (44.3 pt/L) | knight 151.7x84.0 px | fodder 48.8 px | sprint 1.75s | swoop 1.97s | 6L req=1.00x app=1.00x
+    Upright phone 9:19.5 (1179x2556)   : 13.58x29.45 L |  86.8 px/L (28.9 pt/L) | knight 148.5x82.2 px | fodder 47.7 px | sprint 1.54s | swoop 1.88s | 6L req=1.00x app=1.00x
+    Sideways phone 19.5:9 (2556x1179)  : 29.45x13.58 L |  86.8 px/L (28.9 pt/L) | knight 148.5x82.2 px | fodder 47.7 px | sprint 1.33s | swoop 1.78s | 6L req=1.10x app=1.10x
+
+========================================================================================
+RESULT: ALL CHECKED ASSERTIONS PASSED (exit 0)
+========================================================================================

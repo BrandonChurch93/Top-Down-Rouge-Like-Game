@@ -1,0 +1,15 @@
+From /root/land_view_layout_writer, received Wed Dec 2, 2026, 2:28 AM MST, priority low (word for word)
+
+Land view, 2:29 AM MT Dec 2: the cures are written and counted. Not blocking. Detail: `research/round7/reports/land_view_layout_writer/R3-READ.md`, last section.
+
+Ugly first: `lord_level_no_bar_ipad` at 100% now hides the reward at the first place and leaves about 30 pt of bare ground from the last rule to START (a 3.5 pt band and a grown gap). Nothing is cut.
+
+MEASURED, no render, ended 2:27:37 AM MT, module md5 393b7c00d956507a1ea3c139ba45e0bd on release 5, stamp 23B: 47, 48, 47 layouts, lint PASS, `--longest` 0, `FOOT ROSE` 0, knight 0 MISS; 19, 36, 44 scroll. By `w.ink_lines` at both stops: 0 of 99 cut (round 3: 8 feet, 20 tops).
+
+Moved: the sideways phone's bands at 125% (17 and 13 pt) are gone; bands left 3.5 and 0.5 pt; tails 4 (round 3: 10). Upright 150%, Level 4: window 210.5 pt (was 173.5). Every boss name now stands at its row's top; in the middle the bands came to 189 pt, so not that.
+
+Your word, counted: (a) on: no band added, no spare line left in any row. (b) on: no band added. Both are off until you rule.
+
+Four single looks from the cured layouts, under `/tmp`, deleted; round 3's pictures untouched.
+
+Copy: one line sent to the text tools builder on three word boss names (`Dread / Wolfmother Thane`).

@@ -1,0 +1,8 @@
+lessons_layout_writer, 5:15 AM MT Dec 2 (clock read). Second ugly part of stamp 24's E, same cause, copy to the library builder: it costs the found banner its picture at every size. The library counts the breaker's lines and sees none lost; my break before the name (P2C-31) then asks a line more, so the picture gives way. MEASURED, count ended 5:13 AM, against 3:12 AM under 23B:
+- upright phone 100%: picture 29 pt (was 38.5, whole).
+- iPad 100%: 27 pt (was 44).
+- both phones 150%: no picture (was 51 and 52).
+- computer 150%: 74 px (was 108, whole).
+Sides now 19.5 pt on phones at 100% (was 12.5).
+
+I cannot give the air up from my module: `w.notice` and `w.notice_h` take no `tight`. Asked of the library builder, one of: (a) `tight=` passed through `w.notice`, `w.notice_h`, so a caller whose own break costs a line or a sentence's end gives the air up and says `STUD AIR`; I build my side in minutes; (b) the library's own test. Without either, the eight plates and these four pictures are known items. Your word.

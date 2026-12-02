@@ -1,0 +1,229 @@
+# READING: what store_plan_writer read, could not write, and found (Dec 1, 2026, Mountain Time)
+
+Files beside this one: `STORES.md` (the new plan file, 794 lines), `edits.json` (25 edits, ST-001 to ST-025, check exit 0), `claims_used.tsv` (460 lines: a heading and 459 claims, one for every claim in `STORES.md` by section). `work/` holds the source with its claim marks, my own page reads (`mine.py`) and the build script; it is not a deliverable.
+
+How claims are marked in `STORES.md`: "STATED, read by me" means I opened the page on Dec 1, 2026. "STATED" alone means the claim, its link and the page's own words come from a research file's `claims.tsv` of the same day and I did not open the page again; `claims_used.tsv` names the researcher and the row. "STATED, read by the checker" means store_plan_checker opened the page and I did not. "STATED by players, on a page the checker could not open" marks the claims that rest on players' forum pages.
+
+## After the lead's mails of 12:36 and 12:38 PM MT (P2C-141, the window rule, and P2C-148, "Corrections 3")
+
+Ugly first:
+
+- P2C-148 (a), the host. Cloudflare's own pages do not plainly allow a commercial site on the free plan. Two pages, both read by me with no stored copy. [Cloudflare, Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) (last updated September 12, 2025): its restrictions name no ban on commercial sites and no sentence says they are allowed; it forbids to "process or collect personal or business credit card information on any web property that is receiving Free Services"; Cloudflare may end a free service "in our sole discretion"; the page does not name Cloudflare Pages. [Cloudflare, Plans](https://www.cloudflare.com/plans/): the Free plan is "For personal or hobby projects that aren't business-critical." So by the ruling's second branch GitHub Pages stays first in section 9, with its sentence quoted and the doubt named, and the question is in section 15 as UNKNOWN. Cloudflare Pages is named beside it as the other way, with the ruling's reason (one account, one set of records) and what its pages say.
+- Seen in search results only, not opened and not in `STORES.md` as a claim: several threads on Cloudflare's own forum where users answer that commercial sites are allowed on the free plan. Users' answers are not Cloudflare's page.
+- Neither host passes the ruling's own test ("one whose own terms plainly allow a commercial site on its free plan"). I looked for no third host; the ruling named two.
+- The clock. The read times I first put on today's last pages were guesses and ran ahead of the clock. They are corrected in `claims_used.tsv` to "between 12:36 and 12:40 PM MT", from a clock read at 12:40 PM MT.
+
+P2C-148 (c), two pages found, both read by me with no stored copy:
+
+| Stood on the lead's word | Result | Page |
+|---|---|---|
+| "Android takes a test build directly" | FOUND: "When you're set up and plugged in over USB, click Run in Android Studio to build and run your app on the device." Developer options and USB debugging are turned on first. The page names no account and no fee | [Android Developers, Run apps on a hardware device](https://developer.android.com/studio/run/device) |
+| What the Mac needs for Android and for iOS | FOUND: "NodeJS 24 or higher"; "To build iOS apps, you will need macOS."; "Capacitor 9 requires a minimum of Xcode 27.0."; "Capacitor 9 requires a minimum of Android Studio 2026.1.4." | [Capacitor, Environment Setup](https://capacitorjs.com/docs/getting-started/environment-setup) |
+
+P2C-148 (b): section 10 keeps "between about 10:25 and 10:29 AM MT".
+
+P2C-141, the window rule, as carried:
+
+- Section 12 carries (j) in four bullets (both builds turn freely; Android with its bars hidden; the iPad build's preferred least window of 400 by 820 pt; the pictures are real runs), (g) in two sentences and (h) in two sentences, each with "(LR515)".
+- Section 5 names the cap by (i): chosen at the run's start; a touch window whose shorter side is 600 pt or more takes the iPad row of `BALANCE.md` lines 299 to 301; so a folding phone is measured on both of its screens. The rows' numbers, 150 and 220, were read by me in the v0 file.
+- "Laid by the window rule (P2C-141)" now reads "(LR515)" in sections 4, 5, 9 and 16. Section 3 step 5 no longer waits for the rule.
+- Numbers of the rule that stand in `STORES.md`, all the ruling's and none mine: 400 by 820 pt, 600 pt, 0.916, 11 pt, 44 pt, 200 ms, 15%. The 1.01 of (j) is left out.
+- Pages opened by me for it, with no stored copy: [Apple, TN3192](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key) ("To express a preferred minimum size of your scene’s content, use `UISceneSizeRestrictions`."; the resize and the lock sentences, which section 12 now cites as read by me), and [Apple, Human Interface Guidelines, Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) (text 11 pt at the least; buttons 44 by 44 pt by default).
+- One thing on that last page that the rule's writer may want: beside the table's default of 44 by 44 pt and minimum of 28 by 28 pt, the page's text says "buttons in iOS must be at least 44x44 pt". The rule's "44 by 44 pt by default" matches the table.
+- Apple's word for the least window is "preferred". Whether iPadOS ever gives a smaller window is UNKNOWN (not said in the sentences read). Section 12 says so.
+- The ugly consequence for the store pictures, said in section 9: the rule names the folding iPhone's cover among the windows under its promised sizes, so the outer display's pictures show a smaller interface.
+- No page was read for "Android runs with its bars hidden"; it stands as the rule's word.
+
+## After the lead's mail of 12:20 PM MT (P2C-146, "Corrections 2")
+
+The four files were mended to P2C-146 (a) to (j) and to `CHECK.md` sections A to E, read whole. What follows is ugly first.
+
+What bears on the ruling and was not bent:
+
+- Ruling (f), B8, puts the three pages on GitHub Pages. GitHub's own page, read by me with no stored copy, says: GitHub Pages "is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)" ([GitHub Docs, GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). A privacy page, a support page and an ad file sell nothing, so this is not a clean contradiction. Whether GitHub counts the pages of a game that earns from ads under that sentence is UNKNOWN. `STORES.md` section 9 keeps the ruling's choice and quotes the sentence. The lead rules whether it stays.
+- The same choice, second point: `rights_and_name_researcher` row PR15 holds one user's report of an ad file on a github.io address failing. The plan serves the file at the bought address, not at github.io, and tests it before 1.1 (section 9). Not proved until then.
+- Ruling (g), C6, gives the time of the lead's sentence "The first store release adds the optional ad." as about 10:29 AM MT. `BRANDON-STORES-WORDS.md` heads that answer "sent between about 10:25 and 10:29 AM MT; no clock read of it was kept, P2C-142 (f)". Section 10 writes "between about 10:25 and 10:29 AM MT".
+- Ruling (d) says "Android takes a test build directly", and rulings (d) and (e) name Android Studio for the Mac. Both stood on the ruling's word when this was written. Both now have their page (P2C-148 c, above).
+
+The seven lookups, two tries each at most:
+
+| Looked for | Result | Page | Read how |
+|---|---|---|---|
+| Google's 4,000 characters | FOUND: "A full description allows for 4,000 characters." | [Google, Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723?hl=en) | by me, no stored copy |
+| Google's 30 and 80 characters (A7) | FOUND: "Your app title must be 30 characters or less."; "80 character limit" | [Google, Metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842?hl=en); [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en) | by me, no stored copy |
+| The ad network's tax page | FOUND: "Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment that month." Whether he is required: UNKNOWN until the account shows it | [Google AdMob Help, Submit your US tax info to Google](https://support.google.com/admob/answer/2772513?hl=en) | by me, from the tool's stored copy |
+| What he does when Google Play refuses | FOUND: "You can fix the issue and resubmit, or you can submit an appeal." How long an appeal takes: UNKNOWN | [Google, Publish your app](https://support.google.com/googleplay/android-developer/answer/9859751?hl=en) | by me, from the tool's stored copy |
+| Whether Apple's folding phone slot takes pictures in the wide hold | FOUND: yes. The page lists 2034 by 1398 and 2853 by 2007 px beside the upright sizes. Whether one set may mix the two holds: UNKNOWN | [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications) | by me, no stored copy |
+| Android's page on testing backup and restore on one phone | FOUND: "Cloud backup and restore can be performed using a single device". The direct transfer between two phones needs two | [Android Developers, Test backup and restore](https://developer.android.com/identity/data/testingbackup) | by me, from the tool's stored copy |
+| Idaho's yearly report and its cost | Due date FOUND: each year by the end of the month in which the company was formed, beginning one year after. Cost: UNKNOWN on the page as it opened; the list of fees came without its amounts. The same page gave 40 dollars for evidence of filing within eight working hours | [Idaho Legislature, Idaho Code section 30-21-213](https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch21/sect30-21-213/); [Idaho Legislature, Idaho Code section 30-21-214](https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch21/sect30-21-214/) | by me, from the tool's stored copy |
+| "Xcode Cloud must first be set up from Xcode" | FOUND: "You need to configure your first Xcode Cloud workflow in Xcode." | [Apple Developer Documentation, Configuring your first Xcode Cloud workflow](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow) | by me, from the tool's stored copy |
+
+On Idaho's fee: a search result showed the legislature's own file of the chapter with "(7) Annual report ... No fee", and a filed state form with "Annual Report: No filing fee if received by the due date." I opened neither, so `STORES.md` keeps the fee UNKNOWN and says what the search result showed.
+
+Stored copies. Five of the pages above came back from the tool's stored copy of the page, not from a read of this hour. None of them carries a price or a date that a decision rests on, except Idaho's 40 dollars, which is marked so here. Every other number that a decision rests on was read with the stored copy turned off.
+
+What was mended, by ruling point:
+
+- (a) A1: section 9 (the Phone pictures cell, the paragraph on the iPhone's size, the row of section 16) now captures twice, 1179 by 2556 px on a 393 by 852 pt window and 1290 by 2796 px on a 430 by 932 pt window, "laid by the window rule (P2C-141)", with no scale number. I read Apple's page again at about 12:25 PM MT with no stored copy: the words are as the checker read them. My earlier words ("6.9 inch", "6.5 inch", "scaled screenshots") came from a stored copy of an older page and are withdrawn; (b) row 2 and (c) 1 below are corrected. A3: section 2; sections 4 and 10 already gave the number 2.5.19 and never called the rule new. A6: section 9, the Age rating cell. A7: section 9, the three Google cells, each on its own page.
+- (b) A2, the third way: sections 1, 2, 3 (step 10), 6 (a paragraph and five bullets), 9 and 15, and ST-003.
+- (c) A4: section 3 step 6 and section 15. A5: sections 1, 6 and 7, with the checker's three cures word for word.
+- (d) Section 3 is written again in the new order, 26 steps, with the option under the table. Sections 5, 8 and 15 follow it. ST-002 gains the second measurement.
+- (e) Section 8 has the block "Where the builds are made, and the keys". ST-025 is new, on `PLAN.md` line 95.
+- (f) B5: sections 2, 3 (step 12) and 6. B6: section 11. B7: sections 9 and 11. B8: sections 2, 3 (step 14), 9 and 11. B11: section 3 step 25 and section 10. B12: section 10. B13: section 9. B14: sections 3 (step 15) and 6.
+- (g) C2: section 12. C5: section 5. C6: section 10. C7: section 11. C8: section 9. C9: section 11. C10: table (d) stands. The two pointers on `SCREENS-run.md` line 1090 and on TX-049's note are the assembler's; I wrote no edit there.
+- (h) C11: section 10, relabelled, and the App Store proposal struck. C12: the sentence left sections 1 and 13's rules and stands once in "For the pack brainstorm". C13: section 11. C14: sections 2, 3, 6 and ST-003.
+- (i) D1: section 1. D2: sections 2, 7, 8 and 13. D3: section 7, both sentences whole; the seat's level was not shown when the account was read (row PX08), and section 7 says so. D5: the build script now joins doubled citations. D6: section 2. D7: the two words are gone from `claims_used.tsv`; where one stood inside a page's own words, the word is cut and three dots stand for it. D9: (b) row 2 below.
+
+What I could not do:
+
+- Check any number of the window rule: it was not laid at that hour. It is laid now (see the section above).
+- Say who approves the film, which password manager, whose GitHub account, or which phones and Mac he has: his to say.
+- Say what making the Mac ready costs or how long it takes: not looked for.
+- A restore test on one iPhone: no page was read for it. A second iPhone is asked for.
+- `claims_used.tsv` keeps four long or short dashes, all inside pages' own words (lines 23, 99 and 196). They are the pages' and were left.
+
+## After the lead's mail of 11:58 AM MT (P2C-142, "Corrections 1")
+
+`STORES.md` and `edits.json` were written again by its nine points:
+
+- (a) Section 1 says the two lines (`PLAN.md` line 101 at the top of the repo, `game-plan/README.md` line 130) left the store release open and that his words settle it. ST-001, ST-003 and ST-004 already edit them that way.
+- (b) Section 4 has the paragraph on why a seam is not a hidden or dormant feature, and the one sentence for the notes for review of 1.0. I read [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) again for this: the guideline with the words "hidden, dormant, or undocumented features" is numbered 2.5.19 on the page, as the ruling says. Nothing to correct. The read came back from the tool's cache of today's page, dated October 16, 2026.
+- (c) Section 8 gives the ground for the Mac in Apple's own words.
+- (d) Section 7 gives the three state dates, Apple's and Google's words, and sets the lawyer question before version 1.0 is sent. Section 15 words the question to Brandon so.
+- (e) Section 11 labels "Survivor.io shows both": HIS (message 52), STATED by players only, MEASURED by nobody.
+- (f) No time of the pack proposal is given in `STORES.md` beyond "Dec 1, 2026", so nothing changed.
+- (g) Section 13 has the list "For the pack brainstorm". ST-023 and ST-024 now say only that `BUY` and Refund speak of gold.
+- (h) Section 9: store pictures at 1290 by 2796 px, real runs on a 430 by 932 pt window; 1179 by 2556 px stays the layout's size. Section 6 already had D-U-N-S at 30 business days with Apple's 5 beside it, and Idaho as read.
+- (i) Sections 4, 5, 12 and 16 point to the window rule as P2C-141, row LR515, not yet ruled when written. No number of mine rests on it except the 430 by 932 pt window, which is the lead's.
+
+Points 1 to 4 of (c) below were mailed early and are now taken by P2C-142 (h); they stay here as the record.
+
+## (a) What I could not write, and why
+
+- The listing's own texts (subtitle, short description, full description, keywords). Section 9 gives each field with its limit, not the words. Words for a store page are his to see first, and no ruling point gives them.
+- Idaho: the fee of the yearly report, and whether a registered agent's street address is shown in the state's public search. The due date and the price of the faster service were found in the law after P2C-146 (see the table above). The fee is not on the two state pages I opened ([Idaho Secretary of State, Business Forms](https://sos.idaho.gov/business-forms/), [Idaho Secretary of State, Frequently Asked Questions For Business](https://sos.idaho.gov/business-resources/business-faq/)), and the law's list of fees opened without its amounts.
+- The price of the faster D-U-N-S service: [Dun & Bradstreet, Get a D-U-N-S Number](https://www.dnb.com/en-us/smb/duns/get-a-duns.html) says only "a small fee".
+- What a company means for his taxes. Not a store question, and one for a tax professional.
+- Google Play's list of categories, its exact rating questions, and its name for a product bought once. Not in the research files and not on the pages I opened.
+- A crash line for the App Store. Google publishes one; I found none of Apple's. After P2C-146 (h) the line for widening is read on Google's figures only.
+- Apple's rule that an app may no longer refuse a resize. At first I did not open Apple's technical note. After P2C-141 I did: section 12 cites it as read by me.
+- The store pictures of S23. They are named as steps; making them is not this task.
+- His words of Nov 27, 2026 on reference photos are quoted from `RULING-STORES.md` S23. They are not in `BRANDON-STORES-WORDS.md`, so I could not check them against that file.
+- No page was blocked. Apple's screenshot page first came back from a cache without the iPhone Duo lines; a fresh read showed them.
+
+## (b) Where two research files disagree, and which page I opened
+
+| Disagreement | Page opened | Settled as |
+|---|---|---|
+| D-U-N-S wait: `apple_store_researcher` J08 (up to 5 business days, then 2) against `google_play_researcher` A06 (up to 30 days) | [Dun & Bradstreet, Get a D-U-N-S Number](https://www.dnb.com/en-us/smb/duns/get-a-duns.html) and [Apple, D-U-N-S Number](https://developer.apple.com/support/D-U-N-S/) | Both are true to their pages. D&B issues the number and says "up to 30 business days". The plan counts on 30 business days |
+| iPhone screenshot size: `apple_store_researcher` S02 ("Our upright phone layout matches 1179 x 2556") against the same page's table | [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications), read again with no stored copy at about 12:25 PM MT | Corrected by A1 of the check. The page's list requires at least one picture for iPhone with Dynamic Island (medium display), which is 1179 by 2556 or 1206 by 2622 px. Its table also marks iPhone with Face ID (large display) as required where none is given for iPhone with Dynamic Island (large display). The two do not agree, so both sizes are captured (P2C-146 a). My earlier words here, "Required is the 6.9 inch set or the 6.5 inch set", came from a stored copy of an older page and are withdrawn |
+| Google phone screenshots: `google_play_researcher` L04 (2 to 8) against L06's page ("the standard 1 phone screenshot") | [Google, Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en) and [Android Developers, large screens and foldables for games](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play) | The two Google pages disagree with each other. The help page is the form's own rule: 2 to 8, and three of real play for a game |
+| Folding iPhone deadline: `apple_store_researcher` D02 against D03 | [Apple, Prepare and submit your apps for iPhone Duo](https://developer.apple.com/news/?id=kkphp5qo) and the screenshot page | The news page says every submission from April 2027; the screenshot page says apps using the iOS 27.1 tools. The plan takes the wider one |
+| Google bundle size: `google_play_researcher` B02 (500 MB base) against B03 (200 MB) | not opened | The plan's own line of 200 MB is under both |
+| Google Play Games on PC by default: `google_play_researcher` L09 against L10 | not opened | The plan removes the form factor in the Console and checks on the day |
+| ElevenLabs free plan and commercial use: `rights_and_name_researcher` EL20 (two ElevenLabs pages disagree) | not opened | The plan takes the stricter page: paid plan only |
+| The order of the FALLEN prompt: `ads_and_purchases_researcher` (one button at a time) against S10 and S11 | none needed | The ruling governs: both ways shown together |
+
+## (c) Every point of the ruling that a page contradicts
+
+1. Withdrawn (A1 of the check, P2C-146 a). I wrote that Apple's page contradicts S21's 1179 by 2556 px, and quoted "6.9 inch", "6.5 inch" and "scaled screenshots". Those words are not on today's page; they came from a stored copy of an older one. Today's page names 1179 by 2556 px in its list of required sizes and asks for a large display set in its table. S21 was right on the list. Both sizes are captured.
+2. S18 says Android from August 2027 no longer lets a game refuse a resize. Google's post, read by me: a game must "cleanly letterbox or pillarbox in-engine when rotated to an unsupported orientation, and preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing". So a game may still decline a direction; what it may not do is lose the run. Section 12 says it that way.
+3. S18 says Apple from April 2027. Apple's April 2027 page states only the iOS 27 tools and iOS 15. The resize rule is tied to the iOS 27 tools in Apple's technical note TN3192, which I opened after P2C-141 ("This behavior applies when you build your app with the iOS 27 SDK or later"). The date follows from the tools, not from a sentence about resizing.
+4. S14 says a company "costs a registration and some days". D&B's page: the D-U-N-S number alone can take "up to 30 business days", about six weeks, and Apple's time to verify a company is UNKNOWN. Section 6 says weeks.
+5. S14 says a game that earns from ads "makes him a trader". Google's page words it by purpose ("acting for purposes relating to their trade, business, craft or profession"), and the research line says ads count towards it. The check agrees (C4). Section 6 keeps the softer words, says that this file cannot answer it, and leaves to him whether a lawyer is asked. The same page gives the third way (A2): no release in the EEA or the UK, and he can declare as a non-trader.
+6. S5 says a port to a game engine "is what both baselines did". Taken by P2C-146 (g), C5: "both baselines" is withdrawn. Vampire Survivors moved to a new engine; Survivor.io's engine is UNKNOWN, and only players say Unity, on a page the checker could not open (`store_route_researcher` SR36). Section 5 says so.
+7. S6 names `menu.settings.save_browser` as a string. In v0 it is not a row of `GAME-PLAN-text.md`; it is named only in `GAME-PLAN-settings.md` line 65. This is the plan against the ruling, not a page.
+
+## (d) The S23 lines and what I did with each
+
+| v0 line | What I did | Id |
+|---|---|---|
+| `PLAN.md` 90 to 101 | Edit: line 92 (stage 2, his words, the new file), line 95 (the measurement kept as a record, with where the signed builds are made; P2C-146 e), line 97 (the three answers to a fail, the seams), line 101 (no longer open) | ST-001, ST-025, ST-002, ST-003 |
+| `README.md` 130 | Edit: the store release leaves the open list | ST-004 |
+| `README.md` 67 (not on the list) | Edit: `STORES.md` added to the table of files | ST-005 |
+| `README.md` 42 | Pointer | ST-006 |
+| `SPINE.md` 44 | Pointer | ST-007 |
+| `GAME-PLAN-systems.md` 17, 57 | Pointer | ST-008, ST-009 |
+| `GAME-PLAN-systems.md` 72 | Nothing: true of the showcase; the seam is said once at 115 | |
+| `GAME-PLAN-systems.md` 112 to 115 | Edit after 115: one rise routine, `extra_try_used`, pointer | ST-010 |
+| `GAME-PLAN-systems.md` 561 | Nothing: the showcase's screen list does not change | |
+| `GAME-PLAN-systems.md` 599 (not on the list) | Pointer: where the app's save lives | ST-012 |
+| `GAME-PLAN-systems.md` 749 (D41) | Note | ST-011 |
+| `SCREENS-menus.md` 485 | Nothing: the Store screen sells for gold only; no pack is designed | |
+| `GAME-PLAN-exact-rules.md` 93 (G1) | Nothing: true of the showcase | |
+| `GAME-PLAN-exact-rules.md` 95 (G2) | Edit: one routine that takes its source | ST-013 |
+| `GAME-PLAN-exact-rules.md` 119 (H1, not on the list) | Edit: `extra_try_used` in the run save; the save doorway | ST-014, ST-015 |
+| `GAME-PLAN-exact-rules.md` 121, 125 | Nothing: checkpoints and resume already cover the prompt; the field rides in the run save | |
+| `GAME-PLAN-exact-rules.md` 149 | Pointer: Android's Back on Title in the store build | ST-016 |
+| `GAME-PLAN-exact-rules.md` 168 | Nothing: Back does nothing on the prompt in both builds (S10) | |
+| `GAME-PLAN-exact-rules.md` 193 (I6, not on the list) | Edit: the lost graphics context | ST-017 |
+| `SCREENS-run.md` 1077 to 1105 | Pointer after 1105 only. Lines 1077, 1090 and 1103 are held by another writer: see (e) | ST-018 |
+| `SCREENS-run.md` 1226 | Nothing: the showcase's picture list does not change; the store pictures are steps in `STORES.md` | |
+| `GAME-PLAN-text.md` 250 | Nothing: `Revives left` counts bought charges only, as S13 wants | |
+| `GAME-PLAN-text.md` 264 to 267 | Nothing: the showcase's words do not change; 265 to 267 are held by another writer: see (e) | |
+| `GAME-PLAN-text.md` 269 | Pointer in the note column | ST-019 |
+| `GAME-PLAN-text.md` 371 | Nothing by me: held by another writer: see (e) | |
+| `GAME-PLAN-settings.md` 61 to 71 | Pointer under the heading at 61 | ST-020 |
+| `GAME-PLAN-settings.md` 287 | Nothing by me: held by another writer: see (e) | |
+| `GAME-PLAN-catalogue.md` 168 | Edit: a rise by an ad counts as a use | ST-021 |
+| `BALANCE.md` 117 | Edit: the extra try is left out of every number | ST-022 |
+| `BALANCE.md` 299 to 301 (crowd caps) | Nothing: not mine; waits for the window rule | |
+| `LEAD-RULINGS.md` LR5, LR61 | Notes that say only that nothing in 1.0 and 1.1 takes real money (P2C-142 g) | ST-023, ST-024 |
+
+## (e) Overlaps with the other writers' edits
+
+Checked by script against the twenty files `dk_decisions/round7/*/close/edits.json`: each of my `old` spans against every other `old` span in the same v0 file, same line included, and each of my `old` strings against every other `new`. Result for my 25 edits, ST-025 on `PLAN.md` line 95 among them: no overlap, and no shared line.
+
+Lines of the S23 list that another writer already edits. I wrote no edit over them. Words I propose if the lead wants the store pointer merged into their line:
+
+| v0 line | Held by | Proposed merged words |
+|---|---|---|
+| `SCREENS-run.md` 1077 to 1078, Screen 23 heading | results_layout_writer LR499-03 | None needed: my pointer stands at the end of the section (ST-018) |
+| `SCREENS-run.md` 1090, the buttons | results_layout_writer LR499-10 (`RISE AGAIN`, `FALL` in capitals) | Ruled by P2C-146 (g) and laid by the assembler, not by me: their line, then "Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first." |
+| `SCREENS-run.md` 1103, iPad | results_layout_writer LR499-11 | None needed |
+| `GAME-PLAN-text.md` 265 to 267, `run.revive.*` | text_tools_builder TX-039, TX-040, TX-041 | None needed: the new keys of the ad way live in `STORES.md` section 11, which already uses their capitals |
+| `GAME-PLAN-text.md` 371, `menu.save.other_tab` | text_tools_builder TX-049 | Ruled by P2C-146 (g) and laid by the assembler, not by me: their row, with this added to its note: "Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16)." |
+| `GAME-PLAN-settings.md` 287, Revive prompt controls | text_tools_builder TX-097 | None needed |
+
+## (f) Every UNKNOWN left in `STORES.md`
+
+- Whether the game holds 60 pictures a second on a phone. Nothing of it has run on one (sections 2 and 5).
+- How long his employer's answer, the film's approval and the finding of 12 testers take (section 3).
+- Who approves the film in the Slack channel, and which channel (sections 3 and 15).
+- Survivor.io's engine: its maker states none, and only players say Unity (section 5).
+- Whether Survivor.io's maker states its revive rules anywhere (section 11).
+- His employer's rule on side projects made with company tools; the level of the work seat's plan (sections 2 and 7).
+- Whose ElevenLabs account made the sounds, and on which plan (sections 2 and 7).
+- Which ElevenLabs services are in beta today (section 7).
+- Whether the showcase film may carry ElevenLabs music: the Music Terms do not define "film" (section 7).
+- Whether an ElevenLabs plan for individual use fits a company that publishes (section 7).
+- Which phones he owns; whether he has a Mac that runs macOS Tahoe 26.6 (sections 5, 8, 15).
+- What making the Mac ready costs and how long it takes: not looked for (sections 3 and 8).
+- How long Apple takes to verify a company (sections 2 and 6).
+- How long TestFlight's first review takes (sections 8 and 10).
+- Whether a company account on Google Play is free of the 12 tester rule (section 6).
+- Whether Apple's page gives a developer who stays out of the European Union the same way out as Google's (section 6).
+- The price of the faster D-U-N-S service (section 6).
+- The fee of Idaho's yearly report, on the page as it opened; whether Idaho shows a registered agent's street address in public; the price of a hired agent (section 6).
+- The price of a lawyer and of a Mac: not looked for (section 2).
+- Whether the name is free on the App Store before the app record exists; the EU trademark register (section 7).
+- What the state age laws of Texas, Utah and Louisiana ask of a free game for 13 and up, with or without one chosen ad (section 7).
+- What Refund does once packs exist, and whether `BUY` stays the Store's word: unruled on purpose, on the list for the pack brainstorm (section 13).
+- Whether iPadOS ever gives the app a window smaller than its preferred least window (section 12).
+- Where Apple wants open-source notices shown (section 7).
+- A way to build and sign for iPhone with no Mac (sections 2 and 8).
+- How long a Google Play test build lasts: not stated on the pages read (section 8).
+- Google Play's category list and its exact rating questions (section 9).
+- Whether one set of Apple's folding phone pictures may mix the upright and the wide hold (section 9).
+- Which free host's own terms plainly allow the three pages of a game that earns from ads: GitHub's page has a sentence against commercial sites, and Cloudflare's pages do not say that a commercial site is allowed; under whose account the repository stands (section 9).
+- A published crash line on the App Store (section 10).
+- How long an appeal to Google Play takes (section 10).
+- Whether the ad network's review can finish before any ad code is in the published app (section 10).
+- Whether Apple's reviewer tests with the network off (section 10).
+- Whether ads serve when Apple's tracking prompt is never shown (section 11).
+- By how much income per ad is lower without personal ads (section 11).
+- Which US states the restricted ad setting covers (section 11).
+- Whether he must give the ad network tax information: the account shows it (section 11).
+- Google's name for a product bought once and kept (section 13).
+- Whether income from an ad network needs any Apple agreement (section 13).
+- Whether the phones' backups carry the save in practice: STATED by the pages, not yet MEASURED; a restore test on one iPhone (section 12).

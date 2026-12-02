@@ -1,0 +1,9 @@
+numbers_check.py: 123 edits read from edits.json
+cited lines read:
+  /home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md lines 89 to 203
+  /home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md lines 1 to 117
+  /home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md lines 235 to 262
+  /home/user/workspace/dk_decisions/round7/lead/integrate2/LEAD-ANSWERS.md lines 201 to 218
+  /home/user/workspace/dk_decisions/round7/lead/integrate2/PLAN-sections-his-words.md lines 49 to 77
+numbers checked in new strings: 280
+leftovers: 0

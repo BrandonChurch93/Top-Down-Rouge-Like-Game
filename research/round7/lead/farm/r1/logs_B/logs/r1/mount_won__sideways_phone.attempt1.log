@@ -1,0 +1,77 @@
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/mount_won.py", line 152, in build
+    scr.add(scene(S, S.screen, mount, keys.rest))
+            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/mount_won.py", line 116, in scene
+    rider = picture(mb, art.path(mount, S=S, box=mb), name=f'mount art {mount}', fit='contain')
+                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO7 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/mount_won.py", line 152, in build
+    scr.add(scene(S, S.screen, mount, keys.rest))
+            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/mount_won.py", line 116, in scene
+    rider = picture(mb, art.path(mount, S=S, box=mb), name=f'mount art {mount}', fit='contain')
+                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO12 - Clean - 1672x941.png']' returned non-zero exit status 128.
+ERROR mount_won giant_boar sideways_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO7 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/mount_won.py line 116: rider = picture(mb, art.path(mount, S=S, box=mb), name=f'mount art {mount}', fit='contain')
+ERROR mount_won gryphon sideways_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO12 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/mount_won.py line 116: rider = picture(mb, art.path(mount, S=S, box=mb), name=f'mount art {mount}', fit='contain')
+2 layout file(s) in layouts/mount_won/, 2 not built
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  white_hart_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 6 notes, 4.23 s
+   NOTE  note of the layout: scene: land painting LA7: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_ninth: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  longest_name_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 6 notes, 4.21 s
+   NOTE  note of the layout: scene: land painting LA6: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_wingless_drake: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+ERROR: mount_won, 2 picture(s) in out/mount_won/, 2 layout(s) not built, tool exit 0, 10 s

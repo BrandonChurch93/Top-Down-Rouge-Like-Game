@@ -1,0 +1,25 @@
+level_up__sideways_phone.log:45:MISS  hand_fallback_only_sideways_phone_t150  2556x1179 px  6 controls, 16 texts, 29 checks, 20 notes, 9.33 s
+level_up__sideways_phone.log:46:   MISS  inside the design box: build strip slot 1 ready star: [166.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:47:   MISS  inside the design box: build strip slot 2 ready star: [206.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:48:   MISS  inside the design box: build strip slot 3 ready star: [246.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:49:   MISS  inside the design box: build strip slot 4 ready star: [286.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:50:   MISS  inside the design box: build strip slot 5 ready star: [326.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:51:   MISS  everything inside the design box: screen: 5 element(s) outside (asked x 59 to 793, y 12 to 369 pt; art and decoration may bleed)
+level_up__sideways_phone.log:63:MISS  hand_short_two_items_heal_sideways_phone_t150  2556x1179 px  7 controls, 27 texts, 29 checks, 22 notes, 10.54 s
+level_up__sideways_phone.log:64:   MISS  inside the design box: build strip slot 1 ready star: [166.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:65:   MISS  inside the design box: build strip slot 3 ready star: [246.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:66:   MISS  inside the design box: build strip slot 5 ready star: [326.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:67:   MISS  everything inside the design box: screen: 3 element(s) outside (asked x 59 to 793, y 12 to 369 pt; art and decoration may bleed)
+level_up__sideways_phone.log:81:MISS  hand_short_one_item_heal_gold_sideways_phone_t150  2556x1179 px  7 controls, 25 texts, 30 checks, 21 notes, 9.98 s
+level_up__sideways_phone.log:82:   MISS  inside the design box: build strip slot 1 ready star: [166.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:83:   MISS  inside the design box: build strip slot 3 ready star: [246.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:84:   MISS  inside the design box: build strip slot 4 ready star: [286.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:85:   MISS  inside the design box: build strip slot 5 ready star: [326.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:86:   MISS  everything inside the design box: screen: 4 element(s) outside (asked x 59 to 793, y 12 to 369 pt; art and decoration may bleed)
+level_up__sideways_phone.log:139:MISS  hand_reroll_dim_with_items_sideways_phone_t150  2556x1179 px  7 controls, 26 texts, 29 checks, 21 notes, 9.39 s
+level_up__sideways_phone.log:140:   MISS  inside the design box: build strip slot 1 ready star: [166.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:141:   MISS  inside the design box: build strip slot 3 ready star: [246.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:142:   MISS  inside the design box: build strip slot 4 ready star: [286.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:143:   MISS  inside the design box: build strip slot 5 ready star: [326.5, 10.5, 13.5, 13.5] (asked x 59 to 793, y 12 to 369 (or "bleed": true on art and decoration))
+level_up__sideways_phone.log:144:   MISS  everything inside the design box: screen: 4 element(s) outside (asked x 59 to 793, y 12 to 369 pt; art and decoration may bleed)
+level_up__sideways_phone.log:205:MISS: level_up, 14 picture(s) in out/level_up/, tool exit 1, 138 s

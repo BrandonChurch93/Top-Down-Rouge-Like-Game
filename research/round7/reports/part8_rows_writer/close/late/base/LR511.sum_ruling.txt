@@ -1,0 +1,17 @@
+Thirteen corrections to G2R-13 Part 2 on the compose tool and the library, one numbered point each, in this order.
+(1) P2C-42, the library's second stamp.
+(2) P2C-47, small answers to the tools.
+(3) P2C-55, the compose tool, release 2.
+(4) P2C-67, the tools after the reference chat's mail 2.
+(5) P2C-93, the library's three: the lesson plate on two lines, the header's corner rivets, a header title on two lines.
+(6) P2C-96 (f), the library's tenth stamp.
+(7) P2C-99, the eleventh stamp.
+(8) P2C-103, the twelfth stamp, with chips at a larger Text size.
+(9) P2C-108, the compose tool, release 4.
+(10) P2C-122 (a) to (f), the fourteenth stamp.
+(11) P2C-124, the compose tool: the words of `pill.pale`, the fade, the one-line band, what comes next.
+(12) P2C-128, the fifteenth stamp: the fade is live, the lit chip's glow, which landed pieces the switch takes.
+(13) P2C-137, the lead's answers to the open points of LR511 and LR512.
+Four notes close the cell: Changed by LR489 (P2C-71) on (4)(h); by LR491 (P2C-96 (e)) on (5)(b); by LR507 (P2C-116 (b)) and LR489 (P2C-120) on (8)(c); by LR491 (P2C-130) on (11)(d), (12)(d) and (12)(e).
+This summary rules nothing by itself.
+Whole in game-plan/rulings/LR511.md.

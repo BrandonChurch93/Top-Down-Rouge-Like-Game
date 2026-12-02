@@ -1,0 +1,10 @@
+[
+ {
+  "id": "LR505-01",
+  "ruling": "LR505 (P2C-118, P2C-121, P2C-126, P2C-155)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "## Permanent upgrades\n",
+  "new": "## Permanent upgrades\n\nRead with LR505 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/upgrades/` (its Refund prompt: `research/round7/compose/layouts/refund_confirm/`), with the rules in words in `research/round7/compose/look/upgrades/RULES.md` (the prompt's: `research/round7/compose/look/refund_confirm/RULES.md`). Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR505 says otherwise.\n",
+  "note": "Kind 1, the pointer line. The heading stands once in the file (line 130 of v0). The Refund prompt has no heading of its own in the plan (it is described in table rows at lines 36, 532 and 565), so its folders are named in this one line. No kind 2 edit: no ruling of this row replaces a fact the file states in so many words (lines 478, 532 and 565 stand)."
+ }
+]

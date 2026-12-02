@@ -1,0 +1,1200 @@
+{
+ "screen": "Storage and tab notices, other_tab_read_only",
+ "screen_id": "save_notices",
+ "shape": "upright_phone",
+ "proposals": [
+  "The moment is the parent view built whole with the banner of rule BN on it, and nothing drawn over it. Why: the banner moves the view down by its height, so only the parent can lay it truly."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      186.0,
+      174.5,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    242.0,
+    361.0,
+    53.5
+   ],
+   "style": "title",
+   "size": 44.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    202.5,
+    193.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    186.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card, disabled",
+   "box": [
+    25.0,
+    310.5,
+    343.0,
+    287.5
+   ],
+   "children": [
+    {
+     "name": "Resume card",
+     "box": [
+      0.0,
+      0.0,
+      343.0,
+      287.5
+     ],
+     "role": "row",
+     "part": "panel.gold",
+     "state": "disabled",
+     "children": [
+      {
+       "name": "tile Resume card picture, LA1",
+       "box": [
+        20.0,
+        40.5,
+        101.5,
+        97.0
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Resume card picture, LA1 picture",
+         "box": [
+          6.5,
+          6.5,
+          88.5,
+          84.0
+         ],
+         "picture": "art/cache/LA1.webp",
+         "fit": "cover"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build",
+       "box": [
+        12.0,
+        174.5,
+        319.0,
+        101.0
+       ],
+       "role": "read",
+       "children": [
+        {
+         "name": "Resume card build slot 1, Greatsword",
+         "box": [
+          0.0,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 1, Greatsword art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/greatsword.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 1, Greatsword rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 1, Greatsword rank pip 2",
+           "box": [
+            9.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 1, Greatsword rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 1, Greatsword rank pip 4",
+           "box": [
+            26.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 1, Greatsword rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail",
+         "box": [
+          54.5,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 2, Spiked Flail art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/spiked_flail.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 2, Spiked Flail rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 2, Spiked Flail rank pip 2",
+           "box": [
+            9.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 2, Spiked Flail rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 2, Spiked Flail rank pip 4",
+           "box": [
+            25.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 2, Spiked Flail rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 3, Fireball",
+         "box": [
+          109.0,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 3, Fireball art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/fireball.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 3, Fireball rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 3, Fireball rank pip 2",
+           "box": [
+            9.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 3, Fireball rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 3, Fireball rank pip 4",
+           "box": [
+            26.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 3, Fireball rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 4, Longbow",
+         "box": [
+          163.5,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 4, Longbow art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/longbow.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 4, Longbow rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 4, Longbow rank pip 2",
+           "box": [
+            9.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 4, Longbow rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 4, Longbow rank pip 4",
+           "box": [
+            25.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 4, Longbow rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn",
+         "box": [
+          218.0,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 5, Frost Horn art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/frost_horn.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 5, Frost Horn rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 5, Frost Horn rank pip 2",
+           "box": [
+            9.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 5, Frost Horn rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 5, Frost Horn rank pip 4",
+           "box": [
+            26.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 5, Frost Horn rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell",
+         "box": [
+          272.5,
+          0.0,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 6, Thunder Bell art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/thunder_bell.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 6, Thunder Bell rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 6, Thunder Bell rank pip 2",
+           "box": [
+            9.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 6, Thunder Bell rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 6, Thunder Bell rank pip 4",
+           "box": [
+            25.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 6, Thunder Bell rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 7, Fletching",
+         "box": [
+          0.0,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 7, Fletching art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/relic_fletching.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 7, Fletching rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 7, Fletching rank pip 2",
+           "box": [
+            9.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 7, Fletching rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 7, Fletching rank pip 4",
+           "box": [
+            26.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 7, Fletching rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 8, Barding",
+         "box": [
+          54.5,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 8, Barding art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/relic_barding.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 8, Barding rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 8, Barding rank pip 2",
+           "box": [
+            9.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 8, Barding rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 8, Barding rank pip 4",
+           "box": [
+            25.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 8, Barding rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire",
+         "box": [
+          109.0,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 9, Grimoire art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/relic_grimoire.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 9, Grimoire rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 9, Grimoire rank pip 2",
+           "box": [
+            9.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 9, Grimoire rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 9, Grimoire rank pip 4",
+           "box": [
+            26.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 9, Grimoire rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone",
+         "box": [
+          163.5,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "state": "filled",
+         "children": [
+          {
+           "name": "Resume card build slot 10, Whetstone art",
+           "box": [
+            3.5,
+            3.5,
+            39.5,
+            39.5
+           ],
+           "picture": "art/cache/relic_whetstone.webp",
+           "fit": "contain"
+          },
+          {
+           "name": "Resume card build slot 10, Whetstone rank pip 1",
+           "box": [
+            1.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond filled"
+          },
+          {
+           "name": "Resume card build slot 10, Whetstone rank pip 2",
+           "box": [
+            9.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 10, Whetstone rank pip 3",
+           "box": [
+            17.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 10, Whetstone rank pip 4",
+           "box": [
+            25.5,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          },
+          {
+           "name": "Resume card build slot 10, Whetstone rank pip 5",
+           "box": [
+            34.0,
+            34.0,
+            11.5,
+            11.5
+           ],
+           "part": "pips",
+           "state": "diamond empty"
+          }
+         ]
+        },
+        {
+         "name": "Resume card build slot 11, empty",
+         "box": [
+          218.0,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "opacity": 0.35
+        },
+        {
+         "name": "Resume card build slot 12, empty",
+         "box": [
+          272.5,
+          54.5,
+          46.5,
+          46.5
+         ],
+         "part": "slot",
+         "opacity": 0.35
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      142.0,
+      12.0,
+      189.0,
+      38.5
+     ],
+     "style": "ink_name",
+     "size": 32,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume",
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      142.0,
+      50.5,
+      189.0,
+      58.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      142.0,
+      108.5,
+      189.0,
+      29.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      142.0,
+      137.5,
+      189.0,
+      29.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    25.0,
+    606.0,
+    343.0,
+    72.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      10.0,
+      343.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      10.5,
+      44.0,
+      321.5,
+      18.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    25.0,
+    686.0,
+    343.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "door STORE",
+   "box": [
+    25.0,
+    746.0,
+    106.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.coin",
+   "icon_h": 20.0,
+   "kind": "dock",
+   "text_key": "menu.main.store"
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    139.0,
+    746.0,
+    113.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 26.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    260.0,
+    746.0,
+    108.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner other_tab",
+   "box": [
+    16.0,
+    60.0,
+    361.0,
+    118.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner other_tab words",
+     "box": [
+      12.0,
+      8.0,
+      337.0,
+      58.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 23.0,
+     "gap": 4.0,
+     "text_key": "menu.save.other_tab"
+    },
+    {
+     "name": "Take over",
+     "box": [
+      12.0,
+      70.0,
+      337.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "gold",
+     "style": "button_on_gold",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.take_over"
+    }
+   ]
+  }
+ ]
+}

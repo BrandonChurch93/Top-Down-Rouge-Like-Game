@@ -1,0 +1,16 @@
+[
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR495",
+  "old": "\"their animation can be skipped by pressing ESC, right mouse button, or \\\"B\\\"/cancel on a gamepad\"",
+  "new": "`their animation can be skipped by pressing ESC, right mouse button, or \"B\"/cancel on a gamepad`",
+  "why": "a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR495",
+  "old": "\"The \\\"done\\\" button now rotates in instead of appearing.\"",
+  "new": "`The \"done\" button now rotates in instead of appearing.`",
+  "why": "a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read"
+ }
+]

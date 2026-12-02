@@ -1,0 +1,31 @@
+# families in the lead's order (mail of 10:17 PM MT), and the nineteen writers with their screens (from the DIFF.md headers)
+FAM=[
+ ('Level up, evolve and chest (run panels)',['level_up','evolution','evolve_fuse_choice','fusion','chest']),
+ ('Prompts and panels',['pause','leave_prompt','end_run_confirm','restart_confirm','controller_lost','abandon_confirm','buy_confirm','refund_confirm','delete_save','import_save','banish_confirm','revive_prompt','post_revive','resume_panel','save_notices']),
+ ('Results',['victory','defeat','campaign_ending','mount_won']),
+ ('Menus',['title','main_menu','settings','remap_keys','credits','world_map','land_view','loadout','outfitter','store','stable','upgrades','codex_achievements','codex_armoury','codex_bestiary']),
+ ('HUD and boss',['hud','boss_bar','boss_warning']),
+ ('Lessons and notices',['found_banner','teach_captions','land_rules']),
+ ('App icon and kit swatch',['app_icon','kit_swatch']),
+]
+WRITERS=[
+ ('Title writer',['title','main_menu','resume_panel','abandon_confirm']),
+ ('Ending writer',['campaign_ending','credits','app_icon','kit_swatch']),
+ ('Pause writer',['pause','leave_prompt','end_run_confirm','restart_confirm','controller_lost']),
+ ('Level up writer',['level_up','banish_confirm']),
+ ('Evolve writer',['evolution','evolve_fuse_choice','fusion']),
+ ('Chest writer',['chest']),
+ ('Save prompts writer',['delete_save','import_save','remap_keys','save_notices']),
+ ('Settings writer',['settings']),
+ ('Upgrades writer',['upgrades','refund_confirm']),
+ ('Loadout writer',['loadout','outfitter']),
+ ('Stable writer',['stable','mount_won']),
+ ('Store writer',['store','buy_confirm']),
+ ('Boss writer',['boss_bar','boss_warning']),
+ ('HUD writer',['hud']),
+ ('Land view writer',['land_view']),
+ ('World map writer',['world_map']),
+ ('Results writer',['victory','defeat','revive_prompt','post_revive']),
+ ('Lessons writer',['found_banner','teach_captions','land_rules']),
+ ('Codex writer',['codex_achievements','codex_armoury','codex_bestiary']),
+]

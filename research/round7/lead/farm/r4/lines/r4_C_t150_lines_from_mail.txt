@@ -1,0 +1,9 @@
+From /root/render_farm_c, received 6:17 AM MT, Wed Dec 2, 2026. The ugly part word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Farm worker C, job 4, Text size 150% (t150) done and attached, with the logs tar. Job 4 is finished, 6:16 AM MT (clock read). Everything below is MEASURED here.
+
+THE UGLY PART
+There is none, in this size or in the whole job. 144 commands, all exit 0, none killed, none run twice, no `.attempt1.log`, no git line in any log, and not one log line that starts with MISS, ERROR or OWED (nor an indented MISS line) in any of the 144 logs. Counts match your table at all three sizes: 328, 328, 328, in all 984. No picture in the tars is older than its pass, and no pass wrote a file with another size's name.
+To list: remap_keys on upright_phone and on sideways_phone ended whole in 0.1 s with `0 layout file(s) in layouts/remap_keys/` at each of the three sizes (six commands). None was run again.
+
+Facts kept: codex_bestiary 36, controller_lost 8, fusion 16, hud 58, import_save 24, main_menu 73, outfitter 33, post_revive 4, refund_confirm 8, remap_keys 18, resume_panel 22, save_notices 28 (328); this size 6:07:33 to 6:16:30 AM MT, 537.6 s; whole job 5:50:03 to 6:16:30 AM MT, 1,587.3 s, 984 pictures; cache 807 files, none cut new; kept in place on the worker: the job 4 tree and out, logs r1 to r4, layouts_keep_r4, send_r4. Logs tar r4_C_logs.tar (7,987,200 bytes, e326a3c48563a6665c2af9c95856338e) unpacked under lead/farm/r4/logs/C/ (144 logs and summary.tsv).

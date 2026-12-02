@@ -1,0 +1,100 @@
+@@ LR349
+@P
+The pick step of Hold and Banish: prompt, badge, cancel (changes one cell of the Back table of the exact rules, for the pick step alone)
+@R
+(1) The prompt (`run.card.pick_hold`, `run.card.pick_banish`, [[T]] lines 158 and 159) takes the place of the hand's title line.
+(2) The tool that was pressed becomes `Cancel`; the other tools dim.
+(3) Every card that can be picked keeps its full strength and carries the tool's icon at a corner the layout keeps free; a card that cannot be picked dims.
+(4) Inside the step, Back (`Esc`, controller `B`, Android Back) does what the step's `Cancel` does and nothing else; it never closes the hand (exact rules C6). This amends one cell of the Back table ([[X]] line 159, `Does nothing; use explicit pick/tool and Cancel on tool selector`) for the pick step alone.
+(5) Hold: the picked card takes the badge `Held` (the text file's word) and the step ends. Banish: the pick opens the two-button confirm of LR354.
+(6) After either the player is on the same hand and still chooses.
+Owed: in the exact rules, the Back table's Level-up cards row takes (4). The stale line the draft names for this question (the exact rules' `Held for next hand` against the text file's `Held`) is struck or amended to this ruling.
+@W
+{OPEN:16} {LEADLINES}
+Why (4): on a controller the focus is on the cards, `Cancel` is a walk away in the tool row, and a player who cannot back out of a mode with `B` feels stuck; leaving the step costs nothing, so Back is no synonym for an act.
+Why mark the cards: both peers put the cue where the next tap goes (practice R6: Vampire Survivors marks each choice, HoloCure turns them red), and a changed title alone is far from the thumb on the upright phone.
+{DRAFT} STATED [[X]] line 43: `Tool targets and their confirm use explicit buttons, with Cancel returning to the same hand.` The prompts are at [[T]] lines 155 and 156; badges sit over the name ([[RUL5]] line 81). Two lines differ on the badge's words: [[X]] line 37, `Held for next hand`, and [[T]] line 131 (`Held`); the text file owns words. UNKNOWN in the draft: where the prompt line stands.
+{PRAC:6}
+Vampire Survivors: MEASURED, picture `Level_up_screen.jpg`: three buttons to the right of the hand read `REROLL 10 left`, `SKIP 10 left`, `BANISH 10 left` ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)). STATED, the Banish pick is on the card itself, an X icon next to a level-up option ([Rogue Ranker, Vampire Survivors Banish](https://rogueranker.com/vampire-survivors-banish-80-weapons/)); the wiki's picture shows a BANISH button and no X on the cards, so that the X appears after BANISH is pressed is the reader's own reading, not a quote. MEASURED: `Added visual reminders for Banished items`, and after banishing an item the player can keep using the level-up menu ([Vampire Survivors Wiki, Banish](https://vampire.survivors.wiki/w/Banish)). STATED, two sources disagree on what Skip pays ([Vampire Survivors Wiki, Skip](https://vampire.survivors.wiki/w/Skip); [Reddit, r/VampireSurvivors, how to use Skip, Curse, Seal, Banish and Charm](https://www.reddit.com/r/VampireSurvivors/comments/15tnsqf/how_to_use_skip_curse_seal_banish_and_charm/)); the game does not print the figure on the button.
+Survivor.io: STATED, a `refresh` button at the bottom of the screen rerolls the three options ([Reddit, r/Survivorio, how the refresh works](https://www.reddit.com/r/Survivorio/comments/x6xfv6/need_help_maybe_im_dumb_how_does_this_work_bcus_i/)).
+HoloCure: STATED, pressing the eliminate button turns all the level-up choices red, and the player then picks the one that is not to appear again ([Game Rant, HoloCure Eliminate](https://gamerant.com/holocure-what-does-eliminate-do/)). MEASURED, the tools sit at the bottom of the upgrades list; of Hold, `only the last selected option will be pinned and a use is consumed every time the target option is changed` ([HoloCure Wiki, Level Up](https://holocure.wiki.gg/wiki/Level_Up)).
+Halls of Torment: MEASURED, tool tips: `Select a trait. That trait and all its follow up traits will never be shown again in this run. You can still choose a trait afterwards.` ([Halls of Torment Wiki, Potion](https://hot.fandom.com/wiki/Potion)).
+UNKNOWN: how the pick step is cancelled, in every game read; no source describes it. For that gap, MEASURED, [XAG 115](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/115): `Offer players a mechanism to review, confirm, and undo permanent or destructive actions`.
+The reader's lean: press Banish, the cards change look and one line says what to do; pressing Banish again, `B` or `Esc` backs out at no cost; after a banish the player stays on the hand and still picks. How sure, by the reader: fair on the two-step pick; the cancel is guidance only.
+{END}
+
+@@ LR350
+@P
+The tools' helper lines on touch, where there is no hover
+@R
+The four tool helper lines are always visible, on every device (exact rules C6: `Use visible helper copy`). [[R]]'s `on focus/hover` is struck: touch has no hover. A dimmed tool shows its reason in the helper's place (rule DR, a dimmed control says why, quoted at the head of this section). If the lines do not fit on a shape at a text size, the writer reports the miss; they are not hidden.
+@W
+{OPEN:17}
+{DRAFT} Two lines disagree: [[X]] line 43, `Use visible helper copy`, and [[R]] line 1001, `on focus/hover`. The run list builder could not date one against the other; C6 is the general rule and line 1001 is one screen. The helper keys: [[T]] lines 149 to 152. PROPOSAL of the run list builder: always shown on touch, since C6 also says ([[X]] line 43) `Show the actual Skip amount before committing`.
+The ruling cites no practice, and the pages below were read by the run practice reader, not by the lead. The draft maps the question to practice R7; what the reader found there is carried so that the two games are not left blank.
+{PRAC:7}
+Survivor.io: MEASURED, App Store screenshot `Unlimited Skill Combos!`: each Skill Selection card shows its name, picture, description lines, level stars and a `NEW!` tag, all at once ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)).
+Vampire Survivors: MEASURED, picture `Level_up_screen.jpg`: every card shows its one-line description at all times; the tools show a name and `10 left` but no helper line ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)).
+UNKNOWN: any peer that uses a long press or a first tap for descriptions in a run.
+The reader's lean: one short line for each tool, always visible; never a long press as the only way to read something. How sure, by the reader: strong for cards, thin for tools, where the baseline shows no helper line and the lean rests on guidance.
+{END}
+
+@@ LR351
+@P
+Key caps and controller caps on the hand's tools
+@R
+On keyboard and controller each tool button carries its key cap or controller cap at its trailing end, inside the button; on touch, none. The cap never takes room from the word or the count.
+@W
+{OPEN:18}
+Why: practice R4.
+{DRAFT} The keys are at [[S]] lines 213 to 216; each tool carries its icon before the word ([[RUL3]] line 38). UNKNOWN in the draft: no line places a cap on a tool button. The layout library's part is `cap`, not yet proved.
+{PRAC:4}
+Vampire Survivors: MEASURED, picture `Level_up_screen.jpg` (keyboard and mouse capture): the REROLL, SKIP and BANISH buttons carry no key cap or glyph, only the name and `10 left` ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)). The reader's note: the baseline shows none on the computer and pays for it; its chest skip on `Esc`, right click and `B` goes unnoticed.
+Survivor.io: MEASURED, App Store screenshots (touch): the Skill Selection screen shows no key caps or glyphs ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)). UNKNOWN: any peer showing glyphs on touch.
+Brotato: MEASURED, patch notes: `Added button shortcuts to lock or ban an item in the shop, reroll in shop, reroll or ban a crate and reroll upgrades` ([Brotato Wiki, Patch 1.1.2.0](https://brotato.wiki.spellsandguns.com/Patch_1.1.2.0)).
+Halls of Torment: MEASURED, patch notes: button prompts swap to match a connected PS5 controller ([SteamDB, Halls of Torment patch notes](https://steamdb.info/patchnotes/20367126/)).
+The reader's lean: glyphs or key caps wherever a button has a shortcut, the level-up tools first among them; none on touch. How sure, by the reader: fair. The other links of practice R4 stand in LR337.
+{END}
+
+@@ LR352
+@P
+What number Skip shows on the first hand
+@R
+Skip on the first hand reads `+1 XP` (LR234). As drafted: `+1 XP`. The hand earned by Level 2 cost 8; a tenth of 8 rounded down is 0; by LR234 Skip never pays less than 1, so it reads `+1 XP`. [[R]]'s `Skip has no counter` is stale.
+Owed: that stale line is struck or amended to this ruling.
+@W
+{OPEN:19}
+{DRAFT} STATED [[D]] line 33: `the hand earned by Level 2 cost 8, a tenth of 8 rounded down is 0` and "It then reads `+1 XP`." (also line 20). It disagrees with [[R]] line 855, `Skip has no counter`; LR234 is later. MEASURED by the run list builder on Round 5's UI53-1: it drew `+8 XP`, which is wrong under LR234.
+{NOCOMP}
+{END}
+
+@@ LR353
+@P
+Text size 150% on the upright hand: scroll or change
+@R
+The upright hand at Text size 150% does not scroll: padding to 8 pt, then the card picture to 48 pt, then a reported miss (T1 point 3 of the third file of rulings, which stands in this file as LR321 (3)). As drafted: no scroll. A screen that offers a choice shows every choice without scrolling at every text size on every shape; the layout gives up padding down to 8 pt, then the card picture down to 48 pt, and reports a miss.
+@W
+{OPEN:20}
+{DRAFT} STATED [[RUL3]] line 56: `shows every choice without scrolling at every text size on every shape`, with the two give-ups and the reported miss on the same line. The layout library's part: `w.choice_fit` ([[DK]] line 150). The longest case to run: [[RUL4]] line 80.
+{NOCOMP}
+{END}
+
+@@ LR354
+@P
+The Banish confirm: which button opens in focus
+@R
+The Banish confirm opens with `Cancel` in focus, cancel left and confirm right.
+@W
+{OPEN:21}
+Why: it spends a charge and removes an item for the run; [Apple, Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts) and [XAG 115](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/115) as practice R2 reads them, and it matches End the run and Restart.
+{DRAFT} [[R]] line 1002 names the two buttons only; Banish is a two-button prompt ([[K]] line 62); cancel left, confirm right ([[RUL5]] line 80); for End the run and Restart, STATED [[G]] line 13: "`Cancel` or `Keep riding` focused by default". UNKNOWN in the draft for Banish. PROPOSAL of the run list builder: `Cancel` in focus, the same as End the run and Restart, so that a stray press spends no charge (line 1002: `Cancel` leaves the charge unspent).
+{PRAC:2}
+Apple, on the Alerts page named above: MEASURED: `If there's a destructive action, include a Cancel button to give people a clear, safe way to avoid the action.` and `Always place the default button on the trailing side of a row or at the top of a stack. Cancel buttons are typically on the leading side of a row or at the bottom of a stack.`; and, for an act the person chose on purpose, the alert does not apply the destructive style, because the button performs the person's original intent. Apple's controller map: `B: Cancels an action or returns to previous screen` ([Apple, Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls)).
+Xbox, on XAG 115 named above: MEASURED: `Don't require button holds for confirmation of destructive actions. Provide alternate options to button holds in these scenarios.`; and, when a dialog box appears, the focus moves to its first interactable control ([XAG 113](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/113)).
+Material: MEASURED: `Don't place dismissive actions to the right of confirming actions. Instead, place them to the left of confirming actions.` ([Material Design 3, Dialogs](https://m3.material.io/components/dialogs/guidelines)).
+Windows: MEASURED: the safest response is the default, and a destructive response is not the default unless it is easily undone; Windows orders the buttons the other way round, OK first and Cancel after ([Microsoft Learn, Dialog boxes](https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box)).
+Vampire Survivors: STATED, in February 2022 quitting had no confirm, and players on a gamepad reported quitting by accident ([Steam discussions, Vampire Survivors, a quit confirm](https://steamcommunity.com/app/1794680/discussions/0/5287792084470244372/)); STATED, later the game tells the player on quitting that gold and unlocks are kept ([Reddit, r/VampireSurvivors, a first endless run](https://www.reddit.com/r/VampireSurvivors/comments/1w6q7qo/this_is_my_first_endless_run_and_idk_if_theres/); [Reddit, r/VampireSurvivors, quitting without losing](https://www.reddit.com/r/VampireSurvivors/comments/1qe85r2/is_there_a_way_to_quit_the_run_without_losing/)); MEASURED, the truly permanent act, deleting the save, is buried behind seven taps and several pop-ups ([Vampire Survivors Wiki, Options](https://vampire.survivors.wiki/w/Options)). UNKNOWN: the layout and starting focus of its quit notice; no source describes a confirm for Banish.
+Survivor.io: UNKNOWN, as are Halls of Torment and HoloCure.
+Brotato: MEASURED, patch notes: `Made the Ban button apply on release instead of on press.` ([Brotato Wiki, Patch 1.1.2.0](https://brotato.wiki.spellsandguns.com/Patch_1.1.2.0)).
+The reader's lean: a destructive prompt opens with focus on Cancel; Cancel on the left, Confirm on the right; `B` and `Esc` cancel; no hold-to-confirm as the only way. How sure, by the reader: fair; the platform guidance agrees on the safe default, the competitors' layouts are UNKNOWN, and Windows differs on the order.
+{END}

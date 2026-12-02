@@ -1,0 +1,1095 @@
+{
+ "screen": "Run HUD, hud_guide_arrows_off",
+ "screen_id": "UI56",
+ "shape": "computer",
+ "proposals": [
+  "Damage numbers show sample values (18, 22, 96, 164) with a dark shade, big hits in the value size in gold, others in the small size. Why: the plan gives no fixture or size for them (UNKNOWN); P2C-143 (d) takes this as the starting look, tuned at the play test.",
+  "The field under the HUD is a stand-in built from HUD-free pieces of the Round 5 field (art owed: the field). Why: no field without a painted HUD exists; accepted as built by P2C-143 (d).",
+  "The chest's edge marker is the kit's marker.chest laid whole, 30, 26, 39 pt and 56 px high and as wide as the piece's own proportion gives (52, 45, 67.5 pt, 97 px), its point toward the edge, the chest in its body, no arrow. Why: kit order 3.30 paints the plate without the chest; the painted widths (43, 45, 54 pt, 87 px) are not the piece's proportion on three shapes, and a fixed piece is not stretched.",
+  "The elite's and the boss's edge markers stand on a dark backing by code with the tool's guide arrow. Why: no kit entry orders a plate for them (the kit order paints marker.chest only).",
+  "The pins (P2C-141 (e)): the experience bar is a span along the top; the seal, the level plate, the health bar and the slots keep the top left corner; the clock the top's middle; gold, kills and the Pause box the top right corner; a marker the edge it stands on; the stick the bottom. Why: look/RULES.md, Arrangement."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -214.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      568.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      1350.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -214.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      568.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      1350.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -214.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      568.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      1350.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "boss ring (stand-in line; art owed: the field)",
+     "box": [
+      448.0,
+      233.0,
+      1024.0,
+      614.5
+     ],
+     "shape": "ring",
+     "stroke": "rgba(60,40,20,.55)",
+     "stroke_w": 8
+    },
+    {
+     "name": "boss ring line",
+     "box": [
+      451.0,
+      236.0,
+      1018.0,
+      608.5
+     ],
+     "shape": "ring",
+     "stroke": "rgba(214,180,110,.75)",
+     "stroke_w": 2
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      907.0,
+      562.0,
+      106.5,
+      33.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      890.0,
+      472.5,
+      140.0,
+      109.0
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      918.0,
+      585.5,
+      84.0,
+      7.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      919.0,
+      586.5,
+      76.5,
+      5.0
+     ],
+     "fill": "#c8262a"
+    }
+   ]
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    20.0,
+    12.0,
+    1880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.65
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    189.0,
+    53.0,
+    303.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      303.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.941016548463357
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    253.0,
+    53.0,
+    218.0,
+    52.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "112",
+    "max_hp": "120"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    56.0,
+    53.0,
+    176.0,
+    52.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    20.0,
+    43.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    97.0,
+    53.0,
+    114.0,
+    52.0
+   ],
+   "style": "small",
+   "size": 30,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 36
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    39.0,
+    61.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    887.0,
+    44.5,
+    146.5,
+    69.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 55,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "15:00"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    820.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    1044.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    1403.0,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    1424.0,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    1476.0,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "1,118"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    1611.5,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    1632.5,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    1684.5,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "7,989"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    20.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    98.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    95.0,
+    117.5,
+    83.5,
+    82.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    155.5,
+    115.5,
+    27.0,
+    27.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    176.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    254.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    332.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    410.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    20.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    98.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    176.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    254.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    332.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    410.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "boss health bar",
+   "box": [
+    647.5,
+    169.5,
+    625.0,
+    38.0
+   ],
+   "role": "read",
+   "part": "bar.boss.track",
+   "children": [
+    {
+     "name": "boss health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      625.0,
+      38.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.78
+    }
+   ],
+   "pin": "top"
+  },
+  {
+   "name": "phase notch at 0.67",
+   "box": [
+    1054.0,
+    162.5,
+    9.5,
+    52.0
+   ],
+   "part": "bar.boss.notch",
+   "pin": "top"
+  },
+  {
+   "name": "phase notch at 0.33",
+   "box": [
+    856.0,
+    162.5,
+    9.5,
+    52.0
+   ],
+   "part": "bar.boss.notch",
+   "pin": "top"
+  },
+  {
+   "name": "boss name plate",
+   "box": [
+    807.0,
+    116.5,
+    306.0,
+    53.0
+   ],
+   "part": "plate.boss_name",
+   "pin": "top"
+  },
+  {
+   "name": "boss name",
+   "box": [
+    678.0,
+    122.5,
+    564.0,
+    41.0
+   ],
+   "style": "item_name",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.boss.bar_name",
+   "vars": {
+    "boss": "Castellan Vane"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "phase tag pill",
+   "box": [
+    1033.0,
+    213.0,
+    239.5,
+    47.0
+   ],
+   "part": "section.pill",
+   "pin": "top"
+  },
+  {
+   "name": "phase tag",
+   "box": [
+    1063.0,
+    213.0,
+    179.5,
+    47.0
+   ],
+   "style": "heading",
+   "size": 32,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.boss.phase",
+   "vars": {
+    "phase": 1,
+    "phases": 3
+   },
+   "pin": "top"
+  },
+  {
+   "name": "boss edge marker, top",
+   "box": [
+    1438.0,
+    116.0,
+    56.0,
+    56.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "boss marker backing",
+     "box": [
+      0.0,
+      0.0,
+      56.0,
+      56.0
+     ],
+     "fill": "rgba(20,16,12,.82)",
+     "radius": 11.0,
+     "stroke": "rgba(214,180,110,.85)",
+     "stroke_w": 1
+    },
+    {
+     "name": "boss mark",
+     "box": [
+      16.0,
+      28.5,
+      24.5,
+      24.5
+     ],
+     "part": "icon.boss_skull"
+    },
+    {
+     "name": "boss guide arrow",
+     "box": [
+      18.0,
+      4.0,
+      19.5,
+      19.5
+     ],
+     "icon": "icon.guide_arrow",
+     "icon_h": 19.5
+    }
+   ],
+   "pin": "top"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1825.0,
+    61.0,
+    76.0,
+    76.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 38.0,
+   "pin": "top_right"
+  }
+ ],
+ "over_field": true
+}

@@ -1,0 +1,8 @@
+A later FINAL line of /root/store_layout_writer, taken 8:40 AM MT, Wed Dec 2 (clock read). The mail as received: `in_store_839am.txt`. His earlier line: `finals/store_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. Store layout writer, 8:39 AM MT, Wed Dec 2 (clock read). One file changed: `out/buy_confirm/look/RULES.md` 265a7b1d. Buy item 4's cure quoted `Bought once.` then `Charges reset for each new run.` as two lines; the final table (cac3bced, row 24, room 323) lays `Charges reset` over `for each new run.`, and the cure now takes the table's lines fo
+The owed files as they stand on the disk, each md5 stated by the writer:
+f831d91ac60f5204ba5c5813e8412b53 out/store/look/RULES.md (given in full in this mail)
+265a7b1db847acb2f1a1dc466361a066 out/buy_confirm/look/RULES.md (given in full in this mail)
+8fb84bc79070e5e25a7c367f952e8da8 close/row.md (given in full in this mail)
+e0401c2839156a3fb977787fd421dbeb close/edits.json (given in full in this mail)
+65c810490628504d86b4753f6c67c318 close/READING.md (given in full in this mail)

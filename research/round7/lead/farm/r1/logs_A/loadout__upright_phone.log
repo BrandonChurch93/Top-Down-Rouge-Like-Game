@@ -1,0 +1,155 @@
+6 layout file(s) in layouts/loadout/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  save_a_upright_phone_t150  1179x2556 px  18 controls, 22 texts, 36 checks, 24 notes, 4.77 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.06 to 1 against the ground under it (the icon's opaque pixels as drawn: median #836d61; the ground under them: #776a63); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 18 kit parts used, 17 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  locked_mount_focus_upright_phone_t150  1179x2556 px  18 controls, 22 texts, 36 checks, 24 notes, 4.3 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.06 to 1 against the ground under it (the icon's opaque pixels as drawn: median #836d61; the ground under them: #776a63); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 18 kit parts used, 17 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  save_b_found_upright_phone_t150  1179x2556 px  20 controls, 27 texts, 25 checks, 35 notes, 4.62 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 285 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  note of the layout: tile found Pyre Nova: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: OUTFITTER: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Destrier: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Giant Boar: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount War Wolf: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Aurochs: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Sabre Cat: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount War Bear: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Wingless Drake: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount White Hart: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Gryphon: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 49% of it is cut off by its list; it is measured whole and its touch rectangle is the part in view
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 6 of its 6 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 19 kit parts used, 18 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, button.small.gold, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  upright_second_picker_upright_phone_t150  1179x2556 px  18 controls, 22 texts, 38 checks, 23 notes, 4.54 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.02 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #7a6d64); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: OUTFITTER: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 18 kit parts used, 17 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  picker_scrolled_upright_phone_t150  1179x2556 px  18 controls, 22 texts, 36 checks, 24 notes, 4.66 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.06 to 1 against the ground under it (the icon's opaque pixels as drawn: median #836d61; the ground under them: #776a63); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 18 kit parts used, 17 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  focus_ride_out_upright_phone_t150  1179x2556 px  18 controls, 26 texts, 36 checks, 24 notes, 4.8 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 124 pt long at this height and this use needs 328 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 150 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 224 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 271 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (339 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.02 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #7a6d64); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 20 kit parts used, 17 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art, well.art.chosen, well.art.locked
+PASS: loadout, 6 picture(s) in out/loadout/, tool exit 0, 29 s

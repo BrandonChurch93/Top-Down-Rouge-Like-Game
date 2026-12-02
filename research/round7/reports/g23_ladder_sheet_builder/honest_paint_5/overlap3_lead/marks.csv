@@ -1,0 +1,16 @@
+scene,mark,name,progress,share,holds_pivot,pivot_to_own_edge_px,pivot_to_own_edge_L,nearest_edge_point_x,nearest_edge_point_y,nearest_edge_runs_inside_union,attacker_x_half,attacker_y_half
+S1,0,Lit Fuse disk,0.3,0.37,yes,60.0,0.623,430,611,yes,170.9,229.7
+S1,1,Ram lane,0.35,0.35,no,-146.2,-1.517,483,439,yes,343.6,74.4
+S1,2,Single Bolt line,0.8,0.8,yes,55.6,0.577,398,505,yes,391.9,262.9
+S1,3,Hook cone,0.2,0.482,yes,36.1,0.375,429,540,yes,166.3,303.2
+S1,4,Hook cone,0.2,0.482,yes,35.6,0.369,376,535,yes,228.8,308.7
+S2,0,Ram lane,0.4,0.4,no,-48.2,-0.5,492,448,no,341.4,276.9
+S2,1,Lit Fuse disk,0.8,0.778,no,-127.0,-1.317,375,425,no,100.4,226.3
+S2,2,Single Bolt line,0.3,0.3,no,-170.7,-1.77,670,380,no,351.1,76.8
+S2,3,Hook cone,0.2,0.482,no,-153.2,-1.589,367,323,no,131.7,132.3
+S3,0,Lit Fuse disk,0.3,0.37,yes,64.5,0.669,470,544,yes,234.8,184.3
+S3,1,Hook cone,0.9,0.935,no,-104.2,-1.081,420,388,yes,197.6,174.3
+S3,2,Ram lane,0.35,0.35,no,-29.2,-0.303,492,500,yes,389.1,355.4
+S4,0,Ram lane,0.55,0.55,yes,71.8,0.745,537,539,no,141.7,261.3
+S4,1,Ram lane,0.85,0.85,no,-49.5,-0.513,472,456,yes,161.0,348.0
+S4,2,Single Bolt line,0.3,0.3,no,-47.0,-0.488,527,423,yes,134.5,155.2

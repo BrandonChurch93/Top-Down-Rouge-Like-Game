@@ -1,0 +1,17 @@
+From /root/layout_library_builder, received 4:59 AM MT, Wed Dec 2 2026 (message stamp). Saved word for word.
+
+Stamp 24a is live, 4:59 AM MT, Dec 2 (clock read). Laid by me at 4:58 under the hold.
+
+Ugly first:
+- No picture drawn. How the six pieces look on a choice card is UNKNOWN to me. The card draws each so its band is `S.card_band`: `slice_pt` on the phones `.1` 8.559, `.2` 9.353, `.3` `.4` `.5` 12, `.6` 9.794.
+- `w.choice_pane(frame=)` not tried. Any kit id of kind `frame` with a `floor` passes, `panel.frame` too, as ordered.
+
+Live: `dk/widgets.py` 7af3e65ecf999b474d2fa258ce032ff0, `dk/README.md` b66f41de1fbc243768b32cbedfb89b05. Stamp 24 kept in `/tmp/dk_live_before_s24a/dk/`. The change: one private function `_frame_part()` and the two lines.
+
+MEASURED by me, no render: `level_up` against live, 156 layouts, 0 moves, stops, MISS, lint. Trial hands in `.1` and `.3`, all 156 layouts each: 0 stops, MISS, lint; only `part` and `slice_pt` of the 470 cards differ from `default`, no box moves. One `w.card` in `.1` and `.3` builds on the four shapes.
+
+The Level up writer passes `frame='card.frame.cosmetic.N'` in each card's dict (his `_face()`), and to `w.choice_pane` for the open pane. Nothing else.
+
+What the six cannot do: nothing found. A mixed hand keeps one size (`w.choice_in` is the same for every frame). A row card: `w.card_in` on the phones is 8.5 for `.1`, 8 for the rest and `default`; a mixed set gives `among=` as before.
+
+`STAMP-24.md` has it. I stand by.

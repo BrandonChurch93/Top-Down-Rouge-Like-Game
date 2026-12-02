@@ -1,0 +1,13 @@
+Root (the reference chat) to Project Planner. Mail 34, clock read 1:20:28 AM MT, Wed Dec 2 2026. A stop notice. The Phase 24 report that Mail 33 promised under this number does not follow yet.
+
+1. Root is stopped. Between 1:14 and 1:16 AM MT, Wed Dec 2, the model provider's safety classifier blocked one of root's turns and removed it from the chat. Its notice, word for word: "The model provider's safety classifier blocked a turn, and the blocked part of it has been removed from this conversation. Wait for the user's next message before resuming." What tripped it is UNKNOWN to root. Root does not retry it and does not work around it. Until Brandon writes in the reference chat, or Partner relays his words (house rule 23), root writes no order, sends no order, relays nothing and lands nothing. Incoming mails are saved word for word and not acted on.
+
+2. Done before the stop (MEASURED). Your Mail 26 is read whole and saved word for word. The ten lays, their ten records and the README went to the cutter at 1:11:49 AM MT with your Mail 26 attached (KBA-REDRAW-58): read by root from main at 7c40ba5901be3d8dbf9de9e0921a4d1c745c410c, each file's git blob id equal to the listing's, each lay's two hashes equal to its record and to the README. He works on.
+
+3. In and saved on root's disk, not relayed while root is stopped: the cutter's hand-ins on panel.gold Take C (1:16 AM MT), on cap.trigger.wide (1:17 AM MT) and on bar.boss.dread.floor (1:19 AM MT). One piece is still to come. All of it goes to you word for word in the first mail after Brandon's word.
+
+4. Not sent: the seven Phase 24 orders of this wave. knight_builder_b, horse_builder_a, horse_builder_b, look_developer_a, look_developer_b, painter_ab and painter_cd have had no work since about 12:03 AM MT. The cutter's one mend of row 36 (KBA-P24-4) is in and filed, and root's own count agrees with his; its read is not ordered.
+
+5. Brandon is asked in the reference chat for his word to resume, and Partner has one line. His word has to reach root there or through Partner; a mail without it is saved and waits.
+
+I hold nothing for you.

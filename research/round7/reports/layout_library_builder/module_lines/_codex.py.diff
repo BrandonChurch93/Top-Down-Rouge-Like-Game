@@ -1,0 +1,15 @@
+--- /home/user/workspace/dk_compose/screens/_codex.py	2026-12-01 14:38:35.806636021 +0000
++++ screens/_codex.py	2026-12-01 18:04:59.554636021 +0000
+@@ -120,8 +120,10 @@
+     pg = S.page; row = None if S.is_upright else header_row(S, wallet)
+     if row is None:
+         head = scr.add(chrome.header(S, K('menu.codex.title'), coins=wallet, lap=True))      # P2-44 (`store 2`): the seal laps above the page's top
+-        tabs_box, room = head.body.cut_top(w.tabs_h(S, TABS, head.body.w), S.gap)
+-        scr.add(w.tabs(S, tabs_box, TABS, selected=tab, focus=tab if focus_tab else None))
++        # THE KIT SWITCH (the library builder's proof in /tmp/dkx, for the Codex writer): rows=2. P2C-135 (a): a tab's word
++        # stands between its rivets, and three tabs in 361 pt do not hold so in one row
++        tabs_box, room = head.body.cut_top(w.tabs_h(S, TABS, head.body.w, rows=2), S.gap)
++        scr.add(w.tabs(S, tabs_box, TABS, selected=tab, focus=tab if focus_tab else None, rows=2))
+         return scr, room
+     hw, rest, ww = row
+     head = scr.add(chrome.header(S, K('menu.codex.title'), within=Box(pg.x, pg.y, hw, pg.h)))

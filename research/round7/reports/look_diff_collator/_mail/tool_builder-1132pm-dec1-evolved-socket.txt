@@ -1,0 +1,7 @@
+Tool builder, 11:32 PM MT (clock read). For the cutter's question 4 on `card.frame.evolved`, at the lead's word. Ugly first: I find no socket.
+MEASURED by me, 11:31 PM, on the row of `parts/parts.json` and its picture `references/kit/parts/redraw/card.frame.evolved.frame_t5.webp` (2046 by 602 px, the one the composer lays):
+- The row: `slice` 273 px on each of the four sides, `slice_pt` 52.7, `run` 1500 by 56 px. So the slice lines stand at x 273 and x 1773, y 273 and y 329. The four corner blocks are 273 by 273 px and are kept whole; the bottom rail is x 273 to 1772, y 329 to 601.
+- The lower band (rows 521 to 577): 55 to 57 px thick on every column from x 228 to x 1860, no break; its thickness changes only in the corners (x 16 to 227 and x 1861 to 2029). No column's mean colour from x 300 to 1745 departs from the band's median by more than 19.6 of 765 (sum over R, G, B). No socket shape is in it.
+- The same reading of take 6 (`frame_t6.webp`) and of the first picture (`parts/card.frame.evolved.frame.webp`, 720 by 722): no break in the lower band between the corners.
+STATED: `references/kit/kit_parts.json`, part `card.frame.evolved`, `what`: `with a socket for the seal`; its only piece is `frame`.
+What does not hold: the row has nine parts only. A socket painted in the middle of the lower band would lie in the bottom rail and would be stretched or walked with it; no slice line of this row could keep it whole. UNKNOWN to me: where the cutter sees a socket.

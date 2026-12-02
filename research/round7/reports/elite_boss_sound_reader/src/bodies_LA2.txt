@@ -1,0 +1,57 @@
+@LA2:38
+T:B1|-|Thick living roots tear out of forest soil, a slow wet ripping of fibres with dirt falling, low and close.|1.0
+T:B1|-|Huge wooden claws rake across earth and root, three dry scraping furrows, rough and low.|0.8
+I:B2|-|Two heavy timbers strike the ground together, a doubled deep wooden boom with bark cracking, short earthy tail.|1.2
+I:B3|ground_rumble|A low ground rumble rolls outward through root and soil, dull and wide, fading into settling earth.|1.4
+S:wall stun|-|A thick thorn hedge creaks and bends under a heavy body, strained green wood and snapping twigs.|1.0
+O:Crossed Graft|-|A hollow tree trunk goes quiet, a soft falling hush of air through dry wood, like a held breath let go.|1.5
+@LA2:64
+T:M1|-|A thick vine bowstring hauled back, slow fibrous creak of green wood and stretched plant fibre, rising, held.|0.9
+P:M1|-|A fan of long thorns leaves a bow, a sharp dry hiss of many thin shafts through air, gone at once.|0.6
+T:M3|caltrop|A handful of dry spiked burrs scattered on forest floor, a light woody clatter over leaves that settles fast.|0.8
+T:Thorn Stakes|-|A tall wooden stake stretched and driven in on a vine, a creaking strain and a dull knock into soil.|1.0
+S:Thorn Stakes|-|A taut vine snaps under tension, one sharp whip crack with a springy recoil and a rustle of leaves.|0.6
+X:M4|-|Two bow limbs clap shut together, a doubled wooden crack with twin string thrums and a heavy thorn hiss.|0.7
+@LA2:91
+T:Bo1|-|A swollen fungus bulb hisses as it fills, a thin rising leak of air through wet skin, close and soft.|1.0
+T:Bo1|-|A soft heavy thing thrown underarm, a damp fleshy swish with a faint rustle of cap gills.|0.4
+I:Bo1|-|A fat puffball lands on forest floor, one soft dull thump with a squelch, no crack.|0.5
+I:Bo1|-|A mushroom cap pops open, a short hollow burst like a dry seed pod, with a puff of fine dust.|0.7
+L:cloud|-|A spore cloud spreads and hangs, a soft breathy sigh of settling dust, quiet, made to loop.|3.0
+O:opening|-|A large fungus sack deflates, a long sagging leathery wheeze of air, sinking in pitch to nothing.|1.5
+@LA2:118
+T:S1|-|Soft heavy owl wingbeats fading upward into silence, muffled feathery thumps that thin out and stop.|1.2
+P:S1|-|A great owl dives nearly silent, a thin knife-edge slice of air passing fast, cold and narrow.|0.9
+I:S2|-|A dropped log splits on landing, a deep wooden crack torn down the grain with bark shards falling.|1.0
+T:S3|-|A huge owl shrieks, a harsh rising screech with a hollow woody ring, echoing once among trees.|1.2
+T:Bare-Wing Volley|-|Stiff quills rattle as a wing is bared, a dry bony shiver of many feather shafts, quick and brittle.|0.8
+O:perch|-|Big talons settle on bark, a few slow woody clicks and a creak as the grip tightens.|0.8
+@LA2:145
+T:W1|-|A wolf skull clacked on a staff, two hollow dry bone knocks, close and sharp.|0.6
+H:W1|-|One long hunting howl from a large she-wolf throat, low then climbing, carried through trees.|1.6
+T:W2|-|Short barks given like orders, four clipped harsh wolf barks in an even count, dry and near.|1.0
+T:W3|-|A long iron hook rasped along a staff, a slow rough scrape of metal on wood, low and gritty.|0.6
+X:W4|-|Six muffled beats like a funeral procession drum under cloth, slow and soft, each a dull hide thud.|1.8
+@LA2:173
+M:run|-|Quick light deer hoofbeats on forest earth, crisp double taps on soil and root, steady, made to loop.|2.0
+I:R1|caltrop|Dry seed pods scattered on the ground, a brittle papery rattle that skitters and stops.|0.8
+T:R2|-|A flint ticked twice against bone, two small hard clicks with a faint spark crackle.|0.4
+T:R3|-|Antlers strain against a weight, a tight creak of bone and sinew, rising in pitch, held.|0.8
+X:R4|-|Leather straps of a carried shrine pull tight and swing, a creaking leather stretch with small candle holders knocking.|0.9
+D:death|-|A bone and gold shrine chest drops from a stag's crown, one heavy wooden thump with a muffled rattle inside.|1.6
+@LA2:192
+I:Hook|-|Root claws rake in a short hooking arc, a dry woody swipe with fibres catching, low and close.|0.5
+T:rest|-|Dry ribs of root and bone grate against each other, a slow hollow scraping creak, close.|0.8
+I:G1|-|Root groans answering from far off under the soil, several slow low creaks from outside a hedge, distant.|1.2
+T:G1|-|Sap hisses out of split wood, a thin wet sizzle rising briefly, close and quiet.|0.8
+O:rest|-|A light creak of a snagged branch pulling free, short and dry.|0.5
+@LA2:201
+T:G2|-|Large claws rasp on packed dirt as a wolf sets its feet, two rough gritty scratches.|0.6
+T:G2|-|One short howl squeezed tight in a huge wolf throat, low, rising, cut off hard.|0.8
+T:G2|pant3|Three sharp huffs of a huge wolf, rough and rhythmic, each shorter than the last.|1.0
+I:G2|-|A huge wolf skids to a stop in loose dirt, a spray of soil and a scrape of claws.|0.5
+@LA2:210
+M:walk|-|Thick bark grinds as a tree-bodied giant moves, slow woody groans with small cracks, made to loop.|2.0
+T:G4|-|Many small mushroom caps on a wooden body rustle together, a soft dry papery shiver.|0.7
+I:Shield Shove|-|A thick root swung backhand, a low woody whoosh ending in a blunt bark-on-earth knock.|0.6
+I:G4|-|A buried stone slab struck from above, a deep muffled thud under soil with a short earthy rumble.|1.2

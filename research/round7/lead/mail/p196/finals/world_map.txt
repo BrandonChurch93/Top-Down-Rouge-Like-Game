@@ -1,0 +1,7 @@
+FINAL. World map, 8:12 AM MT, Wed Dec 2 (clock read). Rule 72 of `RULES.md` brought to the lead's words of 8:10 AM MT (three words keep the pairing, balance from four words, lore, a task's count, a name of two words); the lead's word of 7:28 AM MT written in `RULES.md` section 4 and `READING.md` (b) 17. `SENTENCES-r4.tsv` holds no line of the World map (MEASURED by him). The row did not change.
+`look/RULES.md` (world_map) cadcadd81ed439dff63104d0189baf32
+`close/row.md` a10d7f1a9bafb99728cd1cdd859078af
+`close/edits.json` 7ffd667b947470c61fbfafa3fc96a992
+`close/READING.md` 41db11ad0611be62bb5a0327b3816a99
+(`look/DIFF.md` a03c3d8ecca2a76cb280bfd5fa08557c: its clock line alone moved.)
+Known items: World map 0 (`None.`).

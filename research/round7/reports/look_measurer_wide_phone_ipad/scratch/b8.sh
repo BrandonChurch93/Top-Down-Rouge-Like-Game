@@ -1,0 +1,2 @@
+nice python3 scratch/m.py ipad UI66-2 m2_c @collect:560,805,940,900:2 @redraw:288,818,558,895:2 @coinpill:958,805,1150,870:2 @card:240,305,480,615:1 @namepill:262,465,460,512:2 @lines:285,530,445,590:2
+nice python3 scratch/m.py ipad UI66-2 m5_c @title:590,140,1020,255:2 @seal:740,40,870,135:2 @stat:470,255,690,345:2 @goldhead:540,355,740,405:2 @dmghead:850,355,1115,400:2 @goldrows:485,412,800,490:2 @total:485,600,800,668:2 @retry:462,700,712,795:2 @upgrades:715,708,930,782:2 @mainmenu:938,708,1145,782:2 @helper:715,785,940,810:2 @dmgrow:832,408,1135,450:2

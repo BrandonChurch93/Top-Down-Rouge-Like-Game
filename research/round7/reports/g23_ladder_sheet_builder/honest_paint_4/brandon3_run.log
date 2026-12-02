@@ -1,0 +1,216 @@
+BRANDON 3 {
+ "cone": {
+  "old": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": -30.505,
+   "paint_clipped_px": 0,
+   "paint_px_in_cell": 2564
+  },
+  "grown": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": 14.495,
+   "paint_clipped_px": 0,
+   "paint_px_in_cell": 18923
+  },
+  "middle_420_px_differing_from_boardA2": [
+   0,
+   0
+  ],
+  "narrow_cell_by_these_steps_equals_boardA2": [
+   true,
+   true
+  ],
+  "paint_px_in_420_cell": [
+   2564,
+   18923
+  ]
+ },
+ "lane": {
+  "old": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": -30.505,
+   "paint_clipped_px": 0,
+   "paint_px_in_cell": 22940
+  },
+  "grown": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": 14.495,
+   "paint_clipped_px": 0,
+   "paint_px_in_cell": 63908
+  },
+  "middle_420_px_differing_from_boardA2": [
+   0,
+   0
+  ],
+  "narrow_cell_by_these_steps_equals_boardA2": [
+   true,
+   true
+  ],
+  "paint_px_in_420_cell": [
+   22940,
+   63908
+  ]
+ },
+ "bolt": {
+  "cross_span_px": [
+   13,
+   13
+  ],
+  "cross_centre": [
+   79,
+   154
+  ],
+  "thin_mark_rows_at_cross": [
+   143,
+   164
+  ],
+  "thin_mark_first_col": 68,
+  "thin_mark_px_from_its_end_to_the_cross_centre": 210,
+  "of_which_not_under_the_cross": 151,
+  "old_cross_span_px": [
+   21,
+   21
+  ],
+  "same_steps_with_old_cross_give_v2_cell": true,
+  "old": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": -30.505,
+   "shooter_x": 79.0,
+   "shooter_y": 154.0,
+   "paint_clipped_px": 0
+  },
+  "new": {
+   "depth_vs_card_edge_px": -30.505,
+   "depth_vs_painted_edge_px": 14.495,
+   "shooter_x": 79.0,
+   "shooter_y": 154.0,
+   "paint_clipped_px": 0
+  }
+ },
+ "way_out": {
+  "lanes_moved_right_px": 40,
+  "same_steps_give_boardD_cells": [
+   true,
+   true
+  ],
+  "cells": [
+   {
+    "G": 1.25,
+    "gap_px": 120,
+    "gap_L": 1.245,
+    "strip_px": 30,
+    "strip_L": 0.311,
+    "axis_y": 301.5,
+    "mouth_cards_x": 225.5,
+    "mouth_paint_x": 181,
+    "rider_rows": [
+     256,
+     346
+    ],
+    "rider_cols": [
+     40,
+     172
+    ],
+    "rider_middle_row_off_axis_px": -0.5,
+    "lance_px": 261,
+    "lance_rows": [
+     281,
+     289
+    ],
+    "lance_tip_x": 172,
+    "lance_tip_before_paint_mouth_px": 8,
+    "lance_clear_of_paint_px": 20.4,
+    "rider_clear_of_paint_px": 20.4,
+    "rider_and_shadow_clear_of_paint_px": 20.4,
+    "pivot": [
+     105.17,
+     342.0
+    ],
+    "pivot_below_axis_px": 40.5,
+    "pivot_outside_paint_px": 76.4,
+    "pivot_hurt_by_rule": false,
+    "paint_clipped_px": 0,
+    "rider_clipped_px": 0
+   },
+   {
+    "G": 2.1,
+    "gap_px": 202,
+    "gap_L": 2.095,
+    "strip_px": 112,
+    "strip_L": 1.162,
+    "axis_y": 301.5,
+    "mouth_cards_x": 225.5,
+    "mouth_paint_x": 181,
+    "rider_rows": [
+     256,
+     346
+    ],
+    "rider_cols": [
+     40,
+     172
+    ],
+    "rider_middle_row_off_axis_px": -0.5,
+    "lance_px": 261,
+    "lance_rows": [
+     281,
+     289
+    ],
+    "lance_tip_x": 172,
+    "lance_tip_before_paint_mouth_px": 8,
+    "lance_clear_of_paint_px": 50.6,
+    "rider_clear_of_paint_px": 50.6,
+    "rider_and_shadow_clear_of_paint_px": 50.6,
+    "pivot": [
+     105.17,
+     342.0
+    ],
+    "pivot_below_axis_px": 40.5,
+    "pivot_outside_paint_px": 89.4,
+    "pivot_hurt_by_rule": false,
+    "paint_clipped_px": 0,
+    "rider_clipped_px": 0
+   }
+  ],
+  "must_fail_old_place_rider_clear_px": -1.0
+ },
+ "size_px": [
+  1318,
+  1802
+ ],
+ "cell_px": [
+  640,
+  340
+ ],
+ "way_cell_px": [
+  640,
+  500
+ ],
+ "left_edges_x": [
+  14,
+  664
+ ],
+ "cell_rows_y": [
+  114,
+  464,
+  814
+ ],
+ "way_cells_y": 1286,
+ "caption_y": 60,
+ "way_rows_cut": [
+  50,
+  550
+ ],
+ "words": [
+  "Dusk Knight: where the rider is hurt",
+  "Painted at the plan's size.",
+  "He is hurt standing here, clear of the mark.",
+  "Painted at the honest size.",
+  "He is hurt standing here, on its edge.",
+  "Same attack, same reach, same rule. Only the paint on the floor changes.",
+  "Before: the tightest way out the plan allowed (1.25 L).",
+  "At this width none of 5 fresh readers saw a way through.",
+  "Now: the tightest way out allowed (2.1 L).",
+  "At this width all 5 saw it."
+ ]
+}
+B3 exit 0

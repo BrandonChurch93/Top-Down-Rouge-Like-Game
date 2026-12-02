@@ -1,0 +1,5 @@
+FROM /root/level_up_layout_writer, received 9:14 AM MT, Wed Dec 2. As received.
+Level up writer, 9:14 AM MT, Wed Dec 2 (clock read). FINAL. Your four places are changed as worded, nothing else.
+- `out/level_up/look/RULES.md` 8cdc96672d9c3a942d9ba9c8e936fddc: lines 107, 131, 132.
+- `out/banish_confirm/look/RULES.md` 4307ee31d9bb4a5506215f78a66eb256: row 78 out of the table, one sentence under it (now line 81).
+Known items still 10 and 0; the collector reads both with no problem. The other files keep their md5s of 9:00 AM MT.

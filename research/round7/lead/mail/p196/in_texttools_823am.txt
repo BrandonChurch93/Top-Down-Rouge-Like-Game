@@ -1,0 +1,17 @@
+FROM /root/text_tools_builder, received 8:23 AM MT, Wed Dec 2 (his clock read in the mail).
+
+Text tools builder, 8:23 AM MT, Dec 2 (clock read). The run is whole. MEASURED by me on round 4's layouts.
+
+Ugly: 2 `sentence` rows still end a line on a little word, by the even break's own trials (`Uses Horn of the`, `Shoots the`); 4 more are `carry on`, joined. The 11 `icon beside` rows stay: the breaker's whole lines; their ways not tried by hand.
+
+1. Lines changed in 349 of 407 rows: level_up 52, evolve_fuse_choice 45, teach_captions 36, refund_confirm 24, store 23, codex_armoury 20, evolution 20, land_rules 18, buy_confirm 17, import_save 12, leave_prompt 12, outfitter 11, stable 9, 11 other modules 50. Cost changed: 0.
+2. Lines 1 to 478 keep their numbers; `icon beside` 528 to 667.
+3. (b) PROPOSAL: the 7:50 rule binds `Couched damage`; 49 rows added, 479 to 527; 22 texts do not hold.
+
+Cases: `Open Settings from` / `the main menu.`; `Remove an item` / `for this run.`; `Beat each of the 8` / `lords without a revive.`
+
+NO-BREAK.md fa99dc2200da48906567c2ed38e14a04
+SENTENCES-r4.tsv 942c06050089db1dd1082653203b3eca
+SENTENCES-r4.md d623507931f49dfe3bd642765d1f3156
+KNOWN-WORDS.md 939296c3c1a2a64b1e5d5822098fe577
+close/edits.json 6bbd798142ed2a4d101fc67a70d9da88

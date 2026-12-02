@@ -1,0 +1,268 @@
+{
+ "about": "Rulings a row writes whole, letter for letter (late/whole.py lays them; rows_check.py compares them). form: a change of form a table's cell asks, [the ruling's letters, the row's letters, why]. kept: words a row's form refuses that stay as the ruling has them. changed: a point a later ruling changed where it stands, point -> the rulings that changed it (the words are in a later step file). quotes: Brandon's own words, which stay in quotation marks (the lead's mail of 9:40 AM MT, Dec 2). completed: a point a later ruling of the same row completes or amends without taking a word of it, point -> those rulings; the point stands letter for letter and a sentence after it names the later ruling's point (the last pass, P2C-194).",
+ "wholes": [
+  {
+   "ruling": 186,
+   "row": "LR511",
+   "point": 15,
+   "step": "a10-LR511-P2C-186-whole.step",
+   "before": "What is live since the kit switch, on Dec 1, 2026.",
+   "form": [],
+   "kept": [],
+   "changed": {
+    "b": [
+     190,
+     193,
+     194
+    ],
+    "e": [
+     192
+    ],
+    "f": [
+     190,
+     191
+    ],
+    "g": [
+     190
+    ]
+   }
+  },
+  {
+   "ruling": 188,
+   "row": "LR511",
+   "point": 16,
+   "step": "a20-LR511-P2C-188-whole.step",
+   "before": "What is live since the kit switch, on Dec 1, 2026.",
+   "form": [],
+   "kept": [],
+   "changed": {
+    "b": [
+     192,
+     193
+    ],
+    "c": [
+     192
+    ],
+    "d": [
+     192
+    ]
+   }
+  },
+  {
+   "ruling": 193,
+   "row": "LR511",
+   "point": 17,
+   "step": "a30-LR511-P2C-193-whole.step",
+   "before": "What is live since the kit switch, on Dec 1, 2026.",
+   "form": [
+    [
+     "`dk_compose",
+     "`research/round7/compose",
+     "a path on this machine; the repo path of the same folder"
+    ],
+    [
+     "`dk_decisions/round7/layout_library_builder/WHOLE-23.md`",
+     "`research/round7/reports/layout_library_builder/WHOLE-23.md`",
+     "a path on this machine; the repo path of the same file"
+    ],
+    [
+     "what the three numbers of `fit-all 0 | 5 | 14` count",
+     "what the three numbers of `fit-all`, 0, 5 and 14 with an upright bar between them, count",
+     "a cell holds no upright bar"
+    ],
+    [
+     "The text tools' line for `fit-all 0 | 5 | 14`, UNKNOWN in (ag),",
+     "The text tools' line for `fit-all`, 0, 5 and 14 with an upright bar between them, UNKNOWN in (ag),",
+     "a cell holds no upright bar"
+    ],
+    [
+     "dated 2026-09-01, https://www.unicode.org/reports/tr14/; read again",
+     "dated 2026-09-01, [unicode.org/reports/tr14](https://www.unicode.org/reports/tr14/); read again",
+     "a row holds no bare address"
+    ]
+   ],
+   "kept": [
+    "`git -C /home/user/workspace/tdr_r6 show 'origin/main:<path>'`",
+    "`/tmp/dk_slots/hold`"
+   ],
+   "changed": {
+    "x": [
+     194
+    ],
+    "aa": [
+     194
+    ],
+    "ad": [
+     194
+    ],
+    "af": [
+     194
+    ],
+    "ar": [
+     194
+    ],
+    "bh": [
+     194
+    ],
+    "bj": [
+     194
+    ]
+   },
+   "completed": {
+    "ac": [
+     194
+    ],
+    "ag": [
+     194
+    ],
+    "ay": [
+     194
+    ],
+    "bf": [
+     194
+    ],
+    "bg": [
+     194
+    ],
+    "bi": [
+     194
+    ],
+    "bk": [
+     194
+    ]
+   }
+  },
+  {
+   "ruling": 187,
+   "row": "LR512",
+   "point": 10,
+   "step": "a40-LR512-P2C-187-whole.step",
+   "before": "P2C-137 (b) (LR511 (13)(b), 10:55 AM): the first two notes that follow, which complete (4)(g), stand.",
+   "form": [],
+   "kept": [],
+   "changed": {
+    "c": [
+     189,
+     192
+    ]
+   }
+  },
+  {
+   "ruling": 194,
+   "row": "LR511",
+   "point": 18,
+   "step": "b10-LR511-P2C-194-whole.step",
+   "before": "What is live since the kit switch, on Dec 1, 2026.",
+   "form": [
+    [
+     "`dk_compose/",
+     "`research/round7/compose/",
+     "the folder by its repo path, as in (17)"
+    ],
+    [
+     "`dk_compose`",
+     "`research/round7/compose`",
+     "the folder by its repo path, as in (17)"
+    ],
+    [
+     "`- KNOWN | <picture> | <place on it> | <what is wrong> | <the cure in words> | <the ruling that names it, or none>`",
+     "`- KNOWN`, `<picture>`, `<place on it>`, `<what is wrong>`, `<the cure in words>` and `<the ruling that names it, or none>`, with an upright bar between each two",
+     "a cell holds no upright bar"
+    ],
+    [
+     "`- KNOWN | <picture> | <place> | <what is wrong> | <cure in words> | <ruling or none>`",
+     "`- KNOWN`, `<picture>`, `<place>`, `<what is wrong>`, `<cure in words>` and `<ruling or none>`, with an upright bar between each two",
+     "a cell holds no upright bar"
+    ],
+    [
+     "Five fields after `- KNOWN`, no `|` inside a field.",
+     "Five fields after `- KNOWN`, no upright bar inside a field.",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(29 | 39 | 51)",
+     "(29, 39 and 51, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(7 | 13 | 17)",
+     "(7, 13 and 17, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(22 | 26 | 34)",
+     "(22, 26 and 34, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(8 | 1 | 13)",
+     "(8, 1 and 13, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(10 | 19 | 7)",
+     "(10, 19 and 7, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "(4 | 6 | 14)",
+     "(4, 6 and 14, an upright bar between them)",
+     "a cell holds no upright bar"
+    ],
+    [
+     "`, https://developer.apple.com/app-store/marketing/guidelines/ , fetched by me",
+     "`, [Apple's App Store marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/), fetched by me",
+     "a row holds no bare address"
+    ]
+   ],
+   "kept": [
+    "`--compose /home/user/workspace/dk_compose`",
+    "`--layouts /tmp/dk_integrate/research/round7/compose/layouts`",
+    "`--split /home/user/workspace/dk_decisions/round7/lead/farm/r4/split.json`",
+    "`/home/user/workspace/dk_compose/k-measure/`",
+    "`/home/user/workspace/dk_compose/out/<screen>/look/RULES.md`",
+    "`/home/user/workspace/dk_compose_release/compose/`",
+    "`/home/user/workspace/tdr_r6/references/drafts/round-7/kit/proofs/`",
+    "`/home/user/workspace/tdr_r6/references/kit/parts/redraw/`",
+    "`/tmp/compose_tool_builder/r5/dkb/proof/`",
+    "`/tmp/compose_tool_builder/r6/R6-SCRATCH.md`",
+    "`/tmp/compose_tool_builder/r6/lays4/`",
+    "`/tmp/compose_tool_builder/r6a/`",
+    "`/tmp/dk_integrate/research/round7/compose/gallery/`",
+    "`/tmp/dk_integrate/research/round7/compose/layouts/`",
+    "`/tmp/dk_integrate/research/round7/compose/layouts`",
+    "`/tmp/dk_integrate/research/round7/compose/look/`",
+    "`/tmp/dk_integrate`",
+    "`/tmp/dk_live_before_s24/`",
+    "`/tmp/dk_live_before_s24a/dk/`",
+    "`/tmp/dk_live_before_s24b/dk/`",
+    "`/tmp/gallery_builder/`",
+    "`/tmp/gallery_builder/by_piece_trial/`",
+    "`/tmp/layout_library_builder/doc/24b.diff`",
+    "`/tmp/layout_library_builder/kq28/W/pause/pause_stats__sideways_phone__1.5.W.json`",
+    "`/tmp/lead_look/B/keep/`",
+    "`/tmp/lead_look/B/keep/def_sp125_cmp.jpg`",
+    "`/tmp/lead_look/B/keep/out_cmp.jpg`",
+    "`/tmp/lead_look/B/keep/pause_cmp.jpg`",
+    "`/tmp/lead_look/B/keep/set_gd_cmp.jpg`",
+    "`/tmp/lead_view/r4/mk_shared.py`",
+    "`/tmp/lead_view/r4/mk_sheets.py`",
+    "`/tmp/lead_view/r4/sheets/`",
+    "`/tmp/lead_view/r4/sheets/chest_miss_ipad100.jpg`",
+    "`/tmp/lead_view/r4/sheets/set_packs_restore_side150.jpg`",
+    "`/tmp/text_tools_builder/copy/game-plan/GAME-PLAN-text.md`",
+    "`/tmp/text_tools_builder/nb/dk/`",
+    "`/tmp/text_tools_builder/r4/c6.json`",
+    "`dk_decisions/round7/text_tools_builder/SENTENCES-r4.tsv`",
+    "`sh /tmp/compose_tool_builder/r6/load_r6.sh`"
+   ],
+   "quotes": [
+    "\"I prompted him. You should be good now.\"",
+    "\"We really need to think what's going to give the user the funnest best experience and the highest quality.\""
+   ],
+   "changed": {},
+   "completed": {},
+   "md5": "dc67ef8cf8c66bbe265429b53ff6d66e"
+  }
+ ]
+}

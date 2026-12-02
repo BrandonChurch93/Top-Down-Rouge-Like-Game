@@ -1,0 +1,50 @@
+[
+ {
+  "id": "LR493-01",
+  "ruling": "LR493 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 4: Level-up cards (`UI3-1`)\n",
+  "new": "## Screen 4: Level-up cards (`UI3-1`)\n\nRead with LR493 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/level_up/`, with the rules in words in `research/round7/compose/look/level_up/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR493 says otherwise.\n",
+  "note": "Kind 1, the pointer line under the heading of Screen 4 (v0 line 367). Folder `level_up`."
+ },
+ {
+  "id": "LR493-02",
+  "ruling": "LR493: G2R-13 Part 1 points 13 and 36, fourth list point 23 (a), P2-37",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "The four tools (Reroll, Hold, Banish, Skip) are second actions, drawn as iron plates 52 pt high (73 px on the computer); the cards are the main action; on the upright phone the four tools stand two by two (LR240, LR241).",
+  "new": "The four tools (Reroll, Hold, Banish, Skip) are second actions, drawn as small plates with no rivets, 52 pt high on the two phones, 64 pt on the iPad and 76 px on the computer: Reroll, Hold and Banish gold while a charge is left, Skip iron, a tool with no charge left the dashed dark plate (LR493, with G2R-13 Part 1 point 36 in LR487, which re-rules LR240 (9) for these four tools); the cards are the main action; on the upright phone the four tools stand two by two (LR240, LR241).",
+  "note": "Kind 2 (v0 line 423, the Round 6 correction under Screen 4). Part 1 point 36 re-rules LR240 (9) by name; the heights are the `tool` kind of Part 1 point 13; no rivets is fourth list 23 (a) and P2-37."
+ },
+ {
+  "id": "LR493-03",
+  "ruling": "LR493 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 20 (New): Short and fallback-only Level-up hand + Banish carried-item confirm\n",
+  "new": "## Screen 20 (New): Short and fallback-only Level-up hand + Banish carried-item confirm\n\nRead with LR493 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/level_up/` (State A, the short and fallback-only hands) and `research/round7/compose/layouts/banish_confirm/` (State B, the Banish confirm), with the rules in words in `research/round7/compose/look/level_up/RULES.md` and `research/round7/compose/look/banish_confirm/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR493 says otherwise.\n",
+  "note": "Kind 1, the pointer line under the heading of Screen 20 (v0 line 991). Folders `level_up` (State A) and `banish_confirm` (State B, which has no heading of its own)."
+ },
+ {
+  "id": "LR493-04",
+  "ruling": "LR493: fourth list point 22 (a) as changed by P2-40, P2C-7 and P2C-104; P2-42",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "the four tool helper lines are always visible, on every device, and a dimmed tool shows its reason in the helper's place, so Reroll shows `No choices to redraw` (`run.card.tool_dim_reroll`) there (rule DR, LR350).",
+  "new": "the four tool helper lines are drawn only where the shape at that Text size holds every legal hand with them, which is the iPad at 100% and the computer at 100% and 125%, and never on the two phones (LR493); where they are drawn a dimmed tool shows its reason in the helper's place, so Reroll shows `No choices to redraw` (`run.card.tool_dim_reroll`) there (rule DR, LR350), and where they are not drawn the reason shows in a tooltip on a tap or on focus (LR493).",
+  "note": "Kind 2 (v0 line 1009, Screen 20, Fallback hand controls). 22 (a) fixes the helper lines per shape and Text size; P2-42 gives the reason its place where no helper line is drawn. No ruling names LR350; its words are kept for the cells where helper lines are drawn (READING (b))."
+ },
+ {
+  "id": "LR493-05",
+  "ruling": "LR493: G2R-13 Part 1 points 13 and 36, fourth list point 23 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "all four second actions drawn as dark iron plates 52 pt high, each with its icon before the word (LR240, LR247; Reroll, Banish and Hold were gold here until Nov 30, 2026)",
+  "new": "all four second actions drawn as small plates with no rivets at the tool height (52 pt on the two phones, 64 pt on the iPad, 76 px on the computer), Reroll, Banish and Hold gold while a charge is left, Skip iron, a tool with no charge left the dashed dark plate, each with its icon before the word (LR493, with G2R-13 Part 1 point 36 in LR487, which re-rules LR240 (9) for these four tools; LR247)",
+  "note": "Kind 2 (v0 line 1268, redraw brief B item 5). Part 1 point 36 names this line (as line 1265 of the file it read)."
+ },
+ {
+  "id": "LR493-06",
+  "ruling": "LR493: fourth list point 22 (a) as changed by P2-40 and P2C-7",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Show the exact helper captions from `game-plan/GAME-PLAN-text.md` (`run.card.help_*`, matching `game-plan/GAME-PLAN-exact-rules.md` C6).",
+  "new": "Show the exact helper captions from `game-plan/GAME-PLAN-text.md` (`run.card.help_*`, matching `game-plan/GAME-PLAN-exact-rules.md` C6) under the tools on the iPad and the computer only; on the two phones no helper caption is drawn under a tool (LR493).",
+  "note": "Kind 2 (v0 line 1268, the same item 5, later in the line; no overlap with LR493-05)."
+ }
+]

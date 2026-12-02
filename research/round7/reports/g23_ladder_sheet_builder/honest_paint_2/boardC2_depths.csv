@@ -1,0 +1,5 @@
+board,version,depth_vs_card_edge_px,depth_vs_painted_edge_px,painted_width_px,painted_width_L,beam_width_px,painted_area_L2,paint_clipped_px
+C2,"1. Band only (rims and wash), with the fixture's tick",-30.505,14.495,112,1.162,22,6.886,0
+C2,"2. Band + the 0.22 L beam, whole length, pale at 50%, with the tick",-30.505,14.495,112,1.162,22,6.886,0
+C2,"3. Band + the beam lit from the shooter to the tip (half way), pale at full strength",-30.505,14.495,112,1.162,22,6.886,0
+C2,"4. As 3, with the stretch beyond the tip at 35%",-30.505,14.495,112,1.162,22,6.886,0

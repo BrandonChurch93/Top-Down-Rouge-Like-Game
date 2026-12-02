@@ -1,0 +1,384 @@
+{
+ "screen": "Main menu, second_tab",
+ "screen_id": "main_menu",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "P2C-81 (a), as ruled: the three doors are one row at the right foot, 418 pt from the rider's region's left to the page's right, each 134 pt; the rider stands whole over them at 0.59 of his size on the shape. ",
+  "P2C-153 (b), as ruled: the column does not hold at this Text size on this shape with the Resume card whole, so the card stands without its two rows of build slots; the land's picture and the lines stay. The build is shown whole in the Resume panel, one press on.",
+  "In a read-only second tab the Resume card, LEVEL SELECT, UPGRADES and STORE are dimmed; STABLE and CODEX stay open and the focus goes to the first open entry (M33 dims starting, resuming and buying; looking is harmless). P2C-111 (b), as ruled: the banner of rule BN is the one reason line of rule DR here; the sentence is not drawn a second time by the doors. P2C-111 (c): with a banner the column may scroll at 100%; what goes under the fold is dimmed and cannot be pressed."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    492.0,
+    132.0,
+    243.5,
+    167.0
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    375.0,
+    81.0,
+    249.0,
+    37.5
+   ],
+   "style": "title",
+   "size": 31.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    634.0,
+    83.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    745.0,
+    76.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card, disabled",
+   "box": [
+    59.0,
+    76.0,
+    306.0,
+    103.0
+   ],
+   "children": [
+    {
+     "name": "Resume card",
+     "box": [
+      0.0,
+      0.0,
+      306.0,
+      103.0
+     ],
+     "role": "row",
+     "part": "panel.gold",
+     "state": "disabled",
+     "children": [
+      {
+       "name": "tile Resume card picture, LA1",
+       "box": [
+        25.0,
+        23.5,
+        58.5,
+        56.0
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Resume card picture, LA1 picture",
+         "box": [
+          5.5,
+          5.5,
+          47.5,
+          45.0
+         ],
+         "picture": "art/cache/LA1.webp",
+         "fit": "cover"
+        }
+       ]
+      }
+     ],
+     "note": "P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel."
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      108.0,
+      10.0,
+      188.0,
+      29.0
+     ],
+     "style": "ink_name",
+     "size": 24,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume",
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      108.0,
+      39.0,
+      188.0,
+      18.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "line_height": 1.1,
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      108.0,
+      57.0,
+      188.0,
+      18.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "line_height": 1.1,
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      108.0,
+      75.0,
+      188.0,
+      18.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "line_height": 1.1,
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    59.0,
+    187.0,
+    306.0,
+    60.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      6.0,
+      306.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 26.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      9.5,
+      40.0,
+      287.0,
+      14.5
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.disabled`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    59.0,
+    255.0,
+    306.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 26.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.disabled`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE",
+   "box": [
+    375.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.coin",
+   "icon_h": 18.5,
+   "kind": "dock",
+   "text_key": "menu.main.store"
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    517.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    659.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 16.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner other_tab",
+   "box": [
+    59.0,
+    12.0,
+    734.0,
+    56.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner other_tab words 1",
+     "box": [
+      10.0,
+      16.0,
+      599.0,
+      24.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 19.0,
+     "gap": 4.0,
+     "text_key": "menu.save.other_tab"
+    },
+    {
+     "name": "Take over",
+     "box": [
+      619.0,
+      8.0,
+      105.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "gold",
+     "style": "button_on_gold",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.take_over"
+    }
+   ]
+  }
+ ]
+}

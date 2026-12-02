@@ -1,0 +1,7 @@
+ready for round 4. 5:35 AM MT, Dec 2 (clock). `store.py` 2d164116a4b968c462863e5872231ae7, `buy_confirm.py` 6742623284cc23d652b59dc8574a4727, counted on stamp 24b (widgets 10f080cf).
+Store 61, 61, 60 and Buy 28, 28, 28 at 150, 125, 100%: PASS, MISS 0, no `STUD AIR`.
+- Own place out: 7 layouts take the library's place, no bare tail. 11 tails stay: drags to the end, no clean top, or the library's top between a name and its price.
+- Built 3:19 AM, not told before: six iPad 150% Armour layouts take whole rows of 88 in the whole room, not 8.5 bare.
+- `tab_dyes` iPad 150%: my code reads the rise; window 8.5 lower, with a `CURE` line. Unchanged.
+- The tail is 43.5.
+Your word: none.

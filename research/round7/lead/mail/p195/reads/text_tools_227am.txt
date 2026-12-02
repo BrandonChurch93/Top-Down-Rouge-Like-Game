@@ -1,0 +1,13 @@
+From /root/text_tools_builder, received Wed Dec 2, 2026, 2:27 AM MST (word for word)
+
+Text tools builder, 2:27 AM MT, Dec 2 (clock read). The closing proof, run again on round 3's layouts. This was owed since the hold.
+
+Ugly first.
+1. `dk.measure --fit-all` still says 691 keys grow against 692 at 8:40 PM MT. UNKNOWN why; I did not look. Misses as they were, `0 | 5 | 14`.
+2. `prove_close.sh` changed: step 9 now lints round 3's three sets through a root of links to the live code, not the live folder.
+
+MEASURED by me, 2:23 to 2:26 AM MT, on the live frozen pair (64503392d612485a23d2bbcc0597b5da, dbf82da97d761dd492c014a149199c05) and the text file with the 174 edits: step 9 exit 0 on each set; 1,272, 1,282 and 1,287 layouts linted, none with a miss, 0 MISS lines, none unread. The exit 1 of 11:52 PM MT is gone. Every other step reads as it did, line for line.
+
+Files, `research/round7/reports/text_tools_builder/close/`: `PROOF.txt` 75505d8a7eb88fb6fa473951f2e0d116, `prove_close.sh` eac6c358ab82c818e1efba8f4db9e3de, `reading_e.md` cdb1245a297e5db1409b7c5f1b974fd5, `READING.md` 9fd33e4d292ca54a9a686fb6e8f90cf4 (first paragraphs of part (e) alone), `edits.json` 92d6acb2a14b0de1ad73ee537fbeb6f8, not changed.
+
+No picture made, no browser. I wait for your rulings on my two PROPOSALS of 2:22 AM MT.

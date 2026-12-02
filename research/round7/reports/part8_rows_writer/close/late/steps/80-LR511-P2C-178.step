@@ -1,0 +1,25 @@
+LR511: P2C-178 (3:38 PM) is LR491's on the map with LR511 beside it: one sentence in a closing
+note. Its point (e) withdraws the note LR491 carried for this row, because this row carries
+P2C-145 at the place itself.
+
+== append LR511.ruling
+(Changed by LR491 (P2C-178): the note that LR491 carried for this row is withdrawn, because this row carries P2C-145 at the place itself, in (2)(c) and (4)(c), the 1.23 withdrawn and 0.94 again, so that one correction stands in one place, by the row's writer, and the map gains LR511 for P2C-145.)
+
+== replace LR511.why
+For the four notes of P2C-143, P2C-161, P2C-170 and P2C-172 at the end of the Ruling cell: STATED by Project Planner at 12:14 PM, 2:12 PM, 3:00 PM and 3:11 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`); each is written whole in its first row, LR492 or LR515, and stands here in one sentence.
+== with
+For the five notes of P2C-143, P2C-161, P2C-170, P2C-172 and P2C-178 at the end of the Ruling cell: STATED by Project Planner at 12:14 PM, 2:12 PM, 3:00 PM, 3:11 PM and 3:38 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`); each is written whole in its first row, LR492, LR515 or LR491, and stands here in one sentence. P2C-153 (12:59 PM MT), written whole in LR493, is named where it completes (14)(n).
+== refuse
+For the four notes of P2C-143, P2C-161, P2C-170 and P2C-172 at the end of the Ruling cell
+
+== replace LR511.sum_ruling
+Eight notes close the cell:
+== with
+Nine notes close the cell:
+
+== replace LR511.sum_ruling
+by LR515 (P2C-172) on (12)(c).
+== with
+by LR515 (P2C-172) on (12)(c); by LR491 (P2C-178) on (2)(c) and (4)(c).
+
+== end

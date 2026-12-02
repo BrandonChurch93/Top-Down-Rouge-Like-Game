@@ -1,0 +1,254 @@
+{
+ "counts": {
+  "his": 5
+ },
+ "byfile": {
+  "research/round7/compose/look/abandon_confirm/DIFF.md": {},
+  "research/round7/compose/look/abandon_confirm/RULES.md": {},
+  "research/round7/compose/look/app_icon/DIFF.md": {},
+  "research/round7/compose/look/app_icon/RULES.md": {},
+  "research/round7/compose/look/banish_confirm/DIFF.md": {},
+  "research/round7/compose/look/banish_confirm/RULES.md": {},
+  "research/round7/compose/look/boss_bar/DIFF.md": {},
+  "research/round7/compose/look/boss_bar/RULES.md": {},
+  "research/round7/compose/look/boss_warning/DIFF.md": {},
+  "research/round7/compose/look/boss_warning/OPEN.md": {},
+  "research/round7/compose/look/boss_warning/RULES.md": {},
+  "research/round7/compose/look/buy_confirm/DIFF.md": {},
+  "research/round7/compose/look/buy_confirm/RULES.md": {},
+  "research/round7/compose/look/campaign_ending/DIFF.md": {},
+  "research/round7/compose/look/campaign_ending/OPEN.md": {},
+  "research/round7/compose/look/campaign_ending/RULES.md": {},
+  "research/round7/compose/look/chest/DIFF.md": {},
+  "research/round7/compose/look/chest/OPEN.md": {},
+  "research/round7/compose/look/chest/RULES.md": {},
+  "research/round7/compose/look/codex_achievements/DIFF.md": {},
+  "research/round7/compose/look/codex_achievements/RULES.md": {},
+  "research/round7/compose/look/codex_armoury/DIFF.md": {},
+  "research/round7/compose/look/codex_armoury/OPEN.md": {},
+  "research/round7/compose/look/codex_armoury/RULES.md": {},
+  "research/round7/compose/look/codex_bestiary/DIFF.md": {},
+  "research/round7/compose/look/codex_bestiary/RULES.md": {},
+  "research/round7/compose/look/controller_lost/DIFF.md": {},
+  "research/round7/compose/look/controller_lost/RULES.md": {},
+  "research/round7/compose/look/credits/DIFF.md": {},
+  "research/round7/compose/look/credits/RULES.md": {},
+  "research/round7/compose/look/defeat/DIFF.md": {},
+  "research/round7/compose/look/defeat/RULES.md": {},
+  "research/round7/compose/look/delete_save/DIFF.md": {},
+  "research/round7/compose/look/delete_save/RULES.md": {},
+  "research/round7/compose/look/end_run_confirm/DIFF.md": {},
+  "research/round7/compose/look/end_run_confirm/RULES.md": {},
+  "research/round7/compose/look/evolution/DIFF.md": {},
+  "research/round7/compose/look/evolution/RULES.md": {},
+  "research/round7/compose/look/evolve_fuse_choice/COUNT-P2.md": {},
+  "research/round7/compose/look/evolve_fuse_choice/DIFF.md": {},
+  "research/round7/compose/look/evolve_fuse_choice/OPEN.md": {},
+  "research/round7/compose/look/evolve_fuse_choice/RULES.md": {},
+  "research/round7/compose/look/found_banner/DIFF.md": {},
+  "research/round7/compose/look/found_banner/RULES.md": {},
+  "research/round7/compose/look/fusion/DIFF.md": {},
+  "research/round7/compose/look/fusion/RULES.md": {},
+  "research/round7/compose/look/hud/DIFF.md": {},
+  "research/round7/compose/look/hud/OPEN.md": {},
+  "research/round7/compose/look/hud/RULES.md": {},
+  "research/round7/compose/look/import_save/DIFF.md": {},
+  "research/round7/compose/look/import_save/RULES.md": {},
+  "research/round7/compose/look/kit_swatch/DIFF.md": {},
+  "research/round7/compose/look/kit_swatch/RULES.md": {},
+  "research/round7/compose/look/land_rules/DIFF.md": {},
+  "research/round7/compose/look/land_rules/RULES.md": {},
+  "research/round7/compose/look/land_view/DIFF.md": {},
+  "research/round7/compose/look/land_view/OPEN.md": {},
+  "research/round7/compose/look/land_view/RULES.md": {
+   "his": 1
+  },
+  "research/round7/compose/look/leave_prompt/DIFF.md": {},
+  "research/round7/compose/look/leave_prompt/RULES.md": {},
+  "research/round7/compose/look/level_up/COUNT-14.md": {},
+  "research/round7/compose/look/level_up/DIFF-1130.md": {},
+  "research/round7/compose/look/level_up/DIFF.md": {},
+  "research/round7/compose/look/level_up/OPEN.md": {},
+  "research/round7/compose/look/level_up/RULES.md": {},
+  "research/round7/compose/look/loadout/DIFF.md": {},
+  "research/round7/compose/look/loadout/OPEN.md": {},
+  "research/round7/compose/look/loadout/RULES.md": {},
+  "research/round7/compose/look/main_menu/DIFF.md": {},
+  "research/round7/compose/look/main_menu/PACKS-TRIAL.md": {},
+  "research/round7/compose/look/main_menu/RULES.md": {},
+  "research/round7/compose/look/mount_won/DIFF.md": {},
+  "research/round7/compose/look/mount_won/RULES.md": {},
+  "research/round7/compose/look/outfitter/DIFF.md": {},
+  "research/round7/compose/look/outfitter/RULES.md": {},
+  "research/round7/compose/look/pack_page/OPEN.md": {},
+  "research/round7/compose/look/pack_page/RULES.md": {},
+  "research/round7/compose/look/packs/RULES.md": {},
+  "research/round7/compose/look/pause/DIFF.md": {},
+  "research/round7/compose/look/pause/OPEN.md": {},
+  "research/round7/compose/look/pause/RULES.md": {},
+  "research/round7/compose/look/post_revive/DIFF.md": {},
+  "research/round7/compose/look/post_revive/RULES.md": {},
+  "research/round7/compose/look/refund_confirm/DIFF.md": {},
+  "research/round7/compose/look/refund_confirm/RULES.md": {},
+  "research/round7/compose/look/remap_keys/DIFF.md": {},
+  "research/round7/compose/look/remap_keys/OPEN.md": {},
+  "research/round7/compose/look/remap_keys/RULES.md": {},
+  "research/round7/compose/look/restart_confirm/DIFF.md": {},
+  "research/round7/compose/look/restart_confirm/RULES.md": {},
+  "research/round7/compose/look/resume_panel/DIFF.md": {},
+  "research/round7/compose/look/resume_panel/RULES.md": {},
+  "research/round7/compose/look/revive_prompt/DIFF.md": {},
+  "research/round7/compose/look/revive_prompt/RULES.md": {},
+  "research/round7/compose/look/save_notices/DIFF.md": {},
+  "research/round7/compose/look/save_notices/RULES.md": {},
+  "research/round7/compose/look/settings/DIFF.md": {},
+  "research/round7/compose/look/settings/OPEN.md": {},
+  "research/round7/compose/look/settings/RULES.md": {
+   "his": 1
+  },
+  "research/round7/compose/look/stable/DIFF.md": {},
+  "research/round7/compose/look/stable/OPEN.md": {},
+  "research/round7/compose/look/stable/RULES.md": {},
+  "research/round7/compose/look/store/DIFF.md": {},
+  "research/round7/compose/look/store/OPEN.md": {},
+  "research/round7/compose/look/store/RULES.md": {},
+  "research/round7/compose/look/teach_captions/DIFF.md": {},
+  "research/round7/compose/look/teach_captions/OPEN.md": {},
+  "research/round7/compose/look/teach_captions/RULES.md": {},
+  "research/round7/compose/look/title/DIFF.md": {},
+  "research/round7/compose/look/title/OPEN.md": {},
+  "research/round7/compose/look/title/RULES.md": {},
+  "research/round7/compose/look/upgrades/DIFF.md": {},
+  "research/round7/compose/look/upgrades/OPEN.md": {},
+  "research/round7/compose/look/upgrades/RULES.md": {},
+  "research/round7/compose/look/victory/DIFF.md": {},
+  "research/round7/compose/look/victory/OPEN.md": {},
+  "research/round7/compose/look/victory/RULES.md": {},
+  "research/round7/compose/look/victory/TEXT-NOTES.md": {},
+  "research/round7/compose/look/world_map/DIFF.md": {},
+  "research/round7/compose/look/world_map/OPEN.md": {},
+  "research/round7/compose/look/world_map/RULES.md": {
+   "his": 3
+  },
+  "research/round7/compose/STAND-INS.md": {},
+  "research/round7/compose/gallery/README.md": {}
+ },
+ "not_his_unused": [
+  [
+   "research/round7/compose/look/codex_achievements/DIFF.md",
+   6,
+   "about"
+  ],
+  [
+   "research/round7/compose/look/codex_armoury/DIFF.md",
+   6,
+   "about"
+  ],
+  [
+   "research/round7/compose/look/codex_bestiary/DIFF.md",
+   6,
+   "about"
+  ],
+  [
+   "research/round7/compose/look/main_menu/RULES.md",
+   35,
+   "picture"
+  ],
+  [
+   "research/round7/compose/look/main_menu/RULES.md",
+   76,
+   "rider"
+  ],
+  [
+   "research/round7/compose/look/mount_won/DIFF.md",
+   5,
+   "about"
+  ],
+  [
+   "research/round7/compose/look/settings/RULES.md",
+   65,
+   "where"
+  ],
+  [
+   "research/round7/compose/look/stable/DIFF.md",
+   7,
+   "about"
+  ],
+  [
+   "research/round7/compose/look/stable/RULES.md",
+   7,
+   "Stable"
+  ],
+  [
+   "research/round7/compose/look/store/RULES.md",
+   119,
+   "pass"
+  ],
+  [
+   "research/round7/compose/look/upgrades/OPEN.md",
+   4,
+   "I would"
+  ],
+  [
+   "research/round7/compose/look/world_map/RULES.md",
+   181,
+   "fog"
+  ],
+  [
+   "research/round7/compose/look/world_map/RULES.md",
+   182,
+   "fog"
+  ]
+ ],
+ "not_his_by_string": [],
+ "files": 123,
+ "changed_files": 0,
+ "his_passages": 222,
+ "rows": [
+  {
+   "file": "research/round7/compose/look/land_view/RULES.md",
+   "line": 156,
+   "string": "Finish. Don't rush in my account, but I'm hoping to build can actually start tomorrow?",
+   "done": "his",
+   "before": "ail gives the reason in Brandon's words, 2:36 AM MT, Dec 2: ",
+   "row": "",
+   "found_in": "trial: BRANDON-WORDS-DEC2-FINISH.md: Hey has the build started? You have been"
+  },
+  {
+   "file": "research/round7/compose/look/settings/RULES.md",
+   "line": 71,
+   "string": "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content",
+   "done": "his",
+   "before": "anner, on Brandon's words of Dec 1, 2026, about 3:58 PM MT: ",
+   "row": "",
+   "found_in": "trial: BRANDON-WORDS-DEC1-PACK-PAGES.md: All right sounds good to me. Seems like "
+  },
+  {
+   "file": "research/round7/compose/look/world_map/RULES.md",
+   "line": 103,
+   "string": "We really need to think what's going to give the user the funnest best experience and the highest quality.",
+   "done": "his",
+   "before": "mail sets is Brandon's, Nov 30, 2026, as the mail gives it: ",
+   "row": "",
+   "found_in": "/tmp/dk_integrate/PLAN.md"
+  },
+  {
+   "file": "research/round7/compose/look/world_map/RULES.md",
+   "line": 104,
+   "string": "Finish. Don't rush in my account, but I'm hoping to build can actually start tomorrow?",
+   "done": "his",
+   "before": "ng round; Brandon, 2:36 AM MT, Dec 2, as the mail gives it: ",
+   "row": "",
+   "found_in": "trial: BRANDON-WORDS-DEC2-FINISH.md: Hey has the build started? You have been"
+  },
+  {
+   "file": "research/round7/compose/look/world_map/RULES.md",
+   "line": 106,
+   "string": "We really need to think what’s going to give the user the funnest best experience and the highest quality.",
+   "done": "his",
+   "before": "asures file alone is no read. The bar is Brandon's, Nov 30: ",
+   "row": "",
+   "found_in": "/tmp/dk_integrate/PLAN.md"
+  }
+ ]
+}

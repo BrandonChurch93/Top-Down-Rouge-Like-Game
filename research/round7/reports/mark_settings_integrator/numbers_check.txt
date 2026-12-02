@@ -1,0 +1,239 @@
+== E01  LR474 (8) point 7
+   spans: g23/RULING-PART8.md 86 to 86
+   ok    citation  LR474 (8) point 7            COMMON.md map
+== E02  LR474 (8) points 2 and 3
+   spans: g23/RULING-PART8.md 78 to 83
+   ok    citation  LR474 (8) points 2 and 3     COMMON.md map
+   ok    bare      3                            old
+== E03  LR474 (8) point 2
+   spans: g23/RULING-PART8.md 78 to 81
+   ok    citation  LR474 (8) point 2            COMMON.md map
+   ok    with unit 20 %                         old
+   ok    with unit 0.062 L                      g23/RULING-PART8.md:81
+== E19  A19a (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: integrate2/LEAD-ANSWERS.md 316 to 320; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    date      Nov 30, 2026                 integrate2/LEAD-ANSWERS.md:318
+   ok    bare      3                            old
+   ok    with unit 0.15 s                       integrate2/LEAD-ANSWERS.md:318, integrate2/NEW-SMALL-RULINGS.md:70, integrate2/NEW-SMALL-RULINGS.md:71
+== E04  LR467 (1), (2), (5); LR473
+   spans: g23/RULING-MARKS-WHO.md 5 to 9; g23/RULING-MARKS-WHO.md 19 to 31; g23/RULING-MARKS-WHO.md 42 to 42; g23/RULING-PART8.md 9 to 32; g23/RULING-PART8.md 193 to 193; g23/RULING-WIDTHS.md 281 to 285; integrate2/COMMON.md 52 to 71; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR467 (1), (2) and (5)       COMMON.md map
+   ok    citation  LR473                        COMMON.md map
+   ok    citation  LR467                        COMMON.md map
+   ok    citation  LR471 (14) point 4           COMMON.md map
+   ok    date      Nov 30, 2026                 g23/RULING-MARKS-WHO.md:7
+   LEFT  time      2:15 PM MT                   not in old, not in the spans
+   ok    bare      3                            old
+   ok    with unit 2.0 L                        g23/RULING-MARKS-WHO.md:23, g23/RULING-MARKS-WHO.md:27
+== E05  LR333 points 2 and 3; LR466 (A19 point 7)
+   spans: g23/RULING.md 28 to 29; g23/RULING.md 50 to 50; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR466                        COMMON.md map
+   ok    citation  LR333 point 3                COMMON.md map
+   ok    citation  LR333 point 2                COMMON.md map
+   ok    name      FX11                         integrate2/LEAD-ANSWERS.md:291
+   ok    name      FX12                         integrate2/LEAD-ANSWERS.md:291
+   ok    name      FX6                          old
+   ok    name      FX8                          old
+   ok    with unit 25 %                         old
+   ok    with unit 35 %                         old
+== E06  LR333 point 5; LR465 (1) point 2
+   spans: g23/RULING.md 31 to 31; g23/MARKS-ORDER-ref-chat.md 18 to 18
+   ok    citation  LR333 point 5                COMMON.md map
+   ok    citation  LR465 (1) point 2            COMMON.md map
+== E07  LR333 points 2 to 5, 8, 9, 10; LR464 (3); LR465 (1) point 2; A19 points 8 and 9 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: g23/RULING.md 11 to 16; g23/RULING.md 27 to 37; g23/RULING-BOARDS-2.md 17 to 17; g23/MARKS-ORDER-ref-chat.md 17 to 18; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR333                        COMMON.md map
+   ok    citation  LR464 (3)                    COMMON.md map
+   ok    citation  LR90                         base file
+   ok    citation  LR333 point 3                COMMON.md map
+   ok    citation  LR333 point 2                COMMON.md map
+   ok    citation  LR333 point 4                COMMON.md map
+   ok    citation  LR333 point 5                COMMON.md map
+   ok    citation  LR465 (1) point 2            COMMON.md map
+   ok    citation  LR465 (5)                    COMMON.md map
+   ok    citation  LR333 point 9                COMMON.md map
+   ok    citation  LR333 point 8                COMMON.md map
+   ok    citation  LR333 point 10               COMMON.md map
+   ok    date      Nov 30, 2026                 integrate2/LEAD-ANSWERS.md:278
+   ok    name      A2                           g23/RULING-BOARDS-2.md:17
+   ok    name      FX11                         integrate2/LEAD-ANSWERS.md:291
+   ok    name      FX12                         integrate2/LEAD-ANSWERS.md:291
+   ok    count     48 of 48                     g23/RULING.md:12
+   ok    with unit 12 px                        g23/RULING.md:12, g23/RULING.md:30, g23/RULING.md:34
+   ok    with unit 100 %                        g23/RULING.md:12
+   ok    with unit 30.8 px                      g23/RULING.md:13
+   ok    with unit 94 %                         g23/RULING.md:13
+   ok    with unit 0.47 L                       g23/RULING.md:29, g23/MARKS-ORDER-ref-chat.md:18, integrate2/NEW-SMALL-RULINGS.md:59
+   ok    with unit 45.3 px                      g23/RULING.md:29, g23/MARKS-ORDER-ref-chat.md:18
+   ok    with unit 96.4 px                      g23/RULING.md:13, g23/RULING.md:29, g23/MARKS-ORDER-ref-chat.md:18, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43, integrate2/NEW-SMALL-RULINGS.md:49
+   ok    with unit 0.32 L                       g23/RULING.md:13, g23/RULING.md:27, g23/RULING.md:37
+   ok    with unit 0.15 L                       g23/RULING.md:30, g23/RULING.md:36
+   ok    with unit 0.94 L                       integrate2/LEAD-ANSWERS.md:296, integrate2/NEW-SMALL-RULINGS.md:59, integrate2/NEW-SMALL-RULINGS.md:72
+   ok    with unit 14.5 px                      g23/RULING.md:30
+   ok    bare      0                            g23/RULING.md:12, integrate2/LEAD-ANSWERS.md:284, integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:39, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      1                            g23/RULING.md:11, g23/RULING.md:14, g23/RULING.md:27, g23/RULING.md:33, g23/MARKS-ORDER-ref-chat.md:18, integrate2/LEAD-ANSWERS.md:276 and 17 more lines
+   ok    with unit 1.5 degrees                  integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:53
+   ok    bare      0.25                         integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      0.46                         integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      0.71                         integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    with unit 0.17 L                       g23/RULING-BOARDS-2.md:17, integrate2/LEAD-ANSWERS.md:293
+   ok    bare      0.17                         g23/RULING-BOARDS-2.md:17, integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      1.10                         integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      1.35                         integrate2/LEAD-ANSWERS.md:293, integrate2/NEW-SMALL-RULINGS.md:50
+   ok    bare      0.82                         integrate2/LEAD-ANSWERS.md:289, integrate2/LEAD-ANSWERS.md:295, integrate2/NEW-SMALL-RULINGS.md:39, integrate2/NEW-SMALL-RULINGS.md:49
+   ok    with unit 0.40 L                       g23/RULING.md:36
+== E08  LR333 point 3
+   spans: g23/RULING.md 29 to 29
+   ok    citation  LR333 point 3                COMMON.md map
+   ok    citation  LR230                        base file
+== E09  LR474 (8) point 3; A19 point 5 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: g23/RULING-PART8.md 82 to 82; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR474 (8) point 3            COMMON.md map
+   ok    colour    #240812                      old
+   ok    colour    #CD2449                      old
+   ok    colour    #E63962                      old
+   ok    colour    #FF9EB5                      old
+   ok    bare      0.82                         integrate2/LEAD-ANSWERS.md:289, integrate2/LEAD-ANSWERS.md:295, integrate2/NEW-SMALL-RULINGS.md:39, integrate2/NEW-SMALL-RULINGS.md:49
+== E10  LR477 (1); A19 point 4 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: g23/RULING-PART8.md 155 to 160; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR477 (1)                    COMMON.md map
+   ok    date      Nov 30, 2026                 integrate2/LEAD-ANSWERS.md:278
+   ok    with unit 0.031 L                      g23/RULING-PART8.md:158, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43, integrate2/NEW-SMALL-RULINGS.md:78
+   ok    with unit 3 px                         old
+   ok    with unit 96.4 px                      g23/RULING-PART8.md:158, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43, integrate2/NEW-SMALL-RULINGS.md:49
+   ok    with unit 2 px                         g23/RULING-PART8.md:157, g23/RULING-PART8.md:158, g23/RULING-PART8.md:159, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43
+== E11  LR333 points 2 and 6
+   spans: g23/RULING.md 28 to 32
+   ok    citation  LR333 point 6                COMMON.md map
+   ok    citation  LR230                        base file
+   ok    citation  LR333 points 2 and 3         COMMON.md map
+   ok    with unit 0.22 L                       old
+   ok    with unit 1.16 L                       g23/RULING.md:32
+   ok    with unit 21.2 px                      old
+== E18  A19 point 12 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    date      Nov 30, 2026                 integrate2/LEAD-ANSWERS.md:278
+   ok    with unit 9 px                         old
+   ok    with unit 3.0 pt                       old
+   ok    with unit 0.0934 L                     old
+   ok    with unit 3 px                         old
+== E12  LR333 point 8
+   spans: g23/RULING.md 34 to 34
+   ok    citation  LR333 point 8                COMMON.md map
+== E13  LR333 point 6; LR464 (1), (4), (7), (9); LR477 (1) to (4); LR471 (2), (2a); A19 points 3, 10 and 11 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: g23/RULING.md 32 to 32; g23/RULING-BOARDS-2.md 1 to 13; g23/RULING-BOARDS-4.md 30 to 54; g23/RULING-BOARDS-4.md 61 to 69; g23/RULING-BOARDS-5.md 5 to 9; g23/RULING-BOARDS-5.md 34 to 45; g23/RULING-BOARDS-6.md 5 to 59; g23/RULING-BOARDS-7.md 1 to 21; g23/RULING-PART8.md 151 to 198; g23/RULING-WIDTHS.md 20 to 33; g23/RULING-WIDTHS.md 300 to 300; g23/RULING-WIDTHS.md 316 to 325; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR333 point 6                COMMON.md map
+   ok    citation  LR464 (1), (7) and (9)       COMMON.md map
+   ok    citation  LR477 (1) to (4)             COMMON.md map
+   ok    citation  LR90                         base file
+   ok    citation  LR464 (1)                    COMMON.md map
+   ok    citation  LR464 (9) point 1            COMMON.md map
+   ok    citation  LR464 (7)                    COMMON.md map
+   ok    citation  LR477 (1)                    COMMON.md map
+   ok    citation  LR278                        base file
+   ok    citation  LR477 (4)                    COMMON.md map
+   ok    citation  LR477 (2)                    COMMON.md map
+   ok    citation  LR477 (3)                    COMMON.md map
+   ok    citation  LR464 (4)                    COMMON.md map
+   ok    citation  LR464 (4) point 1            COMMON.md map
+   ok    citation  LR464 (4) point 2            COMMON.md map
+   ok    citation  LR464 (4) point 3            COMMON.md map
+   ok    citation  LR464 (4) point 4            COMMON.md map
+   ok    citation  LR464 (4) point 5            COMMON.md map
+   ok    citation  LR464 (4) point 6            COMMON.md map
+   ok    citation  LR464 (4) point 8            COMMON.md map
+   ok    citation  LR471 (2) and (2a)           COMMON.md map
+   ok    citation  LR471 (2) point 2            COMMON.md map
+   ok    citation  LR471 (2a) point 1           COMMON.md map
+   ok    citation  LR471 (2a) point 2           COMMON.md map
+   ok    citation  LR471 (2a) point 3           COMMON.md map
+   ok    citation  LR471 (2a) point 4           COMMON.md map
+   ok    date      Nov 30, 2026                 g23/RULING-BOARDS-2.md:3
+   ok    name      C2                           g23/RULING-BOARDS-2.md:1
+   ok    name      C5                           g23/RULING-BOARDS-6.md:11
+   ok    name      C6                           g23/RULING-BOARDS-7.md:1
+   ok    name      LA1                          g23/RULING-BOARDS-4.md:50
+   ok    name      LA2                          g23/RULING-BOARDS-6.md:19
+   ok    name      LA3                          g23/RULING-BOARDS-4.md:50
+   ok    name      LA4                          g23/RULING-BOARDS-4.md:50
+   ok    name      LA5                          g23/RULING-BOARDS-6.md:9
+   ok    name      LA6                          g23/RULING-BOARDS-6.md:20
+   ok    name      LA7                          g23/RULING-BOARDS-4.md:50
+   ok    name      LA8                          g23/RULING-BOARDS-4.md:50
+   ok    name      R6                           g23/RULING-WIDTHS.md:22
+   ok    name      S4                           g23/RULING-WIDTHS.md:300
+   ok    count     35 of 48                     g23/RULING-BOARDS-5.md:40
+   ok    bare      0.50                         g23/RULING-BOARDS-2.md:13, g23/RULING-BOARDS-7.md:8, g23/RULING-BOARDS-7.md:9, g23/RULING-BOARDS-7.md:15, g23/RULING-BOARDS-7.md:16, g23/RULING-BOARDS-7.md:17 and 3 more lines
+   ok    bare      0.65                         g23/RULING-BOARDS-7.md:8, g23/RULING-BOARDS-7.md:9, g23/RULING-BOARDS-7.md:10, g23/RULING-BOARDS-7.md:11, g23/RULING-BOARDS-7.md:15, g23/RULING-BOARDS-7.md:17 and 1 more lines
+   ok    bare      0                            g23/RULING-BOARDS-4.md:53, g23/RULING-BOARDS-6.md:7, g23/RULING-BOARDS-6.md:13, g23/RULING-BOARDS-6.md:22, g23/RULING-BOARDS-6.md:28, g23/RULING-BOARDS-6.md:48 and 8 more lines
+   ok    bare      1                            g23/RULING-BOARDS-2.md:5, g23/RULING-BOARDS-2.md:7, g23/RULING-BOARDS-2.md:9, g23/RULING-BOARDS-2.md:13, g23/RULING-BOARDS-4.md:32, g23/RULING-BOARDS-4.md:33 and 68 more lines
+   ok    bare      8                            g23/RULING-BOARDS-4.md:40, g23/RULING-BOARDS-4.md:50, g23/RULING-BOARDS-6.md:9, g23/RULING-BOARDS-6.md:17, g23/RULING-BOARDS-6.md:22, g23/RULING-BOARDS-6.md:32 and 24 more lines
+   ok    bare      1.0                          integrate2/LEAD-ANSWERS.md:281, integrate2/LEAD-ANSWERS.md:284, integrate2/LEAD-ANSWERS.md:305, integrate2/NEW-SMALL-RULINGS.md:39, integrate2/NEW-SMALL-RULINGS.md:78
+   ok    with unit 0.025 L                      g23/RULING-BOARDS-7.md:20, g23/RULING-PART8.md:157, g23/RULING-PART8.md:159
+   ok    with unit 2 px                         g23/RULING-BOARDS-4.md:61, g23/RULING-BOARDS-5.md:8, g23/RULING-BOARDS-6.md:7, g23/RULING-BOARDS-6.md:46, g23/RULING-BOARDS-6.md:47, g23/RULING-BOARDS-6.md:53 and 7 more lines
+   ok    with unit 80 px                        g23/RULING-BOARDS-6.md:46, g23/RULING-PART8.md:157, g23/RULING-PART8.md:159
+   ok    with unit 2.41 px                      g23/RULING-PART8.md:157
+   ok    with unit 96.4 px                      g23/RULING-PART8.md:158, g23/RULING-WIDTHS.md:321, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43, integrate2/NEW-SMALL-RULINGS.md:49
+   ok    ratio     1.17:1                       g23/RULING-BOARDS-6.md:30
+   ok    ratio     1.31:1                       g23/RULING-BOARDS-6.md:32
+   ok    ratio     9.67:1                       g23/RULING-BOARDS-6.md:30, g23/RULING-BOARDS-6.md:31, g23/RULING-BOARDS-6.md:32, g23/RULING-BOARDS-6.md:33, g23/RULING-BOARDS-6.md:34, g23/RULING-BOARDS-6.md:35
+   ok    with unit 60 Hz                        g23/RULING-PART8.md:172
+   ok    bare      24                           g23/RULING-BOARDS-4.md:43, g23/RULING-BOARDS-4.md:63, g23/RULING-BOARDS-4.md:64, g23/RULING-BOARDS-5.md:7, g23/RULING-BOARDS-5.md:39, g23/RULING-BOARDS-5.md:40 and 1 more lines
+   ok    bare      2                            g23/RULING-BOARDS-2.md:1, g23/RULING-BOARDS-2.md:7, g23/RULING-BOARDS-2.md:9, g23/RULING-BOARDS-4.md:34, g23/RULING-BOARDS-4.md:39, g23/RULING-BOARDS-4.md:54 and 67 more lines
+   ok    bare      0.30                         g23/RULING-BOARDS-4.md:49, g23/RULING-WIDTHS.md:321
+   ok    bare      0.51                         g23/RULING-BOARDS-4.md:49
+   ok    bare      0.657                        g23/RULING-BOARDS-4.md:49
+   ok    bare      0.76                         g23/RULING-BOARDS-4.md:49, g23/RULING-BOARDS-4.md:50
+   ok    bare      0.82                         g23/RULING-BOARDS-4.md:49, integrate2/LEAD-ANSWERS.md:289, integrate2/LEAD-ANSWERS.md:295, integrate2/NEW-SMALL-RULINGS.md:39, integrate2/NEW-SMALL-RULINGS.md:49
+   ok    with unit 0.30 L                       g23/RULING-WIDTHS.md:321
+   ok    with unit 0.20 L                       g23/RULING-WIDTHS.md:321
+   ok    with unit 28.9 px                      g23/RULING-WIDTHS.md:321
+   ok    with unit 19.3 px                      g23/RULING-WIDTHS.md:321
+   ok    bare      3                            g23/RULING-BOARDS-2.md:7, g23/RULING-BOARDS-2.md:9, g23/RULING-BOARDS-2.md:13, g23/RULING-BOARDS-4.md:33, g23/RULING-BOARDS-4.md:35, g23/RULING-BOARDS-4.md:42 and 60 more lines
+   ok    with unit 0.50 L                       integrate2/LEAD-ANSWERS.md:299, integrate2/NEW-SMALL-RULINGS.md:68
+   ok    with unit 0.15 s                       g23/RULING-WIDTHS.md:323, integrate2/LEAD-ANSWERS.md:301, integrate2/NEW-SMALL-RULINGS.md:70, integrate2/NEW-SMALL-RULINGS.md:71
+== E14  LR333 point 8
+   spans: g23/RULING.md 34 to 34
+   ok    citation  LR333 point 8                COMMON.md map
+   ok    with unit 12 px                        old
+   ok    with unit 4.0 pt                       old
+   ok    with unit 0.1245 L                     old
+== E15  LR474 (8) points 2, 3, 6 and 8
+   spans: g23/RULING-PART8.md 75 to 87
+   ok    citation  LR474 (8)                    COMMON.md map
+== E16  LR333 point 11; LR464 (4), (7), (9) points 5 and 6; LR467 (9) point 7; LR471 (2a); A19 points 3, 11 and 12 (PROPOSAL of Project Planner, Nov 30, 2026)
+   spans: g23/RULING.md 37 to 37; g23/RULING-BOARDS-7.md 19 to 20; g23/RULING-BOARDS-6.md 57 to 59; g23/RULING-MARKS-WHO.md 59 to 67; g23/RULING-BOARDS-4.md 69 to 69; g23/RULING-BOARDS-5.md 45 to 45; g23/RULING-WIDTHS.md 309 to 309; g23/RULING-WIDTHS.md 316 to 325; integrate2/LEAD-ANSWERS.md 276 to 312; integrate2/NEW-SMALL-RULINGS.md 37 to 78
+   ok    citation  LR90                         base file
+   ok    citation  LR333 point 11               COMMON.md map
+   ok    citation  LR464 (9) point 5            COMMON.md map
+   ok    citation  LR464 (7)                    COMMON.md map
+   ok    citation  LR467 (9) point 7            COMMON.md map
+   ok    citation  LR464 (9) point 6            COMMON.md map
+   ok    citation  LR464 (4)                    COMMON.md map
+   ok    citation  LR471 (2a)                   COMMON.md map
+   ok    date      Nov 30, 2026                 g23/RULING-WIDTHS.md:316
+   ok    name      C5                           integrate2/LEAD-ANSWERS.md:276
+   ok    name      C6                           integrate2/LEAD-ANSWERS.md:285
+   ok    name      LA5                          g23/RULING-BOARDS-6.md:59
+   ok    name      R6                           g23/RULING-WIDTHS.md:309
+   ok    name      S4                           g23/RULING-WIDTHS.md:325
+   ok    bare      0.0                          old
+   ok    bare      1.0                          old
+   ok    ratio     3.109:1                      old
+   ok    ratio     3.657:1                      old
+   ok    ratio     3.733:1                      old
+   ok    with unit 0.32 L                       g23/RULING.md:37
+   ok    bare      0.05                         g23/RULING-BOARDS-7.md:19
+   ok    bare      0.65                         g23/RULING-BOARDS-7.md:19, g23/RULING-MARKS-WHO.md:63
+   ok    with unit 1 px                         g23/RULING-BOARDS-6.md:58, g23/RULING-MARKS-WHO.md:67
+   ok    with unit 2 px                         g23/RULING-BOARDS-7.md:20, g23/RULING-BOARDS-6.md:58, g23/RULING-MARKS-WHO.md:67, integrate2/LEAD-ANSWERS.md:287, integrate2/NEW-SMALL-RULINGS.md:43
+   ok    with unit 35 %                         integrate2/LEAD-ANSWERS.md:305, integrate2/NEW-SMALL-RULINGS.md:78
+   ok    with unit 45 %                         integrate2/LEAD-ANSWERS.md:305, integrate2/NEW-SMALL-RULINGS.md:78
+   ok    with unit 1.0 pt                       integrate2/LEAD-ANSWERS.md:281, integrate2/LEAD-ANSWERS.md:305, integrate2/NEW-SMALL-RULINGS.md:78
+== E17  LR333 point 11
+   spans: g23/RULING.md 37 to 37
+   ok    citation  LR333 point 11               COMMON.md map
+   ok    bare      3                            g23/RULING.md:37
+
+TOTAL: 198 tokens in 19 edits; 197 found in `old` or in the cited ruling lines; 1 left over.
+LEFTOVER E04 time: 2:15 PM MT   (see READING.md, part d)

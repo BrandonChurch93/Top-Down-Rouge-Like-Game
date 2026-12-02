@@ -1,0 +1,9 @@
+[
+ {
+  "file": "research/round7/compose/look/found_banner/RULES.md",
+  "row": "",
+  "old": "\"`run.found.banner` breaks after \\\"found\\\" where it takes two lines (\\\"A weapon can be found\\\" over \\\"on this level: {weapon}\\\")\"",
+  "new": "`` `run.found.banner` breaks after \"found\" where it takes two lines (\"A weapon can be found\" over \"on this level: {weapon}\")``",
+  "why": "a ruling's words that hold a code span and quotation marks of their own, written with a backslash before each; in a code span of two backticks the ruling's own marks stand as they are and are not read"
+ }
+]

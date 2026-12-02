@@ -1,0 +1,16 @@
+
+The screen's edges during a run (PROPOSAL of Project Planner, his mail of 5:12 PM MT; every page below read by me):
+
+- Why. The player steers by a drag, and a drag can ride to the screen's edge, where the phone's own gestures live. During a run the shell asks the phone to put the game's touch first at the edges. The gesture is deferred, not removed: the player can still leave the game.
+- iPhone and iPad, what the system offers. A view controller names {{MPQ:edge_a_what}}. It is there from iOS 11.0. Apple's advice on the same page: {{MPQ:edge_a_when}}. The edges can change while the app runs: {{MPQ:edge_a_change}}.
+- iPhone and iPad, the home indicator. An app can ask for it to hide by itself. It is a preference only: {{MPQ:edge_a_home}}.
+- iPhone and iPad, what it does not do. The pages read do not say what the player then does to reach the system's gesture: UNKNOWN (not on the two pages read). No page read lets an app switch a system gesture off.
+- Android, what the system offers. Immersive mode hides the bars: {{MPQ:edge_g_imm}}. Of a game laid out in immersive mode: {{MPQ:edge_g_reenable}}. The hidden bars can be set to come back for a moment on a swipe: {{MPQ:edge_g_imm_swipe}}. The store build already runs with its bars hidden (LR515, section 12).
+- Android, the back gesture at the left and right edges. An app can {{MPQ:edge_g_back}}. For a game: {{MPQ:edge_g_games}}. The limit: {{MPQ:edge_g_200}}. And: {{MPQ:edge_g_200_sticky}}.
+- Android, what it does not do. The home and quick-switch gestures at the bottom stay: apps {{MPQ:edge_g_home}}.
+- How the Capacitor shell reaches it on iPhone. The System Bars plugin comes with Capacitor's core: {{MPQ:edge_c_bars}}. In Capacitor 9.0.0 its `hide` asks for the home indicator to hide by itself ({{MP:edge_src_ios_bars}}; {{MP:edge_src_ios_vc}}). The plugin's own page lists `hide()/show()` as supported and does not name the home indicator ({{MP:edge_c_bars_table}}). Deferring the edge gestures is not in Capacitor: its view controller holds no line for it ({{MP:edge_src_ios_vc}}). It takes a few native lines in a subclass of that view controller, which Capacitor allows: {{MPQ:edge_c_sub}}.
+- How the Capacitor shell reaches it on Android. The same plugin's `hide` hides the bars ({{MP:edge_src_and_bars}}). The file sets no behaviour for the hidden bars and no gesture exclusion, so both take a few native lines in the app's activity. Which behaviour the hidden bars have when none is set is UNKNOWN (not on the pages read).
+- A plugin that does either for both phones: UNKNOWN. None was read. Three addresses came up in one search and were not opened: Capacitor's issue 6747 on GitHub, Capawesome's guide to edge to edge, and Capgo's home indicator plugin.
+- Tried by nobody here. Every line above is read from a page or a source file. The shell's proof on his phones (step 8 of section 3) tries a drag to each edge during a run.
+- Pause still opens when the app loses focus, as the plan already rules (`GAME-PLAN-exact-rules.md`, I6). So a player who does leave by a second gesture finds the run paused and saved.
+- Outside a run the system's gestures are left alone: the shell names no edge, asks for no exclusion and lets the home indicator show.

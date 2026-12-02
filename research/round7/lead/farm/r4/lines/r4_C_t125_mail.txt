@@ -1,0 +1,35 @@
+From /root/render_farm_c, received 6:08 AM MT, Wed Dec 2, 2026 (word for word)
+
+Farm worker C, job 4, Text size 125% (t125) done and attached, 6:07 AM MT (clock read). 150% is drawing now. Everything below is MEASURED here.
+
+THE UGLY PART
+There is none in this size. All 48 commands exit 0, none killed, none run twice, no git line in any log, no MISS, ERROR or OWED line (nor an indented MISS line). Every module's count matches your table. No picture in the tars is older than this pass, and this pass wrote no file with a 100% or `_t150` name.
+To list: remap_keys on upright_phone and on sideways_phone again ended whole in 0.1 s with `0 layout file(s) in layouts/remap_keys/`. Not run again.
+
+FILES (name, bytes, md5)
+- r4_C_t125_01.tar, 44,820,480, 6ce6654fb7148c6393c67a2850c2c9c9 (201 members)
+- r4_C_t125_02.tar, 44,953,600, 3c0d1805afb618db1ee68a5760cc00a5 (171 members)
+- r4_C_t125_03.tar, 44,892,160, bea906f844b3925d4a0a58361c4ed6b9 (351 members)
+- r4_C_t125_04.tar, 39,065,600, a89d953a031f7c99ac2f1858372867be (261 members)
+- r4_C_t125_layouts.tar, 8,683,520, 5b86dded7e8679465a5a6d9c9f660a60 (328 layout files, names like `t125/hud/&lt;moment&gt;_computer.json`)
+The four picture tars hold 984 members: 328 `.webp`, 328 `_measures.json`, 328 `_measures.md`. Unpacked together they compare equal to `out`, byte for byte.
+
+PICTURES DRAWN BY MODULE: your table | pictures | layouts kept | (upright_phone, sideways_phone, ipad, computer)
+- codex_bestiary: 36 | 36 | 36 | (9, 9, 9, 9)
+- controller_lost: 8 | 8 | 8 | (2, 2, 2, 2)
+- fusion: 16 | 16 | 16 | (4, 4, 4, 4)
+- hud: 58 | 58 | 58 | (16, 16, 14, 12)
+- import_save: 24 | 24 | 24 | (6, 6, 6, 6)
+- main_menu: 73 | 73 | 73 | (16, 19, 19, 19)
+- outfitter: 33 | 33 | 33 | (9, 8, 8, 8)
+- post_revive: 4 | 4 | 4 | (1, 1, 1, 1)
+- refund_confirm: 8 | 8 | 8 | (2, 2, 2, 2)
+- remap_keys: 18 | 18 | 18 | (0, 0, 9, 9)
+- resume_panel: 22 | 22 | 22 | (6, 6, 5, 5)
+- save_notices: 28 | 28 | 28 | (7, 7, 7, 7)
+- All: 328 | 328 | 328 | (78, 80, 86, 84). The tool's own last lines add up to 328 too. No module differs from your table.
+
+EXIT CODES NOT 0: none.
+LOG LINES THAT START WITH MISS, ERROR OR OWED: none (0 lines in the 48 logs).
+
+TIME: 5:58:35 AM to 6:07:33 AM MT, 538.1 s (9.0 minutes), 328 pictures, 36.6 a minute. Four commands at a time, never more; 150% began only after the last 125% command ended.

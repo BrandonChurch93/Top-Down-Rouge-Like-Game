@@ -1,0 +1,98 @@
+[
+ {
+  "id": "LR499-01",
+  "ruling": "LR499 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 13: Victory (`UI11-2`)\n",
+  "new": "## Screen 13: Victory (`UI11-2`)\n\nRead with LR499 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/victory/`, with the rules in words in `research/round7/compose/look/victory/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR499 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 13 (v0 line 753)."
+ },
+ {
+  "id": "LR499-02",
+  "ruling": "LR499 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 14: Defeat (`UI11-4`)\n",
+  "new": "## Screen 14: Defeat (`UI11-4`)\n\nRead with LR499 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/defeat/`, with the rules in words in `research/round7/compose/look/defeat/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR499 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 14 (v0 line 805)."
+ },
+ {
+  "id": "LR499-03",
+  "ruling": "LR499 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 23 (New): Revive prompt and post-revive safety window\n",
+  "new": "## Screen 23 (New): Revive prompt and post-revive safety window\n\nRead with LR499 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/revive_prompt/` (Moment 1) and `research/round7/compose/layouts/post_revive/` (Moment 2), with the rules in words in `research/round7/compose/look/revive_prompt/RULES.md` and `research/round7/compose/look/post_revive/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR499 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 23 (v0 line 1077); it names both folders, the prompt and the safety window."
+ },
+ {
+  "id": "LR499-04",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`First clear bonus 400` (`lord_first_clear_bonus`), `Total gold 1,935`, plus",
+  "new": "`First clear bonus 400` (`lord_first_clear_bonus`), the total `+1,935` as the gold block's figure with no `Total gold` label (LR499), plus",
+  "note": "Screen 13, v0 line 782, sample C: the label `Total gold` is drawn nowhere; the total is the gold block (coins and the figure with its plus)."
+ },
+ {
+  "id": "LR499-05",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`First clear bonus 200` (`first_clear_bonus`), `Total gold 1,250`, plus",
+  "new": "`First clear bonus 200` (`first_clear_bonus`), the total `+1,250` as the gold block's figure with no `Total gold` label (LR499), plus",
+  "note": "Screen 13, v0 line 782, sample A."
+ },
+ {
+  "id": "LR499-06",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`First clear bonus` (when earned), `Total gold` (all start values",
+  "new": "`First clear bonus` (when earned), the total as the gold block's figure with no `Total gold` label (LR499) (all start values",
+  "note": "Screen 13, v0 line 792, the list of what the screen must show."
+ },
+ {
+  "id": "LR499-07",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Base pay 10` (`defeat_floor` = 10), `Total gold 461`, plus",
+  "new": "`Base pay 10` (`defeat_floor` = 10), the total `+461` as the gold block's figure with no `Total gold` label (LR499), plus",
+  "note": "Screen 14, v0 line 830, sample B."
+ },
+ {
+  "id": "LR499-08",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Base pay 10`, `Total gold 828`, plus `Already in your purse`.",
+  "new": "`Base pay 10`, the total `+828` as the gold block's figure with no `Total gold` label (LR499), plus `Already in your purse`.",
+  "note": "Screen 14, v0 line 830, sample D."
+ },
+ {
+  "id": "LR499-09",
+  "ruling": "P2C-80 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Base pay` (`defeat_floor` = 10 start value), `Total gold`, and `Already in your purse` (`game-plan/GAME-PLAN-systems.md` D34, D55, `DR-14`).",
+  "new": "`Base pay` (`defeat_floor` = 10 start value), the total as the gold block's figure with no `Total gold` label (LR499), and `Already in your purse` (`game-plan/GAME-PLAN-systems.md` D34, D55, `DR-14`).",
+  "note": "Screen 14, v0 line 838, the list of what the screen must show."
+ },
+ {
+  "id": "LR499-10",
+  "ruling": "P2C-88 (c)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "- Buttons (`run.revive.rise`, `run.revive.fall`): `Rise again` (primary gold, STATED in `game-plan/GAME-PLAN-exact-rules.md` G1) and `Fall` (dark iron, STATED in G1).",
+  "new": "- Buttons (`run.revive.rise`, `run.revive.fall`): `RISE AGAIN` (primary gold, STATED in `game-plan/GAME-PLAN-exact-rules.md` G1) and `FALL` (dark iron, STATED in G1), both words in capitals (LR512, LR499).",
+  "note": "Screen 23, v0 line 1090, the line that gives the two buttons their words. P2C-88 (c) is written whole in LR512; the other lines of the section that name the buttons in passing are left as they are."
+ },
+ {
+  "id": "LR499-11",
+  "ruling": "P2C-100 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "- iPad (`2048x1536`): side modal with large touch targets side by side.",
+  "new": "- iPad (`2048x1536`): side modal with large touch targets one over the other, `RISE AGAIN` above `FALL` (LR499).",
+  "note": "Screen 23, v0 line 1103: on the iPad the two plates stand one over the other at their full step."
+ },
+ {
+  "id": "LR499-12",
+  "ruling": "P2-35; P2C-143 (c), sheet item 61",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "offers the revive choice and shows the remaining revive charge and returned health (`50% health`, `revive_health = 0.50` start value).",
+  "new": "offers the revive choice and shows the remaining revive charge and returned health (`50% health`, `revive_health = 0.50` start value). Round the fallen rider stands a red ring with four points, 3 L across on every shape: an outline, the ground inside it left as it is, not a filled disc (LR499; its painting is owed, and until it lands the ring is drawn by code).",
+  "note": "Screen 23, v0 line 1083 (Moment 1): the plan line of the FALLEN ring that P2-35 owes at integration (LR153 is named at v0 line 1098). The sheet's item 61 says \"under Screen 12\"; in the plan Screen 12 is Pause and the prompt is Screen 23, so the sentence stands here."
+ }
+]

@@ -1,0 +1,69 @@
+An update regarding Google Play's policies for developers serving users in the US - Play Console Help
+
+- Tax, compliance & regional requirements
+- An update regarding Google Play's policies for developers serving users in the US
+
+You can now request help from the Help page in your Play Console account. If you don't have access to Play Console, ask your account admin for an invite.
+
+# An update regarding Google Play's policies for developers serving users in the US
+
+On September 12, 2025, the Ninth Circuit upheld changes to Android and Google Play in an injunction entered by a US District Court in an ongoing US legal proceeding with Epic Games. As always, user trust and safety remains at the center of what we do, while following our SAFE principles.
+
+Changes to our policies during the effective dates of the injunction will be published on this page.
+
+**To ensure compliance with the injunction as of October 29, 2025, we have made the following changes for apps on mobile and tablet form factors when serving users in the United States:**
+
+- Google will not prohibit a developer from communicating with users about the availability or pricing of an app outside the Google Play Store, and will not prohibit a developer from providing a link to download the app outside the Google Play Store or link to transactions.
+- Google will not require the use of Google Play Billing in apps distributed on the Google Play Store, or prohibit the use of in-app payment methods other than Google Play Billing. Google will not prohibit a developer from communicating with users about the availability of a payment method other than Google Play Billing. Google will not require a developer to set a price based on whether Google Play Billing is used.
+
+**On March 4, 2026,** we entered a new settlement agreement with Epic and the parties have asked the US District Court to enter a revised Modified Injunction. More details will be provided in the coming months.
+
+Our current policies and programs remain in effect. Developers may continue to link users to external content or to offer alternative billing systems by complying with the following policies and programs (as launched on December 9, 2025):
+
+- Payments policy
+- Alternative billing programs for all eligible developers serving US users
+- External content links programfor developers looking to link users in the US to external content
+
+**On June 22, 2026**, we notified developers that unless they are opted-out by July 22, 2026, Google Play will begin to provide their app listing(s) to third-party US Android app stores. Additionally, third-party US Android app stores can now sign-up for the Play Catalog Access program. As of July 22, 2026, this program is now in effect.
+
+**On July 15, 2026,** interested third-party US Android app distribution platforms and app stores can begin onboarding into the Third-party App Store on Play Program. As of July 22, 2026, this program is now in effect.
+
+**On July 22, 2026**, we are providing notice that developers enrolled in the external content links and alternative billing programs in the US will need to report transactions and successful downloads and pay the relevant service fees starting on October 1, 2026.
+
+**October 21, 2026**, developers enrolled in external content links have until February 1, 2027 to report successful downloads and pay the relevant service fees.
+
+Additional changes to our policies consistent with the injunction will be published on this page.
+
+## Tax, compliance & regional requirements
+- 1 of 16
+  Tax rates and value-added tax (VAT)
+- 2 of 16
+  Withholding tax (WHT)
+- 3 of 16
+  Tax and compliance settings for paid apps, subscriptions, and in-app products
+- 4 of 16
+  Currency support for Brazilian Real and required taxes
+- 5 of 16
+  Changes to Google Play's billing requirements for developers serving users in India
+- 6 of 16
+  Offering an alternative billing system for users in the European Economic Area (EEA)
+- 7 of 16
+  Changes to Google Play's billing requirements for developers serving users in South Korea
+- 8 of 16
+  Information regarding recently enacted international sanctions for Play developers
+- 9 of 16
+  Changes to Google Play's billing system for users in Russia and Belarus
+- 10 of 16
+  An update regarding Google Play's policies for developers serving users in the US
+- 11 of 16
+  Suspension of seller services in Russia
+- 12 of 16
+  Enrolling in the external content links program for users in the US
+- 13 of 16
+  Offering an alternative billing system for users in the United States
+- 14 of 16
+  Enrolling in the external payments program
+- 15 of 16
+  Play developers’ app and game listings in the US will be made available to third-party US Android app stores starting July 22, 2026
+- 16 of 16
+  Enrolling in the Play Catalog Access Program

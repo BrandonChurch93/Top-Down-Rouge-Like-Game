@@ -1,0 +1,1 @@
+The reference chat's fifth note, part 8, section B: where pictures and plan lines collide with MW1 to MW9 (LR467), and the look of an enemy shot in flight (changes LR314 (2) and Screen 19's Fae Glamour moment; supersedes the painted rim order of FX6-1; adds settings beside `shot_flight_height_L` of LR333 point 7)

@@ -1,0 +1,99 @@
+@LA1:44
+T:B1|-|One deep wet snort blown through an iron helm's nose slit by a very large brute, low and close, with a short huff of breath after it.|0.8
+T:B1|-|A heavy hobnailed boot dragged backward twice over dry flagstone, two gritty rasps a beat apart, dust falling after the second.|1.0
+T:B1|chain_body|Thick iron chains across a broad chest swing and clink as the body coils, a dull low rattle, close and dry, settling quickly.|0.8
+T:B2|-|A banded log club creaks under strain as it is hauled up overhead, slow rising timber groan with iron bands ticking, ending held.|1.0
+T:B2|-|A long indrawn grunt of a huge chest filling, low and rough, rising slightly, cut off at the top of the breath.|0.9
+I:B2|-|A spiked log club slams into flagstones, one massive low thud with a crack of stone, chips and grit scattering, short dusty tail.|1.2
+I:B3|-|A giant foot stamps and a low ground rumble rolls outward, rising a little in pitch as it travels, fading into loose pebbles.|1.4
+S:wall stun|wall_crack|A heavy wooden club cracks hard against sharpened timber stakes, a splintering knock with a hollow wooden ring and falling splinters.|0.9
+O:wall stun|-|A dazed, wavering low groan from a huge throat inside an iron helm, sagging in pitch, with a slow unsteady breath after.|1.5
+M:rest turn|-|One heavy shuffling boot step on stone with a small swing of chain, short and dull; made to repeat as single steps.|0.4
+S:Wrong Foot|-|A huge body stumbles to one knee, a boot scuff, then a blunt double thud of knee and club head on flagstone, dust settling.|1.2
+D:death|-|A huge armoured brute drops to a knee, his log club falls flat with a wooden thud, then the body topples and crumbles into dust.|2.0
+X:B4|-|A double-headed iron maul bound in chain swings round in a wide wheel, heavy low whoosh with links whipping, ending in a planted clank.|1.1
+@LA1:71
+T:M1|crank|A crossbow crank ratchets one full turn, quick dry iron pawl clicks over a taut wooden groan, close and mechanical.|0.9
+T:M2|-|One single sharp iron click of a crossbow pawl locking, bright and dry, very short.|0.2
+T:M1|-|A long creak of a heavy bow stave bending under load, slow rising wood and sinew tension, held then silent.|0.9
+P:M1|-|Five crossbow bolts leave together, one hard flat snap of strings with a tight flutter of shafts cutting air, gone at once.|0.6
+T:M3|caltrop|A leather bag of iron caltrops shaken and flung at the ground, dull metallic rattle then a scatter of small spikes on stone.|0.9
+P:M3|-|A light body springs backward, a quick push of boots on stone and a flap of cloak, landing in a soft crouching scuff.|0.5
+S:Crank Wind|-|A crossbow crank slips and clatters, pawl teeth skipping in a rough broken rattle that jams with a dull iron knock.|0.9
+S:Crank Wind|-|Hurried gloved hands fumble at a jammed iron mechanism, small clicks, a slipped grip and a short frustrated breath.|1.0
+O:Reload|-|Five bolts slide into a crossbow bank one by one, five soft wooden clicks in a row over a slow crank turn.|2.0
+D:death|-|A cloaked crossbowman collapses, the heavy crossbow drops with a wooden clatter and a slack string twang, cloth settling.|1.8
+X:M4|-|Ten bolts loose from two stacked banks, a doubled flat string crack a hair apart with a dense flutter of shafts.|0.7
+@LA1:100
+T:Bo1|fuse_hiss|A match cord touched to a fuse, a small spit and a steady thin hiss that rises a little, close and dry.|1.0
+T:Bo1|-|A short gruff grunt of effort from a stocky animal throwing a weight, low and breathy, one per throw.|0.3
+P:Bo1|-|A small wooden keg tumbling down through air, a falling whistle that drops in pitch with a faint wobble, ending just before impact.|0.9
+I:Bo1|keg_burst|A powder keg bursts, a hard dry boom with splintering staves and a puff of black smoke, no fire tail, short.|1.2
+P:Bo2|-|A wooden keg rolling over flagstones, hollow rumbling staves with a sputtering fuse over it, steady, made to loop.|2.0
+T:Bo3|-|Four fuses lit one after another, four small spits each a beat apart, their hisses stacking into one rising hiss.|2.0
+O:opening|-|A stout animal coughs twice in powder smoke, short dry wheezes, then a tired sigh.|1.2
+O:opening|-|A match struck and flaring on a rough surface, quick scratch, a small flare and a soft settle.|0.5
+S:Hold Still|-|A large animal nose sniffing the air, three quick wet sniffs and a puzzled short snuffle.|1.0
+S:Hold Still|-|A sharp surprised yelp from a stocky animal that has burned its paw, high and short, with a hiss of breath after.|0.6
+T:Bo2|fuse_hiss|A damp fuse sputters unevenly, small crackles and spits, uneven and nervous, fading out.|1.0
+D:death|-|A stout animal in a leather apron slumps, empty kegs on a wooden frame knock together and roll, a last wheeze.|1.8
+X:Bo4|-|A great barrel set down heavily, a deep slosh of loose powder inside and a slap on its lid, low and hollow.|0.9
+X:Bo4|keg_burst|A great powder barrel bursts, a deep wide boom with heavy staves and iron hoops flung out, a long rolling dusty tail.|2.0
+@LA1:127
+M:fly|wing_stone|Heavy stone-feathered wings beating slowly overhead, low leathery thumps with a faint gritty scrape, steady, made to loop.|2.0
+T:S1|-|Wingbeats stop and a thin whistle of air rises as a heavy body climbs away, rising in pitch and thinning to nothing.|1.2
+P:S1|-|A heavy winged stone body dives past at speed, a fast falling rush of air with a gravelly roar, passing and gone.|1.2
+T:S2|-|A block of masonry grinding in stone claws, slow gritty scrape of stone on stone with small rubble falling.|1.0
+P:S2|-|A block of stone released from above, a short falling whoosh that deepens as it drops, ending just before impact.|0.6
+I:S2|block_impact|A block of masonry lands on flagstones, one hard deep crack and thud with rubble skittering away.|1.0
+T:S3|-|A cracked, grating shriek from a stone throat with a hooked beak, harsh upper mids, echoing once off walls.|1.2
+S:Stone on Stone|-|A diving stone body smashes into a fallen block, a loud double crack of stone and a tumbling scrape as it drops to the ground.|1.4
+D:death|death_stone|A stone creature crumbles apart, cracks running through it, then chunks and gravel collapsing into a heap with dust.|2.0
+X:S4|wing_stone|Two pairs of stone wings beating out of step, a doubled low flutter with a gritty scrape, heavier and busier, made to loop.|2.0
+@LA1:154
+H:W1|-|Three short blasts on a rough ox horn, low and brassy with a cracked edge, evenly spaced, dry and near.|1.2
+T:W1|-|A tall banner pole stamped into the ground, a heavy wooden thud with a rattle of bone and a flap of cloth.|0.7
+T:W2|-|A long ragged war cry from a boar-headed chieftain, a hoarse rising bellow that breaks into a squeal at the end.|1.4
+T:W3|-|A curved blade rasps out of a notch, a slow scrape of steel on iron, bright and thin, rising to a ring.|0.6
+T:W3|-|A short wet snarl through tusks, low and close, cut off sharply.|0.5
+S:Strike the Standard|-|A tall wooden standard topples, a long creak, a crack at the base and a heavy fall with cloth and a skull clattering.|1.8
+O:opening|-|A heavy tired heave of breath from a big tusked animal leaning on a pole, two slow wet breaths.|1.5
+D:death|-|A heavy mailed boar-man falls, scale mail crashes down in a rattling slump, a curved blade rings once on stone.|2.0
+X:W4|-|Six slow beats on a deep hide marching drum, even and heavy, each with a short dry skin slap.|1.8
+@LA1:183
+T:R2|-|A sharp high fox yip, quick and mocking, one short bark with a rising tail.|0.4
+T:R3|-|A tusked boar squeals, a harsh rising pig scream, loud and close, cut off as it wheels.|0.8
+T:R3|-|Hooves skidding on stone as a heavy animal turns, a scraping slide with grit thrown up, ending in a planted stamp.|0.7
+T:R1|-|A cloth sack slit open with a knife, a quick rip of canvas, dry and short.|0.4
+I:R1|caltrop|Small iron caltrops pattering onto flagstones in a line, a quick metallic sprinkle that settles.|0.8
+T:R2|-|Three small knives drawn from a belt in one motion, a thin triple steel slide, light and bright.|0.5
+P:R2|-|Three thrown knives leave the hand, three thin quick whips of air a hair apart.|0.4
+P:R3|-|A boar charges a short lane, fast heavy hoofbeats building to a rush with a snort, passing and stopping.|0.8
+C:spill|coin_spill|A spray of coins spills from a chest onto stone, a bright scatter of ringing metal that rolls and settles.|1.0
+C:escape|gate_unbar|A heavy wooden bar lifted from an iron gate, a scrape, a clunk and the creak of the gate swinging open.|1.2
+C:escape|-|A fox's short yipping laugh fading into the distance with galloping hooves, light and taunting.|1.5
+D:death|-|A boar tumbles with a squeal, a treasure chest breaks open and crowns and goblets clatter across stone.|2.0
+X:R4|-|A cart's iron wheel rim grinds sideways over stone as it slews, a harsh scraping screech with a creaking crate.|0.9
+X:R4|-|A loaded cart drops back onto both wheels, a heavy wooden thump with a jingle of loose coin.|0.6
+@LA1:196
+T:rest|-|A very large boar snorts, a deep wet blast through a wide snout, low and slow.|0.8
+T:G1|-|A cleaver banged twice on a wooden shield rim, two flat hard knocks a beat apart with a dull iron ring.|0.8
+T:G1|-|A bellowed boar war cry, a huge rough roar that climbs and breaks, wide and loud.|1.2
+I:G1|-|Many boars squealing in answer from far off, a thin ragged chorus from outside a wall, distant and short.|1.2
+I:Hook|-|A huge cleaver swings in a short hooking arc, a low heavy whoosh ending in a blunt chop.|0.5
+D:death|-|A giant boar warrior falls heavily, shield and cleaver clattering down, one long failing grunt.|2.0
+@LA1:209
+T:G2|-|A deep snarl from a giant stone hound, grinding and guttural, rising and held.|0.9
+T:G2|pant3|Three heavy panting breaths from a huge hound, rough and rhythmic, each shorter than the last.|1.0
+T:G2|chain_body|A slack iron chain collar clatters as a large animal bunches to spring, a few loose heavy links.|0.6
+P:G2|-|A huge hound lunges, claws scrape off stone and a heavy body passes in a short rush of air.|0.4
+I:G2|-|A huge stone hound lands on four feet, a blunt quadruple thud with claws clicking on flagstone.|0.4
+D:death|death_stone|A giant stone hound crumbles, a cracked yelp turning into falling gravel and a collapsing heap.|1.8
+@LA1:222
+T:G3|-|A low growl from a giant brute's chest, slow and menacing, level in pitch.|0.9
+T:G3|-|A heavy foot stamped three times on stone, three even thuds with dust, the last hardest.|1.0
+T:G3|-|An iron ram cap rasped along stone, a slow harsh metal scrape with a low ring.|0.8
+P:G3|-|A giant runs a short lane carrying a log ram, pounding footfalls gathering speed with a creak of timber.|0.8
+I:G3|-|A log ram driven into the ground, a deep wooden crunch with an iron clang and cracking stone, short rumble after.|1.2
+O:G3|-|A giant heaves a stuck ram out of the ground, strained grunt with wood creaking and earth giving way.|1.2
+D:death|-|A giant brute falls, his log ram drops and rolls with a hollow wooden knock, a last low groan.|2.0

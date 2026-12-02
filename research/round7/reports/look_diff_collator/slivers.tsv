@@ -1,0 +1,725 @@
+writer	module	moment	shape	size	window	text name	the words	line	lines	shown	cap	unit	share	class	set	note of the tool
+title	abandon_confirm	abandon_and_ride	upright_phone	125	pickers	starter Greatsword line 1	Greatsword	1	1	5.070	10.14	pt	0.5000	stand	of the round	under the dim layer
+store	buy_confirm	look	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	look	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	look	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	look	ipad	150	stock	Crown of Swords name	Crown of Swords	1	1	17.072	21.63	pt	0.7893	stand	of the round	under the dim layer
+store	buy_confirm	look	sideways_phone	125	stock	Old Legion line 1	800	1	1	1.692	14.87	pt	0.1138	sliver	of the round	under the dim layer
+store	buy_confirm	look	upright_phone	125	stock	Old Legion line 1	800	1	1	8.692	14.87	pt	0.5846	stand	of the round	under the dim layer
+store	buy_confirm	starter_weapon	upright_phone	125	pickers	starter Spiked Flail line 2	200	1	1	1.070	10.14	pt	0.1055	sliver	of the round	under the dim layer
+store	buy_confirm	starter_weapon	upright_phone	125	pickers	starter Longbow line 2	200	1	1	1.070	10.14	pt	0.1055	sliver	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	computer	125	upgrades list	EXPERIENCE right	2,000	1	1	30.760	30.76	px	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	computer	150	upgrades list	EXPERIENCE right	2,000	1	1	27.415	35.83	px	0.7651	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	100	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	14.870	14.87	pt	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	100	upgrades list	EXPERIENCE price	2,000	1	1	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	125	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	18.250	18.25	pt	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	125	upgrades list	EXPERIENCE price	2,000	1	1	19.600	19.60	pt	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	150	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	21.630	21.63	pt	1.0000	stand	of the round	under the dim layer
+store	buy_confirm	upgrade_rank	ipad	150	upgrades list	EXPERIENCE price	2,000	1	1	22.497	22.98	pt	0.9790	stand	of the round	under the dim layer
+chest	chest	chest_focus_collect	upright_phone	125	the cards	Gilded Spurs name	Gilded Spurs	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+chest	chest	chest_summary_no_redraw	upright_phone	125	the cards	Gilded Spurs name	Gilded Spurs	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+codex	codex_achievements	list_save_a	computer	100	tasks	Keeper of the Bestiary count	– of 176	1	1	0.000	22.98	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_a	computer	125	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	2	2	21.970	21.97	px	1.0000	stand	of the round	
+codex	codex_achievements	list_save_a	computer	125	tasks	Unbroken Oath reward label	Reward:	1	1	14.485	21.97	px	0.6593	stand	of the round	
+codex	codex_achievements	list_save_a	computer	125	tasks	Slayer of Hosts count	– of 250,000	1	1	0.000	28.05	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_a	computer	125	tasks	Slayer of Hosts reward label	Reward:	1	1	0.000	21.97	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_a	ipad	100	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+codex	codex_achievements	list_save_a	ipad	150	tasks	Rider of Every Beast count	0 of 9	1	1	21.072	21.63	pt	0.9742	stand	of the round	
+codex	codex_achievements	list_save_a	ipad	150	tasks	All Six Ablaze reward label	Reward:	1	1	9.882	18.25	pt	0.5415	stand	of the round	
+codex	codex_achievements	list_save_a	sideways_phone	150	chosen task words	chosen reward label	Reward:	1	1	0.000	14.20	pt	0.0000	none	of the round	
+codex	codex_achievements	list_save_a	sideways_phone	150	tasks	Unbroken Oath name	Unbroken Oath	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+codex	codex_achievements	list_save_a	upright_phone	125	tasks	Unbroken Oath reward label	Reward:	1	1	0.000	11.83	pt	0.0000	none	of the round	
+codex	codex_achievements	list_save_a	upright_phone	150	tasks	Rider of Every Beast reward label	Reward:	1	1	6.850	14.20	pt	0.4824	sliver	of the round	
+codex	codex_achievements	list_save_b	computer	100	tasks	Keeper of the Bestiary count	– of 176	1	1	0.000	22.98	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_b	computer	125	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	2	2	21.970	21.97	px	1.0000	stand	of the round	
+codex	codex_achievements	list_save_b	computer	125	tasks	Unbroken Oath reward label	Reward:	1	1	14.485	21.97	px	0.6593	stand	of the round	
+codex	codex_achievements	list_save_b	computer	125	tasks	Slayer of Hosts count	– of 250,000	1	1	0.000	28.05	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_b	computer	125	tasks	Slayer of Hosts reward label	Reward:	1	1	0.000	21.97	px	0.0000	none	of the round	
+codex	codex_achievements	list_save_b	ipad	100	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+codex	codex_achievements	list_save_b	ipad	150	tasks	Rider of Every Beast count	0 of 9	1	1	21.072	21.63	pt	0.9742	stand	of the round	
+codex	codex_achievements	list_save_b	ipad	150	tasks	All Six Ablaze reward label	Reward:	1	1	9.882	18.25	pt	0.5415	stand	of the round	
+codex	codex_achievements	list_save_b	sideways_phone	150	chosen task words	chosen reward label	Reward:	1	1	0.000	14.20	pt	0.0000	none	of the round	
+codex	codex_achievements	list_save_b	sideways_phone	150	tasks	Unbroken Oath name	Unbroken Oath	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+codex	codex_achievements	list_save_b	upright_phone	125	tasks	Unbroken Oath reward label	Reward:	1	1	0.000	11.83	pt	0.0000	none	of the round	
+codex	codex_achievements	list_save_b	upright_phone	150	tasks	Rider of Every Beast reward label	Reward:	1	1	6.850	14.20	pt	0.4824	sliver	of the round	
+codex	codex_achievements	one_done	computer	100	tasks	Keeper of the Bestiary count	– of 176	1	1	0.000	22.98	px	0.0000	none	of the round	
+codex	codex_achievements	one_done	computer	125	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	2	2	21.970	21.97	px	1.0000	stand	of the round	
+codex	codex_achievements	one_done	computer	125	tasks	Unbroken Oath reward label	Reward:	1	1	14.485	21.97	px	0.6593	stand	of the round	
+codex	codex_achievements	one_done	computer	125	tasks	Slayer of Hosts count	– of 250,000	1	1	0.000	28.05	px	0.0000	none	of the round	
+codex	codex_achievements	one_done	computer	125	tasks	Slayer of Hosts reward label	Reward:	1	1	0.000	21.97	px	0.0000	none	of the round	
+codex	codex_achievements	one_done	ipad	100	tasks	Unbroken Oath words 2	Beat each of the 8 lords without a revive.	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+codex	codex_achievements	one_done	ipad	150	tasks	Rider of Every Beast count	0 of 9	1	1	21.072	21.63	pt	0.9742	stand	of the round	
+codex	codex_achievements	one_done	ipad	150	tasks	All Six Ablaze reward label	Reward:	1	1	9.882	18.25	pt	0.5415	stand	of the round	
+codex	codex_achievements	one_done	sideways_phone	150	tasks	Slayer of Hosts name	Slayer of Hosts	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+codex	codex_achievements	one_done	upright_phone	100	tasks	Keeper of the Bestiary words 2	Defeat each of the 176 enemies in the Bestiary.	1	3	3.629	9.46	pt	0.3836	sliver	of the round	
+codex	codex_achievements	one_done	upright_phone	125	tasks	Slayer of Hosts reward label	Reward:	1	1	11.830	11.83	pt	1.0000	stand	of the round	
+codex	codex_armoury	early	computer	125	detail	next to find words 2	Found on Borderland Keep • Level 5	1	1	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_armoury	early	upright_phone	125	detail	evolve greatsword head	Evolved Forms	1	1	10.260	13.52	pt	0.7589	stand	of the round	
+codex	codex_armoury	early	upright_phone	150	detail	entry words	Cuts left, then right, across your front. Bleeds.	4	4	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_armoury	focus_entry	computer	125	detail	next to find words 2	Found on Borderland Keep • Level 5	1	1	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_armoury	focus_entry	upright_phone	125	detail	evolve greatsword head	Evolved Forms	1	1	10.260	13.52	pt	0.7589	stand	of the round	
+codex	codex_armoury	focus_entry	upright_phone	150	detail	entry words	Cuts left, then right, across your front. Bleeds.	4	4	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_armoury	focus_tab	computer	125	detail	next to find words 2	Found on Borderland Keep • Level 5	1	1	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_armoury	focus_tab	upright_phone	125	detail	evolve greatsword head	Evolved Forms	1	1	10.260	13.52	pt	0.7589	stand	of the round	
+codex	codex_armoury	focus_tab	upright_phone	150	detail	entry words	Cuts left, then right, across your front. Bleeds.	4	4	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_armoury	later_reveal	computer	100	detail	fuse frostfire_maelstrom head	Fusions	1	1	3.822	21.63	px	0.1767	sliver	of the round	
+codex	codex_armoury	later_reveal	ipad	100	detail	evolve pyre_nova head	Evolved Forms	1	1	17.580	17.58	pt	1.0000	stand	of the round	
+codex	codex_armoury	later_reveal_recipe	computer	125	detail	next to find words 2	Found on Blackwood Weald • Level 3	1	1	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_armoury	later_reveal_recipe	upright_phone	125	detail	evolve greatsword head	Evolved Forms	1	1	10.260	13.52	pt	0.7589	stand	of the round	
+codex	codex_armoury	later_reveal_recipe	upright_phone	150	detail	entry words	Cuts left, then right, across your front. Bleeds.	4	4	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_armoury	later_reveal	sideways_phone	150	detail	revealed words	Revealed. Buy it in the Store or Loadout.	1	2	11.009	16.22	pt	0.6787	stand	of the round	
+codex	codex_armoury	later_reveal	upright_phone	150	detail	entry words	A ring of flame spreads from you and pushes foes back.	4	4	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_armoury	sections_scrolled	sideways_phone	100	detail	fuse unbroken_charge line 2	Knight's Lance and Iron Bulwark, both at rank 5	1	2	0.000	10.82	pt	0.0000	none	of the round	
+codex	codex_armoury	sections_scrolled	upright_phone	125	detail	fuse unbroken_charge head	Fusions	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+codex	codex_armoury	sections_scrolled	upright_phone	150	detail	fuse unbroken_charge head	Fusions	1	1	5.617	16.22	pt	0.3463	sliver	of the round	
+codex	codex_bestiary	elite_entry	computer	100	entry	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	computer	125	entry	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	computer	150	entry	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	2	9	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	ipad	100	entry	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	sideways_phone	150	entry words	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	4	8	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	elite_entry	upright_phone	150	entry	lore	Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.	5	9	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	entry	computer	100	entry	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	entry	computer	125	entry	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	entry	computer	150	entry	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	2	8	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	entry	ipad	100	entry	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	entry	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	entry	sideways_phone	100	entry words	class 1	HEALTH LIGHT	2	2	0.000	9.46	pt	0.0000	none	of the round	
+codex	codex_bestiary	entry	sideways_phone	100	entry words	class 2	DAMAGE HIT	1	1	5.238	9.46	pt	0.5536	stand	of the round	
+codex	codex_bestiary	entry	sideways_phone	100	entry words	class 3	SPEED RUN	1	1	5.238	9.46	pt	0.5536	stand	of the round	
+codex	codex_bestiary	entry	sideways_phone	150	entry words	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	4	7	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	entry	upright_phone	100	entry	class 1	HEALTH LIGHT	2	2	3.332	9.46	pt	0.3522	sliver	of the round	
+codex	codex_bestiary	entry	upright_phone	100	entry	class 2	DAMAGE HIT	2	2	3.332	9.46	pt	0.3522	sliver	of the round	
+codex	codex_bestiary	entry	upright_phone	100	entry	class 3	SPEED RUN	1	1	9.460	9.46	pt	1.0000	stand	of the round	
+codex	codex_bestiary	entry	upright_phone	150	entry	lore	Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.	5	8	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	focus_cell	computer	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	focus_cell	computer	125	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	focus_cell	computer	150	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	focus_cell	ipad	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	focus_cell	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	grid	computer	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	grid	computer	125	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	grid	computer	150	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	grid	ipad	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	grid	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	grid_scrolled	computer	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	grid_scrolled	computer	125	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	grid_scrolled	computer	150	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	grid_scrolled	ipad	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	grid_scrolled	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	100	bodies	Boar Raider name	Boar Raider	1	1	0.000	28.39	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	100	bodies	Gargoyle Hound name	Gargoyle Hound	2	2	0.000	28.39	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	100	bodies	Ogre-Knight name	Ogre-Knight	1	1	0.000	28.39	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	125	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	computer	150	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	ipad	100	entry	lore	Half-man, half-tusker, and wholly convinced that anything left unbolted belongs in his cookpot. Borderland garrisons hang iron bells along the ditch because Boar Raiders never arrive in fewer than twenty.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_filter_selected	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_page	computer	100	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	land_page	computer	125	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	land_page	computer	150	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	2	9	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	land_page	ipad	100	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_page	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	computer	100	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	4	6	0.000	20.28	px	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	computer	125	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	3	7	0.000	25.35	px	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	computer	150	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	2	9	0.000	30.42	px	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	ipad	100	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	2	8	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	ipad	150	entry	slain	SLAIN –	1	1	0.000	18.25	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	sideways_phone	100	entry words	land rule name	Briar Snags	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+codex	codex_bestiary	land_rule_entry	sideways_phone	150	entry words	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	4	7	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	land_rule_entry	upright_phone	150	entry	lore	Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.	5	9	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	computer	150	entry	class 2	DAMAGE CRUSHING	1	1	0.000	26.36	px	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	ipad	100	entry	class 3	SPEED WALK	1	1	4.085	12.17	pt	0.3357	sliver	of the round	
+codex	codex_bestiary	lord_entry	ipad	125	entry	lore	The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.	6	7	0.000	16.90	pt	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	ipad	150	entry	lore	The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.	5	9	0.000	20.28	pt	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	sideways_phone	125	entry words	lore	The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.	5	7	0.000	13.52	pt	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	sideways_phone	150	entry words	lore	The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.	3	9	0.000	16.22	pt	0.0000	none	of the round	
+codex	codex_bestiary	lord_entry	upright_phone	100	entry	phase 1 line 1	Phase 1 of 3	1	1	9.460	9.46	pt	1.0000	stand	of the round	
+pause	controller_lost	ctrl_lost_over_overlay	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	under the dim layer
+pause	controller_lost	ctrl_lost_over_overlay	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	under the dim layer
+pause	controller_lost	ctrl_lost_over_overlay	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	1	2	8.509	16.22	pt	0.5246	stand	of the round	under the dim layer
+pause	controller_lost	ctrl_lost_over_overlay	ipad	150	build list	Knight's Lance damage dealt	—	1	1	0.000	21.63	pt	0.0000	none	of the round	under the dim layer
+pause	controller_lost	ctrl_lost_over_overlay	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	under the dim layer
+results	defeat	defeat_boss_ring	computer	125	damage rows list	damage name –	–	1	1	10.237	33.46	px	0.3060	sliver	of the round	
+results	defeat	defeat_boss_ring	computer	125	damage rows list	damage –	–	1	1	7.532	28.05	px	0.2685	sliver	of the round	
+results	defeat	defeat_boss_ring	computer	150	damage rows list	damage name –	–	1	1	23.272	38.53	px	0.6040	stand	of the round	
+results	defeat	defeat_boss_ring	computer	150	damage rows list	damage –	–	1	1	20.567	33.12	px	0.6210	stand	of the round	
+results	defeat	defeat_boss_ring	ipad	150	damage rows list	damage name –	–	1	1	7.072	21.63	pt	0.3270	sliver	of the round	
+results	defeat	defeat_boss_ring	ipad	150	damage rows list	damage –	–	1	1	7.072	21.63	pt	0.3270	sliver	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	100	results list	damage name –	–	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	100	results list	damage –	–	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	125	results list	damage name –	–	1	1	2.260	13.52	pt	0.1672	sliver	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	125	results list	damage –	–	1	1	2.260	13.52	pt	0.1672	sliver	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	150	results list	damage name –	–	1	1	13.118	16.22	pt	0.8087	stand	of the round	
+results	defeat	defeat_boss_ring	sideways_phone	150	results list	damage –	–	1	1	13.118	16.22	pt	0.8087	stand	of the round	
+results	defeat	defeat_focus_retry	ipad	150	damage rows list	damage Frost Horn	4,483	1	1	17.072	21.63	pt	0.7893	stand	of the round	
+results	defeat	defeat_focus_retry	ipad	150	damage rows list	damage per second Frost Horn	17 DPS	1	1	14.367	16.22	pt	0.8858	stand	of the round	
+results	defeat	defeat_focus_retry	sideways_phone	100	damage rows list	damage name Iron Bulwark	Iron Bulwark	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	defeat	defeat_focus_retry	sideways_phone	100	damage rows list	damage Iron Bulwark	3,306	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	defeat	defeat_focus_retry	sideways_phone	100	damage rows list	damage per second Iron Bulwark	19 DPS	1	1	3.062	8.11	pt	0.3776	sliver	of the round	
+results	defeat	defeat_later	ipad	150	damage rows list	damage Frost Horn	4,483	1	1	17.072	21.63	pt	0.7893	stand	of the round	
+results	defeat	defeat_later	ipad	150	damage rows list	damage per second Frost Horn	17 DPS	1	1	14.367	16.22	pt	0.8858	stand	of the round	
+results	defeat	defeat_later	sideways_phone	100	damage rows list	damage name Iron Bulwark	Iron Bulwark	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	defeat	defeat_later	sideways_phone	100	damage rows list	damage Iron Bulwark	3,306	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	defeat	defeat_later	sideways_phone	100	damage rows list	damage per second Iron Bulwark	19 DPS	1	1	3.062	8.11	pt	0.3776	sliver	of the round	
+results	defeat	defeat_later	upright_phone	100	results list	damage name Knight's Lance	Knight's Lance	1	1	10.410	10.82	pt	0.9621	stand	of the round	
+results	defeat	defeat_later	upright_phone	100	results list	damage Knight's Lance	9,004	1	1	10.410	10.82	pt	0.9621	stand	of the round	
+results	defeat	defeat_later	upright_phone	100	results list	damage per second Knight's Lance	24 DPS	1	1	8.110	8.11	pt	1.0000	stand	of the round	
+results	defeat	defeat_later	upright_phone	125	results list	total gold amount	+461	1	1	5.465	18.93	pt	0.2887	sliver	of the round	
+results	defeat	defeat_lord_ring	computer	125	damage rows list	damage name Iron Bulwark	Iron Bulwark	1	1	10.237	33.46	px	0.3060	sliver	of the round	
+results	defeat	defeat_lord_ring	computer	125	damage rows list	damage Iron Bulwark	33,048	1	1	7.532	28.05	px	0.2685	sliver	of the round	
+results	defeat	defeat_lord_ring	computer	125	damage rows list	damage per second Iron Bulwark	45 DPS	1	1	4.485	21.97	px	0.2041	sliver	of the round	
+results	defeat	defeat_lord_ring	computer	150	damage rows list	damage name Longbow	Longbow	1	1	23.272	38.53	px	0.6040	stand	of the round	
+results	defeat	defeat_lord_ring	computer	150	damage rows list	damage Longbow	33,175	1	1	20.567	33.12	px	0.6210	stand	of the round	
+results	defeat	defeat_lord_ring	computer	150	damage rows list	damage per second Longbow	43 DPS	1	1	17.188	26.36	px	0.6520	stand	of the round	
+results	defeat	defeat_lord_ring	ipad	150	damage rows list	damage Frost Horn	65,693	1	1	19.072	21.63	pt	0.8818	stand	of the round	
+results	defeat	defeat_lord_ring	ipad	150	damage rows list	damage per second Frost Horn	72 DPS	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	100	results list	damage name Frost Horn	Frost Horn	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	100	results list	damage Frost Horn	65,693	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	100	results list	damage per second Frost Horn	72 DPS	1	1	2.062	8.11	pt	0.2543	sliver	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	125	results list	damage name Spiked Flail	Spiked Flail	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	125	results list	damage Spiked Flail	71,354	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	125	results list	damage per second Spiked Flail	76 DPS	1	1	10.140	10.14	pt	1.0000	stand	of the round	
+results	defeat	defeat_lord_ring	sideways_phone	150	results list	damage name Greatsword	Greatsword	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+results	defeat	defeat_standard	computer	150	damage rows list	damage name Censer	Censer	1	1	38.530	38.53	px	1.0000	stand	of the round	
+results	defeat	defeat_standard	computer	150	damage rows list	damage Censer	2,609	1	1	33.120	33.12	px	1.0000	stand	of the round	
+results	defeat	defeat_standard	sideways_phone	125	results list	damage name Knight's Lance	Knight's Lance	1	2	12.760	13.52	pt	0.9438	stand	of the round	
+results	defeat	defeat_standard	sideways_phone	125	results list	damage Knight's Lance	9,004	1	1	0.760	13.52	pt	0.0562	sliver	of the round	
+results	defeat	defeat_standard	sideways_phone	125	results list	damage per second Knight's Lance	24 DPS	1	1	0.000	10.14	pt	0.0000	none	of the round	
+results	defeat	defeat_weapon_revealed	computer	125	damage rows list	damage name Censer	Censer	1	1	6.237	33.46	px	0.1864	sliver	of the round	
+results	defeat	defeat_weapon_revealed	computer	125	damage rows list	damage Censer	2,609	1	1	3.532	28.05	px	0.1259	sliver	of the round	
+results	defeat	defeat_weapon_revealed	computer	125	damage rows list	damage per second Censer	8 DPS	1	1	0.485	21.97	px	0.0221	sliver	of the round	
+results	defeat	defeat_weapon_revealed	computer	150	damage rows list	damage name Iron Bulwark	Iron Bulwark	1	1	12.272	38.53	px	0.3185	sliver	of the round	
+results	defeat	defeat_weapon_revealed	computer	150	damage rows list	damage Iron Bulwark	3,306	1	1	9.567	33.12	px	0.2889	sliver	of the round	
+results	defeat	defeat_weapon_revealed	computer	150	damage rows list	damage per second Iron Bulwark	19 DPS	1	1	6.188	26.36	px	0.2347	sliver	of the round	
+results	defeat	defeat_weapon_revealed	ipad	125	damage rows list	damage name Iron Bulwark	Iron Bulwark	2	2	11.430	18.25	pt	0.6263	stand	of the round	
+results	defeat	defeat_weapon_revealed	ipad	150	damage rows list	damage Spiked Flail	8,404	1	1	7.072	21.63	pt	0.3270	sliver	of the round	
+results	defeat	defeat_weapon_revealed	ipad	150	damage rows list	damage per second Spiked Flail	22 DPS	1	1	4.367	16.22	pt	0.2693	sliver	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	100	results list	damage name Knight's Lance	Knight's Lance	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	100	results list	damage Knight's Lance	9,004	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	125	results list	damage name Knight's Lance	Knight's Lance	1	2	12.760	13.52	pt	0.9438	stand	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	125	results list	damage Knight's Lance	9,004	1	1	0.760	13.52	pt	0.0562	sliver	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	125	results list	damage per second Knight's Lance	24 DPS	1	1	0.000	10.14	pt	0.0000	none	of the round	
+results	defeat	defeat_weapon_revealed	sideways_phone	150	results list	damage name Greatsword	Greatsword	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+pause	end_run_confirm	end_run_confirm	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	ipad	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	0.105	15.21	pt	0.0069	sliver	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	2	2	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	sideways_phone	125	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	1	5.415	11.83	pt	0.4577	sliver	of the round	under the dim layer
+pause	end_run_confirm	end_run_confirm	upright_phone	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	2	9.460	9.46	pt	1.0000	stand	of the round	under the dim layer
+evolve	evolution	evolution_frame_loop	sideways_phone	150	resting card words	what it used words	Uses Knight's Lance at rank 5. Gilded Spurs stays.	1	2	13.944	14.20	pt	0.9820	stand	of the round	
+evolve	evolution	evolution_m4	sideways_phone	150	resting card words	what it used words	Uses Knight's Lance at rank 5. Gilded Spurs stays.	1	2	13.944	14.20	pt	0.9820	stand	of the round	
+evolve	evolve_fuse_choice	choice_many_scrolling	ipad	150	ready changes	new weapon	Aegis of the Last Keep	2	2	0.000	27.04	pt	0.0000	none	of the round	
+evolve	evolve_fuse_choice	choice_many_scrolling	sideways_phone	100	ready changes	what it does	Shielded while you gallop. Each lance hit sends a shockwave.	1	1	8.160	10.82	pt	0.7542	stand	of the round	
+evolve	evolve_fuse_choice	choice_many_scrolling	upright_phone	150	ready changes	kind badge	Evolution	1	1	10.085	12.17	pt	0.8287	stand	of the round	
+evolve	fusion	fusion_m4	sideways_phone	100	resting card words	slot freed	One weapon slot freed	1	1	8.110	8.11	pt	1.0000	stand	of the round	
+evolve	fusion	fusion_m4	sideways_phone	125	resting card words	slot freed	One weapon slot freed	1	1	6.570	10.14	pt	0.6479	stand	of the round	
+saves	import_save	focus_cancel	sideways_phone	150	save rows	EXPORT SAVE CODE	EXPORT SAVE CODE	1	1	14.945	15.89	pt	0.9405	stand	of the round	under the dim layer
+saves	import_save	focus_cancel	sideways_phone	150	save rows	IMPORT SAVE CODE	IMPORT SAVE CODE	1	1	14.945	15.89	pt	0.9405	stand	of the round	under the dim layer
+land_view	land_view	featured_event_others_ambush	upright_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_ambush	upright_phone	150	level panel rows	boss 2 clock	07:00	1	1	0.000	17.58	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_found	upright_phone	125	level panel rows	bosses head	BOSSES	1	1	0.000	13.52	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_gold_runner	upright_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_gold_runner	upright_phone	150	level panel rows	boss 2 clock	07:00	1	1	0.000	17.58	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others	ipad	150	level panel rows	boss 1 clock	05:00	1	1	22.247	22.98	pt	0.9681	stand	of the round	
+land_view	land_view	featured_event_others	sideways_phone	150	level panel rows	bosses head	BOSSES	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_stampede	upright_phone	125	level panel rows	bosses head	BOSSES	1	1	0.000	13.52	pt	0.0000	none	of the round	
+land_view	land_view	featured_event_others_stampede	upright_phone	150	level panel rows	bosses head	BOSSES	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	focus_seal	computer	150	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	36.50	px	0.0000	none	of the round	
+land_view	land_view	focus_seal	sideways_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	focus_seal_start	computer	150	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	36.50	px	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	computer	150	level panel rows	boss 3 clock	10:00	1	1	0.000	35.83	px	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	ipad	150	level panel rows	bosses head	BOSSES	1	1	0.000	24.34	pt	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	sideways_phone	125	level panel rows	bosses head	BOSSES	1	1	0.000	13.52	pt	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	sideways_phone	150	level panel rows	featured head	FEATURED EVENT	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	upright_phone	125	level panel rows	bosses head	BOSSES	1	1	0.000	13.52	pt	0.0000	none	of the round	
+land_view	land_view	found_mark_revealed	upright_phone	150	level panel rows	bosses head	BOSSES	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	level_after_abandon	sideways_phone	100	level panel rows	length	LENGTH 10:00	1	1	0.000	10.82	pt	0.0000	none	of the round	
+land_view	land_view	level_after_abandon	sideways_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	level_cleared	sideways_phone	150	level panel rows	boss 2 clock	07:00	1	1	17.580	17.58	pt	1.0000	stand	of the round	
+land_view	land_view	level_locked	computer	125	level panel rows	first_clear head	FIRST CLEAR REWARD	1	1	0.000	31.43	px	0.0000	none	of the round	
+land_view	land_view	level_locked	computer	150	level panel rows	length	LENGTH 10:00	1	1	0.000	30.42	px	0.0000	none	of the round	
+land_view	land_view	level_locked	ipad	100	level panel rows	first_clear head	FIRST CLEAR REWARD	1	1	0.000	17.58	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	ipad	150	level panel rows	boss 1 clock	03:30	1	1	0.000	22.98	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	sideways_phone	100	level panel rows	boss 3 clock	10:00	1	1	0.000	12.17	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	sideways_phone	125	level panel rows	boss 2 clock	07:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	sideways_phone	150	level panel rows	bosses head	BOSSES	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	upright_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	upright_phone	150	level panel rows	boss 2	Battlement Gargoyle	1	1	0.000	16.22	pt	0.0000	none	of the round	
+land_view	land_view	level_locked	upright_phone	150	level panel rows	boss 2 clock	07:00	1	1	0.000	17.58	pt	0.0000	none	of the round	
+land_view	land_view	level_open	computer	150	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	36.50	px	0.0000	none	of the round	
+land_view	land_view	level_open	sideways_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	lord_level_best_bar	computer	125	level panel rows	first_clear head	FIRST CLEAR REWARD	1	1	0.000	31.43	px	0.0000	none	of the round	
+land_view	land_view	lord_level_best_bar	ipad	125	level panel rows	longest survived	Longest survived 15:00	1	1	0.000	16.90	pt	0.0000	none	of the round	
+land_view	land_view	lord_level_no_bar	computer	150	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	36.50	px	0.0000	none	of the round	
+land_view	land_view	lord_level_no_bar	ipad	100	level panel rows	first clear reward	+400	1	1	25.690	25.69	pt	1.0000	stand	of the round	
+land_view	land_view	lord_level_no_bar	ipad	125	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	20.96	pt	0.0000	none	of the round	
+land_view	land_view	lord_level_no_bar	sideways_phone	125	level panel rows	boss 3 clock	15:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+land_view	land_view	route_fog	computer	150	level panel rows	first_clear head	FIRST CLEAR REWARD	1	2	0.000	36.50	px	0.0000	none	of the round	
+land_view	land_view	route_fog	sideways_phone	125	level panel rows	boss 3 clock	10:00	1	1	0.000	14.87	pt	0.0000	none	of the round	
+pause	leave_prompt	leave_prompt	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	ipad	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	0.105	15.21	pt	0.0069	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	2	2	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	sideways_phone	125	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	1	5.415	11.83	pt	0.4577	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_prompt	upright_phone	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	2	9.460	9.46	pt	1.0000	stand	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	ipad	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	0.105	15.21	pt	0.0069	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	2	2	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	sideways_phone	125	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	1	5.415	11.83	pt	0.4577	sliver	of the round	under the dim layer
+pause	leave_prompt	leave_save_failed	upright_phone	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	2	9.460	9.46	pt	1.0000	stand	of the round	under the dim layer
+loadout	loadout	focus_ride_out	upright_phone	100	pickers	starter Greatsword line 2	Equipped	1	1	2.812	8.11	pt	0.3468	sliver	of the round	
+loadout	loadout	focus_ride_out	upright_phone	100	pickers	starter Knight's Lance line 2	200	1	1	2.812	8.11	pt	0.3468	sliver	of the round	
+loadout	loadout	focus_ride_out	upright_phone	100	pickers	starter Spiked Flail line 2	200	1	1	2.812	8.11	pt	0.3468	sliver	of the round	
+loadout	loadout	focus_ride_out	upright_phone	100	pickers	starter Longbow line 2	200	1	1	2.812	8.11	pt	0.3468	sliver	of the round	
+loadout	loadout	locked_mount_focus	upright_phone	125	pickers	starter Greatsword line 1	Greatsword	1	1	5.070	10.14	pt	0.5000	stand	of the round	
+loadout	loadout	picker_scrolled	upright_phone	125	pickers	starter Greatsword line 1	Greatsword	1	1	5.070	10.14	pt	0.5000	stand	of the round	
+loadout	loadout	save_a	upright_phone	125	pickers	starter Greatsword line 1	Greatsword	1	1	5.070	10.14	pt	0.5000	stand	of the round	
+loadout	outfitter	focus_tab_grid	computer	125	looks	look Old Legion name	Old Legion	1	1	21.485	21.97	px	0.9779	stand	of the round	
+loadout	outfitter	focus_tab_grid	computer	125	looks	look Winged Helm line 1	ACHIEVEMENT	1	1	1.985	21.97	px	0.0904	sliver	of the round	
+loadout	outfitter	focus_tab_grid	computer	150	looks	look Lion Knight name	Lion Knight	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	focus_tab_grid	computer	150	looks	look Raven Knight name	Raven Knight	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	focus_tab_grid	upright_phone	100	looks	look Lion Knight name	Lion Knight	1	1	9.460	9.46	pt	1.0000	stand	of the round	
+loadout	outfitter	focus_tab_grid	upright_phone	100	looks	look Raven Knight name	Raven Knight	1	1	9.460	9.46	pt	1.0000	stand	of the round	
+loadout	outfitter	locked_look	computer	125	looks	look Crown of Swords line 1	ACHIEVEMENT	1	1	0.000	21.97	px	0.0000	none	of the round	
+loadout	outfitter	locked_look	computer	125	looks	look Crowned Marshal line 1	ACHIEVEMENT	1	1	0.000	21.97	px	0.0000	none	of the round	
+loadout	outfitter	locked_look	computer	150	looks	look Crown of Swords name	Crown of Swords	1	1	16.188	26.36	px	0.6141	stand	of the round	
+loadout	outfitter	locked_look	computer	150	looks	look Crowned Marshal name	Crowned Marshal	1	1	16.188	26.36	px	0.6141	stand	of the round	
+loadout	outfitter	locked_look	ipad	100	looks	look Crown of Swords name	Crown of Swords	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+loadout	outfitter	locked_look	ipad	100	looks	look Crowned Marshal name	Crowned Marshal	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+loadout	outfitter	locked_look	ipad	125	looks	look Crown of Swords name	Crown of Swords	2	2	15.105	15.21	pt	0.9931	stand	of the round	
+loadout	outfitter	locked_look	ipad	125	looks	look Crowned Marshal name	Crowned Marshal	2	2	15.105	15.21	pt	0.9931	stand	of the round	
+loadout	outfitter	locked_look_lord	upright_phone	150	looks	look Blighted Mire name	Blighted Mire	1	1	0.000	14.20	pt	0.0000	none	of the round	
+loadout	outfitter	locked_look	upright_phone	150	looks	look Winged Helm name	Winged Helm	1	1	9.350	14.20	pt	0.6585	stand	of the round	
+loadout	outfitter	owned_equip	computer	125	looks	look Old Legion name	Old Legion	1	1	21.485	21.97	px	0.9779	stand	of the round	
+loadout	outfitter	owned_equip	computer	125	looks	look Winged Helm line 1	ACHIEVEMENT	1	1	1.985	21.97	px	0.0904	sliver	of the round	
+loadout	outfitter	owned_equip	computer	150	looks	look Lion Knight name	Lion Knight	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	owned_equip	computer	150	looks	look Raven Knight name	Raven Knight	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	owned_equip	ipad	100	looks	look Old Legion name	Old Legion	1	1	6.085	12.17	pt	0.5000	stand	of the round	
+loadout	outfitter	owned_equip	ipad	100	looks	look Winged Helm name	Winged Helm	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+loadout	outfitter	owned_equip	ipad	125	looks	look Lion Knight name	Lion Knight	1	1	15.210	15.21	pt	1.0000	stand	of the round	
+loadout	outfitter	owned_equip	ipad	125	looks	look Raven Knight name	Raven Knight	1	1	15.210	15.21	pt	1.0000	stand	of the round	
+loadout	outfitter	owned_equip	upright_phone	150	looks	look Lion Knight name	Lion Knight	1	1	0.000	14.20	pt	0.0000	none	of the round	
+loadout	outfitter	tab_banners	computer	125	looks	look Coiled Serpent name	Coiled Serpent	2	2	0.000	21.97	px	0.0000	none	of the round	
+loadout	outfitter	tab_banners	computer	150	looks	look Broad Oak name	Broad Oak	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	tab_banners	computer	150	looks	look White Horseshoe name	White Horseshoe	1	1	4.188	26.36	px	0.1589	sliver	of the round	
+loadout	outfitter	tab_banners	ipad	125	looks	look Gold Key name	Gold Key	1	1	0.605	15.21	pt	0.0398	sliver	of the round	
+loadout	outfitter	tab_banners	ipad	125	looks	look Smith's Anvil name	Smith's Anvil	1	1	0.605	15.21	pt	0.0398	sliver	of the round	
+loadout	outfitter	tab_banners	ipad	150	looks	look Black Raven name	Black Raven	1	2	11.821	18.25	pt	0.6477	stand	of the round	
+loadout	outfitter	tab_banners	ipad	150	looks	look Golden Stag name	Golden Stag	1	2	11.821	18.25	pt	0.6477	stand	of the round	
+loadout	outfitter	tab_banners	upright_phone	125	looks	look Black Raven name	Black Raven	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+loadout	outfitter	tab_banners	upright_phone	125	looks	look Golden Stag name	Golden Stag	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+loadout	outfitter	tab_banners	upright_phone	150	looks	look Silver Crescent name	Silver Crescent	1	1	0.000	14.20	pt	0.0000	none	of the round	
+loadout	outfitter	tab_card_frames	ipad	150	looks	look Castle Stone name	Castle Stone	1	2	11.821	18.25	pt	0.6477	stand	of the round	
+loadout	outfitter	tab_card_frames	ipad	150	looks	look Stitched Leather name	Stitched Leather	1	2	11.821	18.25	pt	0.6477	stand	of the round	
+loadout	outfitter	tab_card_frames	upright_phone	125	looks	look Castle Stone name	Castle Stone	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+loadout	outfitter	tab_card_frames	upright_phone	125	looks	look Stitched Leather name	Stitched Leather	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+loadout	outfitter	tab_card_frames	upright_phone	150	looks	look Gold Filigree name	Gold Filigree	1	1	0.000	14.20	pt	0.0000	none	of the round	
+loadout	outfitter	tab_dyes	computer	100	looks	look Patterned Damascus steel name	Patterned Damascus steel	1	2	17.580	17.58	px	1.0000	stand	of the round	
+loadout	outfitter	tab_dyes	computer	100	looks	look Hammered bronze name	Hammered bronze	1	2	17.580	17.58	px	1.0000	stand	of the round	
+loadout	outfitter	tab_dyes	computer	100	looks	look Weathered stone name	Weathered stone	1	1	8.040	17.58	px	0.4573	sliver	of the round	
+loadout	outfitter	tab_dyes	computer	125	looks	look Forest green and silver name	Forest green and silver	1	1	18.985	21.97	px	0.8641	stand	of the round	
+loadout	outfitter	tab_dyes	computer	125	looks	look Sand and turquoise name	Sand and turquoise	1	1	18.985	21.97	px	0.8641	stand	of the round	
+loadout	outfitter	tab_dyes	computer	150	looks	look Forest green and silver name	Forest green and silver	1	2	16.079	26.36	px	0.6100	stand	of the round	
+loadout	outfitter	tab_dyes	computer	150	looks	look Sand and turquoise name	Sand and turquoise	1	2	16.079	26.36	px	0.6100	stand	of the round	
+loadout	outfitter	tab_dyes	ipad	100	looks	look Gilded finish name	Gilded finish	1	1	6.335	12.17	pt	0.5205	stand	of the round	
+loadout	outfitter	tab_dyes	ipad	100	looks	look Blackened finish name	Blackened finish	1	1	6.335	12.17	pt	0.5205	stand	of the round	
+loadout	outfitter	tab_dyes	upright_phone	150	looks	look Forest green and silver name	Forest green and silver	1	1	1.850	14.20	pt	0.1303	sliver	of the round	
+loadout	outfitter	tab_horse_cloth	ipad	150	looks	look Ivory Loops name	Ivory Loops	1	1	0.000	18.25	pt	0.0000	none	of the round	
+loadout	outfitter	tab_horse_cloth	ipad	150	looks	look Copper Lozenges name	Copper Lozenges	1	2	11.821	18.25	pt	0.6477	stand	of the round	
+loadout	outfitter	tab_horse_cloth	upright_phone	125	looks	look Ivory Loops name	Ivory Loops	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+loadout	outfitter	tab_horse_cloth	upright_phone	125	looks	look Copper Lozenges name	Copper Lozenges	1	2	6.415	11.83	pt	0.5423	stand	of the round	
+packs	pack_page	long_pack	sideways_phone	125	contents	Storm dye name	Storm dye	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+packs	pack_page	long_pack	sideways_phone	125	contents	Silver Crescent name	Silver Crescent	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	long_pack	upright_phone	100	contents	Black Raven line 1	BANNER	1	1	8.110	8.11	pt	1.0000	stand	of the round	
+packs	pack_page	long_pack	upright_phone	100	contents	Gold Filigree line 1	CARD FRAME	1	1	8.110	8.11	pt	1.0000	stand	of the round	
+packs	pack_page	opened_with_controller	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	opened_with_controller	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	opened_with_controller	upright_phone	125	contents	Charging Boar name	Charging Boar	1	1	11.760	13.52	pt	0.8698	stand	of the round	
+packs	pack_page	opened_with_controller	upright_phone	150	contents	Steel dye line 1	DYE	1	1	8.085	12.17	pt	0.6643	stand	of the round	
+packs	pack_page	s01_price_not_read	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s01_price_not_read	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s02_store_not_reached	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s02_store_not_reached	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s03_purchases_off	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s03_purchases_off	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s04_pressed	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	under the dim layer
+packs	pack_page	s04_pressed	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	under the dim layer
+packs	pack_page	s05_bought	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s05_bought	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s06_cancelled	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s06_cancelled	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s07_failed	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s07_failed	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s08_waiting_approval	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s08_waiting_approval	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s10_refunded	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	s10_refunded	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	thing_in_focus	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	thing_in_focus	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	thing_in_focus	upright_phone	125	contents	Charging Boar name	Charging Boar	1	1	11.760	13.52	pt	0.8698	stand	of the round	
+packs	pack_page	thing_in_focus	upright_phone	150	contents	Steel dye line 1	DYE	1	1	8.085	12.17	pt	0.6643	stand	of the round	
+packs	pack_page	thing_tapped	sideways_phone	125	contents	Riveted Iron name	Riveted Iron	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	pack_page	thing_tapped	sideways_phone	125	contents	Midnight Chevrons name	Midnight Chevrons	2	2	3.760	13.52	pt	0.2781	sliver	of the round	
+packs	packs	focus_first_card	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	focus_first_card	upright_phone	125	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	11.83	pt	0.0000	none	of the round	
+packs	packs	focus_first_card	upright_phone	150	packs	pack name b	Sample Pack B	1	1	0.000	16.22	pt	0.0000	none	of the round	
+packs	packs	prices_not_read	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	prices_not_read	upright_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	14.20	pt	0.0000	none	of the round	
+packs	packs	restore_failed	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	restore_failed	upright_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	14.20	pt	0.0000	none	of the round	
+packs	packs	restore_none	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	restore_none	upright_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	14.20	pt	0.0000	none	of the round	
+packs	packs	restore_restored	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	restore_restored	upright_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	14.20	pt	0.0000	none	of the round	
+packs	packs	store_not_reached	sideways_phone	100	packs	sample word b	SAMPLE	1	1	15.118	16.22	pt	0.9320	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	100	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	9.46	pt	0.0000	none	of the round	
+packs	packs	store_not_reached	sideways_phone	100	packs	price place b	Owned	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	125	packs	sample word b	SAMPLE	1	1	15.118	16.22	pt	0.9320	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	125	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	11.83	pt	0.0000	none	of the round	
+packs	packs	store_not_reached	sideways_phone	125	packs	price place b	Owned	1	1	14.442	14.87	pt	0.9713	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	150	packs	sample word b	SAMPLE	1	1	15.118	16.22	pt	0.9320	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	10.506	14.20	pt	0.7399	stand	of the round	
+packs	packs	store_not_reached	sideways_phone	150	packs	price place b	Owned	1	1	15.790	17.58	pt	0.8982	stand	of the round	
+packs	packs	store_not_reached	upright_phone	100	packs	price place b	Owned	1	1	11.585	12.17	pt	0.9519	stand	of the round	
+packs	packs	three_packs	ipad	100	packs	sample word long	SAMPLE	1	1	0.000	27.04	pt	0.0000	none	of the round	
+packs	packs	three_packs	upright_phone	150	packs	pack line b	Sample only. Not a real pack.	1	1	0.000	14.20	pt	0.0000	none	of the round	
+pause	pause	pause_build	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	
+pause	pause	pause_build	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	
+pause	pause	pause_build	ipad	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	0.105	15.21	pt	0.0069	sliver	of the round	
+pause	pause	pause_build	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	2	2	16.220	16.22	pt	1.0000	stand	of the round	
+pause	pause	pause_build	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+pause	pause	pause_build	sideways_phone	125	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	1	5.415	11.83	pt	0.4577	sliver	of the round	
+pause	pause	pause_build	upright_phone	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	2	9.460	9.46	pt	1.0000	stand	of the round	
+pause	pause	pause_focus_tab	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	
+pause	pause	pause_focus_tab	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	
+pause	pause	pause_focus_tab	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	1	2	8.509	16.22	pt	0.5246	stand	of the round	
+pause	pause	pause_focus_tab	ipad	150	build list	Knight's Lance damage dealt	—	1	1	0.000	21.63	pt	0.0000	none	of the round	
+pause	pause	pause_focus_tab	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+pause	pause	pause_key_caps	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	
+pause	pause	pause_key_caps	computer	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	2.985	21.97	px	0.1359	sliver	of the round	
+pause	pause	pause_key_caps	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+pause	pause	pause_key_caps	sideways_phone	125	build list	Sunderlance final form	Evolved	1	1	0.000	11.83	pt	0.0000	none	of the round	
+pause	pause	pause_key_caps	upright_phone	125	build list	Gilded Spurs name	Gilded Spurs	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+pause	pause	pause_stats	computer	125	stats list	stats row 10 label	Rerolls left	1	1	19.175	25.35	px	0.7564	stand	of the round	
+pause	pause	pause_stats	computer	125	stats list	stats row 10 value	1	1	1	20.533	28.05	px	0.7320	stand	of the round	
+pause	pause	pause_stats	ipad	125	stats list	stats row 11 label	Banishes left	1	1	16.900	16.90	pt	1.0000	stand	of the round	
+pause	pause	pause_stats	ipad	125	stats list	stats row 11 value	1	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+pause	pause	pause_stats	sideways_phone	125	stats list	stats row 7 label	Critical chance	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+pause	pause	pause_stats	sideways_phone	125	stats list	stats row 7 value	5%	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+pause	pause	pause_stats	sideways_phone	150	stats list	stats row 5 label	Area multiplier	2	2	9.415	16.22	pt	0.5805	stand	of the round	
+pause	pause	pause_stats	upright_phone	125	stats list	stats row 9 label	Pickup range	1	1	8.260	13.52	pt	0.6109	stand	of the round	
+pause	pause	pause_stats	upright_phone	125	stats list	stats row 9 value	1.50 L	1	1	8.260	13.52	pt	0.6109	stand	of the round	
+pause	pause	pause_stats	upright_phone	150	stats list	stats row 6 label	Attack rate	1	1	10.867	16.22	pt	0.6700	stand	of the round	
+pause	pause	pause_stats	upright_phone	150	stats list	stats row 6 value	1.00×	1	1	10.867	16.22	pt	0.6700	stand	of the round	
+pause	pause	pause_upright_scrolled	upright_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	8.660	10.82	pt	0.8004	stand	of the round	
+pause	pause	pause_upright_scrolled	upright_phone	125	build list	Storm Falcons partner	Evolves with Quiver	1	1	0.415	11.83	pt	0.0351	sliver	of the round	
+pause	pause	pause_upright_scrolled	upright_phone	150	build list	Longbow partner	Evolves with Fletching	1	2	12.006	14.20	pt	0.8455	stand	of the round	
+upgrades	refund_confirm	refund	computer	125	upgrades list	ATTACK SPEED right	2,800	1	1	30.760	30.76	px	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	computer	125	upgrades list	ATTACK SPEED name	ATTACK SPEED	2	2	18.655	26.70	px	0.6987	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	computer	150	upgrades list	HEALING right	2,200	1	1	27.415	35.83	px	0.7651	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	100	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	14.870	14.87	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	100	upgrades list	PICKUP RANGE price	2,400	1	1	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	125	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	18.250	18.25	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	125	upgrades list	PICKUP RANGE price	2,400	1	1	19.600	19.60	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	150	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	21.630	21.63	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund	ipad	150	upgrades list	PICKUP RANGE price	2,400	1	1	22.497	22.98	pt	0.9790	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	computer	125	upgrades list	EXPERIENCE right	2,000	1	1	30.760	30.76	px	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	computer	150	upgrades list	EXPERIENCE right	2,000	1	1	27.415	35.83	px	0.7651	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	100	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	14.870	14.87	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	100	upgrades list	EXPERIENCE price	2,000	1	1	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	125	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	18.250	18.25	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	125	upgrades list	EXPERIENCE price	2,000	1	1	19.600	19.60	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	150	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	21.630	21.63	pt	1.0000	stand	of the round	under the dim layer
+upgrades	refund_confirm	refund_with_saved_run	ipad	150	upgrades list	EXPERIENCE price	2,000	1	1	22.497	22.98	pt	0.9790	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	100	action list	Skip name	Skip	1	1	10.790	17.58	pt	0.6138	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	100	action list	Skip slot 1 cap RB	RB	1	1	8.085	12.17	pt	0.6643	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	125	action list	Skip name	Skip	1	1	12.480	20.96	pt	0.5954	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	125	action list	Skip slot 1 cap RB	RB	1	1	9.605	15.21	pt	0.6315	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	150	action list	Skip name	Skip	1	1	14.170	24.34	pt	0.5822	stand	of the round	under the dim layer
+saves	remap_keys	capture_pad	ipad	150	action list	Skip slot 1 cap RB	RB	1	1	10.882	18.25	pt	0.5963	stand	of the round	under the dim layer
+saves	remap_keys	controller_caps	ipad	100	action list	Skip name	Skip	1	1	10.790	17.58	pt	0.6138	stand	of the round	
+saves	remap_keys	controller_caps	ipad	100	action list	Skip slot 1 cap RB	RB	1	1	8.085	12.17	pt	0.6643	stand	of the round	
+saves	remap_keys	controller_caps	ipad	125	action list	Skip name	Skip	1	1	12.480	20.96	pt	0.5954	stand	of the round	
+saves	remap_keys	controller_caps	ipad	125	action list	Skip slot 1 cap RB	RB	1	1	9.605	15.21	pt	0.6315	stand	of the round	
+saves	remap_keys	controller_caps	ipad	150	action list	Skip name	Skip	1	1	14.170	24.34	pt	0.5822	stand	of the round	
+saves	remap_keys	controller_caps	ipad	150	action list	Skip slot 1 cap RB	RB	1	1	10.882	18.25	pt	0.5963	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	100	action list	Skip name	Skip	1	1	10.790	17.58	pt	0.6138	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	100	action list	Skip slot 1 cap R	R	1	1	8.085	12.17	pt	0.6643	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	125	action list	Skip name	Skip	1	1	12.480	20.96	pt	0.5954	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	125	action list	Skip slot 1 cap R	R	1	1	9.605	15.21	pt	0.6315	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	150	action list	Skip name	Skip	1	1	14.170	24.34	pt	0.5822	stand	of the round	
+saves	remap_keys	controller_caps_nintendo	ipad	150	action list	Skip slot 1 cap R	R	1	1	10.882	18.25	pt	0.5963	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	100	action list	Skip name	Skip	1	1	10.790	17.58	pt	0.6138	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	100	action list	Skip slot 1 cap R1	R1	1	1	8.085	12.17	pt	0.6643	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	125	action list	Skip name	Skip	1	1	12.480	20.96	pt	0.5954	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	125	action list	Skip slot 1 cap R1	R1	1	1	9.605	15.21	pt	0.6315	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	150	action list	Skip name	Skip	1	1	14.170	24.34	pt	0.5822	stand	of the round	
+saves	remap_keys	controller_caps_playstation	ipad	150	action list	Skip slot 1 cap R1	R1	1	1	10.882	18.25	pt	0.5963	stand	of the round	
+pause	restart_confirm	restart_confirm	computer	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	1	0.000	17.58	px	0.0000	none	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	computer	150	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	2	10.282	26.36	px	0.3900	sliver	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	ipad	125	build list	Gilded Spurs partner	Evolves Knight's Lance	1	1	0.105	15.21	pt	0.0069	sliver	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	ipad	150	build list	Knight's Lance damage dealt label	Damage dealt	2	2	16.220	16.22	pt	1.0000	stand	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	sideways_phone	100	build list	Gilded Spurs name	Gilded Spurs	1	1	10.820	10.82	pt	1.0000	stand	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	sideways_phone	125	build list	Knight's Lance partner	Evolves with Gilded Spurs	1	1	5.415	11.83	pt	0.4577	sliver	of the round	under the dim layer
+pause	restart_confirm	restart_confirm	upright_phone	100	build list	Whetstone partner	Evolves Greatsword or Spiked Flail	1	2	9.460	9.46	pt	1.0000	stand	of the round	under the dim layer
+saves	save_notices	cannot_save_banner	computer	100	display rows	Guide arrows label	Guide arrows	1	1	14.072	21.63	px	0.6506	stand	of the round	
+saves	save_notices	cannot_save_banner	computer	100	display rows	Guide arrows word	On	1	1	14.322	21.63	px	0.6622	stand	of the round	
+saves	save_notices	cannot_save_banner	computer	125	display rows	Guide arrows label	Guide arrows	1	1	9.607	26.70	px	0.3598	sliver	of the round	
+saves	save_notices	cannot_save_banner	computer	125	display rows	Guide arrows word	On	1	1	9.357	26.70	px	0.3505	sliver	of the round	
+saves	save_notices	cannot_save_banner	computer	150	display rows	Guide arrows label	Guide arrows	1	1	3.642	31.77	px	0.1147	sliver	of the round	
+saves	save_notices	cannot_save_banner	computer	150	display rows	Guide arrows word	On	1	1	3.892	31.77	px	0.1225	sliver	of the round	
+saves	save_notices	cannot_save_banner	ipad	150	display rows	Damage numbers label	Damage numbers	1	1	18.420	24.34	pt	0.7568	stand	of the round	
+saves	save_notices	cannot_save_banner	ipad	150	display rows	Damage numbers stepper	Big hits	1	1	16.822	21.63	pt	0.7777	stand	of the round	
+saves	save_notices	controller_lost_menu	ipad	150	display rows	Guide arrows label	Guide arrows	1	1	21.420	24.34	pt	0.8800	stand	of the round	
+saves	save_notices	controller_lost_menu	ipad	150	display rows	Guide arrows word	On	1	1	21.170	24.34	pt	0.8698	stand	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	100	display rows	Flashing label	Flashing	1	1	0.000	13.52	pt	0.0000	none	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	100	display rows	Flashing stepper	On	1	1	0.000	10.82	pt	0.0000	none	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	125	display rows	Flashing label	Flashing	1	1	0.118	16.22	pt	0.0072	sliver	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	125	display rows	Flashing stepper	On	1	1	0.000	13.52	pt	0.0000	none	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	150	display rows	Flashing label	Flashing	1	1	1.465	18.93	pt	0.0774	sliver	of the round	
+saves	save_notices	controller_lost_menu	sideways_phone	150	display rows	Flashing stepper	On	1	1	0.118	16.22	pt	0.0072	sliver	of the round	
+saves	save_notices	controller_lost_menu	upright_phone	100	display rows	Reduce motion label	Reduce motion	2	2	0.000	13.52	pt	0.0000	none	of the round	
+saves	save_notices	controller_lost_menu	upright_phone	100	display rows	Reduce motion stepper	Auto	1	1	5.910	10.82	pt	0.5462	stand	of the round	
+saves	save_notices	controller_lost_menu	upright_phone	125	display rows	Flashing stepper	On	1	1	11.760	13.52	pt	0.8698	stand	of the round	
+saves	save_notices	other_tab	computer	150	save rows	DELETE SAVE	DELETE SAVE	1	1	30.420	30.42	px	1.0000	stand	of the round	
+settings	settings	controls_touch_only	upright_phone	150	controls rows	Touch stick sensitivity label	Touch stick sensitivity	2	2	8.418	18.93	pt	0.4447	sliver	of the round	
+settings	settings	focus_group_tab	ipad	100	display rows	Guide arrows label	Guide arrows	1	1	16.040	17.58	pt	0.9124	stand	of the round	
+settings	settings	focus_group_tab	ipad	100	display rows	Guide arrows word	On	1	1	15.790	17.58	pt	0.8982	stand	of the round	
+settings	settings	focus_group_tab	ipad	125	display rows	Guide arrows label	Guide arrows	1	1	17.730	20.96	pt	0.8459	stand	of the round	
+settings	settings	focus_group_tab	ipad	125	display rows	Guide arrows word	On	1	1	17.480	20.96	pt	0.8340	stand	of the round	
+settings	settings	focus_group_tab	upright_phone	150	display rows	Screen shake label	Screen shake	1	1	18.930	18.93	pt	1.0000	stand	of the round	
+settings	settings	focus_group_tab	upright_phone	150	display rows	Screen shake value	100%	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+settings	settings	focus_rail_and_row	ipad	100	display rows	Guide arrows label	Guide arrows	1	1	16.040	17.58	pt	0.9124	stand	of the round	
+settings	settings	focus_rail_and_row	ipad	100	display rows	Guide arrows word	On	1	1	15.790	17.58	pt	0.8982	stand	of the round	
+settings	settings	focus_rail_and_row	ipad	125	display rows	Guide arrows label	Guide arrows	1	1	17.730	20.96	pt	0.8459	stand	of the round	
+settings	settings	focus_rail_and_row	ipad	125	display rows	Guide arrows word	On	1	1	17.480	20.96	pt	0.8340	stand	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	100	display rows	Flashing label	Flashing	1	1	0.000	13.52	pt	0.0000	none	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	100	display rows	Flashing stepper	On	1	1	0.000	10.82	pt	0.0000	none	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	125	display rows	Flashing label	Flashing	1	1	1.118	16.22	pt	0.0689	sliver	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	125	display rows	Flashing stepper	On	1	1	0.000	13.52	pt	0.0000	none	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	150	display rows	Flashing label	Flashing	1	1	0.465	18.93	pt	0.0246	sliver	of the round	
+settings	settings	focus_rail_and_row	sideways_phone	150	display rows	Flashing stepper	On	1	1	0.000	16.22	pt	0.0000	none	of the round	
+settings	settings	group_controls_touch	upright_phone	100	controls rows	Right-stick facing label	Right-stick facing	2	2	4.260	13.52	pt	0.3151	sliver	of the round	
+settings	settings	group_controls_touch	upright_phone	100	controls rows	Right-stick facing word	Off	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+settings	settings	group_controls_touch	upright_phone	150	controls rows	Touch stick sensitivity label	Touch stick sensitivity	2	2	8.418	18.93	pt	0.4447	sliver	of the round	
+settings	settings	group_display	ipad	150	display rows	Guide arrows label	Guide arrows	1	1	24.340	24.34	pt	1.0000	stand	of the round	
+settings	settings	group_display	ipad	150	display rows	Guide arrows word	On	1	1	24.340	24.34	pt	1.0000	stand	of the round	
+settings	settings	group_display	upright_phone	100	display rows	Reduce motion label	Reduce motion	2	2	2.260	13.52	pt	0.1672	sliver	of the round	
+settings	settings	group_display	upright_phone	100	display rows	Reduce motion stepper	Auto	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+settings	settings	packs_from_pause	computer	125	save rows	CREDITS	CREDITS	1	1	30.420	30.42	px	1.0000	stand	of the round	
+settings	settings	packs_from_pause_reason	sideways_phone	125	save rows	CREDITS	CREDITS	1	1	1.945	15.89	pt	0.1224	sliver	of the round	
+settings	settings	packs_from_pause_reason	sideways_phone	150	save rows	CREDITS	CREDITS	1	1	15.890	15.89	pt	1.0000	stand	held	
+settings	settings	packs_from_pause	upright_phone	125	save rows	CREDITS	CREDITS	1	1	11.445	15.89	pt	0.7203	stand	of the round	
+settings	settings	packs_restore_answer	computer	150	save rows	CREDITS	CREDITS	1	1	0.210	30.42	px	0.0069	sliver	of the round	
+settings	settings	packs_restore_answer	ipad	150	save rows	CREDITS	CREDITS	1	1	20.280	20.28	pt	1.0000	stand	of the round	
+settings	settings	packs_restore_answer	sideways_phone	125	save rows	CREDITS	CREDITS	1	1	1.945	15.89	pt	0.1224	sliver	of the round	
+settings	settings	packs_restore_answer	sideways_phone	150	save rows	CREDITS	CREDITS	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	packs_restore_running	computer	150	save rows	CREDITS	CREDITS	1	1	0.210	30.42	px	0.0069	sliver	of the round	
+settings	settings	packs_restore_running	ipad	150	save rows	CREDITS	CREDITS	1	1	20.280	20.28	pt	1.0000	stand	of the round	
+settings	settings	packs_restore_running	sideways_phone	125	save rows	CREDITS	CREDITS	1	1	1.945	15.89	pt	0.1224	sliver	of the round	
+settings	settings	packs_restore_running	sideways_phone	150	save rows	CREDITS	CREDITS	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	packs_save	computer	150	save rows	CREDITS	CREDITS	1	1	0.210	30.42	px	0.0069	sliver	of the round	
+settings	settings	packs_save	ipad	150	save rows	CREDITS	CREDITS	1	1	20.280	20.28	pt	1.0000	stand	of the round	
+settings	settings	save_cannot_save	ipad	150	save rows	CREDITS	CREDITS	1	1	20.280	20.28	pt	1.0000	stand	of the round	
+settings	settings	save_no_run	computer	150	save rows	CREDITS	CREDITS	1	1	30.420	30.42	px	1.0000	stand	of the round	
+settings	settings	save_no_run	sideways_phone	100	save rows	DELETE SAVE	DELETE SAVE	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	save_no_run	sideways_phone	100	save rows	CREDITS	CREDITS	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	save_no_run	sideways_phone	125	save rows	DELETE SAVE	DELETE SAVE	1	1	1.945	15.89	pt	0.1224	sliver	of the round	
+settings	settings	save_no_run	sideways_phone	125	save rows	CREDITS	CREDITS	1	1	1.945	15.89	pt	0.1224	sliver	of the round	
+settings	settings	save_no_run	sideways_phone	150	save rows	EXPORT SAVE CODE	EXPORT SAVE CODE	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	save_no_run	sideways_phone	150	save rows	IMPORT SAVE CODE	IMPORT SAVE CODE	1	1	15.890	15.89	pt	1.0000	stand	of the round	
+settings	settings	save_read_only	computer	150	save rows	DELETE SAVE	DELETE SAVE	1	1	30.420	30.42	px	1.0000	stand	of the round	
+settings	settings	slider_forced_zero	upright_phone	100	display rows	Reduce motion label	Reduce motion	2	2	2.260	13.52	pt	0.1672	sliver	of the round	
+settings	settings	slider_forced_zero	upright_phone	100	display rows	Reduce motion stepper	On	1	1	10.820	10.82	pt	1.0000	stand	of the round	
+settings	settings	slider_forced_zero	upright_phone	125	display rows	Reduce motion label	Reduce motion	1	2	16.220	16.22	pt	1.0000	stand	of the round	
+settings	settings	slider_forced_zero	upright_phone	125	display rows	Reduce motion stepper	On	1	1	3.260	13.52	pt	0.2411	sliver	of the round	
+settings	settings	text_size_125	computer	125	display rows	Graphics quality label	Graphics quality	1	1	17.107	26.70	px	0.6407	stand	of the round	
+settings	settings	text_size_125	computer	125	display rows	Graphics quality stepper	High	1	1	17.532	28.05	px	0.6250	stand	of the round	
+settings	settings	text_size_125	sideways_phone	125	display rows	Graphics quality label	Graphics quality	1	1	3.118	16.22	pt	0.1922	sliver	of the round	
+settings	settings	text_size_125	sideways_phone	125	display rows	Graphics quality stepper	High	1	1	1.760	13.52	pt	0.1302	sliver	of the round	
+settings	settings	text_size_150	upright_phone	150	display rows	Graphics quality stepper	High	1	1	0.000	16.22	pt	0.0000	none	of the round	
+stable	stable	earned_mount	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+stable	stable	focus_tile_row_b	sideways_phone	125	mounts and mutation preview	line frost name	Frost	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+stable	stable	focus_tile_row_b	sideways_phone	150	mounts and mutation preview	line frost name	Frost	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+stable	stable	focus_tile_row_b	upright_phone	100	mounts and mutation preview	line frost name	Frost	1	1	6.160	10.82	pt	0.5693	stand	of the round	
+stable	stable	focus_tile_row_b	upright_phone	125	mounts and mutation preview	line frost name	Frost	1	1	4.260	13.52	pt	0.3151	sliver	of the round	
+stable	stable	horse_cloth	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+stable	stable	horse_cloth_stepper	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+stable	stable	horse_cloth_stepper	upright_phone	100	mounts and mutation preview	line fire name	Fire	1	1	8.660	10.82	pt	0.8004	stand	of the round	
+stable	stable	locked_mount	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+stable	stable	mutation_preview	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+stable	stable	mutation_preview	sideways_phone	100	mounts and mutation preview	line steel effect	Forged Plate	1	1	2.160	10.82	pt	0.1996	sliver	of the round	
+stable	stable	mutation_preview	sideways_phone	125	mounts and mutation preview	line steel name	Steel	1	1	8.260	13.52	pt	0.6109	stand	of the round	
+stable	stable	mutation_preview	upright_phone	125	mounts and mutation preview	line steel name	Steel	1	1	4.260	13.52	pt	0.3151	sliver	of the round	
+stable	stable	mutation_preview	upright_phone	150	mounts and mutation preview	line steel name	Steel	1	1	5.617	16.22	pt	0.3463	sliver	of the round	
+stable	stable	stall_save_a	ipad	150	mutation rows	line frost effect	Frost Breath	1	1	13.072	21.63	pt	0.6044	stand	of the round	
+store	store	focus_tab_stock_buy	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	focus_tab_stock_buy	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	focus_tab_stock_buy	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	
+store	store	focus_tab_stock_buy	ipad	125	stock	Crown of Swords line 1	ACHIEVEMENT	1	1	12.260	13.52	pt	0.9068	stand	of the round	
+store	store	focus_tab_stock_buy	ipad	150	stock	Winged Helm name	Winged Helm	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+store	store	focus_tab_stock_buy	sideways_phone	150	stock	Raven Knight line 1	1,500	1	1	2.040	17.58	pt	0.1160	sliver	of the round	
+store	store	item_lord_locked	computer	125	stock	Blackwood Weald name	Blackwood Weald	1	1	33.460	33.46	px	1.0000	stand	of the round	
+store	store	item_lord_locked	computer	125	stock	Blighted Mire name	Blighted Mire	1	1	33.460	33.46	px	1.0000	stand	of the round	
+store	store	item_lord_locked	computer	150	stock	Scorched Wastes name	Scorched Wastes	1	1	23.022	38.53	px	0.5975	stand	of the round	
+store	store	item_lord_locked	ipad	150	stock	Frostpeak Pass name	Frostpeak Pass	1	1	2.572	21.63	pt	0.1189	sliver	of the round	
+store	store	item_lord_locked	sideways_phone	125	stock	Blighted Mire name	Blighted Mire	1	1	12.760	13.52	pt	0.9438	stand	of the round	
+store	store	item_owned	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	item_owned	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	item_owned	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	
+store	store	item_owned	ipad	150	stock	Crown of Swords name	Crown of Swords	1	1	17.072	21.63	pt	0.7893	stand	of the round	
+store	store	item_owned	sideways_phone	125	stock	Old Legion line 1	800	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	item_owned	upright_phone	125	stock	Old Legion line 1	800	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	item_short_gold	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	item_short_gold	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	item_short_gold	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	
+store	store	item_short_gold	ipad	150	stock	Crown of Swords name	Crown of Swords	1	1	17.072	21.63	pt	0.7893	stand	of the round	
+store	store	item_short_gold	sideways_phone	125	stock	Old Legion line 1	800	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	item_short_gold	upright_phone	125	stock	Old Legion line 1	800	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	preview_turned	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	preview_turned	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	preview_turned	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	
+store	store	preview_turned	ipad	125	stock	Crown of Swords line 1	ACHIEVEMENT	1	1	12.260	13.52	pt	0.9068	stand	of the round	
+store	store	preview_turned	ipad	150	stock	Winged Helm name	Winged Helm	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+store	store	preview_turned	sideways_phone	150	stock	Raven Knight line 1	1,500	1	1	2.040	17.58	pt	0.1160	sliver	of the round	
+store	store	tab_armour	computer	125	stock	Lion Knight line 1	1,300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_armour	computer	125	stock	Raven Knight line 1	1,500	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_armour	computer	150	stock	Winged Helm name	Winged Helm	1	1	38.530	38.53	px	1.0000	stand	of the round	
+store	store	tab_armour	ipad	150	stock	Crown of Swords name	Crown of Swords	1	1	17.072	21.63	pt	0.7893	stand	of the round	
+store	store	tab_armour	sideways_phone	125	stock	Old Legion line 1	800	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	tab_armour	upright_phone	125	stock	Old Legion line 1	800	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	tab_banners	computer	150	stock	Black Raven line 1	200	1	1	0.000	35.83	px	0.0000	none	of the round	
+store	store	tab_banners	ipad	150	stock	Golden Stag name	Golden Stag	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+store	store	tab_banners	sideways_phone	125	stock	Silver Crescent line 1	200	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	tab_banners	upright_phone	125	stock	Silver Crescent line 1	200	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	tab_card_frames	computer	150	stock	Castle Stone line 1	400	1	1	0.000	35.83	px	0.0000	none	of the round	
+store	store	tab_card_frames	ipad	150	stock	Stitched Leather name	Stitched Leather	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+store	store	tab_card_frames	sideways_phone	125	stock	Gold Filigree line 1	400	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	tab_card_frames	upright_phone	125	stock	Gold Filigree line 1	400	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	tab_dyes	computer	125	stock	Forest green and silver line 1	250	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_dyes	computer	125	stock	Sand and turquoise line 1	250	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_dyes	ipad	150	stock	Royal purple and silver line 1	250	1	1	1.997	22.98	pt	0.0869	sliver	of the round	
+store	store	tab_dyes	upright_phone	150	stock	Forest green and silver line 1	250	1	1	17.580	17.58	pt	1.0000	stand	of the round	
+store	store	tab_horse_cloth	computer	125	stock	Pine Leaves line 1	300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_horse_cloth	computer	125	stock	Amber Steps line 1	300	1	1	30.760	30.76	px	1.0000	stand	of the round	
+store	store	tab_horse_cloth	computer	150	stock	Ivory Loops line 1	300	1	1	0.000	35.83	px	0.0000	none	of the round	
+store	store	tab_horse_cloth	ipad	150	stock	Copper Lozenges name	Copper Lozenges	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+store	store	tab_horse_cloth	sideways_phone	125	stock	Amber Steps line 1	300	1	1	1.692	14.87	pt	0.1138	sliver	of the round	
+store	store	tab_horse_cloth	upright_phone	125	stock	Amber Steps line 1	300	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+store	store	text_size_125	upright_phone	125	stock	Old Legion line 1	800	1	1	8.692	14.87	pt	0.5846	stand	of the round	
+upgrades	upgrades	first_defeat_buy	computer	125	upgrades list	ATTACK SPEED right	280	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	computer	150	upgrades list	HEALING right	220	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	100	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	100	upgrades list	PICKUP RANGE price	160	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	125	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	125	upgrades list	PICKUP RANGE price	160	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	150	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	first_defeat_buy	ipad	150	upgrades list	PICKUP RANGE price	160	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	focus_row_buy	computer	125	upgrades list	EXPERIENCE right	2,000	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	computer	150	upgrades list	EXPERIENCE right	2,000	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	100	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	100	upgrades list	EXPERIENCE price	2,000	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	125	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	125	upgrades list	EXPERIENCE price	2,000	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	150	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	focus_row_buy	ipad	150	upgrades list	EXPERIENCE price	2,000	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	forge_save_a	computer	125	upgrades list	EXPERIENCE right	2,000	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	computer	150	upgrades list	EXPERIENCE right	2,000	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	100	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	100	upgrades list	EXPERIENCE price	2,000	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	125	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	125	upgrades list	EXPERIENCE price	2,000	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	150	upgrades list	EXPERIENCE name	EXPERIENCE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	forge_save_a	ipad	150	upgrades list	EXPERIENCE price	2,000	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	longest_value	computer	125	upgrades list	ATTACK SPEED right	2,800	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	computer	125	upgrades list	ATTACK SPEED name	ATTACK SPEED	2	2	18.655	26.70	px	0.6987	stand	of the round	
+upgrades	upgrades	longest_value	computer	150	upgrades list	HEALING right	2,200	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	longest_value	ipad	100	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	ipad	100	upgrades list	PICKUP RANGE price	1,600	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	ipad	125	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	ipad	125	upgrades list	PICKUP RANGE price	1,600	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	ipad	150	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	longest_value	ipad	150	upgrades list	PICKUP RANGE price	1,600	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	refund_none	computer	125	upgrades list	ATTACK SPEED right	280	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	computer	150	upgrades list	HEALING right	220	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	refund_none	ipad	100	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	ipad	100	upgrades list	PICKUP RANGE price	160	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	ipad	125	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	ipad	125	upgrades list	PICKUP RANGE price	160	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	ipad	150	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	refund_none	ipad	150	upgrades list	PICKUP RANGE price	160	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	short_gold	computer	125	upgrades list	ATTACK SPEED right	2,800	1	1	30.760	30.76	px	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	computer	125	upgrades list	ATTACK SPEED name	ATTACK SPEED	2	2	18.655	26.70	px	0.6987	stand	of the round	
+upgrades	upgrades	short_gold	computer	150	upgrades list	HEALING right	2,200	1	1	27.415	35.83	px	0.7651	stand	of the round	
+upgrades	upgrades	short_gold	ipad	100	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	14.870	14.87	pt	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	ipad	100	upgrades list	PICKUP RANGE price	1,600	1	1	16.220	16.22	pt	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	ipad	125	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	18.250	18.25	pt	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	ipad	125	upgrades list	PICKUP RANGE price	1,600	1	1	19.600	19.60	pt	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	ipad	150	upgrades list	PICKUP RANGE name	PICKUP RANGE	1	1	21.630	21.63	pt	1.0000	stand	of the round	
+upgrades	upgrades	short_gold	ipad	150	upgrades list	PICKUP RANGE price	1,600	1	1	22.497	22.98	pt	0.9790	stand	of the round	
+upgrades	upgrades	single_selected	sideways_phone	150	selected purchase words	detail note	Bought once. Charges reset for each new run.	2	2	0.000	14.20	pt	0.0000	none	of the round	
+results	victory	victory_achievement_lines	computer	150	damage rows list	damage name Censer	Censer	1	1	7.272	38.53	px	0.1887	sliver	of the round	
+results	victory	victory_achievement_lines	computer	150	damage rows list	damage Censer	4,066	1	1	4.567	33.12	px	0.1379	sliver	of the round	
+results	victory	victory_achievement_lines	computer	150	damage rows list	damage per second Censer	14 DPS	1	1	1.188	26.36	px	0.0450	sliver	of the round	
+results	victory	victory_achievement_lines	upright_phone	125	results list	damage name Longbow	Longbow	1	1	13.260	13.52	pt	0.9808	stand	of the round	
+results	victory	victory_achievement_lines	upright_phone	150	results list	damage Longbow	38,077	1	1	15.617	16.22	pt	0.9629	stand	of the round	
+results	victory	victory_achievement_lines	upright_phone	150	results list	damage per second Longbow	65 DPS	1	1	12.170	12.17	pt	1.0000	stand	of the round	
+results	victory	victory_first_clear	sideways_phone	100	damage rows list	damage name Frost Horn	Frost Horn	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_first_clear	sideways_phone	100	damage rows list	damage Frost Horn	11,007	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_first_clear	sideways_phone	100	damage rows list	damage per second Frost Horn	20 DPS	1	1	3.062	8.11	pt	0.3776	sliver	of the round	
+results	victory	victory_first_clear	sideways_phone	125	damage rows list	damage name Blight Curse	Blight Curse	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_first_clear	sideways_phone	125	damage rows list	damage Blight Curse	13,277	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_first_clear	upright_phone	100	damage rows list	damage name Blight Curse	Blight Curse	1	1	0.910	10.82	pt	0.0841	sliver	of the round	
+results	victory	victory_first_clear	upright_phone	100	damage rows list	damage Blight Curse	13,277	1	1	0.910	10.82	pt	0.0841	sliver	of the round	
+results	victory	victory_first_clear	upright_phone	100	damage rows list	damage per second Blight Curse	31 DPS	1	1	0.000	8.11	pt	0.0000	none	of the round	
+results	victory	victory_first_clear	upright_phone	150	results list	total gold amount	+1,250	1	1	18.930	18.93	pt	1.0000	stand	of the round	
+results	victory	victory_focus_next_level	sideways_phone	100	damage rows list	damage name Frost Horn	Frost Horn	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_focus_next_level	sideways_phone	100	damage rows list	damage Frost Horn	11,007	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_focus_next_level	sideways_phone	100	damage rows list	damage per second Frost Horn	20 DPS	1	1	3.062	8.11	pt	0.3776	sliver	of the round	
+results	victory	victory_focus_next_level	sideways_phone	125	damage rows list	damage name Blight Curse	Blight Curse	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_focus_next_level	sideways_phone	125	damage rows list	damage Blight Curse	13,277	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_lord_unlocks	computer	125	damage rows list	damage name Spiked Flail	Spiked Flail	1	1	8.237	33.46	px	0.2462	sliver	of the round	
+results	victory	victory_lord_unlocks	computer	125	damage rows list	damage Spiked Flail	35,001	1	1	5.532	28.05	px	0.1972	sliver	of the round	
+results	victory	victory_lord_unlocks	computer	125	damage rows list	damage per second Spiked Flail	43 DPS	1	1	2.485	21.97	px	0.1131	sliver	of the round	
+results	victory	victory_lord_unlocks	computer	150	damage rows list	damage name Thunder Bell	Thunder Bell	1	1	13.272	38.53	px	0.3445	sliver	of the round	
+results	victory	victory_lord_unlocks	computer	150	damage rows list	damage Thunder Bell	50,796	1	1	10.567	33.12	px	0.3191	sliver	of the round	
+results	victory	victory_lord_unlocks	computer	150	damage rows list	damage per second Thunder Bell	51 DPS	1	1	7.188	26.36	px	0.2727	sliver	of the round	
+results	victory	victory_lord_unlocks	sideways_phone	100	results list	damage name Blight Curse	Blight Curse	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	victory	victory_lord_unlocks	sideways_phone	100	results list	damage Blight Curse	84,510	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	victory	victory_lord_unlocks	sideways_phone	100	results list	damage per second Blight Curse	90 DPS	1	1	2.062	8.11	pt	0.2543	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	100	damage rows list	damage name Frost Horn	Frost Horn	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	100	damage rows list	damage Frost Horn	11,007	1	1	4.410	10.82	pt	0.4076	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	100	damage rows list	damage per second Frost Horn	20 DPS	1	1	3.062	8.11	pt	0.3776	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	125	damage rows list	damage name Blight Curse	Blight Curse	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_unopened_chests	sideways_phone	125	damage rows list	damage Blight Curse	13,277	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_unopened_chests	sideways_phone	150	results list	damage name Fireball	Fireball	1	1	0.618	16.22	pt	0.0381	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	150	results list	damage Fireball	18,059	1	1	0.618	16.22	pt	0.0381	sliver	of the round	
+results	victory	victory_unopened_chests	sideways_phone	150	results list	damage per second Fireball	31 DPS	1	1	0.000	12.17	pt	0.0000	none	of the round	
+results	victory	victory_unopened_chests	upright_phone	100	damage rows list	damage name Fireball	Fireball	1	1	4.910	10.82	pt	0.4538	sliver	of the round	
+results	victory	victory_unopened_chests	upright_phone	100	damage rows list	damage Fireball	18,059	1	1	4.910	10.82	pt	0.4538	sliver	of the round	
+results	victory	victory_unopened_chests	upright_phone	100	damage rows list	damage per second Fireball	31 DPS	1	1	3.562	8.11	pt	0.4393	sliver	of the round	
+results	victory	victory_unopened_chests	upright_phone	125	results list	total gold amount	+1,310	1	1	18.930	18.93	pt	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	computer	125	damage rows list	damage name Censer	Censer	1	1	29.237	33.46	px	0.8738	stand	of the round	
+results	victory	victory_weapon_revealed	computer	125	damage rows list	damage Censer	4,066	1	1	26.532	28.05	px	0.9459	stand	of the round	
+results	victory	victory_weapon_revealed	computer	125	damage rows list	damage per second Censer	14 DPS	1	1	21.970	21.97	px	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	computer	150	damage rows list	damage name Frost Horn	Frost Horn	1	1	34.272	38.53	px	0.8895	stand	of the round	
+results	victory	victory_weapon_revealed	computer	150	damage rows list	damage Frost Horn	11,007	1	1	31.567	33.12	px	0.9531	stand	of the round	
+results	victory	victory_weapon_revealed	computer	150	damage rows list	damage per second Frost Horn	20 DPS	1	1	26.360	26.36	px	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	ipad	150	damage rows list	damage name Censer	Censer	1	1	12.072	21.63	pt	0.5581	stand	of the round	
+results	victory	victory_weapon_revealed	ipad	150	damage rows list	damage Censer	4,066	1	1	12.072	21.63	pt	0.5581	stand	of the round	
+results	victory	victory_weapon_revealed	ipad	150	damage rows list	damage per second Censer	14 DPS	1	1	9.367	16.22	pt	0.5775	stand	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	100	results list	damage name Fireball	Fireball	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	100	results list	damage Fireball	18,059	1	1	3.410	10.82	pt	0.3152	sliver	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	100	results list	damage per second Fireball	31 DPS	1	1	2.062	8.11	pt	0.2543	sliver	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	125	results list	damage name Greatsword	Greatsword	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	125	results list	damage Greatsword	22,095	1	1	13.520	13.52	pt	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	sideways_phone	125	results list	damage per second Greatsword	37 DPS	1	1	10.140	10.14	pt	1.0000	stand	of the round	
+results	victory	victory_weapon_revealed	upright_phone	100	results list	damage name Longbow	Longbow	1	1	7.410	10.82	pt	0.6848	stand	of the round	
+results	victory	victory_weapon_revealed	upright_phone	100	results list	damage Longbow	38,077	1	1	7.410	10.82	pt	0.6848	stand	of the round	
+results	victory	victory_weapon_revealed	upright_phone	100	results list	damage per second Longbow	65 DPS	1	1	6.062	8.11	pt	0.7475	stand	of the round	
+world_map	world_map	focus_land	upright_phone	150	realm lands (the controls on the map)	count LA6	0/10	1	1	10.617	16.22	pt	0.6546	stand	of the round	

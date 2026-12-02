@@ -1,0 +1,65 @@
+rows_check.py on rulings/LR511.md and rulings/LR512.md, each joined into the row it was: 2 lines, rows LR511 to LR512
+  ruling files read: PART2-CORRECTIONS-1.md (198 lines), PART2-CORRECTIONS-2.md (1481 lines, last ruling P2C-194)
+  the late task: 23 rulings after the close, each whole in integrate3/rulings_out/ and the same there as in the second list: P2C-143, P2C-145, P2C-147, P2C-153, P2C-161, P2C-166, P2C-167, P2C-168, P2C-170, P2C-172, P2C-175, P2C-178, P2C-179, P2C-181, P2C-186, P2C-187, P2C-188, P2C-189, P2C-190, P2C-191, P2C-192, P2C-193, P2C-194
+    LR511: whole P2C-147, P2C-186, P2C-188, P2C-193, P2C-194; one sentence each P2C-143, P2C-161, P2C-170, P2C-172, P2C-178, P2C-181, P2C-190, P2C-192; named where they change a sentence P2C-145, P2C-153, P2C-168, P2C-175, P2C-191
+    LR512: whole P2C-167, P2C-187; one sentence each P2C-143, P2C-166, P2C-179, P2C-189, P2C-190, P2C-191, P2C-192, P2C-193, P2C-194; named where they change a sentence P2C-170
+    LR512: the home of P2-54 (PART2-RULING.md lines 217 to 224), P2-60 (PART2-RULING.md lines 242 to 247): 14 lines, each letter for letter in the row with its list mark dropped, but 1 changed where it stands (line 221 by P2C-143); quoted strings left for the assembler's pass: "A base weapon a relic evolves"
+    LR511 (15): P2C-186 written whole: 10 lines of its file, 6 in the row letter for letter with the list mark dropped, 4 changed where they stand and naming what changed them; 0 changes of form, 0 words kept as the ruling has them (late/whole.json)
+    LR511 (16): P2C-188 written whole: 6 lines of its file, 3 in the row letter for letter with the list mark dropped, 3 changed where they stand and naming what changed them; 0 changes of form, 0 words kept as the ruling has them (late/whole.json)
+    LR511 (17): P2C-193 written whole: 65 lines of its file, 58 in the row letter for letter with the list mark dropped (7 of them with a sentence after them that names the later ruling's point), 7 changed where they stand and naming what changed them; 5 changes of form, 2 words kept as the ruling has them (late/whole.json)
+    LR511 (18): P2C-194 written whole: 30 lines of its file, 30 in the row letter for letter with the list mark dropped, 0 changed where they stand and naming what changed them; 12 changes of form, 39 words kept as the ruling has them (late/whole.json)
+    LR512 (10): P2C-187 written whole: 5 lines of its file, 4 in the row letter for letter with the list mark dropped, 1 changed where they stand and naming what changed them; 0 changes of form, 0 words kept as the ruling has them (late/whole.json)
+    LR511 (17): 1 of the row's own sentences at its head, after the ruling's name and time, in the lead's words (LEAD-WORD-8.md); the head of the ruling stands letter for letter around them
+    LR511 (18): 2 of the row's own sentences at its head, after the ruling's name and time, in the lead's words (LEAD-WORD-8.md); the head of the ruling stands letter for letter around them
+    51 old sentences that no longer hold are refused in the rows (late/refused.json)
+  LR511: 605816 characters; Ruling 589923, Why 14570; 18 of 18 rulings open a numbered point; 12 "Changed by" notes; 11 links; looked for in the ruling files: 259 numbers with a unit, 236 decimals, 581 larger whole numbers, 384 times, 2079 words in code marks
+    206 lines of its rulings looked for in the row by their runs of three words; the least held: 42% (P2C-122, line 0)
+  LR512: 44767 characters; Ruling 32931, Why 10877; 9 of 9 rulings open a numbered point; 17 "Changed by" notes; 2 links; looked for in the ruling files: 32 numbers with a unit, 34 decimals, 96 larger whole numbers, 41 times, 327 words in code marks
+    64 lines of its rulings looked for in the row by their runs of three words; the least held: 70% (P2C-117, line 2)
+  left in the ruling file or said in other words, by name: 10 things (READING.md (b))
+    P2C-43: Giant Boar (a long dash) Beat Castellan Vane: the painted line has a long dash, which a row may not hold; the row gives the two names and says a long dash stands between
+    P2C-122: 0.16: the head's half on the plinth is P2C-122 (g), which is LR491's
+    P2C-122: 8:15: the head's half on the plinth is P2C-122 (g), which is LR491's
+    P2C-122: 9:37: the head's half on the plinth is P2C-122 (g), which is LR491's
+    P2C-122: line 0: the head's half on the plinth is P2C-122 (g), which is LR491's
+    P2C-122: mail/TO-REF-CHAT-0937-mail8-answers.md: the head's half on the plinth is P2C-122 (g), which is LR491's
+    P2C-193: fit-all 0 | 5 | 14: the line of the text tools has two upright bars, which a cell may not hold; the row writes `fit-all`, 0, 5 and 14 with an upright bar between them (late/whole.json)
+    P2C-194: - KNOWN | <picture> | <place on it> | <what is wrong> | <the cure in words> | <the ruling that names it, or none>: the format line has upright bars, which a cell may not hold; the row names its six fields, each in code marks, and says an upright bar stands between each two (late/whole.json)
+    P2C-194: - KNOWN | <picture> | <place> | <what is wrong> | <cure in words> | <ruling or none>: the format line has upright bars, which a cell may not hold; the row names its six fields, each in code marks, and says an upright bar stands between each two (late/whole.json)
+    P2C-194: |: an upright bar in code marks, which a cell may not hold; the row says upright bar (late/whole.json)
+  note: LR511: game-plan/rulings/LR511.md is made at the close (P2C-132); here it is rulings/LR511.md
+  note: LR511: references/drafts/round-7/kit/proofs/ is not in v0 on this machine; found on origin/main
+  note: LR511: references/drafts/round-7/kit/records/ is not in v0 on this machine; found on origin/main
+  note: LR511: references/kit/parts/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/kit_parts_status.json is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/redraw/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/redraw/panel.gold.panel.png is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/redraw/pill.dark.pill.png is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/redraw/plaque.land.plaque.png is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: references/kit/parts/redraw/slot.hud.final.png is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/KNOWN-ITEMS.md is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/STAND-INS.md is the name ENDGAME.md gives; on this machine it is list/STAND-INS.md
+  note: LR511: research/round7/compose/gallery/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/gallery/<module>/<moment>_<shape>.webp is a pattern with a placeholder and names no one file
+  note: LR511: research/round7/compose/gallery/README.md is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/gallery/delete_save/step2_upright_phone.webp is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/gallery/level_up/hand_fallback_only_upright_phone.webp is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/k-measure/K-FIELDS-mail29.md is not on this machine, as the ruling says: P2C-194 (g) (1): it lands beside the table with the second K record; on this machine the list is round7/look_diff_collator/K-FIELDS-mail29.md
+  note: LR511: research/round7/compose/known/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/known/<module>/<moment>_<shape>_t125.webp is a pattern with a placeholder and names no one file
+  note: LR511: research/round7/compose/known/level_up/hand_standard_sideways_phone_t125.webp is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/lays-scratch-r6/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/list/k_measure/ is not on this machine, as the ruling says: P2C-194 (g) (2): the old folder is deleted on the lead's word (2:05 AM MT)
+  note: LR511: research/round7/compose/look/ is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/look/<screen>/ is a pattern with a placeholder and names no one file
+  note: LR511: research/round7/compose/look/QUOTE-PASS.tsv is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/look/level_up/RULES.md is not in the work folders; found in the lead's tree for the final push, /tmp/dk_integrate
+  note: LR511: research/round7/compose/out/<module>/ is a pattern with a placeholder and names no one file
+  note: LR511: research/round7/lead/farm/r4/KNOWN-ITEMS.md is not on this machine, as the ruling says: P2C-194 (ac): the close step takes it when the lead names it as final; on this machine the list is /tmp/dk_integrate/research/round7/compose/KNOWN-ITEMS.md
+  note: LR511: research/round7/look_diff_collator/ is not on this machine, as the ruling says: P2C-194 (g) (1): the ruling corrects this name; it was the lead's workspace's name, not a repo path
+  the two forms (P2C-132):
+    LR511: file rulings/LR511.md 606054 characters on 341 lines, the same letter for letter as src/ builds (the row on one line: 605816); table row 3480 characters, its Ruling cell 1451 of 1500, its Why cell 706; looked for in the file: 2 names in code marks, 20 numbers and times, 39 row and ruling numbers, 13 pairs of row and ruling in the heads of the closing notes
+    LR512: file rulings/LR512.md 44996 characters on 164 lines, the same letter for letter as src/ builds (the row on one line: 44767); table row 3086 characters, its Ruling cell 1425 of 1500, its Why cell 702; looked for in the file: 7 names in code marks, 11 numbers and times, 30 row and ruling numbers, 17 pairs of row and ruling in the heads of the closing notes
+  notes.json: 27 notes on 26 old rows (LR127, LR128, LR247, LR301, LR304, LR305, LR310, LR316, LR321, LR331, LR349, LR354, LR360, LR361, LR365, LR366, LR394, LR395, LR398, LR400, LR401, LR403, LR409, LR430, LR460, LR468); 38 old wordings each found in its row
+  proof of the check: 75 faults planted in copies in memory (51 in the rows as they were, 24 in the two forms and the notes), 75 refused
+PASS: every check holds, 0 misses

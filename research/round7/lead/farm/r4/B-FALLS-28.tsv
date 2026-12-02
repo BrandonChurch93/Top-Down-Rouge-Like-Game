@@ -1,0 +1,16 @@
+module	moment	shape	text size	window	height under 23B pt	height under stamp 24 pt	one line of body pt	note LABEL ROSE
+codex_bestiary	land_filter_selected	computer	1.0	bodies	698.0	647.0	36.0	True
+defeat	defeat_standard	sideways_phone	1.25	results list	118.0	87.5	24.0	False
+defeat	defeat_weapon_revealed	ipad	1.25	damage rows list	227.0	185.5	30.0	False
+evolve_fuse_choice	choice_many_scrolling	ipad	1.5	ready changes	401.0	353.0	36.0	True
+outfitter	grid_scrolled	computer	1.0	looks	702.5	655.0	36.0	False
+outfitter	tab_banners	computer	1.25	looks	691.0	626.5	45.0	False
+outfitter	tab_dyes	computer	1.0	looks	702.5	655.0	36.0	False
+pack_page	long_pack	sideways_phone	1.25	contents	186.0	161.5	24.0	True
+settings	controls_touch_only	upright_phone	1.5	controls rows	442.0	408.0	29.0	False
+settings	group_controls_touch	upright_phone	1.0	controls rows	448.5	424.0	19.5	False
+settings	group_controls_touch	upright_phone	1.5	controls rows	442.0	408.0	29.0	False
+settings	group_display	upright_phone	1.0	display rows	451.0	426.0	19.5	False
+settings	scrolled_list	upright_phone	1.0	display rows	451.0	426.0	19.5	False
+settings	slider_forced_zero	upright_phone	1.0	display rows	451.0	426.0	19.5	False
+settings	stepper_choice	upright_phone	1.0	display rows	451.0	426.0	19.5	False

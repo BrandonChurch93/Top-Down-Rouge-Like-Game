@@ -1,0 +1,72 @@
+[
+{
+"label": "Victory GOLD strip",
+"ref": "UI62-1",
+"box": [
+52.6,
+228.8,
+338.1,
+264.8
+],
+"ref_stats": {
+"mean": [
+238,
+143,
+5
+],
+"sd": 14.2,
+"rim_top": 11,
+"rim_bot": 11,
+"H": 78,
+"profile": "0:9b975d 0.5:fffba2 1:efd863 1.5:f2dd65 2:fff298 2.5:dab37b 3:500700 3.5:632100 4:ce8b4a 4.5:ffc65b 5:db8a04 5.5:f09507 6:f89a07 6.5:f79a09 7:f89c09 7.5:f99e08 8:fa9c08 8.5:f89a06 9:f89806 9.5:f69704"
+},
+"kit": "section.strip.gold",
+"kit_stats": {
+"mean": [
+247,
+171,
+7
+],
+"sd": 1.8,
+"rim_top": 10,
+"rim_bot": 11,
+"H": 78,
+"profile": "0:413426 0.5:aea998 1:d5cfcb 1.5:716c66 2:73726c 2.5:584b2c 3:5f3c0e 3.5:1a0500 4:cb8503 4.5:fcb106 5:f5aa06 5.5:f7ac07 6:f7ac07 6.5:f7ac07 7:f6ac07 7.5:f7ac06 8:f8ad06 8.5:f7ac06 9:f8ad07 9.5:f7ac07"
+}
+},
+{
+"label": "the same strip against button.small.gold",
+"ref": "UI62-1",
+"box": [
+52.6,
+228.8,
+338.1,
+264.8
+],
+"ref_stats": {
+"mean": [
+238,
+143,
+5
+],
+"sd": 14.2,
+"rim_top": 11,
+"rim_bot": 11,
+"H": 78,
+"profile": "0:9b975d 0.5:fffba2 1:efd863 1.5:f2dd65 2:fff298 2.5:dab37b 3:500700 3.5:632100 4:ce8b4a 4.5:ffc65b 5:db8a04 5.5:f09507 6:f89a07 6.5:f79a09 7:f89c09 7.5:f99e08 8:fa9c08 8.5:f89a06 9:f89806 9.5:f69704"
+},
+"kit": "button.small.gold",
+"kit_stats": {
+"mean": [
+245,
+164,
+37
+],
+"sd": 6.2,
+"rim_top": 8,
+"rim_bot": 9,
+"H": 78,
+"profile": "0:37383a 0.5:c9c8c8 1:7c7471 1.5:4f544a 2:372c2e 2.5:9e711f 3:4d2100 3.5:e99b20 4:fab132 4.5:fbb332 5:fbb331 5.5:fbb12f 6:fbb130 6.5:fbb331 7:fbb22f 7.5:fcb12f 8:faae2c 8.5:faae2d 9:faae2d 9.5:faad2b"
+}
+}
+]

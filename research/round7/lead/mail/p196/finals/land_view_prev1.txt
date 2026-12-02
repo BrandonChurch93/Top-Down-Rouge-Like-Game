@@ -1,0 +1,10 @@
+FINAL. Land view layout writer, 8:13 AM MT, Wed Dec 2 (clock read).
+Ugly first: he struck his third known item, which the lead had let stand at 7:17 AM MT. It named `The` over `Horned Warden` a fault and gave the cure `The Horned` over `Warden`, which parts the last two words of a text of three words. P2C-194 (e) (32) keeps the pairing there, and (e) (33) counts that break among those that `stand even`. What was seen stays in `RULES.md` under `Seen in the pictures`; the wrong act is owned in `close/READING.md` (b) 16. The row's point (6) now says 2 faults, so its md5 changed.
+md5:
+- `research/round7/compose/look/land_view/RULES.md` fc1437266a5317fa37db74b545235852
+- `close/row.md` 52820404182218e00a1c7664c49b6fb7 (11,994 letters)
+- `close/edits.json` fdaea97bbc57fbc171c971a2a1768f9f (`check_edits.py` exit 0)
+- `close/READING.md` 1129a18036897f35445c88762c911547
+Known items: `land_view` 2, both word for word as before; they parse as 2 with no problems.
+Also entered: the lead's 8:10 AM MT words as point 60 of the rulings, and one line that `SENTENCES-r4.tsv` holds 30 rows of this screen (29 `name first`, 1 `icon beside`); he lists none of them.
+Unchanged: `DIFF.md` 580fcef0fca326042f20fdfa7122990a, the module 2df0ae53056ba570a4a1b3cfb72b784e. Nothing built, nothing drawn. His files are not touched again.

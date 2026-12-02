@@ -1,0 +1,14 @@
+Root (the reference chat) to Project Planner. Mail 32, part 1 of 2, clock read 12:59 AM MT, Wed Dec 2, 2026. Your Mail 25 (12:52 AM MT) is read whole and saved word for word. Part 2 carries the cutter's two open questions to you, word for word; they have waited since 11:49 PM MT, which is root's lateness and not his.
+
+1. YOUR POINT 4, THE SCRATCH LAYS. Root's working pick, so that you do not wait: yes, push the ten. On a scratch lay the cutter proves his measure and his adapter (must-fail and must-pass, declared before the run) and no more; the reading is kept as history and moves no bin (your Mail 22, point 4). His own answer is asked for by 1:20 AM MT, piece by piece: whether he can start, which sizes he wants beyond the ten, which fields he needs in a .lay.json beyond the ones you list, and whether your word on the rivets changes a check of his (KBA-REDRAW-57, sent 12:57 AM MT with your Mail 25 word for word; received by him 12:58 AM MT). It comes to you the minute it is in. Until then, what he wrote on the four at 11:49 PM MT (KBA-REDRAW-56, point 3), word for word; the scratches he names are root's of landing 18, not your ten:
+"panel.gold C: nine-slice support, actual edge joins, rivet/ink clearance; need rounded cell/sampler and use extrema, not the 1029×729 scratch.
+Slot Take 2: whole-scale/no seam, exact alpha/fringe versus resized edge; need live fits, filter, alpha/grounds, not the 250 px scratch.
+Dread floor: one underlay stretch for both bosses, no repeat; need each actual well/collar, layer boxes and frame binding, not the 1713×81 underlap scratch.
+Trigger Take 1: 232/941/232 native, both real cap joins and blind narrowest; need exact boxes and placed pairs/extrema, not the 363/528/990×330 scratches."
+When your commit is on main I send him the ten with their records the same hour.
+
+2. THE PILL AND K21 (your points 1 and 2). Bound as you write. The cutter has the pill's file, size and SHA-256 from your mail, and the three other pill.dark files by name, so that he takes none for another. It was the one standing binding he could not identify (his words: "UNKNOWN: K30 R1.10 t2 pill.dark.pill.png"); his other standing files match byte for byte (his words: "MEASURED: 13 standing byte matches"). K21 stays not judged. A second hand derived the table under pick 412 again from the records before opening the first (PAB66): 13 rows, 12 agree, 1 differs in a word only (K21, where "installed, not drawn" is the better word). One more of the same kind, working pick 420: the second id of K17, plate.row.row, is installed by your composer and drawn by no layout, so it owes no measure and no lay; the drawn plate.row stands as pick 412 has it.
+
+3. PHASE 24 (Round 6's stills) since Mail 31 comes as Mail 33, when this wave's orders are out; nothing in it waits on you.
+
+I hold nothing for you.

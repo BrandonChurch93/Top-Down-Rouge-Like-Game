@@ -1,0 +1,55 @@
+@LA6:33
+M:walk|-|Stone feet grinding on basalt, slow heavy steps each with a gritty scrape and a low knock.|0.7
+T:B3|ground_rumble|A deep rumble inside black rock, low and slow, swelling, like a heavy cart far under the floor.|1.4
+I:B2|-|A stone column smashed down, a huge hard boom with a sharp crack and blocks bouncing away.|1.4
+L:Cracked Step Plates|-|A glowing crack hisses as molten rock cools to stone, a long sizzle fading to dry ticks.|2.0
+S:Cracked Step Plates|-|Stone armour cracks loudly, one sharp splitting report with plates of rock dropping to the floor.|1.0
+@LA6:59
+T:M1|crank|A heavy iron arbalest cranked, slow hard ratchet clicks over a groaning steel prod.|0.9
+P:M1|-|A steel bowstring snaps forward, one sharp metallic crack with a short hard ring.|0.4
+I:Slag-Fused Groove|-|Five small pops of cooling slag in a row, soft dull bursts like thick bubbles, evenly spaced.|1.0
+I:M2|-|A cinder flashes and sizzles where a bolt lands, a short bright spit and a hiss.|0.6
+O:opening|-|A grunt behind an iron visor, a short rasping breath through a metal grille.|0.8
+@LA6:85
+M:walk|-|Two iron-shod giants walking out of step, heavy paired clanking footfalls on stone, made to loop.|2.5
+P:Bo1|-|A brass four-barrel hand cannon clacks round and fires, a ratcheting clack then a hard flat boom.|1.0
+I:Bo3|-|A forge hammer strikes molten metal, a ringing iron clang with a wet spatter of sparks.|0.8
+P:Bo2|-|A hot ingot rolls over stone hissing, a low metallic rumble with a steady sizzle, made to loop.|2.0
+T:Bo3|-|A furnace roars up behind an iron grille, a deep rushing blast of flame, rising, held.|1.2
+O:Crossfire|-|Two iron bodies stagger and groan together, a doubled low metallic moan with a clank.|1.5
+@LA6:111
+M:fly|wing_leather|Huge leathery wings beating slowly in hot air, deep slapping whumps, steady, made to loop.|2.5
+M:fly|chain_body|Iron collar chains clink under a flying body, small bright links knocking, light and uneven.|1.0
+I:S2|-|A basalt slab crashes down, a flat heavy crack with stone chips skidding outward.|1.0
+P:Shatter the Hot Slab|-|Four stone shards fly outward, four sharp short whistles in quick order.|0.6
+S:Shatter the Hot Slab|-|A rush of cinders rises on hot air and a winged beast chokes, a roaring updraft then a cracked screech.|1.6
+@LA6:137
+M:walk|-|A knight in full plate marching, even ringing steps with plates clinking, firm and slow, made to loop.|2.0
+T:W1|-|An iron banner shaft slammed on stone, one hard clang with a short low ring.|0.6
+T:W2|-|Flame roars out of a rift in the floor, a wide rising rush of fire, deep and dry.|1.4
+I:W3|-|A greatsword cleaves down, a long heavy whoosh ending in a blunt ring of steel.|0.6
+S:Empty the Banner|-|A flame snuffed out with a recoil, a sharp sucking hiss and a short gasp of cold air.|0.8
+@LA6:165
+M:run|-|A huge hound's claws clattering on basalt at a run, fast hard clicks and scrapes, made to loop.|2.0
+M:run|-|Brass coin chests rattling on a chain behind a rider, bouncing metal boxes with coin shaking inside.|1.5
+C:spill|-|Molten gold spills and sizzles on stone, a thick wet splash with a long bright hiss.|1.2
+S:Molten Trail and Greed Turn|-|Cooling coins chime as they harden, a scatter of small bright ticks and rings, settling.|1.0
+S:Molten Trail and Greed Turn|-|Reins yanked hard and a hound skids, an angry jerk of leather and a long scrape of claws on stone.|0.9
+@LA6:181
+M:walk|-|A tall body of bone striding, dry rattling steps with loose joints knocking, made to loop.|2.0
+I:Hook|-|A heavy notched cleaver swings, a low rough whoosh with a flutter from the notches.|0.5
+I:Hook|-|An iron blade clangs on stone, one flat hard ring, short.|0.4
+T:G1|-|A rasping war cry from a throat of ash, dry and hoarse, rising and crumbling at the end.|1.2
+D:death|-|A body of ash and cinder crumbles, a dry soft collapse of flakes with small ticks of bone.|1.6
+@LA6:195
+T:rest|-|A deep growl from a throat like a furnace, a low rumble with a faint roar of fire inside it.|0.9
+T:G2|-|Claws rasp on basalt as a huge hound sets itself, two hard gritty scratches.|0.6
+T:G2|pounce_snarl3|Three sharp snarls before three pounces, hot and harsh, each shorter than the last.|1.0
+I:G2|-|Heavy jaws snap shut, one hard clack with a spit of sparks.|0.2
+O:G2|-|A huge hound pants with embers in its breath, rough breaths each ending in a small hiss.|1.5
+@LA6:209
+T:G3|-|An iron greave stamps stone three times, three hard clanging thuds, the last hardest.|1.0
+T:rest|chain_body|A waist chain clanks on iron plate, a few heavy links knocking, dull.|0.5
+T:G3|-|A furnace roars inside a great helm, a short deep blast of flame through iron slits.|0.8
+P:G3|-|An iron giant charges like a bull, thundering iron-shod steps building fast, passing and stopping.|0.9
+I:G3|-|Two spiked gauntlets slam the ground together, a doubled iron boom with stone cracking.|1.2

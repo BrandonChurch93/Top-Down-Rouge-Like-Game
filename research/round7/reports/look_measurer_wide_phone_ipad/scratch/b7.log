@@ -1,0 +1,32 @@
+back box[4, 4, 183, 110] z2
+bannerL box[390, 0, 942, 120] z2
+bannerR box[910, 0, 1456, 120] z2
+landplate box[96, 114, 471, 196] z2
+score box[206, 166, 373, 232] z3
+locked box[1406, 117, 1756, 196] z2
+scratch/mt_side_UI81-4m2_c_back_0.png (1196, 968)
+scratch/mt_side_UI81-4m2_c_back_1.png (1435, 540)
+back box[292, 63, 581, 189] z2
+title box[659, 72, 1187, 208] z2
+seal box[861, 0, 985, 98] z2
+weaponsHead box[977, 178, 1211, 247] z2
+slot box[671, 227, 832, 422] z2
+names box[812, 347, 1260, 428] z2
+landname box[310, 426, 648, 502] z2
+level box[322, 488, 648, 606] z2
+resume box[445, 659, 924, 789] z2
+abandon box[940, 665, 1395, 785] z2
+scratch/mt_side_UI82-2m1_back_0.png (1488, 708)
+scratch/mt_side_UI82-2m1_back_1.png (988, 980)
+scratch/mt_side_UI82-2m1_back_2.png (1050, 1012)
+bannerL box[567, 0, 942, 177] z2
+bannerR box[910, 0, 1273, 177] z2
+evpill box[812, 357, 1034, 423] z2
+name box[659, 398, 1187, 475] z2
+lines box[655, 459, 1193, 575] z2
+mount box[690, 557, 1162, 618] z2
+notnow box[729, 690, 1113, 789] z2
+helper box[598, 773, 1248, 827] z2
+scratch/mt_side_UI84-4m1_bannerL_0.png (842, 892)
+scratch/mt_side_UI84-4m1_bannerL_1.png (1168, 1008)
+scratch/mt_side_UI84-4m1_bannerL_2.png (1392, 490)

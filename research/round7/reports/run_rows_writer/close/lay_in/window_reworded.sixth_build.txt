@@ -1,0 +1,25 @@
+P2C-141 (12:35 PM).
+which of the four layouts a real window gets, how the interface scales, what a touch thing's hit rectangle is, and what a change of the window does in a run (row LR515;
+read with LR311 and LR513;
+the window rule researcher's `reports/window_rule_researcher/FINDINGS.md` read whole by me;
+the mock maker's two reports and `reports/window_mock_maker/TABLE.md` parts 3 and 7 read by me, its `TOUCH.md` not opened, the touch numbers taken from its report;
+sheets S1 to S12 looked at by me downsized, S13 to S15 closer).
+Why best fit and not width against height (the researcher's rule and my first draft):
+MEASURED, on 852 by 883 pt (Pixel 9 Pro Fold, inner screen) the first draft gives the upright phone's column over 44.5% of the window, best fit the iPad page over 72.9% at s 0.832;
+on an iPad Pro 13's two thirds window 50.8% against 63.7% (sheets S13, S15).
+In a run the play field fills the whole window by `BALANCE-feel.md` lines 41 to 70 (equal area, no bars), and every piece shown over the live field (the HUD, the boss bar, banners, captions, toasts) is pinned, not centred:
+its layout names one anchor of nine (four corners, four edge middles, the centre) or `span` (a bar from side edge to side edge:
+its caps keep their size, its run lengthens), and it keeps its design offset times s from that anchor on the real safe box.
+MEASURED by the mock maker on the 865 touch layouts as they stood at about 12:20 PM MT:
+grown evenly alone, no layout has a hit side under 44 pt on the phone families from s 0.836 up (smallest 46.0 at 0.916) and on the iPad family from 0.75 up;
+with the free side making good, none on the upright phone from 0.783 up and on the sideways phone from 0.821 up.
+iPhone SE 3 and iPhone 8 (0.836 upright, 0.871 sideways:
+The on-screen cap (`BALANCE.md` lines 299 to 301) is chosen at the run's start and kept to its end:
+P2C-151 (12:46 PM).
+The window rule, errata of P2C-141 (row LR515;
+the mock maker's third report and its erratum, `reports/window_mock_maker/ERRATUM_P2C-141.md`, not opened by me, read in its mail;
+the tool builder's mail on the form of `pin`).
+in (g), iPhone SE 3 and iPhone 8 upright are 0.835, not 0.836 (text still 10.0 pt);
+in (d), on 852 by 883 pt the first draft's upright column covers 44.3% of the window, not 44.5%;
+in (d), on an iPad Pro 13's two thirds window it covers 50.7%, not 50.8%.
+The hit check stands as a script with a mode that fails on a hit side under 44 pt at 0.916 on the phone families and at 0.75 on the iPad family (`reports/window_mock_maker/touch_p2c141.py --check`, exit 0 today, MEASURED by the mock maker);

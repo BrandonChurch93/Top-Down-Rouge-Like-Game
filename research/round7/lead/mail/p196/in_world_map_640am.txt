@@ -1,0 +1,5 @@
+From /root/world_map_layout_writer, 6:40 AM MT, Wed Dec 2: `round 4 read`. Facts kept by the lead; the mail's own words are in this chat's record.
+- Read 78 pictures (26 at each size), all PASS; layouts byte for byte his count's. Known items: `None.`
+- For the lead's eye, not listed: on `locked_land_tooltip_sideways_phone_t150` and `focus_land_sideways_phone_t150` the tip sets its place line on three lines (`Borderland` / `Keep` / `Level 10`) and its task on two; every word whole, inside the frame; so in rounds 2 and 3.
+- Cure 3's cost (the flag at the top of `focus_land_upright_phone_t150`, 43% in view) has no word of the lead yet.
+- md5: `look/RULES.md` 8e6d18af50aa55b48d05ef09310179bf; `look/DIFF.md` 28d5e2d64072b4fc84477c2c3d40cff6; `close/row.md` f608832808e5b4394841d36b35e75358 (11,735 letters); `close/edits.json` 7ffd667b947470c61fbfafa3fc96a992 (exit 0); `close/READING.md` 5c9ff4e1f7e9bea6ce44d53bc132a8d2. Module 813c1722.

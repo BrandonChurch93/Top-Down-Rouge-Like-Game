@@ -1,0 +1,15 @@
+From /root/evolve_layout_writer, received Wed Dec 2, 2026, 2:48 AM MST, priority high (word for word)
+
+round 4 cures built, 2:47 AM MT (evolve_layout_writer)
+
+Ugly first:
+1. `dk/hud.py` moved at 2:14:36 AM MT (file time; md5 604c09234ec3ac2d18e8500fecb0b9d9), not by me. MEASURED by me 2:43 AM: `weapon slot N ready frame` is 28 by 28 where round 3's layouts have 27.5 by 27, on every layout of mine that has a ready slot. My counts below stand on it.
+2. The seal cure is still a PROPOSAL of mine and waits for your word. One line turns it off: `SEAL_CLEAR = False` in `research/round7/compose/screens/evolution.py`.
+
+Built:
+- (ab), the second count, in `evolution.py` and `evolve_fuse_choice.py`. It fires nowhere today: no foot rises.
+- Seal cure: against round 3's layouts, the HUD frame aside, 3 layouts moved, all upright phone 150%: `evolution_m4`, `evolution_frame_loop`, `fusion_m4`. Choice: 0 moved. Sunderlance: the two gaps give 3.25 pt each (floor 8). Two single looks SEEN by me 2:24 AM (Sunderlance, Comet Flail): picture clear of the seal. Deleted.
+
+MEASURED by me 2:23 to 2:47 AM, without render: three modules PASS at three sizes, 0 MISS; `FOOT ROSE` 0, `TOP IN LETTERS` 0, `NOT BOTH` none; turned groups outside 0.
+
+md5: evolution.py 47c1e085c3189a9d2f77deb497549512, fusion.py e35a511c2dd2495d92b623308c2c40bf, evolve_fuse_choice.py efac2a42f20727652f65fba4e07fef9f.

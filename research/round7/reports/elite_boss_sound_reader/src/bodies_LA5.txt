@@ -1,0 +1,57 @@
+@LA5:33
+M:walk|snow_step|Very heavy footsteps crunching deep packed snow, slow and wide, each a thick squeaking crunch.|0.6
+T:B1|-|Two giant voices roar together, one deep and one hoarse, a ragged doubled bellow in cold air.|1.4
+I:B2|-|A whole pine trunk slammed down on frozen ground, a deep wooden thud with a dull crack and shaken snow.|1.2
+I:B3|ice_shatter|A chunk of ice cracks and shatters, a sharp splitting crack then bright shards skittering on hard snow.|1.0
+O:Two-Head Quarrel|-|Two heads groan out of breath, a low doubled winded moan, out of step with each other.|1.5
+@LA5:59
+T:M1|-|A bow of brittle ice creaks as it bends, thin high crackling strain, glassy and tight, held.|0.9
+P:M1|-|An arrow loosed crisp in cold air, one clean sharp string snap and a thin whistle away.|0.5
+I:Wall-Shatter Ricochet|-|An arrow strikes a crystal ice wall, a hard glassy crack with a short bright ring.|0.6
+P:Wall-Shatter Ricochet|-|Two ice shards chime as they split apart, a pair of clear glassy notes a hair apart.|0.6
+O:opening|-|A bowstring snaps and a dry throat rasps, one flat twang then a hoarse papery breath.|1.2
+@LA5:85
+M:walk|snow_step|Heavy boots crunching snow, short firm steps, each a thick crunch.|0.5
+T:Bo1|-|A stone mortar thumps as it fires, a deep hollow knock like a struck stone trough.|0.6
+I:Bo1|-|A frost shell bursts under snow, a muffled low boom with a puff of powder snow, short.|1.2
+I:Ice-Spike Box-In|-|Ice spikes crackle up out of the ground, a quick rising string of sharp cracks, bright and brittle.|1.0
+P:Bo2|-|A stone ball rolls over hard snow like a bowl down a lane, a steady low rumble, made to loop.|2.0
+O:opening|-|A stocky dwarf coughs in frost smoke and a spent fuse fizzes out, two dry coughs and a short fizz.|1.2
+@LA5:111
+M:fly|wing_leather|Huge leathery wings beating slowly, deep slapping whumps of skin and air, steady, made to loop.|2.5
+I:S2|-|An ice wall cracks and a boulder lands, a sharp splitting crack followed by one heavy stone thud in snow.|1.2
+T:Interruptible Frost Breath|-|A great beast draws a deep frosty breath, a long hollow rushing inhale that rises and holds.|1.2
+P:Interruptible Frost Breath|-|A cone of freezing breath roars out, a long harsh rush of wind with fine ice crackling in it.|1.8
+S:Interruptible Frost Breath|-|A winged beast chokes on its own breath, a strangled hiss breaking into a cracked screech.|1.0
+@LA5:138
+H:W1|-|A mammoth trumpets, one deep brassy blast through a long trunk, falling at the end, wide and far-carrying.|1.6
+M:walk|-|Four enormous feet walking on frozen ground, slow earth-shaking thuds in a rolling four-beat, made to loop.|3.0
+M:rest|-|A timber fighting platform creaks on a huge back, slow strained wood and rope, close.|1.5
+I:W3|-|Spiked tusks sweep low in an arc, a broad heavy whoosh with a rattle of iron spikes.|0.6
+P:Platform Crew|-|A javelin thrown from above, a thin falling whistle and a quiver of the shaft.|0.6
+S:Platform Crew|-|A wooden platform rattles as its crew is shaken, loose planks and shields clattering together.|1.0
+@LA5:166
+M:run|-|Sled runners hissing over packed snow, a smooth steady slide with small ice ticks, made to loop.|2.5
+M:run|-|A team of wolves panting in harness, quick breaths out of step, then one leather trace snapping taut.|1.5
+C:spill|coin_spill|A coin chest rattles and spills, a bright scatter of coin onto hard snow that settles fast.|1.0
+I:R1|caltrop|Ice caltrops scattered on snow, a light glassy patter, dull where they sink.|0.8
+P:R2|-|A fan of knives thrown, a quick thin spread of whistles a hair apart.|0.4
+X:R4|-|A heavy sled skids sideways in snow, a long thick spraying scrape that ends in a jolt.|0.9
+@LA5:182
+T:rest|-|A hollow frozen groan from a dead throat, low, dry and cracked, like wind through ice.|1.0
+I:Hook|-|A rusted blade cleaves in a short arc, a rough heavy swish with a dull iron ring.|0.5
+M:walk|snow_step|Heavy steps crunching snow, slow and wide, each a thick crunch.|0.6
+T:G1|-|A booming war cry from a giant dead warrior, hollow and cold, rising then breaking into a rattle.|1.2
+D:death|ice_shatter|Brittle ice shatters around a falling body, a burst of sharp cracks and shards scattering on snow.|1.6
+@LA5:196
+T:rest|-|A low growl from a large white wolf, steady and soft, deep in the chest.|0.9
+M:walk|-|Soft wide paws loping on snow, light muffled double beats, made to loop.|2.0
+T:G2|pounce_snarl3|Three sharp snarls before three pounces, quick and rising, each shorter than the last.|1.0
+I:G2|-|Fangs snap shut on air, one hard wet clack of teeth.|0.2
+O:G2|pant3|Heavy panting of a large wolf, rough even breaths, slowing.|1.5
+@LA5:210
+T:G3|-|A heavy cloven hoof stamps frozen ground, three even thuds with a crunch of ice, the last hardest.|1.0
+T:rest|-|An iron band on a fetlock clanks, a dull short knock of iron on iron.|0.3
+T:G3|-|A big ram snorts, a deep blast of breath through wide nostrils in cold air.|0.6
+P:G3|-|A giant ram charges, thundering hooves on frozen ground building fast, passing and stopping.|0.9
+I:G3|-|Great horns slam into ice, a deep crunch with a splitting crack and falling shards.|1.2

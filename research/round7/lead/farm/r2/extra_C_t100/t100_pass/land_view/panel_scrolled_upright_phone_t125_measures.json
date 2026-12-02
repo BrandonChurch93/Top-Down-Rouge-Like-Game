@@ -1,0 +1,2794 @@
+{
+ "layout": "panel_scrolled_upright_phone_t125",
+ "file": "layouts/land_view/panel_scrolled_upright_phone.json",
+ "screen": "Land view and Level Panel, panel_scrolled",
+ "screen_id": "land_view",
+ "shape": "upright_phone",
+ "pt": [
+  393,
+  852
+ ],
+ "px": [
+  1179,
+  2556
+ ],
+ "px_per_pt": 3,
+ "text_scale": 1.25,
+ "design_box": [
+  16,
+  60,
+  377,
+  818
+ ],
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1179,
+    2556
+   ],
+   "asked": [
+    1179,
+    2556
+   ],
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "START",
+   "measured": "left 65.0, right 65.0 (content 142.2 wide; 272.2 between the ends' art, which stops 17.9 and 17.9 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "featured head",
+   "measured": "20 pt, capitals 13.52 pt (Vollkorn-wght.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "seal 4",
+   "measured": "4.62 to 1",
+   "asked": ">= 3.0 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 16 to 377, y 60 to 818 pt; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 1",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 2",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 3",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 4",
+   "measured": "53.00 x 55.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 5",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 6",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 7",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 8",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 9",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "seal 10",
+   "measured": "52.00 x 52.00",
+   "asked": "seal: across 52 or more, down 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Back",
+   "measured": "48.00 x 48.00",
+   "asked": "iconbox: wide 48 or more, high 48 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "START",
+   "measured": "308.00 x 64.00",
+   "asked": "primary: hero: high 64 or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 1",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 2",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 3",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 4",
+   "measured": "55.00 x 55.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 5",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 6",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 7",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 8",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 9",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "seal 10",
+   "measured": "52.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Back",
+   "measured": "48.00 x 48.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "START",
+   "measured": "308.00 x 64.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": 14.5,
+   "asked": ">= 8",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"backdrop (painted art)\"",
+   "text": "LA1_2560.webp is 1672 by 941 px; the piece of it shown (434 by 941 px) is drawn 1179 by 2556 px, 2.72 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "note of the layout",
+   "element": "fog layer (white on black)",
+   "text": "STAND-IN (K): fog (art owed, not kit): painters, one fog layer per land, a white on black mask; dense cool grey-blue as UI12-1 (LR126). Drawn by code here. Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "note": "note of the layout",
+   "element": "route dashes",
+   "text": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "note": "note of the layout",
+   "element": "knight base",
+   "text": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "note": "note of the layout",
+   "element": "knight marker (crimson rider on bay horse, UI12-2)",
+   "text": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "note": "note of the layout",
+   "element": "seal 10 badge",
+   "text": "STAND-IN (K): icon.crown, its ground: painted on a dark red disc with a gold rim, not in the kit; the wax `seal` stands in (P2C-147 (i))"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"level panel\"",
+   "text": "panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (289 by 306 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"START\"",
+   "text": "button.gold: its plain run is 141 pt long at this height and this use needs 269 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "boss 1",
+   "text": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words"
+  },
+  {
+   "note": "note of the layout",
+   "element": "boss 2",
+   "text": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words"
+  },
+  {
+   "note": "note of the layout",
+   "element": "boss 3",
+   "text": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 5 padlock",
+   "text": "icon.padlock stands 2.28 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7c6654; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 5 badge",
+   "text": "icon.land_badge.flame stands 1.93 to 1 against the ground under it (the icon's opaque pixels as drawn: median #d7b147; the ground under them: #81827d); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 6 padlock",
+   "text": "icon.padlock stands 2.31 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7d6655; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 7 padlock",
+   "text": "icon.padlock stands 2.31 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7d6655; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 8 padlock",
+   "text": "icon.padlock stands 2.31 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7d6655; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 8 badge",
+   "text": "icon.land_badge.tower stands 1.19 to 1 against the ground under it (the icon's opaque pixels as drawn: median #bc8a3c; the ground under them: #7f8691); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 9 padlock",
+   "text": "icon.padlock stands 2.31 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7d6655; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "faint icon",
+   "element": "seal 10 padlock",
+   "text": "icon.padlock stands 2.28 to 1 against the ground under it (the icon's opaque pixels as drawn: median #7c6654; the ground under them: #3c332c); under 3 to 1 (rules.json \"icon_contrast_min\"; P2C-147 (i))"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"first clear coins\"",
+   "text": "icon.coin: drawn 48.33 by 35 pt; its height is 105 px on this shape (3 px per pt) and the picture has 42 px there: factor 2.50; 2 of its 2 draws on this page are over 1"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"seal 10 badge\"",
+   "text": "icon.crown: drawn 19.57 by 12.5 pt; its height is 37.5 px on this shape (3 px per pt) and the picture has 23 px there: factor 1.63"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"header plate\"",
+   "text": "header.bar: drawn 361 by 109 pt; its height is 327 px on this shape (3 px per pt) and the picture has 216 px there: factor 1.51"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"level panel\"",
+   "text": "floor.iron: drawn 340 by 342.5 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"knight base\"",
+   "text": "base.knight: drawn 52.5 by 19 pt; its whole picture, fitted in its box is 155.8 px on this shape (3 px per pt) and the picture has 123 px there: factor 1.27"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"seal 5 badge\"",
+   "text": "icon.land_badge.flame: drawn 24.65 by 25 pt; its height is 75 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.04"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"seal 8 badge\"",
+   "text": "icon.land_badge.tower: drawn 24.31 by 25 pt; its height is 75 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.04"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "22 kit parts used, 19 not passed: fault: header.bar (fault: T 9.247 / B 7.696 dE in adjacent 36 px bevel windows, matching visible patches (MEASURED by knight_builder_a, CUT FACTS.json, \"fault-marked witness, not approved\"); cap join: read by eye, not by dE; read blind in JR8 at JR8-024 393 x 72 pt (1179 x 216 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked \"fault\" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); JR14 read take 6 (R2.8c_t6): by way 3 it shows at all four uses, and as painted at 1179 x 216 px it shows (one \"yes\" of three counting readers): JR14-002 2048 x 192 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 65 px from ends\", unsure \"face texture changes about 62 px in from left and right ends\", yes \"face: grain stops in straight line about 62 px from each end\"; JR14-004 1179 x 216 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 70 px from ends\", unsure \"face texture changes about 70 px in from left and right ends\", yes \"face: grain stops in straight line about 70 px from each end\"; JR14-009 1920 x 128 px: join shows, rivet or blotch not judged (fewer than two counting seats left after the set-aside); join: yes \"face and rails, sharp vertical joins 50 px from ends\", unsure \"face: faint grain edge about 45 px in from each end\"; JR14-013 2556 x 156 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 55 px from ends\", unsure \"face texture changes about 55 px in from left and right ends\", yes \"face: grain stops in straight line about 52 px from each end\"; JR14-014 1179 x 216 px: join shows, rivet or blotch does not show (one unsure); join: yes \"face, faint vertical joins 70 px from left and right ends\"; rivet or blotch: unsure \"top rail: small pale flecks about 368 and 935 px from left\" (r6/kit/redraw/ledger_in/JR14-cards-sizes.tsv, sha256 3b604479f1e4ee96, JR14-RESULT-states.tsv, sha256 067baf82e85980bb, and JR14-words-to-measure.tsv, sha256 e03e72e866eb8004; JR14 scored (STATED by root, PAB-REDRAW-21)); take 6 stands at no use and nothing of it lands; \"take 3 stays shown with its fault\" (STATED Project Planner proposal, 8:15 AM MT, H1) (root, PAB-REDRAW-21); nothing lands and no further lay is coming (root, PAB-REDRAW-22); the cutter's answer to root's pick 288 question, word for word: \"No, not at all four uses as written. An end-to-end face median is possible, but the contiguous painted rail runs fall short by 1,656.67 px at 2556\u00d7156, 941.13 px at 2048\u00d7192 and 1,182.09 px at 1920\u00d7128; preserving those rails and bevels as painted would require stretching, repeating or rebuilding them. The 1179\u00d7216 painted stock alone has enough reach.\" (STATED by root, PAB-REDRAW-22); on the as-painted card at 1179 x 216 px where the reader pointed (art x 54 and 1125), a step between neighbouring columns, adjacent CIE76 dE median at x 54 / x 1125: face 1.69 / 1.54 (six px either side 1.00/0.99 / 1.02/0.99); top rail 2.69 / 1.98; bottom rail 2.24 / 4.08 (MEASURED by knight_builder_a, r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5); header.bar's widest boxes, MEASURED by Project Planner (part header.plate): computer 1824 x 128 px; iPad 976 x 96 pt = 1952 x 192 px; sideways phone 734 x 52 pt = 2202 x 156 px; upright phone 361 x 72 pt = 1083 x 216 px; his words: \"If take 6 does not hold at the four widest boxes, take 3 stays as landed with its fault on its row; no further call for it.\" (STATED Project Planner proposal, 10:09 AM MT (whole, word for word, at the foot of r6/pp/in/mail_pp_dec1_1041.txt)); the cutter, MEASURED: \"confirmed all three shortages using the same two whole, pixel-rounded caps: sideways 2202\u00d7156 short 1,302.67 px; iPad 1952\u00d7192 short 845.13 px; computer 1824\u00d7128 short 1,086.09 px. Upright 1083\u00d7216: no, the uncut stock scales to 1,245.54 px across; two 54 px caps leave 975 px for a 1,137.23 px painted run, so 162.23 px must come out of the run. No lay or card.\" (knight_builder_a, word for word in r6/kit/redraw/inbox/x_mail_dec1/MAIL-1040AM-on.txt; STATED by root, PAB-REDRAW-25); so take 6 holds at none of the four boxes; take 3 stays as landed with its fault on this row; no further call (root, PAB-REDRAW-25); Project Planner: \"header.bar's arithmetic: agreed as you write it.\"; his correction: \"the uses 140, 104, 80 and 64 high that I listed there under the same part name are the plate of a head inside a panel (entry 2.10, header.plate), not the page's header (entry 2.8, header.bar). The four widest boxes are 2.8's, as you took them.\" (STATED Project Planner proposal, 10:41 AM MT (r6/pp/in/mail_pp_dec1_1041.txt)); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F073), 103 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 576f6fe68fb7dac6367354c5d60b1b977e13cf80c2a0fb2ad647f229bbaded14, 313,358 B, md5 43dc5eea8fe04f9081e2e4e5b7b6a482; the mended file md5 128faee6ee68ba332835372e2e102cf7; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.), panel.frame (The joins failed the phone-size test.); not judged: base.knight, button.gold, button.iconbox, icon.back, icon.coin, icon.crown, icon.land_badge.flame, icon.land_badge.tower, icon.padlock, icon.tick, node.current, panel.crest, path.dash.travelled, pips.diamond.filled, plate.wallet, seal, seal.star.wax"
+  }
+ ],
+ "proposals": [
+  "The route is shown whole on every shape and does not pan; on the upright phone its lane is as high as its two tiers ask with their rise and fall, and no higher. Why: a player who sees all ten levels at once knows how far the lord is, and the Level Panel keeps the most room.",
+  "The route is laid in tiers, two of five seals (three of four, three and three on the iPad), and the knight stands behind and above the open level's seal, drawn under every seal. Why: ruled by the lead (P2C-169, Dec 1, 2026, 2:55 PM MT, PROPOSAL of Project Planner): one place that reads at once at every level; the painted winding route and the painted place at seal 4's right are given up.",
+  "A seal stands up to 0.08 of a seal over or under its tier's line, by a fixed pattern; less where the lane is short. Why: the way then reads as laid by hand (P2C-169 (f)).",
+  "What the lane has more than its tiers ask is shared evenly over the tiers, between them and under them. Why: the route then fills its lane.",
+  "Where his own seal bears a badge the knight stands left only as far as he keeps 1 pt off the next seal's ring. Why: a knight on a neighbour's ring is a MISS (T2); a badge that laps him is not.",
+  "The selected seal carries a thin gold ring; the knight marks the level that is open. Why: agreed with the World Map: the marker says where you are, gold says what is selected.",
+  "Longest survived and Best lord fight stand under LENGTH in `body` Bold with a hairline between. Why: the rows of the panel are one size (P2C-72 (b)), and the hairline is painted on the lord's level.",
+  "Where one word of any boss name is wider than the room beside the clock at a larger Text size, the clock stands under the name at the right, on every level of that shape and Text size. Why: the name keeps its role and the clock stays whole.",
+  "Where the rows ask for more than the panel's room they scroll and START stays fixed (M42); no rail where nothing scrolls. Why: `land_view 5`; the painted rail on a panel with every row in view says something scrolls when nothing does.",
+  "On the sideways phone and the computer the panel's top edge stands under the page's top by the lap of its head seal. Why: the seal then stays inside the design box.",
+  "Extra moments beyond the list: one panel per featured-event word, and the focus ring on START. Why: every event word is seen once, and one focus ring stands in one picture.",
+  "The fog is a band over the tiers that lie wholly locked and a soft patch at each locked seal, drawn by code. Why: no fog layer is painted yet; the patches follow the levels, so the fog draws back as levels open.",
+  "Where the lane under the header does not hold the tiers at S.node_seal, the seals fall to S.seal (52 pt, the floor). Why: each tier keeps the knight's height free over its seals.",
+  "Where the rows ask half a point more than their window, the gap over START gives it. Why: a rail for a scroll of half a point says something scrolls when nothing does.",
+  "The rule between two blocks of the panel is a row of S.pip + S.gap at its least; where P2C-87 (c) shares spare height, each rule row takes an equal share. Why: the painted rules stand close to their rows, and equal gaps read as one rhythm.",
+  "The badge of a seal with a wide number (10) stands further out along its line, clear of the digits. Why: on the rim it lay over the `0`."
+ ],
+ "controls": [
+  {
+   "id": "5",
+   "name": "seal 1",
+   "role": "seal",
+   "box": [
+    28,
+    378,
+    52,
+    52
+   ],
+   "states": [
+    "cleared"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     28,
+     378,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6",
+   "name": "seal 2",
+   "role": "seal",
+   "box": [
+    96,
+    382,
+    52,
+    52
+   ],
+   "states": [
+    "cleared"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     96,
+     382,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "7",
+   "name": "seal 3",
+   "role": "seal",
+   "box": [
+    165,
+    375.5,
+    52,
+    52
+   ],
+   "states": [
+    "cleared"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     165,
+     375.5,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "9",
+   "name": "seal 4",
+   "role": "seal",
+   "box": [
+    232.5,
+    380,
+    55,
+    55
+   ],
+   "states": [
+    "current"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    53.0,
+    55.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     232.5,
+     380,
+     55,
+     55
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "10",
+   "name": "seal 5",
+   "role": "seal",
+   "box": [
+    302,
+    377,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     302,
+     377,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "11",
+   "name": "seal 6",
+   "role": "seal",
+   "box": [
+    302,
+    253.5,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     302,
+     253.5,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "12",
+   "name": "seal 7",
+   "role": "seal",
+   "box": [
+    234,
+    247.5,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     234,
+     247.5,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "13",
+   "name": "seal 8",
+   "role": "seal",
+   "box": [
+    165,
+    254.5,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     165,
+     254.5,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "14",
+   "name": "seal 9",
+   "role": "seal",
+   "box": [
+    96,
+    248.5,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     96,
+     248.5,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "15",
+   "name": "seal 10",
+   "role": "seal",
+   "box": [
+    28,
+    253,
+    52,
+    52
+   ],
+   "states": [
+    "locked"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    52.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "across 52 or more, down 52 or more",
+   "touch": [
+    [
+     28,
+     253,
+     52,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "18",
+   "name": "Back",
+   "role": "iconbox",
+   "box": [
+    28,
+    84,
+    48,
+    48
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    48.0,
+    48.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 48 or more, high 48 or more",
+   "touch": [
+    [
+     28,
+     84,
+     48,
+     48
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "22",
+   "name": "START",
+   "role": "primary",
+   "box": [
+    42.5,
+    735,
+    308,
+    64
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "hero",
+   "drawn": [
+    308.0,
+    64.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "hero: high 64 or more",
+   "touch": [
+    [
+     42.5,
+     735,
+     308,
+     64
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "seal 1",
+   "control": "5",
+   "rect": [
+    28,
+    378,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    28,
+    378,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 2",
+    16
+   ]
+  },
+  {
+   "name": "seal 2",
+   "control": "6",
+   "rect": [
+    96,
+    382,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    96,
+    382,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 1",
+    16
+   ]
+  },
+  {
+   "name": "seal 3",
+   "control": "7",
+   "rect": [
+    165,
+    375.5,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    165,
+    375.5,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 4",
+    15.5
+   ]
+  },
+  {
+   "name": "seal 4",
+   "control": "9",
+   "rect": [
+    232.5,
+    380,
+    55,
+    55
+   ],
+   "cut": false,
+   "plate": [
+    232.5,
+    380,
+    55,
+    55
+   ],
+   "nearest": [
+    "seal 5",
+    14.5
+   ]
+  },
+  {
+   "name": "seal 5",
+   "control": "10",
+   "rect": [
+    302,
+    377,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    302,
+    377,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 4",
+    14.5
+   ]
+  },
+  {
+   "name": "seal 6",
+   "control": "11",
+   "rect": [
+    302,
+    253.5,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    302,
+    253.5,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 7",
+    16
+   ]
+  },
+  {
+   "name": "seal 7",
+   "control": "12",
+   "rect": [
+    234,
+    247.5,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    234,
+    247.5,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 6",
+    16
+   ]
+  },
+  {
+   "name": "seal 8",
+   "control": "13",
+   "rect": [
+    165,
+    254.5,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    165,
+    254.5,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 7",
+    17
+   ]
+  },
+  {
+   "name": "seal 9",
+   "control": "14",
+   "rect": [
+    96,
+    248.5,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    96,
+    248.5,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 10",
+    16
+   ]
+  },
+  {
+   "name": "seal 10",
+   "control": "15",
+   "rect": [
+    28,
+    253,
+    52,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    28,
+    253,
+    52,
+    52
+   ],
+   "nearest": [
+    "seal 9",
+    16
+   ]
+  },
+  {
+   "name": "Back",
+   "control": "18",
+   "rect": [
+    28,
+    84,
+    48,
+    48
+   ],
+   "cut": false,
+   "plate": [
+    28,
+    84,
+    48,
+    48
+   ],
+   "nearest": [
+    "seal 9",
+    116.5
+   ]
+  },
+  {
+   "name": "START",
+   "control": "22",
+   "rect": [
+    42.5,
+    735,
+    308,
+    64
+   ],
+   "cut": false,
+   "plate": [
+    42.5,
+    735,
+    308,
+    64
+   ],
+   "nearest": [
+    "seal 4",
+    300
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "5.0",
+   "name": "seal 1 number",
+   "text": "1",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    46.297,
+    381.953,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 6.92,
+    "worst": 6.15,
+    "face": "#f4ecd8",
+    "ground": "#9e1710"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    46.297,
+    381.953,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    46.297,
+    61.703
+   ],
+   "group": [
+    46.297,
+    61.703
+   ]
+  },
+  {
+   "id": "6.0",
+   "name": "seal 2 number",
+   "text": "2",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    114.297,
+    385.953,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 7.06,
+    "worst": 6.14,
+    "face": "#f4ecd8",
+    "ground": "#9c1610"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    114.297,
+    385.953,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    114.297,
+    129.703
+   ],
+   "group": [
+    114.297,
+    129.703
+   ]
+  },
+  {
+   "id": "7.0",
+   "name": "seal 3 number",
+   "text": "3",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    183.297,
+    379.453,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 6.92,
+    "worst": 5.82,
+    "face": "#f4ecd8",
+    "ground": "#9e1710"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    183.297,
+    379.453,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    183.297,
+    198.703
+   ],
+   "group": [
+    183.297,
+    198.703
+   ]
+  },
+  {
+   "id": "9",
+   "name": "seal 4",
+   "text": "4",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    252.297,
+    390.703,
+    15.406,
+    33.594
+   ],
+   "room_w": 55,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "seal 4",
+   "label_role": "seal",
+   "contrast": {
+    "ratio": 4.62,
+    "worst": 4.47,
+    "face": "#f4ecd8",
+    "ground": "#d40e00"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    252.297,
+    390.703,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    252.297,
+    267.703
+   ],
+   "group": [
+    252.297,
+    267.703
+   ]
+  },
+  {
+   "id": "10.0",
+   "name": "seal 5 number",
+   "text": "5",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    320.297,
+    380.953,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.75,
+    "worst": 7.42,
+    "face": "#f4ecd8",
+    "ground": "#493e38"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    320.297,
+    380.953,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    320.297,
+    335.703
+   ],
+   "group": [
+    320.297,
+    335.703
+   ]
+  },
+  {
+   "id": "11.0",
+   "name": "seal 6 number",
+   "text": "6",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    320.297,
+    257.453,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.45,
+    "worst": 6.95,
+    "face": "#f4ecd8",
+    "ground": "#4b413b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    320.297,
+    257.453,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    320.297,
+    335.703
+   ],
+   "group": [
+    320.297,
+    335.703
+   ]
+  },
+  {
+   "id": "12.0",
+   "name": "seal 7 number",
+   "text": "7",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    252.297,
+    251.453,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.75,
+    "worst": 7.45,
+    "face": "#f4ecd8",
+    "ground": "#493e38"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    252.297,
+    251.453,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    252.297,
+    267.703
+   ],
+   "group": [
+    252.297,
+    267.703
+   ]
+  },
+  {
+   "id": "13.0",
+   "name": "seal 8 number",
+   "text": "8",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    183.297,
+    258.453,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.65,
+    "worst": 7.35,
+    "face": "#f4ecd8",
+    "ground": "#4a3f39"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    183.297,
+    258.453,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    183.297,
+    198.703
+   ],
+   "group": [
+    183.297,
+    198.703
+   ]
+  },
+  {
+   "id": "14.0",
+   "name": "seal 9 number",
+   "text": "9",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    114.297,
+    252.453,
+    15.406,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 15.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.72,
+    "worst": 7.32,
+    "face": "#f4ecd8",
+    "ground": "#493f39"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    114.297,
+    252.453,
+    15.406,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    114.297,
+    129.703
+   ],
+   "group": [
+    114.297,
+    129.703
+   ]
+  },
+  {
+   "id": "15.0",
+   "name": "seal 10 number",
+   "text": "10",
+   "key": null,
+   "free": true,
+   "style": "number",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    38.594,
+    256.953,
+    30.813,
+    33.594
+   ],
+   "room_w": 52,
+   "width": 30.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.12,
+    "worst": 7.15,
+    "face": "#f4ecd8",
+    "ground": "#463c36"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    38.594,
+    256.953,
+    30.813,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    38.594,
+    69.406
+   ],
+   "group": [
+    38.594,
+    69.406
+   ]
+  },
+  {
+   "id": "19",
+   "name": "wallet",
+   "text": "1,997",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 22,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    295.547,
+    94.797,
+    54.781,
+    26.391
+   ],
+   "room_w": 89.5,
+   "width": 89.16,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.71,
+    "worst": 11.6,
+    "face": "#f6c95a",
+    "ground": "#181410"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    295.547,
+    94.797,
+    54.781,
+    26.391
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    295.547,
+    350.313
+   ],
+   "group": [
+    261.172,
+    350.313
+   ]
+  },
+  {
+   "id": "20",
+   "name": "screen title",
+   "text": "BORDERLAND KEEP",
+   "key": "menu.map.land_name",
+   "free": false,
+   "style": "title",
+   "pt": 24,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 16.22,
+   "cap_px": 48.7,
+   "box": [
+    77.484,
+    144.094,
+    238.031,
+    28.797
+   ],
+   "room_w": 301,
+   "width": 238.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.82,
+    "worst": 9.74,
+    "face": "#fbc13f",
+    "ground": "#212120"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    77.484,
+    144.094,
+    238.031,
+    28.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    77.484,
+    315.516
+   ],
+   "group": [
+    77.484,
+    315.516
+   ]
+  },
+  {
+   "id": "21.1",
+   "name": "level panel head word",
+   "text": "LEVEL 4",
+   "key": "menu.land.level",
+   "free": false,
+   "style": "title",
+   "pt": 32,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 21.63,
+   "cap_px": 64.9,
+   "box": [
+    133.109,
+    478.5,
+    126.781,
+    32
+   ],
+   "room_w": 147,
+   "width": 126.78,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.71,
+    "worst": 9.14,
+    "face": "#fabc3a",
+    "ground": "#221e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    133.109,
+    478.5,
+    126.781,
+    32
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    133.109,
+    259.891
+   ],
+   "group": [
+    133.109,
+    259.891
+   ]
+  },
+  {
+   "id": "22",
+   "name": "START",
+   "text": "START",
+   "key": "menu.land.start",
+   "free": false,
+   "style": "button_on_gold",
+   "pt": 44,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 29.74,
+   "cap_px": 89.2,
+   "box": [
+    125.375,
+    740.594,
+    142.234,
+    52.797
+   ],
+   "room_w": 292,
+   "width": 142.23,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "START",
+   "label_role": "primary",
+   "contrast": {
+    "ratio": 10.29,
+    "worst": 8.62,
+    "face": "#1f1306",
+    "ground": "#ffb51d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    125.375,
+    740.594,
+    142.234,
+    52.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    125.375,
+    267.609
+   ],
+   "group": [
+    125.375,
+    267.609
+   ]
+  },
+  {
+   "id": "23.1",
+   "name": "featured head",
+   "text": "FEATURED EVENT",
+   "key": "menu.land.featured",
+   "free": false,
+   "style": "item_name",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    101.5,
+    455.5,
+    178,
+    24
+   ],
+   "room_w": 178,
+   "width": 178,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    101.5,
+    521.5,
+    178,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    102.766,
+    278.234
+   ],
+   "group": [
+    102.766,
+    278.234
+   ]
+  },
+  {
+   "id": "23.3",
+   "name": "featured event",
+   "text": "Ring or wall",
+   "key": "menu.land.event_ring_or_wall",
+   "free": false,
+   "style": "small_bold",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    35,
+    479.5,
+    311,
+    24
+   ],
+   "room_w": 311,
+   "width": 311,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    35,
+    521.5,
+    311,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    133.422,
+    247.563
+   ],
+   "group": [
+    133.422,
+    247.563
+   ]
+  },
+  {
+   "id": "23.6",
+   "name": "bosses head",
+   "text": "BOSSES",
+   "key": "menu.land.bosses",
+   "free": false,
+   "style": "item_name",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    152,
+    519.5,
+    77,
+    24
+   ],
+   "room_w": 77,
+   "width": 77,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.66,
+    "worst": 9.19,
+    "face": "#fabd3b",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.08,
+   "vis": [
+    152,
+    521.5,
+    77,
+    22
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    153.328,
+    227.656
+   ],
+   "group": [
+    153.328,
+    227.656
+   ]
+  },
+  {
+   "id": "23.8",
+   "name": "boss 1",
+   "text": "Brigand Quarrelmaster",
+   "key": "menu.land.boss_row",
+   "free": false,
+   "style": "small_bold",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    35,
+    544.75,
+    246,
+    22
+   ],
+   "room_w": 246,
+   "width": 246,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.9,
+    "worst": 13.13,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    35,
+    544.75,
+    246,
+    22
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    35,
+    256.438
+   ],
+   "group": [
+    35,
+    256.438
+   ]
+  },
+  {
+   "id": "23.9",
+   "name": "boss 1 clock",
+   "text": "03:30",
+   "key": "menu.land.boss_time",
+   "free": false,
+   "style": "number",
+   "pt": 22,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    289,
+    543.156,
+    57,
+    24.188
+   ],
+   "room_w": 57,
+   "width": 57,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.01,
+    "worst": 13.07,
+    "face": "#f4ecd8",
+    "ground": "#231e1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    289,
+    543.156,
+    57,
+    24.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    291.344,
+    346
+   ],
+   "group": [
+    291.344,
+    346
+   ]
+  },
+  {
+   "id": "23.10",
+   "name": "boss 2",
+   "text": "Giant Battering Rammer",
+   "key": "menu.land.boss_row",
+   "free": false,
+   "style": "small_bold",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    35,
+    569.25,
+    246,
+    22
+   ],
+   "room_w": 246,
+   "width": 246,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.04,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    35,
+    569.25,
+    246,
+    22
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    35,
+    268.719
+   ],
+   "group": [
+    35,
+    268.719
+   ]
+  },
+  {
+   "id": "23.11",
+   "name": "boss 2 clock",
+   "text": "07:00",
+   "key": "menu.land.boss_time",
+   "free": false,
+   "style": "number",
+   "pt": 22,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    289,
+    567.656,
+    57,
+    24.188
+   ],
+   "room_w": 57,
+   "width": 57,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.02,
+    "worst": 13.3,
+    "face": "#f4ecd8",
+    "ground": "#221e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    289,
+    567.656,
+    57,
+    24.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    291.344,
+    346
+   ],
+   "group": [
+    291.344,
+    346
+   ]
+  },
+  {
+   "id": "23.12",
+   "name": "boss 3",
+   "text": "Battlement Gargoyle",
+   "key": "menu.land.boss_row",
+   "free": false,
+   "style": "small_bold",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    35,
+    593.75,
+    246,
+    22
+   ],
+   "room_w": 246,
+   "width": 246,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.02,
+    "worst": 13.24,
+    "face": "#f4ecd8",
+    "ground": "#231e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    35,
+    593.75,
+    246,
+    22
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    35,
+    229.891
+   ],
+   "group": [
+    35,
+    229.891
+   ]
+  },
+  {
+   "id": "23.13",
+   "name": "boss 3 clock",
+   "text": "10:00",
+   "key": "menu.land.boss_time",
+   "free": false,
+   "style": "number",
+   "pt": 22,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    289,
+    592.156,
+    57,
+    24.188
+   ],
+   "room_w": 57,
+   "width": 57,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.9,
+    "worst": 13.13,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    289,
+    592.156,
+    57,
+    24.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    291.344,
+    346
+   ],
+   "group": [
+    291.344,
+    346
+   ]
+  },
+  {
+   "id": "23.15",
+   "name": "length",
+   "text": "LENGTH 10:00",
+   "key": "menu.land.length",
+   "free": false,
+   "style": "small_bold",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    35,
+    633,
+    311,
+    24
+   ],
+   "room_w": 311,
+   "width": 311,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.86,
+    "worst": 13.04,
+    "face": "#f4ecd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    35,
+    633,
+    311,
+    24
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    123.25,
+    257.734
+   ],
+   "group": [
+    123.25,
+    257.734
+   ]
+  },
+  {
+   "id": "23.18",
+   "name": "first_clear head",
+   "text": "FIRST CLEAR REWARD",
+   "key": "menu.land.first_clear",
+   "free": false,
+   "style": "item_name",
+   "pt": 20,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 13.52,
+   "cap_px": 40.6,
+   "box": [
+    80.5,
+    673,
+    220,
+    24
+   ],
+   "room_w": 220,
+   "width": 220,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 9.52,
+    "worst": 8.91,
+    "face": "#fabc39",
+    "ground": "#24201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    80.5,
+    673,
+    220,
+    24
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    81.891,
+    299.109
+   ],
+   "group": [
+    81.891,
+    299.109
+   ]
+  },
+  {
+   "id": "23.22",
+   "name": "first clear reward",
+   "text": "+200",
+   "key": "menu.land.first_clear_value",
+   "free": false,
+   "style": "number_gold",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 56.8,
+   "box": [
+    194.5,
+    697.703,
+    61.609,
+    33.594
+   ],
+   "room_w": 118,
+   "width": 61.61,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.31,
+    "worst": 9.6,
+    "face": "#f6c95a",
+    "ground": "#25201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    194.5,
+    697.703,
+    61.609,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    194.5,
+    256.109
+   ],
+   "group": [
+    194.5,
+    256.109
+   ]
+  }
+ ],
+ "scrollbars": [
+  {
+   "name": "level panel rows",
+   "w": 6,
+   "track_h": 210.5,
+   "thumb_h": 160.25,
+   "thumb_y": 50.25,
+   "content_h": 276.5,
+   "scroll": 66.0
+  }
+ ],
+ "parts_used": [
+  "base.knight",
+  "button.gold",
+  "button.iconbox",
+  "floor.iron",
+  "header.bar",
+  "icon.back",
+  "icon.coin",
+  "icon.crown",
+  "icon.land_badge.flame",
+  "icon.land_badge.tower",
+  "icon.padlock",
+  "icon.tick",
+  "node.cleared",
+  "node.current",
+  "node.locked",
+  "panel.crest",
+  "panel.frame",
+  "path.dash.travelled",
+  "pips.diamond.filled",
+  "plate.wallet",
+  "seal",
+  "seal.star.wax"
+ ],
+ "placeholders_used": [],
+ "parts": [
+  {
+   "id": "base.knight",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    52.5,
+    19.0
+   ],
+   "widest": [
+    52.5,
+    19.0
+   ]
+  },
+  {
+   "id": "button.gold",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    308.0,
+    64.0
+   ],
+   "widest": [
+    308.0,
+    64.0
+   ]
+  },
+  {
+   "id": "button.iconbox",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    48.0,
+    48.0
+   ],
+   "widest": [
+    48.0,
+    48.0
+   ]
+  },
+  {
+   "id": "floor.iron",
+   "status": "passed"
+  },
+  {
+   "id": "header.bar",
+   "status": "fault",
+   "fault": "fault: T 9.247 / B 7.696 dE in adjacent 36 px bevel windows, matching visible patches (MEASURED by knight_builder_a, CUT FACTS.json, \"fault-marked witness, not approved\"); cap join: read by eye, not by dE; read blind in JR8 at JR8-024 393 x 72 pt (1179 x 216 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked \"fault\" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); JR14 read take 6 (R2.8c_t6): by way 3 it shows at all four uses, and as painted at 1179 x 216 px it shows (one \"yes\" of three counting readers): JR14-002 2048 x 192 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 65 px from ends\", unsure \"face texture changes about 62 px in from left and right ends\", yes \"face: grain stops in straight line about 62 px from each end\"; JR14-004 1179 x 216 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 70 px from ends\", unsure \"face texture changes about 70 px in from left and right ends\", yes \"face: grain stops in straight line about 70 px from each end\"; JR14-009 1920 x 128 px: join shows, rivet or blotch not judged (fewer than two counting seats left after the set-aside); join: yes \"face and rails, sharp vertical joins 50 px from ends\", unsure \"face: faint grain edge about 45 px in from each end\"; JR14-013 2556 x 156 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 55 px from ends\", unsure \"face texture changes about 55 px in from left and right ends\", yes \"face: grain stops in straight line about 52 px from each end\"; JR14-014 1179 x 216 px: join shows, rivet or blotch does not show (one unsure); join: yes \"face, faint vertical joins 70 px from left and right ends\"; rivet or blotch: unsure \"top rail: small pale flecks about 368 and 935 px from left\" (r6/kit/redraw/ledger_in/JR14-cards-sizes.tsv, sha256 3b604479f1e4ee96, JR14-RESULT-states.tsv, sha256 067baf82e85980bb, and JR14-words-to-measure.tsv, sha256 e03e72e866eb8004; JR14 scored (STATED by root, PAB-REDRAW-21)); take 6 stands at no use and nothing of it lands; \"take 3 stays shown with its fault\" (STATED Project Planner proposal, 8:15 AM MT, H1) (root, PAB-REDRAW-21); nothing lands and no further lay is coming (root, PAB-REDRAW-22); the cutter's answer to root's pick 288 question, word for word: \"No, not at all four uses as written. An end-to-end face median is possible, but the contiguous painted rail runs fall short by 1,656.67 px at 2556\u00d7156, 941.13 px at 2048\u00d7192 and 1,182.09 px at 1920\u00d7128; preserving those rails and bevels as painted would require stretching, repeating or rebuilding them. The 1179\u00d7216 painted stock alone has enough reach.\" (STATED by root, PAB-REDRAW-22); on the as-painted card at 1179 x 216 px where the reader pointed (art x 54 and 1125), a step between neighbouring columns, adjacent CIE76 dE median at x 54 / x 1125: face 1.69 / 1.54 (six px either side 1.00/0.99 / 1.02/0.99); top rail 2.69 / 1.98; bottom rail 2.24 / 4.08 (MEASURED by knight_builder_a, r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5); header.bar's widest boxes, MEASURED by Project Planner (part header.plate): computer 1824 x 128 px; iPad 976 x 96 pt = 1952 x 192 px; sideways phone 734 x 52 pt = 2202 x 156 px; upright phone 361 x 72 pt = 1083 x 216 px; his words: \"If take 6 does not hold at the four widest boxes, take 3 stays as landed with its fault on its row; no further call for it.\" (STATED Project Planner proposal, 10:09 AM MT (whole, word for word, at the foot of r6/pp/in/mail_pp_dec1_1041.txt)); the cutter, MEASURED: \"confirmed all three shortages using the same two whole, pixel-rounded caps: sideways 2202\u00d7156 short 1,302.67 px; iPad 1952\u00d7192 short 845.13 px; computer 1824\u00d7128 short 1,086.09 px. Upright 1083\u00d7216: no, the uncut stock scales to 1,245.54 px across; two 54 px caps leave 975 px for a 1,137.23 px painted run, so 162.23 px must come out of the run. No lay or card.\" (knight_builder_a, word for word in r6/kit/redraw/inbox/x_mail_dec1/MAIL-1040AM-on.txt; STATED by root, PAB-REDRAW-25); so take 6 holds at none of the four boxes; take 3 stays as landed with its fault on this row; no further call (root, PAB-REDRAW-25); Project Planner: \"header.bar's arithmetic: agreed as you write it.\"; his correction: \"the uses 140, 104, 80 and 64 high that I listed there under the same part name are the plate of a head inside a panel (entry 2.10, header.plate), not the page's header (entry 2.8, header.bar). The four widest boxes are 2.8's, as you took them.\" (STATED Project Planner proposal, 10:41 AM MT (r6/pp/in/mail_pp_dec1_1041.txt)); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F073), 103 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 576f6fe68fb7dac6367354c5d60b1b977e13cf80c2a0fb2ad647f229bbaded14, 313,358 B, md5 43dc5eea8fe04f9081e2e4e5b7b6a482; the mended file md5 128faee6ee68ba332835372e2e102cf7; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+   "uses": 1,
+   "narrowest": [
+    361.0,
+    109.0
+   ],
+   "widest": [
+    361.0,
+    109.0
+   ]
+  },
+  {
+   "id": "icon.back",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.coin",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.crown",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.land_badge.flame",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.land_badge.tower",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.padlock",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.tick",
+   "status": "not judged"
+  },
+  {
+   "id": "node.cleared",
+   "status": "passed",
+   "uses": 3,
+   "narrowest": [
+    52.0,
+    52.0
+   ],
+   "widest": [
+    52.0,
+    52.0
+   ]
+  },
+  {
+   "id": "node.current",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    55.0,
+    55.0
+   ],
+   "widest": [
+    55.0,
+    55.0
+   ]
+  },
+  {
+   "id": "node.locked",
+   "status": "passed",
+   "uses": 6,
+   "narrowest": [
+    52.0,
+    52.0
+   ],
+   "widest": [
+    52.0,
+    52.0
+   ]
+  },
+  {
+   "id": "panel.crest",
+   "status": "not judged",
+   "uses": 4,
+   "narrowest": [
+    47.0,
+    13.0
+   ],
+   "widest": [
+    64.0,
+    18.0
+   ]
+  },
+  {
+   "id": "panel.frame",
+   "status": "fault",
+   "fault": "The joins failed the phone-size test.",
+   "uses": 1,
+   "narrowest": [
+    361.0,
+    363.5
+   ],
+   "widest": [
+    361.0,
+    363.5
+   ]
+  },
+  {
+   "id": "path.dash.travelled",
+   "status": "not judged",
+   "uses": 12,
+   "narrowest": [
+    9.0,
+    4.0
+   ],
+   "widest": [
+    9.0,
+    4.0
+   ]
+  },
+  {
+   "id": "pips.diamond.filled",
+   "status": "not judged",
+   "uses": 4,
+   "narrowest": [
+    8.0,
+    8.0
+   ],
+   "widest": [
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "id": "plate.wallet",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    118.5,
+    34.0
+   ],
+   "widest": [
+    118.5,
+    34.0
+   ]
+  },
+  {
+   "id": "seal",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    25.0,
+    25.0
+   ],
+   "widest": [
+    41.0,
+    41.0
+   ]
+  },
+  {
+   "id": "seal.star.wax",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    14.5,
+    15.0
+   ],
+   "widest": [
+    19.5,
+    20.5
+   ]
+  }
+ ],
+ "stretched": [
+  {
+   "id": "icon.coin",
+   "factor": 2.5,
+   "drawn": [
+    48.33,
+    35.0
+   ],
+   "axis": "height",
+   "drawn_px": 105.0,
+   "source_px": 42.0,
+   "element": "element \"first clear coins\"",
+   "draws": 2,
+   "over": 2
+  },
+  {
+   "id": "icon.crown",
+   "factor": 1.63,
+   "drawn": [
+    19.57,
+    12.5
+   ],
+   "axis": "height",
+   "drawn_px": 37.5,
+   "source_px": 23.0,
+   "element": "element \"seal 10 badge\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "header.bar",
+   "factor": 1.514,
+   "drawn": [
+    361.0,
+    109.0
+   ],
+   "axis": "height",
+   "drawn_px": 327.0,
+   "source_px": 216.0,
+   "element": "element \"header plate\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "floor.iron",
+   "factor": 1.5,
+   "drawn": [
+    340.0,
+    342.5
+   ],
+   "axis": "tile",
+   "drawn_px": 2304.0,
+   "source_px": 1536.0,
+   "element": "element \"level panel\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "base.knight",
+   "factor": 1.267,
+   "drawn": [
+    52.5,
+    19.0
+   ],
+   "axis": "whole",
+   "drawn_px": 155.8,
+   "source_px": 123.0,
+   "element": "element \"knight base\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "icon.land_badge.flame",
+   "factor": 1.042,
+   "drawn": [
+    24.65,
+    25.0
+   ],
+   "axis": "height",
+   "drawn_px": 75.0,
+   "source_px": 72.0,
+   "element": "element \"seal 5 badge\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "icon.land_badge.tower",
+   "factor": 1.042,
+   "drawn": [
+    24.31,
+    25.0
+   ],
+   "axis": "height",
+   "drawn_px": 75.0,
+   "source_px": 72.0,
+   "element": "element \"seal 8 badge\"",
+   "draws": 1,
+   "over": 1
+  }
+ ],
+ "parts_not_passed": [
+  "base.knight",
+  "button.gold",
+  "button.iconbox",
+  "header.bar",
+  "icon.back",
+  "icon.coin",
+  "icon.crown",
+  "icon.land_badge.flame",
+  "icon.land_badge.tower",
+  "icon.padlock",
+  "icon.tick",
+  "node.current",
+  "panel.crest",
+  "panel.frame",
+  "path.dash.travelled",
+  "pips.diamond.filled",
+  "plate.wallet",
+  "seal",
+  "seal.star.wax"
+ ],
+ "tab_rows": [],
+ "stand_ins_used": [],
+ "picture": "panel_scrolled_upright_phone_t125.webp",
+ "seconds": 6.95
+}

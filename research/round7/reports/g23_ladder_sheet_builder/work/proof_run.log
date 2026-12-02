@@ -1,0 +1,57 @@
+{
+ "cells": 144,
+ "worst_abs_error_px": 0.505,
+ "hurt_radius_px": 30.848,
+ "all_within_1px": true,
+ "self_test": [
+  {
+   "case": "box N pivot (150.0, 111.5)",
+   "want": 12.0,
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "case": "box N pivot (150.0, 69.5)",
+   "want": -30.0,
+   "got": -30.0,
+   "ok": true
+  },
+  {
+   "case": "box S pivot (150.0, 199.5)",
+   "want": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "case": "box E pivot (267.5, 150.0)",
+   "want": -18.0,
+   "got": -18.0,
+   "ok": true
+  },
+  {
+   "case": "box W pivot (55.5, 150.0)",
+   "want": 6.0,
+   "got": 6.0,
+   "ok": true
+  }
+ ],
+ "must_fail": {
+  "cell": "FX6-7 KN1-1 N 12",
+  "asked": 12,
+  "measured_with_3px_shift": 15.495,
+  "error": 3.495,
+  "caught": true
+ }
+}
+errors by side/rig: [(('E', 'KN1-1', np.float64(0.33)), 18), (('E', 'MO14-2', np.float64(-0.28)), 18), (('N', 'KN1-1', np.float64(0.495)), 18), (('N', 'MO14-2', np.float64(0.495)), 18), (('S', 'KN1-1', np.float64(0.505)), 18), (('S', 'MO14-2', np.float64(0.505)), 18), (('W', 'KN1-1', np.float64(-0.33)), 18), (('W', 'MO14-2', np.float64(0.28)), 18)]
+hurt circle (r 30.848 px) reach into the mark along the normal, min..max by asked depth (> 0 = overlaps):
+   +45: 75.518 .. 76.353
+   +12: 42.518 .. 43.353
+    +6: 36.518 .. 37.353
+    +0: 30.518 .. 31.353
+    -6: 24.518 .. 25.353
+   -12: 18.518 .. 19.353
+   -18: 12.518 .. 13.353
+   -24: 6.518 .. 7.353
+   -30: 0.518 .. 1.353
+   -70: -39.482 .. -38.647

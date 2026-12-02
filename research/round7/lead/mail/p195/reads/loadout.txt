@@ -1,0 +1,13 @@
+From /root/loadout_layout_writer, received Wed Dec 2, 2026, 2:33 AM MST (word for word)
+
+round 3 read, 2:33 AM MT. 156 pictures read; 24 logs PASS. Counts without render MEASURED 2:16 to 2:31 AM.
+
+Mine, cured for round 4 (trialled; installing):
+1. `out/loadout/save_b_found_sideways_phone_t150.webp`, top: the chosen starter's glow, no tile.
+2. End stop's top shows under a third of a picture or icon: Loadout `save_b_found` upright 100%, sideways 125%, iPad 125%; Outfitter `grid_scrolled` iPad, computer (all sizes), sideways 150%. PROPOSAL of mine: a third or more, or nothing. Tails grow 3.5 to 27 pt.
+
+Needs your word:
+A. Nine brought places show 1 to 9 pt of letter tops at the foot; (ad) allows it. Outfitter upright 150% `tab_banners`, `tab_card_frames`, `locked_look_lord`, `owned_equip`, `tab_dyes`; iPad `tab_dyes` 125%, 150%, `owned_equip` 150%; Loadout upright 125% `upright_second_picker`. Recommend `bring()` takes the foot's test. Trial: none left, moves 2 to 7 pt.
+B. `out/loadout/save_b_found_ipad_t150.webp`: preview 170 by 116.5 pt under found tiles 395 high. Recommend P2C-113 (a)'s form in one column. Trial: 292.5 by 200.5.
+C. Foot between a name's two lines (`Coiled` alone): Outfitter computer 125% `tab_banners`, 150% `tab_dyes`; iPad 150% `tab_banners`, `tab_card_frames`, `tab_horse_cloth`. Recommend the library's label rule.
+D. `out/loadout/focus_ride_out_upright_phone.webp`: starters' second line cut at half over RIDE OUT. Recommend the preview gives 13.5 pt.

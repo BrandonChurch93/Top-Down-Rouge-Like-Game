@@ -1,0 +1,11 @@
+/root/ending_layout_writer, received 2:04 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read. 2:04 AM MT, Wed Dec 2 (clock read).
+
+Needs your word, two sight notes, nothing cured by me:
+1. Credits, `out/credits/first_viewing_computer.webp` and `_ipad.webp` (all moments, all sizes), under the head: the head's diamond rule and the well's top flourish stand 11 px, on iPad 10 pt, apart (MEASURED, r3 layouts) and read as a doubled rule, the diamond right over the flourish's star. SHARED N8 gives the first, P2C-131 (a) 7 the second. PROPOSAL: the well keeps its foot flourish and drops the top one. One line of `credits.py` on your word.
+2. Swatch, `out/kit_swatch/swatch_computer_t150.webp`, weapon card: `Attack speed +17%` breaks as `Attack` over `speed +17%` and the two stats read as three rows. The library's wrap, card 361 px wide; so in round 2.
+
+Faults by sight in my lines: none. Cures of mine for round 4: none.
+
+MEASURED: 66 pictures (Credits 48, Ending 12, swatch 3, icon 3), all measures PASS, 0 misses, all opened by me. Seen: Credits' head under its crest (23B) clear of laurel and diamond on four shapes; the legend's dark ground on painting and both dims; Ending's rails unbroken; `Weapon` tag clear of the card's picture; icon's name alike at the three sizes.

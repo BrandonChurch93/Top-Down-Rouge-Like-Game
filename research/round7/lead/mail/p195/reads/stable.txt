@@ -1,0 +1,30 @@
+From /root/stable_layout_writer, received Wed Dec 2, 2026, 2:23 AM MST (word for word)
+
+round 3 read (2:23 AM MT, Wed Dec 2). All 156 read on sheets by shape and size, then full-size crops of the feet, brought places, tick, legends, stalls, Mount won's head, legend and top rail. Sheets deleted. Longer than 200 words: you asked for nothing thinned. Files in `dk_compose/out/stable/`.
+
+FAULTS BY SIGHT, worst first
+1. Tick, `horse_cloth_upright_phone.webp`, first tile: the badge is 31 of the tile's 60 pt wide and hides the rider's head and plume. iPad (37 of 86): the plume. Computer (56 of 123): plume and lance. Same at every size. The library's piece, stamp 23's width.
+2. `focus_tile_row_b_ipad_t150.webp` and `focus_tile_row_ipad_t150.webp`, stall: the knight is 106 by 74 pt in a stall 454 by 180, smaller than his name plate. Without the legend 123.5 by 96 to 147.5 by 115. P2C-65 (h) as built.
+3. Letters under half at a brought place's foot (the library's ink test): `mutation_preview_upright_phone_t150.webp` (1.7 of 18 pt of "Steel", specks), `mutation_preview_sideways_phone.webp` (5 of 16.3, "Forged Plate"), `mutation_preview_sideways_phone_t125.webp` (6 of 15.3, "Steel").
+4. `focus_tile_row_b_upright_phone.webp`, foot: "Frost" shows its upper half (6.3 of 11.7 pt): at the floor, still a cut word. At 125% and 150%, and on `focus_tile_row_b_ipad_t150.webp`, the foot shows a hair of the next row's rim. Tops clean on all four shapes; the row in hand whole with its ring.
+5. End stop, `tiles_scrolled_upright_phone.webp`: 53 pt of bare ground under the panel (tail 45). Sideways 100% and 125% 45; `preview_scrolled_ipad_t125.webp` 48.5, `_t150` 51. The tail is laid for an icon alone.
+6. `horse_cloth_stepper_upright_phone.webp`, `_sideways_phone.webp`, `_ipad.webp`: HORSE CLOTH breaks in two lines beside the stepper at 100%. The library's `stepper_row`.
+7. iPad 150% at rest, six pictures (`earned_mount_ipad_t150.webp`, `horse_cloth`, `horse_cloth_stepper`, `locked_mount`, `mutation_preview`, `stall_save_a`): the foot cuts "Frost Breath" through its letters (17.5 of 24 pt show). By rule.
+8. The panel's top rail alone at the foot, no head: 13 phone pictures at 125% and 150% (`earned_mount_sideways_phone_t125.webp`). By rule; reads as a bare bar.
+9. iPad rows at 125%, `earned_mount_ipad_t125.webp`: four rows whole, the foot at the fourth row's rim, nothing peeks; only the bar says two rows and the legend lie under. With the legend (`focus_tile_row_b_ipad_t125.webp`, window 349) the fourth row loses its lower rim, words whole.
+10. Computer 125% and 150% (`earned_mount_computer_t150.webp`): the mount stands 377.5 and 266.5 pt wide, right of the middle; the stall's left half is bare under the plate.
+
+IN ORDER: rail whole at sideways 125% `mutation_preview`; both chosen rows whole at sideways 150%; Equipped pill; `key.wide` caps; legend lines whole on the computer; Mount won's 48: head clear of the crest at every size, legend ground reads, no seam seen in the top rail (`longest_name_computer.webp`, `white_hart_ipad.webp` zoomed; the rest at sheet scale).
+
+CURES FOR ROUND 4, both measured as scratch variants, not live (2:16 to 2:22 AM MT, frozen text tools), both waiting for your word:
+- 3: `place()` refuses a sliver at its foot too. Moves those three by 1.5, 3 and 7.5 pt; no sliver left, no chosen row, rail or letter cut; nothing else moves.
+- 5: the tail owed for letters only. 62 layouts change: 45 to 0, 37 to 13.5, 40.5 to 8, 43 to 4.5, 23 to 16.
+Nothing else is mine to cure without your word.
+
+YOUR WORD
+(a) 3: your 10:02 PM "falls where it falls" against 12:52 AM "the floor for every line at a window's edge". I recommend the floor.
+(b) 5: your 7:49 PM (a mark asks the tail) against S3 (the top may fall through an icon alone). I recommend S3 at the end stop too.
+(c) 1 and 6 to the library builder? I recommend the square badge back, or the badge on the rim.
+(d) 2: what gives way on the iPad at 150%.
+(e) 4, 7, 8, 9, 10: stand as ruled?
+(f) Round 4: does my `place()` stay, or do I take the library's once stamp 24 has the label rule?

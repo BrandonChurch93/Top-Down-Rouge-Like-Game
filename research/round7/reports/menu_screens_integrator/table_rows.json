@@ -1,0 +1,567 @@
+{
+ "draft": "/home/user/workspace/dk_compose/list/answers_menus_draft.md",
+ "draft_sha256": "70ac7ae5dd5390ab9e6611fad287f3fb5f169eaef5f40f0edc96d8a34210e2e5",
+ "made_by": "make_table.py",
+ "rows": [
+  {
+   "m": 1,
+   "lr": "LR378",
+   "screen_id": "title",
+   "view": "Title",
+   "question": "No layout table for the Title on any shape."
+  },
+  {
+   "m": 2,
+   "lr": "LR379",
+   "screen_id": "title",
+   "view": "Title",
+   "question": "Returning Title: build strip one row of six or two rows of three on the upright phone."
+  },
+  {
+   "m": 3,
+   "lr": "LR380",
+   "screen_id": "title",
+   "view": "Title",
+   "question": "Where a storage or other-tab banner sits on the Title at first launch."
+  },
+  {
+   "m": 4,
+   "lr": "LR381",
+   "screen_id": "main_menu",
+   "view": "Main menu B (UI10-3, UI10-4)",
+   "question": "No layout table for Main on any shape."
+  },
+  {
+   "m": 5,
+   "lr": "LR382",
+   "screen_id": "main_menu",
+   "view": "Main menu B (UI10-3, UI10-4)",
+   "question": "The NEW mark and the equipped rider are PROPOSALS, not passed by Brandon."
+  },
+  {
+   "m": 6,
+   "lr": "LR383",
+   "screen_id": "main_menu",
+   "view": "Main menu B (UI10-3, UI10-4)",
+   "question": "The computer keeps a drawn Back on Main, and Main has no header bar: where does it sit."
+  },
+  {
+   "m": 7,
+   "lr": "LR384",
+   "screen_id": "main_menu",
+   "view": "Main menu B (UI10-3, UI10-4)",
+   "question": "Which save shows the second equipped look, and on which shapes."
+  },
+  {
+   "m": 8,
+   "lr": "LR385",
+   "screen_id": "main_menu",
+   "view": "Main menu B (UI10-3, UI10-4)",
+   "question": "Where the Run abandoned line sits, and how long it stays."
+  },
+  {
+   "m": 9,
+   "lr": "LR386",
+   "screen_id": "resume_panel",
+   "view": "Resume panel",
+   "question": "No layout table for the Resume Run panel."
+  },
+  {
+   "m": 10,
+   "lr": "LR387",
+   "screen_id": "resume_panel",
+   "view": "Resume panel",
+   "question": "Three words (RESUME, ABANDON, BACK): a prompt, or a panel with an X."
+  },
+  {
+   "m": 11,
+   "lr": "LR388",
+   "screen_id": "resume_panel",
+   "view": "Resume panel",
+   "question": "Which parent is drawn behind it, Title or Main."
+  },
+  {
+   "m": 12,
+   "lr": "LR389",
+   "screen_id": "resume_panel",
+   "view": "Resume panel",
+   "question": "No checked save for the boss-restart state."
+  },
+  {
+   "m": 13,
+   "lr": "LR390",
+   "screen_id": "resume_panel",
+   "view": "Resume panel",
+   "question": "An incompatible saved run: Resume disabled, an explanation and a discard; no key, no place."
+  },
+  {
+   "m": 14,
+   "lr": "LR391",
+   "screen_id": "abandon_confirm",
+   "view": "Abandon confirmation",
+   "question": "Abandon-and-ride: which parent is behind it."
+  },
+  {
+   "m": 15,
+   "lr": "LR392",
+   "screen_id": "abandon_confirm",
+   "view": "Abandon confirmation",
+   "question": "Is CONFIRM in the destructive red here."
+  },
+  {
+   "m": 16,
+   "lr": "LR393",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "No layout table for Settings."
+  },
+  {
+   "m": 17,
+   "lr": "LR394",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "Which Controls rows the iPad shows."
+  },
+  {
+   "m": 18,
+   "lr": "LR395",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "Which control each row uses; Card input delay and the dead zones."
+  },
+  {
+   "m": 19,
+   "lr": "LR396",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "No text key for five things in the Save group and the shake slider."
+  },
+  {
+   "m": 20,
+   "lr": "LR397",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "Text size 125% and 150%: which menu screens get a picture."
+  },
+  {
+   "m": 21,
+   "lr": "LR398",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "Settings from Pause: over the dimmed run, or a full screen."
+  },
+  {
+   "m": 22,
+   "lr": "LR399",
+   "screen_id": "settings",
+   "view": "Settings",
+   "question": "Hold click to steer when Mouse control is not Steer: hidden or shown disabled."
+  },
+  {
+   "m": 23,
+   "lr": "LR400",
+   "screen_id": "remap_keys",
+   "view": "Remap keys",
+   "question": "Remap keys has no screen entry, layout or picture."
+  },
+  {
+   "m": 24,
+   "lr": "LR401",
+   "screen_id": "remap_keys",
+   "view": "Remap keys",
+   "question": "The 17 action names have no text keys."
+  },
+  {
+   "m": 25,
+   "lr": "LR402",
+   "screen_id": "remap_keys",
+   "view": "Remap keys",
+   "question": "Do key and controller caps show on menus on touch shapes; where is the computer legend."
+  },
+  {
+   "m": 26,
+   "lr": "LR403",
+   "screen_id": "remap_keys",
+   "view": "Remap keys",
+   "question": "A panel with an X, or a full view with a Back box."
+  },
+  {
+   "m": 27,
+   "lr": "LR404",
+   "screen_id": "import_save",
+   "view": "Import save preview",
+   "question": "No layout table for the Import views."
+  },
+  {
+   "m": 28,
+   "lr": "LR405",
+   "screen_id": "import_save",
+   "view": "Import save preview",
+   "question": "Paste box as its own step, or one view that grows a preview."
+  },
+  {
+   "m": 29,
+   "lr": "LR406",
+   "screen_id": "import_save",
+   "view": "Import save preview",
+   "question": "Three rejected fixtures; two have their own words."
+  },
+  {
+   "m": 30,
+   "lr": "LR407",
+   "screen_id": "delete_save",
+   "view": "Delete-save confirmations",
+   "question": "No layout table for the Delete prompts."
+  },
+  {
+   "m": 31,
+   "lr": "LR408",
+   "screen_id": "save_notices",
+   "view": "Storage and extra-tab notices",
+   "question": "Where each banner sits, and whether it pushes content down."
+  },
+  {
+   "m": 32,
+   "lr": "LR409",
+   "screen_id": "save_notices",
+   "view": "Storage and extra-tab notices",
+   "question": "Recovery for incompatible data: one sentence, no buttons, layout or fixture."
+  },
+  {
+   "m": 33,
+   "lr": "LR410",
+   "screen_id": "save_notices",
+   "view": "Storage and extra-tab notices",
+   "question": "Which screen proves the read-only second tab."
+  },
+  {
+   "m": 34,
+   "lr": "LR411",
+   "screen_id": "world_map",
+   "view": "World map (UI12-1)",
+   "question": "No layout table for the World Map."
+  },
+  {
+   "m": 35,
+   "lr": "LR412",
+   "screen_id": "world_map",
+   "view": "World map (UI12-1)",
+   "question": "Knight marker on the realm: draw it or not."
+  },
+  {
+   "m": 36,
+   "lr": "LR413",
+   "screen_id": "world_map",
+   "view": "World map (UI12-1)",
+   "question": "The eight lord flags are PROPOSAL emblems."
+  },
+  {
+   "m": 37,
+   "lr": "LR414",
+   "screen_id": "world_map",
+   "view": "World map (UI12-1)",
+   "question": "Where the lock tip opens now that pinned tips are retired."
+  },
+  {
+   "m": 38,
+   "lr": "LR415",
+   "screen_id": "world_map",
+   "view": "World map (UI12-1)",
+   "question": "Does the wallet show in the map header."
+  },
+  {
+   "m": 39,
+   "lr": "LR416",
+   "screen_id": "land_view",
+   "view": "Land view and level panel (UI12-2)",
+   "question": "No layout table for the Land view and Level Panel."
+  },
+  {
+   "m": 40,
+   "lr": "LR417",
+   "screen_id": "land_view",
+   "view": "Land view and level panel (UI12-2)",
+   "question": "Lock line of a level: tooltip, or the Level Panel."
+  },
+  {
+   "m": 41,
+   "lr": "LR418",
+   "screen_id": "land_view",
+   "view": "Land view and level panel (UI12-2)",
+   "question": "What a found-weapon seal shows after the reveal, and after the weapon is bought."
+  },
+  {
+   "m": 42,
+   "lr": "LR419",
+   "screen_id": "land_view",
+   "view": "Land view and level panel (UI12-2)",
+   "question": "Is START pinned outside the scrolling panel on the upright phone."
+  },
+  {
+   "m": 43,
+   "lr": "LR420",
+   "screen_id": "land_view",
+   "view": "Land view and level panel (UI12-2)",
+   "question": "Lands 2 to 8 show their land rule as the featured event; no picture."
+  },
+  {
+   "m": 44,
+   "lr": "LR421",
+   "screen_id": "loadout",
+   "view": "Loadout (UI6-2)",
+   "question": "No layout table for Loadout."
+  },
+  {
+   "m": 45,
+   "lr": "LR422",
+   "screen_id": "loadout",
+   "view": "Loadout (UI6-2)",
+   "question": "Upright phone: which picker is open first, and how the player swaps."
+  },
+  {
+   "m": 46,
+   "lr": "LR423",
+   "screen_id": "loadout",
+   "view": "Loadout (UI6-2)",
+   "question": "Where a locked mount's lock line goes on phones."
+  },
+  {
+   "m": 47,
+   "lr": "LR424",
+   "screen_id": "loadout",
+   "view": "Loadout (UI6-2)",
+   "question": "Does the wallet show on Loadout."
+  },
+  {
+   "m": 48,
+   "lr": "LR425",
+   "screen_id": "outfitter",
+   "view": "Owned-looks Outfitter (UI8-2)",
+   "question": "No layout table for the Outfitter."
+  },
+  {
+   "m": 49,
+   "lr": "LR426",
+   "screen_id": "outfitter",
+   "view": "Owned-looks Outfitter (UI8-2)",
+   "question": "Five tabs: Round 6 let them scroll; no row of tabs may scroll."
+  },
+  {
+   "m": 50,
+   "lr": "LR427",
+   "screen_id": "outfitter",
+   "view": "Owned-looks Outfitter (UI8-2)",
+   "question": "A lord-locked land armour in the Outfitter: which line."
+  },
+  {
+   "m": 51,
+   "lr": "LR428",
+   "screen_id": "store",
+   "view": "B Store (UI16-2)",
+   "question": "Computer and iPad are in words only."
+  },
+  {
+   "m": 52,
+   "lr": "LR429",
+   "screen_id": "store",
+   "view": "B Store (UI16-2)",
+   "question": "Sideways tabs: 48 pt in the fixture, 52 pt by LR-K7."
+  },
+  {
+   "m": 53,
+   "lr": "LR430",
+   "screen_id": "store",
+   "view": "B Store (UI16-2)",
+   "question": "Does NEW show inside the Store, and when does it clear."
+  },
+  {
+   "m": 54,
+   "lr": "LR431",
+   "screen_id": "store",
+   "view": "B Store (UI16-2)",
+   "question": "No short-gold item is named."
+  },
+  {
+   "m": 55,
+   "lr": "LR432",
+   "screen_id": "store",
+   "view": "B Store (UI16-2)",
+   "question": "At 125% and 150% on the upright Store, what gives way first."
+  },
+  {
+   "m": 56,
+   "lr": "LR433",
+   "screen_id": "buy_confirm",
+   "view": "Buy and Refund confirmations",
+   "question": "Which button holds focus when a Buy prompt opens."
+  },
+  {
+   "m": 57,
+   "lr": "LR434",
+   "screen_id": "buy_confirm",
+   "view": "Buy and Refund confirmations",
+   "question": "One prompt, two keys with the same word BUY."
+  },
+  {
+   "m": 58,
+   "lr": "LR435",
+   "screen_id": "buy_confirm",
+   "view": "Buy and Refund confirmations",
+   "question": "No layout table for the prompt."
+  },
+  {
+   "m": 59,
+   "lr": "LR436",
+   "screen_id": "refund_confirm",
+   "view": "Buy and Refund confirmations",
+   "question": "Save A has a saved run, so which fixture shows the prompt without the saved-run line."
+  },
+  {
+   "m": 60,
+   "lr": "LR437",
+   "screen_id": "upgrades",
+   "view": "Upgrades and refund (UI11-3)",
+   "question": "No layout table for Upgrades."
+  },
+  {
+   "m": 61,
+   "lr": "LR438",
+   "screen_id": "upgrades",
+   "view": "Upgrades and refund (UI11-3)",
+   "question": "The computer has a Round 6 picture of one moment only."
+  },
+  {
+   "m": 62,
+   "lr": "LR439",
+   "screen_id": "upgrades",
+   "view": "Upgrades and refund (UI11-3)",
+   "question": "LR-K6 lists Upgrades, yet nothing there is locked."
+  },
+  {
+   "m": 63,
+   "lr": "LR440",
+   "screen_id": "stable",
+   "view": "Stable (UI8-1)",
+   "question": "No layout table for the Stable."
+  },
+  {
+   "m": 64,
+   "lr": "LR441",
+   "screen_id": "stable",
+   "view": "Stable (UI8-1)",
+   "question": "Can the player change mount or cloth in the Stable."
+  },
+  {
+   "m": 65,
+   "lr": "LR442",
+   "screen_id": "stable",
+   "view": "Stable (UI8-1)",
+   "question": "Where the detail area for a locked mount sits."
+  },
+  {
+   "m": 66,
+   "lr": "LR443",
+   "screen_id": "stable",
+   "view": "Stable (UI8-1)",
+   "question": "The mutation names are to be confirmed before final art."
+  },
+  {
+   "m": 67,
+   "lr": "LR444",
+   "screen_id": "codex_armoury",
+   "view": "Armoury (UI7-1)",
+   "question": "No layout table for the Codex."
+  },
+  {
+   "m": 68,
+   "lr": "LR445",
+   "screen_id": "codex_armoury",
+   "view": "Armoury (UI7-1)",
+   "question": "Computer and iPad rest on Round 5 pictures."
+  },
+  {
+   "m": 69,
+   "lr": "LR446",
+   "screen_id": "codex_bestiary",
+   "view": "Bestiary grid and entry (UI15-1, UI15-2)",
+   "question": "An entry: a full view with Back, or a panel over the grid with an X."
+  },
+  {
+   "m": 70,
+   "lr": "LR447",
+   "screen_id": "codex_bestiary",
+   "view": "Bestiary grid and entry (UI15-1, UI15-2)",
+   "question": "Five of six Bestiary moments rest on Round 5 pictures."
+  },
+  {
+   "m": 71,
+   "lr": "LR448",
+   "screen_id": "codex_bestiary",
+   "view": "Bestiary grid and entry (UI15-1, UI15-2)",
+   "question": "Do the header count and the jump row show on the entry and land page."
+  },
+  {
+   "m": 72,
+   "lr": "LR449",
+   "screen_id": "codex_achievements",
+   "view": "Achievements (UI15-3)",
+   "question": "No fixture shows a finished achievement or a prize granted."
+  },
+  {
+   "m": 73,
+   "lr": "LR450",
+   "screen_id": "codex_achievements",
+   "view": "Achievements (UI15-3)",
+   "question": "Five rows kept as a study, nine tasks listed: how many rows show."
+  },
+  {
+   "m": 74,
+   "lr": "LR451",
+   "screen_id": "mount_won",
+   "view": "Mount won",
+   "question": "Round 6 keeps a Back arrow; this view has no header bar."
+  },
+  {
+   "m": 75,
+   "lr": "LR452",
+   "screen_id": "mount_won",
+   "view": "Mount won",
+   "question": "The five other lord mounts have no reveal picture."
+  },
+  {
+   "m": 76,
+   "lr": "LR453",
+   "screen_id": "campaign_ending",
+   "view": "Campaign ending",
+   "question": "The ending's prose is UNKNOWN."
+  },
+  {
+   "m": 77,
+   "lr": "LR454",
+   "screen_id": "campaign_ending",
+   "view": "Campaign ending",
+   "question": "Rests on Round 5 pictures only."
+  },
+  {
+   "m": 78,
+   "lr": "LR455",
+   "screen_id": "credits",
+   "view": "Credits",
+   "question": "The names in the credits are UNKNOWN; the panel is empty."
+  },
+  {
+   "m": 79,
+   "lr": "LR456",
+   "screen_id": "credits",
+   "view": "Credits",
+   "question": "Does a later viewing show the WORLD MAP button."
+  },
+  {
+   "m": 80,
+   "lr": "LR457",
+   "screen_id": "credits",
+   "view": "Credits",
+   "question": "Credits from Main: two lines say so, Main B has no entry."
+  }
+ ]
+}

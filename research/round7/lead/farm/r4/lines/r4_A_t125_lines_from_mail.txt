@@ -1,0 +1,12 @@
+From /root/render_farm_scout, received 6:12 AM MT, Wed Dec 2, 2026. The ugly part word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Worker A, job 4, size 125% (t125) done; 150% is drawing now. All MEASURED by me; clock read 6:11 AM MT.
+
+UGLY PARTS FIRST
+- Slow: this size took 712.8 s, 27.6 pictures per minute (100% of this job: 32.5; job 3 at 125%: 36.0). The longest commands: `settings ipad` 217 s, `settings sideways_phone` 210 s, `settings upright_phone` 200 s, `evolve_fuse_choice ipad` 144 s, `settings computer` 126 s. I did not find the cause. What I saw at 6:11 AM: only my four commands and their own children on the machine, load average 5.16, 5,568 MB memory free for use. None came near the 20 minute limit.
+- Three zero-layout commands, whole and not run again: `app_icon upright_phone`, `app_icon sideways_phone`, `app_icon ipad` (each under a second, exit 0, last line `0 layout file(s) in layouts/app_icon/`).
+- Otherwise nothing. 48 commands, every exit code 0. No line starts with MISS, ERROR or OWED (0, and 0 indented). No second run, no retry, none killed, no git line in any log.
+- Counts match your table in every module: 328 pictures, 328 layouts kept, 328 expected.
+- No file written under another size's name in this run. No new file cut into `art/cache` (0; it holds 807).
+
+Facts kept: abandon_confirm 12, app_icon 1, campaign_ending 4, credits 16, defeat 23, end_run_confirm 4, evolve_fuse_choice 20, land_rules 28, pack_page 56, settings 102, upgrades 36, world_map 26 (328); 5:59:50 to 6:11:42 AM MT, 712.8 s. Tars r4_A_t125_01 to _05 and _layouts, md5s equal to the files received (take.py).

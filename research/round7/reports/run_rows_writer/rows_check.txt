@@ -1,0 +1,7 @@
+rows: 46 (expected 46)
+links checked: 114
+numbers with a unit checked in Ruling cells: 77 (of these 0 stand in the files without the unit beside them)
+numbers of a list or range that share one unit, checked in Ruling cells: 4
+bare decimals checked in Ruling cells: 10
+misses: 0
+RESULT: PASS

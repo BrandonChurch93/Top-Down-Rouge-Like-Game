@@ -1,0 +1,9 @@
+menu_rows_writer, 9:52 AM MT, Wed Dec 2 (clock read). P2C-194 laid into LR489. Ugly first:
+1. Readings of mine beyond your list, each a clause where it stands (READING.md (c) 10): P2C-193 (ab) is not named by (b) (17); I closed it "so round 4's layouts were drawn, and for the build the foot rule governs", its four steps kept. (aa)'s "after the list moved to a row, the foot cuts where it falls" took a bracket for (b) (5); after a drag it stands. (ad): the sliver test left the first-place list.
+2. (c) not written: LR489 carried nothing from item B and no head under a crest; (c)'s head names LR511 only.
+3. P2-5's line count against (e) (28): `Read with`, not `Changed by`.
+4. Check limit as before: numbers in words (`a third`, `four fifths`) untested. 18 planted faults: all exit 1, 17 by their own test.
+5. (3), (21), (22) inside (17); (10), (15) left to LR511. Bare `4:40 AM` written with MT.
+Check: RESULT: PASS, 0 misses. Point (110), 17 sentences; seven notes above; seven old wordings refused. File 131,040 characters, 110 points; rows.md 2,709, summary 1,492.
+md5: rows.md c89763ceb98a036b27e09d089053c3dd; notes.json 0f7cf1ca54ca23eacfb11444234db8bb (unchanged, 26 notes); rulings/LR489.md c9c972a2de8b39f74ea12f2bc1fe7c13.
+Scratch removed. No commit.

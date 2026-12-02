@@ -1,0 +1,82 @@
+[
+ {
+  "id": "LR495-01",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 9: Evolution as four moments (`UI14-1`)\n",
+  "new": "## Screen 9: Evolution as four moments (`UI14-1`)\n\nRead with LR495 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/evolution/`, with the rules in words in `research/round7/compose/look/evolution/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR495 says otherwise.\n",
+  "note": "The pointer line under Screen 9 (v0 line 589). The folder `evolution` covers it: `evolution_m1` to `evolution_m4`."
+ },
+ {
+  "id": "LR495-02",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 10: Fusion as four moments (`UI14-2`)\n",
+  "new": "## Screen 10: Fusion as four moments (`UI14-2`)\n\nRead with LR495 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/fusion/`, with the rules in words in `research/round7/compose/look/fusion/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR495 says otherwise.\n",
+  "note": "The pointer line under Screen 10 (v0 line 632). The folder `fusion` covers it: `fusion_m1` to `fusion_m4`."
+ },
+ {
+  "id": "LR495-03",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 11: The evolved card's moving frame (`UI14-3`)\n",
+  "new": "## Screen 11: The evolved card's moving frame (`UI14-3`)\n\nRead with LR495 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/evolution/`, with the rules in words in `research/round7/compose/look/evolution/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR495 says otherwise.\n",
+  "note": "The pointer line under Screen 11 (v0 line 672). The folder `evolution` covers it: `evolution_frame_loop`. The moving frame has no Round 6 painting."
+ },
+ {
+  "id": "LR495-04",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 21 (New): Chest Evolve or Fuse choice screen\n",
+  "new": "## Screen 21 (New): Chest Evolve or Fuse choice screen\n\nRead with LR495 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/evolve_fuse_choice/`, with the rules in words in `research/round7/compose/look/evolve_fuse_choice/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR495 says otherwise.\n",
+  "note": "The pointer line under Screen 21 (v0 line 1022). The folder `evolve_fuse_choice` covers it: its five moments."
+ },
+ {
+  "id": "LR495-05",
+  "ruling": "P2C-88 (c)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "): `Not now` (`LR25`, `game-plan/GAME-PLAN-exact-rules.md` D3, STATED) with helper caption",
+  "new": "): `NOT NOW` (the button's word is in capitals, LR495; `LR25`, `game-plan/GAME-PLAN-exact-rules.md` D3, STATED) with helper caption",
+  "note": "The button's word (v0 line 1033). P2C-88 is LR512's ruling; the text file's key is changed by the text tools builder's edit TX-029. The section's sentences that name the option (v0 line 1026) keep `Not now`."
+ },
+ {
+  "id": "LR495-06",
+  "ruling": "P2C-22; P2C-40",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "One or two ready changes are shown whole without scrolling at every text size on every shape; a miss there is a layout fault.",
+  "new": "One or two ready changes are shown without scrolling at every text size on every shape; a miss there is a layout fault. Two are shown whole on the computer at every text size, on the iPad at 100% and 125% and on both phones at 100%; on the iPad at 150% and on both phones at 125% and 150% one stands open and the other closed, as the Level up has it on that shape (LR495).",
+  "note": "Where two changes are whole and where one is open (v0 line 1026). One change alone is whole in every cell."
+ },
+ {
+  "id": "LR495-07",
+  "ruling": "SHARED S6; P2-37; P2-44 (`evolution O9`, pick (2))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Skip is a second action, drawn as the kit's iron plate 52 pt high (LR240, LR223; 73 px on the computer, LR241) and 2.3 to 2.5 times as wide, about 125 x 52 pt, one kit part laid by code inside the safe box (LR303).",
+  "new": "Skip is a tool plate, drawn as the kit's iron plate with no rivets, 52 pt high on both phones with a word of 22, 64 pt on the iPad with 28 and 76 px on the computer with 31 (LR495; it was a second action, 52 pt and 73 px on the computer, LR240, LR223, LR241), and 2.3 to 2.5 times as wide, about 125 x 52 pt on the phones, one kit part laid by code inside the safe box (LR303). On Evolution and Fusion (Screens 9 and 10) Skip stands on Moments 1 to 3 only; at rest, on Moment 4, `CONTINUE` stands alone (LR495).",
+  "note": "Skip's plate and the moments it stands on (v0 line 630). S6 speaks of the chest's Skip too and this sentence covers Screens 5 to 10; the chest's row (LR494) says the same of its plate and has no edit here. Composed widths: 125, 125, 153.5, 182.5 (2.4 times the height). The sentences of v0 lines 615 and 657 on what Skip does are edited by LR495-09 and LR495-10."
+ },
+ {
+  "id": "LR495-08",
+  "ruling": "P2C-84 (d)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with the freed slot visibly empty in a mini weapon slot strip (`GAME-PLAN-systems.md` section 6, `### Evolution and fusion (UI14)`, `LR13`).",
+  "new": "with the freed slot visibly empty in a mini weapon slot strip (`GAME-PLAN-systems.md` section 6, `### Evolution and fusion (UI14)`, `LR13`). The Moment 4 card also carries the mount's pill (`run.chest.choice_mount_two`, with the two stage marks) and no parchment strip: neither the used line nor the recipe is drawn at rest (LR495).",
+  "note": "What the fusion's resting card holds (v0 line 663)."
+ },
+ {
+  "id": "LR495-09",
+  "ruling": "P2C-143 (i); P2-44 (`evolution O9`, pick (2))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Back does **nothing** on the evolution screen; deliberate `Skip` goes to the chest summary without pressing `Continue` or collecting.",
+  "new": "Back does **nothing** on the evolution screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the reveal (LR495; it was: `Skip` goes to the chest summary without pressing `Continue` or collecting).",
+  "note": "Where Skip lands on the reveal (v0 line 615). P2C-143 (i): \"On a reveal, Skip lands on the card at rest and Continue leaves (P2-44).\" Exact rules D7 is edited to the same by the text tools builder (the writers' asks sheet, item 39); it is on the list of decisions made for Brandon."
+ },
+ {
+  "id": "LR495-10",
+  "ruling": "P2C-143 (i); P2-44 (`evolution O9`, pick (2))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Back does **nothing** on the fusion screen; deliberate `Skip` goes to the chest summary without pressing `Continue` or collecting.",
+  "new": "Back does **nothing** on the fusion screen; deliberate `Skip` on Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the reveal (LR495; it was: `Skip` goes to the chest summary without pressing `Continue` or collecting).",
+  "note": "Where Skip lands on the reveal (v0 line 657). P2C-143 (i): \"On a reveal, Skip lands on the card at rest and Continue leaves (P2-44).\" Exact rules D7 is edited to the same by the text tools builder (the writers' asks sheet, item 39); it is on the list of decisions made for Brandon."
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "cells": 144,
+ "worst_abs_error_px": 0.505,
+ "hurt_radius_px": 30.848,
+ "all_within_1px": true,
+ "self_test": [
+  {
+   "case": "box N pivot (150.0, 111.5)",
+   "want": 12.0,
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "case": "box N pivot (150.0, 69.5)",
+   "want": -30.0,
+   "got": -30.0,
+   "ok": true
+  },
+  {
+   "case": "box S pivot (150.0, 199.5)",
+   "want": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "case": "box E pivot (267.5, 150.0)",
+   "want": -18.0,
+   "got": -18.0,
+   "ok": true
+  },
+  {
+   "case": "box W pivot (55.5, 150.0)",
+   "want": 6.0,
+   "got": 6.0,
+   "ok": true
+  }
+ ],
+ "must_fail": {
+  "cell": "FX6-7 KN1-1 N 12",
+  "asked": 12,
+  "measured_with_3px_shift": 15.495,
+  "error": 3.495,
+  "caught": true
+ }
+}

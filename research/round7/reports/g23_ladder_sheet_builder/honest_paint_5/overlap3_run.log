@@ -1,0 +1,267 @@
+PROOF OF THE MEASURE {
+ "ladder_self_test_ok": 5,
+ "outset_px": 45.308,
+ "box_card_depth_N": -30.848,
+ "box_card_depth_W": -30.848,
+ "box_paint_depth_N": 14.152,
+ "box_paint_depth_W": 14.152,
+ "ideal_paint_depth": 14.46,
+ "whole_pixel_outline_px": 45,
+ "corner_reach_px_on_diagonal": 45.25,
+ "corner_reach_if_square": 63.64,
+ "must_fail_3px_shift_reads": 17.152,
+ "must_fail_old_0445_outset_reads": 12.152
+}
+PROOF OF THE RAYS (key) {
+ "box_inside_reads": {
+  "up": 50.75,
+  "up-right": 71.5,
+  "right": 74.5,
+  "down-right": 70.25,
+  "down": 49.5,
+  "down-left": 70.25,
+  "left": 75.75,
+  "up-left": 71.5
+ },
+ "box_inside_wanted": {
+  "up": 50.5,
+  "right": 74.5,
+  "down": 49.5,
+  "left": 75.5,
+  "up-right": 71.42,
+  "down-right": 70.0,
+  "down-left": 70.0,
+  "up-left": 71.42
+ },
+ "outside_down_reads": 59.5,
+ "outside_down_wanted": 59.5,
+ "outside_up_reads": null,
+ "must_fail_3px_slip_up_reads": 53.75,
+ "must_fail_3px_slip_down_reads": 46.5
+}
+PROOF OF THE EDGE FACTS (key) {
+ "box_A_reads_px": 20.5,
+ "box_A_wanted_px": 20.5,
+ "box_A_edge_inside_union": "yes",
+ "box_B_reads_px": 29.5,
+ "box_B_wanted_px": 29.5,
+ "must_fail_other_box_away_reads": "no",
+ "outside_reads_px": -70.5,
+ "outside_wanted_px": -70.5
+}
+PROOF OF THE FRONTS, LAYERED PAINT, HALVING (reading 2) {
+ "lane_front_at_0.5_differs_from_hp2_px": 0,
+ "lane_must_fail_at_0.4_px": 6464,
+ "disk_front_at_0.5_differs_from_hp2_px": 0,
+ "disk_must_fail_at_0.4_px": 10780,
+ "cone_front_at_1.0_differs_from_hp2_px": 0,
+ "cone_must_fail_at_0.9_px": 528,
+ "beam_at_half_differs_from_hp2_px": 0,
+ "cone_one_mark_differing_px_ways_2_3_4": [
+  0,
+  0,
+  0
+ ],
+ "cone_must_fail_differing_px": 13824,
+ "lane_one_mark_differing_px_ways_2_3_4": [
+  0,
+  0,
+  0
+ ],
+ "lane_must_fail_differing_px": 41752,
+ "disk_one_mark_differing_px_ways_2_3_4": [
+  0,
+  0,
+  0
+ ],
+ "disk_must_fail_differing_px": 72316,
+ "crossing_solids_px_tested": 15376,
+ "crossing_solids_px_not_one_solid_colour_layered": 0,
+ "crossing_solids_px_not_one_solid_colour_stacked_must_fail": 15376,
+ "two_lanes_way3_dark_px_left_out": 3936,
+ "two_lanes_px_way2_vs_way3": 3648,
+ "two_lanes_way4_pale_px_added": 1968,
+ "two_lanes_px_way3_vs_way4": 1860,
+ "pale_line_px_way3": 3,
+ "pale_line_px_way4": 6,
+ "pale_line_px_way2": 3,
+ "half_flat_ok": true,
+ "half_stripes_values": [
+  128
+ ],
+ "half_must_fail_nearest_values": [
+  255
+ ]
+}
+PROOF OF THE CAP AND THINNED LINE ON DUMMIES {
+ "cone_one_mark_px_differing_from_way_1__1c_5_5c": [
+  0,
+  0,
+  0
+ ],
+ "lane_one_mark_px_differing_from_way_1__1c_5_5c": [
+  0,
+  0,
+  0
+ ],
+ "disk_one_mark_px_differing_from_way_1__1c_5_5c": [
+  0,
+  0,
+  0
+ ],
+ "bolt_one_mark_px_differing_from_way_1__1c_5_5c": [
+  0,
+  0,
+  0
+ ],
+ "two_lanes_must_fail_px_5_vs_1c": 1208,
+ "two_lanes_must_fail_px_5c_vs_5": 1240,
+ "two_lanes_dark_px_left_unpainted_5_5c": [
+  1312,
+  2624
+ ],
+ "dark_line_px_inside_other_mark__1c_5_5c": [
+  6,
+  4,
+  2
+ ],
+ "way_5_row_pale_cols": [
+  524,
+  526
+ ],
+ "way_5_row_dark_cols": [
+  527,
+  530
+ ],
+ "way_5_row_dark_cols_of_1c": [
+  527,
+  532
+ ],
+ "way_5_left_px_equal_what_lay_before_the_line": true,
+ "way_5c_row_pale_cols": [
+  524,
+  526
+ ],
+ "way_5c_row_dark_cols": [
+  527,
+  528
+ ],
+ "way_5c_row_dark_cols_of_1c": [
+  527,
+  532
+ ],
+ "way_5c_left_px_equal_what_lay_before_the_line": true,
+ "dark_line_px_outside_other_marks__1c_5_5c": [
+  6,
+  6,
+  6
+ ],
+ "cap_px_tested_three_deep": 17387,
+ "cap_px_tested_two_deep": 140,
+ "cap2_colours_three_deep": [
+  [
+   175,
+   87,
+   108
+  ]
+ ],
+ "cap2_colours_two_deep": [
+  [
+   175,
+   87,
+   108
+  ]
+ ],
+ "cap99_colours_three_deep_must_differ": [
+  [
+   192,
+   78,
+   105
+  ]
+ ],
+ "cap2_most_washes": 2,
+ "cap99_most_washes": 3
+}
+S1 LA1 | danger yes | ride down 0.921 L | UNDER Lit Fuse disk + Single Bolt line + Hook cone + Hook cone | FIRST Single Bolt line 0.8 | key equals reading 2 in 60 columns
+   PROOFS {'cap_99_vs_reading_2_way_1_px': 0, 'cap_99_bytes_equal': True, 'way_5_with_6_px_kept_vs_1c_px': 0, 'kept_6_bytes_equal': True, 'way_3_vs_reading_2_way_3_px': 0, 'way_3_bytes_equal': True, 'must_fail_1c_vs_way_3_px': 28195, 'marking_2_px_painted': 0}
+   PIXELS DIFFERING {'1c_vs_reading_2_way_1': {'window_with_rider': 10428, 'whole_canvas_no_rider': 12238, 'reduced_picture': 2757}, '5_vs_1c': {'window_with_rider': 2672, 'whole_canvas_no_rider': 2789, 'reduced_picture': 1118}, '5c_vs_5': {'window_with_rider': 2968, 'whole_canvas_no_rider': 3122, 'reduced_picture': 1208}}
+   PAINT {'1c': {'wash_px_held_back_by_the_cap': 19899, 'dark_line_px_left_unpainted': 0, 'most_washes_on_one_px': 2}, '5': {'wash_px_held_back_by_the_cap': 19899, 'dark_line_px_left_unpainted': 3556, 'most_washes_on_one_px': 2}, '5c': {'wash_px_held_back_by_the_cap': 19899, 'dark_line_px_left_unpainted': 7305, 'most_washes_on_one_px': 2}, '3': {'dark_rim_px_left_out': 11222, 'pale_px_added': 0}}
+S2 LA8 | danger no | ride down 0.506 L | UNDER none | FIRST Lit Fuse disk 0.778 | key equals reading 2 in 60 columns
+   PROOFS {'cap_99_vs_reading_2_way_1_px': 0, 'cap_99_bytes_equal': True, 'way_5_with_6_px_kept_vs_1c_px': 0, 'kept_6_bytes_equal': True, 'way_3_vs_reading_2_way_3_px': 0, 'way_3_bytes_equal': True, 'must_fail_1c_vs_way_3_px': 13620, 'marking_2_px_painted': 0}
+   PIXELS DIFFERING {'1c_vs_reading_2_way_1': {'window_with_rider': 0, 'whole_canvas_no_rider': 0, 'reduced_picture': 0}, '5_vs_1c': {'window_with_rider': 1580, 'whole_canvas_no_rider': 1580, 'reduced_picture': 679}, '5c_vs_5': {'window_with_rider': 1738, 'whole_canvas_no_rider': 1738, 'reduced_picture': 724}}
+   PAINT {'1c': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 0, 'most_washes_on_one_px': 2}, '5': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 1836, 'most_washes_on_one_px': 2}, '5c': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 3751, 'most_washes_on_one_px': 2}, '3': {'dark_rim_px_left_out': 5717, 'pale_px_added': 0}}
+S3 LA6 | danger yes | ride down-left 0.83 L | UNDER Lit Fuse disk | FIRST Hook cone 0.935 | key equals reading 2 in 63 columns
+   PROOFS {'cap_99_vs_reading_2_way_1_px': 0, 'cap_99_bytes_equal': True, 'way_5_with_6_px_kept_vs_1c_px': 0, 'kept_6_bytes_equal': True, 'way_3_vs_reading_2_way_3_px': 0, 'way_3_bytes_equal': True, 'must_fail_1c_vs_way_3_px': 20611, 'marking_2_px_painted': 0}
+   PIXELS DIFFERING {'1c_vs_reading_2_way_1': {'window_with_rider': 0, 'whole_canvas_no_rider': 0, 'reduced_picture': 0}, '5_vs_1c': {'window_with_rider': 1306, 'whole_canvas_no_rider': 1306, 'reduced_picture': 560}, '5c_vs_5': {'window_with_rider': 1411, 'whole_canvas_no_rider': 1411, 'reduced_picture': 572}}
+   PAINT {'1c': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 0, 'most_washes_on_one_px': 2}, '5': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 1381, 'most_washes_on_one_px': 2}, '5c': {'wash_px_held_back_by_the_cap': 0, 'dark_line_px_left_unpainted': 2856, 'most_washes_on_one_px': 2}, '3': {'dark_rim_px_left_out': 4382, 'pale_px_added': 0}}
+S4 LA2 | danger yes | ride down-right down 0.775 L | UNDER Ram lane | FIRST Ram lane 0.85 | key equals reading 2 in 60 columns
+   PROOFS {'cap_99_vs_reading_2_way_1_px': 0, 'cap_99_bytes_equal': True, 'way_5_with_6_px_kept_vs_1c_px': 0, 'kept_6_bytes_equal': True, 'way_3_vs_reading_2_way_3_px': 0, 'way_3_bytes_equal': True, 'must_fail_1c_vs_way_3_px': 39749, 'marking_2_px_painted': 0}
+   PIXELS DIFFERING {'1c_vs_reading_2_way_1': {'window_with_rider': 41, 'whole_canvas_no_rider': 52, 'reduced_picture': 16}, '5_vs_1c': {'window_with_rider': 2342, 'whole_canvas_no_rider': 2438, 'reduced_picture': 961}, '5c_vs_5': {'window_with_rider': 2427, 'whole_canvas_no_rider': 2521, 'reduced_picture': 989}}
+   PAINT {'1c': {'wash_px_held_back_by_the_cap': 52, 'dark_line_px_left_unpainted': 0, 'most_washes_on_one_px': 2}, '5': {'wash_px_held_back_by_the_cap': 52, 'dark_line_px_left_unpainted': 2722, 'most_washes_on_one_px': 2}, '5c': {'wash_px_held_back_by_the_cap': 52, 'dark_line_px_left_unpainted': 5464, 'most_washes_on_one_px': 2}, '3': {'dark_rim_px_left_out': 8218, 'pale_px_added': 0}}
+READING 2 PAGES REBUILT (px differing from the file its seats read): {'S1_way_3_picture_02.png': 0, 'S2_way_1_picture_03.png': 0, 'S4_way_3_picture_11.png': 0, 'S3_way_3_picture_12.png': 0, 'S4_way_1_picture_13.png': 0, 'S1_way_1_picture_14.png': 0, 'S2_way_3_picture_15.png': 0, 'S3_way_1_picture_16.png': 0} | must-fail, S1 painted 1c against its way 1 page: 2555
+set 1 S1 lettered disks: {'nearest_two_disks_px': 62.7, 'rider_px': 1337, 'rider_px_under_each_disk': [0, 0, 0, 0, 0]}
+set 1 S2 lettered disks: {'nearest_two_disks_px': 99.1, 'rider_px': 1337, 'rider_px_under_each_disk': [0, 0, 0, 0]}
+set 1 S3 lettered disks: {'nearest_two_disks_px': 38.5, 'rider_px': 1337, 'rider_px_under_each_disk': [0, 0, 0]}
+set 1 S4 lettered disks: {'nearest_two_disks_px': 88.8, 'rider_px': 1337, 'rider_px_under_each_disk': [0, 0, 0]}
+set 2 S1 lettered disks: {'nearest_two_disks_px': 125.5, 'rider_px': 4876, 'rider_px_under_each_disk': [0, 0, 0, 0, 0]}
+set 2 S2 lettered disks: {'nearest_two_disks_px': 198.1, 'rider_px': 4876, 'rider_px_under_each_disk': [0, 0, 0, 0]}
+set 2 S3 lettered disks: {'nearest_two_disks_px': 77.0, 'rider_px': 4876, 'rider_px_under_each_disk': [0, 0, 0]}
+set 2 S4 lettered disks: {'nearest_two_disks_px': 177.6, 'rider_px': 4876, 'rider_px_under_each_disk': [0, 0, 0]}
+LAST PAGES {'set_1_S1': {'crop_x0': 140, 'crop_y0': 60, 'crop_w': 720, 'crop_h': 800, 'rider_and_every_px_under_two_marks_span': (249, 330, 517, 645), 'clear_px_left_top_right_bottom': [109, 270, 342, 214]}, 'set_2_S1': {'crop_x0': 203, 'crop_y0': 228, 'crop_w': 360, 'crop_h': 520, 'rider_and_every_px_under_two_marks_span': (249, 330, 517, 645), 'clear_px_left_top_right_bottom': [46, 102, 45, 102]}, 'set_1_S3': {'crop_x0': 200, 'crop_y0': 40, 'crop_w': 720, 'crop_h': 800, 'rider_and_every_px_under_two_marks_span': (338, 232, 582, 544), 'clear_px_left_top_right_bottom': [138, 192, 337, 295]}, 'set_2_S3': {'crop_x0': 280, 'crop_y0': 128, 'crop_w': 360, 'crop_h': 520, 'rider_and_every_px_under_two_marks_span': (338, 232, 582, 544), 'clear_px_left_top_right_bottom': [58, 104, 57, 103]}} {1: (1464, 430), 2: (1464, 580)}
+WORDS A SEAT CAN SEE: banned words found: [] | numbers of three digits or more in any TASK.txt: [] | files and folders: 98
+PAGE {'set': 1, 'page': 1, 'scene': 'S3', 'way': '5c', 'way_number': 3, 'file': 'picture_01.png', 'letters': 'C=0 B=1 A=2', 'letter_names': 'A Ram lane; B Hook cone; C Lit Fuse disk', 'under_letters': 'C', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 2, 'scene': 'S2', 'way': '5', 'way_number': 2, 'file': 'picture_02.png', 'letters': 'A=0 D=1 C=2 B=3', 'letter_names': 'A Ram lane; B Hook cone; C Single Bolt line; D Lit Fuse disk', 'under_letters': 'none', 'first_letter': 'D'}
+PAGE {'set': 1, 'page': 3, 'scene': 'S1', 'way': '1c', 'way_number': 1, 'file': 'picture_03.png', 'letters': 'D=0 A=1 B=2 E=3 C=4', 'letter_names': 'A Ram lane; B Single Bolt line; C Hook cone; D Lit Fuse disk; E Hook cone', 'under_letters': 'BCDE', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 4, 'scene': 'S1', 'way': '5c', 'way_number': 3, 'file': 'picture_04.png', 'letters': 'A=0 D=1 C=2 B=3 E=4', 'letter_names': 'A Lit Fuse disk; B Hook cone; C Single Bolt line; D Ram lane; E Hook cone', 'under_letters': 'ABCE', 'first_letter': 'C'}
+PAGE {'set': 1, 'page': 5, 'scene': 'S3', 'way': '1c', 'way_number': 1, 'file': 'picture_05.png', 'letters': 'C=0 A=1 B=2', 'letter_names': 'A Hook cone; B Ram lane; C Lit Fuse disk', 'under_letters': 'C', 'first_letter': 'A'}
+PAGE {'set': 1, 'page': 6, 'scene': 'S2', 'way': '1c', 'way_number': 1, 'file': 'picture_06.png', 'letters': 'D=0 A=1 B=2 C=3', 'letter_names': 'A Lit Fuse disk; B Single Bolt line; C Hook cone; D Ram lane', 'under_letters': 'none', 'first_letter': 'A'}
+PAGE {'set': 1, 'page': 7, 'scene': 'S4', 'way': '5c', 'way_number': 3, 'file': 'picture_07.png', 'letters': 'B=0 A=1 C=2', 'letter_names': 'A Ram lane; B Ram lane; C Single Bolt line', 'under_letters': 'B', 'first_letter': 'A'}
+PAGE {'set': 1, 'page': 8, 'scene': 'S3', 'way': '3', 'way_number': 4, 'file': 'picture_08.png', 'letters': 'A=0 B=1 C=2', 'letter_names': 'A Lit Fuse disk; B Hook cone; C Ram lane', 'under_letters': 'A', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 9, 'scene': 'S3', 'way': '5', 'way_number': 2, 'file': 'picture_09.png', 'letters': 'A=0 B=1 C=2', 'letter_names': 'A Lit Fuse disk; B Hook cone; C Ram lane', 'under_letters': 'A', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 10, 'scene': 'S1', 'way': '5', 'way_number': 2, 'file': 'picture_10.png', 'letters': 'B=0 D=1 E=2 C=3 A=4', 'letter_names': 'A Hook cone; B Lit Fuse disk; C Hook cone; D Ram lane; E Single Bolt line', 'under_letters': 'ABCE', 'first_letter': 'E'}
+PAGE {'set': 1, 'page': 11, 'scene': 'S1', 'way': '3', 'way_number': 4, 'file': 'picture_11.png', 'letters': 'D=0 C=1 E=2 B=3 A=4', 'letter_names': 'A Hook cone; B Hook cone; C Ram lane; D Lit Fuse disk; E Single Bolt line', 'under_letters': 'ABDE', 'first_letter': 'E'}
+PAGE {'set': 1, 'page': 12, 'scene': 'S2', 'way': '3', 'way_number': 4, 'file': 'picture_12.png', 'letters': 'D=0 B=1 C=2 A=3', 'letter_names': 'A Hook cone; B Lit Fuse disk; C Single Bolt line; D Ram lane', 'under_letters': 'none', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 13, 'scene': 'S4', 'way': '5', 'way_number': 2, 'file': 'picture_13.png', 'letters': 'A=0 C=1 B=2', 'letter_names': 'A Ram lane; B Single Bolt line; C Ram lane', 'under_letters': 'A', 'first_letter': 'C'}
+PAGE {'set': 1, 'page': 14, 'scene': 'S4', 'way': '3', 'way_number': 4, 'file': 'picture_14.png', 'letters': 'A=0 B=1 C=2', 'letter_names': 'A Ram lane; B Ram lane; C Single Bolt line', 'under_letters': 'A', 'first_letter': 'B'}
+PAGE {'set': 1, 'page': 15, 'scene': 'S2', 'way': '5c', 'way_number': 3, 'file': 'picture_15.png', 'letters': 'A=0 C=1 D=2 B=3', 'letter_names': 'A Ram lane; B Hook cone; C Lit Fuse disk; D Single Bolt line', 'under_letters': 'none', 'first_letter': 'C'}
+PAGE {'set': 1, 'page': 16, 'scene': 'S4', 'way': '1c', 'way_number': 1, 'file': 'picture_16.png', 'letters': 'A=0 B=1 C=2', 'letter_names': 'A Ram lane; B Ram lane; C Single Bolt line', 'under_letters': 'A', 'first_letter': 'B'}
+PAGE {'set': 2, 'page': 1, 'scene': 'S1', 'way': '5', 'way_number': 2, 'file': 'picture_01.png', 'letters': 'A=0 E=1 B=2 D=3 C=4', 'letter_names': 'A Lit Fuse disk; B Single Bolt line; C Hook cone; D Hook cone; E Ram lane', 'under_letters': 'ABCD', 'first_letter': 'B'}
+PAGE {'set': 2, 'page': 2, 'scene': 'S3', 'way': '5', 'way_number': 2, 'file': 'picture_02.png', 'letters': 'C=0 A=1 B=2', 'letter_names': 'A Hook cone; B Ram lane; C Lit Fuse disk', 'under_letters': 'C', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 3, 'scene': 'S2', 'way': '5', 'way_number': 2, 'file': 'picture_03.png', 'letters': 'B=0 A=1 D=2 C=3', 'letter_names': 'A Lit Fuse disk; B Ram lane; C Hook cone; D Single Bolt line', 'under_letters': 'none', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 4, 'scene': 'S2', 'way': '5c', 'way_number': 3, 'file': 'picture_04.png', 'letters': 'B=0 A=1 C=2 D=3', 'letter_names': 'A Lit Fuse disk; B Ram lane; C Single Bolt line; D Hook cone', 'under_letters': 'none', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 5, 'scene': 'S3', 'way': '3', 'way_number': 4, 'file': 'picture_05.png', 'letters': 'B=0 C=1 A=2', 'letter_names': 'A Ram lane; B Lit Fuse disk; C Hook cone', 'under_letters': 'B', 'first_letter': 'C'}
+PAGE {'set': 2, 'page': 6, 'scene': 'S1', 'way': '3', 'way_number': 4, 'file': 'picture_06.png', 'letters': 'A=0 B=1 D=2 C=3 E=4', 'letter_names': 'A Lit Fuse disk; B Ram lane; C Hook cone; D Single Bolt line; E Hook cone', 'under_letters': 'ACDE', 'first_letter': 'D'}
+PAGE {'set': 2, 'page': 7, 'scene': 'S4', 'way': '5', 'way_number': 2, 'file': 'picture_07.png', 'letters': 'B=0 A=1 C=2', 'letter_names': 'A Ram lane; B Ram lane; C Single Bolt line', 'under_letters': 'B', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 8, 'scene': 'S2', 'way': '1c', 'way_number': 1, 'file': 'picture_08.png', 'letters': 'B=0 D=1 C=2 A=3', 'letter_names': 'A Hook cone; B Ram lane; C Single Bolt line; D Lit Fuse disk', 'under_letters': 'none', 'first_letter': 'D'}
+PAGE {'set': 2, 'page': 9, 'scene': 'S3', 'way': '5c', 'way_number': 3, 'file': 'picture_09.png', 'letters': 'B=0 A=1 C=2', 'letter_names': 'A Hook cone; B Lit Fuse disk; C Ram lane', 'under_letters': 'B', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 10, 'scene': 'S4', 'way': '3', 'way_number': 4, 'file': 'picture_10.png', 'letters': 'B=0 C=1 A=2', 'letter_names': 'A Single Bolt line; B Ram lane; C Ram lane', 'under_letters': 'B', 'first_letter': 'C'}
+PAGE {'set': 2, 'page': 11, 'scene': 'S1', 'way': '1c', 'way_number': 1, 'file': 'picture_11.png', 'letters': 'B=0 E=1 A=2 C=3 D=4', 'letter_names': 'A Single Bolt line; B Lit Fuse disk; C Hook cone; D Hook cone; E Ram lane', 'under_letters': 'ABCD', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 12, 'scene': 'S3', 'way': '1c', 'way_number': 1, 'file': 'picture_12.png', 'letters': 'B=0 C=1 A=2', 'letter_names': 'A Ram lane; B Lit Fuse disk; C Hook cone', 'under_letters': 'B', 'first_letter': 'C'}
+PAGE {'set': 2, 'page': 13, 'scene': 'S2', 'way': '3', 'way_number': 4, 'file': 'picture_13.png', 'letters': 'C=0 A=1 B=2 D=3', 'letter_names': 'A Lit Fuse disk; B Single Bolt line; C Ram lane; D Hook cone', 'under_letters': 'none', 'first_letter': 'A'}
+PAGE {'set': 2, 'page': 14, 'scene': 'S1', 'way': '5c', 'way_number': 3, 'file': 'picture_14.png', 'letters': 'E=0 A=1 B=2 C=3 D=4', 'letter_names': 'A Ram lane; B Single Bolt line; C Hook cone; D Hook cone; E Lit Fuse disk', 'under_letters': 'BCDE', 'first_letter': 'B'}
+PAGE {'set': 2, 'page': 15, 'scene': 'S4', 'way': '1c', 'way_number': 1, 'file': 'picture_15.png', 'letters': 'B=0 C=1 A=2', 'letter_names': 'A Single Bolt line; B Ram lane; C Ram lane', 'under_letters': 'B', 'first_letter': 'C'}
+PAGE {'set': 2, 'page': 16, 'scene': 'S4', 'way': '5c', 'way_number': 3, 'file': 'picture_16.png', 'letters': 'A=0 C=1 B=2', 'letter_names': 'A Ram lane; B Single Bolt line; C Ram lane', 'under_letters': 'A', 'first_letter': 'C'}
+SEAT {'seat': 1, 'set': 1, 'k': 1, 'scene_order': 'S2 S1 S3 S4', 'ways': '3 5c 1c 5', 'pages': '12 4 5 13', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 2, 'set': 1, 'k': 2, 'scene_order': 'S2 S4 S1 S3', 'ways': '1c 5c 3 5', 'pages': '6 7 11 9', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 3, 'set': 1, 'k': 3, 'scene_order': 'S4 S3 S1 S2', 'ways': '3 5c 1c 5', 'pages': '14 1 3 2', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 4, 'set': 1, 'k': 4, 'scene_order': 'S4 S1 S3 S2', 'ways': '1c 5 3 5c', 'pages': '16 10 8 15', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}
+SEAT {'seat': 5, 'set': 1, 'k': 5, 'scene_order': 'S2 S3 S1 S4', 'ways': '3 1c 5c 5', 'pages': '12 5 4 13', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 6, 'set': 1, 'k': 6, 'scene_order': 'S2 S3 S4 S1', 'ways': '1c 5 5c 3', 'pages': '6 9 7 11', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 7, 'set': 1, 'k': 7, 'scene_order': 'S3 S2 S1 S4', 'ways': '5c 5 1c 3', 'pages': '1 2 3 14', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 8, 'set': 1, 'k': 8, 'scene_order': 'S4 S2 S1 S3', 'ways': '1c 5c 5 3', 'pages': '16 15 10 8', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}
+SEAT {'seat': 9, 'set': 1, 'k': 9, 'scene_order': 'S3 S2 S4 S1', 'ways': '1c 3 5 5c', 'pages': '5 12 13 4', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 10, 'set': 1, 'k': 10, 'scene_order': 'S3 S2 S1 S4', 'ways': '5 1c 3 5c', 'pages': '9 6 11 7', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 11, 'set': 1, 'k': 11, 'scene_order': 'S3 S1 S2 S4', 'ways': '5c 1c 5 3', 'pages': '1 3 2 14', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 12, 'set': 1, 'k': 12, 'scene_order': 'S2 S3 S1 S4', 'ways': '5c 3 5 1c', 'pages': '15 8 10 16', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}
+SEAT {'seat': 13, 'set': 2, 'k': 1, 'scene_order': 'S2 S4 S1 S3', 'ways': '3 5 5c 1c', 'pages': '13 7 14 12', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 14, 'set': 2, 'k': 2, 'scene_order': 'S4 S3 S1 S2', 'ways': '5c 5 3 1c', 'pages': '16 2 6 8', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 15, 'set': 2, 'k': 3, 'scene_order': 'S4 S1 S3 S2', 'ways': '3 1c 5c 5', 'pages': '10 11 9 3', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 16, 'set': 2, 'k': 4, 'scene_order': 'S2 S3 S1 S4', 'ways': '5c 3 5 1c', 'pages': '4 5 1 15', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}
+SEAT {'seat': 17, 'set': 2, 'k': 5, 'scene_order': 'S2 S3 S4 S1', 'ways': '3 1c 5 5c', 'pages': '13 12 7 14', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 18, 'set': 2, 'k': 6, 'scene_order': 'S3 S2 S1 S4', 'ways': '5 1c 3 5c', 'pages': '2 8 6 16', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 19, 'set': 2, 'k': 7, 'scene_order': 'S4 S2 S1 S3', 'ways': '3 5 1c 5c', 'pages': '10 3 11 9', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 20, 'set': 2, 'k': 8, 'scene_order': 'S3 S2 S4 S1', 'ways': '3 5c 1c 5', 'pages': '5 4 15 1', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}
+SEAT {'seat': 21, 'set': 2, 'k': 9, 'scene_order': 'S3 S2 S1 S4', 'ways': '1c 3 5c 5', 'pages': '12 13 14 7', 'last_1': 'last_picture_1.png', 'last_1_scene': 'S1', 'last_1_ABCD': '1c 5 5c 3', 'last_2': 'last_picture_7.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5c 3 1c 5'}
+SEAT {'seat': 22, 'set': 2, 'k': 10, 'scene_order': 'S3 S1 S2 S4', 'ways': '5 3 1c 5c', 'pages': '2 6 8 16', 'last_1': 'last_picture_2.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5 5c 3 1c', 'last_2': 'last_picture_8.png', 'last_2_scene': 'S3', 'last_2_ABCD': '3 1c 5 5c'}
+SEAT {'seat': 23, 'set': 2, 'k': 11, 'scene_order': 'S2 S3 S1 S4', 'ways': '5 5c 1c 3', 'pages': '3 9 11 10', 'last_1': 'last_picture_3.png', 'last_1_scene': 'S1', 'last_1_ABCD': '5c 3 1c 5', 'last_2': 'last_picture_5.png', 'last_2_scene': 'S3', 'last_2_ABCD': '1c 5 5c 3'}
+SEAT {'seat': 24, 'set': 2, 'k': 12, 'scene_order': 'S4 S2 S1 S3', 'ways': '1c 5c 5 3', 'pages': '15 4 1 5', 'last_1': 'last_picture_4.png', 'last_1_scene': 'S1', 'last_1_ABCD': '3 1c 5 5c', 'last_2': 'last_picture_6.png', 'last_2_scene': 'S3', 'last_2_ABCD': '5 5c 3 1c'}

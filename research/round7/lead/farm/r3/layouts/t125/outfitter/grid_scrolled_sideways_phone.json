@@ -1,0 +1,1230 @@
+{
+ "screen": "Outfitter, grid_scrolled",
+ "screen_id": "outfitter",
+ "shape": "sideways_phone",
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    59.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    674.5,
+    21.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "screen title plate",
+   "box": [
+    306.5,
+    12.0,
+    239.0,
+    56.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "screen title word",
+   "box": [
+    324.5,
+    21.0,
+    203.0,
+    32.0
+   ],
+   "style": "title",
+   "size": 32.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.outfitter.title"
+  },
+  {
+   "name": "screen title rule",
+   "box": [
+    346.0,
+    48.0,
+    160.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "screen title rule left",
+     "box": [
+      0.0,
+      3.5,
+      72.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "screen title rule right",
+     "box": [
+      88.0,
+      3.5,
+      72.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "screen title rule diamond",
+     "box": [
+      76.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    59.0,
+    76.0,
+    734.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      0.0,
+      0.0,
+      127.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 5, each tab as wide as its word asks (the same room beside each label); every label 18 pt on one line; 22.1 pt or more beside every label; rows allowed: 1"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      135.5,
+      0.0,
+      91.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      235.0,
+      0.0,
+      131.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      374.5,
+      0.0,
+      177.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      559.5,
+      0.0,
+      174.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    59.0,
+    136.0,
+    355.0,
+    233.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    149.0,
+    268.5,
+    175.0,
+    42.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art dye_obsidian_ember",
+   "box": [
+    127.5,
+    136.0,
+    217.0,
+    149.0
+   ],
+   "picture": "art/cache/dye_obsidian_ember_1280.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    67.0,
+    229.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    354.0,
+    229.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "card nameplate",
+   "box": [
+    67.0,
+    315.0,
+    339.0,
+    46.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "look name",
+   "box": [
+    75.0,
+    323.0,
+    323.0,
+    30.0
+   ],
+   "style": "item_name",
+   "size": 21,
+   "scales": true,
+   "lines": 2,
+   "name_id": "dye_obsidian_ember"
+  },
+  {
+   "name": "foot bar",
+   "box": [
+    424.0,
+    287.0,
+    369.0,
+    82.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "foot bar line 1",
+   "box": [
+    434.0,
+    295.0,
+    349.0,
+    24.0
+   ],
+   "style": "item_name",
+   "size": 16,
+   "scales": true,
+   "name_id": "achievement_unbroken_oath"
+  },
+  {
+   "name": "foot bar line 2",
+   "box": [
+    434.0,
+    319.0,
+    349.0,
+    42.0
+   ],
+   "style": "small",
+   "size": 14,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.store.achievement_task",
+   "vars": {
+    "goal": "Beat each of the 8 lords without a revive.",
+    "done": "0",
+    "count": "8"
+   }
+  },
+  {
+   "name": "looks frame",
+   "box": [
+    424.0,
+    136.0,
+    369.0,
+    143.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "looks",
+   "clip": "y",
+   "box": [
+    432.0,
+    141.0,
+    353.0,
+    133.0
+   ],
+   "content_h": 507.0,
+   "children": [
+    {
+     "name": "tile look Original Colours",
+     "box": [
+      0.0,
+      7.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "look Original Colours picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/knight.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "worn tick badge",
+     "box": [
+      44.0,
+      11.0,
+      31.0,
+      20.0
+     ],
+     "part": "badge",
+     "state": "iron",
+     "icon": "icon.tick",
+     "icon_h": 11.5,
+     "note": "STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none"
+    },
+    {
+     "name": "tile look Steel dye",
+     "box": [
+      87.0,
+      7.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Steel dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_steel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Steel dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Fire dye",
+     "box": [
+      174.0,
+      7.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Fire dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_fire.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Fire dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Frost dye",
+     "box": [
+      261.0,
+      7.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Frost dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_frost.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Frost dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Storm dye",
+     "box": [
+      0.0,
+      90.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Storm dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_storm.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Storm dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Holy dye",
+     "box": [
+      87.0,
+      90.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Holy dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_holy.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Holy dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Blight dye",
+     "box": [
+      174.0,
+      90.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Blight dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_blight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Blight dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Azure and gold",
+     "box": [
+      261.0,
+      90.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Azure and gold picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_azure_and_gold.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Azure and gold padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Forest green and silver",
+     "box": [
+      0.0,
+      174.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Forest green and silver picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_forest_green_and_silver.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Forest green and silver padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Sand and turquoise",
+     "box": [
+      87.0,
+      174.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Sand and turquoise picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_sand_and_turquoise.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Sand and turquoise padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Royal purple and silver",
+     "box": [
+      174.0,
+      174.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Royal purple and silver picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_royal_purple_and_silver.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Royal purple and silver padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Tarnished finish",
+     "box": [
+      261.0,
+      174.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Tarnished finish picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_tarnished.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Tarnished finish padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Gilded finish",
+     "box": [
+      0.0,
+      257.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Gilded finish picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_gilded.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Gilded finish padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Blackened finish",
+     "box": [
+      87.0,
+      257.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Blackened finish picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_blackened.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Blackened finish padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Pale bone finish",
+     "box": [
+      174.0,
+      257.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Pale bone finish picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_pale_bone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Pale bone finish padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Yellow and black",
+     "box": [
+      261.0,
+      257.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Yellow and black picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_yellow_and_black.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Yellow and black padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Black and white dye, quartered",
+     "box": [
+      0.0,
+      341.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Black and white dye, quartered picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_black_and_white.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Black and white dye, quartered padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Verdigris copper",
+     "box": [
+      87.0,
+      341.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Verdigris copper picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_verdigris_copper.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Verdigris copper padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Patterned Damascus steel",
+     "box": [
+      174.0,
+      341.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Patterned Damascus steel picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_damascus_steel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Patterned Damascus steel padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Hammered bronze",
+     "box": [
+      261.0,
+      341.0,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Hammered bronze picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_hammered_bronze.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Hammered bronze padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Weathered stone",
+     "box": [
+      0.0,
+      424.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Weathered stone picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_weathered_stone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Weathered stone padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Galaxy dye",
+     "box": [
+      87.0,
+      424.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Galaxy dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_galaxy.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Galaxy dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Many-coloured dye",
+     "box": [
+      174.0,
+      424.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Many-coloured dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_many_coloured.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Many-coloured dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "tile look Obsidian Ember dye",
+     "box": [
+      261.0,
+      424.5,
+      79.0,
+      75.5
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "look Obsidian Ember dye picture",
+       "box": [
+        6.0,
+        6.0,
+        67.0,
+        63.5
+       ],
+       "picture": "art/cache/dye_obsidian_ember.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Obsidian Ember dye padlock",
+       "box": [
+        33.0,
+        56.0,
+        13.5,
+        13.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.5
+      }
+     ]
+    },
+    {
+     "name": "ring room under the last row",
+     "box": [
+      0.0,
+      500.0,
+      341.0,
+      7.0
+     ]
+    }
+   ],
+   "scroll": 374.0
+  }
+ ]
+}

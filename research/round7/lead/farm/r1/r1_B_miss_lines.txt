@@ -1,0 +1,52 @@
+main_menu__computer.log:176:MISS  packs_saved_computer_t150  1920x1080 px  8 controls, 14 texts, 21 checks, 16 notes, 2.19 s
+main_menu__computer.log:177:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:178:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:194:MISS  packs_early_locked_computer_t150  1920x1080 px  7 controls, 9 texts, 20 checks, 12 notes, 1.96 s
+main_menu__computer.log:195:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:196:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:208:MISS  packs_locked_row_tooltip_computer_t150  1920x1080 px  7 controls, 10 texts, 20 checks, 13 notes, 1.83 s
+main_menu__computer.log:209:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:210:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:223:MISS  packs_locked_row_tooltip_codex_computer_t150  1920x1080 px  7 controls, 10 texts, 20 checks, 13 notes, 2.16 s
+main_menu__computer.log:224:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:225:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:238:MISS  packs_second_tab_computer_t150  1920x1080 px  9 controls, 15 texts, 23 checks, 15 notes, 2.75 s
+main_menu__computer.log:239:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:240:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:255:MISS  packs_focus_wide_door_computer_t150  1920x1080 px  8 controls, 14 texts, 21 checks, 16 notes, 2.3 s
+main_menu__computer.log:256:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:257:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:273:MISS  packs_saved_unreadable_computer_t150  1920x1080 px  8 controls, 12 texts, 21 checks, 17 notes, 2.26 s
+main_menu__computer.log:274:   MISS  gap between controls, px: door STABLE / door CODEX: 10.5 (asked >= 11)
+main_menu__computer.log:275:   MISS  smallest gap between controls, px: screen: 10.5 (asked >= 11)
+main_menu__computer.log:292:MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 44 s
+main_menu__ipad.log:173:MISS  packs_saved_ipad_t150  2048x1536 px  8 controls, 15 texts, 29 checks, 15 notes, 3.7 s
+main_menu__ipad.log:174:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:175:   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:176:   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:177:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:192:MISS  packs_early_locked_ipad_t150  2048x1536 px  7 controls, 10 texts, 27 checks, 14 notes, 2.97 s
+main_menu__ipad.log:193:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:194:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:208:MISS  packs_locked_row_tooltip_ipad_t150  2048x1536 px  7 controls, 11 texts, 27 checks, 15 notes, 2.98 s
+main_menu__ipad.log:209:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:210:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:225:MISS  packs_locked_row_tooltip_codex_ipad_t150  2048x1536 px  7 controls, 11 texts, 27 checks, 15 notes, 3.05 s
+main_menu__ipad.log:226:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:227:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:242:MISS  packs_second_tab_ipad_t150  2048x1536 px  9 controls, 16 texts, 32 checks, 17 notes, 3.72 s
+main_menu__ipad.log:243:   MISS  button content clear of its rivets, pt: door STORE: left -2.2, right -2.2 (content 141.0 wide; 136.7 between the ends' art, which stops 10.7 and 10.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:244:   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:245:   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:246:   MISS  button content clear of its rivets, pt: door PACKS: left -2.5, right -2.5 (content 139.7 wide; 134.7 between the ends' art, which stops 10.7 and 10.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:263:MISS  packs_focus_wide_door_ipad_t150  2048x1536 px  8 controls, 15 texts, 29 checks, 15 notes, 3.9 s
+main_menu__ipad.log:264:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:265:   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:266:   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:267:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:282:MISS  packs_saved_unreadable_ipad_t150  2048x1536 px  8 controls, 13 texts, 29 checks, 16 notes, 3.81 s
+main_menu__ipad.log:283:   MISS  button content clear of its rivets, pt: door STORE: left -1.2, right -1.2 (content 141.0 wide; 138.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:284:   MISS  button content clear of its rivets, pt: door STABLE: left -1.2, right -1.2 (content 155.0 wide; 152.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:285:   MISS  button content clear of its rivets, pt: door CODEX: left -1.4, right -1.4 (content 146.4 wide; 143.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:286:   MISS  button content clear of its rivets, pt: door PACKS: left -1.5, right -1.5 (content 139.7 wide; 136.7 between the ends' art, which stops 9.7 and 9.7 in) (asked >= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends)
+main_menu__ipad.log:302:MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 67 s

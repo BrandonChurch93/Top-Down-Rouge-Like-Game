@@ -1,0 +1,391 @@
+== PLAN.md: 206 quoted strings, 0 not found in a quoted passage of PLAN.md
+== README.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/BALANCE-build.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/BALANCE-feel.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/BALANCE-weapons.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/BALANCE.md: 14 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-animation.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-behaviours.md: 14 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-bosses.md: 9 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-elites.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-lords.md: 7 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/ENEMIES-rosters.md: 7 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-catalogue.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-exact-rules.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-settings.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-systems.md: 18 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/GAME-PLAN-text.md: 2 quoted strings, 2 not found in a quoted passage of PLAN.md
+   NOT FOUND: When a label is all uppercase, use sentence case
+   NOT FOUND: Worth of each permanent rank
+== game-plan/LEAD-RULINGS.md: 137 quoted strings, 88 not found in a quoted passage of PLAN.md
+   NOT FOUND: Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make s
+   NOT FOUND: In general, keep segment size consistent. When all segments have equal width, a segmented control feels balanced.
+   NOT FOUND: OK, well just keep working until you're finished and let me know when that is. You're doing great!
+   NOT FOUND: No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of
+   NOT FOUND: reserve lines
+   NOT FOUND: A fusion needs both parents carried at cap; an evolved parent counts
+   NOT FOUND: any recipe that needs a consumed parent is now unavailable
+   NOT FOUND: Only if a recipe is actually closed; never merely because a parent evolved
+   NOT FOUND: frame read not yet run
+   NOT FOUND: All sides lack even length.
+   NOT FOUND: The joins failed the phone-size test.
+   NOT FOUND: the main button, which keeps its rivets
+   NOT FOUND: Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly
+   NOT FOUND: Give the element a transparent border of the same width from the start and change only the color
+   NOT FOUND: Detect the active device and swap glyphs live
+   NOT FOUND: Give glyphs their own sprite set with consistent optical size, so a round PlayStation glyph and a letter-based Xbox glyph do not change the width of the prompt 
+   NOT FOUND: Clearly display corresponding gamepad button icons next to interactive UI elements
+   NOT FOUND: keeping on-screen guide icons updated to match the reassigned inputs
+   NOT FOUND: Small points held for this stamp
+   NOT FOUND: Set a look's name at 16 pt on up to two lines
+   NOT FOUND: Part 1 against the paintings
+   NOT FOUND: Console: Font size should equal or exceed 26 px at 1080p
+   NOT FOUND: with no exception for the HUD
+   NOT FOUND: dim
+   NOT FOUND: The strip is what a choice is weighed against; the captions teach four words
+   NOT FOUND: Prioritize important content when responding to text-size changes
+   NOT FOUND: Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.
+   NOT FOUND: When a label is all uppercase, use sentence case
+   NOT FOUND: it is the same act on the same shape, pick one card of a few. One form to learn.
+   NOT FOUND: This card is the run's prize and the one moment the new weapon is shown before it is taken.
+   NOT FOUND: a card that stands alone has the screen's width free, and the weapon's picture is what the screen is for
+   NOT FOUND: a card that changes form with the Text size is two designs to build and to keep right, for no gain to the player.
+   NOT FOUND: their animation can be skipped by pressing ESC, right mouse button, or \
+   NOT FOUND: /cancel on a gamepad
+   NOT FOUND: The \
+   NOT FOUND: button now rotates in instead of appearing.
+   NOT FOUND: the prizes pop in, then DONE
+   NOT FOUND: Bosses display their name then their title below that
+   NOT FOUND: a gray bar over their Health and shields
+   NOT FOUND: Place frequently used buttons near a player's thumb, avoiding the circular regions where players expect movement and camera input to happen
+   NOT FOUND: The ideal line-break will be at a piece of punctuation like a full stop, comma or dash
+   NOT FOUND: the exact stat tags
+   NOT FOUND: It goes on the list of decisions shown to him.
+   NOT FOUND: a list that scrolls beside 400 px of empty screen.
+   NOT FOUND: The player who pauses wants the build at a glance.
+   NOT FOUND: each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)
+   NOT FOUND: Total Damage
+   NOT FOUND: Cancel buttons are typically on the leading side of a row or at the bottom of a stack
+   NOT FOUND: Confirming actions appear above dismissive actions
+   NOT FOUND: reads as a list that goes on
+   NOT FOUND: A control that shrinks when a player asks for larger text is a fault a player sees.
+   NOT FOUND: it keeps R38's first clause, directly under the title and the header's values and never in the scrolling rows, better than a place inside the gold box
+   NOT FOUND: no peer's main menu hides a main button at the default size
+   NOT FOUND: Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone
+   NOT FOUND: the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons
+   NOT FOUND: use them sparingly and not for labels of more than a few words
+   NOT FOUND: the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title
+   NOT FOUND: a rule made for a stand-in would have to be unmade the day the piece lands
+   NOT FOUND: world map UI12-1 idea A with fog
+   NOT FOUND: never a centred lock panel, a hanging plaque or a parchment speech bubble
+   NOT FOUND: On the home screen, on the Battle tab, you will see the current chapter you are facing, and you can select previously beaten Chapters to replay
+   NOT FOUND: the found row under it
+   NOT FOUND: a small round token base
+   NOT FOUND: Every boss has a unique portrait shown at the top of the Spire map
+   NOT FOUND: one active list at a time
+   NOT FOUND: Selecting a specific character tile will modify the bottom character information panel
+   NOT FOUND: When you click on a locked character, it should say below whats needed to unlock them
+   NOT FOUND: Nine mounts are a collection, and it reads as one only when all nine stand in view.
+   NOT FOUND: what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.
+   NOT FOUND: the mount turns, and a figure that changed size with its facing would be wrong.
+   NOT FOUND: the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.
+   NOT FOUND: There is no touch rectangle test on the computer
+   NOT FOUND: a button that vanishes makes the view jump and hides where the action is; a dead button with its reason beside it is the plainer pattern, and it is what the pai
+   NOT FOUND: If a PowerUp is not bought or fully upgraded, then there will be an option to buy or upgrade it
+   NOT FOUND: accompanied by explanations of why they are currently unavailable
+   NOT FOUND: where a camera hole can lie
+   NOT FOUND: don't make nonclickable items look like buttons
+   NOT FOUND: Competitors: UNKNOWN, not fetched for this; nothing here rests on them.
+   NOT FOUND: Items cut off by a fade read as 'more of the same'
+   NOT FOUND: works on any background
+   NOT FOUND: a visual indicator that more tabs are available off screen
+   NOT FOUND: include weapons, passive items, pickups, relics, and arcanas
+   NOT FOUND: on the background of a stage that they are from
+   NOT FOUND: persistently highlight the current selection
+   NOT FOUND: No painting shows an off toggle on any shape in either round
+   NOT FOUND: opens a view
+   NOT FOUND: Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)
+   NOT FOUND: while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so
+== game-plan/README.md: 7 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/SCREENS-menus.md: 4 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/SCREENS-run.md: 5 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/SPINE.md: 10 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/STORES.md: 110 quoted strings, 97 not found in a quoted passage of PLAN.md
+   NOT FOUND: Read by me
+   NOT FOUND: Read by the checker
+   NOT FOUND: STATED by players
+   NOT FOUND: No, I do not have paid developer account so I'd have to purchase one.
+   NOT FOUND: I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! 
+   NOT FOUND: I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs
+   NOT FOUND: ads are completely optional if they die they don't have to watch it.
+   NOT FOUND: I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to pot
+   NOT FOUND: after V one is finished and the showcase video has been approved in the Slack channel
+   NOT FOUND: Perplexity AI
+   NOT FOUND: Websites served in an iOS app
+   NOT FOUND: If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.
+   NOT FOUND: If you monetize on Google Play, Google displays your full address.
+   NOT FOUND: Showcase chat
+   NOT FOUND: Store chat
+   NOT FOUND: Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.
+   NOT FOUND: Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps sign
+   NOT FOUND: So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.
+   NOT FOUND: Before you can run your app on a device, you must enable USB debugging on your device.
+   NOT FOUND: macOS: No additional configuration required.
+   NOT FOUND: Windows: Install a USB driver for ADB (if applicable).
+   NOT FOUND: Apps installed using ADB won't require verification.
+   NOT FOUND: No, there are no changes to how ADB works.
+   NOT FOUND: will be in effect on March 1, 2027
+   NOT FOUND: Android blocks such installs until the user opts into allowing the installation of apps from other sources.
+   NOT FOUND: There is a one-time, one-day wait
+   NOT FOUND: Don't include any hidden, dormant, or undocumented features in your app; your app's functionality should be clear to end users and App Review.
+   NOT FOUND: not on offer
+   NOT FOUND: both baselines
+   NOT FOUND: This selection determines the verifications you're required to complete, and cannot be changed later.
+   NOT FOUND: merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.
+   NOT FOUND: if your app is paid or if you have in-app purchases or subscriptions
+   NOT FOUND: Advertising will be counted as monetisation too
+   NOT FOUND: ad-sponsored apps
+   NOT FOUND: may consider
+   NOT FOUND: Google cannot evaluate your business activities or provide legal determinations of your trader status.
+   NOT FOUND: Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.
+   NOT FOUND: Creating a new target account requires a US$25 registration fee.
+   NOT FOUND: Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.
+   NOT FOUND: Test groups (open, closed, internal test, and internal sharing) do not transfer between accounts.
+   NOT FOUND: After transferring your apps, update all ad SDK integrations in your APK files to make sure ad traffic attributes correctly to the target account.
+   NOT FOUND: support can refund the registration fee for the original account
+   NOT FOUND: support reviews and responds to transfer requests within two business days
+   NOT FOUND: To monetize apps on Google Play, you must create a merchant account.
+   NOT FOUND: paid apps or in-app purchases
+   NOT FOUND: acting for purposes relating to their trade, business, craft or profession
+   NOT FOUND: Annual report ... No fee
+   NOT FOUND: Use this tool to get an EIN directly from the IRS in minutes for free.
+   NOT FOUND: If you are creating a corporation or LLC, form your entity through the secretary of state before you apply for an EIN.
+   NOT FOUND: Consider consulting a legal or tax professional.
+   NOT FOUND: Expediting your D-U-N-S Number creation process will not shorten this waiting period.
+   NOT FOUND: As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains all ownership rights in Input and (ii) owns all Output.
+   NOT FOUND: Images generated through our service by users in Free and individual Pro and Max plans are for personal, non-commercial use only.
+   NOT FOUND: Users on Enterprise Pro and Enterprise Max plans can use images generated with Perplexity for commercial purposes.
+   NOT FOUND: you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.
+   NOT FOUND: Google Play doesn't mandate the use of these features.
+   NOT FOUND: macOS Tahoe 26.6 or later
+   NOT FOUND: You need to configure your first Xcode Cloud workflow in Xcode.
+   NOT FOUND: must lead to actual contact information (legal address, email address, telephone number), as may be required by local law
+   NOT FOUND: If your app's user interface is consistent across multiple device sizes and localizations, you only need to provide screenshots for the highest required resolut
+   NOT FOUND: 2752 x 2064 pixels (landscape)
+   NOT FOUND: Screenshots should match your game's primary supported orientation.
+   NOT FOUND: or both
+   NOT FOUND: Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).
+   NOT FOUND: Depending on the orientation of your screenshots, the first one to three images will appear in search results when no app preview is available
+   NOT FOUND: Highly recommended
+   NOT FOUND: To be eligible for recommendations in formats that use screenshots, the following guidelines are a requirement
+   NOT FOUND: at least three 16:9 landscape screenshots (minimum 1920x1080px) or three 9:16 portrait screenshots (minimum 1080x1920px)
+   NOT FOUND: Use a 16:9 aspect ratio for landscape
+   NOT FOUND: for any app using the iOS 27.1 SDK or later
+   NOT FOUND: is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily dir
+   NOT FOUND: in our sole discretion
+   NOT FOUND: For personal or hobby projects that aren't business-critical.
+   NOT FOUND: The first store release adds the optional ad.
+   NOT FOUND: typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours
+   NOT FOUND: Review usually takes seven days or less, but can occasionally take longer.
+   NOT FOUND: review times of up to seven days or longer in exceptional cases
+   NOT FOUND: Reviews typically take 2-3 days, but in some cases we may require more time
+   NOT FOUND: You can fix the issue and resubmit, or you can submit an appeal.
+   NOT FOUND: App rejected
+   NOT FOUND: Your app should include features, content, and UI that elevate it beyond a repackaged website.
+   NOT FOUND: Apps should be self-contained in their bundles
+   NOT FOUND: Don't include any hidden, dormant, or undocumented features in your app
+   NOT FOUND: Don't simply copy the latest popular app on the App Store
+   NOT FOUND: Don't submit apps that are indistinguishable from what's already widely available.
+   NOT FOUND: owns or has licensed the intellectual property
+   NOT FOUND: It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch a
+   NOT FOUND: picture first
+   NOT FOUND: When your earnings reach the verification threshold, you are required to: Verify your identity. Verify your address.
+   NOT FOUND: Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment 
+   NOT FOUND: Cloud backup and restore can be performed using a single device
+   NOT FOUND: To express a preferred minimum size of your scene's content, use `UISceneSizeRestrictions`.
+   NOT FOUND: The `UISceneSizeRestrictions` object does not prohibit other resizing behavior like rotation.
+   NOT FOUND: nothing paid sells gold, strength or a shortcut
+   NOT FOUND: read by me
+   NOT FOUND: will be in effect
+   NOT FOUND: no ads
+== game-plan/boss-cards/LA1-borderland-keep.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA2-blackwood-weald.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA3-blighted-mire.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA4-scorched-wastes.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA5-frostpeak-pass.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA6-ashen-citadel.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA7-gloaming-glade.md: 2 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/boss-cards/LA8-dawnreach-terrace.md: 1 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR487.md: 50 quoted strings, 43 not found in a quoted passage of PLAN.md
+   NOT FOUND: every LR223 and LR240 number is multiplied by 1.40
+   NOT FOUND: drawn darkened
+   NOT FOUND: black 60% with 3 pt blur
+   NOT FOUND: black at 60% with a blur of 3 pt
+   NOT FOUND: secondary (iron) button 52 pt high; tab 52 pt high
+   NOT FOUND: a tab is 52 pt high on every touch shape
+   NOT FOUND: under 12 pt the face is Noto Sans
+   NOT FOUND: under the third
+   NOT FOUND: Set a look's name at 16 pt on up to two lines ... text does not shrink to a cell
+   NOT FOUND: A screen that offers a choice (level up, chest, a prompt) shows every choice without scrolling at every text size on every shape. To make room the layout gives 
+   NOT FOUND: A name inside a title keeps its own case
+   NOT FOUND: on one or two lines inside the 52 pt tab
+   NOT FOUND: rows differ by one step at most
+   NOT FOUND: fourth list point 14 (a)
+   NOT FOUND: up to 72
+   NOT FOUND: no panel of its own
+   NOT FOUND: this size or more
+   NOT FOUND: dim
+   NOT FOUND: The writer names the most rows its view allows
+   NOT FOUND: Use visible helper copy
+   NOT FOUND: cell 56 pt against touch 62
+   NOT FOUND: Changed by
+   NOT FOUND: Reads
+   NOT FOUND: Completes
+   NOT FOUND: a group keeps its icons while the words step
+   NOT FOUND: the cap to the seat first, then the word down to 0.72, the icons off only after that
+   NOT FOUND: but for a hand that takes the last step of LR493 (P2C-56 (e))
+   NOT FOUND: (LR488 (6): 26 px)
+   NOT FOUND: 11 pt
+   NOT FOUND: spare padding down to 8 pt
+   NOT FOUND: spare padding down to the frame's band plus 2 pt, never under 8 pt
+   NOT FOUND: one step or less
+   NOT FOUND: beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen
+   NOT FOUND: that way… our agent isn't just guessing.
+   NOT FOUND: Console: Font size should equal or exceed 26 px at 1080p
+   NOT FOUND: No banner plate anywhere: titles are gold words on the panel, seal lapping the top edge 17 to 27 pt
+   NOT FOUND: Characters that are locked have their selection icon entirely colored blue-gray
+   NOT FOUND: Reroll, Banish and Hold use charges. Skip is free.
+   NOT FOUND: this spends a charge
+   NOT FOUND: are the computer layout shrunk to 393 pt of height
+   NOT FOUND: Prioritize important content when responding to text-size changes
+   NOT FOUND: Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.
+   NOT FOUND: No painted pill has round ends
+== game-plan/rulings/LR489.md: 20 quoted strings, 16 not found in a quoted passage of PLAN.md
+   NOT FOUND: dim
+   NOT FOUND: break
+   NOT FOUND: sentence
+   NOT FOUND: own_words
+   NOT FOUND: Equal widths come first where that costs one step or less
+   NOT FOUND: fade
+   NOT FOUND: clip
+   NOT FOUND: Cancel (gold default) and Restart (muted warning)
+   NOT FOUND: Main and Upgrades do not throw away an unseen earned reveal or ending. Main shows View victory for an unfinished presentation
+   NOT FOUND: stacked single column + 2x2 button grid
+   NOT FOUND: Every boss has a unique portrait shown at the top of the Spire map
+   NOT FOUND: Selecting a specific character tile will modify the bottom character information panel
+   NOT FOUND: Items cut off by a fade read as 'more of the same'
+   NOT FOUND: works on any background
+   NOT FOUND: a visual indicator that more tabs are available off screen
+   NOT FOUND: to become fully visible on screen
+== game-plan/rulings/LR490.md: 15 quoted strings, 15 not found in a quoted passage of PLAN.md
+   NOT FOUND: where a bright floor hides
+   NOT FOUND: ticks, stripes
+   NOT FOUND: where it was
+   NOT FOUND: no invented run value
+   NOT FOUND: when one is attached
+   NOT FOUND: the longest value it can take
+   NOT FOUND: Charges left of a card tool: Reroll, Banish, Hold (`starting_rerolls` and `extra_reroll_charges`, `starting_banishes`, `starting_holds`; 2 at most today). One d
+   NOT FOUND: Skip's experience: `skip_xp_share` of the level's cost, 2,551 at run level 199; four digits hold to about run level 400.
+   NOT FOUND: Cancel buttons are typically on the leading side of a row or at the bottom of a stack
+   NOT FOUND: Confirming actions appear above dismissive actions
+   NOT FOUND: the strengths are set by look, on the board, and stay settings
+   NOT FOUND: the ends are rounded
+   NOT FOUND: Align dashes to corners and path ends, adjusting lengths to fit: This makes the dashes at the corners and ends of the paths consistent and predictable
+   NOT FOUND: the save format changed, so older runs cannot be continued. Achievements are kept.
+   NOT FOUND: current games will not be compatible with the new Update 1.3.0. This does not affect unlocks or game progress.
+== game-plan/rulings/LR491.md: 1 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR511.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR512.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR513.md: 93 quoted strings, 80 not found in a quoted passage of PLAN.md
+   NOT FOUND: pretty much all the content we've come up with up to this point should probably be free and included
+   NOT FOUND: an extra try
+   NOT FOUND: needs to be Crazy stuff! That we can plan later
+   NOT FOUND: ads just don't ever randomly happen. They're a choice
+   NOT FOUND: You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad
+   NOT FOUND: after V one is finished and the showcase video has been approved in the Slack channel
+   NOT FOUND: holding the signing keys
+   NOT FOUND: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine
+   NOT FOUND: Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.
+   NOT FOUND: Android blocks such installs until the user opts into allowing the installation of apps from other sources.
+   NOT FOUND: There is a one-time, one-day wait
+   NOT FOUND: both baselines
+   NOT FOUND: The first store release adds the optional ad
+   NOT FOUND: not on offer
+   NOT FOUND: if you die to get like an extra try
+   NOT FOUND: the choice to potentially use an item to continue the run ... or you could watch an ad
+   NOT FOUND: up to 5 business days
+   NOT FOUND: an Apple Account with two-factor authentication turned on
+   NOT FOUND: Expediting your D-U-N-S Number creation process will not shorten this waiting period.
+   NOT FOUND: Xcode Cloud must first be set up from Xcode
+   NOT FOUND: The window rule (the next ruling)
+   NOT FOUND: Highly recommended
+   NOT FOUND: to be eligible for recommendations
+   NOT FOUND: 2752 x 2064 pixels (landscape)
+   NOT FOUND: Use a 16:9 aspect ratio for landscape
+   NOT FOUND: Which direction is the game's primary one is not ruled
+   NOT FOUND: For personal or hobby projects that aren't business-critical
+   NOT FOUND: is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily dir
+   NOT FOUND: For the pack brainstorm
+   NOT FOUND: are edited
+   NOT FOUND: Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.
+   NOT FOUND: Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).
+   NOT FOUND: Nothing paid sells gold, strength or a shortcut
+   NOT FOUND: If you monetize on Google Play, Google displays your full address.
+   NOT FOUND: Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.
+   NOT FOUND: Whether the store release belongs to this project or to a later one is open.
+   NOT FOUND: Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps sign
+   NOT FOUND: So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.
+   NOT FOUND: Before you can run your app on a device, you must enable USB debugging on your device.
+   NOT FOUND: macOS: No additional configuration required.
+   NOT FOUND: Windows: Install a USB driver for ADB (if applicable).
+   NOT FOUND: Apps installed using ADB won't require verification.
+   NOT FOUND: No, there are no changes to how ADB works.
+   NOT FOUND: will be in effect on March 1, 2027
+   NOT FOUND: macOS Tahoe 26.6 or later
+   NOT FOUND: the mobile version was absolutely unplayable
+   NOT FOUND: Your app must be published
+   NOT FOUND: During the review, apps may experience limited ad serving. Reviews typically take 2-3 days
+   NOT FOUND: Don't include any hidden, dormant, or undocumented features
+   NOT FOUND: Contains ads
+   NOT FOUND: between about 10:25 and 10:29 AM MT
+   NOT FOUND: started 11:35 AM MT
+   NOT FOUND: games must secure an approval number
+   NOT FOUND: be licensed
+   NOT FOUND: half health
+   NOT FOUND: Survivor.io shows both
+   NOT FOUND: Survivor.io shows ad and paid choices together
+   NOT FOUND: It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch a
+   NOT FOUND: ads are completely optional if they die they don't have to watch it
+   NOT FOUND: They're a choice
+   NOT FOUND: cannot be changed later
+   NOT FOUND: ad-sponsored apps
+   NOT FOUND: Perplexity AI
+   NOT FOUND: Customer (i) retains all ownership rights in Input and (ii) owns all Output
+   NOT FOUND: should be submitted by the person or legal entity that owns or has licensed the intellectual property
+   NOT FOUND: Content created outside of a paid subscription (before or after) cannot be used commercially
+   NOT FOUND: Dungeons of DUSK
+   NOT FOUND: Screenshots should match your game's primary supported orientation.
+   NOT FOUND: or both
+   NOT FOUND: Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).
+   NOT FOUND: even if your app doesn't access personal or sensitive user data
+   NOT FOUND: For questions about your compliance obligations, consult your legal counsel.
+   NOT FOUND: Google Play doesn't mandate the use of these features.
+   NOT FOUND: merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.
+   NOT FOUND: If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.
+   NOT FOUND: This selection determines the verifications you're required to complete, and cannot be changed later.
+   NOT FOUND: Creating a new target account requires a US$25 registration fee.
+   NOT FOUND: Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.
+   NOT FOUND: To monetize apps on Google Play, you must create a merchant account.
+   NOT FOUND: paid apps or in-app purchases
+== game-plan/rulings/LR514.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== game-plan/rulings/LR515.md: 3 quoted strings, 3 not found in a quoted passage of PLAN.md
+   NOT FOUND: preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing
+   NOT FOUND: MEASURED by (f) as laid, on each family's reference window times s: no hit side under 44 pt. Upright phone 48.0 at 1.0, 0.916, 0.871, 0.836. Sideways phone 48.0
+   NOT FOUND: MEASURED by me (touch_p2c141.py, on the live layouts as they stood at 1:06 PM MT, by the hit rule as P2C-141 (f) lays it, a list's window being no stop), no hit
+== references/ROUND6-ENTRIES.NOTE.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== references/ROUND6-marks.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== references/ROUND6-plates.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== references/ROUND6-screens-run.md: 0 quoted strings, 0 not found in a quoted passage of PLAN.md
+== references/SHEETS-PLAN.md: 88 quoted strings, 2 not found in a quoted passage of PLAN.md
+   NOT FOUND: Keep the effect crisp, small and local
+   NOT FOUND: nothing fills the picture with glow, smoke or flame

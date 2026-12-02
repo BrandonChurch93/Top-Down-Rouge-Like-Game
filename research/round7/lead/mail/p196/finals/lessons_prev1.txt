@@ -1,0 +1,7 @@
+Lessons layout writer, 8:15 AM MT, Wed Dec 2 (clock read).
+FINAL. `RULES.md`: found_banner c87cde78c3bf2bc17b2b40c4f1e948d2, land_rules 6fe541529addaf0a0956ae8722d584f0, teach_captions ebad353b0d435decf75efdc176762780. `close/row.md` 8e76e3e00beb1100cbcad4cfc622c5a0, `close/edits.json` 10735e5968c06349ffb799277082ceb3 (unchanged, check exit 0), `close/READING.md` d8d89e0a24bfa77033cc69bc7a2d5203. Known items: found_banner 1, land_rules 7, teach_captions 6. Total 14.
+Ugly parts:
+1. One line is new, added by him without the lead's order: teach_captions line 6, the Level up's words drawn on 22 of his pictures (Longbow's words, Banish's helper, the mount's line `Frost` / `Breath.`). The table lists them under his module. Its cure points to the table and to the Level up writer's lines. It cites (e) (28).
+2. The table (as it stood at 8:14 AM MT, md5 47accff5...) lays other lines than his computed cures in nine of the ten sentence lines. He left the cures as the lead took them at 7:28 and wrote the table's lines beside them under ruling 25, 25, 45, with the lead's words `the build goes by it`.
+3. Line 223 by the lead's (a); the 4 pt over the tools at 150% now has no cure of his and goes with the Level up writer's cells.
+Line 225 by the lead's (b). No line rested on the old words. Nothing built or drawn; modules at the snapshot's md5s.

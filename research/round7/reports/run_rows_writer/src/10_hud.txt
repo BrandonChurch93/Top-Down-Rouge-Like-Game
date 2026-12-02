@@ -1,0 +1,90 @@
+@@ LR334
+@P
+Which the composed HUD follows: the px tables of Screen 3 or LR-U5
+@R
+The composed HUD follows LR-U5 and its layout file; the px tables of Screen 3 are superseded. (LR-U5 is the screens drafter's number for the row on the safe box of every touch shape; it stands in this file as LR302.) As drafted: LR-U5 and the layout file. The upright Pause button stands at x 329 to 377, y 60 to 108 pt, and the upright HUD rows are laid down from y 60. The px tables of Screen 3 are older; the ruling is later.
+Owed: [[R]]'s stale lines (the px tables of Screen 3) are struck or amended to this ruling. The HUD is a part not yet in the layout library (`research/round7/compose/dk/hud.py`).
+@W
+{OPEN:1}
+{DRAFT} STATED [[RUL3]] line 69: `the Pause, Gold and Kill boxes are superseded by LR-U5, and the HUD layout files are the layout of record once composed (LR231, LR236)`. STATED [[D]] line 86: `x 329 to 377, y 60 to 108 pt` and `The upright HUD rows are laid down from y 60` (also the screens drafter's rows, [[U]] line 5). In the draft's list of plan lines that disagree: the px tables of Screen 3 against LR-U5, settled by F6 of the third file of rulings, which is later.
+{NOCOMP}
+{END}
+
+@@ LR335
+@P
+Where the count of level-ups waiting, `+{n}`, stands
+@R
+The count of level-ups waiting, `+{n}` (`run.hud.levelups_waiting`, [[T]] line 102), stands directly after the level word on the HUD's experience bar, on every shape, and shows only when one or more wait. The hand keeps its own `{from} of {to}` (`run.card.queue`, line 127).
+@W
+{OPEN:2} {LEADLINES}
+Why at the level word: the count is of levels, and beside the level it reads as `two more levels wait`; at the bar's far end it would read as an amount of experience.
+{DRAFT} STATED [[SY]] line 236: `Several level-ups at once queue; the HUD bar shows the count waiting.` [[T]] line 100 gives the words `+{n}` and the room 40/11/1. So it is on the HUD's experience bar. UNKNOWN in the draft: which end of the bar on each shape.
+The ruling's words on practice: the baseline shows no count, the peers that hold picks back all show one, and it tells the player the chain will end.
+{PRAC:5}
+Vampire Survivors: STATED, queued level-ups play one after another with no way out, and no count is mentioned ([Steam discussions, Vampire Survivors, level-ups pending](https://steamcommunity.com/app/1794680/discussions/0/6169410450160729416/)); MEASURED, picture `Level_up_screen.jpg`: no queue count on the level-up screen ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)).
+Survivor.io: UNKNOWN, as are HoloCure and Deep Rock Galactic: Survivor.
+Brotato: MEASURED, patch notes: `Added a Chest/Upgrade counter (icons merge when you reach crate or level-up milestones in a wave)` ([Brotato Wiki, Patch 1.1.2.0](https://brotato.wiki.spellsandguns.com/Patch_1.1.2.0)); STATED, the icons sit on the right of the HUD during the wave, one for every level gained or crate collected ([Reddit, r/brotato, the egg icon with a green arrow](https://www.reddit.com/r/brotato/comments/1hour0b/whats_this_egg_icon_with_green_arrow_on_the_right/)); Brotato holds the picks to the end of the wave ([Brotato Wiki, Waves](https://brotato.wiki.spellsandguns.com/Waves)).
+Soulstone Survivors: STATED, with `Auto level up` unticked the level-ups are shown in a square and the choice window does not open each time ([Steam discussions, Soulstone Survivors](https://steamcommunity.com/app/2066020/discussions/0/598539991660065231/)).
+Halls of Torment: MEASURED, patch notes: a `Manual Trait Selection` option, so that level-up screens are opened by hand ([SteamDB, Halls of Torment patch notes](https://steamdb.info/patchnotes/20367126/)).
+The reader's own lean puts the count elsewhere: a small count on the level-up hand near its title when more than one waits. How sure, by the reader: fair; the Vampire Survivors evidence is absence in one picture and one thread.
+{END}
+
+@@ LR336
+@P
+Which run screens are shown at Text size 125% and 150%
+@R
+No HUD picture is owed at Text size 125% or 150%: the HUD's numerals do not grow, and the captions that do are checked by the tool. As drafted: the compose tool runs every layout at 1.25 and 1.5 on all four shapes. Pictures at 150% are kept for the upright and the sideways phone of the level-up hand, the chest summary, Pause, one Settings group, the Store and one prompt. The HUD numerals do not grow; the land-rule lines and `run.boss.escaped` are captions and do grow. So no 125% or 150% picture of the HUD is owed; the tool checks the captions.
+@W
+{OPEN:3}
+{DRAFT} STATED [[RUL3]] line 57: `the compose tool runs every layout at 1.25 and 1.5 on all four shapes` and `Pictures at 150% are kept for the upright and the sideways phone of the level-up hand, the chest summary, Pause, one Settings group, the Store and one prompt`. The HUD numerals do not grow ([[RUL3]] line 54). The land-rule lines and `run.boss.escaped` are captions and do grow ([[RUL4]] line 75).
+{NOCOMP}
+{END}
+
+@@ LR337
+@P
+A key cap or a controller cap on the live HUD
+@R
+No key cap and no controller cap on the live HUD, on any device. The Pause button is drawn on every device.
+@W
+{OPEN:4}
+Why: practice R4 (glyphs stand on tools, skips, Pause's own rows and prompts, not on the live field), and the HUD's clear zones are already full.
+{DRAFT} [[S]] line 211 maps Pause to `Esc` or `P` and to the controller; line 54 is the setting for controller glyph labels; STATED [[K]] line 64: `On the computer the key legend names the key`. UNKNOWN in the draft: no plan line places a cap on the HUD. The layout library's README has `cap` and `legend`, not yet proved by a render ([[DK]] line 252).
+{PRAC:4}
+Vampire Survivors: MEASURED, picture `Mad_Forest_gameplay.jpg`: the live HUD shows the XP bar, level, timer, kills, gold, item icons and a pause icon; no key caps or glyphs ([Vampire Survivors Wiki, Stages](https://vampire.survivors.wiki/w/Stages)). MEASURED, picture `Level_up_screen.jpg` (keyboard and mouse capture): the REROLL, SKIP and BANISH buttons carry no key cap or glyph ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)). MEASURED, picture `Milky_Way_Map_in_use.jpg`: the Pause buttons carry no glyphs ([Vampire Survivors Wiki, Milky Way Map](https://vampire.survivors.wiki/w/Milky_Way_Map)). UNKNOWN: Vampire Survivors with a controller connected.
+Survivor.io: MEASURED, App Store screenshots (touch): the Skill Selection screen and the HUD show no key caps or glyphs ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)).
+Halls of Torment: MEASURED, patch notes: `When a PS5 controller is connected, button prompts will swap to match the PS5.` ([SteamDB, Halls of Torment patch notes](https://steamdb.info/patchnotes/20367126/)).
+Brotato: MEASURED, patch notes: `Added button shortcuts to lock or ban an item in the shop, reroll in shop, reroll or ban a crate and reroll upgrades` and `Made controller button icons responsive in the co-op upgrade screen.` ([Brotato Wiki, Patch 1.1.2.0](https://brotato.wiki.spellsandguns.com/Patch_1.1.2.0)).
+Guidance: MEASURED, [Apple, Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls): `Be sure to use the connected controller's labeling scheme when referring to controls`. MEASURED, [Xbox Accessibility Guideline 107](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107): a remapped control is labelled correctly across hints, tips, tutorials and controller maps. MEASURED, [Game Accessibility Guidelines, full list](https://gameaccessibilityguidelines.com/full-list/): `Indicate / allow reminder of controls during gameplay`.
+UNKNOWN: any peer showing glyphs on touch; no guidance asks for it.
+The reader's lean: glyphs or key caps wherever a button has a shortcut (the level-up tools, the chest skip, Pause and prompts); the live HUD kept clean; the set swapped to the device that sent the last input; none on touch. How sure, by the reader: fair.
+{END}
+
+@@ LR338
+@P
+The touch stick: the fixed place, the small and large sizes, and what shows before the first touch
+@R
+Default `floating`: nothing is drawn until the first touch, and the ring appears where the thumb lands. `fixed`: the ring is drawn at rest. Its centre stands 103 pt inside the design box's bottom edge (16 pt of margin under the largest ring, 174 pt across), in the middle of the width on the upright phone, and 103 pt inside the design box's left edge on the sideways phone and the iPad. The centre does not move when the size changes. No left or right setting is added. `build check`: the place is tried in the hand before it is final.
+Owed: pictures of the HUD with the fixed ring at its small and large sizes on the upright and the sideways phone. The fixed stick ring is a part not yet in the layout library.
+@W
+{OPEN:5}
+Why floating by default: practice R11, both baselines, Archero and [Apple, Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls). Why no left or right setting: the floating stick is the answer for a player who wants another place, and on the wide shapes the left thumb steers for every player as on a controller.
+{DRAFT} The sizes are in the plan: STATED [[K]] line 91: `Diameters 116, 145 and 174 pt`; the knob, line 92: `40% of the ring's diameter (46, 58 and 70 pt)`. STATED [[BF]] line 253: "`touch_stick_mode = floating` (options: `floating`, `fixed`)"; the zone, line 254: "`touch_stick_zone_pct = 40`". UNKNOWN in the draft: where a fixed stick stands in the lower 40%, and whether it shows before the first touch. STATED [[K]] line 94: "How strong it should be and how it moves is a `build check`."
+{PRAC:11}
+Vampire Survivors: MEASURED, picture `Options_Gameplay.png` and the wiki's list: a `Touch screen control stick` tick box and `Joystick Type` with two choices, `Legacy` and `Default` ([Vampire Survivors Wiki, Options](https://vampire.survivors.wiki/w/Options)). STATED, `Default` lets the stick be used on both sides of the screen and not the left alone; a player asks for a stick that follows the finger ([Reddit, r/VampireSurvivors, mobile joystick options](https://www.reddit.com/r/VampireSurvivors/comments/11yqdku/mobile_joystick_options/)). STATED, the drawn stick can be turned off, because it sometimes hides the view round the character ([Android Police, Vampire Survivors guide](https://www.androidpolice.com/vampire-survivors-guide/)). MEASURED, store text: `The simple, one-finger gameplay` ([App Store, Vampire Survivors](https://apps.apple.com/us/app/vampire-survivors/id6444525702)).
+Survivor.io: STATED, a `show joystick` toggle in settings that turns off the picture only ([Reddit, r/Survivorio, the controls](https://www.reddit.com/r/Survivorio/comments/1592ki5/is_there_a_workaround_for_the_shite_controls/)). Store text: `Clear the map with one-hand controls!` ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)). UNKNOWN: whether its stick is drawn before the first touch; whether either baseline offers a truly fixed stick.
+Archero: STATED, movement can be controlled from anywhere on the screen ([Reddit, r/Archero, movement from anywhere](https://www.reddit.com/r/Archero/comments/c3bl9d/psa_you_can_control_movement_from_anywhere_on_the/)); no setting to lock it in place (a search excerpt, [Reddit, r/Archero, locking the joystick](https://www.reddit.com/r/Archero/comments/buy2j4/locking_the_joystick/)).
+Dead Cells on phones: MEASURED, store text: `Custom controls & More touch controls options available: Change the buttons' position and size to your liking` ([App Store, Dead Cells](https://apps.apple.com/us/app/dead-cells/id1389752090)).
+Apple: MEASURED, on the Game controls page named above: `For movement control, opt to show a virtual thumbstick wherever the player lands their thumb instead of a static thumbstick position.` and `consider hiding movement controls until a player touches the screen to reduce the amount of UI overlapping your game content.`
+The reader's lean: a floating stick that appears where the thumb lands, hidden until the first touch; one setting to hide the stick's picture (both baselines have it); a fixed place is a nice extra, not baseline. How sure, by the reader: strong.
+{END}
+
+@@ LR339
+@P
+Whether the view size (the zoom) is still open
+@R
+The view size is picked. Brandon, about 12:24 PM MT, Nov 29, 2026: "Pick the Recommended view size for the Round 5 run screens". That is 324 square L (STATED in the Round 5 README, [[R5]] line 16, and in [[BF]]). [[R]]'s line that still calls the zoom open is stale and is struck; this row is the record of the pick.
+@W
+{OPEN:6}
+{DRAFT} STATED [[R5]] line 16: "View size: PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words: "Pick the Recommended view size for the Round 5 run screens""; [[BF]] line 41 holds `324`, the number in the balance file. It disagrees with [[R]] line 1330, `before locking final bulk redraw zoom`; the README line is later. MEASURED by the run list builder (a search of [[L]] for 324, no hit): no row recorded the pick before this one. The draft's answer: compose at 324 square L.
+{NOCOMP}
+The pick is Brandon's and not the lead's. The reading of it as 324 square L, and the striking of the stale line: PROPOSAL of Project Planner.

@@ -1,0 +1,9 @@
+FROM /root/lessons_layout_writer, received 8:40 AM MT, Wed Dec 2. As received.
+
+Lessons layout writer, 8:40 AM MT, Wed Dec 2 (clock read).
+FINAL. Changed md5s. `RULES.md`: found_banner cf8aead71f16c8ea1d9be07311af5f2e, land_rules 61a306ba51d27f74121cbef13d54a915, teach_captions 0ba3954eb6ce39fd4ece5ea70a289eac. `close/row.md` a1313b24ccdeff28f6dfd2f83769ad37, `close/READING.md` 5173a7920ab4de5e010c202063712745. `close/edits.json` unchanged (10735e59..., check exit 0). Known items stay 14 (1, 7, 6).
+Read against the final table (md5 cac3bced..., 667 lines, MEASURED by me): `land_rules` 26 rows, `teach_captions` 45.
+1. The one cure that changed its lines: teach_captions line 6 (the Level up's words on my pictures) now quotes `Shoots the nearest` / `foe and pierces one.` / `Chills.` and `Remove an item` / `for this run.` / `You still choose.`
+2. The final table lays the lines of all ten of my sentence cures, word for word. No lesson's or land's cure changed. What I wrote under rulings 25, 25 and 45 (other lines in nine of ten) is struck and brought level, and so is the quote in line 223.
+3. The three `name first` rows are the chest's stat at its longest value on the iPad's chest summary. No picture draws that value (the iPad at 100% shows `Projectile speed +7%` on one line, seen by me), so I added no known line.
+Nothing built or drawn; modules at the snapshot's md5s.

@@ -1,0 +1,235 @@
+# ref	screen	element	role	plate_h_px	plate_w_px	cap_px	err_px	crop	note
+UI62	Victory	VICTORY title (panel head, no separate plate)	banner	-	-	68	2	UI62_victory_word, UI62_victory_seal	seal 124 px high (57.2 pt), laps 44.5 px (20.5 pt) over the panel's top edge; word 509 px wide (234.8 pt); no divider under the word: a red pennant on a gold rod stands under it; the word sits inside the results panel (770 px = 355 pt wide, 1738 px = 802 pt high)
+UI62	Victory	NEXT LEVEL	main	104	677	42.5	3/1.5	UI62_nextlevel_upgrades	gold, glow left out; rim line centres 1298.5 and 1400.5 (102), outer metal about 104 +-3; word 379 px wide
+UI62	Victory	UPGRADES	second	111.5	687.5	45	1.5	UI62_nextlevel_upgrades, UI62_upgrades_retry	iron
+UI62	Victory	RETRY	second	111.5	687.5	46	1.5	UI62_upgrades_retry	iron; width taken as UPGRADES (same edges seen on the crop)
+UI62	Victory	MAIN MENU	second	104	687.5	42	1.5	UI62_retry_mainmenu	iron; this plate is painted 7 px lower than the two above
+UI62	Victory	gap NEXT LEVEL to UPGRADES	gap	18.5	-	-	3	UI62_nextlevel_upgrades	stacked buttons
+UI62	Victory	gap UPGRADES to RETRY	gap	15.5	-	-	2	UI62_upgrades_retry	stacked buttons
+UI62	Victory	gap RETRY to MAIN MENU	gap	14	-	-	2	UI62_retry_mainmenu	stacked buttons
+UI62	Victory	stat plate TIME / KILLS / LEVEL	badge	107	229.5	20	1.5/1	UI62_statplates_goldstrip	three iron plates 229.5, 230, 218 px wide, 9 px apart; icon left, a gold divider, label over value; label capitals 20 px
+UI62	Victory	stat values 10:00 / 3,846 / 27	value	-	-	26	1	UI62_statplates_goldstrip	digit height
+UI62	Victory	GOLD	section head	80.5	627	37.5	1.5	UI62_statplates_goldstrip	a gold strip with two rivets, dark ink; the strongest head on the screen
+UI62	Victory	Damage by weapon	section head	53.5	451	24	1	UI62_damagepill_row1	iron pill with two rivets, cream word, mixed case
+UI62	Victory	gold lines (Collected, Survival bonus...)	line	-	-	21	1.5	UI62_goldlines_total	cream on dark; line pitch 38 px (17.5 pt); coin icon on each line
+UI62	Victory	gold line values 75 / 150	value	-	-	22.5	1	UI62_goldlines_total	digit height
+UI62	Victory	Total gold	panel title	-	-	31	2	UI62_goldlines_total	gold, glow; a rule with a star above it; value 1,250 same height
+UI62	Victory	damage row (Longbow)	name	61	677	23	1/3	UI62_damagepill_row1	row plate 61 px at the gold rim of the top row, pitch about 57 px; picture left, divider, name, value right
+UI62	Victory	damage row value 38,077	value	-	-	25	1	UI62_damagepill_row1	digit height
+UI62	Victory	panel edge to screen edge	gap	40	-	-	1.5	UI62_statplates_goldstrip	left 40, right 41.5, bottom 34 px
+UI62	Victory	panel edge to NEXT LEVEL	gap	47	-	-	2	UI62_nextlevel_upgrades	outer panel edge 40 to plate edge 87; iron buttons 42.5
+d_up	Defeat (R5, 794x1981: longer than the screen, 980 pt at the width's scale)	DEFEAT title (panel head, no separate plate)	banner	-	-	60	2	dup_defeat_banner	seal 127 px high (62.9 pt), laps 38 px (18.8 pt) over the panel's top edge; a divider (rule with a star) stands under the word; panel 726 px wide (359 pt)
+d_up	Defeat	RETRY	main	96	606	43	2/4/1	dup_retry_upgrades	gold, glow left out; width read on the crop only (+-4)
+d_up	Defeat	UPGRADES	second	94	609	30	3/4/1	dup_retry_upgrades	iron; carries a helper line inside the plate
+d_up	Defeat	Your gold can buy MIGHT. (inside UPGRADES)	line	-	-	17	1	dup_retry_upgrades	helper line inside the button, cream
+d_up	Defeat	MAIN MENU	second	72	609	29	2/4/1	dup_mainmenu	iron, lower plate than the other two
+d_up	Defeat	gap RETRY to UPGRADES	gap	11	-	-	3	dup_retry_upgrades	
+d_up	Defeat	gap UPGRADES to MAIN MENU	gap	13	-	-	3	dup_retry_upgrades, dup_mainmenu	
+d_up	Defeat	stat row TIME / KILLS / LEVEL	badge	70	633	24	2/4/1	dup_statrows	three full-width iron rows stacked, pitch 77 px; icon, divider, label left, value right
+d_up	Defeat	stat values 06:39 / 19	value	-	-	26	1	dup_statrows	
+d_up	Defeat	GOLD	section head	71	386	30	2/3/1.5	dup_goldpill_lines	dark iron pill, gold rim, coin icon left of the word, word in gold
+d_up	Defeat	Damage by weapon	section head	51	405	21	2/3/1	dup_total_damagepill	iron pill with two rivets on the top edge of a framed group, cream, mixed case
+d_up	Defeat	gold lines (Gold kept...)	line	-	-	21	1	dup_goldpill_lines	cream; Gold lost in grey; pitch 34 px (16.8 pt)
+d_up	Defeat	gold line values 401	value	-	-	20	1	dup_goldpill_lines	
+d_up	Defeat	Total gold	panel title	-	-	33	1	dup_total_damagepill	gold; value 461 35 px
+d_up	Defeat	Already in your purse	line	-	-	17	1	dup_total_damagepill	cream, centred under Total gold
+d_up	Defeat	damage row (Greatsword)	name	56	-	22	2/1	dup_total_damagepill	row pitch about 52 px; top row gold-rimmed with the name in gold
+d_up	Defeat	damage row value 13,913	value	-	-	21	1	dup_total_damagepill	
+UI58m1	Level up (three cards)	1 of 3 (counter)	pill	52	150	22	1.5	UI58m1_counter_pill	dark face, gold rim, a gold dot each side; white digits; stands right of the title, inside the title band (not chained)
+UI58m1	Level up	build strip slot	slot	93	91	-	2	UI58m1_counter_strip	two rows of six; iron rim; pitch 100.5 px across (46.4 pt), 102 px down (47 pt); gap 10 px (4.6 pt); the first slot is painted 99 px wide; rank shown as gold diamonds 12 px inside the slot; no separate strip panel: the slots stand on the Level up panel
+UI58m1	Level up	card (whole)	tile	256	675	-	3	UI58m1_card1, UI58m1_tag_pills	parchment card, gold rim; three cards, pitch about 268 px (card 256 + gap 12)
+UI58m1	Level up	gap card to card	gap	12	-	-	2	UI58m1_card1	
+UI58m1	Level up	card picture tile	tile	140	136	-	3	UI58m1_card1	dark, gold frame with four rivets, at the card's left
+UI58m1	Level up	tag pill (Weapon, Mutation)	chip	32	139	14.5	1.5/2/1	UI58m1_tag_pills	dark pill, gold rim, dots; sits just inside the card's top edge; Mutation pill 139 px wide with an icon; UNDER the 7.5 pt floor
+UI58m1	Level up	Greatsword (card name)	name	-	-	31	1	UI58m1_card1	dark ink on parchment, bold
+UI58m1	Level up	Steel (material pill)	chip	32.5	114	20	2/2/1	UI58m1_card1	steel-grey pill under the name
+UI58m1	Level up	Rank 2 to 3	line	-	-	20	2	UI58m1_card1	bold dark, under the pill; digit 20 px
+UI58m1	Level up	rank pip (diamond)	pip	30	29	-	1.5	UI58m1_card1	five; pitch 41.5 px (19.1 pt); gold with glow when filled, dark when empty
+UI58m1	Level up	stat lines (Damage +17%)	line	-	-	21	1	UI58m1_card1	bold dark, four lines right of a rule; pitch 32 px (14.8 pt); capitals 20, digits 22
+UI58m1	Level up	footer lines (Your mount gains War Barding. / Evolves with Whetstone)	line	-	-	17.5	1	UI58m1_card1	bold dark, with an icon; under a hairline
+UI58m1	Level up	Reroll 2	tool	105	324	35	2/2/1	UI58m1_reroll_hold, UI58m1_tools	gold, icon left; width taken from Banish (same column)
+UI58m1	Level up	Hold 1	tool	105	326	35	2/2/1	UI58m1_reroll_hold	gold, icon left
+UI58m1	Level up	Banish 1	tool	107	324	33	3/2/1	UI58m1_tools	gold, icon left
+UI58m1	Level up	Skip +18 XP	tool	106	326	33	3/2/1	UI58m1_tools	iron, icon left; second line +18 XP 24 px (+-2)
+UI58m1	Level up	tool helper lines	line	-	-	19	1	UI58m1_tools	cream on the dark panel, centred under each tool, two lines; line pitch 28.5 px (13.1 pt)
+UI58m1	Level up	gap tool to tool across	gap	11	-	-	2	UI58m1_tools	
+UI58m1	Level up	tool row pitch	gap	175	-	-	3	UI58m1_tools	plate to plate 70 px (32.3 pt) holding the two helper lines
+UI58m1	Level up	panel edge to screen edge	gap	63	-	-	2	UI58m1_card1	panel 727 px wide (335 pt), top 275, bottom 1748; 98 px (45 pt) free under it
+UI58m1	Level up	panel edge to card edge	gap	28	-	-	3	UI58m1_card1	63 to 91
+UI58m3	Level up (three cards, strip in one row)	Weapons (6) / Relics (6) strip heads	section head	39	173	17	2/3/1.5	UI58m3_strip_heads	dark pill, gold rim, dots, cream word; sits on the strip panel's top rail, one over each half
+UI58m3	Level up	build strip slot (one row of twelve)	slot	61	56	-	2	UI58m3_strip_card1	iron rim; pitch 59.5 px (27.4 pt); a rule between the sixth and seventh; strip panel iron, about 135 px high (62 pt)
+UI58m3	Level up	Pyre Nova (card name)	name	-	-	40	1.5	UI58m3_strip_card1	bold dark ink
+UI58m3	Level up	tag pill Weapon	chip	34	139	16	1.5/2/1	UI58m3_strip_card1	dark, gold rim; inside the card's top edge; UNDER the 7.5 pt floor (7.4)
+UI58m3	Level up	Found ribbon	chip	38	160	19	3/4/1	UI58m3_strip_card1	parchment ribbon with a star, dark ink; width and height read on the crop only
+UI58m3	Level up	Fire (element chip)	chip	48	140	21	2/3/1	UI58m3_strip_card1	red-brown plate, flame icon, cream word; right of the name
+UI58m3	Level up	New (rank pill)	chip	40	102	19	2/2/1	UI58m3_strip_card1	dark pill, cream word, left of the pips
+UI58m3	Level up	rank pip (diamond)	pip	32	32	-	3	UI58m3_strip_card1	five; pitch 38 px (17.5 pt)
+UI58m3	Level up	description and footer lines	line	-	-	20	1	UI58m3_card1_low	bold dark; line pitch 34 px (15.7 pt); icons 34 px before the two footer lines
+UI58m4	Level up (fallback: two Supplies cards)	build strip slot (two rows of six)	slot	105	107	-	2	UI58m4_strip	iron rim, in a framed iron panel (y 524 to 784: 260 px = 120 pt); pitch 121.5 px across (56 pt), 118 px down (54.4 pt); four gold stars 16 px in each slot
+UI58m4	Level up	card (whole)	tile	289	778	-	3	UI58m4_card1	two cards; parchment, gold rim
+UI58m4	Level up	card picture tile	tile	223	232	-	3	UI58m4_card1	dark, gold frame, four rivets
+UI58m4	Level up	Heal (card name)	name	-	-	48	1.5	UI58m4_card1	bold dark; a divider (rule with a star) under it
+UI58m4	Level up	Restore 10% of your health.	line	-	-	27	1.5	UI58m4_card1	bold dark; line pitch 51 px (23.5 pt)
+UI58m4	Level up	Supplies (tag pill)	chip	50	260	UNKNOWN	3	UI58m4_strip	dark pill, gold rim, on the card's top edge, lapping over it; the word's capital was not read
+UI58m4	Level up	Reroll 2 / Hold 1 / Banish 1 / Skip (all off)	tool	115	374	32	3/3/1	UI58m4_tools_off	grey plates with a dashed rim; icon left; words grey; one helper line under Reroll only; gap across 24 px (11 pt); row pitch 169 px (78 pt)
+UI58m4	Level up	No choices to redraw	line	-	-	23	1	UI58m4_tools_off	cream, helper line; N 1480 to 1502
+UI58m5	Banish confirm (over Level up)	BANISH? (panel head, no separate plate)	panel title	-	-	56.5	1.5	UI58m5_banish_title	gold capitals; a divider (rule with a star) under it; no seal; iron-framed dark panel over the cards, about 762 px wide
+UI58m5	Banish confirm	Banish	main	103.5	310	41.5	2/2/1.5	UI58m5_banish_buttons	gold, dark ink, mixed case, no icon
+UI58m5	Banish confirm	Cancel	second	105	305.5	43	2/2/2	UI58m5_banish_buttons	iron, cream word, mixed case
+UI58m5	Banish confirm	gap Banish to Cancel (side by side)	gap	18	-	-	2	UI58m5_banish_buttons	
+UI58m5	Banish confirm	Keep Greatsword, but it cannot gain...	line	-	-	24	1.5	UI58m5_banish_title	white bold on dark, four lines right of the picture; pitch 36 px (16.6 pt)
+UI59m1	Evolution (two parts swirl)	Sunderlance (name pill under the banner)	pill	56	342	26	2/3/1.5	UI59m1_name_pill	dark pill, gold rim, two rivets, gold word; touches the banner's bottom edge; picture is 851 wide (2.165 px per pt)
+UI59m1	Evolution	Skip	tool	94	203	30	2/2/1	UI59m1_skip	dark plate, gold rim, glow; double-arrow icon; no helper line; 40 px (18.5 pt) from the left edge, 28 px (12.9 pt) from the bottom
+UI59m1	Evolution	part card (Knight's Lance)	tile	375	295	-	6	UI59m1_card_lance	tilted parchment card with a seal on its top edge; sizes along the tilt
+UI59m1	Evolution	Knight's Lance (on the part card)	name	-	-	28	3	UI59m1_card_lance	dark ink, tilted with the card; a divider under it
+UI59m3	Evolution (the result card)	Sunderlance (result name)	name	-	-	63	3	UI59m3_name	gold italic capital S with a swash, tilted; a divider under it
+UI59m3	Evolution	Knight's Lance + Gilded Spurs (ribbon)	chip	66	480	26.5	4/4/2	UI59m3_name_ribbon	parchment ribbon with two rivets, dark italic ink, tilted
+UI59m3	Evolution	result card	tile	760	610	-	15	UI59m3_bigcard	dark card, iron and gold frame, tilted; read on a zoom-1 crop
+UI60	Fusion (two parts swirl)	FUSION	banner	171.5	595	51	2/2/1.5	UI60_fusion_banner	iron plate, dark face, four rivets; seal 102 px high (50.5 pt), laps 52 px (25.7 pt) over the plate's top edge; laurel sprigs either side of the seal; a divider (rule with a star) under the word; picture 794 wide (2.020 px per pt)
+UI60	Fusion	Skip (plain word, top right)	tool	-	-	16.5	1	UI60_skip	italic cream word with a dark outline, no plate, under the HUD's pause button; S 197 to 213.5; 8.2 pt capitals; the tap box is not drawn (a tapped thing under 44 pt as painted)
+UI64m2	Found banner (in play)	A weapon can be found on this level:	line	115	754	21	2/2/1	UI64m2_found_banner	dark strip with a thin gold rim and a dot each end, the weapon's picture at the left; cream bold line; the strip stands under the build slots
+UI64m2	Found banner	Pyre Nova (weapon name on the strip)	name	-	-	22	1	UI64m2_found_banner	gold bold, second line of the strip
+UI64m3	Boss warning (in play)	CASTELLAN VANE / APPROACHES	banner	94	480	28	2/3/1	UI64m3_boss_warning	red plate, gold rim, four rivets, no seal; CASTELLAN VANE gold 28 px (12.9 pt); APPROACHES cream 21 px (9.7 pt) between two short gold rules; stands at the right under the HUD, not centred
+UI65m1	Revive prompt (FALLEN, over play)	FALLEN (panel head, no separate plate)	banner	-	-	70	2	UI65m1_fallen_banner, UI65m1_seal	seal 122 px high (56.3 pt), laps 50 px (23 pt) over the panel's top edge; laurel sprigs; a divider (rule with a star) under the word; panel 740 px wide (341 pt), 600 px high (277 pt), bottom-anchored: 69 px (32 pt) above the screen's bottom
+UI65m1	Revive prompt	Rise again	main	102	626	41	3/2/1.5	UI65m1_line_riseagain	gold, mixed case, two rivets, no icon
+UI65m1	Revive prompt	Fall	second	89	621	38	2/2/1.5	UI65m1_fall_bottom	iron with a thin gold line, cream word, mixed case
+UI65m1	Revive prompt	gap Rise again to Fall	gap	23	-	-	3	UI65m1_fall_bottom	
+UI65m1	Revive prompt	Rise with 50% health. Revives left this run: 1	line	-	-	23	1	UI65m1_line	white bold on dark, one line, centred
+UI65m1	Revive prompt	panel edge to button edge	gap	57	-	-	3	UI65m1_line_riseagain	panel outer 56 to plate tip 113; right 739 to 796
+UI65m3	Controller lost (prompt over play)	CONTROLLER LOST (panel head, no separate plate)	banner	-	-	43	1.5	UI65m3_controller_head, UI65m3_seal	seal about 106 px high (49 pt), laps about 53 px (24 pt) over the panel's top edge (seal read on the zoom-4 crop, +-4); a gold controller icon 195 px high between the seal and the word; a divider under the word; panel 712 px wide (328 pt), 565 px high (261 pt), 141 px (65 pt) above the screen's bottom
+UI65m3	Controller lost	RESUME	main	100	658	43.5	3/3/1.5	UI65m3_resume	gold, two rivets
+UI65m3	Controller lost	Connect it again, or carry on with keys...	line	-	-	21.5	1.5	UI65m3_lines	cream bold, three centred lines; pitch 37 px (17 pt)
+UI82m1	Resume panel (saved run)	RESUME RUN (panel head, no separate plate)	banner	-	-	58	1.5	UI82m1_head	picture 794 wide (2.020 px per pt); seal 118 px high (58.4 pt), laps 28 px (14 pt) over the panel's outer top edge; laurel sprigs; a divider under the word; panel 726 px wide (359 pt), 1445 px high (715 pt)
+UI82m1	Resume panel	BACK (control at the panel's top left)	small	93	193	26	2/2/1	UI82m1_head	iron plate with a gold line, an arrow AND the word; arrow 48 px wide
+UI82m1	Resume panel	resume card (gold plate with the land's picture)	tile	207	680	-	3	UI82m1_resume_card	gold face, cream words with a dark edge; picture 185 by 159 px (91.6 by 78.7 pt) at the left, a divider, three lines
+UI82m1	Resume panel	Borderland Keep / Level 4 / Saved time 04:30	name	-	-	30.5	1	UI82m1_resume_card	three lines at one size, cream on gold; pitch 48 px (23.8 pt)
+UI82m1	Resume panel	Weapons / Relics	section head	59	256	24	2/3/1	UI82m1_weapons	iron pill with a gold line and two rivets, cream word, mixed case; sits on the top rail of an iron-framed group
+UI82m1	Resume panel	build slot (upright)	slot	123	102	-	2/2	UI82m1_weapons	plate h is the slot's height, plate w its width; iron rim, six in a row; pitch 111 px (55 pt); gold stars 20 px inside at the bottom
+UI82m1	Resume panel	slot names (Greatsword, Spiked Flail)	name	-	-	17.5	1.5	UI82m1_weapons	white, a narrow face, under each slot; 8.7 pt capitals
+UI82m1	Resume panel	RESUME	hero	139	665	58.5	3/3/1	UI82m1_resume_btn	gold, glow left out (glow adds about 8 px each side); two rivets
+UI82m1	Resume panel	ABANDON RUN	second	143	677	47.5	3/3/1	UI82m1_abandon, UI82m1_resume_btn	iron, cream word
+UI82m1	Resume panel	gap RESUME to ABANDON RUN	gap	22	-	-	3	UI82m1_resume_btn	
+UI82m1	Resume panel	panel edge to screen edge	gap	24	-	-	2	UI82m1_head	left 24, right 24; top 181, bottom about 97 px free
+UI82m2	Resume panel (boss fight saved)	RESUME	main	123	669	54	3/3/1	UI82m2_notice_resume	gold, glow left out; lower than UI82m1's because a notice and a third button stand in the panel
+UI82m2	Resume panel	ABANDON RUN	second	119	676	45	3/3/1	UI82m2_abandon	iron
+UI82m2	Resume panel	BACK (bottom button with an arrow)	second	119	676	45	3/3/2	UI82m2_back	iron; arrow 80 px wide left of the word; the word's bottom read on the crop (1542 to 1587)
+UI82m2	Resume panel	gap between the three stacked buttons	gap	17	-	-	3	UI82m2_abandon	RESUME to ABANDON 17; ABANDON to BACK 17
+UI82m2	Resume panel	This fight restarts at its warning. The boss returns at full health.	line	63	675	21	2/3/1.5	UI82m2_notice_resume	a notice strip: dark, thin gold rim, warning triangle 44 px at the left; white bold narrow line, 10.4 pt capitals
+UI83m1	Boss bar (in play)	Guarded / Phase 2 of 3	pill	47	234	26	1.5/2/1	UI83m1_bossbar	dark pill, gold rim, a dot each end; white word; Guarded pill 148 px wide, Phase pill 234; hang under the boss bar
+UI83m1	Boss bar	boss health bar	badge	35	690	-	2	UI83m1_bossbar	iron frame, red hatched fill, two gold phase marks; arrow tip at the right; frame 100 to 135
+UI83m2	Boss bar (level clear)	Level clear	pill	47	240	27	1.5/2/1	UI83m2_levelclear	same pill, centred under the emptied bar
+UI83m1	HUD	chest tab (right edge)	small	50	79	-	2	UI83m1_bossbar	gold-rimmed arrow tab with a chest picture, no word; UI83m2 the same at 46 by 80
+UI57m1	HUD (boss fight)	XP bar (top)	badge	28	830	-	2/3	UI57m1_hud_top	gold-rimmed dark bar, cyan fill; frame 11 to 39, tips at 10 and 840; 12 px (5.5 pt) from the screen's top as painted (no safe area drawn)
+UI57m1	HUD	Level 36 (plate with the seal)	pill	41	160	16.5	2/3/1.5	UI57m1_level_hp	seal 57 px high (26.3 pt) at the left end; dark plate, gold rim; white word with a dark edge; 7.6 pt capitals
+UI57m1	HUD	health bar 112 / 120	value	41	200	16.5	2/3/1.5	UI57m1_level_hp	gold-rimmed bar, red fill, white digits with a dark edge; joined to the Level plate
+UI57m1	HUD	15:00 (timer)	value	-	-	29	1	UI57m1_timer_gold_pause	white digits with a dark outline, no plate, centred at the top; the largest text of the HUD
+UI57m1	HUD	gold pill 1,118	pill	48	142	20	2/2/1	UI57m1_timer_gold_pause	dark pill, gold rim, coin icon 34 px wide; white digits
+UI57m1	HUD	kills pill 7,989	pill	46	144	19	2/2/1	UI57m1_timer_gold_pause	same pill with a skull icon, under the gold pill; 2.5 px gap
+UI57m1	HUD	pause button	small	120	126	51	2/2/1	UI57m1_timer_gold_pause	gold-rimmed dark octagon, two cream bars 51 px high; 55 by 58 pt; 4 px (2 pt) from the right edge
+UI57m1	HUD	Castellan Vane (boss name pill)	pill	39	254	16.5	2/3/1.5	UI57m1_timer_gold_pause	dark pill, gold rim, dots; white word; sits on the boss bar
+UI57m1	HUD	build slot	slot	51	51	-	1.5	UI57m1_slots	two rows of six at the left under the Level plate; iron rim, rounded; pitch 53 px across (24.4 pt), 55 px down (25.4 pt); stars 8 px inside; the ready slot has a gold rim and a READY tag 6 px high (2.8 pt: UNDER the floor)
+UI56	HUD (boss fight; same build as UI57m1)	HUD top band	badge	-	-	-	-	UI56_hud_top	seen on the crop: the same parts at the same places as UI57m1 (XP bar, Level plate, health bar, 15:00, gold and kills pills, pause, slots 2 by 6, boss pill and bar); only the boss bar's fill differs; not measured again
+UI84m1	Evolution ready (chest choice)	EVOLUTION READY	banner	165	730	45	3/4/1	UI84m1_banner	iron plate, dark face, four corner rivets (corner pieces reach 747 px); seal 111 px high (51.2 pt), laps 64 px (29.5 pt) over the plate's top edge; laurel sprigs; a divider under the word
+UI84m1	Evolution ready	offer card (whole, tapped)	tile	493	787	-	4	UI84m1_cardtop, UI84m1_cardlow	dark card, gold rim, corner rivets; the weapon's picture at the left (about 300 px wide), words at the right
+UI84m1	Evolution ready	Evolution (tag on the card)	chip	53	240	21	2/3/1.5	UI84m1_cardtop	gold plate with two rivets, dark ink, mixed case, above the name
+UI84m1	Evolution ready	Sunderlance (card name)	name	-	-	45	2	UI84m1_cardtop	gold, bold
+UI84m1	Evolution ready	Uses Knight's Lance at rank 5. / The couched thrust...	line	-	-	22.5	1.5	UI84m1_cardtop, UI84m1_cardlow	cream bold on dark; pitch 43 px (19.8 pt); rules between the groups
+UI84m1	Evolution ready	Your mount gains Radiant Glory.	line	-	-	25	1.5	UI84m1_cardlow	gold bold, with a wing icon 110 px wide
+UI84m1	Evolution ready	Not now	second	92	340	31.5	2/3/1.5	UI84m1_low1	dark plate with a gold rim, cream word, mixed case; centred under the card; 136 px (63 pt) under it
+UI84m1	Evolution ready	Take ranks instead. The change stays ready for a later chest.	line	-	-	17.5	1.5	UI84m1_helper	helper line under Not now, cream bold, one line 660 px wide; 8.1 pt capitals
+UI85m1	Level up, first-time teaching (794 wide, 2.020 px per pt)	Reroll 1 / Hold 1 / Banish 1 / Skip (four in one row)	tool	82	165	19.5	2/3/1	UI85m1_toolplates, UI85m1_hold_word	gold (Skip iron), icon left; four across: Hold 165 px, Banish 171, Skip 167; gap 14 px (7 pt); plate 40.6 pt high: UNDER the 44 pt touch floor
+UI85m1	Level up, teaching	tool helper lines (Redraw unheld choices...)	line	-	-	12.5	2	UI85m1_tools	cream, three centred lines under each tool; pitch 23.5 px (11.6 pt); 6.2 pt capitals: UNDER the 7.5 pt floor
+UI85m1	Level up, teaching	Reroll, Banish and Hold use charges. Skip is free.	line	48	UNKNOWN	14	2	UI85m1_tools	a dark strip with a gold rim under the panel, cream line; 6.9 pt capitals: UNDER the floor; the strip's left end is off my crop
+UI85m1	Level up, teaching	Choose a weapon or relic (prompt strip)	section head	48	UNKNOWN	19	2	UI85m1_strip_prompt	dark strip, gold rim, a dot each end, a short gold rule each side of the words; cream, mixed case; between the strip and the cards
+UI85m1	Level up, teaching	build strip slot (one row of twelve)	slot	59	51	-	2	UI85m1_strip_prompt	iron rim; pitch 55.5 px (27.5 pt); a rule between the sixth and seventh; heads Weapons (6) and Relics (6) as pills on the top rail (not measured)
+UI85m1	Level up, teaching	card (whole)	tile	260	706	-	3/6	UI85m1_strip_prompt, UI85m1_card1	three cards; pitch about 273 px (135 pt); the width's left edge read on the half-size overview (+-6)
+UI85m1	Level up, teaching	tag pill Weapon / New	chip	37	124	16	2/3/2	UI85m1_strip_prompt	dark pill, gold rim, dots; New 111 px wide; lap over the card's top edge
+UI85m1	Level up, teaching	Longbow (card name)	name	-	-	30	2	UI85m1_card1	gold with a dark edge and shadow, on parchment (not dark ink as on UI58)
+UI85m1	Level up, teaching	Frost (material pill)	chip	31	106	16	2/2/2	UI85m1_card1	pale steel pill
+UI85m1	Level up, teaching	New (rank line)	line	-	-	16	2	UI85m1_card1	bold dark
+UI85m1	Level up, teaching	rank pip (diamond)	pip	26	26	-	2	UI85m1_card1	five; pitch 31 px (15.3 pt)
+UI85m1	Level up, teaching	stat and footer lines	line	-	-	17	2	UI85m1_card1	bold dark; pitch 27 px (13.4 pt); footer Evolves with Fletching 16 px
+UI85m2	Treasure, first-time teaching (794 wide)	Collect	main	88	451	40	3/3/3	UI85m2_collect	gold, glow left out, two rivets, mixed case; shares its row with the gold pill; 57 px (28 pt) from the left edge, about 40 px (20 pt) from the bottom
+UI85m2	Treasure, teaching	gold pill +150	pill	78	222	21	2/3/2	UI85m2_collect	dark pill, gold and iron rim, coin icon 55 px high, a divider, cream digits; right of Collect, 32 px (16 pt) gap
+UI85m2	Treasure, teaching	reward card (whole)	tile	337	260	-	5/3	UI85m2_card1, UI85m2_cardfeet	three cards two and one; dark picture tile over an iron name ribbon over a parchment foot; gap across 55 px (27 pt); top edge read on the overview
+UI85m2	Treasure, teaching	name ribbon (Greatsword, Longbow)	name	44	252	18.5	2/4/1.5	UI85m2_card1	iron ribbon with a rivet each end, cream word; plate h is the ribbon's height, plate w its width
+UI85m2	Treasure, teaching	Rank 2 to 3 / Damage +17% (card foot)	line	-	-	18	1.5	UI85m2_cardfeet	bold dark on parchment, two centred lines; pitch 31 px (15.3 pt); a divider with a star above them
+UI85m2	Treasure, teaching	Skip the show any time. The reward is the same. Press Collect to take it.	line	-	-	15	2	UI85m2_collect	cream, two lines in a dark strip with a gold rim and a rivet each end; 7.4 pt capitals: at the floor
+R5UI22m6	Chest summary (Round 5, three rewards)	Collect	main	96	279	33	3/4/2	R5UI22m6_bottomrow	gold, glow left out, two rivets, mixed case; centre of a row of three (Redraw, Collect, gold pill); 44.3 pt high
+R5UI22m6	Chest summary	Redraw (1)	tool	85	260	24	3/4/1.5	R5UI22m6_bottomrow	dark plate, gold rim, a gold redraw icon 80 px wide; cream word; no helper line; 39.2 pt high: UNDER the 44 pt touch floor; in UI22m7 the same plate with a dashed grey rim and grey word (off)
+R5UI22m6	Chest summary	gold pill +150	pill	81	222	31	3/4/1.5	R5UI22m6_bottomrow	dark pill, iron and gold rim, coin icon 62 px high, a divider, cream digits
+R5UI22m6	Chest summary	gap Redraw to Collect to pill	gap	18	-	-	4	R5UI22m6_bottomrow	Redraw to Collect 18 px (8.3 pt); Collect to pill 21 px (9.7 pt); left margin 24 px (11 pt), right margin 28 px (13 pt); row centre 81 px (37 pt) above the bottom
+R5UI22m6	Chest summary	reward card (whole)	tile	362	283	-	4	R5UI22m6_cards, R5UI22m6_card1_foot	three cards two and one; dark picture tile (about 185 px high), iron name ribbon, parchment foot; gap across 55 px (25.4 pt); second row starts 25 px (11.5 pt) under the first
+R5UI22m6	Chest summary	name ribbon (Knight's Lance)	name	51	254	20.5	2/3/1.5	R5UI22m6_card1_foot	iron ribbon, a rivet each end, cream word; plate h is the ribbon's height, plate w its width
+R5UI22m6	Chest summary	Rank 4 to 5 / Damage +33% (card foot)	line	-	-	16.5	1	R5UI22m6_card1_foot	bold dark ink on parchment, two centred lines; pitch 33 px (15.2 pt); a divider with a star above; 7.6 pt capitals: at the floor
+R5UI22m6	Chest summary	the open chest	tile	292	378	-	6	R5UI22m6_chest	lid top to the body's foot, body's widest edge; glow ring and dust left out; centred, its foot 277 px (128 pt) above the screen's bottom
+R5UI22m2	Chest opening (Round 5)	Skip	tool	88	213	28	4/4/2	R5UI22m2_skip_pill	dark plate, gold rim with glow, a gold double arrow; cream word; no helper line; bottom left, 32 px (15 pt) from the left edge; 40.6 pt high: UNDER the touch floor
+R5UI22m2	Chest opening	gold pill +0	pill	82	234	28	4/4/2	R5UI22m2_skip_pill	same pill as +150, bottom right; read on the zoom-2 crop only
+UI86m1	Land rule tip (roots)	tip plate, two lines "Root patches slow your horse…"	line	75	759	20.5	2/3/1	UI86m1_tip_left	dark plate, thin gold rim, cut corners; cream serif words, regular weight, centred; line pitch 30 px (13.8 pt); sits 13 px under the weapon slots, 45 px (21 pt) from each side; nothing to tap
+UI86m2	Land rule tip (pools)	tip plate, one line "Hits can leave pools…"	line	62	753.5	22	2/3/1	UI86m2_tip_left	same plate, one line; capital H 316.5 to 338.5
+UI86m3	Land rule tip (sand)	tip plate, two lines "Ride around the sand ridge…"	line	159	765	25.5	1.5/2/1	UI86m3_tip_left	a different build: flat dark panel, hairline rim, square corners, no bevel; thinner serif face; line pitch 39 px (18 pt) ±2; 44 px from each side; twice as tall as takes m1, m2, m6 for the same two lines
+UI86m6	Land rule tip (copy)	tip plate, two lines "Some foes cast a copy…"	line	94.5	752	20.5	2/3/1.5	UI86m6_tip_left	same plate as m1; capital S read 284 to 305.5 with its overshoot, 1 px taken off; line pitch 36.5 px (16.8 pt) ±1.5
+UI86m1	HUD (land rule m1)	Pause button	small	112	114.5	-	3/2	UI86m1_hud_right	gold frame, cut corners, two cream bars 47 px (21.7 pt) tall ±3; the same build as UI57 take 1 (55 by 58 pt there, 51.7 by 52.8 here)
+UI86m1	HUD (land rule m1)	gold pill 1,118 (kills pill under it is the same)	pill	45	138	16.5	2/3/1.5	UI86m1_hud_right	two pills stacked, 5 px apart, left of Pause; digits 70 to 86
+UI86m3	HUD (land rule m3; m4 and m5 the same by eye)	Pause button	small	65.5	66	-	2	UI86m3_hud_right	30.2 by 30.4 pt: UNDER the 44 pt touch floor; iron frame not gold; takes m2 and m6 show a middle size, not measured; bars 7 to 8 px wide
+UI86m3	HUD (land rule m3)	gold pill 624	pill	51	126	19	2/2/1	UI86m3_hud_right	left of Pause, same row
+UI86m3	HUD (land rule m3)	kills pill 2,504	pill	24	81	11	2.5/2/1.5	UI86m3_hud_right	under Pause, right edge; digits 5.1 pt: UNDER the capital floor; digit height read on the crop only
+UI57m2	HUD, boss fight	boss plate (name + health bar)	badge	81	487.5	21	2/3/1	UI57m2_bossplate	under the gold and kills pills, right half of the screen, right edge at x 836; dark plate, gold rim, cut corners, a rivet each end; name gold, centred; bar frame 23 px (10.6 pt) high, red fill 15 px
+UI57m2	HUD, boss fight	Giant Battering Rammer	name	-	-	21	1	UI57m2_bossplate	gold on dark, upper and lower case, capital B 185.5 to 206.5
+UI57m6	HUD, plunder rider escaping	boss plate (Fox Plunder-Rider)	badge	90.5	489	24.5	2/3/1	UI57m6_bossplate	same plate, taller; width not re-read on a row (crop only, ±4)
+UI57m6	HUD, plunder rider escaping	Fox Plunder-Rider	name	-	-	24.5	1	UI57m6_bossplate	capital F and P 211.5 to 236
+UI57m6	HUD, plunder rider escaping	Escaping strip	chip	49.5	490	26	2/4/1	UI57m6_boss_escaping	hangs 7 px under the boss plate, same width; gate badge at left, gold double arrows each side of the word, a stud at the right tip; word gold, capital E 306.5 to 332.5; width includes the badge
+UI57m6	HUD, plunder rider escaping	gate badge on the strip	badge	59	54	-	4	UI57m6_boss_escaping	square iron badge, portcullis picture; bottom edge over white rock, read on the crop only
+UI57m4	HUD, plunder rider timer	escape timer bar	chip	38	489.5	-	2/4	UI57m4_boss_timer	same strip with a yellow fill instead of the word; fill 19 px (8.8 pt) high; gate badge 56.5 px high by 55 wide (±2/±3) at left; take m5 shows the same strip paused (pause mark, hatched grey fill), not re-measured
+UI57m7	HUD, twin boss	boss plate (Twin Forge-Wardens)	badge	107	491	23.5	2/3/1	UI57m7_bossplate	tallest of the boss plates; a gold spike splits the bar in two
+UI57m7	HUD, twin boss	Twin Forge-Wardens	name	-	-	23.5	1	UI57m7_bossplate	capital T and F 176 to 199.5
+UI57m7	HUD, twin boss	One health for both	pill	41	286	15	2/3/1.5	UI57m7_twin_pill	centred under the boss plate, 6 px gap; dark pill, gold rim, a rivet each end; cream word; capital O 289.5 to 305.5 with overshoot, 1 px taken off; 6.9 pt: UNDER the capital floor
+UI58m2	Level up, tools used up	Hold 0 (off)	tool	100.5	324	35	2.5/5/1	UI58m2_tools_off	iron plate, grey rim, struck-through mark, grey-cream word; same size as the gold tools of take m1; Banish 0 is the same plate; capital H 1406 to 1441
+UI58m2	Level up, tools used up	Used this run. (helper line under an off tool)	line	-	-	21	1	UI58m2_tools_off	bold cream on the dark panel, one line, centred under the plate; capital U 1484.5 to 1505.5
+R5UI23m1	Treasure, one item (Round 5)	item card	tile	404	280	-	3	R5UI23m1_card	gold frame, scooped corners, parchment face, picture on top, name band, rank pill, one stat line; a red wax seal sits on the top edge, about 64 px high by 70 wide, lapping 28 px (crop only, ±3)
+R5UI23m1	Treasure, one item	Greatsword (card name)	name	-	-	25.5	1.5	R5UI23m1_card_foot	gold on a dark band, a gold divider with a star above and below; capital G 828.5 to 855 with overshoot, 1 px taken off
+R5UI23m1	Treasure, one item	Rank 3 to 4 pill	pill	41.5	216	18	2/4/1	R5UI23m1_card_foot	parchment pill, gold rim, pointed ends; dark ink; capital R 894.5 to 912.5
+R5UI23m1	Treasure, one item	Damage +14%	line	-	-	19	1	R5UI23m1_card_foot	cream on the dark foot of the card, one line; capital D 938.5 to 957.5
+R5UI23m1	Treasure, one item	the open chest	tile	252	350	-	6/4	R5UI23m1_chest_row	lid top to foot 1250 to 1502, body 247 to 597; glow left out; lid edge lost in the glow, so ±6; centred, Skip to its left, gold pill to its right on the chest's lower half
+R5UI23m1	Treasure, one item	Skip	tool	65	181.5	21.5	2/3/1	R5UI23m1_skip	dark plate, iron-gold rim, cut corners, two gold arrows; cream word; 30.0 pt high: UNDER the touch floor; no helper line; 32 px from the left edge
+R5UI23m1	Treasure, one item	gold pill +60	pill	65	197.5	22	2/3/1.5	R5UI23m1_chest_row	same height and row as Skip, 28 px from the right edge; coins picture then digits; digit read with overshoot, 1 px taken off
+R5UI23m2	Treasure, three items (Round 5)	item card	tile	305	261.5	-	4/3	R5UI23m2_cards	iron frame, gold inner line, rivets in the corners, a gold star medallion on the top edge; two cards side by side, gap 54.5 px (25.1 pt) ±3, third centred under them; top edge sits in glow
+R5UI23m2	Treasure, three items	Knight's Lance (card name)	name	-	-	24	1	R5UI23m2_card_foot	gold on a dark band; capital L 765.5 to 789.5
+R5UI23m2	Treasure, three items	Rank 4 to 5 pill	pill	37	198.5	17.5	2/4/1	R5UI23m2_card_foot	parchment pill, pointed ends; capital R read on the crop 817.75 to 835.25
+R5UI23m3	Treasure, five items (Round 5)	item card	tile	235.5	217.5	-	4/3	R5UI23m3_cards	gold frame, scooped corners, dark face, red seal on the top edge; two, two, one; gap across 45.5 px (21 pt) ±3
+R5UI23m3	Treasure, five items	Longbow (card name)	name	-	-	21.5	1	R5UI23m3_card_foot, R5UI23m3_cards	gold, a thin gold line above and below; capital L 686.5 to 708
+R5UI23m3	Treasure, five items	Rank 2 to 3 pill	pill	32	165.5	15	2/4/1	R5UI23m3_card_foot	parchment pill, pointed ends; capital R 731.5 to 746.5; 6.9 pt: UNDER the capital floor
+v_up	Victory (file in /tmp/ref)	the whole picture	-	-	-	-	0	-	the file is byte for byte the Round 6 UI62-1 picture (same size, no pixel differs): see the UI62 rows; not measured twice
+r_up	Revive prompt (file in /tmp/ref)	the whole picture	-	-	-	-	0	-	the file is byte for byte the Round 6 UI65-3_m1 picture: see the UI65m1 rows; not measured twice
+pr_up	After the revive (file in /tmp/ref)	the whole picture	-	-	-	-	0	-	plain HUD, no panel, no word beyond the HUD's; a gold ring round the rider; nothing new to measure (the HUD is the Round 5 build: small pause button, see the UI86m3 rows)
+R5UI53m2	Treasure summary with tip (Round 5)	Collect	main	94	479	38	3/4/2	R5UI53m2_collect_row	gold, glow left out, two rivets, mixed case, dark ink; left of the gold pill, 63 px (29 pt) from the left edge; capital C read 1733 to 1773 with overshoot, 2 px taken off; the l stands 41.5 px
+R5UI53m2	Treasure summary with tip	gold pill +150	pill	82	233	31	3/4/1.5	R5UI53m2_collect_row	right of Collect, gap 38 px (17.5 pt) ±4; coins, a divider, cream digits; right edge 39 px from the screen edge
+R5UI53m2	Treasure summary with tip	tip plate, two lines "Skip the show any time…"	line	78	709	17	2/4/1	R5UI53m2_tip	dark plate, gold rim, cut corners, a rivet each end; cream serif, centred; line pitch 30 px (13.8 pt); sits between the chest and Collect; 7.8 pt capitals: just over the floor
+R5UI53m2	Treasure summary with tip	reward card (whole)	tile	357	278	-	4	R5UI53m2_card1	same build as R5 UI22-3_m6: dark picture tile, iron name ribbon, parchment foot with two lines
+R5UI53m2	Treasure summary with tip	name ribbon (Knight's Lance)	name	48	254	20	2/4/1	R5UI53m2_card1	iron ribbon, cream word; ribbon width not re-read on a row (crop only)
+R5UI53m2	Treasure summary with tip	Rank 4 to 5 / Damage +33% (card foot)	line	-	-	17	1.5	R5UI53m2_card1	bold dark ink on parchment, two centred lines
+R5UI53m3	Boss warning in play (Round 5)	GIANT BOAR RAIDER / GIANT	banner	91.5	450	26	3/3/1.5	R5UI53m3_bossplate	red plate, gold rim, cut corners, a rivet each end, no seal; name gold capitals; second line GIANT cream, 19.5 px (9.0 pt) ±1, between two gold rules; right half of the screen under the gold pill; the Round 6 take (UI64m3) has the same build
+R5UI53m3	Boss warning in play	tip plate, two lines "A boss is coming…"	line	99	657	23.5	2/4/1	R5UI53m3_tip	dark plate, gold rim, cut corners, a rivet each end; cream serif, centred; line pitch 36 px (16.6 pt); 126 px (58 pt) above the screen's bottom
+R5UI53m3	Boss warning in play	edge pointer (chevron tab at the right edge)	badge	80	60	-	3	R5UI53m3_sidetab	gold frame, dark face, a gold chevron pointing left; cut by the screen edge, so the width is what shows
+R5UI29m1	First seconds of a run (Round 5)	Hold to ride prompt	line	85	523	28.5	2/3/1	R5UI29m1_hold_prompt	dark plate, iron and gold rim, cut corners, a rivet each end; a hand with gold rings at left, a gold rule with a star at right; cream bold word; centred, top at y 453 (209 pt down); not tapped
+R5UI22m1	Chest lands (Round 5)	the closed chest	tile	254	380	-	6	R5UI22m1_chest_closed	strap top to the corner guards' foot, guard to guard; glow ring, dust and sparks left out; centred, its foot 281 px (130 pt) above the screen's bottom; Skip bottom left and a +0 pill bottom right (see the UI22-3_m2 rows)
+R5UI22m4	Chest reveal, three items (Round 5)	reveal tile	tile	195	202	-	5/3	R5UI22m4_reveal_tiles	three square tiles in a row over the chest, gold frame with scooped corners, dark face, picture only, no word; gaps 29 and 33 px (about 14 pt); the middle tile stands 30 px higher; the third is lit (its edge sits in glow)
+R5UI22m5	Chest summary, no redraw (Round 5)	Collect	main	95	482	38	3/4/2	R5UI22m5_collect_row	gold, two rivets; the same plate as the R5 UI53-3_m2 picture (479 there); twice as wide as on take m6 where Redraw shares the row
+R5UI22m5	Chest summary, no redraw	gold pill +150	pill	80	233	31	3/4/1.5	R5UI22m5_collect_row	right of Collect, gap 38 px (17.5 pt)
+R5UI22m7	Chest summary, redraw used (Round 5)	Redraw (0) (off)	tool	79	254	22	2/3/1.5	R5UI22m7_redraw_off	dark plate, a dashed grey outline instead of the gold rim, struck-through mark, grey word; measured to the dashes' outer edge; 36.4 pt high: UNDER the touch floor (it is off)
+UI84m2	Choose one change (chest choice, two offers)	CHOOSE ONE CHANGE	banner	148	728	32.5	3/3/2	UI84m2_banner	iron plate, dark face, four corner rivets; seal 109 px high (50.3 pt) ±4, laps 35 px (16 pt) ±4 over the plate's top edge; laurel sprigs lie on the top edge; a divider with a star under the word; the same plate width as EVOLUTION READY with a three-word title, so the capitals drop from 20.8 to 15 pt
+UI84m2	Choose one change	offer card, Evolution (whole, tapped)	tile	527	795	-	3	UI84m2_banner, UI84m2_card_join	dark card, gold rim, corner rivets; picture at the left, words at the right; 29 px (13 pt) under the banner plate
+UI84m2	Choose one change	offer card, Fusion (whole, tapped)	tile	580	795	-	3	UI84m2_card_join, UI84m2_card2_foot	same build, one more line; 16.5 px (7.6 pt) under the first card
+UI84m2	Choose one change	Evolution (tag on the card)	chip	46.5	238	UNKNOWN	2/3	UI84m2_cardtop	gold plate, two rivets, dark ink; the capital's edge was not read here (21 px on take m1)
+UI84m2	Choose one change	Fusion (tag on the card)	chip	46	228	21.5	2/3/1.5	UI84m2_card_join	gold plate, two rivets, dark ink, mixed case
+UI84m2	Choose one change	Sunderlance (card name)	name	-	-	39	2	UI84m2_cardtop	gold bold; capital S read 501 to 542 with its overshoot, 3 px taken off; 45 px on take m1 where the card stands alone
+UI84m2	Choose one change	Unbroken Charge (card name)	name	-	-	36	2	UI84m2_card2_top	gold bold; capital U read 1044 to 1081 with overshoot and shadow, 2 px taken off
+UI84m2	Choose one change	Uses Knight's Lance… (card lines)	line	-	-	20	1.5	UI84m2_card2_top, UI84m2_cardtop	cream bold on dark; capital U 1102 to 1122 (second card), 563 to 583 (first card)
+UI84m2	Choose one change	Neither Knight's Lance nor / Iron Bulwark can evolve this run.	line	-	-	26.5	2	UI84m2_card2_foot	the card's foot note, pale gold bold, two centred lines; larger than the card's other lines; capital I read 1475 to 1502, shadow taken off
+UI84m2	Choose one change	Not now	second	107	400	38.5	2/3/1	UI84m2_notnow	dark plate with a gold rim, cut corners, cream word, mixed case; centred, 38 px (17.5 pt) under the second card; larger than on take m1 (92 by 340, capital 31.5)
+UI84m2	Choose one change	Take ranks instead. The change stays ready for a later chest.	line	-	-	18	2	UI84m2_notnow	helper line under Not now, cream bold, one line; capital T about 1710 to 1728
+UI59m1c	Evolution, parts swirl (794 wide, 2.020 px per pt)	Skip (plain word, top right)	tool	-	58	21	-/2/1.5	UI59m1c_skip	no plate at all: a cream word with a dark edge under the gold pill's place; capital S read 183.5 to 206.5 with overshoot, 2 px taken off; 29 px from the right edge; no 44 pt plate: UNDER the touch floor as painted; take m1 (851 wide) paints the same control as a 43 pt plate bottom left
+UI59m1c	Evolution, parts swirl	part card (Knight's Lance)	tile	326	258	-	6/5	UI59m1c_card1	tilted about 10 degrees; gold rim, parchment face, a red seal on the top edge; picture over the name, a divider with a star under the name; sizes along the tilt from the four corners on the crop
+UI59m1c	Evolution, parts swirl	Knight's Lance (on the part card)	name	-	-	22.5	2	UI59m1c_name1	dark ink on parchment, tilted with the card; capital L along its stem
+UI85m1	Level up, teaching	Weapons (6) / Relics (6) strip heads	section head	36	150	14	2/3/1.5	UI85m1_stripheads	dark pill, gold rim, a dot each end, cream word; sits on the strip's top rail, one over each half; Relics pill 141 px wide, capital 14.5; 6.9 pt capitals: UNDER the floor
+UI83m1	Boss bar (in play)	Castellan Vane (boss name pill)	pill	40	257	17.5	2/3/2	UI83m1_bossname	dark pill, gold rim, a dot each end, white word, mixed case; sits on the boss bar's top edge, left of centre; the capital read on the crop only

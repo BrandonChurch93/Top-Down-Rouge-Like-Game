@@ -1,0 +1,34 @@
+[
+ {
+  "id": "LR501-01",
+  "ruling": "LR501 (1)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "### UI12-1: Idea A, wide realm\n",
+  "new": "### UI12-1: Idea A, wide realm\n\nRead with LR501 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/world_map/`, with the rules in words in `research/round7/compose/look/world_map/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR501 says otherwise.\n",
+  "note": "The pointer line. The plan file has no `## Screen` heading; `### UI12-1: Idea A, wide realm` (line 153) is the heading of the passage on the realm view. `## World map` (line 147) covers the Land view too and is left to the Land view's writer."
+ },
+ {
+  "id": "LR501-02",
+  "ruling": "P2C-66 (b) as changed by P2C-78 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "and a tapped plaque is at least 52 pt high; 73 px on the computer; LR312, LR223, LR241)",
+  "new": "and a tapped plaque is at least 52 pt high, or, on the two phones, where the plaque is 32 pt high, the plaque and its count are tapped as one box 56 pt high (LR501); 73 px on the computer; LR312, LR223, LR241)",
+  "note": "Line 479, the row `World map, realm`. On the phones the plaque is the thin painted one (32 pt, P2C-66 (a)); what is tapped is the plaque and its count together (56 pt, P2C-78 (a)). The rest of the cell, the account of the painting and the fog test, is not touched."
+ },
+ {
+  "id": "LR501-03",
+  "ruling": "P2C-50 (a), (c)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "A locked land's lock line is shown in the land tip, a side panel on the computer (LR414), in place of the land's action; no hanging plaque (LR243).",
+  "new": "A locked land's lock line is shown in the land tip, one plate at the right end of the map's foot on the computer (LR501; LR414 said a side panel), in place of the land's action; no hanging plaque (LR243).",
+  "note": "Line 497, the row `World Map` of the table of layouts by device, the computer's cell. P2C-50 (a): no panel stands on the computer's map; M37's word for the computer is amended to \"at the map's foot\". P2C-50 (c): the plate stands at the foot's right end."
+ },
+ {
+  "id": "LR501-04",
+  "ruling": "P2-46, `world_map 5`, pick (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Keep the full map where labels fit; tap opens a large attached land tip, which carries a locked land's lock line in place of its action (LR243).",
+  "new": "Keep the full map where labels fit; the land tip is one plate across the map's foot (LR501; LR414 said an attached tip), which carries a locked land's lock line in place of its action (LR243).",
+  "note": "Line 497, the same row, the iPad's cell. P2-46: the iPad's tip is one plate across the map's foot; M37's word for the iPad is amended to \"at the map's foot\". A land is always picked (`world_map 8`), so the tip always stands and no tap opens it."
+ }
+]

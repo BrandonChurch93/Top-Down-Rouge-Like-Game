@@ -1,0 +1,64 @@
+MISS  hand_fallback_only_computer  1920x1080 px  7 controls, 36 texts, 29 checks, 22 notes, 4.97 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.9 to 1 (letters #b9b1a1 on #676151) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool banish: 2.9 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_hold_computer  1920x1080 px  8 controls, 53 texts, 29 checks, 28 notes, 6.17 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.9 to 1 (letters #b9b1a1 on #676151) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool banish: 2.9 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_banish_computer  1920x1080 px  8 controls, 53 texts, 29 checks, 28 notes, 6.36 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_reroll_dim_with_items_computer  1920x1080 px  8 controls, 47 texts, 28 checks, 26 notes, 5.94 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_fallback_only_ipad  2048x1536 px  7 controls, 30 texts, 32 checks, 32 notes, 9.3 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_hold_ipad  2048x1536 px  8 controls, 46 texts, 33 checks, 38 notes, 10.42 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_banish_ipad  2048x1536 px  8 controls, 46 texts, 33 checks, 38 notes, 9.22 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_reroll_dim_with_items_ipad  2048x1536 px  8 controls, 40 texts, 32 checks, 36 notes, 10.39 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_fallback_only_sideways_phone  2556x1179 px  6 controls, 16 texts, 27 checks, 24 notes, 7.78 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_hold_sideways_phone  2556x1179 px  7 controls, 38 texts, 29 checks, 29 notes, 9.16 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_banish_sideways_phone  2556x1179 px  7 controls, 38 texts, 29 checks, 29 notes, 9.04 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_reroll_dim_with_items_sideways_phone  2556x1179 px  7 controls, 27 texts, 27 checks, 28 notes, 9.18 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_fallback_only_upright_phone  1179x2556 px  7 controls, 20 texts, 32 checks, 30 notes, 6.93 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666050) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_hold_upright_phone  1179x2556 px  8 controls, 42 texts, 33 checks, 34 notes, 8.1 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool banish: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_pick_banish_upright_phone  1179x2556 px  8 controls, 42 texts, 33 checks, 34 notes, 7.74 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  contrast of text: tool hold: 2.94 to 1 (letters #b9b1a1 on #666050) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)
+MISS  hand_reroll_dim_with_items_upright_phone  1179x2556 px  8 controls, 31 texts, 32 checks, 33 notes, 8.42 s
+   MISS  contrast of text: tool reroll: 2.94 to 1 (letters #b9b1a1 on #666051) (asked >= 3.0 to 1 (disabled label))
+   MISS  lowest contrast against its floor: tool reroll: 2.94 to 1 (asked >= 3.0 to 1)

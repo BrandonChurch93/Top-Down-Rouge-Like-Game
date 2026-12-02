@@ -1,0 +1,129 @@
+@@ LR362
+@P
+Which value Hits taken shows
+@R
+Hits taken shows a dash with the LR102 label (`Layout fixture: values not modelled`) until the hits of seed 20015 at 07:42 are read from its trace. As drafted: no balance line prints hits taken; the screen's own line leaves it unfilled unless a trace supplies it; until it is read, a dash, with the tile label of LR102.
+Owed: the reading of seed 20015's trace at 07:42. Whether that trace holds the count is UNKNOWN.
+@W
+{OPEN:29}
+{DRAFT} MEASURED by the run list builder (a read of [[B]] lines 701 to 711): no balance line prints hits taken. STATED [[R]] line 734: `Leave Hits taken unfilled in the reference unless a trace supplies it.`; [[L]] line 207 keeps it in the header. The smallest new fixture: the hits count of seed 20015 at 07:42, read from its trace (UNKNOWN). The hits-taken icon is on order ([[G]] line 14).
+{NOCOMP}
+{END}
+
+@@ LR363
+@P
+Whether Build or Stats scrolls on other shapes
+@R
+Build and Stats scroll only where the rows miss at LR223 sizes: whole rows and one cut row; rows and text never shrink. As drafted: any shape scrolls only if the rows miss at LR223 sizes, with whole rows and one cut row; the upright phone keeps its sticky bottom action bar with a single-column scroll. Practice R12's pages (the baseline pages its results on an upright phone) are not taken.
+@W
+{OPEN:30}
+Why no pages: a list that scrolls under the thumb is the platform's own way and needs no arrows.
+{DRAFT} [[R]] line 25: `sticky bottom action bar on upright phone`, with a single-column scroll; STATED [[U]] line 7: `Scrolling is the fallback. Rows and text never shrink to fit.` The layout library's part: `w.Scroll` ([[DK]] line 153). The 150% Pause picture is kept ([[RUL3]] line 57), which will show it.
+{PRAC:12}
+Vampire Survivors: MEASURED, picture `Milky_Way_Map_in_use.jpg`: the grid of weapons and passives with level pips, under it the full stats list, the stage map, the arcana cards, and `RESUME` as the largest button ([Vampire Survivors Wiki, Milky Way Map](https://vampire.survivors.wiki/w/Milky_Way_Map)). MEASURED, picture `Grim_Grimoire_interface_1.15.jpg` (a wide, phone-shaped capture): the stats list does not fit; it is cut off and a `FULLSCREEN STATS` button sits over its lower part; the centre pane pages, marked `1 / 2` with arrows ([Vampire Survivors Wiki, Grim Grimoire](https://vampire.survivors.wiki/w/Grim_Grimoire)). MEASURED, without those two items the pause button opens the game options at once ([Vampire Survivors Wiki, Options](https://vampire.survivors.wiki/w/Options)). STATED, the overflow is a known sore spot: with more than 6 weapons and accessories the stats block is pushed out of bounds, and the poster asks for a scrollbar ([Steam discussions, Vampire Survivors, the stats block](https://steamcommunity.com/app/1794680/discussions/0/4634862623030102973/)). MEASURED, its results: the upright phone's results are paged (`1 / 2`), and the wide results list has a scroll bar beside the weapon table ([Vampire Survivors Wiki, Results](https://vampire.survivors.wiki/w/Results)). UNKNOWN: whether its `FULLSCREEN STATS` view scrolls or pages.
+Survivor.io: UNKNOWN, its pause screen.
+Brotato: MEASURED, patch notes: `Added a timeline showing run events in the pause menu` and `Added a button in the pause menu to end the run` ([Brotato Wiki, Patch 1.1.2.0](https://brotato.wiki.spellsandguns.com/Patch_1.1.2.0)).
+The reader's lean, which the ruling does not take in its paging: on a small screen give stats their own full view reached by one button, and page it; do not let the list run off the screen, which is the baseline's known fault. How sure, by the reader: strong on contents, fair on paging.
+{END}
+
+@@ LR364
+@P
+What the player sees after a return from the background or a rotation
+@R
+After a return from the background or a rotation the player sees the normal Pause, with no notice. As drafted: the normal Pause. The game does not ride on by itself and shows Pause before live combat resumes. No plan line names a notice, so none is drawn.
+@W
+{OPEN:31}
+{DRAFT} STATED [[X]] line 189: `do not auto-ride` and `then show Pause before live combat resumes`.
+The ruling cites no practice, and the pages below were read by the run practice reader, not by the lead. The draft notes that practice R3 touches the question; what the reader found there is carried so that the two games are not left blank.
+{PRAC:3}
+Vampire Survivors: STATED, on phones the game pauses by itself when the player switches apps, while others in the same thread lose the run when the phone closes the app ([Reddit, r/VampireSurvivors, the mobile run](https://www.reddit.com/r/VampireSurvivors/comments/10iasyt/i_am_begging_the_mobile_devs_please_let_me_drop/)). MEASURED, orientation is a setting and not a live turn ([Vampire Survivors Wiki, Options](https://vampire.survivors.wiki/w/Options)); STATED, an App Store review says it goes into landscape by itself on an iPad ([App Store, Vampire Survivors](https://apps.apple.com/us/app/vampire-survivors/id6444525702)).
+Survivor.io: STATED, after the game is closed in the middle of a run the run can be picked up again ([WhatIfGaming, Survivor.io guide](https://whatifgaming.com/survivor-io-guide/)).
+UNKNOWN: whether either baseline shows the normal Pause screen, a notice or a countdown on return; no source describes a resume countdown in any peer.
+Guidance: MEASURED, [Apple, Going full screen](https://developer.apple.com/design/human-interface-guidelines/going-full-screen): `a game or a slideshow needs to pause automatically when people leave the experience so they don't miss anything.` MEASURED, [NVIDIA, Android lifecycle app note](https://developer.download.nvidia.com/assets/mobile/docs/android_lifecycle_app_note.pdf): `Do not restart active gameplay just because focus is regained.` MEASURED, [Xbox console certification requirements](https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/certification-requirements): after resume the game does not crash, hang or lose progress.
+The reader's lean: pause the moment the game leaves the foreground or the device turns, and show the normal Pause screen on return; the player resumes with their own press, never on a timer. How sure, by the reader: strong on auto-pause and player-led resume; none on a countdown.
+{END}
+
+@@ LR365
+@P
+Storage failed on Leave: `Save and leave` dimmed, or a banner over the prompt
+@R
+`Save and leave` is not dimmed. On a failed write the run stays frozen on the Leave prompt (exact rules G6); the `Progress cannot be saved` banner with `Retry save` (exact rules H7, [[T]] lines 359 and 360) stands at the top of the design box, outside the prompt, in the place it holds on every screen; focus stays where it was (exact rules I7: `A visible banner never steals focus`); `Cancel` is the route back to Pause. The banner's part is ruled with the menus, which own it (Part 3 of the sixth file of rulings, rule BN, a standing banner).
+@W
+{OPEN:32} {LEADLINES}
+The ruling gives no reason beyond the exact rules it names (G6, H7, I7).
+{DRAFT} Not dimmed; the failure shows on the press. STATED [[R]] line 1047: "If saving fails, the run **stays frozen** and shows the `Progress cannot be saved` banner". STATED [[X]] line 191: `A visible banner never steals focus`; line 131 keeps the banner up with `Retry save`. A layout gap, by the draft: the layout library has no banner part other than `caption`, and where the banner stands against the prompt was not placed. The ruling places it.
+{NOCOMP}
+{END}
+
+@@ LR366
+@P
+What stands dimmed under the End the run confirm and the Restart confirm
+@R
+The End the run confirm takes the Leave prompt's place over the dimmed Pause, and its `Cancel` returns to Leave. The Restart confirm stands over the dimmed Pause, and its `Cancel` returns to Pause (the Back table of the exact rules, [[X]] line 167: `Leave or Pause respectively`).
+Owed: the stale line of [[R]] on this question is amended to this ruling.
+@W
+{OPEN:33} {LEADLINES}
+The ruling's ground is the Back table's own cell.
+{DRAFT} Two lines differ: [[R]] line 1060, `keeps Pause visible dimmed behind it`; and the Back table's row at [[X]] line 167, which gives the parent of the End the run or Restart confirm as `Leave or Pause respectively` and says that Back there `Cancels without banking or restarting`, which makes Leave the parent. The run list builder could not date one against the other. The draft's answer: the confirm takes the place of the Leave prompt over the dimmed Pause, and `Cancel` goes back to Leave.
+{NOCOMP}
+{END}
+
+@@ LR367
+@P
+`Kept {amount} gold from the last run.`: where and how long
+@R
+`Kept {amount} gold from the last run.` (`run.pause.restart_kept`, [[T]] line 259) is a passing notice (rule PN, quoted at the head of this section) at the place of the Found banner, as the restarted level opens; where the level also has a Found banner the kept line goes first.
+@W
+{OPEN:34} {LEADLINES}
+Why keep it when practice R15 leans against a line at level start: the Restart confirm already tells the amount where the baseline tells it; this line answers the gold box reading 0 a moment later.
+{DRAFT} [[T]] line 256 gives the words and the room 361/11/1, shown as the restarted level opens. UNKNOWN in the draft: place and seconds. The nearest timed line is the Found banner ([[R]] line 887). PROPOSAL of the run list builder: the caption ribbon for the same seconds.
+{PRAC:15}
+Vampire Survivors: STATED, gold is kept on quitting or at zero health (a search excerpt, [Steam discussions, Vampire Survivors, keeping gold](https://steamcommunity.com/app/1794680/discussions/0/3734079155585481570/)). STATED, it is told at the moment of quitting ([Reddit, r/VampireSurvivors, a first endless run](https://www.reddit.com/r/VampireSurvivors/comments/1w6q7qo/this_is_my_first_endless_run_and_idk_if_theres/)). MEASURED, it is told again at the end: the Stage Completed banner shows `Bonus Coins: 1100` and Results lists `Gold earned: 39110` ([Vampire Survivors Wiki, Results](https://vampire.survivors.wiki/w/Results)). MEASURED, picture `Mad_Forest_gameplay.jpg`: during a run the HUD shows only the gold counter at top right, and no notice about gold kept from before ([Vampire Survivors Wiki, Stages](https://vampire.survivors.wiki/w/Stages)).
+Survivor.io: UNKNOWN on all of this.
+UNKNOWN: any game that tells the player about kept gold when the next level starts; no platform guidance covers it.
+The reader's lean, against which the ruling keeps the line: tell it where the baseline does, at the end of the run and in the quit prompt, not at the start of the next level; if a line at the start is wanted anyway, keep it to one short toast; nothing found supports a length. How sure, by the reader: fair on where Vampire Survivors tells it; none on a notice at the start of a level.
+{END}
+
+@@ LR368
+@P
+Which save the Revive pictures use
+@R
+The Revive pictures use a save with Health at rank 5 and Revive owned: the prompt shows 0 / 150 and the rise 75 / 150; clock, level, gold and kills are a dash with the LR102 label (`Layout fixture: values not modelled`) until a trace is read. As drafted: no checked sample owns Revive; the smallest new fixture is that save.
+Owed: the reading of a trace for the clock, level, gold and kills.
+@W
+{OPEN:35}
+{DRAFT} No checked sample owns Revive. The plan's numbers: [[R]] line 1076, `75 / 150`; [[B]] line 69, `knight_health` 100; [[B]] line 102, Health (`up_health`), `+10% maximum health`, at its last rank `+50% (150)`; [[B]] line 117, Revive (`single_revive`), `15,000, once`, with "back on the field at 50% health (`revive_health`) with 2.0 s of safety".
+{NOCOMP}
+{END}
+
+@@ LR369
+@P
+FALLEN: a crimson vignette, or local dim only (changes LR153 for FALLEN)
+@R
+FALLEN: the field freezes under a crimson-dark vignette at the screen's edges only. Nothing is tinted within 4 L of the rider's ground pivot; at its strongest, at the edge, the ground still shows. The panel stands where LR153 puts it, with its own local dim. This amends LR153's `local dim only` for FALLEN and keeps what LR153 is for: the fallen rider and the marks near him uncovered. CONTROLLER LOST has no vignette. `no full-screen fog` ([[R]] line 1095) stands, since an edge vignette is not a fog. Strength is a `build check`.
+Owed: Screen 23 of [[R]] takes this ruling; LR153 is marked as read with this row.
+@W
+{OPEN:36} {LEADLINES}
+Why not the draft's local dim alone: the screen's own text asks for the vignette ([[R]] line 1080), the baseline shows the field under a red tint (practice R14), and a death should read as one at a glance.
+{DRAFT} The draft's answer was local dim only. Two lines disagree: [[R]] line 1075, `crimson-darkened vignette`, against line 1090, `no full-screen fog`, and [[L]] line 210 (LR153), `local dim only`. LR153 is the ruling and is later than the screen text of line 1075. The ruling does not take the draft's answer.
+{PRAC:14}
+Vampire Survivors: MEASURED, picture `Stage_completed_without_revival.jpg`: the end-of-run overlay leaves the field visible under a pink-red wash; it is not blacked out and not left clear ([Vampire Survivors Wiki, Stages](https://vampire.survivors.wiki/w/Stages)). MEASURED, the revive prompt is that same death overlay with the button swapped: `instead of getting the usual "Quit" button to return to the main menu, they will instead be greeted with a "Revive" button.` ([Vampire Survivors Wiki, Revival](https://vampire.survivors.wiki/w/Revival)). That the revive version carries the same red wash is the reader's own reading of the two sources together; the reader did not see a picture of it. STATED, while revives remain Quit is not offered ([Reddit, r/VampireSurvivors, the final death](https://www.reddit.com/r/VampireSurvivors/comments/1da0jkb/stuck_at_the_final_death_only_option_is_revive/)).
+Survivor.io: STATED, on death a 10-second countdown starts but has no effect ([Reddit, r/Survivorio, the revival timer](https://www.reddit.com/r/Survivorio/comments/1d0q9nw/whats_the_point_of_the_revival_timer/)); the player revives with an ad, a revive coin or gems ([Reddit, r/Survivorio, how the revive works](https://www.reddit.com/r/Survivorio/comments/13680ls/anyone_know_how_the_revive_system_works/)). UNKNOWN: what Survivor.io puts behind its revive prompt, and every other peer.
+The reader's lean: keep the field in view under a red tint, as Vampire Survivors does, so the player sees where they fell; make the tint dark enough that the prompt's words read cleanly. How sure, by the reader: fair for Vampire Survivors (one picture and wiki text), none for Survivor.io's look.
+{END}
+
+@@ LR370
+@P
+CONTROLLER LOST over a hand, a chest or Pause: where it stands, and what is dimmed (read with LR153)
+@R
+CONTROLLER LOST over a hand, a chest or Pause is the same prompt in the same place as over live play (LR153). What is under it keeps its choices, its focus and its layout and is drawn dimmed as a whole, as any screen under a prompt; over live play the dim stays local. Any fresh press on any device clears it and is used up; focus returns to where it was (exact rules I5).
+@W
+{OPEN:37}
+Why: practice R13.
+{DRAFT} STATED [[X]] line 187: `If already Paused or resolving a reward, go back to that overlay, not live combat`; STATED [[R]] line 1120: `do not mask them with the panel or a full-screen veil`. The draft's answer: the notice stands over the hand or chest, which keeps its choice and focus, and nothing more is dimmed. UNKNOWN in the draft: the notice's place on each shape. The icon is on order ([[G]] line 14). The ruling differs from the draft in one thing: what is under the prompt is dimmed as a whole, except over live play.
+{PRAC:13}
+Vampire Survivors: STATED, when the controller disconnected the game paused by itself; the same post reports a fault after it, that on `Resume` the game paused again at once ([Reddit, r/VampireSurvivors, controller disconnected](https://www.reddit.com/r/VampireSurvivors/comments/ugea0d/controller_disconnected_game_keeps_pausing/)). UNKNOWN: what notice, if any, it shows.
+Survivor.io: UNKNOWN, as is every other peer.
+Guidance: MEASURED, [Xbox console certification requirements](https://learn.microsoft.com/en-us/gaming/gdk/docs/store/policies/console/certification-requirements): `As a best practice, pause gameplay when an active player's controller is removed.`, and a title must let a new active controller be set (for example `Press A to continue`). MEASURED, [Apple, Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls): `If you support game controllers, try to make sure there's a fallback for using the platform's default interaction method.`; Apple's page gives no rule for a disconnect.
+The reader's lean: pause at once and show the normal Pause screen with one added line saying the controller was lost; resume with any device. How sure, by the reader: strong that the run pauses, thin on the notice.
+{END}

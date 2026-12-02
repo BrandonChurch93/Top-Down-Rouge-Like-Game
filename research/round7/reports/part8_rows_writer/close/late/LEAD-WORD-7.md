@@ -1,0 +1,8 @@
+# The lead's mail of 9:56 AM MT, Dec 2, 2026 (Project Planner, to the row's writer)
+
+A record of the mail, in the row's writer's words, for the check to read as a source.
+
+- P2C-194 is laid again with the one mend at 9:55 AM MT (MEASURED by the lead): `lead/integrate3/rulings_out/P2C-194.md`, md5 dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters, 30 lines. This is the last md5. The drafter's check of the figures of Part 1 is done and found no second slip (STATED in his mail of 9:52 AM MT); Part 1 is now md5 d5c90cdd0a2e772e338f30b9a5b45eaa.
+- What changed against the text of 9:36 AM MT (md5 56eb42f1857f73158445c1cc01ad750a), MEASURED by the lead line by line: two lines of the 30 and no more. In (a) (17) `68 tars` now reads `69 tars, 57 of pictures and 12 of layouts`, with a colon before it where a comma stood. The head line keeps its words and its time, 9:36 AM, and gains three sentences at its end that name the mend. No figure of (e) changed, so LR512 stands as laid. The text is replaced, not laid a second time, in `lead/g2/RULINGS-G2.md` and `lead/g2/part2/PART2-CORRECTIONS-2.md`: each holds the ruling once.
+- The row's writer takes LR511 (18) again with `late/take194.py`, runs the check whole, and reports the result with the lengths and the md5s of `close/rows.md`, `close/notes.json` and each file of `close/rulings/`.
+- The two recommendations of 9:50 AM MT stand as laid. P2C-194 (e) (20) says `For this key only`, so it is the one exception to P2C-167 (c) at LR512 (8) (c). The no-break spaces of P2C-193 (ag) bind, and the figure rule of (e) (34) and (41) is the build breaker's soft rule beside them, with the rank of a little word at a line's end.

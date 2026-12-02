@@ -1,0 +1,26 @@
+BK01 (LR471 (10) point 1; LR458; LR333 point 8): 5 numbers in new [2.1 L, 1.63 L, 1.16 L, 12 px, two]; ruling text read: g23/RULING-WIDTHS.md 186 to 190; g23/RULING.md 34
+BK02 (LR471 (10) point 1): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 190
+BK03 (LR471 (6) point 1): 5 numbers in new [1.83 L, 2.1 L, 2.8 L, 0.7 s, 1.0 s]; ruling text read: g23/RULING-WIDTHS.md 127 to 130; g23/RULING-WIDTHS.md 15
+BK04 (LR471 (6) point 1): 1 numbers in new [1 L]; ruling text read: g23/RULING-WIDTHS.md 127 to 130
+BK05 (LR471 (3) point 1): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 39
+BK06 (LR471 (4)): 21 numbers in new [120 degrees, 12, 120, 6, 7, 8, 9, 10, 11, 2, 2.1 L, 2.1, 4.17 L, 2.5 L, 2.5, 3.6 L, 0.9 s, 1.2 s, 1, two, ten]; ruling text read: g23/RULING-WIDTHS.md 69 to 71
+BK07 (LR471 (4)): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 75
+BK08 (LR471 (4)): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 75
+BK09 (LR471 (6) point 3): 1 numbers in new [four]; ruling text read: g23/RULING-WIDTHS.md 132 to 133
+BK10 (LR471 (6) point 3): 2 numbers in new [2.2 L, half]; ruling text read: g23/RULING-WIDTHS.md 132 to 134
+BK11 (LR471 (6) point 4; LR471 (2) point 2): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 137; g23/RULING-WIDTHS.md 25; g23/RULING-WIDTHS.md 33
+BK12 (LR471 (6) point 4): 2 numbers in new [2.8 L, four]; ruling text read: g23/RULING-WIDTHS.md 137
+BK13 (LR471 (5)): 7 numbers in new [2.1 L, 2.5 L, 2.5, 3.6 L, 0.9 s, 1.2 s, 0.5 L]; ruling text read: g23/RULING-WIDTHS.md 103 to 105
+BK14 (LR471 (7) point 3): 5 numbers in new [0.6 L, 1.2, 6.0 L, 0.9 s, five]; ruling text read: g23/RULING-WIDTHS.md 156
+BK15 (LR471 (3) point 2): 4 numbers in new [30 degrees, 0.25 L, 0.9 s, three]; ruling text read: g23/RULING-WIDTHS.md 40
+BK16 (LR471 (3) point 2): 1 numbers in new [three]; ruling text read: g23/RULING-WIDTHS.md 40
+BK17 (LR471 (6) point 2): 3 numbers in new [1 L, 4 L, 1.49 L]; ruling text read: g23/RULING-WIDTHS.md 131
+BK18 (LR471 (3) point 5): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 43 to 46
+BK19 (LR471 (3) point 5): 1 numbers in new [1]; ruling text read: g23/RULING-WIDTHS.md 43 to 46
+BK20 (LR471 (4)): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 75 to 76
+BK21 (LR471 (4)): 1 numbers in new [ten]; ruling text read: g23/RULING-WIDTHS.md 76
+BK22 (LR471 (4)): 0 numbers in new [none]; ruling text read: g23/RULING-WIDTHS.md 76
+BK23 (LR467 (6)): 0 numbers in new [none]; ruling text read: integrate2/LEAD-ANSWERS.md 22
+BK24 (LR471 (9) point 3): 0 numbers in new [none]; ruling text read: integrate2/LEAD-ANSWERS.md 21
+
+24 edits, 59 different numbers checked, 0 left over.

@@ -1,0 +1,8 @@
+file: /tmp/run_screens_integrator/work/game-plan/SCREENS-run.md
+base lines still there: 1360; changed in place: 60; new lines with no base line: 56
+new lines with no base line (numbers in the new file): 87, 89 to 90, 1343 to 1395
+
+old line -> new line, for every base line that moved:
+87 -> 88
+88 to 1339 -> 91 to 1342 (each line plus 3)
+1340 to 1360 -> 1396 to 1416 (each line plus 56)

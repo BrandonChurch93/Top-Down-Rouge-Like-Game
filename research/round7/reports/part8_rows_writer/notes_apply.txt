@@ -1,0 +1,45 @@
+== check only
+notes_apply.py: 11 notes for /tmp/part8_rows_writer/work/game-plan/LEAD-RULINGS.md
+  note 1: LR153 read with LR369: line 210, length 464 -> 749 (head)
+  note 2: LR144 read with LR358: line 201, length 656 -> 913 (head, after 1 note(s) already there)
+  note 3: LR127 read with LR425: line 184, length 1735 -> 1963 (head, after 1 note(s) already there)
+  note 4: LR105 read with LR471 (5): line 162, length 2570 -> 2696 (head)
+  note 5: LR95 read with LR466: line 152, length 2264 -> 2490 (head, after 1 note(s) already there)
+  note 6: LR280 read with LR466: line 367, length 1610 -> 1836 (head)
+  note 7: LR226 read with LR476: line 304, length 5109 -> 5752 (head, after 1 note(s) already there)
+  note 8: LR322 read with LR475: line 409, length 2689 -> 2939 (head)
+  note 9: LR322 read with LR333: line 409, length 2939 -> 3045 (head, after 1 note(s) already there)
+  note 10: LR314 read with LR474 (1): line 401, length 3484 -> 3780 (head)
+  note 11: LR324 read with LR333: line 411, length 1719 -> 2019 (head)
+CHECK ONLY: 11 notes would be applied, 0 already stand. Nothing is changed.
+exit 0
+== first run
+notes_apply.py: 11 notes for /tmp/part8_rows_writer/work/game-plan/LEAD-RULINGS.md
+  note 1: LR153 read with LR369: line 210, length 464 -> 749 (head)
+  note 2: LR144 read with LR358: line 201, length 656 -> 913 (head, after 1 note(s) already there)
+  note 3: LR127 read with LR425: line 184, length 1735 -> 1963 (head, after 1 note(s) already there)
+  note 4: LR105 read with LR471 (5): line 162, length 2570 -> 2696 (head)
+  note 5: LR95 read with LR466: line 152, length 2264 -> 2490 (head, after 1 note(s) already there)
+  note 6: LR280 read with LR466: line 367, length 1610 -> 1836 (head)
+  note 7: LR226 read with LR476: line 304, length 5109 -> 5752 (head, after 1 note(s) already there)
+  note 8: LR322 read with LR475: line 409, length 2689 -> 2939 (head)
+  note 9: LR322 read with LR333: line 409, length 2939 -> 3045 (head, after 1 note(s) already there)
+  note 10: LR314 read with LR474 (1): line 401, length 3484 -> 3780 (head)
+  note 11: LR324 read with LR333: line 411, length 1719 -> 2019 (head)
+APPLIED: 11 notes on 10 rows; 0 already stood. The file has 419 lines, as before.
+exit 0
+== second run
+notes_apply.py: 11 notes for /tmp/part8_rows_writer/work/game-plan/LEAD-RULINGS.md
+  note 1: LR153 read with LR369: line 210, length 749 -> 749 (already there, left alone)
+  note 2: LR144 read with LR358: line 201, length 913 -> 913 (already there, left alone)
+  note 3: LR127 read with LR425: line 184, length 1963 -> 1963 (already there, left alone)
+  note 4: LR105 read with LR471 (5): line 162, length 2696 -> 2696 (already there, left alone)
+  note 5: LR95 read with LR466: line 152, length 2490 -> 2490 (already there, left alone)
+  note 6: LR280 read with LR466: line 367, length 1836 -> 1836 (already there, left alone)
+  note 7: LR226 read with LR476: line 304, length 5752 -> 5752 (already there, left alone)
+  note 8: LR322 read with LR475: line 409, length 3045 -> 3045 (already there, left alone)
+  note 9: LR322 read with LR333: line 409, length 3045 -> 3045 (already there, left alone)
+  note 10: LR314 read with LR474 (1): line 401, length 3780 -> 3780 (already there, left alone)
+  note 11: LR324 read with LR333: line 411, length 2019 -> 2019 (already there, left alone)
+NOTHING TO DO: all 11 notes already stand. The file is not changed.
+exit 0

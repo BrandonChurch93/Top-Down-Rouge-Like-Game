@@ -1,0 +1,4 @@
+ready for round 4. Clock read 5:04 AM MT, Dec 2. MEASURED by me, no render; count ended 5:01:15 AM.
+The new stamp and text pair read some ink wider: 12 feet and 13 tops of my 3:02 AM windows would now cut. My rule laid them anew: 33 layouts moved (6, 13, 14). New tails at the end stop: 25 pt (`featured_event_others_ambush_upright_phone`) and 17 pt (`featured_event_others_stampede_upright_phone`) at 150%, 0.5 pt (`lord_level_best_bar_ipad`) at 125%. They stand by (ac) unless you say no.
+`screens/land_view.py` 2df0ae53056ba570a4a1b3cfb72b784e, not changed.
+100%, 125%, 150%: 47, 48, 47 layouts, lint PASS, `--longest` 0 MISS. No `FOOT ROSE`, `LABEL ROSE`, `LABEL AT FOOT`, `STUD AIR`. The library moved 0 layouts against my foot. No `place()`, no `bring()`.

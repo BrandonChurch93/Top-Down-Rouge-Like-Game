@@ -1,0 +1,98 @@
+[
+ {
+  "id": "LR497-01",
+  "ruling": "P2C-2, P2C-3, P2C-4, P2C-31, P2C-101; G2R-13 Part 2 P2-5, P2-7, P2-41",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 15 (New): First-run teaching captions\n",
+  "new": "## Screen 15 (New): First-run teaching captions\n\nRead with LR497 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/teach_captions/`, with the rules in words in `research/round7/compose/look/teach_captions/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR497 says otherwise.\n",
+  "note": "Kind 1, the pointer line under the heading. The section is covered by the folder `teach_captions`."
+ },
+ {
+  "id": "LR497-02",
+  "ruling": "P2C-4, P2C-31, P2C-79; G2R-13 Part 2 P2-5",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 16 (New): Found-weapon banner\n",
+  "new": "## Screen 16 (New): Found-weapon banner\n\nRead with LR497 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/found_banner/`, with the rules in words in `research/round7/compose/look/found_banner/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR497 says otherwise.\n",
+  "note": "Kind 1, the pointer line under the heading. The section is covered by the folder `found_banner`."
+ },
+ {
+  "id": "LR497-03",
+  "ruling": "P2C-4, P2C-31, P2C-79; G2R-13 Part 2 P2-5, P2-57",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions\n",
+  "new": "## Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions\n\nRead with LR497 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/land_rules/`, with the rules in words in `research/round7/compose/look/land_rules/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR497 says otherwise.\n",
+  "note": "Kind 1, the pointer line under the heading. The section is covered by the folder `land_rules`."
+ },
+ {
+  "id": "LR497-04",
+  "ruling": "G2R-13 Part 2 P2-41; fourth list 22 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "a short header caption above the cards alongside the four tool helper captions.",
+  "new": "a short header caption above the cards alongside the four tool helper captions, which are not drawn on the two phones (LR497).",
+  "note": "Kind 2, which control stands there. Screen 15, \"What it shows\", moment (2). The helper captions are not drawn on the phones' first hand (P2-41)."
+ },
+ {
+  "id": "LR497-05",
+  "ruling": "G2R-13 Part 2 P2-41; fourth list 22 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "plus the standard tool helper captions (`run.card.help_reroll`, `run.card.help_hold`, `run.card.help_banish`, `run.card.help_skip`).",
+  "new": "plus the standard tool helper captions (`run.card.help_reroll`, `run.card.help_hold`, `run.card.help_banish`, `run.card.help_skip`). The helper captions are not drawn on the two phones (LR497).",
+  "note": "Kind 2. Screen 15, \"Every word on it\", the first level-up hand. Agreed with the Level up writer (its mail of 10:22 AM MT, Dec 1, 2026): this line is edited here, not under LR493."
+ },
+ {
+  "id": "LR497-06",
+  "ruling": "P2C-2, P2C-56 (f), P2C-76 (a), (d), (f)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "The first-card and first-chest captions stay until that first hand or chest closes and do not repeat once shown.",
+  "new": "The first-card and first-chest captions stay until that first hand or chest closes and do not repeat once shown. The tools' lesson (`run.teach.first_card_tools`) stands on the first hand only where the shape at that Text size holds both lessons (the iPad and the computer at 100% and 125%, the two phones at 125%); elsewhere it stands on the second hand. A hand that does not hold the tools' plate is drawn without it, the lesson is not marked as shown, and it stands on the next hand that holds it (LR497).",
+  "note": "Kind 2, which hand carries the tools' lesson. Screen 15, \"How long it stays\": this is the line P2C-76 (f) names as `SCREENS-run.md` line 874 (line 877 of v0). P2C-76 and P2C-56 are mapped to LR493; agreed with the Level up writer (10:22 AM MT) that this line is edited here."
+ },
+ {
+  "id": "LR497-07",
+  "ruling": "G2R-13 Part 2 P2-5; P2C-4",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with two lines at no less than 12 pt.",
+  "new": "with two lines in `body` Bold at 16 pt and 6 pt of plate above and below its words, which replaces the 12 pt, the 36 px type and the 11 px of plate given here (LR497).",
+  "note": "Kind 2, a number. Screen 16, the upright phone's layout line. The line's placement (the zone below the slots) and its break before the name stand."
+ },
+ {
+  "id": "LR497-08",
+  "ruling": "G2R-13 Part 2 P2-5; P2C-4, P2C-31, P2C-42, P2C-79 (a)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "which replaces the 11 px of plate above and below given here (LR314).",
+  "new": "which replaces the 11 px of plate above and below given here (LR314). Composed, the plate is the notice plate in its skin `plate.notice`, as wide as its lines ask, with its words in `body` Bold at 16 pt on the two phones (20 pt on the iPad, 30 px on the computer) and 6 pt of plate above and below them, on up to two lines at 100% Text size and one more at 125% and 150%, which replaces the 12 pt and the 8 pt given here (LR497).",
+  "note": "Kind 2, numbers and the part's name. Screen 19, \"Layout on all four device shapes\". LR314's \"at least 36 pt high on the touch shapes\" is left as it is: no ruling names it and every composed plate on a touch shape is 50.5 pt or higher (READING (b) 3)."
+ },
+ {
+  "id": "LR497-09",
+  "ruling": "G2R-13 Part 2 P2-5; P2C-4",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "is drawn in `ribbon.caption`, one at a time.",
+  "new": "is drawn on the notice plate in its skin `plate.notice` (LR497; `ribbon.caption` before Dec 1, 2026), one at a time.",
+  "note": "Kind 2, a part's name. Rule PN in the list of rules before Screen 1. P2-5: \"Rule PN changes in one word, its piece\"; P2C-4 names the piece `plate.notice`. P2C-4 is mapped to LR489 with LR497 under `also`: if LR489's writer edits this line too, one of the two is dropped (READING (b) 7)."
+ },
+ {
+  "id": "LR497-10",
+  "ruling": "P2C-143 (l) (the sheet's item 49)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Shown once on the player's first meeting with that land's rule for `land_rule_caption_s = 4.5 s` (start value set here, PROPOSAL).",
+  "new": "Shown once on the player's first meeting with that land's rule for `land_rule_caption_s = 4.5 s` (start value set here, PROPOSAL). The 4.5 s is the caption's whole time on screen, and it fades over its last 0.4 s (LR497).",
+  "note": "Kind 2, a time. Screen 19, \"How long it stays\". P2C-143 (l): \"A land rule caption stays 4.5 s in all and fades over its last 0.4 s. The build's value is `land_rule_caption_s`.\" The sheet's item 49: \"the Lessons writer adds one sentence under Screen 19 (the fade)\". Rule PN's 4.0 s is left as it is: it is not a land rule's time."
+ },
+ {
+  "id": "LR497-11",
+  "ruling": "P2C-131 (e)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "a mouse press counts as the keyboard's, so the caps show and no mouse icon is drawn; it changes at once when the player changes device; LR341; the mouse's part is a PROPOSAL of Project Planner, Nov 30, 2026",
+  "new": "on the computer, while `Mouse control` is `Steer`, the mouse stands in place of the caps: the lit mouse with `Hold to ride` where `Hold click to steer` is on, the unlit mouse with `Point to ride` (`run.teach.ride_point`) where it is off, since nothing is held then; pressing a movement key turns it to the caps and a mouse press turns it back; it changes at once when the player changes device; LR341 as changed by LR491 and LR497; the mouse's part is a PROPOSAL of Project Planner, Dec 1, 2026, which replaces that of Nov 30, 2026, by which a mouse press counted as the keyboard's and no mouse icon was drawn",
+  "note": "Kind 2, which icon stands there. Screen 15, \"What it shows\", moment (1). P2C-131 (e): \"The painted mouse is used, which changes LR341's \\\"a mouse press counts as the keyboard's, so the caps show and no mouse icon is drawn\\\"\". The ruling's row is LR491, also LR497; no other edit list holds this sentence (MEASURED by me, 1:17 PM MT, Dec 1, 2026, over the edit lists under `research/round7/reports/`). If the shared check names a clash, the row that owns the ruling wins (P2C-143 (b))."
+ },
+ {
+  "id": "LR497-12",
+  "ruling": "P2C-131 (e)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "- Run start (`run.teach.ride`): `Hold to ride` (`game-plan/GAME-PLAN-exact-rules.md` I2, STATED).",
+  "new": "- Run start (`run.teach.ride`): `Hold to ride` (`game-plan/GAME-PLAN-exact-rules.md` I2, STATED). On the computer with the unlit mouse (`run.teach.ride_point`): `Point to ride` (a new key, PROPOSAL of Project Planner, Dec 1, 2026; LR491, LR497).",
+  "note": "Kind 2, a word. Screen 15, \"Every word on it\", the run start. P2C-131 (e): \"the unlit mouse and the words `Point to ride`, a new key `run.teach.ride_point` (PROPOSAL)\". The key itself goes into `game-plan/GAME-PLAN-text.md` with the text tools builder's last batch (the sheet's item 90, taken by P2C-143 (c)); this edit only names it where the screen lists its words."
+ }
+]

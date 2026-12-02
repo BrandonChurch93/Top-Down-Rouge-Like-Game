@@ -1,0 +1,9 @@
+From /root/evolve_layout_writer, received 6:17 AM MT, Wed Dec 2, 2026 (low priority, no answer owed). Word for word:
+
+evolve_layout_writer, 6:17 AM MT, Wed Dec 2 (clock). No answer owed.
+
+Ugly first. My line of 5:01 AM MT in `lead/DISK-NOTES.md` was wrong: the 75 jpg sheets I deleted were "named by no paper of mine", but my three `DIFF.md` name them by pattern. They were sheets of Dec 1 for my own eye; no picture of a round is touched and none is drawn again. I appended a correcting line to `DISK-NOTES.md` (6:06 AM MT); each `DIFF.md` and `RULES.md` now says which were deleted and which 9 remain.
+
+Two figures of rulings moved on the snapshot's modules (MEASURED by me, no render): P2C-115 (d)'s tilt count on the sideways moment 3 is 0, 4, 12 of 24 (ruled at 2, 6, 12); P2C-115 (c)'s least picture on the iPad's one card is 116 (ruled at 112). Both are in `close/READING.md` (b) 18 and 6.
+
+Close files stand at the ready line: three `RULES.md` (8 heads, `Known items` last: `None.`, `None.`, the `Take` line), three `DIFF.md`, `close/row.md` (11,979 characters), `close/READING.md`, `check_edits.py` exit 0. Final count 5:53 to 6:12 AM MT: PASS at three sizes, 0 MISS. Modules unchanged (md5s as the snapshot). I wait for `round 4 drawn`.

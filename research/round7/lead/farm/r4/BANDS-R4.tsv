@@ -1,0 +1,169 @@
+part	module	size	layouts read	word	notes on things	lines in the layout's proposals	layouts that carry it
+count	abandon_confirm	100	12	PROMPT CUTS	17	0	11
+count	abandon_confirm	125	12	PROMPT CUTS	16	0	10
+count	abandon_confirm	150	12	PROMPT CUTS	15	0	9
+count	banish_confirm	100	8	PROMPT CUTS	3	0	3
+count	boss_bar	100	56	STUD AIR	1	0	1
+count	boss_bar	125	56	STUD AIR	2	0	2
+count	boss_bar	150	56	STUD AIR	2	0	2
+count	buy_confirm	100	28	PROMPT CUTS	14	0	14
+count	buy_confirm	100	28	CURE	0	1	1
+count	buy_confirm	125	28	PROMPT CUTS	16	0	16
+count	buy_confirm	125	28	CURE	0	4	4
+count	buy_confirm	150	28	TOP IN LETTERS	1	0	1
+count	buy_confirm	150	28	PROMPT CUTS	18	0	18
+count	buy_confirm	150	28	CURE	0	6	5
+count	codex_achievements	100	14	FOOT ROSE	4	0	4
+count	codex_bestiary	100	36	LABEL ROSE	1	0	1
+count	codex_bestiary	100	36	FOOT ROSE	2	0	2
+count	controller_lost	150	8	LABEL ROSE	1	0	1
+count	controller_lost	150	8	FOOT ROSE	2	0	2
+count	credits	100	16	PROMPT CUTS	1	0	1
+count	credits	125	16	PROMPT CUTS	1	0	1
+count	credits	150	16	PROMPT CUTS	1	0	1
+count	defeat	100	23	LABEL ROSE	2	0	2
+count	defeat	100	23	FOOT ROSE	3	0	3
+count	defeat	125	23	LABEL ROSE	3	0	3
+count	defeat	150	23	FOOT ROSE	2	0	2
+count	delete_save	100	8	PROMPT CUTS	8	0	8
+count	delete_save	125	8	PROMPT CUTS	8	0	8
+count	delete_save	150	8	PROMPT CUTS	8	0	8
+count	end_run_confirm	100	4	LABEL ROSE	1	0	1
+count	end_run_confirm	100	4	FOOT ROSE	1	0	1
+count	end_run_confirm	100	4	PROMPT CUTS	3	0	3
+count	end_run_confirm	125	4	FOOT ROSE	1	0	1
+count	end_run_confirm	125	4	PROMPT CUTS	3	0	3
+count	end_run_confirm	150	4	FOOT ROSE	1	0	1
+count	end_run_confirm	150	4	PROMPT CUTS	3	0	3
+count	evolve_fuse_choice	150	20	LABEL ROSE	1	0	1
+count	found_banner	100	4	STUD AIR	3	0	3
+count	found_banner	150	4	STUD AIR	4	0	4
+count	import_save	100	24	PROMPT CUTS	22	0	22
+count	import_save	125	24	PROMPT CUTS	24	0	24
+count	import_save	150	24	PROMPT CUTS	22	0	22
+count	land_rules	100	28	STUD AIR	1	0	1
+count	land_rules	125	28	STUD AIR	6	0	6
+count	land_rules	150	28	STUD AIR	7	0	7
+count	leave_prompt	100	8	LABEL ROSE	2	0	2
+count	leave_prompt	100	8	FOOT ROSE	2	0	2
+count	leave_prompt	100	8	PROMPT CUTS	6	0	6
+count	leave_prompt	125	8	FOOT ROSE	2	0	2
+count	leave_prompt	125	8	PROMPT CUTS	6	0	6
+count	leave_prompt	150	8	FOOT ROSE	2	0	2
+count	leave_prompt	150	8	PROMPT CUTS	8	0	8
+count	main_menu	150	73	STUD AIR	2	0	2
+count	outfitter	125	33	FOOT ROSE	4	0	4
+count	outfitter	150	33	FOOT ROSE	2	0	2
+count	pack_page	100	56	STUD AIR	3	0	3
+count	pack_page	100	56	CURE	0	2	2
+count	pack_page	125	56	LABEL ROSE	13	0	13
+count	pack_page	125	56	FOOT ROSE	13	0	13
+count	pack_page	125	56	NOT BOTH	0	13	13
+count	pack_page	125	56	STUD AIR	7	0	7
+count	pack_page	125	56	CURE	0	62	52
+count	pack_page	150	56	STUD AIR	4	0	4
+count	pack_page	150	56	CURE	0	89	55
+count	packs	100	28	FOOT ROSE	1	0	1
+count	packs	100	28	CURE	0	20	20
+count	packs	125	28	FOOT ROSE	1	0	1
+count	packs	125	28	CURE	0	21	21
+count	packs	150	28	FOOT ROSE	6	0	6
+count	packs	150	28	CURE	0	21	21
+count	pause	100	17	LABEL ROSE	1	0	1
+count	pause	100	17	FOOT ROSE	1	0	1
+count	pause	125	17	FOOT ROSE	2	0	2
+count	pause	150	19	LABEL ROSE	2	0	2
+count	pause	150	19	FOOT ROSE	3	0	3
+count	refund_confirm	100	8	PROMPT CUTS	6	0	6
+count	refund_confirm	125	8	PROMPT CUTS	4	0	4
+count	refund_confirm	150	8	PROMPT CUTS	6	0	6
+count	remap_keys	100	18	PROMPT CUTS	2	0	2
+count	remap_keys	125	18	PROMPT CUTS	2	0	2
+count	remap_keys	150	18	PROMPT CUTS	2	0	2
+count	restart_confirm	100	8	LABEL ROSE	1	0	1
+count	restart_confirm	100	8	FOOT ROSE	1	0	1
+count	restart_confirm	100	8	PROMPT CUTS	3	0	3
+count	restart_confirm	125	8	FOOT ROSE	1	0	1
+count	restart_confirm	125	8	STUD AIR	1	0	1
+count	restart_confirm	125	8	PROMPT CUTS	3	0	3
+count	restart_confirm	150	8	FOOT ROSE	1	0	1
+count	restart_confirm	150	8	PROMPT CUTS	3	0	3
+count	resume_panel	100	22	STUD AIR	6	0	6
+count	resume_panel	100	22	PROMPT CUTS	20	0	20
+count	resume_panel	125	22	STUD AIR	6	0	6
+count	resume_panel	125	22	PROMPT CUTS	22	0	22
+count	resume_panel	125	22	OPENER CUT	1	0	1
+count	resume_panel	150	22	STUD AIR	9	0	9
+count	resume_panel	150	22	PROMPT CUTS	22	0	22
+count	save_notices	100	28	LABEL ROSE	1	0	1
+count	settings	100	98	LABEL ROSE	5	0	5
+count	settings	100	98	PROMPT CUTS	4	0	4
+count	settings	125	102	PROMPT CUTS	4	0	4
+count	settings	150	102	LABEL ROSE	2	0	2
+count	settings	150	102	PROMPT CUTS	4	0	4
+count	store	100	60	CURE	0	39	36
+count	store	125	61	CURE	0	120	60
+count	store	150	61	CURE	0	131	60
+count	teach_captions	125	32	STUD AIR	2	0	2
+count	teach_captions	150	32	STUD AIR	4	0	4
+count	victory	100	24	FOOT ROSE	4	0	4
+count	victory	100	24	NOT BOTH	0	1	1
+count	victory	125	24	TOP IN LETTERS	1	0	1
+count	victory	150	24	LABEL ROSE	1	0	1
+count	victory	150	24	TOP IN LETTERS	1	0	1
+count	ALL	100	1296	LABEL ROSE	14	0	14
+count	ALL	100	1296	FOOT ROSE	19	0	19
+count	ALL	100	1296	LABEL AT FOOT	0	0	0
+count	ALL	100	1296	FOOT IN LETTERS	0	0	0
+count	ALL	100	1296	TOP IN LETTERS	0	0	0
+count	ALL	100	1296	NOT BOTH	0	1	1
+count	ALL	100	1296	STUD AIR	14	0	14
+count	ALL	100	1296	PROMPT CUTS	109	0	103
+count	ALL	100	1296	OPENER CUT	0	0	0
+count	ALL	100	1296	CURE	0	62	59
+count	ALL	125	1306	LABEL ROSE	16	0	16
+count	ALL	125	1306	FOOT ROSE	24	0	24
+count	ALL	125	1306	LABEL AT FOOT	0	0	0
+count	ALL	125	1306	FOOT IN LETTERS	0	0	0
+count	ALL	125	1306	TOP IN LETTERS	1	0	1
+count	ALL	125	1306	NOT BOTH	0	13	13
+count	ALL	125	1306	STUD AIR	24	0	24
+count	ALL	125	1306	PROMPT CUTS	109	0	103
+count	ALL	125	1306	OPENER CUT	1	0	1
+count	ALL	125	1306	CURE	0	207	137
+count	ALL	150	1311	LABEL ROSE	7	0	7
+count	ALL	150	1311	FOOT ROSE	19	0	19
+count	ALL	150	1311	LABEL AT FOOT	0	0	0
+count	ALL	150	1311	FOOT IN LETTERS	0	0	0
+count	ALL	150	1311	TOP IN LETTERS	2	0	2
+count	ALL	150	1311	NOT BOTH	0	0	0
+count	ALL	150	1311	STUD AIR	32	0	32
+count	ALL	150	1311	PROMPT CUTS	112	0	106
+count	ALL	150	1311	OPENER CUT	0	0	0
+count	ALL	150	1311	CURE	0	247	141
+part	module	moment	shape	size	window	x	room	LABEL ROSE x	BY n	least line of its words	lower than its room by	free under its foot	down to	note	the note says	bare
+bare	codex_bestiary	land_filter_selected	computer	100	bodies	53	700	51	1	36	53	81	foot of grid panel	FOOT ROSE	bare floor	yes
+bare	pack_page	long_pack	sideways_phone	125	contents	31.5	193	24.5	2	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	opened_with_controller	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s01_price_not_read	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s02_store_not_reached	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s03_purchases_off	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s04_pressed	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s05_bought	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s06_cancelled	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s07_failed	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s08_waiting_approval	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	s10_refunded	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	thing_in_focus	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+bare	pack_page	thing_tapped	sideways_phone	125	contents	31.5	193	24	1	18	31.5	39.5	foot of card in this pack	FOOT ROSE	bare floor	yes
+not bare	defeat	defeat_standard	sideways_phone	125	results list	40.5	120	40.5	6	16	32.5	4	top of RETRY	LABEL ROSE alone	panel hugs	no
+not bare	defeat	defeat_weapon_revealed	ipad	125	damage rows list	32	227	32	3	18.5	0	4	foot of damage box (box.block: plate.stat at block size, LA15)	LABEL ROSE alone	rows grew	no
+not bare	evolve_fuse_choice	choice_many_scrolling	ipad	150	ready changes	48	401	48	1	36	0	14	top of NOT NOW	LABEL ROSE alone	rows share the room	no
+not bare	pause	pause_stats	sideways_phone	150	stats list	26	186.5	26	2	25.5	1.5	20.5	foot of Pause panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	group_controls_touch	upright_phone	100	controls rows	24		24	2	20		22.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	group_controls_touch	upright_phone	150	controls rows	33		33	2	32.6667		25.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	group_display	upright_phone	100	display rows	24.5		24.5	2	17		20.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	scrolled_list	upright_phone	100	display rows	24.5		24.5	2	17		20.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	slider_forced_zero	upright_phone	100	display rows	24.5		24.5	2	17		20.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	settings	stepper_choice	upright_phone	100	display rows	24.5		24.5	2	17		20.5	foot of Settings panel	LABEL ROSE alone	rows share the room	no
+not bare	victory	victory_unopened_chests	sideways_phone	150	results list	34.5	157.5	34.5	4	18.5	10.5	4	top of NEXT LEVEL	LABEL ROSE alone	panel hugs	no

@@ -1,0 +1,2345 @@
+[
+ {
+  "id": "E01",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 17,
+  "old": "`EscapeGap` 1.25 L route check in `ENEMIES-behaviours.md`",
+  "new": "`EscapeGap` 2.1 L route check in `ENEMIES-behaviours.md` (Keep a way out: 2.1 L between two damage shapes; 1.63 L where one side is a solid, a body that blocks or a slow patch; 1.16 L between two of those), per LR471 (13) point 13",
+  "note": "E 17 gets the meaning of the number once, in the ruling's exact words: RULING-WIDTHS.md (13) point 13.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E02",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 23,
+  "old": "preserves `EscapeGap` 1.25 L",
+  "new": "preserves `EscapeGap` 2.1 L (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L23.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E03",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 24,
+  "old": "the 1.25 L `EscapeGap`",
+  "new": "the 2.1 L `EscapeGap` (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L24.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E04",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 26,
+  "old": "and `EscapeGap` 1.25 L, never consuming",
+  "new": "and `EscapeGap` 2.1 L (LR471 (13) point 13), never consuming",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L26.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E05",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 108,
+  "old": "clear lane and `EscapeGap` 1.25 L from real landed feet",
+  "new": "clear lane and `EscapeGap` 2.1 L from real landed feet (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L108.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E06",
+  "ruling": "LR471 (13) point 10",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 111,
+  "old": "no overlap with walls or other snags, and `EscapeGap` 1.25 L; if unavailable",
+  "new": "no overlap with walls or other snags, and a way round it at `EscapeGap`, the patch counted as a solid (1.63 L to a damage shape, 1.16 L to a solid or another patch), per LR471 (13) point 10; if unavailable",
+  "note": "Briar Snag: a slow patch counts as a solid for the widths; exact words of RULING-WIDTHS.md (13) point 10.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E07",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 115,
+  "old": "safe `EscapeGap` 1.25 L",
+  "new": "safe `EscapeGap` 2.1 L (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L115.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E08",
+  "ruling": "LR471 (13) point 10",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 143,
+  "old": "no overlap and `EscapeGap` 1.25 L); if cap is full or placement fails",
+  "new": "no overlap and a way round it at `EscapeGap`, the glyph counted as a solid (1.63 L to a damage shape, 1.16 L to a solid or another patch), per LR471 (13) point 10); if cap is full or placement fails",
+  "note": "Hex-Cross Root Glyph: a slow patch counts as a solid for the widths; exact words of RULING-WIDTHS.md (13) point 10.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E09",
+  "ruling": "LR471 (13) point 9",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 177,
+  "old": "samples candidate trail spots at 1.80 L and his final stop endpoint (prioritising the final stop first on Levels 1 to 3)",
+  "new": "samples candidate trail spots at 1.50 L and his final stop endpoint (prioritising the final stop first on Levels 1 to 3; LR471 (13) point 9)",
+  "note": "Troll wake pools: painted, pools at 1.80 L and the 3.60 L stop overlap by 0.14 L; RULING-WIDTHS.md (13) point 9.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E10",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 177,
+  "old": "no overlap and `EscapeGap` 1.25 L. Candidate spots",
+  "new": "no overlap and `EscapeGap` 2.1 L (LR471 (13) point 13). Candidate spots",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L177.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E11",
+  "ruling": "LR471 (13) point 8 and point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 192,
+  "old": "(left and right of rider bearing), obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 1.25 L (omitting any pool cleanly if cap or site checks fail)",
+  "new": "(90 degrees left and right of rider bearing), obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 2.1 L (omitting any pool cleanly if cap or site checks fail; LR471 (13) points 8 and 13)",
+  "note": "Flank Bile Spill: the two pools stand 90 degrees left and right, RULING-WIDTHS.md (13) point 8; the plain swap of REPORT.md part 2, row L192, sits in the same clause.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E12",
+  "ruling": "LR471 (13) point 11",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 218,
+  "old": "ensuring 1.25 L `EscapeGap` sideways)",
+  "new": "ensuring `EscapeGap` sideways (2.1 L to another damage shape, 1.63 L to a solid), per LR471 (13) point 11)",
+  "note": "Mire Grasp: the checker's words as proposed, RULING-WIDTHS.md (13) point 11; REPORT.md part 2, row L218.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E13",
+  "ruling": "LR471 (13) point 11",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 224,
+  "old": "a clean 1.25 L sideways exit",
+  "new": "a clean sideways exit of the same width (LR471 (13) point 11)",
+  "note": "Mire Grasp, Level 6: follows E 218; RULING-WIDTHS.md (13) point 11; REPORT.md part 2, row L224.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E14",
+  "ruling": "LR471 (13) point 11",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 243,
+  "old": "and `EscapeGap` 1.25 L around a tip",
+  "new": "and `EscapeGap` around a tip (1.16 L to another solid, 1.63 L to a damage shape), per LR471 (13) point 11",
+  "note": "Sand Ridge on the Lance-Charge: a ridge is a solid; RULING-WIDTHS.md (13) point 11; REPORT.md part 2, row L243.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E15",
+  "ruling": "LR471 (13) point 11",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 254,
+  "old": "open-floor tip clearance and `EscapeGap` 1.25 L",
+  "new": "open-floor tip clearance and `EscapeGap` (1.16 L to another solid, 1.63 L to a damage shape), per LR471 (13) point 11",
+  "note": "Sand Ridge on the Horn-Toss Fissure: as E 243; RULING-WIDTHS.md (13) point 11; REPORT.md part 2, row L254.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E16",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 284,
+  "old": "open ground and `EscapeGap` 1.25 L",
+  "new": "open ground and `EscapeGap` 2.1 L per LR471 (13) point 13",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L284.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E17",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 286,
+  "old": "clear floor and `EscapeGap` 1.25 L",
+  "new": "clear floor and `EscapeGap` 2.1 L (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L286.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E18",
+  "ruling": "LR471 (13) point 12",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 290,
+  "old": "adds 1.80 L forward and backward rays",
+  "new": "adds 1.80 L forward and backward rays (0.20 L disks, as the side pair)",
+  "note": "Solar Cross: the size the card left out; exact words of RULING-WIDTHS.md (13) point 12. The citation for this sentence is in the next edit.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E19",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 290,
+  "old": "re-probing `EscapeGap` 1.25 L",
+  "new": "re-probing `EscapeGap` 2.1 L per LR471 (13) points 12 and 13",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L290.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E20",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 309,
+  "old": "re-checking `EscapeGap` 1.25 L",
+  "new": "re-checking `EscapeGap` 2.1 L (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L309.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E21",
+  "ruling": "LR471 (13) point 5",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 312,
+  "old": "step diagonally off the three sequential Frost-Splinter lines once the wave finishes",
+  "new": "stay beyond the 2.30 L reach of the Frost-Splinter lines once the wave finishes (or step out past an outer line, never between two lines), per LR471 (13) point 5",
+  "note": "Jarl Frost-Splinters: P5 as proposed, RULING-WIDTHS.md (13) point 5; REPORT.md P5.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E22",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 313,
+  "old": "always verifying `EscapeGap` 1.25 L).",
+  "new": "always verifying `EscapeGap` 2.1 L per LR471 (13) point 13).",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L313.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E23",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 332,
+  "old": "- **What the rider learns**: Instead of trying to outrun a wide 120-degree crystal fan, align into one of its 30-degree open wedges at mid-range and ride straight inward to interrupt her.",
+  "new": "- **What the rider learns**: Instead of trying to outrun a wide 180-degree crystal fan, align into one of its 45-degree open wedges at mid-range and ride straight inward to interrupt her (LR471 (13) point 1).",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 332 and E 600.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E24",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 334,
+  "old": "(-60, 0 and +60 degrees) followed by the two exact complementary gap rays (-30 and +30 degrees).",
+  "new": "(-90, 0 and +90 degrees) followed by the two exact complementary gap rays (-45 and +45 degrees), per LR471 (13) point 1.",
+  "note": "NOT NAMED by the ruling: the veteran trim line states the same ray bearings as E 345, which the ruling changes; changed here in the same words so the file agrees with itself (READING.md c).",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E25",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 339,
+  "old": "spanning 120 degrees total at equal 30-degree intervals (centre 0 degrees aimed at rider, plus 30 and 60 degrees left and right)",
+  "new": "spanning 180 degrees total at equal 45-degree intervals (centre 0 degrees aimed at rider, plus 45 and 90 degrees left and right)",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 339, first pair.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E26",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 339,
+  "old": "wide 30-degree navigable wedges between adjacent rays",
+  "new": "wide 45-degree navigable wedges between adjacent rays",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 339, second pair.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E27",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 339,
+  "old": "(at 3.00 L range, clear gap between 0.18 L disks is 1.37 L >= 1.25 L `EscapeGap`, widening to 2.51 L at 5.20 L)",
+  "new": "(at 3.00 L range, clear gap between 0.18 L disks is 2.12 L >= 2.1 L `EscapeGap`, widening to 3.80 L at 5.20 L), per LR471 (13) point 1",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 339, third pair; the citation for the whole sentence sits here.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E28",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 344,
+  "old": "From 3.00 L onward the 30-degree wedges exceed `EscapeGap` 1.25 L: align into an open wedge and charge straight inward (at point-blank under 2.80 L, circle outside the outer 60-degree ray).",
+  "new": "From 3.00 L onward the 45-degree wedges meet `EscapeGap` 2.1 L: align into an open wedge and charge straight inward (nearer than 3.00 L, back out along a wedge to that range, or ride round behind her past an outer 90-degree ray), per LR471 (13) point 1.",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 344.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E29",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 345,
+  "old": "(-60, 0 and +60 degrees) on a 1.00 s tell",
+  "new": "(-90, 0 and +90 degrees) on a 1.00 s tell",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 345, first pair.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E30",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 345,
+  "old": "(-30 and +30 degrees), releasing",
+  "new": "(-45 and +45 degrees) per LR471 (13) point 1, releasing",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 345, second pair.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E31",
+  "ruling": "LR471 (13) point 6",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 384,
+  "old": "leaving a clear 90-degree rear safe pocket directly behind his heels and a narrow nose notch",
+  "new": "leaving all the floor behind him clear, from 75 degrees round to 75 degrees (210 degrees), with the taught pocket the rear quarter directly behind his heels, and a narrow nose notch that is never a way out (LR471 (13) point 6)",
+  "note": "Dread Champion, X-Cleave: the angles govern; exact words of RULING-WIDTHS.md (13) point 6.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E32",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 390,
+  "old": "verifying `EscapeGap` 1.25 L; 3 effect",
+  "new": "verifying `EscapeGap` 2.1 L per LR471 (13) point 13; 3 effect",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L390.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E33",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 404,
+  "old": "range and `EscapeGap` 1.25 L (abort remaining orbs if blocked or if Warlock dies)",
+  "new": "range and `EscapeGap` 2.1 L (abort remaining orbs if blocked or if Warlock dies; LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L404.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E34",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 411,
+  "old": "passing `EscapeGap` 1.25 L), it locks",
+  "new": "passing `EscapeGap` 2.1 L per LR471 (13) point 13), it locks",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L411.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E35",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 433,
+  "old": "- **What the rider learns**: Pop his Fae Glamour copy with a weapon hit or ride through it (or keep both on one side) before he steps through to vault from the flank, then dive inside the wide 1.80 L hollow centre of his whirling chain ring to punish him up close (LR55).",
+  "new": "- **What the rider learns**: Pop his Fae Glamour copy with a weapon hit or ride through it (or keep both on one side) before he steps through to vault from the flank, then dive inside the wide 2.10 L hollow centre of his whirling chain ring to punish him up close (LR55, LR471 (13) point 3).",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L433 and L603.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E36",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 435,
+  "old": "if the rider stays inside the 1.80 L hollow centre",
+  "new": "if the rider stays inside the 2.10 L hollow centre (LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L457 and L435.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E37",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 440,
+  "old": "plus `EscapeGap` 1.25 L from the copy's spot",
+  "new": "plus `EscapeGap` 2.1 L from the copy's spot (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L440.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E38",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 451,
+  "old": "harmless safe centre from 0.00 L to 1.80 L around his boots (giving 1.37 L clear radial width outside his 0.43 L body radius, exceeding `EscapeGap` 1.25 L and more than twice the 0.64 L rider diameter), harmful outer crimson band from 1.80 L to 3.10 L radius",
+  "new": "harmless safe centre from 0.00 L to 2.10 L around his boots (giving 1.67 L clear radial width outside his 0.43 L body radius, meeting the 1.63 L way-out width against a solid body and more than twice the 0.64 L rider diameter), harmful outer crimson band from 2.10 L to 3.10 L radius (LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L451.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E39",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 453,
+  "old": "0.24 s, stationary feet, harmful outer crimson band from 1.80 L to 3.10 L radius (inner 0.00 to 1.80 L circle around his boots deals zero attack damage, leaving a 1.37 L radial melee counter-pocket outside his 0.43 L body circle)",
+  "new": "0.24 s, stationary feet, harmful outer crimson band from 2.10 L to 3.10 L radius (inner 0.00 to 2.10 L circle around his boots deals zero attack damage, leaving a 1.67 L radial melee counter-pocket outside his 0.43 L body circle; LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L453.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E40",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 455,
+  "old": "clipped strictly between 1.80 L and 3.10 L (plus Level 6 Inward Chain Snap 1.60 L inner ring overlay)",
+  "new": "clipped strictly between 2.10 L and 3.10 L (plus Level 6 Inward Chain Snap 1.60 L inner ring overlay; LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L455.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E41",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 456,
+  "old": "dive inside 1.80 L beside his boots",
+  "new": "dive inside 2.10 L beside his boots (LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L456.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E42",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 457,
+  "old": "if the rider remains inside the 1.80 L hollow centre",
+  "new": "if the rider remains inside the 2.10 L hollow centre",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L457 and L435. The citation for this sentence is in the next edit.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E43",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 457,
+  "old": "passes `EscapeGap` 1.25 L",
+  "new": "passes `EscapeGap` 2.1 L (LR471 (13) points 3 and 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L457.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E44",
+  "ruling": "LR471 (13) point 7",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 472,
+  "old": "centred 0.65 L ahead of her gown hem",
+  "new": "centred 0.65 L ahead of her gown hem (the front of her body circle, so 1.08 L ahead of her ground pivot), per LR471 (13) point 7,",
+  "note": "Countess, where the ring is centred: exact words of RULING-WIDTHS.md (13) point 7.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E45",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 479,
+  "old": "verifying `EscapeGap` 1.25 L), and 3 fade",
+  "new": "verifying `EscapeGap` 2.1 L per LR471 (13) point 13), and 3 fade",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L479.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E46",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 483,
+  "old": "Rider within 2.20 to 5.00 L with clear centre sightline and safe escape route. `Cooldown` 3.70 s after Recovery.",
+  "new": "Rider within 3.20 to 5.00 L with clear centre sightline and safe escape route (LR471 (13) point 2). `Cooldown` 3.70 s after Recovery.",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; REPORT.md P2, L483. The Cooldown words only make the place unique (E 338 has the same When sentence and stands).",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E47",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 484,
+  "old": "framing a deliberate 36-degree open central archway pointed straight at the rider's locked bearing (18 degrees and 30 degrees left; 18 degrees and 30 degrees right; zero centre ray)",
+  "new": "framing a deliberate 44-degree open central archway pointed straight at the rider's locked bearing (22 degrees and 34 degrees left; 22 degrees and 34 degrees right; zero centre ray), per LR471 (13) point 2",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; REPORT.md P2, L484.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E48",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 489,
+  "old": "the wide 36-degree central archway to close in on her.",
+  "new": "the wide 44-degree central archway to close in on her (LR471 (13) point 2).",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; REPORT.md P2, L489.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E49",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 507,
+  "old": "obeying `EscapeGap` 1.25 L",
+  "new": "obeying `EscapeGap` 2.1 L per LR471 (13) point 13",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L507.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E50",
+  "ruling": "LR471 (13) point 4",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 524,
+  "old": "Step a half-length diagonally into any of the four wide-open corner quadrants before the prongs strike stone",
+  "new": "Ride out diagonally into any of the four corner quadrants, 1.95 L or more from his boots, before the prongs strike stone (LR471 (13) point 4)",
+  "note": "Judicator, Halberd-Cross: P4 as proposed, RULING-WIDTHS.md (13) point 4; REPORT.md P4.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E51",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 540,
+  "old": "passing `EscapeGap` 1.25 L) and no Chime-Staff",
+  "new": "passing `EscapeGap` 2.1 L per LR471 (13) point 13) and no Chime-Staff",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L540.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E52",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 547,
+  "old": "always verifying `EscapeGap` 1.25 L outside 2.60 L",
+  "new": "always verifying `EscapeGap` 2.1 L outside 2.60 L per LR471 (13) point 13",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L547.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E53",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 577,
+  "old": "5-ray 120-deg Bolt fan at 30-deg gaps",
+  "new": "5-ray 180-deg Bolt fan at 45-deg gaps",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 577, first pair.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E54",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 577,
+  "old": "3 rays (-60/0/+60) then 2 gap rays (-30/+30) (1.00/0.90 s, Hit each)",
+  "new": "3 rays (-90/0/+90) then 2 gap rays (-45/+45) (1.00/0.90 s, Hit each; LR471 (13) point 1)",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 577, second pair; the citation for the table row sits here.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E55",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 580,
+  "old": "Hollow Donut ring 1.80 to 3.10 L, safe inside 1.80 L, 0.95 s, Hit, 4/4/3)",
+  "new": "Hollow Donut ring 2.10 to 3.10 L, safe inside 2.10 L, 0.95 s, Hit, 4/4/3; LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L580.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E56",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 581,
+  "old": "36-deg safe centre, 0.95 s, Hit, 4/4/3)",
+  "new": "44-deg safe centre, 0.95 s, Hit, 4/4/3; LR471 (13) point 2)",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; the ruling names E 581.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E57",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 600,
+  "old": "- **10. Blizzard Caller**: Instead of trying to outrun a wide 120-degree crystal fan, align into one of its 30-degree open wedges at mid-range and ride straight inward to interrupt her.",
+  "new": "- **10. Blizzard Caller**: Instead of trying to outrun a wide 180-degree crystal fan, align into one of its 45-degree open wedges at mid-range and ride straight inward to interrupt her (LR471 (13) point 1).",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 332 and E 600.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E58",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 603,
+  "old": "- **13. Huntsman of the Glade**: Pop his Fae Glamour copy with a weapon hit or ride through it (or keep both on one side) before he steps through to vault from the flank, then dive inside the wide 1.80 L hollow centre of his whirling chain ring to punish him up close (LR55).",
+  "new": "- **13. Huntsman of the Glade**: Pop his Fae Glamour copy with a weapon hit or ride through it (or keep both on one side) before he steps through to vault from the flank, then dive inside the wide 2.10 L hollow centre of his whirling chain ring to punish him up close (LR55, LR471 (13) point 3).",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L433 and L603.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E59",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 610,
+  "old": "a deliberate 36-degree safe centre archway",
+  "new": "a deliberate 44-degree safe centre archway",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; the ruling names E 610. The citation for this sentence is in the next edit.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E60",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 610,
+  "old": "the sole wide 5-ray 120-degree fan caster (30-degree navigable wedges)",
+  "new": "the sole wide 5-ray 180-degree fan caster (45-degree navigable wedges), per LR471 (13) points 1 and 2",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, E 610.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E61",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 613,
+  "old": "a wide 1.80 L melee-safe inner pocket giving 1.37 L radial clearance",
+  "new": "a wide 2.10 L melee-safe inner pocket giving 1.67 L radial clearance per LR471 (13) point 3",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L613.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E62",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 623,
+  "old": "the hollow 1.80 L melee pocket",
+  "new": "the hollow 2.10 L melee pocket (LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, L623.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E63",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 636,
+  "old": "0.80 s Heavy floors and 1.25 L escape checks",
+  "new": "0.80 s Heavy floors and 2.1 L escape checks (LR471 (13) point 13)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L636. Place 1; the citation for the table row sits here.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E64",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 636,
+  "old": "0.80 s floors or 1.25 L escape checks",
+  "new": "0.80 s floors or 2.1 L escape checks",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L636. Place 2.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E65",
+  "ruling": "LR471 (13) point 13",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 636,
+  "old": "and `EscapeGap` 1.25 L (`ENEMIES-behaviours.md`)",
+  "new": "and `EscapeGap` 2.1 L (`ENEMIES-behaviours.md`)",
+  "note": "Plain swap of the checker's list 2, taken as proposed: RULING-WIDTHS.md (13) point 13; REPORT.md part 2, row L636. Place 3.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "E66",
+  "ruling": "LR471 (13) point 5",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 300,
+  "old": "**What the rider learns**: Ride outside a wide expanding Shockwave ring before the axe drops, step off his sequential Frost-Splinter rays after the wave clears",
+  "new": "**What the rider learns**: Ride outside a wide expanding Shockwave ring before the axe drops, stay beyond the reach of his sequential Frost-Splinter rays after the wave clears (LR471 (13) point 5)",
+  "note": "Added by the lead's answer A16 point 1 (LEAD-ANSWERS.md), in its words: the Jarl's lesson must say what the rider answer at E 312 now says; the old words can be read as going between two lines.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/integrate2/LEAD-ANSWERS.md",
+    201,
+    218
+   ]
+  ]
+ },
+ {
+  "id": "E67",
+  "ruling": "LR471 (13) point 5",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 599,
+  "old": "**9. Frost Giant Jarl**: Ride outside a wide expanding Shockwave ring before the axe drops, step off his sequential Frost-Splinter rays after the wave clears",
+  "new": "**9. Frost Giant Jarl**: Ride outside a wide expanding Shockwave ring before the axe drops, stay beyond the reach of his sequential Frost-Splinter rays after the wave clears (LR471 (13) point 5)",
+  "note": "Added by the lead's answer A16 point 1 (LEAD-ANSWERS.md), in its words: the same lesson in the summary list.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/integrate2/LEAD-ANSWERS.md",
+    201,
+    218
+   ]
+  ]
+ },
+ {
+  "id": "E68",
+  "ruling": "LR471 (13) point 15",
+  "file": "game-plan/ENEMIES-elites.md",
+  "line": 623,
+  "old": "greyscale check on `LA7` and `LA8` grounds once drawn.",
+  "new": "greyscale check on `LA7` and `LA8` grounds once drawn.\n- **How near the rider must ride to break the planted Chime-Staff**: UNKNOWN, for the first build to measure; it depends on the reach of his weapon, which this file does not give. The 120-degree notch does not count as a way out within 1.22 L of the staff; the rider starts at 1.50 L or more from it, where it counts (LR471 (13) point 15).",
+  "note": "Added by the lead's answer A16 point 2 (LEAD-ANSWERS.md), in its words: a new bullet after base line 623, the last of the list 'What is UNKNOWN and awaits play-review testing'. RULING-WIDTHS.md (13) point 15. An insertion: old stays inside new.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/integrate2/LEAD-ANSWERS.md",
+    201,
+    218
+   ]
+  ]
+ },
+ {
+  "id": "R01",
+  "ruling": "LR467 (1), (2), (3)",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 27,
+  "old": "Every active attack shows the reserved FX6 enemy danger mark defined in `ENEMIES-behaviours.md` and `ENEMIES-elites.md`, respecting the tell floors (regular 0.60 s, elite 0.70 s, Heavy 0.80 s).",
+  "new": "Every attack of an elite (scheduled or named), a giant, a boss or a lord, and a regular enemy's attack only when its body cannot show the hit, shows the reserved FX6 enemy danger mark defined in `ENEMIES-behaviours.md` and `ENEMIES-elites.md` (LR467 (1) points 1 and 2). A regular enemy's close strike has no ground mark and a regular enemy's shot has no ground mark before release; the wind-up is the warning (LR467 (1) points 3 and 4, LR467 (2); LR467 rests on his words of about 2:15 PM MT, Nov 30, 2026, in `PLAN.md`: \"just a swing in front of them\", \"aren't projectiles either\"). Every attack, marked or not, respects the tell floors (regular 0.60 s, elite 0.70 s, Heavy 0.80 s; LR467 (3)).",
+  "note": "The shared rule said every active attack shows the mark. Now MW1 in short form, in the ruling's own words, MW2 for what warns instead, MW3 for the floors: RULING-MARKS-WHO.md MW1 to MW3.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/integrate2/PLAN-sections-his-words.md",
+    49,
+    77
+   ]
+  ]
+ },
+ {
+  "id": "R02",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 45,
+  "old": "front across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "front across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R03",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 53,
+  "old": "path along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "path along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R04",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 61,
+  "old": "broad shield face straight forward across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; weapon arm stays hanging low)",
+  "new": "broad shield face straight forward across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; weapon arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R05",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 69,
+  "old": "Wind-up drops into a wide kneeling brace, sights down the stock, and projects a crimson Bolt line across the grass (regular 0.6 s floor). Strike snaps the bowstring, launching a glowing danger-coloured quarrel straight down the line.",
+  "new": "Wind-up drops into a wide kneeling brace and sights down the stock (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike snaps the bowstring, launching a glowing danger-coloured quarrel straight along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R06",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 117,
+  "old": "he plants one hand and flashes a short crimson rear Cone (Back Kick) before snapping",
+  "new": "he plants one hand (Back Kick, a short rear Cone; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3) before snapping",
+  "note": "A regular's Back Kick is a close strike: no ground mark, the rear Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Plunderer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R07",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 157,
+  "old": "swipe across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "swipe across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R08",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 165,
+  "old": "lunging throat-snap along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "lunging throat-snap along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R09",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 173,
+  "old": "bark shield face straight forward across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; weapon arm stays hanging low)",
+  "new": "bark shield face straight forward across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; weapon arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R10",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 181,
+  "old": "Wind-up pivots sideways, draws the thorny bowstring to its cheek, and projects a crisp crimson Bolt line through the trees (regular 0.6 s floor). Strike looses the barbed crimson arrow straight down the line.",
+  "new": "Wind-up pivots sideways and draws the thorny bowstring to its cheek (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike looses the barbed crimson arrow straight along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R11",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 197,
+  "old": "husk inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "husk inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R12",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 229,
+  "old": "it flashes a short crimson rear Cone (Back Kick) and bucks",
+  "new": "it winds up (Back Kick, a short rear Cone; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3) and bucks",
+  "note": "A regular's Back Kick is a close strike: no ground mark, the rear Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Plunderer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R13",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 269,
+  "old": "prod across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "prod across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R14",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 277,
+  "old": "latch-bite along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "latch-bite along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R15",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 285,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; club arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; club arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 293,
+  "old": "Wind-up puffs its pale throat sac wide as its back arches, showing a crimson Bolt line toward the rider (regular 0.6 s floor). Strike snaps its jaw open to spit a slow danger-coloured acid glob down the line.",
+  "new": "Wind-up puffs its pale throat sac wide as its back arches (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike snaps its jaw open to spit a slow danger-coloured acid glob along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher LA3 (no line; the pool keeps its ring, line 294 stands).",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R17",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 309,
+  "old": "bite inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "bite inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R18",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 341,
+  "old": "he flashes a short crimson rear Cone (Back Kick) and lashes",
+  "new": "he winds up (Back Kick, a short rear Cone; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3) and lashes",
+  "note": "A regular's Back Kick is a close strike: no ground mark, the rear Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Plunderer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R19",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 381,
+  "old": "nip across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "nip across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R20",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 389,
+  "old": "scissor-slash along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "scissor-slash along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R21",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 397,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; right arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; right arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R22",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 405,
+  "old": "Wind-up anchors both sandals in the dune, draws the recurve bow to full bend, and projects a crimson Bolt line across the sand (regular 0.6 s floor). Strike snaps a swift danger-coloured arrow down the line.",
+  "new": "Wind-up anchors both sandals in the dune and draws the recurve bow to full bend (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike snaps a swift danger-coloured arrow along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R23",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 429,
+  "old": "past inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "past inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R24",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 493,
+  "old": "chop across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "chop across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R25",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 501,
+  "old": "hamstring snap along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "hamstring snap along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R26",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 509,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; mace arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; mace arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R27",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 517,
+  "old": "Wind-up leans back on his rear boot, levels the long javelin past his ear, and projects a crisp crimson Bolt line across the snow (regular 0.6 s floor). Strike whips the crystal-tipped javelin straight down the line.",
+  "new": "Wind-up leans back on his rear boot and levels the long javelin past his ear (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike whips the crystal-tipped javelin straight along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher (the three Shatter Shard lines of line 518 stand, MW4).",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R28",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 520,
+  "old": "A single step off their crimson sightline turns",
+  "new": "A single step off their sightline turns",
+  "note": "Bestiary entry (game text, so no citation inside it; see READING.md c): it named a painted line for a regular's shot, which has no ground mark before release. RULING-MARKS-WHO.md MW1 point 4.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R29",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 541,
+  "old": "slash inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "slash inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R30",
+  "ruling": "LR471 (13) point 1",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 585,
+  "old": "5-ray 120-degree spread at 30-degree gaps)",
+  "new": "5-ray 180-degree spread at 45-degree gaps, LR471 (13) point 1)",
+  "note": "Blizzard Caller fan, rays 45 degrees apart: RULING-WIDTHS.md (13) point 1, rosters 585.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "R31",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 605,
+  "old": "arc across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "arc across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R32",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 613,
+  "old": "jaw-snap along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "jaw-snap along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R33",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 621,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; warhammer arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; warhammer arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R34",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 629,
+  "old": "Wind-up raises the ember-caged staff steady and pulls his left palm back as a crimson Bolt line streaks across the ash (regular 0.6 s floor). Strike slings a fast danger-coloured cinder bolt straight down the line.",
+  "new": "Wind-up raises the ember-caged staff steady and pulls his left palm back (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike slings a fast danger-coloured cinder bolt straight along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R35",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 632,
+  "old": "Step off their crimson aim line and break",
+  "new": "Step off their aim line and break",
+  "note": "Bestiary entry (game text, so no citation inside it; see READING.md c): it named a painted line for a regular's shot, which has no ground mark before release. RULING-MARKS-WHO.md MW1 point 4.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R36",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 653,
+  "old": "downward inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "downward inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R37",
+  "ruling": "LR467 (8)",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 708,
+  "old": "When its marked attack comes due while the copy stands, the carrier performs a legal swept `GlamourStep` (0.22 s) into the copy's place and locks its full unshortened warning from that new origin.",
+  "new": "When its authored attack comes due while the copy stands, the carrier performs a legal swept `GlamourStep` (0.22 s) into the copy's place and locks its full unshortened warning from that new origin: the parent's full wind-up after the step, with a mark only where LR467 (1) gives one (LR467 (8)).",
+  "note": "Fae Glamour: marked attack becomes authored attack; the three carriers' attacks (Cut-in, bolt, Shell Snap) now have no ground mark. RULING-MARKS-WHO.md MW8, the Fae Glamour line; table row LA7.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R38",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 719,
+  "old": "slash across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "slash across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R39",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 727,
+  "old": "leaping throat-snap along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "leaping throat-snap along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R40",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 735,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; glaive arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; glaive arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R41",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 743,
+  "old": "Wind-up sways its iron cage steady as the pale-gold skull-mask flares bright and projects a crimson Bolt line through the birch trunks (regular 0.6 s floor). Strike fires a sharp danger-coloured lantern bolt down the line.",
+  "new": "Wind-up sways its iron cage steady as the pale-gold skull-mask flares bright (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike fires a sharp danger-coloured lantern bolt along the locked aim, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row Skirmisher.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R42",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 746,
+  "old": "cut sideways as the line locks.",
+  "new": "cut sideways as the aim locks.",
+  "note": "Bestiary entry (game text, so no citation inside it; see READING.md c): it named a painted line for a regular's shot, which has no ground mark before release. RULING-MARKS-WHO.md MW1 point 4.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R43",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 759,
+  "old": "hand inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "hand inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R44",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 791,
+  "old": "he flashes a short crimson rear Cone (Back Kick) and snaps",
+  "new": "he winds up (Back Kick, a short rear Cone; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3) and snaps",
+  "note": "A regular's Back Kick is a close strike: no ground mark, the rear Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Plunderer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R45",
+  "ruling": "LR471 (13) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 803,
+  "old": "(1.80 to 3.10 L hollow donut ring with a wide 1.80 L safe inner melee pocket)",
+  "new": "(2.10 to 3.10 L hollow donut ring with a wide 2.10 L safe inner melee pocket, LR471 (13) point 3)",
+  "note": "Huntsman hollow 1.80 to 2.10 L: P3 as proposed, RULING-WIDTHS.md (13) point 3; REPORT.md P3, rosters L803.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "R46",
+  "ruling": "LR471 (13) point 2",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 811,
+  "old": "a safe 36-degree centre archway)",
+  "new": "a safe 44-degree centre archway, LR471 (13) point 2)",
+  "note": "Countess archway 36 to 44 degrees, trigger 2.20 to 3.20 L: P2 as proposed, RULING-WIDTHS.md (13) point 2; the ruling names rosters 811.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md",
+    235,
+    262
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/gap_recheck/elites/REPORT.md",
+    89,
+    203
+   ]
+  ]
+ },
+ {
+  "id": "R47",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 824,
+  "old": "cardinal Cantor lines,",
+  "new": "cardinal Cantor bolts (no line for the Cantor's bolt, LR467 (1) point 4),",
+  "note": "What this land asks of the rider, LA8: the Cantor has no line to read. RULING-MARKS-WHO.md MW1 point 4; table row LA8, in its words.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R48",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 833,
+  "old": "cut across a 0.75 L crimson Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze)",
+  "new": "cut across a 0.75 L Cone (Hook per `ENEMIES-behaviours.md`, 0.70 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Hook is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Swarmer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R49",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 841,
+  "old": "height along a warned 1.50 L by 0.52 L crimson Charge lane (Cut-in per `ENEMIES-behaviours.md`, `FX6-2`, 0.72 s tell, Hit; body touch Graze)",
+  "new": "height along a 1.50 L by 0.52 L lane (Cut-in per `ENEMIES-behaviours.md`, 0.72 s tell, Hit; body touch Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Cut-in is a close strike: no ground mark; the words warned, crimson, Charge and the mark picture FX6-2 go, the size stays (MW3). RULING-MARKS-WHO.md MW1 point 3, MW4, MW8, table row Pack Flanker.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R50",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 849,
+  "old": "across a warned 0.90 L crimson Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; pike arm stays hanging low)",
+  "new": "across a 0.90 L Cone (Shield Shove per `ENEMIES-behaviours.md`, 0.85 s tell, Hit; pike arm stays hanging low; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3)",
+  "note": "A regular's Shield Shove is a close strike: no ground mark, the Cone stays as the hit shape (MW3). RULING-MARKS-WHO.md MW1 point 3, MW2, MW8, table row Heavy Shieldbearer.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R51",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 857,
+  "old": "Wind-up raises the bronze censer-sceptre upright as its notched halo chimes once and projects a razor-straight crimson Bolt line across the marble (regular 0.6 s floor). Strike releases a singing danger-coloured beam-bolt straight down the line.",
+  "new": "Wind-up raises the bronze censer-sceptre upright as its notched halo chimes once (regular 0.6 s floor; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 4). Strike releases a singing danger-coloured beam-bolt straight along the locked cardinal ray, seen in flight with its dark edge and ground shadow (LR467 (1) point 4).",
+  "note": "A regular's shot has no ground mark before release; the shot is seen in flight. RULING-MARKS-WHO.md MW1 point 4, MW2, MW8, table row LA8 Geometric Formation (no line for the Cantor's bolt).",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R52",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 858,
+  "old": "snaps its Bolt line cleanly to legal cardinal compass bearings aligned with the terrace geometry.",
+  "new": "snaps its aim cleanly to legal cardinal compass bearings aligned with the terrace geometry (no line for the Cantor's bolt, LR467 (1) point 4).",
+  "note": "Choir Cantor land twist: the bearing still snaps to the cardinal axes, with no painted line. RULING-MARKS-WHO.md MW1 point 4; table row LA8, in its words.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R53",
+  "ruling": "LR467 (1) point 4",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 860,
+  "old": "Sidestep their crimson chime-line early,",
+  "new": "Sidestep their chime-line early,",
+  "note": "Bestiary entry (game text, so no citation inside it; see READING.md c): it named a painted line for a regular's shot, which has no ground mark before release. RULING-MARKS-WHO.md MW1 point 4.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R54",
+  "ruling": "LR467 (1) point 3",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 881,
+  "old": "ram inside a warned 0.80 L by 0.62 L stationary crimson Clamp box with two bright inner seams pinching inward (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; elite 1.00 L by 0.80 L, 0.90 s, Hit)",
+  "new": "ram inside a 0.80 L by 0.62 L stationary Clamp box (Shell Snap per `ENEMIES-behaviours.md`, 0.75 s tell, Graze; no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3; elite 1.00 L by 0.80 L, 0.90 s, Hit, keeping its crimson Clamp box mark with two bright inner seams pinching inward)",
+  "note": "A regular's Shell Snap is a close strike: no ground mark; the old mark words move to the elite, who keeps the mark (MW1 point 1, MW5). RULING-MARKS-WHO.md MW1 point 3, MW8, table row Splitter.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ]
+  ]
+ },
+ {
+  "id": "R55",
+  "ruling": "LR467 (2)",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "line": 36,
+  "old": "flanking shield fronts, and dodging every basic danger mark over open castle ruins.",
+  "new": "flanking shield fronts, reading a wind-up as the warning, and dodging every basic danger mark over open castle ruins (LR467 (2)).",
+  "note": "Added by the lead's answer A16 point 3 (LEAD-ANSWERS.md), in its words: LA1 teaches the wind-up as the warning beside the marks that stay.",
+  "src": [
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md",
+    1,
+    117
+   ],
+   [
+    "/home/user/workspace/dk_decisions/round7/lead/integrate2/LEAD-ANSWERS.md",
+    201,
+    218
+   ]
+  ]
+ }
+]

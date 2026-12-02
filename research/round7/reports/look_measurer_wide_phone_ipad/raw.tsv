@@ -1,0 +1,631 @@
+shape	ref	screen	element	role	top	bottom	left	right	captop	capbase	err_px	crop	note
+side	UI58-4_m1 t2	Level up (standard hand)	Reroll 2	tool	649.5	755.5	105	482	681	719.5	2	side_UI58-4m1_reroll.png	gold, icon at left; word mixed case
+side	UI58-4_m1 t2	Level up (standard hand)	Reroll helper line	line			 		766	785.5	1.5	side_UI58-4m1_reroll.png	white on the dark field, two lines, centred under the tool; line pitch about 33 px
+side	UI58-4_m1 t2	Level up (standard hand)	Hold 1	tool	650	755	503.5	877	681	719.5	4	side_UI58-4m1_toolsrow.png	gold; width read at zoom 1
+side	UI58-4_m1 t2	Level up (standard hand)	Banish 1	tool	650	755	896	1299	681	719.5	4	side_UI58-4m1_toolsrow.png	gold; width read at zoom 1
+side	UI58-4_m1 t2	Level up (standard hand)	Skip +18 XP	tool	651.5	754.5	1317	1746	683	719.5	2	side_UI58-4m1_skip.png	iron, icon at left
+side	UI58-4_m1 t2	Level up (standard hand)	Skip helper line	line					765.5	784.5	1.5	side_UI58-4m1_skip.png	
+side	UI58-4_m1 t2	Level up (standard hand)	gap between tools	gap			482	503			4	side_UI58-4m1_toolsrow.png	three gaps read 22, 19, 19 px
+side	UI58-4_m1 t2	Level up (standard hand)	screen edge to Reroll	gap			0	105			2	side_UI58-4m1_reroll.png	right side: Skip ends 101 px from the edge
+side	UI58-4_m1 t2	Level up (standard hand)	card (row card 1)	card	256	385	280	1568			2	side_UI58-4m1_card1L.png	three row cards; card pitch about 133 px (61 pt), gap about 5 px
+side	UI58-4_m1 t2	Level up (standard hand)	Greatsword	name					311.5	338	1.5	side_UI58-4m1_card1L.png	dark ink on parchment
+side	UI58-4_m1 t2	Level up (standard hand)	Weapon (tag)	pill	270	301.5	434	564.5	278.5	295	1.5	side_UI58-4m1_card1L.png	dark pill, white word, inside the card above the name
+side	UI58-4_m1 t2	Level up (standard hand)	Mutation (tag)	pill	270	301.5	583	741.5	278.5	295	1.5	side_UI58-4m1_card1L.png	dark pill, yellow word, horseshoe icon
+side	UI58-4_m1 t2	Level up (standard hand)	Steel (material)	pill	345	372.5	441.5	546.5	351	366.5	1.5	side_UI58-4m1_card1L.png	grey pill under the name
+side	UI58-4_m1 t2	Level up (standard hand)	picture tile	tile	271.5	370	311.5	410.5			2	side_UI58-4m1_card1L.png	dark framed tile at the left of the row
+side	UI58-4_m1 t2	Level up (standard hand)	Rank 2 to 3	line					284	307.5	1.5	side_UI58-4m1_card1L.png	bold, above the pips
+side	UI58-4_m1 t2	Level up (standard hand)	rank pip	pip	296.5	328	778	811.5			2	side_UI58-4m1_card1L.png	diamond; pitch 41 px
+side	UI58-4_m1 t2	Level up (standard hand)	Damage +17%	line					271.5	289	1.5	side_UI58-4m1_card1R.png	bold stat lines, pitch 27 px (12.5 pt)
+side	UI58-4_m1 t2	Level up (standard hand)	Evolves with	line					298	315	1.5	side_UI58-4m1_card1R.png	italic bold
+side	UI58-4_m1 t2	Level up (standard hand)	build strip panel	panel	141.5	245.5	580	1268			2	side_UI58-4m1_strip.png	iron panel, two rows of six slots, row labels in pills
+side	UI58-4_m1 t2	Level up (standard hand)	strip slot	slot	146	187	723	801.5			2	side_UI58-4m1_strip.png	wide rectangle; pitch across 94 px, down 48 px
+side	UI58-4_m1 t2	Level up (standard hand)	Weapons (row label)	pill	153	182.5	602	708.5	159	177	1.5	side_UI58-4m1_strip.png	
+side	UI58-4_m1 t2	Level up (standard hand)	1 of 3 (counter)	pill	88.7	128.7	1115.7	1244	100	117.7	1.5	side_UI58-4m1_counter.png	gold-rimmed dark pill chained to the banner's right end
+side	UI58-4_m1 t2	Level up (standard hand)	HUD Level 21	value	60	105			68	87	2	side_UI58-4m1_hudL.png	level plate h 45 px; seal 59 px across
+side	UI58-4_m1 t2	Level up (standard hand)	HUD health 79 / 100	value	61.5	103.5	263.5	488.5	72	93	2	side_UI58-4m1_hudL.png	
+side	UI58-4_m1 t2	Level up (standard hand)	HUD build slot	slot	119.5	177	73.5	133.5			2	side_UI58-4m1_hudL.png	pitch across 71 px, down 68.5 px
+side	UI58-4_m1 t2	Level up (standard hand)	READY (HUD slot tag)	badge					123.5	133.5	1.5	side_UI58-4m1_hudL.png	
+side	UI58-4_m1 t2	Level up (standard hand)	HUD coin pill 624	pill	53	105.5	1367	1499.5	69	89	2	side_UI58-4m1_hudR.png	coin icon at left
+side	UI58-4_m1 t2	Level up (standard hand)	HUD kills pill 2,504	pill	53	105.5	1514	1655.5	69	89	2	side_UI58-4m1_hudR.png	skull icon at left
+side	UI58-4_m1 t2	Level up (standard hand)	HUD pause button	small	38	133	1674	1772			2	side_UI58-4m1_hudR.png	icon only
+side	UI58-4_m4 t2	Level up (fallback hand)	Reroll 2 (spent)	tool	665	822.5	76	529.5	700	740	2	side_UI58-4m4_reroll.png	iron (spent), icon at left; helper line inside the plate under the word
+side	UI58-4_m4 t2	Level up (fallback hand)	No choices to redraw (inside the plate)	line					775	796	1.5	side_UI58-4m4_reroll.png	
+side	UI58-4_m4 t2	Level up (fallback hand)	Hold 1 (spent)	tool	665	822.5	545	917.5	713.5	756	2	side_UI58-4m4_hold.png	iron, pin icon
+side	UI58-4_m4 t2	Level up (fallback hand)	Skip	tool	665	823.5	1355	1767.5	707.5	761	2	side_UI58-4m4_skip.png	iron, icon; the word is larger because no number follows
+side	UI58-4_m4 t2	Level up (fallback hand)	card (Heal)	card	325	482	422	1425			2	side_UI58-4m4_cardL.png	two cards; right edge read on the whole-picture overview (error 8 px)
+side	UI58-4_m4 t2	Level up (fallback hand)	Heal	name					345	390	2	side_UI58-4m4_cardL.png	
+side	UI58-4_m4 t2	Level up (fallback hand)	Restore 10% of your health.	line					422.5	454.5	2	side_UI58-4m4_cardL.png	bold; a thin rule with a diamond stands between name and line
+side	UI58-4_m4 t2	Level up (fallback hand)	Supplies (tag)	pill	340	380	630.5	794	350	370	2	side_UI58-4m4_cardL.png	dark pill with studs, left of the name
+side	UI58-4_m4 t2	Level up (fallback hand)	picture tile	tile	338.5	463.5	457	610.5			2	side_UI58-4m4_cardL.png	wider than tall
+side	UI58-4_m4 t2	Level up (fallback hand)	strip slot (full build)	slot	161	232	577	687			2	side_UI58-4m4_strip.png	two rows of six, no panel plate, no row labels; pitch across 117.5 px, down 79.5 px; five stars under each
+side	UI58-4_m3 t2	Level up (found hand)	Reroll 2	tool	691.5	819	38	279	729	770	2	side_UI58-4m3_reroll.png	bright gold plate, dark ink, no icon; helper stands at the right of the plate, three lines
+side	UI58-4_m3 t2	Level up (found hand)	Reroll helper line	line					704	724	1.5	side_UI58-4m3_reroll.png	white, left aligned beside the plate after a thin gold rule; line pitch 32.5 px
+side	UI58-4_m3 t2	Level up (found hand)	Skip +8 XP	tool	688	813	1337	1579	709.5	743	2	side_UI58-4m3_skip.png	iron, two lines of word, no icon
+side	UI58-4_m3 t2	Level up (found hand)	Skip helper line	line					706.5	724.5	1.5	side_UI58-4m3_skip.png	
+side	UI58-4_m3 t2	Level up (found hand)	card (row card 1)	card	268	399.5	272	1576			2	side_UI58-4m3_card1L.png	three row cards
+side	UI58-4_m3 t2	Level up (found hand)	Pyre Nova	name					318	345.5	1.5	side_UI58-4m3_card1L.png	
+side	UI58-4_m3 t2	Level up (found hand)	Weapon (tag)	pill	278.5	310.5	471.5	601.5	284.5	302	1.5	side_UI58-4m3_card1L.png	
+side	UI58-4_m3 t2	Level up (found hand)	Found (ribbon)	badge	278.5	310.5	608	768	284.5	302	1.5	side_UI58-4m3_card1L.png	gold ribbon with a star
+side	UI58-4_m3 t2	Level up (found hand)	Fire (material)	pill	353.5	386	475.5	579.5	361	378	1.5	side_UI58-4m3_card1L.png	red pill
+side	UI58-4_m3 t2	Level up (found hand)	New	line					358.5	378	1.5	side_UI58-4m3_card1L.png	
+side	UI58-4_m3 t2	Level up (found hand)	picture tile	tile	278	389.5	308	440.5			2	side_UI58-4m3_card1L.png	
+side	UI58-4_m3 t2	Level up (found hand)	rank pip	pip	362	392	730.5	760.5			2	side_UI58-4m3_card1L.png	pitch 30 px, touching
+side	UI58-4_m3 t2	Level up (found hand)	A ring of flame spreads...	line					284.5	305.5	1.5	side_UI58-4m3_card1R.png	bold; line pitch 36 px
+side	UI67-4_m1	Title	RIDE	hero	322	482	121	777	369	432	3	side_UI67-4m1_ride.png	gold with glow (glow left out), studs at both ends, no icon
+side	UI67-4_m1	Title	DUSK KNIGHT (logo)	logo			110	790	170	262	3	side_UI67-4m1_logo.png	gold capitals; seal and laurels above, divider with diamond under
+side	UI67-4_m1	Title	seal on the logo	seal	63	173	365	506			3	side_UI67-4m1_seal.png	red wax, eight-point star
+side	UI67-4_m1	Title	settings gear button	small	58	184	1671	1811			3	side_UI67-4m1_gear.png	icon only, iron octagon; 25 px from the top-right corner
+side	UI68-4_m1 t2	Main menu (saved run)	RESUME card	card	162	501	100	757			3	side_UI68-4m1_resumeTop.png	gold face with glow; thumbnail 191 by 122 px at left; two rows of six slots inside
+side	UI68-4_m1 t2	Main menu (saved run)	RESUME	panel title					182.5	213	1.5	side_UI68-4m1_resumeTop.png	dark ink on gold, left aligned beside the thumbnail, a thin rule under it
+side	UI68-4_m1 t2	Main menu (saved run)	Borderland Keep / Level 4 / Saved time 04:30	line					257.5	275	1.5	side_UI68-4m1_resumeTop.png	white with shadow on gold; three lines, pitch 24 px
+side	UI68-4_m1 t2	Main menu (saved run)	resume build slot	slot	314	399	131	225			2	side_UI68-4m1_slots.png	pitch across 101.5 px, down 92 px; pips 17 px wide
+side	UI68-4_m1 t2	Main menu (saved run)	LEVEL SELECT	second	520	611	97	761	539	566	2	side_UI68-4m1_levelsel.png	iron with gold rim (not gold face), castle icon and a divider at left, sub-line inside
+side	UI68-4_m1 t2	Main menu (saved run)	Borderland Keep . Level 4 (sub-line in LEVEL SELECT)	line					579	596	1.5	side_UI68-4m1_levelsel.png	
+side	UI68-4_m1 t2	Main menu (saved run)	UPGRADES	second	621	705	97	761	649	681	2	side_UI68-4m1_upgrades.png	iron, crossed swords icon
+side	UI68-4_m1 t2	Main menu (saved run)	gap LEVEL SELECT to UPGRADES	gap	611	621					2	side_UI68-4m1_levelsel.png	card to LEVEL SELECT 19 px (glow included)
+side	UI68-4_m1 t2	Main menu (saved run)	STORE	small	730	822	66	339.5	767	790	2	side_UI68-4m1_store.png	iron, coin icon; word smaller than its neighbours because the NEW badge sits on the top edge
+side	UI68-4_m1 t2	Main menu (saved run)	NEW (on STORE)	badge	712	753.5	186	312.5	722.5	743.5	2	side_UI68-4m1_store.png	gold tag lapping the plate's top edge
+side	UI68-4_m1 t2	Main menu (saved run)	STABLE	small	728	823	341	608	761.5	786.5	2	side_UI68-4m1_stable.png	iron, horse icon
+side	UI68-4_m1 t2	Main menu (saved run)	CODEX	small	727	823	615	882	759.5	786.5	2	side_UI68-4m1_codex.png	iron, book icon
+side	UI68-4_m1 t2	Main menu (saved run)	coin pill 1,997	pill	17.5	120	1291	1617.5	46	89	2	side_UI68-4m1_coin.png	header coin pill, coin icon
+side	UI68-4_m1 t2	Main menu (saved run)	settings gear button	small	10.5	149	1636	1792.5			2	side_UI68-4m1_gear.png	icon only
+side	UI68-4_m1 t2	Main menu (saved run)	DUSK KNIGHT (logo)	logo			155.5	704	75	126	2	side_UI68-4m1_logo.png	
+side	UI66-3_m4_c	Victory (results)	VICTORY	banner			663	1184	102.5	159	2	side_UI66-3m4_c_banner.png	NO PLATE: gold capitals stand on the dark panel itself. Seal with laurels on the panel's top edge. Under the word a red pennant on a spear (72 px high, 293 wide), not a thin divider
+side	UI66-3_m4_c	Victory (results)	seal on VICTORY	seal	5.5	99	1028	1144			2	side_UI66-3m4_c_banner.png	panel top edge at y 54 to 69: the seal stands 48 px above it (lap) and 30 px below
+side	UI66-3_m4_c	Victory (results)	stat plate TIME 10:00	stat plate	245	316.5	380	736	270	289.5	2	side_UI66-3m4_c_statTime.png	iron plate, icon and divider at left; label capitals 19 to 20.5 px on the three plates
+side	UI66-3_m4_c	Victory (results)	10:00 / 3,846 (stat plate value)	value					266	290.5	2	side_UI66-3m4_c_statKills.png	white
+side	UI66-3_m4_c	Victory (results)	GOLD	section head	330	381.5	465	751.5	343	368	2	side_UI66-3m4_c_goldhead.png	gold capitals in an iron pill with gold rim and studs, centred on the sub-panel's top rule
+side	UI66-3_m4_c	Victory (results)	Collected (gold row label)	line					405	422	1.5	side_UI66-3m4_c_goldrows.png	white, row pitch 39 px
+side	UI66-3_m4_c	Victory (results)	825 (gold row value)	value					404	422	1.5	side_UI66-3m4_c_goldrows.png	coin icon before every value
+side	UI66-3_m4_c	Victory (results)	Total gold	name					595.5	624	2	side_UI66-3m4_c_total.png	gold, mixed case, a divider with diamond above
+side	UI66-3_m4_c	Victory (results)	1,250 (total value)	value					591.5	624	2	side_UI66-3m4_c_total.png	gold
+side	UI66-3_m4_c	Victory (results)	Already in your purse	line					643	659	1.5	side_UI66-3m4_c_total.png	white, centred
+side	UI66-3_m4_c	Victory (results)	Damage by weapon	section head	336	381.5	1083.5	1435	346	367.5	2	side_UI66-3m4_c_dmghead.png	gold, mixed case, same pill on a rule
+side	UI66-3_m4_c	Victory (results)	Longbow (damage row)	name	392	435.5	1044.5	1464.5	403	420.5	1.5	side_UI66-3m4_c_dmgrow.png	row plate 43.5 px high, pitch 46.5 px; top row has a gold glow rim; icon at left
+side	UI66-3_m4_c	Victory (results)	38,077 (damage row value)	value					402	421	1.5	side_UI66-3m4_c_dmgrow.png	
+side	UI66-3_m4_c	Victory (results)	NEXT LEVEL	main	699	785.5	373.5	700	729	754	2	side_UI66-3m4_c_next.png	gold with a pale outer band, studs
+side	UI66-3_m4_c	Victory (results)	UPGRADES	second	705.5	777	701	956	729.5	752	2	side_UI66-3m4_c_upg.png	iron
+side	UI66-3_m4_c	Victory (results)	RETRY	second	706	777	968.5	1187.5	729.5	752.5	2	side_UI66-3m4_c_retry.png	iron
+side	UI66-3_m4_c	Victory (results)	MAIN MENU	second	706	777	1201.5	1466.5	729.5	752	2	side_UI66-3m4_c_mainmenu.png	iron
+side	UI66-3_m4_c	Victory (results)	gaps between the four buttons	gap			956	968.5			2	side_UI66-3m4_c_retry.png	read 1, 12.5 and 14 px; all four in one row at the panel's foot
+side	UI66-3_m3_c	Pause	PAUSED	banner			769	1075.5	164	214	2	side_UI66-3m3_c_banner.png	NO PLATE: gold capitals on the panel. Seal with laurels on the panel's top edge. Thin divider with diamond under the word: yes
+side	UI66-3_m3_c	Pause	seal on PAUSED	seal	87.5	160.5	885.5	959			2	side_UI66-3m3_c_banner.png	panel top edge at y 130.5: seal stands 43 px above it
+side	UI66-3_m3_c	Pause	stat plate (Time, Gold so far, Kills)	stat plate	251.5	358	382	838.5	274	289	1.5	side_UI66-3m3_c_stats.png	one iron plate, three columns; label mixed case above its value
+side	UI66-3_m3_c	Pause	07:42 / 624 / 2,504	value					306.5	328	1.5	side_UI66-3m3_c_stats.png	
+side	UI66-3_m3_c	Pause	RESUME	main	381.5	466.5	409	814	407.5	436.5	2	side_UI66-3m3_c_resume.png	gold, play icon in a dark disc, studs
+side	UI66-3_m3_c	Pause	SETTINGS	second	480	560	409	814	504	531.5	2	side_UI66-3m3_c_settings.png	iron, gear icon
+side	UI66-3_m3_c	Pause	LEAVE	second	665.5	748	409	814	691.5	719	2	side_UI66-3m3_c_leave.png	iron, door icon; RESTART between is the same build
+side	UI66-3_m3_c	Pause	gap between stacked buttons	gap	466.5	480					2	side_UI66-3m3_c_resume.png	button pitch 93 to 98.5 px
+side	UI66-3_m3_c	Pause	BUILD (active tab)	tab	243.5	332.5	867	1197	272.5	303.5	2	side_UI66-3m3_c_tabs.png	gold with pale outer band
+side	UI66-3_m3_c	Pause	STATS (idle tab)	tab	256	315	1206	1461	274	299	2	side_UI66-3m3_c_tabs.png	iron
+side	UI66-3_m3_c	Pause	Greatsword (build row)	name					343	363	1.5	side_UI66-3m3_c_row1.png	gold; row pitch about 106 px
+side	UI66-3_m3_c	Pause	Rank 3	line					378	394	1.5	side_UI66-3m3_c_row1.png	white, after the pips (17.5 px wide)
+side	UI66-3_m3_c	Pause	Evolves with Whetstone	line					405	420	1.5	side_UI66-3m3_c_row1.png	white
+side	UI66-3_m3_c	Pause	build row tile	tile	337.5	425	894	1002			2	side_UI66-3m3_c_row1.png	
+side	UI66-3_m2_c	Treasure (chest)	Redraw (1)	tool	752	832	490	872	775	799	2	side_UI66-3m2_c_redraw.png	iron with gold rim, icon and divider at left; no helper line
+side	UI66-3_m2_c	Treasure (chest)	Collect	main	741.5	842.5	881	1364	766.5	806.5	2	side_UI66-3m2_c_collect.png	gold with pale outer band, studs; mixed case
+side	UI66-3_m2_c	Treasure (chest)	loot card	card	299	585	489	759.5			2	side_UI66-3m2_c_card1.png	three cards in one row; iron frame; picture above, name ribbon, two lines
+side	UI66-3_m2_c	Treasure (chest)	Knight's Lance (on the ribbon)	name	440	480	508.5	732	451	467.5	1.5	side_UI66-3m2_c_card1.png	white on an iron ribbon with studs
+side	UI66-3_m2_c	Treasure (chest)	Rank 4 to 5	line					503	519	1.5	side_UI66-3m2_c_card1.png	white
+side	UI66-3_m2_c	Treasure (chest)	Damage +33%	line					533.5	549	1.5	side_UI66-3m2_c_card1.png	gold
+side	UI66-3_m2_c	Treasure (chest)	+150 (gold pill)	pill	720	798	1515.5	1768.5	742.5	774.5	2	side_UI66-3m2_c_plus150.png	bottom right; coin icon and divider
+side	UI66-3_m5_c	Defeat (results)	DEFEAT	banner			996	1348.5	110	157	2	side_UI66-3m5_c_banner.png	NO PLATE: gold capitals on the panel; seal and laurels on the panel's top edge; thin divider with diamond under the word: yes
+side	UI66-3_m5_c	Defeat (results)	seal on DEFEAT	seal	6	99.5	1119.5	1219.5			2	side_UI66-3m5_c_banner.png	panel's top edge at y 41: seal stands 35 px above it
+side	UI66-3_m5_c	Defeat (results)	stat plate TIME 06:39	stat plate	200	268.5	702	1031	225	242.5	1.5	side_UI66-3m5_c_stat.png	three plates in a row (TIME, KILLS, LEVEL)
+side	UI66-3_m5_c	Defeat (results)	06:39 (stat value)	value					221	245	1.5	side_UI66-3m5_c_stat.png	
+side	UI66-3_m5_c	Defeat (results)	GOLD	section head	284.5	334.5	817.5	1079	300	321	2	side_UI66-3m5_c_goldhead.png	here a GOLD plate with dark ink (Victory: gold capitals in an iron pill), on the sub-panel's top rule
+side	UI66-3_m5_c	Defeat (results)	Gold kept (row label)	line					354.5	373	1.5	side_UI66-3m5_c_goldrows.png	row pitch 43 px; coin icon at the left of the label
+side	UI66-3_m5_c	Defeat (results)	401 (row value)	value					354.5	374	1.5	side_UI66-3m5_c_goldrows.png	
+side	UI66-3_m5_c	Defeat (results)	Total gold	name					551.5	578.5	2	side_UI66-3m5_c_total.png	gold
+side	UI66-3_m5_c	Defeat (results)	461 (total value)	value					547.5	587.5	2	side_UI66-3m5_c_total.png	gold
+side	UI66-3_m5_c	Defeat (results)	Already in your purse	line					599	614.5	1.5	side_UI66-3m5_c_total.png	
+side	UI66-3_m5_c	Defeat (results)	Damage by weapon	section head	285.5	329.5	1316	1622.5	298	316.5	1.5	side_UI66-3m5_c_dmghead.png	white mixed case in an iron pill on the rule
+side	UI66-3_m5_c	Defeat (results)	Greatsword (damage row)	name	338.5	382.5	1242	1699.5	350	369	1.5	side_UI66-3m5_c_dmgrow.png	row pitch 46 px
+side	UI66-3_m5_c	Defeat (results)	13,913 (damage value)	value					349	370	1.5	side_UI66-3m5_c_dmgrow.png	
+side	UI66-3_m5_c	Defeat (results)	RETRY	main	659.5	762	697	1033	689.5	727	2	side_UI66-3m5_c_retry.png	gold with pale outer band, studs
+side	UI66-3_m5_c	Defeat (results)	UPGRADES	second	666	742	1054.5	1396	691	718	2	side_UI66-3m5_c_upgrades.png	iron
+side	UI66-3_m5_c	Defeat (results)	MAIN MENU	second	666	741	1421.5	1719.5	693	718	2	side_UI66-3m5_c_mainmenu.png	iron
+side	UI66-3_m5_c	Defeat (results)	Your gold can buy MIGHT.	line					754.7	770.7	1	side_UI66-3m5_c_might.png	white, under UPGRADES
+side	UI59-4_m1 t2	Evolution (reveal, start)	Skip	tool	714	810	60	280.5	744	774	3	side_UI59-4m1_skip.png	dark plate with gold rim and glow, double-arrow icon; bottom left
+side	UI59-4_m1 t2	Evolution (reveal, start)	Sunderlance (evolved name, top)	name					303	342.5	2	side_UI59-4m1_sub.png	gold, mixed case, a rule with a star either side
+side	UI59-4_m1 t2	Evolution (reveal, start)	Knight's Lance (card ribbon, tilted)	name					654.5	680.5	3	side_UI59-4m1_cardname.png	gold on a dark ribbon; the card is tilted about 12 degrees
+side	UI59-4_m1 t2	Evolution (reveal, start)	Skip (plain word, bottom right)	line					770	800	1.5	side_UI59-4m1_skipword.png	no plate seen around it
+side	UI59-4_m3 t2	Evolution (reveal, card)	Sunderlance (card ribbon)	name					636.5	676.5	3	side_UI59-4m3_name.png	gold italic on a dark ribbon, slightly tilted
+side	UI59-4_m3 t2	Evolution (reveal, card)	Knight's Lance + Gilded Spurs	line					705	725	2	side_UI59-4m3_name.png	dark italic on parchment
+side	UI65-4_m1 t2	Revive prompt (FALLEN)	FALLEN	banner			1291	1622.5	307.5	360	2	side_UI65-4m1_banner.png	NO PLATE: gold capitals on the dark panel; seal and laurels on the panel's top edge; thin divider with diamond under the word: yes
+side	UI65-4_m1 t2	Revive prompt (FALLEN)	seal on FALLEN	seal	185	296	1386.5	1498.5			2	side_UI65-4m1_banner.png	panel's top edge at y 234: seal stands 49 px above it
+side	UI65-4_m1 t2	Revive prompt (FALLEN)	Rise with 50% health. Revives left this run: 1	line					415	438	1.5	side_UI65-4m1_line.png	white, centred
+side	UI65-4_m1 t2	Revive prompt (FALLEN)	Rise again	main	473	640	1158	1480	531.5	571.5	2	side_UI65-4m1_rise.png	gold, studs, mixed case; the two buttons side by side, gap 2 px
+side	UI65-4_m1 t2	Revive prompt (FALLEN)	Fall	second	473	640	1482	1770.5	528	575.5	2	side_UI65-4m1_fall.png	iron with gold rim, studs
+side	UI66-3_m1_c	Level up (second sideways build)	Reroll 2	tool	745	812	266.5	430.5	767	786	1.5	side_UI66-3m1_c_reroll.png	gold, icon; helper stands at the right of the plate, three lines
+side	UI66-3_m1_c	Level up (second sideways build)	Reroll helper line	line					751	762	1.5	side_UI66-3m1_c_reroll.png	white; line pitch 21.5 px
+side	UI66-3_m1_c	Level up (second sideways build)	Hold 1	tool	743	812	602.5	771	767	785.5	1.5	side_UI66-3m1_c_hold.png	gold, icon
+side	UI66-3_m1_c	Level up (second sideways build)	Banish 1	tool	742.5	812.5	898	1078	766.5	786.5	1.5	side_UI66-3m1_c_banish.png	gold, icon
+side	UI66-3_m1_c	Level up (second sideways build)	Skip +18 XP	tool	742	814.5	1237.5	1408.5	758	774.5	1.5	side_UI66-3m1_c_skip.png	iron, icon; second line +18 XP capitals 12.5 px
+side	UI69-4_m1 t2	Settings (Save)	BACK	header back	114	197.5	172.5	472.5	138	168	2	side_UI69-4m1_back.png	iron plate with an arrow and the word, inside the panel at top left; no header bar on this screen
+side	UI69-4_m1 t2	Settings (Save)	SETTINGS	header title			677	1168	124.5	183.5	2	side_UI69-4m1_banner.png	NO PLATE: gold capitals centred on the panel; seal and laurels on the panel's top edge; divider with diamond under the word
+side	UI69-4_m1 t2	Settings (Save)	seal on SETTINGS	seal	6	117	863	982			2	side_UI69-4m1_banner.png	panel's top edge at y 71: seal stands 65 px above it
+side	UI69-4_m1 t2	Settings (Save)	Danger Marks (idle side tab)	tab	242.5	344	172.5	542.5	273.5	304	2	side_UI69-4m1_tabidle.png	iron, studs, mixed case; four tabs stacked at the left, pitch about 119 px
+side	UI69-4_m1 t2	Settings (Save)	Save (active side tab)	tab	603.5	709	172.5	544	636	673.5	2	side_UI69-4m1_tabactive.png	gold with glow
+side	UI69-4_m1 t2	Settings (Save)	Save status	panel title					292	334.5	2	side_UI69-4m1_savestatus.png	gold, mixed case, left aligned, a full-width thin rule under it
+side	UI69-4_m1 t2	Settings (Save)	Saved on this device	line					295	328.5	2	side_UI69-4m1_savedon.png	white, right aligned on the same row as the panel title
+side	UI69-4_m1 t2	Settings (Save)	Export save code	second	407	537	615	1128	452	486	2	side_UI69-4m1_export.png	iron, studs, mixed case; four in a 2 by 2 grid
+side	UI75-4_m1 t2	Store (Weapons)	header bar	header	5	131					4	side_UI75-4m1_title.png	iron bar across the screen, seal and laurels on its top edge, title centred, thin pointed rules either side of the title
+side	UI75-4_m1 t2	Store (Weapons)	Back (arrow only)	header back	12	123	82	229			3	side_UI75-4m1_back.png	arrow, no word; square iron frame with four studs at the bar's left end
+side	UI75-4_m1 t2	Store (Weapons)	STORE	header title			813	1030	68	113	2	side_UI75-4m1_title.png	gold capitals, centred
+side	UI75-4_m1 t2	Store (Weapons)	seal on STORE	seal		62	882	962			3	side_UI75-4m1_title.png	top cut by the picture's edge (UNKNOWN top); 80 px across
+side	UI75-4_m1 t2	Store (Weapons)	coin pill 4,825	pill	33	115	1432	1765	50	97	3	side_UI75-4m1_coin.png	in the bar at the right; coin icon and divider
+side	UI75-4_m1 t2	Store (Weapons)	WEAPONS (active tab)	tab	145	245	60	352	177.5	206.5	2	side_UI75-4m1_tabactive.png	gold, four studs; six tabs in one row
+side	UI75-4_m1 t2	Store (Weapons)	ARMOUR (idle tab)	tab	146.5	238	362.5	648.5	177.5	202.5	2	side_UI75-4m1_tabidle.png	iron, four studs
+side	UI75-4_m1 t2	Store (Weapons)	CARD FRAMES (idle tab, two lines)	tab	145	237.5	1236.5	1496.5	162.5	186.5	2	side_UI75-4m1_tabtwoline.png	two lines; second line capitals 23.5 px
+side	UI75-4_m1 t2	Store (Weapons)	Pyre Nova (preview name)	name					538.5	576.5	2	side_UI75-4m1_pvname.png	gold, mixed case, under the medallion, a divider with diamond under it
+side	UI75-4_m1 t2	Store (Weapons)	A ring of flame... (preview lines)	line					611	631	1.5	side_UI75-4m1_pvdesc.png	white, centred, two lines, pitch 37.5 px
+side	UI75-4_m1 t2	Store (Weapons)	BUY 400	main	691	805	84.5	711	723.5	768.5	2	side_UI75-4m1_buy.png	gold, studs, coin icon between the word and the price; the price is on the button
+side	UI75-4_m1 t2	Store (Weapons)	Greatsword (tile name)	name					383.5	407.5	1.5	side_UI75-4m1_tilename.png	white, a divider with diamond under it
+side	UI75-4_m1 t2	Store (Weapons)	OWNED (tile state)	badge					438.5	462.5	1.5	side_UI75-4m1_tilename.png	plain white capitals, no plate
+side	UI75-4_m1 t2	Store (Weapons)	200 (tile price)	value					435	463.5	1.5	side_UI75-4m1_tileprice.png	coin icon before it
+side	UI75-4_m1 t2	Store (Weapons)	Found weapons	section head	483	538			501.5	524	1.5	side_UI75-4m1_sechead.png	gold, mixed case, in a strip between two rails, pointed rules either side
+side	UI76-4_m1 t2	Stable	header bar	header	7	97					3	side_UI76-4m1_title.png	iron bar across the screen; the seal stands inside the bar at the left of the word (not lapping the top edge), laurels and pointed rules either side; no coin pill
+side	UI76-4_m1 t2	Stable	Back (arrow only)	header back	10.5	96.5	38.5	171			2	side_UI76-4m1_back.png	arrow, no word; gold-rimmed dark plate
+side	UI76-4_m1 t2	Stable	STABLE	header title					25	71.5	2	side_UI76-4m1_title.png	gold capitals; seal plus word centred as a group
+side	UI76-4_m1 t2	Stable	seal on STABLE	seal	5.5	95.5	742.5	828.5			2	side_UI76-4m1_title.png	inside the bar, fills its height
+side	UI76-4_m1 t2	Stable	DESTRIER	panel title	138	208			156.5	189	2	side_UI76-4m1_destrier.png	gold capitals at the left of a strip plate at the top of the preview panel; state pill at its right
+side	UI76-4_m1 t2	Stable	Equipped (state pill)	pill	147.5	199	412	631	158	181.5	2	side_UI76-4m1_destrier.png	gold-rimmed dark pill, white word
+side	UI76-4_m1 t2	Stable	mount tile	tile	115	286.5	683	881.5			2	side_UI76-4m1_tiles.png	3 by 3 grid; pitch across 206 px; picture with the name over its foot, lock over locked ones
+side	UI76-4_m1 t2	Stable	Destrier (tile name)	name					213.5	237.5	1.5	side_UI76-4m1_tiles.png	white with a dark outline, over the picture
+side	UI76-4_m1 t2	Stable	Giant Boar (tile name)	name					231	256.5	1.5	side_UI76-4m1_tiles.png	
+side	UI76-4_m1 t2	Stable	Equipped (pill in the tile)	pill	244	283.5	702.5	863	255	272.5	1.5	side_UI76-4m1_tiles.png	
+side	UI76-4_m1 t2	Stable	Mounts change how you look...	line					606.5	627.5	1.5	side_UI76-4m1_line.png	white
+side	UI76-4_m1 t2	Stable	Giant Boar (info panel name)	name					665	694	1.5	side_UI76-4m1_info.png	white, a thin divider under it
+side	UI76-4_m1 t2	Stable	Beat Castellan Vane / Borderland Keep . Level 10	line					716.5	736.5	1.5	side_UI76-4m1_info.png	second line reads 22 px
+side	UI76-4_m1 t2	Stable	MUTATION PREVIEW	section head	110.5	167			126.5	155.5	2	side_UI76-4m1_mutprev.png	gold capitals in a strip at the top of the right panel
+side	UI76-4_m1 t2	Stable	mutation row (Fire: Blazing Hooves)	name	180	267.5	1317.5	1822.5	192.5	215.5	1.5	side_UI76-4m1_mutrow.png	gold-rimmed row, icon disc 83.5 px, two lines of white bold, three pips
+side	UI76-4_m1 t2	Stable	mutation pip	pip			1670	1711			2	side_UI76-4m1_mutrow.png	round; pitch 50 px
+side	UI76-4_m1 t2	Stable	HORSE CLOTH	section head					715.5	743	1.5	side_UI76-4m1_cloth.png	gold capitals at the left of a strip plate at the preview's foot
+side	UI76-4_m1 t2	Stable	Crimson Sunbursts	name					702	724	1.5	side_UI76-4m1_cloth.png	white, two lines
+side	UI76-4_m1 t2	Stable	Equipped (cloth pill)	pill	703	762	517.5	651.5	719.5	740.5	1.5	side_UI76-4m1_cloth.png	
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	header bar	header	4	141					3	side_UI77-2m1_title.png	tall iron bar: Back, seal with laurels, CODEX at the LEFT, then the three main tabs inside the bar; no coin pill
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Back (arrow only)	header back	20.5	125	43.5	178.5			2	side_UI77-2m1_back.png	arrow, no word; gold-rimmed octagon
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	CODEX	header title					45.5	91	2	side_UI77-2m1_title.png	gold capitals, at the left after the seal
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	seal on CODEX	seal	11.5	121	296	400			2	side_UI77-2m1_title.png	inside the bar, laurels either side
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	ARMOURY (active main tab)	tab	19	124.5	778	1115	52.5	87	2	side_UI77-2m1_tabactive.png	gold, two studs
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	BESTIARY (idle main tab)	tab	19	123	1126.5	1445	51.5	85	2	side_UI77-2m1_tabidle.png	iron, two studs
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Weapons (active sub-tab)	tab	168.5	268.5	42.5	270	201	229.5	2	side_UI77-2m1_subtabs.png	dark with gold rim and glow, gold word, mixed case
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Evolved Forms (idle sub-tab)	tab	168.5	267	283.5	523.5	201	227.5	2	side_UI77-2m1_subtabs.png	iron rim, white word
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	grid tile	tile	316	455	68	222.5			2	side_UI77-2m1_tile.png	5 across; pitch 167 px; selected has a gold glow rim
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	GREATSWORD (detail name)	name					190	229	2	side_UI77-2m1_name.png	gold capitals beside a parchment picture tile
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Steel (material pill)	pill	243	285.5	1416	1579.5	254	274	1.5	side_UI77-2m1_steel.png	iron pill with studs, centred between two pointed rules
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Cuts left, then right...	line					298	318	1.5	side_UI77-2m1_steel.png	white
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Evolved Forms	section head	343.5	389.5	1228.5	1537	354.5	377	1.5	side_UI77-2m1_evhead.png	white, mixed case, in a gold-rimmed pill with studs centred on the sub-panel's top rule
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Greatsword / Whetstone / Crimson Oath (under small tiles)	name					517	537	1.5	side_UI77-2m1_smallnames.png	white
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Greatsword at rank 5 with Whetstone	line					572.5	596.5	1.5	side_UI77-2m1_lines.png	white bold, centred, a divider with diamond above; second line 22 px; pitch 40 px
+side	UI77-2_m1 t2	Codex (Armoury, Weapons)	Not yet found / Found on Borderland Keep . Level 5	line					702.5	725.5	1.5	side_UI77-2m1_notfound.png	white bold; second line 22.5 px
+ipad	UI68-2_m1	Main menu (saved run)	RESUME card	card	232	686	78	732			6	ipad_UI68-2m1_resume.png	edges read on the whole-picture overview (error 6 px); gold face with glow, thumbnail at left, two rows of six slots
+ipad	UI68-2_m1	Main menu (saved run)	RESUME	panel title					231	272	2	ipad_UI68-2m1_resume.png	dark ink on gold, left aligned beside the thumbnail, a thin rule under it
+ipad	UI68-2_m1	Main menu (saved run)	Borderland Keep / Level 4 / Saved time 04:30	line					297	317	1.5	ipad_UI68-2m1_resume.png	white with shadow on gold; pitch 30.5 px
+ipad	UI68-2_m1	Main menu (saved run)	resume build slot	slot	402.5	509.5	78.5	175			2	ipad_UI68-2m1_slot.png	taller than wide; pitch across 102 px; pips 19 px wide
+ipad	UI68-2_m1	Main menu (saved run)	LEVEL SELECT	second	664.5	782	54	699	690.5	722	2	ipad_UI68-2m1_levelsel.png	iron with gold rim, castle icon and divider at left, sub-line inside
+ipad	UI68-2_m1	Main menu (saved run)	Borderland Keep . Level 4 (sub-line)	line					737	754.5	1.5	ipad_UI68-2m1_levelsel.png	
+ipad	UI68-2_m1	Main menu (saved run)	UPGRADES	second	788.5	898.5	54	699	823.5	860	2	ipad_UI68-2m1_upgrades.png	iron with gold rim, crossed swords icon
+ipad	UI68-2_m1	Main menu (saved run)	gap LEVEL SELECT to UPGRADES	gap	782	788.5					2	ipad_UI68-2m1_upgrades.png	
+ipad	UI68-2_m1	Main menu (saved run)	STORE	small	926.5	1040	31.5	301	969	997.5	2	ipad_UI68-2m1_store.png	iron with gold rim, coin icon
+ipad	UI68-2_m1	Main menu (saved run)	NEW (on STORE)	badge	905	952.5	182.5	293.5	919	941	2	ipad_UI68-2m1_store.png	gold tag lapping the plate's top edge by 21.5 px
+ipad	UI68-2_m1	Main menu (saved run)	STABLE	small	926.5	1041.5	315	574	969	996.5	2	ipad_UI68-2m1_stable.png	horse icon
+ipad	UI68-2_m1	Main menu (saved run)	CODEX	small	926	1041	584	856	969	996.5	2	ipad_UI68-2m1_codex.png	book icon
+ipad	UI68-2_m1	Main menu (saved run)	coin pill 1,997	pill	28.5	119	1073.5	1313.5	56	88.5	2	ipad_UI68-2m1_coin.png	coin icon
+ipad	UI68-2_m1	Main menu (saved run)	settings gear button	small	24	119	1324	1430			2	ipad_UI68-2m1_gear.png	icon only
+ipad	UI68-2_m1	Main menu (saved run)	DUSK KNIGHT (logo)	logo			390.5	1052	98	156.5	2	ipad_UI68-2m1_logo.png	
+ipad	UI67-2_m3	Title (saved run)	RESUME	panel title					413	456	2	ipad_UI67-2m3_resume.png	dark ink on gold, CENTRED at the card's top (main menu: left aligned beside the thumbnail)
+ipad	UI67-2_m3	Title (saved run)	Borderland Keep / Level 4 / Saved time 04:30	line					486	511	1.5	ipad_UI67-2m3_lines.png	white with shadow on gold; pitch 45 px
+ipad	UI67-2_m3	Title (saved run)	MAIN MENU	second	914	1021.5	52	567	948.5	986	2	ipad_UI67-2m3_mainmenu.png	iron with gold rim, two studs, no icon
+ipad	UI67-2_m3	Title (saved run)	settings gear button	small	28	119	1315	1422.5			2	ipad_UI67-2m3_gear.png	icon only
+ipad	UI67-2_m3	Title (saved run)	DUSK KNIGHT (logo)	logo			280	1169	146.5	232	3	ipad_UI67-2m3_logo.png	
+ipad	UI67-2_m3	Title (saved run)	resume build slot	slot	637.5	737.5	66	159.5			2	ipad_UI67-2m3_slot.png	pitch across 97.5 px
+ipad	UI58-2_m1	Level up (standard hand)	Reroll 2	tool	890	986	81	400	921.5	951.5	2	ipad_UI58-2m1_reroll.png	gold, icon at left, mixed case
+ipad	UI58-2_m1	Level up (standard hand)	Reroll helper line	line					995	1012	1.5	ipad_UI58-2m1_helper.png	white, two lines centred under the tool; pitch 29 px
+ipad	UI58-2_m1	Level up (standard hand)	Hold 1	tool	890	986.5	418	711.5	920	950	2	ipad_UI58-2m1_hold.png	gold, icon
+ipad	UI58-2_m1	Level up (standard hand)	Banish 1	tool	890	985	730	1037	921	950	2	ipad_UI58-2m1_banish.png	gold, icon
+ipad	UI58-2_m1	Level up (standard hand)	Skip +18 XP	tool	888.5	980	1054	1362.5	906	931	2	ipad_UI58-2m1_skip.png	iron, icon; second line +18 XP capitals 21 px
+ipad	UI58-2_m1	Level up (standard hand)	gap between tools	gap			400	418			2	ipad_UI58-2m1_hold.png	three gaps 18, 18.5, 17 px
+ipad	UI58-2_m1	Level up (standard hand)	screen edge to Reroll	gap			0	81			2	ipad_UI58-2m1_reroll.png	right side: Skip ends 85.5 px from the edge
+ipad	UI58-2_m1	Level up (standard hand)	card	card	384	870	79	505.5			3	ipad_UI58-2m1_cardtop.png	three cards in a row; parchment with gold frame
+ipad	UI58-2_m1	Level up (standard hand)	Weapon (tag)	pill	394.5	431.5	137	273	404	422	1.5	ipad_UI58-2m1_cardtop.png	dark pill inside the card's top
+ipad	UI58-2_m1	Level up (standard hand)	Mutation (ribbon)	badge	394.5	431.5	294	477	404	421.5	1.5	ipad_UI58-2m1_cardtop.png	gold ribbon, horseshoe icon
+ipad	UI58-2_m1	Level up (standard hand)	Greatsword	name					455.5	483	1.5	ipad_UI58-2m1_cardtop.png	dark ink
+ipad	UI58-2_m1	Level up (standard hand)	Steel (material)	pill	500.5	533	277	392	508	524	1.5	ipad_UI58-2m1_cardtop.png	
+ipad	UI58-2_m1	Level up (standard hand)	Rank 2 to 3	line					545.5	564.5	1.5	ipad_UI58-2m1_cardtop.png	bold
+ipad	UI58-2_m1	Level up (standard hand)	rank pip	pip	579.5	611	278	309			1.5	ipad_UI58-2m1_cardtop.png	diamond; pitch 38.5 px
+ipad	UI58-2_m1	Level up (standard hand)	picture tile	tile	445.5	614.5	104	258			2	ipad_UI58-2m1_cardtop.png	dark, gold frame, at the left of the name
+ipad	UI58-2_m1	Level up (standard hand)	Damage +17%	line					636	655	1.5	ipad_UI58-2m1_cardlines.png	bold; pitch 30 px
+ipad	UI58-2_m1	Level up (standard hand)	Your mount gains War Barding. / Evolves with Whetstone	line					777	795	1.5	ipad_UI58-2m1_cardlines.png	bold, icon at left
+ipad	UI58-2_m1	Level up (standard hand)	Whetstone	name					461	488.5	1.5	ipad_UI58-2m1_whet.png	
+ipad	UI58-2_m1	Level up (standard hand)	New	line					539.5	557	1.5	ipad_UI58-2m1_whet.png	
+ipad	UI58-2_m1	Level up (standard hand)	Sharpens every weapon you carry.	line					639.5	658.5	1.5	ipad_UI58-2m1_whet.png	bold; pitch 30 px
+ipad	UI58-2_m1	Level up (standard hand)	build strip panel	panel	176.5	374.5	329.5	1116.5			4	ipad_UI58-2m1_strip.png	iron panel under the banner; two rows of six; no row labels
+ipad	UI58-2_m1	Level up (standard hand)	strip slot	slot	201	271.5	435	524.5			2	ipad_UI58-2m1_strip.png	wider than tall; pitch across 99 px, down 79 px
+ipad	UI58-2_m1	Level up (standard hand)	1 of 3 (counter)	pill	121	173.5	908.5	1047.5	136	158.5	1.5	ipad_UI58-2m1_counter.png	gold-rimmed dark pill chained to the banner's right end
+ipad	UI58-2_m1	Level up (standard hand)	HUD Level 21	value	58	101			70.5	88.5	1.5	ipad_UI58-2m1_hudL.png	level plate; seal 58 px high, 61.5 wide
+ipad	UI58-2_m1	Level up (standard hand)	HUD health 79 / 100	value	60.5	99.5	196	413.5	69.5	89.5	1.5	ipad_UI58-2m1_hudL.png	
+ipad	UI58-2_m1	Level up (standard hand)	HUD build slot	slot	129.5	191	16	77			1.5	ipad_UI58-2m1_hudL.png	pitch across 67.5 px, down 71.5 px
+ipad	UI58-2_m1	Level up (standard hand)	READY (HUD slot tag)	badge					127	134	1.5	ipad_UI58-2m1_hudL.png	
+ipad	UI58-2_m1	Level up (standard hand)	HUD coin pill 624	pill	56.5	104	1074	1197.5	71.5	90	1.5	ipad_UI58-2m1_hudR.png	
+ipad	UI58-2_m1	Level up (standard hand)	HUD kills pill 2,504	pill	56.5	104	1214	1340	71.5	90	1.5	ipad_UI58-2m1_hudR.png	
+ipad	UI58-2_m1	Level up (standard hand)	HUD pause button	small	41.5	120.5	1352.5	1435			2	ipad_UI58-2m1_hudR.png	icon only
+ipad	UI66-2_m3_c	Pause	PAUSED	banner					233.5	286	2	ipad_UI66-2m3_c_banner.png	NO PLATE: gold capitals on the panel; seal and laurels on the panel's raised top notch; thin rules either side of the word and a thin divider under it
+ipad	UI66-2_m3_c	Pause	seal on PAUSED	seal	113	224	665	781			2	ipad_UI66-2m3_c_banner.png	panel's notch top edge at y 154: seal stands 41 px above it
+ipad	UI66-2_m3_c	Pause	stat plate (Time, Gold so far, Kills)	stat plate	335	420	194	618	352.5	366.5	1.5	ipad_UI66-2m3_c_stats.png	one iron plate, three columns, label above value
+ipad	UI66-2_m3_c	Pause	07:42 / 624 / 2,504	value					381.5	401	1.5	ipad_UI66-2m3_c_stats.png	
+ipad	UI66-2_m3_c	Pause	RESUME	main	450	555	205	613	483.5	515	2	ipad_UI66-2m3_c_resume.png	gold, play icon in a dark disc, studs
+ipad	UI66-2_m3_c	Pause	SETTINGS	second	578	669	207	611	610	638.5	2	ipad_UI66-2m3_c_settings.png	iron with gold rim, gear icon
+ipad	UI66-2_m3_c	Pause	LEAVE	second	810.5	908.5	207	611	843.5	872.5	2	ipad_UI66-2m3_c_leave.png	iron with gold rim, door icon
+ipad	UI66-2_m3_c	Pause	gap between stacked buttons	gap	555	578					2	ipad_UI66-2m3_c_resume.png	button pitch about 117 px
+ipad	UI66-2_m3_c	Pause	BUILD (active tab)	tab	326	406	651.5	958.5	350	380	2	ipad_UI66-2m3_c_tabs.png	dark with a double gold rim and glow, gold word (sideways: gold face)
+ipad	UI66-2_m3_c	Pause	STATS (idle tab)	tab	335	396.5	968.5	1231	354	379	2	ipad_UI66-2m3_c_tabs.png	iron rim, grey word
+ipad	UI66-2_m3_c	Pause	Greatsword (build row)	name					429	449.5	1.5	ipad_UI66-2m3_c_row.png	gold; row pitch about 130 px
+ipad	UI66-2_m3_c	Pause	Rank 3 / Evolves with Whetstone	line					466.5	482.5	1.5	ipad_UI66-2m3_c_row.png	white
+ipad	UI66-2_m3_c	Pause	build row tile	tile	416.5	532.5	665	796			2	ipad_UI66-2m3_c_row.png	
+ipad	UI66-2_m4_c	Victory (results)	VICTORY	banner			457	992	142	210	2	ipad_UI66-2m4_c_banner.png	NO PLATE: gold capitals on the panel; seal and laurels on the panel's top edge; under the word a red pennant on a spear (106 px high, 275 wide), not a thin divider
+ipad	UI66-2_m4_c	Victory (results)	seal on VICTORY	seal	18.5	133.5	665.5	783			2	ipad_UI66-2m4_c_banner.png	panel's top edge at y 92: seal stands 73.5 px above it
+ipad	UI66-2_m4_c	Victory (results)	stat plate TIME 10:00	stat plate	326.5	406	216	549	355	376	1.5	ipad_UI66-2m4_c_stat.png	iron plate, hourglass icon and divider at left; three plates in a row
+ipad	UI66-2_m4_c	Victory (results)	10:00 (stat value)	value					352.5	376.5	1.5	ipad_UI66-2m4_c_stat.png	
+ipad	UI66-2_m4_c	Victory (results)	GOLD	section head	426.5	496.5	314	632	445.5	475.5	2	ipad_UI66-2m4_c_goldhead.png	a gold plate with dark ink and studs, centred on the sub-panel's top rule (sideways Victory: gold capitals in an iron pill)
+ipad	UI66-2_m4_c	Victory (results)	Collected (gold row label)	line					521	541	1.5	ipad_UI66-2m4_c_goldrows.png	white; row pitch 45 px; coin icon before every value
+ipad	UI66-2_m4_c	Victory (results)	825 (gold row value)	value					517.5	540	1.5	ipad_UI66-2m4_c_goldrows.png	
+ipad	UI66-2_m4_c	Victory (results)	Total gold	name					741	769.5	2	ipad_UI66-2m4_c_total.png	gold, a divider with star above
+ipad	UI66-2_m4_c	Victory (results)	1,250 (total value)	value					738.5	769.5	2	ipad_UI66-2m4_c_total.png	gold
+ipad	UI66-2_m4_c	Victory (results)	Already in your purse	line					790	807.5	1.5	ipad_UI66-2m4_c_total.png	white, centred
+ipad	UI66-2_m4_c	Victory (results)	Damage by weapon	section head	425.5	486.5	789	1196	443	465	1.5	ipad_UI66-2m4_c_dmghead.png	gold mixed case in an iron pill with gold rim, on the rule
+ipad	UI66-2_m4_c	Victory (results)	Longbow (damage row)	name	500	556	764	1219	516	536.5	1.5	ipad_UI66-2m4_c_dmgrow.png	top row with a gold glow rim; row pitch about 52 px (overview)
+ipad	UI66-2_m4_c	Victory (results)	38,077 (damage value)	value					514	537.5	1.5	ipad_UI66-2m4_c_dmgrow.png	
+ipad	UI66-2_m4_c	Victory (results)	NEXT LEVEL	main	856.5	960	203	507	894	921	2	ipad_UI66-2m4_c_next.png	gold with pale outer band, studs
+ipad	UI66-2_m4_c	Victory (results)	UPGRADES	second	866	948	514	748	897	920.5	2	ipad_UI66-2m4_c_upg.png	iron
+ipad	UI66-2_m4_c	Victory (results)	RETRY	second	865	948.5	764	982	896	918.5	2	ipad_UI66-2m4_c_retry.png	iron
+ipad	UI66-2_m4_c	Victory (results)	MAIN MENU	second	865	951.5	999	1244	896	918.5	2	ipad_UI66-2m4_c_mainmenu.png	iron
+ipad	UI66-2_m4_c	Victory (results)	gaps between the four buttons	gap			507	514			2	ipad_UI66-2m4_c_upg.png	read 7, 16 and 17 px; all four in one row at the panel's foot
+ipad	UI75-2_m1	Store (Weapons)	header bar	header	4.5	124.5					3	ipad_UI75-2m1_title.png	iron bar across the screen; seal inside the bar at the left of the word, laurels and thin rules either side; seal plus word centred as a group
+ipad	UI75-2_m1	Store (Weapons)	Back (arrow only)	header back	15	113	28.5	162			2	ipad_UI75-2m1_back.png	arrow, no word; iron frame, four studs
+ipad	UI75-2_m1	Store (Weapons)	STORE	header title			626	882	33	88	2	ipad_UI75-2m1_title.png	gold capitals
+ipad	UI75-2_m1	Store (Weapons)	seal on STORE	seal	13	111	510	605			2	ipad_UI75-2m1_title.png	inside the bar, does not lap its top edge
+ipad	UI75-2_m1	Store (Weapons)	coin pill 4,825	pill	26.5	98.5	1173.5	1417.5	45	77.5	2	ipad_UI75-2m1_coin.png	in the bar at the right, coin icon
+ipad	UI75-2_m1	Store (Weapons)	WEAPONS (active tab)	tab	137	233	12	258	170.5	197	2	ipad_UI75-2m1_tabactive.png	gold with glow, two studs; six tabs in one row
+ipad	UI75-2_m1	Store (Weapons)	ARMOUR (idle tab)	tab	136.5	229.5	264	502	169	195.5	2	ipad_UI75-2m1_tabidle.png	iron, two studs
+ipad	UI75-2_m1	Store (Weapons)	CARD FRAMES (idle tab, two lines)	tab	136.5	229.5	966	1204	154.5	178	2	ipad_UI75-2m1_tabtwo.png	
+ipad	UI75-2_m1	Store (Weapons)	Greatsword (tile name)	name					491.5	515	1.5	ipad_UI75-2m1_tilename.png	white, a divider with star under it
+ipad	UI75-2_m1	Store (Weapons)	OWNED (tile state)	badge					554	578.5	1.5	ipad_UI75-2m1_tilename.png	plain white capitals, no plate
+ipad	UI75-2_m1	Store (Weapons)	Found weapons	section head	619	675.5			631.5	656.5	2	ipad_UI75-2m1_sechead.png	gold mixed case in an iron strip with studs, pointed rules either side
+ipad	UI75-2_m1	Store (Weapons)	Pyre Nova (preview name)	name					651	694.5	2	ipad_UI75-2m1_pvname.png	gold, under the medallion
+ipad	UI75-2_m1	Store (Weapons)	A ring of flame... / Adds to card choices...	line					790	810	1.5	ipad_UI75-2m1_pvdesc.png	white; first line italic (19.5 px), a divider with star between the two
+ipad	UI75-2_m1	Store (Weapons)	BUY 400	main	867.5	999	815	1408	905	956.5	2	ipad_UI75-2m1_buy.png	gold, studs, coin icon between word and price
+side	UI78-4_m1 t2	Codex (Bestiary)	header bar	header	5.5	114					3	side_UI78-4m1_title.png	iron bar in two parts: Back, seal with laurels and CODEX at the LEFT; the three main tabs and a count in the right part; no coin pill
+side	UI78-4_m1 t2	Codex (Bestiary)	Back (arrow only)	header back	17.5	98.5	26.5	149			2	side_UI78-4m1_back.png	arrow, no word
+side	UI78-4_m1 t2	Codex (Bestiary)	CODEX	header title			368.5	552	34	75	2	side_UI78-4m1_title.png	gold capitals at the left after the seal
+side	UI78-4_m1 t2	Codex (Bestiary)	seal on CODEX	seal	9	99	227	303.5			3	side_UI78-4m1_title.png	inside the bar
+side	UI78-4_m1 t2	Codex (Bestiary)	ARMOURY (idle main tab)	tab	14.5	96	647	901	42	67	2	side_UI78-4m1_tabidle.png	iron, two studs
+side	UI78-4_m1 t2	Codex (Bestiary)	BESTIARY (active main tab)	tab	14.5	96	908.5	1180	41	68.5	2	side_UI78-4m1_tabactive.png	gold, two studs
+side	UI78-4_m1 t2	Codex (Bestiary)	5 of 176 met	value					39	69	2	side_UI78-4m1_count.png	white, at the bar's right end
+side	UI78-4_m1 t2	Codex (Bestiary)	All lands (active land tab)	tab	143	229	28.5	345	169	200	2	side_UI78-4m1_subactive.png	dark with a gold glow rim, white word; five tabs in a row
+side	UI78-4_m1 t2	Codex (Bestiary)	Borderland Keep (idle land tab)	tab	142	229.5	360.5	719	168	195.5	2	side_UI78-4m1_subidle.png	iron rim, white word
+side	UI78-4_m1 t2	Codex (Bestiary)	grid tile	tile	273.5	445	84	410			3	side_UI78-4m1_tile.png	5 across, wider than tall; no name on the tile; lock on unmet ones
+side	UI79-4_m1 t2	Codex (Achievements)	header bar	header	3	122					4	side_UI79-4m1_back.png	iron bar: Back, seal with laurels, CODEX at the LEFT with a divider under it, three main tabs, a count plate at the right end
+side	UI79-4_m1 t2	Codex (Achievements)	Back (arrow only)	header back	4.5	113	36	148.5			2	side_UI79-4m1_back.png	arrow, no word; gold-rimmed octagon
+side	UI79-4_m1 t2	Codex (Achievements)	CODEX	header title			392	573.5	29.5	64.5	2	side_UI79-4m1_title.png	gold capitals at the left; divider with diamond under the word
+side	UI79-4_m1 t2	Codex (Achievements)	seal on CODEX	seal	4.5	93	287	376			2	side_UI79-4m1_title.png	inside the bar
+side	UI79-4_m1 t2	Codex (Achievements)	ACHIEVEMENTS (active main tab)	tab	16.7	81.7	1235.5	1575.5	37.7	61.2	2	side_UI79-4m1_tab.png	gold, no studs
+side	UI79-4_m1 t2	Codex (Achievements)	0 of 9 (count plate in the bar)	pill	16.7	87.7	1615	1810	35	66.3	2	side_UI79-4m1_count.png	gold-rimmed dark plate
+side	UI79-4_m1 t2	Codex (Achievements)	achievement row (selected)	card	138	263	24.5	671			3	side_UI79-4m1_row1.png	two columns of rows; row pitch about 110 px; emblem disc, name, line, count pill, reward picture, Reward words
+side	UI79-4_m1 t2	Codex (Achievements)	Dawnbringer (row name, one line)	name					165.5	188	1.5	side_UI79-4m1_row1.png	gold
+side	UI79-4_m1 t2	Codex (Achievements)	Rider of Every Beast (row name, two lines)	name					274.5	292	1.5	side_UI79-4m1_row2.png	gold; two-line names are painted smaller
+side	UI79-4_m1 t2	Codex (Achievements)	Win all 80 levels. (row line)	line					206	221.5	1.5	side_UI79-4m1_row1.png	white, condensed
+side	UI79-4_m1 t2	Codex (Achievements)	Beat a lord riding each... (row line, three lines)	line					332	344.5	1.5	side_UI79-4m1_row2.png	white, condensed, pitch 22 px
+side	UI79-4_m1 t2	Codex (Achievements)	Reward: Crowned Marshal (row)	line					162	177	1.5	side_UI79-4m1_row1.png	white, condensed, three lines
+side	UI79-4_m1 t2	Codex (Achievements)	3 of 80 (row count pill)	pill	171.5	230.5	298	437	188	214.5	2	side_UI79-4m1_row1.png	gold-rimmed dark pill
+side	UI79-4_m1 t2	Codex (Achievements)	0 of 9 (row count pill)	pill	300.5	354.5			314.5	338.5	2	side_UI79-4m1_row2.png	
+side	UI79-4_m1 t2	Codex (Achievements)	Dawnbringer (detail name)	name					519.5	553.5	2	side_UI79-4m1_dname.png	gold
+side	UI79-4_m1 t2	Codex (Achievements)	Win all 80 levels. (detail line)	line					571	591	1.5	side_UI79-4m1_dname.png	white, a divider with diamond under it
+side	UI79-4_m1 t2	Codex (Achievements)	3 of 80 (progress bar)	value	631	685	1352.5	1799	642.5	674	2	side_UI79-4m1_dbar.png	iron bar with pointed ends, blue fill, white digits over it
+side	UI79-4_m1 t2	Codex (Achievements)	Reward: Crowned Marshal (detail plate)	badge	724	791.5	1356	1794	744	769	2	side_UI79-4m1_dreward.png	gold plate with dark ink; not a button by its place (UNKNOWN whether tapped)
+side	UI80-4_m2	Buy confirm (prompt over Store)	BUY Pyre Nova?	panel title			778	1346.5	204.5	254.5	2	side_UI80-4m2_title.png	gold, at the right of a parchment picture tile; seal and laurels on the panel's top edge; no plate
+side	UI80-4_m2	Buy confirm (prompt over Store)	seal on the prompt	seal	86	181	870	976			3	side_UI80-4m2_seal.png	panel's top edge about y 122 (read on the overview, error 6 px): seal stands about 36 px above it
+side	UI80-4_m2	Buy confirm (prompt over Store)	400 (price plate)	pill	284.5	389.5	824	1271.5	314.5	362	2	side_UI80-4m2_price.png	gold-rimmed dark plate with studs, coin icon, gold digits
+side	UI80-4_m2	Buy confirm (prompt over Store)	Adds to card choices... / Weapons and looks cannot be refunded.	line					470	496	2	side_UI80-4m2_lines.png	white bold, centred, two lines, pitch 49 px; a divider with diamond above
+side	UI80-4_m2	Buy confirm (prompt over Store)	CANCEL	second	581.5	719	476.5	905	626.5	668	2	side_UI80-4m2_cancel.png	dark face with a gold rim, cream word, studs
+side	UI80-4_m2	Buy confirm (prompt over Store)	BUY	main	581.5	719.5	938.5	1371.5	624	670.5	2	side_UI80-4m2_buy.png	gold, cream word with a dark outline, studs; no price on this button (the price is in the plate above)
+side	UI80-4_m2	Buy confirm (prompt over Store)	gap CANCEL to BUY	gap			905	938.5			2	side_UI80-4m2_buy.png	side by side
+side	UI80-4_m4 t2	Locked mount (prompt over Stable)	Giant Boar	panel title					342	406	2	side_UI80-4m4_name.png	gold, mixed case, centred under a padlock; seal and laurels on the panel's top edge; no plate
+side	UI80-4_m4 t2	Locked mount (prompt over Stable)	Beat Castellan Vane	name					433.5	474.5	2	side_UI80-4m4_beat.png	gold, a divider with diamond under it
+side	UI80-4_m4 t2	Locked mount (prompt over Stable)	Borderland Keep . Level 10	line					530.5	563	2	side_UI80-4m4_where.png	cream
+side	UI80-4_m4 t2	Locked mount (prompt over Stable)	BACK	second	597.5	754.5	606	1236	641	705	2	side_UI80-4m4_back.png	dark face with a gold rim, gold word, studs; the prompt's only button
+side	UI80-4_m4 t2	Locked mount (prompt over Stable)	seal on the prompt	seal	90.5	181.5	873.5	970			2	side_UI80-4m4_seal.png	lap UNKNOWN (panel edge not in a ruler crop)
+side	UI81-4_m2_c	World map	Back (arrow only)	back	18.4	99.7	22.8	174.4	47.7	78.0	1.5	side_UI81-4m2_c_back.png	iron plate with gold rim and four studs, a gold arrow, no word; top left, apart from the header plate; captop/capbase here are the arrow's top and bottom
+side	UI81-4_m2_c	World map	header plate WORLD MAP	header	17.3	99.7	405.2	1443.0	36.2	80.6	1.5	side_UI81-4m2_c_bannerL.png	a floating iron plate with gold rim, centred, not a full-width bar; word centred with a laurel sprig each side; seal inside the plate left of the word
+side	UI81-4_m2_c	World map	seal in the header plate	seal	4.3	107.2	605.6	702.0			1.7	side_UI81-4m2_c_bannerL.png	red wax seal, taller than the plate: stands about 6 pt above the plate top and 3.5 pt below its bottom
+side	UI81-4_m2_c	World map	BORDERLAND KEEP land plate	name	127.8	180.9	110.5	457.2	144.1	166.2	1.3	side_UI81-4m2_c_landplate.png	gold capitals on an iron plate with gold rim over the painted land
+side	UI81-4_m2_c	World map	10/10 count pill	badge	182.0	219.9	218.8	361.8	188.5	210.2	1.1	side_UI81-4m2_c_score.png	white digits on a dark pill hung under the land plate
+side	UI81-4_m2_c	World map	BLIGHTED MIRE locked land plate	name	132.2	182.0	1421.3	1742.0	148.4	169.0	1.3	side_UI81-4m2_c_locked.png	same plate, a grey padlock about 18 pt high at its left
+side	UI82-2_m1	Resume run (prompt)	BACK (arrow and word)	back	74.8	177.7	303.3	568.8	111.6	141.9	1.5	side_UI82-2m1_back.png	iron plate with gold rim; gold arrow about 19 pt high then cream word BACK; top left inside the panel
+side	UI82-2_m1	Resume run (prompt)	RESUME RUN title	panel title			684.7	1165.7	102.9	151.7	1.5	side_UI82-2m1_title.png	gold capitals straight on the panel, NO plate; a gold divider with a diamond under it at 79 pt (9 pt below the baseline)
+side	UI82-2_m1	Resume run (prompt)	seal on the panel top	seal	1.1	97.5	875.3	968.5			2.2	side_UI82-2m1_seal.png	red wax seal with laurels; panel top edge read at about 24 pt (plus or minus 2), so the seal stands about 23 pt above it
+side	UI82-2_m1	Resume run (prompt)	Weapons section pill	section head	189.6	234.0	990.2	1198.2	200.4	222.1	1.3	side_UI82-2m1_weaponsHead.png	cream mixed-case word on an iron pill with gold rim and two studs, sitting on a rule
+side	UI82-2_m1	Resume run (prompt)	weapon slot (Greatsword)	slot	241.6	354.2	686.8	816.8			1.5	side_UI82-2m1_slot.png	iron-framed square, three gold rank diamonds about 8 pt high along its bottom
+side	UI82-2_m1	Resume run (prompt)	Greatsword slot name	name					375.5	398.0	1.3	side_UI82-2m1_slot.png	cream mixed case under the slot
+side	UI82-2_m1	Resume run (prompt)	Fireball slot name	name					372.4	393.5	1.3	side_UI82-2m1_names.png	cream; Spiked Flail wraps to two lines, pitch about 10.4 pt
+side	UI82-2_m1	Resume run (prompt)	Borderland Keep	name					453.5	477.7	1.3	side_UI82-2m1_landname.png	cream mixed case between two gold rules, left column
+side	UI82-2_m1	Resume run (prompt)	Level 4	value					510.5	540.4	1.3	side_UI82-2m1_level.png	cream
+side	UI82-2_m1	Resume run (prompt)	Saved time 04:30	line					558.6	584.6	1.3	side_UI82-2m1_level.png	cream
+side	UI82-2_m1	Resume run (prompt)	RESUME	main	673.8	777.8	461.5	906.7	705.9	745.8	1.5	side_UI82-2m1_resume.png	gold plate with a glow, dark capitals, two studs; left of the pair
+side	UI82-2_m1	Resume run (prompt)	ABANDON	second	677.5	774.1	951.8	1380.2	705.2	742.9	1.5	side_UI82-2m1_abandon.png	iron plate with gold rim, cream capitals; right of the pair, a little smaller than RESUME
+side	UI84-4_m1	Evolution ready (chest)	EVOLUTION READY banner	banner	52.6	169.0	582.2	1261.0	96.0	131.5	1.7	side_UI84-4m1_bannerL.png	THIS one has a plate: iron frame with four studs and a gold inner rim, gold capitals; no divider under the word; laurel sprigs lie on the plate top each side of the seal
+side	UI84-4_m1	Evolution ready (chest)	seal on the banner	seal	7.8	87.1	879.0	964.8			1.9	side_UI84-4m1_bannerR.png	red wax; stands 20.7 pt above the plate top and laps 15.9 pt down over it
+side	UI84-4_m1	Evolution ready (chest)	Evolution pill	badge	370.3	410.6	825.9	1018.3	380.9	399.5	1.3	side_UI84-4m1_evpill.png	dark mixed-case word on a gold pill with two studs, above the name
+side	UI84-4_m1	Evolution ready (chest)	Sunderlance	name					420.8	453.0	1.3	side_UI84-4m1_name.png	gold mixed case, a short gold rule each side
+side	UI84-4_m1	Evolution ready (chest)	Uses Knight's Lance at rank 5 (first line)	line					480.8	497.2	1.3	side_UI84-4m1_lines.png	cream; AT the 7.5 floor within the error
+side	UI84-4_m1	Evolution ready (chest)	The couched thrust (two lines)	line					514.6	531.3	1.3	side_UI84-4m1_lines.png	cream; line pitch 11.5 pt; AT the 7.5 floor within the error
+side	UI84-4_m1	Evolution ready (chest)	Your mount gains Radiant Glory.	line					580.0	598.0	1.3	side_UI84-4m1_mount.png	gold, a gold eagle icon about 10 pt high at its left
+side	UI84-4_m1	Evolution ready (chest)	Not now	second	702.9	777.8	743.2	1100.7	723.4	751.8	1.5	side_UI84-4m1_notnow.png	iron plate with gold rim, cream mixed-case word, no studs; 34.6 pt high, under the 44 pt touch floor
+side	UI84-4_m1	Evolution ready (chest)	Take ranks instead (helper line)	line					791.9	807.7	1.3	side_UI84-4m1_helper.png	white on the dark field under the button; under the 7.5 floor
+ipad	UI66-2_m2_c	Treasure	Collect	main	956.9	1070.9	653.4	1111.2	988.4	1034.8	1.4	ipad_UI66-2m2_c_collect.png	gold plate, double rim, dark mixed-case word, two studs; bottom centre
+ipad	UI66-2_m2_c	Treasure	Redraw (1)	tool	969.6	1055.5	324.1	644.8	997.5	1023.5	1.4	ipad_UI66-2m2_c_redraw.png	iron plate with gold rim; gold icon about 42 pt high, a thin rule, cream mixed-case word; left of Collect
+ipad	UI66-2_m2_c	Treasure	+150 gold pill	pill	953.4	1026.0	1141.7	1370.2	975.4	1003.4	1.4	ipad_UI66-2m2_c_coinpill.png	iron pill with gold rim, coin stack, a thin rule, white digits; right of Collect
+ipad	UI66-2_m2_c	Treasure	reward card	tile	341.4	711.3	261.6	544.4			2.1	ipad_UI66-2m2_c_card.png	dark card with iron frame and gold inner rim, four studs; picture, name pill, divider, two lines; three in a row
+ipad	UI66-2_m2_c	Treasure	Knight's Lance name pill	name	540.3	588.2	288.8	522.6	554.5	576.4	1.4	ipad_UI66-2m2_c_namepill.png	cream mixed case on a dark pill with gold rim and two studs
+ipad	UI66-2_m2_c	Treasure	Rank 4 to 5	line					624.7	642.1	1.4	ipad_UI66-2m2_c_lines.png	cream; line pitch 23.3 pt
+ipad	UI66-2_m2_c	Treasure	Damage +33%	line					657.1	675.1	1.4	ipad_UI66-2m2_c_lines.png	cream
+ipad	UI66-2_m5_c	Defeat	DEFEAT title word	banner			703.5	1203.4	153.4	228.4	1.4	ipad_UI66-2m5_c_title.png	NO plate: gold capitals straight on the panel; gold divider with diamond at 179.3 pt, 18 pt under the baseline
+ipad	UI66-2_m5_c	Defeat	seal on the panel top	seal	18.1	139.4	882.7	1022.7			2.1	ipad_UI66-2m5_c_seal.png	red wax with laurels; panel top edge at about 45.5 pt so the seal stands about 33 pt above it; bottom read on the title crop
+ipad	UI66-2_m5_c	Defeat	TIME stat tile	tile	281.8	382.8	543.8	806.0			1.4	ipad_UI66-2m5_c_stat.png	iron-rimmed tile: icon, thin rule, label over value; three in a row
+ipad	UI66-2_m5_c	Defeat	TIME stat label	line					300.3	316.3	1.4	ipad_UI66-2m5_c_stat.png	cream capitals
+ipad	UI66-2_m5_c	Defeat	06:39 stat value	value					330.7	357.8	1.4	ipad_UI66-2m5_c_stat.png	cream digits
+ipad	UI66-2_m5_c	Defeat	GOLD section pill	section head	402.4	456.5	632.1	866.8	416.4	441.5	1.4	ipad_UI66-2m5_c_goldhead.png	GOLD capitals in gold on an iron pill with gold rim, two studs, sitting on the box's top rule
+ipad	UI66-2_m5_c	Defeat	Damage by weapon section pill	section head	402.4	452.5	1012.6	1327.4	415.9	435.4	1.4	ipad_UI66-2m5_c_dmghead.png	cream mixed case on an iron pill, two studs
+ipad	UI66-2_m5_c	Defeat	Gold kept row label	line					481.8	499.9	1.4	ipad_UI66-2m5_c_goldrows.png	cream, coin icon at left; row pitch 36 pt; Gold lost is greyed
+ipad	UI66-2_m5_c	Defeat	401 row value	value					481.8	502.4	1.4	ipad_UI66-2m5_c_goldrows.png	cream digits right-aligned
+ipad	UI66-2_m5_c	Defeat	Total gold	name					712.0	742.0	1.4	ipad_UI66-2m5_c_total.png	gold mixed case
+ipad	UI66-2_m5_c	Defeat	461 total value	value					709.6	742.9	1.4	ipad_UI66-2m5_c_total.png	gold digits
+ipad	UI66-2_m5_c	Defeat	Already in your purse	line					758.5	774.6	1.4	ipad_UI66-2m5_c_total.png	cream
+ipad	UI66-2_m5_c	Defeat	RETRY	main	825.7	938.4	532.4	833.2	859.6	895.7	1.4	ipad_UI66-2m5_c_retry.png	gold plate, double rim, dark capitals, two studs; leftmost of three
+ipad	UI66-2_m5_c	Defeat	UPGRADES	second	836.8	914.2	840.5	1100.1	865.4	888.3	1.4	ipad_UI66-2m5_c_upgrades.png	iron plate with silver rim, cream capitals, no studs
+ipad	UI66-2_m5_c	Defeat	MAIN MENU	second	837.3	918.2	1116.8	1358.9	864.8	889.3	1.4	ipad_UI66-2m5_c_mainmenu.png	iron plate with silver rim, cream capitals
+ipad	UI66-2_m5_c	Defeat	Your gold can buy MIGHT. (helper)	line					931.7	947.8	1.4	ipad_UI66-2m5_c_helper.png	cream, under UPGRADES
+ipad	UI66-2_m5_c	Defeat	Greatsword damage row (highlighted)	tile	465.7	518.1	983.9	1350.4	479.6	496.6	1.4	ipad_UI66-2m5_c_dmgrow.png	gold glowing outline round the top row; icon, cream name; value 13,913 capital height 14.5 pt
+ipad	UI66-2_m1_c	Level up (second iPad build)	Reroll 2	tool	895.4	971.5	220.7	445.4	921.0	943.9	1.4	ipad_UI66-2m1_c_reroll.png	gold plate, dark icon and dark mixed-case word; first of four tools
+ipad	UI66-2_m1_c	Level up (second iPad build)	Skip +18 XP	tool	895.4	969.5	993.4	1231.6	908.4	931.4	1.4	ipad_UI66-2m1_c_skip.png	iron plate with silver rim, cream word; second line +18 XP capital height 8.8 pt
+ipad	UI66-2_m1_c	Level up (second iPad build)	Reroll helper line	line					984.8	997.9	1.4	ipad_UI66-2m1_c_helper.png	white on the dark field, two lines centred under the tool, pitch 16.6 pt
+ipad	UI66-2_m1_c	Level up (second iPad build)	Greatsword card name	name					519.7	547.2	1.4	ipad_UI66-2m1_c_name.png	gold with a dark outline on parchment
+ipad	UI66-2_m1_c	Level up (second iPad build)	Weapon type pill	tab	378.5	414.9	249.0	374.2	390.8	405.8	1.4	ipad_UI66-2m1_c_tabs.png	cream on a dark pill with gold rim; Mutation pill beside it is 100 pt wide with a horseshoe icon
+ipad	UI66-2_m1_c	Level up (second iPad build)	Steel material pill	badge	561.7	591.6	338.8	434.7	569.2	584.1	1.4	ipad_UI66-2m1_c_steel.png	dark word on a grey steel pill under the name
+ipad	UI66-2_m1_c	Level up (second iPad build)	Rank 2 to 3	line					603.4	618.4	1.4	ipad_UI66-2m1_c_rank.png	dark on parchment
+ipad	UI66-2_m1_c	Level up (second iPad build)	rank pip	pip	628.4	656.4					1.4	ipad_UI66-2m1_c_rank.png	diamond 19.8 pt, pitch 25.5 pt, five in a row; gold filled, the new one glows, dark empty
+ipad	UI66-2_m1_c	Level up (second iPad build)	Damage +17% stat line	line					671.7	686.8	1.4	ipad_UI66-2m1_c_lines.png	dark on parchment, centred, pitch 18.7 pt
+ipad	UI66-2_m1_c	Level up (second iPad build)	Your mount gains War Barding.	line					794.3	808.6	1.4	ipad_UI66-2m1_c_evolves.png	dark on parchment
+ipad	UI66-2_m1_c	Level up (second iPad build)	Evolves with Whetstone	line					827.9	841.8	1.4	ipad_UI66-2m1_c_evolves.png	dark on parchment, a small picture at its left
+ipad	UI66-2_m1_c	Level up (second iPad build)	loadout slot	slot	201.5	272.5	435.1	521.9			1.4	ipad_UI66-2m1_c_slots.png	iron-framed, wider than tall; gap 7 pt across, 6 pt down; rank diamonds about 8 pt
+ipad	UI66-2_m1_c	Level up (second iPad build)	1 of 3 counter pill	badge	119.5	171.4	906.0	1045.8	135.8	157.1	1.4	ipad_UI66-2m1_c_counter.png	cream on a dark pill with gold rim, chained to the banner's right end
+ipad	UI66-2_m1_c	Level up (second iPad build)	choice card	tile	356.3	892.3	205.0	565.6			2.8	ipad_UI66-2m1_c_card.png	parchment card with a gold frame; the first card has a double gold frame
+ipad	UI59-2_m1	Evolution (cards fly together)	Sunderlance name pill	name	316.6	369.6	519.5	925.6	329.1	354.6	1.4	ipad_UI59-2m1_sunder.png	gold mixed case on a dark pill with gold rim and two studs, hung under the banner
+ipad	UI59-2_m1	Evolution (cards fly together)	Skip	tool	975.7	1055.6	47.5	282.4	997.1	1028.4	1.4	ipad_UI59-2m1_skip.png	dark plate with a gold double rim, gold double arrow about 20 pt, cream mixed-case word; bottom left
+ipad	UI59-2_m1	Evolution (cards fly together)	Knight's Lance card name	name					736.0	763.0	2.8	ipad_UI59-2m1_cardname.png	gold on the card's dark foot plate; the card is tilted about 8 degrees so the reading is rough
+ipad	UI59-2_m1	Evolution (cards fly together)	ingredient card	tile	408.7	803.9	234.7	557.1			5.7	ipad_UI59-2m1_card.png	tilted parchment card with gold frame, a small seal on its top edge; the box is the tilted card's outer bounds
+ipad	UI65-2_m1	Revive (FALLEN)	FALLEN title word	banner			960.1	1270.5	424.2	478.7	1.4	ipad_UI65-2m1_title.png	NO plate: gold capitals on the panel; no divider under it (the line follows directly)
+ipad	UI65-2_m1	Revive (FALLEN)	seal on the panel top	seal	311.7	413.6	1059.1	1158.1			1.4	ipad_UI65-2m1_seal.png	red wax with laurels; panel top edge at 255.7 pt so the seal stands 35.3 pt above it
+ipad	UI65-2_m1	Revive (FALLEN)	Rise with 50% health. Revives left this run: 1	line					510.1	530.0	1.4	ipad_UI65-2m1_line.png	cream, one line, centred
+ipad	UI65-2_m1	Revive (FALLEN)	Rise again	main	571.6	671.7	870.2	1130.1	606.5	634.1	1.4	ipad_UI65-2m1_rise.png	gold plate, dark mixed-case word, two studs; left of the pair
+ipad	UI65-2_m1	Revive (FALLEN)	Fall	second	572.6	671.0	1139.2	1368.1	604.5	635.1	1.4	ipad_UI65-2m1_fall.png	iron plate with gold rim, cream mixed-case word, two studs; right of the pair
+ipad	UI65-2_m1	HUD (under Revive)	Level 21 pill	pill	56.1	102.5	16.3	199.4	71.1	89.1	1.4	ipad_UI65-2m1_hudlevel.png	cream on a dark pill; a red seal 48 pt high at its left end (32.6 to 80.6 pt) with laurels
+ipad	UI65-2_m1	HUD (under Revive)	health bar 0 / 150	pill	59.5	100.7	203.5	417.1	71.1	89.7	1.4	ipad_UI65-2m1_hudhealth.png	white digits on red inside a gold-rimmed bar
+ipad	UI65-2_m1	HUD (under Revive)	timer 07:42	value			662.6	778.4	61.9	95.4	1.4	ipad_UI65-2m1_hudtimer.png	cream digits with a dark outline, no plate, a gold flourish each side; top centre
+ipad	UI65-2_m1	HUD (under Revive)	gold pill 624	pill	54.0	106.9	1078.6	1204.8	71.6	91.1	1.4	ipad_UI65-2m1_hudcoin.png	dark pill with gold rim, coin stack, white digits
+ipad	UI65-2_m1	HUD (under Revive)	pause button	small	47.4	111.4	1365.0	1433.3			1.4	ipad_UI65-2m1_hudpause.png	dark square with gold rim, cream pause bars; icon only; top right
+ipad	UI65-2_m1	HUD (under Revive)	HUD loadout slot	slot	125.7	185.7	17.4	80.6			1.4	ipad_UI65-2m1_hudslot.png	gold-rimmed dark square, pitch 47.7 pt (gap 3); gold rank stars about 6 pt; READY tag on the second slot has capitals about 4.3 pt
+ipad	UI69-2_m5	Settings: delete save (prompt)	DELETE THIS SAVE FOR GOOD? title	panel title			249.4	1204.8	436.2	479.4	2.1	ipad_UI69-2m5_title.png	gold capitals on the prompt panel, NO plate; a divider with diamond under it; read at zoom 1
+ipad	UI69-2_m5	Settings: delete save (prompt)	seal on the prompt top	seal	266.7	405.8	655.8	790.7			2.8	ipad_UI69-2m5_seal.png	red wax with laurels; panel top edge about 224 pt so the seal stands about 35 pt above it; read at zoom 1
+ipad	UI69-2_m5	Settings: delete save (prompt)	This cannot be undone (line)	line					553.5	571.6	2.1	ipad_UI69-2m5_line.png	cream, one centred line; read at zoom 1
+ipad	UI69-2_m5	Settings: delete save (prompt)	CANCEL	second	621.6	760.1	241.2	706.3	669.1	706.6	2.1	ipad_UI69-2m5_cancel.png	iron plate with silver rim, cream capitals, two studs, a gold focus glow round it (the glow hides the outer edge, so plate height may be a little low); left of the pair
+ipad	UI69-2_m5	Settings: delete save (prompt)	DELETE SAVE	main	614.6	762.2	730.4	1213.3	668.6	705.6	1.4	ipad_UI69-2m5_delete.png	RED plate with a gold rim, dark capitals, two studs; right of the pair; the screen's danger action
+ipad	UI69-2_m6	Settings (Display, save warning)	BACK (arrow and word)	back	138.9	214.9	100.0	339.8	162.3	187.2	1.4	ipad_UI69-2m6_back.png	iron plate with silver rim, gold arrow about 23 pt high then cream capitals; top left inside the panel, on the title's line
+ipad	UI69-2_m6	Settings (Display, save warning)	SETTINGS title word	banner			499.2	951.7	156.5	215.1	1.4	ipad_UI69-2m6_title.png	NO plate: gold capitals on the panel, centred; divider with diamond at 172 pt, 20 pt under the baseline
+ipad	UI69-2_m6	Settings (Display, save warning)	seal on the panel top	seal	21.2	144.2	655.8	790.7			2.8	ipad_UI69-2m6_seal.png	red wax with laurels on a raised notch of the panel's top edge; notch top at about 43 pt so the seal stands about 28 pt above it; read at zoom 1
+ipad	UI69-2_m6	Settings (Display, save warning)	save warning strip	tile	261.6	350.7	90.8		290.7	317.6	1.4	ipad_UI69-2m6_warn.png	full-width iron strip: gold warning sign 38 pt high, cream mixed-case line (capital height in the cap columns), thin gold rule, then two small buttons; right end not in this crop
+ipad	UI69-2_m6	Settings (Display, save warning)	Retry save	small	279.3	335.8	804.5	1042.6	295.4	318.9	1.4	ipad_UI69-2m6_retry.png	iron plate with silver rim, cream mixed-case word, no icon; 40 pt high, under the 44 pt touch floor
+ipad	UI69-2_m6	Settings (Display, save warning)	Export code	small	279.3	335.8	1079.2	1320.0	295.8	317.9	1.4	ipad_UI69-2m6_export.png	iron plate with silver rim, cream mixed-case word, no icon; 40 pt high
+ipad	UI69-2_m6	Settings (Display, save warning)	Sound tab tile	tab	374.7	584.0	93.3	330.9	525.6	550.6	1.4	ipad_UI69-2m6_tabsound.png	dark tile with silver rim, picture about 78 pt high over a cream mixed-case word; two columns by three rows, gap about 9 pt
+ipad	UI69-2_m6	Settings (Display, save warning)	Display tab tile (lit)	tab	373.3	584.0	343.3	574.1	530.7	555.7	1.4	ipad_UI69-2m6_tabdisplay.png	the chosen tab: gold face and gold glow, dark word
+ipad	UI69-2_m6	Settings (Display, save warning)	Effect brightness row label	name					410.1	436.7	1.4	ipad_UI69-2m6_row.png	cream mixed case, left; thin gold rule between rows; row pitch about 58 pt read on the overview grid (plus or minus 2)
+ipad	UI69-2_m6	Settings (Display, save warning)	100% slider value	value					411.1	436.7	1.4	ipad_UI69-2m6_row.png	cream digits right of the slider; slider track 13.4 pt thick, knob 35 pt across, track and knob together 179 pt wide
+ipad	UI69-2_m6	Settings (Display, save warning)	On toggle	pill	560.5	617.9	1064.8	1268.4	576.9	600.6	1.4	ipad_UI69-2m6_toggle.png	gold pill with a round gold knob at the right, dark word On; 40.7 pt high, under the 44 pt touch floor
+ipad	UI69-2_m6	Settings (Display, save warning)	Auto stepper	pill	641.3	702.4	999.7	1298.8	657.4	683.4	1.4	ipad_UI69-2m6_stepper.png	iron plate with silver rim, a gold arrow about 26 pt high at each end, cream word between; 43.2 pt high
+ipad	UI69-2_m6	Settings (Display, save warning)	Guide arrows focused row	tile	805.5	892.3	610.0	1305.2	830.6	859.2	1.4	ipad_UI69-2m6_focusrow.png	gold glowing outline round the focused row; label capital height in the cap columns
+ipad	UI69-2_m6	Settings (Display, save warning)	Arrows at the screen edge (helper line)	line					905.8	922.5	1.4	ipad_UI69-2m6_focusrow.png	cream, a narrow (squeezed) face, one line under the focused row
+ipad	UI76-2_m1	Stable	header bar	header	6.4	88.4	11.3	1428.2	30.0	65.5	1.4	ipad_UI76-2m1_bar.png	full-width iron bar; seal then STABLE (capital height in the cap columns) centred as a group with a laurel each side and a gold flourish further out
+ipad	UI76-2_m1	Stable	seal inside the header bar	seal	8.5	83.4	530.3	615.1			1.4	ipad_UI76-2m1_title.png	red wax, inside the bar left of the word; almost the full bar height, no lap over the bar edge
+ipad	UI76-2_m1	Stable	Back (arrow only)	back	13.4	87.0	23.0	159.1	32.0	67.0	1.4	ipad_UI76-2m1_back.png	dark plate with a gold double rim, a gold arrow (top and bottom in the cap columns), no word; at the bar's left end
+ipad	UI76-2_m1	Stable	DESTRIER name plate	name	116.5	168.6	143.0	399.0	130.9	154.0	1.4	ipad_UI76-2m1_destrier.png	gold capitals on an iron plate with gold rim, over the picture's top
+ipad	UI76-2_m1	Stable	Equipped pill	badge	118.1	166.0	401.0	569.0	130.5	152.0	1.4	ipad_UI76-2m1_destrier.png	cream mixed case on a dark pill with gold rim, right of the name plate
+ipad	UI76-2_m1	Stable	MUTATION PREVIEW	section head			910.1	1225.0	119.5	143.5	1.4	ipad_UI76-2m1_muthead.png	gold capitals, NO plate, a gold flourish each side, centred at the top of its box
+ipad	UI76-2_m1	Stable	Fire: Blazing Hooves row	tile	163.5	215.4	824.1	1408.4	177.5	201.5	1.4	ipad_UI76-2m1_mutrow.png	row plate with gold rim (the lit rows glow): round element icon 36 pt, thin rule, gold element word then cream name (capital height in the cap columns); three round pips 20 pt across at pitch 27 pt; row pitch 32 pt
+ipad	UI76-2_m1	Stable	Stage 1 line	line					529.6	546.5	1.4	ipad_UI76-2m1_stages.png	cream, three lines, pitch 21.6 pt, in a framed box
+ipad	UI76-2_m1	Stable	HORSE CLOTH strip label	section head	572.7	632.8	31.1	760.1	592.5	615.1	1.4	ipad_UI76-2m1_cloth.png	gold capitals at the left of an iron strip; then a rule, a 34 pt swatch, cream name "Crimson Sunbursts" (capital height 13.5 pt) and an Equipped pill 30 pt high
+ipad	UI76-2_m1	Stable	mount tile (Destrier)	tile	665.3	852.7	13.4	175.3			1.4	ipad_UI76-2m1_tiles.png	dark tile with silver rim: picture, gold name (capital height 13.5 pt), Equipped pill 21 pt high with capitals 10 pt; nine in a row at pitch about 127.5 pt; the focused tile has a gold glowing rim; locked tiles carry a 30 pt padlock
+ipad	UI76-2_m1	Stable	Giant Boar tile name	name					795.4	816.9	1.4	ipad_UI76-2m1_tiles.png	cream mixed case
+ipad	UI76-2_m1	Stable	Mounts change how you look (line)	line					869.6	891.6	2.1	ipad_UI76-2m1_helper.png	cream, one centred line with a gold flourish each side; the view sheet was shrunk so the error is larger
+ipad	UI76-2_m1	Stable	Giant Boar info name	name					938.2	963.0	2.1	ipad_UI76-2m1_info.png	cream, in the info box, right of a 68 pt padlock and a gold rule
+ipad	UI76-2_m1	Stable	Beat Castellan Vane (info line)	line					978.5	998.3	2.1	ipad_UI76-2m1_info.png	cream, two lines, pitch 25 pt
+ipad	UI78-2_m1	Codex Bestiary	header plate (left: Back, seal, CODEX)	header	17.0	160.5	16.3	490.0	62.2	112.4	1.4	ipad_UI78-2m1_header.png	the top bar is two plates: this left one holds Back, seal and word (capital height in the cap columns), word at the LEFT not centred; a second plate to the right holds the tabs
+ipad	UI78-2_m1	Codex Bestiary	Back (arrow only)	back	34.6	138.3	37.5	142.8	60.1	113.8	1.4	ipad_UI78-2m1_header.png	dark square plate with silver rim, gold arrow (top and bottom in the cap columns), no word; inside the header plate
+ipad	UI78-2_m1	Codex Bestiary	seal in the header plate	seal	45.2	132.9	187.4	272.9			1.4	ipad_UI78-2m1_header.png	red wax with a small laurel each side, between Back and the word, inside the plate, no lap
+ipad	UI78-2_m1	Codex Bestiary	BESTIARY tab (lit)	tab	32.5	137.9	712.0	922.7	66.9	101.0	1.4	ipad_UI78-2m1_tabs.png	gold plate, dark condensed capitals, two studs
+ipad	UI78-2_m1	Codex Bestiary	ARMOURY tab	tab	34.6	132.9	513.3	700.0	66.5	98.7	1.4	ipad_UI78-2m1_tabs.png	iron plate with silver rim, cream condensed capitals, two studs
+ipad	UI78-2_m1	Codex Bestiary	ACHIEVEMENTS tab	tab	34.6	132.9	934.0	1165.9	69.0	97.3	1.4	ipad_UI78-2m1_tabs.png	iron plate, cream capitals squeezed narrower than the others to fit
+ipad	UI78-2_m1	Codex Bestiary	5 of 176 met count pill	pill	40.3	125.9	1179.3	1412.6	67.2	94.0	1.4	ipad_UI78-2m1_count.png	iron pill with silver rim, cream mixed case, two studs; at the right end of the tab plate
+ipad	UI78-2_m1	Codex Bestiary	All lands chip (focused)	tab	180.3	259.5	20.5	268.0	201.1	233.3	1.4	ipad_UI78-2m1_chips.png	dark chip with a gold glowing rim, cream mixed-case word
+ipad	UI78-2_m1	Codex Bestiary	Borderland Keep chip	tab	184.5	255.9	282.1	562.8	202.6	231.8	1.4	ipad_UI78-2m1_chips.png	iron chip with silver rim, cream mixed case; five chips in a row, gap about 9 pt
+ipad	UI78-2_m1	Codex Bestiary	creature tile	tile	307.6	532.4	62.9	308.3			1.4	ipad_UI78-2m1_tile.png	dark tile with silver rim, the picture only, no name; five across at pitch 187 pt, three rows shown at pitch 140 pt on the overview grid (plus or minus 2); NOTE the tile is taller than the row pitch read on the overview, so its bottom edge here includes the next rim: treat height as 150 plus or minus 10
+ipad	UI79-2_m1	Codex Achievements	header bar	header	19.1	145.6	11.3		71.0	104.6	1.4	ipad_UI79-2m1_header.png	one full-width iron bar; CODEX (capital height in the cap columns) left of centre after the Back plate, a divider with diamond under the word at 87.5 pt; tabs and the count sit in the same bar; the bar's right end is outside this crop
+ipad	UI79-2_m1	Codex Achievements	seal on the header's top edge	seal	1.4	62.2	309.0	381.1			1.4	ipad_UI79-2m1_header.png	red wax with laurels ABOVE the word, lapping the bar's top edge: stands 12.5 pt above it and 30.5 pt down into the bar
+ipad	UI79-2_m1	Codex Achievements	Back (arrow only)	back	46.0	123.7	38.9	151.3	70.7	107.5	1.4	ipad_UI79-2m1_header.png	dark plate with gold double rim, gold arrow (top and bottom in the cap columns), no word
+ipad	UI79-2_m1	Codex Achievements	ACHIEVEMENTS tab (lit)	tab	52.3	118.1	966.5	1244.4	74.9	97.1	1.4	ipad_UI79-2m1_tabs.png	gold plate with a glow, dark capitals
+ipad	UI79-2_m1	Codex Achievements	ARMOURY tab	tab	59.4	115.2	542.3	740.3	75.5	96.4	1.4	ipad_UI79-2m1_tabs.png	iron plate with silver rim, cream capitals; 39.5 pt high, under the 44 pt touch floor
+ipad	UI79-2_m1	Codex Achievements	BESTIARY tab	tab	59.4	115.2	755.8	955.9	75.5	96.4	1.4	ipad_UI79-2m1_tabs.png	iron plate with silver rim, cream capitals; 39.5 pt high
+ipad	UI79-2_m1	Codex Achievements	0 of 9 count pill	pill	51.6	116.7	1264.2	1408.4	69.3	94.7	1.4	ipad_UI79-2m1_count.png	dark pill with gold double rim, cream mixed case, two studs
+ipad	UI79-2_m1	Codex Achievements	achievement row (Dawnbringer, focused)	tile	178.2	366.9	15.6	711.3			2.1	ipad_UI79-2m1_row.png	dark row with a gold glowing rim (others silver): round emblem 88 pt, a gold rule, name, line, progress bar, reward picture box at the right; two columns, row pitch about 115 pt on the overview grid (plus or minus 2); right edge read on the reward crop
+ipad	UI79-2_m1	Codex Achievements	Dawnbringer row name	name					204.3	229.8	1.4	ipad_UI79-2m1_row.png	gold mixed case
+ipad	UI79-2_m1	Codex Achievements	Win all 80 levels. (row line)	line					247.5	266.6	1.4	ipad_UI79-2m1_row.png	cream
+ipad	UI79-2_m1	Codex Achievements	3 of 80 progress bar	pill	294.8	333.7	177.5	464.5	304.0	324.5	1.4	ipad_UI79-2m1_row.png	dark bar with silver rim, a blue fill from the left, cream digits centred
+ipad	UI79-2_m1	Codex Achievements	Reward: (label)	line					313.9	329.5	1.4	ipad_UI79-2m1_reward.png	gold mixed case under the reward picture (picture box about 142 by 77 pt, padlock 22 pt)
+ipad	UI79-2_m1	Codex Achievements	Crowned Marshal (reward name)	line					334.4	350.7	1.4	ipad_UI79-2m1_reward.png	cream mixed case
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	BUY Pyre Nova? title	panel title			579.8	1100.8	351.4	395.2	1.4	ipad_UI80-2m2_title.png	gold on the prompt panel, NO plate; BUY in capitals, the item name mixed case; right of the item picture, not centred on the panel
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	seal on the prompt top	seal	222.0	324.5	660.4	779.1			2.8	ipad_UI80-2m2_seal.png	red wax with laurels; panel top edge about 190 pt so the seal stands about 33 pt above it; read at zoom 1
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	400 price pill	pill	423.5	513.3	644.1	985.6	449.7	486.4	1.4	ipad_UI80-2m2_price.png	dark pill with gold rim, a gold coin 41 pt across, gold digits, two studs; under the question
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	Adds to card choices (two lines)	line					572.7	590.4	2.1	ipad_UI80-2m2_lines.png	cream, two centred lines, pitch 32.5 pt; read at zoom 1
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	CANCEL	second	683.0	794.7	330.9	710.6	715.5	751.6	1.4	ipad_UI80-2m2_cancel.png	iron plate with gold rim, GOLD capitals, two studs; left of the pair
+ipad	UI80-2_m2	Buy confirm (prompt over Store)	BUY	main	680.9	798.9	736.0	1117.8	713.4	755.1	1.4	ipad_UI80-2m2_buy.png	gold plate, WHITE capitals with a dark outline (elsewhere gold plates carry dark words), two studs; right of the pair
+ipad	UI81-2_m2_c	World map	Back (arrow only)	back	20.5	95.4	20.5	164.0	46.0	67.2	1.4	ipad_UI81-2m2_c_back.png	dark plate with silver and gold rim, four studs, gold arrow (top and bottom in the cap columns), no word; top left, apart from the header plate
+ipad	UI81-2_m2_c	World map	header plate WORLD MAP	header	14.8	93.3	284.2	1213.3	27.6	76.4	1.4	ipad_UI81-2m2_c_hdrword.png	a floating plate centred at the top, not a full-width bar; word centred, a laurel at each end; seal inside the plate left of the word; sides read at zoom 1
+ipad	UI81-2_m2_c	World map	seal in the header plate	seal	4.9	99.0	456.7	554.3			1.4	ipad_UI81-2m2_c_hdrword.png	red wax, taller than the plate: stands 7 pt above the plate top and 4 pt below its bottom
+ipad	UI81-2_m2_c	World map	BORDERLAND KEEP land plate	name	144.2	188.1	89.8	378.3	157.7	177.5	1.4	ipad_UI81-2m2_c_land.png	gold capitals on a dark plate with gold rim
+ipad	UI81-2_m2_c	World map	10/10 count pill	badge	188.1	223.4	194.4	319.6	195.1	214.2	1.4	ipad_UI81-2m2_c_land.png	white digits on a dark pill with gold rim hung under the land plate
+ipad	UI81-2_m2_c	World map	BLIGHTED MIRE locked land plate	name	144.9	187.4	1109.3	1350.4	157.7	177.5	1.4	ipad_UI81-2m2_c_locked.png	same plate, a grey padlock 33 pt high at its left end
+ipad	UI84-2_m1	Evolution ready (chest)	EVOLUTION READY banner	banner	131.5	277.2	370.5	1080.3	188.1	229.1	1.4	ipad_UI84-2m1_banner.png	THIS one has a plate: iron frame with four studs and a gold inner rim, gold capitals; a divider with a four-point star under the word at 173 pt (11 pt under the baseline); laurels lie along the plate top each side of the seal
+ipad	UI84-2_m1	Evolution ready (chest)	seal on the banner	seal	97.0	175.3	688.6	763.6			2.8	ipad_UI84-2m1_banner.png	red wax; laps 31 pt down over the plate top; its top is cut off in the ruler crop and was read on the overview grid (so the top carries plus or minus 2 pt): stands about 24 pt above the plate
+ipad	UI84-2_m1	Evolution ready (chest)	Evolution pill	badge	489.3	537.3	610.9	837.1	505.5	526.0	1.4	ipad_UI84-2m1_evpill.png	dark mixed-case word on a gold pill with two studs, above the name
+ipad	UI84-2_m1	Evolution ready (chest)	Sunderlance	name					547.2	585.4	1.4	ipad_UI84-2m1_name.png	gold mixed case; a divider with star under it
+ipad	UI84-2_m1	Evolution ready (chest)	Uses Knight's Lance at rank 5 (first line)	line					630.7	646.9	1.4	ipad_UI84-2m1_lines.png	cream
+ipad	UI84-2_m1	Evolution ready (chest)	The couched thrust (two lines)	line					664.6	681.6	1.4	ipad_UI84-2m1_lines.png	cream; line pitch 21 pt
+ipad	UI84-2_m1	Evolution ready (chest)	Your mount gains Radiant Glory.	line					726.1	744.5	1.4	ipad_UI84-2m1_lines.png	gold, a gold wing icon about 22 pt high at its left
+ipad	UI84-2_m1	Evolution ready (chest)	Not now	second	879.5	965.8	548.7	896.5	905.0	936.1	1.4	ipad_UI84-2m1_notnow.png	iron plate with gold rim, cream mixed-case word, no studs; the screen's only button (the card itself is the main action)
+ipad	UI84-2_m1	Evolution ready (chest)	Take ranks instead (helper line)	line					974.3	989.8	1.4	ipad_UI84-2m1_helper.png	white on the dark field under the button
+ipad	UI57-2_m2	HUD (boss fight)	boss name plate (Giant Battering Rammer)	name	108.2	158.4	472.3	1006.8	120.9	144.9	1.4	ipad_UI57-2m2_bossname.png	gold mixed case on a dark plate with gold rim, pointed ends, two studs; boss health bar under it 113 to 137 pt (24 pt high), 390 pt wide, red fill
+ipad	UI57-2_m2	HUD (boss fight)	timer 07:00	value			623.6	759.4	60.8	94.0	1.4	ipad_UI57-2m2_timer.png	cream digits with a dark outline, no plate, a gold four-point star and flourish each side
+ipad	UI57-2_m2	HUD (boss fight)	kills pill 2,504	pill	55.9	110.3	1167.3	1314.4	72.1	93.3	1.4	ipad_UI57-2m2_kills.png	dark pill with gold rim, gold skull about 22 pt, white digits
+ipad	UI57-2_m2	HUD (boss fight)	pause button	small	39.6	149.9	1320.7	1430.3			1.4	ipad_UI57-2m2_pause.png	dark square with a heavy gold rim, cream pause bars 35 pt high; icon only; 78 pt square, bigger than on the Revive picture (45 to 48 pt)
+ipad	UI57-2_m2	HUD (boss fight)	XP bar	pip	12.0	31.8	17.7				1.4	ipad_UI57-2m2_xp.png	dark bar with gold rim, blue fill, across the very top; 14 pt thick; right end outside this crop
+ipad	UI57-2_m2	HUD (boss fight)	HUD weapon slot	slot	131.5	190.9	20.5	82.0			1.4	ipad_UI57-2m2_slots.png	dark square with gold rim; pitch 48.5 pt (gap about 5); gold rank stars about 6 pt; relic slots under them are shallow bars 141 to 166 pt (25 pt high); READY tag over the second slot has capitals about 6 pt
+side	UI57-4_m2	HUD (boss fight)	Level 21 pill	pill	48.8	101.8	86.7	255.7	63.9	87.8	1.5	side_UI57-4m2_level.png	cream on a dark pill with gold rim; a red seal 31.5 pt high (18.5 to 50 pt) at its left end
+side	UI57-4_m2	HUD (boss fight)	health bar 79 / 100	pill	50.9	100.8	253.5	489.7	63.9	89.9	1.5	side_UI57-4m2_health.png	white digits on red inside a gold-rimmed bar with a pointed end
+side	UI57-4_m2	HUD (boss fight)	timer 07:00	value			853.7	994.5	44.4	89.9	1.5	side_UI57-4m2_timer.png	cream digits with a dark outline, no plate, a gold star and flourish each side
+side	UI57-4_m2	HUD (boss fight)	boss name plate (Giant Battering Rammer)	name	99.7	153.8	689.0	1152.7	111.6	137.6	1.5	side_UI57-4m2_bossname.png	gold mixed case on a dark plate with gold rim; boss health bar under it 73 to 87 pt (14 pt high)
+side	UI57-4_m2	HUD (boss fight)	gold pill 624	pill	50.9	106.2	1319.5	1471.2	67.2	93.2	1.5	side_UI57-4m2_coin.png	dark pill with gold rim, coin stack, white digits
+side	UI57-4_m2	HUD (boss fight)	kills pill 2,504	pill	50.9	106.2	1497.2	1653.2	67.2	93.2	1.5	side_UI57-4m2_kills.png	dark pill with gold rim, gold skull, white digits
+side	UI57-4_m2	HUD (boss fight)	pause button	small	29.2	152.8	1672.7	1796.2			1.5	side_UI57-4m2_pause.png	dark square with heavy gold rim, cream bars 25 pt high; icon only; 57 pt square
+side	UI57-4_m2	HUD (boss fight)	HUD slot	slot	120.2	180.9	56.3	126.7			1.5	side_UI57-4m2_slots.png	dark square with gold rim, 32.5 by 28 pt; pitch 35.5 pt across and 30.5 pt down; gold rank stars about 5 pt; two rows of six, relic row the same size
+side	UI57-4_m2	HUD (boss fight)	READY tag on a slot	badge					120.2	128.9	1.5	side_UI57-4m2_slots.png	cream capitals on a dark tab over the slot; capitals about 4 pt, well under the 7.5 floor
+side	UI57-4_m2	HUD (boss fight)	XP bar	pip	9.8	32.5	62.8				1.5	side_UI57-4m2_xp.png	dark bar with gold rim, blue fill; 10.5 pt thick; right end outside the crop
+side	UI69-4_m6	Settings (Display, save warning)	save warning strip	tile	214.5	313.1	143.0		242.7	277.3	1.5	side_UI69-4m6_warn.png	full-width iron strip: gold warning sign 27 pt high, cream mixed-case line (capital height in the cap columns), then two small buttons at the right; right end outside this crop
+side	UI69-4_m6	Settings (Display, save warning)	Retry save	small	229.7	299.0	998.8	1326.0	248.1	275.2	1.5	side_UI69-4m6_retry.png	iron plate with silver rim, two studs, cream mixed-case word, no icon; 32 pt high, under the 44 pt touch floor
+side	UI69-4_m6	Settings (Display, save warning)	Export code	small	230.7	299.0	1343.3	1694.3	248.1	275.2	1.5	side_UI69-4m6_export.png	iron plate with silver rim, two studs, cream mixed-case word, no icon; 31.5 pt high, under the 44 pt touch floor
+side	UI69-4_m6	Settings (Display, save warning)	Sound tab	tab	338.0	439.8	143.0	509.2	370.5	403.0	1.5	side_UI69-4m6_tabsound.png	iron plate with silver rim, two studs, cream mixed-case word, no picture (the iPad tabs are picture tiles); one column, pitch about 58 pt
+side	UI69-4_m6	Settings (Display, save warning)	Display tab (lit)	tab	472.3	574.2	151.7	507.0	500.5	538.4	1.5	side_UI69-4m6_tabdisplay.png	gold plate with a glow, dark word, two studs
+side	UI69-4_m6	Settings (Display, save warning)	Damage numbers row label	name					380.2	413.8	1.5	side_UI69-4m6_rowlabel.png	cream mixed case, left of its row; row pitch about 56 pt on the overview grid (plus or minus 2)
+side	UI69-4_m6	Settings (Display, save warning)	Big hits stepper	pill	361.8	439.8	1215.5	1629.3	385.7	416.0	1.5	side_UI69-4m6_stepper.png	iron plate with silver rim, a gold arrow 16 pt high at each end, cream word between; 36 pt high, under the 44 pt touch floor
+side	UI69-4_m6	Settings (Display, save warning)	On toggle	pill	487.5	547.1	1373.7	1566.5	508.1	533.0	1.5	side_UI69-4m6_toggle.png	gold pill with a round gold knob at the left, dark word On; 27.5 pt high, under the 44 pt touch floor
+side	UI69-4_m6	Settings (Display, save warning)	Arrows at the screen edge (helper line)	line					564.4	585.0	2.2	side_UI69-4m6_helper.png	cream, a narrow (squeezed) face, one line inside the focused row; the view sheet was shrunk, read on the pt ruler
+side	UI69-4_m6	Settings (Display, save warning)	Guide arrows focused row	tile	472.3	611.0	576.3	1651.0			3.2	side_UI69-4m6_focus.png	gold glowing outline round the focused row (label, toggle and helper line inside it); read at zoom 1
+side	R6 UI86-4_m1_c	HUD with a land hint	hint plate (Root patches slow your horse)	line	99.7	186.3	513.5	1367.2	114.8	137.6	1.7	side_R6UI86-4m1_c_hint.png	dark plate with a thin bronze rim under the timer, two centred cream lines, pitch 16 pt; the letters are a LIGHT serif, not the bold face of every other screen (it looks set on top of the painting, not painted)
+side	R6 UI86-4_m6	HUD with a land hint	hint plate (Some foes cast a copy)	line	110.5	184.2	587.2	1263.2	120.2	141.9	1.7	side_R6UI86-4m6_hint.png	same plate with cut corners, two centred lines, pitch 15 pt; the same light serif
+side	R5 d_side_m3	Defeat (Round 5)	DEFEAT title word	banner			994.5		110.5	148.4	1.7	side_R5defeat_title.png	NO plate: gold capitals on the panel; divider with diamond at 74.5 pt (6 pt under the baseline); the crop holds the word's left half only, width UNKNOWN
+side	R5 d_side_m3	Defeat (Round 5)	seal on the panel top	seal	5.4	101.8	1116.9	1215.5			1.7	side_R5defeat_seal.png	red wax with laurels; panel top edge at about 19.5 pt so the seal stands 17 pt above it
+side	R5 d_side_m3	Defeat (Round 5)	Castellan Vane, Phase 2 of 3	line					171.2	193.9	1.5	side_R5defeat_sub.png	cream mixed case under the divider; a red boss-health bar follows at 97 pt
+side	R5 d_side_m3	Defeat (Round 5)	TIME stat tile	tile	256.8	317.4	699.8	1031.3			1.5	side_R5defeat_stat.png	silver-rimmed tile: hourglass 20 pt, a rule, label then value on ONE line; three in a row
+side	R5 d_side_m3	Defeat (Round 5)	TIME stat label	line					278.4	297.9	1.3	side_R5defeat_stat.png	cream capitals
+side	R5 d_side_m3	Defeat (Round 5)	15:55 stat value	value					276.2	299.0	1.3	side_R5defeat_stat.png	cream digits
+side	R5 d_side_m3	Defeat (Round 5)	GOLD section plate	section head	327.2	372.7	816.8		340.2	361.8	1.3	side_R5defeat_goldhead.png	dark capitals on a GOLD plate with studs, on the box's top rule; right end outside the crop
+side	R5 d_side_m3	Defeat (Round 5)	Gold kept row label	line					384.6	404.1	1.3	side_R5defeat_goldrows.png	cream, coin icon at left; row pitch 17.5 pt; Gold lost greyed
+side	R5 d_side_m3	Defeat (Round 5)	743 row value	value					383.5	404.1	1.3	side_R5defeat_goldrows.png	cream digits right-aligned
+side	R5 d_side_m3	Defeat (Round 5)	Total gold	name					562.2	590.4	1.3	side_R5defeat_total.png	gold mixed case
+side	R5 d_side_m3	Defeat (Round 5)	828 total value	value					560.1	594.8	1.3	side_R5defeat_total.png	gold digits
+side	R5 d_side_m3	Defeat (Round 5)	Already in your purse	line					605.6	624.0	1.3	side_R5defeat_total.png	cream
+side	R5 d_side_m3	Defeat (Round 5)	RETRY	main	663.0	749.7	698.8	1025.9	690.1	724.8	1.5	side_R5defeat_retry.png	gold plate with a glow, double rim, dark capitals, two studs; leftmost of three; 40 pt high, under the 44 pt touch floor
+side	R5 d_side_m3	Defeat (Round 5)	UPGRADES	second	666.2	738.8	1054.1	1387.8	690.1	718.2	1.5	side_R5defeat_upgrades.png	iron plate with silver rim, cream capitals; 33.5 pt high
+side	R5 d_side_m3	Defeat (Round 5)	MAIN MENU	second	667.3	741.0	1420.2	1721.4	692.2	719.3	1.5	side_R5defeat_mainmenu.png	iron plate with silver rim, cream capitals; 34 pt high
+side	R5 r_side	Revive FALLEN (Round 5)	FALLEN title word	banner			1291.3	1622.8	306.6	362.9	1.7	side_R5revive_title.png	NO plate: gold capitals on the panel; divider with diamond at 180 pt (12.5 pt under the baseline)
+side	R5 r_side	Revive FALLEN (Round 5)	seal on the panel top	seal	183.1	295.8	1388.8	1505.8			1.7	side_R5revive_seal.png	red wax with laurels; panel top edge at 109 pt so the seal stands 24.5 pt above it
+side	R5 r_side	Revive FALLEN (Round 5)	Rise with 50% health. Revives left this run: 1	line					414.9	438.7	1.5	side_R5revive_line.png	cream, one centred line
+side	R5 r_side	Revive FALLEN (Round 5)	Rise again	main	473.4	641.3	1159.2	1478.8	531.9	573.1	1.7	side_R5revive_rise.png	gold plate, heavy gold rim, dark mixed-case word, two studs; left of the pair
+side	R5 r_side	Revive FALLEN (Round 5)	Fall	second	473.4	641.3	1484.2	1765.8	530.8	577.4	1.7	side_R5revive_fall.png	iron plate with heavy gold rim, cream mixed-case word, two studs; right of the pair
+side	R5 v_side	Victory (Round 5)	VICTORY title word	banner			658.7	1187.3	100.8	159.2	1.7	side_R5victory_title.png	NO plate: gold capitals on the panel; a red pennant on a gold rod under it from 80 pt instead of a divider
+side	R5 v_side	Victory (Round 5)	seal on the panel top	seal	6.5	99.7	873.2	979.3			1.7	side_R5victory_seal.png	red wax with a gold star and laurels; panel top edge at about 27 pt so the seal stands about 24 pt above it
+side	R5 v_side	Victory (Round 5)	TIME stat tile	tile	245.9	313.1	379.2	734.5			1.5	side_R5victory_stat.png	silver-rimmed tile: hourglass 23 pt, a rule, label then value on one line; three in a row
+side	R5 v_side	Victory (Round 5)	TIME stat label	line					268.7	289.2	1.3	side_R5victory_stat.png	cream capitals
+side	R5 v_side	Victory (Round 5)	10:00 stat value	value					266.5	290.3	1.3	side_R5victory_stat.png	cream digits
+side	R5 v_side	Victory (Round 5)	GOLD section pill	section head	331.5	380.2	465.8	749.7	343.4	368.3	1.3	side_R5victory_goldhead.png	GOLD capitals in gold on an IRON pill with gold rim and two studs (on Defeat the same head is a gold plate)
+side	R5 v_side	Victory (Round 5)	Total gold	name					598.0	624.0	1.3	side_R5victory_total.png	gold mixed case
+side	R5 v_side	Victory (Round 5)	1,250 total value	value					592.6	626.2	1.3	side_R5victory_total.png	gold digits, a coin stack 21 pt at its left
+side	R5 v_side	Victory (Round 5)	Already in your purse	line					643.5	659.8	1.3	side_R5victory_total.png	cream; at the 7.5 floor within the error
+side	R5 v_side	Victory (Round 5)	NEXT LEVEL	main	704.2	790.8	386.8	684.7	728.0	754.0	1.5	side_R5victory_next.png	gold plate with a glow, dark capitals, two studs; first of four; 40 pt high, under the 44 pt touch floor
+side	R5 v_side	Victory (Round 5)	UPGRADES	second	707.4	781.1	698.8	949.0	729.1	752.9	1.5	side_R5victory_upgrades.png	iron plate with silver rim, cream capitals; 34 pt high
+side	R5 v_side	Victory (Round 5)	RETRY	second	708.5	783.2	967.4	1187.3	730.2	752.9	1.5	side_R5victory_retry.png	iron plate with silver rim, cream capitals; 34.5 pt high
+side	R5 v_side	Victory (Round 5)	MAIN MENU	second	708.5	783.2	1201.4	1469.0	730.2	752.9	1.5	side_R5victory_mainmenu.png	iron plate with silver rim, cream capitals; 34.5 pt high
+ipad	UI80-2_m4	Locked mount (prompt over Stable)	seal on the prompt top	seal	202.9	291.3	711.3	791.9			2.8	ipad_UI80-2m4_seal.png	red wax with laurels; panel top edge at about 177 pt so the seal stands about 33 pt above it; read at zoom 1
+ipad	UI80-2_m4	Locked mount (prompt over Stable)	Giant Boar title	panel title			470.9	985.6	475.1	541.6	1.4	ipad_UI80-2m4_name.png	gold mixed case on the prompt panel, NO plate, under a 100 pt padlock; the largest word on any iPad prompt
+ipad	UI80-2_m4	Locked mount (prompt over Stable)	Beat Castellan Vane	name			441.2	1028.0	557.1	598.1	1.4	ipad_UI80-2m4_beat.png	gold mixed case; divider with diamond under it at 446 pt
+ipad	UI80-2_m4	Locked mount (prompt over Stable)	Borderland Keep . Level 10	line					649.8	682.3	1.4	ipad_UI80-2m4_where.png	cream mixed case
+ipad	UI80-2_m4	Locked mount (prompt over Stable)	BACK	second	704.2	817.3	451.1	992.7	735.3	779.9	1.4	ipad_UI80-2m4_back.png	dark face with a heavy gold rim, GOLD capitals, two studs; the prompt's only button
+ipad	UI63-2_m3_c	Defeat at a boss	DEFEAT title word	banner			711.3	1187.8	150.6	207.9	1.4	ipad_UI63-2m3_c_title.png	NO plate: gold capitals on the panel; divider with diamond at 159 pt (12 pt under the baseline), then the boss line
+ipad	UI63-2_m3_c	Defeat at a boss	seal on the panel top	seal	18.4	138.6	882.4	1013.9			2.1	ipad_UI63-2m3_c_seal.png	red wax with laurels; panel top edge at about 49 pt so the seal stands about 36 pt above it; bottom read on the title crop
+ipad	UI63-2_m3_c	Defeat at a boss	Castellan Vane, Phase 2 of 3	line					240.4	264.4	1.4	ipad_UI63-2m3_c_sub.png	cream mixed case; a red boss bar with two gold phase ticks under it at about 198 pt
+ipad	UI63-2_m3_c	Defeat at a boss	TIME stat tile	tile	333.0	432.7	543.0	800.4			1.4	ipad_UI63-2m3_c_stat.png	silver-rimmed tile: hourglass 50 pt, a rule, label over value
+ipad	UI63-2_m3_c	Defeat at a boss	TIME stat label	line					352.8	369.1	1.4	ipad_UI63-2m3_c_stat.png	cream capitals
+ipad	UI63-2_m3_c	Defeat at a boss	15:55 stat value	value					382.5	410.1	1.4	ipad_UI63-2m3_c_stat.png	cream digits
+ipad	UI63-2_m3_c	Defeat at a boss	GOLD section pill	section head	446.8	499.2	630.7	865.4	459.6	482.2	1.4	ipad_UI63-2m3_c_goldhead.png	GOLD capitals in gold on an iron pill with gold rim, two studs, on the box's top rule
+ipad	UI63-2_m3_c	Defeat at a boss	RETRY	main	827.9	934.7	530.3	832.9	857.6	894.4	1.4	ipad_UI63-2m3_c_retry.png	gold plate with a glow, double rim, dark capitals, two studs
+ipad	UI63-2_m3_c	Defeat at a boss	UPGRADES	second	838.5	917.7	842.8	1101.6	866.1	890.2	1.4	ipad_UI63-2m3_c_upgrades.png	iron plate with silver rim, cream capitals
+ipad	UI61-2_m1a	Pause (Stats tab)	Health stat row label	line					436.2	453.2	1.4	ipad_UI61-2m1a_statsrow.png	cream mixed case at left; row pitch 25 pt, a thin rule between rows; fourteen rows
+ipad	UI61-2_m1a	Pause (Stats tab)	79 / 100 stat row value	value					435.5	453.2	1.4	ipad_UI61-2m1a_statsrow.png	pale gold bold digits right-aligned
+ipad	UI61-2_m1a	Pause (Stats tab)	BUILD tab	tab	329.5	397.4	661.8	944.6	351.4	374.0	1.4	ipad_UI61-2m1a_tabs.png	iron plate with silver rim, cream capitals
+ipad	UI61-2_m1a	Pause (Stats tab)	STATS tab (lit)	tab	323.1	404.4	950.2	1245.8	350.7	374.7	1.4	ipad_UI61-2m1a_tabs.png	flat gold plate with a gold outline ring, dark capitals
+ipad	UI61-2_m1a	Pause (Stats tab)	Time / Gold so far / Kills strip	tile	334.4	410.8	191.6	622.9			1.4	ipad_UI61-2m1a_strip.png	one silver-rimmed strip in three cells with gold rules; label over value; label capitals 11 pt (249 to 260), value digits 15 pt (269.5 to 284.5)
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	CHOOSE ONE CHANGE banner	banner	35.8	130.4	585.0	1258.8	72.1	105.3	1.7	side_UI84-4m2_banner.png	has a plate: iron frame with four studs and a gold inner rim, gold capitals, no divider; laurels lie on the plate top each side of the seal
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	seal on the banner	seal	3.2	55.9	879.7	955.5			1.7	side_UI84-4m2_banner.png	red wax; stands 15 pt above the plate top and laps 9.3 pt down over it
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	Sunderlance card name	name					328.5	355.3	1.5	side_UI84-4m2_cardname.png	gold mixed case, a short rule each side, under a gold Evolution pill
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	Uses Knight's Lance at rank 5. Gilded Spurs stays.	line					379.8	395.0	1.3	side_UI84-4m2_cardlines.png	cream; under the 7.5 floor
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	The couched thrust (two lines)	line					417.1	432.2	1.3	side_UI84-4m2_cardlines.png	cream, pitch 12.5 pt; under the 7.5 floor
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	Sunderlance can still be fused (two lines)	line					542.1	563.3	1.3	side_UI84-4m2_fused.png	cream BOLD, two centred lines, pitch 16.5 pt, at the card's foot
+side	UI84-4_m2	Choose one change (Evolution or Fusion)	Not now	second	668.2	786.9	585.0	1258.2	699.4	745.8	1.7	side_UI84-4m2_notnow.png	iron plate with a heavy gold rim, cream mixed-case word, no studs; the same width as the banner; much bigger than on UI84-4 m1 (34.6 pt)
+side	UI65-4_m3	Controller lost (prompt in a run)	CONTROLLER LOST title	panel title			1243.7	1724.0	353.6	387.4	1.7	side_UI65-4m3_title.png	gold capitals on the prompt panel, NO plate, under a gold controller picture; divider with diamond at 191 pt
+side	UI65-4_m3	Controller lost (prompt in a run)	Connect it again (three lines)	line					442.2	462.1	1.5	side_UI65-4m3_line.png	cream, three centred lines, pitch 15.7 pt
+side	UI65-4_m3	Controller lost (prompt in a run)	RESUME	main	561.8	673.8	1236.7	1727.7	593.7	638.3	1.7	side_UI65-4m3_resume.png	gold plate, double rim, dark capitals, two studs; the prompt's only button
+side	UI69-4_m3	Settings: import save (prompt)	IMPORT SAVE title	panel title			622.0	1225.9	247.0	305.9	1.7	side_UI69-4m3_title.png	gold capitals on the prompt panel, NO plate; seal and laurels on the panel top above it; divider with diamond under it at about 152 pt
+side	UI69-4_m3	Settings: import save (prompt)	code field	tile	368.3	474.5	451.7	1391.9	398.7	436.6	2.6	side_UI69-4m3_field.png	iron plate with silver rim and two studs holding the pasted code in cream (capital height in the cap columns); the view sheet was shrunk, read on the pt ruler
+side	UI69-4_m3	Settings: import save (prompt)	CANCEL	second	585.4	690.7	471.2	908.5	617.7	653.0	1.7	side_UI69-4m3_cancel.png	iron plate with gold rim and a gold focus glow, cream capitals, two studs; left of the pair
+side	UI69-4_m3	Settings: import save (prompt)	IMPORT (disabled)	main	585.4	688.8	939.5	1379.3	617.9	653.0	1.7	side_UI69-4m3_import.png	DISABLED look: grey plate with silver rim, grey capitals, grey studs; right of the pair
+side	UI69-4_m3	Settings: import save (prompt)	This code could not be read (warning line)	line					510.2	534.1	2.6	side_UI69-4m3_warn.png	cream, one line with a gold warning sign 26 pt high at its left; the view sheet was shrunk, read on the pt ruler
+side	UI68-4_m4	Main menu (victory waiting)	View victory	main	256.8	387.8	127.8	746.6	302.2	333.7	3.2	side_UI68-4m4_card.png	gold plate with a glow, a red seal 38 pt at its left, a rule, CREAM mixed-case word with a dark outline (not the usual dark word); top of the stack; edges lost in the glow so the error is larger
+side	UI68-4_m4	Main menu (victory waiting)	LEVEL SELECT (two lines)	second	407.3	533.0	114.8	776.8	432.2	464.7	2.2	side_UI68-4m4_card.png	iron plate with gold rim, castle icon, a rule, cream capitals over a second cream line "Borderland Keep . Level 10" (capitals 9 pt); read at zoom 1
+side	UI68-4_m4	Main menu (victory waiting)	UPGRADES	second	548.2	669.5	114.8	776.8	587.2	622.9	2.2	side_UI68-4m4_card.png	iron plate with gold rim, crossed swords icon, a rule, cream capitals; read at zoom 1
+side	UI68-4_m4	Main menu (victory waiting)	STABLE dock button	small	700.3		338.0	633.8	740.1	771.3	1.7	side_UI68-4m4_mainmenu.png	iron plate with silver rim, gold horse head icon 30 pt, cream capitals; bottom edge outside the crop (UNKNOWN, at least 47 pt high)
+side	UI68-4_m4	Main menu (victory waiting)	NEW badge on STORE	badge	683.8	729.1			696.4	718.0	1.5	side_UI68-4m4_mainmenu.png	dark capitals on a small gold plate lapping the dock button's top edge
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	CHOOSE ONE CHANGE banner	banner	131.8	273.6	366.2		181.8	218.6	1.4	ipad_UI84-2m2_banner.png	has a plate: iron frame with studs and a gold inner rim, gold capitals; a divider with a four-point star under the word at about 170 pt; laurels on the plate top each side of the seal; the plate's right end is outside the crop (by symmetry about the seal it is about 503 pt wide, derived)
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	seal on the banner	seal		177.2					1.4	ipad_UI84-2m2_banner.png	red wax; laps 32 pt down over the plate top; its top is outside the crop (height UNKNOWN)
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	Sunderlance card name	name					543.8	581.7	1.4	ipad_UI84-2m2_cardname.png	gold mixed case under a gold Evolution pill; divider with star under it
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	Uses Knight's Lance at rank 5. Gilded Spurs stays.	line					629.3	645.8	1.4	ipad_UI84-2m2_cardlines.png	cream
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	The couched thrust (two lines)	line					664.0	680.7	1.4	ipad_UI84-2m2_cardlines.png	cream; pitch 17.7 pt
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	Your mount gains Radiant Glory.	line					730.1	747.3	1.4	ipad_UI84-2m2_cardlines.png	gold, wing icon at its left
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	Sunderlance can still be fused (one line)	line					779.7	797.4	1.4	ipad_UI84-2m2_cardlines.png	cream BOLD, squeezed narrow to fit one line, at the card's foot
+ipad	UI84-2_m2	Choose one change (Evolution or Fusion)	Not now	second	881.7	963.0	549.8	895.1	906.4	934.3	1.4	ipad_UI84-2m2_notnow.png	iron plate with gold rim, cream mixed-case word, no studs
+side	UI59-4_m4	Evolution (reveal)	Continue	main	761.4	832.0	717.6	1130.1	782.6	810.3	2.2	side_UI59-4m4_continue.png	gold plate with studs, dark mixed-case word
+side	UI59-4_m4	Evolution (reveal)	The couched thrust (three lines)	line					534.1	547.9	1.5	side_UI59-4m4_cardlines.png	cream; UNDER the 7.5 pt floor
+side	UI59-4_m4	Evolution (reveal)	Uses Knight's Lance at rank 5 (two lines, italic)	line					616.6	630.5	1.5	side_UI59-4m4_cardlines.png	dark italic on a parchment strip; UNDER the 7.5 pt floor
+side	UI59-4_m4	Evolution (reveal)	Your mount gains Radiant Glory.	line					683.1	697.2	1.5	side_UI59-4m4_cardlines.png	gold on an iron pill with a wing icon; UNDER the 7.5 pt floor
+ipad	UI59-2_m4	Evolution (reveal)	Continue	main	958.5	1055.5	493.2	950.2	980.9	1017.3	1.4	ipad_UI59-2m4_continue.png	gold plate with studs, dark mixed-case word
+ipad	UI59-2_m4	Evolution (reveal)	The couched thrust (three lines)	line					673.5	690.9	1.4	ipad_UI59-2m4_cardlines.png	cream
+ipad	UI59-2_m4	Evolution (reveal)	Uses Knight's Lance at rank 5 (two lines, italic)	line					776.6	790.5	1.4	ipad_UI59-2m4_cardlines.png	dark italic on a parchment strip
+ipad	UI68-2_m4	Main menu (after victory)	View victory	main	388.3	485.7	142.0	636.6	422.2	451.9	1.4	ipad_UI68-2m4_viewvictory.png	iron plate inside a glowing gold rim with studs; CREAM mixed-case word, not dark
+ipad	UI68-2_m4	Main menu (after victory)	seal on View victory	seal	385.9	484.3	193.0	289.2			1.4	ipad_UI68-2m4_viewvictory.png	red wax, as tall as the plate, sits inside the plate at its left, does not lap an edge
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	Heal fallback card	card	577.5	858.3	75.8	709.9			2.8	ipad_UI58-2m4_card.png	parchment card in a gold frame, picture tile at left, an iron Supplies pill lapping its top edge
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	Supplies type pill	tab	569.4	615.5	305.9	513.9	580.5	601.5	2.1	ipad_UI58-2m4_card.png	iron pill with studs, cream mixed-case word; read at 1x, coarse
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	Heal card name	name					642.3	687.8	1.4	ipad_UI58-2m4_name.png	dark mixed case on parchment; far larger than the weapon card names (19 pt) because the card has two words to carry
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	Restore 10% of your health (two lines)	line					743.4	770.0	1.4	ipad_UI58-2m4_line.png	dark bold on parchment; line pitch 31.5 pt
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	Reroll 2 (spent)	tool	895.8	976.1	123.4	422.2	920.6	948.4	1.4	ipad_UI58-2m4_reroll.png	spent form: grey iron plate, DASHED pale rim, grey word and icon, no studs
+ipad	UI58-2_m4	Level up (fallback cards, tools spent)	No choices to redraw	line					992.4	1011.5	1.4	ipad_UI58-2m4_nochoice.png	cream line under the spent tool
+ipad	UI68-2_m3	Main menu (first run, no saved run)	LEVEL SELECT (two lines under it)	second	387.5	606.6	42.6	709.0	431.7	471.2	2.8	ipad_UI68-2m3_levelselect.png	iron plate in a GLOWING gold rim (the focused, leading action), castle icon and a gold rule at the left, gold capitals, a hairline, then two cream lines (capitals 13.9 and 15.3); plate edge soft in the glow, so plus or minus 2; this is the largest button painted on the iPad and it is iron, not gold: no RIDE and no gold hero is painted on any iPad Title or Main menu
+ipad	UI68-2_m3	Main menu (first run, no saved run)	Borderland Keep . Level 1 (second line of LEVEL SELECT)	line					501.4	521.1	1.4	ipad_UI68-2m3_levelselect.png	cream mixed case
+ipad	UI68-2_m3	Main menu (first run, no saved run)	Longest survived (third line of LEVEL SELECT)	line					537.8	559.4	1.4	ipad_UI68-2m3_levelselect.png	cream mixed case
+ipad	UI68-2_m3	Main menu (first run, no saved run)	STORE dock button	small	777.2	902.6	27.7	335.7	826.9	855.8	2.1	ipad_UI68-2m3_dock.png	iron plate, gold rim (open), coin icon at the left, cream capitals; STABLE and CODEX beside it are locked: same plate 88.7 high by 206 wide, grey rim, padlock icon, grey capitals of the same height
+ipad	UI68-2_m3	Main menu (first run, no saved run)	NEW badge on STORE	badge	758.6	812.8	195.1	332.3	772.1	798.7	2.1	ipad_UI68-2m3_dock.png	gold plate with studs, dark capitals, laps the top edge of the STORE button by about 25 pt
+side	UI66-3_m2_c	Treasure (chest)	TREASURE banner	banner	140.6	285.8	606.2	1238.5	184.6	234.2	1.5	side_UI66-3m2_c_treasure.png	has a plate: iron frame with four studs and a gold inner rim, gold capitals, a divider with a four-point star under the word, laurels on the plate's top edge each side of the seal
+side	UI66-3_m2_c	Treasure (chest)	seal on the banner	seal	87.5	178.1	873.2	967.4			1.5	side_UI66-3m2_c_treasure.png	red wax; stands 24.5 pt above the plate top and laps 17.3 pt down over it
+side	UI59-4_m1 t2	Evolution (reveal, start)	EVOLUTION banner	banner	146.5	292.7	589.8	1257.3	194.1	240.7	2.2	side_UI59-4m1_evolution.png	has a plate: iron frame with studs and a gold inner rim, gold capitals, divider with star under the word; the plate's right edge is at the crop's edge (plus or minus 2 on the width; by symmetry about the seal 579)
+side	UI59-4_m1 t2	Evolution (reveal, start)	seal on the banner	seal	100.1	190.7	875.1	968.5			1.5	side_UI59-4m1_evolution.png	red wax; stands 21.4 pt above the plate top and laps 20.4 pt down over it
+ipad	UI66-2_m2_c	Treasure	TREASURE banner	banner	174.1	330.7	394.5	1049.9	219.2	276.7	1.4	ipad_UI66-2m2_c_treasure.png	has a plate: iron frame with four studs and a gold inner rim, gold capitals, divider with star under the word, laurels on the plate's top edge
+ipad	UI66-2_m2_c	Treasure	seal on the banner	seal	107.5	208.1	665.3	777.7			1.4	ipad_UI66-2m2_c_treasure.png	red wax; stands 47.1 pt above the plate top and laps 24.1 pt down over it
+ipad	UI59-2_m1	Evolution (cards fly together)	EVOLUTION banner	banner	164.2	308.1	437.4	1008.9	213.8	257.8	1.7	ipad_UI59-2m1_evolution.png	has a plate: iron frame with studs and a gold inner rim, gold capitals, divider with star under the word; read on a sheet shown at 2.47 px per pt
+ipad	UI59-2_m1	Evolution (cards fly together)	seal on the banner	seal	119.5	202.4	677.5	766.0			1.7	ipad_UI59-2m1_evolution.png	red wax; stands 31.6 pt above the plate top and laps 27 pt down over it

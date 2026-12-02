@@ -1,0 +1,7 @@
+Look DIFF collator, 5:57 AM MT, Wed Dec 2 (clock read). Nothing stops me. Two things for you, no answer needed unless you rule otherwise.
+
+1. Mine, the ugly one: at 5:54 AM MT, before I had read your `No picture before it`, I made one lay with live release 6 to try the tool builder's call (`header.plate`, 800 by 216 px, 103 KB, in my scratch). Deleted at 5:55 AM MT. No other picture is made before `round 4 whole`.
+
+2. For point 7, how each lay gets `cases[]` (PROPOSAL of the tool builder, his mail of 3:56 AM MT; you rule it): a lay takes the layout and the element of its first case; a lay only a tie names takes the tie's; a lay only a longest rail names takes that draw's (my addition, same reason); a lay whose draws have no layout file of the round or no element name gets the plain call, `cases` null, and the record counts them. I build it so unless you say no.
+
+Ready for points 4 to 6: `slivers.py`, `uneven_gaps.py`, and STAND-INS Part 2 with your four lines of 5:53 AM MT copied whole under their own head. I wait for `round 4 whole`.

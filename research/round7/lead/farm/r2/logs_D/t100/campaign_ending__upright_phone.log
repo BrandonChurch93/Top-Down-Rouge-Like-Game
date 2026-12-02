@@ -1,0 +1,8 @@
+1 layout file(s) in layouts/campaign_ending/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  ending_upright_phone  1179x2556 px  1 controls, 2 texts, 8 checks, 4 notes, 4.89 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 393 by 852 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 141 pt long at this height and this use needs 314 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 393 by 852 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 6 kit parts used, 5 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.gold, panel.crest, seal, seal.star.wax
+PASS: campaign_ending, 1 picture(s) in out/campaign_ending/, tool exit 0, 7 s

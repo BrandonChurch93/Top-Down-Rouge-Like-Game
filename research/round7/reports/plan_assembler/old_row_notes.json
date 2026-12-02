@@ -1,0 +1,338 @@
+[
+ {
+  "row": "LR153",
+  "by": "LR369 and LR370",
+  "note": "(Read with LR369 and LR370 of Nov 30, 2026: on FALLEN the field freezes under a crimson-dark vignette at the screen's edges only, with nothing tinted within 4 L of the rider's ground pivot, and the panel keeps its place and its own local dim; CONTROLLER LOST has no vignette, and over a hand, a chest or Pause what is under it is dimmed as a whole.)",
+  "where": "head",
+  "old": [
+   "local dim only"
+  ],
+  "from": "run_rows_writer, reworded by the lead (LEAD-ANSWERS.md A8 point 7); it takes the place of the note of part8_rows_writer/notes.json"
+ },
+ {
+  "row": "LR144",
+  "by": "LR358",
+  "note": "(Read with LR358 of Nov 30, 2026: the plated Skip button stands, drawn on every reveal and holding focus, and a tap anywhere on the reveal also skips, as do `Space`, `Enter`, a click and controller `A`; on a choice and on the summary only the buttons act.)",
+  "where": "head",
+  "old": [
+   "The one Skip cue on chest, evolution and fusion moments is UI22's plated button"
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR127",
+  "by": "LR425",
+  "note": "(Read with LR425 of Nov 30, 2026: the Outfitter shows the wallet in its header, so `wallet` leaves the list below of things the Outfitter does not show; it still shows no price and no Store button, and nothing is bought there.)",
+  "where": "head",
+  "old": [
+   "shows no prices, wallet or Store link"
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR105",
+  "by": "LR471 (5)",
+  "note": "(Read with LR471 (5) of Nov 30, 2026: the gap and the aisle are 2.1 L wide, and the gap lies 2.5 L to the side of the rider.)",
+  "where": "head",
+  "old": [
+   "has one gap 2 L wide",
+   "one clear aisle 2 L wide"
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR95",
+  "by": "LR466",
+  "note": "(Read with LR466 of Nov 30, 2026: no shown take carries a danger mark painted by the picture model; a kept Round 5 moment has its floor painted back (LR226) and its marks laid by code under M1 of the marks order (LR465 (1)).)",
+  "where": "head",
+  "old": [
+   "Where it does not, the moment stays as a pose reference"
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR280",
+  "by": "LR466",
+  "note": "(Read with LR466 of Nov 30, 2026: no shown take carries a danger mark painted by the picture model; a kept Round 5 moment has its floor painted back (LR226) and its marks laid by code under M1 of the marks order (LR465 (1)).)",
+  "where": "head",
+  "old": [
+   "Every mark on the ground of a strip, danger or harmless, faint or full, is laid by code from its card's numbers"
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR226",
+  "by": "LR476",
+  "note": "(Read with LR476 of Nov 30, 2026: point (5)(a) is rewritten in three lines: (a1) inside the footprint less the matte, no danger-window pixel; (a2) no pixel of the painted mark by a relative measure against a registered markless view of the same floor, proved each time and once against planted traces read by three blind seats, and floor that no markless view shows is read by two proved blind seats; (a3) the mean a* within 3 of the clean floor in a 40 px ring round the mask, a number now proved both ways, AT171-2_m1 being a take with a colour step and not a pass on it; a body's matte is judged by a second hand before a painter uses it.)",
+  "where": "head",
+  "old": [
+   "(a) inside the footprint less the matte, no danger-window pixel, and the mean a* within 3 of the clean floor in a 40 px ring round the mask",
+   "are proved on the passes (AT161-2 m1 to m3, AT173-2_m1, AT171-2_m1)"
+  ],
+  "from": "part8_rows_writer/notes.json (part8_rows_writer)"
+ },
+ {
+  "row": "LR322",
+  "by": "LR475",
+  "note": "(Read with LR475 of Nov 30, 2026: sheet QV is scored against point (2): lines (b) and (c) are passed on seats 3, 4 and 5, the void seat's replacement having already read the sheet, and line (a) is owed; with it the sheet is passed and C1 is closed.)",
+  "where": "head",
+  "from": "part8_rows_writer/notes.json (part8_rows_writer)"
+ },
+ {
+  "row": "LR322",
+  "by": "LR333",
+  "note": "(Read with LR333 of Nov 30, 2026: LR324 is closed by LR333; point (5)'s `LR324 is open` no longer holds.)",
+  "where": "head",
+  "old": [
+   "LR324 is open"
+  ],
+  "from": "part8_rows_writer/notes.json (part8_rows_writer, worded by the lead (LEAD-ANSWERS.md A6 point 3))"
+ },
+ {
+  "row": "LR314",
+  "by": "LR474 (1)",
+  "note": "(Read with LR474 (1) of Nov 30, 2026: the carrier of moment 6 is a regular, and a regular's Cut-in has no ground lane (LR467); the beat of point (2) is the real hound, on its own shadow at its new feet, in the first key of its full 0.72 s wind-up, and the wrong beat is the copy still standing.)",
+  "where": "head",
+  "old": [
+   "the carrier's Cut-in lane (1.50 by 0.52 L) begins at its new, shadowed feet",
+   "which shows the copy still standing and no lane, has the wrong beat"
+  ],
+  "from": "part8_rows_writer/notes.json (part8_rows_writer)"
+ },
+ {
+  "row": "LR324",
+  "by": "LR333",
+  "note": "(Read with LR333 of Nov 30, 2026: the gap is closed; every circle of every body is centred on that body's ground pivot, the middle of its contact shadow, the hit rule does not change, and every floor mark that can hurt the rider is painted as the card's shape grown outward by 0.47 L on every side.)",
+  "where": "head",
+  "old": [
+   "Until then this is a working rule, not the plan's line."
+  ],
+  "from": "part8_rows_writer/notes.json (the lead)"
+ },
+ {
+  "row": "LR321",
+  "by": "LR360",
+  "note": "(Read with LR360 of Nov 30, 2026: on the evolve or fuse choice one or two ready changes are shown whole without scrolling; three or more may scroll along their own run where they do not fit, and `Not now` stays fixed outside the scroll.)",
+  "where": "head",
+  "old": [
+   "shows every choice without scrolling at every text size on every shape"
+  ],
+  "from": "run_rows_writer, reworded by the lead (LEAD-ANSWERS.md A8 point 7)"
+ },
+ {
+  "row": "LR329",
+  "by": "LR461",
+  "note": "(Read with LR461 of Nov 30, 2026: the sorting line T5 passes only on a sort that all three blind readers get exactly right; any other sort judges nothing and goes to the reading of LR461 (c).)",
+  "where": "head",
+  "from": "board_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A7 point 8)"
+ },
+ {
+  "row": "LR330",
+  "by": "LR463",
+  "note": "(Read with LR463 of Nov 30, 2026: three of three readers read moment 7 as winding up, and the entry for it is written.)",
+  "where": "head",
+  "from": "board_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A7 point 8)"
+ },
+ {
+  "row": "LR212",
+  "by": "LR466 (4)",
+  "note": "(Read with LR466 (4) of Nov 30, 2026: the preview's marks take the mark painter's rule whole (LR465 (1)): the grown footprint, fronts on the footprint, the Bolt's track, marks one over another.)",
+  "where": "head",
+  "from": "board_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A7 point 8)"
+ },
+ {
+  "row": "LR96",
+  "by": "LR467",
+  "note": "(Read with LR467 of Nov 30, 2026: a regular's Single Bolt and Acid Glob draw no Bolt line before release; the width holds for the Fan Shot and wherever an elite, a giant or a boss uses the move.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR214",
+  "by": "LR467",
+  "note": "(Read with LR467 of Nov 30, 2026: a regular's Single Bolt and Acid Glob have no line before release and are seen in flight; the Acid Glob's pool keeps its ring and the elite Fan Shot keeps its three lines.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR270",
+  "by": "LR467",
+  "note": "(Read with LR467 of Nov 30, 2026: the regular Pack Flanker's Cut-in has no ground mark; the Charge lane is the mark when an elite, a giant or a boss uses the move, so the Giant Cut-in and G2 keep theirs.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR263",
+  "by": "LR471 (9)",
+  "note": "(Read with LR471 (9) of Nov 30, 2026: the stone stays 1.5 L across; the lee strip is now 2.1 L wide, 0.3 L wider than the stone on each side.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR268",
+  "by": "LR471 (6)",
+  "note": "(Read with LR471 (6) of Nov 30, 2026: until its own fill starts the second lane is a preview, a dashed outline with no wash.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR276",
+  "by": "LR471 (11)",
+  "note": "(Read with LR471 (11) of Nov 30, 2026: in the last 1.25 L the strip flares into a fork 2.4 L across, two 0.45 L tips with a 1.5 L notch between them.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR329",
+  "by": "LR470",
+  "note": "(Read with LR470 of Nov 30, 2026: the recoloured head takes EN18-4's lightness; the scale is measured now and the lay is laid again if it differs from 290 px per L by more than 5%; the order test T5 is dropped for a strike whose body travels.)",
+  "where": "head",
+  "from": "marks_kit_rows_writer/READING.md (d), accepted by the lead (LEAD-ANSWERS.md A10 point 7)"
+ },
+ {
+  "row": "LR23",
+  "by": "LR418",
+  "note": "(Read with LR418 of Nov 30, 2026: once the level's weapon is revealed, the dark shape on its seal becomes the weapon's own icon and stays, bought or not.)",
+  "where": "head",
+  "old": [
+   "The map shows the weapon's dark shape on that level."
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR103",
+  "by": "LR455 and LR456",
+  "note": "(Read with LR455 and LR456 of Nov 30, 2026: on the Credits, Back is the arrow in its icon box with no word, and WORLD MAP shows only in the campaign's finale; a later viewing shows Back alone.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR122",
+  "by": "LR433, LR434 and LR435",
+  "note": "(Read with LR433, LR434 and LR435 of Nov 30, 2026: the Buy prompt opens with BUY in focus for an upgrade and with CANCEL in focus for a weapon or a look, takes the BUY key of the screen that opened it, and is one layout with the title on up to two lines, the coin and the price, up to four body lines, CANCEL on the left and BUY on the right.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR124",
+  "by": "LR383",
+  "note": "(Read with LR383 of Nov 30, 2026: Main has no header bar; on the computer its Back box stands at the top left of the page, in the row of the wallet and the gear.)",
+  "where": "head",
+  "old": [
+   "at the left end of the header bar"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR126",
+  "by": "LR418",
+  "note": "(Read with LR418 of Nov 30, 2026: once a level's weapon is revealed, the dark shape on its seal becomes the weapon's own icon and stays, bought or not.)",
+  "where": "head",
+  "old": [
+   "unbought found-weapon silhouettes"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR128",
+  "by": "LR396, LR398 and LR407",
+  "note": "(Read with LR396, LR398 and LR407 of Nov 30, 2026: opened from Pause, the dimmed Import save code and Delete save carry one reason line under them, `menu.settings.not_in_run`, and step one of Delete has CONTINUE as `button.warn` with CANCEL in focus.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR135",
+  "by": "LR448",
+  "note": "(Read with LR448 of Nov 30, 2026: on a phone's entry view the header is Back, BESTIARY and the wallet; the met count and the land jump row stay with the grid.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR242",
+  "by": "LR383, LR400, LR402 and LR451",
+  "note": "(Read with LR383, LR400, LR402 and LR451 of Nov 30, 2026: the computer's Main has no header bar and its Back box stands at the top left of the page; Mount won draws no arrow; the Remap capture prompt has one CANCEL button; key caps and the legend show on every shape when a keyboard or a controller was the device last used.)",
+  "where": "head",
+  "old": [
+   "has a header bar",
+   "on every such screen of every shape",
+   "has two worded buttons",
+   "On the computer the key legend"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR243",
+  "by": "LR423 and LR439",
+  "note": "(Read with LR423 and LR439 of Nov 30, 2026: on the Loadout the lock line stands in the detail strip in the place of the thing's state and RIDE OUT stays in the dock; in Upgrades the detail area shows Need {amount} more gold. in BUY's place, with no padlock.)",
+  "where": "head",
+  "old": [
+   "in place of the price or the action"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR247",
+  "by": "LR390, LR392, LR407, LR409 and LR430",
+  "note": "(Read with LR390, LR392, LR407, LR409 and LR430 of Nov 30, 2026: `button.warn` is also CONFIRM of the Abandon confirm, CONTINUE of Delete step one, DISCARD of the discard prompt and DELETE SAVE on the recovery view; the NEW badge stands on the new thing, on a tab that holds one and on Main's entry to that screen, from the moment the thing is revealed, won or granted until the player has focused it once.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR301",
+  "by": "LR390, LR392, LR407 and LR409",
+  "note": "(Read with LR390, LR392, LR407 and LR409 of Nov 30, 2026: `button.warn` is also CONFIRM of the Abandon confirm, CONTINUE of Delete step one, DISCARD of the discard prompt and DELETE SAVE on the recovery view; the red stays for step two of Delete alone.)",
+  "where": "head",
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR305",
+  "by": "LR379 and LR390",
+  "note": "(Read with LR379 and LR390 of Nov 30, 2026: where the upright Title has not the height for weapons and relics both, the card drops the names first and shows one row of six for each kind; for a saved run this build cannot read, RESUME is dimmed and DISCARD RUN stands in ABANDON's place.)",
+  "where": "head",
+  "old": [
+   "On the upright Resume Run card the build strip is two rows of three slots",
+   "its buttons are RESUME (gold) and ABANDON (iron)"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR308",
+  "by": "LR398 and LR430",
+  "note": "(Read with LR398 and LR430 of Nov 30, 2026: Settings opened from Pause is the one layout with every group, over the frozen run under Pause's dim; the NEW badge stands on the new thing, on a tab that holds one and on Main's entry to that screen, from the moment the thing is revealed, won or granted until the player has focused it once.)",
+  "where": "head",
+  "old": [
+   "UI69-3 moment 8 (Settings opened from Pause) takes UI56-1 as a dim paused backdrop."
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR315",
+  "by": "LR422",
+  "note": "(Read with LR422 of Nov 30, 2026: on the upright phone the weapon picker is open first, a tap on a closed row opens it and closes the other, and the picker that was open is open again on return from the Outfitter or a Buy prompt.)",
+  "where": "head",
+  "old": [
+   "one open picker at a time"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR317",
+  "by": "LR441",
+  "note": "(Read with LR441 of Nov 30, 2026: the Stable also equips: an owned mount that is not equipped shows EQUIP in the detail area's action place, the horse cloth row is a stepper among the cloths owned, and a change applies from the next ride started.)",
+  "where": "head",
+  "old": [
+   "tapping a row previews that line and its stage on the stalled mount"
+  ],
+  "from": "menu_rows_writer/notes_for_old_rows.md, passed by the lead (LEAD-ANSWERS.md A11 point 6)"
+ },
+ {
+  "row": "LR230",
+  "by": "LR333",
+  "note": "(Read with LR333 of Nov 30, 2026: the drawn mark is the card's shape grown by `mark_paint_outset_L`; the hit tests the card's shape.)",
+  "where": "head",
+  "old": [
+   "the drawn mark is the hurt area"
+  ],
+  "from": "mark_settings_integrator/FOR-OTHERS.md, taken by the lead (LEAD-ANSWERS.md A19)"
+ }
+]

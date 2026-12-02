@@ -1,0 +1,8 @@
+loaded 6:35:01 AM MT; files of the tool with another md5 than before (layouts/, screens/, out/, art/ not read):
+bcbcb2f3ef45970dc409726ff54dc953  ./README.md
+9af7567b502671e82ca07fb3445b0358  ./lay.py
+81d9ebdc95243f123d00176288e94449  compose.py
+9af7567b502671e82ca07fb3445b0358  lay.py
+f63baa0174641fa36d22ab18be06c710  rules.json
+8ada74b6805562dc0dee50dc68a34da3  parts/parts.json
+bcbcb2f3ef45970dc409726ff54dc953  README.md

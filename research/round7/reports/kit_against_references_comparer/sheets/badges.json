@@ -1,0 +1,142 @@
+[
+{
+"label": "Card tag \"Weapon\"",
+"ref": "UI58-3_m1",
+"box": [
+110.7,
+291.1,
+173.9,
+309.0
+],
+"ref_stats": {
+"mean": [
+30,
+27,
+24
+],
+"sd": 48.0,
+"rim_top": 3,
+"rim_bot": 0,
+"H": 39,
+"profile": "0:dabb82 0.5:fff3a6 1:d6c07e 1.5:301f01 2:0b0000 2.5:110c07 3:17130f 3.5:17140f 4:1a1710 4.5:1a1712"
+},
+"kit": "badge.iron",
+"kit_stats": {
+"mean": [
+36,
+35,
+34
+],
+"sd": 2.0,
+"rim_top": 6,
+"rim_bot": 5,
+"H": 39,
+"profile": "0:706b67 0.5:c1b9b8 1:504d51 1.5:6d644d 2:8e682d 2.5:131010 3:211f1d 3.5:242221 4:252423 4.5:262424"
+}
+},
+{
+"label": "Card tag \"Mutation\" (kit: badge.gold)",
+"ref": "UI58-3_m1",
+"box": [
+181.7,
+291.1,
+259.7,
+309.0
+],
+"ref_stats": {
+"mean": [
+19,
+14,
+9
+],
+"sd": 8.3,
+"rim_top": 4,
+"rim_bot": 6,
+"H": 39,
+"profile": "0:d9ba78 0.5:fff29f 1:ead58a 1.5:3b2804 2:100100 2.5:130d04 3:18140a 3.5:19150b 4:201b0f 4.5:1c180e"
+},
+"kit": "badge.gold",
+"kit_stats": {
+"mean": [
+223,
+140,
+15
+],
+"sd": 5.6,
+"rim_top": 6,
+"rim_bot": 5,
+"H": 39,
+"profile": "0:9a9794 0.5:afa19e 1:464142 1.5:817351 2:8e5b1c 2.5:c3760a 3:e39214 3.5:e59616 4:e69815 4.5:e79916"
+}
+},
+{
+"label": "Material pill \"Steel\" (kit: badge.iron)",
+"ref": "UI58-3_m1",
+"box": [
+143.9,
+330.7,
+197.0,
+346.0
+],
+"ref_stats": {
+"mean": [
+188,
+179,
+163
+],
+"sd": 10.6,
+"rim_top": 4,
+"rim_bot": 9,
+"H": 33,
+"profile": "0:685b3b 0.5:706e5b 1:f3f2e7 1.5:faf2e7 2:cdc4b7 2.5:c4bbae 3:c6bdb0 3.5:c7beb1 4:c6bdb0"
+},
+"kit": "badge.iron",
+"kit_stats": {
+"mean": [
+40,
+38,
+38
+],
+"sd": 2.1,
+"rim_top": 5,
+"rim_bot": 5,
+"H": 33,
+"profile": "0:958e8d 0.5:b7b1ac 1:4d4c4b 1.5:9b7b44 2:201408 2.5:1d1d1b 3:242321 3.5:262424 4:262425"
+}
+},
+{
+"label": "Card tag \"Evolution\" (gold)",
+"ref": "UI84-3_m2",
+"box": [
+151.3,
+192.8,
+230.6,
+225.1
+],
+"ref_stats": {
+"mean": [
+159,
+107,
+47
+],
+"sd": 52.1,
+"rim_top": 10,
+"rim_bot": 0,
+"H": 70,
+"profile": "0:bd9d48 0.5:ffdc71 1:f6cd60 1.5:fbd675 2:fff5ae 2.5:d29c58 3:c27625 3.5:ffdb8a 4:f7d68d 4.5:916634 5:623902 5.5:d2b260 6:ffdf7f 6.5:cb8727 7:9b5200 7.5:6f3b00 8:532800 8.5:5b2e03"
+},
+"kit": "badge.gold",
+"kit_stats": {
+"mean": [
+221,
+139,
+17
+],
+"sd": 4.9,
+"rim_top": 15,
+"rim_bot": 14,
+"H": 70,
+"profile": "0:181a1a 0.5:1a1c1c 1:a8a098 1.5:d3c7b7 2:d8cabc 2.5:d4c3af 3:b59578 3.5:b69a7a 4:cdab8d 4.5:b28745 5:835638 5.5:a3612a 6:a1600b 6.5:ad790c 7:ce7e0c 7.5:c9790b 8:d4820f 8.5:d88610"
+}
+}
+]

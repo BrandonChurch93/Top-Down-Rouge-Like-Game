@@ -1,0 +1,18 @@
+card box[59, 543, 722, 862] z1
+name box[304, 604, 550, 728] z2
+line box[286, 696, 710, 850] z2
+reroll box[96, 861, 440, 1003] z2
+nochoice box[78, 965, 465, 1046] z2
+scratch/mt_ipad_UI58-2m4_card_0.png (1339, 811)
+scratch/mt_ipad_UI58-2m4_card_1.png (866, 630)
+continue box[469, 934, 979, 1071] z2
+cardlines box[518, 641, 930, 856] z2
+scratch/mt_ipad_UI59-2m4_continue_0.png (1112, 888)
+banner box[347, 114, 1058, 293] z2
+cardname box[286, 506, 648, 618] z2
+cardlines box[206, 585, 728, 856] z2
+notnow box[481, 861, 942, 991] z2
+scratch/mt_ipad_UI84-2m2_banner_0.png (1514, 766)
+scratch/mt_ipad_UI84-2m2_banner_1.png (1136, 986)
+viewvictory box[108, 347, 673, 514] z2
+scratch/mt_ipad_UI68-2m4_viewvictory_0.png (1222, 426)

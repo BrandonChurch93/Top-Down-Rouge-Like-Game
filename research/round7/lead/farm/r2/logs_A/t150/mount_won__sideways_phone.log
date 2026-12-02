@@ -1,0 +1,27 @@
+4 layout file(s) in layouts/mount_won/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  giant_boar_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 7 notes, 5.1 s
+   NOTE  note of the layout: scene: land painting LA1: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_giant_boar: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  gryphon_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 7 notes, 4.65 s
+   NOTE  note of the layout: scene: land painting LA8: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_gryphon: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  white_hart_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 6 notes, 4.67 s
+   NOTE  note of the layout: scene: land painting LA7: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_ninth: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  longest_name_sideways_phone_t150  2556x1179 px  1 controls, 3 texts, 8 checks, 6 notes, 4.71 s
+   NOTE  note of the layout: scene: land painting LA6: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_wingless_drake: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 115 pt long at this height and this use needs 241 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 289 by 155 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 21 s

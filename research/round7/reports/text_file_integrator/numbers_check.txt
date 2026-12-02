@@ -1,0 +1,45 @@
+numbers_check: 43 edits
+A01  LR356  (RULINGS-6.md lines 62 to 62, integrate2/LEAD-ANSWERS.md lines 40 to 63): 12 different numbers in new; 9 stand in old, 3 more in the ruling, 0 left over
+A02  LR355  (RULINGS-6.md lines 61 to 61, integrate2/LEAD-ANSWERS.md lines 40 to 63): 8 different numbers in new; 4 stand in old, 4 more in the ruling, 0 left over
+A03  LR374  (RULINGS-6.md lines 86 to 86, integrate2/LEAD-ANSWERS.md lines 40 to 63): 4 different numbers in new; 4 stand in old, 0 more in the ruling, 0 left over
+A04  LR390  (RULINGS-6.md lines 125 to 125): 6 different numbers in new; 3 stand in old, 3 more in the ruling, 0 left over
+A05  LR409  (RULINGS-6.md lines 148 to 148, integrate2/NEW-SMALL-RULINGS.md lines 1 to 3, integrate2/NEW-SMALL-RULINGS.md lines 13 to 16): 7 different numbers in new; 3 stand in old, 4 more in the ruling, 0 left over
+A06  LR460 (5)  (RULINGS-7.md lines 11 to 11, integrate2/LEAD-ANSWERS.md lines 40 to 63): 6 different numbers in new; 5 stand in old, 1 more in the ruling, 0 left over
+A07  LR418  (RULINGS-6.md lines 160 to 160): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+A08  LR441  (RULINGS-6.md lines 192 to 192): 4 different numbers in new; 3 stand in old, 1 more in the ruling, 0 left over
+A09  LR399  (RULINGS-6.md lines 137 to 137): 5 different numbers in new; 3 stand in old, 2 more in the ruling, 0 left over
+A10  LR396  (RULINGS-6.md lines 134 to 134, RULINGS-7.md lines 7 to 7): 5 different numbers in new; 3 stand in old, 2 more in the ruling, 0 left over
+A11  LR349 (5)  (RULINGS-6.md lines 52 to 52, integrate2/LEAD-ANSWERS.md lines 40 to 63): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+B01  LR349 (5)  (RULINGS-6.md lines 52 to 52, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B02  LR355  (RULINGS-6.md lines 61 to 61): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B03  LR358  (RULINGS-6.md lines 64 to 64): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B04  LR374  (RULINGS-6.md lines 86 to 86): 2 different numbers in new; 0 stand in old, 2 more in the ruling, 0 left over
+B05  LR408  (RULINGS-6.md lines 147 to 147, RULINGS-6.md lines 108 to 108): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B06  LR349 (4)  (RULINGS-6.md lines 52 to 52): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B07  LR349 (5)  (RULINGS-6.md lines 52 to 52, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B08  LR359  (RULINGS-6.md lines 65 to 65, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B09  LR418  (RULINGS-6.md lines 160 to 160, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B10  LR409  (RULINGS-6.md lines 148 to 148, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B11  LR390  (RULINGS-6.md lines 125 to 125, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B12  LR404  (RULINGS-6.md lines 143 to 143, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B13  LR400  (RULINGS-6.md lines 138 to 138, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B14  LR409  (RULINGS-6.md lines 148 to 148, integrate2/LEAD-ANSWERS.md lines 40 to 63): 2 different numbers in new; 0 stand in old, 2 more in the ruling, 0 left over
+B15  LR457  (RULINGS-6.md lines 211 to 211, integrate2/LEAD-ANSWERS.md lines 40 to 63): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+B16  LR456  (RULINGS-6.md lines 210 to 210, integrate2/LEAD-ANSWERS.md lines 64 to 72): 0 different numbers in new; 0 stand in old, 0 more in the ruling, 0 left over
+C01  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+C02  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 17 different numbers in new; 17 stand in old, 0 more in the ruling, 0 left over
+C03  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+C04  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 17 different numbers in new; 17 stand in old, 0 more in the ruling, 0 left over
+C05  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 4 different numbers in new; 4 stand in old, 0 more in the ruling, 0 left over
+C06  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 19 different numbers in new; 19 stand in old, 0 more in the ruling, 0 left over
+C07  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+C08  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 19 different numbers in new; 19 stand in old, 0 more in the ruling, 0 left over
+C09  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+C10  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 17 different numbers in new; 17 stand in old, 0 more in the ruling, 0 left over
+C11  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 2 different numbers in new; 2 stand in old, 0 more in the ruling, 0 left over
+C12  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 17 different numbers in new; 17 stand in old, 0 more in the ruling, 0 left over
+C13  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 3 different numbers in new; 3 stand in old, 0 more in the ruling, 0 left over
+C14  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 19 different numbers in new; 19 stand in old, 0 more in the ruling, 0 left over
+C15  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 2 different numbers in new; 2 stand in old, 0 more in the ruling, 0 left over
+C16  LR474 (1)  (g23/RULING-PART8.md lines 36 to 48): 19 different numbers in new; 19 stand in old, 0 more in the ruling, 0 left over
+Left over in all: 0. Nothing to explain.

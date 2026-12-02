@@ -1,0 +1,28 @@
+writer	time_MT	module md5s	note
+world_map	7:33 PM	screens/world_map.py f4a917619044a19949d7c907e9ab41d1	count on stamp 22: 0 MISS at three sizes; hairline cure of 7:09 PM in the module
+hud	7:35 PM	dk/hud.py c3d29f99b118908fa65e4a1278c2bc73; screens/hud.py cc4887c3663e7513f06a8ec58c1a854c
+lessons	7:38 PM	found_banner.py eeb4e6f5737eeca24f983666dea57254; land_rules.py 49630dc480d6ab6e5f976b9e2ccda5a3; teach_captions.py 149e71175ea0e3d81276d5bfef7a6513
+results	7:39 PM	victory.py 26ecc520d12f64af43c65183c805c314; defeat.py ce2fb3925270724c75c9c906fd8ee5aa; revive_prompt.py 1c2cc4f73bd4c0fb7fcafd6540bca41a; post_revive.py 6fa87446be1fea296075a4d7f8697bea
+chest	7:40 PM	screens/chest.py 34bf901b21e5cf340bcf61cff95b3af0
+land_view	7:40 PM	screens/land_view.py def08f00300a1f8a568743ed5b61ed71
+saves	7:41 PM	import_save 2bc47026e9b61014ab7843234d86ae5b; remap_keys d4725f7a261c3f1800300b91cabd293d; delete_save 5fef301269363952bc3929b6b1a8dfbc; save_notices 4d18e44a59335b3b47669969349bc59d
+ending	7:43 PM	campaign_ending.py 429f5e24483e6e9515253ad1a14ff4dc; credits.py cd03a595a34ed8e433a965ed9da37717; kit_swatch.py f05a59d5c0b76e541021abdeaf802c8a; app_icon.py 9474ed9ce9e2015d2a7dc52aad9e3e1b
+loadout	7:45 PM	screens/loadout.py a48705294bb932f9dd9f1b6322762256; screens/outfitter.py cbd1aabe89acc19e82cd77065ea38ff3
+upgrades	7:45 PM	screens/upgrades.py 283f1a027dffa27f563e4efda62ed1db; screens/refund_confirm.py 416da79c33aea244b0d244675f8459bf
+stable	7:45 PM	stable.py 4d16c54de7b77ad604466a7d9ef2ad5a; mount_won.py 81d19c6fa4e9eeabb97a0e48a6aba386
+settings	7:45 PM	screens/settings.py d77cde13d159612352b36352bb1f92b0
+saves (again)	7:45 PM	remap_keys c48e64f8bb7769e189cc672fb94d9420 (others as before)
+packs	7:48 PM	screens/packs.py c6911bc2c3ce1478798ed94d55ffda38; screens/pack_page.py 6a3d2bd7c72e81adf1f802bfe72fae01
+title	7:48 PM	title.py bcc60c78add68ed9ae58f16f942805fa; main_menu.py 8721504185554a535b633b7c7e36cfc7; resume_panel.py 1c15b0d04186b8e8b056b1c7c942df9f; abandon_confirm.py 00e72cc135f33828cf680695f0978f10; _title_parts.py 07ff4772e3df42004661f92fc77ba7fe
+stable (again)	7:49 PM	stable.py 8ba7b64d5a95a31f94c76dc7f5bc790a; mount_won.py 81d19c6fa4e9eeabb97a0e48a6aba386
+boss	7:49 PM	screens/boss_bar.py b3c6bafbc1da65e23113225e4b9062b6; screens/boss_warning.py accc128039abf7d013a27ce896230999
+land_view (again)	7:50 PM	screens/land_view.py de3365eb644ba618f18d9de7e97a68bd
+codex	7:51 PM	screens/_codex.py eb0e6faf586f4bf9483b8099974c5c0b; codex_armoury.py e3845a3027f014d5d249d77c2de82ff2; codex_bestiary.py 49decc6d3671bd6c7bce3d7e2203472f; codex_achievements.py a222eb4caa3bf23025d021d03c1f25b9
+evolve	7:53 PM	screens/evolution.py 2785e3a4e9815fe21e3147acb3c68652; screens/fusion.py e35a511c2dd2495d92b623308c2c40bf; screens/evolve_fuse_choice.py bf51fbc6427b60848314388465664cd3	three cures younger than round 1 (PROPOSALS, report follows)
+stable (third)	7:54 PM	stable.py 5b08683239aefe96d7384ae387883c2c; mount_won.py 81d19c6fa4e9eeabb97a0e48a6aba386	a mark asks the tail too
+text_tools	7:52 PM	dk/strings.py 9ca97b7eec113caa3a91b855acbdb982 (MEASURED by me 7:53 PM); dk/measure.py 98aacd93864aba5963f39d04e97c2318	three pack rooms laid; TX6_STYLES text for the three answers
+level_up	7:55 PM	screens/level_up.py 86b30f5d1ea29e6d9992791ba7487575; screens/banish_confirm.py 651b253e8217e14333af11caef4c10f8	Heal proof count over 526 hands still running; new moment hand_risen_heal
+pause	7:56 PM	screens/pause.py 278a70da296eb155c955d7a9bd0e63bb; leave_prompt.py b5e5e7ecd69860a90a101e9ffe07e360; end_run_confirm.py 277035f18b8cd1c20d7258cf6fe6ee60; restart_confirm.py c8c4598288076ffef9109ae5853ea216; controller_lost.py b31680ffd524ca533bbd142ba6672540	1 LOOK (library tabs 15 pt under 18, sideways 150%); slot.hud.final 220 px laid 250 px on phones at 150%; banner under the Pause box too, upright with banner up leaves kills out
+store	7:57 PM	screens/store.py 5b23c2e2629c728904302a2f43a6133f; screens/buy_confirm.py d557c7252c3e486b9ff708721adccba5	Buy count at 125% and 100% still running; turn caps: library w.cap STAND-IN (cap.trigger cannot hold RT), round 3
+loadout (again)	7:58 PM	screens/loadout.py 242aec343c77f8e6647a89e2e2678b1a; screens/outfitter.py 922baeb62a7644b93fd7911218ea6762	in the tree since 7:53 PM; tail and ring room; no look drawn
+boss (again)	7:59 PM	screens/boss_bar.py 37f1afa088541524f613e9210a8febfe; screens/boss_warning.py accc128039abf7d013a27ce896230999	comments only; counted again, no layout changed

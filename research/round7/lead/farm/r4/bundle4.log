@@ -1,0 +1,27 @@
+start 5:48:58 AM epoch 1796215738
+tree done 5:48:58 AM
+kit list made from parts.json: 208 files
+bits 230 kit 208 odd [] 0 missing []
+cache now 807 delta 0
+2c46e67a616e47b3b74dbf709ee8ecc4  dk_tree.tar
+fcc29df5b98e8ba20546f2a59af0a639  dk_tree.tar.part_00
+7957b68f9a1f8459a545364b17260b14  dk_tree.tar.part_01
+34cb1ce9e3af84892c208292ec3f28d4  dk_repo_bits.tar
+32870400 dk_repo_bits.tar
+56412160 dk_tree.tar
+47185920 dk_tree.tar.part_00
+9226240 dk_tree.tar.part_01
+81d9ebdc95243f123d00176288e94449  compose.py
+721147de9707194e7db6055fd7ecc0d3  make.py
+cd95ce620a126574a1780d1ecc5bc826  lay.py
+f63baa0174641fa36d22ab18be06c710  rules.json
+8ada74b6805562dc0dee50dc68a34da3  parts/parts.json
+10f080cfdd97033f5eb3c7c7d18baaab  dk/widgets.py
+dc9c1034570dea68cb40622561c07cd8  dk/strings.py
+934a860806393c29b8ac3b006636653d  dk/measure.py
+07dd23a6a263f718ff87218ea592490c  dk/hud.py
+ca094fc3f7962f129a3a3ac9c85eb809  dk/chrome.py
+5bf4b25b6a820116b1abeac40fbb092c  dk/tabs2.py
+54
+modules 49 totals {'t100': 1296, 't125': 1306, 't150': 1311} not read []
+ALLDONE 5:49:00 AM

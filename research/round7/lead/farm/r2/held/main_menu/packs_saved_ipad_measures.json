@@ -1,0 +1,1785 @@
+{
+ "layout": "packs_saved_ipad",
+ "file": "layouts/main_menu/packs_saved_ipad.json",
+ "screen": "Main menu, packs_saved",
+ "screen_id": "main_menu",
+ "shape": "ipad",
+ "pt": [
+  1024,
+  768
+ ],
+ "px": [
+  2048,
+  1536
+ ],
+ "px_per_pt": 2,
+ "text_scale": 1.0,
+ "design_box": [
+  10,
+  32,
+  1014,
+  743
+ ],
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    2048,
+    1536
+   ],
+   "asked": [
+    2048,
+    1536
+   ],
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "LEVEL SELECT word",
+   "measured": "left 90.1, right 90.4 (content 260.0 wide, on \"LEVEL SELECT\"; the ends' art stops 7.9 and 7.6 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "LEVEL SELECT helper",
+   "measured": "left 124.5, right 124.4 (content 191.7 wide, on \"LEVEL SELECT\"; the ends' art stops 7.9 and 7.6 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "UPGRADES",
+   "measured": "left 98.9, right 98.9 (content 205.0 wide; 402.8 between the ends' art, which stops 26.6 and 26.6 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "door STORE",
+   "measured": "left 2.8, right 2.8 (content 141.0 wide; 146.7 between the ends' art, which stops 9.7 and 9.7 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "door STABLE",
+   "measured": "left 2.8, right 2.8 (content 155.0 wide; 160.7 between the ends' art, which stops 9.7 and 9.7 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "door CODEX",
+   "measured": "left 2.6, right 2.6 (content 146.4 wide; 151.7 between the ends' art, which stops 9.7 and 9.7 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "door PACKS",
+   "measured": "left 2.5, right 2.5 (content 139.7 wide; 144.7 between the ends' art, which stops 9.7 and 9.7 in)",
+   "asked": ">= 0.50 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+   "measured": "16 pt, capitals 10.82 pt (Vollkorn-wght.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "NEW badge",
+   "measured": "4.87 to 1",
+   "asked": ">= 4.5 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 10 to 1014, y 32 to 743 pt; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Settings",
+   "measured": "64.00 x 64.00",
+   "asked": "iconbox: wide 56 or more, high 56 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Resume card",
+   "measured": "456.00 x 316.00",
+   "asked": "row: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "LEVEL SELECT",
+   "measured": "456.00 x 84.00",
+   "asked": "secondary: second2: high 84 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "UPGRADES",
+   "measured": "456.00 x 67.50",
+   "asked": "secondary: high 68 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "door STORE",
+   "measured": "166.00 x 80.00",
+   "asked": "secondary: dock: high 80 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "door STABLE",
+   "measured": "180.00 x 80.00",
+   "asked": "secondary: dock: high 80 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "door CODEX",
+   "measured": "171.00 x 80.00",
+   "asked": "secondary: dock: high 80 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "door PACKS",
+   "measured": "164.00 x 80.00",
+   "asked": "secondary: dock: high 80 or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Settings",
+   "measured": "64.00 x 64.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Resume card",
+   "measured": "456.00 x 315.50",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "LEVEL SELECT",
+   "measured": "456.00 x 84.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "UPGRADES",
+   "measured": "456.00 x 68.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "door STORE",
+   "measured": "166.00 x 80.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "door STABLE",
+   "measured": "180.00 x 80.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "door CODEX",
+   "measured": "171.00 x 80.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "door PACKS",
+   "measured": "164.00 x 80.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": 8.0,
+   "asked": ">= 8",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"rider layer (knight; Greatsword rider owed)\"",
+   "text": "knight_1280.webp is 792 by 543 px; the piece of it shown (792 by 543 px) is drawn 912 by 625 px, 1.15 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "note of the layout",
+   "element": "lettering word",
+   "text": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Settings\"",
+   "text": "button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (44 by 44 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Resume card\"",
+   "text": "panel.gold: an edge run (152 pt across, 208 pt down at this band) is shorter than this use (425 by 284 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "LEVEL SELECT",
+   "text": "STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "note": "note of the layout",
+   "element": "UPGRADES",
+   "text": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"NEW badge\"",
+   "text": "tag.new: its plain run is 42 pt long at this height and this use needs 46 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "door PACKS",
+   "text": "STAND-IN: `icon.settings_tile.letter` stands in for `icon.packs`, a new kit piece asked of the reference chat (P2C-185 (e)); it shows no coin, no chest and no gem."
+  },
+  {
+   "note": "control not at the standard size",
+   "element": "Settings",
+   "text": "iconbox drawn wide 64 (standard 56); high 64 (standard 56)"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"LEVEL SELECT word\"",
+   "text": "icon.castle: drawn 33.46 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 39 px there: factor 1.49"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"wallet\"",
+   "text": "icon.coin: drawn 41.43 by 30 pt; its height is 60 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.43; 2 of its 2 draws on this page are over 1"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"UPGRADES\"",
+   "text": "icon.crossed_swords: drawn 31.07 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.38"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "18 kit parts used, 17 not passed: fault: button.second2 (fault: full straight rail thirds L 3.239 / R 3.024 dE (MEASURED by knight_builder_a, CUT FACTS.json, \"fault-marked witness, not approved\"); cap join: read by eye, not by dE; read blind in JR8 at JR8-016 350 x 74 pt (1050 x 222 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked \"fault\" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); painted on Project Planner's redraw order of Nov 30; not approved by Brandon.); not judged: button.dock, button.iconbox, button.iron, icon.book, icon.castle, icon.coin, icon.crossed_swords, icon.gear, icon.horse.gold, icon.settings_tile.letter, panel.gold, pips.diamond.empty, pips.diamond.filled, plate.wallet, tag.new, well.art"
+  }
+ ],
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "P2C-184 (b), (c), P2C-189 (a), as ruled: this is Main with packs, the second form: a fourth `dock` door, PACKS, after STORE, STABLE and CODEX, which keep their places; the same plate and weight, never gold, never the first focus, no NEW mark. Without packs Main is as its other moments show it. The four doors stand in one row with their icons, 705 wide: wider than the column (456), from the column's left along the page's foot, over the ground under the rider. Why: four `dock` plates with their icons do not hold in the column (the library's count), and a second row of doors would take the Resume card's build slots at Text size 100% (MEASURED without render).",
+  "On this shape and Text size the lettering stands as the word alone: in the form before it the column does not hold. Why: the lettering is the one thing on the page that is not pressed (P2-45's reasoning); no control changes its size, and the rider stands whole. P2C-147 (e): nothing of the crest lies behind a letter."
+ ],
+ "controls": [
+  {
+   "id": "4",
+   "name": "Settings",
+   "role": "iconbox",
+   "box": [
+    936,
+    46,
+    64,
+    64
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    64.0,
+    64.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 56 or more, high 56 or more",
+   "touch": [
+    [
+     936,
+     46,
+     64,
+     64
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5",
+   "name": "Resume card",
+   "role": "row",
+   "box": [
+    24,
+    140,
+    456,
+    315.5
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    456.0,
+    316.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     24,
+     140,
+     456,
+     315.5
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6",
+   "name": "LEVEL SELECT",
+   "role": "secondary",
+   "box": [
+    24,
+    463.5,
+    456,
+    84
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "second2",
+   "drawn": [
+    456.0,
+    84.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "second2: high 84 or more",
+   "touch": [
+    [
+     24,
+     463.5,
+     456,
+     84
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "7",
+   "name": "UPGRADES",
+   "role": "secondary",
+   "box": [
+    24,
+    555.5,
+    456,
+    68
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    456.0,
+    67.5
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 68 or more",
+   "touch": [
+    [
+     24,
+     555.5,
+     456,
+     68
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "8.0",
+   "name": "door STORE",
+   "role": "secondary",
+   "box": [
+    24,
+    649,
+    166,
+    80
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "dock",
+   "drawn": [
+    166.0,
+    80.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "dock: high 80 or more",
+   "touch": [
+    [
+     24,
+     649,
+     166,
+     80
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "9",
+   "name": "door STABLE",
+   "role": "secondary",
+   "box": [
+    198,
+    649,
+    180,
+    80
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "dock",
+   "drawn": [
+    180.0,
+    80.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "dock: high 80 or more",
+   "touch": [
+    [
+     198,
+     649,
+     180,
+     80
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "10",
+   "name": "door CODEX",
+   "role": "secondary",
+   "box": [
+    386,
+    649,
+    171,
+    80
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "dock",
+   "drawn": [
+    171.0,
+    80.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "dock: high 80 or more",
+   "touch": [
+    [
+     386,
+     649,
+     171,
+     80
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "11",
+   "name": "door PACKS",
+   "role": "secondary",
+   "box": [
+    565,
+    649,
+    164,
+    80
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "dock",
+   "drawn": [
+    164.0,
+    80.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "dock: high 80 or more",
+   "touch": [
+    [
+     565,
+     649,
+     164,
+     80
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "Settings",
+   "control": "4",
+   "rect": [
+    936,
+    46,
+    64,
+    64
+   ],
+   "cut": false,
+   "plate": [
+    936,
+    46,
+    64,
+    64
+   ],
+   "nearest": [
+    "Resume card",
+    456
+   ]
+  },
+  {
+   "name": "Resume card",
+   "control": "5",
+   "rect": [
+    24,
+    140,
+    456,
+    315.5
+   ],
+   "cut": false,
+   "plate": [
+    24,
+    140,
+    456,
+    315.5
+   ],
+   "nearest": [
+    "LEVEL SELECT",
+    8.0
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "control": "6",
+   "rect": [
+    24,
+    463.5,
+    456,
+    84
+   ],
+   "cut": false,
+   "plate": [
+    24,
+    463.5,
+    456,
+    84
+   ],
+   "nearest": [
+    "Resume card",
+    8.0
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "control": "7",
+   "rect": [
+    24,
+    555.5,
+    456,
+    68
+   ],
+   "cut": false,
+   "plate": [
+    24,
+    555.5,
+    456,
+    68
+   ],
+   "nearest": [
+    "LEVEL SELECT",
+    8.0
+   ]
+  },
+  {
+   "name": "door STORE",
+   "control": "8.0",
+   "rect": [
+    24,
+    649,
+    166,
+    80
+   ],
+   "cut": false,
+   "plate": [
+    24,
+    649,
+    166,
+    80
+   ],
+   "nearest": [
+    "door STABLE",
+    8
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "control": "9",
+   "rect": [
+    198,
+    649,
+    180,
+    80
+   ],
+   "cut": false,
+   "plate": [
+    198,
+    649,
+    180,
+    80
+   ],
+   "nearest": [
+    "door STORE",
+    8
+   ]
+  },
+  {
+   "name": "door CODEX",
+   "control": "10",
+   "rect": [
+    386,
+    649,
+    171,
+    80
+   ],
+   "cut": false,
+   "plate": [
+    386,
+    649,
+    171,
+    80
+   ],
+   "nearest": [
+    "door STABLE",
+    8
+   ]
+  },
+  {
+   "name": "door PACKS",
+   "control": "11",
+   "rect": [
+    565,
+    649,
+    164,
+    80
+   ],
+   "cut": false,
+   "plate": [
+    565,
+    649,
+    164,
+    80
+   ],
+   "nearest": [
+    "door CODEX",
+    8
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "0.0",
+   "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+   "text": "ART OWED: Title painting",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 16,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.82,
+   "cap_px": 21.6,
+   "box": [
+    649.016,
+    608.406,
+    195.969,
+    19.188
+   ],
+   "room_w": 506,
+   "width": 195.97,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 14.64,
+    "worst": 14.64,
+    "face": "#f4ecd8",
+    "ground": "#2a0e38"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    649.016,
+    608.406,
+    195.969,
+    19.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    649.016,
+    844.984
+   ],
+   "group": [
+    649.016,
+    844.984
+   ]
+  },
+  {
+   "id": "2",
+   "name": "lettering word",
+   "text": "DUSK KNIGHT",
+   "key": "menu.title.logo",
+   "free": false,
+   "style": "title",
+   "pt": 66.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 44.95,
+   "cap_px": 89.9,
+   "box": [
+    280.266,
+    46.094,
+    463.453,
+    79.797
+   ],
+   "room_w": 976,
+   "width": 463.45,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.29,
+    "worst": 10.29,
+    "face": "#fbbe3c",
+    "ground": "#2a0e38"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    280.266,
+    46.094,
+    463.453,
+    79.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    280.266,
+    743.719
+   ],
+   "group": [
+    280.266,
+    743.719
+   ]
+  },
+  {
+   "id": "3",
+   "name": "wallet",
+   "text": "1,997",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 30,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.28,
+   "cap_px": 40.6,
+   "box": [
+    833.125,
+    60,
+    74.672,
+    36
+   ],
+   "room_w": 120.5,
+   "width": 120.09,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.71,
+    "worst": 11.61,
+    "face": "#f6c95a",
+    "ground": "#181410"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    833.125,
+    60,
+    74.672,
+    36
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    833.125,
+    907.797
+   ],
+   "group": [
+    787.703,
+    907.797
+   ]
+  },
+  {
+   "id": "5.1",
+   "name": "Resume card line 1",
+   "text": "RESUME",
+   "key": "menu.title.resume",
+   "free": false,
+   "style": "ink_name",
+   "pt": 40,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 27.04,
+   "cap_px": 54.1,
+   "box": [
+    202,
+    154,
+    166.484,
+    48
+   ],
+   "room_w": 264,
+   "width": 166.48,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 8.02,
+    "worst": 7.64,
+    "face": "#070100",
+    "ground": "#f28501"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    202,
+    154,
+    166.484,
+    48
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    202,
+    368.484
+   ],
+   "group": [
+    202,
+    368.484
+   ]
+  },
+  {
+   "id": "5.2",
+   "name": "Resume card line 2",
+   "text": "Borderland Keep",
+   "key": "menu.resume.land",
+   "free": false,
+   "style": "ink_name",
+   "pt": 26,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 17.58,
+   "cap_px": 35.2,
+   "box": [
+    202,
+    202.156,
+    207.672,
+    31.188
+   ],
+   "room_w": 264,
+   "width": 207.67,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 7.99,
+    "worst": 7.64,
+    "face": "#070100",
+    "ground": "#f28501"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    202,
+    202.156,
+    207.672,
+    31.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    202,
+    409.672
+   ],
+   "group": [
+    202,
+    409.672
+   ]
+  },
+  {
+   "id": "5.3",
+   "name": "Resume card line 3",
+   "text": "Level 4",
+   "key": "menu.resume.level",
+   "free": false,
+   "style": "ink_name",
+   "pt": 26,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 17.58,
+   "cap_px": 35.2,
+   "box": [
+    202,
+    233.656,
+    84.375,
+    31.188
+   ],
+   "room_w": 264,
+   "width": 84.38,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 7.99,
+    "worst": 7.64,
+    "face": "#070100",
+    "ground": "#f18501"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    202,
+    233.656,
+    84.375,
+    31.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    202,
+    286.375
+   ],
+   "group": [
+    202,
+    286.375
+   ]
+  },
+  {
+   "id": "5.4",
+   "name": "Resume card line 4",
+   "text": "Saved\u00a0time 04:30",
+   "key": "menu.resume.clock",
+   "free": false,
+   "style": "ink_name",
+   "pt": 26,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 17.58,
+   "cap_px": 35.2,
+   "box": [
+    202,
+    265.156,
+    203.094,
+    31.188
+   ],
+   "room_w": 264,
+   "width": 203.09,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 7.99,
+    "worst": 7.67,
+    "face": "#070100",
+    "ground": "#f18501"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    202,
+    265.156,
+    203.094,
+    31.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    202,
+    405.094
+   ],
+   "group": [
+    202,
+    405.094
+   ]
+  },
+  {
+   "id": "6.0",
+   "name": "LEVEL SELECT word",
+   "text": "LEVEL SELECT",
+   "key": "menu.main.level_select",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 30,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.28,
+   "cap_px": 40.6,
+   "box": [
+    163.453,
+    478,
+    218.531,
+    36
+   ],
+   "room_w": 456,
+   "width": 259.98,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.61,
+    "worst": 10.19,
+    "face": "#f0e3c1",
+    "ground": "#2f2e2d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    163.453,
+    478,
+    218.531,
+    36
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    163.453,
+    381.984
+   ],
+   "group": [
+    122,
+    381.984
+   ]
+  },
+  {
+   "id": "6.1",
+   "name": "LEVEL SELECT helper",
+   "text": "Borderland Keep \u2022 Level 4",
+   "key": "menu.main.land_line",
+   "free": false,
+   "style": "small",
+   "pt": 16,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.82,
+   "cap_px": 21.6,
+   "box": [
+    156.422,
+    514.156,
+    191.656,
+    19.188
+   ],
+   "room_w": 432.5,
+   "width": 191.66,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 12.0,
+    "worst": 11.67,
+    "face": "#f4ecd8",
+    "ground": "#2c2b2a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    156.422,
+    514.156,
+    191.656,
+    19.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    156.422,
+    348.078
+   ],
+   "group": [
+    156.422,
+    348.078
+   ]
+  },
+  {
+   "id": "7",
+   "name": "UPGRADES",
+   "text": "UPGRADES",
+   "key": "menu.main.upgrades",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 30,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.28,
+   "cap_px": 40.6,
+   "box": [
+    188.578,
+    571.5,
+    165.906,
+    36
+   ],
+   "room_w": 440,
+   "width": 204.97,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "UPGRADES",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.7,
+    "worst": 10.96,
+    "face": "#f0e2c0",
+    "ground": "#292622"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    188.578,
+    571.5,
+    165.906,
+    36
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    188.578,
+    354.484
+   ],
+   "group": [
+    149.516,
+    354.484
+   ]
+  },
+  {
+   "id": "8.0",
+   "name": "door STORE",
+   "text": "STORE",
+   "key": "menu.main.store",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 37.9,
+   "box": [
+    83.844,
+    672.203,
+    93.641,
+    33.594
+   ],
+   "room_w": 150,
+   "width": 140.98,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "door STORE",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.61,
+    "worst": 13.33,
+    "face": "#f1e3c2",
+    "ground": "#1d1a18"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    83.844,
+    672.203,
+    93.641,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    83.844,
+    177.484
+   ],
+   "group": [
+    36.5,
+    177.484
+   ]
+  },
+  {
+   "id": "8.1",
+   "name": "NEW badge",
+   "text": "NEW",
+   "key": "menu.main.new",
+   "free": false,
+   "style": "ink_tag",
+   "pt": 16,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.82,
+   "cap_px": 21.6,
+   "box": [
+    127.625,
+    639.406,
+    38.734,
+    19.188
+   ],
+   "room_w": 70,
+   "width": 38.73,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 4.87,
+    "worst": 4.83,
+    "face": "#4a3018",
+    "ground": "#d99725"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    127.625,
+    639.406,
+    38.734,
+    19.188
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    127.625,
+    166.359
+   ],
+   "group": [
+    127.625,
+    166.359
+   ]
+  },
+  {
+   "id": "9",
+   "name": "door STABLE",
+   "text": "STABLE",
+   "key": "menu.main.stable",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 37.9,
+   "box": [
+    257.922,
+    672.203,
+    107.563,
+    33.594
+   ],
+   "room_w": 164,
+   "width": 154.98,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "door STABLE",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.51,
+    "worst": 13.23,
+    "face": "#f0e2c1",
+    "ground": "#1c1a18"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    257.922,
+    672.203,
+    107.563,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    257.922,
+    365.484
+   ],
+   "group": [
+    210.5,
+    365.484
+   ]
+  },
+  {
+   "id": "10",
+   "name": "door CODEX",
+   "text": "CODEX",
+   "key": "menu.main.codex",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 37.9,
+   "box": [
+    445.547,
+    672.203,
+    99.141,
+    33.594
+   ],
+   "room_w": 155,
+   "width": 146.39,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "door CODEX",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.58,
+    "worst": 13.32,
+    "face": "#f0e3c2",
+    "ground": "#1c1a18"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    445.547,
+    672.203,
+    99.141,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    445.547,
+    544.688
+   ],
+   "group": [
+    398.297,
+    544.688
+   ]
+  },
+  {
+   "id": "11",
+   "name": "door PACKS",
+   "text": "PACKS",
+   "key": "menu.main.packs",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 28,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.93,
+   "cap_px": 37.9,
+   "box": [
+    624.875,
+    672.203,
+    91.969,
+    33.594
+   ],
+   "room_w": 148,
+   "width": 139.69,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "door PACKS",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.51,
+    "worst": 13.24,
+    "face": "#f0e2c1",
+    "ground": "#1c1a17"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    624.875,
+    672.203,
+    91.969,
+    33.594
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    624.875,
+    716.844
+   ],
+   "group": [
+    577.156,
+    716.844
+   ]
+  }
+ ],
+ "scrollbars": [],
+ "parts_used": [
+  "button.dock",
+  "button.iconbox",
+  "button.iron",
+  "button.second2",
+  "icon.book",
+  "icon.castle",
+  "icon.coin",
+  "icon.crossed_swords",
+  "icon.gear",
+  "icon.horse.gold",
+  "icon.settings_tile.letter",
+  "panel.gold",
+  "pips.diamond.empty",
+  "pips.diamond.filled",
+  "plate.wallet",
+  "slot",
+  "tag.new",
+  "well.art"
+ ],
+ "placeholders_used": [],
+ "parts": [
+  {
+   "id": "button.dock",
+   "status": "not judged",
+   "uses": 4,
+   "narrowest": [
+    164.0,
+    80.0
+   ],
+   "widest": [
+    180.0,
+    80.0
+   ]
+  },
+  {
+   "id": "button.iconbox",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    64.0,
+    64.0
+   ],
+   "widest": [
+    64.0,
+    64.0
+   ]
+  },
+  {
+   "id": "button.iron",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    456.0,
+    68.0
+   ],
+   "widest": [
+    456.0,
+    68.0
+   ]
+  },
+  {
+   "id": "button.second2",
+   "status": "fault",
+   "fault": "fault: full straight rail thirds L 3.239 / R 3.024 dE (MEASURED by knight_builder_a, CUT FACTS.json, \"fault-marked witness, not approved\"); cap join: read by eye, not by dE; read blind in JR8 at JR8-016 350 x 74 pt (1050 x 222 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked \"fault\" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+   "uses": 1,
+   "narrowest": [
+    456.0,
+    84.0
+   ],
+   "widest": [
+    456.0,
+    84.0
+   ]
+  },
+  {
+   "id": "icon.book",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.castle",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.coin",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.crossed_swords",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.gear",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.horse.gold",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.settings_tile.letter",
+   "status": "not judged"
+  },
+  {
+   "id": "panel.gold",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    456.0,
+    315.5
+   ],
+   "widest": [
+    456.0,
+    315.5
+   ]
+  },
+  {
+   "id": "pips.diamond.empty",
+   "status": "not judged",
+   "uses": 33,
+   "narrowest": [
+    16.0,
+    16.0
+   ],
+   "widest": [
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "id": "pips.diamond.filled",
+   "status": "not judged",
+   "uses": 17,
+   "narrowest": [
+    16.0,
+    16.0
+   ],
+   "widest": [
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "id": "plate.wallet",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    160.5,
+    52.0
+   ],
+   "widest": [
+    160.5,
+    52.0
+   ]
+  },
+  {
+   "id": "slot",
+   "status": "passed",
+   "uses": 12,
+   "narrowest": [
+    64.5,
+    64.5
+   ],
+   "widest": [
+    64.5,
+    64.5
+   ]
+  },
+  {
+   "id": "tag.new",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    70.0,
+    24.0
+   ],
+   "widest": [
+    70.0,
+    24.0
+   ]
+  },
+  {
+   "id": "well.art",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    110.5,
+    106.0
+   ],
+   "widest": [
+    110.5,
+    106.0
+   ]
+  }
+ ],
+ "stretched": [
+  {
+   "id": "icon.castle",
+   "factor": 1.487,
+   "drawn": [
+    33.46,
+    29.0
+   ],
+   "axis": "height",
+   "drawn_px": 58.0,
+   "source_px": 39.0,
+   "element": "element \"LEVEL SELECT word\"",
+   "draws": 1,
+   "over": 1
+  },
+  {
+   "id": "icon.coin",
+   "factor": 1.429,
+   "drawn": [
+    41.43,
+    30.0
+   ],
+   "axis": "height",
+   "drawn_px": 60.0,
+   "source_px": 42.0,
+   "element": "element \"wallet\"",
+   "draws": 2,
+   "over": 2
+  },
+  {
+   "id": "icon.crossed_swords",
+   "factor": 1.381,
+   "drawn": [
+    31.07,
+    29.0
+   ],
+   "axis": "height",
+   "drawn_px": 58.0,
+   "source_px": 42.0,
+   "element": "element \"UPGRADES\"",
+   "draws": 1,
+   "over": 1
+  }
+ ],
+ "parts_not_passed": [
+  "button.dock",
+  "button.iconbox",
+  "button.iron",
+  "button.second2",
+  "icon.book",
+  "icon.castle",
+  "icon.coin",
+  "icon.crossed_swords",
+  "icon.gear",
+  "icon.horse.gold",
+  "icon.settings_tile.letter",
+  "panel.gold",
+  "pips.diamond.empty",
+  "pips.diamond.filled",
+  "plate.wallet",
+  "tag.new",
+  "well.art"
+ ],
+ "tab_rows": [],
+ "stand_ins_used": [],
+ "picture": "packs_saved_ipad.webp",
+ "seconds": 3.72
+}

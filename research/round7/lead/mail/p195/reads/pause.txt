@@ -1,0 +1,11 @@
+From /root/pause_layout_writer, received Wed Dec 2, 2026, 2:15 AM MST (word for word)
+
+round 3 read. All 137 pictures read by me, 1:57 to 2:12 AM MT, sheets and full-size crops. Paths under `dk_compose/out/`.
+
+Faults by sight:
+1. `leave_prompt/leave_prompt_computer.webp`, `leave_save_failed_computer.webp`: the prompt's foot covers the upper half of the word LEAVE. The library's rule finds no room (`OPENER CUT`): the word starts 48.5 px left of the panel, the banner's place holds the top. Your word. I recommend the panel 880 px wide (783 now) and 25 px lower: by my sum, not built, the word is covered whole.
+2. Lines cut near half at a list's foot, which (aa) lets stand: `pause/pause_build_upright_phone.webp` (`Evolves Greatsword or`), `pause_stats_computer_t125.webp` (`Rerolls left`), `pause_stats_sideways_phone_t150.webp` (`1.00×` halved beside a whole `Area`), `pause_focus_tab_ipad_t150.webp` (between `Damage` and `dealt`). Not mine by hand. Your word whether half stands.
+
+Cured for round 4, MEASURED by me 2:13 to 2:14 AM MT (15 runs without render, exit 0, lint PASS): `under=` on the three prompts, `opener=` LEAVE and RESTART. Six `leave_prompt` layouts move and cover LEAVE whole (iPad 125% and 150%, computer 150%). Three single looks seen; round 3's files are back in `out/`. End run passes no opener: say if LEAVE.
+
+Round 2's cures and 23B's heads hold. Tabs untouched.

@@ -1,0 +1,16 @@
+From /root/text_tools_builder, received 7:45 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Text tools builder, 7:45 AM MT, Wed Dec 2 (clock read). Rulings 1 to 5 are in; table and md run again. MEASURED by me, closed pair, no drawing.
+
+Ugly first:
+- Ruling 4, one thing more. The list does hold the prompt's own body: `buy prompt line 1` 6 and `buy prompt line 2` 1, all upright phone at 125% or 150%. That is the writer's seven. The other 10 of `buy_confirm` are ground texts (`preview words 2` 5, `detail note` 5). The key alone could not tell them apart, so the table has a 16th column, `element`.
+- Your 17 of 26 strings: my count is 25 strings.
+- 127 of the 407 need a line more than the element has (126 one, 1 two: `menu.save.import_newer`). UNKNOWN whether the plate holds it.
+
+Counts: `sentence` 407 (134 | 126 | 147), 355 layouts, 46 strings; 291 in view, 24 out of view, 92 longest only. `one word` 0 lines. Left the list: 207 three-word texts, 21 lore lines. The 36 task lines stay (16 in view).
+
+`NO-BREAK.md` part 0.8 holds rulings 1 to 3 in points 16 and 17.
+
+md5: `NO-BREAK.md` 6c5c09f8288d70f378f57509dad76877; `SENTENCES-r4.tsv` ddb2db9b0a7288786bee33f6bc569960; `SENTENCES-r4.md` c01fd64e5675c2c9c14dce77239c1406; `close/edits.json` 6bbd798142ed2a4d101fc67a70d9da88; text file with the 182 edits 256d7a5409a707a2dfd2489c883fea21.
+
+Lead's note, 7:49 AM MT: the four md5s of his folder match the disk (MEASURED by me). My figure `17 of 26 strings` in the 7:41 mail had no count I can show: withdrawn. Counted by me on his list (`/tmp/text_tools_builder/r4/c6.json`, `t3`, 25 strings): the pairing gives the better line in 16, the other break in 7 (the first two words are one name), 2 stand even.

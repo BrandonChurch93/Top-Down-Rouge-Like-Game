@@ -1,0 +1,12 @@
+PLAN.md: 4 edits applied, 0 already in place; lines 831 before, 834 after
+game-plan/BALANCE.md: 1 edits applied, 0 already in place; lines 1344 before, 1344 after
+game-plan/GAME-PLAN-catalogue.md: 1 edits applied, 0 already in place; lines 566 before, 566 after
+game-plan/GAME-PLAN-exact-rules.md: 5 edits applied, 0 already in place; lines 276 before, 276 after
+game-plan/GAME-PLAN-settings.md: 1 edits applied, 0 already in place; lines 373 before, 375 after
+game-plan/GAME-PLAN-systems.md: 5 edits applied, 0 already in place; lines 765 before, 766 after
+game-plan/GAME-PLAN-text.md: 1 edits applied, 0 already in place; lines 1179 before, 1179 after
+game-plan/LEAD-RULINGS.md: 2 edits applied, 0 already in place; lines 672 before, 672 after
+game-plan/README.md: 3 edits applied, 0 already in place; lines 197 before, 198 after
+game-plan/SCREENS-run.md: 1 edits applied, 0 already in place; lines 1464 before, 1466 after
+game-plan/SPINE.md: 1 edits applied, 0 already in place; lines 189 before, 189 after
+OK: 25 edits over 11 files

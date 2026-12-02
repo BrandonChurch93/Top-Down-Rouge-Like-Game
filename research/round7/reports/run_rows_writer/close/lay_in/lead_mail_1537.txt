@@ -1,0 +1,21 @@
+Lead, 3:37 PM MT (clock read). Your report of 3:26 PM and the tenth build's READING are read. Your eight points are answered in P2C-177 (/home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-177.md); read it whole. One more build, the eleventh. What it lays, each ruling read whole in /home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/:
+
+LR515
+1. P2C-172, whole (a light's reach: ring 7 pt, gold glow 10 pt; bleed marks ground and the one box of a light; pin in the lint). It settles your point 1: the last sentence of P2C-161 (b) and the sentence of P2C-170 (d) both read as P2C-172 (d) says.
+2. P2C-177 (b): the base of every share, said once in (d); "of the window" beside 44.3% reads "of the window less its insets". The four figures of the whole window (39.9, 65.7, 48.2, 60.5) are MEASURED by me at 3:37 PM MT by running the mock maker's own script (window_mock_maker/bestfit_p2c141.py): 39.938, 65.673, 48.170, 60.491.
+3. P2C-177 (c): 749.71 named once beside 750 by 832 pt.
+4. P2C-177 (d) with P2C-175: one sentence at P2C-170 (a) in (l): its last sentence is amended, the Upgrades' three single purchases wear the landed pieces icon.single.winged_heart, icon.single.card_pair and icon.single.chest, and the three stand-ins end.
+5. P2C-177 (f): the summary takes P2C-172 and stays within 1,500 characters.
+
+LR513
+6. P2C-177 (g): line 153, the passage with words left out becomes two quoted passages of his, each exact, checked against lead/integrate3/BRANDON-STORES-WORDS.md.
+7. P2C-174 (a) and (e) and P2C-176 (b) and (e), one or two sentences where the row speaks of how the store plan cites: quotation marks hold Brandon's words alone; a page's own words stand in code marks, in a span of two backticks where they hold a code mark; Google's two sentences on the transfer page stand whole (the refund is for an original account that is closed).
+
+LR432
+8. P2C-177 (e): your note stays, the only one on that row, and gains "and LR506 (P2C-163 (c))".
+
+For all your rows: P2C-174 (a). Quotation marks are for Brandon's own words alone, each exact, no words left out inside the marks. Do not clean other strings by hand: the assembler's pass turns them to code marks. Only make sure every string your rows give as his is his, letter for letter.
+
+Your points 5 to 9 of the READING (whose letters, both loose-file rulings kept, the word to you kept, the path of my picture, the tool's folder named once): all accepted as you did them.
+
+Then check exit 0, and one report: ugly parts first, the three character counts, the summary's count.

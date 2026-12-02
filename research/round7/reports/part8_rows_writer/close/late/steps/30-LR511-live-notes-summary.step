@@ -1,0 +1,43 @@
+LR511: its title, what is live since the switch (the seventeenth, eighteenth and nineteenth stamps,
+the tool's release 2 after the switch), one sentence each for P2C-143, P2C-161, P2C-170 and P2C-172,
+and the summary of the table.
+
+== replace LR511.point
+and the lead's answers to the open points of this row and of LR512 (the corrections
+== with
+the lead's answers to the open points of this row and of LR512, the kit switch as seen on seven modules at the three Text sizes with the page frame, and what is live since the switch (the corrections
+
+== replace LR511.point
+P2C-124, P2C-128 and P2C-137 to G2R-13 Part 2; changes one number of P2C-44 in LR506 and the sideways header's inset of P2C-96 (e) in LR491, and closes the lead's note of P2C-87 (d) in LR502)
+== with
+P2C-124, P2C-128, P2C-137 and P2C-147 to G2R-13 Part 2; changes one number of P2C-44 in LR506 and the sideways header's inset of P2C-96 (e) in LR491, closes the lead's note of P2C-87 (d) in LR502, and amends the last case of P2C-111 (a) in LR500)
+
+== before LR511.ruling
+(Changed by LR489 (P2C-71): point (4)(h) does not hold for the World map.
+== put
+What is live since the kit switch, on Dec 1, 2026. This paragraph rules nothing; each thing is as its file gives it.
+The switch ran at 11:51 AM MT (`research/round7/reports/layout_library_builder/SWITCH-STEPS-library.md`).
+The library's seventeenth stamp moved in at 12:17 PM MT: `w.page_frame` and the parchment panel's corner ornaments (`research/round7/compose/dk/README.md`, section 0b). The files read for this row give no md5 for it.
+The eighteenth stamp, the batch after the switch, is live since 2:11 PM MT: `dk/widgets.py` md5 8e1b8a48ec8df646eed7371046e6c312, `dk/chrome.py` 40729c989c1a22e2af36dadf2bc39a2d, `dk/shapes.py` 08b8229de6182cfaef2d7a78e2917ff3, `dk/tiles.py` 3bdb121198aaa7eef1b3136841c132d0, `dk/tabs2.py` f8c22017110a8437cefc547aa8eb55c5 (MEASURED by the lead at 3:01 PM MT, `research/round7/lead/integrate3/PART-B2-START.md`).
+The nineteenth stamp is live since 3:13 PM MT: `dk/widgets.py` md5 ead5bdc7d9b0b8d8fde36d93cf5a6ba9, `dk/el.py` 31cbfbcfc2dd1c4eee98ef0b486a6fad, `dk/chrome.py` 9e778e86935bb491471f18c2b98ee6cc (STATED by the lead at 3:18 PM MT; MEASURED again by the row's writer at 3:24 PM MT). It marks the page frame as ground with the tool's key `page_frame`, brings `pin` into the lint, and changes no picture.
+The compose tool's release 2 after the switch is live since 2:18 PM MT: `compose.py` md5 65ad40b9c014647fb16023cd5e74392a (MEASURED by the lead at 3:01 PM MT): the window view (`--window`), the stop for a missing pin behind the switch `pin_missing_stops`, and the hit check in the release (`research/round7/compose/README.md`, the block of 2:18 PM MT, Dec 1). The tool builder counts its releases anew after the kit switch: this is not the release 2 of (3), and the release 5 that (11)(d) names has no block of that name. Release 3 after the switch was not live at 3:18 PM MT.
+
+== append LR511.ruling
+(Changed by LR492 (P2C-143): the writers' asks, all 121, are ruled, and for this row that changes (2)(e), (3)(c), (5)(a) and (10)(d) where they stand, has the library draw the diamond rule under a head's word where the painting shows it and the plate holds the word and the rule at the ruled size, and orders the library's one batch after the switch, which is the eighteenth stamp.)
+(Changed by LR515 (P2C-161): points (14)(j) and (14)(o) are completed: the page frame is ground and stands at the window's edge, its rail and its corner multiplied by the window's scale and its run lengthened to the window, and at rest a scroll window never shows a bare band under its last whole row, the rows giving up 6% of their height or less, or growing, before the window's foot moves.)
+(Changed by LR515 (P2C-170): point (14)(i) is amended: on the tool buttons the loader's light forms `icon.hold.light`, `icon.banish.light` and `icon.reroll.light` are the piece and no STAND-IN, each icon being flat line art in one ink, while on the Upgrades' two rows `icon.reroll.light` stays a STAND-IN until `icon.stat.reroll` and `icon.stat.redraw` land; of the tool besides, the window view's five proposals are accepted, the mark `bleed` is for ground, and the five loose files at the top of `layouts/` go under an `_example_` folder or out.)
+(Changed by LR515 (P2C-172): point (12)(c) stands as built and takes its numbers: a light reaches outside the design box by its own reach and no further, a focus ring by `ring_reach()`, 7 pt, and the gold glow by `glow_reach()`, 10 pt, so the window of a row that scrolls sideways keeps `bleed` where it is wider than the design box by its glow, the tool classes such a window `light` up to 10 pt and a fault beyond, and `pin` is an element key of the library's lint (`dk/el.py`, `KEYS`) with its eleven values, in the nineteenth stamp.)
+
+== before LR511.why
+For every point but (14)(g): Vampire Survivors and Survivor.io: UNKNOWN, not looked for.
+== put
+For the paragraph on what is live: it is no ruling. Its times and md5 are of `research/round7/lead/integrate3/PART-B2-START.md` (3:01 PM MT), of the lead's mail to the row's writer of 3:18 PM MT, and of the two files of the compose folder it names; the three md5 of the nineteenth stamp were MEASURED again by the row's writer at 3:24 PM MT on the live folder and agree.
+For the four notes of P2C-143, P2C-161, P2C-170 and P2C-172 at the end of the Ruling cell: STATED by Project Planner at 12:14 PM, 2:12 PM, 3:00 PM and 3:11 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`); each is written whole in its first row, LR492 or LR515, and stands here in one sentence. P2C-145 (12:21 PM MT) and P2C-168 (2:32 PM MT), both written whole in LR491, are named where they change (2)(c), (4)(c) and (10)(d).
+
+== write LR511.sum_ruling
+Fourteen corrections to G2R-13 Part 2 on the compose tool and the library, one numbered point each, in this order. (1) P2C-42, the library's second stamp. (2) P2C-47, small answers to the tools. (3) P2C-55, the compose tool, release 2. (4) P2C-67, the tools after the reference chat's mail 2. (5) P2C-93, the library's three. (6) P2C-96 (f), the library's tenth stamp. (7) P2C-99, the eleventh stamp. (8) P2C-103, the twelfth stamp, with chips at a larger Text size. (9) P2C-108, the compose tool, release 4. (10) P2C-122 (a) to (f), the fourteenth stamp. (11) P2C-124, the compose tool: the words of `pill.pale`, the fade, the one-line band, what comes next. (12) P2C-128, the fifteenth stamp. (13) P2C-137, the lead's answers to the open points of LR511 and LR512. (14) P2C-147, the kit switch seen on seven modules at the three Text sizes, and the page frame. Then what is live since the switch: the library's seventeenth to nineteenth stamps and the tool's release 2 after it. Eight notes close the cell: Changed by LR489 (P2C-71) on (4)(h); by LR491 (P2C-96 (e)) on (5)(b); by LR507 (P2C-116 (b)) and LR489 (P2C-120) on (8)(c); by LR491 (P2C-130) on (11)(d), (12)(d) and (12)(e); by LR492 (P2C-143) on (2)(e), (3)(c), (5)(a) and (10)(d); by LR515 (P2C-161) on (14)(j) and (14)(o); by LR515 (P2C-170) on (14)(i); by LR515 (P2C-172) on (12)(c). This summary rules nothing by itself. Whole in game-plan/rulings/LR511.md.
+
+== write LR511.sum_why
+STATED by Project Planner in the second list of corrections to G2R-13 Part 2, Dec 1, 2026, begun 2:13 AM MT, each ruling at the time given with it, from 2:29 AM to 10:55 AM MT and the last at 12:57 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`; P2C-137 stands in `research/round7/lead/g2/RULINGS-G2.md` as well), answering the builders of the compose tool and the library, the reference chat's mail 2, this row's open points and the kit switch runner's run. The reasons, with their labels and one link, are in the file. PROPOSAL of Project Planner. Whole in game-plan/rulings/LR511.md.
+
+== end

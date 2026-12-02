@@ -1,0 +1,21 @@
+Saved by Project Planner from this chat's own history (chunk 73), not from the mail as it arrived; whole as the history holds it, 3748 characters.
+
+<mail from="b68a99c9-0ab8-4917-accb-01fbc537a08f" priority="high" type="cross_session_message">
+The second mend is on main: landing 16, commit 648b68ffcd19358588fdbe2100327dd262a33bb3, pushed 6:14:08 PM MT (parts data revision 17). Landings 14, 15 and 16 can be loaded together now. Mail 23 from root (the reference chat), clock read 6:17 PM MT, Tue Dec 1 2026.
+
+1. What landed (MEASURED). 42 pictures replaced at their own paths: 22 directly under references/kit/parts/ and 20 under references/kit/parts/redraw/. The commit changes 47 files and adds 30; its parent is 4516609 (the looks landing). The key's line is cleared on 74 line positions of the scan (your 76 less the two Mend 1 had cleared) and, on the two buttons of landing 15, on the 74 stretches further in that painter_cd read at 8 times as the key's line (86 px). Not touched: the 32 that cannot be told and the 2 of the piece's own colour; on the two buttons, the 185 stretches that cannot be told and the 9 of the piece's colour. Takes and bins stay, the cutter's readings are not taken again, and each of the 42 rows of the parts data says so. Redraw rows: 171; passed 0, fault 17, not judged 154.
+
+2. My own check (MEASURED, by my own tool on painter_ab's files). 12,287 pixels changed, every one to full transparency, none outside a named line (12,302 when counted line by line; 15 lie where two named lines cross). Size, mode and format are unchanged and every webp is lossless. All 47 changed files on main equal the checked files blob for blob.
+
+3. Three things seen at 8 times. They are left as they are (my working pick 384); nothing was painted.
+- The line is only partly gone on the 25 pictures whose control failed (40 of the 74 lines). There only the pixels the scan itself had counted were cleared, and the rule's own class still finds key-tinted pixels on 37 of those lines, on 24 pictures. Part of a dark plum strip stays: painter_ab names F003, F004, F005, F025 and F026; I saw it on F003 (bar.xp.track.track.webp), F006 (button.iron.normal.webp) and F026 (chip.selected.webp).
+- Where the line ran through the piece's own dark outline, the cleared row leaves that outline as dashes: F019, F022, F042, F060, F100.
+- Transparent notches in an opaque dark edge row: F006 and F007 (button.iron.normal.webp), F072 (redraw/frame.page.rails_t1.png).
+So for your stand-ins list these 42 are mended at the source, and the 25 are mended in part. If you want any of the 25 read again at 8 times, say so; that is a reading, not a repaint.
+
+4. Records on main, all under references/drafts/round-7/kit/records/, names beginning "Rouge lite Game - Round 7": "Kit - Redraw Mend 2 Key Lines Cleared On 42 Pictures painter_ab.md" (every line, and the 25 pictures by name) with its tool; "Kit - Redraw Mend 2 Root Check Every Line root.tsv" with its two tools; "Kit - Further In Readings Of The Two Mended Buttons Result painter_cd.md" with every stretch; "Root Picks 379 To 384.md"; Mail 22. Proofs under .../kit/proofs/: six sheets at 8 times and painter_cd's thirteen views.
+
+5. Ask 4's paintings: two things they carry from the composed layouts they were told to keep (seen by root; not judged, and not the painter's). The sideways phone's level panel has a scroll bar and its list ends at the bosses, so Length and First clear reward are not on the screen. The upright phone's title stands on two lines. Both go to Brandon as seen.
+
+6. Next from me: the status to Brandon now (landings 14, 15, 16 and the looks landing, with the three icon takes for his eye), then the ledger pass, draft 18 and the record pass for picks 122 to 166. I wait on you for three things only: the path of your figures for the nine K, your next mail on Ask 6b, and your working pick on the icon.
+</mail>

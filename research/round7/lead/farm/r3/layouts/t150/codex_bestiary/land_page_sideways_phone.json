@@ -1,0 +1,1259 @@
+{
+ "screen": "Codex: Bestiary, land_page",
+ "screen_id": "codex_bestiary",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    59.0,
+    12.0,
+    147.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    65.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "screen title",
+   "box": [
+    123.0,
+    26.0,
+    72.0,
+    24.0
+   ],
+   "style": "title",
+   "size": 20.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    216.0,
+    12.0,
+    432.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      125.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 3, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 23.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      133.0,
+      0.0,
+      121.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      262.5,
+      0.0,
+      169.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    658.0,
+    20.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "land chips",
+   "clip": "x",
+   "box": [
+    49.0,
+    72.0,
+    744.0,
+    48.0
+   ],
+   "content_w": 2000.0,
+   "children": [
+    {
+     "name": "chip All lands",
+     "box": [
+      10.0,
+      4.0,
+      134.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "text_key": "menu.codex.filter_all"
+    },
+    {
+     "name": "chip Borderland Keep",
+     "box": [
+      152.0,
+      4.0,
+      236.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA1"
+    },
+    {
+     "name": "chip Blackwood Weald",
+     "box": [
+      396.0,
+      4.0,
+      242.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "selected",
+     "style": "tab_selected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA2"
+    },
+    {
+     "name": "chip Blighted Mire",
+     "box": [
+      646.0,
+      4.0,
+      198.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA3"
+    },
+    {
+     "name": "chip Scorched Wastes",
+     "box": [
+      852.0,
+      4.0,
+      229.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA4"
+    },
+    {
+     "name": "chip Frostpeak Pass",
+     "box": [
+      1089.0,
+      4.0,
+      210.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA5"
+    },
+    {
+     "name": "chip Ashen Citadel",
+     "box": [
+      1307.0,
+      4.0,
+      198.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA6"
+    },
+    {
+     "name": "chip Gloaming Glade",
+     "box": [
+      1513.0,
+      4.0,
+      226.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA7"
+    },
+    {
+     "name": "chip Highdawn Terrace",
+     "box": [
+      1747.0,
+      4.0,
+      253.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA8"
+    }
+   ],
+   "bleed": true,
+   "fade": [
+    0.0,
+    24.0
+   ]
+  },
+  {
+   "name": "grid panel",
+   "box": [
+    59.0,
+    144.5,
+    734.0,
+    224.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "bodies",
+   "clip": "y",
+   "box": [
+    78.0,
+    163.5,
+    696.0,
+    186.5
+   ],
+   "content_h": 1173.5,
+   "children": [
+    {
+     "name": "tile Blackwood Weald painting",
+     "box": [
+      7.0,
+      11.0,
+      116.0,
+      111.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Blackwood Weald painting picture",
+       "box": [
+        6.5,
+        6.5,
+        103.0,
+        98.0
+       ],
+       "picture": "art/cache/LA2.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "land name word",
+     "box": [
+      224.0,
+      12.5,
+      364.0,
+      34.0
+     ],
+     "style": "title",
+     "size": 34.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BLACKWOOD WEALD"
+     }
+    },
+    {
+     "name": "land rule heading rule 1",
+     "box": [
+      237.0,
+      67.5,
+      92.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "land rule heading",
+     "box": [
+      337.5,
+      51.5,
+      137.0,
+      33.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.codex.rule_heading"
+    },
+    {
+     "name": "land rule heading rule 2",
+     "box": [
+      482.5,
+      67.5,
+      92.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "land rule name",
+     "box": [
+      133.0,
+      84.5,
+      546.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "lines": 2,
+     "text_key": "menu.codex.rule_la2"
+    },
+    {
+     "name": "land rule words",
+     "box": [
+      133.0,
+      117.5,
+      546.0,
+      58.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 6,
+     "text_key": "run.hud.land_rule_la2"
+    },
+    {
+     "name": "tile Briar Thrall",
+     "box": [
+      7.0,
+      196.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Briar Thrall picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_briar_thrall.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Briar Thrall name",
+       "box": [
+        7.5,
+        89.5,
+        147.0,
+        58.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la2_briar_thrall"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_dire_wolf",
+     "box": [
+      177.0,
+      196.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_dire_wolf picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_dire_wolf padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_barkskin_treant",
+     "box": [
+      347.0,
+      196.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_barkskin_treant picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_barkskin_treant padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile Thorn Archer",
+     "box": [
+      517.0,
+      196.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Thorn Archer picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_thorn_archer.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Thorn Archer name",
+       "box": [
+        7.5,
+        89.5,
+        147.0,
+        58.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la2_thorn_archer"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_spore_puff",
+     "box": [
+      7.0,
+      359.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_spore_puff picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_spore_puff.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_spore_puff padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile Bramble Pod",
+     "box": [
+      177.0,
+      359.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Bramble Pod picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_bramble_pod.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Bramble Pod name",
+       "box": [
+        7.5,
+        89.5,
+        147.0,
+        58.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la2_bramble_pod"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_coven_hexer",
+     "box": [
+      347.0,
+      359.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_coven_hexer picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_coven_hexer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_coven_hexer padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_night_owlkin",
+     "box": [
+      517.0,
+      359.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_night_owlkin picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_night_owlkin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_night_owlkin padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_root_creeper",
+     "box": [
+      7.0,
+      522.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_root_creeper picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_root_creeper.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_root_creeper padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_relic_stag",
+     "box": [
+      177.0,
+      522.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_relic_stag picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_relic_stag.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_relic_stag padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_alpha_dire_wolf",
+     "box": [
+      347.0,
+      522.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_alpha_dire_wolf picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_alpha_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_alpha_dire_wolf padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_elder_briar_witch",
+     "box": [
+      517.0,
+      522.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_elder_briar_witch picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_elder_briar_witch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_elder_briar_witch padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_briar_thrall",
+     "box": [
+      7.0,
+      685.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_briar_thrall picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_giant_briar_thrall.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_briar_thrall padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_dire_wolf",
+     "box": [
+      177.0,
+      685.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_dire_wolf picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_giant_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_dire_wolf padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_barkskin_treant",
+     "box": [
+      347.0,
+      685.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_barkskin_treant picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_giant_barkskin_treant.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_barkskin_treant padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_hollow_sentinel",
+     "box": [
+      517.0,
+      685.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_hollow_sentinel picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_hollow_sentinel.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_hollow_sentinel padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_briar_huntmistress",
+     "box": [
+      7.0,
+      848.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_briar_huntmistress picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_briar_huntmistress.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_briar_huntmistress padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_rotcap_sporemother",
+     "box": [
+      177.0,
+      848.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_rotcap_sporemother picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_rotcap_sporemother.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_rotcap_sporemother padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_hollowmoon_owl",
+     "box": [
+      347.0,
+      848.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_hollowmoon_owl picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_hollowmoon_owl.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_hollowmoon_owl padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_wolfmother_thane",
+     "box": [
+      517.0,
+      848.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_wolfmother_thane picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_wolfmother_thane.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_wolfmother_thane padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_reliquary_hart",
+     "box": [
+      7.0,
+      1011.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_reliquary_hart picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_reliquary_hart.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_reliquary_hart padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_the_horned_warden",
+     "box": [
+      177.0,
+      1011.5,
+      162.0,
+      155.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_the_horned_warden picture",
+       "box": [
+        7.5,
+        7.5,
+        147.0,
+        78.0
+       ],
+       "picture": "art/cache/enemy_la2_the_horned_warden.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_the_horned_warden padlock",
+       "box": [
+        67.0,
+        57.5,
+        28.0,
+        28.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 28.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "box": [
+    593.0,
+    128.0,
+    181.0,
+    33.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.codex.bestiary_count",
+   "vars": {
+    "met": "–",
+    "met_total": "176"
+   }
+  }
+ ]
+}

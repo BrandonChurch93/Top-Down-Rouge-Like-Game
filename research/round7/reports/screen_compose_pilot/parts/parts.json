@@ -1,0 +1,455 @@
+{
+ "panel_frame": {
+  "file": "panel_frame.png",
+  "size": [
+   220,
+   552
+  ],
+  "slice": {
+   "left": 76,
+   "top": 76,
+   "right": 76,
+   "bottom": 76
+  },
+  "source": "up",
+  "source_box": [
+   48,
+   276,
+   803,
+   1796
+  ],
+  "painted_height_px": 1520,
+  "chamfer": 0,
+  "clean": "mostly clean: corners and a 30 px band of each edge from letter-free spots; centre is a mirrored tile of a 55 x 85 px blank spot left of the title; PATCH: the inner part of the two bottom corners (button corners) floored over",
+  "note": "top edge strip is only 34 px wide (the laurels cover the rest)"
+ },
+ "btn_gold": {
+  "file": "btn_gold.png",
+  "size": [
+   210,
+   107
+  ],
+  "slice": {
+   "left": 40,
+   "top": 16,
+   "right": 40,
+   "bottom": 16
+  },
+  "source": "kit",
+  "source_box": [
+   157,
+   361,
+   650,
+   468
+  ],
+  "painted_height_px": 107,
+  "chamfer": 27,
+  "clean": "clean: both end caps with rivets, centre from the 65 px strip between the left rivet and the B of Begin Run",
+  "note": "from the kit sheet UI17-1 (Begin Run)"
+ },
+ "btn_iron": {
+  "file": "btn_iron.png",
+  "size": [
+   138,
+   106
+  ],
+  "slice": {
+   "left": 32,
+   "top": 16,
+   "right": 32,
+   "bottom": 16
+  },
+  "source": "up",
+  "source_box": [
+   436,
+   1651,
+   776,
+   1757
+  ],
+  "painted_height_px": 106,
+  "chamfer": 23,
+  "clean": "clean: end caps, centre from the 37 px strip between the door icon and the L of LEAVE",
+  "note": "from the upright Pause LEAVE button; no rivets on this plate"
+ },
+ "tab_selected": {
+  "file": "tab_selected.png",
+  "size": [
+   166,
+   77
+  ],
+  "slice": {
+   "left": 30,
+   "top": 12,
+   "right": 36,
+   "bottom": 12
+  },
+  "source": "up",
+  "source_box": [
+   106,
+   660,
+   426,
+   737
+  ],
+  "painted_height_px": 77,
+  "chamfer": 14,
+  "clean": "clean: end caps with rivets, centre from the strip between the rivet and the B of BUILD; painted glow not kept",
+  "note": ""
+ },
+ "tab_unselected": {
+  "file": "tab_unselected.png",
+  "size": [
+   160,
+   79
+  ],
+  "slice": {
+   "left": 20,
+   "top": 12,
+   "right": 20,
+   "bottom": 12
+  },
+  "source": "up",
+  "source_box": [
+   440,
+   658,
+   756,
+   737
+  ],
+  "painted_height_px": 79,
+  "chamfer": 13,
+  "clean": "clean: centre from the strip left of STATS",
+  "note": ""
+ },
+ "stat_plate": {
+  "file": "stat_plate.png",
+  "size": [
+   132,
+   115
+  ],
+  "slice": {
+   "left": 34,
+   "top": 14,
+   "right": 34,
+   "bottom": 14
+  },
+  "source": "up",
+  "source_box": [
+   88,
+   513,
+   766,
+   628
+  ],
+  "painted_height_px": 115,
+  "chamfer": 26,
+  "clean": "clean: end caps with rivets, centre from the strip left of Time",
+  "note": ""
+ },
+ "row_plate": {
+  "file": "row_plate.png",
+  "size": [
+   188,
+   228
+  ],
+  "slice": {
+   "left": 14,
+   "top": 14,
+   "right": 14,
+   "bottom": 14
+  },
+  "source": "up",
+  "source_box": [
+   90,
+   764,
+   733,
+   936
+  ],
+  "painted_height_px": 172,
+  "chamfer": 7,
+  "clean": "clean: centre from the blank right end of the Greatsword row",
+  "note": ""
+ },
+ "slot": {
+  "file": "slot.png",
+  "size": [
+   178,
+   168
+  ],
+  "slice": {
+   "left": 14,
+   "top": 14,
+   "right": 14,
+   "bottom": 14
+  },
+  "source": "up",
+  "source_box": [
+   115,
+   783,
+   259,
+   919
+  ],
+  "painted_height_px": 136,
+  "chamfer": 7,
+  "clean": "patched: the sword sits inside the slot, so only a 9 px band of each edge is paint and the middle is the row texture",
+  "note": ""
+ },
+ "pause_box": {
+  "file": "pause_box.png",
+  "size": [
+   112,
+   96
+  ],
+  "slice": {
+   "left": 22,
+   "top": 22,
+   "right": 22,
+   "bottom": 22
+  },
+  "source": "hud",
+  "source_box": [
+   731,
+   50,
+   841,
+   156
+  ],
+  "painted_height_px": 106,
+  "chamfer": 18,
+  "clean": "patched: glyph removed by taking the centre from a blank corner of the box; source is small (110 px) and soft",
+  "note": "from Round 6 UI64-1 m2 HUD, undimmed"
+ },
+ "pause_glyph": {
+  "file": "pause_glyph.png",
+  "size": [
+   54,
+   58
+  ],
+  "slice": null,
+  "source": "hud",
+  "source_box": [
+   762,
+   76,
+   816,
+   134
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_gear": {
+  "file": "icon_gear.png",
+  "size": [
+   67,
+   70
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   470,
+   1545,
+   537,
+   1615
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_restart": {
+  "file": "icon_restart.png",
+  "size": [
+   62,
+   62
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   125,
+   1673,
+   187,
+   1735
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_door": {
+  "file": "icon_door.png",
+  "size": [
+   51,
+   74
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   489,
+   1666,
+   540,
+   1740
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_coin": {
+  "file": "icon_coin.png",
+  "size": [
+   57,
+   49
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   358,
+   563,
+   415,
+   612
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_skull": {
+  "file": "icon_skull.png",
+  "size": [
+   42,
+   49
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   578,
+   563,
+   620,
+   612
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "pip": {
+  "file": "pip.png",
+  "size": [
+   29,
+   30
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   304,
+   838,
+   333,
+   868
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "divider": {
+  "file": "divider.png",
+  "size": [
+   534,
+   40
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   160,
+   462,
+   694,
+   502
+  ],
+  "clean": "cut-out by brightness (dark plate keyed out); edges rough",
+  "note": ""
+ },
+ "icon_play": {
+  "file": "icon_play.png",
+  "size": [
+   71,
+   71
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   122,
+   1545,
+   193,
+   1616
+  ],
+  "clean": "cut-out with a circle mask; a little gold plate shows at the rim"
+ },
+ "icon_weapon1": {
+  "file": "icon_weapon1.png",
+  "size": [
+   128,
+   119
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   123,
+   791,
+   251,
+   910
+  ],
+  "clean": "opaque crop with its dark backing",
+  "note": "weapon picture with the slot floor behind it; the game has these as separate icons already"
+ },
+ "icon_weapon2": {
+  "file": "icon_weapon2.png",
+  "size": [
+   128,
+   118
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   123,
+   976,
+   251,
+   1094
+  ],
+  "clean": "opaque crop with its dark backing",
+  "note": "weapon picture with the slot floor behind it; the game has these as separate icons already"
+ },
+ "icon_weapon3": {
+  "file": "icon_weapon3.png",
+  "size": [
+   128,
+   111
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   123,
+   1160,
+   251,
+   1271
+  ],
+  "clean": "opaque crop with its dark backing",
+  "note": "weapon picture with the slot floor behind it; the game has these as separate icons already"
+ },
+ "icon_weapon4": {
+  "file": "icon_weapon4.png",
+  "size": [
+   128,
+   114
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   123,
+   1337,
+   251,
+   1451
+  ],
+  "clean": "opaque crop with its dark backing",
+  "note": "weapon picture with the slot floor behind it; the game has these as separate icons already"
+ },
+ "crest": {
+  "file": "crest.png",
+  "size": [
+   552,
+   146
+  ],
+  "slice": null,
+  "source": "up",
+  "source_box": [
+   150,
+   226,
+   702,
+   372
+  ],
+  "frame_top_row": 50,
+  "clean": "patched: above the frame the seal is keyed by its red; below it the frame band and panel floor stay under the laurels and fade out at the sides"
+ }
+}

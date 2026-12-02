@@ -1,0 +1,3642 @@
+{
+ "layout": "hand_risen_heal_computer_t150",
+ "file": "layouts/level_up/hand_risen_heal_computer.json",
+ "screen": "Level-up cards, hand_risen_heal",
+ "screen_id": "level_up",
+ "shape": "computer",
+ "pt": [
+  1920,
+  1080
+ ],
+ "px": [
+  1920,
+  1080
+ ],
+ "px_per_pt": 1,
+ "text_scale": 1.5,
+ "design_box": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "touch_checked": false,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1920,
+    1080
+   ],
+   "asked": [
+    1920,
+    1080
+   ],
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool reroll",
+   "measured": "left 103.7, right 166.2 (content 166.9 wide; 436.8 between the ends' art, which stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool reroll cap R",
+   "measured": "left 391.8, right 17.7 (content 27.4 wide, on \"tool reroll\"; the ends' art stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool hold",
+   "measured": "left 118.7, right 181.1 (content 137.0 wide; 436.8 between the ends' art, which stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool hold cap H",
+   "measured": "left 390.3, right 16.2 (content 30.4 wide, on \"tool hold\"; the ends' art stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool banish",
+   "measured": "left 98.3, right 160.7 (content 177.8 wide; 436.8 between the ends' art, which stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool banish cap B",
+   "measured": "left 392.4, right 18.3 (content 26.1 wide, on \"tool banish\"; the ends' art stops 5.5 and 5.1 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool skip word",
+   "measured": "left 129.3, right 191.3 (content 113.4 wide, on \"tool skip\"; the ends' art stops 6.7 and 6.7 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool skip number",
+   "measured": "left 144.6, right 206.6 (content 82.9 wide, on \"tool skip\"; the ends' art stops 6.7 and 6.7 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, px",
+   "element": "tool skip cap S",
+   "measured": "left 393.4, right 18.9 (content 21.8 wide, on \"tool skip\"; the ends' art stops 6.7 and 6.7 in)",
+   "asked": ">= 1.00 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "contrast of text",
+   "element": "health",
+   "measured": "letters #f3e6c7 on their own outline #0c0906: 16.03 to 1; on the nearest tenth of what lies within 2.04 px of the letters: 16.03 to 1",
+   "asked": ">= 3.0 to 1 out to 2.04 px around the letters (an outlined style: its outline is its ground)",
+   "ok": true
+  },
+  {
+   "check": "contrast of text",
+   "element": "level-ups waiting",
+   "measured": "letters #f6c95a on their own outline #0c0906: 12.69 to 1; on the nearest tenth of what lies within 1.56 px of the letters: 12.69 to 1",
+   "asked": ">= 3.0 to 1 out to 1.56 px around the letters (an outlined style: its outline is its ground)",
+   "ok": true
+  },
+  {
+   "check": "contrast of text",
+   "element": "clock",
+   "measured": "letters #f0e3c1 on their own outline #0c0906: 15.55 to 1; on the nearest tenth of what lies within 3.3 px of the letters: 15.55 to 1",
+   "asked": ">= 3.0 to 1 out to 3.3 px around the letters (an outlined style: its outline is its ground)",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "level-ups waiting",
+   "measured": "26 px, capitals 17.58 px (Vollkorn-wght.ttf)",
+   "asked": ">= 26 px and capitals >= 10.5 px",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "Cinder Hatchets kind",
+   "measured": "5.66 to 1",
+   "asked": ">= 3.0 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1920, y 0 to 1080 px; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "Pause",
+   "measured": "76.00 x 76.00",
+   "asked": "pause: wide 76 or more, high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "Pause at its box",
+   "element": "Pause",
+   "measured": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "asked": "x 1825 to 1901, y 61 to 137",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "card Cinder Hatchets",
+   "measured": "595.00 x 650.00",
+   "asked": "row: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "card Knight's Lance",
+   "measured": "594.00 x 650.00",
+   "asked": "row: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "card Heal",
+   "measured": "595.00 x 650.00",
+   "asked": "row: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tool reroll",
+   "measured": "448.00 x 76.00",
+   "asked": "secondary: tool: high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tool hold",
+   "measured": "448.00 x 76.00",
+   "asked": "secondary: tool: high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tool banish",
+   "measured": "447.00 x 76.00",
+   "asked": "secondary: tool: high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "tool skip",
+   "measured": "447.00 x 76.00",
+   "asked": "secondary: tool: high 76 or more",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between controls, px",
+   "element": "screen",
+   "measured": 11.0,
+   "asked": ">= 11",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run laid from its cross-section (G22 way 3)",
+   "element": "element \"experience bar\"",
+   "text": "bar.xp.track: way 3: the run (1806 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35"
+  },
+  {
+   "note": "note of the layout",
+   "element": "title banner crest",
+   "text": "bleed: the head's crest rises over the plate's top edge and goes with the head's block (P2C-170 (b) (2)). The hand is one block over the HUD; the HUD's pieces keep the HUD's own pins (P2C-151 (c))"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"card Cinder Hatchets\"",
+   "text": "card.frame.default: an edge run (847 pt across, 265 pt down at this band) is shorter than this use (524 by 596 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"card Knight's Lance\"",
+   "text": "card.frame.default: an edge run (847 pt across, 265 pt down at this band) is shorter than this use (524 by 596 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "badge Mutation",
+   "text": "STAND-IN: the iron badge for the card's state ribbon, ribbon.card, landed in the kit and held back by the library until its row holds on a card's rim (P2C-131 (a) 6)"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"card Heal\"",
+   "text": "card.frame.default: an edge run (847 pt across, 265 pt down at this band) is shorter than this use (524 by 596 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tool skip\"",
+   "text": "button.small.iron: its plain run is 365 pt long at this height and this use needs 372 pt; the run is mirrored and repeated"
+  },
+  {
+   "note": "outline read as the ground",
+   "element": "health",
+   "text": "letters #f3e6c7 on their own outline #0c0906: 16.03 to 1; on the nearest tenth of what lies within 2.04 px of the letters: 16.03 to 1"
+  },
+  {
+   "note": "outline read as the ground",
+   "element": "level-ups waiting",
+   "text": "letters #f6c95a on their own outline #0c0906: 12.69 to 1; on the nearest tenth of what lies within 1.56 px of the letters: 12.69 to 1"
+  },
+  {
+   "note": "outline read as the ground",
+   "element": "clock",
+   "text": "letters #f0e3c1 on their own outline #0c0906: 15.55 to 1; on the nearest tenth of what lies within 3.3 px of the letters: 15.55 to 1"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "screen",
+   "text": "2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96"
+  },
+  {
+   "note": "controls under a dim layer",
+   "element": "screen",
+   "text": "1 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: Pause"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "34 kit parts used, 31 not passed: fault: pips.star.filled (Alpha path (KG23): body, loose-island and halo rows pass (halo 6 of 10 levels on dark iron, 9 of 10 on parchment); the danger-hue row fails on 572 soft pixels at alpha 1 to 7. Not ruled: whether that row counts a pixel so faint.); not judged: badge.iron, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, button.small.gold, button.small.iron, card.frame.default, header.plate, icon.banish, icon.coin, icon.hold, icon.horseshoe, icon.pause, icon.reroll, icon.skip, panel.crest, pill.dark, pill.dark.plain, pill.pale, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.wax, slot.hud, timer.flourish, well.art; placeholder: icon.boss_skull"
+  }
+ ],
+ "proposals": [
+  "MEASURED at Text size 1.5 on computer: the tools stand in one row; the plates are planned for their widest state and are the same on touch, keys and controller (point 23). On touch the words stand at 31 pt with their icons; with a cap at 31 pt with their icons, planned for the widest cap each can show, one digit of charges and +9,999 XP (N17).",
+  "Skip's number stands in gold under its word, in `small`, as painted. Why: `Skip +9,999 XP` on one line does not hold on a tool of two across.",
+  "A card's marks stand on its picture. Where keys are in hand the quick-pick key cap stands on the picture's upper left corner, inside its frame, at a card cap's own size, on every card, at every Text size, on all four shapes (P2C-156 (c), which amends P2C-104 (c): a number beside a state tag reads as that tag's count). In a pick step the pressed tool's icon stands on the lower right corner (R16 (3); P2C-104 (c), P2C-127 (a)); it is a key cap high, never more than a quarter of the picture, and keeps clear of the cap. No card grows or moves on a press, so a hand settles by its arrival alone (P2C-104 (a)).",
+  "No strip is drawn for this hand, so the HUD's two slot rows stay: they are then the only place the build is seen (P2C-165 (c)).",
+  "A card's tags stand in one row on its rim (P2C-153 (a)). On a held card `Held` stands in the place of `New`; the rank line still reads `New`; no card wears more than three tags (P2C-156 (b)).",
+  "MEASURED at Text size 1.5 on computer: given up in the order of correction 14 (h): the air under the badges at 2 pt, not 8; the build strip (the hand needs 775.5 pt of 777)."
+ ],
+ "controls": [
+  {
+   "id": "1",
+   "name": "Pause",
+   "role": "pause",
+   "box": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "states": [
+    "dimmed"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    76.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 76 or more, high 76 or more",
+   "touch": [
+    [
+     1825,
+     61,
+     76,
+     76
+    ]
+   ],
+   "live": false
+  },
+  {
+   "id": "41",
+   "name": "card Cinder Hatchets",
+   "role": "row",
+   "box": [
+    48,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "states": [
+    "focused"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    595.0,
+    650.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     48,
+     293.5,
+     594.5,
+     650.5
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "42",
+   "name": "card Knight's Lance",
+   "role": "row",
+   "box": [
+    662.5,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    594.0,
+    650.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     662.5,
+     293.5,
+     594.5,
+     650.5
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "43",
+   "name": "card Heal",
+   "role": "row",
+   "box": [
+    1277,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    595.0,
+    650.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     1277,
+     293.5,
+     594.5,
+     650.5
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "44",
+   "name": "tool reroll",
+   "role": "secondary",
+   "box": [
+    48,
+    956,
+    447.5,
+    76
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "tool",
+   "drawn": [
+    448.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "tool: high 76 or more",
+   "touch": [
+    [
+     48,
+     956,
+     447.5,
+     76
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "45",
+   "name": "tool hold",
+   "role": "secondary",
+   "box": [
+    507,
+    956,
+    447.5,
+    76
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "tool",
+   "drawn": [
+    448.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "tool: high 76 or more",
+   "touch": [
+    [
+     507,
+     956,
+     447.5,
+     76
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "46",
+   "name": "tool banish",
+   "role": "secondary",
+   "box": [
+    965.5,
+    956,
+    447.5,
+    76
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "tool",
+   "drawn": [
+    447.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "tool: high 76 or more",
+   "touch": [
+    [
+     965.5,
+     956,
+     447.5,
+     76
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "47",
+   "name": "tool skip",
+   "role": "secondary",
+   "box": [
+    1424.5,
+    956,
+    447.5,
+    76
+   ],
+   "states": [],
+   "cut": 0.0,
+   "kind": "tool",
+   "drawn": [
+    447.0,
+    76.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "tool: high 76 or more",
+   "touch": [
+    [
+     1424.5,
+     956,
+     447.5,
+     76
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "Pause",
+   "control": "1",
+   "rect": [
+    1825,
+    61,
+    76,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    1825,
+    61,
+    76,
+    76
+   ]
+  },
+  {
+   "name": "card Cinder Hatchets",
+   "control": "41",
+   "rect": [
+    48,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "cut": false,
+   "plate": [
+    48,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "nearest": [
+    "tool reroll",
+    12.0
+   ]
+  },
+  {
+   "name": "card Knight's Lance",
+   "control": "42",
+   "rect": [
+    662.5,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "cut": false,
+   "plate": [
+    662.5,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "nearest": [
+    "tool hold",
+    12.0
+   ]
+  },
+  {
+   "name": "card Heal",
+   "control": "43",
+   "rect": [
+    1277,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "cut": false,
+   "plate": [
+    1277,
+    293.5,
+    594.5,
+    650.5
+   ],
+   "nearest": [
+    "tool banish",
+    12.0
+   ]
+  },
+  {
+   "name": "tool reroll",
+   "control": "44",
+   "rect": [
+    48,
+    956,
+    447.5,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    48,
+    956,
+    447.5,
+    76
+   ],
+   "nearest": [
+    "tool hold",
+    11.5
+   ]
+  },
+  {
+   "name": "tool hold",
+   "control": "45",
+   "rect": [
+    507,
+    956,
+    447.5,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    507,
+    956,
+    447.5,
+    76
+   ],
+   "nearest": [
+    "tool banish",
+    11.0
+   ]
+  },
+  {
+   "name": "tool banish",
+   "control": "46",
+   "rect": [
+    965.5,
+    956,
+    447.5,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    965.5,
+    956,
+    447.5,
+    76
+   ],
+   "nearest": [
+    "tool hold",
+    11.0
+   ]
+  },
+  {
+   "name": "tool skip",
+   "control": "47",
+   "rect": [
+    1424.5,
+    956,
+    447.5,
+    76
+   ],
+   "cut": false,
+   "plate": [
+    1424.5,
+    956,
+    447.5,
+    76
+   ],
+   "nearest": [
+    "tool banish",
+    11.5
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "0.30",
+   "name": "damage number 164",
+   "text": "164",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1028.438,
+    127.594,
+    56.109,
+    40.797
+   ],
+   "room_w": 61,
+   "width": 56.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1028.438,
+    127.594,
+    56.109,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1028.438,
+    1084.547
+   ],
+   "group": [
+    1028.438,
+    1084.547
+   ]
+  },
+  {
+   "id": "0.32",
+   "name": "damage number 96",
+   "text": "96",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1285.297,
+    364.594,
+    37.406,
+    40.797
+   ],
+   "room_w": 42,
+   "width": 37.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1285.297,
+    364.594,
+    37.406,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1285.297,
+    1322.703
+   ],
+   "group": [
+    1285.297,
+    1322.703
+   ]
+  },
+  {
+   "id": "5",
+   "name": "health",
+   "text": "79 / 100",
+   "key": "run.hud.health",
+   "free": false,
+   "style": "hud_clock_outline",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    301.922,
+    58.594,
+    120.156,
+    40.797
+   ],
+   "room_w": 218,
+   "width": 120.16,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 16.03,
+    "worst": 16.03,
+    "face": "#f3e6c7",
+    "ground": "#0c0906",
+    "halo": 2.04
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    301.922,
+    58.594,
+    120.156,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    301.922,
+    422.078
+   ],
+   "group": [
+    301.922,
+    422.078
+   ]
+  },
+  {
+   "id": "8",
+   "name": "level",
+   "text": "Level 21",
+   "key": "run.hud.level",
+   "free": false,
+   "style": "small",
+   "pt": 30,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.28,
+   "cap_px": 20.3,
+   "box": [
+    97,
+    61,
+    113.844,
+    36
+   ],
+   "room_w": 114,
+   "width": 113.84,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.85,
+    "worst": 13.7,
+    "face": "#f4ecd8",
+    "ground": "#21201b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    97,
+    61,
+    113.844,
+    36
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    97,
+    210.844
+   ],
+   "group": [
+    97,
+    210.844
+   ]
+  },
+  {
+   "id": "9",
+   "name": "level-ups waiting",
+   "text": "+2",
+   "key": "run.hud.levelups_waiting",
+   "free": false,
+   "style": "hud_count_outline",
+   "pt": 26,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 17.58,
+   "cap_px": 17.6,
+   "box": [
+    41.688,
+    63.406,
+    28.609,
+    31.188
+   ],
+   "room_w": 72,
+   "width": 28.61,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 12.69,
+    "worst": 12.69,
+    "face": "#f6c95a",
+    "ground": "#0c0906",
+    "halo": 1.56
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    41.688,
+    63.406,
+    28.609,
+    31.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    41.688,
+    70.297
+   ],
+   "group": [
+    41.688,
+    70.297
+   ]
+  },
+  {
+   "id": "10",
+   "name": "clock",
+   "text": "07:42",
+   "key": "run.hud.clock",
+   "free": false,
+   "style": "hud_clock_outline",
+   "pt": 55,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 37.18,
+   "cap_px": 37.2,
+   "box": [
+    891.938,
+    46,
+    136.625,
+    66
+   ],
+   "room_w": 146.5,
+   "width": 136.62,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.55,
+    "worst": 15.55,
+    "face": "#f0e3c1",
+    "ground": "#0c0906",
+    "halo": 3.3
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    891.938,
+    46,
+    136.625,
+    66
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    891.938,
+    1028.563
+   ],
+   "group": [
+    891.938,
+    1028.563
+   ]
+  },
+  {
+   "id": "15",
+   "name": "gold",
+   "text": "624",
+   "key": "run.hud.gold",
+   "free": false,
+   "style": "number",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1476,
+    58.594,
+    56.109,
+    40.797
+   ],
+   "room_w": 103.5,
+   "width": 56.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.7,
+    "worst": 15.61,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1476,
+    58.594,
+    56.109,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1476,
+    1532.109
+   ],
+   "group": [
+    1476,
+    1532.109
+   ]
+  },
+  {
+   "id": "18",
+   "name": "kills",
+   "text": "2,504",
+   "key": "run.hud.kills",
+   "free": false,
+   "style": "number",
+   "pt": 34,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 22.98,
+   "cap_px": 23.0,
+   "box": [
+    1684.5,
+    58.594,
+    84.641,
+    40.797
+   ],
+   "room_w": 103.5,
+   "width": 84.64,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.7,
+    "worst": 15.61,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1684.5,
+    58.594,
+    84.641,
+    40.797
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1684.5,
+    1769.141
+   ],
+   "group": [
+    1684.5,
+    1769.141
+   ]
+  },
+  {
+   "id": "38",
+   "name": "title banner word",
+   "text": "LEVEL UP",
+   "key": "run.card.title",
+   "free": false,
+   "style": "title",
+   "pt": 56,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 37.86,
+   "cap_px": 37.9,
+   "box": [
+    737.094,
+    194,
+    265.813,
+    56
+   ],
+   "room_w": 306,
+   "width": 265.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.8,
+    "worst": 10.72,
+    "face": "#fcc241",
+    "ground": "#1a1918"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    737.094,
+    194,
+    265.813,
+    56
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    737.094,
+    1002.906
+   ],
+   "group": [
+    737.094,
+    1002.906
+   ]
+  },
+  {
+   "id": "40",
+   "name": "title banner counter",
+   "text": "1 of 3",
+   "key": "run.card.queue",
+   "free": false,
+   "style": "number",
+   "pt": 49,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 33.12,
+   "cap_px": 33.1,
+   "box": [
+    1067.5,
+    173.094,
+    165,
+    58.797
+   ],
+   "room_w": 165,
+   "width": 165,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 11.82,
+    "worst": 11.15,
+    "face": "#f4ecd8",
+    "ground": "#332b22"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1067.5,
+    173.094,
+    165,
+    58.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1089.594,
+    1210.391
+   ],
+   "group": [
+    1089.594,
+    1210.391
+   ]
+  },
+  {
+   "id": "41.2",
+   "name": "Cinder Hatchets foot 1",
+   "text": "Evolves with Quiver",
+   "key": "run.card.partner_evolve",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    101,
+    775.547,
+    524,
+    42.891
+   ],
+   "room_w": 524,
+   "width": 524,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.69,
+    "worst": 9.86,
+    "face": "#070100",
+    "ground": "#e6b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    101,
+    775.547,
+    524,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    180.094,
+    545.891
+   ],
+   "group": [
+    180.094,
+    545.891
+   ]
+  },
+  {
+   "id": "41.5",
+   "name": "Cinder Hatchets name",
+   "text": "Cinder Hatchets",
+   "key": "cinder_hatchets",
+   "free": false,
+   "style": "ink_name",
+   "pt": 57,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 38.53,
+   "cap_px": 38.5,
+   "box": [
+    185,
+    319,
+    440,
+    57
+   ],
+   "room_w": 440,
+   "width": 440,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.49,
+    "worst": 9.55,
+    "face": "#070100",
+    "ground": "#e5af67"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    185,
+    319,
+    440,
+    57
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    189.609,
+    620.391
+   ],
+   "group": [
+    189.609,
+    620.391
+   ]
+  },
+  {
+   "id": "41.6",
+   "name": "Cinder Hatchets kind",
+   "text": "Fire",
+   "key": "card.element.fire",
+   "free": false,
+   "style": "ink_tag",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    354.5,
+    381.094,
+    101,
+    46.797
+   ],
+   "room_w": 101,
+   "width": 101,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 5.66,
+    "worst": 5.59,
+    "face": "#4a3018",
+    "ground": "#b9b09f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    354.5,
+    381.094,
+    101,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    365.719,
+    444.266
+   ],
+   "group": [
+    365.719,
+    444.266
+   ]
+  },
+  {
+   "id": "41.7",
+   "name": "Cinder Hatchets rank words",
+   "text": "Rank 4 to 5",
+   "key": "run.card.rank_change",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    185,
+    433.047,
+    440,
+    42.891
+   ],
+   "room_w": 440,
+   "width": 440,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.57,
+    "worst": 9.76,
+    "face": "#070100",
+    "ground": "#e6af68"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    185,
+    433.047,
+    440,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    304.453,
+    505.547
+   ],
+   "group": [
+    304.453,
+    505.547
+   ]
+  },
+  {
+   "id": "41.10",
+   "name": "Cinder Hatchets stat 1",
+   "text": "+1 Hatchet",
+   "key": "card.count.cinder_hatchets",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    65.5,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.73,
+    "worst": 9.86,
+    "face": "#070100",
+    "ground": "#e6b16a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    65.5,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    248.5,
+    442
+   ],
+   "group": [
+    248.5,
+    442
+   ]
+  },
+  {
+   "id": "41.11",
+   "name": "Cinder Hatchets stat 2",
+   "text": "Damage +9%",
+   "key": "card.stat.damage",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    65.5,
+    574.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.6,
+    "worst": 9.81,
+    "face": "#070100",
+    "ground": "#e5b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    65.5,
+    574.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    227.906,
+    462.578
+   ],
+   "group": [
+    227.906,
+    462.578
+   ]
+  },
+  {
+   "id": "41.12",
+   "name": "Cinder Hatchets stat 3",
+   "text": "Arc +2 degrees",
+   "key": "card.stat.arc",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    65.5,
+    617.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.64,
+    "worst": 9.89,
+    "face": "#070100",
+    "ground": "#e6b06a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    65.5,
+    617.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    213.141,
+    477.359
+   ],
+   "group": [
+    213.141,
+    477.359
+   ]
+  },
+  {
+   "id": "41.13",
+   "name": "Cinder Hatchets stat 4",
+   "text": "Attack speed -2%",
+   "key": "card.stat.attack_speed_down",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    65.5,
+    660.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.69,
+    "worst": 9.85,
+    "face": "#070100",
+    "ground": "#e6b16a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    65.5,
+    660.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    189.609,
+    500.891
+   ],
+   "group": [
+    189.609,
+    500.891
+   ]
+  },
+  {
+   "id": "41.14",
+   "name": "badge Weapon",
+   "text": "Weapon",
+   "key": "run.card.badge_weapon",
+   "free": false,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    259,
+    270.094,
+    172,
+    46.797
+   ],
+   "room_w": 172,
+   "width": 172,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.66,
+    "worst": 15.57,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    259,
+    270.094,
+    172,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    270.297,
+    419.688
+   ],
+   "group": [
+    270.297,
+    419.688
+   ]
+  },
+  {
+   "id": "41.15",
+   "name": "key cap 1",
+   "text": "1",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    67.5,
+    366.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.44,
+    "worst": 13.05,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    67.5,
+    366.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    82.266,
+    103.719
+   ],
+   "group": [
+    82.266,
+    103.719
+   ]
+  },
+  {
+   "id": "42.2",
+   "name": "Knight's Lance foot 1",
+   "text": "Your mount gains Wings of Light.",
+   "key": "run.card.mutation_line",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    715.5,
+    754.109,
+    524,
+    85.781
+   ],
+   "room_w": 524,
+   "width": 524,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.64,
+    "worst": 9.87,
+    "face": "#070100",
+    "ground": "#e6b06a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    715.5,
+    754.109,
+    524,
+    85.781
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    753.016,
+    1201.984
+   ],
+   "group": [
+    753.016,
+    1201.984
+   ]
+  },
+  {
+   "id": "42.4",
+   "name": "Knight's Lance foot 2",
+   "text": "Evolves with Gilded Spurs",
+   "key": "run.card.partner_evolve",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    715.5,
+    864.547,
+    524,
+    42.891
+   ],
+   "room_w": 524,
+   "width": 524,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.55,
+    "worst": 9.73,
+    "face": "#070100",
+    "ground": "#e5af68"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    715.5,
+    864.547,
+    524,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    739.328,
+    1215.656
+   ],
+   "group": [
+    739.328,
+    1215.656
+   ]
+  },
+  {
+   "id": "42.7",
+   "name": "Knight's Lance name",
+   "text": "Knight's Lance",
+   "key": "knight_lance",
+   "free": false,
+   "style": "ink_name",
+   "pt": 57,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 38.53,
+   "cap_px": 38.5,
+   "box": [
+    799.5,
+    319,
+    440,
+    57
+   ],
+   "room_w": 440,
+   "width": 440,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.51,
+    "worst": 9.62,
+    "face": "#070100",
+    "ground": "#e5af68"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    799.5,
+    319,
+    440,
+    57
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    821.953,
+    1217.031
+   ],
+   "group": [
+    821.953,
+    1217.031
+   ]
+  },
+  {
+   "id": "42.8",
+   "name": "Knight's Lance kind",
+   "text": "Holy",
+   "key": "card.element.holy",
+   "free": false,
+   "style": "ink_tag",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    962,
+    381.094,
+    115,
+    46.797
+   ],
+   "room_w": 115,
+   "width": 115,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 5.66,
+    "worst": 5.58,
+    "face": "#4a3018",
+    "ground": "#b9b09f"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    962,
+    381.094,
+    115,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    973.328,
+    1065.656
+   ],
+   "group": [
+    973.328,
+    1065.656
+   ]
+  },
+  {
+   "id": "42.9",
+   "name": "Knight's Lance rank words",
+   "text": "Rank 2 to 3",
+   "key": "run.card.rank_change",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    799.5,
+    433.047,
+    440,
+    42.891
+   ],
+   "room_w": 440,
+   "width": 440,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.67,
+    "worst": 9.86,
+    "face": "#070100",
+    "ground": "#e6b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    799.5,
+    433.047,
+    440,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    918.953,
+    1120.047
+   ],
+   "group": [
+    918.953,
+    1120.047
+   ]
+  },
+  {
+   "id": "42.12",
+   "name": "Knight's Lance stat 1",
+   "text": "Damage +15%",
+   "key": "card.stat.damage",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    680,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.63,
+    "worst": 9.81,
+    "face": "#070100",
+    "ground": "#e6b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    680,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    831.688,
+    1087.813
+   ],
+   "group": [
+    831.688,
+    1087.813
+   ]
+  },
+  {
+   "id": "42.13",
+   "name": "Knight's Lance stat 2",
+   "text": "Couched damage +13%",
+   "key": "card.stat.couched",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    680,
+    574.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.6,
+    "worst": 9.75,
+    "face": "#070100",
+    "ground": "#e5b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    680,
+    574.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    751.547,
+    1167.938
+   ],
+   "group": [
+    751.547,
+    1167.938
+   ]
+  },
+  {
+   "id": "42.14",
+   "name": "Knight's Lance stat 3",
+   "text": "Attack speed +7%",
+   "key": "card.stat.attack_speed_up",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    680,
+    617.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.57,
+    "worst": 9.74,
+    "face": "#070100",
+    "ground": "#e5b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    680,
+    617.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    801.547,
+    1117.938
+   ],
+   "group": [
+    801.547,
+    1117.938
+   ]
+  },
+  {
+   "id": "42.15",
+   "name": "Knight's Lance stat 4",
+   "text": "Couches 0.2 s sooner",
+   "key": "card.stat.couch_time",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    680,
+    660.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.61,
+    "worst": 9.75,
+    "face": "#070100",
+    "ground": "#e6b069"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    680,
+    660.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    773.234,
+    1146.266
+   ],
+   "group": [
+    773.234,
+    1146.266
+   ]
+  },
+  {
+   "id": "42.16",
+   "name": "Knight's Lance stat 5",
+   "text": "Couched hits now Smite",
+   "key": "card.stat.status_smite_couched",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    680,
+    703.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.73,
+    "worst": 9.96,
+    "face": "#070100",
+    "ground": "#e7b16a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    680,
+    703.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    740.859,
+    1178.625
+   ],
+   "group": [
+    740.859,
+    1178.625
+   ]
+  },
+  {
+   "id": "42.17",
+   "name": "badge Weapon",
+   "text": "Weapon",
+   "key": "run.card.badge_weapon",
+   "free": false,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    751.5,
+    270.094,
+    172,
+    46.797
+   ],
+   "room_w": 172,
+   "width": 172,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.66,
+    "worst": 15.57,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    751.5,
+    270.094,
+    172,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    762.797,
+    912.188
+   ],
+   "group": [
+    762.797,
+    912.188
+   ]
+  },
+  {
+   "id": "42.18",
+   "name": "badge Mutation",
+   "text": "Mutation",
+   "key": "run.card.badge_mutation",
+   "free": false,
+   "style": "badge_gold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    984.078,
+    270.094,
+    171.813,
+    46.797
+   ],
+   "room_w": 239,
+   "width": 214.78,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.9,
+    "worst": 15.78,
+    "face": "#faf13e",
+    "ground": "#13110e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    984.078,
+    270.094,
+    171.813,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    984.078,
+    1155.875
+   ],
+   "group": [
+    941.109,
+    1155.875
+   ]
+  },
+  {
+   "id": "42.19",
+   "name": "key cap 2",
+   "text": "2",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    682,
+    366.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.45,
+    "worst": 13.09,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    682,
+    366.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    696.766,
+    718.219
+   ],
+   "group": [
+    696.766,
+    718.219
+   ]
+  },
+  {
+   "id": "43.2",
+   "name": "Heal name",
+   "text": "Heal",
+   "key": "run.card.fallback_heal_name",
+   "free": false,
+   "style": "ink_name",
+   "pt": 57,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 38.53,
+   "cap_px": 38.5,
+   "box": [
+    1414,
+    385,
+    440,
+    57
+   ],
+   "room_w": 440,
+   "width": 440,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.53,
+    "worst": 9.73,
+    "face": "#070100",
+    "ground": "#e5af68"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1414,
+    385,
+    440,
+    57
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1571.969,
+    1696.016
+   ],
+   "group": [
+    1571.969,
+    1696.016
+   ]
+  },
+  {
+   "id": "43.4",
+   "name": "Heal description",
+   "text": "Restore 10% of your health.",
+   "key": "run.card.fallback_heal_text",
+   "free": false,
+   "style": "ink_text",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1294.5,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "room_w": 559.5,
+   "width": 559.5,
+   "lines_used": 1,
+   "lines_allowed": 4,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.64,
+    "worst": 9.77,
+    "face": "#070100",
+    "ground": "#e6b06a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1294.5,
+    531.047,
+    559.5,
+    42.891
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1322.516,
+    1825.984
+   ],
+   "group": [
+    1322.516,
+    1825.984
+   ]
+  },
+  {
+   "id": "43.5",
+   "name": "badge Supplies",
+   "text": "Supplies",
+   "key": "run.card.fallback_badge",
+   "free": false,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1484,
+    270.094,
+    181,
+    46.797
+   ],
+   "room_w": 181,
+   "width": 181,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.66,
+    "worst": 15.57,
+    "face": "#f4ecd8",
+    "ground": "#1a120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1484,
+    270.094,
+    181,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1495.219,
+    1653.766
+   ],
+   "group": [
+    1495.219,
+    1653.766
+   ]
+  },
+  {
+   "id": "43.6",
+   "name": "key cap 3",
+   "text": "3",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1296.5,
+    366.094,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.38,
+    "worst": 13.08,
+    "face": "#f4ecd8",
+    "ground": "#252221"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1296.5,
+    366.094,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1311.266,
+    1332.719
+   ],
+   "group": [
+    1311.266,
+    1332.719
+   ]
+  },
+  {
+   "id": "44",
+   "name": "tool reroll",
+   "text": "Reroll 2",
+   "key": "run.card.tool_reroll",
+   "free": false,
+   "style": "button_on_gold",
+   "pt": 31,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.96,
+   "cap_px": 21.0,
+   "box": [
+    205.609,
+    975.406,
+    118.594,
+    37.188
+   ],
+   "room_w": 363.5,
+   "width": 166.92,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tool reroll",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.35,
+    "worst": 12.8,
+    "face": "#1d1205",
+    "ground": "#ffd936"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    205.609,
+    975.406,
+    118.594,
+    37.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    205.609,
+    324.203
+   ],
+   "group": [
+    157.281,
+    324.203
+   ]
+  },
+  {
+   "id": "44.0",
+   "name": "tool reroll cap R",
+   "text": "R",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    433.5,
+    970.594,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.46,
+    "worst": 13.1,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    433.5,
+    970.594,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    445.297,
+    472.688
+   ],
+   "group": [
+    445.297,
+    472.688
+   ]
+  },
+  {
+   "id": "45",
+   "name": "tool hold",
+   "text": "Hold 1",
+   "key": "run.card.tool_hold",
+   "free": false,
+   "style": "button_on_gold",
+   "pt": 31,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.96,
+   "cap_px": 21.0,
+   "box": [
+    670.141,
+    975.406,
+    98.125,
+    37.188
+   ],
+   "room_w": 363.5,
+   "width": 137.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tool hold",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.29,
+    "worst": 12.66,
+    "face": "#1f1305",
+    "ground": "#ffda37"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    670.141,
+    975.406,
+    98.125,
+    37.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    670.141,
+    768.266
+   ],
+   "group": [
+    631.234,
+    768.266
+   ]
+  },
+  {
+   "id": "45.0",
+   "name": "tool hold cap H",
+   "text": "H",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    892.5,
+    970.594,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.44,
+    "worst": 13.21,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    892.5,
+    970.594,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    902.797,
+    933.188
+   ],
+   "group": [
+    902.797,
+    933.188
+   ]
+  },
+  {
+   "id": "46",
+   "name": "tool banish",
+   "text": "Banish 1",
+   "key": "run.card.tool_banish",
+   "free": false,
+   "style": "button_on_gold",
+   "pt": 31,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.96,
+   "cap_px": 21.0,
+   "box": [
+    1115.344,
+    975.406,
+    131.813,
+    37.188
+   ],
+   "room_w": 363.5,
+   "width": 177.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tool banish",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 13.35,
+    "worst": 12.8,
+    "face": "#1d1205",
+    "ground": "#ffd934"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1115.344,
+    975.406,
+    131.813,
+    37.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1115.344,
+    1247.156
+   ],
+   "group": [
+    1069.344,
+    1247.156
+   ]
+  },
+  {
+   "id": "46.0",
+   "name": "tool banish cap B",
+   "text": "B",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1351,
+    970.594,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.43,
+    "worst": 13.09,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1351,
+    970.594,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1363.422,
+    1389.563
+   ],
+   "group": [
+    1363.422,
+    1389.563
+   ]
+  },
+  {
+   "id": "47.0",
+   "name": "tool skip word",
+   "text": "Skip",
+   "key": "run.card.tool_skip",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 31,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 20.96,
+   "cap_px": 21.0,
+   "box": [
+    1604.844,
+    959.656,
+    69.078,
+    37.188
+   ],
+   "room_w": 363.5,
+   "width": 113.36,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 12.75,
+    "worst": 12.68,
+    "face": "#efe1be",
+    "ground": "#221e1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1604.844,
+    959.656,
+    69.078,
+    37.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1604.844,
+    1673.922
+   ],
+   "group": [
+    1560.563,
+    1673.922
+   ]
+  },
+  {
+   "id": "47.1",
+   "name": "tool skip number",
+   "text": "+18 XP",
+   "key": "run.card.tool_skip_xp",
+   "free": false,
+   "style": "number_gold",
+   "pt": 26,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 17.58,
+   "cap_px": 17.6,
+   "box": [
+    1575.781,
+    997.156,
+    82.922,
+    31.188
+   ],
+   "room_w": 363.5,
+   "width": 82.92,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.54,
+    "worst": 10.46,
+    "face": "#f6c95a",
+    "ground": "#231e1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1575.781,
+    997.156,
+    82.922,
+    31.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    1575.781,
+    1658.703
+   ],
+   "group": [
+    1575.781,
+    1658.703
+   ]
+  },
+  {
+   "id": "47.2",
+   "name": "tool skip cap S",
+   "text": "S",
+   "key": null,
+   "free": true,
+   "style": "small_bold",
+   "pt": 39,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 26.36,
+   "cap_px": 26.4,
+   "box": [
+    1810,
+    970.594,
+    51,
+    46.797
+   ],
+   "room_w": 51,
+   "width": 51,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.46,
+    "worst": 13.08,
+    "face": "#f4ecd8",
+    "ground": "#252220"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    1810,
+    970.594,
+    51,
+    46.797
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    1824.609,
+    1846.375
+   ],
+   "group": [
+    1824.609,
+    1846.375
+   ]
+  }
+ ],
+ "scrollbars": [],
+ "parts_used": [
+  "badge.iron",
+  "bar.fill.cyan",
+  "bar.fill.red",
+  "bar.health.track",
+  "bar.xp.track",
+  "button.iconbox.pause",
+  "button.small.gold",
+  "button.small.iron",
+  "card.frame.default",
+  "floor.parchment",
+  "frame.ready",
+  "header.plate",
+  "icon.banish",
+  "icon.boss_skull",
+  "icon.coin",
+  "icon.hold",
+  "icon.horseshoe",
+  "icon.pause",
+  "icon.reroll",
+  "icon.skip",
+  "key.square",
+  "panel.crest",
+  "pill.dark",
+  "pill.dark.plain",
+  "pill.pale",
+  "pips.diamond.empty",
+  "pips.diamond.filled",
+  "pips.star.filled",
+  "plate.level",
+  "seal",
+  "seal.star.wax",
+  "slot.hud",
+  "timer.flourish",
+  "well.art"
+ ],
+ "placeholders_used": [
+  "icon.boss_skull"
+ ],
+ "parts": [
+  {
+   "id": "badge.iron",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    239.0,
+    54.0
+   ],
+   "widest": [
+    239.0,
+    54.0
+   ]
+  },
+  {
+   "id": "bar.fill.cyan",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    967.2,
+    16.0
+   ],
+   "widest": [
+    967.2,
+    16.0
+   ]
+  },
+  {
+   "id": "bar.fill.red",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    229.61,
+    37.0
+   ],
+   "widest": [
+    229.61,
+    37.0
+   ]
+  },
+  {
+   "id": "bar.health.track",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    303.0,
+    52.0
+   ],
+   "widest": [
+    303.0,
+    52.0
+   ]
+  },
+  {
+   "id": "bar.xp.track",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    1880.0,
+    27.0
+   ],
+   "widest": [
+    1880.0,
+    27.0
+   ]
+  },
+  {
+   "id": "button.iconbox.pause",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    76.0,
+    76.0
+   ],
+   "widest": [
+    76.0,
+    76.0
+   ]
+  },
+  {
+   "id": "button.small.gold",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    447.5,
+    76.0
+   ],
+   "widest": [
+    447.5,
+    76.0
+   ]
+  },
+  {
+   "id": "button.small.iron",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    447.5,
+    76.0
+   ],
+   "widest": [
+    447.5,
+    76.0
+   ]
+  },
+  {
+   "id": "card.frame.default",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    594.5,
+    650.5
+   ],
+   "widest": [
+    594.5,
+    650.5
+   ]
+  },
+  {
+   "id": "floor.parchment",
+   "status": "passed"
+  },
+  {
+   "id": "frame.ready",
+   "status": "passed",
+   "uses": 3,
+   "narrowest": [
+    78.0,
+    78.0
+   ],
+   "widest": [
+    78.0,
+    78.0
+   ]
+  },
+  {
+   "id": "header.plate",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    364.0,
+    104.5
+   ],
+   "widest": [
+    364.0,
+    104.5
+   ]
+  },
+  {
+   "id": "icon.banish",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.boss_skull",
+   "status": "placeholder",
+   "uses": 1,
+   "narrowest": [
+    39.0,
+    39.0
+   ],
+   "widest": [
+    39.0,
+    39.0
+   ]
+  },
+  {
+   "id": "icon.coin",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    39.0,
+    39.0
+   ],
+   "widest": [
+    39.0,
+    39.0
+   ]
+  },
+  {
+   "id": "icon.hold",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.horseshoe",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.pause",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.reroll",
+   "status": "not judged"
+  },
+  {
+   "id": "icon.skip",
+   "status": "not judged"
+  },
+  {
+   "id": "key.square",
+   "status": "passed",
+   "uses": 7,
+   "narrowest": [
+    51.0,
+    51.0
+   ],
+   "widest": [
+    51.0,
+    51.0
+   ]
+  },
+  {
+   "id": "panel.crest",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    122.5,
+    34.0
+   ],
+   "widest": [
+    122.5,
+    34.0
+   ]
+  },
+  {
+   "id": "pill.dark",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    165.0,
+    59.0
+   ],
+   "widest": [
+    165.0,
+    59.0
+   ]
+  },
+  {
+   "id": "pill.dark.plain",
+   "status": "not judged",
+   "uses": 5,
+   "narrowest": [
+    172.0,
+    54.0
+   ],
+   "widest": [
+    197.5,
+    52.0
+   ]
+  },
+  {
+   "id": "pill.pale",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    101.0,
+    54.0
+   ],
+   "widest": [
+    115.0,
+    54.0
+   ]
+  },
+  {
+   "id": "pips.diamond.empty",
+   "status": "not judged",
+   "uses": 6,
+   "narrowest": [
+    18.0,
+    18.0
+   ],
+   "widest": [
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "id": "pips.diamond.filled",
+   "status": "not judged",
+   "uses": 64,
+   "narrowest": [
+    18.0,
+    18.0
+   ],
+   "widest": [
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "id": "pips.star.filled",
+   "status": "fault",
+   "fault": "Alpha path (KG23): body, loose-island and halo rows pass (halo 6 of 10 levels on dark iron, 9 of 10 on parchment); the danger-hue row fails on 572 soft pixels at alpha 1 to 7. Not ruled: whether that row counts a pixel so faint.",
+   "uses": 3,
+   "narrowest": [
+    27.0,
+    27.0
+   ],
+   "widest": [
+    27.0,
+    27.0
+   ]
+  },
+  {
+   "id": "plate.level",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    176.0,
+    52.0
+   ],
+   "widest": [
+    176.0,
+    52.0
+   ]
+  },
+  {
+   "id": "seal",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    72.0,
+    72.0
+   ],
+   "widest": [
+    78.0,
+    78.0
+   ]
+  },
+  {
+   "id": "seal.star.wax",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    37.5,
+    39.0
+   ],
+   "widest": [
+    37.5,
+    39.0
+   ]
+  },
+  {
+   "id": "slot.hud",
+   "status": "not judged",
+   "uses": 12,
+   "narrowest": [
+    72.0,
+    72.0
+   ],
+   "widest": [
+    72.0,
+    72.0
+   ]
+  },
+  {
+   "id": "timer.flourish",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    55.5,
+    27.5
+   ],
+   "widest": [
+    55.5,
+    27.5
+   ]
+  },
+  {
+   "id": "well.art",
+   "status": "not judged",
+   "uses": 3,
+   "narrowest": [
+    108.5,
+    104.0
+   ],
+   "widest": [
+    108.5,
+    104.0
+   ]
+  }
+ ],
+ "stretched": [],
+ "parts_not_passed": [
+  "badge.iron",
+  "bar.fill.cyan",
+  "bar.fill.red",
+  "bar.health.track",
+  "bar.xp.track",
+  "button.iconbox.pause",
+  "button.small.gold",
+  "button.small.iron",
+  "card.frame.default",
+  "header.plate",
+  "icon.banish",
+  "icon.boss_skull",
+  "icon.coin",
+  "icon.hold",
+  "icon.horseshoe",
+  "icon.pause",
+  "icon.reroll",
+  "icon.skip",
+  "panel.crest",
+  "pill.dark",
+  "pill.dark.plain",
+  "pill.pale",
+  "pips.diamond.empty",
+  "pips.diamond.filled",
+  "pips.star.filled",
+  "plate.level",
+  "seal",
+  "seal.star.wax",
+  "slot.hud",
+  "timer.flourish",
+  "well.art"
+ ],
+ "tab_rows": [],
+ "stand_ins_used": [],
+ "picture": "hand_risen_heal_computer_t150.webp",
+ "seconds": 6.18
+}

@@ -1,0 +1,14 @@
+{
+ "upright_phone": {
+  "drawn": 40.0,
+  "what": "chip All lands, role chip, on codex_bestiary/focus_cell_upright_phone"
+ },
+ "sideways_phone": {
+  "drawn": 40.0,
+  "what": "chip All lands, role chip, on codex_bestiary/focus_cell_sideways_phone"
+ },
+ "ipad": {
+  "drawn": 40.0,
+  "what": "Close, role icon, on resume_panel/boss_note_ipad"
+ }
+}

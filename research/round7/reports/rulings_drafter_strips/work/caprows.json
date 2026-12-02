@@ -1,0 +1,3209 @@
+[
+{
+"line": 16,
+"strip": "AT36-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "`scorpion.spray_tell_s`",
+"keys": [
+"scorpion.spray_tell_s"
+]
+},
+{
+"line": 17,
+"strip": "AT36-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.25",
+"prt": "Strike 0.25 s",
+"src": "card Happens: all eight Bolt lines fire together for 0.25 s",
+"keys": []
+},
+{
+"line": 18,
+"strip": "AT36-1",
+"mom": "m3",
+"phase": "opening (recovery keys held open)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2, recovery keys held open",
+"src": "(Project Planner's rule, LR97) card B2 Stinger Drop recovery is held open and extended by Venom Spray: `scorpion.spray_open_s`",
+"keys": [
+"scorpion.spray_open_s"
+]
+},
+{
+"line": 19,
+"strip": "AT36-1",
+"mom": "m4",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2",
+"src": "`scorpion.spray_open_s`",
+"keys": [
+"scorpion.spray_open_s"
+]
+},
+{
+"line": 20,
+"strip": "AT36-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "card M2 Reflected Pursuit: 0.9 s tell each",
+"keys": []
+},
+{
+"line": 21,
+"strip": "AT36-2",
+"mom": "m2",
+"phase": "strike (interrupt)",
+"sec": "0.25",
+"prt": "Strike 0.25 s, interrupt",
+"src": "(Project Planner's rule, LR97) kit M2 Tracking Burst, Strike: each bolt 0.25 s (`game-plan/ENEMIES-bosses.md`, Card M2)",
+"keys": []
+},
+{
+"line": 22,
+"strip": "AT36-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2",
+"src": "`sunarcher.mirror_open_s`",
+"keys": [
+"sunarcher.mirror_open_s"
+]
+},
+{
+"line": 23,
+"strip": "AT36-2",
+"mom": "m4",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2",
+"src": "`sunarcher.mirror_open_s`",
+"keys": [
+"sunarcher.mirror_open_s"
+]
+},
+{
+"line": 24,
+"strip": "AT36-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "`dungroller.chain_tell_s`",
+"keys": [
+"dungroller.chain_tell_s"
+]
+},
+{
+"line": 25,
+"strip": "AT36-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.15",
+"prt": "Strike 0.15 s",
+"src": "card Happens: the ignited Skitterer bursts (0.15 s, Hit)",
+"keys": []
+},
+{
+"line": 26,
+"strip": "AT36-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2",
+"src": "`dungroller.overturn_open_s`",
+"keys": [
+"dungroller.overturn_open_s"
+]
+},
+{
+"line": 27,
+"strip": "AT36-3",
+"mom": "m4",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2",
+"src": "`dungroller.overturn_open_s`",
+"keys": [
+"dungroller.overturn_open_s"
+]
+},
+{
+"line": 28,
+"strip": "AT37-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.2",
+"prt": "Tell 1.2 s",
+"src": "`greatroc.gust_s`",
+"keys": [
+"greatroc.gust_s"
+]
+},
+{
+"line": 29,
+"strip": "AT37-1",
+"mom": "m2",
+"phase": "strike (interrupt)",
+"sec": "1.2",
+"prt": "Strike 1.2 s, interrupt",
+"src": "(Project Planner's rule, LR97) signature Happens: the stall breaks the downstroke within `greatroc.gust_s` = 1.2 s",
+"keys": [
+"greatroc.gust_s"
+]
+},
+{
+"line": 30,
+"strip": "AT37-1",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2",
+"src": "`greatroc.stall_open_s`",
+"keys": [
+"greatroc.stall_open_s"
+]
+},
+{
+"line": 31,
+"strip": "AT37-1",
+"mom": "m4",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2",
+"src": "`greatroc.stall_open_s`",
+"keys": [
+"greatroc.stall_open_s"
+]
+},
+{
+"line": 32,
+"strip": "AT37-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.6",
+"prt": "Tell 1.6 s",
+"src": "`sandkhan.fork_trail_s`",
+"keys": [
+"sandkhan.fork_trail_s"
+]
+},
+{
+"line": 33,
+"strip": "AT37-2",
+"mom": "m2",
+"phase": "strike (interrupt)",
+"sec": "4.0",
+"prt": "Strike 4.0 s, interrupt",
+"src": "(Project Planner's rule, LR97) signature Happens: an Outrider killed within `sandkhan.fork_window_s` = 4.0 s snaps the tether",
+"keys": [
+"sandkhan.fork_window_s"
+]
+},
+{
+"line": 34,
+"strip": "AT37-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2",
+"src": "`sandkhan.fork_open_s`",
+"keys": [
+"sandkhan.fork_open_s"
+]
+},
+{
+"line": 35,
+"strip": "AT37-2",
+"mom": "m4",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2",
+"src": "`sandkhan.fork_open_s`",
+"keys": [
+"sandkhan.fork_open_s"
+]
+},
+{
+"line": 36,
+"strip": "AT37-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "`goldthief.plunge_tell_s`",
+"keys": [
+"goldthief.plunge_tell_s"
+]
+},
+{
+"line": 37,
+"strip": "AT37-3",
+"mom": "m2",
+"phase": "strike (interrupt)",
+"sec": "1.0",
+"prt": "Strike 1.0 s, interrupt",
+"src": "(Project Planner's rule, LR97) signature Happens: the pit collapses if reached before the 1.0 s dig ends (`goldthief.plunge_tell_s`)",
+"keys": [
+"goldthief.plunge_tell_s"
+]
+},
+{
+"line": 38,
+"strip": "AT37-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 1/2",
+"src": "`goldthief.collapse_open_s`",
+"keys": [
+"goldthief.collapse_open_s"
+]
+},
+{
+"line": 39,
+"strip": "AT37-3",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 2/2",
+"src": "`goldthief.collapse_open_s`",
+"keys": [
+"goldthief.collapse_open_s"
+]
+},
+{
+"line": 40,
+"strip": "AT38-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "Project Planner's answer of Nov 29 (G1 Warcry Rally, `game-plan/ENEMIES-bosses.md` section 3)",
+"keys": []
+},
+{
+"line": 41,
+"strip": "AT38-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.5",
+"prt": "Strike 0.5 s",
+"src": "Project Planner's answer of Nov 29 (G1 band travel)",
+"keys": []
+},
+{
+"line": 42,
+"strip": "AT38-1",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s",
+"src": "card: 2.0 s loop opening",
+"keys": []
+},
+{
+"line": 43,
+"strip": "AT38-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "card G2 Dune-Pack Zigzag: 0.9 s tell per lane",
+"keys": []
+},
+{
+"line": 44,
+"strip": "AT38-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.30",
+"prt": "Strike 0.30 s",
+"src": "card G2: 0.30 s per lunge",
+"keys": []
+},
+{
+"line": 45,
+"strip": "AT38-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.0",
+"prt": "Opening 1.0 s",
+"src": "card G2: 1.0 s open recovery",
+"keys": []
+},
+{
+"line": 46,
+"strip": "AT38-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "Project Planner's answer of Nov 29 (G4 Monolith Drop tell)",
+"keys": []
+},
+{
+"line": 47,
+"strip": "AT38-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.8",
+"prt": "Strike 0.8 s",
+"src": "Project Planner's answer of Nov 29 (G4 band travel)",
+"keys": []
+},
+{
+"line": 48,
+"strip": "AT38-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.0",
+"prt": "Opening 1.0 s",
+"src": "card G4: 1.0 s open from behind (the 0.70 s is the inherited Shield Shove's recovery, not this strip)",
+"keys": []
+},
+{
+"line": 49,
+"strip": "AT39-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.5",
+"prt": "Tell 1.5 s",
+"src": "`ettin.blind_hold_s`",
+"keys": [
+"ettin.blind_hold_s"
+]
+},
+{
+"line": 50,
+"strip": "AT39-1",
+"mom": "m2",
+"phase": "opening (key 1)",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 1/3",
+"src": "(Project Planner's rule, LR97) signature Happens: key pose 1 of the 1.8 s stagger (`ettin.quarrel_open_s`)",
+"keys": [
+"ettin.quarrel_open_s"
+]
+},
+{
+"line": 51,
+"strip": "AT39-1",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 2/3",
+"src": "`ettin.quarrel_open_s`",
+"keys": [
+"ettin.quarrel_open_s"
+]
+},
+{
+"line": 52,
+"strip": "AT39-1",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 3/3",
+"src": "`ettin.quarrel_open_s`",
+"keys": [
+"ettin.quarrel_open_s"
+]
+},
+{
+"line": 53,
+"strip": "AT39-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.90",
+"prt": "Tell 0.90 s",
+"src": "`frostbow.shard_tell_s`",
+"keys": [
+"frostbow.shard_tell_s"
+]
+},
+{
+"line": 54,
+"strip": "AT39-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.50",
+"prt": "Strike 0.50 s",
+"src": "card Happens: 0.50 s shard travel",
+"keys": []
+},
+{
+"line": 55,
+"strip": "AT39-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.6",
+"prt": "Opening 1.6 s - key 1/2",
+"src": "`frostbow.rebound_stun_s`",
+"keys": [
+"frostbow.rebound_stun_s"
+]
+},
+{
+"line": 56,
+"strip": "AT39-2",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.6",
+"prt": "Opening 1.6 s - key 2/2",
+"src": "`frostbow.rebound_stun_s`",
+"keys": [
+"frostbow.rebound_stun_s"
+]
+},
+{
+"line": 57,
+"strip": "AT39-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "card Bo1 Frost Shell Lob: 1.0 s ring tell each",
+"keys": []
+},
+{
+"line": 58,
+"strip": "AT39-3",
+"mom": "m2",
+"phase": "opening (key 1)",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 1/3",
+"src": "(Project Planner's rule, LR97) signature Happens: key pose 1 of the 1.8 s stagger (`mortarman.boxed_open_s`)",
+"keys": [
+"mortarman.boxed_open_s"
+]
+},
+{
+"line": 59,
+"strip": "AT39-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 2/3",
+"src": "`mortarman.boxed_open_s`",
+"keys": [
+"mortarman.boxed_open_s"
+]
+},
+{
+"line": 60,
+"strip": "AT39-3",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 3/3",
+"src": "`mortarman.boxed_open_s`",
+"keys": [
+"mortarman.boxed_open_s"
+]
+},
+{
+"line": 61,
+"strip": "AT40-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "`matriarch.s3_tell_s`",
+"keys": [
+"matriarch.s3_tell_s"
+]
+},
+{
+"line": 62,
+"strip": "AT40-1",
+"mom": "m2",
+"phase": "interrupt",
+"sec": "0.4",
+"prt": "Interrupt 0.4 s",
+"src": "card Happens: 0.4 s breath",
+"keys": []
+},
+{
+"line": 63,
+"strip": "AT40-1",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 1/2",
+"src": "`matriarch.breath_interrupt_open_s`",
+"keys": [
+"matriarch.breath_interrupt_open_s"
+]
+},
+{
+"line": 64,
+"strip": "AT40-1",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 2/2",
+"src": "`matriarch.breath_interrupt_open_s`",
+"keys": [
+"matriarch.breath_interrupt_open_s"
+]
+},
+{
+"line": 65,
+"strip": "AT40-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.90",
+"prt": "Tell 0.90 s",
+"src": "card Sees: 0.90 s Bolt line",
+"keys": []
+},
+{
+"line": 66,
+"strip": "AT40-2",
+"mom": "m2",
+"phase": "strike (crew throw)",
+"sec": "0.14 release; flight up to 0.65",
+"prt": "Strike 0.14 s release, flight up to 0.65 s, crew throw",
+"src": "(Project Planner's ruling, LR108) helper's own card: Rime Javelineer throw is the Single Bolt strike, source pose 0.14 s, javelin up to 5.00 L in up to 0.65 s (`game-plan/ENEMIES-behaviours.md`, Single Bolt, Strike); the card's 0.60 s crew recovery counts from the release, so the 0.14 s throw pose is inside it and the crew beat stays 1.50 s (0.90 + 0.60); line width 0.25 L from the card",
+"keys": []
+},
+{
+"line": 67,
+"strip": "AT40-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.5",
+"prt": "Opening 1.5 s - key 1/2",
+"src": "`mammoth.platform_stagger_s`",
+"keys": [
+"mammoth.platform_stagger_s"
+]
+},
+{
+"line": 68,
+"strip": "AT40-2",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.5",
+"prt": "Opening 1.5 s - key 2/2",
+"src": "`mammoth.platform_stagger_s`",
+"keys": [
+"mammoth.platform_stagger_s"
+]
+},
+{
+"line": 69,
+"strip": "AT40-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "card Sees: release ring flashes for 0.9 s",
+"keys": []
+},
+{
+"line": 70,
+"strip": "AT40-3",
+"mom": "m2",
+"phase": "strike (release)",
+"sec": "0.60",
+"prt": "Strike 0.60 s, release",
+"src": "(Project Planner's rule, LR97) signature Happens: the two Snow Stalkers burst free with 0.60 s arrival grace",
+"keys": []
+},
+{
+"line": 71,
+"strip": "AT40-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 1/2",
+"src": "`sled.cut_loose_open_s`",
+"keys": [
+"sled.cut_loose_open_s"
+]
+},
+{
+"line": 72,
+"strip": "AT40-3",
+"mom": "m4",
+"phase": "opening",
+"sec": "1.8",
+"prt": "Opening 1.8 s - key 2/2",
+"src": "`sled.cut_loose_open_s`",
+"keys": [
+"sled.cut_loose_open_s"
+]
+},
+{
+"line": 73,
+"strip": "AT41-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "card G1 Warcry Rally: Tell 0.9 s",
+"keys": []
+},
+{
+"line": 74,
+"strip": "AT41-1",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.50",
+"prt": "Recovery 0.50 s",
+"src": "card G1: 0.50 s recovery",
+"keys": []
+},
+{
+"line": 75,
+"strip": "AT41-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "card G2 Pounce Chain: three 0.9 s tells",
+"keys": []
+},
+{
+"line": 76,
+"strip": "AT41-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.30",
+"prt": "Strike 0.30 s",
+"src": "card G2: Hit on each 0.30 s pounce",
+"keys": []
+},
+{
+"line": 77,
+"strip": "AT41-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.0",
+"prt": "Opening 1.0 s",
+"src": "card G2: 1.0 s open after the third",
+"keys": []
+},
+{
+"line": 78,
+"strip": "AT41-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.1",
+"prt": "Tell 1.1 s",
+"src": "card G3 Wall Breaker: Tell 1.1 s",
+"keys": []
+},
+{
+"line": 79,
+"strip": "AT41-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.70 travel + 0.15 ring",
+"prt": "Strike 0.70 s travel + 0.15 s ring",
+"src": "card G3: 0.70 s charge travel, 0.15 s Landing ring at the stop",
+"keys": []
+},
+{
+"line": 80,
+"strip": "AT41-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.2",
+"prt": "Opening 1.2 s",
+"src": "card G3: 1.2 s open recovery",
+"keys": []
+},
+{
+"line": 81,
+"strip": "AT45-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "Kit B3 Quake Stomp: `breaker.quake.tell_s`; LA7 bare-handed variant",
+"keys": [
+"breaker.quake.tell_s"
+]
+},
+{
+"line": 82,
+"strip": "AT45-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "1.0",
+"prt": "Strike 1.0 s",
+"src": "Kit B3 Strike: band grows from 1 to 6 L in 1.0 s, clipped by the LA7 Standing Stone",
+"keys": []
+},
+{
+"line": 83,
+"strip": "AT45-1",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.8",
+"prt": "Recovery 0.8 s",
+"src": "Kit B3 Recovery: 0.8 s; LA7 card shows knuckles still in ground. This is the ordinary pose, not a required delay before the reaction",
+"keys": []
+},
+{
+"line": 84,
+"strip": "AT45-1",
+"mom": "m4",
+"phase": "opening (reaction)",
+"sec": "1.5",
+"prt": "Opening 1.5 s, reaction",
+"src": "LA7 Standing Stone Happens: `boggart.tantrum_open_s`",
+"keys": [
+"boggart.tantrum_open_s"
+]
+},
+{
+"line": 85,
+"strip": "AT45-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "Kit M3 Fall Back: `marksman.fallback.tell_s`; LA7 Fall Back uses vine arches",
+"keys": [
+"marksman.fallback.tell_s"
+]
+},
+{
+"line": 86,
+"strip": "AT45-2",
+"mom": "m2",
+"phase": "strike (travel)",
+"sec": "0.4",
+"prt": "Strike 0.4 s, travel",
+"src": "LA7 Lantern Courtier, Fall Back: she `comes out of the far one 0.4 s later` (`marksman.fallback.travel` is the variant, not a seconds key)",
+"keys": [
+"marksman.fallback.travel"
+]
+},
+{
+"line": 87,
+"strip": "AT45-2",
+"mom": "m3",
+"phase": "opening (mask slips)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2, mask slips",
+"src": "LA7 Follow Her Through Happens and key 2: `courtier.caught_open_s`; printed Recovery is the signature pose, not M3's plain recovery",
+"keys": [
+"courtier.caught_open_s"
+]
+},
+{
+"line": 88,
+"strip": "AT45-2",
+"mom": "m4",
+"phase": "opening (reaction end)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2, reaction end",
+"src": "LA7 Follow Her Through key 4: she puts mask back and lifts bow as `courtier.caught_open_s` ends",
+"keys": [
+"courtier.caught_open_s"
+]
+},
+{
+"line": 89,
+"strip": "AT45-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0 each",
+"prt": "Tell 1.0 s each",
+"src": "Kit Bo1, LA7 Cap Lob: `bombardier.lob.tell_s`",
+"keys": [
+"bombardier.lob.tell_s"
+]
+},
+{
+"line": 90,
+"strip": "AT45-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.15 each",
+"prt": "Strike 0.15 s each",
+"src": "Kit Bo1 Strike: each ring hurts for 0.15 s when its cap bursts; LA7's missed rings leave buds",
+"keys": []
+},
+{
+"line": 91,
+"strip": "AT45-3",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.6",
+"prt": "Recovery 0.6 s",
+"src": "Kit Bo1 Recovery: 0.6 s; the LA7 buds use a separate `duchess.bud_grow_s` = 2.0 s opportunity, not a recovery extension",
+"keys": [
+"duchess.bud_grow_s"
+]
+},
+{
+"line": 92,
+"strip": "AT45-3",
+"mom": "m4",
+"phase": "opening (reaction)",
+"sec": "2.0",
+"prt": "Opening 2.0 s, reaction",
+"src": "LA7 Trample the Buds Happens: `duchess.wilt_open_s` replaces the next rest when all eligible buds are crushed",
+"keys": [
+"duchess.wilt_open_s"
+]
+},
+{
+"line": 93,
+"strip": "AT46-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "Kit S2 Block Drop, LA7 Dust Ball: `skylord.drop.tell_s`",
+"keys": [
+"skylord.drop.tell_s"
+]
+},
+{
+"line": 94,
+"strip": "AT46-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.15",
+"prt": "Strike 0.15 s",
+"src": "Kit S2 Strike: 0.15 s landing; LA7 replaces the block with a harmless cloud",
+"keys": []
+},
+{
+"line": 95,
+"strip": "AT46-1",
+"mom": "m3",
+"phase": "opening (lands short)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/2, lands short",
+"src": "LA7 Lost in the Dust Happens and key 1: `deathshead.lost_open_s`; landing at cloud edge is after the S2 flight rest, not the rest itself",
+"keys": [
+"deathshead.lost_open_s"
+]
+},
+{
+"line": 96,
+"strip": "AT46-1",
+"mom": "m4",
+"phase": "opening (search and reaction end)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/2, search and reaction end",
+"src": "LA7 Lost in the Dust Happens and keys 2 to 4: `deathshead.lost_open_s`; fanning the cloud marks the end",
+"keys": [
+"deathshead.lost_open_s"
+]
+},
+{
+"line": 97,
+"strip": "AT46-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0 (W1) or 0.9 (W2)",
+"prt": "Tell 1.0 s (W1) or 0.9 s (W2)",
+"src": "LA7 Between the Stilts Sees applies to both; kit W1 `for 1.0 s` entry tell, kit W2 neutral ring `filling for 0.9 s.` Still shows only the shared silk gap",
+"keys": []
+},
+{
+"line": 98,
+"strip": "AT46-2",
+"mom": "m2",
+"phase": "opening (interrupt, key 1)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/3, interrupt",
+"src": "LA7 Between the Stilts Happens and key 1: `herald.topple_open_s`",
+"keys": [
+"herald.topple_open_s"
+]
+},
+{
+"line": 99,
+"strip": "AT46-2",
+"mom": "m3",
+"phase": "opening (kneels)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/3, kneels",
+"src": "LA7 Between the Stilts Happens and key 3: `herald.topple_open_s`",
+"keys": [
+"herald.topple_open_s"
+]
+},
+{
+"line": 100,
+"strip": "AT46-2",
+"mom": "m4",
+"phase": "opening (reaction end)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 3/3, reaction end",
+"src": "LA7 Between the Stilts key 4 ends `herald.topple_open_s`; rises on pole, not a new tell",
+"keys": [
+"herald.topple_open_s"
+]
+},
+{
+"line": 101,
+"strip": "AT46-3",
+"mom": "m1",
+"phase": "tell (signature opportunity)",
+"sec": "3.0",
+"prt": "Tell 3.0 s, signature opportunity",
+"src": "LA7 Pin the Shadow Sees: `horsethief.shadow_s` during the rest after R2; not the preceding Pin Flick tell",
+"keys": [
+"horsethief.shadow_s"
+]
+},
+{
+"line": 102,
+"strip": "AT46-3",
+"mom": "m2",
+"phase": "opening (interrupt)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 1/3, interrupt",
+"src": "LA7 Pin the Shadow Happens: horse stops at the onset of `horsethief.pinned_open_s`",
+"keys": [
+"horsethief.pinned_open_s"
+]
+},
+{
+"line": 103,
+"strip": "AT46-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 2/3",
+"src": "LA7 Pin the Shadow Happens: `horsethief.pinned_open_s`",
+"keys": [
+"horsethief.pinned_open_s"
+]
+},
+{
+"line": 104,
+"strip": "AT46-3",
+"mom": "m4",
+"phase": "opening (reaction end)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - key 3/3, reaction end",
+"src": "LA7 Pin the Shadow Happens: shadow snaps back at the end of `horsethief.pinned_open_s`",
+"keys": [
+"horsethief.pinned_open_s"
+]
+},
+{
+"line": 105,
+"strip": "AT47-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "Kit G1 Warcry Rally Tell: band fills in 0.9 s; LA7 Giant Redcap Cutthroat",
+"keys": []
+},
+{
+"line": 106,
+"strip": "AT47-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.5",
+"prt": "Strike 0.5 s",
+"src": "Kit G1 Strike: 0.5 s band travel",
+"keys": []
+},
+{
+"line": 107,
+"strip": "AT47-1",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.6",
+"prt": "Recovery 0.6 s",
+"src": "Kit G1 Recovery: 0.6 s; LA7 cap-tug pose",
+"keys": []
+},
+{
+"line": 108,
+"strip": "AT47-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9 each",
+"prt": "Tell 0.9 s each",
+"src": "Kit G2 Pounce Chain Tell: first lane fills in 0.9 s, subsequent lanes open 0.45 s apart",
+"keys": []
+},
+{
+"line": 109,
+"strip": "AT47-2",
+"mom": "m2",
+"phase": "strike (third landing)",
+"sec": "0.30",
+"prt": "Strike 0.30 s, third landing",
+"src": "Kit G2 Strike: `giant.pounce.travel_s`; third lunge 1.8 to 2.1 s on the uncut sequence",
+"keys": [
+"giant.pounce.travel_s"
+]
+},
+{
+"line": 110,
+"strip": "AT47-2",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.0",
+"prt": "Opening 1.0 s",
+"src": "Kit G2 Recovery: 1.0 s open after the last lunge",
+"keys": []
+},
+{
+"line": 111,
+"strip": "AT47-3",
+"mom": "m1",
+"phase": "travel (step start)",
+"sec": "0.22",
+"prt": "Travel 0.22 s - key 1/3, step start",
+"src": "`GlamourStep`; Behaviours Fae Glamour Wind-up P1 and LA7 Giant Gloam Hound step key 1. Not the earlier copy appearance",
+"keys": []
+},
+{
+"line": 112,
+"strip": "AT47-3",
+"mom": "m2",
+"phase": "travel (step midpoint)",
+"sec": "0.22",
+"prt": "Travel 0.22 s - key 2/3, step midpoint",
+"src": "`GlamourStep`; Behaviours Fae Glamour Wind-up P2 is at 0.11 s into the phase",
+"keys": []
+},
+{
+"line": 113,
+"strip": "AT47-3",
+"mom": "m3",
+"phase": "travel (step endpoint)",
+"sec": "0.22",
+"prt": "Travel 0.22 s - key 3/3, step endpoint",
+"src": "`GlamourStep`; P3 lands at 0.22 s, and if legal the full parent tell begins at that origin, with no extra landing hold",
+"keys": []
+},
+{
+"line": 114,
+"strip": "AT47-4",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.0",
+"prt": "Tell 1.0 s",
+"src": "Kit G4 Bulwark Slam Tell: band fills in 1.0 s; LA7 Giant Blackthorn Knight",
+"keys": []
+},
+{
+"line": 115,
+"strip": "AT47-4",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.8",
+"prt": "Strike 0.8 s",
+"src": "Kit G4 Strike: 0.8 s expansion",
+"keys": []
+},
+{
+"line": 116,
+"strip": "AT47-4",
+"mom": "m3",
+"phase": "opening (from behind)",
+"sec": "1.0",
+"prt": "Opening 1.0 s, from behind",
+"src": "Kit G4 Recovery: 1.0 s, open from behind only",
+"keys": []
+},
+{
+"line": 117,
+"strip": "AT64-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.93",
+"prt": "Tell 0.93 s",
+"src": "Lords G1 Thorn Courtesy Tell: `Cone, 0.93 s`",
+"keys": []
+},
+{
+"line": 118,
+"strip": "AT64-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.85",
+"prt": "Strike 0.85 s",
+"src": "Lords G1 Strike: `0.85 s, Hit`",
+"keys": []
+},
+{
+"line": 119,
+"strip": "AT64-1",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.53",
+"prt": "Recovery 0.53 s",
+"src": "Lords G1 Recovery: 0.53 s, wand returns upright",
+"keys": []
+},
+{
+"line": 120,
+"strip": "AT64-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.55",
+"prt": "Tell 1.55 s",
+"src": "Lords G2 Mirror Court Tell: 1.55 s true Bolt line",
+"keys": []
+},
+{
+"line": 121,
+"strip": "AT64-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "marked length / 12 L/s, up to 1.34",
+"prt": "Strike marked length at 12 L/s, up to 1.34 s",
+"src": "Lords G2 Strike: ribbon travels 6.0 L per 0.50 s; 0.45 s of live floor afterward is separate",
+"keys": []
+},
+{
+"line": 122,
+"strip": "AT64-2",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.53",
+"prt": "Recovery 0.53 s",
+"src": "Lords G2 Recovery: 0.53 s, copies fold",
+"keys": []
+},
+{
+"line": 123,
+"strip": "AT64-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.93",
+"prt": "Tell 0.93 s",
+"src": "Lords G3 Bad Ground for Dancing Tell: 0.93 s fixed thin Landing ring",
+"keys": []
+},
+{
+"line": 124,
+"strip": "AT64-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.82",
+"prt": "Strike 0.82 s",
+"src": "Lords G3 Strike: 0.82 s phase, sprouts at 0.22 s and active to 0.80 s",
+"keys": []
+},
+{
+"line": 125,
+"strip": "AT64-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "0.85",
+"prt": "Opening 0.85 s",
+"src": "Lords G3 Recovery: 0.85 s open, bark ribs exposed; Phase I loop-end version shown",
+"keys": []
+},
+{
+"line": 126,
+"strip": "AT64-4",
+"mom": "m1",
+"phase": "tell (neutral call)",
+"sec": "1.10",
+"prt": "Tell 1.10 s, neutral call",
+"src": "Lords G4 Loose the Pale Hunt Tell: 1.10 s on the hollow paw rings",
+"keys": []
+},
+{
+"line": 127,
+"strip": "AT64-4",
+"mom": "m2",
+"phase": "strike (harmless emergence)",
+"sec": "0.40",
+"prt": "Strike 0.40 s, harmless emergence",
+"src": "Lords G4 Strike: 0.40 s, no damage; this is the call, not a hound attack",
+"keys": []
+},
+{
+"line": 128,
+"strip": "AT64-4",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.53",
+"prt": "Recovery 0.53 s",
+"src": "Lords G4 Recovery: 0.53 s watching the hounds; separate post-call rest is 1.55 s",
+"keys": []
+},
+{
+"line": 129,
+"strip": "AT65-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.75",
+"prt": "Tell 1.75 s",
+"src": "Lords G5 Kindly Lie Tell: 1.75 s on the real Landing ring",
+"keys": []
+},
+{
+"line": 130,
+"strip": "AT65-1",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.95",
+"prt": "Strike 0.95 s",
+"src": "Lords G5 Strike: 0.95 s phase, disk shutters at 0.28 s and holds to 0.93 s",
+"keys": []
+},
+{
+"line": 131,
+"strip": "AT65-1",
+"mom": "m3",
+"phase": "opening",
+"sec": "1.00",
+"prt": "Opening 1.00 s",
+"src": "Lords G5 Recovery: open mirror low at hip; G5 is the Phase II loop end",
+"keys": []
+},
+{
+"line": 132,
+"strip": "AT65-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.55",
+"prt": "Tell 1.55 s",
+"src": "Lords G6 Thorn Through Glass Tell: 1.55 s true Bolt line",
+"keys": []
+},
+{
+"line": 133,
+"strip": "AT65-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "1.25",
+"prt": "Strike 1.25 s",
+"src": "Lords G6 Strike: 1.25 s, starts at 0.00 s",
+"keys": []
+},
+{
+"line": 134,
+"strip": "AT65-2",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.53",
+"prt": "Recovery 0.53 s",
+"src": "Lords G6 Recovery: 0.53 s; strike cutoff and glass shatter at the handover",
+"keys": []
+},
+{
+"line": 135,
+"strip": "AT65-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.55",
+"prt": "Tell 1.55 s",
+"src": "Lords G7 Silver Footfall Tell: 1.55 s true Landing ring",
+"keys": []
+},
+{
+"line": 136,
+"strip": "AT65-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "1.25",
+"prt": "Strike 1.25 s",
+"src": "Lords G7 Strike: 1.25 s, heel stamp on onset; disk can remain live 1.10 s after strike if G1 follows",
+"keys": []
+},
+{
+"line": 137,
+"strip": "AT65-3",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.53",
+"prt": "Recovery 0.53 s",
+"src": "Lords G7 Recovery: 0.53 s, heel rises and veil settles",
+"keys": []
+},
+{
+"line": 138,
+"strip": "AT66-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.75",
+"prt": "Tell 1.75 s",
+"src": "Lords G8 Last Court Tell: 1.75 s for both locked sectors",
+"keys": []
+},
+{
+"line": 139,
+"strip": "AT66-1",
+"mom": "m2",
+"phase": "strike (first launch)",
+"sec": "1.85",
+"prt": "Strike 1.85 s - key 1/2, first launch",
+"src": "Lords G8 Strike: first front at 0.00 s, ends at 0.75 s within the shared 1.85 s strike",
+"keys": []
+},
+{
+"line": 140,
+"strip": "AT66-1",
+"mom": "m3",
+"phase": "strike (second launch)",
+"sec": "1.85",
+"prt": "Strike 1.85 s - key 2/2, second launch",
+"src": "Lords G8 Strike: second front at 1.10 s, ends at 1.85 s within the same strike",
+"keys": []
+},
+{
+"line": 141,
+"strip": "AT66-1",
+"mom": "m4",
+"phase": "opening (redraw plain pose)",
+"sec": "1.05",
+"prt": "Open recovery 1.05 s",
+"src": "Lords G8 Recovery with shared Loops rule: signature and Phase III last slot open once; folded wand and mirror as printed are the unused 0.53 s plain pose Round 6 draws this moment again as the open pose.",
+"keys": []
+},
+{
+"line": 142,
+"strip": "AT66-2",
+"mom": "m1",
+"phase": "phase break (before key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 1/3, before the change",
+"src": "`lord_phase_break_s`; Queen first gate, key at 0.00 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 143,
+"strip": "AT66-2",
+"mom": "m2",
+"phase": "phase break (change key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 2/3, the change",
+"src": "`lord_phase_break_s`; Queen first gate, key at 0.85 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 144,
+"strip": "AT66-2",
+"mom": "m3",
+"phase": "phase break (after key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 3/3, after the change",
+"src": "`lord_phase_break_s`; Queen first gate, key at 1.70 s, settles to 2.00 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 145,
+"strip": "AT66-3",
+"mom": "m1",
+"phase": "phase break (before key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 1/3, before the change",
+"src": "`lord_phase_break_s`; Queen second gate, key at 0.00 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 146,
+"strip": "AT66-3",
+"mom": "m2",
+"phase": "phase break (change key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 2/3, the change",
+"src": "`lord_phase_break_s`; Queen second gate, key at 0.85 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 147,
+"strip": "AT66-3",
+"mom": "m3",
+"phase": "phase break (after key)",
+"sec": "2.0",
+"prt": "Phase break 2.0 s - key 3/3, after the change",
+"src": "`lord_phase_break_s`; Queen second gate, key at 1.70 s, settles to 2.00 s",
+"keys": [
+"lord_phase_break_s"
+]
+},
+{
+"line": 148,
+"strip": "AT80-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.1 each",
+"prt": "Tell 1.1 s each",
+"src": "Kit B4 Twin Charge: `breaker.twin.tell_s`; LA7 Boggart has no timing override",
+"keys": [
+"breaker.twin.tell_s"
+]
+},
+{
+"line": 149,
+"strip": "AT80-1",
+"mom": "m2",
+"phase": "strike (second run)",
+"sec": "up to 1.0",
+"prt": "Strike up to 1.0 s, second run",
+"src": "Kit B4 Strike: second run at 8 L/s up to 1.0 s, clipped by wall or planted stone as applicable",
+"keys": []
+},
+{
+"line": 150,
+"strip": "AT80-1",
+"mom": "m3",
+"phase": "recovery (skid)",
+"sec": "0.9",
+"prt": "Recovery 0.9 s, skid",
+"src": "Kit B4 Recovery: 0.9 s skid; wall stun replaces it if wall is hit, not if stopped by the planted stone",
+"keys": []
+},
+{
+"line": 151,
+"strip": "AT80-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.2",
+"prt": "Tell 1.2 s",
+"src": "Kit M4 Bolt Wall: `marksman.wall.tell_s`; LA7 Courtier fires both strings together",
+"keys": [
+"marksman.wall.tell_s"
+]
+},
+{
+"line": 152,
+"strip": "AT80-2",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.4",
+"prt": "Strike 0.4 s",
+"src": "Kit M4 Strike: ten bolts fly together for 0.4 s",
+"keys": []
+},
+{
+"line": 153,
+"strip": "AT80-2",
+"mom": "m3",
+"phase": "opening (open recovery)",
+"sec": "0.9",
+"prt": "Opening 0.9 s, open recovery",
+"src": "Kit M4 Recovery: 0.9 s and open",
+"keys": []
+},
+{
+"line": 154,
+"strip": "AT80-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "2.4",
+"prt": "Tell 2.4 s",
+"src": "Kit Bo4 Great Barrel, LA7 Great Cap: `bombardier.barrel.tell_s`, three fissures at 0.8 s each",
+"keys": [
+"bombardier.barrel.tell_s"
+]
+},
+{
+"line": 155,
+"strip": "AT80-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.2",
+"prt": "Strike 0.2 s",
+"src": "Kit Bo4 Strike: 0.2 s burst",
+"keys": []
+},
+{
+"line": 156,
+"strip": "AT80-3",
+"mom": "m3",
+"phase": "opening",
+"sec": "2.0",
+"prt": "Opening 2.0 s",
+"src": "Kit Bo4 has no recovery; enters `boss_opening_s` directly unless self-blast stun; LA7 depicts the normal opening",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 157,
+"strip": "AT81-1",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.2 each",
+"prt": "Tell 1.2 s each",
+"src": "Kit S4 Cross Swoop: `skylord.cross.tell_s`; second lane fills only after first dive",
+"keys": [
+"skylord.cross.tell_s"
+]
+},
+{
+"line": 158,
+"strip": "AT81-1",
+"mom": "m2",
+"phase": "strike (second dive)",
+"sec": "up to 1.2",
+"prt": "Strike up to 1.2 s, second dive",
+"src": "Kit S4 Strike: each dive 10 L/s and at most 1.2 s",
+"keys": []
+},
+{
+"line": 159,
+"strip": "AT81-1",
+"mom": "m3",
+"phase": "opening (perch)",
+"sec": "1.5",
+"prt": "Opening 1.5 s, perch",
+"src": "Kit S4 Recovery: open perch for 1.5 s after second dive",
+"keys": []
+},
+{
+"line": 160,
+"strip": "AT81-2",
+"mom": "m1",
+"phase": "tell",
+"sec": "1.2",
+"prt": "Tell 1.2 s",
+"src": "Kit W4 Muster Line: `warlord.muster.tell_s`; LA7 Herald has no timing override",
+"keys": [
+"warlord.muster.tell_s"
+]
+},
+{
+"line": 161,
+"strip": "AT81-2",
+"mom": "m2",
+"phase": "strike (formation march)",
+"sec": "lane length / 3.2 L/s",
+"prt": "Strike lane length at 3.2 L/s, formation march",
+"src": "Kit W4 Strike: row marches at Run to the far wall; base Run 3.2 L/s in `BALANCE-feel.md`, Gait row. Formation is not a helper attack",
+"keys": []
+},
+{
+"line": 162,
+"strip": "AT81-2",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.8",
+"prt": "Recovery 0.8 s",
+"src": "Kit W4 Recovery: 0.8 s to lower and plant standard",
+"keys": []
+},
+{
+"line": 163,
+"strip": "AT81-3",
+"mom": "m1",
+"phase": "tell",
+"sec": "0.9",
+"prt": "Tell 0.9 s",
+"src": "Kit R4 Cart Fishtail Tell: cone fills in 0.9 s; LA7 Coffer Swing substitutes the coffer",
+"keys": []
+},
+{
+"line": 164,
+"strip": "AT81-3",
+"mom": "m2",
+"phase": "strike",
+"sec": "0.3",
+"prt": "Strike 0.3 s",
+"src": "Kit R4 Strike: sweep over 0.3 s",
+"keys": []
+},
+{
+"line": 165,
+"strip": "AT81-3",
+"mom": "m3",
+"phase": "recovery",
+"sec": "0.5",
+"prt": "Recovery 0.5 s",
+"src": "Kit R4 Recovery: 0.5 s, coffer thumps and spills coins",
+"keys": []
+},
+{
+"line": 166,
+"strip": "AT84-1",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 167,
+"strip": "AT84-1",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 168,
+"strip": "AT84-1",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 169,
+"strip": "AT84-1",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 170,
+"strip": "AT84-1",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 171,
+"strip": "AT84-1",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 172,
+"strip": "AT84-1",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 173,
+"strip": "AT84-1",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 174,
+"strip": "AT84-1",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 175,
+"strip": "AT84-1",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 176,
+"strip": "AT84-1",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 177,
+"strip": "AT84-1",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 178,
+"strip": "AT84-1",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 179,
+"strip": "AT84-1",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 180,
+"strip": "AT84-1",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 181,
+"strip": "AT84-2",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 182,
+"strip": "AT84-2",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 183,
+"strip": "AT84-2",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 184,
+"strip": "AT84-2",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 185,
+"strip": "AT84-2",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 186,
+"strip": "AT84-2",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 187,
+"strip": "AT84-2",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 188,
+"strip": "AT84-2",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 189,
+"strip": "AT84-2",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 190,
+"strip": "AT84-2",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 191,
+"strip": "AT84-2",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 192,
+"strip": "AT84-2",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 193,
+"strip": "AT84-2",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 194,
+"strip": "AT84-2",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 195,
+"strip": "AT84-2",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 196,
+"strip": "AT84-3",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 197,
+"strip": "AT84-3",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 198,
+"strip": "AT84-3",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 199,
+"strip": "AT84-3",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 200,
+"strip": "AT84-3",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 201,
+"strip": "AT84-3",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 202,
+"strip": "AT84-3",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 203,
+"strip": "AT84-3",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 204,
+"strip": "AT84-3",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 205,
+"strip": "AT84-3",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 206,
+"strip": "AT84-3",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 207,
+"strip": "AT84-3",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 208,
+"strip": "AT84-3",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 209,
+"strip": "AT84-3",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 210,
+"strip": "AT84-3",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 211,
+"strip": "AT85-1",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 212,
+"strip": "AT85-1",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 213,
+"strip": "AT85-1",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 214,
+"strip": "AT85-1",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 215,
+"strip": "AT85-1",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 216,
+"strip": "AT85-1",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 217,
+"strip": "AT85-1",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 218,
+"strip": "AT85-1",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 219,
+"strip": "AT85-1",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 220,
+"strip": "AT85-1",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 221,
+"strip": "AT85-1",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 222,
+"strip": "AT85-1",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 223,
+"strip": "AT85-1",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 224,
+"strip": "AT85-1",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 225,
+"strip": "AT85-1",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 226,
+"strip": "AT85-2",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 227,
+"strip": "AT85-2",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 228,
+"strip": "AT85-2",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 229,
+"strip": "AT85-2",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 230,
+"strip": "AT85-2",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 231,
+"strip": "AT85-2",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 232,
+"strip": "AT85-2",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 233,
+"strip": "AT85-2",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 234,
+"strip": "AT85-2",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 235,
+"strip": "AT85-2",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 236,
+"strip": "AT85-2",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 237,
+"strip": "AT85-2",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 238,
+"strip": "AT85-2",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 239,
+"strip": "AT85-2",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 240,
+"strip": "AT85-2",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 241,
+"strip": "AT85-3",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 1/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 242,
+"strip": "AT85-3",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 2/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 243,
+"strip": "AT85-3",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 3/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 244,
+"strip": "AT85-3",
+"mom": "m4",
+"phase": "entry (E4)",
+"sec": "1.0",
+"prt": "Entry 1.0 s - key 4/4",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 245,
+"strip": "AT85-3",
+"mom": "m5",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 246,
+"strip": "AT85-3",
+"mom": "m6",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 247,
+"strip": "AT85-3",
+"mom": "m7",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 248,
+"strip": "AT85-3",
+"mom": "m8",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 249,
+"strip": "AT85-3",
+"mom": "m9",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 250,
+"strip": "AT85-3",
+"mom": "m10",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 251,
+"strip": "AT85-3",
+"mom": "m11",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 252,
+"strip": "AT85-3",
+"mom": "m12",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 253,
+"strip": "AT85-3",
+"mom": "m13",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 254,
+"strip": "AT85-3",
+"mom": "m14",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 255,
+"strip": "AT85-3",
+"mom": "m15",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 256,
+"strip": "AT86-1",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 257,
+"strip": "AT86-1",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 258,
+"strip": "AT86-1",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 259,
+"strip": "AT86-1",
+"mom": "m4",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 260,
+"strip": "AT86-1",
+"mom": "m5",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 261,
+"strip": "AT86-1",
+"mom": "m6",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 262,
+"strip": "AT86-1",
+"mom": "m7",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 263,
+"strip": "AT86-1",
+"mom": "m8",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 264,
+"strip": "AT86-1",
+"mom": "m9",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 265,
+"strip": "AT86-1",
+"mom": "m10",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 266,
+"strip": "AT86-1",
+"mom": "m11",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 267,
+"strip": "AT86-1",
+"mom": "m12",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 268,
+"strip": "AT86-1",
+"mom": "m13",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 269,
+"strip": "AT86-1",
+"mom": "m14",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 270,
+"strip": "AT86-2",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 271,
+"strip": "AT86-2",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 272,
+"strip": "AT86-2",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 273,
+"strip": "AT86-2",
+"mom": "m4",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 274,
+"strip": "AT86-2",
+"mom": "m5",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 275,
+"strip": "AT86-2",
+"mom": "m6",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 276,
+"strip": "AT86-2",
+"mom": "m7",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 277,
+"strip": "AT86-2",
+"mom": "m8",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 278,
+"strip": "AT86-2",
+"mom": "m9",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 279,
+"strip": "AT86-2",
+"mom": "m10",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 280,
+"strip": "AT86-2",
+"mom": "m11",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 281,
+"strip": "AT86-2",
+"mom": "m12",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 282,
+"strip": "AT86-2",
+"mom": "m13",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 283,
+"strip": "AT86-2",
+"mom": "m14",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 284,
+"strip": "AT86-3",
+"mom": "m1",
+"phase": "entry (E1)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 285,
+"strip": "AT86-3",
+"mom": "m2",
+"phase": "entry (E2)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 286,
+"strip": "AT86-3",
+"mom": "m3",
+"phase": "entry (E3)",
+"sec": "0.75",
+"prt": "Entry 0.75 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_entry_key_s` = 0.25 s a key. Keep body card Entry; Bosses \u00a71 locates entry at ring lock, but does not time the pose set",
+"keys": [
+"boss_entry_key_s"
+]
+},
+{
+"line": 287,
+"strip": "AT86-3",
+"mom": "m4",
+"phase": "rest (R1)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 1/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 288,
+"strip": "AT86-3",
+"mom": "m5",
+"phase": "rest (R2)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 2/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 289,
+"strip": "AT86-3",
+"mom": "m6",
+"phase": "rest (R3)",
+"sec": "0.800",
+"prt": "Rest 0.8 s - key 3/3",
+"src": "`boss_rest_s` in Bosses \u00a71, land 1 in `boss_rest_by_land_s`",
+"keys": [
+"boss_rest_s",
+"boss_rest_by_land_s"
+]
+},
+{
+"line": 290,
+"strip": "AT86-3",
+"mom": "m7",
+"phase": "opening (O)",
+"sec": "2.0",
+"prt": "Opening 2.0 s - one held pose",
+"src": "`boss_opening_s` in Bosses \u00a71; Keep card\u2019s own held opening pose",
+"keys": [
+"boss_opening_s"
+]
+},
+{
+"line": 291,
+"strip": "AT86-3",
+"mom": "m8",
+"phase": "hit (F1)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 1/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 292,
+"strip": "AT86-3",
+"mom": "m9",
+"phase": "hit (F2)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 2/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 293,
+"strip": "AT86-3",
+"mom": "m10",
+"phase": "hit (F3)",
+"sec": "0.18",
+"prt": "Hit 0.18 s - key 3/3",
+"src": "LR108 (PROPOSAL): `boss_flinch_s` = 0.18 s. Keep body card Flinch; Bosses \u00a71 says short flinch, without boss-size seconds",
+"keys": [
+"boss_flinch_s"
+]
+},
+{
+"line": 294,
+"strip": "AT86-3",
+"mom": "m11",
+"phase": "death (D1)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 1/4",
+"src": "Bosses \u00a71: 0.12 s of hitstop, then body falls and fades in 1.0 s; D1 is the first drawn death key after the hitstop",
+"keys": []
+},
+{
+"line": 295,
+"strip": "AT86-3",
+"mom": "m12",
+"phase": "death (D2)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 2/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 296,
+"strip": "AT86-3",
+"mom": "m13",
+"phase": "death (D3)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 3/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 297,
+"strip": "AT86-3",
+"mom": "m14",
+"phase": "death (D4)",
+"sec": "1.0",
+"prt": "Death 1.0 s after 0.12 s hitstop - key 4/4",
+"src": "Bosses \u00a71: body falls and fades in 1.0 s, after 0.12 s of hitstop; not 1.0 s per pose",
+"keys": []
+},
+{
+"line": 298,
+"strip": "AT87-1",
+"mom": "m1",
+"phase": "march (K1)",
+"sec": "0.50 at Walk, 0.67 at Slow",
+"prt": "March - one transfer 0.50 s at Walk, 0.67 s at Slow - key 1/2",
+"src": "LR108 (PROPOSAL): step length divided by speed; the settle plays inside the next state. Lords, Vane March keys and `March and stop`: first weight transfer; alternate with K2 at existing walk cadence, no numeric lord key rate",
+"keys": []
+},
+{
+"line": 299,
+"strip": "AT87-1",
+"mom": "m2",
+"phase": "march (K2)",
+"sec": "0.50 at Walk, 0.67 at Slow",
+"prt": "March - one transfer 0.50 s at Walk, 0.67 s at Slow - key 2/2",
+"src": "LR108 (PROPOSAL): step length divided by speed; the settle plays inside the next state. Lords, Vane March keys and `March and stop`: opposite weight transfer; alternate with K1, no numeric lord key rate",
+"keys": []
+},
+{
+"line": 300,
+"strip": "AT87-1",
+"mom": "m3",
+"phase": "stop (K3)",
+"sec": "0.30",
+"prt": "Stop - settle 0.30 s, once",
+"src": "LR108 (PROPOSAL): step length divided by speed; the settle plays inside the next state. Lords, Vane March keys and `March and stop`: plant the halberd once on stopping; no elapsed key time or stop duration stated",
+"keys": []
+}
+]

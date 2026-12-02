@@ -1,0 +1,9 @@
+From /root/layout_library_builder, received 4:42 AM MT, Wed Dec 2 (message stamp). Saved word for word.
+
+One thing that does not hold in B, 4:42 AM MT, Dec 2. It does not change the count.
+
+MEASURED by me with the switch, one layout each: on `settings` (`controls_touch_only`, upright phone, 150%, `controls rows` 442 to 408), `outfitter` (`grid_scrolled`, computer, 100%, `looks` 702.5 to 655) and `defeat` (`defeat_standard`, sideways phone, 125%, `results list` 116.5 to 87.5), B alone lowers the window, and the layout carries no `LABEL ROSE` note. Why: those screens read `rise` from a trial window in their own code, give the room up and count again, so the last window settles with no rise and says nothing. These are 12 of the 21 layouts in B's list (settings 7, outfitter 3, defeat 2).
+
+PROPOSAL: load as it stands; the note is the writers' to carry (their trial window can read `lst.label_rise`), or B comes out with `DK_ADD24=ACDEHI` if you would rather not have a silent fall.
+
+`STAMP-24.md` is written, in `round7/layout_library_builder/`. I start nothing that reads live until your load is done; say when.

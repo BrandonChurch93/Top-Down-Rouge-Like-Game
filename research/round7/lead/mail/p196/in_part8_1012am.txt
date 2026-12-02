@@ -1,0 +1,22 @@
+From /root/part8_rows_writer to /root, received 10:12 AM MT, Wed Dec 2, 2026 (the time the mail carries). Word for word.
+
+Last pass, P2C-194 (md5 dc67ef8c…, last mail). Ugly first:
+- Points (h) to (aa), and most of (a), (c), (d), (f), (g), (ab), (ac), I read by search only, not line by line.
+- LR511 is 3.5 times its old size.
+- One change on my own reading: (17)(aa) drag sentence parted; (17)(ay) takes a sentence on `falls where it falls`.
+- (18) keeps 39 words of your machine; 18 cited paths exist only in `/tmp/dk_integrate`; stamp 24a has no md5 in the files.
+- No old row amended (notes.json unchanged, 27 notes).
+
+Check: exit 0, 0 misses, 70 of 70 planted faults refused (ended 10:11 AM MT).
+
+Lengths:
+- LR511: 604,786 characters on one line (file 605,024; table row 3,480; summary cell 1,451 of 1,500). (18) is the ruling's 30 lines, 12 changes of form.
+- LR512: 44,767 (file 44,996; table row 3,086; cell 1,425). Seven notes of (e), 17 in all.
+
+md5:
+- rows.md 59a28316d77bdaa046939419a660e70b
+- notes.json 28a700c785819e1bffe25ecb15fb72bd
+- rulings/LR511.md 802e96bceb6b4d5f14b93f64674aa339
+- rulings/LR512.md d38d26ff1dba5787e9657845879d5e04
+
+Time: 10:12 AM MT, Dec 2. Details: `close/READING.md`, first section. Nothing rendered, no commit.

@@ -1,0 +1,48 @@
+{
+ "_note": "Named text styles. A layout gives the size; the style gives the face, the weight and the lettering treatment. Change the two font files here to change the face of every screen.",
+ "fonts": {
+  "display": {"file": "fonts/Vollkorn-wght.ttf", "weights": "400 900"},
+  "text":    {"file": "fonts/NotoSans-var.ttf",  "weights": "100 900"}
+ },
+ "features": "'lnum','tnum'",
+ "styles": {
+  "title":          {"font": "display", "weight": 700, "treatment": "gold", "tracking_em": 0.01},
+  "item_name":      {"font": "display", "weight": 700, "treatment": "gold"},
+  "button_on_gold": {"font": "display", "weight": 700, "treatment": "cut_in", "tracking_em": 0.02},
+  "button_on_iron": {"font": "display", "weight": 700, "treatment": "cream", "tracking_em": 0.02},
+  "tab_selected":   {"font": "display", "weight": 700, "treatment": "cut_in", "tracking_em": 0.02},
+  "tab_unselected": {"font": "display", "weight": 700, "treatment": "grey", "tracking_em": 0.02},
+  "number":         {"font": "display", "weight": 700, "treatment": "light"},
+  "small":          {"font": "text", "weight": 400, "treatment": "light"},
+  "small_dim":      {"font": "text", "weight": 400, "treatment": "dim"},
+  "ink_name":       {"font": "display", "weight": 700, "treatment": "ink"},
+  "ink_text":       {"font": "text", "weight": 500, "treatment": "ink"},
+  "ink_tag":        {"font": "text", "weight": 600, "treatment": "ink_soft", "tracking_em": 0.03}
+ },
+ "treatments": {
+  "gold":   {"base": "#1b0e02", "base_stroke_em": 0.05, "base_dy_em": 0.035, "base_shadow": "0 .04em .04em rgba(0,0,0,.9)", "edge": "#fff7cf", "edge_dy_em": -0.018,
+             "fill": "linear-gradient(180deg,#ffeb9c 10%,#ffcf4f 34%,#f4a51f 55%,#cf790c 76%,#93520a 96%)"},
+  "cream":  {"base": "#0c0906", "base_stroke_em": 0.09, "base_dy_em": 0.05, "base_shadow": "0 .05em .05em rgba(0,0,0,.85)", "edge": "#ffffff", "edge_dy_em": -0.022,
+             "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)"},
+  "grey":   {"base": "#0c0906", "base_stroke_em": 0.09, "base_dy_em": 0.05, "base_shadow": "0 .05em .05em rgba(0,0,0,.85)", "edge": "#f1eee6", "edge_dy_em": -0.022,
+             "fill": "linear-gradient(180deg,#d6d1c5 15%,#aaa497 60%,#807a6e 95%)"},
+  "cut_in": {"base": "rgba(255,240,180,.75)", "base_dy_em": 0.045, "edge": "rgba(70,32,0,.6)", "edge_dy_em": -0.03,
+             "fill": "linear-gradient(180deg,#2e1b07 5%,#1a1005 55%,#100a03 95%)"},
+  "light":    {"color": "#f4ecd8", "shadow": "0 1px 1px #000"},
+  "dim":      {"color": "#d9d0bd", "shadow": "0 1px 1px #000"},
+  "ink":      {"color": "#21140a"},
+  "ink_soft": {"color": "#4a3018"}
+ },
+ "effects": {
+  "glow_gold":      "brightness(1.14) saturate(1.2) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.5px rgba(255,196,70,.95)) drop-shadow(0 0 8px rgba(255,140,20,.6))",
+  "glow_gold_soft": "brightness(1.08) saturate(1.1) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.2px rgba(255,196,70,.9)) drop-shadow(0 0 7px rgba(255,140,20,.5))",
+  "plate_shadow":   "drop-shadow(0 1.5px 1.5px rgba(0,0,0,.75))",
+  "panel_shadow":   "drop-shadow(0 3px 6px rgba(0,0,0,.8))"
+ },
+ "states": {
+  "_note": "States made by code where no painted state part exists. MY PROPOSAL, not ruled.",
+  "disabled": "grayscale(.75) brightness(.62)",
+  "pressed":  "brightness(.82)",
+  "dimmed":   "brightness(.5) saturate(.8)"
+ }
+}

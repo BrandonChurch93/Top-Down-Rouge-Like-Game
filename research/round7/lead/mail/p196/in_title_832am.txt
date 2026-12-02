@@ -1,0 +1,17 @@
+FROM /root/title_layout_writer, received 8:32 AM MT, Wed Dec 2 (his clock read in the mail). As received.
+
+FINAL. /root/title_layout_writer, 8:32 AM MT, Wed Dec 2, 2026 (clock read). Your amendment of 8:30 AM MT is written in. Nothing built, nothing drawn; the five modules stand at the snapshot's md5 (MEASURED now). Known items by screen, unchanged: Title 4, Main menu 7, Resume panel 5, Abandon confirm none.
+Changed md5s (two files):
+0451bccd90e6d0069d0995f3597c607a out/main_menu/look/RULES.md (was 624fd669)
+162759a75fae08855b3ca1fb5156571e close/READING.md (was e49924da)
+Unchanged (MEASURED now): Title RULES.md d08bbb59, Resume panel RULES.md e4d29cf7, Abandon RULES.md ca9bf842, close/row.md 1da4c635, close/edits.json bf577801 (`check_edits.py` exit 0, 7 edits), close/rulings/LR500.md c6490d32, row_summary.md 66018716, Main's DIFF.md c902feef.
+
+What changed, and nothing else:
+- Main's known line of M2: the cure now ends in your words (`it moves left by the least that gives the air; where the row cannot give it, the word takes a row of its own under the wallet's row and Main gives way by its own steps; the word is never drawn smaller than at 100% and never nearer; the wallet and the gear do not move`); last field `P2C-194 (p) and (b) (19)`. Five fields, 8 pictures, as before.
+- Main's `RULES.md`, under the head of your rulings of 8:05 AM MT: one new note of your amendment, with (b) (19) in its words and the library builder's sizes labelled STATED by you. No known line added; the note says the smaller word is one line of your shared list.
+- `READING.md` item 42: the recital of M2's cure brought to the new end.
+- `close/row.md` does not recite the cure's end (point (6) names only the fault and its count), so it is not touched.
+
+Two lines that differ, said and not picked between: P2C-147 (f) is recited as `the wordmark is drawn smaller until it holds; the wallet and the gear do not move` in Main's `RULES.md` (point 27 and the lines under `The wordmark and the wallet`), in the Title's `RULES.md` (point 23) and in `close/row.md`; P2C-194 (b) (19) says `No word and no picture is drawn smaller at a larger Text size than at 100%`. The first is what the snapshot's module does. I left all three recitals as written; the new note in Main's `RULES.md` names the pair.
+
+My files are not touched again unless you write.

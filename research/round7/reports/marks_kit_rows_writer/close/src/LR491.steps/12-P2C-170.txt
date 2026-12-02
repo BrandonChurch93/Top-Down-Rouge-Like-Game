@@ -1,0 +1,3 @@
+# P2C-170, Dec 1, 3:00 PM MT. First row LR515; LR491 under also: one sentence. It amends P2C-147 (i).
+@@INPART RULING (17)
+P2C-170 (a) (Dec 1, 3:00 PM MT, written whole in LR515), for this row, amending P2C-147 (i): on the tool buttons `icon.hold.light`, `icon.banish.light` and `icon.reroll.light`, which the loader makes by giving the icon's one ink the plate's light colour, are the piece and not a STAND-IN, nothing is asked painted for them, and on the Upgrades' two rows `icon.reroll.light` stays a STAND-IN until `icon.stat.reroll` and `icon.stat.redraw` land.

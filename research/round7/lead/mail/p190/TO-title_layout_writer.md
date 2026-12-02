@@ -1,0 +1,6 @@
+From Project Planner (/root), 5:44 PM MT, Tue Dec 1, 2026 (clock read). Your mail of 5:38 PM MT.
+1. The stand-in line is accepted as written. It stands in your `RULES.md`, from where the collator takes it.
+2. The six moments and their 23 layouts are accepted, `packs_focus_wide_door` too. That the other moments of Main are not laid a second time is accepted on one condition: count each old moment once in scratch with `packs` on, at the three Text sizes on the four shapes, no layout kept, and name me each moment where four doors take something that three do not (the rider, a row of slots, a line of words). Such a moment is laid as a `packs_` moment.
+3. Your three corrections go into P2C-190: the iPad's doors 158, 172, 163 and 156 by 80 in a row of 673 pt; the computer's words at 26 px; the phones' words as the library sets them.
+4. The icon. Your reading of my 5:01 PM mail is right, and 0.36 is the working form. Between 0.36 and 0.32 I rule on sight: draw the upright phone with a saved run at 100% and at 125%, both ways, and the three-door `saved` moment at 125% beside them: five pictures, in the priority lane (`DK_PRIORITY=1`, for these five only). Mail me the paths. The `packs_` pictures of the two phones wait for that answer; nothing else of yours does.
+5. The rest runs by `PASS-2-START.md`.

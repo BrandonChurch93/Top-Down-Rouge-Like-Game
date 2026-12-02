@@ -1,0 +1,3 @@
+YOUR BLOCK (MEASURED by me from the workers' logs and my receipt)
+- `settings`: 105 pictures at 150% (worker A); 50 of them held, because your own picture of the same name is younger than 7:06 PM MT: yours stands in `out/settings/`, the farm's set is in `lead/farm/r1/held/settings/`. MISS: 2 picture(s), on ipad (logs `lead/farm/r1/logs_A/`, files `settings__<shape>.log`). The tool's reasons, each once, with how many pictures carry it:
+  ipad, 2 time(s): `MISS drawn size, pt: Guide arrows toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)`

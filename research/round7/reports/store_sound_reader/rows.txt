@@ -1,0 +1,406 @@
+# Source of events.tsv. One block per row, in order; gen.py numbers them. Fields are name: value on one line.
+==
+event: PACKS door pressed, the packs' list opens
+plan_ref: PACKS.md section 3 (The door), key `menu.main.packs`; section 4 (The list), key `menu.packs.title`
+when: The fourth dock door on Main is pressed and the list titled PACKS opens under the Store's header bar
+how_often: per run
+plan_says_sound: no
+sounds_like: An iron-bound wooden cover swings open on a leather hinge with one low soft thud of wood, dry and close, ending in under half a second. No voice, no music.
+length_s: 0.4
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members: menu.main.packs; menu.packs.title (the packs' list)
+old_cue: U06
+note: Version: packs. Asset: reuse, the menu reader's cue for the other dock doors. PROPOSAL from the plan's `the same plate and weight`: the door sounds as `STORE`, `STABLE` and `CODEX` do, never richer, because it is `never gold and never the first focus`. No wallet stands on the list, so no coin sound.
+==
+event: Focus step on the pack pages
+plan_ref: PACKS.md sections 4 (The list) and 5 (A pack's page); keys `menu.packs.kind_weapon` to `menu.packs.kind_horse_cloth`
+when: The focus moves from one card, tile or button to the next with keys or a controller
+how_often: per second
+plan_says_sound: no
+sounds_like: A small wooden peg ticks once against an iron plate, light and mid in pitch, dry and close, and stops at once. No voice, no music.
+length_s: 0.08
+loop: one-shot
+variants: 3
+tier: must
+shares_cue_with: 17
+members: pack card on the list; menu.packs.restore (button at the list's foot); Back in the header bar; the pack's frame (first focus on a pack's page); menu.packs.kind_weapon; menu.packs.kind_armour; menu.packs.kind_dye; menu.packs.kind_banner; menu.packs.kind_card_frame; menu.packs.kind_horse_cloth; price button; menu.packs.try_again
+old_cue: U01
+note: Version: packs. Asset: reuse, the menu reader's focus cue. A family because every one is the same act, a move of the focus. A tile in focus shows its thing in the Store's own preview; the preview is the menu reader's and gets no second sound here. The list scrolls with the focus and makes no sound of its own. Touch makes no focus sound.
+==
+event: Plain press on a pack control
+plan_ref: PACKS.md section 4 (The list), section 6 state 2, section 7 (Restore); keys `menu.packs.try_again`, `menu.packs.restore`
+when: A card is pressed and the pack's page opens, or `TRY AGAIN` or `RESTORE PURCHASES` at the list's foot is pressed
+how_often: per minute
+plan_says_sound: no
+sounds_like: A small iron latch is pressed in and let go, one firm dull click with a little weight, dry and close, stopping at once. No voice, no music.
+length_s: 0.15
+loop: one-shot
+variants: 2
+tier: must
+shares_cue_with: 13; 14; 15; 18
+members: pack card (opens the pack's page); menu.packs.try_again; menu.packs.restore
+old_cue: U02
+note: Version: packs. Asset: reuse, the menu reader's press cue. A family because each is an iron control that starts no purchase: the plan says of a card `It never starts a purchase.` The sample list (`Sample Pack A`, `Sample Pack B` and the third sample) is data for the cards, not more controls.
+==
+event: Back from a pack's page or from the list
+plan_ref: PACKS.md section 4 (The list: the Store's header bar with Back) and section 5 (A pack's page)
+when: Back is pressed: a pack's page returns to the list, the list returns to Main
+how_often: per minute
+plan_says_sound: no
+sounds_like: A leather strap slides back through an iron buckle and settles, a short falling brush, low and soft, dry and close, ending at once. No voice, no music.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members: Back on the packs' list; Back on a pack's page
+old_cue: U04
+note: Version: packs. Asset: reuse, the menu reader's Back cue (the old list also has U07 Menu close; the writer picks one for both readers).
+==
+event: Press on a pack control that takes no press
+plan_ref: PACKS.md section 6 states 1, 3, 4 and 8; section 3 (second tab); section 7 (Restore, dimmed row)
+when: A press lands on a waiting mark, a dimmed price button, a button that reads Pending, a button that waits, or a dimmed door or row
+how_often: rare
+plan_says_sound: no
+sounds_like: A gloved knuckle knocks once on a shut iron plate, low and muted with no ring, dry and close, stopping at once. No voice, no music.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with: 10; 19
+members: price place in state 1 (waiting mark); price button in state 3 (menu.packs.payments_off); price button in state 4 (waits under the store's sheet); menu.packs.pending (state 8); menu.settings.restore while a restore runs; menu.settings.restore when Settings is opened from Pause; menu.main.packs in the read-only second tab; restore in the read-only second tab
+old_cue: U05
+note: Version: packs. Asset: reuse, the menu reader's Denied cue, and only if that reader gives dimmed controls a sound at all; the pack pages follow the Store's rule and add none. The plan's words: `It cannot be pressed`, `the button is dimmed`, `takes no second press`. The read-only second tab exists in the browser only (STORES.md section 16: `an app has no second tab`), so those two members are for the proof build.
+==
+event: Price button pressed, a purchase starts
+plan_ref: PACKS.md section 5 (A pack's page) and section 6 state 4 (Pressed)
+when: The one gold button with the price is pressed; the button waits and the store's own sheet rises over the game
+how_often: rare
+plan_says_sound: no
+sounds_like: A heavy iron key turns once in an oiled lock, a firm low clunk with a short bright edge, dry and close, ending at once. No coin, no voice, no music.
+length_s: 0.3
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members:
+old_cue: U03
+note: Version: packs. Asset: reuse, the menu reader's cue for a gold main button (Accept). PROPOSAL: never the bought cue of row 8 here, because nothing is owned yet; state 6 can still follow. The plan: `No prompt of the game's own follows the press.` so no second game sound follows until the store answers.
+==
+event: The store's own sheet lies over the game
+plan_ref: PACKS.md section 6 states 4 (Pressed) and 6 (Cancelled); STORES.md section 4 (Sound line of the checklist)
+when: The store's sheet is up and the button waits; on a cancel the price stands again with no message
+how_often: rare
+plan_says_sound: no
+sounds_like: No sound of its own. The menu's music and air carry on under the sheet unchanged; if the phone takes the sound away they fade out in about 0.2 seconds and come back the same way when the sheet is gone.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with:
+members: state 4 Pressed; state 6 Cancelled
+old_cue:
+note: Version: packs. Asset: none, a mix behaviour. UNKNOWN: whether either phone pauses the web view or its sound while the purchase sheet is up, and what sound the sheet itself makes (the system's, not the game's; not looked for). The gate of STORES.md section 4 is written for `anything that covers the whole screen`; the sheet may not cover it. PROPOSAL: the shell proof records what is heard under the sheet on both phones. Cancelled gets no cue: the plan says `The price again. No message`.
+==
+event: Pack bought
+plan_ref: PACKS.md section 6 state 5 (Bought), key `menu.packs.added`
+when: The store answers yes: the button reads Owned with the tick and one notice says the pack was added
+how_often: rare
+plan_says_sound: no
+sounds_like: A brass seal is pressed firmly into warm wax on parchment, then one small iron clasp snaps shut, warm and bright, dry and close, with a short clean ring that dies inside a second. No coin, no voice, no music.
+length_s: 1.2
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 9; 12
+members: menu.packs.added; menu.packs.owned (the tick)
+old_cue:
+note: Version: packs. Asset: new, one take. PROPOSAL: its own cue and not U13 (purchase with earned gold), because no gold moves and the two purchases mean different things; no coin in it. It plays with the notice `{pack} added.`, after the store's sheet is gone, so it never lies under a sound the sheet may make. It has its picture (the tick and the notice), so nothing is in sound alone.
+==
+event: A pack arrives later
+plan_ref: PACKS.md section 6 state 8 (Waiting for approval) and the note under the states (P2C-189 c)
+when: An approval comes while the game runs or at a later launch, or a grant waited for a run to end: the notice of state 5 stands on the first menu screen
+how_often: rare
+plan_says_sound: no
+sounds_like: A brass seal is pressed firmly into warm wax on parchment, then one small iron clasp snaps shut, warm and bright, dry and close, with a short clean ring that dies inside a second. No coin, no voice, no music.
+length_s: 1.2
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 8; 12
+members: state 8 approved later; a grant held until the run ends
+old_cue:
+note: Version: packs. Asset: the cue of row 8. The plan's rule on place: `They never stand over a run or over a pause`. PROPOSAL: on that first menu screen it plays after the screen's own cues have ended, once, with its notice.
+==
+event: A purchase or a restore fails
+plan_ref: PACKS.md section 6 states 2 and 7; section 7 (Restore); keys `menu.packs.failed`, `menu.packs.restore_failed`, `menu.packs.unreachable`
+when: A notice or line says the purchase was not completed, the restore failed, or the store still cannot be reached after `TRY AGAIN`
+how_often: rare
+plan_says_sound: no
+sounds_like: A gloved knuckle knocks once on a shut iron plate, low and muted with no ring, dry and close, stopping at once. No voice, no music.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with: 5; 19
+members: menu.packs.failed (state 7); menu.packs.restore_failed; menu.packs.unreachable (state 2, in answer to a press)
+old_cue: U05
+note: Version: packs. Asset: reuse, the Denied cue (PROPOSAL, question 2 in NOTES.md: one refusal sound, the words carry the difference). Kept low and plain on purpose: the plan says nothing is said about a charge in state 7, so the sound must not alarm. State 2 sounds only in answer to a press, never when a page merely opens in that state.
+==
+event: A plain pack notice
+plan_ref: PACKS.md section 6 states 8 and 10; section 7 (Restore); keys `menu.packs.waiting`, `menu.packs.removed`, `menu.packs.restore_none`
+when: A notice or line that is neither good nor bad news appears: waiting for approval, a pack removed after a refund, nothing to restore
+how_often: rare
+plan_says_sound: no
+sounds_like: One soft stroke of a wooden mallet on a leather-covered board, low and round, dry and close, ending at once with no ring. No voice, no music.
+length_s: 0.4
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with:
+members: menu.packs.waiting (state 8); menu.packs.removed (state 10); menu.packs.restore_none
+old_cue:
+note: Version: packs. Asset: new, one take, unless the menu reader already has a plain notice cue; then use that one. A family because all three only inform. Not U14 (Unlock notice), which means a reward. The notices of states 8 and 10 `stand on the first menu screen after the run`, so the cue plays there, after that screen's own cues.
+==
+event: Purchases restored
+plan_ref: PACKS.md section 7 (Restore), key `menu.packs.restored`
+when: A restore returns one pack or more as owned: the line stands beside the button on the list, or in the tooltip over the Settings row
+how_often: rare
+plan_says_sound: no
+sounds_like: A brass seal is pressed firmly into warm wax on parchment, then one small iron clasp snaps shut, warm and bright, dry and close, with a short clean ring that dies inside a second. No coin, no voice, no music.
+length_s: 1.2
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with: 8; 9
+members: menu.packs.restored on the packs' list; menu.packs.restored in the Settings tooltip
+old_cue:
+note: Version: packs. Asset: the cue of row 8 (PROPOSAL: the meaning is the same, the packs are owned). While the restore runs there is no sound: the row is dimmed and waits.
+==
+event: Store rows of Settings pressed (version 1.0)
+plan_ref: STORES.md section 16, row for `GAME-PLAN-settings.md`, Save and About rows
+when: One of the rows after `CREDITS` is pressed and its page or link opens
+how_often: rare
+plan_says_sound: no
+sounds_like: A small iron latch is pressed in and let go, one firm dull click with a little weight, dry and close, stopping at once. No voice, no music.
+length_s: 0.15
+loop: one-shot
+variants: 2
+tier: must
+shares_cue_with: 3; 14; 15; 18
+members: Version; Licences; Privacy policy; Support
+old_cue: U02
+note: Version: 1.0. Asset: reuse, the press cue of row 3. The plan gives these four as `the rows' names, not their words`; which of them take a press is UNKNOWN (`Version` may only show a number). Where a row opens a link the app goes to the background and row 24 follows. Focus on these rows is the menu reader's Settings focus.
+==
+event: Ad rows of Settings pressed (version 1.1)
+plan_ref: STORES.md section 11, keys `menu.settings.privacy_choices`, `menu.settings.report_ad`
+when: `PRIVACY CHOICES` or `REPORT AN AD` is pressed in Settings
+how_often: rare
+plan_says_sound: no
+sounds_like: A small iron latch is pressed in and let go, one firm dull click with a little weight, dry and close, stopping at once. No voice, no music.
+length_s: 0.15
+loop: one-shot
+variants: 2
+tier: must
+shares_cue_with: 3; 13; 15; 18
+members: menu.settings.privacy_choices; menu.settings.report_ad
+old_cue: U02
+note: Version: 1.1. Asset: reuse, the press cue of row 3. The consent form that `PRIVACY CHOICES` reopens covers the game, so rows 20 and 21 follow. What `REPORT AN AD` opens is UNKNOWN in my files.
+==
+event: Restore row of Settings pressed
+plan_ref: PACKS.md section 7 (Restore), key `menu.settings.restore`
+when: `RESTORE PURCHASES` is pressed in Settings; the row dims while the restore runs
+how_often: rare
+plan_says_sound: no
+sounds_like: A small iron latch is pressed in and let go, one firm dull click with a little weight, dry and close, stopping at once. No voice, no music.
+length_s: 0.15
+loop: one-shot
+variants: 2
+tier: must
+shares_cue_with: 3; 13; 14; 18
+members: menu.settings.restore
+old_cue: U02
+note: Version: packs. Asset: reuse, the press cue of row 3. The answer comes as row 10, 11 or 12, in the tooltip over the row.
+==
+event: FALLEN prompt stands with the ad way on it
+plan_ref: STORES.md section 11 (states of the prompt: Both ways, The ad alone, The Revive alone); section 16 row for `SCREENS-run.md`, Screen 23
+when: The knight has fallen and the prompt opens with `RISE AGAIN`, the iron ad button and `FALL`, or with the ad button and `FALL` alone
+how_often: per run
+plan_says_sound: no
+sounds_like: No sound of its own. The prompt opens with the one cue the run sheet gives Screen 23, the same in all three states; the ad button adds nothing to it.
+length_s: 0
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members: Both ways; The ad alone; The Revive alone
+old_cue:
+note: Version: 1.1. Asset: none here; the cue is the run screens' reader's (Screen 23). What changes at 1.1: at 1.0 `The prompt opens only when a Revive charge is left`; with the ad on offer it also opens when no charge is left, so the prompt's cue is heard at deaths that were silent of it before. PROPOSAL: no sound draws the ear to the ad button; HIS of ads: "They're a choice".
+==
+event: Focus step on the FALLEN prompt's buttons
+plan_ref: STORES.md section 11 (states of the prompt), key `run.revive.ad`
+when: The focus moves between `RISE AGAIN`, the ad button and `FALL`
+how_often: per run
+plan_says_sound: no
+sounds_like: A small wooden peg ticks once against an iron plate, light and mid in pitch, dry and close, and stops at once. No voice, no music.
+length_s: 0.08
+loop: one-shot
+variants: 3
+tier: must
+shares_cue_with: 2
+members: run.revive.ad (WATCH AN AD TO RISE); RISE AGAIN; FALL
+old_cue: U01
+note: Version: 1.1. Asset: reuse, the focus cue of row 2. In the state The ad alone the prompt opens with no button in focus, so no focus tick sounds as it opens. `RISE AGAIN` and `FALL` and their presses are the run screens' reader's.
+==
+event: Ad button pressed, the prompt waits for an ad
+plan_ref: STORES.md section 11, state Waiting; keys `run.revive.ad`, `run.revive.ad_wait`
+when: `WATCH AN AD TO RISE` is pressed; the button shows `Getting an ad ready` and takes no press; `FALL` still works
+how_often: per run
+plan_says_sound: no
+sounds_like: A small iron latch is pressed in and let go, one firm dull click with a little weight, dry and close, stopping at once. No voice, no music.
+length_s: 0.15
+loop: one-shot
+variants: 2
+tier: must
+shares_cue_with: 3; 13; 14; 15
+members: run.revive.ad; run.revive.ad_wait (Waiting); run.revive.ad_mark; run.revive.ad_subline
+old_cue: U02
+note: Version: 1.1. Asset: reuse, the press cue of row 3. PROPOSAL: the iron press, not the gold Accept, because the button is iron and the rise is not yet earned. While it waits no new sound starts: what the prompt already holds (the run sheet's) goes on. The mark and the subline are words on the button and make no sound.
+==
+event: No ad is ready
+plan_ref: STORES.md section 11, state The line; key `run.revive.ad_none`
+when: In place of the ad button the line `No ad is ready right now.` appears, only in answer to a press
+how_often: rare
+plan_says_sound: no
+sounds_like: A gloved knuckle knocks once on a shut iron plate, low and muted with no ring, dry and close, stopping at once. No voice, no music.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with: 5; 10
+members: run.revive.ad_none
+old_cue: U05
+note: Version: 1.1. Asset: reuse, the Denied cue. The line is its picture. `The other buttons stay where they were`, so nothing else changes in what is heard.
+==
+event: Something covers the whole screen: the game's sound goes silent
+plan_ref: STORES.md section 4 (Sound line of the checklist); section 11 (after the press; what is tested)
+when: The ad, or the consent form before it, comes up over the game
+how_often: per run
+plan_says_sound: yes `a gate that silences and restores the game's sound round anything that covers the whole screen`
+sounds_like: No sound of its own. Every game sound, music and air included, fades to nothing in about 0.2 seconds and is silent before the cover shows; nothing of the game sounds under the ad.
+length_s: 0.2
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 24
+members: the ad for the extra try; the consent form before the ad; the consent form reopened from menu.settings.privacy_choices
+old_cue:
+note: Version: showcase for the gate and its test (`Proved by: a test that covers the screen and uncovers it, with the sound back.`); 1.1 for the first real cover. Asset: none, a mix behaviour. The 0.2 seconds is PROPOSAL. STATED (plugin release notes, see NOTES.md W6): on iPhone the ad plugin itself suspends web sound while the ad shows, so the fade must end before the ad is asked to show. The ad's own sound is the ad network's, not the game's (NOTES.md W1 to W5).
+==
+event: The cover is gone: the game's sound returns
+plan_ref: STORES.md section 11 (what is tested: `The sound returns after the ad (S13)`); section 4 (Sound line of the checklist)
+when: The ad ends with or without its reward, fails to show, or the consent form is cancelled or accepted, and the game is seen again
+how_often: per run
+plan_says_sound: yes `The sound returns after the ad (S13)`
+sounds_like: No sound of its own. The music and air that were playing before the cover come back over about 0.3 seconds at the level they had; no cue marks the return.
+length_s: 0.3
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 25
+members: ad finished with the reward; ad closed early; ad failed to show; consent form cancelled; consent form accepted
+old_cue:
+note: Version: showcase for the gate and its test; 1.1 for the first real cover. Asset: none, a mix behaviour. The 0.3 seconds is PROPOSAL. The plan: `the sound gate of section 4 is the cure and is tested on both phones`. After `An ad closed early, or one that failed` the player is `back on the prompt, nothing spent`, so the sound returns to what the prompt held and nothing else plays. STATED (W8): on iPhone the sound context can stay suspended until a touch, so the return is also tied to the next touch.
+==
+event: The knight rises after the ad
+plan_ref: STORES.md section 11 (after the ad); section 4 checklist (`The code that raises the knight is one routine that takes its source`)
+when: The ad network's reward signal has come, the reward is written to the save, and the knight rises as with a Revive
+how_often: per run
+plan_says_sound: no
+sounds_like: No sound of its own. The one rise cue of the Revive plays unchanged, as the run sheet has it, and the run's music and air resume with it.
+length_s: 0
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members:
+old_cue:
+note: Version: 1.1. Asset: none here; the Revive's rise cue is the run screens' reader's. Same cue because the plan makes it one routine: `Proved by: a test that calls the routine with each source and gets the same rise.` MEASURED: the Nov 27 list has no cue with the word revive in it, so the rise cue is new in the run sheet. PROPOSAL: the rise starts only after row 21 has brought the sound back, or 0.3 seconds after the game is seen again, whichever is first, so the rise is not silent.
+==
+event: First tap starts the sound
+plan_ref: STORES.md section 4 (Sound line of the checklist: `a tap to start`); section 8 (the launch screen)
+when: The build has opened on the launch screen and Title in silence; the first tap or key press lets the sound start
+how_often: per run
+plan_says_sound: yes `Sound: Web Audio buffers only, a tap to start`
+sounds_like: No sound of its own. Title's music rises from silence over about half a second on the first press, and that press makes its own press sound like any other.
+length_s: 0.5
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members: the launch screen (silent); Title before the first press (silent)
+old_cue:
+note: Version: showcase and every later build, browser and wrapped app alike. Asset: none, a mix behaviour; the half second is PROPOSAL. Once per launch. Nothing may be planned to sound before the first press: no launch sound, no music under the launch screen. Which music Title holds is the menu and music readers'.
+==
+event: The app or the page goes to the background
+plan_ref: STORES.md section 4 (`When the page is hidden the game pauses and saves.`); section 8 (`Pause still opens when the app loses focus`); section 16 row for `GAME-PLAN-exact-rules.md`, I6
+when: The player leaves the app, switches the tab, opens a link from Settings, or presses Back on Title on an Android phone
+how_often: per run
+plan_says_sound: no
+sounds_like: No sound of its own. All game sound stops within a tenth of a second, with no pause cue and no tail left ringing.
+length_s: 0.1
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 20
+members: the page hidden in the browser; the app sent to the background (the phone's pause); a link opened from Privacy policy or Support; Android Back on Title
+old_cue:
+note: Version: showcase for the browser page; 1.0 for the phone's pause and resume through the doorway. Asset: none, a mix behaviour. The rule that silences is outside my two files: `GAME-PLAN-settings.md` lines 28 to 31, `audio_mute_background`, default on, `Silences all game audio when the tab or app moves to the background.` PROPOSAL: the Pause cue (old U09) is not played here, since nobody is there to hear it and it would sound late on the return. What sounds when that setting is off in a wrapped app is UNKNOWN; Apple's page says its two ambient kinds do not play in the background (NOTES.md W10).
+==
+event: The app or the page comes back
+plan_ref: STORES.md section 8 (`So a player who does leave finds the run paused and saved.`); section 16 row for I6
+when: The player returns: a run stands on the game's own Pause, a menu stands as it was
+how_often: per run
+plan_says_sound: no
+sounds_like: No sound of its own. The music and air of the screen that stands come back over about 0.3 seconds at the level they had; no cue marks the return.
+length_s: 0.3
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with: 21
+members: return to a run (Pause stands); return to a menu
+old_cue:
+note: Version: showcase for the browser page; 1.0 for the phone. Asset: none, a mix behaviour. The player then presses Resume and hears the menu reader's Resume cue (old U10). STATED (W9): Google asks that sound resumes on the return or the app shows that it is paused; the Pause screen is that sign. STATED (W8): on iPhone the sound can stay suspended until a touch.
+==
+event: The iPhone's silent switch is on
+plan_ref: STORES.md section 12 (S18); section 16 row for the Save status row
+when: The phone's switch is set to silent: the game plays with no sound at all and Settings says so in one line
+how_often: rare
+plan_says_sound: yes `Sound follows the iPhone's silent switch, as its web view does`
+sounds_like: No sound of its own. Every game sound is silent while the switch is on, and all of it is back when the switch is turned off.
+length_s: 0
+loop: one-shot
+variants: 1
+tier: must
+shares_cue_with:
+members: the line Sound follows the silent switch. (iPhone only)
+old_cue:
+note: Version: 1.0, iPhone. Asset: none. This is why nothing a player needs may be in sound alone: a whole run can be played silent. The line's words are PROPOSAL of the store plan: `Sound follows the silent switch.` An Android phone has no such rule in my files. In the browser on an iPhone the same holds for sound made this way (the store plan's source, WebKit bug 251532).
+==
+event: The window changes during a run
+plan_ref: STORES.md section 12 (LR515, a change of the window during a run)
+when: The window is resized or the phone is turned: the run freezes at once, and after 200 ms of rest it goes on or the game's own Pause shows
+how_often: rare
+plan_says_sound: no
+sounds_like: No sound of its own. The run's sounds hold with the frozen picture and go on with it; where Pause shows, the Pause cue of the menu sheet plays once.
+length_s: 0
+loop: one-shot
+variants: 1
+tier: should
+shares_cue_with:
+members: the run goes on by itself; the game's own Pause shows in the new layout
+old_cue: U09
+note: Version: showcase (a browser window can be dragged) and 1.0 (a phone turned, a split screen). Asset: none; the Pause cue is the menu reader's. PROPOSAL: during the freeze, loops (hooves, air) are held silent and one-shots already playing run out; no cue for the freeze itself.

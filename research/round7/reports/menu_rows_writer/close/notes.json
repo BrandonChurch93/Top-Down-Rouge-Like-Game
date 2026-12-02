@@ -1,0 +1,264 @@
+[
+ {
+  "row": "LR142",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-30): the phones' form holds on every shape, the slot's gold double frame and its corner star with no word; the key `run.hud.ready` stays and is read out for a screen reader.)",
+  "where": "head",
+  "old": [
+   "the word `READY` stays on computer and iPad"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR153",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (P2-16, P2-35, P2C-9) and with LR499: the side panel is one part with two named widths, Controller lost 269, 348 pt and 668 px, FALLEN 309, 400 pt and 718 px, its inner edge 1 L clear of the rider's ring; the ring is drawn on every shape, 3 L across; LR499 changes FALLEN on the iPad and the sideways phone.)",
+  "where": "head",
+  "old": [
+   "side placement on wide screens"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR240",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026, in two points, and added to in a third. Point (5), by P2-44 (q) and P2C-18, on the iPad and the computer: the Pause box is drawn 48, 48, 64 pt and 76 px; Back is 48, 48, 56 pt and 76 px (S9); the phones keep 48. Point (10), by P2-5 and P2C-4: a passing notice and a lesson no longer stand in `ribbon.caption` but on the notice plate, 6 pt over and under the words, in two skins, `plate.lesson` and `plate.notice`. Point (9), read with S6 and P2-37: the chest's Redraw and Skip and the Skip of the evolution and the fusion are `tool` plates, iron, drawn 52, 52, 64 pt and 76 px high; S6 says in passing that the Level up's tools are gold, which is not ruled in LR489 (Part 1, LR487).)",
+  "where": "head",
+  "old": [
+   "Pause, gear and Back are drawn 48 by 48",
+   "`ribbon.caption` is at least 36 pt high and grows to keep 8 pt above and below its words",
+   "iron plates 52 high"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR243",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (P2-3, P2-42): the lock lines are a pair in the role `lock`, 16, 16, 20 pt and 30 px, Bold, the deed over the place; a dead tool of the Level up that still holds a charge shows its reason in the `tooltip` part of point (3) wherever helper lines are not drawn.)",
+  "where": "head",
+  "old": [
+   "the lock line of LR122 (target, reason, place) is shown there"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR246",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (S2, P2-45) and LR510: the lettering is laid by its width, a named value per view and shape; on the sideways Main with a Resume card it is the word alone, one step down.)",
+  "where": "head",
+  "old": [
+   "The game's own title lettering stays painted art"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR318",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (S10): the hint stands under the plate, outside it, centred on the plate, in `small`, on every shape; the button is `second`, and the two together take the room of a `second2` in the group. That it stands outside the plate holds.)",
+  "where": "head",
+  "old": [
+   "on its own line beside the UPGRADES button, outside the button's plate, at 11 pt or larger in its 313 pt room on up to two lines. The hint is under 12 pt, so it is set in Noto Sans (LR241 (5))."
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR321",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 for point (3) in two cases. P2-39: on the sideways Level up in its one-open form the closed rows take `name` in place of `name_l` for a hand that is still over; the whole order is LR493's. P2C-27: in a prompt or panel too tall for its shape the head and the buttons stay in view and, at 125% and 150%, what lies between them stands in one well that scrolls, two whole rows in view at the least.)",
+  "where": "head",
+  "old": [
+   "If it still misses, the writer reports it; type is not shrunk."
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR345",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-33): the painted order, the name first, in `call`, gold, and then the kind word in `section`, cream, between two short rules. The rest holds.)",
+  "where": "head",
+  "old": [
+   "the kind word on its own row above the name"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR346",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-5, P2C-4): the line stands on the notice plate in its flat skin, `plate.notice`, in the name plate's place above the bar; rule PN changes in its piece only.)",
+  "where": "head",
+  "old": [
+   "in `ribbon.caption`"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR367",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (P2-5, P2C-4): rule PN's piece is the notice plate, not `ribbon.caption`; the sentence is `body` Bold on up to two lines.)",
+  "where": "head",
+  "old": [
+   "is a passing notice (rule PN, quoted at the head of this section)"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR350",
+  "by": "LR489",
+  "note": "(Changed by LR493 and LR489 of Dec 1, 2026 (P2-40 to P2-42): on the two phones the four tool captions are not drawn on the first hand, and at 150% a pick step draws no caption; exact rule C6 is kept on the phones by the five things P2-41 lists; a dead tool that still holds a charge shows its reason in the `tooltip` part wherever helper lines are not drawn.)",
+  "where": "head",
+  "old": [
+   "The four tool helper lines are always visible, on every device"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR356",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-55, P2C-10): the war chest line is `small` Bold and stands on a dark pill centred just over the gold block, not under the number; the block is 48, 45, 69 pt and 88 px high, and 69, 66, 95 and 125 with the pill.)",
+  "where": "head",
+  "old": [
+   "by one line under the number, `War chest: +{amount}` (new key `run.chest.war_gold`, 300 pt, `fine`, 1 line"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR379",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-8): on all four shapes the Resume card carries two rows of six with pips and no names; the names are in the Resume panel, one tap away. LR500 changes the panel on the sideways phone.)",
+  "where": "head",
+  "old": [
+   "two rows of three for each kind (weapons, relics), each slot at least 110 pt wide, the name under the icon on up to two lines. If the upright Title has not the height for weapons and relics both, the card drops the names first: icons with rank pips, one row of six for each kind."
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR398",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (N1) and LR510: Settings opened from Pause takes Pause's place and stands alone over the field under black 75%; Pause is not drawn under it.)",
+  "where": "head",
+  "old": [
+   "under Pause's dim (LR308 (e))"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR400",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (N8, S9): the header bar and its Back arrow are read as a fixed head with Back: one tall panel with a head of Settings' form, the Back box inside the head at its left.)",
+  "where": "head",
+  "old": [
+   "opens a full view with the header bar and its Back arrow"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR407",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (N3, S8): Cancel in both Delete steps wears the focus ring at rest on every shape, on touch too; in step two Cancel is iron and the action is `danger`.)",
+  "where": "head",
+  "old": [
+   "both open with `CANCEL` in focus"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR414",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-46): on the iPad the tip is one plate across the map's foot. LR501 changes the computer's side panel the same way.)",
+  "where": "head",
+  "old": [
+   "attached on the iPad"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR422",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-47): all pickers stand open in one column in the painted order; the head, the preview and RIDE OUT do not scroll; where the column does not hold with the preview at 120 pt the column scrolls under the preview and the preview stands at 150, the height `m2` paints.)",
+  "where": "head",
+  "old": [
+   "On the upright phone the weapon picker is open first; a tap on a closed row opens it and closes the other"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR423",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-3) and LR503: the focus line is one line for the mount in focus, inside the mount panel under the tiles, its room always held.)",
+  "where": "head",
+  "old": [
+   "The Loadout's detail area is one strip between the pickers and the dock"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR426",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (P2-23): two rows on the upright phone; one row of five on the sideways phone, the iPad and the computer.)",
+  "where": "head",
+  "old": [
+   "three over two on the upright phone, unless one row holds them"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR435",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (P2-44 (b), P2-11): one order of reading in every moment (title, price, lines, CANCEL at the left, BUY at the right), not one arrangement on every shape: the title stands at the tile's right on the sideways phone, the iPad and the computer; the price stands in its own pill and the prompt's BUY is bare.)",
+  "where": "head",
+  "old": [
+   "The Buy prompt is one layout"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR439",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (N11, P2-20): the BUY plate keeps its place and its price and is dead when gold is short; `Need {amount} more gold.` stands straight over it in `small`; a stat with every rank bought keeps the dead plate, which reads `BUY` alone, with `All ranks bought` in the line's room.)",
+  "where": "head",
+  "old": [
+   "the detail area shows `Need {amount} more gold.` in BUY's place"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR441",
+  "by": "LR489",
+  "note": "(Changed by LR489 of Dec 1, 2026 (N7, P2-48) and LR504: `EQUIP` is gold, `main`; on the upright phone it stands at the trailing end of a foot bar pinned at the screen's foot, where the ridden mount shows the `Equipped` pill and a locked one its two lock lines.)",
+  "where": "head",
+  "old": [
+   "shows `EQUIP` in the detail area's action place (new key `menu.stable.equip`, 132/16/1); the equipped one shows `Equipped`"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR442",
+  "by": "LR489 and LR504",
+  "note": "(Changed by LR489 (P2-48) and LR504 for the upright phone: the lock lines stand in the foot bar; the pinned plate keeps the mount's name.)",
+  "where": "head",
+  "old": [
+   "The Stable's detail area on the upright phone is the pinned name line. A locked mount's lock line stands there on two lines"
+  ],
+  "from": "the lead (P2C-136 (b)), by way of menu_rows_writer"
+ },
+ {
+  "row": "LR451",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (P2-34, P2-51): `CONTINUE` is `main`; the Ending draws no Back arrow either.)",
+  "where": "head",
+  "old": [
+   "Mount won draws no arrow"
+  ],
+  "from": "menu_rows_writer"
+ },
+ {
+  "row": "LR455",
+  "by": "LR489",
+  "note": "(Read with LR489 of Dec 1, 2026 (S9, P2-50): the box is 48, 48, 56 pt and 76 px and stands inside the panel's head at its left on the title's line; the Ending's painting stands under the Credits only once the ending has been seen.)",
+  "where": "head",
+  "old": [
+   "Back is the arrow box, not the word."
+  ],
+  "from": "menu_rows_writer"
+ }
+]

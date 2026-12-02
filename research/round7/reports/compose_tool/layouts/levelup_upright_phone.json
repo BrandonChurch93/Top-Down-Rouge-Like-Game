@@ -1,0 +1,603 @@
+{
+ "screen": "Level-up cards (UI21), three stacked cards",
+ "shape": "upright_phone",
+ "elements": [
+  {
+   "name": "field (painted art)",
+   "picture": "art/field_upright_phone.jpg",
+   "box": [
+    0,
+    0,
+    393,
+    852
+   ],
+   "bleed": true
+  },
+  {
+   "name": "scrim",
+   "fill": "rgba(6,5,3,0.66)",
+   "box": [
+    0,
+    0,
+    393,
+    852
+   ],
+   "bleed": true
+  },
+  {
+   "name": "panel",
+   "part": "panel_frame",
+   "box": [
+    20,
+    86,
+    353,
+    72
+   ],
+   "slice_pt": 22
+  },
+  {
+   "name": "crest",
+   "part": "crest",
+   "box": [
+    116.61,
+    71.53,
+    159.79,
+    42.26
+   ]
+  },
+  {
+   "name": "title",
+   "text": "LEVEL UP",
+   "style": "title",
+   "size": 30,
+   "box": [
+    20,
+    112,
+    353,
+    36
+   ]
+  },
+  {
+   "name": "build strip",
+   "role": "read",
+   "part": "stat_plate",
+   "box": [
+    20,
+    164,
+    353,
+    48
+   ],
+   "children": [
+    {
+     "name": "build slot 1",
+     "part": "slot",
+     "box": [
+      14,
+      12,
+      24,
+      24
+     ],
+     "children": [
+      {
+       "name": "build slot 1 art",
+       "part": "icon_weapon1",
+       "box": [
+        2,
+        2,
+        20,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "name": "build slot 2",
+     "part": "slot",
+     "box": [
+      40,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 3",
+     "part": "slot",
+     "box": [
+      66,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 4",
+     "part": "slot",
+     "box": [
+      92,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 5",
+     "part": "slot",
+     "box": [
+      118,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 6",
+     "part": "slot",
+     "box": [
+      144,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 7",
+     "part": "slot",
+     "box": [
+      185,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 8",
+     "part": "slot",
+     "box": [
+      211,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 9",
+     "part": "slot",
+     "box": [
+      237,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 10",
+     "part": "slot",
+     "box": [
+      263,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 11",
+     "part": "slot",
+     "box": [
+      289,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build slot 12",
+     "part": "slot",
+     "box": [
+      315,
+      12,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "build rule",
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)",
+     "box": [
+      176,
+      8,
+      1,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "name": "card Pyre Nova",
+   "role": "row",
+   "part": "card_parchment",
+   "box": [
+    20,
+    220,
+    353,
+    128
+   ],
+   "children": [
+    {
+     "name": "Pyre Nova art (painted)",
+     "picture": "art/pyre_nova.png",
+     "fit": "contain",
+     "box": [
+      10,
+      10,
+      108,
+      108
+     ]
+    },
+    {
+     "name": "Pyre Nova kind",
+     "text": "Weapon",
+     "style": "ink_tag",
+     "size": 11,
+     "align": "left",
+     "box": [
+      127,
+      12,
+      214,
+      14
+     ]
+    },
+    {
+     "name": "Pyre Nova name",
+     "text": "Pyre Nova",
+     "style": "ink_name",
+     "size": 22,
+     "align": "left",
+     "box": [
+      127,
+      24,
+      214,
+      27
+     ]
+    },
+    {
+     "name": "Pyre Nova rank",
+     "text": "New",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "box": [
+      127,
+      52,
+      214,
+      16
+     ]
+    },
+    {
+     "name": "Pyre Nova words",
+     "text": "A ring of flame spreads from you and pushes foes back.",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "box": [
+      127,
+      68,
+      214,
+      32
+     ]
+    },
+    {
+     "name": "Pyre Nova evolves",
+     "text": "Evolves with Hourglass",
+     "style": "ink_tag",
+     "size": 12,
+     "align": "left",
+     "box": [
+      127,
+      101,
+      214,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "card Greatsword",
+   "role": "row",
+   "part": "card_parchment",
+   "box": [
+    20,
+    356,
+    353,
+    128
+   ],
+   "children": [
+    {
+     "name": "Greatsword art (painted)",
+     "picture": "art/greatsword.png",
+     "fit": "contain",
+     "box": [
+      10,
+      10,
+      108,
+      108
+     ]
+    },
+    {
+     "name": "Greatsword kind",
+     "text": "Weapon",
+     "style": "ink_tag",
+     "size": 11,
+     "align": "left",
+     "box": [
+      127,
+      12,
+      214,
+      14
+     ]
+    },
+    {
+     "name": "Greatsword name",
+     "text": "Greatsword",
+     "style": "ink_name",
+     "size": 22,
+     "align": "left",
+     "box": [
+      127,
+      24,
+      214,
+      27
+     ]
+    },
+    {
+     "name": "Greatsword rank",
+     "text": "Rank 1 to 2",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "box": [
+      127,
+      52,
+      214,
+      16
+     ]
+    },
+    {
+     "name": "Greatsword words",
+     "text": "Damage +33%",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "box": [
+      127,
+      68,
+      214,
+      32
+     ]
+    },
+    {
+     "name": "Greatsword evolves",
+     "text": "Evolves with Whetstone",
+     "style": "ink_tag",
+     "size": 12,
+     "align": "left",
+     "box": [
+      127,
+      101,
+      214,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "card Whetstone",
+   "role": "row",
+   "part": "card_parchment",
+   "box": [
+    20,
+    492,
+    353,
+    128
+   ],
+   "children": [
+    {
+     "name": "Whetstone art (painted)",
+     "picture": "art/whetstone.png",
+     "fit": "contain",
+     "box": [
+      10,
+      10,
+      108,
+      108
+     ]
+    },
+    {
+     "name": "Whetstone kind",
+     "text": "Relic",
+     "style": "ink_tag",
+     "size": 11,
+     "align": "left",
+     "box": [
+      127,
+      12,
+      214,
+      14
+     ]
+    },
+    {
+     "name": "Whetstone name",
+     "text": "Whetstone",
+     "style": "ink_name",
+     "size": 22,
+     "align": "left",
+     "box": [
+      127,
+      24,
+      214,
+      27
+     ]
+    },
+    {
+     "name": "Whetstone rank",
+     "text": "New",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "box": [
+      127,
+      52,
+      214,
+      16
+     ]
+    },
+    {
+     "name": "Whetstone words",
+     "text": "Sharpens every weapon you carry. Damage +8%",
+     "style": "ink_text",
+     "size": 13,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "box": [
+      127,
+      68,
+      214,
+      32
+     ]
+    },
+    {
+     "name": "Whetstone evolves",
+     "text": "Evolves Greatsword or Spiked Flail",
+     "style": "ink_tag",
+     "size": 12,
+     "align": "left",
+     "box": [
+      127,
+      101,
+      214,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reroll 2",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    20.0,
+    632,
+    172.5,
+    52
+   ],
+   "text": "Reroll 2",
+   "style": "button_on_iron",
+   "size": 17,
+   "icon": "icon_restart",
+   "icon_h": 22
+  },
+  {
+   "name": "Reroll 2 caption",
+   "text": "Redraw unheld choices. Guarantees stay.",
+   "style": "small",
+   "size": 11,
+   "lines": 2,
+   "valign": "top",
+   "box": [
+    20.0,
+    687,
+    172.5,
+    28
+   ]
+  },
+  {
+   "name": "Hold 1",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    200.5,
+    632,
+    172.5,
+    52
+   ],
+   "text": "Hold 1",
+   "style": "button_on_iron",
+   "size": 17
+  },
+  {
+   "name": "Hold 1 caption",
+   "text": "Save an item for the next hand.",
+   "style": "small",
+   "size": 11,
+   "lines": 2,
+   "valign": "top",
+   "box": [
+    200.5,
+    687,
+    172.5,
+    28
+   ]
+  },
+  {
+   "name": "Banish 1",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    20.0,
+    724,
+    172.5,
+    52
+   ],
+   "text": "Banish 1",
+   "style": "button_on_iron",
+   "size": 17
+  },
+  {
+   "name": "Banish 1 caption",
+   "text": "Remove an item for this run. You still choose.",
+   "style": "small",
+   "size": 11,
+   "lines": 2,
+   "valign": "top",
+   "box": [
+    20.0,
+    779,
+    172.5,
+    28
+   ]
+  },
+  {
+   "name": "Skip +8 XP",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    200.5,
+    724,
+    172.5,
+    52
+   ],
+   "text": "Skip +8 XP",
+   "style": "button_on_iron",
+   "size": 17
+  },
+  {
+   "name": "Skip +8 XP caption",
+   "text": "Pass and regain part of this level’s experience.",
+   "style": "small",
+   "size": 11,
+   "lines": 2,
+   "valign": "top",
+   "box": [
+    200.5,
+    779,
+    172.5,
+    28
+   ]
+  }
+ ]
+}

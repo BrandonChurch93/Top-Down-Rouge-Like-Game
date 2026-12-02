@@ -1,0 +1,40 @@
+rows in rows.md: 13 (expected 13: LR478 to LR486, LR490, LR513, LR515 and LR516)
+rows written whole as files in rulings/: 4 (LR490.md, LR513.md, LR515.md, LR516.md); each checked as a row, and against its summary
+links checked: 94
+numbers with a unit checked in Ruling cells: 198 (of these 0 stand in the files without the unit beside them)
+numbers of a list or range that share one unit, checked in Ruling cells: 10
+bare decimals checked in Ruling cells: 130
+clock times checked: 241
+passages in double quotes checked: 146
+names in backticks checked: 916 (repo paths not in the ruling files as written: 110; words of a key read in the text file: 1)
+summary rows against their files: 31 names in backticks, 83 row numbers and rulings' names, 16 numbers, 68 numbered parts in order
+LR513, from the ruling file (with its Corrections 1) to the row as built: 27 links, 42 passages in double quotes, 59 names in backticks, 125 numbers; 489 sentences, of which 77 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-142.md to the row as built: 0 links, 15 passages in double quotes, 12 names in backticks, 45 numbers; 71 sentences, of which 13 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-146.md, (a) to (i), to the row as built: 0 links, 11 passages in double quotes, 9 names in backticks, 44 numbers; 105 sentences, of which 13 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-148.md, (a) to (d), to the row as built: 0 links, 1 passages in double quotes, 5 names in backticks, 24 numbers; 38 sentences, of which 9 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-149.md, (a) to (d), to the row as built: 0 links, 4 passages in double quotes, 2 names in backticks, 26 numbers; 44 sentences, of which 10 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-150.md, (a) to (b), to the row as built: 0 links, 0 passages in double quotes, 5 names in backticks, 15 numbers; 21 sentences, of which 7 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-157.md, (a) to (g), to the row as built: 13 links, 23 passages in double quotes, 10 names in backticks, 32 numbers; 96 sentences, of which 17 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-158.md, (b) to (i), to the row as built: 3 links, 7 passages in double quotes, 1 names in backticks, 27 numbers; 60 sentences, of which 14 are listed as reworded and the others stand letter for letter
+LR513, from rulings_out/P2C-171.md, (a) to (e), to the row as built: 0 links, 4 passages in double quotes, 4 names in backticks, 20 numbers; 36 sentences, of which 7 are listed as reworded and the others stand letter for letter
+LR513, the corrections 2 to 7 and P2C-171: 68 openings of a letter or of a part of one, each under its point; 6 orders of a later ruling before the earlier one; 11 openings in the Why cell, once each; the Ruling holds no link
+LR515, from rulings_out/P2C-141.md to the row as built: 0 links, 1 passages in double quotes, 17 names in backticks, 95 numbers; 170 sentences, of which 19 are listed as reworded and the others stand letter for letter
+LR515, from rulings_out/P2C-151.md (the errata) to the row as built: 0 links, 1 passages in double quotes, 7 names in backticks, 38 numbers; 31 sentences, of which 10 are listed as reworded and the others stand letter for letter
+LR515, from rulings_out/P2C-154.md, (b) to (g), to the row as built: 1 links, 0 passages in double quotes, 12 names in backticks, 29 numbers; 50 sentences, of which 20 are listed as reworded and the others stand letter for letter
+LR515, P2C-154: 13 openings and mended wordings, each in its paragraph of the Ruling or the Why; the mock maker's sentence of (f) letter for letter as in its mail
+LR515, from rulings_out/P2C-161.md, (a) to (h), to the row as built: 0 links, 0 passages in double quotes, 8 names in backticks, 32 numbers; 69 sentences, of which 11 are listed as reworded and the others stand letter for letter
+LR515, from rulings_out/P2C-170.md, (a) to (g), to the row as built: 0 links, 2 passages in double quotes, 20 names in backticks, 32 numbers; 57 sentences, of which 16 are listed as reworded and the others stand letter for letter
+LR515, from rulings_out/P2C-172.md, (a) to (f), to the row as built: 0 links, 5 passages in double quotes, 11 names in backticks, 16 numbers; 52 sentences, of which 11 are listed as reworded and the others stand letter for letter
+LR515, from rulings_out/P2C-177.md, (a) to (f), to the row as built: 0 links, 0 passages in double quotes, 12 names in backticks, 36 numbers; 34 sentences, of which 8 are listed as reworded and the others stand letter for letter
+LR515, P2C-161, P2C-170, P2C-172 and P2C-177 (with one sentence for P2C-175 and the lead's mail of 3:37 PM MT): 39 openings and changed sentences, each once and in its paragraph of the Ruling or the Why; 3 orders of an earlier ruling before the later one that changes it; 29 old wordings refused
+LR515, from the row as built back to P2C-141.md, P2C-151.md, P2C-154.md, P2C-161.md, P2C-170.md, P2C-172.md, P2C-177.md, P2C-175.md, the mock maker's mail and the lead's mail of 3:37 PM MT: 188 different numbers of the row, each in one of them and none withdrawn; its links, each in the researcher's FINDINGS.md under the same name
+LR513, the eleventh build: Brandon's words under S10 as two passages, each in his sentence as the lead's file holds it; 7 openings and sentences in the Why cell, once each; Google's two sentences as P2C-176 (e) gives them
+LR513, the twelfth and thirteenth builds: 3 marks of LR516 (P2C-184), each once, after the words as they were ruled and under its point; the mark after S22 a `Changed by` for the restore row, with P2C-189 (b) and (e); the head of the Ruling and the Why cell name the row
+LR516, from rulings_out/P2C-184.md, (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o), to the row as built: 0 links, 6 passages in double quotes, 64 names in backticks, 27 numbers; 217 sentences, of which 13 are listed as reworded and the others stand letter for letter
+LR516, from rulings_out/P2C-185.md, (a, b, d, e, f), to the row as built: 0 links, 0 passages in double quotes, 9 names in backticks, 16 numbers; 44 sentences, of which 10 are listed as reworded and the others stand letter for letter
+LR516, from rulings_out/P2C-187.md, (a, b, c), to the row as built: 0 links, 0 passages in double quotes, 17 names in backticks, 22 numbers; 37 sentences, of which 6 are listed as reworded and the others stand letter for letter
+LR516, from rulings_out/P2C-189.md, (c, d, f, g), to the row as built: 0 links, 0 passages in double quotes, 11 names in backticks, 11 numbers; 26 sentences, of which 6 are listed as reworded and the others stand letter for letter
+LR516: his message 54 whole and once at the head of the Ruling, as the lead's file holds it; (a) to (o) a letter to a paragraph; 12 parts of P2C-185, P2C-187 and P2C-189, each once in its paragraph; 27 lines of pages in the Why cell, each field for field as its claims file holds it, the 8 lines the ruling gives among them; P2C-187 (a), (b), (c) and P2C-189 (c), (d), (f), (g) among those parts, a pointer to P2C-189 (b) at the end of (g), and one sentence for P2C-186 (i) in the head and in the Why; 71 different numbers of the row, each in a ruling, his file, the lead's mail or a file of pages
+his words (P2C-174 (a)), every pair of quotation marks of the rows as the quote pass reads it: 25 found in his words, 3 of one or two words found (the lead reads those), 8 near his name and not found, each of them read and listed as not his (7 listed), 108 others
+misses: 0
+RESULT: PASS

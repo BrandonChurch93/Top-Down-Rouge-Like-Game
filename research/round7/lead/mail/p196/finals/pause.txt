@@ -1,0 +1,11 @@
+A later FINAL line of /root/pause_layout_writer, taken 8:41 AM MT, Wed Dec 2 (clock read). The mail as received: `in_pause_840am.txt`. His earlier line: `finals/pause_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. pause_layout_writer, 8:39 AM MT, Wed Dec 2 (clock read), row LR498. Two files changed after your mail of 8:38 AM MT, read against the final table (md5 cac3bced, 667 lines, MEASURED by me, 8:39 AM MT). `leave_prompt/look/RULES.md` 777ac95a: my paragraph of 8:13 AM MT said the table had `No survival or` over `clear bonuses.`; that was true of th
+The owed files as they stand on the disk, each md5 stated by the writer:
+01d26d1a4b9d42b4bdcf5707fe0f101e out/pause/look/RULES.md (given in full in this mail)
+777ac95a0705c35ffbb092ff62bbb208 out/leave_prompt/look/RULES.md (given in full in this mail)
+1dd9c7d443b926ca2f2a08f940c6dd2c out/end_run_confirm/look/RULES.md (given in full in this mail)
+ebc3e2f0ff5e6cef8413dba7ff32c779 out/restart_confirm/look/RULES.md (given in full in this mail)
+7f86a36dc072abd937e0de835c786af2 out/controller_lost/look/RULES.md (given in full in this mail)
+d6065cc557a7478b613dbcac6ce0d783 close/row.md (given in full in this mail)
+cbb17ecd90498a7ea9291d7b5bae9bba close/edits.json (given in full in this mail)
+fbd75a04cf6699db5cf48a2c981e6d81 close/READING.md (given in full in this mail)

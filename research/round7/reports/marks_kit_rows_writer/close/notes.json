@@ -1,0 +1,64 @@
+[
+ {
+  "row": "LR238",
+  "by": "LR491 (1), (6)(g) and (11)(a)",
+  "where": "head",
+  "note": "(Read with LR491 (1), (6)(g) and (11)(a) of Dec 1, 2026: for (3d), what binds a repeat is what is seen, and a piece whose repeat the blind seats read clear, laid at a use at the size it is drawn there, stands at that use. For (3e), the two bars' fills are still by code, in the painted colours: red in two flat bands, 224, 12, 8 over 176, 8, 6, and cyan 6, 165, 239 with a gloss band of 170, 255, 255. For (4), a piece painted again is painted at three times the largest pt figure of the phones and the iPad.)",
+  "old": [
+   "a ramp from top to bottom and a gloss line in the top third, the colours read from the passed kit sheet `UI17-1`",
+   "about 6 px per pt of the largest drawn size"
+  ],
+  "from": "marks_kit_rows_writer"
+ },
+ {
+  "row": "LR247",
+  "by": "LR491 (18)(c), (6) and (9)",
+  "where": "head",
+  "note": "(Changed by LR491 of Dec 1, 2026 in point (8), and read with it for points (7) and (9). Point (8), by its part (18)(c), which is P2C-135 (c): `button.danger` is the painted plate of the order's entry 3.1 (gold rim, cut corners, a rivet each end), both takes; its colour stays LR301's, the red face inside the rim set by code so that its mean lies within CIE76 dE 2 of `#CC2C16`, the painted light and shade kept, the rim and rivets untouched, white word. Point (7) stands, by its part (18)(b): `button.warn` stays the iron button with its face tinted by code, and the landed orange piece loads as `button.warn.painted` and is drawn by nothing. Point (9), by its parts (6) and (9): the banner's plate is ordered as a piece of its own, `banner.save`, the plate alone; its hairline is code; `small` buttons carry no rivet on any shape.)",
+  "old": [
+   "`button.danger` is not painted. It is the `button.iron` piece with its face recoloured by code inside its mask",
+   "The storage banner is `plate.row` + the `warning` icon + two `button.small`"
+  ],
+  "from": "the lead (P2C-135 (b) and (c)) for points (7) and (8), by way of marks_kit_rows_writer; point (9) is marks_kit_rows_writer's"
+ },
+ {
+  "row": "LR310",
+  "by": "LR491 (18)(a)",
+  "where": "head",
+  "note": "(Changed by LR491 (18)(a) of Dec 1, 2026 (P2C-135 (a)): the selected tab keeps its rivets, as the Codex paints it; the order's entry 1.7 and the lead's mail of 4:56 AM MT are later than this row and govern. What this row guarded stays guarded another way: the tab's word is laid rivet to rivet (Part 1 point 15) and steps down the ladder of point 14 before it may touch a rivet; a word on a rivet at any shape or Text size is a MISS and stops the build.)",
+  "old": [
+   "The selected tab's plate carries no rivets on any screen"
+  ],
+  "from": "the lead (P2C-135 (a)), by way of marks_kit_rows_writer"
+ },
+ {
+  "row": "LR332",
+  "by": "LR491 (18)(a)",
+  "where": "head",
+  "note": "(Changed by LR491 (18)(a) of Dec 1, 2026 (P2C-135 (a)), for (12b): the selected tab keeps its rivets, as the Codex paints it; the order's entry 1.7 and the lead's mail of 4:56 AM MT are later than this row and govern. What LR310 guarded stays guarded another way: the tab's word is laid rivet to rivet (Part 1 point 15) and steps down the ladder of point 14 before it may touch a rivet; a word on a rivet at any shape or Text size is a MISS and stops the build.)",
+  "old": [
+   "The selected tab's plate is drawn without rivets, on every screen. The kit takes a selected tab plate without rivets from the reference chat; until it lands the tool draws a stand-in and says so."
+  ],
+  "from": "the lead (P2C-135 (a)), by way of marks_kit_rows_writer"
+ },
+ {
+  "row": "LR468",
+  "by": "LR491 (14)",
+  "where": "head",
+  "note": "(Read with LR491 (14) of Dec 1, 2026: for (4), the 2.000 dE check is not a proved test at a cap join, so it judges nothing there; a cap join is read by eye, by one of the reference chat's readers who has not been told where the seam is, then by the lead on the composed screens; the run joins keep the dE check.)",
+  "old": [
+   "2 dE or less passes without a reading"
+  ],
+  "from": "marks_kit_rows_writer"
+ },
+ {
+  "row": "LR470",
+  "by": "LR491 (18)(d)",
+  "where": "head",
+  "note": "(Changed by LR491 (18)(d) of Dec 1, 2026 (P2C-182 (d)), for the recoloured head: it takes its hue and chroma from EN18-4's head, and its lightness is laid onto the lightness of EN18-4's head by quantiles (version 2's recipe, 21 quantiles). This row's reason stands and is why: `The danger colour is one colour everywhere`, and a median alone does not make two heads one colour. Version 2 stands on both moments of AT22-5; version 3, which is this row's recipe as it was worded, done faithfully, is not taken.)",
+  "old": [
+   "The head's median `L*` is moved to EN18-4's head median and its own shading is kept round that median."
+  ],
+  "from": "the lead (P2C-182 (d)), by way of marks_kit_rows_writer"
+ }
+]

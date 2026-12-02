@@ -1,0 +1,14 @@
+Collator, 7:34 AM MT, Wed Dec 2 (clock read). 1 and 2 done.
+
+Ugly first:
+- The 17 other lays of a run laid the third way are NOT kept (4.0 MB): with them `lays/` is 16.1 MB, over your 15. I recommend keeping them (KBA-REDRAW-60); one run of 40 s, no call. Your word.
+- `cases` is empty in 114 of 966 lays: all of kind `piece`, of which the tool makes no lay. 389 lays are bound by a tie, no case naming them.
+- The mended second record no longer stands at the path; its 96 files are in `research/round7/reports/look_diff_collator/mended_second_c48d0457.tar`.
+- `STAND-INS.md`: the writers' files moved since 6:33 AM MT. I make it again only on your word.
+
+1. Third K record, `research/round7/compose/k-measure/`, written 7:34 AM MT: 515 files, 97 MB; 1,440 cases; 966 calls exit 0; 93 cuts, 4 not made. MEASURED.
+`K-MEASURE.md` 3708bb2d6c7b2360e126320345fe0b6f
+`k_measure.tsv` 9f5849738e57c31c9efd49d2f1b77337
+`k_lays.tsv` 197e3f8cf855d6adc86512020e495b27
+2. `research/round7/compose/STAND-INS.md` 95939527fa73db8283a6dce461754e11, written 7:22 AM MT, with the shared line for `panel.gold` (5 modules).
+4. `research/round7/lead/mail/p193/SLIVERS-r4.md` 15b4d0ece2dcee3c5ee8e28c254b9a3d, headed with the foot rule and its columns; `research/round7/reports/look_diff_collator/slivers_r4.tsv` 083716eb529867e5262ada2a3518b1be, unchanged.

@@ -1,0 +1,46 @@
+Sentences of LR511 (1) to (13) that a ruling after the close changes, changed where they stand.
+P2C-143 (b) item 14, (c) item 58, (m); P2C-145 (a), (b); P2C-168 (b), (c).
+
+== replace LR511.ruling
+the travelled dash through `grayscale(1) brightness(.94)`. This value is void: see (4)(c).
+== with
+the travelled dash through `grayscale(1) brightness(.94)`. This value was void from 4:57 AM and holds again since P2C-145 (LR491, 12:21 PM): see (4)(c).
+== refuse
+This value is void: see (4)(c).
+
+== replace LR511.ruling
+under that name. STAND-IN, said in the note.
+== with
+under that name. It was a STAND-IN, said in the note, until P2C-143 (c) (LR492, 12:14 PM, item 58 of the writers' asks): `plate.stat` at block size is the box, and there is no stand-in after it.
+== refuse
+under that name. STAND-IN, said in the note.
+
+== replace LR511.ruling
+(c) `box.block`, the STAND-IN nine-slice of (2)(e): corners of 5 pt
+== with
+(c) `box.block`, the nine-slice of (2)(e), a STAND-IN until P2C-143 (c) ended it: corners of 5 pt
+== refuse
+`box.block`, the STAND-IN nine-slice of (2)(e): corners
+
+== replace LR511.ruling
+painted ahead (220, 219, 221)). The 0.94 of (2)(c) is void.
+== with
+painted ahead (220, 219, 221)). This point said the 0.94 of (2)(c) void. P2C-145 (LR491, 12:21 PM) withdraws the 1.23: it was fitted to the first, orange dash, which the redraw replaced, and the `ahead` state of `path.dash` takes brightness 0.94 again.
+== refuse
+The 0.94 of (2)(c) is void.
+
+== replace LR511.ruling
+`research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` points 24 and 27: corners fixed
+== with
+`research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` points 24 and 27 as the ruling wrote them, the file's point 7 by P2C-143 (b) (LR492, item 14 of the writers' asks): corners fixed
+== refuse
+`research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` points 24 and 27: corners fixed
+
+== replace LR511.ruling
+(d) A word larger at 125% or 150% than at 100% stands (43 layouts; the Loadout's OUTFITTER 28 for 17 on the upright phone): `KEEP_100` stays off.
+== with
+(d) A word larger at 125% or 150% than at 100% stood (43 layouts; the Loadout's OUTFITTER 28 for 17 on the upright phone): `KEEP_100` stays off. Since P2C-143 (m) (LR492) and P2C-168 (b) and (c) (LR491) that holds for a button outside a prompt alone, and never above its role's size: a head and a prompt's buttons are never drawn larger at 125% or 150% than at 100% on the same shape.
+== refuse
+A word larger at 125% or 150% than at 100% stands (43 layouts
+
+== end

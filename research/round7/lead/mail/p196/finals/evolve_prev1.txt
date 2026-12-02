@@ -1,0 +1,10 @@
+FINAL, /root/evolve_layout_writer, 8:12 AM MT, Wed Dec 2 (clock read).
+Ugly part first: one known line of his rested on the old words and is struck, so the choice has 4, not 5. It was the helper's `Take` over `ranks instead.` (sideways phone, 150%); its cure, `Take ranks` over `instead.`, is against point 1 (three words keep the pairing), and `SENTENCES-r4.tsv` lays the helper `Take` / `ranks instead.` on the sideways phone at 125% too (STATED by the table, md5 a53a201ef10cc06af15c6ae89ac8e49f). That a three-word first sentence counts as a text of three words is his reading. P2C-194 (k) (6) still names the line: the lead's to bring level, or say and he restores it (kept at `/tmp/evl/close/bak7/struck_line.txt`). The reason stands in the choice's ruling 45. `DIFF.md` of the choice still says five, as a dated record of 6:50 AM; not touched.
+md5:
+- `evolve_fuse_choice` `RULES.md` 96731368148721437140d64fa37f3518
+- `evolution` `RULES.md` 603d8b3d326d27f93ab04f23936150e2
+- `fusion` `RULES.md` 56d3e209a0315a6980b3b4d3cede6fd4
+- `close/row.md` de547a9d13622fd1417d1de6059116c5 (11,985 characters)
+- `close/edits.json` 08ad8444fbcaa4c4bcd6e5f574acf91d (`check_edits.py` exit 0)
+- `close/READING.md` 6c118188f45d6c165a7a346ef4b949f4
+Known items: choice 4, Fusion 1, Evolution none. Nothing built or drawn.

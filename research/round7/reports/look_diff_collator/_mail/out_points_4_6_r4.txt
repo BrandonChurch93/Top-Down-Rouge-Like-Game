@@ -1,0 +1,14 @@
+Collator, 6:33 AM MT, Wed Dec 2 (clock read). Points 4 to 6 stand on round 4, 3,913 layouts; no picture made. MEASURED by my scripts.
+
+4. Slivers at first place: 9 (round 3: 10). Packs 6 (`SAMPLE`, iPad 100%, 2.0 of 27.0 pt), pause writer 2 (`Damage dealt`, iPad 150%, `pause` and `controller_lost`), settings 1 (`CREDITS`, `packs_from_pause`, upright phone 125%, 7.9 of 15.9 pt). Stand 237, none shows 176, apart 103.
+
+5. Uneven gaps: 3,366 rows, 1,036 layouts, 32 modules. Gaps laid alike and drawn unlike: 2,305 rows, 14 modules (`codex_bestiary` 1,698, `codex_armoury` 375). 693 are the field's stand-in tiles, overlapping as laid. A gap laid from 0 to 4: 0 rows. UNKNOWN: whether a row is seen.
+
+6. Part 2: 187 stand-in lines; 270 open points, not grouped. K rows 176: not covered 101 (a narrow word test), covered 38, elsewhere 19, ended by mark 18. 4 lines say not landed where Part 1 says landed. `panel.gold` stands in no writer's line. Part 1 reads round 4 alone; 4 `level_up` `look_heaviest_hand` files left out.
+
+md5:
+`research/round7/lead/mail/p193/SLIVERS-r4.md` 22e514124cdf13dd1592087bccfb9266
+`research/round7/reports/look_diff_collator/slivers_r4.tsv` 083716eb529867e5262ada2a3518b1be
+`research/round7/reports/look_diff_collator/UNEVEN-GAPS-r4.md` abf009001390d1704ca6744f485b4fda
+`research/round7/reports/look_diff_collator/uneven_gaps_r4.tsv` 691c715ab37155edfe8c6203ee03e3c3
+`research/round7/compose/STAND-INS.md` b69772cb4f48368fbe9254f4ec91f718

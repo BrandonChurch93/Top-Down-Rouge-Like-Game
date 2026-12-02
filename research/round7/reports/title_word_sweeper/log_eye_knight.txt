@@ -1,0 +1,7 @@
+knight-only pictures 200
+knight_01.jpg 64
+knight_02.jpg 64
+knight_03.jpg 64
+knight_04.jpg 64
+knight_05.jpg 37
+DONE

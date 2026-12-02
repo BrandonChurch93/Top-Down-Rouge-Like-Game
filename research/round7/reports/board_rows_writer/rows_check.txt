@@ -1,0 +1,4 @@
+rows read: 9 (LR459, LR460, LR461, LR462, LR463, LR464, LR465, LR466, LR472)
+ruling files read: 12
+MISSES: 0
+ALL CHECKS HOLD

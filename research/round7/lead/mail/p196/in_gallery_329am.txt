@@ -1,0 +1,9 @@
+From /root/gallery_builder, received 3:29 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Gallery builder, 3:29 AM MT (clock read). Trial done, ugly first.
+1. `dk_compose/layouts/` is not what the 100% pictures were drawn from: in the trial 64 of 66 layouts are newer than their picture and 47 say Text size 150%; whole, 1,134 of 1,272 newer (MEASURED 3:20 AM). With `--layouts lead/farm/r3/layouts/t100` every check passes. Name round 4's folder.
+2. A link is the same file: a redraw after the run changes the gallery; `--check-only` says so.
+3. No layout carries a moment's line. I set the module's `note`; in the cell it squeezes thumbs to 68 to 135 px, `--notes below` gives 104 to 193 (`/tmp/gallery_builder/render_*.jpg`). Your choice.
+4. Four strays not linked: `level_up/look_heaviest_hand_*`.
+5. `kit_swatch` with Ending, LR510 (its row names it); order from `moments()`; TSV gained `layout_text_size`.
+Script md5 d3a5e5af5b22a49895998c2b6d597433; trial `/tmp/gallery_builder/trial`; thumbs 1,936,146 bytes; whole 32,151,023 bytes, 1,272 thumbs, MEASURED.

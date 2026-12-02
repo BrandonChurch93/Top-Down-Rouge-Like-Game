@@ -1,0 +1,80 @@
+Sign and update agreements - Manage agreements - App Store Connect - Help - Apple Developer
+
+- Reference > Reporting
+- Product type identifiers
+
+  Reference > Reporting
+- Cancellation reasons
+
+  Reference > Reporting
+- Sales and Trends metrics and dimensions
+
+  Reference > Reporting
+- Sales and Trends reports availability
+
+  Reference > Reporting
+- Banking information
+
+  Reference > Reporting
+- No results
+
+  If you have any questions about membership, your account, or App Store Connect, please review developer support.
+
+### App Store Connect Help
+
+App Store Connect / Manage agreements / Sign and update agreements
+
+Manage agreements
+
+# Sign and update agreements
+
+By joining the Apple Developer Program, you can distribute free apps on the App Store under the Apple Developer Program License Agreement.
+
+To sell your apps on the App Store or offer In-App Purchases, the Account Holder must sign the Paid Apps Agreement.
+
+**Required role:** Account Holder. View role permissions.
+
+- ### Sign a paid agreement
+
+  1. Select Business at the top of the page.
+  2. On the Agreements tab, find the Paid Apps row, then click View and Agree to Terms.
+
+   You may be prompted to provide a two-factor authentication verification code in order to proceed. Learn how to get a verification code.
+  3. Read and accept the terms, then click Agree. You can also download a copy of the agreement.
+
+  **Important**: Once you've accepted the terms of this agreement, you can’t undo this action.
+- ### Renew an expiring Paid Apps Agreement
+
+  If you renew your membership after it expires, you’ll need to agree to the Paid Apps Agreement again. This agreement must be active in order for you to submit or update paid apps and In-App Purchases.
+
+  1. Select Business at the top of the page.
+  2. On the Agreements tab, find the Paid Apps row, then click Renew Agreement.
+- ### Accept the latest agreement
+
+  When a new version of the Paid Apps Agreement is available for you to sign, an alert appears in App Store Connect. You won’t be able to create a new app or In-App Purchase until you’ve agreed to the most recent version of the Paid Apps Agreement.
+
+  1. Select Business at the top of the page.
+  2. On the Agreements tab, find the Paid Apps row, then click View and Agree to Terms.
+  3. In the dialog, read and accept the terms, then click Submit.
+- ### Update your legal entity information or address
+
+  Legal entity information is provided when enrolling in the Apple Developer Program and is tied to contracts associated with your membership.
+
+  To update the legal entity name and address that appear in Business, contact us.
+
+  Keep in mind that:
+
+  - You may need to provide business documentation to support your request.
+  - Once changes are approved, it can take up to two weeks for the updates to appear in App Store Connect.
+
+  Provide any updated tax or banking information. Some updates may generate a new Paid Apps Agreement, which you can accept after the update finishes processing. The App Store will display your new legal entity name.
+
+Ask questions on the forums
+
+Contact Apple Developer Support
+
+1. Developer
+2. Help
+3. App Store Connect
+4. Manage agreements
+5. Sign and update agreements

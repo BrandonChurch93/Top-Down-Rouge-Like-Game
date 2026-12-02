@@ -1,0 +1,266 @@
+[
+ {
+  "id": "Q01",
+  "row": "head",
+  "line": 447,
+  "kind": "plan",
+  "old": "\"keep a persistent `Progress cannot be saved` banner\"",
+  "new": "``keep a persistent `Progress cannot be saved` banner``"
+ },
+ {
+  "id": "Q02",
+  "row": "LR338",
+  "line": 459,
+  "kind": "plan",
+  "old": "\"`touch_stick_mode = floating` (options: `floating`, `fixed`)\"",
+  "new": "`` `touch_stick_mode = floating` (options: `floating`, `fixed`)``"
+ },
+ {
+  "id": "Q03",
+  "row": "LR338",
+  "line": 459,
+  "kind": "bare",
+  "old": "\"`touch_stick_zone_pct = 40`\"",
+  "new": "`touch_stick_zone_pct = 40`"
+ },
+ {
+  "id": "Q04",
+  "row": "LR338",
+  "line": 459,
+  "kind": "file",
+  "old": "\"How strong it should be and how it moves is a `build check`.\"",
+  "new": "``How strong it should be and how it moves is a `build check`.``"
+ },
+ {
+  "id": "Q05",
+  "row": "LR339",
+  "line": 460,
+  "kind": "special",
+  "old": "\"View size: PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words: \"Pick the Recommended view size for the Round 5 run screens\"\"",
+  "new": "`View size: PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words:` \"Pick the Recommended view size for the Round 5 run screens\""
+ },
+ {
+  "id": "Q06",
+  "row": "LR343",
+  "line": 464,
+  "kind": "plan",
+  "old": "\"the picture keeps the nearest checked sample's values, or a dash where a value would state a fact about a fight that no sample holds, and its tile is labelled by code `Layout fixture: values not modelled`\"",
+  "new": "``the picture keeps the nearest checked sample's values, or a dash where a value would state a fact about a fight that no sample holds, and its tile is labelled by code `Layout fixture: values not modelled` ``"
+ },
+ {
+  "id": "Q07",
+  "row": "LR352",
+  "line": 473,
+  "kind": "file",
+  "old": "\"It then reads `+1 XP`.\"",
+  "new": "``It then reads `+1 XP`.``"
+ },
+ {
+  "id": "Q08",
+  "row": "LR354",
+  "line": 475,
+  "kind": "file",
+  "old": "\"`Cancel` or `Keep riding` focused by default\"",
+  "new": "`` `Cancel` or `Keep riding` focused by default``"
+ },
+ {
+  "id": "Q09",
+  "row": "LR355",
+  "line": 476,
+  "kind": "plan",
+  "old": "\"it dims at `Redraw (1)`\"",
+  "new": "``it dims at `Redraw (1)` ``"
+ },
+ {
+  "id": "Q10",
+  "row": "LR357",
+  "line": 478,
+  "kind": "inner",
+  "old": "\"Quick Treasures\"",
+  "new": "Quick Treasures"
+ },
+ {
+  "id": "Q11",
+  "row": "LR365",
+  "line": 486,
+  "kind": "plan",
+  "old": "\"If saving fails, the run **stays frozen** and shows the `Progress cannot be saved` banner\"",
+  "new": "``If saving fails, the run **stays frozen** and shows the `Progress cannot be saved` banner``"
+ },
+ {
+  "id": "Q12",
+  "row": "LR368",
+  "line": 489,
+  "kind": "plan",
+  "old": "\"back on the field at 50% health (`revive_health`) with 2.0 s of safety\"",
+  "new": "``back on the field at 50% health (`revive_health`) with 2.0 s of safety``"
+ },
+ {
+  "id": "Q13",
+  "row": "LR369",
+  "line": 490,
+  "kind": "inner",
+  "old": "\"Quit\"",
+  "new": "Quit"
+ },
+ {
+  "id": "Q14",
+  "row": "LR369",
+  "line": 490,
+  "kind": "inner",
+  "old": "\"Revive\"",
+  "new": "Revive"
+ },
+ {
+  "id": "Q15",
+  "row": "LR371",
+  "line": 492,
+  "kind": "plan",
+  "old": "\"`Mount won: Giant Boar` and `Blackwood Weald is open.`\"",
+  "new": "`` `Mount won: Giant Boar` and `Blackwood Weald is open.` ``"
+ },
+ {
+  "id": "Q16",
+  "row": "LR374",
+  "line": 495,
+  "kind": "plan",
+  "old": "\"primary gold `NEXT LEVEL` (routes to next level Loadout on levels 1 to 9\"",
+  "new": "``primary gold `NEXT LEVEL` (routes to next level Loadout on levels 1 to 9``"
+ },
+ {
+  "id": "Q17",
+  "row": "LR374",
+  "line": 495,
+  "kind": "inner",
+  "old": "\"DONE\"",
+  "new": "DONE"
+ },
+ {
+  "id": "Q18",
+  "row": "LR458",
+  "line": 579,
+  "kind": "plan",
+  "old": "\"1.71 L clear, exceeding `boss_safe_gap_L` = 1.5 L\"",
+  "new": "``1.71 L clear, exceeding `boss_safe_gap_L` = 1.5 L``"
+ },
+ {
+  "id": "Q19",
+  "row": "LR464",
+  "line": 585,
+  "kind": "plan",
+  "old": "\"Browser first; phone (upright by default, sideways available), iPad as its own layout, computer\"",
+  "new": "`Browser first; phone (upright by default, sideways available), iPad as its own layout, computer`"
+ },
+ {
+  "id": "Q20",
+  "row": "LR464",
+  "line": 585,
+  "kind": "src",
+  "old": "said of the pile \"every shape has a heavy dark outline, and around the rider they stack into a knot that hides which shape is which\"",
+  "new": "said of the pile: every shape has a heavy dark outline, and around the rider they stack into a knot that hides which shape is which"
+ },
+ {
+  "id": "Q21",
+  "row": "LR464",
+  "line": 585,
+  "kind": "plan",
+  "old": "\"if both opaque layers (outer rim and bright motion) remain adjacent\"",
+  "new": "`if both opaque layers (outer rim and bright motion) remain adjacent`"
+ },
+ {
+  "id": "Q22",
+  "row": "LR464",
+  "line": 585,
+  "kind": "plan",
+  "old": "\"pale snow require the same dark red border, not a white-only warning\"",
+  "new": "`pale snow require the same dark red border, not a white-only warning`"
+ },
+ {
+  "id": "Q23",
+  "row": "LR464",
+  "line": 585,
+  "kind": "src",
+  "old": "\"found, but the snow's mottling crosses it\"",
+  "new": "found, but the snow's mottling crosses it"
+ },
+ {
+  "id": "Q24",
+  "row": "LR464",
+  "line": 585,
+  "kind": "src",
+  "old": "\"could be taken for lit; only the missing dark surround says unlit\"",
+  "new": "could be taken for lit; only the missing dark surround says unlit"
+ },
+ {
+  "id": "Q25",
+  "row": "LR466",
+  "line": 587,
+  "kind": "plan",
+  "old": "\"A caption that corrects a picture leaves the picture wrong, and a painter copies pictures.\"",
+  "new": "`A caption that corrects a picture leaves the picture wrong, and a painter copies pictures.`"
+ },
+ {
+  "id": "Q26",
+  "row": "LR472",
+  "line": 593,
+  "kind": "src",
+  "old": "\"Focus indicators should not become invisible on any focusable element\"",
+  "new": "Focus indicators should not become invisible on any focusable element"
+ },
+ {
+  "id": "Q27",
+  "row": "LR472",
+  "line": 593,
+  "kind": "src",
+  "old": "(\"Locked characters can now be previewed in Character Selection\",",
+  "new": "(Locked characters can now be previewed in Character Selection,"
+ },
+ {
+  "id": "X01",
+  "row": "LR338",
+  "line": 459,
+  "kind": "name",
+  "old": "`Clear the map with one-hand controls!`",
+  "new": "`Clear the map with one-hand controls`"
+ },
+ {
+  "id": "X02",
+  "row": "LR344",
+  "line": 465,
+  "kind": "name",
+  "old": "`Challenge Now!`",
+  "new": "`Challenge Now`"
+ },
+ {
+  "id": "X03",
+  "row": "LR344",
+  "line": 465,
+  "kind": "name",
+  "old": "`Defeat Mighty Bosses!!`",
+  "new": "`Defeat Mighty Bosses`"
+ },
+ {
+  "id": "X04",
+  "row": "LR350",
+  "line": 471,
+  "kind": "name",
+  "old": "`Unlimited Skill Combos!`",
+  "new": "`Unlimited Skill Combos`"
+ },
+ {
+  "id": "X05",
+  "row": "LR350",
+  "line": 471,
+  "kind": "name",
+  "old": "`NEW!`",
+  "new": "`NEW`"
+ },
+ {
+  "id": "X06",
+  "row": "LR358",
+  "line": 479,
+  "kind": "name",
+  "old": "`Amazing Slot!`",
+  "new": "`Amazing Slot`"
+ }
+]

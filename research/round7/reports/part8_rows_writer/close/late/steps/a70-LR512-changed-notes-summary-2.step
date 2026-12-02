@@ -1,0 +1,81 @@
+LR512, the second late pass: three sentences changed where they stand ((8)(c) by P2C-193 (i) and
+(af); (10)(c) by P2C-189 (f) and P2C-192 (h); the note of P2C-166 by P2C-179 (e) and (f)), six
+closing notes (P2C-179, P2C-189, P2C-190, P2C-191, P2C-192, P2C-193), the title, the Why, the summary.
+
+== replace LR512.ruling
+So `run.found.banner` breaks after `found` where it takes two lines (`A weapon can be found` over `on this level: {weapon}`), and `run.hud.land_rule_la2` stands
+== with
+Since P2C-193 (af) (LR511, 11:44 PM) the break at a sentence's end is the default for every text where the text keeps its count of lines, and only a text the library lays with `brk='sentence'` takes one line more for it. P2C-167 gave `run.found.banner` as its case, breaking after `found` into `A weapon can be found` over `on this level: {weapon}`; that second line was wrong (P2C-193 (i), LR511): the found banner is two parts, the sentence and the weapon's name on a line of its own, the sentence breaks by balance where it needs two lines, and the name never joins it. `run.hud.land_rule_la2` stands
+== refuse
+So `run.found.banner` breaks after `found` where it takes two lines (`A weapon can be found` over `on this level: {weapon}`)
+
+== replace LR512.ruling
+`menu.main.packs` stands with Main's keys and the four `menu.settings.` keys with the Settings' (the builder's proposal, accepted).
+== with
+`menu.main.packs` stands with Main's keys and `menu.settings.restore` with the Settings' (the builder's proposal, accepted). P2C-187 wrote of four `menu.settings.` keys there, and P2C-189 (f) (LR500, 5:30 PM) corrects it: there is one, the restore's three answers are `menu.packs.` keys and stand among the fifteen, and the count was seventeen. Since P2C-192 (h) (LR517, 6:26 PM) a tile's six words for its thing's kind are new keys of the pack pages, and the count is twenty-three: `menu.main.packs`, twenty-one `menu.packs.` keys, `menu.settings.restore`.
+== refuse
+and the four `menu.settings.` keys with the Settings'
+
+== replace LR512.ruling
+no `Rank N` and the partner line `run.card.partner_none` (`Does not evolve`), and that key's note in the text file changes from Fused weapon card (D11) to Build row of a final form on the Pause.)
+== with
+and, where P2C-166 gave it no `Rank N` and the partner line `run.card.partner_none` (`Does not evolve`) with a new note for that key in the text file, P2C-179 (e) and (f) (LR498, 4:16 PM) give it `Evolved` or `Fused` where `Rank N` stands and no third line, by the new keys `run.pause.item_evolved` and `run.pause.item_fused`, and strike `run.card.partner_none` from the text file.)
+== refuse
+and that key's note in the text file changes from Fused weapon card (D11) to Build row of a final form on the Pause
+
+== append LR512.ruling
+(Changed by LR498 (P2C-179): the note of P2C-166 is changed where it stands, the Pause's Build row of a final form reading `Evolved` or `Fused` where `Rank N` stands on a ranked row, with no pips and no third line, by two new keys beside `run.pause.item_rank`, and `run.card.partner_none` is struck from the text file.)
+(Changed by LR500 (P2C-189): point (10)(c) is corrected where it stands, there being one `menu.settings.` key, `menu.settings.restore`, with the restore's three answers among the `menu.packs.` keys, and where a row of the Settings' S22 is a button its word follows the rule of (4).)
+(Changed by LR491 (P2C-190): the text rows of `menu.main.store`, `menu.main.stable` and `menu.main.codex` keep 90/16/1 and gain the clause that with the build setting `packs` on the word stands in the room the row of `menu.main.packs` gives, which P2C-192 (f) sets at 59.5/15/1 in the place of 63.5/16.5/1.)
+(Changed by LR500 (P2C-191): the four words of Main's doors share one size, the largest step of the library's ladder at which the longest word leaves 2 pt or more on each side, the text tools builder saying what the row of `menu.main.packs` then reads, and where the lone-word step of (6) leaves one word alone on the line above, as `cannot` on the unreadable run's card, nothing is changed until the builder's count is ruled on.)
+(Changed by LR517 (P2C-192): the row of `menu.main.packs` reads 59.5/15/1, and a pack page's tile names its thing's kind in the singular by six new keys, so point (10)(c) counts twenty-three keys where it stands.)
+(Changed by LR511 (P2C-193): its points (i), (r), (z), (af), (ag), (bb) and (bj), whole in LR511 (17), are this row's too: (8)(c) is changed where it stands, the lone-word rule of (6) counts lines on each run between forced line ends, the gate reads a string in the style of the box the writer lays it in, a line's letters stand where the browser places them with the baseline on a whole unit of the layout, the break at a sentence's end is the default for every text and the even break inside a sentence is on with release 5, the game's name and a figure with what it counts are held together by no-break spaces in the text file and by no rule in the breaker, `menu.app.name` stands at its 100% size at every Text size, and the rule that no line ends on `or`, `and`, `the`, `a`, `of`, `to` or `at` goes into round 4.)
+
+== replace LR512.point
+a key for the ride lesson on the computer, and where a caption breaks (the corrections
+== with
+a key for the ride lesson on the computer, where a caption breaks, and the pack pages' words (the corrections
+
+== replace LR512.point
+P2C-117 and P2C-167 to G2R-13 Part 2;
+== with
+P2C-117, P2C-167 and P2C-187 to G2R-13 Part 2;
+
+== replace LR512.why
+from 4:11 AM to 8:48 AM MT and the last at 2:32 PM MT, P2C-43 with no time of its own (
+== with
+from 4:11 AM to 8:48 AM MT and the last two at 2:32 PM and 5:16 PM MT, P2C-43 with no time of its own (
+
+== replace LR512.why
+P2C-114, P2C-117 and P2C-167), answering
+== with
+P2C-114, P2C-117, P2C-167 and P2C-187), answering
+
+== replace LR512.why
+Vampire Survivors: as cited for (4). Survivor.io: UNKNOWN, not looked for.
+== with
+For (10): STATED by Project Planner at 5:16 PM MT (`research/round7/lead/integrate3/rulings_out/P2C-187.md`, the same words as the second list), written whole, letter for letter with its list marks dropped; its reasons and its labels are its own, `by me` in it is the lead, and (10)(c) is changed where it stands by P2C-189 (f) and P2C-192 (h).
+For the notes of P2C-179, P2C-189, P2C-190, P2C-191, P2C-192 and P2C-193: STATED by Project Planner at 4:16 PM, 5:30 PM, 5:58 PM, 6:01 PM, 6:26 PM and 11:44 PM MT (the same file); each is written whole in its first row, LR498, LR500, LR491, LR517 or LR511, and stands here in one sentence. P2C-193 (i) names LR497 alone in its head; it is laid here because it corrects the example of P2C-167 (c), which this row carries as (8)(c).
+Vampire Survivors: as cited for (4). Survivor.io: UNKNOWN, not looked for.
+
+== write LR512.sum_ruling
+Nine corrections to G2R-13 Part 2 on the words of the composed screens, one numbered point each, in this order.
+(1) P2C-24, a key's longest value is its own where a rule or a measure bounds it.
+(2) P2C-43, keys the writers asked for.
+(3) P2C-61, the text tools builder's open asks: the attacks' IDs, the spelling `Judgement`, the rooms of the 28 keys, `menu.store.achievement_task`.
+(4) P2C-88, the case of the words on buttons and tabs: 21 keys change to capitals, 15 stay, two are new.
+(5) P2C-94, the text tools after (4).
+(6) P2C-114, the last-two-words glue and a no-break space.
+(7) P2C-117, the glue and the count after a separator dot.
+(8) P2C-167, three asks on the text file.
+Then (9), P2-54 and P2-60 of Part 2 itself, whole.
+(10) P2C-187, the pack pages' words.
+Ten notes close the cell, and P2C-137 (b) (LR511) says the first two stand: Changed by LR509 (P2C-110) for `PLAY WITHOUT SAVING`; by LR500 (P2C-111 (i)) for `VIEW VICTORY`; by LR492 (P2C-143) on the title, (3), (5), (6) and (9); by LR492 (P2C-166) on the Build row; by LR498 (P2C-179) on that note; by LR500 (P2C-189) on (10)(c); by LR491 (P2C-190) and LR500 (P2C-191) on Main's doors; by LR517 (P2C-192) on (10)(c); by LR511 (P2C-193) on (6), (8)(c) and where a text breaks.
+This summary rules nothing by itself.
+Whole in game-plan/rulings/LR512.md.
+
+== replace LR512.sum_why
+and the last ruling at 2:32 PM MT (
+== with
+and the last ruling at 5:16 PM MT (
+== end

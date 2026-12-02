@@ -1,0 +1,58 @@
+[
+  {
+    "id": "LR504-01",
+    "ruling": "CLOSE-TASK A3 (1): the pointer line",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "### UI8-1: old Stable\n",
+    "new": "### UI8-1: old Stable\n\nRead with LR504 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/stable/`, with the rules in words in `research/round7/compose/look/stable/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR504 says otherwise.\n",
+    "note": "The pointer line. The plan file has no `## Screen` heading; `### UI8-1: old Stable` (v0 line 316) is the heading of the passage on the Stable, under `## Loadout and Stable` (line 297), which the Loadout shares. The screen folder is `stable`. Mount won has no heading of its own (see READING (d))."
+  },
+  {
+    "id": "LR504-02",
+    "ruling": "P2C-65 (e)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "Stall and mount left, owned mounts and mutation controls right.",
+    "new": "Stall and mount left, with the nine mount tiles and the detail plate under them; mutation controls right (LR504; this line said owned mounts right).",
+    "note": "v0 line 502, the row `Stable` of \"Layouts by device\", the computer's cell. P2C-65 (e): the left column holds the stall, the cloth row, the tiles five and four with the detail plate at their right, and the promise line; the right column is the preview panel."
+  },
+  {
+    "id": "LR504-03",
+    "ruling": "P2-48 (the upright phone), with P2C-65 (a) and (b)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "The pinned name line is the Stable's detail area on the upright phone; a locked mount's lock line stands there on two lines",
+    "new": "The stall's name plate, pinned at the top, names the chosen mount; the Stable's detail area on the upright phone is a foot bar pinned at the screen's foot (LR504; LR442 said the pinned name line); a locked mount's lock line stands there on two lines",
+    "note": "v0 line 502, the same row, the upright phone's cell. P2-48: a foot bar pinned at the foot carries `EQUIP`, the `Equipped` pill or the two lock lines. P2-48 also says \"M65 holds\" (the two lines); it does not name LR442 as changed. See READING (b)."
+  },
+  {
+    "id": "LR504-04",
+    "ruling": "P2C-65 (c)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "Stall beside one active list at a time; switching lists preserves selection.",
+    "new": "Stall beside one list (the nine tiles, the promise line and the preview panel) over the detail plate; no list is switched (LR504; this line said one active list at a time).",
+    "note": "v0 line 502, the same row, the sideways phone's cell. P2C-65 (c) amends this line in so many words: \"one active list at a time; switching lists preserves selection\" is amended to one list."
+  },
+  {
+    "id": "LR504-05",
+    "ruling": "P2C-65 (c); Part 2, menus_c.md, stable 2 (its basis)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "two columns of three are tried first, and if a line does not fit at 11 pt on two lines the six rows scroll inside a fixed frame (LR304).",
+    "new": "the six rows stand one under the other in the preview panel, their words on two lines, and the one list scrolls inside a fixed frame (LR304, LR504; two columns of three fail by width).",
+    "note": "v0 line 502, the same cell. `stable 2`: two columns of three rows fail by width (MEASURED by the menus_c drafter: `Blazing Hooves` is 118.2 pt at 16 in a half column of about 100). P2C-65 (c): the preview panel with its rows on two lines stands in the one list."
+  },
+  {
+    "id": "LR504-06",
+    "ruling": "P2C-65 (f)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "horizontal drag turns the plinth and the curved gold arrows step 45° per tap.",
+    "new": "horizontal drag turns the plinth and the curved gold arrows step 45° per tap; the Stable has no plinth: its mount turns on the stall's floor, and the two arrows stand at the stall's lower corners (LR504).",
+    "note": "v0 line 509, which also speaks of the Store, the Outfitter and the Loadout; only the Stable is touched. P2C-65 (f): the Stable has no plinth; the arrows stand at the stall's lower corners, level with the mount's feet."
+  },
+  {
+    "id": "LR504-07",
+    "ruling": "Part 1 point 30; P2-48; P2C-65 (a)",
+    "file": "game-plan/SCREENS-menus.md",
+    "old": "it is drawn darkened with the padlock, and the Stable's detail area shows the heading Giant Boar (`menu.stable.mount_name`) and the lock line",
+    "new": "it is drawn in the stall in full colour with the padlock at its foot (LR504; LR243 (1) said drawn darkened), the stall's name plate reads Giant Boar (`menu.stable.mount_name`), and the Stable's detail area shows the lock line",
+    "note": "v0 line 545, the Stable lock proof. Part 1 point 30 re-rules LR243 (1), \"drawn darkened\"; P2-48 puts the chosen mount in the stall under its name plate; P2C-65 (a): the stall's plate names the chosen mount, the detail place says `Equipped`, `EQUIP` or the lock lines. The rest of the sentence stands."
+  }
+]

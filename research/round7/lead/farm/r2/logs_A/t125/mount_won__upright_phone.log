@@ -1,0 +1,35 @@
+4 layout file(s) in layouts/mount_won/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  giant_boar_upright_phone_t125  1179x2556 px  1 controls, 3 texts, 8 checks, 10 notes, 5.41 s
+   NOTE  run mirrored and repeated: element "reveal panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (251 by 678 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "reveal panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 302 by 714 pt; it is mirrored and repeated
+   NOTE  note of the layout: scene: land painting LA1: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_giant_boar: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 124 pt long at this height and this use needs 252 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 302 by 714 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: divider (The centre diamond interrupts the plain run.), panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, seal, seal.star.wax
+PASS  gryphon_upright_phone_t125  1179x2556 px  1 controls, 3 texts, 8 checks, 10 notes, 5.46 s
+   NOTE  run mirrored and repeated: element "reveal panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (251 by 678 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "reveal panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 302 by 714 pt; it is mirrored and repeated
+   NOTE  note of the layout: scene: land painting LA8: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_gryphon: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 124 pt long at this height and this use needs 252 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 302 by 714 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: divider (The centre diamond interrupts the plain run.), panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, seal, seal.star.wax
+PASS  white_hart_upright_phone_t125  1179x2556 px  1 controls, 3 texts, 8 checks, 9 notes, 4.93 s
+   NOTE  run mirrored and repeated: element "reveal panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (251 by 678 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "reveal panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 302 by 714 pt; it is mirrored and repeated
+   NOTE  note of the layout: scene: land painting LA7: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_ninth: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 124 pt long at this height and this use needs 252 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 302 by 714 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: divider (The centre diamond interrupts the plain run.), panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, seal, seal.star.wax
+PASS  longest_name_upright_phone_t125  1179x2556 px  1 controls, 3 texts, 8 checks, 9 notes, 4.75 s
+   NOTE  run mirrored and repeated: element "reveal panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (251 by 678 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "reveal panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 302 by 714 pt; it is mirrored and repeated
+   NOTE  note of the layout: scene: land painting LA6: STAND-IN: the land's painting, until the reveal painting of this mount lands (K)
+   NOTE  note of the layout: mount art mount_wingless_drake: STAND-IN: the mount's own picture marks the room the painted mount keeps
+   NOTE  run mirrored and repeated: element "CONTINUE": button.gold: its plain run is 124 pt long at this height and this use needs 252 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "reveal panel": floor.iron: drawn 302 by 714 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 7 kit parts used, 6 not passed: fault: divider (The centre diamond interrupts the plain run.), panel.frame (The joins failed the phone-size test.); not judged: button.gold, panel.crest, seal, seal.star.wax
+PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 23 s

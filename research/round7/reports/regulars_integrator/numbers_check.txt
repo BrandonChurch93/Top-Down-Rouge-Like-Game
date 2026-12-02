@@ -1,0 +1,144 @@
+numbers_check: 67 edits, rulings read from /home/user/workspace/dk_decisions/round7/lead
+
+Part 1. Every number with a unit in `new` stands in `old` or in the cited ruling lines.
+H1   ENEMIES-behaviours.md              base line 8    [g23/RULING-MARKS-WHO.md 7-9]
+     no number with a unit in new
+A1   ENEMIES-behaviours.md              base line 35   [g23/RULING-MARKS-WHO.md 9-9; g23/RULING-MARKS-WHO.md 19-33; g23/RULING.md 28-29; integrate2/LEAD-ANSWERS.md 165-165]
+     1 L: old; 2.0 L: ruling
+LK1  ENEMIES-behaviours.md              base line 36   [integrate2/LEAD-ANSWERS.md 168-168]
+     no number with a unit in new
+A2   ENEMIES-behaviours.md              base line 37   [g23/RULING-MARKS-WHO.md 33-33]
+     no number with a unit in new
+K1   ENEMIES-behaviours.md              base line 38   [g23/RULING-WIDTHS.md 192-192; integrate2/LEAD-ANSWERS.md 166-166]
+     1.16 L: ruling; 1.63 L: ruling; 2.1 L: ruling
+K3   ENEMIES-behaviours.md              base line 38   [integrate2/LEAD-ANSWERS.md 167-167; g23/RULING-MARKS-WHO.md 33-33]
+     no number with a unit in new
+K2   ENEMIES-behaviours.md              base line 38   [g23/RULING.md 34-35; g23/RULING-D.md 30-35; g23/RULING-WIDTHS.md 256-256]
+     1.16 L: ruling; 1.63 L: ruling; 12 px: ruling
+R1   ENEMIES-behaviours.md              base line 39   [g23/RULING-MARKS-WHO.md 23-23; g23/RULING-MARKS-WHO.md 42-42; g23/RULING-PART8.md 25-25]
+     2.0 L: ruling
+R2   ENEMIES-behaviours.md              base line 39   [g23/RULING.md 29-29; g23/RULING.md 49-51]
+     no number with a unit in new
+T1   ENEMIES-behaviours.md              base line 47   [g23/RULING-MARKS-WHO.md 53-53; g23/RULING-PART8.md 25-25]
+     no number with a unit in new
+T2   ENEMIES-behaviours.md              base line 52   [g23/RULING-MARKS-WHO.md 53-53; g23/RULING-PART8.md 25-25]
+     no number with a unit in new
+T3   ENEMIES-behaviours.md              base line 53   [g23/RULING-MARKS-WHO.md 53-53; g23/RULING-PART8.md 25-25]
+     no number with a unit in new
+T4   ENEMIES-behaviours.md              base line 53   [integrate2/LEAD-ANSWERS.md 174-174]
+     0.62 L: old; 0.80 L: old; 1.00 L: ruling
+HK1  ENEMIES-behaviours.md              base line 80   [g23/RULING-MARKS-WHO.md 51-51]
+     0.70 s: old
+HK2  ENEMIES-behaviours.md              base line 85   [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+CI1  ENEMIES-behaviours.md              base line 128  [g23/RULING-MARKS-WHO.md 51-51; g23/RULING-MARKS-WHO.md 37-37]
+     0.72 s: old
+CI2  ENEMIES-behaviours.md              base line 133  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+SS1  ENEMIES-behaviours.md              base line 165  [g23/RULING-MARKS-WHO.md 51-51]
+     0.85 s: old
+SS2  ENEMIES-behaviours.md              base line 170  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+SB1  ENEMIES-behaviours.md              base line 239  [g23/RULING-MARKS-WHO.md 51-51; g23/RULING-MARKS-WHO.md 28-28]
+     0.75 s: old
+SB2  ENEMIES-behaviours.md              base line 244  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+SB3  ENEMIES-behaviours.md              base line 241  [g23/RULING-PART8.md 62-93]
+     no number with a unit in new
+X3   ENEMIES-behaviours.md              base line 241  [g23/RULING-PART8.md 87-87; g23/RULING-MARKS-WHO.md 21-28]
+     no number with a unit in new
+FS1  ENEMIES-behaviours.md              base line 252  [g23/RULING-PART8.md 62-93]
+     0.14 s: old
+FS2  ENEMIES-behaviours.md              base line 255  [g23/RULING-WIDTHS.md 35-41]
+     no number with a unit in new
+AG1  ENEMIES-behaviours.md              base line 261  [g23/RULING-MARKS-WHO.md 51-51; g23/RULING-MARKS-WHO.md 28-28]
+     0.75 s: old
+AG2  ENEMIES-behaviours.md              base line 263  [g23/RULING-PART8.md 62-93]
+     no number with a unit in new
+AG3  ENEMIES-behaviours.md              base line 266  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+SN1  ENEMIES-behaviours.md              base line 313  [g23/RULING-MARKS-WHO.md 51-51]
+     0.75 s: old
+SN2  ENEMIES-behaviours.md              base line 318  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+BK1  ENEMIES-behaviours.md              base line 487  [g23/RULING-MARKS-WHO.md 51-51]
+     0.70 s: old
+X1   ENEMIES-behaviours.md              base line 127  [g23/RULING-MARKS-WHO.md 31-31]
+     no number with a unit in new
+X2   ENEMIES-behaviours.md              base line 543  [g23/RULING-MARKS-WHO.md 27-27; g23/RULING-MARKS-WHO.md 56-56]
+     no number with a unit in new
+L1   ENEMIES-behaviours.md              base line 501  [g23/RULING-MARKS-WHO.md 55-55]
+     no number with a unit in new
+G1   ENEMIES-behaviours.md              base line 528  [g23/RULING-MARKS-WHO.md 56-56]
+     no number with a unit in new
+B1   ENEMIES-behaviours.md              base line 535  [g23/RULING.md 35-35]
+     no number with a unit in new
+W3   ENEMIES-behaviours.md              base line 554  [g23/RULING-WIDTHS.md 228-228]
+     1.16 L: ruling; 1.63 L: ruling
+SH1  ENEMIES-behaviours.md              base line 568  [g23/RULING-PART8.md 62-93]
+     no number with a unit in new
+SH2  ENEMIES-behaviours.md              base line 571  [g23/RULING-WIDTHS.md 35-41]
+     no number with a unit in new
+G2   ENEMIES-behaviours.md              base line 587  [g23/RULING-MARKS-WHO.md 56-56]
+     no number with a unit in new
+G3   ENEMIES-behaviours.md              base line 588  [g23/RULING-PART8.md 36-48]
+     no number with a unit in new
+GF1  ENEMIES-behaviours.md              base line 598  [g23/RULING-WIDTHS.md 179-179]
+     1.63 L: ruling; 2.1 L: ruling
+GF2  ENEMIES-behaviours.md              base line 599  [g23/RULING-MARKS-WHO.md 51-51; g23/RULING-MARKS-WHO.md 28-28]
+     0.75 s: old
+GF3  ENEMIES-behaviours.md              base line 601  [g23/RULING-PART8.md 62-93]
+     no number with a unit in new
+GF4  ENEMIES-behaviours.md              base line 604  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+GF5  ENEMIES-behaviours.md              base line 604  [g23/RULING-MARKS-WHO.md 54-54]
+     no number with a unit in new
+F1   ENEMIES-behaviours.md              base line 709  [g23/RULING-MARKS-WHO.md 69-71; integrate2/LEAD-ANSWERS.md 178-178]
+     no number with a unit in new
+     numbers without a unit, new to the line: 1, 3, 1, 2, 1, 4, 5, 8, 2, 3, 7 (1 in ruling; 2 in ruling; 3 in ruling; 4 in ruling; 5 in ruling; 7 in ruling; 8 in ruling)
+N1   ENEMIES-behaviours.md              base line 728  [g23/RULING-WIDTHS.md 229-229]
+     no number with a unit in new
+C1   ENEMIES-behaviours.md              base line 728  [g23/RULING-MARKS-WHO.md 59-67; g23/RULING-PART8.md 155-159]
+     0.025 L: ruling; 0.33 s: ruling; 0.65 s: ruling; 1 px: ruling; 2 px: ruling; 2.40 L: ruling; 2.5 L: ruling; 5.00 L: ruling; 80 px: ruling
+GL1  ENEMIES-behaviours.md              base line 737  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL2  ENEMIES-behaviours.md              base line 741  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL3  ENEMIES-behaviours.md              base line 744  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL4  ENEMIES-behaviours.md              base line 750  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL5  ENEMIES-behaviours.md              base line 751  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL6  ENEMIES-behaviours.md              base line 756  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL7  ENEMIES-behaviours.md              base line 770  [g23/RULING-MARKS-WHO.md 52-52]
+     no number with a unit in new
+GL8  ENEMIES-behaviours.md              base line 776  [g23/RULING-MARKS-WHO.md 56-56]
+     no number with a unit in new
+GL9  ENEMIES-behaviours.md              base line 777  [g23/RULING-MARKS-WHO.md 52-52; g23/RULING-MARKS-WHO.md 103-103]
+     no number with a unit in new
+D5   ENEMIES-behaviours.md              base line 789  [g23/RULING-MARKS-WHO.md 57-57]
+     no number with a unit in new
+HK3  ENEMIES-behaviours.md              base line 81   [integrate2/LEAD-ANSWERS.md 169-169]
+     no number with a unit in new
+BK2  ENEMIES-behaviours.md              base line 489  [integrate2/LEAD-ANSWERS.md 170-170]
+     no number with a unit in new
+GF6  ENEMIES-behaviours.md              base line 603  [integrate2/LEAD-ANSWERS.md 171-171]
+     no number with a unit in new
+GL10 ENEMIES-behaviours.md              base line 732  [integrate2/LEAD-ANSWERS.md 172-172]
+     no number with a unit in new
+D12  ENEMIES-behaviours.md              base line 796  [integrate2/LEAD-ANSWERS.md 173-173]
+     no number with a unit in new
+D14  ENEMIES-behaviours.md              base line 798  [integrate2/LEAD-ANSWERS.md 173-173]
+     no number with a unit in new
+AN1  ENEMIES-animation.md               base line 76   [g23/RULING-MARKS-WHO.md 19-31]
+     no number with a unit in new
+AN2  ENEMIES-animation.md               base line 115  [g23/RULING-MARKS-WHO.md 19-31; g23/RULING-PART8.md 9-32; integrate2/LEAD-ANSWERS.md 179-179]
+     no number with a unit in new
+
+Part 2. LR467 (3): numbers of `old` that are no longer in `new` (a tell length, a size or a cooldown must never be here).
+K1   base line 38   drops: 1.25 L
+GF1  base line 598  drops: 1.25 L
+
+RESULT: PASS, every number with a unit in new stands in old or in the cited ruling lines

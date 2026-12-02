@@ -1,0 +1,51 @@
+[
+  {
+    "id": "RC-LR408-1",
+    "row": "LR408",
+    "old": "what it does to the content under it.",
+    "new": "what it does to the content under it. Owed, by the ruling's list of what Part 3 owes (`research/round7/lead/RULINGS-6.md` line 219, the library parts): the banner of rule BN. Owed in `game-plan/SCREENS-menus.md` (the same list, line 216): rule WL and rule BN in the layout notes.",
+    "note": "MISSED. `lead/RULINGS-6.md` line 219 (Owed from Part 3): 'Library parts named above under M4, M34, M39, M44, M58, M60, M63, M65, and the banner of rule BN.' Line 216: '`SCREENS-menus.md`: ... rule WL and rule BN in the layout notes.' No row of LR378 to LR457 and no line of the section head carries either. Cure worded as the lead ordered at 10:17 AM MT, Dec 1, 2026: the ruling's own words with file and line. The row's form bars quotation marks, so the words stand unquoted; the file's name is written with its folder, as LR425 writes it."
+  },
+  {
+    "id": "RC-LR409-1",
+    "row": "LR409",
+    "old": "a later ruling of 6:17 PM MT, Nov 30, 2026, to be numbered in the next pass",
+    "new": "LR490 (N3) of 6:17 PM MT, Nov 30, 2026",
+    "note": "UNCLEAR. The row's words are the lead's own of answer A11 point 3 (`lead/integrate2/LEAD-ANSWERS.md` line 129) and were right then. The number is fixed now: N1 to N17 are LR490 (`lead/integrate3/ENDGAME.md` line 53). The point's form 'LR490 (N3)' is STATED by the lead at 10:17 AM MT, Dec 1, 2026: LR490 keeps the short names N1 to N17 as its numbered points."
+  },
+  {
+    "id": "RC-LR414-1",
+    "row": "LR414",
+    "old": "(Key names as corrected by LR460 (5):",
+    "new": "(Changed by LR460 (5):",
+    "note": "UNCLEAR, small. The form ordered is '(Changed by LR<n> (<point>): <what holds now>.)' (`lead/integrate2/ROWS-COMMON.md` line 46). M37 (`RULINGS-6.md` line 156) names no key for the land's action, so no key name of it was corrected; TX5 (`RULINGS-7.md` line 11) gives the key, and LR460's own Point cell says it 'adds to LR400 and LR414'. What the note says holds now is right, letter for letter."
+  },
+  {
+    "id": "RC-LR415-1",
+    "row": "LR415",
+    "old": "Rule WL: the wallet shows in the map's header.",
+    "new": "Rule WL: the wallet shows in the map's header. Owed in `game-plan/SCREENS-menus.md`, by the ruling's list of what Part 3 owes (`research/round7/lead/RULINGS-6.md` line 216): rule WL and rule BN in the layout notes.",
+    "note": "MISSED, small. `lead/RULINGS-6.md` line 216 (Owed from Part 3): '`SCREENS-menus.md`: ... rule WL and rule BN in the layout notes.' No row carries it; LR415 is the first row that names rule WL. The plan line itself is already written (v0 `game-plan/SCREENS-menus.md` line 491). Worded as the lead ordered at 10:17 AM MT, Dec 1, 2026."
+  },
+  {
+    "id": "RC-LR417-1",
+    "row": "LR417",
+    "old": "`game-plan/SCREENS-menus.md` line 559:",
+    "new": "`game-plan/SCREENS-menus.md` line 559 (as read at 90f4974):",
+    "note": "Ordered by the lead at 10:17 AM MT, Dec 1, 2026, so that a reader does not search main for the words. MEASURED: main (`/tmp/plan_stage1/base`) no longer holds 'Lock on an unavailable level shows Win the level before.'; it reads 'A locked level shows `Win the level before` in the level panel, in place of `START` (LR243)'. The row is OK against its ruling."
+  },
+  {
+    "id": "RC-LR428-1",
+    "row": "LR428",
+    "old": "`game-plan/SCREENS-menus.md` line 501 `Use 12 pt tabs`",
+    "new": "`game-plan/SCREENS-menus.md` line 501 (as read at 90f4974) `Use 12 pt tabs`",
+    "note": "Ordered by the lead at 10:17 AM MT, Dec 1, 2026, so that a reader does not search main for the words. MEASURED: main line 501 no longer holds 'Use 12 pt tabs'; it reads 'Set tab labels at 15 pt, on one or two lines inside the 52 pt tab (LR244; 12 pt until Nov 30, 2026)'. The row is OK against its ruling."
+  },
+  {
+    "id": "RC-LR429-1",
+    "row": "LR429",
+    "old": "`game-plan/SCREENS-menus.md` line 542:",
+    "new": "`game-plan/SCREENS-menus.md` line 542 (as read at 90f4974):",
+    "note": "Ordered by the lead at 10:17 AM MT, Dec 1, 2026, so that a reader does not search main for the words. MEASURED: main line 542 no longer holds 'Six tabs in one row x 56 to 796 at y 68 to 116'; it reads 'Six tabs in one row x 59 to 793 at y 68 to 120, with 8 pt gaps and each 52 pt high (LR244; y 68 to 116 and 48 pt until Nov 30, 2026)'. The row is OK against its ruling."
+  }
+]

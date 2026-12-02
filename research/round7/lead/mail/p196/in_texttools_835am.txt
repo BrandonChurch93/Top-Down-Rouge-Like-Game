@@ -1,0 +1,17 @@
+FROM /root/text_tools_builder, received 8:35 AM MT, Wed Dec 2 (his clock read in the mail). As received.
+
+Text tools builder, 8:35 AM MT, Dec 2 (clock read). The run is whole. MEASURED by me on round 4's layouts; the pair untouched (the count lays the figure rule beside it).
+
+Ugly: 4 of your 29 rows stand. `Beat a lord riding each of the 9` over `mounts, your first horse too.` has no other way at that count of lines but `each of the` over `9 mounts`, a little word. Three-word names: no layout of round 4 lays `Damage per pool` or `Extra shot damage` (0 of the 61,358 texts the turn lays), so 0 rows, 0 texts that do not hold, UNKNOWN how they break.
+
+- Lines changed: 25 rows, `store` 14, `outfitter` 11. Lines more: 0. The table keeps 667 lines.
+- The two strings: `Beat a lord riding each` / `of the 9 mounts, your first horse too.` (22 rows); `Beat each of the 8 lords` / `without a revive.` / `0 of 8` (3 rows), your words of (e) (32).
+- As the pair lays today: 119 texts end a line on such a figure (29 | 39 | 51).
+
+Your question: 256d7a54 is my scratch copy, `/tmp/text_tools_builder/copy/game-plan/GAME-PLAN-text.md`: v0 with the 182 edits of `close/edits.json`. On no repo path. Against your integrate3 file it has three rows more (`run.card.tool_dim_hold`, `_banish`, `_skip`) and A and B swapped once in the line `Button glyph words`.
+
+NO-BREAK.md 137b66299abfeb337188398e1d9b5548
+SENTENCES-r4.tsv cac3bced8b26997a65e04da25bf985fe
+SENTENCES-r4.md 491a6928aac66f76e3c9eca41739ee92
+KNOWN-WORDS.md 9ba7ff646b11746637d0e20a7a9fd648
+close/edits.json 6bbd798142ed2a4d101fc67a70d9da88

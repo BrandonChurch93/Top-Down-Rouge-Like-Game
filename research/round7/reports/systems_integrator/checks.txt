@@ -1,0 +1,129 @@
+Checks of /root/systems_integrator. Run from the copy's root with nice. BASE = /tmp/systems_integrator/base (origin/main), WORK = base plus apply.py.
+
+== game-plan/model/check_catalogue.py: exit 0 on BASE and on WORK; output byte for byte the same before and after. Output:
+MEASURED Weapons: 12 rows, 11 gold offers, 6,950 gold.
+MEASURED Armour: 19 rows, 12 gold offers, 13,500 gold.
+MEASURED Dyes: 24 rows, 20 gold offers, 6,500 gold.
+MEASURED Banners: 13 rows, 12 gold offers, 2,400 gold.
+MEASURED Card Frames: 7 rows, 6 gold offers, 2,400 gold.
+MEASURED Horse Cloth: 6 rows, 5 gold offers, 1,500 gold.
+MEASURED Store: 81 rows, 6 defaults, 66 gold offers, 9 deed items; 33,250 gold with weapons, 26,300 for looks.
+MEASURED Stable: 9 mounts; achievement rewards: 9 distinct matching gated Store IDs (6 armour, 3 dyes).
+MEASURED Bestiary: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodies, 22 per land.
+MEASURED Bestiary art labels: 84 base portraits marked To draw; 92 carry picture references.
+MEASURED Armoury: 18 base IDs, 18 evolved IDs and 6 fusion IDs; all weapon offers and fusion parents join.
+MEASURED Names scan: 30 Markdown files in game-plan/ and 2 outside it (section 10 of the sheets plan, the Round 5 prompt); 265 canonical names across 12 kinds.
+MEASURED Names candidates: 0 unresolved notices.
+
+== game-plan/model/check_build.py: exit 0 on BASE and on WORK; output byte for byte the same before and after. Output:
+DUSK KNIGHT BUILD CHECK | exact arithmetic on proposal fixtures, not play data
+
+Stats: hit 22.40, period 1.3913s, radius 2.52L, 5 shots, flight 10.88L/s, 3 pierce, life 2.40s
+Hit with crit/opening/Shock/Rot 60.96384; speed 4.00/4.66/4.80L/s compared with 4.40L/s Sprint; 140HP max, 10HP incoming minus 3.2HP armour becomes 6.8HP.
+  Example uses 6.53184 of 7.5HP mutation allowance; 100HP target ends at 39.03616HP.
+Caps: 0.12s cadence floor, 1.65x geometry with 5.8704L phone short-side clamp, 3 extra shots, 3 extra pierce; 1HP/s regen, 3.75L collection, 1.45x XP.
+  Gold fixture: land 4 with rank 2 gold upgrade gives 1.96x credit.
+
+Luck: rank / crit% / ordinary 1,3,5 / later middle 1,3,5 / ordinary positions
+  0 /  5% / (80, 17, 3) / (60, 30, 10) / 1.46
+  1 /  7% / (76, 20, 4) / (56, 33, 11) / 1.56
+  2 /  9% / (72, 23, 5) / (52, 36, 12) / 1.66
+  3 / 11% / (68, 26, 6) / (48, 39, 13) / 1.76
+  4 / 13% / (64, 29, 7) / (44, 42, 14) / 1.86
+  5 / 15% / (60, 32, 8) / (40, 45, 15) / 1.96
+  Bones at 1.50x crit: 5% to 15% chance gives 1.025x to 1.075x expected eligible damage, +5 percentage points of base.
+  Runner unchanged; teaching override and no other Luck effects are rules, not random trials.
+
+Statuses: isolated steady fixture, direct plus enabled DPS and share of total
+  Bleed       :  9 + 1.080 = 10.080 HP/s; 10.7%
+  Burn        :  3 + 0.360 = 3.360 HP/s; 10.7%
+  Chill/Freeze: 17 + 0.000 = 17.000 HP/s;  0.0%
+  Shock       :  8 + 0.480 = 8.480 HP/s;  5.7%
+  Smite       : 17 + 2.040 = 19.040 HP/s; 10.7%
+  Rot         : 17 + 1.360 = 18.360 HP/s;  7.4%
+  Standalone Bleed/Burn lifetime damage 12%/18% of snapshot; no Chill/Freeze HP.
+  Base regular/elite durations: root 0.80/0.40s, Freeze 0.75/0.375s (timing only, not attack behavior).
+
+Pickups: 3 expected raw gold per standard prop; Horn/Keg/Phial/none odds 8/6/4/82% sum to 100%.
+  Merge arithmetic fixtures: 401 gems into 400 objects preserve 407 XP; 129 gold drops into 128 objects preserve 178 gold. Base Keg elite/giant/boss/lord hits (78, 132, 110, 300)HP.
+
+Mutation arithmetic versus 17 HP/s reference: targets 0.510/1.020/1.700 HP/s. Contact and coverage are assumptions, UNKNOWN until play.
+  Steel : 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Fire  : 0.510/1.021/1.700 HP/s (3.0%/6.0%/10.0%)
+  Storm : 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Blight: 0.510/1.020/1.700 HP/s (3.0%/6.0%/10.0%)
+  Fixture assumptions: all Frost stages and Holy stages 1 and 2 have no direct damage credit; Blight 3 assumes full mutation-only mark coverage.
+  Holy 3: 1.700 HP/s against regulars; 1.904 HP/s before the cap when all targets qualify for Smite, 1.700 HP/s after the sustained line cap.
+  Utility numbers: Frost 12% / 24% slow and 0.75s base Freeze; Holy 0.25HP/s capped, 4 small targets across two pushes of 0.65L each.
+  LR56 at 100 DPS: one stage-3 line allows 10HP/s; six stage-3 lines scale by 5/12, allowing 4.1667HP/s per line and 250HP per rolling 10s total.
+  Ledger arithmetic: after prior spending and a build DPS drop, a fresh line with 41.67HP room receives only 10HP; both ledgers record only paid HP and release matching expired entries.
+  CC settings: 30% slow, 0.75L push in 1s, 0.75s Freeze.
+
+LR89 arithmetic: synthetic saturating burst of six helper kills every 0.05s
+  Halo 15 + weapon 9 = 24 maximum HP in 60s.
+  Pooled model comparison: smallest reported ratio 1.19x in land 2, all upgrades; 29 HP/min damage (rounded) versus the 24 HP/min cap.
+  Per caller UNKNOWN; first play test measures incoming damage and credited healing by caller. If waiting pays too well, lower both heal caps.
+
+Achievements: 6 distinct parents/lines in 3 catalogue recipes. Route is conditional on unlocks, legal picks and chest access; no reachability simulation.
+  Rank fixture with 7 usable chests: 1 starter + 25 weapon cards + 4 chest ranks = 30 parent ranks, leaving 3 chests for transformations.
+  Scale fixture: 250,000 eligible kills / 4,192 = 59.6 equivalent clears. Denominator: BALANCE.md section 7, low end of the model median kills in a 10 minute clear; not a played run or a forecast.
+PASS: arithmetic and source-row checks only.
+
+== game-plan/model/check_feel.py: exit 1 on BASE and exit 1 on WORK, same output (check_settings differs only in the copy's path inside its traceback). Last lines on WORK:
+RESULT: FAILED (5 assertion failures)
+  FAIL: Art file missing on disk and in git: references/drafts/round-3/Rouge lite Game - Round 3 UI2-1 - 1672x1054.jpg
+  FAIL: Art file missing on disk and in git: references/drafts/round-4/Rouge lite Game - Round 4 UI18-1 - 1448x1178.jpg
+  FAIL: Art file missing on disk and in git: references/drafts/round-4/Rouge lite Game - Round 4 UI18-2 - 941x1764.jpg
+  FAIL: Art file missing on disk and in git: references/drafts/round-3/Rouge lite Game - Round 3 KN1 Game Size - 1280x720.jpg
+  FAIL: Art file missing on disk and in git: research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png
+
+== game-plan/model/check_settings.py: exit 1 on BASE and exit 1 on WORK, same output (check_settings differs only in the copy's path inside its traceback). Last lines on WORK:
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/tmp/systems_integrator/work', 'show', 'HEAD:references/drafts/round-3/Rouge lite Game - Round 3 LA1 - 1672x941.jpg']' returned non-zero exit status 128.
+
+== game-plan/model/check_text.py: exit 1 on BASE and exit 1 on WORK, same output (check_settings differs only in the copy's path inside its traceback). Last lines on WORK:
+Existing Bestiary entries checked: 104 (104 expected), longest 8 lines of 8
+Lore keys: 72; catalogue lore IDs: 72
+Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
+
+ERRORS: 1
+- line 528 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 68/13/1: `BESTIARY`
+
+== game-plan/model/check_weapons.py: exit 0 on WORK. Last lines:
+| Blight Curse | curse threads and bursts | 6 | w_curse_max_threads | thread 2.5 L jumps |
+| Plague Mire | pools (4 per cast x 6.0 s / 3.0 s = 8) | 8 | w_mire_max_pools | pool 2.97 L |
+Sum of the six largest estimates: 71 weapon bodies (estimate).
+
+== research/round5/audit-scripts/style_check.py game-plan/GAME-PLAN-systems.md: exit 0
+== game-plan/GAME-PLAN-systems.md: 738 lines, 112796 bytes
+
+== research/round5/audit-scripts/verify_quotes.py game-plan/GAME-PLAN-systems.md: exit 0
+== game-plan/GAME-PLAN-systems.md: 15 quoted strings, 0 not found in a quoted passage of PLAN.md
+
+balance_model.py: not run, as told.
+Side effect seen: check_text.py rewrites game-plan/model/check_text_output.txt in the copy it runs on (the file on origin/main is older than the text file: 780 keys there, 782 now, and it says ERRORS: none where the check now prints 1). I put the file back in both copies after the run, so changes.diff is the whole difference.
+
+==== Second pass, after the lead's answers (LEAD-ANSWERS.md A5), on a fresh base and work copy of origin/main, 15 edits ====
+apply.py --check-only: exit 0, 15 would be applied. apply.py run 1: 15 edits applied, lines 737 before, 737 after; catalogue 0 edits, 470 and 470; exit 0. Run 2: nothing changed, exit 0.
+numbers_check.py: exit 0, 15 edits read, 0 numbers left over.
+game-plan/model/check_build.py: exit 0 on BASE and WORK, output byte for byte the same.
+game-plan/model/check_catalogue.py: exit 0 on BASE and WORK, output byte for byte the same.
+research/round5/audit-scripts/style_check.py game-plan/GAME-PLAN-systems.md: exit 0 (738 lines, 113201 bytes).
+research/round5/audit-scripts/verify_quotes.py game-plan/GAME-PLAN-systems.md: exit 0 (15 quoted strings, 0 not found in a quoted passage of PLAN.md).
+check_feel, check_settings, check_text, check_weapons: not run again (not asked in the second pass).
+changes.diff: one file differs, game-plan/GAME-PLAN-systems.md.
+
+==== Third pass, after the lead's answer A13 (LEAD-ANSWERS.md lines 153 to 157), on a fresh base and work copy of origin/main (d72b5aec), 17 edits ====
+apply.py --check-only: exit 0, 17 would be applied. apply.py run 1: 17 edits applied, lines 737 before, 737 after; catalogue 0 edits, 470 and 470; exit 0. Run 2: nothing changed, exit 0.
+Both A13 old strings found exactly once in the base file (lines 368 and 388); both new strings stand letter for letter in LEAD-ANSWERS.md (checked by script).
+numbers_check.py: exit 0, 17 edits read, 0 numbers left over.
+game-plan/model/check_build.py: exit 0 on BASE and WORK, output byte for byte the same.
+game-plan/model/check_catalogue.py: exit 0 on BASE and WORK, output byte for byte the same.
+research/round5/audit-scripts/style_check.py game-plan/GAME-PLAN-systems.md: exit 0 (738 lines, 113425 bytes).
+research/round5/audit-scripts/verify_quotes.py game-plan/GAME-PLAN-systems.md: exit 0 (15 quoted strings, 0 not found in a quoted passage of PLAN.md).
+check_feel, check_settings, check_text, check_weapons: not run again (not asked in the third pass).
+changes.diff: one file differs, game-plan/GAME-PLAN-systems.md.

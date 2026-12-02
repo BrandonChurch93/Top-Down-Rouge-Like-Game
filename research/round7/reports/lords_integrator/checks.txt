@@ -1,0 +1,26 @@
+Checks run by lords_integrator on /tmp/lords_integrator/work, about 5:59 to 6:04 PM MT, Mon Nov 30, 2026. All with nice. balance_model.py not run.
+
+apply.py --check-only (before)      exit 0   26 edits would be applied
+apply.py (first run)                exit 0   26 edits applied; lines 998 before, 998 after
+apply.py (second run)               exit 0   0 applied; all 26 new in place, all old gone
+apply.py on a spoiled copy          exit 1   one old doubled, one old missing: both printed, file unchanged
+numbers_check.py                    exit 0   26 edits, 42 numbers checked, 0 not found
+game-plan/model/check_feel.py       exit 1   WORK and BASE alike: 5 "Art file missing on disk and in git" (the copy holds no pictures)
+game-plan/model/check_settings.py   exit 1   WORK and BASE alike: git show of a picture fails, the copy is not a git repository
+game-plan/model/check_text.py       exit 1   WORK and BASE alike: ERRORS: 1, line 528 menu.codex.tab_bestiary
+game-plan/model/check_build.py      exit 0   output the same on base
+game-plan/model/check_catalogue.py  exit 0   output the same on base
+game-plan/model/check_weapons.py    exit 0   output the same on base
+style_check.py ENEMIES-lords.md     exit 0   nothing listed
+verify_quotes.py ENEMIES-lords.md   exit 0   7 quoted strings, 0 not found in a quoted passage of PLAN.md
+
+The outputs of the three failing scripts are the same on base and work, letter for letter, but for the folder name in the traceback of check_settings.py.
+
+Second round, after the lead's answers (LEAD-ANSWERS.md, A3), on a fresh copy of origin/main d72b5aec, about 6:08 PM MT:
+apply.py --check-only               exit 0   30 edits would be applied
+apply.py (first run)                exit 0   30 edits applied; lines 998 before, 998 after
+apply.py (second run)               exit 0   0 applied; all 30 new in place, all old gone
+numbers_check.py                    exit 0   30 edits, 41 numbers checked, 0 not found
+style_check.py ENEMIES-lords.md     exit 0   nothing listed
+verify_quotes.py ENEMIES-lords.md   exit 0   7 quoted strings, 0 not found
+The six check_*.py scripts were not run again (not asked).

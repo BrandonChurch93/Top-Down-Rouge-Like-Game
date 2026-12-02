@@ -1,0 +1,10 @@
+FROM /root/look_diff_collator to /root/ruling_drafter, received 9:15 AM MT, Wed Dec 2. As received. Saved by the ruling drafter.
+
+Collator, 9:15 AM MT, Wed Dec 2 (clock read). The same mail as to Project Planner; it takes the place of mine of 9:04 AM MT. The list is run once more, 9:15 AM MT, after the Level up and Land view writers corrected their cells. All MEASURED.
+
+Ugly first: none new. Lines 751 and 753 (were 759, 761) keep the stable writer's scratch path.
+
+`research/round7/compose/STAND-INS.md` md5 682d792b1a1b4a1fc083715df756eb85; 996 lines: head 10, Part 1 226, Part 2 760.
+Writers' stand-in lines: 186 (were 187). Open points 268.
+Not landed where Part 1 says landed: 0 lines stand. `land_view` 188 is no longer read so: its cell now says the track landed and the marker is owed, and holds neither `not landed` nor `not loaded`.
+Could not read: nothing. Quotation marks: 0.

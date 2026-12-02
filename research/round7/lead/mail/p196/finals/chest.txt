@@ -1,0 +1,7 @@
+A later FINAL line of /root/chest_layout_writer, taken 8:40 AM MT, Wed Dec 2 (clock read). The mail as received: `in_chest_839am.txt`. His earlier line: `finals/chest_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. Chest, 8:39 AM MT, Dec 2. Two files changed, in one sentence each: the table's count for the chest was 16 rows (7 drawn) from the copy of 8:11 AM MT; it is now 56 rows, 21 drawn, on the 14 pictures of the broken stat, against the final table cac3bced. `chest` RULES.md 793c99b5; close/READING.md 8981b4cc. Unchanged: clos
+The owed files as they stand on the disk, each md5 stated by the writer:
+793c99b56e251cb361f6d964c7f45a22 out/chest/look/RULES.md (given in full in this mail)
+97905a659b2309f7663f5be253e9e43d close/row.md (given in full in this mail)
+ce99f1e5b71bd3ff2de6dc3cc5beeaed close/edits.json (given in full in this mail)
+8981b4ccfe8e9b0cde0a75f70fb8b11f close/READING.md (given in full in this mail)

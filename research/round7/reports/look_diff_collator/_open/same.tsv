@@ -1,0 +1,23 @@
+# group	title	refs
+S1	`hero` for a view's one gold action (point 18 lets `hero` stand only where Part 2 names it): START, CONTINUE, MAIN MENU and RIDE	land_view 1;campaign_ending 4;title 4
+S2	The size of the DUSK KNIGHT lettering (no row in Part 1)	title 1;campaign_ending 3
+S3	A banner's buttons: the kind and colour of `Take over`, `Retry save` and `Export code`, and their width on the upright phone	remap_keys 9;settings 7;remap_keys 8
+S4	The knight marker's size on the Land view and on the World Map	land_view 4;world_map 11
+S5	The role of the boss's name	hud 1;boss_warning 5
+S6	The kind of Skip (the shared `chrome.skip`)	evolve_fuse_choice O13;chest 8
+S7	The width of a prompt or a panel (Part 1 gives none)	remap_keys 1;pause 9;pause 4;store 8;upgrades RQ4
+S8	In a confirm prompt, which button is gold and which is iron or red: Cancel or the action	pause 7;upgrades RQ1;title 13
+S9	Back in a head that Part 1 leaves to Part 2: the painted plate with the word BACK, or the arrow box	settings 2;campaign_ending 6;loadout 2
+S10	A button's helper line: inside the plate (`second2`) or under it, outside	victory Q4;evolve_fuse_choice O2
+S11	The locked achievement card: which lines it carries (name, `ACHIEVEMENT`, the task and its count)	loadout 12;store 6
+N1	The dim under a prompt or panel that lies over neither a plain menu nor live play (point 34)	level_up 7;settings 10;campaign_ending 8
+N2	What stands bright over the dim, and whether the HUD stands at all (point 35)	hud 8;victory Q1;upgrades RQ2
+N3	The focus ring at rest	remap_keys 2;pause 11;codex_armoury Q6
+N4	A card's face, parchment or dark, where the paintings differ by shape or moment	chest 3;evolve_fuse_choice O8
+N5	The head on the sideways phone: the small head, and its place (points 21, 24, 37)	pause 1;level_up 2;chest 6;evolve_fuse_choice O12;victory Q9
+N6	A name or title painted larger than the table's role, or with no role in the table	stable 9;evolve_fuse_choice O5;evolve_fuse_choice O3;chest 2;victory Q10
+N7	EQUIP: its kind and its place	stable 6;loadout 14
+N8	Views that take the Settings panel's head	campaign_ending 5;remap_keys 11;settings 2
+N9	A header's row: the title's form, the wallet, and tabs or a count in the same row (points 23, 26)	world_map 7;codex_armoury Q1;codex_armoury Q2;upgrades UQ8
+N10	A name on a small card or tile where `name` (18) does not hold one line: 16, or smaller, or more room (correction 10)	store 5;loadout 10;loadout 5
+N11	Where the coin and the price stand with BUY, and what stands there when gold is short	store 3;upgrades UQ4;upgrades UQ5

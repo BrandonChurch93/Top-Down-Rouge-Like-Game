@@ -1,0 +1,4 @@
+# P2C-159, Dec 1, 1:43 PM MT. First row LR502; LR491 under also: one sentence, where the header's wallet stands in (11)(e).
+@@AFTER RULING
+(Changed by LR511 (P2C-99 (a)): 8 pt at 100%
+P2C-159 (Dec 1, 1:43 PM MT, written whole in LR502), for the wallet's plate: from the plate's end to the coin, and from the figure to the plate's other end, stand the rivet's reach and half of `S.pad_s` of air (4 pt on the touch shapes, 5.5 px on the computer), not the whole `S.pad_s`, the coin keeps the figure's size, and the library builder builds it with its batch.

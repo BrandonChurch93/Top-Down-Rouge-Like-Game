@@ -1,0 +1,67 @@
+# P2C-178, Dec 1, 3:38 PM MT (first row LR491: whole, new part (22)), and the lead's mail of 3:35 PM MT to the reference chat,
+# which corrects his mail of 2:59 PM MT in three places. Each sentence they change is changed where it stands.
+# (15): P2C-178 (f) in place of UNKNOWN.
+@@REPLACE RULING
+Whether anything of the kit landed between landing 10
+MEASURED by the lead at 3:30 PM MT on Dec 1 (P2C-178 (f)): the head of main is a0551476, its last commit the kit report's landing 11 of 11:35 AM MT, Dec 1, 2026 (a report, no pictures); landings 12 and 13 have not landed.
+@@CHANGE WHY
+For (15), Mail 14:
+For (15), Mail 14: the pictures' counts, the hours and main's commit are the reference chat's own account, not measured by the lead in these files. The head of main was MEASURED by the lead after it, at 3:30 PM MT (P2C-178 (f)).
+# (16): the frame_t6 sentence names its ruling; P2C-145's head line names the map's new row.
+@@CHANGE RULING
+`frame_t6` loads as a take and is drawn by nothing: by the lead's answer
+`frame_t6` loads as a take and is drawn by nothing: by the lead's answer of 2:59 PM MT on JR16, take 5 stays the take the lead's side draws and the mended take 6 lands beside it as a held take (P2C-178 (b), Dec 1, 3:38 PM MT, is the ruling for it; see (21) and (22)).
+@@CHANGE RULING
+The kit switch, step 5: the dash ahead on the land's route (P2C-145
+The kit switch, step 5: the dash ahead on the land's route (P2C-145, Dec 1, 12:21 PM MT; it also names row LR502, the map names LR511 besides since P2C-178 (e), and this row writes it whole).
+# (21): the head, the pointer of Mail 13, 4, the count of asks, Ask 1 withdrawn, the tiers.
+@@REPLACE RULING
+(21) The lead's answers of Dec 1, 2:59 PM MT
+(21) The lead's answers of Dec 1, 2:59 PM MT, to the reference chat's Mails 13 and 14, and his asks, as his mail of 3:35 PM MT corrected them.
+@@REPLACE RULING
+Mail 13, 4. The sizes
+Mail 13, 4. The sizes (the reference chat's point 7): a piece painted larger than its largest use is no fault; before the reference chat changes a size it lays it against the order to paint the kit again, `research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md` (paint size: three times the largest pt figure of the phones and the iPad, which also covers the computer's figure in px); the mail of 2:59 PM MT named the lead's order of 11:04 AM MT instead, a mail that holds no sizes, and was corrected to the reference chat at 3:35 PM MT (P2C-178 (c)).
+@@REPLACE RULING
+Mail 14, 4. The reference chat
+Mail 14, 4. The reference chat's question (eight of its helpers have no open order, and its working pick is the painted-outline work, Phase 24): the lead's asks come first, in their order, and after them its pick stands; three were asked at 2:59 PM MT and two stand, Ask 1 being withdrawn at 3:35 PM MT.
+@@REPLACE RULING
+Ask 1. Three icons
+Ask 1 is withdrawn (P2C-175 (d); the lead's mail of 3:35 PM MT, its point 1) and nothing is painted for it: it asked for three icons for the Upgrades' rows `REVIVE`, `EXTRA REROLL` and `CHEST REDRAW` under the names `icon.stat.revive`, `icon.stat.reroll` and `icon.stat.redraw`; the three came with the reference chat's landing 3 of the kit painted again and stand under `references/kit/parts/redraw/` as `icon.single.winged_heart.png`, `icon.single.card_pair.png` and `icon.single.chest.png`, 48 px wide each, on main at a0551476; the rows wear them (P2C-175 (c)); their largest use is 41 px on the computer, under their painted size, so no larger painting is asked; if the reference chat began Ask 1, it stops and keeps what it has as takes.
+@@DELETE RULING
+Their names on the lead's side: `icon.stat.revive`
+They are painted like the stat icons of landings 9 and 10
+Reroll and redraw must not be mistaken
+If they are in landing 12 or 13 already
+At that hour the rows wear a lettered disc
+@@REPLACE RULING
+A fourth ask will follow
+A fourth ask will follow and is not begun yet: the Land view painted again; P2C-169 (2:55 PM MT) moves the knight behind and above his own seal and lays the ten seals in tiers by P2C-169 (e) (LR502): two tiers of five on the upright phone, the sideways phone and the computer, three tiers of four, three and three on the iPad; the mail of 2:59 PM MT said two tiers of five and was corrected to the reference chat at 3:35 PM MT (P2C-178 (d)), and the composed sheet sent with the ask shows each shape; the lead mails it with the composed sheet as the guide once he has ruled on that sheet.
+@@INPART RULING (21)
+Ask 2 and Ask 3 stand as mailed; no answer to the mail of 3:35 PM MT is needed unless Ask 1 was begun.
+@@REFUSE
+lays it against the lead's order of 11:04 AM MT
+(the mail says two tiers of five; P2C-169 (e), in LR502, gives the iPad three tiers)
+three things for the lead's side first
+# (22): P2C-178 whole.
+@@NEWPART RULING
+(22) The lead's answers to the ten points this row's writer put to him (P2C-178, Dec 1, 3:38 PM MT; it also names row LR511, and this row writes it whole).
+(a) Point 1, the three single-purchase icons: settled by P2C-175.
+The row carries the three landed parts as the pieces the Upgrades' rows wear, and the ask as withdrawn (the lead's mail of 3:35 PM MT).
+(b) Point 5, `frame_t6`: P2C-138 (c) left it drawn by nothing unless JR16 read clear.
+JR16 is answered (the reference chat's Mail 13; the lead's mail of 2:59 PM MT, A.1), and this letter is the ruling for it: `card.frame.evolved.frame_t5` stays the take the screens draw; the mended take 6 lands beside it as a held take and is drawn by nothing; both go on Brandon's list of looks and the lead picks neither for him.
+The sentence the writer changed in (16) stands, and it names this ruling.
+(c) Point 3, a wrong pointer of the lead's: his mail of 2:59 PM MT said a size is laid against his order of 11:04 AM MT; that mail holds no sizes.
+The sizes are in the order to paint the kit again, `research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md` (paint size: three times the largest pt figure of the phones and the iPad).
+Corrected to the reference chat at 3:35 PM MT; the row carries the corrected pointer and says it was corrected.
+(d) Point 6, the tiers: the lead's mail of 2:59 PM MT said two tiers of five; P2C-169 (e) governs: two tiers of five on the upright phone, the sideways phone and the computer, three tiers of four, three and three on the iPad.
+Corrected to the reference chat at 3:35 PM MT; the row says the ruling's sentence and that the mail was corrected.
+(e) Point 4, the note for LR511: it is withdrawn: LR511's own writer carries P2C-145 at the place itself (line 38: the 1.23 withdrawn, 0.94 again), read by the lead.
+One correction stands in one place, by the row's writer.
+The map gains LR511 for P2C-145.
+(f) Point 8, what landed since landing 10: MEASURED by the lead at 3:30 PM MT: the head of main is a0551476, its last commit the kit report's landing 11 of 11:35 AM MT, Dec 1, 2026 (a report, no pictures); landings 12 and 13 have not landed.
+The row may say so in place of UNKNOWN, with the time.
+(g) Points 2, 7, 9 and 10: accepted as done.
+Nothing of the four mails of Nov 30 is laid in.
+The reference chat's Mail 13 is not on disk; the lead saves it under `research/round7/lead/mail/in/` before the final run if his chat's stored text gives it, and the row keeps its sentence that it carries the lead's answers alone.
+@@WHY
+For (22) as a whole, read by the lead: P2C-138 (c), P2C-145, P2C-169 (e), his mails to the reference chat of 2:59 PM MT and 3:35 PM MT, and line 38 of LR511 as its writer had it at 3:37 PM MT.

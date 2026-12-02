@@ -1,0 +1,50 @@
+[
+ {
+  "id": "LR502-01",
+  "ruling": "LR502 (1), What governs",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "### UI12-2: Idea A, Borderland Keep on upright phone\n",
+  "new": "### UI12-2: Idea A, Borderland Keep on upright phone\n\nRead with LR502 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/land_view/`, with the rules in words in `research/round7/compose/look/land_view/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR502 says otherwise.\n",
+  "note": "The pointer line. The Land view has no `## Screen` heading: `## World map` (v0 line 147) covers the World map and the Land view, so the line stands under the Land view's own heading, v0 line 169. The World map writer puts LR501's line under v0 line 153."
+ },
+ {
+  "id": "LR502-02",
+  "ruling": "P2C-106 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "at 3:30, 7:00 and 10:00",
+  "new": "at 03:30, 07:00 and 10:00 (two digits of minutes, LR502)",
+  "note": "v0 line 179, the Check cell of the UI12-2 table (the plan's CHANGE, not the account of the painting). P2C-106 (a): the clock has one form on every screen, two digits of minutes, a colon, two digits of seconds; the painted `3:30` and `7:00` of UI12-2 fall; `10:00` is unchanged."
+ },
+ {
+  "id": "LR502-03",
+  "ruling": "P2C-106 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Quarrelmaster (3:30), Giant Battering Rammer (7:00)",
+  "new": "Quarrelmaster (03:30), Giant Battering Rammer (07:00; two digits of minutes on every clock, LR502)",
+  "note": "v0 line 480, the brief row `World map, land`, the Level 4 example. P2C-106 (a). `Battlement Gargoyle (10:00)`, `LENGTH 10:00` and `Longest survived 04:30` have the form already."
+ },
+ {
+  "id": "LR502-04",
+  "ruling": "P2C-106 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Warchief (5:00)",
+  "new": "Warchief (05:00, LR502)",
+  "note": "v0 line 480, the Keep Level 10 example. P2C-106 (a). The `(10:00)` and `(15:00)` beside it are unchanged."
+ },
+ {
+  "id": "LR502-05",
+  "ruling": "P2C-106 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Thane (5:00)",
+  "new": "Thane (05:00, LR502)",
+  "note": "v0 line 480, the Blackwood Weald Level 10 example. P2C-106 (a). The `(10:00)` and `(15:00)` beside it are unchanged."
+ },
+ {
+  "id": "LR502-06",
+  "ruling": "P2C-143 (c), sheet item 68",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Short route viewport and side details; selected seal scrolls into view, Start stays fixed.",
+  "new": "Whole route and side details; the route stands whole and does not scroll on any shape, the details can scroll, Start stays fixed (LR502).",
+  "note": "v0 line 498, the row `Land and level panel` of `### Layouts by device`, the sideways phone's cell. P2C-143 (c), item 68: \"the route stands whole on all four shapes and does not scroll; this changes M39 (LR416) and `SCREENS-menus.md` line 498\". The other three cells of the row say nothing of a route that scrolls and stand. The note on LR416 is the assembler's (the sheet's Do line)."
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "_note": "Sizes in pt. Source: LR223 (drawn sizes, touch rectangle), LR125 (text floor), game-plan/BALANCE-feel.md section 1 and SCREENS-run.md (the four shapes). Lines marked MY VALUE are not in the plan.",
+ "shapes": {
+  "upright_phone":  {"pt": [393, 852],  "px_per_pt": 3, "safe": {"top": 59, "bottom": 34, "left": 0,  "right": 0},  "touch": true,  "primary_h": 56},
+  "sideways_phone": {"pt": [852, 393],  "px_per_pt": 3, "safe": {"top": 0,  "bottom": 21, "left": 59, "right": 59}, "touch": true,  "primary_h": 52},
+  "ipad":           {"pt": [1024, 768], "px_per_pt": 2, "safe": {"top": 24, "bottom": 20, "left": 0,  "right": 0},  "touch": true,  "primary_h": 56,
+                     "_note": "MY VALUE: safe area 24 pt top, 20 pt bottom (no line in the plan gives the iPad safe area)"},
+  "computer":       {"pt": [1920, 1080], "px_per_pt": 1, "safe": {"top": 0, "bottom": 0, "left": 0, "right": 0},    "touch": false, "primary_h": 56,
+                     "_note": "MY VALUE: 1 px per pt (the plan gives 1920x1080 @1x and no pt sizes); no touch rectangles; drawn sizes checked with the iPad numbers"}
+ },
+ "primary_min_w": 120,
+ "secondary_h": 52,
+ "tab_h": 52,
+ "tab_min_w": 88,
+ "row_min_h": 52,
+ "pause": [48, 48],
+ "touch_min": [48, 48],
+ "gap_min": 8,
+ "text_min_pt": 11,
+ "cap_min_pt": 7.5,
+ "_cap_note": "MY READING of LR125 'cap height about 23 px on a 1179 px phone picture': 22.5 px or more at 3 px per pt = 7.5 pt",
+ "button_label_min_pt": 15,
+ "label_inset_pt": 8,
+ "tolerance_px": 1
+}

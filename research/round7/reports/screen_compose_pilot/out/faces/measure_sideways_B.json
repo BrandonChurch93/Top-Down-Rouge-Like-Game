@@ -1,0 +1,428 @@
+{
+ "controls": [
+  {
+   "name": "Pause box",
+   "box": [
+    745,
+    8,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "stat plate (read only)",
+   "box": [
+    116,
+    92,
+    252,
+    56
+   ]
+  },
+  {
+   "name": "RESUME (primary)",
+   "box": [
+    116,
+    160,
+    252,
+    52
+   ]
+  },
+  {
+   "name": "SETTINGS",
+   "box": [
+    116,
+    222,
+    252,
+    52
+   ]
+  },
+  {
+   "name": "RESTART",
+   "box": [
+    116,
+    284,
+    122,
+    52
+   ]
+  },
+  {
+   "name": "LEAVE",
+   "box": [
+    246,
+    284,
+    122,
+    52
+   ]
+  },
+  {
+   "name": "tab BUILD",
+   "box": [
+    382,
+    92,
+    165.5,
+    52
+   ]
+  },
+  {
+   "name": "tab STATS",
+   "box": [
+    555.5,
+    92,
+    165.5,
+    52
+   ]
+  },
+  {
+   "name": "row 1 (read only)",
+   "box": [
+    382,
+    152,
+    339,
+    46
+   ]
+  },
+  {
+   "name": "row 2 (read only)",
+   "box": [
+    382,
+    204,
+    339,
+    46
+   ]
+  },
+  {
+   "name": "row 3 (read only)",
+   "box": [
+    382,
+    256,
+    339,
+    46
+   ]
+  },
+  {
+   "name": "row 4 (read only)",
+   "box": [
+    382,
+    308,
+    339,
+    46
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "name": "title",
+   "pt": 32,
+   "box": [
+    355.33,
+    55,
+    126.33,
+    26
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 621,
+   "over": 0
+  },
+  {
+   "name": "stat Time label",
+   "pt": 12,
+   "box": [
+    136.16,
+    103.77,
+    69.89,
+    13.44
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 69.89,
+   "over": 0
+  },
+  {
+   "name": "stat Time value",
+   "pt": 17,
+   "box": [
+    136.16,
+    117.2,
+    69.89,
+    19.03
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 69.89,
+   "over": 0
+  },
+  {
+   "name": "stat Gold so far label",
+   "pt": 12,
+   "box": [
+    207.05,
+    103.77,
+    69.91,
+    13.44
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 69.91,
+   "over": 0
+  },
+  {
+   "name": "stat Gold so far value",
+   "pt": 17,
+   "box": [
+    207.05,
+    117.2,
+    69.91,
+    19.03
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 69.91,
+   "over": 0
+  },
+  {
+   "name": "stat Kills label",
+   "pt": 12,
+   "box": [
+    277.95,
+    103.77,
+    69.89,
+    13.44
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 69.89,
+   "over": 0
+  },
+  {
+   "name": "stat Kills value",
+   "pt": 17,
+   "box": [
+    277.95,
+    117.2,
+    69.89,
+    19.03
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 69.89,
+   "over": 0
+  },
+  {
+   "name": "RESUME (primary) label",
+   "pt": 18,
+   "box": [
+    220.45,
+    173.5,
+    77.08,
+    25
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 236,
+   "over": 0
+  },
+  {
+   "name": "SETTINGS label",
+   "pt": 17,
+   "box": [
+    215.61,
+    236.5,
+    84.7,
+    23
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 236,
+   "over": 0
+  },
+  {
+   "name": "RESTART label",
+   "pt": 16,
+   "box": [
+    155.2,
+    299,
+    73.59,
+    22
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 106,
+   "over": 0
+  },
+  {
+   "name": "LEAVE label",
+   "pt": 16,
+   "box": [
+    293.92,
+    299,
+    51.38,
+    22
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 106,
+   "over": 0
+  },
+  {
+   "name": "tab BUILD label",
+   "pt": 18,
+   "box": [
+    436.17,
+    105.5,
+    57.16,
+    25
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 149.5,
+   "over": 0
+  },
+  {
+   "name": "tab STATS label",
+   "pt": 18,
+   "box": [
+    610.81,
+    105.5,
+    54.88,
+    25
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 149.5,
+   "over": 0
+  },
+  {
+   "name": "row1 name",
+   "pt": 15,
+   "box": [
+    440,
+    159.48,
+    82.03,
+    17.69
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row1 line",
+   "pt": 12,
+   "box": [
+    440,
+    177.36,
+    218.47,
+    14.16
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row2 name",
+   "pt": 15,
+   "box": [
+    440,
+    211.48,
+    104.78,
+    17.69
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row2 line",
+   "pt": 12,
+   "box": [
+    440,
+    229.36,
+    252.94,
+    14.16
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row3 name",
+   "pt": 15,
+   "box": [
+    440,
+    263.48,
+    91.09,
+    17.69
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row3 line",
+   "pt": 12,
+   "box": [
+    440,
+    281.36,
+    198.77,
+    14.16
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row4 name",
+   "pt": 15,
+   "box": [
+    440,
+    315.48,
+    76.02,
+    17.69
+   ],
+   "family": "DK, serif",
+   "weight": "700",
+   "room": 323,
+   "over": 0
+  },
+  {
+   "name": "row4 line",
+   "pt": 12,
+   "box": [
+    440,
+    333.36,
+    253.14,
+    14.16
+   ],
+   "family": "DKT",
+   "weight": "400",
+   "room": 323,
+   "over": 0
+  }
+ ],
+ "fontsLoaded": [
+  "DK loaded",
+  "DKT loaded"
+ ],
+ "shape": "sideways",
+ "pt": [
+  852,
+  393
+ ],
+ "safe": {
+  "top": 0,
+  "bottom": 21,
+  "left": 59,
+  "right": 59
+ },
+ "px": [
+  2556,
+  1179
+ ],
+ "face": "B. Vollkorn Bold + Noto Sans"
+}

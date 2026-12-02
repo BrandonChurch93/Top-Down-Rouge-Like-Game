@@ -1,0 +1,1 @@
+game-plan/GAME-PLAN-settings.md: 0 edits applied, all 19 already in place (every `new` stands, no `old` left outside it); lines 373 before, 373 after; nothing changed.

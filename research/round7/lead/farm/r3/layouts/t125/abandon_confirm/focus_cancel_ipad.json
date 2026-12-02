@@ -1,0 +1,1870 @@
+{
+ "screen": "Abandon confirm, focus_cancel",
+ "screen_id": "abandon_confirm",
+ "shape": "ipad",
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+     "box": [
+      494.0,
+      702.0,
+      506.0,
+      27.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 16,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    531.0,
+    297.0,
+    456.0,
+    312.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    360.0,
+    46.0,
+    304.0,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      178.5,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      112.0,
+      0.0,
+      80.0,
+      80.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        21.0,
+        20.0,
+        38.5,
+        40.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    118.0,
+    976.0,
+    80.0
+   ],
+   "style": "title",
+   "size": 66.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    280.0,
+    179.0,
+    464.0,
+    20.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    747.5,
+    52.0,
+    180.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 35.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    936.0,
+    46.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 32.0
+  },
+  {
+   "name": "Resume card",
+   "box": [
+    24.0,
+    213.0,
+    456.0,
+    225.5
+   ],
+   "role": "row",
+   "part": "panel.gold",
+   "children": [
+    {
+     "name": "tile Resume card picture, LA1",
+     "box": [
+      34.0,
+      60.0,
+      110.5,
+      106.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Resume card picture, LA1 picture",
+       "box": [
+        6.5,
+        6.5,
+        97.5,
+        93.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      178.0,
+      14.0,
+      264.0,
+      48.0
+     ],
+     "style": "ink_name",
+     "size": 40,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      178.0,
+      62.0,
+      264.0,
+      74.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "valign": "bottom",
+     "lines": 2,
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     }
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      178.0,
+      136.5,
+      264.0,
+      37.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      178.0,
+      174.0,
+      264.0,
+      37.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     }
+    }
+   ],
+   "note": "P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel."
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    24.0,
+    446.5,
+    456.0,
+    84.0
+   ],
+   "role": "secondary",
+   "part": "button.second2",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      12.0,
+      456.0,
+      36.0
+     ],
+     "style": "button_on_iron",
+     "size": 30.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 29.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      12.0,
+      48.0,
+      432.5,
+      24.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    24.0,
+    538.5,
+    456.0,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 29.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    24.0,
+    629.5,
+    146.5,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      146.5,
+      80.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 20.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 28.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      55.5,
+      -15.0,
+      83.0,
+      30.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    178.5,
+    629.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 37.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    333.5,
+    629.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "panel",
+   "box": [
+    111.5,
+    64.0,
+    801.0,
+    679.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Close",
+     "box": [
+      741.0,
+      20.0,
+      40.0,
+      40.0
+     ],
+     "role": "icon",
+     "part": "button.iconbox",
+     "icon": "icon.close",
+     "icon_h": 20.0
+    },
+    {
+     "name": "panel head crest",
+     "box": [
+      248.5,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "panel head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "panel head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "panel head word",
+     "box": [
+      202.0,
+      51.0,
+      397.0,
+      60.0
+     ],
+     "style": "title",
+     "size": 60.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.resume.title"
+    },
+    {
+     "name": "panel head rule",
+     "box": [
+      260.5,
+      103.0,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "panel head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "panel head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "panel head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "PROMPT CUTS 1: door STORE; plates only 2"
+  },
+  {
+   "name": "saved run details",
+   "clip": "y",
+   "box": [
+    131.5,
+    185.5,
+    761.0,
+    443.5
+   ],
+   "content_h": 693.0,
+   "children": [
+    {
+     "name": "tile saved run picture, LA1",
+     "box": [
+      49.5,
+      0.0,
+      136.0,
+      130.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "saved run picture, LA1 picture",
+       "box": [
+        7.0,
+        7.0,
+        122.0,
+        116.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "saved run line 1",
+     "box": [
+      0.0,
+      138.0,
+      235.0,
+      32.5
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     }
+    },
+    {
+     "name": "saved run line 2",
+     "box": [
+      0.0,
+      170.5,
+      235.0,
+      30.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "name": "saved run line 3",
+     "box": [
+      0.0,
+      200.5,
+      235.0,
+      30.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     }
+    },
+    {
+     "name": "weapons head rule",
+     "box": [
+      249.0,
+      20.0,
+      496.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "weapons head",
+     "box": [
+      404.0,
+      0.0,
+      186.0,
+      41.5
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_weapons"
+    },
+    {
+     "name": "tile weapons tile 1, greatsword",
+     "box": [
+      293.0,
+      51.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 1, greatsword picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/greatsword.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 1 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 1 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 1 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 1 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 1 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 1",
+     "box": [
+      249.0,
+      125.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "greatsword"
+    },
+    {
+     "name": "tile weapons tile 2, spiked_flail",
+     "box": [
+      461.0,
+      51.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 2, spiked_flail picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/spiked_flail.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 2 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 2 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 2 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 2 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 2 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 2",
+     "box": [
+      417.0,
+      125.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "spiked_flail"
+    },
+    {
+     "name": "tile weapons tile 3, fireball",
+     "box": [
+      629.0,
+      51.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 3, fireball picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/fireball.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 3 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 3 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 3 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 3 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 3 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 3",
+     "box": [
+      585.0,
+      125.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "fireball"
+    },
+    {
+     "name": "tile weapons tile 4, longbow",
+     "box": [
+      293.0,
+      200.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 4, longbow picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/longbow.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 4 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 4 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 4 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 4 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 4 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 4",
+     "box": [
+      249.0,
+      274.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "longbow"
+    },
+    {
+     "name": "tile weapons tile 5, frost_horn",
+     "box": [
+      461.0,
+      200.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 5, frost_horn picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/frost_horn.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 5 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 5 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 5 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 5 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 5 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 5",
+     "box": [
+      417.0,
+      274.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "frost_horn"
+    },
+    {
+     "name": "tile weapons tile 6, thunder_bell",
+     "box": [
+      629.0,
+      200.0,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "weapons tile 6, thunder_bell picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/thunder_bell.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "weapons tile 6 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "weapons tile 6 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 6 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 6 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "weapons tile 6 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "weapons name 6",
+     "box": [
+      585.0,
+      274.5,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "thunder_bell"
+    },
+    {
+     "name": "relics head rule",
+     "box": [
+      249.0,
+      374.0,
+      496.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "relics head",
+     "box": [
+      427.5,
+      353.5,
+      139.0,
+      41.5
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.section_relics"
+    },
+    {
+     "name": "tile relics tile 1, relic_fletching",
+     "box": [
+      293.0,
+      404.5,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "relics tile 1, relic_fletching picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/relic_fletching.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "relics tile 1 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 1 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 1 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 1 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 1 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "relics name 1",
+     "box": [
+      249.0,
+      479.0,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "relic_fletching"
+    },
+    {
+     "name": "tile relics tile 2, relic_barding",
+     "box": [
+      461.0,
+      404.5,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "relics tile 2, relic_barding picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/relic_barding.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "relics tile 2 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 2 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 2 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 2 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 2 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "relics name 2",
+     "box": [
+      417.0,
+      479.0,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "relic_barding"
+    },
+    {
+     "name": "tile relics tile 3, relic_grimoire",
+     "box": [
+      629.0,
+      404.5,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "relics tile 3, relic_grimoire picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/relic_grimoire.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "relics tile 3 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 3 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 3 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 3 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 3 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "relics name 3",
+     "box": [
+      585.0,
+      479.0,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "relic_grimoire"
+    },
+    {
+     "name": "tile relics tile 4, relic_whetstone",
+     "box": [
+      293.0,
+      553.5,
+      72.0,
+      69.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "relics tile 4, relic_whetstone picture",
+       "box": [
+        6.0,
+        6.0,
+        60.0,
+        57.0
+       ],
+       "picture": "art/cache/relic_whetstone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "relics tile 4 rank pip 1",
+       "box": [
+        1.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      },
+      {
+       "name": "relics tile 4 rank pip 2",
+       "box": [
+        14.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 4 rank pip 3",
+       "box": [
+        27.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 4 rank pip 4",
+       "box": [
+        40.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      },
+      {
+       "name": "relics tile 4 rank pip 5",
+       "box": [
+        53.0,
+        50.0,
+        18.0,
+        18.0
+       ],
+       "part": "pips",
+       "state": "diamond empty"
+      }
+     ]
+    },
+    {
+     "name": "relics name 4",
+     "box": [
+      249.0,
+      628.0,
+      160.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 22,
+     "scales": true,
+     "valign": "top",
+     "lines": 2,
+     "name_id": "relic_whetstone"
+    },
+    {
+     "name": "relics slot 5, empty",
+     "box": [
+      461.0,
+      552.0,
+      72.0,
+      72.0
+     ],
+     "part": "slot",
+     "opacity": 0.35
+    },
+    {
+     "name": "relics slot 6, empty",
+     "box": [
+      629.0,
+      552.0,
+      72.0,
+      72.0
+     ],
+     "part": "slot",
+     "opacity": 0.35
+    }
+   ]
+  },
+  {
+   "name": "ABANDON",
+   "box": [
+    188.0,
+    643.0,
+    320.0,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 35.0,
+   "scales": false,
+   "text_key": "menu.resume.abandon"
+  },
+  {
+   "name": "RESUME",
+   "box": [
+    516.0,
+    643.0,
+    320.0,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "text_key": "menu.resume.resume"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "prompt",
+   "box": [
+    188.0,
+    274.0,
+    648.0,
+    259.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "prompt head crest",
+     "box": [
+      172.0,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "prompt head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "prompt head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "prompt head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "prompt head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "prompt head word",
+     "box": [
+      90.5,
+      52.0,
+      467.0,
+      44.0
+     ],
+     "style": "title",
+     "size": 44.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.abandon.title"
+    },
+    {
+     "name": "prompt head rule",
+     "box": [
+      184.0,
+      89.0,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "prompt head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "prompt head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "prompt head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "PROMPT CUTS 1: LEVEL SELECT"
+  },
+  {
+   "name": "prompt line 1",
+   "box": [
+    208.0,
+    381.5,
+    608.0,
+    30.0
+   ],
+   "style": "small_bold",
+   "size": 20,
+   "scales": true,
+   "lines": 6,
+   "text_key": "menu.abandon.body",
+   "vars": {
+    "amount": 266
+   }
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    208.0,
+    433.5,
+    300.0,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "ABANDON",
+   "box": [
+    516.0,
+    433.5,
+    300.0,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.warn",
+   "style": "button_on_warn",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "menu.abandon.action"
+  }
+ ]
+}

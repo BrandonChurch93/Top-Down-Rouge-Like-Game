@@ -1,0 +1,10 @@
+From /root/plan_assembler, received 9:30 AM MT, Wed Dec 2, 2026 (the mail's stamp). Word for word:
+
+Look pass, run 9:29 AM MT, Dec 2.
+
+1. Beyond the three: my glob takes every md in a screen's folder, so five other files were read (`evolve_fuse_choice/COUNT-P2.md`, `level_up/COUNT-14.md`, `level_up/DIFF-1130.md`, `main_menu/PACKS-TRIAL.md`, `victory/TEXT-NOTES.md`) and 7 strings in three of them became code marks. None is his. Lay those copies again if they must stand untouched.
+2. `named his, not found`: none. `odd`: none left; `found_banner/RULES.md` line 54 cured by hand.
+3. Strings 1,079: code marks 884; code marks, two 155; not his, read by me 21; not his, your 13; by hand 1; his 5.
+4. Files: 123 read, 88 changed. A second run changes nothing.
+5. His: `world_map/RULES.md` 103, 106 (`PLAN.md`); `world_map/RULES.md` 104, `land_view/RULES.md` 156 (`BRANDON-WORDS-DEC2-FINISH.md`); `settings/RULES.md` 71 (`BRANDON-WORDS-DEC1-PACK-PAGES.md`).
+6. `research/round7/reports/plan_assembler/look/QUOTE-PASS.tsv`: sha256 `9f9636abae72840ff9989422da494efd25b7fd1ea32e9407f526ec621829768e`; 35 more rows name files with no mark, the two you named among them.

@@ -1,0 +1,23 @@
+Placeholders declared: 57
+Keys with text: 764; rank card keys: 72; total keys: 836
+Tightest five strings (lines used / lines allowed): run.evolve.recipe 2/1; menu.store.tab_horse_cloth 2/1; menu.store.tab_card_frames 2/1; menu.settings.shake_reduced 2/1; menu.save.incompatible_title 2/1
+Weapon settings in the weapons file closing table: 312
+Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
+Existing Bestiary entries checked: 104 (104 expected), longest 8 lines of 8
+Lore keys: 72; catalogue lore IDs: 72
+Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
+
+NOTES (the length model refuses these; it is an estimate, and the gate for fit is research/round7/compose/dk/tests/check_text_real.py): 11
+- line 227 run.evolve.recipe: 2 lines at 32 chars a line, room 250/14/1: `Cinder Hatchets + Gambler's Bones`
+- line 386 menu.save.incompatible_title: 2 lines at 14 chars a line, room 312/32/1: `SAVE NOT LOADED`
+- line 389 menu.save.play_unsaved: 3 lines at 11 chars a line, room 132/16/2: `PLAY WITHOUT SAVING`
+- line 501 menu.store.tab_card_frames: 2 lines at 10 chars a line, room 111/15/1: `CARD FRAMES`
+- line 502 menu.store.tab_horse_cloth: 2 lines at 10 chars a line, room 108.5/15/1: `HORSE CLOTH`
+- line 508 menu.store.achievement_task: 3 lines at 40 chars a line, room 312/14/2: `Beat a lord riding each of the 9 mounts, your first horse too. • 250,000 of 250,000`
+- line 532 menu.stable.equip: 1 lines at 4 chars a line, room 102/32/1: `EQUIP`
+- line 558 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 82/15/1: `BESTIARY`
+- line 619 menu.settings.shake_reduced: 2 lines at 15 chars a line, room 138/16/1: `0 (Reduce Motion)`
+- line 688 menu.remap.title: 2 lines at 9 chars a line, room 390/60/1: `REMAP KEYS`
+- line 691 menu.remap.reset: 2 lines at 16 chars a line, room 211/18/1: `RESET TO DEFAULTS`
+
+ERRORS: none

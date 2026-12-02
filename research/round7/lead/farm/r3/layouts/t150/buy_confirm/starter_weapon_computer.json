@@ -1,0 +1,1462 @@
+{
+ "screen": "Buy confirm (shared), starter_weapon",
+ "screen_id": "buy_confirm",
+ "shape": "computer",
+ "proposals": [
+  "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
+  "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
+  "Upright phone, a thing with a picture: no rule under the title, one rule under the tile and the pill. Why: the head part takes no rule where a picture follows at once, and two rules 100 pt apart would cut the panel in three."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    48.0,
+    74.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1571.0,
+    73.0,
+    301.0,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 61.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    781.5,
+    69.0,
+    357.0,
+    86.5
+   ],
+   "style": "title",
+   "size": 72.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.loadout.title"
+  },
+  {
+   "name": "title rule 1",
+   "box": [
+    559.0,
+    112.0,
+    211.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "title rule 2",
+   "box": [
+    1149.5,
+    112.0,
+    211.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "land and level",
+   "box": [
+    702.0,
+    155.5,
+    516.0,
+    47.0
+   ],
+   "style": "small",
+   "size": 26,
+   "scales": true,
+   "text_key": "menu.main.land_line",
+   "vars": {
+    "land": "Borderland Keep",
+    "level": "4"
+   }
+  },
+  {
+   "name": "key legend",
+   "box": [
+    48.0,
+    981.0,
+    196.5,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Esc",
+     "box": [
+      0.0,
+      0.0,
+      83.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      88.5,
+      0.0,
+      108.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "RIDE OUT",
+   "box": [
+    870.0,
+    868.0,
+    1002.0,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 56.0,
+   "scales": false,
+   "text_key": "menu.loadout.ride_out"
+  },
+  {
+   "name": "found weapons",
+   "box": [
+    48.0,
+    850.0,
+    801.5,
+    120.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "head Found weapons",
+   "box": [
+    238.0,
+    820.0,
+    421.0,
+    60.5
+   ],
+   "part": "section.pill",
+   "style": "heading",
+   "size": 32,
+   "scales": true,
+   "text_key": "menu.store.found_heading"
+  },
+  {
+   "name": "found none",
+   "box": [
+    68.0,
+    886.0,
+    761.5,
+    73.0
+   ],
+   "style": "small_dim",
+   "size": 26,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.store.found_none"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    198.0,
+    638.5,
+    502.0,
+    121.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview rider, mount and weapon",
+   "box": [
+    143.5,
+    257.5,
+    610.5,
+    418.5
+   ],
+   "picture": "art/cache/knight.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    48.0,
+    676.5,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 38.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    773.5,
+    676.5,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      22.0,
+      19.0,
+      32.0,
+      38.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "turn cap [",
+   "box": [
+    60.5,
+    758.0,
+    51.0,
+    51.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "[",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "turn cap ]",
+   "box": [
+    786.0,
+    758.0,
+    51.0,
+    51.0
+   ],
+   "part": "key.square",
+   "style": "small_bold",
+   "text": "]",
+   "free": true,
+   "size": 26,
+   "scales": true
+  },
+  {
+   "name": "pickers",
+   "clip": "y",
+   "box": [
+    870.0,
+    208.0,
+    1002.0,
+    649.0
+   ],
+   "content_h": 850.5,
+   "children": [
+    {
+     "name": "rider",
+     "box": [
+      0.0,
+      0.0,
+      978.0,
+      137.5
+     ],
+     "part": "box.block"
+    },
+    {
+     "name": "head rider",
+     "box": [
+      20.0,
+      11.0,
+      172.0,
+      115.5
+     ],
+     "style": "item_name",
+     "size": 39,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.loadout.rider"
+    },
+    {
+     "name": "tile rider",
+     "box": [
+      212.0,
+      35.0,
+      70.0,
+      67.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "rider picture",
+       "box": [
+        7.0,
+        7.0,
+        56.0,
+        53.0
+       ],
+       "picture": "art/cache/knight.webp",
+       "fit": "cover",
+       "crop": [
+        264,
+        31,
+        162,
+        154
+       ],
+       "note": "STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait"
+      }
+     ]
+    },
+    {
+     "name": "worn look",
+     "box": [
+      293.0,
+      11.0,
+      415.0,
+      68.5
+     ],
+     "style": "item_name",
+     "size": 42,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "name_id": "armour_default"
+    },
+    {
+     "name": "worn look state",
+     "box": [
+      293.0,
+      79.5,
+      415.0,
+      47.0
+     ],
+     "style": "small_gold",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.loadout.equipped"
+    },
+    {
+     "name": "OUTFITTER",
+     "box": [
+      719.0,
+      24.0,
+      239.0,
+      90.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 27.0,
+     "scales": false,
+     "text_key": "menu.loadout.outfitter"
+    },
+    {
+     "name": "mount group",
+     "box": [
+      0.0,
+      148.5,
+      978.0,
+      247.5
+     ],
+     "part": "box.block"
+    },
+    {
+     "name": "head mount group",
+     "box": [
+      20.0,
+      159.5,
+      206.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 39,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.loadout.mount"
+    },
+    {
+     "name": "head mount group rule",
+     "box": [
+      237.0,
+      186.0,
+      721.0,
+      12.0
+     ],
+     "children": [
+      {
+       "name": "head mount group rule left",
+       "box": [
+        0.0,
+        5.5,
+        349.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "head mount group rule right",
+       "box": [
+        372.0,
+        5.5,
+        349.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "head mount group rule diamond",
+       "box": [
+        354.5,
+        0.0,
+        12.0,
+        12.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "tile mount Destrier",
+     "box": [
+      20.0,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "mount Destrier picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_destrier.webp",
+       "fit": "cover",
+       "crop": [
+        292,
+        96,
+        152,
+        144
+       ],
+       "note": "STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait"
+      }
+     ]
+    },
+    {
+     "name": "worn tick badge",
+     "box": [
+      52.5,
+      235.5,
+      56.0,
+      36.0
+     ],
+     "part": "badge",
+     "state": "iron",
+     "icon": "icon.tick",
+     "icon_h": 21.5,
+     "note": "STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none"
+    },
+    {
+     "name": "tile mount Giant Boar",
+     "box": [
+      125.5,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount Giant Boar picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_giant_boar.webp",
+       "fit": "cover",
+       "crop": [
+        311,
+        131,
+        172,
+        164
+       ]
+      },
+      {
+       "name": "mount Giant Boar padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount War Wolf",
+     "box": [
+      231.0,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount War Wolf picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_war_wolf.webp",
+       "fit": "cover",
+       "crop": [
+        331,
+        129,
+        155,
+        147
+       ]
+      },
+      {
+       "name": "mount War Wolf padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount Aurochs",
+     "box": [
+      336.5,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount Aurochs picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_aurochs.webp",
+       "fit": "cover",
+       "crop": [
+        350,
+        137,
+        157,
+        149
+       ]
+      },
+      {
+       "name": "mount Aurochs padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount Sabre Cat",
+     "box": [
+      442.0,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount Sabre Cat picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_sabre_cat.webp",
+       "fit": "cover",
+       "crop": [
+        300,
+        140,
+        143,
+        136
+       ]
+      },
+      {
+       "name": "mount Sabre Cat padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount War Bear",
+     "box": [
+      547.5,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount War Bear picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_war_bear.webp",
+       "fit": "cover",
+       "crop": [
+        339,
+        165,
+        167,
+        159
+       ]
+      },
+      {
+       "name": "mount War Bear padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount Wingless Drake",
+     "box": [
+      653.0,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount Wingless Drake picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_wingless_drake.webp",
+       "fit": "cover",
+       "crop": [
+        416,
+        129,
+        198,
+        188
+       ]
+      },
+      {
+       "name": "mount Wingless Drake padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount White Hart",
+     "box": [
+      758.5,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount White Hart picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_ninth.webp",
+       "fit": "cover",
+       "crop": [
+        428,
+        26,
+        212,
+        201
+       ]
+      },
+      {
+       "name": "mount White Hart padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "tile mount Gryphon",
+     "box": [
+      864.0,
+      230.0,
+      94.0,
+      90.0
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "mount Gryphon picture",
+       "box": [
+        7.5,
+        7.5,
+        79.0,
+        75.0
+       ],
+       "picture": "art/cache/mount_gryphon.webp",
+       "fit": "cover",
+       "crop": [
+        326,
+        123,
+        147,
+        140
+       ]
+      },
+      {
+       "name": "mount Gryphon padlock",
+       "box": [
+        38.5,
+        65.5,
+        17.0,
+        17.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 17.0
+      }
+     ]
+    },
+    {
+     "name": "mount in focus",
+     "box": [
+      20.0,
+      331.0,
+      938.0,
+      54.0
+     ],
+     "style": "small",
+     "size": 30,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.loadout.mount_line",
+     "vars": {
+      "mount": "Destrier",
+      "state": "Equipped"
+     }
+    },
+    {
+     "name": "head starter group",
+     "box": [
+      0.0,
+      407.0,
+      242.0,
+      65.0
+     ],
+     "style": "item_name",
+     "size": 39,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.loadout.starter"
+    },
+    {
+     "name": "head starter group rule",
+     "box": [
+      253.0,
+      433.5,
+      725.0,
+      12.0
+     ],
+     "children": [
+      {
+       "name": "head starter group rule left",
+       "box": [
+        0.0,
+        5.5,
+        351.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "head starter group rule right",
+       "box": [
+        374.0,
+        5.5,
+        351.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "head starter group rule diamond",
+       "box": [
+        356.5,
+        0.0,
+        12.0,
+        12.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "tile starter Greatsword",
+     "box": [
+      0.0,
+      477.5,
+      236.0,
+      373.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.5,
+     "cut": 4.0,
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "starter Greatsword picture",
+       "box": [
+        9.0,
+        9.0,
+        218.0,
+        208.5
+       ],
+       "picture": "art/cache/greatsword.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "starter Greatsword gold rim",
+       "box": [
+        0.0,
+        0.0,
+        236.0,
+        373.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 3.5,
+       "cut": 4.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "starter Greatsword line 1",
+       "box": [
+        9.0,
+        270.0,
+        218.0,
+        47.0
+       ],
+       "style": "small",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "greatsword"
+      },
+      {
+       "name": "starter Greatsword line 2",
+       "box": [
+        9.0,
+        317.0,
+        218.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.loadout.equipped"
+      }
+     ]
+    },
+    {
+     "name": "tile starter Knight's Lance",
+     "box": [
+      247.5,
+      477.5,
+      236.0,
+      373.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.5,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "starter Knight's Lance picture",
+       "box": [
+        9.0,
+        9.0,
+        218.0,
+        208.5
+       ],
+       "picture": "art/cache/knight_lance.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "starter Knight's Lance line 1",
+       "box": [
+        9.0,
+        223.0,
+        218.0,
+        94.0
+       ],
+       "style": "small",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "knight_lance"
+      },
+      {
+       "name": "starter Knight's Lance line 2",
+       "box": [
+        9.0,
+        317.0,
+        218.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 37.0,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile starter Spiked Flail",
+     "box": [
+      494.5,
+      477.5,
+      236.0,
+      373.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.5,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "starter Spiked Flail picture",
+       "box": [
+        9.0,
+        9.0,
+        218.0,
+        208.5
+       ],
+       "picture": "art/cache/spiked_flail.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "starter Spiked Flail line 1",
+       "box": [
+        9.0,
+        223.0,
+        218.0,
+        94.0
+       ],
+       "style": "small",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "spiked_flail"
+      },
+      {
+       "name": "starter Spiked Flail line 2",
+       "box": [
+        9.0,
+        317.0,
+        218.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 37.0,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile starter Longbow",
+     "box": [
+      742.0,
+      477.5,
+      236.0,
+      373.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.5,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "starter Longbow picture",
+       "box": [
+        9.0,
+        9.0,
+        218.0,
+        208.5
+       ],
+       "picture": "art/cache/longbow.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "starter Longbow line 1",
+       "box": [
+        9.0,
+        270.0,
+        218.0,
+        47.0
+       ],
+       "style": "small",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "longbow"
+      },
+      {
+       "name": "starter Longbow line 2",
+       "box": [
+        9.0,
+        317.0,
+        218.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 37.0,
+       "gap": 5.5,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    }
+   ],
+   "scroll": 201.5
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "buy prompt",
+   "box": [
+    430.0,
+    304.0,
+    1060.0,
+    517.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "buy prompt crest",
+     "box": [
+      317.5,
+      -45.0,
+      425.0,
+      112.0
+     ],
+     "children": [
+      {
+       "name": "buy prompt crest sprig left",
+       "box": [
+        0.0,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest"
+      },
+      {
+       "name": "buy prompt crest sprig right",
+       "box": [
+        249.5,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "flip": "h"
+      },
+      {
+       "name": "buy prompt crest seal",
+       "box": [
+        156.5,
+        0.0,
+        112.0,
+        112.0
+       ],
+       "part": "seal",
+       "children": [
+        {
+         "name": "buy prompt crest seal star",
+         "box": [
+          29.0,
+          28.0,
+          53.5,
+          56.0
+         ],
+         "part": "seal.star.wax"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred"
+  },
+  {
+   "name": "thing well",
+   "box": [
+    458.0,
+    400.0,
+    167.0,
+    160.0
+   ],
+   "part": "well.art"
+  },
+  {
+   "name": "thing art",
+   "box": [
+    460.0,
+    402.0,
+    163.0,
+    156.0
+   ],
+   "picture": "art/cache/knight_lance.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "buy prompt title word",
+   "box": [
+    645.0,
+    371.0,
+    817.0,
+    117.5
+   ],
+   "style": "title",
+   "size": 56.0,
+   "scales": false,
+   "line_height": 1.05,
+   "lines": 2,
+   "text_key": "menu.upgrades.buy_title",
+   "vars": {
+    "item_caps": "KNIGHT'S LANCE"
+   }
+  },
+  {
+   "name": "price",
+   "box": [
+    877.5,
+    495.5,
+    352.0,
+    88.0
+   ],
+   "children": [
+    {
+     "name": "price plate",
+     "box": [
+      0.0,
+      0.0,
+      352.0,
+      88.0
+     ],
+     "role": "read",
+     "part": "pill.dark",
+     "children": [
+      {
+       "name": "price coin",
+       "box": [
+        47.5,
+        22.0,
+        61.0,
+        44.0
+       ],
+       "icon": "icon.coin",
+       "icon_h": 44.0
+      },
+      {
+       "name": "price line",
+       "box": [
+        119.5,
+        22.0,
+        1.0,
+        44.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "price amount",
+       "box": [
+        131.5,
+        0.0,
+        173.0,
+        88.0
+       ],
+       "style": "number_gold",
+       "size": 56,
+       "scales": false,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "price rule",
+   "box": [
+    458.0,
+    594.5,
+    1004.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "price rule left",
+     "box": [
+      0.0,
+      5.5,
+      490.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "price rule right",
+     "box": [
+      513.5,
+      5.5,
+      490.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "price rule diamond",
+     "box": [
+      496.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "buy prompt line 1",
+   "box": [
+    458.0,
+    617.5,
+    1004.0,
+    54.0
+   ],
+   "style": "small_bold",
+   "size": 30,
+   "scales": true,
+   "lines": 4,
+   "text_key": "menu.upgrades.buy_final"
+  },
+  {
+   "name": "buy prompt cancel",
+   "box": [
+    458.0,
+    691.5,
+    496.5,
+    102.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "focus": true,
+   "style": "button_on_iron",
+   "size": 51.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "buy prompt buy",
+   "box": [
+    965.5,
+    691.5,
+    496.5,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 56.0,
+   "scales": false,
+   "text_key": "menu.store.buy"
+  },
+  {
+   "name": "wallet above the dim",
+   "box": [
+    1571.0,
+    73.0,
+    301.0,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 61.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  }
+ ]
+}

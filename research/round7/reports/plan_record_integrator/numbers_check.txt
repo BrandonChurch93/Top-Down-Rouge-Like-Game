@@ -1,0 +1,160 @@
+numbers_check: 39 edits. For each: what its new string states, and what of that stands neither in its old string nor in its source lines.
+
+P01  PLAN.md  (LR459, LR467 (his three messages of Nov 30; the lead's three sections))
+   sources: HIS 1-77
+   stated in new: 11 times, 3 dates, 2 LR numbers, 12 numbers, 5 number words, 9 names in code marks
+   all found
+P02  PLAN.md  (LR333 to LR477)
+   sources: TASK 26-49, ANSWERS 144-144, R6 16-16, COMMON 43-78, PLANB 643-662, HIS 1-1, HIS 24-24, R6 21-21, R6 27-30, R6 105-109, R6 224-224, G_WIDTHS 263-293, G_WIDTHS 316-325, G_B4 32-37, G_B2 13-13, G_B6 5-5, G_M5B 33-35, KIT2 1-1, G2 15-27, G_WHO 1-1, G_P8 1-1, G_P8 95-95, R7 39-39
+   stated in new: 11 times, 3 dates, 35 LR numbers, 16 numbers, 8 number words, 22 names in code marks
+   all found
+P03  PLAN.md  (LR333 to LR477)
+   sources: TASK 51-53, ANSWERS 141-141, CLOCK 1-1
+   stated in new: 5 times, 2 dates, 4 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+P04  PLAN.md  (LR443)
+   sources: R6 194-194
+   stated in new: 0 times, 0 dates, 2 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+P05  PLAN.md  (LR459 (4), LR378)
+   sources: R6 14-14, R6 113-113
+   stated in new: 0 times, 0 dates, 2 LR numbers, 0 numbers, 0 number words, 2 names in code marks
+   all found
+P06  PLAN.md  (LR468 (7))
+   sources: KIT2 63-63
+   stated in new: 0 times, 0 dates, 1 LR numbers, 0 numbers, 0 number words, 2 names in code marks
+   all found
+P07  PLAN.md  (LR333, LR464 (4), LR464 (1), (7), (9), LR458, LR471, LR467 (4), LR369, LR412, LR334 to LR457)
+   sources: TASK 51-67, R6 21-21, R6 224-224, G_B4 32-37, G_B2 13-13, G_B6 5-7, G_B7 15-15, G_WIDTHS 263-275, G_WHO 37-42, HIS 68-68, R6 78-78, R6 154-154, PLANB 660-660
+   stated in new: 3 times, 1 dates, 10 LR numbers, 5 numbers, 3 number words, 7 names in code marks
+   all found
+P08  PLAN.md  (LR453, LR455, LR456)
+   sources: R6 3-3, R6 207-210
+   stated in new: 0 times, 1 dates, 4 LR numbers, 0 numbers, 0 number words, 3 names in code marks
+   all found
+P09  PLAN.md  (LR382, LR430, LR413, LR403 (a))
+   sources: R6 117-117, R6 178-178, R6 155-155, R6 142-142, SMENUS 479-479
+   stated in new: 0 times, 0 dates, 4 LR numbers, 0 numbers, 3 number words, 3 names in code marks
+   all found
+P10  PLAN.md  (LR467, LR333, LR464)
+   sources: TASK 68-68
+   stated in new: 1 times, 1 dates, 5 LR numbers, 0 numbers, 1 number words, 2 names in code marks
+   all found
+P11  PLAN.md  (LR467)
+   sources: TASK 60-66
+   stated in new: 1 times, 1 dates, 1 LR numbers, 1 numbers, 0 number words, 1 names in code marks
+   all found
+P12  PLAN.md  (LR333 to LR477)
+   sources: TASK 71-71, ANSWERS 142-142
+   stated in new: 3 times, 2 dates, 4 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+S01  game-plan/GAME-PLAN-systems.md  (LR222 to LR477, LR467)
+   sources: TASK 77-77, PLANB 617-627, HIS 49-59, LRB 284-284, LRB 312-312
+   stated in new: 2 times, 2 dates, 4 LR numbers, 0 numbers, 2 number words, 1 names in code marks
+   NOT IN OLD OR SOURCE: number word four
+S02  game-plan/GAME-PLAN-systems.md  (LR459 (4), LR378)
+   sources: R6 14-14, R6 113-113
+   stated in new: 0 times, 0 dates, 2 LR numbers, 0 numbers, 0 number words, 1 names in code marks
+   all found
+S03  game-plan/GAME-PLAN-systems.md  (LR468 (7))
+   sources: KIT2 63-63
+   stated in new: 0 times, 0 dates, 1 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+S04  game-plan/GAME-PLAN-systems.md  (LR453, LR455)
+   sources: R6 207-209
+   stated in new: 0 times, 0 dates, 3 LR numbers, 0 numbers, 0 number words, 2 names in code marks
+   all found
+S05  game-plan/GAME-PLAN-systems.md  (LR230, LR225, LR233, LR232, LR110, LR443, LR247 (4), LR231 to LR332, LR333 to LR477, LR382, LR430, LR413, LR403 (a))
+   sources: PLANB 670-686, R6 117-117, R6 178-178, R6 155-155, R6 142-142, R6 194-194, TASK 51-67, R6 224-224, SYSB 651-671
+   stated in new: 1 times, 2 dates, 27 LR numbers, 3 numbers, 4 number words, 6 names in code marks
+   all found
+S06  game-plan/GAME-PLAN-systems.md  (LR467)
+   sources: TASK 60-66, HIS 49-49
+   stated in new: 1 times, 2 dates, 1 LR numbers, 0 numbers, 0 number words, 1 names in code marks
+   all found
+S07  game-plan/GAME-PLAN-systems.md  (LR467, LR333, LR464)
+   sources: TASK 68-68
+   stated in new: 1 times, 1 dates, 6 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+S08  game-plan/GAME-PLAN-systems.md  (LR230, LR232, LR231, LR323, LR333, LR458, LR471, LR464 (4), LR464 (1), LR467 (1), LR467 (2), LR425)
+   sources: LRB 308-308, LRB 318-319, LRB 410-410, R6 21-21, R6 224-224, G_B4 32-34, G_B2 13-13, G_WHO 19-31, R6 170-170, G_WIDTHS 290-292
+   stated in new: 0 times, 0 dates, 11 LR numbers, 7 numbers, 2 number words, 6 names in code marks
+   all found
+S09  game-plan/GAME-PLAN-systems.md  (LR225 (3), LR233)
+   sources: ANSWERS 148-148, LRB 303-303, LRB 320-320
+   stated in new: 0 times, 0 dates, 4 LR numbers, 0 numbers, 2 number words, 2 names in code marks
+   all found
+S10  game-plan/GAME-PLAN-systems.md  (LR233)
+   sources: ANSWERS 149-149, LRB 320-320
+   stated in new: 0 times, 0 dates, 3 LR numbers, 0 numbers, 0 number words, 1 names in code marks
+   all found
+G01  game-plan/README.md  (LR222 to LR477; LR339, LR459, LR467)
+   sources: TASK 85-85, PLANB 602-615, LRB 282-284, LRB 312-312, TASK 26-33
+   stated in new: 5 times, 3 dates, 9 LR numbers, 5 numbers, 4 number words, 1 names in code marks
+   all found
+G02  game-plan/README.md  (LR467)
+   sources: G_WHO 28-29
+   stated in new: 0 times, 0 dates, 1 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+G03  game-plan/README.md  (LR222 to LR477)
+   sources: LRB 280-280, LRB 308-308, LRB 310-310, PLANB 643-643, TASK 26-33, TASK 49-49, R6 5-5, R6 19-23, R6 101-101, R6 222-222
+   stated in new: 3 times, 4 dates, 13 LR numbers, 3 numbers, 2 number words, 1 names in code marks
+   all found
+G04  game-plan/README.md  (LR231, LR331 (6))
+   sources: PLANB 654-660, LRB 312-314
+   stated in new: 0 times, 2 dates, 3 LR numbers, 0 numbers, 0 number words, 6 names in code marks
+   all found
+G05  game-plan/README.md  (LR378, LR459 (4))
+   sources: R6 14-14, R6 113-113
+   stated in new: 0 times, 0 dates, 2 LR numbers, 0 numbers, 0 number words, 2 names in code marks
+   all found
+G06  game-plan/README.md  (LR453, LR455, LR443, LR468 (7), LR382, LR430, LR413, LR403 (a), LR333 to LR477)
+   sources: PLANB 670-686, R6 117-117, R6 155-155, R6 142-142, R6 178-178, R6 194-194, R6 207-209, KIT2 63-63, COMMON 60-60, TASK 51-67
+   stated in new: 0 times, 1 dates, 20 LR numbers, 0 numbers, 4 number words, 4 names in code marks
+   all found
+G07  game-plan/README.md  (LR467)
+   sources: TASK 60-66, HIS 49-49
+   stated in new: 1 times, 2 dates, 1 LR numbers, 0 numbers, 0 number words, 1 names in code marks
+   all found
+G08  game-plan/README.md  (LR333, LR464)
+   sources: TASK 68-68
+   stated in new: 0 times, 0 dates, 2 LR numbers, 0 numbers, 0 number words, 0 names in code marks
+   all found
+G09  game-plan/README.md  (LR230, LR232, LR231, LR323, LR333, LR464 (4), LR464 (1), LR458, LR471, LR467 (1), LR425)
+   sources: LRB 308-308, LRB 318-319, LRB 410-410, R6 21-21, R6 224-224, G_B4 32-34, G_B2 13-13, G_WHO 19-31, R6 170-170
+   stated in new: 0 times, 0 dates, 10 LR numbers, 2 numbers, 2 number words, 2 names in code marks
+   all found
+G10  game-plan/README.md  (LR248 to LR267)
+   sources: PLANB 643-683
+   stated in new: 0 times, 0 dates, 4 LR numbers, 1 numbers, 0 number words, 0 names in code marks
+   all found
+G11  game-plan/README.md  (LR231)
+   sources: LRB 318-318
+   stated in new: 0 times, 2 dates, 3 LR numbers, 1 numbers, 0 number words, 0 names in code marks
+   all found
+G12  game-plan/README.md  (LR331 (6), LR231)
+   sources: LRB 418-418, LRB 318-318, PLANB 656-658
+   stated in new: 0 times, 3 dates, 2 LR numbers, 2 numbers, 1 number words, 6 names in code marks
+   all found
+R01  README.md  (LR222 to LR230)
+   sources: PLANB 602-615
+   stated in new: 0 times, 0 dates, 0 LR numbers, 1 numbers, 2 number words, 0 names in code marks
+   all found
+R02  README.md  (LR222 to LR477)
+   sources: LRB 280-280, LRB 310-310, PLANB 643-643, TASK 26-33, R6 5-5, R6 19-23, R6 101-101, R6 222-222
+   stated in new: 3 times, 2 dates, 5 LR numbers, 1 numbers, 1 number words, 1 names in code marks
+   all found
+R03  README.md  (LR231)
+   sources: PLANB 602-615, PLANB 649-649, TASK 95-95
+   stated in new: 1 times, 2 dates, 1 LR numbers, 5 numbers, 2 number words, 3 names in code marks
+   all found
+R04  README.md  (LR222 to LR477)
+   sources: LRB 284-284, LRB 314-314, PLANB 606-614, PLANB 660-660
+   stated in new: 0 times, 0 dates, 1 LR numbers, 1 numbers, 0 number words, 6 names in code marks
+   all found
+R05  README.md  (LR222 to LR477)
+   sources: ANSWERS 150-150
+   stated in new: 0 times, 3 dates, 2 LR numbers, 1 numbers, 0 number words, 0 names in code marks
+   all found
+
+Total: 532 things checked in 39 edits; 1 not found in old or source (each explained in READING.md).

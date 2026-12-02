@@ -122,3 +122,31 @@ Housekeeping: my first run let Python write `research/round6/tools/__pycache__/m
 - One thing is stricter than the first run: the halo place now leaves out the rider's body and the air column above the helm (`rider_upper` in the windows file), so a halo cannot sit over the knight's head. With a third of the box allowed over the mount's own body the Hart still finds 16x9 (first take) and 18x10 (second take) above the lance, against 11x6 asked.
 - Board for Brandon: `Dusk Knight - White Hart, first and second take.jpg` (2496x1778), made by `board.py`. Opened and checked: five labels, nothing clipped or overlapping.
 - `git status` in the worktree shows `prompts/08-round-6-the-fixes.md` and `research/round6/tools/stag_coat.py` as modified. Not by me; I wrote nothing there after the cache file noted above.
+
+## Follow-up 3, Job 1: the six mounts LR225 point 4 names (written Nov 30, 2026 12:46 AM MT)
+
+How: windows set by hand from 8x gridded pictures of each 91 px rig, added to a copy of the repo's six_windows.json (`six_windows_ten.json`, built by `make_nine.py`; the repo is untouched). Run with the repo tool at commit 8f1c7ee: `python3 -B research/round6/tools/six_place.py --repo . --windows <folder>/six_windows_ten.json --out <folder>/six_out_ten --mount MO7-1 ...`. The four mounts already measured give the same counts from this file (MEASURED: 11/3/0, 14/0/0, 14/0/0, 13/1/0). I opened all six tinted pictures and moved two windows (below). Text output: `six_out_ten_repo_tool.txt`, `six_out_ten_kitbox.txt`. Pictures: `six_out_ten/six_place_<code>.png`, `six_out_ten_kitbox/`.
+
+| Mount | B | PASS / TIE / FAIL of 14 | Lines that tie or fail | What I see there |
+|---|---|---|---|---|
+| Giant Boar MO7-1 | 76 | 13 / 1 / 0 | Steel breast TIE, 10x7 against 11x7 | Real, not the window. The cloth hangs over the shoulder, so bare chest is a strip under its hem. My first window also caught the cheek and gave 19x12; I moved it off the head. |
+| Aurochs MO2-2 | 88 | 14 / 0 / 0 | none | Brow air under the lance is thin (13x10 against 12x9) because the horn sits there; above the lance it is 29x22. My first breast window caught the head; moved, still 18x12. |
+| Sabre Cat MO9-3 | 72 | 13 / 1 / 0 | Holy shoulder root TIE, 9x7 against 9x7 | Mixed. The cloth edge and the boot do crowd the shoulder (real), and the tool reads some dark spots as kit, which breaks the coat (tool). |
+| Ivory War Bear MO5-3 | 93 | 14 / 0 / 0 | none | Tail is a stub, about 8 px by eye against 6 asked. Croup ridge ties (16x5) but the neck ruff passes (29x10). The grey harness strap counts as coat (tool limit); margins are wide. |
+| Ember Wingless Drake MO14-2 | 93 | repo tool 5 / 0 / 9; with kit boxes 14 / 0 / 0 | Repo tool fails Fire both limb ends, Storm ridge, Steel both, Blight both, Frost muzzle, Holy root | Tool error, not the picture. The drake's own body is red, so the colour test reads it as red kit. With the kit marked by hand boxes every place passes: spine ridge 22x7 on the neck and 18x6 on the croup, tail 18, breast 22x14, rump 23x14, flank 22x14, muzzle 23, shoulder root 18x14. Halo under the lance ties (13x8); above the lance 31x18. |
+| Pale Grey Gryphon MO12-3 | 86 | 14 / 0 / 0 (repo tool and kit boxes) | none | Crest feathers 25x7 to 27x8, lion tail 15, beak 16 to 19, fore talons 16 to 29, breast 20x14. Halo under the lance is short by a pixel (12x7 to 13x8); above the lance 34x21. The folded near wing is counted as coat. |
+
+All numbers MEASURED. Span ends are hand-read: the Drake's rump is the least sure (tail tapers), about 5 px either way; no verdict changes within that.
+
+**Does any mount lack a place?** No, by this ruler. No picture has to change before a mutation picture is ordered. What has to be written into the mutation's design per mount (PROPOSALS):
+- Boar: Steel's breast piece sits over the cloth front or on the neck and cheek, not on bare chest (one pixel short there).
+- Sabre Cat: Holy's wing root starts above the cloth edge on the shoulder top; keep it small.
+- Aurochs: Frost coats the existing horns (STATED, section 7); the crown goes above the lance.
+- Drake and Gryphon: the halo goes above the lance. Storm sits on the spine ridge and on the crest feathers (STATED, MU9; room MEASURED). Gryphon's Holy lights its own wings (STATED, section 7).
+- Bear: Storm's tail cue will be small; the ruff carries it.
+
+**What this does not settle.** The tool checks each place alone. It does not prove six looks fit at once (its own header says so). The earlier by-eye report (`research/round6/reports/update/mount_shape_judge.md`) failed the Boar and the Gryphon "as stacked" and the Aurochs for the "literal empty brow"; those are stacking and wording points and still stand as risks. A rough count only: Blight's bare coat less two Steel boxes of the minimum size still clears the asked area on all six (Boar 617 of 347, Aurochs 636 of 465, Cat 569 of 311, Bear 675 of 519, Drake 624 of 519, Gryphon 724 of 444). Real plates are bigger than the minimum box, so a full-stack picture is the true test. UNKNOWN until one is made.
+
+**Tool change proposed (not made in the repo).** `six_place_kitbox.py` in my folder is the repo tool plus six lines: a mount block may carry `"kit_boxes": [[x0,y0,x1,y1], ...]`; when present, kit is those boxes and the colour test is off. Needed for the Drake; makes no difference to the Gryphon's verdicts. Without it the repo tool will fail any red or gold animal. Second limit to write into the header: spotted coats (Sabre Cat) lose some coat to the colour test, so their coat numbers read low.
+
+Not done: no full-stack check; straps and harness not masked by hand; no competitor or guideline page opened (this job was measuring, not a design choice).

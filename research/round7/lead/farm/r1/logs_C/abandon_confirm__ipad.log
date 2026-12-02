@@ -1,0 +1,93 @@
+3 layout file(s) in layouts/abandon_confirm/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  abandon_ipad_t150  2048x1536 px  12 controls, 36 texts, 41 checks, 29 notes, 14.2 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 159 pt long at this height and this use needs 164 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Settings": button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (44 by 44 pt); it is mirrored and repeated
+   NOTE  note of the layout: Resume card: P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel.
+   NOTE  run mirrored and repeated: element "Resume card": panel.gold: an edge run (152 pt across, 208 pt down at this band) is shorter than this use (425 by 262 pt); it is mirrored and repeated
+   NOTE  note of the layout: LEVEL SELECT: STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p)).
+   NOTE  note of the layout: UPGRADES: STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p)).
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (862 by 586 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 912 by 622 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RESUME": button.gold: its plain run is 177 pt long at this height and this use needs 272 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "prompt": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (697 by 203 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "CANCEL": button.gold: its plain run is 177 pt long at this height and this use needs 312 pt; the run is mirrored and repeated
+   NOTE  contrast not measured: screen: 31 texts lie under a dim layer drawn after them; their contrast is not measured: placeholder words ART OWED: Title painting, 2048 x 1536 px, lettering word, wallet, Resume card line 1, Resume card line 2, Resume card line 3, Resume card line 4, LEVEL SELECT word, LEVEL SELECT helper, UPGRADES, door STORE, NEW badge, door STABLE, door CODEX, panel head word, saved run line 1, sav
+   NOTE  control not at the standard size: Settings: iconbox drawn wide 65 (standard 56); high 65 (standard 56)
+   NOTE  control not at the standard size: LEVEL SELECT: secondary drawn second2: high 102 (standard 84)
+   NOTE  control not at the standard size: door STABLE: secondary drawn dock: high 81 (standard 80)
+   NOTE  control not at the standard size: door CODEX: secondary drawn dock: high 81 (standard 80)
+   NOTE  control not at the standard size: Close: icon drawn high 41 (standard 40)
+   NOTE  control not at the standard size: ABANDON: secondary drawn high 80.5 (standard 68)
+   NOTE  control not at the standard size: CANCEL: primary drawn high 82 (standard 80)
+   NOTE  control not at the standard size: ABANDON: secondary drawn high 80 (standard 68)
+   NOTE  controls under a dim layer: screen: 10 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: ABANDON, Close, LEVEL SELECT, RESUME, Resume card, Settings, UPGRADES, door CODEX, door STABLE, door STORE
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 55.24 by 40 pt; its height is 80 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.91; 2 of its 2 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "LEVEL SELECT word": icon.castle: drawn 33.46 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 39 px there: factor 1.49
+   NOTE  piece drawn larger than its pixels: element "UPGRADES": icon.crossed_swords: drawn 31.07 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.38
+   NOTE  piece drawn larger than its pixels: element "ABANDON": button.iron: drawn 320 by 80 pt; its height is 160 px on this shape (2 px per pt) and the picture has 156 px there: factor 1.03; 1 of its 2 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "ABANDON": button.warn: drawn 360.5 by 80 pt; its height is 160 px on this shape (2 px per pt) and the picture has 156 px there: factor 1.03
+   NOTE  parts not passed: screen: 26 kit parts used, 24 not passed: fault: button.second2 (fault: full straight rail thirds L 3.239 / R 3.024 dE (MEASURED by knight_builder_a, CUT FACTS.json, "fault-marked witness, not approved"); cap join: read by eye, not by dE; read blind in JR8 at JR8-016 350 x 74 pt (1050 x 222 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked "fault" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); painted on Project Planner's redraw order of Nov 30; not approved by Brandon.), panel.frame (The joins failed the phone-size test.); not judged: button.dock, button.gold, button.iconbox, button.iron, button.warn, icon.book, icon.castle, icon.coin, icon.crossed_swords, icon.gear, icon.horse.gold, panel.crest, panel.gold, pips.diamond.empty, pips.diamond.filled, plate.wallet, seal, seal.star.wax, section.pill, tag.new, well.art; placeholder: icon.close
+PASS  abandon_and_ride_ipad_t150  2048x1536 px  20 controls, 26 texts, 43 checks, 37 notes, 7.01 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 1024 by 768 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Back": button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (36 by 36 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 159 pt long at this height and this use needs 164 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 177 pt long at this height and this use needs 486 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (418 by 78 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 276 pt long at this height and this use needs 281 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Turn left": button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (44 by 44 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Turn right": button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (44 by 44 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (508 by 121 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (508 by 316 pt); it is mirrored and repeated
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (508 by 182 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "prompt": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (697 by 203 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "CANCEL": button.gold: its plain run is 177 pt long at this height and this use needs 312 pt; the run is mirrored and repeated
+   NOTE  contrast not measured: screen: 20 texts lie under a dim layer drawn after them; their contrast is not measured: wallet, screen title, land and level, RIDE OUT, head Found weapons, found none, head rider, worn look, worn look state, OUTFITTER, head mount group, mount in focus, mount in focus state, head starter group, starter Greatsword line 1, starter Greatsword line 2, starter Knight's Lance line 1, starter 
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 64 (standard 56); high 64 (standard 56)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 64 (standard 56); high 64 (standard 56)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  control not at the standard size: CANCEL: primary drawn high 82 (standard 80)
+   NOTE  control not at the standard size: ABANDON: secondary drawn high 82 (standard 68)
+   NOTE  controls under a dim layer: screen: 18 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: Back, OUTFITTER, RIDE OUT, Turn left, Turn right, tile mount Aurochs, tile mount Destrier, tile mount Giant Boar, tile mount Gryphon, tile mount Sabre Cat, tile mount War Bear, tile mount War Wolf, tile mount White Hart, tile mount Wingless Drake, tile starter Greatsword, tile starter Knight's Lance
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 55.24 by 40 pt; its height is 80 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.91; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "ABANDON": button.warn: drawn 360.5 by 80 pt; its height is 160 px on this shape (2 px per pt) and the picture has 156 px there: factor 1.03
+   NOTE  parts not passed: screen: 23 kit parts used, 22 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, button.warn, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, panel.crest, pips.diamond.filled, plate.wallet, plinth, seal, seal.star.wax, section.pill, well.art, well.art.chosen, well.art.locked
+PASS  focus_cancel_ipad_t150  2048x1536 px  12 controls, 36 texts, 41 checks, 29 notes, 12.3 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 159 pt long at this height and this use needs 164 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Settings": button.iconbox: an edge run (33 pt across, 33 pt down at this band) is shorter than this use (44 by 44 pt); it is mirrored and repeated
+   NOTE  note of the layout: Resume card: P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel.
+   NOTE  run mirrored and repeated: element "Resume card": panel.gold: an edge run (152 pt across, 208 pt down at this band) is shorter than this use (425 by 262 pt); it is mirrored and repeated
+   NOTE  note of the layout: LEVEL SELECT: STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p)).
+   NOTE  note of the layout: UPGRADES: STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p)).
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (862 by 586 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 912 by 622 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RESUME": button.gold: its plain run is 177 pt long at this height and this use needs 272 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "prompt": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (697 by 203 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "CANCEL": button.gold: its plain run is 177 pt long at this height and this use needs 312 pt; the run is mirrored and repeated
+   NOTE  contrast not measured: screen: 31 texts lie under a dim layer drawn after them; their contrast is not measured: placeholder words ART OWED: Title painting, 2048 x 1536 px, lettering word, wallet, Resume card line 1, Resume card line 2, Resume card line 3, Resume card line 4, LEVEL SELECT word, LEVEL SELECT helper, UPGRADES, door STORE, NEW badge, door STABLE, door CODEX, panel head word, saved run line 1, sav
+   NOTE  control not at the standard size: Settings: iconbox drawn wide 65 (standard 56); high 65 (standard 56)
+   NOTE  control not at the standard size: LEVEL SELECT: secondary drawn second2: high 102 (standard 84)
+   NOTE  control not at the standard size: door STABLE: secondary drawn dock: high 81 (standard 80)
+   NOTE  control not at the standard size: door CODEX: secondary drawn dock: high 81 (standard 80)
+   NOTE  control not at the standard size: Close: icon drawn high 41 (standard 40)
+   NOTE  control not at the standard size: ABANDON: secondary drawn high 80.5 (standard 68)
+   NOTE  control not at the standard size: CANCEL: primary drawn high 82 (standard 80)
+   NOTE  control not at the standard size: ABANDON: secondary drawn high 80 (standard 68)
+   NOTE  controls under a dim layer: screen: 10 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: ABANDON, Close, LEVEL SELECT, RESUME, Resume card, Settings, UPGRADES, door CODEX, door STABLE, door STORE
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 55.24 by 40 pt; its height is 80 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.91; 2 of its 2 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "LEVEL SELECT word": icon.castle: drawn 33.46 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 39 px there: factor 1.49
+   NOTE  piece drawn larger than its pixels: element "UPGRADES": icon.crossed_swords: drawn 31.07 by 29 pt; its height is 58 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.38
+   NOTE  piece drawn larger than its pixels: element "ABANDON": button.iron: drawn 320 by 80 pt; its height is 160 px on this shape (2 px per pt) and the picture has 156 px there: factor 1.03; 1 of its 2 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "ABANDON": button.warn: drawn 360.5 by 80 pt; its height is 160 px on this shape (2 px per pt) and the picture has 156 px there: factor 1.03
+   NOTE  parts not passed: screen: 26 kit parts used, 24 not passed: fault: button.second2 (fault: full straight rail thirds L 3.239 / R 3.024 dE (MEASURED by knight_builder_a, CUT FACTS.json, "fault-marked witness, not approved"); cap join: read by eye, not by dE; read blind in JR8 at JR8-016 350 x 74 pt (1050 x 222 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked "fault" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); painted on Project Planner's redraw order of Nov 30; not approved by Brandon.), panel.frame (The joins failed the phone-size test.); not judged: button.dock, button.gold, button.iconbox, button.iron, button.warn, icon.book, icon.castle, icon.coin, icon.crossed_swords, icon.gear, icon.horse.gold, panel.crest, panel.gold, pips.diamond.empty, pips.diamond.filled, plate.wallet, seal, seal.star.wax, section.pill, tag.new, well.art; placeholder: icon.close
+PASS: abandon_confirm, 3 picture(s) in out/abandon_confirm/, tool exit 0, 35 s

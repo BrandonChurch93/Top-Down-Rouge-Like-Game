@@ -1,0 +1,13 @@
+Round 7: helpers' reports, the lead's folder and the round's top files
+
+Under research/round7/:
+
+- reports/: each helper's sheets, notes and the pictures a text names.
+- lead/: the lead's rulings in draft, mails, tasks, the farm runs, the
+  integration record and the push scripts with their manifests.
+- The round's top files.
+
+Pictures that no text names stayed out; they are listed with bytes in
+research/round7/lead/integrate3/push/stayed_out.tsv.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

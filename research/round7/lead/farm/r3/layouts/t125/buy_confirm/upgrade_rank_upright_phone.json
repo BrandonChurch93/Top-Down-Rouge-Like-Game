@@ -1,0 +1,2111 @@
+{
+ "screen": "Buy confirm (shared), upgrade_rank",
+ "screen_id": "buy_confirm",
+ "shape": "upright_phone",
+ "proposals": [
+  "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
+  "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
+  "Upright phone, a thing with a picture: no rule under the title, one rule under the tile and the pill. Why: the head part takes no rule where a picture follows at once, and two rules 100 pt apart would cut the panel in three."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: the forge (fire, anvil, tool rack), 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    246.5,
+    91.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    95.0,
+    97.5,
+    133.0,
+    29.0
+   ],
+   "style": "title",
+   "size": 24.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.upgrades.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    88.0,
+    122.0,
+    146.5,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      65.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      81.0,
+      3.5,
+      65.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      69.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "forge panel",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    666.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "selected purchase",
+   "box": [
+    35.0,
+    430.0,
+    323.0,
+    369.0
+   ],
+   "part": "panel.parchment.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "selected purchase ornament, top left",
+     "box": [
+      8.5,
+      8.5,
+      33.0,
+      25.0
+     ],
+     "part": "panel.parchment.ornament"
+    },
+    {
+     "name": "selected purchase ornament, top right",
+     "box": [
+      281.5,
+      8.5,
+      33.0,
+      25.0
+     ],
+     "part": "panel.parchment.ornament",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "detail name",
+   "box": [
+    47.0,
+    442.0,
+    299.0,
+    29.0
+   ],
+   "style": "ink_name",
+   "size": 24,
+   "scales": false,
+   "lines": 2,
+   "text_key": "menu.upgrades.up_pickup"
+  },
+  {
+   "name": "detail effect",
+   "box": [
+    47.0,
+    475.0,
+    299.0,
+    48.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "lines": 3,
+   "text_key": "menu.upgrades.up_pickup_desc"
+  },
+  {
+   "name": "detail fact 1",
+   "box": [
+    143.5,
+    527.0,
+    106.0,
+    24.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.upgrades.rank",
+   "vars": {
+    "rank": 1
+   }
+  },
+  {
+   "name": "detail fact 2",
+   "box": [
+    90.0,
+    551.0,
+    44.0,
+    24.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.upgrades.now"
+  },
+  {
+   "name": "detail fact 3",
+   "box": [
+    138.0,
+    551.0,
+    53.0,
+    24.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.upgrades.value_pct",
+   "vars": {
+    "pct": 10
+   }
+  },
+  {
+   "name": "detail fact rule 3",
+   "box": [
+    195.0,
+    554.5,
+    1.0,
+    17.0
+   ],
+   "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+  },
+  {
+   "name": "detail fact 4",
+   "box": [
+    200.0,
+    551.0,
+    46.0,
+    24.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.upgrades.next"
+  },
+  {
+   "name": "detail fact 5",
+   "box": [
+    250.0,
+    551.0,
+    53.0,
+    24.0
+   ],
+   "style": "ink_text",
+   "size": 16,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.upgrades.value_pct",
+   "vars": {
+    "pct": 20
+   }
+  },
+  {
+   "name": "rule over the pair",
+   "box": [
+    47.0,
+    603.0,
+    299.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "REFUND",
+   "box": [
+    47.0,
+    735.0,
+    299.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.upgrades.refund"
+  },
+  {
+   "name": "BUY",
+   "box": [
+    47.0,
+    650.0,
+    299.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "children": [
+    {
+     "name": "BUY word",
+     "box": [
+      45.0,
+      0,
+      68,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.upgrades.buy"
+    },
+    {
+     "name": "BUY price",
+     "box": [
+      121.0,
+      0,
+      153,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "1,600"
+     },
+     "icon_h": 30.5,
+     "gap": 6.5
+    }
+   ]
+  },
+  {
+   "name": "upgrades list",
+   "clip": "y",
+   "box": [
+    28.0,
+    171.0,
+    330.0,
+    251.0
+   ],
+   "content_h": 1014.0,
+   "children": [
+    {
+     "name": "row MIGHT",
+     "box": [
+      7.0,
+      7.0,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "MIGHT marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "MIGHT right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,800",
+       "free": true
+      },
+      {
+       "name": "MIGHT name",
+       "box": [
+        12.0,
+        15.0,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_damage"
+      }
+     ]
+    },
+    {
+     "name": "row HEALTH",
+     "box": [
+      7.0,
+      69.5,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "HEALTH marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "HEALTH right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,400",
+       "free": true
+      },
+      {
+       "name": "HEALTH name",
+       "box": [
+        12.0,
+        15.5,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_health"
+      }
+     ]
+    },
+    {
+     "name": "row ARMOUR",
+     "box": [
+      7.0,
+      132.0,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "ARMOUR marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "ARMOUR right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,800",
+       "free": true
+      },
+      {
+       "name": "ARMOUR name",
+       "box": [
+        12.0,
+        15.0,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_armour"
+      }
+     ]
+    },
+    {
+     "name": "row HEALING",
+     "box": [
+      7.0,
+      194.5,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "HEALING marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "HEALING right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,200",
+       "free": true
+      },
+      {
+       "name": "HEALING name",
+       "box": [
+        12.0,
+        15.5,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_healing"
+      }
+     ]
+    },
+    {
+     "name": "row ATTACK SPEED",
+     "box": [
+      7.0,
+      257.0,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "ATTACK SPEED marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "ATTACK SPEED right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,800",
+       "free": true
+      },
+      {
+       "name": "ATTACK SPEED name",
+       "box": [
+        12.0,
+        15.0,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_attack_speed"
+      }
+     ]
+    },
+    {
+     "name": "row AREA",
+     "box": [
+      7.0,
+      319.5,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "AREA marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "AREA right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,400",
+       "free": true
+      },
+      {
+       "name": "AREA name",
+       "box": [
+        12.0,
+        15.5,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_area"
+      }
+     ]
+    },
+    {
+     "name": "row SPEED",
+     "box": [
+      7.0,
+      382.0,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "SPEED marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "SPEED right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "1,800",
+       "free": true
+      },
+      {
+       "name": "SPEED name",
+       "box": [
+        12.0,
+        15.0,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_mount_speed"
+      }
+     ]
+    },
+    {
+     "name": "row PICKUP RANGE",
+     "box": [
+      7.0,
+      444.5,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "state": "selected",
+     "children": [
+      {
+       "name": "PICKUP RANGE marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "PICKUP RANGE right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "1,600",
+       "free": true
+      },
+      {
+       "name": "PICKUP RANGE name",
+       "box": [
+        12.0,
+        15.5,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_pickup"
+      }
+     ],
+     "note": "STAND-IN: the selected row is `plate.row` (normal) with its rim and glow drawn by code; the selected take of `plate.row` (kit order 1.12) is not loaded"
+    },
+    {
+     "name": "row EXPERIENCE",
+     "box": [
+      7.0,
+      507.0,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "EXPERIENCE marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "EXPERIENCE right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "2,000",
+       "free": true
+      },
+      {
+       "name": "EXPERIENCE name",
+       "box": [
+        12.0,
+        15.0,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_xp"
+      }
+     ]
+    },
+    {
+     "name": "row GOLD GAIN",
+     "box": [
+      7.0,
+      569.5,
+      306.0,
+      54.5
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "GOLD GAIN marks",
+       "box": [
+        246.0,
+        8.0,
+        48.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          10.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          20.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          30.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          40.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "square empty"
+        }
+       ]
+      },
+      {
+       "name": "GOLD GAIN right",
+       "box": [
+        237.0,
+        20.0,
+        57.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "1,800",
+       "free": true
+      },
+      {
+       "name": "GOLD GAIN name",
+       "box": [
+        12.0,
+        15.5,
+        217.0,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.up_gold"
+      }
+     ]
+    },
+    {
+     "name": "head SINGLE PURCHASES rule 1",
+     "box": [
+      7.0,
+      651.5,
+      46.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "head SINGLE PURCHASES",
+     "box": [
+      61.5,
+      636.0,
+      197.0,
+      32.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.upgrades.singles_heading"
+    },
+    {
+     "name": "head SINGLE PURCHASES rule 2",
+     "box": [
+      266.5,
+      651.5,
+      46.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "row REVIVE",
+     "box": [
+      7.0,
+      676.0,
+      306.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "REVIVE name",
+       "box": [
+        12.0,
+        18.0,
+        195.0,
+        26.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.single_revive"
+      },
+      {
+       "name": "REVIVE price",
+       "box": [
+        219.0,
+        18.0,
+        75.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "15,000",
+       "free": true
+      },
+      {
+       "name": "REVIVE effect",
+       "box": [
+        12.0,
+        44.5,
+        282.0,
+        42.0
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "text_key": "menu.upgrades.single_revive_desc",
+       "vars": {
+        "pct": 50
+       }
+      }
+     ]
+    },
+    {
+     "name": "row EXTRA REROLL",
+     "box": [
+      7.0,
+      789.0,
+      306.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "EXTRA REROLL name",
+       "box": [
+        12.0,
+        18.0,
+        195.0,
+        26.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.single_extra_reroll"
+      },
+      {
+       "name": "EXTRA REROLL price",
+       "box": [
+        219.0,
+        18.0,
+        75.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "6,000",
+       "free": true
+      },
+      {
+       "name": "EXTRA REROLL effect",
+       "box": [
+        12.0,
+        44.5,
+        282.0,
+        42.0
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "text_key": "menu.upgrades.single_extra_reroll_desc"
+      }
+     ]
+    },
+    {
+     "name": "row CHEST REDRAW",
+     "box": [
+      7.0,
+      902.0,
+      306.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "CHEST REDRAW name",
+       "box": [
+        12.0,
+        18.0,
+        195.0,
+        26.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.upgrades.single_chest_redraw"
+      },
+      {
+       "name": "CHEST REDRAW price",
+       "box": [
+        219.0,
+        18.0,
+        75.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "align": "right",
+       "text": "6,000",
+       "free": true
+      },
+      {
+       "name": "CHEST REDRAW effect",
+       "box": [
+        12.0,
+        44.5,
+        282.0,
+        42.0
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "text_key": "menu.upgrades.single_chest_redraw_desc"
+      }
+     ]
+    }
+   ],
+   "scroll": 255.0
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "buy prompt",
+   "box": [
+    16.0,
+    243.0,
+    361.0,
+    414.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "buy prompt head crest",
+     "box": [
+      72.0,
+      -23.0,
+      216.5,
+      57.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "buy prompt head crest sprig left",
+       "box": [
+        0.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "buy prompt head crest sprig right",
+       "box": [
+        127.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "buy prompt head crest seal",
+       "box": [
+        80.0,
+        0.0,
+        57.0,
+        57.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "buy prompt head crest seal star",
+         "box": [
+          15.0,
+          14.0,
+          27.5,
+          28.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "buy prompt head word",
+     "box": [
+      19.0,
+      39.0,
+      323.0,
+      50.5
+     ],
+     "style": "title",
+     "size": 24.0,
+     "scales": false,
+     "line_height": 1.05,
+     "lines": 2,
+     "text_key": "menu.upgrades.buy_title",
+     "vars": {
+      "item_caps": "PICKUP RANGE"
+     }
+    },
+    {
+     "name": "buy prompt head rule",
+     "box": [
+      80.5,
+      85.0,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "buy prompt head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "buy prompt head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "buy prompt head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred | PROMPT CUTS 0; plates only 1"
+  },
+  {
+   "name": "now label",
+   "box": [
+    35.0,
+    344.5,
+    155.5,
+    24.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.upgrades.now"
+  },
+  {
+   "name": "now figure",
+   "box": [
+    35.0,
+    368.5,
+    155.5,
+    34.0
+   ],
+   "style": "number",
+   "size": 28,
+   "scales": false,
+   "text_key": "menu.upgrades.value_pct",
+   "vars": {
+    "pct": 10
+   }
+  },
+  {
+   "name": "next label",
+   "box": [
+    202.5,
+    344.5,
+    155.5,
+    24.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.upgrades.next"
+  },
+  {
+   "name": "next figure",
+   "box": [
+    202.5,
+    368.5,
+    155.5,
+    34.0
+   ],
+   "style": "number_gold",
+   "size": 28,
+   "scales": false,
+   "text_key": "menu.upgrades.value_pct",
+   "vars": {
+    "pct": 20
+   }
+  },
+  {
+   "name": "pair rule",
+   "box": [
+    196.0,
+    344.5,
+    1.0,
+    58.0
+   ],
+   "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+  },
+  {
+   "name": "pair diamond",
+   "box": [
+    192.5,
+    369.5,
+    8.0,
+    8.0
+   ],
+   "part": "pips",
+   "state": "diamond filled"
+  },
+  {
+   "name": "price",
+   "box": [
+    98.0,
+    410.5,
+    196.5,
+    48.0
+   ],
+   "children": [
+    {
+     "name": "price plate",
+     "box": [
+      0.0,
+      0.0,
+      196.5,
+      48.0
+     ],
+     "role": "read",
+     "part": "pill.dark.riveted",
+     "children": [
+      {
+       "name": "price coin",
+       "box": [
+        29.0,
+        12.0,
+        33.5,
+        24.0
+       ],
+       "icon": "icon.coin",
+       "icon_h": 24.0
+      },
+      {
+       "name": "price line",
+       "box": [
+        70.5,
+        12.0,
+        1.0,
+        24.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "price amount",
+       "box": [
+        79.5,
+        0.0,
+        88.0,
+        48.0
+       ],
+       "style": "number_gold",
+       "size": 28,
+       "scales": false,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "1,600"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "buy prompt line 1",
+   "box": [
+    35.0,
+    466.5,
+    323.0,
+    48.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "lines": 4,
+   "break": "sentence",
+   "text_key": "menu.upgrades.up_pickup_desc"
+  },
+  {
+   "name": "buy prompt line 2",
+   "box": [
+    35.0,
+    522.5,
+    323.0,
+    48.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "lines": 4,
+   "break": "sentence",
+   "text_key": "menu.upgrades.buy_refundable"
+  },
+  {
+   "name": "buy prompt cancel",
+   "box": [
+    35.0,
+    582.5,
+    157.5,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 25.5,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "buy prompt buy",
+   "box": [
+    200.5,
+    582.5,
+    157.5,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 27.0,
+   "scales": false,
+   "text_key": "menu.upgrades.buy"
+  },
+  {
+   "name": "wallet above the dim",
+   "box": [
+    246.5,
+    91.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  }
+ ]
+}

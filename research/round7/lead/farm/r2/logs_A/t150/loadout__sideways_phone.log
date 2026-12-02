@@ -1,0 +1,177 @@
+5 layout file(s) in layouts/loadout/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  save_a_sideways_phone_t150  2556x1179 px  18 controls, 21 texts, 36 checks, 34 notes, 6.11 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 115 pt long at this height and this use needs 497 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 58 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 128 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile mount Destrier: STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: mount Destrier gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  note of the layout: tile mount Giant Boar: STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 222 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Giant Boar padlock: icon.padlock stands 2.65 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #40281c); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Wolf padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Aurochs padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Sabre Cat padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Bear padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Wingless Drake padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount White Hart padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.20 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #6c6058); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 16 kit parts used, 15 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art
+PASS  locked_mount_focus_sideways_phone_t150  2556x1179 px  18 controls, 21 texts, 36 checks, 34 notes, 5.61 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 115 pt long at this height and this use needs 497 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 58 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 128 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile mount Destrier: STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: mount Destrier gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  note of the layout: tile mount Giant Boar: STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 222 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Giant Boar padlock: icon.padlock stands 2.65 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #40281c); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Wolf padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Aurochs padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Sabre Cat padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Bear padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Wingless Drake padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount White Hart padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.20 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #6c6058); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 16 kit parts used, 15 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art
+PASS  save_b_found_sideways_phone_t150  2556x1179 px  20 controls, 26 texts, 22 checks, 38 notes, 5.59 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 115 pt long at this height and this use needs 497 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 58 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 128 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile mount Destrier: STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: mount Destrier gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  note of the layout: tile mount Giant Boar: STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 222 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 135 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  note of the layout: tile found Pyre Nova: STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)
+   NOTE  note of the layout: bare ground at the list's end: PROPOSAL of Project Planner (mail of Dec 1, 7:45 PM MT, going into P2C-193): at the end stop the list's content ends with a tail of bare ground under the last row wherever, without it, the top would cut through letters; the least that sets the top cut between two rows or in a plate's padding, less than one row's height
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: OUTFITTER: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Destrier: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Giant Boar: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount War Wolf: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Aurochs: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Sabre Cat: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount War Bear: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Wingless Drake: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount White Hart: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile mount Gryphon: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Greatsword: 85% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 85% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 85% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 85% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 6 of its 6 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 17 kit parts used, 16 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, button.small.gold, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art
+PASS  picker_scrolled_sideways_phone_t150  2556x1179 px  18 controls, 21 texts, 36 checks, 34 notes, 5.67 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 115 pt long at this height and this use needs 497 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 58 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 128 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile mount Destrier: STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: mount Destrier gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  note of the layout: tile mount Giant Boar: STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 222 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Giant Boar padlock: icon.padlock stands 2.65 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #40281c); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Wolf padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Aurochs padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Sabre Cat padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Bear padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Wingless Drake padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount White Hart padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.20 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #6c6058); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 16 kit parts used, 15 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art
+PASS  focus_ride_out_sideways_phone_t150  2556x1179 px  18 controls, 25 texts, 36 checks, 34 notes, 5.7 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "wallet": plate.wallet: its plain run is 108 pt long at this height and this use needs 110 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RIDE OUT": button.gold: its plain run is 115 pt long at this height and this use needs 497 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "rider": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 58 pt); it is mirrored and repeated
+   NOTE  note of the layout: rider picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  run mirrored and repeated: element "mount group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 133 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile mount Destrier: STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)
+   NOTE  note of the layout: mount Destrier picture: STAND-IN: the head is cut by a box from the thing's own picture (P2C-95 (c)); art owed: its head portrait
+   NOTE  note of the layout: mount Destrier gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  note of the layout: worn tick badge: STAND-IN: `badge` (iron face) with `icon.tick` stands in for a tick badge; the kit has none
+   NOTE  note of the layout: tile mount Giant Boar: STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)
+   NOTE  run mirrored and repeated: element "starter group": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 222 pt); it is mirrored and repeated
+   NOTE  note of the layout: tile starter Greatsword: STAND-IN: the rim and the ground of a tall tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (ruling 25 (a); redraw order 1.13; K)
+   NOTE  note of the layout: starter Greatsword gold rim: STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)
+   NOTE  run mirrored and repeated: element "found weapons": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (506 by 71 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Found weapons": section.pill: its plain run is 191 pt long at this height and this use needs 193 pt; the run is mirrored and repeated
+   NOTE  faint icon: mount Giant Boar padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Wolf padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Aurochs padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Sabre Cat padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount War Bear padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Wingless Drake padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount White Hart padlock: icon.padlock stands 2.61 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #41291d); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  faint icon: mount Gryphon padlock: icon.padlock stands 1.97 to 1 against the ground under it (the icon's opaque pixels as drawn: median #80695c; the ground under them: #4b3f38); under 3 to 1 (rules.json "icon_contrast_min"; P2C-147 (i))
+   NOTE  control not at the standard size: Turn left: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control not at the standard size: Turn right: iconbox drawn wide 52 (standard 48); high 52 (standard 48)
+   NOTE  control cut by a clip: tile starter Greatsword: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Knight's Lance: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Spiked Flail: 100% of it is cut off by its list; it is not measured
+   NOTE  control cut by a clip: tile starter Longbow: 100% of it is cut off by its list; it is not measured
+   NOTE  piece drawn larger than its pixels: element "wallet": icon.coin: drawn 35.9 by 26 pt; its height is 78 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.86; 4 of its 4 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 18 kit parts used, 15 not passed: not judged: badge.iron, box.block, button.gold, button.iconbox, button.iron, icon.back, icon.coin, icon.padlock, icon.tick, icon.turn_left, pips.diamond.filled, plate.wallet, plinth, section.pill, well.art
+PASS: loadout, 5 picture(s) in out/loadout/, tool exit 0, 30 s

@@ -1,0 +1,122 @@
+{
+ "screen": "Wrong on purpose",
+ "shape": "upright_phone",
+ "elements": [
+  {
+   "name": "field (painted art)",
+   "picture": "art/field_upright_phone.jpg",
+   "box": [
+    0,
+    0,
+    393,
+    852
+   ],
+   "bleed": true
+  },
+  {
+   "name": "scrim",
+   "fill": "rgba(6,5,3,0.6)",
+   "box": [
+    0,
+    0,
+    393,
+    852
+   ],
+   "bleed": true
+  },
+  {
+   "name": "Pause box",
+   "role": "pause",
+   "part": "pause_box",
+   "box": [
+    345,
+    26,
+    40,
+    40
+   ],
+   "icon": "pause_glyph",
+   "icon_h": 20
+  },
+  {
+   "name": "RESUME",
+   "role": "primary",
+   "part": "btn_gold",
+   "box": [
+    30,
+    300,
+    100,
+    50
+   ],
+   "text": "RESUME THE RUN NOW",
+   "style": "button_on_gold",
+   "size": 14,
+   "icon": "icon_play",
+   "icon_h": 24
+  },
+  {
+   "name": "SETTINGS",
+   "role": "secondary",
+   "part": "btn_iron",
+   "box": [
+    134,
+    300,
+    160,
+    52
+   ],
+   "text": "SETTINGS",
+   "style": "button_on_iron",
+   "size": 17,
+   "icon": "icon_gear",
+   "icon_h": 26
+  },
+  {
+   "name": "tab BUILD",
+   "role": "tab",
+   "part": "tab",
+   "state": "selected",
+   "box": [
+    30,
+    380,
+    80,
+    44
+   ],
+   "text": "BUILD",
+   "style": "tab_selected",
+   "size": 19
+  },
+  {
+   "name": "small print",
+   "text": "Evolves Greatsword or Spiked Flail",
+   "style": "small",
+   "size": 10,
+   "box": [
+    30,
+    440,
+    120,
+    14
+   ]
+  },
+  {
+   "name": "close",
+   "role": "icon",
+   "part": "pip",
+   "box": [
+    300,
+    380,
+    20,
+    20
+   ]
+  },
+  {
+   "name": "info",
+   "role": "icon",
+   "part": "pip",
+   "box": [
+    330,
+    380,
+    20,
+    20
+   ]
+  }
+ ]
+}

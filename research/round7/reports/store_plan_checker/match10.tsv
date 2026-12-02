@@ -1,0 +1,93 @@
+PACKS	61	A	https://developer.apple.com/app-store/review/guidelines/	Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.
+PACKS	94	A	https://press.futurefriendsgames.com/Vampire-Survivors-mobile-FAQ-04f1edbd0e0542dcaba33a58a6dbeb34	There are no pop-ups.
+PACKS	107	A	https://developer.apple.com/documentation/storekit/product/displayprice	The localized string representation of the product price, suitable for display.
+PACKS	107	A	https://support.google.com/googleplay/android-developer/answer/9858738?hl=en	In-app pricing must match the pricing displayed in the user-facing Play billing interface.
+PACKS	107	A	https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.OneTimePurchaseOfferDetails	Returns formatted price for the payment, including its currency sign.
+PACKS	130	A	https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase	Use the default confirmation sheet. When someone makes a purchase using Apple In-App Purchase, the system displays a confirmation sheet to help prevent accidental purchases. Don’t modify or replicate this sheet.
+PACKS	148	A	https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase	Display the total billing price for each in-app purchase you offer, regardless of type. People need to know the total billing amount for every purchase they consider.
+PACKS	148	A	https://support.google.com/googleplay/android-developer/answer/9858738?hl=en	Developers must clearly and accurately inform users about the terms and pricing of their app or any in-app features or subscriptions offered for purchase.
+PACKS	149	MISS	https://developer.android.com/google/play/billing/errors	Cannot reach the store.
+PACKS	149	A	https://developer.android.com/google/play/billing/errors	you could show an error message specifying something went wrong and offer a Try again button to give the user the option of a manual retry after they address the issue.
+PACKS	150	MISS	https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase	Purchases are turned off on this device.
+PACKS	150	A	https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase	consider hiding your store or displaying UI that explains why the store isnʼt available.
+PACKS	150	A	https://developer.apple.com/documentation/storekit/appstore/canmakepayments	a person can’t authorize payments, so don’t offer Apple In-App Purchases or external purchases.
+PACKS	151	A	https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase	Use the default confirmation sheet. When someone makes a purchase using Apple In-App Purchase, the system displays a confirmation sheet to help prevent accidental purchases. Don’t modify or replicate this sheet.
+PACKS	151	A	https://support.google.com/googleplay/android-developer/answer/9858738?hl=en	In-app pricing must match the pricing displayed in the user-facing Play billing interface.
+PACKS	152	A	https://developer.apple.com/documentation/storekit/transaction/finish()	Call finish() to complete a transaction after you deliver the purchased content or enable the purchased service.
+PACKS	152	B	https://developer.android.com/google/play/billing/integrate	You should grant entitlement only when the state is PURCHASED.
+PACKS	152	A	https://developer.android.com/google/play/billing/integrate	within three days so that the purchase isn't automatically refunded and entitlement revoked
+PACKS	153	A	https://developer.apple.com/documentation/storekit/product/purchaseresult	The user canceled the purchase.
+PACKS	153	A	https://developer.android.com/google/play/billing/errors	This is informational only and can fail gracefully.
+PACKS	154	MISS	https://developer.apple.com/documentation/storekit/product/purchaseerror	Purchase not completed.
+PACKS	155	MISS	https://developer.apple.com/documentation/storekit/product/purchaseresult/pending	Waiting for approval. The pack arrives when the purchase is approved.
+PACKS	155	A	https://developer.apple.com/documentation/storekit/product/purchaseresult/pending	The purchase is pending, and requires action from the customer.
+PACKS	155	A	https://developer.apple.com/documentation/storekit/product/purchaseresult/pending	If a pending purchase succeeds, StoreKit delivers the resulting Transaction in the transaction updates.
+PACKS	155	A	https://developer.apple.com/documentation/storekit/transaction/updates	Create a Task to iterate through the transactions from the listener as soon as your app launches.
+PACKS	155	A	https://developer.android.com/google/play/billing/integrate	Your app must enable and support pending transactions for one-time products.
+PACKS	155	A	https://developer.android.com/google/play/billing/integrate	If the purchase is in PENDING state, your app should notify the user that they still need to complete actions to complete the purchase before entitlement is granted.
+PACKS	156	A	https://developer.apple.com/documentation/storekit/transaction/currententitlements	A transaction for each non-consumable Apple In-App Purchase
+PACKS	156	A	https://developer.android.com/google/play/billing/integrate	Your app should also call queryPurchasesAsync() in your app's onResume() method to handle purchases that have transitioned to the PURCHASED state while your app was not running.
+PACKS	157	MISS	https://developer.apple.com/documentation/storekit/transaction/currententitlements	{pack} is no longer owned and was removed.
+PACKS	157	A	https://developer.apple.com/documentation/storekit/transaction/currententitlements	Products that the App Store has refunded or revoked don’t appear in the current entitlements.
+PACKS	158	A	https://developer.apple.com/documentation/storekit/appstore/sync()	When users reinstall your app or download it on a new device, the app automatically has all transactions available to it upon initial launch.
+PACKS	158	A	https://developer.android.com/google/play/billing/integrate	you must call BillingClient.queryPurchasesAsync() to ensure your app processes all purchases.
+PACKS	174	A	https://developer.apple.com/documentation/storekit/appstore/sync()	Call this function only in response to an explicit user action, like tapping or clicking a button.
+PACKS	179	A	https://developer.apple.com/app-store/review/guidelines/	you should make sure you have a restore mechanism for any restorable in-app purchases
+PACKS	195	A	https://gamesonthemove.com/games/vampire-survivors/	Your DLC does not travel with the save.
+PACKS	231	A	https://support.google.com/googleplay/android-developer/answer/16431770?hl=en	A non-consumable product is purchased once and provides a permanent benefit. Once purchased, these products are permanently associated with the user's Google Account.
+PACKS	259	A	https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy	RevenueCat collects purchase history from users
+PACKS	259	A	https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety	RevenueCat collects a customer's purchase history.
+PACKS	261	A	https://www.revenuecat.com/blog/engineering/introducing-offline-entitlements	Android blocks all INAPP types (both consumable and non-consumable).
+PACKS	265	A	https://www.revenuecat.com/docs/test-and-launch/sandbox/test-store	Test Store is RevenueCat's built-in testing environment that works immediately without platform setup.
+PACKS	267	A	https://www.revenuecat.com/docs/customers/customer-info	Users who unlock entitlements will be able to access them even without an internet connection.
+PACKS	268	A	https://github.com/RevenueCat/purchases-capacitor	RevenueCat will automatically acknowledge verified purchases. No action is required by you.
+PACKS	269	A	https://www.revenuecat.com/pricing	Pay nothing for up to $2,500 in monthly tracked revenue.
+PACKS	271	A	https://unpkg.com/@capgo/native-purchases@9.0.0/README.md	We build, improve and fix our plugins with heavy use of AI
+PACKS	271	A	https://unpkg.com/@capgo/native-purchases@9.0.0/README.md	Validate receipt on server to detect refunds/revocations
+PACKS	295	B	https://developer.android.com/google/play/billing/getting-ready	publish to any track, including the internal test track.
+PACKS	296	A	https://unpkg.com/@capgo/native-purchases@9.0.0/README.md	Google Play removes refunded purchases from the purchase history
+PACKS	304	A	https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode	Set up a local configuration file if you haven’t set up your app in App Store Connect
+PACKS	304	A	https://developer.apple.com/documentation/storekit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox	You can test StoreKit transactions before you create Sandbox Apple Accounts, without a network connection. You can test your app in Simulator or on real devices.
+PACKS	375	NOPAGE	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2426	any other term which a reasonable person would understand to confer an unrestricted ownership interest in the digital good
+PACKS	375	NOPAGE	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2426	digital application or game
+PACKS	375	NOPAGE	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2426	Any digital good that is advertised or offered to a person that the seller cannot revoke access to after the transaction
+PACKS	375	NOPAGE	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2426	Approved by Governor September 24, 2024.
+PACKS	389	A	https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases	If you’re submitting your first In-App Purchase, you must submit it with a new version of your app.
+PACKS	391	A	https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase	The first consumable, non-consumable, auto-renewable subscription, and non-renewing subscription In-App Purchase of each type must be submitted with a new app version. After the first item of a given type is approved, you can submit additional items of that type without a new app version, as long as your app has at least one approved app version at the time of submission.
+PACKS	404	A	https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases	Keep in mind that once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.
+STORES	157	A	https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode	Set up a local configuration file if you haven’t set up your app in App Store Connect
+STORES	188	A	https://developer.apple.com/app-store/review/guidelines/	Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.
+STORES	188	MISS	https://developer.apple.com/app-store/review/guidelines/	not on offer
+STORES	188	MISS	https://developer.apple.com/app-store/review/guidelines/	Dusk Knight holds no ads and no purchases.
+STORES	366	A	https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures	The screen edges for which you want your gestures to take precedence over the system gestures.
+STORES	366	A	https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures	Whenever possible, you should allow the system gestures to take precedence. However, immersive apps can use this property to allow app-defined gestures to take precedence over the system gestures.
+STORES	366	B	https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures	If you change the edges preferred by your view controller, update the value of this property and call the `setNeedsUpdateOfScreenEdgesDeferringSystemGestures()` method to notify the system that the edges have changed.
+STORES	367	B	https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden	The system takes your preference into account, but returning `true` is no guarantee that the indicator will be hidden.
+STORES	369	A	https://developer.android.com/develop/ui/views/layout/immersive	Immersive mode helps users avoid accidental exits during a game
+STORES	369	A	https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav	This disables the system gestures while the user is interacting with the game, but lets the user re-enable the system gestures by swiping from the bottom of the screen.
+STORES	369	A	https://developer.android.com/develop/ui/views/layout/immersive	These transient system bars overlay your app’s content, might have some degree of transparency, and are automatically hidden after a short timeout.
+STORES	370	A	https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav	opt out of the back gesture selectively by indicating to the system which regions need to receive touch input.
+STORES	370	A	https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav	Games must make sure to only exclude these areas when necessary, such as during gameplay.
+STORES	370	A	https://developer.android.com/reference/android/view/View	the system will put a limit of 200dp on the vertical extent of the exclusions it takes into account.
+STORES	370	A	https://developer.android.com/reference/android/view/View	The limit does not apply while the navigation bar is stickily hidden
+STORES	371	A	https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav	can't opt out of these gestures as they can with the back gesture.
+STORES	372	B	https://capacitorjs.com/docs/apis/system-bars	This plugin is bundled with `@capacitor/core`.
+STORES	372	B	https://capacitorjs.com/docs/ios/viewcontroller	Since Capacitor 3.0, you can subclass `CAPBridgeViewController` within your application.
+STORES	755	A	https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases	The agreement must be Active to test In-App Purchases in the sandbox environment.
+STORES	772	A	https://support.google.com/googleplay/android-developer/answer/1153481?hl=en	Product IDs must start with a number or lowercase letter and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.).
+STORES	775	A	https://support.google.com/googleplay/android-developer/answer/1153481?hl=en	Your product icon is shown on your store listing and during the purchase flow.
+STORES	775	A	https://support.google.com/googleplay/android-developer/answer/1153481?hl=en	512 x 512 pixels
+STORES	776	A	https://support.google.com/googleplay/android-developer/answer/1153481?hl=en	Allow multi-quantity checkout for this product.
+STORES	777	A	https://support.google.com/googleplay/android-developer/answer/1153481?hl=en	Save your changes and click Activate to make your in-app product available to users.
+STORES	782	A	https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode	Set up a local configuration file if you haven’t set up your app in App Store Connect
+STORES	783	B	https://developer.android.com/google/play/billing/getting-ready	publish to any track, including the internal test track.
+STORES	788	A	https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases	If you’re submitting your first In-App Purchase, you must submit it with a new version of your app.
+STORES	788	A	https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase	The first consumable, non-consumable, auto-renewable subscription, and non-renewing subscription In-App Purchase of each type must be submitted with a new app version. After the first item of a given type is approved, you can submit additional items of that type without a new app version, as long as your app has at least one approved app version at the time of submission.
+STORES	790	A	https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information	A screenshot of the In-App Purchase that clearly shows the item or service being offered. This screenshot is used for review only and isn't displayed on the App Store.
+STORES	790	A	https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information	Upload a screenshot that meets any of the screenshot specifications your app supports.
+STORES	792	A	https://developer.apple.com/app-store/review/guidelines/	All new features, functionality, and product changes must be described with specificity in the Notes for Review section of App Store Connect (generic descriptions will be rejected) and accessible for review.
+STORES	792	A	https://developer.apple.com/app-store/review/guidelines/	If you offer in-app purchases in your app, make sure they are complete, up-to-date, visible to the reviewer and functional. If any configured in-app purchase items cannot be found or reviewed in your app, explain the reason in your review notes.
+STORES	797	A	https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases	Keep in mind that once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.
+STORES	801	A	https://developer.apple.com/documentation/storekit/transaction/currententitlements	Products that the App Store has refunded or revoked don’t appear in the current entitlements.
+STORES	808	A	https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy	RevenueCat collects purchase history from users
+STORES	808	A	https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety	RevenueCat collects a customer's purchase history.

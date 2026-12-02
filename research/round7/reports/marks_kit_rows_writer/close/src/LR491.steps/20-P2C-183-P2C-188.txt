@@ -1,0 +1,10 @@
+# P2C-183, Dec 1, 4:45 PM MT (first row LR504; its head and the map also name LR491), and P2C-188 (e), Dec 1, 5:23 PM MT
+# (first row LR511; its head and the map also name LR491), which says what of P2C-183 this row carries: its (f) in one
+# sentence under P2C-168 (b), its (e) in one sentence where the row speaks of the padlock, and nothing else.
+# Each sentence is set behind a line that stands, so that no line of the file moves (P2C-186 (h) names lines 320 and 431).
+@@APPEND RULING
+Accepted as a general rule, not the prompt's alone.
+P2C-183 (f) (Dec 1, 4:45 PM MT, written whole in LR504), carried here by P2C-188 (e) (Dec 1, 5:23 PM MT, written whole in LR511), adds: `MUTATION PREVIEW` grows with the Text size, and that stands: `section` heads reading text and may not stand smaller than what it heads; P2C-168 (b) and P2C-143 (m) speak of `head`, of titles and of a button's word.
+@@APPEND RULING
+O10: the Stable's detail plate is `plate.row`
+P2C-183 (e) (Dec 1, 4:45 PM MT, written whole in LR504), carried here by P2C-188 (e), adds: the 66 `faint icon` notes are accepted as read by the Stable writer and by the lead in the pictures: the padlock is the kit's own picture with its own light and dark, and the lock is also said in words in the detail place; a dimmed stepper arrow is a control that cannot be used. Nothing else of P2C-183 belongs in this row (P2C-188 (e)).

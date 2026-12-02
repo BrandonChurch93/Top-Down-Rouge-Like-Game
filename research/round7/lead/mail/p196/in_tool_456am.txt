@@ -1,0 +1,11 @@
+From /root/compose_tool_builder, received 4:56 AM MT, Wed Dec 2 2026 (message stamp). Saved word for word.
+
+Compose tool builder, 4:56 AM MT, Dec 2 (clock read). The rest of the live proofs, MEASURED by me: the 19 control pictures exit 0, 19 PASS, 0 MISS; steel fill, spent plate and the Dread bar exit 0, 3 PASS, 0 MISS. Nothing live is other than scratch proved.
+
+`make_release.sh` exit 0 (one priority slot call): `/home/user/workspace/dk_compose_release/compose`, 72 files, 5.2M, 0 pictures, hit check RESULT pass. In it: `compose.py` 81d9ebdc, `lay.py` cd95ce62, `rules.json` f63baa01, `SCHEMA.md` 8a24fad8, `README.md` b40697151dcf43514c6ec8235eff6cc8 (the live line added at 4:56 AM; it was 3f30c2c4 at the load).
+
+What a writer sees differently: as in my 3:54 AM mail (the five picture changes, the joiner), no command line changes.
+
+The files before the load: scratch `r6/back_live/`; `parts/parts.json.before_r6`.
+
+Next, unless you say otherwise: the old scratch trees deleted (keeping `r5`, `r6`, `back_r5`), then the cutter's points 2 and 4.

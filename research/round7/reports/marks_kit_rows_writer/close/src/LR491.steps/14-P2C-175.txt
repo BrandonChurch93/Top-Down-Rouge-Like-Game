@@ -1,0 +1,34 @@
+# P2C-175, Dec 1, 3:32 PM MT. First row LR505; also LR491 and LR515. Its (e) has this row lay it in beside the order's line:
+# by its letters, in (2); what it changes in (17) is changed where it stands. It amends P2C-147 (i) and P2C-170 (a).
+@@AFTER RULING
+Priority 3: a table of 35 rows
+The three single-purchase icons of the order's icon table are landed and worn (P2C-175, Dec 1, 3:32 PM MT; its first row is LR505, it also names LR515, and this row lays it in by its letters beside the order's line, as its (e) says); it amends P2C-147 (i) and P2C-170 (a).
+P2C-175 (a) The find: the order's line 292 asked for three single-purchase icons (winged heart, card, chest).
+They landed with the third landing of the kit painted again: on main since 7:21 AM MT, Dec 1, 2026, and loaded into the compose tool at 1:11 PM MT as `icon.single.winged_heart`, `icon.single.card_pair` and `icon.single.chest`, each 48 px wide, status not judged.
+P2C-147 (i), at 11:37 AM MT as this ruling gives its hour (P2C-147's own head says 12:57 PM MT), asked the reference chat for the same three under other names (`icon.stat.revive`, `icon.stat.reroll`, `icon.stat.redraw`), and the lead's mail of 2:59 PM MT asked again.
+The miss is the lead's: he ruled on the rows as they were composed and did not open the landing.
+P2C-175 (b) The lead opened the three and they serve; what he saw stands in the Why.
+P2C-175 (c) So `REVIVE` wears `icon.single.winged_heart`, `EXTRA REROLL` wears `icon.single.card_pair` and `CHEST REDRAW` wears `icon.single.chest`, each drawn as the ten stat icons are drawn in their rows: the same box, the piece whole, its own shape kept.
+Three stand-ins end: the lettered disc on `REVIVE`, and `icon.reroll.light` on the two rows.
+The last sentence of P2C-170 (a) falls with them; its sentences on the three tool icons stand.
+P2C-175 (d) The ask of the reference chat for `icon.stat.revive`, `icon.stat.reroll` and `icon.stat.redraw` is withdrawn (Ask 1 of the lead's mail of 2:59 PM MT); the other two asks of that mail stand.
+P2C-175 (e) Who: the Upgrades writer names the three parts in its module in the second half and shows the lead the computer and the upright phone at 100%; the marks and kit rows writer lays this ruling into LR491, beside the order's line; the run rows writer gives it one sentence in LR515, at P2C-170 (a).
+@@WHY
+For (2), P2C-175 (b), SEEN by the lead, who opened `references/kit/parts/redraw/icon.single.winged_heart.png`, `icon.single.card_pair.png` and `icon.single.chest.png` at eight times their size on the dark row's colour and on gold: a red heart between gold wings; two cards with two arrows going round them; a chest with one arrow; each reads on the dark row, the three are told apart at a glance, and the last two are not alike, which is what P2C-147 (i) asked for.
+@@CHANGE RULING
+Among them, STATED by the library builder:
+Among them, STATED by the library builder: the kit pieces `icon.single/card_pair`, `icon.single/winged_heart` and `icon.single/chest` are the parts `icon.single.card_pair`, `icon.single.winged_heart` and `icon.single.chest` for the Upgrades' singles, each marked `MODULE` and replacing the tool's marked disc or glyph by code; `button.warn/normal` is the part `button.warn.painted` with no widget; `banner.red`, `plinth.turning.t2` and `plate.row.row` are marked `NO USE`. By P2C-175 (c) the three `icon.single` parts are the pieces the Upgrades' rows `REVIVE`, `EXTRA REROLL` and `CHEST REDRAW` wear.
+@@REPLACE RULING
+P2C-147 (Dec 1, 12:57 PM MT, written whole in LR511)
+P2C-147 (Dec 1, 12:57 PM MT, written whole in LR511), for this row: a three-slice asked shorter than its two caps, as `pill.dark.plain` is under the cards' tags, is laid from both ends inward, and a plate left open anywhere is a MISS of the tool (its (b)); if the darker square under Back's arrow is in the kit's piece, the piece goes to the reference chat (its (h)); a kit icon is laid only on a ground it reads on, so a dark plate wears `icon.horse.gold`, and the Upgrades' rows `REVIVE`, `EXTRA REROLL` and `CHEST REDRAW` wear the landed `icon.single.winged_heart`, `icon.single.card_pair` and `icon.single.chest` (its (i) as P2C-170 (a) and then P2C-175 (c) and (d) amended it: the lettered disc and `icon.reroll.light` leave those rows, and nothing is asked of the reference chat for them); `w.page_frame` is a STAND-IN while the kit's two frame pieces carry the status `fault`, and the parchment panel's corner ornament, drawn on the phones at 1.38 times its pixels, goes on the stand-ins list and to the reference chat as a piece to paint larger (its (o)).
+@@REPLACE RULING
+P2C-170 (a) (Dec 1, 3:00 PM MT, written whole in LR515)
+P2C-170 (a) (Dec 1, 3:00 PM MT, written whole in LR515), for this row, amending P2C-147 (i): on the tool buttons `icon.hold.light`, `icon.banish.light` and `icon.reroll.light`, which the loader makes by giving the icon's one ink the plate's light colour, are the piece and not a STAND-IN, and nothing is asked painted for them; its last sentence, on the Upgrades' two rows, fell with P2C-175 (c).
+@@REPLACE RULING
+Not yet painted by the reference chat at 2:59 PM MT on Dec 1
+Not yet painted by the reference chat, or painted and not yet landed, as the lead's mails of 2:59 PM MT and 3:35 PM MT, Mail 14 and the rulings above give it (landings 12 and 13 had not landed at 3:30 PM MT on Dec 1, P2C-178 (f)), so each is a stand-in on the composed screens: the parchment panel's corner ornament at 150 px wide or more (the landed one stands, drawn at 1.38 times its pixels on the phones); the mark that says a slot is final (the final form's own icon with no pips stands); `ribbon.card` (the iron badge stands on the iPad and the computer), `slot.hud` (the first slot stands), `plate.boss_name`, `bar.boss.dread`, the credits' flourish rule and the lessons' mouse (a marked disc stands); the Land view painted again, a fourth ask not yet mailed. The three icons of the Upgrades' rows left this list with P2C-175: they are landed and worn.
+@@REFUSE
+`REVIVE` keeps the tool's lettered disc until its icon lands
+are asked of the reference chat (its (i))
+stays a STAND-IN until `icon.stat.reroll` and `icon.stat.redraw` land
+(the lettered disc and `icon.reroll.light` stand)

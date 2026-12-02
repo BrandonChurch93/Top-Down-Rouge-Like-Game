@@ -1,0 +1,113 @@
+file	line	string	what was done
+game-plan/STORES.md	8	STATED by players	code marks
+game-plan/STORES.md	8	Read by the checker	code marks
+game-plan/STORES.md	8	Read by me	code marks
+game-plan/STORES.md	18	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his
+game-plan/STORES.md	23	No, I do not have paid developer account so I'd have to purchase one.	his
+game-plan/STORES.md	24	I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route	his
+game-plan/STORES.md	25	I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs	his
+game-plan/STORES.md	26	ads are completely optional if they die they don't have to watch it.	his
+game-plan/STORES.md	27	I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.	his
+game-plan/STORES.md	28	after V one is finished and the showcase video has been approved in the Slack channel	his
+game-plan/STORES.md	29	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his
+game-plan/STORES.md	53	Perplexity AI	code marks
+game-plan/STORES.md	57	Websites served in an iOS app	code marks
+game-plan/STORES.md	85	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks
+game-plan/STORES.md	86	If you monetize on Google Play, Google displays your full address.	code marks
+game-plan/STORES.md	105	Store chat	code marks
+game-plan/STORES.md	105	Showcase chat	code marks
+game-plan/STORES.md	142	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks
+game-plan/STORES.md	143	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks
+game-plan/STORES.md	144	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two
+game-plan/STORES.md	145	Windows: Install a USB driver for ADB (if applicable).	code marks
+game-plan/STORES.md	145	macOS: No additional configuration required.	code marks
+game-plan/STORES.md	145	Before you can run your app on a device, you must enable USB debugging on your device.	code marks
+game-plan/STORES.md	146	will be in effect on March 1, 2027	code marks
+game-plan/STORES.md	146	No, there are no changes to how ADB works.	code marks
+game-plan/STORES.md	146	Apps installed using ADB won't require verification.	code marks
+game-plan/STORES.md	147	There is a one-time, one-day wait	code marks
+game-plan/STORES.md	147	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks
+game-plan/STORES.md	188	not on offer	code marks
+game-plan/STORES.md	188	Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.	code marks
+game-plan/STORES.md	226	both baselines	code marks
+game-plan/STORES.md	243	If you monetize on Google Play, Google displays your full address.	code marks
+game-plan/STORES.md	244	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks
+game-plan/STORES.md	248	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks
+game-plan/STORES.md	251	If you monetize on Google Play, Google displays your full address.	code marks
+game-plan/STORES.md	260	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks
+game-plan/STORES.md	260	If you monetize on Google Play, Google displays your full address.	code marks
+game-plan/STORES.md	261	Advertising will be counted as monetisation too	code marks
+game-plan/STORES.md	261	if your app is paid or if you have in-app purchases or subscriptions	code marks
+game-plan/STORES.md	262	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks
+game-plan/STORES.md	262	Google cannot evaluate your business activities or provide legal determinations of your trader status.	code marks
+game-plan/STORES.md	262	may consider	code marks
+game-plan/STORES.md	262	ad-sponsored apps	code marks
+game-plan/STORES.md	264	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks
+game-plan/STORES.md	265	After approval, support reviews and responds to transfer requests within two business days.	code marks
+game-plan/STORES.md	265	After the transfer is complete, if you want to close your original account, support can refund the registration fee for the original account.	code marks
+game-plan/STORES.md	265	After transferring your apps, update all ad SDK integrations in your APK files to make sure ad traffic attributes correctly to the target account.	code marks
+game-plan/STORES.md	265	Test groups (open, closed, internal test, and internal sharing) do not transfer between accounts.	code marks
+game-plan/STORES.md	265	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks
+game-plan/STORES.md	265	Creating a new target account requires a US$25 registration fee.	code marks
+game-plan/STORES.md	265	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks
+game-plan/STORES.md	270	paid apps or in-app purchases	code marks
+game-plan/STORES.md	270	To monetize apps on Google Play, you must create a merchant account.	code marks
+game-plan/STORES.md	272	acting for purposes relating to their trade, business, craft or profession	code marks
+game-plan/STORES.md	280	Annual report ... No fee	code marks
+game-plan/STORES.md	281	If you are creating a corporation or LLC, form your entity through the secretary of state before you apply for an EIN.	code marks
+game-plan/STORES.md	281	Use this tool to get an EIN directly from the IRS in minutes for free.	code marks
+game-plan/STORES.md	283	Consider consulting a legal or tax professional.	code marks
+game-plan/STORES.md	289	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks
+game-plan/STORES.md	298	As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains all ownership rights in Input and (ii) owns all Output.	code marks
+game-plan/STORES.md	299	Users on Enterprise Pro and Enterprise Max plans can use images generated with Perplexity for commercial purposes.	code marks
+game-plan/STORES.md	299	Images generated through our service by users in Free and individual Pro and Max plans are for personal, non-commercial use only.	code marks
+game-plan/STORES.md	339	you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.	code marks
+game-plan/STORES.md	340	Google Play doesn't mandate the use of these features.	code marks
+game-plan/STORES.md	382	macOS Tahoe 26.6 or later	code marks
+game-plan/STORES.md	383	You need to configure your first Xcode Cloud workflow in Xcode.	code marks
+game-plan/STORES.md	454	must lead to actual contact information (legal address, email address, telephone number), as may be required by local law	code marks
+game-plan/STORES.md	474	If your app’s user interface is consistent across multiple device sizes and localizations, you only need to provide screenshots for the highest required resolution.	code marks
+game-plan/STORES.md	475	2752 x 2064 pixels (landscape)	code marks
+game-plan/STORES.md	483	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks
+game-plan/STORES.md	483	or both	code marks
+game-plan/STORES.md	483	Screenshots should match your game's primary supported orientation.	code marks
+game-plan/STORES.md	486	Depending on the orientation of your screenshots, the first one to three images will appear in search results when no app preview is available	code marks
+game-plan/STORES.md	490	at least three 16:9 landscape screenshots (minimum 1920x1080px) or three 9:16 portrait screenshots (minimum 1080x1920px)	code marks
+game-plan/STORES.md	490	To be eligible for recommendations in formats that use screenshots, the following guidelines are a requirement	code marks
+game-plan/STORES.md	490	Highly recommended	code marks
+game-plan/STORES.md	493	or	code marks (a page's word that also stands in his passages by chance; read by the writer)
+game-plan/STORES.md	495	Use a 16:9 aspect ratio for landscape	code marks
+game-plan/STORES.md	501	for any app using the iOS 27.1 SDK or later	code marks
+game-plan/STORES.md	502	Screenshots should match your game's primary supported orientation.	code marks
+game-plan/STORES.md	505	should	code marks (a page's word that also stands in his passages by chance; read by the writer)
+game-plan/STORES.md	516	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks
+game-plan/STORES.md	517	For personal or hobby projects that aren't business-critical.	code marks
+game-plan/STORES.md	517	in our sole discretion	code marks
+game-plan/STORES.md	547	The first store release adds the optional ad.	code marks
+game-plan/STORES.md	571	typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours	code marks
+game-plan/STORES.md	573	Review usually takes seven days or less, but can occasionally take longer.	code marks
+game-plan/STORES.md	574	review times of up to seven days or longer in exceptional cases	code marks
+game-plan/STORES.md	575	Reviews typically take 2-3 days, but in some cases we may require more time	code marks
+game-plan/STORES.md	579	App rejected	code marks
+game-plan/STORES.md	579	You can fix the issue and resubmit, or you can submit an appeal.	code marks
+game-plan/STORES.md	585	Your app should include features, content, and UI that elevate it beyond a repackaged website.	code marks
+game-plan/STORES.md	586	Apps should be self-contained in their bundles	code marks
+game-plan/STORES.md	588	Don’t include any hidden, dormant, or undocumented features in your app	code marks
+game-plan/STORES.md	591	Don’t simply copy the latest popular app on the App Store	code marks
+game-plan/STORES.md	592	Don’t submit apps that are indistinguishable from what's already widely available.	code marks
+game-plan/STORES.md	593	owns or has licensed the intellectual property	code marks
+game-plan/STORES.md	614	ads are completely optional if they die they don't have to watch it.	his
+game-plan/STORES.md	624	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his
+game-plan/STORES.md	657	we have to get reference photos on the visuals before we approve them and that means the UI	his
+game-plan/STORES.md	657	picture first	code marks
+game-plan/STORES.md	691	When your earnings reach the verification threshold, you are required to: Verify your identity. Verify your address.	code marks
+game-plan/STORES.md	694	Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment that month.	code marks
+game-plan/STORES.md	716	Cloud backup and restore can be performed using a single device	code marks
+game-plan/STORES.md	728	The `UISceneSizeRestrictions` object does not prohibit other resizing behavior like rotation.	code marks, two
+game-plan/STORES.md	728	To express a preferred minimum size of your scene’s content, use `UISceneSizeRestrictions`.	code marks, two
+game-plan/STORES.md	744	Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content	his
+game-plan/STORES.md	749	after V one is finished and the showcase video has been approved in the Slack channel	his
+game-plan/STORES.md	820	nothing paid sells gold, strength or a shortcut	code marks
+game-plan/STORES.md	828	read by me	code marks
+game-plan/STORES.md	839	will be in effect	code marks
+game-plan/STORES.md	946	no ads	code marks

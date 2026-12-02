@@ -1,0 +1,49 @@
+module	shape	exit_code	seconds	pictures_drawn	log_last_line	note
+delete_save	upright_phone	0	18.3	2	PASS: delete_save, 2 picture(s) in out/delete_save/, tool exit 0, 18 s	
+delete_save	sideways_phone	0	18.5	2	PASS: delete_save, 2 picture(s) in out/delete_save/, tool exit 0, 18 s	
+delete_save	ipad	0	19.0	2	PASS: delete_save, 2 picture(s) in out/delete_save/, tool exit 0, 19 s	
+delete_save	computer	0	13.0	2	PASS: delete_save, 2 picture(s) in out/delete_save/, tool exit 0, 13 s	
+evolution	upright_phone	0	44.3	5	PASS: evolution, 5 picture(s) in out/evolution/, tool exit 0, 44 s	
+evolution	sideways_phone	0	42.8	5	PASS: evolution, 5 picture(s) in out/evolution/, tool exit 0, 42 s	
+evolution	ipad	0	45.4	5	PASS: evolution, 5 picture(s) in out/evolution/, tool exit 0, 45 s	
+evolution	computer	0	31.1	5	PASS: evolution, 5 picture(s) in out/evolution/, tool exit 0, 30 s	
+main_menu	upright_phone	0	64.3	16	PASS: main_menu, 16 picture(s) in out/main_menu/, tool exit 0, 64 s	
+main_menu	sideways_phone	0	67.7	19	PASS: main_menu, 19 picture(s) in out/main_menu/, tool exit 0, 67 s	
+main_menu	ipad	1	67.3	19	MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 67 s	
+main_menu	computer	1	44.6	19	MISS: main_menu, 19 picture(s) in out/main_menu/, tool exit 1, 44 s	
+mount_won	upright_phone	0	22.1	4	PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 20 s	run twice by /root's order of 7:15 PM (art read from git): first run exit 2, 12.1 s, 2 pictures, log kept as mount_won__upright_phone.attempt1.log; this row is the second run
+mount_won	sideways_phone	0	20.6	4	PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 18 s	run twice by /root's order of 7:15 PM (art read from git): first run exit 2, 10.5 s, 2 pictures, log kept as mount_won__sideways_phone.attempt1.log; this row is the second run
+mount_won	ipad	0	21.0	4	PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 18 s	run twice by /root's order of 7:15 PM (art read from git): first run exit 2, 11.6 s, 2 pictures, log kept as mount_won__ipad.attempt1.log; this row is the second run
+mount_won	computer	0	15.5	4	PASS: mount_won, 4 picture(s) in out/mount_won/, tool exit 0, 13 s	run twice by /root's order of 7:15 PM (art read from git): first run exit 2, 8.1 s, 2 pictures, log kept as mount_won__computer.attempt1.log; this row is the second run
+pack_page	upright_phone	0	67.1	14	PASS: pack_page, 14 picture(s) in out/pack_page/, tool exit 0, 66 s	
+pack_page	sideways_phone	0	67.2	14	PASS: pack_page, 14 picture(s) in out/pack_page/, tool exit 0, 67 s	
+pack_page	ipad	0	73.4	14	PASS: pack_page, 14 picture(s) in out/pack_page/, tool exit 0, 73 s	
+pack_page	computer	0	52.6	14	PASS: pack_page, 14 picture(s) in out/pack_page/, tool exit 0, 52 s	
+pause	upright_phone	0	48.2	5	PASS: pause, 5 picture(s) in out/pause/, tool exit 0, 47 s	
+pause	sideways_phone	0	36.2	4	PASS: pause, 4 picture(s) in out/pause/, tool exit 0, 31 s	
+pause	ipad	0	38.7	4	PASS: pause, 4 picture(s) in out/pause/, tool exit 0, 38 s	
+pause	computer	0	28.8	4	PASS: pause, 4 picture(s) in out/pause/, tool exit 0, 28 s	
+restart_confirm	upright_phone	0	21.5	2	PASS: restart_confirm, 2 picture(s) in out/restart_confirm/, tool exit 0, 21 s	
+restart_confirm	sideways_phone	0	21.4	2	PASS: restart_confirm, 2 picture(s) in out/restart_confirm/, tool exit 0, 20 s	
+restart_confirm	ipad	0	21.4	2	PASS: restart_confirm, 2 picture(s) in out/restart_confirm/, tool exit 0, 21 s	
+restart_confirm	computer	0	15.4	2	PASS: restart_confirm, 2 picture(s) in out/restart_confirm/, tool exit 0, 15 s	
+revive_prompt	upright_phone	0	10.5	1	PASS: revive_prompt, 1 picture(s) in out/revive_prompt/, tool exit 0, 10 s	
+revive_prompt	sideways_phone	0	9.3	1	PASS: revive_prompt, 1 picture(s) in out/revive_prompt/, tool exit 0, 9 s	
+revive_prompt	ipad	0	10.3	1	PASS: revive_prompt, 1 picture(s) in out/revive_prompt/, tool exit 0, 10 s	
+revive_prompt	computer	0	7.7	1	PASS: revive_prompt, 1 picture(s) in out/revive_prompt/, tool exit 0, 7 s	
+stable	upright_phone	0	57.2	9	PASS: stable, 9 picture(s) in out/stable/, tool exit 0, 57 s	
+stable	sideways_phone	0	57.5	9	PASS: stable, 9 picture(s) in out/stable/, tool exit 0, 55 s	
+stable	ipad	0	61.1	9	PASS: stable, 9 picture(s) in out/stable/, tool exit 0, 59 s	
+stable	computer	0	42.6	9	PASS: stable, 9 picture(s) in out/stable/, tool exit 0, 41 s	
+teach_captions	upright_phone	0	56.5	7	PASS: teach_captions, 7 picture(s) in out/teach_captions/, tool exit 0, 54 s	
+teach_captions	sideways_phone	0	64.5	8	PASS: teach_captions, 8 picture(s) in out/teach_captions/, tool exit 0, 59 s	
+teach_captions	ipad	0	57.4	7	PASS: teach_captions, 7 picture(s) in out/teach_captions/, tool exit 0, 56 s	
+teach_captions	computer	0	49.8	10	PASS: teach_captions, 10 picture(s) in out/teach_captions/, tool exit 0, 48 s	
+title	upright_phone	0	27.7	7	PASS: title, 7 picture(s) in out/title/, tool exit 0, 27 s	
+title	sideways_phone	0	26.2	7	PASS: title, 7 picture(s) in out/title/, tool exit 0, 26 s	
+title	ipad	0	26.2	7	PASS: title, 7 picture(s) in out/title/, tool exit 0, 26 s	
+title	computer	0	18.1	7	PASS: title, 7 picture(s) in out/title/, tool exit 0, 18 s	
+victory	upright_phone	0	44.2	6	PASS: victory, 6 picture(s) in out/victory/, tool exit 0, 43 s	
+victory	sideways_phone	0	39.8	6	PASS: victory, 6 picture(s) in out/victory/, tool exit 0, 38 s	
+victory	ipad	0	37.0	6	PASS: victory, 6 picture(s) in out/victory/, tool exit 0, 35 s	
+victory	computer	0	27.6	6	PASS: victory, 6 picture(s) in out/victory/, tool exit 0, 26 s	

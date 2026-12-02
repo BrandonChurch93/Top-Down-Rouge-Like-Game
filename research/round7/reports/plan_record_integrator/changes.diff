@@ -1,0 +1,373 @@
+diff -ru /tmp/plan_record_integrator/base/PLAN.md /tmp/plan_record_integrator/work/PLAN.md
+--- /tmp/plan_record_integrator/base/PLAN.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/plan_record_integrator/work/PLAN.md	2026-12-01 01:24:18.650636021 +0000
+@@ -661,9 +661,104 @@
+ - Where the rider's hurt area sits on his body (LR324). Naive readers were shown the knight at set depths across a mark's edge and asked whether he is hurt (`research/round7/lead/g23/NOTES.md`).
+ - The composing of every screen and state on four shapes, and the second pass on the Round 6 pictures still at fault, by the reference chat.
+ 
++## Brandon's words of about 10:10 AM MT, Nov 30, 2026
++
++To Project Planner. His message, whole:
++
++- "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's aware that the game title has changed and he's accounting for that. Just wanted to point that out in case it's something you missed." [rogue light = roguelite; he = the reference chat]
++
++Settled by these words, read as below:
++
++- Menus that still carry the wrong title may stay in front of the reference chat, as long as it knows the title has changed and accounts for that.
++
++Readings (Project Planner's, not his words):
++
++- "the wrong game title" is read as the old placeholder word ROUGELITE, painted on pictures made before he picked the name Dusk Knight on Nov 28.
++- "UI menus" was read at the time as `UI17-1`, the interface kit sheet he picked on Nov 28. It carries the old word on its menu panel (MEASURED by Project Planner at 10:18 AM MT, picture opened) and is handed to every kit painter as the look picture (STATED `references/kit/KIT-PARTS.md` line 328). What he had seen turned out to be something else; it is in the next section.
++- The words ask for no change and set no limit. They are a pointer, in case something had been missed.
++
++What Project Planner does with it (LR459, points (1) to (5)):
++
++- Keeps the rule already written: inside every picture made from Round 5 on, a title reads DUSK KNIGHT, and ROUGELITE, ROGUELITE or DUSK NIGHT on such a picture fails it.
++- Keeps `UI17-1` as the kit's look picture, old word and all. The old word has no way into the game: a kit part is painted with no words, every cut piece is read for letters, and every word a player reads is set by code from `game-plan/GAME-PLAN-text.md`, where the title is DUSK KNIGHT.
++- Wherever a picture painted before the name is shown to him, a caption laid by code beside it says: `Painted before the name. The word ROUGELITE on it is the old placeholder; the game's title is Dusk Knight.`
++- Has a helper read every Round 5 and Round 6 screen picture in the repo for the old word, so that the rule is MEASURED and not taken on a tool's word. What it found is in the next section.
++
++## Brandon's words of about 10:24 AM MT, Nov 30, 2026
++
++To Project Planner. His message, whole:
++
++- "You can disregard I'm sure it's fine? It was a page with a bunch of assets with purple backgrounds, and some of them showed rogue light, and Blackwood wheel" [rogue light = ROUGELITE; Blackwood wheel = Blackwood Weald, land 2]
++
++Settled by these words, read as below:
++
++- His point of about 10:10 AM MT can be disregarded.
++
++Readings (Project Planner's, not his words):
++
++- "a page with a bunch of assets with purple backgrounds" is read as a sheet of interface kit takes. Kit parts are painted on a magenta ground so that code can cut them out.
++- "disregard" is read as: nothing is to be chased for him. It is not read as a stop to Project Planner's own check, which was already running.
++
++What was found (LR459, points (6) and (7)):
++
++- MEASURED by the helper (`research/round7/reports/title_word_sweeper/REPORT.md`, read by Project Planner at 11:49 AM MT, two of its crops opened): 517 Round 5 and 527 Round 6 screen pictures were read by program, and the 100 that hold a title were opened by eye. None shows the old word.
++- One Round 7 kit take does. `Kit K13b Take 1 Raw` reads ROUGELITE in gold capitals on a title plate over the kit's magenta ground, with `Blackwood Weald` beside it. STATED by that take's record: the painter treated the call as an edit of `UI17-1` and copied its words back; the reading check failed the take, and the next take changed painter. It is not a landed picture.
++- STATED by the reference chat (its mail of 10:54 AM MT, `research/round7/lead/mail/REF-CHAT-1054-part1.md`): that failed take and one other were tiles on the sheet it sent him at 10:05 AM MT, with no fault written on them, and those are the tiles he saw. It names that as its own fault and sends the corrected sheets with its next status.
++
++What Project Planner does with it:
++
++- Chases nothing further. One line on it goes in the summary he gets at the end.
++
++## Brandon's words of about 2:15 PM MT, Nov 30, 2026
++
++To Project Planner. The first clock reading after his message was 2:17 PM MT. His message, whole:
++
++- "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict" [rogue light = roguelite]
++
++Settled by these words, read as below:
++
++- The outline on the ground that shows where an attack will land is not drawn for every enemy.
++- It is drawn for elites and bosses, and for an attack that is not just a swing in front of the enemy and goes across the map.
++- A swing in front of an enemy gets no outline. A projectile gets none.
++
++Readings (Project Planner's, not his words):
++
++- "the panels were it showing the enemy attacks the ones that have the outline on the ground" is read as the attack panels of the reference rounds (the strips, the plates and the moving preview), on which a regular enemy's close swing was drawn with a danger mark on the floor. Which panels he had open is UNKNOWN.
++- "elite and bosses" is read as a class: every elite (scheduled or named), giant, boss and lord keeps the marks its card names.
++- "attacks aren't just a swing in front of them when it actually go across the map" is read as a line between two kinds of attack by a regular enemy. One that starts at the body and reaches less than 2.0 L is a swing in front of it and gets no mark: Hook, Shield Shove, Shell Snap, Back Kick and Cut-in. One that travels 2.0 L or more along the ground keeps its mark: Ram and the Crow Sweep event. The line at 2.0 L is Project Planner's (`regular_mark_min_travel_L`, a start value), not his.
++- "and aren't projectiles either" is read as: a regular enemy's shot gets no ground mark before it is released (Single Bolt, Acid Glob, the Cantor's bolt). The shot is seen in flight.
++- "things that happen fast you can't really predict" can be read two ways: as naming attacks that need a mark because nothing else warns of them, or as saying what projectiles are. Both readings give a shot no mark. Project Planner takes the first for the attacks a body cannot show, and keeps their marks: one that lands from the air or from under the ground (Dive, Erupt), a blast wider than a close strike (Lit Fuse, the Fairy-ring Raise), and a land's own ground effect.
++- Two calls his words leave open were made by Project Planner and told to him in the reply sent just before 2:19 PM MT: the hound's pounce (Cut-in) gets no mark, and the shots of elites and bosses keep their lines. He had not answered that reply when this section was written (5:38 PM MT, Nov 30, 2026).
++- The words narrow which attacks carry a mark. They are not read as taking back his words of about 12:50 PM MT, Nov 28, on how a mark looks (a dark border, a lighter and more see-through fill inside, and movement that shows what is coming): the marks that remain are painted that way.
++- The words set no limit.
++
++What Project Planner does with it:
++
++- Rules which attacks get a ground mark, in ten points (LR467). The plan's earlier line, that the cards also mark most close swings, is replaced.
++- Changes only the paint. For a regular's close strike or shot the wind-up is the warning: the same painted wind-up, the same tell length, the same sound. Hit shape, damage, cooldown and the caps on how many attacks run at once stay as they were, so no balance number moves (LR467, points (2) and (3)).
++- Has every panel that shows a mark on one of those attacks repainted without it before he sees it again; from now on such a panel carries no ground mark and its caption says so (LR467, point (7)).
++- Keeps seven checks open until the game is played (LR467, point (9)). The first: in a crowd of thirty, is a Hook's wind-up seen before it lands.
++
++## Rulings LR333 to LR477, Nov 30, 2026, 10:12 AM to 4:57 PM MT
++
++Three of these rulings rest on words of Brandon's, each quoted whole in its own section above: LR339 on his words of about 12:24 PM MT, Nov 29 (the view size), LR459 on his two messages of the morning of Nov 30 (the title word), and LR467 on his words of about 2:15 PM MT, Nov 30 (which attacks get a ground mark). Every other point is a PROPOSAL of Project Planner's, made under his words of about 12:30 AM MT, Nov 30. His two messages of the morning were answered in the chat, the first before his second came and the second at 10:27 AM MT (`research/round7/lead/RULINGS-6.md`, TW6), and the reply sent just before 2:19 PM MT told him LR467 in brief with its two open calls. He has seen none of the rest and chose none of it, and each is his to change.
++
++What was written: 145 rulings, in `game-plan/LEAD-RULINGS.md`, `<the heading of the new section there; the lead fills this in>`, in eight groups.
++
++- LR333, with LR458, LR464 to LR466, LR471 and LR473 to LR477, where a danger mark is painted and what counts as a way out: the hit rule and every number stay, and each danger mark is painted as its card shape grown by `mark_paint_outset_L` = 0.47 L, so that the painted edge is the line the dodge and way-out checks already measure to, and a hit lands only with the rider's ground pivot at least 0.15 L inside the paint (LR333); a way out counts only with 1.16 L of floor neither painted nor solid at its tightest point, which between two damage cards is 2.1 L, and `EscapeGap` and `boss_safe_gap_L` both become 2.1 L (LR458). Every card was read again against that width, and eleven cards change: M4 Bolt Wall and W4 Muster Line in shape and nine others in a number (LR471 (14) point 2). The new setting names are `way_out_solid_L`, `way_out_clear_L`, `mark_state`, `marksman.wall.gap_lines_over`, `marksman.wall.gap_fit_min_range_L`, `warlord.muster.gap_offset_L`, `owl.feather.bank_step_deg`, `runner.caltrop.spacing_L`, `ferryman.pocket_ring_L`, `ettin.chunk.dist_L` and `hierarch.post_offset_L` (LR471 (14) point 4), with `mark_preview_dash_L`, `mark_preview_gap_L` and `mark_preview_close_s` for the dashes of a preview (LR471 (2a)). Marks that overlap are each painted whole, one over another, the one that lands soonest on top, and the wash's stacking stops at two (LR464 (4)); the Bolt's track is shown whole from the first frame of the tell, the stretch not yet lit drawn faint, and its lit stretch carries a dark surround (LR464 (1) and (7)). The reference chat has the order on how floor marks are painted from now on (LR465). No shown take carries a danger mark painted by the picture model; a picture that is not a shown take, the FX3, FX6 and FX8 tiles and the 88 screens and finished views are kept as records (LR466). LR473 to LR477 answer part 8 of the reference chat's fifth note, on the marks: a regular's wind-up is shown without the mark in the moving preview too (LR473), the collisions with LR467 (LR474), the scoring of sheet QV (LR475), the painting back (LR476) and the Bolt's dark surround as built (LR477).
++- LR334 to LR377, the screens in a run: the 44 open questions, one ruling each. Two rules serve several of them: a notice that passes on its own is drawn one at a time, never takes focus and never stops the clock; and a dimmed button that the player could expect to work carries one reason line under it.
++- LR378 to LR457, the screens outside a run: the 80 open questions, one ruling each. Three rules serve several of them: the coin pill stands at the right end of the header bar on every menu view that has a header bar; a standing banner never takes focus and stays while its condition holds; and a picture that needs a value no checked save holds keeps the nearest checked save's values and carries the tile label `Layout fixture: values not modelled`. Five of the 80 are his alone (LR382, LR413, LR443, LR453, LR455) and one is an addition of Project Planner's that he can cut (LR403 (a)); the list below holds them.
++- LR459, the title word on pictures painted before the name: the game's title is Dusk Knight, the word ROUGELITE on an older picture is the old placeholder with no way into the game, and the sections of about 10:10 AM and 10:24 AM MT above hold the rest.
++- LR460 to LR463, corrections: key names in the text file (LR460), the sorting line, by which blind readers put a strip's cut bodies in time order (LR461), the look forms (LR462), and a new entry for moment 7 of `AT93-1` (LR463).
++- LR467, which attacks get a ground mark: ruled in ten points on his words of about 2:15 PM MT, Nov 30, which the section of that time above holds whole, with how Project Planner reads them and which calls in it are Project Planner's.
++- LR468 to LR470, the interface kit, second file: the cutter's gaps 1 to 26 (LR468), the picks 1 to 54 (LR469), and the eleven questions of 4:33 AM MT with the proposals 6a to 6e (LR470). A part is passed, shown with a fault or not yet judged, and no screen is called final while it uses a part that is not passed (LR469 (42)).
++- LR472, composed screens: a prompt's title is laid for its key's widest fill, so that a prompt has one size whatever it names (LR472 (1)); and the answers to the compose tool builder's job 4 report, in nine points (LR472 (2)).
++
++The section Rulings LR231 to LR332 above lists three points as still being worked at 3:30 AM MT. The 124 questions are ruled (LR334 to LR457). Where the rider's hurt area sits (LR324) is closed by LR333. The composing of every screen and state, and the second pass on the Round 6 pictures still at fault, go on.
++
+ ## Open, for Brandon
+ 
+-Brought up to date on Nov 30, 2026, at 3:30 AM MT, after rulings LR231 to LR332 (the section above). Before that it was brought up to date earlier that night, after the reference chat's report on Round 6, rulings LR222 to LR230 and his words of about 12:30 AM MT, and before that it was brought up to date on Nov 29, 2026, after his four messages of that day and after rulings LR95 to LR221 were written, and at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
++Brought up to date on Nov 30, 2026, at 6:04 PM MT, after his messages of about 10:10 AM, 10:24 AM and 2:15 PM MT that day and rulings LR333 to LR477 (the sections above). Before that it was brought up to date on Nov 30, 2026, at 3:30 AM MT, after rulings LR231 to LR332. Before that it was brought up to date earlier that night, after the reference chat's report on Round 6, rulings LR222 to LR230 and his words of about 12:30 AM MT, and before that it was brought up to date on Nov 29, 2026, after his four messages of that day and after rulings LR95 to LR221 were written, and at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
+ 
+ What only he can decide. Under his words of about 12:30 AM MT, Nov 30, a point on this list that the reference work needs is decided by Project Planner on its best recommendation, written as a ruling and shown to him; the line then says so. It stays his to change:
+ 
+@@ -671,19 +766,23 @@
+ - The ground view: flat or tilted. The plan's numbers and both mark tools are flat to the screen, and so are Vampire Survivors and Survivor.io (MEASURED on store screenshots, Nov 30, 2026; LR230). The land paintings LA1 to LA8 and the first run screens show the paving tilted, and of those screens he said at about 12:50 PM MT, Nov 28: "The first views look really good". The working rule of Project Planner is flat (LR230). He has never been shown the two side by side: the reference chat makes one pair, the same moment of a run flat and tilted. Project Planner decides with the pair open (his words of about 12:30 AM MT, Nov 30), and he is shown the pair.
+ - The White Hart's picture: the first take `MO15-1` or the second take `MO16-1`. Both meet the six mutation places as now worded, and the second take's outline score is a tie with its line (LR225). Decided by Project Planner with both open, under his words of about 12:30 AM MT, Nov 30: the first take, `MO15-1`, is the working picture (LR233). He is shown both, and it is his to change.
+ - The typeface. The lettering on the painted kit `UI17-1` was made by the picture generator; the game needs real font files. A helper measured the painted lettering and set four pairs of open-licence faces beside it (`research/round7/reports/typeface_judge/notes.md`). PROPOSAL of Project Planner: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text; runner-up Noto Serif Bold with Noto Sans. He has not seen the boards. Decided by Project Planner as a working pick, under his words of about 12:30 AM MT, Nov 30: Vollkorn with Noto Sans (LR232). The boards go to him, and it is his to change.
+-- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change. Eight of them changed on Nov 29 (LR110; the list is under What the sentence approved, above).
++- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change. Eight of them changed on Nov 29 (LR110; the list is under What the sentence approved, above). The mutation names stay as their keys have them until he confirms them; a name is text by code (LR443).
+ - The moving preview of the chest opening and the evolution. Asked at about 2:30 PM MT, Nov 28, together with the danger marks; not answered. The moving preview of attacks is in the next list.
+ - Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): rename it to `Dusk-Knight`. That file lists it apart from the nine, as needing his word, so it still waits for his word.
+ - The reference chat's title, which is his to change. It read Rouge lite Game (Planning) at 9:08 PM MT, Nov 28 (MEASURED), and that chat's file names and page follow it.
+-- The title's lettering. Round 4's main menu (`UI10`) still carries the placeholder word on all four tiles (MEASURED; `game-plan/SCREENS-menus.md`). Round 5 drew the title with DUSK KNIGHT on sheet `UI32`. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page. He has not spoken on it.
+-- The app icon's export. The icon is his pick, in his words of about 2:33 PM MT, Nov 28: "UI9-4 is my pick for the icon". PROPOSAL of Project Planner's (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners. He has not seen that edit.
++- The title's lettering. Round 4's main menu (`UI10`) still carries the placeholder word on all four tiles (MEASURED; `game-plan/SCREENS-menus.md`). Round 5 drew the title with DUSK KNIGHT on sheet `UI32`. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page. He has not spoken on it. The lettering stays his to choose, and no kit part carries the title (LR459 (4)). The composed Title has a reserved box for it: until he picks the lettering the box holds `menu.title.logo` set by code in the display face, the tile says `Title lettering: stand-in set by code`, and nothing is painted for it (LR378).
++- The app icon's export. The icon is his pick, in his words of about 2:33 PM MT, Nov 28: "UI9-4 is my pick for the icon". PROPOSAL of Project Planner's (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners. He has not seen that edit. The app icon is still his to look at, `UI55-1` beside `UI9-4`; the emblem pressed into the crest of every panel is the main shape of the app icon, laid by code as one file, and it follows his pick (LR468 (7)).
+ - Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM MT, Nov 27). PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the four named starters stay through the first play review.
+ - Whether the knight is the only playable character.
+ - Whether the game has shrines the rider can use. The plan has shrines only as scenery (the moss shrine of the Blackwood Weald, sheet `PR2`; the medium solid props of `game-plan/BALANCE-feel.md`). No line says what a shrine does, so the word was struck from the guide arrows, which point to chests and elites (LR247 (4), with the pointer on LR83). Not asked before.
+ - Things decided for him on Nov 30 that wait for his look (each a PROPOSAL of Project Planner's, LR231 to LR332): one coded outline pair on every body and the rider (LR323); the bodies sent back or made by code (LR248 to LR267); the selected tab painted without rivets and the Codex's three tabs at 13 pt (LR332); the Store's tabs as a block of always-visible tabs on the upright phone (LR244, LR332).
++- Things decided for him on Nov 30 that wait for his look (each a PROPOSAL of Project Planner's, LR333 to LR477): where a danger mark is painted, each mark as its card shape grown by `mark_paint_outset_L` = 0.47 L (LR333); marks that overlap each painted whole, the one that lands soonest on top (LR464 (4)); the Bolt's track shown whole from the first frame of the tell, its lit stretch with a dark surround and the stretch not yet lit drawn faint, at `bolt_track_ghost_strength` 0.50 and on LA5 0.65 (LR464 (1), (7) and (9)); a way out 2.1 L wide between two damage cards (LR458), and the cards changed for it, M4 Bolt Wall and W4 Muster Line in shape and nine others in a number (LR471); the two calls his words of about 2:15 PM MT, Nov 30 left open, that the hound's pounce (Cut-in) gets no mark and that the shots of elites and bosses keep their lines, told to him in the reply sent just before 2:19 PM MT, Nov 30, and not answered when the section of about 2:15 PM MT above was written, at 5:38 PM MT (LR467 (4)); on FALLEN, the field frozen under a crimson-dark vignette at the screen's edges only (LR369); the knight marker on the World Map, drawn as the crimson rider of `UI12-2` (LR412); and the answers to the 124 questions about what a screen shows, as a whole (LR334 to LR457). Three pictures made for his look are in `research/round7/lead/g23/for_brandon/`: `brandon_honest_paint.jpg` (where the rider is hurt), `brandon_overlap_paint.jpg` (when attacks overlap) and `brandon_bolt_line.jpg` (the Bolt's line). He has not been sent them yet; they go to him with the summary.
+ - The mounts, two older points. To confirm: that "MO1" means the horse. And whether a lord's mount can also be bought (open since Nov 27); the working pick is that mounts are earned from lords and not sold.
+ - Whether a mount shows every mutation line it has, or at most three. The working pick is every line. His words of about 12:50 PM MT, Nov 28: "mutations will stack". Round 4 drew the stacked horse on sheet `MU8`, and of that round he said at about 5:20 PM MT: "All the new effects, mutations look great to me!". He was not asked the question in so many words.
+-- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18). They are his to give; until he does, the ending stays as drawn in Round 5 (the title `DUSK KNIGHT` over the knight at dawn, the button `CONTINUE`, no prose) and the credits stay the title `CREDITS` over an empty panel with `BACK` and `WORLD MAP`; no round draws either again for its words (LR103).
++- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18). They are his to give; until he does, the ending stays as drawn in Round 5 (the title `DUSK KNIGHT` over the knight at dawn, the button `CONTINUE`, no prose) and the credits stay the title `CREDITS` over an empty panel with `BACK` and `WORLD MAP`; no round draws either again for its words (LR103). Ruled again on Nov 30 for the composed screens: the ending's words are his, and until then the Ending holds `DUSK KNIGHT`, the painting and `CONTINUE`, no prose (LR453); the names in the credits are his, and until then the Credits hold the title over an empty panel, with Back as the arrow box (LR455); `WORLD MAP` shows only in the campaign's finale, and a later viewing of the Credits shows Back alone (LR456).
++- The NEW mark and the equipped rider in the title art. Both stay proposals of record, and both are drawn as the plan has them so that he can judge them on the composed Main (LR382). The mark itself stays his to pass (LR430).
++- The emblems on the eight lord flags of the World Map. They are working emblems, a PROPOSAL of Project Planner's (`game-plan/SCREENS-menus.md`, the row World map, realm), and the eight are drawn until he answers (LR413).
++- The controller list in Remap, an addition of Project Planner's that he can cut (LR403 (a)). When a controller is attached, the Remap view holds a second list for it, under two tabs `Keyboard` and `Controller`. It is shown to him as an addition, and no layout depends on it: without it the view has no tabs.
+ 
+ Not asked again: the nine mounts are looks only, with the same stats. His words of about 4:43 PM MT, Nov 27: "I was suggesting six different animals by a lot beating the Lords all have the same stats purely cosmetic." [by a lot beating = unlocked by beating]. `research/round6/ROUND5-DECISIONS.md` lists this under Still open from before and does not reopen it.
+ 
+@@ -692,13 +791,17 @@
+ - The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). The second take is drawn (`MO16-1`); which of the two is the picture is open, in the list above (LR225). Round 5 drew six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox.
+ - The main menu layout: B, `UI33` (LR123 to LR125). Layout A stays on file as a comparison only.
+ - The Store layout: B, `UI40` (LR118 to LR122). His words of about 5:20 PM MT, Nov 28, read as a lean: "For the store, I might prefer a layout B".
+-- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164).
++- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164). Which attacks carry a mark is settled by his words of about 2:15 PM MT, Nov 30 (LR467), and where and how a mark is painted is ruled again in LR333 and LR464, each a PROPOSAL of Project Planner's that waits for his look.
+ - The moving preview of attacks: Round 6 makes a moving preview of the four `AT1` pilot strips, and then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221).
+ 
+ Settled by his words of about 12:24 PM MT, Nov 29:
+ 
+ - The view size of the Round 5 run screens: Recommended, `view_area_L2` 324, the size every number in the plan is written for. The three sizes are side by side on sheet `UI50`. On the three HUDs drawn before Round 5 the knight is about 2.7, 2.7 and 2.5 times wider on the screen than this view makes him (MEASURED from the pictures; `game-plan/BALANCE-feel.md`, section 1).
+ 
++Settled by his words of about 2:15 PM MT, Nov 30:
++
++- Which attacks show an outline on the ground. Not every enemy's: elites and bosses do, and so does an attack that is not just a swing in front of the enemy and goes across the map. A swing in front of an enemy gets none, and a projectile gets none. How Project Planner reads this, and the calls in it that are Project Planner's and not his, are in the section of that time above and in LR467.
++
+ Settings he judges at the play review, not questions asked now (his answer of about 6:23 PM MT, Nov 27):
+ 
+ - How many weapons and relics a rider can carry at once. He was torn between 6 and 4, and 6 and 6. The plan starts at 6 and 6.
+@@ -723,4 +826,4 @@
+ 
+ ## Not decided here
+ 
+-Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his. It holds on Nov 30, 2026: his words of about 12:30 AM MT state none, and nothing in rulings LR222 to LR332 is a limit of his.
++Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his. It holds on Nov 30, 2026: his words of about 12:30 AM MT state none, and nothing in rulings LR222 to LR332 is a limit of his. It holds after his messages of Nov 30, 2026, of about 10:10 AM, 10:24 AM and 2:15 PM MT: they state none, and nothing in rulings LR333 to LR477 is a limit of his.
+diff -ru /tmp/plan_record_integrator/base/README.md /tmp/plan_record_integrator/work/README.md
+--- /tmp/plan_record_integrator/base/README.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/plan_record_integrator/work/README.md	2026-12-01 01:24:18.650636021 +0000
+@@ -4,13 +4,14 @@
+ 
+ Older names still on files here: Rouge lite Game and Rougelite-Game, the two titles the reference chat has had, on that chat's files; and Top-Down Roguelike, the working title before the pick, on Project Planner's earlier files. `PLAN.md`, under Name, says where each stands. The repo itself is still named Top-Down-Rouge-Like-Game.
+ 
+-Stage: (Planning). Five reference rounds are done, and the game is still at the reference stage: no build kit is written, no build chat is started, and no part of the game is built yet.
++Stage: (Planning). Five reference rounds are done and the sixth, Round 6, was run; a second pass on its pictures still at fault follows. The game is still at the reference stage: no build kit is written, no build chat is started, and no part of the game is built yet.
+ 
+ - Round 4 ended with 143 of 143 tiles on 35 sheets (STATED by its README).
+ - The plan for the game was written on Nov 28, 2026, between about 5:20 and 9:11 PM MT, and is in `game-plan/`. It is Project Planner's recommendation.
+ - Round 5, which drew the plan (`prompts/07-round-5-the-plan-drawn.md`), is closed: 811 of 811 tiles on 216 sheets, 2,545 of 2,545 pictures (STATED by its README), drafts only.
+-- On Nov 29, 2026, Brandon asked Project Planner for its recommendations on the decisions Round 5 left. Project Planner wrote nine (`research/round6/ROUND5-DECISIONS.md`), and at about 3:48 PM MT he approved them as a whole. His words are in `PLAN.md`. He chose no detail: every detail is a PROPOSAL of Project Planner's, in rulings LR95 to LR221 of `game-plan/LEAD-RULINGS.md`. The rulings now run LR1 to LR221.
+-- Round 6, the fixes, is written: section 11 of `references/SHEETS-PLAN.md`, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json` (842 entries; 185 sheets, 513 tiles, 607 pictures). Its prompt is `prompts/08-round-6-the-fixes.md`.
++- On Nov 29, 2026, Brandon asked Project Planner for its recommendations on the decisions Round 5 left. Project Planner wrote nine (`research/round6/ROUND5-DECISIONS.md`), and at about 3:48 PM MT he approved them as a whole. His words are in `PLAN.md`. He chose no detail: every detail is a PROPOSAL of Project Planner's, in rulings LR95 to LR221 of `game-plan/LEAD-RULINGS.md`. The rulings now run LR1 to LR477: LR222 to LR332, of Nov 30, 2026, up to 3:25 AM MT, are on the Round 6 run, the second pass and the interface kit, and LR333 to LR477, of the same day, 10:12 AM to 4:57 PM MT, are on the danger marks, the way out, the open questions of the screens, the title word and the kit. They are PROPOSALS of Project Planner's that Brandon has not seen, but for three that rest on words of his (`PLAN.md`, under Rulings LR333 to LR477).
++- Round 6, the fixes, is written: section 11 of `references/SHEETS-PLAN.md`, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json` (842 entries; 185 sheets, 513 tiles, 607 pictures). Its prompt is `prompts/08-round-6-the-fixes.md`. It was run: at the reference chat's tenth landing (12:25 AM MT, Nov 30, 2026) all 842 entries had landed (STATED, its commit messages), and 1,129 pictures are shown, 932 as passes and 197 with a fault written on them (MEASURED by Project Planner). A second pass on the pictures still at fault follows (`PLAN.md`, under The reference chat's report on Round 6).
++- A seventh round of work (`research/round7/`) is under way. It goes without the picture generator where that cannot hold a size or a word: every screen is composed by code from painted blank parts, painted art and words set in a real typeface (LR231). Brandon's words of Nov 30, 2026 are whole in `PLAN.md`, and what was decided for him that day waits for his look (`PLAN.md`, under Open, for Brandon).
+ 
+ ## Read in this order
+ 
+@@ -26,12 +27,13 @@
+ |---|---|
+ | `references/drafts/` | Every reference round, one folder per round. Read only once pushed |
+ | `references/approved/` | Only pictures Brandon has approved as final references. A pick that narrows a round is not that. Empty until he says which |
+-| `game-plan/` | The plan for the game, written Nov 28, 2026, and brought up to date on Nov 29, 2026, after Round 5: rules, numbers, enemies and their attacks, bosses, lords, screens, words, settings, and a balance model with its check scripts. `game-plan/README.md` is the way in |
++| `game-plan/` | The plan for the game, written Nov 28, 2026, and brought up to date on Nov 29, 2026, after Round 5 and on Nov 30, 2026, after rulings LR222 to LR477: rules, numbers, enemies and their attacks, bosses, lords, screens, words, settings, and a balance model with its check scripts. `game-plan/README.md` is the way in |
+ | `research/` | Planning research |
+ | `prompts/` | The prompts and notes written for this project's chats, kept for the record |
+ | `research/open-items/` | The list of everything still to figure out (`OPEN-ITEMS.md`), with the three audit lists it was assembled from |
+ | `research/round5/` | How the game plan was checked: the reviewers' reports, their scripts, the decision on what Round 5 draws, and the briefs the helpers were given. Kept for the record |
+ | `research/round6/` | How Round 5 was judged and Round 6 written: the nine recommendations (`ROUND5-DECISIONS.md`), the reviewers' reports behind rulings LR95 to LR221, the proofs and the tools. Its `README.md` is the way in. Kept for the record |
++| `research/round7/` | How the Round 6 run was judged and the rulings from LR222 on were made: Project Planner's ruling files (`lead/`), the helpers' reports behind the rulings (`reports/`), and the compose tool with the lists of every screen and state (`compose/`, `compose/list/`). The work goes on |
+ | `research/names/` | The name check of Nov 28, 2026 (`NAME-CHECK.md`), made before Brandon picked the name: Dusk Knight and other names against stores, trademark registers and web addresses, with the three reviewers' notes. Not a legal clearance |
+ 
+ The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once Brandon has approved the references and settled what `PLAN.md` lists, under Open, for Brandon, as needed before the build kit is written.
+diff -ru /tmp/plan_record_integrator/base/game-plan/GAME-PLAN-systems.md /tmp/plan_record_integrator/work/game-plan/GAME-PLAN-systems.md
+--- /tmp/plan_record_integrator/base/game-plan/GAME-PLAN-systems.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/plan_record_integrator/work/game-plan/GAME-PLAN-systems.md	2026-12-01 01:24:18.650636021 +0000
+@@ -613,6 +613,8 @@
+ 
+ Brought up to date on Nov 29, 2026, after Round 5. HIS (Nov 29, about 3:48 PM MT, after reading Project Planner's nine recommendations on Round 5, `research/round6/ROUND5-DECISIONS.md`): "Looks great to me! Let's get to work on this". That sentence approved the nine as a whole. He chose no detail of them. Every detail is a PROPOSAL of Project Planner's (LR95 to LR221) and his to change. The nine are listed in `PLAN.md`, under What the sentence approved.
+ 
++Brought up to date on Nov 30, 2026, after rulings LR222 to LR477. HIS (Nov 30, about 12:30 AM MT, to Project Planner): "Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let’s go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality." [rogue light = roguelite] and "Keep working until this project is finished!". So while he sleeps Project Planner keeps working with the reference chat, and a decision that comes up is made on Project Planner's best recommendation, thought through, by what gives the player the most fun, the best experience and the highest quality; rulings made under these words start at LR231, and each is a PROPOSAL of Project Planner's and his to change. HIS (Nov 30, about 2:15 PM MT, to Project Planner): "Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict" [rogue light = roguelite]. So the outline on the ground that shows where an attack will land is not drawn for every enemy: it is drawn for elites and bosses, and for an attack that is not just a swing in front of the enemy and goes across the map, and a swing in front of an enemy and a projectile get none (LR467). His words of Nov 30 are whole in `PLAN.md`, under the four headings of that date.
++
+ What only he can decide:
+ 
+ - Round 6, once he has seen it.
+@@ -621,20 +623,36 @@
+ - A moving preview of the chest opening and the evolution.
+ - The repo rename. PROPOSAL: `Dusk-Knight`. It waits for his word.
+ - The reference chat's title.
+-- The title lettering (`UI32`). PROPOSAL: the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page.
+-- The export of the app icon. HIS (Nov 28, about 2:33 PM MT): "UI9-4 is my pick for the icon". PROPOSAL (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners.
+-- The ending's words and the names in the credits (LR103).
++- The title lettering (`UI32`). PROPOSAL: the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page. It stays his to choose, and no kit part carries the title (LR459 (4)); until he picks the lettering, the composed Title holds `menu.title.logo` set by code in a reserved box (LR378).
++- The export of the app icon. HIS (Nov 28, about 2:33 PM MT): "UI9-4 is my pick for the icon". PROPOSAL (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners. The emblem pressed into the crest of every panel is the main shape of the app icon, one file that follows his pick (LR468 (7)).
++- The ending's words and the names in the credits (LR103). Until he gives them, the Ending holds `DUSK KNIGHT`, the painting and `CONTINUE`, no prose (LR453), and the Credits hold the title over an empty panel (LR455).
++- The ground view: flat or tilted. Working rule: flat (LR230). He has never been shown the two side by side; the reference chat makes one pair, and he is shown it.
++- The White Hart's picture: the first take `MO15-1` or the second take `MO16-1` (LR225). Working picture: the first take, `MO15-1` (LR233). He is shown both.
++- The typeface. PROPOSAL: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text (LR232). He has not seen the boards; they go to him.
++- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages (LR110). The mutation names stay as their keys have them until he confirms them (LR443).
++- Whether the game has shrines the rider can use. The plan has shrines only as scenery, and the word was struck from the guide arrows (LR247 (4)).
++- Things decided for him on Nov 30 that wait for his look, LR231 to LR332. PROPOSAL: one coded outline pair on every body and the rider (LR323); the bodies sent back or made by code (LR248 to LR267); the selected tab painted without rivets and the Codex's three tabs at 13 pt (LR332); the Store's tabs as a block of always-visible tabs on the upright phone (LR244, LR332).
++- Things decided for him on Nov 30 that wait for his look, LR333 to LR477. PROPOSAL: where a danger mark is painted (LR333); how marks are painted where they overlap (LR464 (4)); the Bolt's track (LR464 (1), (7) and (9)); the way-out width of 2.1 L (LR458) and the cards changed for it (LR471); the two calls of LR467 (4), told to him just before 2:19 PM MT, Nov 30; the vignette on FALLEN (LR369); the knight marker on the World Map (LR412); the answers to the 124 questions about what a screen shows (LR334 to LR457). Three pictures made for his look are in `research/round7/lead/g23/for_brandon/`; he has not been sent them yet.
++- The mounts, two older points: to confirm that `MO1` means the horse, and whether a lord's mount can also be bought. Working pick: earned from lords, not sold (D32).
++- Whether a mount shows every mutation line it has, or at most three. Working pick: every line (D30).
++- The NEW mark and the equipped rider in the title art. Both are drawn as the plan has them so that he can judge them on the composed Main (LR382); the mark itself stays his to pass (LR430).
++- The emblems on the eight lord flags of the World Map. The eight working emblems are drawn until he answers (LR413).
++- The controller list in Remap. PROPOSAL: a second list for a controller, under two tabs `Keyboard` and `Controller`; an addition he can cut, and no layout depends on it (LR403 (a)).
+ 
+ Settled by his own words on Nov 29:
+ 
+ - The size of the play view. HIS (Nov 29, about 12:24 PM MT, in the reference chat): "Pick the Recommended view size for the Round 5 run screens". Recommended is the middle of the three sizes drawn side by side in Round 5 (`SCREENS-run.md`, Screen 26; `BALANCE-feel.md`, section 1): `view_area_L2` 324. Every number in the plan is written for it.
+ 
++Settled by his own words on Nov 30:
++
++- Which attacks show an outline on the ground (his words of about 2:15 PM MT, Nov 30, in the paragraph above that begins Brought up to date on Nov 30, 2026). Not every enemy's: elites and bosses do, and so does an attack that is not just a swing in front of the enemy and goes across the map. A swing in front of an enemy gets none, and a projectile gets none. How Project Planner reads this, and the calls in it that are Project Planner's and not his, are in `PLAN.md`, under Brandon's words of about 2:15 PM MT, Nov 30, 2026, and in LR467.
++
+ No longer open choices. Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change:
+ 
+-- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117).
++- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). The second take is drawn (`MO16-1`); the working picture is the first take (LR233), and which of the two is the picture is his to pick (LR225 (3)).
+ - The main menu layout: B, `UI33` (LR123 to LR125).
+ - The Store layout: B, `UI40` (LR118 to LR122).
+-- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164, after LR17).
++- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164, after LR17). Which attacks carry a mark is settled by his words of about 2:15 PM MT, Nov 30 (LR467), and where and how a mark is painted is ruled again in LR333 and LR464, each a PROPOSAL of Project Planner's that waits for his look.
+ - The moving preview of attacks: the four `AT1` pilot strips, then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221; `ENEMIES-animation.md`).
+ - Eight working names (LR110).
+ 
+@@ -667,8 +685,18 @@
+ - The working names of lands 7 and 8: Gloaming Glade and Highdawn Terrace (Dawnreach Terrace until Nov 29, 2026; LR110).
+ - Which lord gives which mount (section 8).
+ - English only in the browser build (LR36).
+-- White Hart as Land 7's mount and working name, low risk and not cleared (LR72, LR111; MO15-1 until its second take passes).
++- White Hart as Land 7's mount and working name, low risk and not cleared (LR72, LR111); the working picture is the first take, `MO15-1` (LR233).
+ - Every mutation line shown at once, not at most three (D30).
++- The ground flat to the screen: everything that lies on the ground is drawn at its true shape, and the tilt of the land paintings is not the game's (LR230).
++- The typeface: Vollkorn Bold for titles, button labels, names and numerals, and Noto Sans for small text and help lines (LR232).
++- Every screen picture made by the compose tool from painted blank kit parts, painted art and words set in the typeface; the generator never paints a whole screen, a word or a size (LR231).
++- One coded outline pair on every enemy, giant, boss, lord and the rider, on every land: the dark edge `#141516`, 0.0207 L wide, and the ivory companion `#E7E6E1`, 0.0104 L, just inward (LR323).
++- Each danger mark painted as its card's shape grown by `mark_paint_outset_L`, 0.47 L; the hit rule and every number stay, and a hit lands only with the rider's ground pivot at least 0.15 L inside the paint (LR333).
++- A way out counted only with 1.16 L of floor neither painted nor solid at its tightest point; between two damage cards that is 2.1 L, and `EscapeGap` and `boss_safe_gap_L` are both 2.1 L (LR458, LR471).
++- Marks that overlap each painted whole, one over another, the one that lands soonest on top, with the wash's stacking stopped at two (LR464 (4)).
++- The Bolt's track shown whole from the first frame of the tell, the stretch not yet lit drawn faint (LR464 (1)).
++- No ground mark on a regular enemy's close strike or on a regular enemy's shot; the wind-up is the warning (LR467 (1) and (2)). That a swing in front of an enemy and a projectile get none is his word (above). Which attacks count as a close strike is Project Planner's reading, and so is its line at 2.0 L, `regular_mark_min_travel_L` (LR467 (1)).
++- The wallet in the Outfitter's header; nothing is bought there (LR425, which amends LR127).
+ 
+ Run length and slot counts are settings he judges at the play review, not questions asked now (LR37).
+ 
+diff -ru /tmp/plan_record_integrator/base/game-plan/README.md /tmp/plan_record_integrator/work/game-plan/README.md
+--- /tmp/plan_record_integrator/base/game-plan/README.md	2026-12-01 01:02:36.000000000 +0000
++++ /tmp/plan_record_integrator/work/game-plan/README.md	2026-12-01 01:24:18.650636021 +0000
+@@ -6,6 +6,8 @@
+ 
+ Brought up to date on Nov 29, 2026, after Round 5 was drawn. Brandon read Project Planner's nine recommendations on Round 5 (`research/round6/ROUND5-DECISIONS.md`) and answered at about 3:48 PM MT, Nov 29, 2026: "Looks great to me! Let's get to work on this". That sentence approved the nine as a whole. He chose no detail of them. Every detail is a PROPOSAL of Project Planner's, in lead rulings LR95 to LR221, and his to change. His words of Nov 29 are whole in `PLAN.md`, under the four headings of that date.
+ 
++Brought up to date on Nov 30, 2026. Round 6 was run, and the reference chat reported on it (`PLAN.md`, under The reference chat's report on Round 6, Nov 29, 2026, 11:50 PM MT): at its tenth landing, at 12:25 AM MT, Nov 30, all 842 entries had landed (STATED, its commit messages), and 1,129 pictures are shown, 932 as passes and 197 with a fault written on them (MEASURED by Project Planner); a second pass on the pictures still at fault follows. Rulings LR222 to LR230 were written in the night, before Brandon's words of about 12:30 AM MT, Nov 30, 2026; LR231 to LR332 were made in the night under those words, and LR333 to LR477 in the day under them. Three of the day's rest on words of his: LR339 on his words of about 12:24 PM MT, Nov 29 (the view size), LR459 on his two messages of the morning of Nov 30 (the title word), and LR467 on his words of about 2:15 PM MT, Nov 30 (which attacks get a ground mark). All the others are PROPOSALS of Project Planner's: he has seen none of them and chose none, and each is his to change. His words of Nov 30 are whole in `PLAN.md`, under the four headings of that date.
++
+ Whose it is. Everything in this folder is Project Planner's recommendation unless a line gives Brandon's own words in quotation marks with the date. What he has read and approved as a whole is the nine recommendations named above; whether he has read the files of this folder is UNKNOWN. Nothing here is a limit, a budget or a deadline of his, and anything he says overrides it. No part of the game is built, no build kit is written and no build chat is started.
+ 
+ Labels: STATED (a source or a named file says so), MEASURED (counted or computed by a script, or read off a picture), UNKNOWN (not known), PROPOSAL (Project Planner's). MEASURED never means measured by play: nothing has been played.
+@@ -49,7 +51,7 @@
+ | The phone's boss bar | It uses all the open space to the right of the weapon slots (lead ruling LR11) | `ENEMIES-bosses.md`, under What the HUD shows; `SCREENS-run.md`, Screen 3 |
+ | LA7 and LA8, with new enemies and bosses | Both lands are in, with a full roster, elites, giants, bosses and a lord each. Working names: Gloaming Glade and Highdawn Terrace | `ENEMIES-rosters.md`, `ENEMIES-elites.md`, `boss-cards/LA7-gloaming-glade.md`, `boss-cards/LA8-dawnreach-terrace.md`, `ENEMIES-lords.md` |
+ | Rename the mutations | Eighteen new names, by what each effect is and where it shows on the animal | `GAME-PLAN-systems.md`, section 7 |
+-| What the enemy attacks look like, and the animation side | Every attack is a card: its warning, its strike and its recovery as key poses, with times, reach, danger mark and sound. How a card and its strip become a moving attack is written since Nov 29 | `ENEMIES-behaviours.md`, `ENEMIES-elites.md`, `ENEMIES-bosses.md`, `boss-cards/`, `ENEMIES-lords.md`, `ENEMIES-animation.md` |
++| What the enemy attacks look like, and the animation side | Every attack is a card: its warning, its strike and its recovery as key poses, with times, reach, danger mark and sound; a regular enemy's close strike and its shot have no ground mark (LR467). How a card and its strip become a moving attack is written since Nov 29 | `ENEMIES-behaviours.md`, `ENEMIES-elites.md`, `ENEMIES-bosses.md`, `boss-cards/`, `ENEMIES-lords.md`, `ENEMIES-animation.md` |
+ | Balance, difficulty and how the game scales | Named settings with start values, and a model that plays all 80 levels | `BALANCE.md`, sections 1, 5, 9 and 10; `model/` |
+ | How enemies progress | What each land adds, what changes from level to level, and the harder versions later in a land | `ENEMIES-behaviours.md`, under How enemies progress and What changes from one land to the next |
+ | The world map, idea A with fog; the Store, leaning to layout B; kit UI17-1; the drake MO14-2 | Carried into every screen that shows them | `SCREENS-menus.md`, `SCREENS-run.md` |
+@@ -76,7 +78,7 @@
+ | `ENEMIES-animation.md` | How an attack strip becomes a moving attack: which parts move, how the card's times place the key poses, and what the moving preview must show. Added Nov 29, 2026 |
+ | `SCREENS-run.md` | Every screen seen during a run, checked against the plan, with the list to draw again |
+ | `SCREENS-menus.md` | Every screen outside a run, the same way |
+-| `LEAD-RULINGS.md` | Project Planner's rulings, LR1 to LR221, made where two files disagreed or a file left a gap. LR1 to LR94 are of Nov 28, 2026. LR95 to LR221, of Nov 29, 2026, carry out the nine recommendations on Round 5. A ruling wins over a file. They are Project Planner's decisions, not Brandon's |
++| `LEAD-RULINGS.md` | Project Planner's rulings, LR1 to LR477, made where two files disagreed or a file left a gap. LR1 to LR94 are of Nov 28, 2026. LR95 to LR221, of Nov 29, 2026, carry out the nine recommendations on Round 5. LR222 to LR332, of Nov 30, 2026, up to 3:25 AM MT, are on the Round 6 run (to LR230) and on the second pass and the kit (from LR231). LR333 to LR477, of Nov 30, 2026, 10:12 AM to 4:57 PM MT, are on where a danger mark is painted and which attacks get one, what counts as a way out, the 124 open questions of the screens, the title word and the interface kit. A ruling wins over a file. They are Project Planner's decisions, not Brandon's; LR339, LR459 and LR467 rest on words of his, which `PLAN.md` holds whole |
+ | `SPINE.md`, `BOSS-CARD-FORMAT.md`, `LEAD-NOTES-ROUND2.md` | What the helpers worked from, kept for the record. Where they differ from a ruling or a plan file, the ruling or the file is right |
+ | `model/` | The balance model, six check scripts and what each printed |
+ 
+@@ -88,6 +90,8 @@
+ - `references/SHEETS-PLAN.md`, section 11, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json`: Round 6, the fixes. It holds what goes back to be drawn again, edited, added to a strip or made by code: 185 sheets, 513 tiles, 607 pictures, from 842 entries.
+ - `prompts/08-round-6-the-fixes.md`: the prompt for that round.
+ - `research/round6/`: the nine recommendations on Round 5 (`ROUND5-DECISIONS.md`), the reviewers' reports behind LR95 to LR221, the proofs and the tools.
++- `research/round7/`: the work of Nov 30, 2026: Project Planner's ruling files under `lead/`, the helpers' reports under `reports/`, and the lists of every screen and state under `compose/list/`.
++- The check of text fit of record: from Nov 30, 2026 it is `dk/tests/check_text_real.py` of the compose tool (LR331 (6)), which sets every string in the real typeface and measures it. The old `model/check_text.py` counts characters; it stays as the record.
+ 
+ Reading the files:
+ 
+@@ -104,14 +108,24 @@
+ - Round 6, once he has seen it. Every detail of it is Project Planner's and his to change.
+ - Whether the knight is the only playable character.
+ - Whether there is a fifth starting weapon.
+-- Whether the repo is renamed (Project Planner proposes `Dusk-Knight`), the reference chat's title and the title lettering (`UI32`).
+-- The ending's words and the names in the credits (LR103).
++- Whether the repo is renamed (Project Planner proposes `Dusk-Knight`), the reference chat's title and the title lettering (`UI32`). Until he picks the lettering, the composed Title holds `menu.title.logo` set by code in a reserved box, and no kit part carries the title (LR378, LR459 (4)).
++- The ending's words and the names in the credits (LR103, LR453, LR455).
+ - A moving preview of the chest opening and the evolution: in or out.
++- The ground view, flat or tilted; the working rule is flat (LR230).
++- The White Hart's picture, `MO15-1` or `MO16-1`; the working picture is `MO15-1` (LR225, LR233).
++- The typeface; the working pick is Vollkorn with Noto Sans (LR232).
++- The working names of the two new lands, their lords, enemies and bosses, and of the eighteen mutation stages (LR110, LR443).
++- The export of the app icon (LR159), and with it the crest's emblem, which follows his pick (LR468 (7)).
++- Whether the game has shrines the rider can use (LR247 (4)).
++- The mounts: that `MO1` means the horse, whether a lord's mount can also be bought, and whether a mount shows every mutation line it has or at most three.
++- The NEW mark and the equipped rider in the title art (LR382, LR430), the emblems on the eight lord flags of the World Map (LR413), and the controller list in Remap, an addition of Project Planner's that he can cut (LR403 (a)).
++- What was decided for him on Nov 30 and waits for his look: rulings LR231 to LR332 and LR333 to LR477, each a PROPOSAL of Project Planner's. `PLAN.md` names the points and the three pictures made for his look.
+ 
+ No longer on that list:
+ 
+ - The size of the play view. His words of about 12:24 PM MT, Nov 29, 2026, in the reference chat: "Pick the Recommended view size for the Round 5 run screens". Recommended is `view_area_L2` 324, the size every number in the plan is written for.
+-- The ninth mount (the White Hart, LR111 to LR117), the main menu layout (B, `UI33`, LR123 to LR125), the Store layout (B, `UI40`, LR118 to LR122), the danger marks (shapes kept, paint changed, two cues split, LR160 to LR164) and the moving preview of attacks (LR95 to LR97, LR165 to LR169 and LR210 to LR221). Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change.
++- Which attacks show an outline on the ground. His words of about 2:15 PM MT, Nov 30, 2026, are whole in `PLAN.md`. Not every enemy's: elites and bosses do, and so does an attack that is not just a swing in front of the enemy and goes across the map. A swing in front of an enemy gets none, and a projectile gets none. How Project Planner reads this is in LR467.
++- The ninth mount (the White Hart, LR111 to LR117), the main menu layout (B, `UI33`, LR123 to LR125), the Store layout (B, `UI40`, LR118 to LR122), the danger marks (shapes kept, paint changed, two cues split, LR160 to LR164) and the moving preview of attacks (LR95 to LR97, LR165 to LR169 and LR210 to LR221). Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change. Where and how a danger mark is painted is ruled again in LR333 and LR464, each a PROPOSAL of Project Planner's that waits for his look.
+ 
+ Before a build kit is written: the quality clock, the film's final resolution, the ElevenLabs number or none, the review stops, what is cut, whether the store release is in this project, and the scope of the first build.
+ 
+@@ -127,6 +141,13 @@
+ - Eight weapons are found along the way and lent in their level until bought.
+ - The order of the lands and which lord gives which mount, including the White Hart from Land 7's lord (working name, not cleared).
+ - The working names of lands 7 and 8, of their lords, enemies and bosses, and of the eighteen mutation stages.
++- The ground is flat to the screen (LR230).
++- The typeface is Vollkorn Bold with Noto Sans (LR232), and every screen is composed by code from painted parts, painted art and words set in that typeface (LR231).
++- One coded outline pair on every body and the rider (LR323).
++- A danger mark is painted as its card's shape grown by `mark_paint_outset_L` (LR333); marks that overlap are each painted whole (LR464 (4)); the Bolt's track shows whole from the first frame of the tell (LR464 (1)).
++- A way out is 2.1 L wide between two damage cards (LR458, LR471).
++- A regular enemy's close strike and its shot carry no ground mark; the line at 2.0 L, `regular_mark_min_travel_L`, is Project Planner's (LR467 (1)).
++- The wallet stands in the Outfitter's header (LR425).
+ 
+ ## What the model says
+ 
+@@ -145,8 +166,8 @@
+ - 15 places where the model's final run sits at the edge of its target or outside it. Each is listed, not tuned away, with the setting that moves it: `BALANCE.md`, section 10, under Known limits.
+ - The model's dodge shares, its share of each weapon's damage that reaches a boss and its card-picking rule are assumptions typed in by hand: `BALANCE.md`, section 10, under What the model assumes.
+ - The least sure weapon numbers are listed in `BALANCE-weapons.md`, under Open items, least sure, unknown.
+-- Lands 7 and 8 were drawn in Round 5. Eight working names changed once the pictures were seen (LR110), and the bodies of the two lands that have a fault go back in Round 6 (LR170 to LR182).
+-- Round 5 drew the screens at their true size (`UI19` to `UI54`). None is cut, and the ones with a fault go back in Round 6 (LR126 to LR158). Whether each screen reads well in play is UNKNOWN until someone plays. On the three HUDs drawn before Round 5 the knight takes about 2.7, 2.7 and 2.5 times more of the screen's width than the recommended view gives him (MEASURED from the pictures: `BALANCE-feel.md`, section 1).
++- Lands 7 and 8 were drawn in Round 5. Eight working names changed once the pictures were seen (LR110), and the bodies of the two lands that have a fault go back in Round 6 (LR170 to LR182). Round 6 was run; the bodies sent back or made by code after it are in LR248 to LR267.
++- Round 5 drew the screens at their true size (`UI19` to `UI54`). None is cut, and the ones with a fault go back in Round 6 (LR126 to LR158). Round 6 was run; since Nov 30, 2026 every screen is composed again by code, and the Round 6 and earlier screen pictures stand as look references (LR231). Whether each screen reads well in play is UNKNOWN until someone plays. On the three HUDs drawn before Round 5 the knight takes about 2.7, 2.7 and 2.5 times more of the screen's width than the recommended view gives him (MEASURED from the pictures: `BALANCE-feel.md`, section 1).
+ - The ending's words and the names in the credits are not written. They are Brandon's to give (LR103).
+ - The files were written by several helpers on three models. They were checked against each other in several review passes (the reports are in `research/round5/`) and the scripts in `model/` pass, but a reader may still find two files that say one thing differently. `LEAD-RULINGS.md` wins, then the owning file.
+ 
+@@ -168,6 +189,8 @@
+ ```
+ 
+ - Each check script ends with exit code 0 when its checks pass. What each printed on Nov 28 is saved beside it in `model/`.
++- `check_text.py` is the old check of text fit, which counts characters. It stays as the record and is still run. It ends with exit code 1 on one refusal that is taken, `menu.codex.tab_bestiary`; any other error of it still fails (LR331 (6)).
++- From Nov 30, 2026 the plan's check of text fit is `check_text_real.py` of the compose tool (`research/round7/compose/`, LR231), run as `python3 -m dk.tests.check_text_real`. It makes the same eight checks with every width measured in the real typefaces, and it must exit 0 (LR331 (6)).
+ - `count10.py` counts the sheets, tiles and pictures of Round 5 from section 10.
+ - `count11.py` counts the sheets, tiles, entries and pictures of Round 6 from `references/ROUND6-ENTRIES.json` and checks that section 11 and the detail files `references/ROUND6-*.md` agree with it.
+ - `verify_quotes.py` looks up every string in quotation marks in `PLAN.md`, so that nothing is quoted as Brandon's that he did not say.

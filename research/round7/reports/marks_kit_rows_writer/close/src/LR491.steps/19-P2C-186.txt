@@ -1,0 +1,28 @@
+# P2C-186, Dec 1, 5:11 PM MT. Its first row is LR511; its head and the map also name LR491, for its (g) and (h).
+# Laid in by those two letters: (g) at the end of (17), where the hairline stands until load 3; (h) at the end of (18),
+# and its correction where the sentence stands, in P2C-182 (d). The lines of (15) and (17) that wait for the load's mail are not touched.
+@@REPLACE RULING
+It read: `Move the head's median L*
+It read: `The head's median L* is moved to EN18-4's head median and its own shading is kept round that median.` (so LR470 reads; P2C-182 (d) as ruled at 4:32 PM MT gave the sentence with other verbs, not letter for letter, and P2C-186 (h), at the end of this part, has this row quote it as LR470 has it).
+@@REFUSE
+Move the head's median L* to EN18-4's head median
+@@INPART RULING (17)
+Two landed kit pieces carry a fault that stands in the composed pictures until it is mended at the source (P2C-186, Dec 1, 5:11 PM MT; its first row is LR511, and its head and the map also name LR492, LR500, LR501, LR504, LR514 and this row, which lays in by its letters the two points that are its own); its (g) stands here and its (h) at the end of (18), and its (a) to (f) and (i) belong to the other rows.
+P2C-186 (g) Two kit pieces carry a line of the key colour.
+MEASURED by the lead at 5:06 and 5:10 PM MT on the files of `references/kit/parts/redraw/`: `button.iron.normal.png` (1500 by 156 px) has in its top row of pixels, on 1,172 of 1,500 columns, an opaque dull magenta, about (132, 54, 98), over the rim's light line; `button.small.gold.normal.png` (1278 by 192 px) has the like in its left column on about 30 of its 192 rows, about (170, 45, 86).
+A scan of the four edge lines of each of the folder's 161 pictures finds no other.
+On the composed Main it reads as a broken hairline over `UPGRADES` (found by the Title writer, seen by the lead).
+The cure is at the source: the reference chat clears those lines in the two files (the sixth ask), and the compose tool takes the mended files at load 3 and paints nothing over them.
+Until then the hairline stands in the composed pictures and `STAND-INS.md` names it.
+@@INPART RULING (18)
+P2C-186 (h) LR491 and P2C-182.
+The six points of the marks and kit rows writer are accepted: both pointers for P2C-182 are left, and part (24) is kept.
+One correction of the lead's: P2C-182 (d) gives LR470's sentence not letter for letter.
+LR470 reads `The head's median L* is moved to EN18-4's head median and its own shading is kept round that median.` and LR491 quotes it so.
+After load 2 the writer gets one mail with the load's minute and the reference chat's final kit report; its lines 320 and 431 wait for that.
+# (24): the mail of 4:33 PM MT named the sixth ask as the pack pages; P2C-186 (g) puts the mend of the two files into it.
+@@APPEND RULING
+A sixth ask, the pack pages, follows
+By P2C-186 (g) the sixth ask also has the reference chat clear the line of the key colour in the two kit files (see (17)).
+@@WHY
+For (17), P2C-186 (g) and (h) (pass 1 of the composed screens, the first five reports answered; the ruling's head names rows LR511, LR492, LR500, LR501, LR504, LR491 and LR514): opened by the lead for (g), the two kit files, read pixel by pixel; its (h) answers the six points this row's writer put to him on the build to P2C-182.

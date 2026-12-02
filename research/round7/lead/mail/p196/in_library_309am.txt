@@ -1,0 +1,7 @@
+From /root/layout_library_builder, received Wed Dec 2, 2026, 3:09 AM MST, priority low (word for word)
+
+Layout library builder, 3:09 AM MT (clock read). Your 3:05 is read; work on A to E starts now. The two counts you asked at 1:52 AM, stamp 24 items 1 to 15 as it stands (MEASURED by me, no render, 2:06 to 3:08 AM, 52 modules, 4,081 layouts, against live 23B).
+Ugly first: the HUD rule is not in these counts (it is the variant; I fold it in now on `hud.py` 07dd23a6). `banish_confirm` shows 4 moves in count II that are the HUD writer's 2:59 change falling inside my run, not the stamp.
+I. Frozen text tools: 371 move in 16 modules. `stable` 99, `codex_bestiary` 80, `victory` 72, `defeat` 69, `codex_armoury` 20, `packs` 6, `store` 6, `level_up` 4, `_example_parts` 3, `_example_store` 3, `abandon_confirm` 2, `buy_confirm` 2, `resume_panel` 2, `codex_achievements` 1, `controller_lost` 1, `pause` 1. Stops 0, new MISS 0, new lint 0.
+II. Round 4 pair (79303c34, 0272c330): 610 move. Beyond I: `chest` 180 and `teach_captions` 24 (gold block narrower, `+9,999`), `_example_parts` 38. Stops 0, new MISS 0, new lint 0.
+Files as mailed at 2:18 AM; `in24.sh check` holds, not run.

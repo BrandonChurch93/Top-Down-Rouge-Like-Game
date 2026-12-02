@@ -1,0 +1,811 @@
+#!/usr/bin/env python3
+"""Check rows LR511 and LR512 in both their forms (P2C-132) against ROWS-COMMON.md,
+ROWS-TASK-2.md and the ruling files.
+
+Run from anywhere:  python3 rows_check.py
+Standard library only. Exit 0 only if every check holds. Each miss is printed
+with the row's number. The output is kept as rows_check.txt.
+
+What is read:
+  rulings/LR<n>.md  the row written whole on its own lines. Its lines are joined
+                    into the one-line row it was, and that row is checked as the
+                    row was (everything below, forward and backward). The file
+                    must also be, letter for letter, what build_rows.py makes of src/.
+  rows.md           the table rows: four cells, the Ruling cell a summary of at most
+                    1,500 characters that names every part in the order of the file
+                    and ends with the pointer; its names, numbers and row numbers
+                    are looked for in the file.
+  notes.json        the notes for old rows (READING.md (d)): each old word must
+                    stand in its old row.
+
+Two directions:
+  forward  - nothing in a row that the ruling files do not hold (numbers, times,
+             names in code marks, links, cited files and their line numbers,
+             the row number written beside a P2C ruling);
+  backward - nothing of a ruling dropped (its short name, each lettered point,
+             its names in code marks, its links, its numbers), unless the thing
+             is named in LEFT_OUT with the reason, which READING.md (b) repeats.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROUND7 = HERE.parent.parent
+LEAD = ROUND7 / 'lead'
+COMPOSE = Path('/home/user/workspace/dk_compose')
+V0 = Path('/tmp/plan_stage1/v0')            # the plan the rows' line numbers are of (read only)
+REPO = Path('/home/user/workspace/tdr_r6')  # read only; asked for origin/main if v0 is gone
+C1 = LEAD / 'g2' / 'part2' / 'PART2-CORRECTIONS-1.md'
+C2 = LEAD / 'g2' / 'part2' / 'PART2-CORRECTIONS-2.md'
+MAP = LEAD / 'integrate3' / 'P2C-MAP.tsv'
+FIRST, LAST = 511, 512
+
+# Which rulings each row writes, in the order of its numbered points.
+# A tuple (number, letters) means only those lettered points are this row's.
+ROWS = {
+    'LR511': [42, 47, 55, 67, 93, (96, 'f'), 99, 103, 108, (122, 'abcdef'), 124, 128, 137],
+    'LR512': [24, 43, 61, 88, 94, 114, 117],
+}
+# Rulings with no line in the map. None since 10:55 AM MT: the map runs to P2C-137.
+NOT_ON_MAP = {}
+LIMIT = 1500        # P2C-132 (b): the most a summary's Ruling cell may hold
+LONG = 12000        # P2C-132 (a): a row's line over this is written as a file
+
+# Other files a row may take a word or a number from (each is named in the row).
+ALSO = [
+    LEAD / 'g2' / 'part2' / 'PART2-RULING.md',
+    LEAD / 'g2' / 'RULINGS-G2.md',
+    LEAD / 'integrate2' / 'NEW-SMALL-RULINGS.md',
+    LEAD / 'integrate3' / 'ENDGAME.md',
+    LEAD / 'integrate3' / 'KIT-SWITCH-TASK.md',
+    COMPOSE / 'README.md',
+]
+
+CLOSE = 'PROPOSAL of Project Planner.'
+NOTLOOKED = 'Vampire Survivors and Survivor.io: UNKNOWN, not looked for.'
+BANNED = ['scrape', 'scraping', 'crawl']
+LINK = re.compile(r'\[([^\]]+)\]\((https?://[^)\s]+)\)')
+URL = re.compile(r'https?://[^)\s,;]+')
+UNIT = re.compile(r'(?<![\w.#-])(\d[\d,]*(?:\.\d+)?)\s?(px|pt|%|dE)(?![A-Za-z])')
+DEC = re.compile(r'(?<![\w.#-])(\d+\.\d+)(?![\w]|\.\d)')
+BIG = re.compile(r'(?<![\w.#:/-])(\d{2,}|\d{1,3}(?:,\d{3})+)(?![\w:]|[.,]\d|/\d)')
+TIME = re.compile(r'\b(\d{1,2}:\d{2}(?::\d{2})?)(?= ?(?:AM|PM)\b| to \d{1,2}:\d{2}| and \d{1,2}:\d{2})')
+SPAN = re.compile(r'`([^`]+)`')
+PATHLIKE = re.compile(r'^(research/round7|game-plan|references)/')
+
+# Things of the rulings that the rows leave in the ruling file or say in other
+# words, each with its reason. READING.md (b) and (c) say the same.
+LEFT_OUT = {
+    # (ruling number, thing): reason
+    (43, 'Giant Boar \u2014 Beat Castellan Vane'):
+        'the painted line has a long dash, which a row may not hold; the row gives the two names and says a long dash stands between',
+    (122, 'mail/TO-REF-CHAT-0937-mail8-answers.md'): "the head's half on the plinth is P2C-122 (g), which is LR491's",
+    (122, '0.16'): "the head's half on the plinth is P2C-122 (g), which is LR491's",
+    (122, '8:15'): "the head's half on the plinth is P2C-122 (g), which is LR491's",
+    (122, '9:37'): "the head's half on the plinth is P2C-122 (g), which is LR491's",
+    (122, 'line 0'): "the head's half on the plinth is P2C-122 (g), which is LR491's",
+}
+
+
+def norm(t):
+    return re.sub(r'\s+', ' ', t)
+
+
+def unquote(t):
+    return t.replace('"', '')
+
+
+COVER = 0.40    # a ruling's line held by less than this share of its runs of three words reads as dropped
+
+
+def grams(t):
+    w = re.findall(r"[a-z0-9']+", t.lower())
+    return {tuple(w[i:i + 3]) for i in range(len(w) - 2)}
+
+
+def blocks(path):
+    """P2C number -> (first line number, text) for one corrections file."""
+    out, cur, buf, start = {}, None, [], 0
+    for i, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
+        m = re.match(r'P2C-(\d+)\b', line)
+        if m or line.startswith('#'):
+            if cur is not None:
+                out[cur] = (start, '\n'.join(buf))
+            cur, buf, start = (int(m.group(1)) if m else None), [], i
+        if cur is not None:
+            buf.append(line)
+    if cur is not None:
+        out[cur] = (start, '\n'.join(buf))
+    return out
+
+
+def part(text, letters):
+    """The head line and the lettered points asked for, of one ruling."""
+    if letters is None:
+        return text
+    lines = text.split('\n')
+    keep = [] if len(letters) == 1 else [lines[0]]
+    for line in lines[1:]:
+        m = re.match(r'\s*- \(([a-z])\)', line)
+        if m and m.group(1) in letters:
+            keep.append(line)
+    return '\n'.join(keep)
+
+
+def letters_of(text):
+    return [m for m in re.findall(r'(?m)^\s*- \(([a-z])\)', text)]
+
+
+def read_map():
+    rows = {}
+    for line in MAP.read_text(encoding='utf-8').split('\n'):
+        c = line.split('\t')
+        m = re.match(r'P2C-(\d+)$', c[0]) if c else None
+        if m and len(c) >= 4:
+            rows[int(m.group(1))] = set(re.findall(r'LR\d+', c[2] + ' ' + c[3]))
+    return rows
+
+
+def local(path):
+    """Where a repo path cited in a row lies on this machine, or None."""
+    p = path.rstrip('/')
+    if p.startswith('research/round7/lead/'):
+        return LEAD / p[len('research/round7/lead/'):]
+    if p.startswith('research/round7/compose/'):
+        rest = p[len('research/round7/compose/'):]
+        if rest == 'STAND-INS.md':          # ENDGAME.md's name for the one list; made at the close
+            return COMPOSE / 'list' / 'STAND-INS.md'
+        return COMPOSE / rest
+    if p.startswith('research/round7/reports/'):
+        return ROUND7 / p[len('research/round7/reports/'):]
+    if p.startswith('game-plan/') or p.startswith('references/'):
+        return V0 / p
+    return None
+
+
+def on_main(path):
+    r = subprocess.run(['git', '-C', str(REPO), 'cat-file', '-e', 'origin/main:' + path.rstrip('/')],
+                       capture_output=True)
+    return r.returncode == 0
+
+
+def check(text, name, say=True):
+    b = {}
+    b.update(blocks(C1))
+    b.update(blocks(C2))
+    whole = C1.read_text(encoding='utf-8') + '\n' + C2.read_text(encoding='utf-8')
+    extra = '\n'.join(p.read_text(encoding='utf-8') for p in ALSO)
+    corpus = norm(whole + '\n' + extra)
+    corpus_u = unquote(corpus)
+    themap = read_map()
+    miss, notes = [], []
+
+    def bad(row, what):
+        miss.append(f'{row}: {what}')
+
+    lines = text.split('\n')
+    if lines and lines[-1] == '':
+        lines = lines[:-1]
+    want = [f'LR{n}' for n in range(FIRST, LAST + 1)]
+    got = []
+    stats = []
+    for i, line in enumerate(lines, 1):
+        m = re.match(r'\| (LR\d+) \| ', line)
+        row = m.group(1) if m else f'line {i}'
+        got.append(row)
+        if not line.startswith('| LR'):
+            bad(row, 'the line does not start with "| LR"')
+        if not line.endswith(' |'):
+            bad(row, 'the line does not end with " |"')
+        parts = line.split('|')
+        cells = [c.strip() for c in parts[1:-1]]
+        if len(cells) != 4 or parts[0] != '' or parts[-1] != '':
+            bad(row, f'{len(cells)} cells, not four')
+            continue
+        no, point, rul, why = cells
+        if no != row:
+            bad(row, 'the first cell is not the row number alone')
+        for cname, cell in (('Point', point), ('Ruling', rul), ('Why', why)):
+            if not cell:
+                bad(row, f'{cname} cell is empty')
+            if cell.count('`') % 2:
+                bad(row, f'{cname} cell has an odd number of code marks')
+        if not why.endswith(CLOSE):
+            bad(row, f'the Why cell does not end "{CLOSE}"')
+        if not why.startswith('STATED by Project Planner in '):
+            bad(row, 'the Why cell does not open "STATED by Project Planner in"')
+        first = why.split('. ')[0] if '. ' in why else why
+        opening = why[:why.find('), ') + 2] if '), ' in why else why[:600]
+        if 'Dec 1, 2026' not in why[:400]:
+            bad(row, 'the Why cell does not open with the date of the ruling')
+        if not re.search(r'\d{1,2}:\d{2} AM MT', why[:400]):
+            bad(row, 'the Why cell does not open with the time the file gives')
+        if '`research/round7/lead/g2/part2/PART2-CORRECTIONS-' not in why[:900]:
+            bad(row, 'the Why cell does not open with the file of rulings by its repo path')
+        links = LINK.findall(line)
+        if not (NOTLOOKED in why or (LINK.search(why) and 'Survivor.io: UNKNOWN, not looked for.' in why
+                                     and 'Vampire Survivors' in why)):
+            bad(row, 'the Why cell has no competitor line: neither the "UNKNOWN, not looked for" sentence '
+                     'nor a link with a line for each of the two games')
+        # style
+        for ch, nm in (('\u2014', 'an em dash'), ('\u2013', 'an en dash'), ('"', 'a quotation mark'),
+                       ('\u201c', 'a curly quotation mark'), ('\u201d', 'a curly quotation mark'),
+                       ('!', 'an exclamation mark'), ('\t', 'a tab')):
+            if ch in line:
+                bad(row, f'{nm} in the row')
+        low = line.lower()
+        for w in BANNED:
+            if w in low:
+                bad(row, f'banned word "{w}"')
+        if re.search(r'\bUTC\b', line):
+            bad(row, 'a time in UTC')
+        if re.search(r'(/home/|/tmp/|dk_decisions|dk_compose\b)', line):
+            bad(row, 'a path on this machine')
+        # links: the address letter for letter in the ruling files; the words are a name
+        for words, url in links:
+            if url not in whole:
+                bad(row, f'link address not in the ruling files: {url}')
+            if words.strip().lower() in ('source', 'link', 'here') or words.startswith('http'):
+                bad(row, f'link words are not a name: [{words}]')
+        if re.search(r'(?<!\()https?://', line):
+            bad(row, 'a bare address')
+        # forward: numbers with a unit, decimals, larger whole numbers, times
+        body = rul + ' ' + why
+        nunit = ndec = nbig = ntime = 0
+        for num, unit in sorted(set(UNIT.findall(body))):
+            nunit += 1
+            pat = re.compile(r'(?<![\w.])' + re.escape(num) + r'\s?' + re.escape(unit) + r'(?![A-Za-z])')
+            if not pat.search(corpus):
+                pat2 = re.compile(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)')
+                if not pat2.search(corpus):
+                    bad(row, f'number not in the ruling files: {num} {unit}')
+                # a number whose unit follows a second number ("130.8 and 197.6 pt") is in order
+        for num in sorted(set(DEC.findall(body))):
+            ndec += 1
+            if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', corpus):
+                bad(row, f'decimal not in the ruling files: {num}')
+        nospan_paths = re.sub(r'`(?:research/round7|game-plan|references)/[^`]*`', ' ', body)
+        nospan_paths = re.sub(r'\bLR\d+\b|\bP2C-\d+\b|\bP2-\d+\b|\bN\d+\b|\bG2R-\d+a?\b', ' ', nospan_paths)
+        for num in sorted(set(BIG.findall(nospan_paths))):
+            nbig += 1
+            if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', corpus):
+                bad(row, f'whole number not in the ruling files: {num}')
+        for t in sorted(set(TIME.findall(body))):
+            ntime += 1
+            if not re.search(r'(?<![\d:])' + re.escape(t) + r'(?![\d:])', corpus):
+                bad(row, f'a time that no ruling file gives: {t}')
+        # forward: every word in code marks is the ruling files' or a file that is there
+        nspan = 0
+        for s in sorted(set(SPAN.findall(line))):
+            nspan += 1
+            if PATHLIKE.match(s):
+                continue
+            if s in corpus or s in corpus_u or unquote(s) in corpus_u:
+                continue
+            bad(row, f'words in code marks that the ruling files do not hold: `{s}`')
+        # forward: cited files are there, and a cited line number is inside the file
+        for path in sorted(set(re.findall(r'`((?:research/round7|game-plan|references)/[^`\s]+)`', line))):
+            if path.startswith('game-plan/rulings/'):
+                # made at the close (P2C-132): the assembler places it; here it is rulings/<name>
+                if not (HERE / 'rulings' / path.split('/')[-1]).exists():
+                    bad(row, f'cited file of the close is not in rulings/: {path}')
+                else:
+                    notes.append(f'{row}: {path} is made at the close (P2C-132); here it is rulings/{path.split("/")[-1]}')
+                continue
+            where = local(path)
+            if where is None:
+                bad(row, f'cited path has no known place on this machine: {path}')
+                continue
+            if not where.exists():
+                if (path.startswith('game-plan/') or path.startswith('references/')) and on_main(path):
+                    notes.append(f'{row}: {path} is not in v0 on this machine; found on origin/main')
+                    continue
+                bad(row, f'cited file not found on this machine: {path}')
+                continue
+            if path == 'research/round7/compose/STAND-INS.md':
+                notes.append(f'{row}: {path} is the name ENDGAME.md gives; on this machine it is list/STAND-INS.md')
+            if where.is_file() and where.suffix in ('.md', '.py', '.json', '.tsv', '.txt'):
+                n = len(where.read_text(encoding='utf-8', errors='replace').split('\n'))
+                for mm in re.finditer(re.escape('`' + path + '`') + r' lines? (\d+)(?:(?: to | and |, )(\d+))?(?: and (\d+))?', line):
+                    for g in mm.groups():
+                        if g and int(g) > n:
+                            bad(row, f'cited line {g} is past the end of {path} ({n} lines)')
+        # forward: the row number written beside a P2C ruling is the map's
+        for mm in re.finditer(r'P2C-(\d+)(?: \([a-z]\))?(?:(?:,| and| to) \([a-z]\))*(?:,| \()\s?(LR\d+)', line):
+            n, lr = int(mm.group(1)), mm.group(2)
+            if n in themap:
+                if lr not in themap[n]:
+                    bad(row, f'P2C-{n} is written beside {lr}; the map gives {sorted(themap[n])}')
+            elif NOT_ON_MAP.get(n) != lr:
+                bad(row, f'P2C-{n} has no line in the map and is written beside {lr}')
+        for mm in re.finditer(r'\(Changed by (LR\d+) \(P2C-(\d+)', rul):
+            lr, n = mm.group(1), int(mm.group(2))
+            if lr not in themap.get(n, set()):
+                bad(row, f'"Changed by {lr} (P2C-{n}": the map gives {sorted(themap.get(n, []))}')
+        nchg = len(re.findall(r'\(Changed by LR\d+ \(', rul))
+        if nchg and not rul.rstrip().endswith('.)'):
+            bad(row, 'the Ruling cell has a "(Changed by" note but does not end with one')
+
+        # backward: nothing of this row's rulings dropped
+        npoints = 0
+        row_u = unquote(line)
+        row_grams = grams(line)
+        shares = []
+        for k, item in enumerate(ROWS.get(row, []), 1):
+            n, letters = (item, None) if isinstance(item, int) else item
+            if n not in b:
+                bad(row, f'P2C-{n} is not in the corrections files')
+                continue
+            src = part(b[n][1], letters)
+            # the short name opens numbered point k
+            mk = re.search(r'\(' + str(k) + r'\) P2C-' + str(n) + r'\b', rul)
+            if not mk:
+                bad(row, f'point ({k}) does not open with the short name P2C-{n}')
+                continue
+            npoints += 1
+            nxt = re.search(r'\(' + str(k + 1) + r'\) P2C-\d+', rul[mk.end():])
+            chg = rul.find('(Changed by LR', mk.end())
+            end = mk.end() + nxt.start() if nxt else (chg if chg != -1 else len(rul))
+            seg = rul[mk.start():end]
+            for let in (letters_of(src) if letters is None else list(letters)):
+                if len(letters or '') == 1:
+                    continue        # a single lettered point is written as the numbered point itself
+                if not re.search(r'(?<=\s)\(' + let + r'\) ', seg):
+                    bad(row, f'P2C-{n} ({let}) does not open a lettered point of ({k})')
+            if not re.search(r'P2C-' + str(n) + r'\b', point):
+                bad(row, f'the Point cell does not name P2C-{n}')
+            # every line of the ruling (its head, each point, lettered or not) is in the row:
+            # the share of its runs of three words that the row holds, in any order of lines
+            for j, sline in enumerate([x for x in src.split('\n') if x.strip()]):
+                g = grams(sline)
+                if len(g) < 6:
+                    continue
+                share = len(g & row_grams) / len(g)
+                shares.append((share, n, j))
+                if share < COVER and (n, f'line {j}') not in LEFT_OUT:
+                    bad(row, f'P2C-{n}: line {j} of the ruling ("{sline.strip()[:60]}") is in the row only by '
+                             f'{share:.0%} of its runs of three words; under {COVER:.0%} reads as dropped')
+            # names in code marks
+            for s in sorted(set(SPAN.findall(src))):
+                if (n, s) in LEFT_OUT:
+                    continue
+                su = unquote(s)
+                if s in line or su in row_u:
+                    continue
+                if su.startswith('dk_compose/') and su.replace('dk_compose/', 'research/round7/compose/', 1) in line:
+                    continue
+                base = su.split('/')[-1]
+                if ('/' in su or re.search(r'\.(md|py|json|tsv|txt|webp|jpg)$', su)) and base and base in line:
+                    continue        # a file the row cites by its repo path
+                bad(row, f'P2C-{n}: words in code marks that the row does not hold: `{s}`')
+            # links
+            for url in sorted(set(URL.findall(src))):
+                if f']({url})' not in line:
+                    bad(row, f'P2C-{n}: a link of the ruling is not in the row: {url}')
+            # numbers
+            for num, unit in sorted(set(UNIT.findall(src))):
+                if (n, f'{num} {unit}') in LEFT_OUT:
+                    continue
+                if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', line):
+                    bad(row, f'P2C-{n}: a number of the ruling is not in the row: {num} {unit}')
+            src_np = re.sub(r'\bLR\d+\b|\bP2C-\d+\b|\bP2-\d+\b|\bN\d+\b|\bG2R-\d+a?\b', ' ', src)
+            for num in sorted(set(DEC.findall(src)) | set(BIG.findall(src_np))):
+                if (n, num) in LEFT_OUT:
+                    continue
+                if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', line):
+                    bad(row, f'P2C-{n}: a number of the ruling is not in the row: {num}')
+            for t in sorted(set(TIME.findall(src))):
+                if (n, t) in LEFT_OUT:
+                    continue
+                if not re.search(r'(?<![\d:])' + re.escape(t) + r'(?![\d:])', line):
+                    bad(row, f'P2C-{n}: a time of the ruling is not in the row: {t}')
+            # labels: a ruling that says MEASURED, STATED or UNKNOWN keeps the word
+            for lab in ('MEASURED', 'STATED', 'UNKNOWN', 'STAND-IN'):
+                if lab in src and lab not in line:
+                    bad(row, f'P2C-{n}: the label {lab} is in the ruling and not in the row')
+        stats.append((row, len(line), len(rul), len(why), len(links), nunit, ndec, nbig, ntime, nspan, npoints, nchg,
+                      min(shares) if shares else None, len(shares)))
+    if got != want:
+        bad('rows', f'numbers are {got}, wanted {want}')
+
+    if not say:
+        return miss
+    print(f'rows_check.py on {name}: {len(lines)} lines, rows {got[0] if got else "-"} to {got[-1] if got else "-"}')
+    print(f'  ruling files read: {C1.name} ({len(C1.read_text(encoding="utf-8").splitlines())} lines), '
+          f'{C2.name} ({len(C2.read_text(encoding="utf-8").splitlines())} lines, last ruling P2C-{max(b)})')
+    for (row, ln, lr, lw, nl, nu, nd, nb, nt, ns, npnt, nchg, low, nlines) in stats:
+        print(f'  {row}: {ln} characters; Ruling {lr}, Why {lw}; {npnt} of {len(ROWS.get(row, []))} rulings open a '
+              f'numbered point; {nchg} "Changed by" notes; {nl} links; looked for in the ruling files: {nu} numbers '
+              f'with a unit, {nd} decimals, {nb} larger whole numbers, {nt} times, {ns} words in code marks')
+        if low:
+            print(f'    {nlines} lines of its rulings looked for in the row by their runs of three words; the least held: '
+                  f'{low[0]:.0%} (P2C-{low[1]}, line {low[2]})')
+    print(f'  left in the ruling file or said in other words, by name: {len(LEFT_OUT)} things (READING.md (b))')
+    for (n, s), why_ in sorted(LEFT_OUT.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        print(f'    P2C-{n}: {s}: {why_}'.replace('\u2014', '(a long dash)'))
+    for nt_ in sorted(set(notes)):
+        print('  note: ' + nt_)
+    return miss
+
+
+# Proof that the check can fail (LR229 (1)): each planted fault must be refused.
+PLANTS = [
+    ('a line break inside a row', lambda t: t.replace(' (2) P2C-47 ', '\n(2) P2C-47 ', 1)),
+    ('a fifth cell', lambda t: t.replace('(1) P2C-24 ', '(1) P2C-24 a | b ', 1)),
+    ('a row missing', lambda t: '\n'.join(l for l in t.split('\n') if not l.startswith('| LR512 '))),
+    ('rows out of order', lambda t: '\n'.join(sorted(t.strip().split('\n'), reverse=True)) + '\n'),
+    ('the closing words missing', lambda t: t.replace('PROPOSAL of Project Planner. |', 'PROPOSAL. |', 1)),
+    ('no competitor line', lambda t: t.replace(' Vampire Survivors and Survivor.io: UNKNOWN, not looked for.', '', 1)),
+    ('an em dash', lambda t: t.replace('(1) P2C-24 ', '(1) P2C-24 \u2014 ', 1)),
+    ('a banned word', lambda t: t.replace('(1) P2C-24 ', '(1) P2C-24 scraped ', 1)),
+    ('a quotation mark', lambda t: t.replace('`Reward:`', '"Reward:"', 1)),
+    ('a link address changed by one letter', lambda t: t.replace('survivors.wiki/w/Main_menu', 'survivors.wiki/w/Main_men', 1)),
+    ('a bare address', lambda t: t.replace('[the Vampire Survivors wiki, Main menu](https://vampire.survivors.wiki/w/Main_menu)', 'https://vampire.survivors.wiki/w/Main_menu', 1)),
+    ('a link of a ruling dropped', lambda t: re.sub(r' \(\[Synopsys[^)]*\)\)', '', t, count=1)),
+    ('a number with a unit changed', lambda t: t.replace('223.9 pt in 220', '224.9 pt in 220', 1)),
+    ('a decimal changed', lambda t: t.replace('0.52 and 0.66', '0.53 and 0.66', 1)),
+    ('a whole number changed', lambda t: t.replace('87 names', '88 names')),
+    ('a time changed', lambda t: t.replace('P2C-88 (6:08 AM)', 'P2C-88 (6:09 AM)', 1)),
+    ('a text key of a ruling dropped', lambda t: t.replace('`menu.codex.lesson_la1`', 'the new key')),
+    ('a text key that no ruling holds', lambda t: t.replace('`menu.codex.entry_name`', '`menu.codex.entry_title`', 1)),
+    ('a number of a ruling dropped', lambda t: t.replace('131 uses', 'its uses')),
+    ('a lettered point dropped', lambda t: t.replace(' (g) `menu.common.confirm` stays', ' `menu.common.confirm` stays', 1)),
+    ('a short name dropped', lambda t: t.replace('(6) P2C-114 (8:46 AM)', '(6) The glue (8:46 AM)', 1)),
+    ('a wrong row beside a ruling', lambda t: t.replace('P2C-23 (a), LR492', 'P2C-23 (a), LR493', 1)),
+    ('a wrong row in a Changed by note', lambda t: t.replace('(Changed by LR509 (P2C-110)', '(Changed by LR508 (P2C-110)', 1)),
+    ('a path on this machine', lambda t: t.replace('`research/round7/compose/list/button_case.md`', '`/home/user/workspace/dk_compose/list/button_case.md`', 1)),
+    ('a plan path that is not there', lambda t: t.replace('`game-plan/BALANCE.md`', '`game-plan/BALANCES.md`')),
+    ('a cited file that is not there', lambda t: t.replace('`research/round7/compose/list/tx6_rooms.md`', '`research/round7/compose/list/tx7_rooms.md`')),
+    ('a line number past the end of its file', lambda t: t.replace('`game-plan/BALANCE.md` line 162', '`game-plan/BALANCE.md` line 99162')),
+    ('a label dropped', lambda t: t.replace('STAND-IN', 'stand in')),
+    ('a point with no letter dropped', lambda t: re.sub(r"Changed: a hint in an empty text box is not cream\..*?until the lead rules\. ", '', t, count=1)),
+]
+
+
+# ---------------------------------------------------------------- the two forms (P2C-132)
+
+WORDS = {'One': 1, 'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6, 'Seven': 7, 'Eight': 8, 'Nine': 9,
+         'Ten': 10, 'Eleven': 11, 'Twelve': 12, 'Thirteen': 13, 'Fourteen': 14}
+V0_ROWS = V0 / 'game-plan' / 'LEAD-RULINGS.md'
+
+
+def pointer(n):
+    return f'Whole in game-plan/rulings/LR{n}.md.'
+
+
+def join_file(n, text, bad):
+    """rulings/LR<n>.md -> the row on one line. Says what is wrong with the file's form."""
+    row = f'LR{n}'
+    lines = text.split('\n')
+    head = f'# LR{n}. '
+    if not lines or not lines[0].startswith(head):
+        bad(row, f'rulings/LR{n}.md does not open "{head}<the row\'s title>"')
+        return None
+    marks = [(i, l) for i, l in enumerate(lines) if l.startswith('#')]
+    if [l for _, l in marks[1:]] != ['## Ruling', '## Why']:
+        bad(row, f'rulings/LR{n}.md: its headings after the first line are {[l for _, l in marks[1:]]}, '
+                 'not "## Ruling" then "## Why"')
+        return None
+    r0, w0 = marks[1][0], marks[2][0]
+    between = [l for l in lines[1:r0] if l.strip()]
+    if len(between) != 1 or 'written on its own lines' not in between[0] or 'nothing in it is reworded' not in between[0]:
+        bad(row, f'rulings/LR{n}.md: between the title and "## Ruling" there is not the one sentence that says '
+                 'the row is written on its own lines and nothing in it is reworded')
+    for l in lines:
+        if l != l.strip():
+            bad(row, f'rulings/LR{n}.md: a line begins or ends with a space ("{l.strip()[:40]}")')
+            break
+    title = lines[0][len(head):]
+    rul = ' '.join(l for l in lines[r0 + 1:w0] if l.strip())
+    why = ' '.join(l for l in lines[w0 + 1:] if l.strip())
+    return f'| LR{n} | {title} | {rul} | {why} |'
+
+
+def joined_rows(files, bad):
+    out = []
+    for n in range(FIRST, LAST + 1):
+        if n not in files:
+            bad(f'LR{n}', f'rulings/LR{n}.md is not there')
+            continue
+        r = join_file(n, files[n], bad)
+        if r:
+            out.append(r)
+    return '\n'.join(out) + '\n'
+
+
+def check_forms(rows_text, files, src_rows, say=True):
+    """The file against src, and the table rows (the summaries) against the file."""
+    miss = []
+
+    def bad(row, what):
+        miss.append(f'{row}: {what}')
+
+    themap = read_map()
+    lines = rows_text.split('\n')
+    if lines and lines[-1] == '':
+        lines = lines[:-1]
+    got = []
+    stats = []
+    for i, line in enumerate(lines, 1):
+        m = re.match(r'\| LR(\d+) \| ', line)
+        row = f'LR{m.group(1)}' if m else f'line {i} of rows.md'
+        got.append(row)
+        if not m:
+            bad(row, 'the line does not start with "| LR<n> | "')
+            continue
+        n = int(m.group(1))
+        if not line.endswith(' |'):
+            bad(row, 'the table row does not end with " |"')
+        parts = line.split('|')
+        cells = [c.strip() for c in parts[1:-1]]
+        if len(cells) != 4 or parts[0] != '' or parts[-1] != '':
+            bad(row, f'the table row has {len(cells)} cells, not four')
+            continue
+        no, point, rul, why = cells
+        if len(line) > LONG:
+            bad(row, f'the table row is {len(line)} characters, over {LONG}')
+        if len(rul) > LIMIT:
+            bad(row, f'the summary in the Ruling cell is {len(rul)} characters, over {LIMIT}')
+        for cname, cell in (('Point', point), ('Ruling', rul), ('Why', why)):
+            if not cell:
+                bad(row, f'table row: {cname} cell is empty')
+            if cell.count('`') % 2:
+                bad(row, f'table row: {cname} cell has an odd number of code marks')
+            if cname != 'Point' and not cell.endswith(pointer(n)):
+                bad(row, f'table row: the {cname} cell does not end "{pointer(n)}"')
+        for ch, nm in (('\u2014', 'an em dash'), ('\u2013', 'an en dash'), ('"', 'a quotation mark'),
+                       ('\u201c', 'a curly quotation mark'), ('\u201d', 'a curly quotation mark'),
+                       ('!', 'an exclamation mark'), ('\t', 'a tab')):
+            if ch in line:
+                bad(row, f'table row: {nm}')
+        for w in BANNED:
+            if w in line.lower():
+                bad(row, f'table row: banned word "{w}"')
+        if re.search(r'\bUTC\b', line) or re.search(r'(/home/|/tmp/|dk_decisions|dk_compose\b)', line):
+            bad(row, 'table row: a time in UTC or a path on this machine')
+        if 'https://' in line or 'http://' in line:
+            bad(row, 'table row: an address (links stay in the file)')
+        if not why.startswith('STATED by Project Planner in '):
+            bad(row, 'table row: the Why cell does not open "STATED by Project Planner in"')
+        if 'Dec 1, 2026' not in why or not re.search(r'\d{1,2}:\d{2} AM MT', why):
+            bad(row, 'table row: the Why cell does not give the date and the times of the rulings')
+        if CLOSE not in why:
+            bad(row, f'table row: the Why cell does not say "{CLOSE}"')
+        if n not in files:
+            bad(row, f'rulings/LR{n}.md is not there')
+            continue
+        ftext = files[n]
+        whole_row = join_file(n, ftext, bad)
+        if whole_row is None:
+            continue
+        # the file is what src builds, letter for letter
+        if src_rows is not None and whole_row != src_rows.get(n):
+            a, b = whole_row, src_rows.get(n) or ''
+            k = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
+            bad(row, f'rulings/LR{n}.md is not what build_rows.py makes of src/: they part at character {k} '
+                     f'("{a[max(0, k - 30):k + 30]}")')
+        fcells = [c.strip() for c in whole_row.split('|')[1:-1]]
+        if len(fcells) != 4:
+            continue
+        frul, fwhy = fcells[2], fcells[3]
+        if point != fcells[1]:
+            bad(row, 'the title in the table is not the title of the file')
+        for path in sorted(set(re.findall(r'`(research/round7/lead/g2/[^`\s]+)`', fwhy[:1200]))):
+            if f'`{path}`' not in why:
+                bad(row, f'table row: the Why cell does not name the ruling file {path}')
+        # every part named, in the order of the file
+        at = -1
+        for k, item in enumerate(ROWS.get(row, []), 1):
+            num, letters = (item, None) if isinstance(item, int) else item
+            name = f'({k}) P2C-{num}'
+            if letters:
+                name += f' ({letters})' if len(letters) == 1 else f' ({letters[0]}) to ({letters[-1]})'
+            j = rul.find(name + ',')
+            if j == -1:
+                bad(row, f'the summary does not name part "{name}"')
+            elif j < at:
+                bad(row, f'the summary names part "{name}" out of the order of the file')
+            else:
+                at = j
+        mk = re.match(r'(\w+) corrections', rul)
+        if not mk or WORDS.get(mk.group(1)) != len(ROWS.get(row, [])):
+            bad(row, f'the summary does not open with the count of its parts ({len(ROWS.get(row, []))})')
+        # every closing note of the file is named
+        heads = re.findall(r'\(Changed by ((?:LR\d+ \(P2C-\d+(?: \([a-z]\))?\)(?: and )?)+):', frul)
+        pairs = [pr for h in heads for pr in re.findall(r'(LR\d+) \(P2C-(\d+)', h)]
+        for lr, num in pairs:
+            if f'{lr} (P2C-{num}' not in rul:
+                bad(row, f'the summary does not name the closing note "Changed by {lr} (P2C-{num})"')
+        mk = re.search(r'(\w+) notes close the cell', rul)
+        if not mk or WORDS.get(mk.group(1)) != len(heads):
+            bad(row, f'the summary does not give the count of the closing notes ({len(heads)})')
+        # names, numbers and row numbers of the summary against the file
+        both = rul + ' ' + why
+        nname = nnum = nrow = 0
+        for sp in sorted(set(SPAN.findall(both))):
+            nname += 1
+            if f'`{sp}`' not in whole_row:
+                bad(row, f'the summary has words in code marks that the file does not hold: `{sp}`')
+        for ref in sorted(set(re.findall(r'\bLR\d+\b|\bP2C-\d+(?: \([a-z]\))?|\bG2R-\d+a?\b', both))):
+            nrow += 1
+            if not re.search(re.escape(ref) + r'(?!\d)', whole_row):
+                bad(row, f'the summary names {ref}, which the file does not')
+        for mm in re.finditer(r'(LR\d+) \(P2C-(\d+)', both):
+            if mm.group(1) not in themap.get(int(mm.group(2)), set()):
+                bad(row, f'the summary writes P2C-{mm.group(2)} beside {mm.group(1)}; the map gives '
+                         f'{sorted(themap.get(int(mm.group(2)), []))}')
+        stripped = re.sub(r'\bLR\d+\b|\bP2C-\d+\b|\bG2R-\d+a?\b|game-plan/rulings/LR\d+\.md|`[^`]*`', ' ', both)
+        nums = set(DEC.findall(stripped)) | set(BIG.findall(stripped)) | {a for a, _ in UNIT.findall(stripped)}
+        for num in sorted(nums):
+            nnum += 1
+            if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', whole_row):
+                bad(row, f'the summary has a number that the file does not hold: {num}')
+        for t in sorted(set(TIME.findall(both))):
+            nnum += 1
+            if not re.search(r'(?<![\d:])' + re.escape(t) + r'(?![\d:])', whole_row):
+                bad(row, f'the summary has a time that the file does not hold: {t}')
+        stats.append((row, len(line), len(rul), len(why), len(ftext), ftext.count('\n'), len(whole_row),
+                      nname, nnum, nrow, len(pairs)))
+    want = [f'LR{n}' for n in range(FIRST, LAST + 1)]
+    if got != want:
+        bad('rows.md', f'row numbers are {got}, wanted {want}')
+    if say:
+        print('  the two forms (P2C-132):')
+        for (row, ln, lr, lw, fl, fn, wl, nname, nnum, nrow, npair) in stats:
+            print(f'    {row}: file rulings/{row}.md {fl} characters on {fn} lines, the same letter for letter as '
+                  f'src/ builds (the row on one line: {wl}); table row {ln} characters, its Ruling cell {lr} of '
+                  f'{LIMIT}, its Why cell {lw}; looked for in the file: {nname} names in code marks, {nnum} numbers '
+                  f'and times, {nrow} row and ruling numbers, {npair} pairs of row and ruling in the heads of the closing notes')
+    return miss
+
+
+def old_rows():
+    """LR number -> the old row's line: LR95 to LR332 from v0, LR333 to LR477 from the writers' first sets."""
+    rows = {}
+    for line in V0_ROWS.read_text(encoding='utf-8').split('\n'):
+        m = re.match(r'\| LR(\d+) \|', line)
+        if m and len(line.split('|')) == 6:
+            rows[int(m.group(1))] = line
+    for f in sorted(ROUND7.glob('*rows_writer/rows.md')):
+        for line in f.read_text(encoding='utf-8').split('\n'):
+            m = re.match(r'\| LR(\d+) \|', line)
+            if m:
+                rows[int(m.group(1))] = line
+    return rows
+
+
+def check_notes(notes, whole_text, say=True):
+    """notes.json: each note names an old row LR95 to LR477 and a new row of this set, each
+    old word stands in the old row's Ruling cell, and each name in code marks is the new row's."""
+    miss = []
+    old = old_rows()
+    seen = set()
+    for k, nt in enumerate(notes, 1):
+        tag = f'notes.json, note {k} ({nt.get("row")})'
+        m = re.match(r'LR(\d+)$', nt.get('row', ''))
+        if not m or not 95 <= int(m.group(1)) <= 477 or int(m.group(1)) not in old:
+            miss.append(f'{tag}: the row is not an old row from LR95 to LR477')
+            continue
+        line = old[int(m.group(1))]
+        cells = line.split('|')
+        rul = cells[3] if len(cells) == 6 else ''
+        note = nt.get('note', '')
+        by = nt.get('by', '')
+        if not re.match(r'LR51[12]\b', by) or not note.startswith(f'(Read with {by}') or ' of Dec 1, 2026: ' not in note[:90]:
+            miss.append(f'{tag}: the note does not open "(Read with {by} ... of Dec 1, 2026: "')
+        if not note.endswith('.)') or note.count('(') != note.count(')'):
+            miss.append(f'{tag}: the note does not end ".)" or its brackets do not pair')
+        if nt.get('where') != 'head':
+            miss.append(f'{tag}: where is not "head"')
+        for ch in ('|', '\n', '"', '\u2014', '\u2013', '\t'):
+            if ch in note:
+                miss.append(f'{tag}: the note holds a character a cell may not hold ({ch!r})')
+        if note.count('`') % 2:
+            miss.append(f'{tag}: an odd number of code marks')
+        for w in nt.get('old', []):
+            if w not in rul:
+                miss.append(f'{tag}: old words not in the Ruling cell of the old row: {w[:60]}')
+        for sp in set(SPAN.findall(note)):
+            if f'`{sp}`' not in whole_text and sp not in whole_text:
+                miss.append(f'{tag}: words in code marks that the new rows do not hold: `{sp}`')
+        for num in set(DEC.findall(note)) | {a for a, _ in UNIT.findall(note)}:
+            if not re.search(r'(?<![\w.])' + re.escape(num) + r'(?![\w]|\.\d)', whole_text):
+                miss.append(f'{tag}: a number that the new rows do not hold: {num}')
+        if (nt.get('row'), by) in seen:
+            miss.append(f'{tag}: a second note of the same new row on the same old row')
+        seen.add((nt.get('row'), by))
+    if say:
+        rows = sorted({nt.get('row') for nt in notes}, key=lambda r: int(r[2:]))
+        print(f'  notes.json: {len(notes)} notes on {len(rows)} old rows ({", ".join(rows)}); '
+              f'{sum(len(nt.get("old", [])) for nt in notes)} old wordings each found in its row')
+    return miss
+
+
+# Faults planted in the two forms. target: 'rows' the table, 511 or 512 a file, 'notes' the notes.
+PLANTS2 = [
+    ('a word changed in the file', 511, lambda t: t.replace('accepted', 'taken', 1)),
+    ('a word added to the file', 512, lambda t: t.replace('(a) The rule goes by the plate.', '(a) The rule always goes by the plate.', 1)),
+    ('the heading of the Why missing in the file', 512, lambda t: t.replace('\n## Why\n', '\n', 1)),
+    ('the first line of the file changed', 511, lambda t: t.replace('# LR511. ', '# Row LR511. ', 1)),
+    ('the sentence under the title missing', 511, lambda t: re.sub(r'\nThis is row LR511[^\n]*\n', '\n', t, count=1)),
+    ('a summary over 1,500 characters', 'rows', lambda t: t.replace('(2) P2C-47, small answers to the tools.', '(2) P2C-47, small answers to the tools' + ', and more' * 40 + '.', 1)),
+    ('the pointer missing from a Ruling cell', 'rows', lambda t: t.replace('This summary rules nothing by itself. Whole in game-plan/rulings/LR511.md.', 'This summary rules nothing by itself.', 1)),
+    ('the pointer missing from a Why cell', 'rows', lambda t: t.replace('PROPOSAL of Project Planner. Whole in game-plan/rulings/LR512.md. |', 'PROPOSAL of Project Planner. |', 1)),
+    ('a pointer to the other file', 'rows', lambda t: t.replace('This summary rules nothing by itself. Whole in game-plan/rulings/LR512.md.', 'This summary rules nothing by itself. Whole in game-plan/rulings/LR511.md.', 1)),
+    ('a part not named in the summary', 'rows', lambda t: t.replace('(7) P2C-99, the eleventh stamp. ', '', 1)),
+    ('parts out of order in the summary', 'rows', lambda t: t.replace('(6) P2C-114, the last-two-words glue and a no-break space. (7) P2C-117, the glue and the count after a separator dot.', '(7) P2C-117, the glue and the count after a separator dot. (6) P2C-114, the last-two-words glue and a no-break space.', 1)),
+    ('a closing note not named in the summary', 'rows', lambda t: t.replace('; by LR491 (P2C-130) on (11)(d), (12)(d) and (12)(e)', '', 1)),
+    ('a number in the summary that the file does not hold', 'rows', lambda t: t.replace('21 keys change', '22 keys change', 1)),
+    ('a row number in the summary that the file does not hold', 'rows', lambda t: t.replace('Changed by LR509 (P2C-110)', 'Changed by LR999 (P2C-110)', 1)),
+    ('a name in code marks in the summary that the file does not hold', 'rows', lambda t: t.replace('`menu.store.achievement_task`', '`menu.store.achievement_goal`', 1)),
+    ('a time in the summary that the file does not hold', 'rows', lambda t: t.replace('from 4:11 AM to 8:48 AM MT', 'from 4:11 AM to 8:49 AM MT', 1)),
+    ('a fifth cell in a table row', 'rows', lambda t: t.replace('(2) P2C-43, keys', '(2) P2C-43 | keys', 1)),
+    ('a line break in a table row', 'rows', lambda t: t.replace(' (2) P2C-43, keys', '\n(2) P2C-43, keys', 1)),
+    ('a title in the table that is not the file\'s', 'rows', lambda t: t.replace('The words of the composed screens:', 'The words of the screens:', 1)),
+    ('an old word that is not in its old row', 'notes', lambda ns: [dict(ns[0], old=['words that were never there'])] + ns[1:]),
+    ('a note that names no row of this set', 'notes', lambda ns: [dict(ns[0], by='LR489', note=ns[0]['note'].replace('LR512', 'LR489', 1))] + ns[1:]),
+    ('a note with a name the new rows do not hold', 'notes', lambda ns: [dict(ns[0], note=ns[0]['note'].replace('.)', ' and `menu.none.such`.)'))] + ns[1:]),
+]
+
+
+def main(argv):
+    import json
+    sys.path.insert(0, str(HERE))
+    import build_rows
+    rows_text = (HERE / 'rows.md').read_text(encoding='utf-8')
+    files = {n: (HERE / 'rulings' / f'LR{n}.md').read_text(encoding='utf-8')
+             for n in range(FIRST, LAST + 1) if (HERE / 'rulings' / f'LR{n}.md').exists()}
+    src_rows = {n: build_rows.whole(n) for n in range(FIRST, LAST + 1)}
+    notes_path = HERE / 'notes.json'
+    notes = json.loads(notes_path.read_text(encoding='utf-8')) if notes_path.exists() else []
+
+    form_miss = []
+    text = joined_rows(files, lambda row, what: form_miss.append(f'{row}: {what}'))
+    # 1. the file, joined into the row it was, checked as the row was
+    miss = check(text, 'rulings/LR511.md and rulings/LR512.md, each joined into the row it was')
+    miss += form_miss
+    # 2. the file against src, and the table rows against the file
+    miss += check_forms(rows_text, files, src_rows)
+    # 3. the notes for old rows
+    miss += check_notes(notes, text)
+
+    unproved = []
+    for what, plant in PLANTS:
+        planted = plant(text)
+        if planted == text:
+            unproved.append(f'{what}: the fault could not be planted (the words it changes are not in the rows)')
+        elif not check(planted, 'planted', say=False):
+            unproved.append(f'{what}: planted and NOT refused')
+    for what, target, plant in PLANTS2:
+        if target == 'rows':
+            planted = plant(rows_text)
+            same, got = planted == rows_text, None if planted == rows_text else check_forms(planted, files, src_rows, say=False)
+        elif target == 'notes':
+            planted = plant(notes) if notes else notes
+            same, got = planted == notes, None if planted == notes else check_notes(planted, text, say=False)
+        else:
+            planted = plant(files[target])
+            same = planted == files[target]
+            got = None if same else check_forms(rows_text, {**files, target: planted}, src_rows, say=False)
+        if same:
+            unproved.append(f'{what}: the fault could not be planted (the words it changes are not there)')
+        elif not got:
+            unproved.append(f'{what}: planted and NOT refused')
+    total = len(PLANTS) + len(PLANTS2)
+    print(f'  proof of the check: {total} faults planted in copies in memory ({len(PLANTS)} in the rows as they were, '
+          f'{len(PLANTS2)} in the two forms and the notes), {total - len(unproved)} refused')
+    for u in unproved:
+        print('  PROOF FAILED: ' + u)
+    if miss or unproved:
+        print(f'MISSES: {len(miss)}')
+        for m_ in miss:
+            print('  ' + m_)
+        return 1
+    print('PASS: every check holds, 0 misses')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

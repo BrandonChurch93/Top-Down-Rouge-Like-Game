@@ -1,0 +1,111 @@
+E total 1942 todo 1942
+0 Rouge lite Game - Round 7 Kit K01 Take 1 Diagnostic Rev3 Finder unassigned 01 4 accepted run - 1386x932.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'SEAY': 0.057} 
+25 Rouge lite Game - Round 7 Kit K02A Take 1 Desk Read Desk Proofs NOT ART header plate Full Actual and Comparator Bounded Cut NOT ART Painted Run - 1900x213.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+50 Rouge lite Game - Round 7 Kit K02A Take 1 Desk Read Desk Proofs NOT ART header plate Scaled Actual Bounded Cut NOT ART Computer Reference Joins 4x - 256x384.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+75 Rouge lite Game - Round 7 Kit K02B Take 1 Desk Read Desk Proofs NOT ART tooltip plate R4 Way 4 NOT ART Phone Upright Low Way 4 NOT ART - 987x132.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+100 Rouge lite Game - Round 7 Kit K02B Take 2 Desk Read Desk Proofs NOT ART Way 3 Proposed NOT ART Phone Upright Way 3 NOT ART - 987x54.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+125 Rouge lite Game - Round 7 Kit K03B Take 1 Desk Read Desk Proofs NOT ART node badge Ground Proofs Mid green worst of paired reads 4x - 406x155.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'GREEN': 0.055, 'WORST': 0.058, 'PAIRED': 0.068, 'SPOT': 0.068, 'GREENY': 0.058} 
+150 Rouge lite Game - Round 7 Kit K03C Take 1 Desk Read Desk Proofs NOT ART R5 Computer Reference Three joins 4x - 366x187.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'CAPL': 0.055, 'MIRRORED': 0.045, 'MIDDLE': 0.045, 'BAGS': 0.194, 'HEGER': 0.17, 'CAPR': 0.055, 'ALEE': 0.133} 
+175 Rouge lite Game - Round 7 Kit K03C Take 1 Second Cut K03A First exact pass Phone Upright Joins 4x - 384x416.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+200 Rouge lite Game - Round 7 Kit K03C Take 1 Second Cut K03A First proportional pass Phone Upright Lay NOT ART - 1083x96.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+225 Rouge lite Game - Round 7 Kit K03C Take 1 Second Cut K03C First cap trimmed pass Phone Sideways Lay NOT ART - 1200x84.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+250 Rouge lite Game - Round 7 Kit K03C Take 1 Second Cut K03C Starting Phone Upright Joins 4x - 384x416.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+275 Rouge lite Game - Round 7 Kit K06 Take 1 Desk Read Desk Proofs NOT ART card frame default R4 Way 4 NOT ART Computer Reference Way 4 NOT ART - 340x520.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+300 Rouge lite Game - Round 7 Kit K06 Take 2 Desk Read Desk Proofs NOT ART card frame default R4 Way 4 NOT ART Phone Sideways Way 4 NOT ART - 750x900.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+325 Rouge lite Game - Round 7 Kit K07 Take 1 Desk Read Desk Proofs NOT ART card frame dark R4 Way 4 NOT ART Phone Upright High Way 4 NOT ART - 1083x420.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'CSSYS': 0.129, 'POEL': 0.062} 
+350 Rouge lite Game - Round 7 Kit K07 Take 2 Desk Read Desk Proofs NOT ART card frame dark R4 Way 4 NOT ART Phone Sideways Way 4 NOT ART - 750x900.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+375 Rouge lite Game - Round 7 Kit K07 Take 2 view 1to1 corners rails iron - 1000x520.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+400 Rouge lite Game - Round 7 Kit K08 Take 1 Desk Read Supplement R5 bar boss track Group 1 Use 1 Smallest pass Seam Pair 4x - 220x225.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+425 Rouge lite Game - Round 7 Kit K08 Take 1 Desk Read Supplement R5 bar boss track Start Use 2 Lay NOT ART - 900x48.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+450 Rouge lite Game - Round 7 Kit K08 Take 1 Desk Read Supplement R5 bar xp track Group 3 Use 2 Shared full plus mirror Seam Pair 4x - 220x177.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'ENDL': 0.109} 
+475 Rouge lite Game - Round 7 Kit K08 Take 2 Desk Read Desk Proofs NOT ART Painted Axis Comparison NOT ART R4 scroll track Use 1 Lay NOT ART - 18x288.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+500 Rouge lite Game - Round 7 Kit K08 Take 2 Desk Read Desk Proofs NOT ART scroll thumb Three Grounds Mid green worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'GREEN': 0.076, 'WORST': 0.076, 'PAIRED': 0.071, 'SPOT': 0.076} 
+525 Rouge lite Game - Round 7 Kit K09 Take 2 Shared Slices exact own run unselected Recorded Centre Crop NOT ART Phone Upright Lay - 168x96.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+550 Rouge lite Game - Round 7 Kit K09 Take 2 Shared Slices starting selected Own Run NOT ART iPad Lay NOT ART - 112x72.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+575 Rouge lite Game - Round 7 Kit K09A Take 3 Desk Read Desk Proofs NOT ART plate stat Full Actual Bounded Cut NOT ART iPad Reference Lay NOT ART - 840x120.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+600 Rouge lite Game - Round 7 Kit K09A Take 3 Desk Read Desk Proofs NOT ART plate stat R5 Own Run NOT ART Phone Sideways Lay NOT ART - 1080x144.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+625 Rouge lite Game - Round 7 Kit K09A Take 4 Desk Read Desk Proofs NOT ART plate stat Full Actual Bounded Cut NOT ART Left Cap - 50x229.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+650 Rouge lite Game - Round 7 Kit K09A Take 4 Desk Read Desk Proofs NOT ART plate stat R4 Own Run NOT ART Phone Upright Lay NOT ART - 939x159.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+675 Rouge lite Game - Round 7 Kit K09A Take 4 Desk Read Desk Proofs NOT ART plate stat Scaled Actual Bounded Cut NOT ART iPad Reference Lay NOT ART - 840x120.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+700 Rouge lite Game - Round 7 Kit K13a Take 1 Diagnostic Rev3 Finder button gold 6 reader token crops - 448x1984.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+725 Rouge lite Game - Round 7 Kit K13a Take 3 Job 4 Desk Read Revision 5 K13a t3 normal plate first passing slice lays original plate 120x56 original - 360x168.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+750 Rouge lite Game - Round 7 Kit K13b Take 1 Diagnostic Rev3 Finder unassigned 07 6 reader token crops - 448x3552.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+775 Rouge lite Game - Round 7 Kit K13b Take 3 Cut Revision 5 K13b t3 normal plate lays feather plate 361x52 feather - 1083x156.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+800 Rouge lite Game - Round 7 Kit K14 Gold Edit Take 1 Desk Read Desk Proofs NOT ART 54 and Gold Specific Comparison NOT ART Iron Depth Comparator Computer Min Joins 4x - 256x256.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'LEFT': 0.052} 
+825 Rouge lite Game - Round 7 Kit K14 Gold Edit Take 1 Desk Read Desk Proofs NOT ART button small gold R4 Own Run NOT ART Computer Min Lay NOT ART - 90x56.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+850 Rouge lite Game - Round 7 Kit K14 Take 1 Desk Read Desk Proofs NOT ART button iconbox Three Grounds Dark iron worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'WORST': 0.076, 'SPOT': 0.076, 'IRON': 0.071, 'PAIRED': 0.071} 
+875 Rouge lite Game - Round 7 Kit K14 Take 1 Desk Read Desk Proofs NOT ART button small iron R4 Recorded Centre Crop NOT ART button small iron Phone Upright Min original - 192x120.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+900 Rouge lite Game - Round 7 Kit K14 Take 1 Desk Read Desk Proofs NOT ART button small iron Three Grounds Mid green worst of paired reads 4x - 406x155.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'GREEN': 0.055, 'WORST': 0.147, 'PAIRED': 0.147, 'SPOT': 0.147, 'GREENY': 0.147} 
+925 Rouge lite Game - Round 7 Kit K14 Take 2 Bounded Cut Stock Composer NOT ART Computer Reference Way 4 NOT ART - 672x73.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+950 Rouge lite Game - Round 7 Kit K14 Take 2 Desk Read Desk Proofs NOT ART button small iron R4 Own Run NOT ART iPad Max Joins 4x - 256x352.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+975 Rouge lite Game - Round 7 Kit K14 Take 2 Desk Read Desk Proofs NOT ART button small iron Scaled Actual Bounded Cut NOT ART iPad Max Joins 4x - 256x352.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1000 Rouge lite Game - Round 7 Kit K15 Take 1 Cutter Rev4 Real Control pips square filled - 238x239.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1025 Rouge lite Game - Round 7 Kit K15 Take 2 Diagnostic Rev3 Finder tab unselected 6 reader token crops - 448x220.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'OCROUTPUT': 0.049, 'RIGHT': 0.047, 'PROBE': 0.049, 'GRAY': 0.053, 'CONFIDENCE': 0.065} 
+1050 Rouge lite Game - Round 7 Kit K17A Take 1 Desk Read Desk Proofs NOT ART bar boss dread R5 Way 3 NOT ART First Bounded Cut NOT ART bar boss dread Phone Upright Way 3 NOT ART - 723x84.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1075 Rouge lite Game - Round 7 Kit K17A Take 1 Desk Read Desk Proofs NOT ART plate row R5 Way 4 NOT ART iPad Reference Low Way 4 NOT ART - 1280x104.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1100 Rouge lite Game - Round 7 Kit K17A Take 2 Desk Read Desk Proofs NOT ART bar boss dread R5 Way 3 NOT ART bar boss dread iPad Reference Way 3 NOT ART - 880x68.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1125 Rouge lite Game - Round 7 Kit K17B Take 1 Desk Read Desk Proofs NOT ART bar boss twin R4 Fixed Diamond NOT ART Computer Reference NOT ART - 24x30.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1150 Rouge lite Game - Round 7 Kit K17B Take 1 Desk Read Desk Proofs NOT ART key wide R5 Own Run NOT ART iPad Reference Joins 4x - 256x288.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'LEFT': 0.046, 'HTJOL': 0.055, 'HTJOIN': 0.055} 
+1175 Rouge lite Game - Round 7 Kit K18A Take 1 Desk Read Desk Proofs NOT ART stepper plate Full Actual Bounded Cut NOT ART iPad Reference Wide Joins 4x - 256x384.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1200 Rouge lite Game - Round 7 Kit K18A Take 1 Desk Read Desk Proofs NOT ART stepper plate Scaled Actual Bounded Cut NOT ART Computer Reference Wide Joins 4x - 256x256.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'LEFT': 0.053, 'HTJOL': 0.072, 'RIGHTJOIN': 0.078, 'RIGHT': 0.051} 
+1225 Rouge lite Game - Round 7 Kit K18B Take 1 Bounded Cut Bounded Cut NOT ART iPad Reference Way 4 NOT ART - 1120x72.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1250 Rouge lite Game - Round 7 Kit K18B Take 1 Desk Read Desk Proofs NOT ART ribbon caption R4 Way 4 NOT ART Phone Upright Way 4 NOT ART - 1083x108.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1275 Rouge lite Game - Round 7 Kit K18B Take 1 Desk Read Desk Proofs NOT ART toggle track on Three Grounds Mid green worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'REIT': 0.086, 'WORST': 0.073, 'SPOT': 0.073} 
+1300 Rouge lite Game - Round 7 Kit K19A Take 1 Desk Read Desk Proofs NOT ART ribbon red R5 Own Run NOT ART Phone Sideways Lay NOT ART - 1260x108.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'SIGE': 0.198} 
+1325 Rouge lite Game - Round 7 Kit K19B Take 1 Desk Read Desk Proofs NOT ART banner danger R4 Own Run NOT ART Phone Upright Joins 4x - 256x800.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1350 Rouge lite Game - Round 7 Kit K19B Take 1 Desk Read Desk Proofs NOT ART banner danger Way 1 Recuts Full Actual Bounded Cut NOT ART Phone Upright Joins 4x - 256x800.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1375 Rouge lite Game - Round 7 Kit K20 Take 1 Bounded Cut Bounded Cut NOT ART Phone Sideways Way 4 NOT ART - 720x840.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1400 Rouge lite Game - Round 7 Kit K20 Take 1 Desk Read Desk Proofs NOT ART seal R5 Fixed Piece NOT ART iPad Reference NOT ART - 110x112.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1425 Rouge lite Game - Round 7 Kit K21 Take 1 Desk Read Desk Proofs NOT ART card frame cosmetic frame 2 R5 Way 4 NOT ART Phone Upright High Way 4 NOT ART - 1083x420.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'VLLSL': 0.08, 'SSES': 0.08, 'LLSL': 0.08, 'ESSE': 0.08, 'LLSE': 0.057} 
+1450 Rouge lite Game - Round 7 Kit K21 Take 2 Desk Read Desk Proofs NOT ART card frame cosmetic frame 2 R5 Way 4 NOT ART Phone Sideways Way 4 NOT ART - 750x900.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1475 Rouge lite Game - Round 7 Kit K22 Take 1 Desk Read Desk Proofs NOT ART card frame cosmetic frame 4 R5 Way 4 NOT ART Computer Reference Way 4 NOT ART - 340x520.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1500 Rouge lite Game - Round 7 Kit K22 Take 2 Desk Read Desk Proofs NOT ART card frame cosmetic frame 4 R4 Way 4 NOT ART iPad Reference Way 4 NOT ART - 600x960.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1525 Rouge lite Game - Round 7 Kit K23 Take 1 Desk Read Desk Proofs NOT ART card frame cosmetic frame 6 R4 Way 4 NOT ART Phone Upright Low Way 4 NOT ART - 1083x336.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'SENNE': 0.097, 'SSES': 0.087, 'NANNNNNN': 0.055, 'GNAEY': 0.084} 
+1550 Rouge lite Game - Round 7 Kit K23 Take 2 Desk Read Desk Proofs NOT ART card frame cosmetic frame 6 R4 Way 4 NOT ART Phone Upright High Way 4 NOT ART - 1083x420.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+1575 Rouge lite Game - Round 7 Kit K24 Take 4 Cut Proofs Changed Pixels Only 8x - 12504x3440.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+Traceback (most recent call last):
+  File "/home/user/workspace/dk_decisions/round7/title_word_sweeper/sweep.py", line 226, in <module>
+    run(sys.argv[2])
+    ~~~^^^^^^^^^^^^^
+  File "/home/user/workspace/dk_decisions/round7/title_word_sweeper/sweep.py", line 177, in run
+    for i, a in enumerate(ex.map(process, todo)):
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/user/workspace/dk_decisions/round7/title_word_sweeper/sweep.py", line 130, in process
+    words = ocr_words(bgr)
+  File "/home/user/workspace/dk_decisions/round7/title_word_sweeper/sweep.py", line 62, in ocr_words
+    for name, img, psm in preps(bgr):
+                          ~~~~~^^^^^
+  File "/home/user/workspace/dk_decisions/round7/title_word_sweeper/sweep.py", line 47, in preps
+    gold2 = cv2.resize(goldimg, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3593: error: (-215:Assertion failed) !dsize.empty() in function 'resize'
+
+E total 1942 todo 346
+0 Rouge lite Game - Round 7 Kit K28 Take 2 Job 5 Edge Recovery Proofs and Comparisons K13a button gold normal Changed Pixels Only 8x - 6864x8.png dusk None knight None flags None preps_dk None preps_flag None large None ocr failed: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3593: error: (-215:Assertion failed) !dsize.empty() in function 'resize'
+25 Rouge lite Game - Round 7 Kit K28 Take 2 Job 5 Edge Recovery Proofs and Comparisons K24 panel crest Phone sideways phone 600x159px - 2440x382.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'CALLE': 0.076, 'EARN': 0.076, 'WEER': 0.07, 'BLOCK': 0.07, 'WRDD': 0.076, 'WMWRAD': 0.076, 'NESE': 0.089, 'REWRW': 0.089, 'WMRAD': 0.08, 'BRAD': 0.111, 'AAYA': 0.115, 'BIBLE': 0.057, 'LISD': 0.293, 'SEPT': 0.166, 'EBEY': 0.217, 'SERED': 0.076, 'CECE': 0.439, 'MEACIA': 0.318} 
+50 Rouge lite Game - Round 7 Kit K28 Take 2 Job 5 Edge Recovery Proofs and Comparisons K26 cap trigger cap Phone upright phone sideways phone 69x84px - 456x232.png dusk False knight False flags [] preps_dk [] preps_flag ['invhalf11'] large {'PARCHM': 0.049, 'MIZEN': 0.049, 'RECOVERY': 0.047, 'PARCLTEEMTERY': 0.049, 'NEAR': 0.051, 'BLADRECOVERY': 0.049, 'MTZEN': 0.049, 'PARCLFEMMTERY': 0.049, 'ANAAD': 0.37, 'PARCHMEMTZEN': 0.049, 'PARCIFFREMTERY': 0.047, 'PARCLITEEMTERY': 0.051, 'BLADKECOVERY': 0.051, 'TIES': 0.165} 
+75 Rouge lite Game - Round 7 Kit K29 Named Join Desk Read bar groove track Equal 108 px diagnostic NOT ART right cap NOT ART - 108x207.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+100 Rouge lite Game - Round 7 Kit K29 Named Join Desk Read plaque land Equal 31 px diagnostic NOT ART right cap NOT ART - 31x210.webp dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+125 Rouge lite Game - Round 7 Kit K29 Take 2 Desk Read Desk Proofs NOT ART bar groove track Three Grounds Dark iron worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'WORST': 0.073, 'SPOT': 0.073, 'IRON': 0.073, 'PAIRED': 0.073} 
+150 Rouge lite Game - Round 7 Kit K31 Take 1 Bounded Cut Cap 42 393x56 as painted NOT ART - 1179x168.png dusk False knight False flags [] preps_dk [] preps_flag [] large {} 
+175 Rouge lite Game - Round 7 Kit Pilot Compose Dry Run crops rev3 computer floor mirror row818 1to1 - 1060x200.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'SINO': 0.066, 'EPEE': 0.063, 'DATS': 0.056, 'FINE': 0.103, 'NISK': 0.074, 'RATS': 0.066, 'PAPE': 0.222} 
+200 Rouge lite Game - Round 7 Kit r5 Contour Replay Separate Proofs Bottom Rail Choke NOT ART Middle 4x - 750x284.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'DARK': 0.074} 
+225 Rouge lite Game - Round 7 Kit r5 Contour Replay Takes K09 t1 Ground Proofs chip selected Dark iron worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'WORST': 0.076, 'SPOT': 0.076, 'IRON': 0.073, 'PAIRED': 0.073} 
+250 Rouge lite Game - Round 7 Kit r5 Contour Replay Takes K15 t1 Ground Proofs tab unselected Mid green worst of paired reads 4x - 406x155.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'GREEN': 0.094, 'WORST': 0.147, 'PAIRED': 0.147, 'SPOT': 0.147, 'GREERY': 0.147} 
+275 Rouge lite Game - Round 7 Kit r5 Contour Replay Takes K24 t1 nodes Ground Proofs node locked Parchment worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'AVAL': 0.349, 'ALAN': 0.351, 'FETE': 0.092, 'WORST': 0.073, 'SPOT': 0.073} 
+300 Rouge lite Game - Round 7 Kit r5 Contour Replay Takes K26 t1 Ground Proofs frame ready frame Dark iron worst of paired reads 4x - 406x310.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'PAIRED': 0.071, 'SPOT': 0.073, 'WORST': 0.073} 
+325 Rouge lite Game - Round 7 Kit r5 Contour Replay Takes K30 t1 Ground Proofs pips dot empty Mid green worst of paired reads 4x - 406x155.png dusk False knight False flags [] preps_dk [] preps_flag [] large {'GREEN': 0.055, 'WORST': 0.147, 'PAIRED': 0.147, 'SPOT': 0.147, 'PAIN': 0.084, 'GREENY': 0.147} 

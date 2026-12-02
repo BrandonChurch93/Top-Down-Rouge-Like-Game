@@ -1,0 +1,210 @@
+part	module	shape	head	style	drawn at 100	at 125	at 150	moments	which (four at most)
+a head smaller	abandon_confirm	ipad	lettering word	title	66.5	65	59.5	2	abandon, focus_cancel
+a head smaller	banish_confirm	ipad	title banner word	title	38.5	33	33	2	banish_carried, banish_new
+a head smaller	buy_confirm	sideways_phone	buy prompt head word	title	32	24	24	1	single_purchase
+a head smaller	buy_confirm	sideways_phone	buy prompt head word	title	32	32	24	1	upgrade_rank
+a head smaller	buy_confirm	upright_phone	screen title	title	24	24	20	1	single_purchase
+a head smaller	buy_confirm	upright_phone	screen title	title	28	24	20	1	upgrade_rank
+a head smaller	land_view	ipad	screen title	title	52	52	44.5	10	featured_event_others, focus_seal, found_mark_revealed, level_after_abandon ...
+a head smaller	level_up	ipad	title banner word	title	38.5	33	33	2	hand_pick_banish, hand_pick_hold
+a head smaller	main_menu	ipad	lettering word	title	66.5	65	59.5	8	focus_wide, focus_wide_iron, packs_focus_wide_door, packs_saved ...
+a head smaller	refund_confirm	upright_phone	screen title	title	28	24	20	2	refund, refund_with_saved_run
+a head smaller	resume_panel	ipad	lettering word	title	66.5	65	59.5	3	boss_note, focus_resume, panel
+a head smaller	save_notices	ipad	lettering word	title	66.5	65	59.5	1	other_tab_read_only
+a head smaller	upgrades	upright_phone	screen title	title	24	24	20	2	list_scrolled, maxed_and_owned
+a head smaller	upgrades	upright_phone	screen title	title	28	24	20	5	focus_row_buy, forge_save_a, longest_value, short_gold ...
+a head smaller	upgrades	upright_phone	screen title	title	28	28	24	2	first_defeat_buy, refund_none
+a head smaller	world_map	upright_phone	screen title	title	24	24	20	7	focus_land, fog_lifting, fully_open, locked_land_tooltip ...
+part	module	shape	size	plates	least air from the side field to the words	plates with the words on or past it	plates with less than S.pad_s	S.pad_s	the plate's height (least to most)	worst: moment, plate
+b stat plate	codex_bestiary	computer	100	9	23.9	0	0	11	84.5 to 84.5	elite_entry, classes
+b stat plate	codex_bestiary	computer	125	9	11.5	0	0	11	100 to 100	elite_entry, classes
+b stat plate	codex_bestiary	computer	150	9	78.9	0	0	11	174 to 174	elite_entry, classes
+b stat plate	codex_bestiary	ipad	100	9	41.1	0	0	8	90 to 90	elite_entry, classes
+b stat plate	codex_bestiary	ipad	125	9	16.4	0	0	8	105 to 105	elite_entry, classes
+b stat plate	codex_bestiary	ipad	150	9	1.2	0	9	8	186.5 to 186.5	elite_entry, classes
+b stat plate	codex_bestiary	sideways_phone	100	4	21.0	0	0	8	50 to 75	elite_entry, classes
+b stat plate	codex_bestiary	sideways_phone	125	4	10.3	0	0	8	58 to 87	elite_entry, classes
+b stat plate	codex_bestiary	sideways_phone	150	4	8.8	0	0	8	100.5 to 125.5	lord_entry, classes
+b stat plate	codex_bestiary	upright_phone	100	4	12.0	0	0	8	50 to 50	elite_entry, classes
+b stat plate	codex_bestiary	upright_phone	125	4	56.5	0	0	8	87 to 87	elite_entry, classes
+b stat plate	codex_bestiary	upright_phone	150	4	37.1	0	0	8	100.5 to 100.5	elite_entry, classes
+b stat plate	controller_lost	computer	100	1	27.8	0	0	11	215.5 to 215.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	computer	125	1	9.2	0	1	11	255 to 255	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	computer	150	1	-9.7	1	1	11	298.5 to 298.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	ipad	100	1	21.7	0	0	8	138.5 to 138.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	ipad	125	1	10.1	0	0	8	163 to 163	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	ipad	150	1	-2.1	1	1	8	191.5 to 191.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	sideways_phone	100	1	17.8	0	0	8	49 to 49	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	sideways_phone	125	1	9.9	0	0	8	59.5 to 59.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	sideways_phone	150	1	6.2	0	1	8	69 to 69	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	upright_phone	100	1	11.8	0	0	8	56 to 56	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	upright_phone	125	1	6.2	0	1	8	83.5 to 83.5	ctrl_lost_over_overlay, run so far
+b stat plate	controller_lost	upright_phone	150	1	23.8	0	0	8	150.5 to 150.5	ctrl_lost_over_overlay, run so far
+b stat plate	defeat	computer	100	18	74.3	0	0	11	88 to 88	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	computer	125	18	90.9	0	0	11	88 to 88	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	computer	150	18	71.1	0	0	11	88 to 88	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	ipad	100	18	37.8	0	0	8	56 to 56	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	ipad	125	18	25.0	0	0	8	56 to 56	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	ipad	150	18	10.8	0	0	8	56 to 56	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	sideways_phone	100	18	30.9	0	0	8	33 to 33	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	sideways_phone	125	18	18.3	0	0	8	34.5 to 34.5	defeat_focus_retry, stat plate KILLS
+b stat plate	defeat	sideways_phone	150	18	26.3	0	0	8	39.5 to 90.5	defeat_weapon_revealed, stat plate LEVEL
+b stat plate	defeat	upright_phone	100	15	9.8	0	0	8	49 to 49	defeat_boss_ring, stat plate LEVEL
+b stat plate	defeat	upright_phone	125	15	72.9	0	0	8	49 to 49	defeat_weapon_revealed, stat plate KILLS
+b stat plate	defeat	upright_phone	150	15	62.2	0	0	8	49 to 56.5	defeat_weapon_revealed, stat plate KILLS
+b stat plate	end_run_confirm	computer	100	1	27.8	0	0	11	215.5 to 215.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	computer	125	1	9.2	0	1	11	255 to 255	end_run_confirm, run so far
+b stat plate	end_run_confirm	computer	150	1	-9.7	1	1	11	298.5 to 298.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	ipad	100	1	21.7	0	0	8	138.5 to 138.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	ipad	125	1	10.1	0	0	8	163 to 163	end_run_confirm, run so far
+b stat plate	end_run_confirm	ipad	150	1	-2.1	1	1	8	191.5 to 191.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	sideways_phone	100	1	17.8	0	0	8	49 to 49	end_run_confirm, run so far
+b stat plate	end_run_confirm	sideways_phone	125	1	9.9	0	0	8	59.5 to 59.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	sideways_phone	150	1	6.2	0	1	8	69 to 69	end_run_confirm, run so far
+b stat plate	end_run_confirm	upright_phone	100	1	11.8	0	0	8	56 to 56	end_run_confirm, run so far
+b stat plate	end_run_confirm	upright_phone	125	1	6.2	0	1	8	83.5 to 83.5	end_run_confirm, run so far
+b stat plate	end_run_confirm	upright_phone	150	1	23.8	0	0	8	150.5 to 150.5	end_run_confirm, run so far
+b stat plate	leave_prompt	computer	100	2	27.8	0	0	11	215.5 to 215.5	leave_prompt, run so far
+b stat plate	leave_prompt	computer	125	2	9.2	0	2	11	255 to 255	leave_prompt, run so far
+b stat plate	leave_prompt	computer	150	2	-9.7	2	2	11	298.5 to 298.5	leave_prompt, run so far
+b stat plate	leave_prompt	ipad	100	2	21.7	0	0	8	138.5 to 138.5	leave_prompt, run so far
+b stat plate	leave_prompt	ipad	125	2	10.1	0	0	8	163 to 163	leave_prompt, run so far
+b stat plate	leave_prompt	ipad	150	2	-2.1	2	2	8	191.5 to 191.5	leave_prompt, run so far
+b stat plate	leave_prompt	sideways_phone	100	2	17.8	0	0	8	49 to 49	leave_prompt, run so far
+b stat plate	leave_prompt	sideways_phone	125	2	9.9	0	0	8	59.5 to 59.5	leave_prompt, run so far
+b stat plate	leave_prompt	sideways_phone	150	2	6.2	0	2	8	69 to 69	leave_prompt, run so far
+b stat plate	leave_prompt	upright_phone	100	2	11.8	0	0	8	56 to 56	leave_prompt, run so far
+b stat plate	leave_prompt	upright_phone	125	2	6.2	0	2	8	83.5 to 83.5	leave_prompt, run so far
+b stat plate	leave_prompt	upright_phone	150	2	23.8	0	0	8	150.5 to 150.5	leave_prompt, run so far
+b stat plate	pause	computer	100	4	27.8	0	0	11	215.5 to 215.5	pause_build, run so far
+b stat plate	pause	computer	125	4	9.2	0	4	11	255 to 255	pause_build, run so far
+b stat plate	pause	computer	150	4	-9.7	4	4	11	298.5 to 298.5	pause_build, run so far
+b stat plate	pause	ipad	100	4	21.7	0	0	8	138.5 to 138.5	pause_build, run so far
+b stat plate	pause	ipad	125	4	10.1	0	0	8	163 to 163	pause_build, run so far
+b stat plate	pause	ipad	150	4	-2.1	4	4	8	191.5 to 191.5	pause_build, run so far
+b stat plate	pause	sideways_phone	100	4	17.8	0	0	8	49 to 49	pause_build, run so far
+b stat plate	pause	sideways_phone	125	4	9.9	0	0	8	59.5 to 59.5	pause_build, run so far
+b stat plate	pause	sideways_phone	150	5	6.2	0	5	8	69 to 69	pause_build, run so far
+b stat plate	pause	upright_phone	100	5	11.8	0	0	8	56 to 56	pause_build, run so far
+b stat plate	pause	upright_phone	125	5	6.2	0	5	8	83.5 to 83.5	pause_build, run so far
+b stat plate	pause	upright_phone	150	6	23.8	0	0	8	150.5 to 150.5	pause_build, run so far
+b stat plate	restart_confirm	computer	100	1	27.8	0	0	11	215.5 to 215.5	restart_confirm, run so far
+b stat plate	restart_confirm	computer	125	1	9.2	0	1	11	255 to 255	restart_confirm, run so far
+b stat plate	restart_confirm	computer	150	1	-9.7	1	1	11	298.5 to 298.5	restart_confirm, run so far
+b stat plate	restart_confirm	ipad	100	1	21.7	0	0	8	138.5 to 138.5	restart_confirm, run so far
+b stat plate	restart_confirm	ipad	125	1	10.1	0	0	8	163 to 163	restart_confirm, run so far
+b stat plate	restart_confirm	ipad	150	1	-2.1	1	1	8	191.5 to 191.5	restart_confirm, run so far
+b stat plate	restart_confirm	sideways_phone	100	1	17.8	0	0	8	49 to 49	restart_confirm, run so far
+b stat plate	restart_confirm	sideways_phone	125	1	9.9	0	0	8	59.5 to 59.5	restart_confirm, run so far
+b stat plate	restart_confirm	sideways_phone	150	1	6.2	0	1	8	69 to 69	restart_confirm, run so far
+b stat plate	restart_confirm	upright_phone	100	1	11.8	0	0	8	56 to 56	restart_confirm, run so far
+b stat plate	restart_confirm	upright_phone	125	1	6.2	0	1	8	83.5 to 83.5	restart_confirm, run so far
+b stat plate	restart_confirm	upright_phone	150	1	23.8	0	0	8	150.5 to 150.5	restart_confirm, run so far
+b stat plate	victory	computer	100	18	142.3	0	0	11	88 to 88	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	computer	125	18	128.4	0	0	11	88 to 88	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	computer	150	18	114.6	0	0	11	88 to 88	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	ipad	100	18	58.8	0	0	8	56 to 56	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	ipad	125	18	52.0	0	0	8	56 to 56	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	ipad	150	18	37.8	0	0	8	56 to 56	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	sideways_phone	100	18	45.9	0	0	8	33 to 33	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	sideways_phone	125	18	36.3	0	0	8	34.5 to 34.5	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	sideways_phone	150	18	20.6	0	0	8	39.5 to 42	victory_weapon_revealed, stat plate KILLS
+b stat plate	victory	upright_phone	100	18	9.9	0	0	8	49 to 49	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	upright_phone	125	18	78.9	0	0	8	49 to 49	victory_achievement_lines, stat plate KILLS
+b stat plate	victory	upright_phone	150	18	62.7	0	0	8	49 to 51.5	victory_weapon_revealed, stat plate KILLS
+part	module	shape	size	button	icon	icon's height	counted width	drawn width	layouts
+c icon	banish_confirm	computer	100	tool reroll	icon.reroll.light	38	38	40.34	2
+c icon	banish_confirm	computer	125	tool reroll	icon.reroll.light	38	38	40.34	2
+c icon	banish_confirm	computer	150	tool reroll	icon.reroll.light	38	38	40.34	2
+c icon	banish_confirm	ipad	100	tool reroll	icon.reroll.light	32	32	33.97	2
+c icon	banish_confirm	ipad	125	tool reroll	icon.reroll.light	32	32	33.97	2
+c icon	banish_confirm	ipad	150	tool reroll	icon.reroll.light	32	32	33.97	2
+c icon	banish_confirm	sideways_phone	100	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	banish_confirm	sideways_phone	125	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	banish_confirm	sideways_phone	150	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	banish_confirm	upright_phone	100	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	banish_confirm	upright_phone	125	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	banish_confirm	upright_phone	150	tool reroll	icon.reroll.light	26	26	27.6	2
+c icon	chest	computer	100	Redraw (0)	icon.reroll.light	51	51	54.14	1
+c icon	chest	computer	100	Redraw (1)	icon.reroll.light	51	51	54.14	3
+c icon	chest	computer	125	Redraw (0)	icon.reroll.light	51	51	54.14	1
+c icon	chest	computer	125	Redraw (1)	icon.reroll.light	51	51	54.14	3
+c icon	chest	computer	150	Redraw (0)	icon.reroll.light	51	51	54.14	1
+c icon	chest	computer	150	Redraw (1)	icon.reroll.light	51	51	54.14	3
+c icon	chest	ipad	100	Redraw (0)	icon.reroll.light	40	40	42.46	1
+c icon	chest	ipad	100	Redraw (1)	icon.reroll.light	40	40	42.46	3
+c icon	chest	ipad	125	Redraw (0)	icon.reroll.light	40	40	42.46	1
+c icon	chest	ipad	125	Redraw (1)	icon.reroll.light	40	40	42.46	3
+c icon	chest	ipad	150	Redraw (0)	icon.reroll.light	40	40	42.46	1
+c icon	chest	ipad	150	Redraw (1)	icon.reroll.light	40	40	42.46	3
+c icon	chest	sideways_phone	100	Redraw (0)	icon.reroll.light	26	26	27.6	1
+c icon	chest	sideways_phone	100	Redraw (1)	icon.reroll.light	26	26	27.6	3
+c icon	chest	sideways_phone	125	Redraw (0)	icon.reroll.light	26	26	27.6	1
+c icon	chest	sideways_phone	125	Redraw (1)	icon.reroll.light	26	26	27.6	3
+c icon	chest	sideways_phone	150	Redraw (0)	icon.reroll.light	26	26	27.6	1
+c icon	chest	sideways_phone	150	Redraw (1)	icon.reroll.light	26	26	27.6	3
+c icon	chest	upright_phone	100	Redraw (0)	icon.reroll.light	28	28	29.72	1
+c icon	chest	upright_phone	100	Redraw (1)	icon.reroll.light	28	28	29.72	3
+c icon	chest	upright_phone	125	Redraw (0)	icon.reroll.light	28	28	29.72	1
+c icon	chest	upright_phone	125	Redraw (1)	icon.reroll.light	28	28	29.72	3
+c icon	chest	upright_phone	150	Redraw (0)	icon.reroll.light	28	28	29.72	1
+c icon	chest	upright_phone	150	Redraw (1)	icon.reroll.light	28	28	29.72	3
+c icon	codex_achievements	computer	100	Unscathed count	icon.tick.dark	32.5	32.5	35.95	1
+c icon	codex_achievements	computer	125	Unscathed count	icon.tick.dark	39.5	39.5	43.69	1
+c icon	codex_achievements	computer	150	Unscathed count	icon.tick.dark	46.5	46.5	51.43	1
+c icon	codex_achievements	ipad	100	Unscathed count	icon.tick.dark	21	21	23.23	1
+c icon	codex_achievements	ipad	125	Unscathed count	icon.tick.dark	25.5	25.5	28.2	1
+c icon	level_up	computer	100	tool reroll	icon.reroll.light	38	38	40.34	4
+c icon	level_up	computer	125	tool reroll	icon.reroll.light	38	38	40.34	4
+c icon	level_up	computer	150	tool reroll	icon.reroll.light	38	38	40.34	4
+c icon	level_up	ipad	100	tool reroll	icon.reroll.light	32	32	33.97	4
+c icon	level_up	ipad	125	tool reroll	icon.reroll.light	32	32	33.97	4
+c icon	level_up	ipad	150	tool reroll	icon.reroll.light	32	32	33.97	4
+c icon	level_up	sideways_phone	100	tool reroll	icon.reroll.light	26	26	27.6	4
+c icon	level_up	sideways_phone	125	tool reroll	icon.reroll.light	26	26	27.6	4
+c icon	level_up	sideways_phone	150	tool reroll	icon.reroll.light	26	26	27.6	4
+c icon	level_up	upright_phone	100	tool reroll	icon.reroll.light	26	26	27.6	4
+c icon	level_up	upright_phone	125	tool reroll	icon.reroll.light	26	26	27.6	4
+c icon	level_up	upright_phone	150	tool reroll	icon.reroll.light	26	26	27.6	4
+part	shape	size	slot's part	slot's side	marks	mark's side	pitch	boxes lap by	ink laps by (under 0: clear)	row's box from the slot's left	right	foot	ink from the slot's left	right	foot	slots	modules
+j rank marks	computer	100	slot	72	5	18	13	5	4.14	1	1	1	1.43	1.43	1	93	banish_confirm, level_up, teach_captions
+j rank marks	computer	100	slot	113.5	5	28	20	8	6.67	2	3.5	1.5	2.67	4.17	1.5	120	abandon_confirm, main_menu, resume_panel, title
+j rank marks	computer	100	slot.hud	72	5	18	13	5	4.14	1	1	1	1.43	1.43	1	277	boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	computer	100	well.art	108	5	27	19	8	6.71	2	3	-3.5	2.64	3.64	-3.5	50	abandon_confirm, resume_panel
+j rank marks	computer	125	slot	113.5	5	28	20	8	6.67	2	3.5	1.5	2.67	4.17	1.5	120	abandon_confirm, main_menu, resume_panel, title
+j rank marks	computer	125	slot.hud	72	5	18	13	5	4.14	1	1	1	1.43	1.43	1	373	banish_confirm, boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, level_up, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	computer	125	well.art	108	5	27	19	8	6.71	2	3	-3.5	2.64	3.64	-3.5	50	abandon_confirm, resume_panel
+j rank marks	computer	150	slot	113.5	5	28	20	8	6.67	2	3.5	1.5	2.67	4.17	1.5	10	title
+j rank marks	computer	150	slot.hud	72	5	18	13	5	4.14	1	1	1	1.43	1.43	1	380	banish_confirm, boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, level_up, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	computer	150	well.art	108	5	27	19	8	6.71	2	3	-3.5	2.64	3.64	-3.5	50	abandon_confirm, resume_panel
+j rank marks	ipad	100	slot	50	5	13	8	5	4.38	2	3	1	2.31	3.31	1	93	banish_confirm, level_up, teach_captions
+j rank marks	ipad	100	slot	59.5	5	15	10	5	4.29	2	2.5	1.5	2.36	2.86	1.5	120	abandon_confirm, main_menu, resume_panel, title
+j rank marks	ipad	100	slot.hud	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	282	boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	ipad	100	well.art	72	5	18	13	5	4.14	1	1	-2	1.43	1.43	-2	50	abandon_confirm, resume_panel
+j rank marks	ipad	125	slot	59.5	5	15	10	5	4.29	2	2.5	1.5	2.36	2.86	1.5	10	title
+j rank marks	ipad	125	slot.hud	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	378	banish_confirm, boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, level_up, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	ipad	125	well.art	72	5	18	13	5	4.14	1	1	-2	1.43	1.43	-2	50	abandon_confirm, resume_panel
+j rank marks	ipad	150	slot	59.5	5	15	10	5	4.29	2	2.5	1.5	2.36	2.86	1.5	10	title
+j rank marks	ipad	150	slot.hud	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	385	banish_confirm, boss_bar, boss_warning, chest, controller_lost, credits, evolution, evolve_fuse_choice, found_banner, fusion, hud, land_rules, level_up, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	ipad	150	well.art	72	5	18	13	5	4.14	1	1	-2	1.43	1.43	-2	50	abandon_confirm, resume_panel
+j rank marks	sideways_phone	100	slot	36	5	9	6	3	2.57	1	2	1	1.21	2.21	1	222	abandon_confirm, banish_confirm, level_up, main_menu, resume_panel, title
+j rank marks	sideways_phone	100	slot.hud	28	5	7	4	3	2.67	2	3	1	2.17	3.17	1	219	boss_bar, boss_warning, chest, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, teach_captions, title
+j rank marks	sideways_phone	100	well.art	58	5	15	10	5	4.29	1	2	-1.5	1.36	2.36	-1.5	60	abandon_confirm, resume_panel
+j rank marks	sideways_phone	125	slot	36	5	9	6	3	2.57	1	2	1	1.21	2.21	1	216	abandon_confirm, banish_confirm, level_up, main_menu, resume_panel, teach_captions
+j rank marks	sideways_phone	125	slot.hud	28	5	7	4	3	2.67	2	3	1	2.17	3.17	1	219	boss_bar, boss_warning, chest, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, teach_captions, title
+j rank marks	sideways_phone	125	well.art	58	5	15	10	5	4.29	1	2	-1.5	1.36	2.36	-1.5	60	abandon_confirm, resume_panel
+j rank marks	sideways_phone	150	slot	36	5	9	6	3	2.57	1	2	1	1.21	2.21	1	95	banish_confirm, level_up
+j rank marks	sideways_phone	150	slot.hud	28	5	7	4	3	2.67	2	3	1	2.17	3.17	1	211	boss_bar, boss_warning, chest, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, teach_captions, title
+j rank marks	sideways_phone	150	well.art	58	5	15	10	5	4.29	1	2	-1.5	1.36	2.36	-1.5	60	abandon_confirm, resume_panel
+j rank marks	upright_phone	100	slot	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	93	banish_confirm, level_up, teach_captions
+j rank marks	upright_phone	100	slot	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	130	abandon_confirm, main_menu, resume_panel, save_notices, title
+j rank marks	upright_phone	100	slot.hud	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	192	boss_bar, boss_warning, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	upright_phone	100	well.art	48	5	12	8	4	3.43	2	2	-1	2.29	2.29	-1	60	abandon_confirm, resume_panel
+j rank marks	upright_phone	125	slot	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	96	banish_confirm, level_up, teach_captions
+j rank marks	upright_phone	125	slot	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	100	abandon_confirm, main_menu, resume_panel, title
+j rank marks	upright_phone	125	slot.hud	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	192	boss_bar, boss_warning, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	upright_phone	125	well.art	48	5	12	8	4	3.43	2	2	-1	2.29	2.29	-1	60	abandon_confirm, resume_panel
+j rank marks	upright_phone	150	slot	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	47	level_up
+j rank marks	upright_phone	150	slot	44	5	11	7	4	3.48	2	3	1	2.26	3.26	1	100	abandon_confirm, main_menu, resume_panel, title
+j rank marks	upright_phone	150	slot.hud	24	5	6	4	2	1.71	1	1	1	1.14	1.14	1	192	boss_bar, boss_warning, controller_lost, credits, evolution, found_banner, fusion, hud, land_rules, post_revive, restart_confirm, revive_prompt, settings, teach_captions, title
+j rank marks	upright_phone	150	well.art	48	5	12	8	4	3.43	2	2	-1	2.29	2.29	-1	60	abandon_confirm, resume_panel

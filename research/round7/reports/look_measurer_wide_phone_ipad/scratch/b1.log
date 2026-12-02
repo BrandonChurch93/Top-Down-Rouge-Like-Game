@@ -1,0 +1,48 @@
+skip box[47, 702, 296, 822] z2
+sub box[677, 283, 1177, 364] z2
+cardname box[439, 598, 746, 716] z2
+skipword box[1699, 751, 1817, 817] z3
+scratch/mt_side_UI59-4m1_skip_0.png (1152, 914)
+name box[653, 610, 1108, 749] z2
+scratch/mt_side_UI59-4m3_name_0.png (1002, 370)
+banner box[1216, 173, 1695, 418] z2
+line box[1152, 393, 1772, 462] z2
+rise box[1142, 457, 1493, 655] z2
+fall box[1468, 457, 1777, 655] z2
+scratch/mt_side_UI65-4m1_banner_0.png (1332, 812)
+scratch/mt_side_UI65-4m1_banner_1.png (1504, 488)
+reroll box[253, 729, 606, 826] z2
+hold box[589, 729, 905, 826] z2
+banish box[883, 729, 1242, 826] z2
+skip box[1222, 729, 1585, 826] z2
+scratch/mt_side_UI66-3m1_c_reroll_0.png (818, 1144)
+scratch/ov_side_UI69-4_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI69-4_m3.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI75-4_m1.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI75-4_m4.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI76-4_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI77-2_m1.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI77-2_m2.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI78-4_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI79-4_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI80-4_m2.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI80-4_m4.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI81-4_m2_c.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI81-4_m6_c.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI82-2_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI82-2_m2.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI84-4_m1.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI84-4_m2.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI57-4_m2.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI57-4_m5.jpg (1536, 724) (1846, 852) scale 0.817
+no RR6UI86-4m1_c
+no RR6UI86-4m2
+no RR6UI86-4m4_c
+no RR6UI86-4m6
+no RR6UI86-4m7_c
+scratch/ov_side_UI68-4_m3.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI68-4_m4.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI67-4_m3.jpg (1534, 724) (1844, 853) scale 0.817
+scratch/ov_side_UI65-4_m3.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI69-4_m6.jpg (1536, 724) (1846, 852) scale 0.817
+scratch/ov_side_UI75-4_m6.jpg (1536, 724) (1846, 852) scale 0.817

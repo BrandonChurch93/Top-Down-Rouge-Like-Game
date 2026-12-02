@@ -1,0 +1,34 @@
+# FOR-OTHERS: sheets_plan_integrator
+
+What the rulings of `references/SHEETS-PLAN.md` ask of things that are not mine. Nothing here is edited by me. Items 5 and 12 of part 1 are as the lead's answer A18 changed them (7:04 PM MT, Nov 30). No other integrator waits on any of it, as far as I can tell.
+
+## 1. For the lead's section 12 of `references/SHEETS-PLAN.md` (new pictures, clips and lays; one line each)
+
+1. LR473: a moving clip of the Bolt line, Fan Shot, elite Brigand Crossbowman (EN11-2; strip AT4-2 / AT96-2). First of three.
+2. LR473: a moving clip of the Clamp box, Elite Shell Snap, elite Bramble Pod (EN43-1; strip AT5-2 / AT97-2). Second.
+3. LR473: a moving clip of the cone, Braced Shove, elite Ogre-Knight (EN11-1; strip AT3-2 / AT95-2). Third. Each clip's keys are cut only from bodies free of painted marks; where the strip's takes carry one, the clip waits for that strip's painting back.
+4. LR473: the clips AT2-3, AT3-1 and AT22-5 (before release) made again by code with the paint left out, caption `no ground mark in the game`; AT3-1's title Ogre-Knight, EN1-3, with the next preview deploy (LR474 (6)).
+5. LR473: one line of words on FX8, FX11, FX12 and the nine C1 sheets, letter for letter: `These are the shapes of the marks. Who gets one is in LR467: a regular's close strike and a regular's shot before release get none.` No sheet is laid again for it. (The form of the lead's answer A18, point 2, and its small ruling N7.)
+6. LR474 (1): UI86 moment 6 on all four shapes with no lane; plate 1 take 2, panel 3, cut again by code from the take without the lane, its words `Full warning` become `Full wind-up, no ground mark`. No generator call.
+7. LR474 (8): the preview's shots built by the shot-in-flight values (AT22-5 first, then the Fan Shot clip); stills at 96.4 px per L, one to one: a bolt over open floor and one over a crowd on LA4, LA5, LA8, LA1, LA2 and LA6 in the default palette, and the two other palettes on LA5 and LA6.
+8. LR463: AT93-1 moment 7 drawn again, 1 picture (follows AT1-1 m7); by code after it passes, the caption `R1 0.80 s`, and the preview of AT1-1 takes the new moment. The row of `AT93` in section 11 (line 2909) does not count it.
+9. LR462: one narrow edit of AT185-1 W1 take 2, the two chains only; a blind size reading with a control at 112% for the keys of AT185-1 whose pose differs from the pass-in's.
+10. LR461: the packets of the new sorting line (LR461 c) for the keys that were not three of three.
+11. LR465 (2): C1 take 4 by code (sheet QV). LR475: its line (a), the measure's reading for this take (the lowest cell and the count under 3.0), is owed; with it the sheet is passed.
+12. LR465 (5) c: every picture whose marks were laid by code and do not overlap is laid again by code, as one landing, each beside its old picture; overlapping lays by LR464 (4). `FX11` and `FX12` are among them (LR466 (2) b). `FX11-1` then once more with the shot by LR474 (8), after the lead confirms the start values (N8).
+13. LR466 (2) a: every shown strip moment whose mark the picture model painted has its floor painted back (LR226) and its marks laid by code; the bare-floor picture is kept under its own name. LR476 (5): order, the rows that end with no mark at all first; on the review page each tile still showing its old mark carries the label `Ground mark being removed (Brandon, Nov 30)`, and the top of the page one line with the count done and the count left.
+14. LR466 (3) and (5): after the lays, the list of kept moments whose rider stands between the two lines (0.15 L inside, 0.40 L outside); in the clips AT1-1 and AT1-3 the rider staged at a lawful distance (for a hit, the ground pivot at most 1.07 L from the apex on the axis, 0.90 L suggested; for a dodge at least 1.62 L away when the strike begins).
+15. LR477 (3): the rows with crossing tracks laid with the grouped tool; proof AT122-1 plate 1 and AT168-2 plate 1, the per-mark take and the grouped take side by side at game size and at 200%.
+16. LR464 (2) and (8), LR467 (10): Brandon's two pictures of the paint (the bolt pair in wide cells; the overlap picture led by scene S3, S1 labelled a stress test).
+17. LR465 (4): no new picture of a `ride through` attack is laid until the lead's list of changed gaps reaches the reference chat (2.1 L, 1.63 L, 1.16 L).
+
+## 2. Other files
+
+| File | Place | Ruling | Words I would write |
+|---|---|---|---|
+| `references/ROUND6-marks.md` (no integrator's, as far as I know) | Head, under `How to read it`. Its entries test `Zero painted pixels outside the authored footprint` (on 23 lines) and centre a `0.22 L disk` on the flight path (line 22) | LR333 points 3 and 6; LR465 (1), (5) c; LR466 (2) b; LR473 | `Read with LR333 and LR465 of Nov 30, 2026: the footprint these entries test is the card's shape; the paint is that shape grown outward by mark_paint_outset_L = 0.47 L on every side, and the marks of FX11 and FX12 are laid again by code under LR465 (5). FX6 and FX8 are records for the look of marks (LR466). No entry below is edited by hand.` |
+| `references/ROUND6-plates.md` (no integrator's, as far as I know) | Head, under `How to read it`. Its plates pass in `FX6` and `FX8` marks (lines 199, 221, 243, 254, 265) | LR333 point 3; LR466 (2) a | `Read with LR333 and LR466 of Nov 30, 2026: a danger mark on a plate is laid by code as the card's shape grown outward by mark_paint_outset_L = 0.47 L on every side; harmless cues stay at the card's size (LR333 point 9). No entry below is edited by hand.` |
+| The index of each round and each sheet's read-me under `references/drafts/` (not in my copy; the reference chat's) | One line for every record that keeps a painted mark | LR466 (2) d | `Danger marks in this picture were painted by the picture model before Nov 30, 2026. They show the look of a warning, not its size or its edge. The game's floor shows each card's shape grown by 0.47 L (LR333).` |
+| `research/round6/PREVIEW-SPEC.md` (not in my copy; not opened) | Wherever it lays a mark under AT1-1, AT1-3, AT2-3, AT3-1 or AT22-5 before release, and where it sizes marks from the card | LR467 (7); LR473; LR466 (4), (5) | The note `S11-preview-who` of my edits, and the first four sentences of `S11-rules-paint`. |
+| `references/ROUND6-screens-run.md` and `references/ROUND6-ENTRIES.json`, the UI86 entries, Change 6, all four shapes (named by the ruling for the integrator; not opened by me) | Pass in and Test of Change 6 | LR474 (1) | `lane` in Pass in becomes `wind-up`; `complete warning` in Test becomes `full wind-up at new feet, shadow under the real body, no lane`. |
+| The fixes file for the build (named by the rulings; I do not know its path) | AT1-1 and AT4-1 notes; FX6-1 | LR461; LR474 (8) | The two notes of LR461 on AT1-1 and AT4-1 as the ruling words them; `FX6-1's painted rim order is superseded by LR474 (8).` |

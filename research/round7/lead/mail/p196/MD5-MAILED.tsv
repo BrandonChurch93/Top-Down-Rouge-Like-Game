@@ -1,0 +1,124 @@
+writer	file	md5	time MT (as mailed)
+hud	out/hud/look/RULES.md	661bb6bab144111308dba3108346ca73	7:18 AM
+hud	close/READING.md	44503161926b2e9071e48eed27b84d1a	7:18 AM
+hud	out/hud/look/DIFF.md	4f79f62a9ec4ba92badfe5aa58fd8371	7:04 AM
+hud	close/row.md	43212d34fe9503063433e3c21983c831	7:04 AM
+hud	close/edits.json	0e5789b296077c57c9de6920196ceb69	7:04 AM
+chest	out/chest/look/RULES.md	5278f29a6f8d42bc870a02ef7e763753	7:19 AM
+chest	close/READING.md	f1078179cab96176468d679f1e744be6	7:19 AM
+chest	out/chest/look/DIFF.md	f8fca12ab6031ac4cb3725363203bf7e	7:19 AM
+chest	close/row.md	97905a659b2309f7663f5be253e9e43d	7:19 AM
+chest	close/edits.json	ce99f1e5b71bd3ff2de6dc3cc5beeaed	7:19 AM
+packs	out/packs/look/RULES.md	51e25aebb7bd99d29d770dec6a255543	7:18 AM
+packs	out/pack_page/look/RULES.md	686c8addf61b9b7db7d59b29805e4b76	7:18 AM
+packs	close/row.md	faee6ef9c9f60818e9500bab3a5fe327	7:18 AM
+packs	close/READING.md	a18ecc45d0cf733a959b09ef5a1b618f	7:18 AM
+packs	close/edits.json	d751713988987e9331980363e24189ce	7:18 AM
+land_view	look/land_view/RULES.md	a446d95c624284b307bc9572cb025d83	7:19 AM
+land_view	close/READING.md	f78d714d48f7bac94e2d1cf00d38534f	7:19 AM
+land_view	DIFF.md	580fcef0fca326042f20fdfa7122990a	7:19 AM
+land_view	close/row.md	9d7537304b6230622448dd953f1ead7b	7:19 AM
+land_view	close/edits.json	fdaea97bbc57fbc171c971a2a1768f9f	7:19 AM
+saves	out/delete_save/look/RULES.md	caa2bb722d9863017d64e54ce0d03758	7:19 AM
+saves	out/import_save/look/RULES.md	7b5108435b700eee05fa9b49f7e71cc6	7:19 AM
+saves	out/save_notices/look/RULES.md	4bd42e3027a7142b14fd9ddff9778230	7:19 AM
+saves	out/remap_keys/look/RULES.md	f5395f3e9ba4661442721a3b7a4d494c	7:19 AM
+saves	close/row.md	68483ce659549a6b7f3bb86f9f6eab58	7:19 AM
+saves	close/READING.md	697aba0f25077581fbb3079723d9c022	7:19 AM
+saves	close/edits.json	a92b6695f2352ff4a17b701189b8c801	7:19 AM
+ending	out/credits/look/RULES.md	10a45f20c6f3e0b9a6a08c75e24572cb	7:19 AM
+ending	close/row.md	cbf1ab0b6d2e75f89628bd6a6e17e384	7:19 AM
+ending	close/READING.md	60d090e5739e4b5931b90722b4ba4a7f	7:19 AM
+ending	close/edits.json	39fed1f18213b55eddca44eb27507e73	7:19 AM
+boss	boss_bar/look/RULES.md	2d1c1368830ac102c6d24ad74883dabe	7:19 AM
+boss	close/row.md	dc3e0476c1cfa15b567a6d8e2dc6db25	7:19 AM
+boss	close/READING.md	a3e692d3638e744470c9c96755240875	7:19 AM
+codex	codex_armoury RULES.md	e6045785d504e716ad8a63af21100c0a	7:19 AM
+codex	codex_bestiary RULES.md	667008af76cbb619dece6c7aaf05bbb0	7:19 AM
+codex	codex_achievements RULES.md	efbbcc0c69457e4de1e33e25c4c431ac	7:19 AM
+codex	close/row.md	09a990bf11d91e4948df8fc2dc67a55e	7:19 AM
+codex	close/edits.json	15df350288f788d82a59e747c5808b2b	7:19 AM
+codex	close/READING.md	4681a6cc5e1cbeb36ad8b93d6adb54be	7:19 AM
+evolve	out/evolve_fuse_choice/look/RULES.md	ba166f2959527abab3a1cdb55d375228	7:20 AM (changes again after my 7:28 mail)
+evolve	close/READING.md	6f8837480074d14f4a409ec199d6f1cc	7:20 AM (changes again)
+evolve	close/row.md	5f365488225f76b44e1a1eb613fe7aab	7:20 AM
+evolve	close/edits.json	08ad8444fbcaa4c4bcd6e5f574acf91d	7:20 AM
+stable	out/stable/look/RULES.md	9983e219565cbd1cf0cea0bf8a20447b	7:20 AM (changes again after my 7:28 mail)
+stable	out/mount_won/look/RULES.md	cc8a7b92fdb22acaf60fb1f867bbbf9a	7:20 AM
+stable	close/row.md	6c82c71f0570ff0f6e197bea2a04db0d	7:20 AM (changes again)
+stable	close/edits.json	a644cf5eb1f6f5a7f1b635e56ce8f80c	7:20 AM
+stable	close/READING.md	a83a3bb18be014e1192f829e09d94c0f	7:20 AM (changes again)
+results	victory RULES.md	e2c8a54d9732184b25f705a4f608925a	7:20 AM
+results	defeat RULES.md	0944e2e8a9d646770f3b28254c81554a	7:20 AM
+results	revive_prompt RULES.md	f9ecb0dda830435b91077b5a33647fea	7:20 AM
+results	post_revive RULES.md	8303702f161119492a65e60659418084	7:20 AM
+results	close/row.md	05c1d68527d62a1b9cbc5877b5e37cd2	7:20 AM
+results	close/READING.md	bc97ba9ef9ee17d5623554059f1e85b3	7:20 AM
+results	close/edits.json	08cb3508b733e32beb537b7920ffbdf0	7:20 AM
+upgrades	upgrades RULES.md	ebde2e1b3f135964fc8477da02b1d5a0	7:22 AM
+upgrades	refund_confirm RULES.md	13d67ba1d925eea3573d51c76cc611a9	7:22 AM
+upgrades	close/READING.md	74d2dfc0aec42178595ee2aad59cdf35	7:22 AM
+library	STAMP-24.md	c1055fb5c827ae8f22c8dfd2abe601b0	7:22 AM
+library	ROUND4-COUNTS.tsv	1a9757cf4719830a7c7a3f359af8274f	7:22 AM
+lessons	found_banner RULES.md	b46ce5c8559d6681e777554f0e18acf6	7:22 AM
+lessons	land_rules RULES.md	0eba3176447a3ab4b34bb00a5117c64b	7:22 AM
+lessons	teach_captions RULES.md	01c9c9d4e5fa4b4846a4fcbfec0ef343	7:22 AM
+lessons	close/row.md	2132dcc450e247764c3046603b851bc8	7:22 AM
+lessons	close/READING.md	f20d02300fea2348058564281e5bba62	7:22 AM
+lessons	close/edits.json	10735e5968c06349ffb799277082ceb3	7:22 AM
+loadout	loadout RULES.md	0d7e0b5f818dc8c14439bdcf1324270f	7:23 AM
+loadout	outfitter RULES.md	8756d965fc81c209018c2fda400b5002	7:23 AM
+loadout	close/row.md	1416031ce482ce5dc096578440665d86	7:23 AM
+loadout	close/edits.json	8e374ae34a1c67d258d7ec82bbf27ef2	7:23 AM
+loadout	close/READING.md	7d7e08510ed969c00efc9f2fea949792	7:23 AM
+world_map	look/RULES.md	b45dbbfcb0d05884551a05b9d16425be	7:24 AM
+world_map	look/DIFF.md	1cfc6b28bba08dfeae69c5bb5c5499a3	7:24 AM
+world_map	close/row.md	a10d7f1a9bafb99728cd1cdd859078af	7:24 AM
+world_map	close/edits.json	7ffd667b947470c61fbfafa3fc96a992	7:24 AM
+world_map	close/READING.md	cbf6da946379741ae8b0de3480e18905	7:24 AM
+settings	RULES.md	ab884dac06eb8397dd14212f87f3923a	7:24 AM
+settings	close/row.md	21cc8147992120b672bd3ffec62ddab3	7:24 AM
+settings	close/READING.md	251e9c43a9b6b9678de54c96d611730a	7:24 AM
+store	out/store/look/RULES.md	6e631f259598849245601c66b9f673d0	7:25 AM
+store	out/buy_confirm/look/RULES.md	a67bd86c695d5e8f88484b023388ba1e	7:25 AM
+store	close/row.md	08ca39300b00f86d9eec182909e1d86c	7:25 AM
+store	close/READING.md	eb2df2e5932c1c0dc369c96f1aaaec0c	7:25 AM
+pause	out/pause/look/RULES.md	d2e96fef186d8133ad00ef1620e40800	7:27 AM
+pause	out/leave_prompt/look/RULES.md	5f5d8fa8c0f45260bbbadabf373ad7e6	7:27 AM
+pause	out/end_run_confirm/look/RULES.md	1dd9c7d443b926ca2f2a08f940c6dd2c	7:27 AM
+pause	out/restart_confirm/look/RULES.md	ebc3e2f0ff5e6cef8413dba7ff32c779	7:27 AM
+pause	out/controller_lost/look/RULES.md	fb0d0136bfad95a41f5eba953f7042c1	7:27 AM
+pause	close/row.md	d6065cc557a7478b613dbcac6ce0d783	7:27 AM
+pause	close/READING.md	b6af7c03aaf8b844b472cd535a130f35	7:27 AM
+land_view	out/land_view/look/RULES.md	64e5211f0738dd2c538594a62fe979f9	after 7:28 AM (matched on disk 7:32 AM)
+land_view	close/READING.md	eb79b2ba93e155528d06ce53c5a2db0b	after 7:28 AM (matched on disk 7:32 AM)
+stable	out/stable/look/RULES.md	cf22653ba9ab3d0db142ddafa677296d	after 7:28 AM (matched on disk 7:32 AM)
+stable	close/row.md	9aecdd8f030b90d3c84f5d5440d5fd74	after 7:28 AM (matched on disk 7:32 AM)
+stable	close/READING.md	9c0bbe58c002585389c0174245baac14	after 7:28 AM (matched on disk 7:32 AM)
+evolve	out/evolve_fuse_choice/look/RULES.md	23e33e05bd7fc12a176205296a339604	after 7:28 AM (matched on disk 7:32 AM)
+evolve	close/READING.md	35e87e3bac9cff76881c504fa100037c	after 7:28 AM (matched on disk 7:32 AM)
+loadout	out/outfitter/look/RULES.md	ee205ad3583609dd592a33d58d5427a5	after 7:28 AM (matched on disk 7:32 AM)
+loadout	close/READING.md	e7f61fb91366b18b0afc6c8f4cac68c6	after 7:28 AM (matched on disk 7:32 AM)
+level_up	out/level_up/look/RULES.md	26bd0b57ee92196dec627f5832a987e8	mailed 7:41 AM, not final (9:00 count)
+level_up	close/row.md	188cc9b0dc82e633d2a53c2fd719d8ba	mailed 7:41 AM, not final
+level_up	close/READING.md	6cb86d87dc50f0815e847548acf6c9f5	mailed 7:41 AM, not final
+text_tools	NO-BREAK.md	6c5c09f8288d70f378f57509dad76877	mailed 7:45 AM (matched on disk 7:49 AM), not final
+text_tools	SENTENCES-r4.tsv	ddb2db9b0a7288786bee33f6bc569960	mailed 7:45 AM (matched on disk 7:49 AM), not final
+text_tools	SENTENCES-r4.md	c01fd64e5675c2c9c14dce77239c1406	mailed 7:45 AM (matched on disk 7:49 AM), not final
+collator	K-MEASURE.md	3708bb2d6c7b2360e126320345fe0b6f	mailed 7:34 AM, changes with the 17 lays
+collator	STAND-INS.md	95939527fa73db8283a6dce461754e11	mailed 7:34 AM, remade at the close
+gallery	GALLERY.tsv	a2035efa8964afe58525149bc80c3554	mailed 7:51 AM (matched on disk 7:56 AM)
+gallery	README.md	24391b4cbede593ea4954c92df98d5dc	mailed 7:51 AM (matched on disk 7:56 AM)
+gallery	BY-PIECE.md	5edb613585a1a3dd74b7512124f75519	mailed 7:55 AM (matched on disk 7:56 AM)
+gallery	BY-PIECE.tsv	bbfff14d3b258166638e43389db763ed	mailed 7:55 AM (matched on disk 7:56 AM)
+gallery	BY-PIECE-MAP.tsv	425ff7ce8a8095cc3c8ce151a421afe3	mailed 7:55 AM (matched on disk 7:56 AM)
+gallery	make_by_piece.py	7276a5c5ea10d9f285389b5da884d0e1	mailed 7:55 AM (matched on disk 7:56 AM)
+gallery	make_gallery.py	96b7746af50a63ad4177dfda09dfc033	mailed 7:51 AM (matched on disk 7:56 AM)
+collator	K-MEASURE.md	ce9e6a042af088a9fff73f288963b0ff	mailed 7:49 AM (matched on disk), the third record
+collator	k_measure.tsv	8ade77bb556c92f2e9ff7f605a616c51	mailed 7:49 AM (matched on disk)
+collator	k_lays.tsv	28108fc86dcbe47779d8a42ffacb4743	mailed 7:49 AM (matched on disk)
+title	out/title/look/RULES.md	096a37ecab736dcac8ed47a9ec42e113	mailed 7:52 AM (matched on disk), not final
+title	out/main_menu/look/RULES.md	4120e0fc3c3c8b835f2d72b7bec77d03	mailed 7:52 AM (matched on disk), not final
+title	out/resume_panel/look/RULES.md	15506469eb27b744b8676dd57d2c5a96	mailed 7:52 AM (matched on disk), not final
+title	out/abandon_confirm/look/RULES.md	ca9bf842ded7824f6a951a48881493c1	mailed 7:52 AM (matched on disk), not final
+title	close/row.md	22c1bd4a95d367f8001751a7a0244e6a	mailed 7:52 AM (matched on disk), not final

@@ -1,0 +1,74 @@
+diff --git a/research/round5/audit-scripts/verify_quotes.py b/research/round5/audit-scripts/verify_quotes.py
+index d4ecd099..8e457553 100644
+--- a/research/round5/audit-scripts/verify_quotes.py
++++ b/research/round5/audit-scripts/verify_quotes.py
+@@ -2,8 +2,10 @@
+ """List every string in quotation marks that is not Brandon's.
+ 
+ In this repo quotation marks are kept for Brandon's own words, and PLAN.md holds
+-his words whole. A quoted string passes when it is found inside a quoted passage
+-of PLAN.md. Anything else is listed.
++his words whole. Any other string given word for word stands in code marks.
++Quotation marks inside code marks are code and are not read. A quoted string
++passes when it is found inside a quoted passage of PLAN.md. Anything else is
++listed.
+ 
+ Usage, from anywhere in the repo:
+     python3 research/round5/audit-scripts/verify_quotes.py <files>
+@@ -21,11 +23,53 @@ def norm(t):
+     return re.sub(r'\s+', ' ', t)
+ 
+ 
++def uncode(line):
++    """The line without the quotation marks that stand inside its code spans."""
++    n, mask, i = len(line), [False] * len(line), 0
++    while i < n:
++        if line[i] == '\\' and i + 1 < n:
++            i += 2
++            continue
++        if line[i] != '`':
++            i += 1
++            continue
++        j = i
++        while j < n and line[j] == '`':
++            j += 1
++        k, p, close = j - i, j, -1
++        while p < n:
++            if line[p] != '`':
++                p += 1
++                continue
++            q = p
++            while q < n and line[q] == '`':
++                q += 1
++            if q - p == k:
++                close = p
++                break
++            p = q
++        if close < 0:
++            i = j
++            continue
++        for x in range(i, close + k):
++            mask[x] = True
++        i = close + k
++    return ''.join(c for x, c in enumerate(line) if not (mask[x] and c in '"\u201c\u201d'))
++
++
+ def quoted(t):
+-    """Quoted passages of a text, line by line (a quote never runs over a line)."""
+-    out = []
++    """Quoted passages of a text, line by line (a quote never runs over a line).
++
++    Quotation marks inside a code span or a fenced block are not read.
++    """
++    out, fence = [], False
+     for line in t.split('\n'):
+-        out += re.findall(r'"([^"]+)"', norm(line))
++        if line.lstrip().startswith(('```', '~~~')):
++            fence = not fence
++            continue
++        if fence:
++            continue
++        out += re.findall(r'"([^"]+)"', norm(uncode(line)))
+     return [q.strip() for q in out if q.strip()]
+ 
+ 

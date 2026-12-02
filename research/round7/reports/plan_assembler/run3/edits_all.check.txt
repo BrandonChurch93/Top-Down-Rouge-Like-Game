@@ -1,0 +1,3 @@
+MISS LR506-09: old stands 0 times in game-plan/SCREENS-menus.md: '`BUY {item}?` (`menu.upgrades.buy_title`), keeping the exact name case'
+MISS LR497-11: old stands 0 times in game-plan/SCREENS-run.md: "a mouse press counts as the keyboard's, so the caps show and no mouse icon is drawn; it ch"
+FAILED: 2 misses; nothing changed

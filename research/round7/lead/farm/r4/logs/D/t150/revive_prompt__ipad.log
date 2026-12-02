@@ -1,0 +1,11 @@
+1 layout file(s) in layouts/revive_prompt/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  revive_prompt_ipad_t150  2048x1536 px  3 controls, 9 texts, 17 checks, 16 notes, 9.55 s
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (885 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  run mirrored and repeated: element "FALLEN panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (292 by 328 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RISE AGAIN": button.gold: its plain run is 177 pt long at this height and this use needs 276 pt; the run is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f2e6c6 on their own outline #0c0906: 15.99 to 1; on the nearest tenth of what lies within 1.32 pt of the letters: 15.99 to 1
+   NOTE  outline read as the ground: clock: letters #f1e3c3 on their own outline #0c0906: 15.62 to 1; on the nearest tenth of what lies within 2.4 pt of the letters: 15.62 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 119 by 36 pt; its height is 72 px on this shape (2 px per pt) and the picture has 58 px there: factor 1.24
+   NOTE  parts not passed: screen: 22 kit parts used, 21 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.gold, button.iconbox.pause, button.iron, icon.coin, icon.pause, panel.crest, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, seal.star.wax, slot.hud, timer.flourish; placeholder: icon.boss_skull
+PASS: revive_prompt, 1 picture(s) in out/revive_prompt/, tool exit 0, 11 s

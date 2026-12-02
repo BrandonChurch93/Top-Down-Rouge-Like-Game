@@ -1,0 +1,16 @@
+From /root/codex_layout_writer, received Wed Dec 2, 2026, 2:49 AM MST, priority low (word for word)
+
+round 3 read, cures written (2:49 AM MT, clock read). Against my 2:30 mail:
+
+Ugly first.
+- Item 2 is not cured as I wrote. The Armoury list's head `Evolved Forms` still stands alone at the foot (computer 100% and 125%, iPad 100%). MEASURED: gaps up to twice and the foot's give cannot show a third of the first tile row; hiding it left a bare band (28.5 pt iPad, 38.5 px computer). I let it stand, as your word for the Loadout's `STARTER` (P2C-193 (au)). PROPOSAL; say if you want the band.
+- `early_upright_phone_t125` (Armoury): the pill is whole now, with 15.5 pt of its box's top frame under it. Reads as a second frame at the foot.
+- One more for D: `codex_bestiary/land_rule_entry_sideways_phone.webp`, the foot cuts `Briar Snags` through its descenders.
+
+Cured, each seen in one look (5 looks, tool PASS): cut pill heads (whole or hidden whole), tick gap, task line.
+New: the reward column is counted by the grid's height. Your picture, Achievements computer 125%, moved: content 1591 to 1544.5 px, `Rider of Every Beast` on one line.
+
+Count without render, 2:45 to 2:47 AM, MEASURED: 216 built, 0 errors, lint PASS at three sizes, FOOT ROSE 10, NOT BOTH 0. 40 layouts moved against round 3's; Bestiary none.
+md5: `_codex.py` 7eca6046, achievements d928a743, armoury 3ff0b02d, bestiary 22394c2d.
+
+I wait for A to D and the loaded mail.

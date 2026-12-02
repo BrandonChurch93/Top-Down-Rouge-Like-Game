@@ -1,0 +1,14 @@
+From /root/packs_layout_writer, received Wed Dec 2, 2026, 2:14 AM MST (word for word)
+
+round 3 read, `packs` and `pack_page`, 2:14 AM MT. MEASURED: all 252 pictures opened; all PASS; these faults passed. Paths under `dk_compose/out/`. Whole read: `packs_layout_writer/close/ROUND3-READ.md`.
+
+Faults by sight:
+- F1 `packs/store_not_reached_computer_t150.webp`: the three cards ask 675 px in 657; feet cut, a bar scrolls 18 px. Mine.
+- F4 `pack_page/*_sideways_phone_t125.webp` (13): the foot at rest parts a name between its lines: `Riveted` without `Iron`, `Midnight` without `Chevrons` (the `FOOT ROSE` layouts).
+- F3 `pack_page/opened_with_controller_upright_phone_t150.webp`, `thing_in_focus` same: `DYE` cut in half; `_t125`: `Charging Boar` cut. (aa) allows.
+- F2 `packs/store_not_reached_sideways_phone_t150.webp`: card B's line cut through its letters. (aa) allows.
+- F5 `SAMPLE` cut by a notice's or a list's foot (4 pictures): the stand-in's.
+
+Cures for round 4 (PROPOSAL, not built): F1 picture's box 7 px lower after the 6% rule; F3, F4 rows grown to whole rows (P2C-161 (d) (2)), upright: picture lowered 6% or less first. F2: no move; stands on (aa).
+
+Your word: Q1 is F4 the library's (label rule in `settle()`) or mine? Q2 F1: picture 7 px lower, or the scroll? Q3 `thing_in_focus_sideways_phone_t150`: turns named nowhere (the Store's cure). Q4 iPad 125%, 150%: third pack out of view at rest; let stand?

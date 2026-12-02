@@ -1,0 +1,4 @@
+STATED by Project Planner in the second list of corrections to G2R-13 Part 2, Dec 1, 2026, begun 2:13 AM MT, each ruling at the time given with it, from 2:29 AM to 10:55 AM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`; P2C-137 stands in `research/round7/lead/g2/RULINGS-G2.md` as well), answering the builders of the compose tool and the library, the reference chat's mail 2 and this row's open points.
+The reasons, with their labels, are in the file.
+PROPOSAL of Project Planner.
+Whole in game-plan/rulings/LR511.md.

@@ -1,0 +1,15 @@
+--- /home/user/workspace/dk_compose/screens/level_up.py	2026-12-01 17:37:51.834636021 +0000
++++ screens/level_up.py	2026-12-01 18:04:39.190636021 +0000
+@@ -546,6 +546,12 @@
+     notes = ['STAND-IN: the dashed dark plate of a spent tool (G2R-13 point 36): button.small.iron, disabled, stands in'] if spent else []
+     if gold: notes.append('STAND-IN: button.small.gold, a flat face until the kit redraw (P2-59)')
+     if t == 'hold' and icon == 'hold': notes.append('STAND-IN: icon.hold is a pin drawn by code; the painting has a bookmark (asked: icon.hold painted as the bookmark)')
++    # THE KIT SWITCH (the library builder's proof in /tmp/dkx, for the Level up writer): a spent tool names the tool's
++    # own dashed plate (P2C-131 (c)), a dim one the laid dead plate (P2C-67 (f), P2C-130 (g)), where they have landed
++    sw_spent = w.kit_piece('button.tool.spent') if spent else None
++    sw_dead = w.dead_plate(box.w, box.h) if (state == 'disabled' and not spent) else None
++    if sw_spent: pid = sw_spent; notes = [n for n in notes if 'dashed dark plate' not in n]
++    elif sw_dead: pid = sw_dead; notes = [n for n in notes if 'button.small.gold' not in n]
+     note = '; '.join(notes) if notes else None
+     if number:
+         words(wd).put(wt)

@@ -1,0 +1,7 @@
+ready for round 4. 5:01 AM MT, Wed Dec 2 (clock read). MEASURED, no render, live tree as in your mail.
+`campaign_ending.py` 429f5e24483e6e9515253ad1a14ff4dc, `credits.py` 49c192da1c7c44d6aad61ac68d826734, `kit_swatch.py` f05a59d5c0b76e541021abdeaf802c8a, `app_icon.py` ae3c9cd099d4ddc001902585cf81fd91.
+100%, 125%, 150%: 22 layouts each, lint PASS, 0 MISS. No `STUD AIR`, `LABEL ROSE`, `LABEL AT FOOT`.
+Credits' head without its rule is built: all 48 move against round 3 (well's top up 5.5 px computer, 4.5 pt iPad, 1 pt upright phone), 12 of them also by the HUD's whole points.
+Ending, swatch, icon: 18 layouts equal to round 3's.
+No place, bring or foot cure of mine existed: none out, 0 moved. No rise read from a trial.
+Needs your word: nothing.

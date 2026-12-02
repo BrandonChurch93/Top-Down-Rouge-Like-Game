@@ -1,0 +1,19 @@
+Round 7: compose tool release 6a and the records of the composed screens
+
+Under research/round7/compose/:
+
+- The compose tool as released (release 6a) with RELEASE-NOTE.md, its
+  parts, screens and list files.
+- The records the plan cites in place: gallery/, layouts/, look/,
+  known/, KNOWN-ITEMS.md, KNOWN.tsv and STAND-INS.md.
+- lays4/ (the lays that count) and lays-scratch-r6/ with the ten
+  records made again; rasters of lays-scratch-r6/ are not touched.
+- k-measure/ as it stands now; 47 tracked files that no source holds
+  any more are removed.
+- edge-test/: the edge lines list the release note names.
+
+Laid by research/round7/lead/integrate3/push/stage_push.py; what was
+laid, with bytes and md5 for each file, is manifest_push.tsv beside it
+(it follows in the next commit).
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

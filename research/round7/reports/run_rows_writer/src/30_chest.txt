@@ -1,0 +1,95 @@
+@@ LR355
+@P
+A dimmed Redraw: its look and its helper line
+@R
+A dimmed Redraw keeps its count and carries one reason line under it (rule DR, a dimmed control says why, quoted at the head of this section). With no charge left: `Redraw (0)` and `Used this run` (new key `run.chest.redraw_dim_used`, the hand's own words). With a charge left and no other way to give the ranks (exact rules D6: `dim at zero or when no other allocation exists`): `Redraw (1)` and `Nothing to redraw in this chest` (new key `run.chest.redraw_dim_none`). Both rooms 300 pt, `fine`, 2 lines. Not owned: not drawn.
+Owed: the two new keys in the text file.
+@W
+{OPEN:22}
+Why a reason line: rule DR, as the hand's tools already do ([[T]] lines 156 and 157, the lead's line numbers, read on `origin/main` at `beaeda0`).
+{DRAFT} STATED [[R]] line 446: "it dims at `Redraw (1)`"; [[X]] line 57 gives the same rule; the text file has no helper key for it ([[T]] line 190 only). The options the draft set out: (a) dim only: the player sees a charge they cannot use and no reason; (b) dim with one helper line under it, a new key. PROPOSAL of the run list builder: (b), as the hand's tools already explain a dim (`run.card.tool_dim_reroll`); the words need a text key from the text owner. The ruling takes (b) and gives the words.
+{NOCOMP}
+{END}
+
+@@ LR356
+@P
+Where the overflow line sits, and a war chest's gold as one sum or two
+@R
+The chest summary's gold is one number, `+{amount}` (`run.chest.gold`), the sum of every source. Each extra is told once, where it arises: an overflow by its item, in the place of that item's rank line (`run.chest.overflow`); a war chest by one line under the number, `War chest: +{amount}` (new key `run.chest.war_gold`, 300 pt, `fine`, 1 line; `war_chest_gold` is 300 in land 1, [[B]] line 1011). A plain chest shows the number alone.
+Owed: the new key in the text file. The chest's gold block is a part not yet in the layout library.
+@W
+{OPEN:23}
+Why: the player who caught a Runner sees what the catch paid, and the plain chest is not made longer by a list of one.
+{DRAFT} STATED [[X]] line 59: `The summary shows each rank step or transformation, overflow count and gold and a total`. The overflow's words are at [[T]] line 192 (300 pt, 11 pt, 2 lines); `run.chest.gold` is one sum of `chest_overflow_gold` ([[T]] line 187) and the base gold, in Vollkorn Bold ([[RUL5]] line 47). So one gold total, with the overflow line by its item. UNKNOWN in the draft: whether a war chest's extra gold joins that sum or stands as its own line; no plan line says. The numbers: overflow 25 ([[B]] line 1053), war chest +300 ([[B]] line 1011). The layout library has no part for a totals line.
+{NOCOMP}
+{END}
+
+@@ LR357
+@P
+Quick Chests: the summary only, and any mark of a skipped reveal
+@R
+Quick Chests opens on the summary; nothing marks a skipped reveal. As drafted: the summary only. The setting jumps directly to the chest summary with Collect and Redraw; evolution and fusion choices still show normally (Quick Chests leaves out the reveal's motion and pauses directly at the required recipe choice, then the summary). No plan line names a mark for a skipped reveal, so none is drawn.
+@W
+{OPEN:24}
+{DRAFT} STATED [[S]] line 57: `jumps directly to the chest summary with Collect and Redraw; evolution and fusion choices still show normally`. STATED [[X]] line 59: `Quick Chests omits reveal motion and pauses directly at the required recipe choice, then summary`.
+The ruling cites no practice, and the pages below were read by the run practice reader, not by the lead. The draft notes that practice R1 touches the question; what the reader found there on such a setting is carried so that the two games are not left blank.
+{PRAC:1}
+Vampire Survivors: MEASURED, a late unlock adds `the option to toggle "Quick Treasures" in options during a run`, which makes all chests give their prizes at once without opening the menu ([Vampire Survivors Wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)); STATED, once everything is maxed and the player picks `always`, the option screen and the animation are not shown again ([Steam discussions, Vampire Survivors, chests when maxed](https://steamcommunity.com/app/1794680/discussions/0/604161881226104048/)).
+Survivor.io: UNKNOWN, a setting that skips reveals.
+How sure, by the reader: fair for the setting (Vampire Survivors only, and it gates it late). The other links of practice R1 stand in LR358.
+{END}
+
+@@ LR358
+@P
+Skipping a reveal: a tap anywhere, or the one plated Skip button (read with LR144)
+@R
+The plated Skip button is drawn on every reveal and holds focus (LR144 stands). A tap anywhere on the reveal also skips, as do `Space`, `Enter`, a click and controller `A` ([[S]] line 218). On a choice and on the summary only the buttons act; a tap elsewhere does nothing. The press that skips is used up, and the next screen arms as exact rules D7 says. Skip never picks, redraws or collects. Platform Back still does nothing here.
+Owed: LR144 is marked as read with this row. The settings table ([[S]] line 218) is unchanged; this row keeps it. Any line of [[R]] that says otherwise is struck or amended to this ruling.
+@W
+{OPEN:25} {LEADLINES}
+Why both: both baselines skip with a tap anywhere (practice R1), and the baseline's fault is that its skip is not shown (a player thread: `After 140 hours, I finally realised you can skip the chest animation`), so ours is drawn as well. D7's `deliberate on-screen or focused Skip and Collect buttons` is the second half of a sentence about platform Back; Back still does nothing here.
+{DRAFT} Two lines disagree: [[S]] line 218, `Tap anywhere during reveal to skip`, and [[X]] line 59, `deliberate on-screen or focused Skip and Collect buttons`, with [[L]] line 201 (LR144), `plated button`, and the screens drafter's rows ([[U]] line 6). LR144 and LR-U6 (the screens drafter's number for the row on the chest's Skip button) are later than the settings table. PROPOSAL of the run list builder: the plated button is the one cue drawn; whether a tap elsewhere also skips is for the lead after practice R1.
+{PRAC:1}
+Vampire Survivors: MEASURED, `after getting a handful of treasures, their animation can be skipped by pressing ESC, right mouse button, or "B"/cancel on a gamepad`; skipping is earned, the first six chests of a save cannot be skipped; picture `Treasure_Chest_with_1_item.jpg`: the reveal panel has one button, `DONE`, and no button named Skip ([Vampire Survivors Wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)). STATED, on touch a tap on the screen skips it, once the animation has been watched a few times ([Reddit, r/VampireSurvivors, enabling the chest skip](https://www.reddit.com/r/VampireSurvivors/comments/zpq5dx/how_do_i_enable_the_animation_skip_for_chests/)). STATED, the skip is hidden enough that players miss it; the thread's title, from a search excerpt, is the line quoted above ([Reddit, r/VampireSurvivors, after 140 hours](https://www.reddit.com/r/VampireSurvivors/comments/1qj7m87/after_140_hours_i_finally_realised_you_can_skip/)).
+Survivor.io: STATED, on picking up a chest the player can tap to skip the animation ([Reddit, r/Survivorio, leaving a chest](https://www.reddit.com/r/Survivorio/comments/17a1sx2/does_anyone_just_leave_this_chest_because_it/)). STATED, the chest opens a `Lucky Train` window, and a tap on its `Next` button plays an animation ([MTurboGamer, Survivor.io Lucky Train](https://mturbogamer.com/2022/11/survivor-io-lucky-train/)); MEASURED, the App Store screenshot `Amazing Slot!` shows that panel ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)). UNKNOWN: a setting in Survivor.io that skips reveals.
+Warhammer Survivors (the same family, not on the peer list): STATED, chest sequences can be skipped after the first chest of each rarity, with right click, `Esc` or `B` ([Steam discussions, Warhammer Survivors](https://steamcommunity.com/app/3669620/discussions/0/569302522568829819/)). Brotato and Halls of Torment: reveal rules not found beyond a search excerpt ([Steam, Halls of Torment](https://steamcommunity.com/app/2218750)).
+Guidance: MEASURED, [Game Accessibility Guidelines, full list](https://gameaccessibilityguidelines.com/full-list/): `Offer a means to bypass gameplay elements that aren't part of the core mechanic, via settings or in-game skip option`.
+The reader's lean: skip with a tap or click anywhere, plus `Esc`, right click and the controller's cancel button; show the skip input on screen, because the baseline hides it. How sure, by the reader: strong for skip-anywhere (both baselines). The lines of practice R1 on a setting that skips reveals stand in LR357.
+{END}
+
+@@ LR359
+@P
+The evolve or fuse choice: which control opens in focus
+@R
+The evolve or fuse choice opens with the first card in focus, as the hand does. On this choice only, a press that lands inside `card_input_delay_s` is ignored and starts the delay again, so the choice arms only after 0.35 s without a press. The summary keeps the plain delay. `build check`.
+@W
+{OPEN:26}
+Why: `A` and a tap both skip the reveal (LR358), so a player who hammers through the reveal arrives here still pressing; the plain delay lets the next press through and takes a change that may close two weapons' evolutions for the run. The case for the other way: focus on `Not now` would trade that for losing the change at the last chest. Why the summary keeps the plain delay: a stray Collect loses nothing.
+{DRAFT} STATED [[X]] line 51: `No selection is silently made`; [[R]] line 1029 lists inputs only. The options the draft set out: (a) the first card in focus, as on the hand: one press takes a change the player was offered; (b) `Not now` in focus: a stray press loses nothing but the player must move to take the reward. PROPOSAL of the run list builder: (a); presses are held off at opening ([[X]] line 59), so a stray press is already guarded. The ruling takes (a) and adds the delay that starts again.
+{NOCOMP}
+{END}
+
+@@ LR360
+@P
+The evolve or fuse choice with three or more ready changes: the fixture, and whether it scrolls (changes LR321 (3), which is T1 point 3 of the third file of rulings, for this screen alone)
+@R
+The choice shows every ready change and `Not now`, with no cap (exact rules D3). One or two ready changes are shown whole without scrolling at every text size on every shape; a miss there is a layout fault. Three or more are shown whole wherever they fit after the give-ups of T1 point 3 of the third file of rulings (which stands in this file as LR321 (3): padding down to 8 pt, then the card picture down to 48 pt); where they do not, the cards scroll along their own run (down where they are stacked, across where they stand side by side), whole cards with one cut card to show there is more, and `Not now` with its helper stays fixed outside the scroll. This amends T1 point 3 for this screen alone.
+Fixture: the plan's sample build with Barding carried, which adds a third card and needs no new number.
+Owed: pictures of two ready changes on the four shapes at the three text sizes, and of three ready on the four shapes at 100% and 150%. Screen 21's layout lines in [[R]] take this ruling, and its stale lines on scrolling are struck or amended.
+@W
+{OPEN:27}
+Why: the hand always has three cards, but six weapons and six relics can make more changes ready than a phone can hold at once, and a running game cannot answer with a reported miss; hiding a ready change would break D3.
+{DRAFT} No checked fixture reaches three cards. STATED [[R]] line 1024: `rank-5 Iron Bulwark and no Barding so only two ready choices`. The smallest new fixture is that same build with Barding carried ([[B]] line 150), which adds Iron Bulwark's evolution ([[CAT]] line 187) as the third card; no number is needed. On scrolling two lines disagree: [[R]] line 1038, `scrolling vertically if 3+`, and line 1036, `horizontal scroll only if 4+`, against [[RUL3]] line 56, `shows every choice without scrolling`, which is later. The draft's answer was that three cards are shown at once; the ruling keeps that wherever they fit and lets the cards scroll where they do not.
+{NOCOMP}
+{END}
+
+@@ LR361
+@P
+Whether Fusion and Evolution share `run.evolve.continue`
+@R
+Fusion and Evolution share `run.evolve.continue`. As drafted: the one key is kept, with the word `Continue`: the same word in the same place, and nothing for the player to notice.
+@W
+{OPEN:28}
+{DRAFT} STATED [[T]] line 210: one key, the word `Continue`. The options the draft set out: (a) keep one key: same word, same place, nothing for the player to notice; (b) a Fusion key with the same word: no change on screen. PROPOSAL of the run list builder: (a); it is a file matter, not a player matter.
+{NOCOMP}
+{END}

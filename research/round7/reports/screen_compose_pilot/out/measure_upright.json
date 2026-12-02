@@ -1,0 +1,407 @@
+{
+ "controls": [
+  {
+   "name": "Pause box",
+   "box": [
+    333,
+    59,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "stat plate (read only)",
+   "box": [
+    30,
+    230,
+    333,
+    56
+   ]
+  },
+  {
+   "name": "tab BUILD",
+   "box": [
+    30,
+    296,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "tab STATS",
+   "box": [
+    200.5,
+    296,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "row 1 (read only)",
+   "box": [
+    30,
+    356,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 2 (read only)",
+   "box": [
+    30,
+    436,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 3 (read only)",
+   "box": [
+    30,
+    516,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "row 4 (read only)",
+   "box": [
+    30,
+    596,
+    333,
+    72
+   ]
+  },
+  {
+   "name": "RESUME (primary)",
+   "box": [
+    30,
+    686,
+    162.5,
+    56
+   ]
+  },
+  {
+   "name": "SETTINGS",
+   "box": [
+    200.5,
+    688,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "RESTART",
+   "box": [
+    30,
+    750,
+    162.5,
+    52
+   ]
+  },
+  {
+   "name": "LEAVE",
+   "box": [
+    200.5,
+    750,
+    162.5,
+    52
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "name": "title",
+   "pt": 50,
+   "box": [
+    12,
+    167,
+    369,
+    40
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Time label",
+   "pt": 13,
+   "box": [
+    56.63,
+    240.09,
+    92.58,
+    14.55
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Time value",
+   "pt": 19,
+   "box": [
+    56.63,
+    254.64,
+    92.58,
+    21.27
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Gold so far label",
+   "pt": 13,
+   "box": [
+    150.2,
+    240.09,
+    92.59,
+    14.55
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Gold so far value",
+   "pt": 19,
+   "box": [
+    150.2,
+    254.64,
+    92.59,
+    21.27
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Kills label",
+   "pt": 13,
+   "box": [
+    243.8,
+    240.09,
+    92.58,
+    14.55
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "stat Kills value",
+   "pt": 19,
+   "box": [
+    243.8,
+    254.64,
+    92.58,
+    21.27
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "tab BUILD label",
+   "pt": 19,
+   "box": [
+    82.7,
+    309,
+    57.09,
+    26
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "tab STATS label",
+   "pt": 19,
+   "box": [
+    253.94,
+    309,
+    55.63,
+    26
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row1 name",
+   "pt": 18,
+   "box": [
+    114,
+    366.05,
+    243,
+    21.23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row1 rank",
+   "pt": 13,
+   "box": [
+    114,
+    387.28,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row1 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    402.61,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row2 name",
+   "pt": 18,
+   "box": [
+    114,
+    446.05,
+    243,
+    21.23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row2 rank",
+   "pt": 13,
+   "box": [
+    114,
+    467.28,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row2 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    482.61,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row3 name",
+   "pt": 18,
+   "box": [
+    114,
+    526.05,
+    243,
+    21.23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row3 rank",
+   "pt": 13,
+   "box": [
+    114,
+    547.28,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row3 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    562.61,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row4 name",
+   "pt": 18,
+   "box": [
+    114,
+    606.05,
+    243,
+    21.23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row4 rank",
+   "pt": 13,
+   "box": [
+    114,
+    627.28,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "row4 evolves",
+   "pt": 13,
+   "box": [
+    114,
+    642.61,
+    243,
+    15.33
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "RESUME (primary) label",
+   "pt": 19,
+   "box": [
+    91.03,
+    701,
+    76.44,
+    26
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "SETTINGS label",
+   "pt": 17,
+   "box": [
+    257.31,
+    702.5,
+    81.73,
+    23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "RESTART label",
+   "pt": 17,
+   "box": [
+    89.89,
+    764.5,
+    74.7,
+    23
+   ],
+   "family": "DK, serif"
+  },
+  {
+   "name": "LEAVE label",
+   "pt": 17,
+   "box": [
+    268.89,
+    764.5,
+    52.31,
+    23
+   ],
+   "family": "DK, serif"
+  }
+ ],
+ "fontsLoaded": [
+  "DK loaded"
+ ],
+ "shape": "upright",
+ "pt": [
+  393,
+  852
+ ],
+ "safe": {
+  "top": 59,
+  "bottom": 34,
+  "left": 0,
+  "right": 0
+ },
+ "px": [
+  1179,
+  2556
+ ]
+}

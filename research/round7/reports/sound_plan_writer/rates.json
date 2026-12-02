@@ -1,0 +1,52 @@
+{
+  "status": "From PRACTICE.md part 1 of sound_practice_researcher (/home/user/workspace/dk_decisions/round7/sound_practice_researcher/PRACTICE.md), pages read Dec 2, 2026. Published rates only: no number here is measured on Brandon's account.",
+  "facts": [
+    {"key": "sfx_credits_per_second_set_length", "value": 40, "label": "STATED",
+     "page": "https://elevenlabs.io/pricing", "read": "2026-12-02",
+     "words": "Sound Effects use 200 per generation or 40 per second with manual duration.",
+     "also": "https://elevenlabs.io/docs/overview/capabilities/sound-effects : Cost: 40 credits per second when duration is specified",
+     "practice": "PRACTICE.md 1.1"},
+    {"key": "sfx_credits_per_generation_auto_length", "value": 200, "label": "STATED",
+     "page": "https://elevenlabs.io/pricing", "read": "2026-12-02",
+     "words": "Sound Effects use 200 per generation or 40 per second with manual duration.",
+     "practice": "PRACTICE.md 1.1"},
+    {"key": "sfx_reported_api_credits_per_second", "value": 10, "label": "STATED report, not official, not Brandon's account",
+     "page": "https://ranthis.com/guides/elevenlabs-sound-effects", "read": "2026-12-02",
+     "words": "Fixed length: 10 credits per second. 1 second cost 10 credits, 5 seconds 50, 10 seconds 100.",
+     "practice": "PRACTICE.md 1.1; shown beside the budget, never as the budget"},
+    {"key": "music_credits_per_minute", "value": 1000, "label": "PROPOSAL on STATED pages",
+     "page": "https://elevenlabs.io/pricing", "read": "2026-12-02",
+     "words": "Eleven Music uses about 900 per minute, and the exact cost varies by plan and is shown before you generate.",
+     "also": "https://start.elevenlabs.io/cp/for-developers : One minute costs 1,000 credits",
+     "practice": "PRACTICE.md 1.5 and 1.7 point 4: 1,000 covers about 900, the plan-by-plan difference and the one page that says 1,000"}
+  ],
+  "limits": {
+    "sfx_min_s": 0.5,
+    "sfx_max_s": 30,
+    "sfx_prompt_max_chars": 450,
+    "music_min_s": 3,
+    "music_max_s": 300,
+    "limits_source": "STATED: API page https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert (Must be at least 0.5 and at most 30); 450 characters: product guide https://elevenlabs.io/docs/eleven-creative/playground/sound-effects ; music 3 s to 5 minutes: https://elevenlabs.io/docs/overview/capabilities/music (another page says 10 minutes; the lower is used); all read Dec 2, 2026, PRACTICE.md 1.2 and 1.5"
+  },
+  "music_monthly_generation_minutes": {
+    "label": "STATED", "page": "https://elevenlabs.io/music-terms", "read": "2026-12-02",
+    "Starter": 17, "Creator": 62, "Pro": 304, "Scale": 1100, "Business": 4800,
+    "practice": "PRACTICE.md 1.5: a second limit beside credits; discarded takes count"
+  },
+  "plans_credits_per_month": {
+    "label": "STATED, context only; Brandon's plan is UNKNOWN", "page": "https://elevenlabs.io/pricing", "read": "2026-12-02",
+    "Starter": 30000, "Creator": 121000, "Pro": 600000, "Scale": 1800000, "Business": 6000000
+  },
+  "proposals": {
+    "billing_basis": "set_length",
+    "billing_basis_reason": "PROPOSAL: every call sets its length, by the API, one sound a request, model eleven_text_to_sound_v3. A sound's length is part of its design, and the charge of a set length is known before the call (PRACTICE.md 1.7).",
+    "billed_seconds_rule": "ceil_whole_second",
+    "billed_seconds_reason": "PROPOSAL: how a part of a second is billed is UNKNOWN on every official page (PRACTICE.md 1.3). The budget counts every take up to the next whole second, so that it is a ceiling under any rounding. The figure without rounding is shown beside it.",
+    "reserve_share": 0.25,
+    "reserve_reason": "PENDING",
+    "music_reserve_share": 0.25,
+    "music_reserve_reason": "PENDING",
+    "round_up_to": 500,
+    "round_reason": "PROPOSAL: the proposed number is the computed total rounded up to the next 500, so that it is easy to say and to check."
+  }
+}

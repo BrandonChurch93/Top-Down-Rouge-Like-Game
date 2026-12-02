@@ -1,0 +1,298 @@
+[
+ {
+  "id": "A1",
+  "ruling": "LR471 (3) point 5",
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "old": "- Can do: ride through a gap in the fan as the bolts pass, straight at the shooter, and arrive inside 2.5 L before the clatter stops. That turns the chase into a dash through the gap.",
+  "new": "- Can do: ride out past the edge of the fan and in at the shooter while the bolts fly, and arrive inside 2.5 L before the clatter stops. That turns the chase into a dash past the fan (LR471 (3) point 5).",
+  "note": "Crank Wind, Can do: the route goes past the fan, not through it. RULING-WIDTHS.md WD3 point 5, first bullet (LA1 67), the ruling's words."
+ },
+ {
+  "id": "A2",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "old": "one clear aisle 2 L wide (the gap's path)",
+  "new": "one clear aisle 2.1 L wide (the gap's path, LR471 (5))",
+  "note": "W4 row, mark cell: the aisle is 2.1 L wide. RULING-WIDTHS.md WD5, 'Other words that move with it', first bullet. (LA1 145)"
+ },
+ {
+  "id": "A3",
+  "ruling": "LR471 (3) point 5",
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "old": "a dash through the fan earns an opening",
+  "new": "a dash in past the fan earns an opening (LR471 (3) point 5)",
+  "note": "Decision record K1, Choice cell. RULING-WIDTHS.md WD3 point 5, second bullet (LA1 240), the ruling's words."
+ },
+ {
+  "id": "A4",
+  "ruling": "LR471 (3) point 5",
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "old": "The rider learns to go through a fan, not around it, and is paid for courage with a window he can see coming",
+  "new": "The rider learns to ride at a shooter past the edge of his fan, not away from it, and is paid for courage with a window he can see coming (LR471 (3) point 5)",
+  "note": "Decision record K1, last cell. RULING-WIDTHS.md WD3 point 5, second bullet (LA1 240), the ruling's words."
+ },
+ {
+  "id": "B1",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "with two kit slots empty",
+  "new": "with two neighbouring kit slots left empty as the one gap (LR471 (4))",
+  "note": "M4 row, mark cell: one gap of two neighbouring slots. RULING-WIDTHS.md WD4, 'Other words that move with it', last bullet (LA2 56); the line's own form kept (READING b)."
+ },
+ {
+  "id": "B2",
+  "ruling": "LR471 (7) point 1",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Six FX6-1 Bolt lines open to the sides with a clear approach from one flank.",
+  "new": "Six FX6-1 Bolt lines open to the sides, three from each wing at 67, 90 and 113 degrees from the way it faces (`owl.feather.bank_step_deg` = 23), with a clear approach from the front, a wedge 134 degrees wide toward the ring's centre (LR471 (7) point 1).",
+  "note": "Bare-Wing Volley, Sees: the quills' bearings and the front wedge. RULING-WIDTHS.md WD7 point 1, 'Words' (LA2 113), the ruling's words."
+ },
+ {
+  "id": "B3",
+  "ruling": "LR471 (7) point 1",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Approach through the clear flank wedge and tag the stripped wing just after the volley while it leans on one bark guard.",
+  "new": "Approach through the clear front wedge and tag the stripped wing just after the volley while it leans on one bark guard (LR471 (7) point 1).",
+  "note": "Bare-Wing Volley, Can do: the clear way is the front wedge. RULING-WIDTHS.md WD7 point 1, 'Words' (LA2 115), the ruling's words."
+ },
+ {
+  "id": "B4",
+  "ruling": "LR471 (7) point 1",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "First teach with the strip side on screen.",
+  "new": "First teach with the strip side on screen. The stripped wing is the one on the rider's side of the Owl's facing line when the quills fly; if he is on that line, the left (LR471 (7) point 1).",
+  "note": "Bare-Wing Volley, Can do: which wing is stripped, added at the end of the line. RULING-WIDTHS.md WD7 point 1, 'Words' (LA2 115), the ruling's words."
+ },
+ {
+  "id": "B5",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "one clear aisle 2 L wide (the gap's path)",
+  "new": "one clear aisle 2.1 L wide (the gap's path, LR471 (5))",
+  "note": "W4 row, mark cell: the aisle is 2.1 L wide. RULING-WIDTHS.md WD5, 'Other words that move with it', first bullet. (LA2 137)"
+ },
+ {
+  "id": "B6",
+  "ruling": "LR471 (7) point 2",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Keep a gap on the inside of the Hart's bend",
+  "new": "Keep a gap on the inside of the Hart's bend (`EscapeGap`: `way_out_clear_L` = 1.16 L or more clear of any other solid, `way_out_solid_L` = 1.63 L or more clear of any danger mark, LR471 (7) point 2)",
+  "note": "Bramble Cutoff, Happens: the size of the gap round the wall's inside end. RULING-WIDTHS.md WD7 point 2, 'Words' (LA2 168), with the two setting names added by the lead's answer, LEAD-ANSWERS.md A1 point 3."
+ },
+ {
+  "id": "B7",
+  "ruling": "LR471 (7) point 2",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "The linked discs are solid to both riders while live,",
+  "new": "The linked discs are R1's five rings, touching rim to rim, a wall 6.0 L long with no way between them (LR471 (7) point 2); they are solid to both riders while live,",
+  "note": "Bramble Cutoff, Happens: what the wall is. RULING-WIDTHS.md WD7 point 2 (LA2 168); the lead's words, LEAD-ANSWERS.md A1 point 3."
+ },
+ {
+  "id": "B8",
+  "ruling": "LR471 (7) point 2",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "it continues its normal outside chase line.",
+  "new": "it continues its normal outside chase line. A link is legal only when that gap is within the rider's reach in the 0.9 s tell (2.4 L) or he is already on the Hart's side of the wall, and no disc lies under the knight or within 0.58 L of his body's edge when the tell starts (LR471 (7) point 2).",
+  "note": "Bramble Cutoff, Happens: the other two conditions of a legal link, as a new sentence. RULING-WIDTHS.md WD7 point 2 (LA2 168); the lead's words, LEAD-ANSWERS.md A1 point 3."
+ },
+ {
+  "id": "B9",
+  "ruling": "LR471 (7) point 2",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Never places a solid disc under the knight or in the only exit.",
+  "new": "Never places a solid disc under the knight, within 0.58 L of his body's edge when the tell starts, or in the only exit (LR471 (7) point 2).",
+  "note": "Bramble Cutoff, Never: the 0.58 L round the knight. RULING-WIDTHS.md WD7 point 2 (LA2 170); the lead's words, LEAD-ANSWERS.md A1 point 3."
+ },
+ {
+  "id": "B10",
+  "ruling": "LR471 (6) point 3",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Four Landing rings FX6-7; no harmful centre",
+  "new": "Four Landing rings FX6-7; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+  "note": "Sporemother, Bo3 row, mark cell: the floor at the centre is not the rider's. RULING-WIDTHS.md WD6 point 3 (its list missed LA2 82); the lead's words, LEAD-ANSWERS.md A1 point 2."
+ },
+ {
+  "id": "B11",
+  "ruling": "LR467 (6)",
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "old": "Each damaging beat gets its own full mark; helpers pay no experience",
+  "new": "Each damaging beat gets its own full mark; a helper acting on its own plain card follows the regular rule, with no ground mark for a close strike or a shot (LR467 (6)); helpers pay no experience",
+  "note": "Land rules, LR29 line: the sentence stands and a clause on helpers follows it. RULING-MARKS-WHO.md MW6 (LA2 7); the lead's words, LEAD-ANSWERS.md A1 point 4."
+ },
+ {
+  "id": "C1",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "two empty slots, neutral beat identifiers",
+  "new": "two neighbouring slots left empty as the one gap (LR471 (4)), neutral beat identifiers",
+  "note": "M4 row, mark cell: one gap of two neighbouring slots. RULING-WIDTHS.md WD4, 'Other words that move with it', last bullet (LA3 55), the ruling's words."
+ },
+ {
+  "id": "C2",
+  "ruling": "LR471 (3) point 4",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "Dodge across M1, approach",
+  "new": "Ride wide of the M1 fan (LR471 (3) point 4), approach",
+  "note": "Second Acid Mouth, Can do: the gaps of the M1 fan do not count. RULING-WIDTHS.md WD3 point 4 (LA3 line 60), the ruling's words."
+ },
+ {
+  "id": "C3",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "with a gap reachable and open for both",
+  "new": "with the one gap reachable and open for both (LR471 (4))",
+  "note": "Stronger form line: M4 has one gap. RULING-WIDTHS.md WD4, 'Other words that move with it', last bullet (LA3 62); the line's own form kept (READING b)."
+ },
+ {
+  "id": "C4",
+  "ruling": "LR471 (6) point 3",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "Four Landing rings FX6-7, clear centre",
+  "new": "Four Landing rings FX6-7; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+  "note": "Bo3 row, mark cell: the floor at the centre is not the rider's. RULING-WIDTHS.md WD6 point 3, third bullet (LA3 81), the ruling's words; the comma before them made a semicolon."
+ },
+ {
+  "id": "C5",
+  "ruling": "LR471 (8) point 3",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "stand inside the ring from entry",
+  "new": "stand inside the ring from entry at the corners of a triangle round the ring's centre, each centre `ferryman.pocket_ring_L` = 2.9 L from it and 120 degrees apart, the set turned at random each fight (LR471 (8) point 3)",
+  "note": "False Moorings, Sees: where the three spots stand. RULING-WIDTHS.md WD8 point 3 (LA3 85), the ruling's words; setting name of WD14 point 4."
+ },
+ {
+  "id": "C6",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "one clear aisle 2 L wide (the gap's path)",
+  "new": "one clear aisle 2.1 L wide (the gap's path, LR471 (5))",
+  "note": "W4 row, mark cell: the aisle is 2.1 L wide. RULING-WIDTHS.md WD5, 'Other words that move with it', first bullet. (LA3 137)"
+ },
+ {
+  "id": "C7",
+  "ruling": "LR467 (6)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "their marked normal attacks resume only when the signature ends",
+  "new": "their normal attacks follow the regular rule on their own plain cards, with no ground mark for a close strike (LR467 (6)), and resume only when the signature ends",
+  "note": "Empty-Bank Clapper, Happens: the guards are regular helpers on their own plain cards. RULING-MARKS-WHO.md MW6 (and MW1 point 3); worded by me from the ruling's words (READING b)."
+ },
+ {
+  "id": "C8",
+  "ruling": "LR467 (6)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "Marked guard attacks and boss tells do not overlap the transfer.",
+  "new": "Guard attacks, which follow the regular rule (LR467 (6)), and boss tells do not overlap the transfer.",
+  "note": "Bell-Captain, Loop on this body: the guards' attacks are no longer all marked. RULING-MARKS-WHO.md MW6; worded by me from the ruling's words (READING b)."
+ },
+ {
+  "id": "C9",
+  "ruling": "LR467 (6)",
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "old": "Each damaging beat gets its full separate mark; helpers pay no experience",
+  "new": "Each damaging beat gets its full separate mark; a helper acting on its own plain card follows the regular rule, with no ground mark for a close strike or a shot (LR467 (6)); helpers pay no experience",
+  "note": "Land rules, LR29 line: the sentence stands and a clause on helpers follows it. RULING-MARKS-WHO.md MW6 (LA3 7); the lead's words, LEAD-ANSWERS.md A1 point 4."
+ },
+ {
+  "id": "D1",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "radiate outward from the stinger tip and fill over",
+  "new": "radiate outward from the stinger tip, turned so that the Scorpion's body lies in the middle of one wedge, the two nearest lines 22.5 degrees to each side of the line from the tip to the body's centre (LR471 (8) point 1), and fill over",
+  "note": "Venom Spray, Sees: how the eight lines are turned. RULING-WIDTHS.md WD8 point 1, third bullet (LA4 41), the ruling's words."
+ },
+ {
+  "id": "D2",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "At 2.5 L from the stinger tip, each 45-degree wedge between lines is 1.71 L clear, exceeding `boss_safe_gap_L` = 1.5 L.",
+  "new": "From 3.1 L out from the stinger tip, each 45-degree wedge between lines is at least 2.12 L clear, meeting `boss_safe_gap_L` = 2.1 L; nearer the tip the wedges are tighter and do not count as the way out (LR471 (8) point 1).",
+  "note": "Venom Spray, Happens: where the wedges count (LR458's example line). RULING-WIDTHS.md WD8 point 1, first bullet (LA4 42), the ruling's words."
+ },
+ {
+  "id": "D3",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "ride inward into one of the eight safe wedges within 2.5 L of the Scorpion's flank while Venom Spray fills and fires.",
+  "new": "ride inward into one of the eight safe wedges, at least 3.1 L from the stinger tip and within 2.5 L of the Scorpion's flank, while Venom Spray fills and fires (LR471 (8) point 1).",
+  "note": "Venom Spray, Can do: the place in the wedge. RULING-WIDTHS.md WD8 point 1, second bullet (LA4 43), the ruling's words."
+ },
+ {
+  "id": "D4",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "Retreating outside 4 L lets the Scorpion unpin cleanly in B2's plain 1.2 s recovery with no extended opening.",
+  "new": "Staying farther than 2.5 L from its flank lets the Scorpion unpin cleanly in B2's plain 1.2 s recovery with no extended opening (LR471 (8) point 1).",
+  "note": "Venom Spray, Can do: one test decides the opening. RULING-WIDTHS.md WD8 point 1, second bullet (LA4 43), the ruling's words."
+ },
+ {
+  "id": "D5",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "without a 1.5 L reachable wedge (LR29)",
+  "new": "without a 2.1 L reachable wedge (LR29, LR471 (8) point 1)",
+  "note": "Venom Spray, Never: the width. RULING-WIDTHS.md WD8 point 1, fourth bullet (LA4 44), the ruling's words."
+ },
+ {
+  "id": "D6",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "(two slots left empty as reachable gaps)",
+  "new": "(two neighbouring slots left empty as the one reachable gap, LR471 (4))",
+  "note": "M4 row, strike cell: one gap of two neighbouring slots. RULING-WIDTHS.md WD4, 'Other words that move with it', last bullet (LA4 67); the line's own form kept (READING b)."
+ },
+ {
+  "id": "D7",
+  "ruling": "LR471 (4)",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "(12 even slots over 120 degrees centred on the rider, two left empty as gaps)",
+  "new": "(12 even slots over 120 degrees, two neighbouring slots left empty as the one gap, LR471 (4))",
+  "note": "M4 row, mark cell: one gap of two neighbouring slots; 'centred on the rider' struck because WD4 point 2 aims the line in slot 6 at the rider and the kit's new words drop it. RULING-WIDTHS.md WD4 point 2 and 'Other words that move with it' (LA4 67) (READING b and c)."
+ },
+ {
+  "id": "D8",
+  "ruling": "LR471 (8) point 2",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "so each keeps at least 2.0 L clear of the ring wall.",
+  "new": "so each keeps at least 2.0 L clear of the ring wall. The mirrors are solid to the knight and to helpers on the ground; the way-out check counts them as solids (LR471 (8) point 2).",
+  "note": "Sun-Mirror Flank, Sees: the mirrors are solids. RULING-WIDTHS.md WD8 point 2 (LA4 70), the ruling's words, set after the sentence that holds the bracket the ruling names (READING c)."
+ },
+ {
+  "id": "D9",
+  "ruling": "LR471 (8) point 2",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "never places a mirror where it blocks a 1.5 L reachable path (LR29)",
+  "new": "never places a mirror where it blocks the only reachable way out (LR29, LR471 (8) point 2)",
+  "note": "Sun-Mirror Flank, Never. RULING-WIDTHS.md WD8 point 2 (LA4 73), the ruling's words."
+ },
+ {
+  "id": "D10",
+  "ruling": "LR471 (6) point 3",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "spinning fuse fills for 2.0 s; centre safe",
+  "new": "spinning fuse fills for 2.0 s; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+  "note": "Bo3 row, mark cell: the floor at the centre is not the rider's. RULING-WIDTHS.md WD6 point 3, third bullet (LA4 95), the ruling's words."
+ },
+ {
+  "id": "D11",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "with one 2.0 L reachable gap)",
+  "new": "with one 2.1 L reachable gap, LR471 (5))",
+  "note": "W4 row, strike cell: the gap is 2.1 L wide. RULING-WIDTHS.md WD5, 'Other words that move with it', first bullet (LA4 154), the ruling's words."
+ },
+ {
+  "id": "D12",
+  "ruling": "LR471 (5)",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "one clear aisle 2 L wide (the gap's path)",
+  "new": "one clear aisle 2.1 L wide (the gap's path, LR471 (5))",
+  "note": "W4 row, mark cell: the aisle is 2.1 L wide. RULING-WIDTHS.md WD5, 'Other words that move with it', first bullet. (LA4 154)"
+ },
+ {
+  "id": "D13",
+  "ruling": "LR471 (8) point 1",
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "old": "with 1.71 L wedges at 2.5 L",
+  "new": "with 2.12 L wedges from 3.1 L out (LR471 (8) point 1)",
+  "note": "Decision record LA4-D1. RULING-WIDTHS.md WD8 point 1, fourth bullet (LA4 294), the ruling's words."
+ }
+]

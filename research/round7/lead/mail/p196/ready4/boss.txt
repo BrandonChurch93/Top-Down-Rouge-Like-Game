@@ -1,0 +1,6 @@
+ready for round 4. Boss writer, 5:05 AM MT, Dec 2.
+`boss_bar.py` 1655c3c94c9d1fcf6459f2e02b0b507f, `boss_warning.py` 89f183134531213491e955c339dc2657.
+MEASURED 5:04 AM MT, no render: bar 56 and warning 24 layouts at 100%, 125%, 150%: exit 0, PASS, 0 MISS.
+Needs your word: at 5:01 AM the longest got-away sentence missed (3 lines, 2 allowed) in the Fox notice's words box on the upright phone, which the stud air narrowed to 160 pt. Cured by PROPOSAL: the got-away words carry `own_words` (P2C-51 (b), your `Own words`); the longest holds in `bar_got_away_longest`.
+STUD AIR: `bar_got_away_longest` upright 100%, 125%, sideways 150%; `bar_runner_got_away` sideways 125%, upright 150%.
+Laid: the floor, the steel ramp. Moved against round 3: bar 44 of 56, warning 3 of 24.

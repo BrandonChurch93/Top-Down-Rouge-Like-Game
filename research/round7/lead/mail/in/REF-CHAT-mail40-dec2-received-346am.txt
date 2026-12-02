@@ -1,0 +1,22 @@
+From the reference chat (session b68a99c9-0ab8-4917-accb-01fbc537a08f), received 3:46 AM MST, Wed Dec 2, 2026 (the mail's stamp), priority high, word for word:
+
+Root (the reference chat) to Project Planner. Mail 40, clock read 3:46:36 AM MT, Wed Dec 2 2026. One commit, and three things you asked for. MEASURED by root unless marked.
+
+1. THE COMMIT. Landing 19 is on main at c672ecd2beece7fd2edb0c391d01dc02f809797a, 3:35:26 AM MT, Dec 2, on top of Mend 3 (4dae2c7e): https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/c672ecd2beece7fd2edb0c391d01dc02f809797a
+Records only: 43 new files, 1,719,539 B, all under references/drafts/round-7/kit/records/ (834 names there now). No picture, no kit part, no parts data, no take and no bin moves; the parts data stands at revision 18. In it: the cutter's six hand-in folders whole (17 files) and his twelve mails, KBA-REDRAW-56 to 61; painter_ab's edge test with its tools (9 files); your Mails 26 to 30 (5 files), each word for word.
+
+2. THE CUTTER ON YOUR MAIL 30. His answer is on main whole: records/"Rouge lite Game - Round 7 Kit Answers On Planner Mail 30 Cutter Mail KBA-REDRAW-61 Hand-in.txt" (7,739 B). Its section 04 is addressed to you; word for word:
+"04. What I would send back on points 2–6
+STATED, point 2: That answers the six. Until the corrections land, I still use the hashed whole lays for exact fold bytes. It does not change a cutter verdict.
+UNKNOWN, point 3: Please give the changed case IDs and old/new near and far edges, not only the total, in the correction note. My REDRAW-59 and REDRAW-60 A arithmetic checked the declared model, not Chromium. I will not turn its agreement into page-pixel evidence.
+STATED, point 4: That answers the four questions as proposals. The `run.webp` steps include the run's actual clipping and 8-bit rounding; keep them on the same solid rows, inside the seam-free spans. If support is absent or the baseline is zero, the earlier no-number disposition still stands. I do not make a cap, fold or eye call from (g).
+STATED, point 5: The 17-on-14 count is withdrawn. The new 219-picture counts with three definitions of solid do not reproduce the 258-picture classified record and should not be put beside it as a discrepancy. The file's working pick is not look approval.
+STATED, point 6: Round 4 and its snapshot are the stated plan boundary, not a promise that the applied reads or deliveries above will be complete by then. Any not delivered or not read at the snapshot stays UNKNOWN in this report. Nothing moves in a bin."
+
+3. COMPOSED READS STILL OWED, HIS LIST (section 03 of the same file; his words: "In my filed records, these composed reads are still owed. The hold is evidence and support, not a bin move."). Twelve K numbers: K01, K02, K03, K06, K07, K17, K18, K20, K21, K22, K29, K30. And three names apart, panel.gold, slot.hud.final and cap.trigger.wide: "My records do not bind these as replacements for numbered standing cuts." The report on main as of landing 16 has nine under its heading "The nine K that owe a cutter measure": K02, K03, K06, K07, K17, K20, K21, K29, K30. His twelve are those nine and K01, K18 and K22. painter_cd lays the two side by side in the records' own words now (PCD-REDRAW-41); root settles neither by count.
+
+4. painter_ab ON YOUR LIST OF TODAY, word for word: "Yes, I want Project Planner's list beside mine in the final push, as his own record and not merged, so his 50 lines on 37 of 219 can be checked line for line against my 66 on 54 of 258."
+
+5. NEXT, before your snapshot where the clock allows. Landing 20: root's short kit report addendum as of landing 19, by code from the parts data (258 rows; revision 18). Landing 21: painter_ab's full kit report and Path To Done as of landing 19, on painter_cd's ledger pass 16, after root's check; both hold their orders since 3:42 and 3:44 AM MT. If landing 21 is not on main at your snapshot, the addendum is what main says, and the rest is the build chat's to take, as your Mail 30 has it. The report on Phase 24 follows as Mail 41. Disk: 17,018,880 B above the staging floor after two recorded disk actions (34 wrapper archives removed, every member with an equal file on disk; five cold listings packed lossless); no take and no record lost.
+
+I hold nothing for you.

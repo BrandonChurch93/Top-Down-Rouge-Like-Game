@@ -1,0 +1,324 @@
+DIFF ./k-measure/K-ANSWERS-KBA55.md Dec 2 7:44 AM
+DIFF ./k-measure/K-MEASURE.md Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K02_divider.divider_least_h__chest_focus_collect_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K02_divider.divider_least_w__chest_war_chest_ipad.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K02_header.plate.plate_least_h__focus_tab_grid_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K02_header.plate.plate_least_w__hand_fallback_only_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_bar.boss.notch.notch_greatest_w+greatest_h__defeat_lord_ring_upright_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_bar.boss.notch.notch_least_w+least_h__lord_level_best_bar_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_node.badge.badge_greatest_w+greatest_h__featured_event_others_ipad.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_node.badge.badge_least_w+least_h__hand_pick_banish_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_section.strip.gold_greatest_h__defeat_boss_ring_ipad.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_section.strip.gold_greatest_w__victory_first_clear_upright_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K03_section.strip.gold_least_h__defeat_boss_ring_computer.webp Dec 2 7:43 AM
+GONE ./k-measure/cuts/K03_section.strip.gold_least_w__defeat_standard_computer_t150.webp
+GONE ./k-measure/cuts/K03_section.strip.iron_greatest_h__chest_peak_one_upright_phone_t150.webp
+DIFF ./k-measure/cuts/K03_timer.flourish.flourish_greatest_w+greatest_h__teach_ride_upright_phone_t150.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K06_card.frame.default.frame_greatest_h__hand_risen_heal_sideways_phone_t150.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K06_card.frame.default.frame_greatest_w__hand_fallback_only_sideways_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K06_card.frame.default.frame_least_h__hand_reroll_dim_with_items_upright_phone_t150.webp Dec 2 7:43 AM
+GONE ./k-measure/cuts/K07_card.frame.dark.frame_greatest_h__chest_war_chest_upright_phone_t125.webp
+DIFF ./k-measure/cuts/K07_card.frame.dark.frame_least_h__focus_tab_grid_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K07_card.frame.gold.frame_greatest_h__choice_one_fusion_upright_phone_t150.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K07_card.frame.gold.frame_least_h__choice_many_scrolling_upright_phone_t125.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K07_card.frame.gold.frame_least_w__choice_many_scrolling_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.boss.dread.band_greatest_w__bar_dread_sideways_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.boss.dread.band_least_h__bar_dread_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.boss.dread.band_least_w+greatest_h__bar_dread_upright_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.boss.twin.divider_greatest_w+greatest_h__bar_twin_upright_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.boss.twin.divider_least_w+least_h__bar_twin_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.escape.track.track_greatest_h__bar_runner_escaping_ipad.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.escape.track.track_greatest_w__bar_runner_escaping_sideways_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.escape.track.track_least_h__bar_runner_longest_running_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K17_bar.escape.track.track_least_w__bar_runner_paused_upright_phone.webp Dec 2 7:43 AM
+GONE ./k-measure/cuts/K17_key.wide.cap_greatest_h__focus_ride_out_upright_phone_t150.webp
+DIFF ./k-measure/cuts/K17_key.wide.cap_greatest_w__key_caps_ipad_t150.webp Dec 2 7:43 AM
+GONE ./k-measure/cuts/K17_key.wide.cap_least_w__focus_ride_out_computer.webp
+DIFF ./k-measure/cuts/K17_plate.row.row_least_h__single_selected_computer.webp Dec 2 7:43 AM
+GONE ./k-measure/cuts/K20_card.frame.evolved.frame_greatest_h__evolution_frame_loop_upright_phone.webp
+DIFF ./k-measure/cuts/K20_card.frame.evolved.frame_greatest_w__evolution_frame_loop_sideways_phone.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K20_card.frame.evolved.frame_least_h__fusion_m4_sideways_phone_t150.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K20_card.frame.evolved.frame_least_w__evolution_m3_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K20_seal.seal_least_w+least_h__evolution_m1_computer.webp Dec 2 7:43 AM
+DIFF ./k-measure/cuts/K29_bar.groove.track.track_greatest_h__list_save_a_ipad_t125.webp Dec 2 7:44 AM
+GONE ./k-measure/cuts/K29_bar.groove.track.track_greatest_w__one_done_sideways_phone_t150.webp
+DIFF ./k-measure/cuts/K29_bar.groove.track.track_least_h__list_save_a_ipad_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K29_plaque.land.plaque_greatest_h__focus_land_ipad_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K29_plaque.land.plaque_greatest_w__fully_open_sideways_phone_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K29_plaque.land.plaque_least_h__focus_land_computer.webp Dec 2 7:44 AM
+GONE ./k-measure/cuts/K29_plaque.land.plaque_least_w__fully_open_computer_t150.webp
+DIFF ./k-measure/cuts/K30_badge.gold_greatest_h__one_done_upright_phone_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_badge.gold_greatest_w__fusion_m4_upright_phone_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_badge.gold_least_w+least_h__one_done_computer.webp Dec 2 7:44 AM
+GONE ./k-measure/cuts/K30_badge.iron_greatest_w+greatest_h__focus_ride_out_upright_phone.webp
+GONE ./k-measure/cuts/K30_badge.iron_least_w+least_h__focus_ride_out_computer.webp
+DIFF ./k-measure/cuts/K30_pill.dark.pill_greatest_h__list_save_a_upright_phone_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_pill.dark.pill_greatest_w__focus_cell_upright_phone_t150.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_pill.dark.pill_least_w+least_h__hand_fallback_only_ipad.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_pips.diamond_empty_greatest_w+greatest_h__boss_note_sideways_phone.webp Dec 2 7:44 AM
+DIFF ./k-measure/cuts/K30_pips.diamond_filled_greatest_w+greatest_h__boss_note_sideways_phone.webp Dec 2 7:44 AM
+DIFF ./k-measure/k_fold_cuts.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_holders.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_lay_seams.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_lays.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_measure.py Dec 2 7:44 AM
+DIFF ./k-measure/k_measure.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_seams.tsv Dec 2 7:44 AM
+DIFF ./k-measure/k_ties.tsv Dec 2 7:44 AM
+DIFF ./k-measure/laid_larger.tsv Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__117x36pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__122x30pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__128x36pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__139x30pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__168x36pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__193x36pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__232x30pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__328x36pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__87x30pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/badge.gold__94x30pt__k3.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/badge.iron__31x20pt__k3.lay.json
+GONE ./k-measure/lays/badge.iron__31x20pt__k3.lay.webp
+GONE ./k-measure/lays/badge.iron__56x36pt__k1.lay.json
+GONE ./k-measure/lays/badge.iron__56x36pt__k1.lay.webp
+DIFF ./k-measure/lays/bar.boss.dread__199x36pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.dread__296x36pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.dread__625x85pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.notch__4x22pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.notch__7.5x41pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.twin__10x49pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.boss.twin__5x24pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__151x16pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__175x16pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__175x24pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__252x16pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__274x16pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__274x22pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__320x24pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__360x24pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__360x40pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__531x38pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__578x38pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.escape.track__578x47pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__117x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__132x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__170x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__182x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__188x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__201x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__240x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__288x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__300x12pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__303x14pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__318x36.5pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__319x30.5pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.groove.track__408x46.5pt__k1.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/bar.groove.track__450x55.5pt__k1.grain.npy
+GONE ./k-measure/lays/bar.groove.track__450x55.5pt__k1.lay.json
+GONE ./k-measure/lays/bar.groove.track__450x55.5pt__k1.lay.webp
+GONE ./k-measure/lays/bar.groove.track__450x55.5pt__k1.row_field.webp
+GONE ./k-measure/lays/bar.groove.track__450x55.5pt__k1.run.webp
+DIFF ./k-measure/lays/bar.groove.track__631x64.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.health.track__200x36pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.health.track__303x52pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.health.track__582x52pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/bar.health.track__91x21pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.dark__280x276.5pt__k1.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/card.frame.dark__361x445.5pt__k3.lay.json
+GONE ./k-measure/lays/card.frame.dark__361x445.5pt__k3.lay.webp
+DIFF ./k-measure/lays/card.frame.dark__710x106pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.dark__710x107.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.dark__751.5x78.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__238x340pt__k3__band12.794.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__323x64pt__k3__band12.794.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__361x349.5pt__k1__band25.588.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__566x100pt__k3__band12.794.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/card.frame.default__566x101pt__k3__band12.794.lay.json
+GONE ./k-measure/lays/card.frame.default__566x101pt__k3__band12.794.lay.webp
+DIFF ./k-measure/lays/card.frame.default__566x72pt__k3__band12.794.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__566x78pt__k3__band12.794.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__566x80pt__k3__band12.794.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.default__566x96.5pt__k3__band12.794.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/card.frame.evolved__311x425pt__k3.lay.json
+GONE ./k-measure/lays/card.frame.evolved__311x425pt__k3.lay.webp
+DIFF ./k-measure/lays/card.frame.evolved__600x514.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.evolved__600x545.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.evolved__734x137.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.evolved__734x154.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.evolved__734x163.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__361x487.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__361x72pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x164pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x171.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x174pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x185pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x257.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__566x293pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/card.frame.gold__583x599.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/divider__149.5x20pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/divider__335x18pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/divider__383x11pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/divider__628x20pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__218x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__245.5x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__281x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__297x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__304x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__331.5x80pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__364x104.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__415x96pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/header.plate__500x76pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/key.wide__151x36.5pt__k2.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/key.wide__42x26pt__k3.lay.json
+GONE ./k-measure/lays/key.wide__42x26pt__k3.lay.webp
+DIFF ./k-measure/lays/key.wide__44x26pt__k3.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/key.wide__57x35.5pt__k1.lay.json
+GONE ./k-measure/lays/key.wide__57x35.5pt__k1.lay.webp
+DIFF ./k-measure/lays/key.wide__63x35.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/key.wide__64x26pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/key.wide__91x35.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/node.badge__35.5x35.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/node.badge__44x44pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/panel.parchment.frame__323x300.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/panel.parchment.frame__323x403pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/panel.parchment.frame__445.5x712pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/panel.parchment.frame__532x450.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__146x33pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__185x33pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__49x15pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__85x33pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__96x33pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/pill.dark__99x33pt__k3.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/pips.diamond.empty__14.5x14.5pt__k3.lay.json
+DIFF ./k-measure/lays/pips.diamond.empty__6x6pt__k3.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/pips.diamond.filled__14.5x14.5pt__k3.lay.json
+DIFF ./k-measure/lays/pips.diamond.filled__7.5x7.5pt__k1.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/plaque.land__254x135pt__k1__band21.375.lay.json
+GONE ./k-measure/lays/plaque.land__254x135pt__k1__band21.375.lay.webp
+DIFF ./k-measure/lays/plaque.land__259x152pt__k2__band11.25.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__259x152pt__k2__band11.25.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__305x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__305x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__309x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__309x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__325x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__325x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__345x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__345x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__354x45pt__k3__band9.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__354x45pt__k3__band9.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__359x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__359x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__360x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__360x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__364x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__364x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__366x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__366x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__380x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__380x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__385x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__385x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__389x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__389x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__400x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__400x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__414x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__414x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__440x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__440x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__444x73pt__k1__band21.375.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plaque.land__444x73pt__k1__band21.375.lay.webp Dec 2 7:44 AM
+DIFF ./k-measure/lays/plate.row__292x94pt__k1.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/plate.row__311x301.5pt__k3.lay.json
+GONE ./k-measure/lays/plate.row__311x301.5pt__k3.lay.webp
+DIFF ./k-measure/lays/plate.row__521x52pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plate.row__696x40pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plate.row__696x61pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/plate.row__696x64pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/seal__39x39pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/seal__57x57pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/section.strip.gold__246x60pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/section.strip.gold__266x60pt__k2.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/section.strip.gold__323x36pt__k3.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/section.strip.gold__348.5x82pt__k1.lay.json
+GONE ./k-measure/lays/section.strip.gold__348.5x82pt__k1.lay.webp
+GONE ./k-measure/lays/section.strip.gold__355.5x82pt__k1.lay.json
+GONE ./k-measure/lays/section.strip.gold__355.5x82pt__k1.lay.webp
+GONE ./k-measure/lays/section.strip.gold__391x82pt__k1.lay.json
+GONE ./k-measure/lays/section.strip.gold__391x82pt__k1.lay.webp
+DIFF ./k-measure/lays/section.strip.gold__504.5x82pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/section.strip.iron__280x42.5pt__k1.lay.json Dec 2 7:44 AM
+GONE ./k-measure/lays/section.strip.iron__361x78pt__k3.lay.json
+GONE ./k-measure/lays/section.strip.iron__361x78pt__k3.lay.webp
+DIFF ./k-measure/lays/section.strip.iron__395.5x43pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/timer.flourish__55.5x27.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/timer.flourish__58.5x29pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip.pointer__16x8pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip.pointer__22.5x11pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip__253x55.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip__302x55.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip__329x56pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip__329x72.5pt__k3.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/lays/tooltip__373x55.5pt__k1.lay.json Dec 2 7:44 AM
+DIFF ./k-measure/rasters.tsv Dec 2 7:44 AM
+DIFF ./k-measure/rasters/boss_bar/bar_dread_computer.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_dread_ipad.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_dread_sideways_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_dread_upright_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_runner_escaping_ipad.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_runner_escaping_sideways_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_runner_longest_running_computer.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_runner_paused_upright_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_twin_computer.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/boss_bar/bar_twin_upright_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/chest/chest_burst_upright_phone.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/chest/chest_focus_collect_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/chest/chest_peak_five_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/chest/chest_peak_one_sideways_phone_t150.webp Dec 2 6:21 AM
+GONE ./k-measure/rasters/chest/chest_peak_one_upright_phone_t150.webp
+DIFF ./k-measure/rasters/chest/chest_war_chest_ipad.webp Dec 2 6:00 AM
+GONE ./k-measure/rasters/chest/chest_war_chest_upright_phone_t125.webp
+DIFF ./k-measure/rasters/codex_achievements/list_save_a_ipad_t125.webp Dec 2 6:13 AM
+DIFF ./k-measure/rasters/codex_achievements/list_save_a_ipad_t150.webp Dec 2 6:25 AM
+DIFF ./k-measure/rasters/codex_achievements/list_save_a_upright_phone_t150.webp Dec 2 6:25 AM
+DIFF ./k-measure/rasters/codex_achievements/one_done_computer.webp Dec 2 6:01 AM
+GONE ./k-measure/rasters/codex_achievements/one_done_sideways_phone_t150.webp
+DIFF ./k-measure/rasters/codex_achievements/one_done_upright_phone_t150.webp Dec 2 6:25 AM
+DIFF ./k-measure/rasters/codex_bestiary/focus_cell_upright_phone_t150.webp Dec 2 6:17 AM
+DIFF ./k-measure/rasters/defeat/defeat_boss_ring_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/defeat/defeat_boss_ring_ipad.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/defeat/defeat_lord_ring_upright_phone.webp Dec 2 6:00 AM
+GONE ./k-measure/rasters/defeat/defeat_standard_computer_t150.webp
+DIFF ./k-measure/rasters/evolution/evolution_frame_loop_sideways_phone.webp Dec 2 6:00 AM
+GONE ./k-measure/rasters/evolution/evolution_frame_loop_upright_phone.webp
+DIFF ./k-measure/rasters/evolution/evolution_m1_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/evolution/evolution_m3_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/evolve_fuse_choice/choice_many_scrolling_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/evolve_fuse_choice/choice_many_scrolling_upright_phone_t125.webp Dec 2 6:13 AM
+DIFF ./k-measure/rasters/evolve_fuse_choice/choice_one_fusion_upright_phone_t150.webp Dec 2 6:24 AM
+DIFF ./k-measure/rasters/fusion/fusion_m4_sideways_phone_t150.webp Dec 2 6:17 AM
+DIFF ./k-measure/rasters/fusion/fusion_m4_upright_phone_t150.webp Dec 2 6:17 AM
+DIFF ./k-measure/rasters/land_view/featured_event_others_ipad.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/land_view/lord_level_best_bar_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/level_up/hand_fallback_only_computer.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/level_up/hand_fallback_only_ipad.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/level_up/hand_fallback_only_sideways_phone.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/level_up/hand_pick_banish_computer.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/level_up/hand_pick_banish_ipad.webp Dec 2 6:01 AM
+DIFF ./k-measure/rasters/level_up/hand_reroll_dim_with_items_upright_phone_t150.webp Dec 2 6:25 AM
+DIFF ./k-measure/rasters/level_up/hand_risen_heal_sideways_phone_t150.webp Dec 2 6:25 AM
+GONE ./k-measure/rasters/loadout/focus_ride_out_computer.webp
+GONE ./k-measure/rasters/loadout/focus_ride_out_upright_phone.webp
+GONE ./k-measure/rasters/loadout/focus_ride_out_upright_phone_t150.webp
+DIFF ./k-measure/rasters/outfitter/focus_tab_grid_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/remap_keys/key_caps_ipad_t150.webp Dec 2 6:17 AM
+DIFF ./k-measure/rasters/resume_panel/boss_note_sideways_phone.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/teach_captions/teach_ride_upright_phone_t150.webp Dec 2 6:21 AM
+DIFF ./k-measure/rasters/upgrades/single_selected_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/victory/victory_first_clear_upright_phone.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/world_map/focus_land_computer.webp Dec 2 6:00 AM
+DIFF ./k-measure/rasters/world_map/focus_land_ipad_t150.webp Dec 2 6:24 AM
+GONE ./k-measure/rasters/world_map/fully_open_computer_t150.webp
+DIFF ./k-measure/rasters/world_map/fully_open_sideways_phone_t150.webp Dec 2 6:24 AM
+DIFF ./k-measure/sizes_panel.gold.tsv Dec 2 7:44 AM
+DIFF ./list/STAND-INS.md Dec 2 9:15 AM

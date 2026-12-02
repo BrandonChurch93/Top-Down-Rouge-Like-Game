@@ -1,0 +1,142 @@
+[
+{
+"label": "RIDE, hero",
+"ref": "UI67-3_m1",
+"box": [
+31.7,
+674.6,
+362.3,
+761.7
+],
+"ref_stats": {
+"mean": [
+249,
+158,
+5
+],
+"sd": 10.0,
+"rim_top": 22,
+"rim_bot": 36,
+"H": 176,
+"profile": "0:8b6e1c 0.5:8f6e28 1:ffe5a9 1.5:fff4c4 2:f9ebbc 2.5:fceeba 3:fdeeb9 3.5:fceebd 4:fbefc0 4.5:f8edc0 5:f8ebbf 5.5:fff9cf 6:f9ddb1 6.5:975b2f 7:5c1400 7.5:5d1c01 8:661e00 8.5:7a2800 9:b47133 9.5:ffe3ae 10:fff4a7 10.5:f8bc42 11:f7b01c 11.5:fdb41b 12:feb419 12.5:fdb518 13:feb519 13.5:ffb518 14:feb518 14.5:feb418 15:feb317 15.5:fdb013 16:feaf13 16.5:feb014 17:ffb114 17.5:feb013 18:fdb013 18.5:fdb112 19:fdb114 19.5:feb213 20:feb315 20.5:feb417 21:fdb317 21.5:feb215 22:fdb217 22.5:fdb217 23:fdb217 23.5:fdb114"
+},
+"kit": "button.gold",
+"kit_stats": {
+"mean": [
+243,
+171,
+16
+],
+"sd": 2.5,
+"rim_top": 25,
+"rim_bot": 24,
+"H": 176,
+"profile": "0:000000 0.5:070705 1:000005 1.5:34270f 2:dfd68f 2.5:fffe98 3:f9e564 3.5:fef072 4:fef57a 4.5:fef47b 5:fef180 5.5:fee974 6:fae67e 6.5:ffffe2 7:eed6a8 7.5:964c04 8:773904 8.5:814305 9:3a1302 9.5:250000 10:b88106 10.5:fff720 11:f8f39c 11.5:fffbd7 12:f8c235 12.5:f3a807 13:f5ad17 13.5:f4ac13 14:f3ab12 14.5:f3ab11 15:f3ac12 15.5:f3ab12 16:f3ac12 16.5:f2ab11 17:f2ab11 17.5:f2ab11 18:f3ac11 18.5:f3ac11 19:f2ac11 19.5:f3ac12 20:f2ac11 20.5:f3ac12 21:f3ab10 21.5:f2aa10 22:f2ab11 22.5:f2ab11 23:f2ab11 23.5:f2a911"
+}
+},
+{
+"label": "NEXT LEVEL",
+"ref": "UI62-1",
+"box": [
+40.5,
+597.0,
+353.0,
+646.0
+],
+"ref_stats": {
+"mean": [
+236,
+138,
+5
+],
+"sd": 15.7,
+"rim_top": 20,
+"rim_bot": 14,
+"H": 106,
+"profile": "0:8a4f00 0.5:a36300 1:ce8909 1.5:f3bb32 2:ffe96d 2.5:f7d34d 3:da9911 3.5:f7ce5d 4:ffe682 4.5:ffea86 5:f4e28a 5.5:f5eba3 6:fffab3 6.5:ffce7e 7:a96017 7.5:752400 8:6e2300 8.5:ebb362 9:eb911f 9.5:e77f04 10:ed8406 10.5:ee8505 11:f08906 11.5:f18a06 12:f18e05 12.5:f28e04 13:f28e06"
+},
+"kit": "button.gold",
+"kit_stats": {
+"mean": [
+243,
+170,
+16
+],
+"sd": 1.9,
+"rim_top": 15,
+"rim_bot": 15,
+"H": 106,
+"profile": "0:030403 0.5:000000 1:9c8d52 1.5:ffff91 2:faeb66 2.5:fef376 3:fef591 3.5:f5e6bd 4:954f09 4.5:6c3402 5:250003 5.5:bd8800 6:ffff88 6.5:f8d77a 7:f2a402 7.5:f2ab15 8:f1a710 8.5:f1a810 9:f2a910 9.5:f2a910 10:f2a911 10.5:f2aa11 11:f2a911 11.5:f3aa11 12:f3aa11 12.5:f3ac12 13:f2ab12"
+}
+},
+{
+"label": "Continue",
+"ref": "UI59-3_m4",
+"box": [
+90.0,
+567.2,
+303.0,
+609.0
+],
+"ref_stats": {
+"mean": [
+224,
+131,
+3
+],
+"sd": 13.7,
+"rim_top": 14,
+"rim_bot": 17,
+"H": 99,
+"profile": "0:a89066 0.5:ffe4a7 1:f1ca82 1.5:f2ca86 2:eece91 2.5:fff2bd 3:e2c195 3.5:6c2e08 4:6a2900 4.5:eeae73 5:ffc373 5.5:c37c19 6:cb7104 6.5:d67704 7:db7f05 7.5:df8104 8:de8004 8.5:dd7f05 9:de8104 9.5:df8202 10:e18203 10.5:e28303 11:e08405"
+},
+"kit": "button.gold",
+"kit_stats": {
+"mean": [
+242,
+170,
+16
+],
+"sd": 1.8,
+"rim_top": 14,
+"rim_bot": 14,
+"H": 99,
+"profile": "0:020302 0.5:040001 1:ddd06a 1.5:fbe567 2:feec73 2.5:fce76f 3:fffdc3 3.5:895222 4:260706 4.5:925b00 5:fff766 5.5:f7d974 6:f1a302 6.5:f1a812 7:f2a810 7.5:f1a80f 8:f1a910 8.5:f1a810 9:f1a810 9.5:f2a90f 10:f3aa10 10.5:f2ab11 11:f3ab12"
+}
+},
+{
+"label": "RESUME",
+"ref": "UI82-1_m2",
+"box": [
+27.5,
+608.0,
+366.0,
+667.0
+],
+"ref_stats": {
+"mean": [
+245,
+152,
+6
+],
+"sd": 12.2,
+"rim_top": 20,
+"rim_bot": 26,
+"H": 120,
+"profile": "0:fff7b5 0.5:fffabd 1:f9dc84 1.5:ffd366 2:eba937 2.5:ea9d26 3:f19d27 3.5:f3a629 4:f5b338 4.5:ebb64c 5:ffe093 5.5:fff3b4 6:c58f62 6.5:6c2d00 7:612701 7.5:591e00 8:440a00 8.5:bf8c5c 9:ffee9e 9.5:e7b950 10:e59d1b 10.5:f09a09 11:f59c06 11.5:f7a105 12:fba208 12.5:fca307 13:fba407 13.5:fca507 14:fea507 14.5:fda306 15:fba105 15.5:fba205 16:fca004"
+},
+"kit": "button.gold",
+"kit_stats": {
+"mean": [
+242,
+170,
+16
+],
+"sd": 2.0,
+"rim_top": 17,
+"rim_bot": 17,
+"H": 119,
+"profile": "0:030401 0.5:000000 1:5b4c24 1.5:fff98b 2:fbe566 2.5:feeb6e 3:feec74 3.5:fef170 4:fcf088 4.5:faedc9 5:8d4c0f 5.5:713500 6:2f0e03 6.5:572700 7:fbce12 7.5:fcfcad 8:f8c749 8.5:f1a405 9:f2aa15 9.5:f1a711 10:f1a710 10.5:f1a810 11:f1a80f 11.5:f2a910 12:f1a810 12.5:f2a910 13:f2aa10 13.5:f1a90f 14:f3aa10 14.5:f3aa10 15:f3aa11 15.5:f3ab12"
+}
+}
+]

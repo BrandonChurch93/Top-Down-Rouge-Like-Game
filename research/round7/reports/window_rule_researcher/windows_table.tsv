@@ -1,0 +1,658 @@
+window	W	H	insets	kind	rule	family	s	text	touch	free_w	free_h	flags	clash	source	note
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R1 safe free	upright_phone	0.831	10.0	39.9	43.0	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R1 full free	upright_phone	0.783	9.4	37.6	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 3 inside the unsafe band	screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R1 safe cap 1 on phones	upright_phone	0.831	10.0	39.9	43.0	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R1 safe least and most	upright_phone	0.900	10.8	43.2	18.1	-52.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-18.0	-128.0	NOFIT		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	-2.0	-128.0	NOFIT		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R4 PROPOSAL	upright_phone	0.831	10.0	39.9	43.0	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 upright	375	667	20/0/0/0	phone	R4 with the LR302 cap	upright_phone	0.831	10.0	39.9	43.0	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	smallest iPhone that runs iOS 16 and iOS 27
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R1 safe free	sideways_phone	0.865	10.4	41.5	0.0	30.2	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R1 full free	sideways_phone	0.783	9.4	37.6	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 5 inside the unsafe band	screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R1 safe cap 1 on phones	sideways_phone	0.865	10.4	41.5	0.0	30.2	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R1 safe least and most	sideways_phone	0.900	10.8	43.2	-25.6	17.7	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	-99.0	-18.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	-99.0	-18.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R4 PROPOSAL	sideways_phone	0.865	10.4	41.5	0.0	30.2	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone SE 3 / iPhone 8 sideways	667	375	0/0/0/0	phone	R4 with the LR302 cap	sideways_phone	0.865	10.4	41.5	0.0	30.2	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone 8 Plus upright	414	736	none	phone	R1 safe free	upright_phone	0.929	11.1	44.6	46.7	0.0	TEXT TOUCH		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R1 full free	upright_phone	0.864	10.4	41.5	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 2 inside the unsafe band	iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R1 safe cap 1 on phones	upright_phone	0.929	11.1	44.6	46.7	0.0	TEXT TOUCH		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R1 safe least and most	upright_phone	0.929	11.1	44.6	46.7	0.0	TEXT TOUCH		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	21.0	-54.0	NOFIT		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	21.0	-54.0	NOFIT		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R4 PROPOSAL	upright_phone	0.929	11.1	44.6	46.7	0.0	TEXT TOUCH		iOS Ref, Resolution by device	insets not read
+iPhone 8 Plus upright	414	736	none	phone	R4 with the LR302 cap	upright_phone	0.929	11.1	44.6	46.7	0.0	TEXT TOUCH		iOS Ref, Resolution by device	insets not read
+iPhone 13 mini upright	375	812	none	phone	R1 safe free	upright_phone	0.950	11.4	45.6	0.0	59.8	TEXT TOUCH		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R1 full free	upright_phone	0.953	11.4	45.7	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R1 safe cap 1 on phones	upright_phone	0.950	11.4	45.6	0.0	59.8	TEXT TOUCH		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R1 safe least and most	upright_phone	0.950	11.4	45.6	0.0	59.8	TEXT TOUCH		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-18.0	22.0	NOFIT		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	-2.0	22.0	NOFIT		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R4 PROPOSAL	upright_phone	0.950	11.4	45.6	0.0	59.8	TEXT TOUCH		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 13 mini upright	375	812	none	phone	R4 with the LR302 cap	upright_phone	0.950	11.4	45.6	0.0	59.8	TEXT TOUCH		iOS Ref, Resolution by device	Obelisk says 360x780; insets not read
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R1 safe free	upright_phone	0.992	11.9	47.6	0.0	10.3	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R1 full free	upright_phone	0.991	11.9	47.5	nan	nan	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	0.992	11.9	47.6	0.0	10.3	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R1 safe least and most	upright_phone	0.992	11.9	47.6	0.0	10.3	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-3.0	4.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	4.0			screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R4 PROPOSAL	upright_phone	0.992	11.9	47.6	0.0	10.3	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e upright	390	844	47/34/0/0	phone	R4 with the LR302 cap	upright_phone	0.992	11.9	47.6	0.0	10.3	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R1 safe free	sideways_phone	0.992	11.9	47.6	22.2	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R1 full free	sideways_phone	0.991	11.9	47.5	nan	nan	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R1 safe cap 1 on phones	sideways_phone	0.992	11.9	47.6	22.2	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R1 safe least and most	sideways_phone	0.992	11.9	47.6	22.2	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	16.0	-3.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	16.0	-3.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R4 PROPOSAL	sideways_phone	0.992	11.9	47.6	22.2	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16e / 17e sideways	844	390	0/20/47/47	phone	R4 with the LR302 cap	sideways_phone	0.992	11.9	47.6	22.2	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R1 safe free	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R1 full free	upright_phone	1.000	12.0	48.0	nan	nan			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	0	0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R1 safe least and most	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R4 PROPOSAL	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 upright (reference)	393	852	59/34/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	the plan reference
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R1 safe free	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R1 full free	sideways_phone	1.000	12.0	48.0	nan	nan			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	0	0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R1 safe least and most	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R4 PROPOSAL	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 16 sideways (reference)	852	393	0/20/59/59	phone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	0.0	0.0			screens.guide (measured there on simulators)	Use Your Loaf says bottom 21
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R1 safe free	upright_phone	1.025	12.3	49.2	0.0	0.1			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R1 full free	upright_phone	1.023	12.3	49.1	nan	nan	NOFIT	box edge 2 inside the unsafe band	Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	9	19			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R1 safe least and most	upright_phone	1.025	12.3	49.2	0.0	0.1			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	9.0	19.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	9.0	19.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R4 PROPOSAL	upright_phone	1.025	12.3	49.2	0.0	0.1			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro upright	402	874	62/34/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	9.0	19.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R1 safe free	sideways_phone	1.003	12.0	48.1	13.9	0.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R1 full free	sideways_phone	1.023	12.3	49.1	nan	nan	NOFIT	box edge 8 inside the unsafe band	Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	16	1			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R1 safe least and most	sideways_phone	1.003	12.0	48.1	13.9	0.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	16.0	1.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	16.0	1.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R4 PROPOSAL	sideways_phone	1.003	12.0	48.1	13.9	0.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone 17 / 18 Pro sideways	874	402	20/20/62/62	phone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	16.0	1.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	iOS 26: top 20 sideways
+iPhone Air upright	420	912	68/34/0/0	phone	R1 safe free	upright_phone	1.067	12.8	51.2	2.7	0.0			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R1 full free	upright_phone	1.069	12.8	51.3	nan	nan	NOFIT	box edge 5 inside the unsafe band	screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	27	51			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R1 safe least and most	upright_phone	1.067	12.8	51.2	2.7	0.0			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	27.0	51.0			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	27.0	51.0			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R4 PROPOSAL	upright_phone	1.067	12.8	51.2	2.7	0.0			screens.guide (measured there on simulators)	
+iPhone Air upright	420	912	68/34/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	27.0	51.0			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R1 safe free	sideways_phone	1.057	12.7	50.7	0.0	6.6			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R1 full free	sideways_phone	1.069	12.8	51.3	nan	nan	NOFIT	box edge 5 inside the unsafe band	screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	42	27			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R1 safe least and most	sideways_phone	1.057	12.7	50.7	0.0	6.6			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	42.0	27.0			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	42.0	27.0			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R4 PROPOSAL	sideways_phone	1.057	12.7	50.7	0.0	6.6			screens.guide (measured there on simulators)	
+iPhone Air sideways	912	420	0/20/68/68	phone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	42.0	27.0			screens.guide (measured there on simulators)	
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R1 safe free	upright_phone	1.102	13.2	52.9	0.0	2.3			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R1 full free	upright_phone	1.094	13.1	52.5	nan	nan			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	37	80			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R1 safe least and most	upright_phone	1.102	13.2	52.9	0.0	2.3			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	37.0	80.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	37.0	80.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R4 PROPOSAL	upright_phone	1.102	13.2	52.9	0.0	2.3			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 16 Plus upright	430	932	59/34/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	37.0	80.0			Use Your Loaf, iPhone 16 / iPhone 17 Screen Sizes	largest iPhone size class that iOS 16 runs (14 Pro Max)
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R1 safe free	upright_phone	1.130	13.6	54.2	-0.0	2.3			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R1 full free	upright_phone	1.120	13.4	53.7	nan	nan			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	47	101			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R1 safe least and most	upright_phone	1.130	13.6	54.2	-0.0	2.3			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	47.0	101.0			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	47.0	101.0			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R4 PROPOSAL	upright_phone	1.130	13.6	54.2	-0.0	2.3			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max upright	440	956	62/34/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	47.0	101.0			screens.guide (measured there on simulators)	largest current
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R1 safe free	sideways_phone	1.132	13.6	54.3	1.4	0.0			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R1 full free	sideways_phone	1.120	13.4	53.7	nan	nan			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	98	47			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R1 safe least and most	sideways_phone	1.132	13.6	54.3	1.4	0.0			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	98.0	47.0			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	98.0	47.0			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R4 PROPOSAL	sideways_phone	1.132	13.6	54.3	1.4	0.0			screens.guide (measured there on simulators)	
+iPhone 17 / 18 Pro Max sideways	956	440	0/20/62/62	phone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	98.0	47.0			screens.guide (measured there on simulators)	
+iPhone 11 / XR upright	414	896	none	phone	R1 safe free	upright_phone	1.058	12.7	50.8	-0.0	61.9			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R1 full free	upright_phone	1.052	12.6	50.5	nan	nan			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	21	106			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R1 safe least and most	upright_phone	1.058	12.7	50.8	-0.0	61.9			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	21.0	106.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	21.0	106.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R4 PROPOSAL	upright_phone	1.058	12.7	50.8	-0.0	61.9			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 11 / XR upright	414	896	none	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	21.0	106.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	12.29% of mobile; insets not read
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R1 safe free	upright_phone	0.798	9.6	38.3	0.0	57.3	TEXT TOUCH UNDER-APPLE		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R1 full free	upright_phone	0.814	9.8	39.1	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 3 inside the unsafe band	DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R1 safe cap 1 on phones	upright_phone	0.798	9.6	38.3	0.0	57.3	TEXT TOUCH UNDER-APPLE		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R1 safe least and most	upright_phone	0.900	10.8	43.2	-36.9	-20.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-73.0	-96.0	NOFIT		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	-57.0	-96.0	NOFIT		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R4 PROPOSAL	upright_phone	0.798	9.6	38.3	0.0	57.3	TEXT TOUCH UNDER-APPLE UNDER-LEAST		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone 16, Larger Text zoom, upright	320	694	none	phone	R4 with the LR302 cap	upright_phone	0.798	9.6	38.3	0.0	57.3	TEXT TOUCH UNDER-APPLE UNDER-LEAST		DeviceAtlas (width stated; height computed by me at the same aspect)	320 px wide is 7.0% of mobile web
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R1 safe free	upright_phone	0.828	9.9	39.8	66.9	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R1 full free	upright_phone	0.796	9.5	38.2	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 71 inside the unsafe band	screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R1 safe cap 1 on phones	upright_phone	0.828	9.9	39.8	66.9	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R1 safe least and most	upright_phone	0.900	10.8	43.2	41.1	-54.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	5.0	-130.0	NOFIT		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R3 mixed	upright_phone	1.000	12.0	48.0	5.0	-130.0	NOFIT		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R4 PROPOSAL	upright_phone	0.828	9.9	39.8	66.9	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover upright	466	678	0/34/0/84	fold	R4 with the LR302 cap	upright_phone	0.828	9.9	39.8	66.9	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	iOS 27.1
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R1 safe free	sideways_phone	0.787	9.4	37.8	0.0	138.9	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R1 full free	sideways_phone	0.796	9.5	38.2	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 37 inside the unsafe band	screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R1 safe cap 1 on phones	sideways_phone	0.787	9.4	37.8	0.0	138.9	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R1 safe least and most	sideways_phone	0.900	10.8	43.2	-82.6	98.7	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	-156.0	63.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	-156.0	63.0	NOFIT		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R4 PROPOSAL	sideways_phone	0.787	9.4	37.8	0.0	138.9	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone Duo cover sideways	678	466	0/34/84/0	fold	R4 with the LR302 cap	sideways_phone	0.787	9.4	37.8	0.0	138.9	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R1 safe free	upright_phone	1.100	13.2	52.8	239.8	-0.0			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R1 full free	upright_phone	1.116	13.4	53.6	nan	nan	NOFIT	box edge 16 inside the unsafe band	screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	276	76			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R1 safe least and most	upright_phone	1.100	13.2	52.8	239.8	-0.0			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	276.0	76.0			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R3 mixed	upright_phone	1.000	12.0	48.0	276.0	76.0			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R4 PROPOSAL	upright_phone	1.100	13.2	52.8	239.8	-0.0			screens.guide (measured there on simulators)	
+iPhone Duo inner upright	669	951	82/34/0/0	fold	R4 with the LR302 cap	upright_phone	1.100	13.2	52.8	239.8	-0.0			screens.guide (measured there on simulators)	
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R1 safe free	sideways_phone	1.159	13.9	55.7	0.0	209.1			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R1 full free	sideways_phone	1.116	13.4	53.6	nan	nan	NOFIT	box edge 18 inside the unsafe band	screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	117	266			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R1 safe least and most	sideways_phone	1.159	13.9	55.7	0.0	209.1			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	117.0	266.0			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	117.0	266.0			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R4 PROPOSAL	sideways_phone	1.159	13.9	55.7	0.0	209.1			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R4 with the LR302 cap	sideways_phone	1.159	13.9	55.7	0.0	209.1			screens.guide (measured there on simulators)	natural pose
+iPhone Duo inner sideways	951	669	0/34/0/84	fold	R1 safe free, family by size class	ipad	0.848	13.6	40.7	5.5	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	natural pose
+Android 360x800 upright	360	800	none	phone	R1 safe free	upright_phone	0.909	10.9	43.6	0.0	79.3	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R1 full free	upright_phone	0.916	11.0	44.0	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R1 safe cap 1 on phones	upright_phone	0.909	10.9	43.6	0.0	79.3	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R1 safe least and most	upright_phone	0.909	10.9	43.6	0.0	79.3	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-33.0	10.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	-17.0	10.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R4 PROPOSAL	upright_phone	0.909	10.9	43.6	0.0	79.3	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 upright	360	800	none	phone	R4 with the LR302 cap	upright_phone	0.909	10.9	43.6	0.0	79.3	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	9.19% of mobile; insets not stated
+Android 360x800 sideways	800	360	none	phone	R1 safe free	sideways_phone	0.908	10.9	43.6	101.8	0.0	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R1 full free	sideways_phone	0.916	11.0	44.0	nan	nan	TEXT TOUCH NOFIT	box edge 2 inside the unsafe band	StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R1 safe cap 1 on phones	sideways_phone	0.908	10.9	43.6	101.8	0.0	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R1 safe least and most	sideways_phone	0.908	10.9	43.6	101.8	0.0	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	34.0	-33.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	34.0	-33.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R4 PROPOSAL	sideways_phone	0.908	10.9	43.6	101.8	0.0	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x800 sideways	800	360	none	phone	R4 with the LR302 cap	sideways_phone	0.908	10.9	43.6	101.8	0.0	TEXT TOUCH UNDER-APPLE		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	insets not stated
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R1 safe free	upright_phone	0.909	10.9	43.6	0.0	21.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R1 full free	upright_phone	0.915	11.0	43.9	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 1 inside the unsafe band	screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R1 safe cap 1 on phones	upright_phone	0.909	10.9	43.6	0.0	21.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R1 safe least and most	upright_phone	0.909	10.9	43.6	0.0	21.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-33.0	-48.3	NOFIT		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	-17.0	-48.3	NOFIT		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R4 PROPOSAL	upright_phone	0.909	10.9	43.6	0.0	21.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 upright	360	780	45.33/24/0/0	phone	R4 with the LR302 cap	upright_phone	0.909	10.9	43.6	0.0	21.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	3.03% of mobile; bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R1 safe free	sideways_phone	0.874	10.5	41.9	77.2	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R1 full free	sideways_phone	0.915	11.0	43.9	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 13 inside the unsafe band	screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R1 safe cap 1 on phones	sideways_phone	0.874	10.5	41.9	77.2	0.0	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R1 safe least and most	sideways_phone	0.900	10.8	43.2	58.1	-9.3	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	-15.3	-45.0	NOFIT		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	-15.3	-45.0	NOFIT		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R4 PROPOSAL	sideways_phone	0.874	10.5	41.9	77.2	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	bars shown
+Android 360x780 sideways	780	360	24/24/45.33/0	phone	R4 with the LR302 cap	sideways_phone	0.874	10.5	41.9	77.2	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		screens.guide (measured there on simulators)	bars shown
+Android 384x832 upright	384	832	none	phone	R1 safe free	upright_phone	0.975	11.7	46.8	0.0	60.9	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R1 full free	upright_phone	0.977	11.7	46.9	nan	nan	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R1 safe cap 1 on phones	upright_phone	0.975	11.7	46.8	0.0	60.9	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R1 safe least and most	upright_phone	0.975	11.7	46.8	0.0	60.9	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-9.0	42.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	42.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R4 PROPOSAL	upright_phone	0.975	11.7	46.8	0.0	60.9	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x832 upright	384	832	none	phone	R4 with the LR302 cap	upright_phone	0.975	11.7	46.8	0.0	60.9	TEXT TOUCH		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	6.61% of mobile
+Android 384x854 upright	384	854	none	phone	R1 safe free	upright_phone	0.975	11.7	46.8	0.0	82.9	TEXT TOUCH		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R1 full free	upright_phone	0.977	11.7	46.9	nan	nan	TEXT TOUCH		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R1 safe cap 1 on phones	upright_phone	0.975	11.7	46.8	0.0	82.9	TEXT TOUCH		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R1 safe least and most	upright_phone	0.975	11.7	46.8	0.0	82.9	TEXT TOUCH		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	-9.0	64.0	NOFIT		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	64.0			named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R4 PROPOSAL	upright_phone	0.975	11.7	46.8	0.0	82.9	TEXT TOUCH		named in the task file, no page read	
+Android 384x854 upright	384	854	none	phone	R4 with the LR302 cap	upright_phone	0.975	11.7	46.8	0.0	82.9	TEXT TOUCH		named in the task file, no page read	
+Android 393x873 upright	393	873	none	phone	R1 safe free	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R1 full free	upright_phone	1.000	12.0	48.0	nan	nan			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	0	83			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R1 safe least and most	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R4 PROPOSAL	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Android 393x873 upright	393	873	none	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	0.0	83.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.91% of mobile
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R1 safe free	upright_phone	1.051	12.6	50.5	0.0	42.3			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R1 full free	upright_phone	1.047	12.6	50.3	nan	nan			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R1 safe cap 1 on phones	upright_phone	1.000	12	48	18.4	81.0			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R1 safe least and most	upright_phone	1.051	12.6	50.5	0.0	42.3			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	18.4	81.0			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R3 mixed	upright_phone	1.000	12.0	48.0	18.4	81.0			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R4 PROPOSAL	upright_phone	1.051	12.6	50.5	0.0	42.3			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) upright	411.4	914.3	50.29/24/0/0	phone	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	18.4	81.0			screens.guide (measured there on simulators)	412x915 4.26% per Kobiton
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R1 safe free	sideways_phone	1.006	12.1	48.3	109.4	0.0			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R1 full free	sideways_phone	1.047	12.6	50.3	nan	nan	NOFIT	box edge 16 inside the unsafe band	screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	114.0	2.2			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R1 safe least and most	sideways_phone	1.006	12.1	48.3	109.4	0.0			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	114.0	2.2			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R3 mixed	sideways_phone	1.000	12.0	48.0	114.0	2.2			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R4 PROPOSAL	sideways_phone	1.006	12.1	48.3	109.4	0.0			screens.guide (measured there on simulators)	
+Pixel 8 (412x915) sideways	914.3	411.4	28.19/24/50.29/0	phone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	114.0	2.2			screens.guide (measured there on simulators)	
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R1 safe free	upright_phone	0.561	6.7	26.9	177.6	0.0	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R1 full free	upright_phone	0.536	6.4	25.7	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 7 inside the unsafe band	computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R1 safe cap 1 on phones	upright_phone	0.561	6.7	26.9	177.6	0.0	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R1 safe least and most	upright_phone	0.900	10.8	43.2	55.1	-257.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	19.0	-333.0	NOFIT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R3 mixed	upright_phone	1.000	12.0	48.0	19.0	-333.0	NOFIT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R4 PROPOSAL	upright_phone	0.561	6.7	26.9	177.6	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Phone 412x915 in 50/50 split, upright	412	457	none	phone	R4 with the LR302 cap	upright_phone	0.561	6.7	26.9	177.6	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	Tier 3 names 50/50 split
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R1 safe free	upright_phone	0.963	11.6	46.2	31.7	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R1 full free	upright_phone	0.935	11.2	44.9	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R1 safe cap 1 on phones	upright_phone	0.963	11.6	46.2	31.7	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R1 safe least and most	upright_phone	0.963	11.6	46.2	31.7	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	18.4	-27.9	NOFIT		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R3 mixed	upright_phone	1.000	12.0	48.0	18.4	-27.9	NOFIT		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R4 PROPOSAL	upright_phone	0.963	11.6	46.2	31.7	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+Pixel Fold cover upright	411.4	797.0	41.9/24/0/0	fold	R4 with the LR302 cap	upright_phone	0.963	11.6	46.2	31.7	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R1 safe free	sideways_phone	1.102	13.2	52.9	0.0	247.2			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R1 full free	sideways_phone	0.987	11.8	47.4	nan	nan	TEXT TOUCH NOFIT	box edge 16 inside the unsafe band	screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	75.1	283.8			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R1 safe least and most	sideways_phone	1.102	13.2	52.9	0.0	247.2			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	75.1	283.8			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	75.1	283.8			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R4 PROPOSAL	sideways_phone	1.102	13.2	52.9	0.0	247.2			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R4 with the LR302 cap	sideways_phone	1.102	13.2	52.9	0.0	247.2			screens.guide (measured there on simulators)	
+Pixel Fold inner (wide)	841.1	701.0	28.19/32/0/0	fold	R1 safe free, family by size class	ipad	0.818	13.1	39.3	0.0	55.4	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R1 safe free	upright_phone	1.029	12.3	49.4	297.5	0.0			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R1 full free	upright_phone	0.987	11.8	47.4	nan	nan	TEXT TOUCH		Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	308.0	21.9			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R1 safe least and most	upright_phone	1.029	12.3	49.4	297.5	0.0			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	308.0	21.9			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R3 mixed	upright_phone	1.000	12.0	48.0	308.0	21.9			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R4 PROPOSAL	upright_phone	1.029	12.3	49.4	297.5	0.0			Modaal, screen design constraints	
+Pixel Fold inner turned (tall)	701.0	841.1	28.19/32/0/0	fold	R4 with the LR302 cap	upright_phone	1.029	12.3	49.4	297.5	0.0			Modaal, screen design constraints	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R1 safe free	upright_phone	1.139	13.7	54.7	-0.0	43.7			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R1 full free	upright_phone	1.127	13.5	54.1	nan	nan			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	50.1	148.9			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R1 safe least and most	upright_phone	1.139	13.7	54.7	-0.0	43.7			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	50.1	148.9			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R3 mixed	upright_phone	1.000	12.0	48.0	50.1	148.9			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R4 PROPOSAL	upright_phone	1.139	13.7	54.7	-0.0	43.7			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold cover upright	443.1	994.5	62.36/24.21/0/0	fold	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	50.1	148.9			screens.guide (measured there on simulators)	
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R1 safe free	upright_phone	1.048	12.6	50.3	441.5	0.0			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R1 full free	upright_phone	1.036	12.4	49.7	nan	nan			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	458.7	36.1			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R1 safe least and most	upright_phone	1.048	12.6	50.3	441.5	0.0			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	458.7	36.1			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R3 mixed	upright_phone	1.000	12.0	48.0	458.7	36.1			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R4 PROPOSAL	upright_phone	1.048	12.6	50.3	441.5	0.0			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner (tall by 31)	851.7	882.9	55.79/32/0/0	fold	R4 with the LR302 cap	upright_phone	1.048	12.6	50.3	441.5	0.0			screens.guide (measured there on simulators)	near square
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R1 safe free	sideways_phone	1.159	13.9	55.6	0.0	350.1			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R1 full free	sideways_phone	1.036	12.4	49.7	nan	nan	NOFIT	box edge 43 inside the unsafe band	screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	116.9	406.9			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R1 safe least and most	sideways_phone	1.159	13.9	55.6	0.0	350.1			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	116.9	406.9			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	116.9	406.9			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R4 PROPOSAL	sideways_phone	1.159	13.9	55.6	0.0	350.1			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R4 with the LR302 cap	sideways_phone	1.159	13.9	55.6	0.0	350.1			screens.guide (measured there on simulators)	near square; insets taken as the same
+Pixel 9 Pro Fold inner turned	882.9	851.7	55.79/32/0/0	fold	R1 safe free, family by size class	ipad	0.859	13.8	41.3	0.0	152.8	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	near square; insets taken as the same
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R1 safe free	upright_phone	1.051	12.6	50.5	0.0	131.3			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R1 full free	upright_phone	1.047	12.6	50.3	nan	nan			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	18.4	170			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R1 safe least and most	upright_phone	1.051	12.6	50.5	0.0	131.3			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	18.4	170.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R3 mixed	upright_phone	1.000	12.0	48.0	18.4	170.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R4 PROPOSAL	upright_phone	1.051	12.6	50.5	0.0	131.3			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 cover upright	411.4	960	none	fold	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	18.4	170.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R1 safe free	upright_phone	1.055	12.7	50.7	336.7	0.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R1 full free	upright_phone	0.977	11.7	46.9	nan	nan	TEXT TOUCH		windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	356.7	42			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R1 safe least and most	upright_phone	1.055	12.7	50.7	336.7	0.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	356.7	42.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R3 mixed	upright_phone	1.000	12.0	48.0	356.7	42.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R4 PROPOSAL	upright_phone	1.055	12.7	50.7	336.7	0.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner (tall)	749.7	832	none	fold	R4 with the LR302 cap	upright_phone	1.055	12.7	50.7	336.7	0.0			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R1 safe free	sideways_phone	1.090	13.1	52.3	-0.0	324.6			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R1 full free	sideways_phone	0.977	11.7	46.9	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	66	356.7			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R1 safe least and most	sideways_phone	1.090	13.1	52.3	-0.0	324.6			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	66.0	356.7			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	66.0	356.7			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R4 PROPOSAL	sideways_phone	1.090	13.1	52.3	-0.0	324.6			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold7 inner turned	832	749.7	none	fold	R4 with the LR302 cap	sideways_phone	1.090	13.1	52.3	-0.0	324.6			windowinsets.info, Galaxy Z Fold7	
+Galaxy Z Fold8 cover upright	475	751	none	fold	R1 safe free	upright_phone	0.949	11.4	45.5	100.6	0.0	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R1 full free	upright_phone	0.881	10.6	42.3	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 2 inside the unsafe band	Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R1 safe cap 1 on phones	upright_phone	0.949	11.4	45.5	100.6	0.0	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R1 safe least and most	upright_phone	0.949	11.4	45.5	100.6	0.0	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	82.0	-39.0	NOFIT		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R3 mixed	upright_phone	1.000	12.0	48.0	82.0	-39.0	NOFIT		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R4 PROPOSAL	upright_phone	0.949	11.4	45.5	100.6	0.0	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover upright	475	751	none	fold	R4 with the LR302 cap	upright_phone	0.949	11.4	45.5	100.6	0.0	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	10:16 cover
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R1 safe free	sideways_phone	0.980	11.8	47.0	0.0	89.3	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R1 full free	sideways_phone	0.881	10.6	42.3	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 3 inside the unsafe band	Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R1 safe cap 1 on phones	sideways_phone	0.980	11.8	47.0	0.0	89.3	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R1 safe least and most	sideways_phone	0.980	11.8	47.0	0.0	89.3	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	-15.0	82.0	NOFIT		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	-15.0	82.0	NOFIT		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R4 PROPOSAL	sideways_phone	0.980	11.8	47.0	0.0	89.3	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 cover sideways	751	475	none	fold	R4 with the LR302 cap	sideways_phone	0.980	11.8	47.0	0.0	89.3	TEXT TOUCH		Folio Launcher, Every screen Folio is tested on	16:10; Tier 3 asks for it
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R1 safe free	sideways_phone	1.226	14.7	58.9	0.0	230.3			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R1 full free	sideways_phone	1.094	13.1	52.5	nan	nan			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	166	311			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R1 safe least and most	sideways_phone	1.226	14.7	58.9	0.0	230.3			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	166.0	311.0			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	166.0	311.0			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R4 PROPOSAL	sideways_phone	1.226	14.7	58.9	0.0	230.3			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R4 with the LR302 cap	sideways_phone	1.226	14.7	58.9	0.0	230.3			Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner (wide)	932	704	none	fold	R1 safe free, family by size class	ipad	0.908	14.5	43.6	0.0	1.2	TEXT TOUCH UNDER-APPLE		Folio Launcher, Every screen Folio is tested on	4:3
+Galaxy Z Fold8 inner turned	704	932	none	fold	R1 safe free	upright_phone	1.187	14.2	57.0	243.4	-0.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R1 full free	upright_phone	1.094	13.1	52.5	nan	nan			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	311	142			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R1 safe least and most	upright_phone	1.187	14.2	57.0	243.4	-0.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	311.0	142.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R3 mixed	upright_phone	1.000	12.0	48.0	311.0	142.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R4 PROPOSAL	upright_phone	1.187	14.2	57.0	243.4	-0.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Galaxy Z Fold8 inner turned	704	932	none	fold	R4 with the LR302 cap	upright_phone	1.187	14.2	57.0	243.4	-0.0			Folio Launcher, Every screen Folio is tested on	3:4; Tier 3 allows letterbox
+Android test fold 1:1 inner	802	802	none	fold	R1 safe free	sideways_phone	1.049	12.6	50.4	0.0	391.5			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R1 full free	sideways_phone	0.941	11.3	45.2	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	36	409			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R1 safe least and most	sideways_phone	1.049	12.6	50.4	0.0	391.5			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	36.0	409.0			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R3 mixed	sideways_phone	1.000	12.0	48.0	36.0	409.0			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R4 PROPOSAL	sideways_phone	1.049	12.6	50.4	0.0	391.5			Android Developers, Adaptive app quality guidelines	the store test shape
+Android test fold 1:1 inner	802	802	none	fold	R4 with the LR302 cap	sideways_phone	1.049	12.6	50.4	0.0	391.5			Android Developers, Adaptive app quality guidelines	the store test shape
+1:1 fold in 50/50 split	401	802	none	fold	R1 safe free	upright_phone	1.016	12.2	48.8	2.3	0.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R1 full free	upright_phone	0.941	11.3	45.2	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R1 safe cap 1 on phones	upright_phone	1.000	12	48	8	12			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R1 safe least and most	upright_phone	1.016	12.2	48.8	2.3	0.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R2 fixed sizes	upright_phone	1.000	12.0	48.0	8.0	12.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R3 mixed	upright_phone	1.000	12.0	48.0	8.0	12.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R4 PROPOSAL	upright_phone	1.016	12.2	48.8	2.3	0.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+1:1 fold in 50/50 split	401	802	none	fold	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	8.0	12.0			computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 safe free	sideways_phone	1.500	18.0	72.0	0.0	152.5			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 full free	sideways_phone	1.330	16.0	63.8	nan	nan	NOFIT	box edge 16 inside the unsafe band	screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	367	331	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 safe least and most	sideways_phone	1.500	18.0	72.0	0.0	152.5			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	367.0	331.0	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R3 mixed	sideways_phone	1.000	12.0	48.0	367.0	331.0	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R4 PROPOSAL	sideways_phone	1.500	18.0	72.0	0.0	152.5			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R4 with the LR302 cap	sideways_phone	1.500	18.0	72.0	0.0	152.5			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 safe free, family by size class	ipad	0.966	15.5	46.4	142.9	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) sideways	1133	744	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.966	15.5	46.4	142.9	0.0	TEXT TOUCH		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R1 safe free	upright_phone	1.425	17.1	68.4	197.6	0.0			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R1 full free	upright_phone	1.330	16.0	63.8	nan	nan			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	351	322	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.425	17.1	68.4	197.6	0.0			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	351.0	322.0	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	351.0	322.0	TEXT		screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.425	17.1	68.4	197.6	0.0			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.425	17.1	68.4	197.6	0.0			screens.guide (measured there on simulators)	
+iPad mini (A17 Pro) upright	744	1133	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.721	11.5	34.6	0.0	563.3	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R1 safe free	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R1 full free	ipad	1.000	16.0	48.0	nan	nan			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R1 safe cap 1 on phones	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R1 safe least and most	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R2 fixed sizes	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R3 mixed	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R4 PROPOSAL	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 sideways (reference)	1024	768	none	tablet	R4 with the LR302 cap	ipad	1.000	16.0	48.0	0.0	0.0			Obelisk, iPhone and iPad Screen Sizes	the plan reference; insets not stated
+iPad 9.7 upright	768	1024	none	tablet	R1 safe free	upright_phone	1.309	15.7	62.8	263.6	0.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R1 full free	upright_phone	1.202	14.4	57.7	nan	nan	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	375	234	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R1 safe least and most	upright_phone	1.309	15.7	62.8	263.6	0.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	375.0	234.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	375.0	234.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R4 PROPOSAL	upright_phone	1.309	15.7	62.8	263.6	0.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R4 with the LR302 cap	upright_phone	1.309	15.7	62.8	263.6	0.0	TEXT		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad 9.7 upright	768	1024	none	tablet	R1 safe free, family by device	ipad	0.745	11.9	35.8	0.0	437.3	TEXT TOUCH UNDER-APPLE		Obelisk, iPhone and iPad Screen Sizes	7.39% of tablets (Oct)
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R1 safe free	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R1 full free	ipad	1.068	17.1	51.2	nan	nan			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R1 safe cap 1 on phones	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R1 safe least and most	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R2 fixed sizes	ipad	1.000	16.0	48.0	156.0	52.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R3 mixed	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R4 PROPOSAL	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 sideways	1180	820	32/20/0/0	tablet	R4 with the LR302 cap	ipad	1.073	17.2	51.5	82.6	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R1 safe free	upright_phone	1.487	17.8	71.4	251.3	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R1 full free	upright_phone	1.385	16.6	66.5	nan	nan			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	427	369	TEXT		screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.487	17.8	71.4	251.3	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	427.0	369.0	TEXT		screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	427.0	369.0	TEXT		screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.487	17.8	71.4	251.3	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.487	17.8	71.4	251.3	0.0			screens.guide (measured there on simulators)	
+iPad (A16) / Air 11 upright	820	1180	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.797	12.7	38.2	0.0	556.5	TEXT TOUCH UNDER-APPLE		screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R1 safe free	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R1 full free	ipad	1.086	17.4	52.1	nan	nan			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R1 safe cap 1 on phones	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R1 safe least and most	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R2 fixed sizes	ipad	1.000	16.0	48.0	186.0	66.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R3 mixed	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R4 PROPOSAL	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 11 (M5) sideways	1210	834	32/20/0/0	tablet	R4 with the LR302 cap	ipad	1.093	17.5	52.5	92.8	0.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R1 safe free	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R1 full free	ipad	1.344	21.5	64.5	nan	nan			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R1 safe cap 1 on phones	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R1 safe least and most	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R2 fixed sizes	ipad	1.000	16.0	48.0	352.0	264.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R3 mixed	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R4 PROPOSAL	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) sideways	1376	1032	32/20/0/0	tablet	R4 with the LR302 cap	ipad	1.351	21.6	64.8	0.0	14.7			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R1 safe free	upright_phone	1.745	20.9	83.8	369.9	0.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R1 full free	upright_phone	1.615	19.4	77.5	nan	nan			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	639	565	TEXT		screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.745	20.9	83.8	369.9	0.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	639.0	565.0	TEXT		screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	639.0	565.0	TEXT		screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.745	20.9	83.8	369.9	0.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.745	20.9	83.8	369.9	0.0			screens.guide (measured there on simulators)	
+iPad Pro 13 (M5) upright	1032	1376	32/20/0/0	tablet	R1 safe free, family by device	ipad	1.008	16.1	48.4	0.0	602.3			screens.guide (measured there on simulators)	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R1 safe free	upright_phone	1.292	15.5	62.0	189.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R1 full free	upright_phone	1.211	14.5	58.1	nan	nan	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	295	221	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.292	15.5	62.0	189.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	295.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	295.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.292	15.5	62.0	189.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.292	15.5	62.0	189.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 half window (sideways device)	688	1032	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.665	10.6	31.9	0.0	501.9	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R1 safe free	upright_phone	1.183	14.2	56.8	0.0	82.4	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R1 full free	upright_phone	1.168	14.0	56.1	nan	nan	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	66	221	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.183	14.2	56.8	0.0	82.4	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	66.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	66.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.183	14.2	56.8	0.0	82.4	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	66.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 third window	459	1032	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.437	7.0	21.0	0.0	664.1	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R1 safe free	upright_phone	1.292	15.5	62.0	418.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R1 full free	upright_phone	1.211	14.5	58.1	nan	nan	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	524	221	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.292	15.5	62.0	418.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	524.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	524.0	221.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.292	15.5	62.0	418.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.292	15.5	62.0	418.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Pro 13 two thirds window	917	1032	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.893	14.3	42.9	0.0	339.8	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R1 safe free	upright_phone	1.012	12.1	48.6	192.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R1 full free	upright_phone	0.962	11.5	46.2	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	197	9	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.012	12.1	48.6	192.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	197.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	197.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.012	12.1	48.6	192.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	197.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad Air 11 half window (sideways device)	590	820	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.568	9.1	27.3	0.0	359.3	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R1 safe free	upright_phone	1.012	12.1	48.6	102.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R1 full free	upright_phone	0.962	11.5	46.2	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	107	9	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R1 safe least and most	upright_phone	1.012	12.1	48.6	102.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	107.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	107.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R4 PROPOSAL	upright_phone	1.012	12.1	48.6	102.7	0.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R4 with the LR302 cap	upright_phone	1.000	12.0	48.0	107.0	9.0	TEXT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+iPad window 500 wide (Apple example least)	500	820	32/20/0/0	tablet	R1 safe free, family by device	ipad	0.478	7.6	22.9	0.0	423.1	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	TN3192 example: preferred minimum width 500
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R1 safe free	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R1 full free	ipad	1.042	16.7	50.0	nan	nan	NOFIT	box edge 6 inside the unsafe band	screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R1 safe cap 1 on phones	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R1 safe least and most	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R2 fixed sizes	ipad	1.000	16.0	48.0	256.0	25.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R3 mixed	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R4 PROPOSAL	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet sideways	1280	800	24/32/0/0	tablet	R4 with the LR302 cap	ipad	1.035	16.6	49.7	220.7	-0.0			screens.guide (measured there on simulators)	1280x800 7.96% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R1 safe free	upright_phone	1.613	19.4	77.4	185.5	0.0			Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R1 full free	upright_phone	1.502	18.0	72.1	nan	nan			Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R1 safe cap 1 on phones	upright_phone	1.000	12	48	407	465	TEXT		Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R1 safe least and most	upright_phone	1.613	19.4	77.4	185.5	0.0			Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	407.0	465.0	TEXT		Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	407.0	465.0	TEXT		Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R4 PROPOSAL	upright_phone	1.613	19.4	77.4	185.5	0.0			Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R4 with the LR302 cap	upright_phone	1.613	19.4	77.4	185.5	0.0			Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet / Galaxy Tab S9 upright	800	1280	24/32/0/0	tablet	R1 safe free, family by device	ipad	0.777	12.4	37.3	0.0	663.6	TEXT TOUCH UNDER-APPLE		Modaal, screen design constraints	800x1280 7.89% of tablets (Oct)
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R1 safe free	upright_phone	0.980	11.8	47.1	254.1	0.0	TEXT TOUCH		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R1 full free	upright_phone	0.939	11.3	45.1	nan	nan	TEXT TOUCH NOFIT	box edge 1 inside the unsafe band	computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R1 safe cap 1 on phones	upright_phone	0.980	11.8	47.1	254.1	0.0	TEXT TOUCH		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R1 safe least and most	upright_phone	0.980	11.8	47.1	254.1	0.0	TEXT TOUCH		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R2 fixed sizes	upright_phone	1.000	12.0	48.0	247.0	-15.0	TEXT NOFIT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R3 mixed	upright_phone	1.000	12.0	48.0	247.0	-15.0	TEXT NOFIT		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R4 PROPOSAL	upright_phone	0.980	11.8	47.1	254.1	0.0	TEXT TOUCH		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R4 with the LR302 cap	upright_phone	0.980	11.8	47.1	254.1	0.0	TEXT TOUCH		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Pixel Tablet 50/50 split (sideways device)	640	800	24/32/0/0	tablet	R1 safe free, family by device	ipad	0.618	9.9	29.6	0.0	296.9	TEXT TOUCH UNDER-APPLE		computed by me from a stated full screen (split share, divider ignored); real split sizes UNKNOWN	
+Safari iPhone 16, bars shown	393	699	none	webphone	R1 safe free	upright_phone	0.880	10.6	42.2	43.3	0.0	TEXT TOUCH UNDER-APPLE		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R1 full free	upright_phone	0.820	9.8	39.4	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 3 inside the unsafe band	doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R1 safe cap 1 on phones	upright_phone	0.880	10.6	42.2	43.3	0.0	TEXT TOUCH UNDER-APPLE		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R1 safe least and most	upright_phone	0.900	10.8	43.2	36.1	-15.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	0.0	-91.0	NOFIT		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	-91.0	NOFIT		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R4 PROPOSAL	upright_phone	0.880	10.6	42.2	43.3	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		doesitfit.lol	first load
+Safari iPhone 16, bars shown	393	699	none	webphone	R4 with the LR302 cap	upright_phone	0.880	10.6	42.2	43.3	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		doesitfit.lol	first load
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R1 safe free	upright_phone	0.827	9.9	39.7	62.4	0.0	TEXT TOUCH UNDER-APPLE		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R1 full free	upright_phone	0.773	9.3	37.1	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 4 inside the unsafe band	CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R1 safe cap 1 on phones	upright_phone	0.827	9.9	39.7	62.4	0.0	TEXT TOUCH UNDER-APPLE		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R1 safe least and most	upright_phone	0.900	10.8	43.2	36.1	-55.2	TEXT TOUCH UNDER-APPLE NOFIT UNDER-LEAST		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	0.0	-131.0	NOFIT		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R3 mixed	upright_phone	1.000	12.0	48.0	0.0	-131.0	NOFIT		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R4 PROPOSAL	upright_phone	0.827	9.9	39.7	62.4	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		CurlShot viewport cheat sheet (Playwright descriptor)	
+Browser iPhone 15, Playwright viewport	393	659	none	webphone	R4 with the LR302 cap	upright_phone	0.827	9.9	39.7	62.4	0.0	TEXT TOUCH UNDER-APPLE UNDER-LEAST		CurlShot viewport cheat sheet (Playwright descriptor)	
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R1 safe free	upright_phone	0.905	10.9	43.4	43.3	0.0	TEXT TOUCH UNDER-APPLE		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R1 full free	upright_phone	0.843	10.1	40.5	nan	nan	TEXT TOUCH UNDER-APPLE NOFIT	box edge 3 inside the unsafe band	Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R1 safe cap 1 on phones	upright_phone	0.905	10.9	43.4	43.3	0.0	TEXT TOUCH UNDER-APPLE		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R1 safe least and most	upright_phone	0.905	10.9	43.4	43.3	0.0	TEXT TOUCH UNDER-APPLE		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R2 fixed sizes	upright_phone	1.000	12.0	48.0	9.0	-72.0	NOFIT		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R3 mixed	upright_phone	1.000	12.0	48.0	9.0	-72.0	NOFIT		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R4 PROPOSAL	upright_phone	0.905	10.9	43.4	43.3	0.0	TEXT TOUCH UNDER-APPLE		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone 16 Pro, toolbar shown	402	718	none	webphone	R4 with the LR302 cap	upright_phone	0.905	10.9	43.4	43.3	0.0	TEXT TOUCH UNDER-APPLE		Breakpane, Safari 100vh guide	754 when collapsed
+Safari iPhone Duo inner	951	589	none	webphone	R1 safe free	sideways_phone	1.252	15.0	60.1	0.0	106.0			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R1 full free	sideways_phone	1.116	13.4	53.6	nan	nan			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R1 safe cap 1 on phones	sideways_phone	1.000	12	48	185	196			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R1 safe least and most	sideways_phone	1.252	15.0	60.1	0.0	106.0			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R2 fixed sizes	sideways_phone	1.000	12.0	48.0	185.0	196.0			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R3 mixed	sideways_phone	1.000	12.0	48.0	185.0	196.0			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R4 PROPOSAL	sideways_phone	1.252	15.0	60.1	0.0	106.0			doesitfit.lol	read off simulator pictures there
+Safari iPhone Duo inner	951	589	none	webphone	R4 with the LR302 cap	sideways_phone	1.000	12.0	48.0	185.0	196.0			doesitfit.lol	read off simulator pictures there
+Computer 800x600	800	600	none	computer	R1 safe free	computer	0.417	10.8	27.9	0.0	150.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R1 full free	computer	0.417	10.8	27.9	nan	nan	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R1 safe cap 1 on phones	computer	0.417	10.8	27.9	0.0	150.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R1 safe least and most	computer	0.500	13.0	33.5	-160.0	60.0	TEXT NOFIT UNDER-LEAST		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-1120.0	-480.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R3 mixed	computer	0.417	10.8	27.9	0.0	150.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R4 PROPOSAL	computer	0.417	10.8	27.9	0.0	150.0	TEXT UNDER-LEAST		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 800x600	800	600	none	computer	R4 with the LR302 cap	computer	0.417	10.8	27.9	0.0	150.0	TEXT UNDER-LEAST		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.85% of desktop in Oct, gone from the Nov top six
+Computer 1024x768	1024	768	none	computer	R1 safe free	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R1 full free	computer	0.533	13.9	35.7	nan	nan	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R1 safe cap 1 on phones	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R1 safe least and most	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-896.0	-312.0	NOFIT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R3 mixed	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R4 PROPOSAL	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1024x768	1024	768	none	computer	R4 with the LR302 cap	computer	0.533	13.9	35.7	0.0	192.0	TEXT		named in the task file, no page read	
+Computer 1280x720	1280	720	none	computer	R1 safe free	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R1 full free	computer	0.667	17.3	44.7	nan	nan	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R1 safe cap 1 on phones	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R1 safe least and most	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-640.0	-360.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R3 mixed	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R4 PROPOSAL	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Computer 1280x720	1280	720	none	computer	R4 with the LR302 cap	computer	0.667	17.3	44.7	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.56%
+Steam Deck 1280x800	1280	800	none	computer	R1 safe free	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R1 full free	computer	0.667	17.3	44.7	nan	nan	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R1 safe cap 1 on phones	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R1 safe least and most	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-640.0	-280.0	NOFIT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R3 mixed	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R4 PROPOSAL	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Steam Deck 1280x800	1280	800	none	computer	R4 with the LR302 cap	computer	0.667	17.3	44.7	0.0	80.0	TEXT		Steamworks, Steam Deck Compatibility Review	
+Computer 1366x768	1366	768	none	computer	R1 safe free	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R1 full free	computer	0.711	18.5	47.6	nan	nan	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R1 safe cap 1 on phones	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R1 safe least and most	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-554.0	-312.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R3 mixed	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R4 PROPOSAL	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1366x768	1366	768	none	computer	R4 with the LR302 cap	computer	0.711	18.5	47.6	0.7	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	7.16%
+Computer 1440x900	1440	900	none	computer	R1 safe free	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R1 full free	computer	0.750	19.5	50.2	nan	nan	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R1 safe cap 1 on phones	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R1 safe least and most	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-480.0	-180.0	NOFIT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R3 mixed	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R4 PROPOSAL	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1440x900	1440	900	none	computer	R4 with the LR302 cap	computer	0.750	19.5	50.2	0.0	90.0	TEXT		named in the task file, no page read	
+Computer 1536x864	1536	864	none	computer	R1 safe free	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R1 full free	computer	0.800	20.8	53.6	nan	nan	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R1 safe cap 1 on phones	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R1 safe least and most	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-384.0	-216.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R3 mixed	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R4 PROPOSAL	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1536x864	1536	864	none	computer	R4 with the LR302 cap	computer	0.800	20.8	53.6	0.0	0.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	8.89%
+Computer 1280x1200	1280	1200	none	computer	R1 safe free	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R1 full free	computer	0.667	17.3	44.7	nan	nan	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R1 safe cap 1 on phones	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R1 safe least and most	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	-640.0	120.0	NOFIT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R3 mixed	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R4 PROPOSAL	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1280x1200	1280	1200	none	computer	R4 with the LR302 cap	computer	0.667	17.3	44.7	0.0	480.0	TEXT		StatCounter, screen resolution stats, Nov 2026 (Oct where said)	4.43%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R1 safe free	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R1 full free	computer	1.000	26.0	67.0	nan	nan			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R1 safe cap 1 on phones	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R1 safe least and most	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R3 mixed	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R4 PROPOSAL	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 1920x1080 (reference)	1920	1080	none	computer	R4 with the LR302 cap	computer	1.000	26.0	67.0	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	32.21%
+Computer 2560x1440	2560	1440	none	computer	R1 safe free	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R1 full free	computer	1.333	34.7	89.3	nan	nan			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R1 safe cap 1 on phones	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R1 safe least and most	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	640.0	360.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R3 mixed	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R4 PROPOSAL	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1440	2560	1440	none	computer	R4 with the LR302 cap	computer	1.333	34.7	89.3	0.0	0.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.79% in Oct
+Computer 2560x1600	2560	1600	none	computer	R1 safe free	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R1 full free	computer	1.333	34.7	89.3	nan	nan			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R1 safe cap 1 on phones	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R1 safe least and most	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	640.0	520.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R3 mixed	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R4 PROPOSAL	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 2560x1600	2560	1600	none	computer	R4 with the LR302 cap	computer	1.333	34.7	89.3	0.0	160.0			StatCounter, screen resolution stats, Nov 2026 (Oct where said)	3.67%
+Computer 3440x1440	3440	1440	none	computer	R1 safe free	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R1 full free	computer	1.333	34.7	89.3	nan	nan			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R1 safe cap 1 on phones	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R1 safe least and most	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	1520.0	360.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R3 mixed	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R4 PROPOSAL	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3440x1440	3440	1440	none	computer	R4 with the LR302 cap	computer	1.333	34.7	89.3	880.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R1 safe free	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R1 full free	computer	2.000	52.0	134.0	nan	nan			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R1 safe cap 1 on phones	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R1 safe least and most	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R2 fixed sizes	computer	1.000	26.0	67.0	1920.0	1080.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R3 mixed	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R4 PROPOSAL	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	
+Computer 3840x2160	3840	2160	none	computer	R4 with the LR302 cap	computer	2.000	52.0	134.0	0.0	0.0			named in the task file, no page read	

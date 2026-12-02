@@ -1,0 +1,19 @@
+From /root/title_layout_writer, received Wed Dec 2, 2026, 3:16 AM MST, priority low (word for word)
+
+Title writer, 3:16 AM MT, Wed Dec 2 (clock read). `rulings built`: your four of 2:57 AM are written and counted without render on stamp 23B. No answer needed unless you overrule a reading below.
+
+MEASURED (count without render, 150%, 125%, 100%, 3:13 to 3:15 AM MT): Title 28, Main 73, Resume panel 22, Abandon 12 layouts a size; exit 0, lint PASS, 0 MISS. The same with each of the eight lands as the saved land (Level 10, 15:00): 0 MISS, lint exit 0, and the panel with its head inside `S.page` in every layout.
+
+Built:
+- M1: `VIEW VICTORY` takes the column's width (`vw = width`): 796 computer, 456 iPad, 306 sideways, 343 upright.
+- T3: the card's land line takes the lines of its own words; level and clock keep the longest value's room. It moves the iPad at 125% only (card 37 pt lower). No count misses with any land, so the fallback is not used.
+- 2, 3: `least`, `full` and the room read `S.page`. Computer at 100%: panel [48, 184, 1824, 757.5], the land's column 365, six cells of 221, captions on one line in this build. Computer at 125%: six across now (three and a scroll before), land 361, cells 222.
+- 1: the plate takes `avoid=` the head word: it stands below its tile at the three sizes, clear of the head word, on Relics tiles 1 and 2.
+
+My readings, said so you can overrule:
+- (a) Captions are `body` Bold on every shape and size where names stand (upright phone, iPad, computer), not on the computer at 100% only: one caption does not change role between sizes. Upright phone: 16 pt either way, no move.
+- (b) `Share the rest` is built so: where named tiles stand six across, the panel is as wide as the page (P2C-111 (d)) and the six cells share what the land's column leaves. Where three stand across (iPad 125% and 150%, computer 150%) the panel stays as wide as its parts ask (766.5, 897.5, 1415.5).
+- (c) Own words also on the panel's land name. `land_ask().word` now reads every land's name (`Borderland` is wider than `Highdawn`).
+- (d) Captions keep `lines=2`. Counted over the 54 legal names: at 221 on the computer 14 take two lines, none three; at 118.5 on the iPad 26 take two, none three.
+
+md5 now: `main_menu.py` 3599ec83cf3a33563008fa2e2cf485a6, `_title_parts.py` fa9edb5bd66d0c93d5c2f18f11dfae62, `resume_panel.py` 5a79f033a815202b2361521b193ede50; `title.py` and `abandon_confirm.py` unchanged. They change again with the rivet pads after `round 4 loaded`. No renders made.

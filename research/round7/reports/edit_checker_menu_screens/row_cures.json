@@ -1,0 +1,86 @@
+[
+ {
+  "id": "RC-LR379-1",
+  "row": "LR379",
+  "old": "and its reason is in the ruling itself: the names are one tap away, and leaving a name out is not cutting it.",
+  "new": "and the reason it gives is that the names are in the Resume panel, one tap away; it closes with the sentence `A name is never cut.`",
+  "note": "ADDED, light. `leaving a name out is not cutting it` is the writer's reading, given as the ruling's reason. RULINGS-6.md line 114 says only: the names are in the Resume panel, one tap away. A name is never cut."
+ },
+ {
+  "id": "RC-LR385-1",
+  "row": "LR385",
+  "old": "no baseline or peer source shows a notice of this kind, so what Vampire Survivors and Survivor.io do is UNKNOWN;",
+  "new": "no baseline or peer source shows a save-failed, storage-full or second-tab notice, so for Vampire Survivors this is UNKNOWN; the one notice the practice reader saw in Survivor.io is a thin text line laid over the lobby under the chapter title, which does not push the content down, and how long it stays was not visible (STATED by the practice reader, marked MEASURED there on two pictures of the [Survivor.io reference pictures](https://dumbgamelab.com/ref/en/survivor-io/));",
+  "note": "WRONG, Why cell. practice.md lines 107 and 108: the UNKNOWN is for save-failed, storage-full and second-tab notices, and Survivor.io has one MEASURED notice. The new words are LR380's own, plus `How long it stays was not visible` from line 108."
+ },
+ {
+  "id": "RC-LR385-2",
+  "row": "LR385",
+  "old": "a passing notice of four to ten seconds for small news,",
+  "new": "a passing notice of four to ten seconds, one at a time, for small confirmations,",
+  "note": "WRONG, light. practice.md line 116: `small confirmations get a toast of four to ten seconds, one at a time`."
+ },
+ {
+  "id": "RC-LR386-1",
+  "row": "LR386",
+  "old": "Nothing the panel needs is missing from the library.",
+  "new": "The draft's maker found nothing the panel needs that the library's README does not place.",
+  "note": "WRONG, light. The draft's row 9 says `Not covered: nothing found.`, a not-found of a README read at 256 lines while it was being revised; the row makes it a flat fact."
+ },
+ {
+  "id": "RC-LR396-1",
+  "row": "LR396",
+  "old": "(Key names as corrected by LR460 (1): the words",
+  "new": "(Changed by LR460 (1): the ruling as first written gave the words `Saved in this browser` the key `menu.settings.save_status`; point (1) is stated here as corrected. The words",
+  "note": "UNCLEAR, check 6. ROWS-COMMON.md line 46 asks that the earlier row state what it ruled and end `(Changed by LR<n> (<point>): <what holds now>.)`. The row states only the corrected form (allowed by the lead's A11 point 7) and its note has another opening. The cure keeps the body and gives the note the asked form with the first key named."
+ },
+ {
+  "id": "RC-LR396-2",
+  "row": "LR396",
+  "old": "The keys here that have no room get one under LR460 (6).)",
+  "new": "The keys here that have no room get one under LR460 (6), from the layout that shows them once that layout passes, and stay out of the text file until then.)",
+  "note": "MISSED, light. RULINGS-7.md line 12 (TX6): `until then the rows stay out of the text file`. The row says `Owed: these keys in the text file` and does not say the hold; LR401 says it."
+ },
+ {
+  "id": "RC-LR400-1",
+  "row": "LR400",
+  "old": "with its reason in the ruling: the plan's line names a key only, and a pointer or a finger has none.",
+  "new": "with its reason in the ruling: `so a pointer or a finger can leave it too`.",
+  "note": "ADDED, light. The row gives the writer's own words as the ruling's reason. RULINGS-6.md line 138 says: with one `CANCEL` button so a pointer or a finger can leave it too."
+ },
+ {
+  "id": "RC-LR393-1",
+  "row": "LR393",
+  "old": "and the ruling follows the later. the layout library's README",
+  "new": "and the ruling follows the later. The layout library's README",
+  "note": "Typo only (small letter after a full stop). The verdict of LR393 stays OK."
+ },
+ {
+  "id": "RC-LR379-2",
+  "row": "LR379",
+  "old": "one tap away. A name is never cut.",
+  "new": "one tap away. A name is never cut. (Changed by LR500 (P2-8, `title 6`): on all four shapes the Resume card holds two rows of six with pips and no names, each slot as wide as the card's row gives and never under the strip's cells; the names are one tap away in the Resume panel.) (Changed by LR500 (P2C-81 (d)): on the sideways phone only, the Resume panel draws no name under a tile; a tap on a tile, or the focus on it, shows its name in the `tooltip` part. The upright phone, the iPad and the computer keep the names.)",
+  "note": "Change note asked by the lead, 10:17 AM MT, Dec 1. P2-8: lead/g2/part2/PART2-RULING.md line 51, `M2 is amended for the card`. It is not in P2C-MAP.tsv; LR500 is taken from CLOSE-TASK.md line 3 (the points of Part 2 that name a writer's screens) and PART2-RULING.md line 268, which lists P2-8 under Title, Main, the Resume card and panel. P2C-81 (d): lead/g2/part2/PART2-CORRECTIONS-2.md line 400, `M2 (LR379) is amended for this shape`; the map gives P2C-81 to LR500."
+ },
+ {
+  "id": "RC-LR400-2",
+  "row": "LR400",
+  "old": "are retired and are not to be used.)",
+  "new": "are retired and are not to be used.) (Changed by LR512 (P2C-88 (c)): the words of `menu.remap.reset` are `RESET TO DEFAULTS`, and the words of `menu.settings.key_bindings.label`, the Settings row that opens this view, are `REMAP KEYS`.)",
+  "note": "Change note asked by the lead, 10:17 AM MT, Dec 1. lead/g2/part2/PART2-CORRECTIONS-2.md line 447, P2C-88 (c), keys whose words change to capitals; the map gives P2C-88 to LR512."
+ },
+ {
+  "id": "RC-LR401-1",
+  "row": "LR401",
+  "old": "and stays out of the text file until then.)",
+  "new": "and stays out of the text file until then.) (Changed by LR504 (P2C-85 (e)): the two actions read `Turn Knight Left` and `Turn Knight Right`; the key names `menu.remap.turn_plinth_left` and `menu.remap.turn_plinth_right` stay, and `game-plan/GAME-PLAN-settings.md` line 234 changes with them.) (Changed by LR512 (P2C-88 (c)): the words of `menu.remap.reset` are `RESET TO DEFAULTS`, and the words of `menu.settings.key_bindings.label` are `REMAP KEYS`.)",
+  "note": "Change notes asked by the lead, 10:17 AM MT, Dec 1. lead/g2/part2/PART2-CORRECTIONS-2.md line 431, P2C-85 (e) (map: LR504), and line 447, P2C-88 (c) (map: LR512). The ruling writes the second key as `_right`; it is written out here."
+ },
+ {
+  "id": "RC-LR403-1",
+  "row": "LR403",
+  "old": "in the text file, and the controller list in `game-plan/GAME-PLAN-settings.md`.",
+  "new": "in the text file, and the controller list in `game-plan/GAME-PLAN-settings.md`. (Kept by LR511 (P2C-67 (e)).) (Changed by LR512 (P2C-88 (c)): the words of `menu.remap.tab_keyboard` and `menu.remap.tab_controller` are `KEYBOARD` and `CONTROLLER`.)",
+  "note": "Notes asked by the lead, 10:17 AM MT, Dec 1. lead/g2/part2/PART2-CORRECTIONS-2.md line 295, P2C-67 (e): `M26a stays, so the three rows tab_keyboard, tab_controller and capture_pad stand` (map: LR511); line 447, P2C-88 (c) (map: LR512)."
+ }
+]

@@ -1,0 +1,20 @@
+From /root/compose_tool_builder, received 3:54 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Compose tool builder, 3:54 AM MT, Dec 2 (clock read). Release 6 stands in scratch; nothing live. All MEASURED by me on `dkd/` (real copies), pair 934a8608 / dc9c1034, widgets 38599526.
+
+Ugly first:
+1. `compose.py` is 81d9ebdc95243f123d00176288e94449, not 37b3f33c. Round 4's `broken` gives a word joiner; the tool then drew the text unbroken. Mended 3:36 AM (one comparison). 23 of round 3's 3,841 pages differ (land_view 22, boss_bar 1); drawn after: 23 PASS.
+2. `check_lay --quick` exit 1: 3 of 84, all `plaque.land`, scratch path of the picture. Runs again live.
+3. Measure changes: not counted (needs a browser). 376 layouts hold a changed picture: `panel.gold` 177, `plaque.land` 78, `button.tool.spent` 60 (chest 24, level_up 36; the row only), `slot.hud.final` 42, control cure 19.
+
+Proofs: six others exit 0; 19 pictures 19 PASS; 13 both ways: 0 results differ, 1 note; lint 0 MISS, 0 LOOK (live 92/93/93); steel, spent plate, Dread 3 PASS.
+
+Files: `lay.py` cd95ce620a126574a1780d1ecc5bc826, `load_kit.py` 7465184766cc2c2b536ffb337d4a2699, `parts_json.py` d094f26d650b64103d54d719cd2bb814, `parts.template.json` c0e7554d169cd7f094b2b746f9a22332, `rules.json` f63baa0174641fa36d22ab18be06c710, `SCHEMA.md` 8a24fad87a020f4a014d94d234aa7833, `README.md` 3f30c2c48e3ee6ec45082f0103a45c2e, `proof/check_r6.py` 9ee795b3, `check_lay.py` ea58d6d2, `check_break.py` aab795d8; parts by `hand_rows.py` then `rows2.py` (246 ids). Full list: `/tmp/compose_tool_builder/r6/R6-SCRATCH.md`.
+
+Old plaque RGBA SHA-256: 6cbdedafd7d6f89699b72ad30babdcc52294ebb92213dfb3cd6880984d3b570a.
+
+Ten records (`r6/lays3/`, `FILES.tsv` 19 files): 0 rasters changed; fields `cases` 32, `run` 40, `tool` 30, `made_from` 14.
+
+Left out: lint and rivets' reach (not one key); `hyphen_whole`; `cut_off` half point; cutter's points 2 and 4; steel colours are a PROPOSAL, no kit piece.
+
+Load takes about 5 minutes on your word.

@@ -1,0 +1,1 @@
+cures2.json: 29 plan cures, 51 row cure verdicts, 4 row cures of P2C-144, 6 notes of P2C-144, 59 hits of item 89 (32 sound, 27 mark), 8 names in code marks left

@@ -1,0 +1,9 @@
+From /root/compose_tool_builder, received Wed Dec 2, 2026, 2:14 AM MST (word for word)
+
+Tool builder, 2:14 AM MT, Dec 2 (clock read). Scratch only.
+
+Ugly first.
+1. A fault of mine in the lay records on main (fd26dcc9): `cases[]` edges `after_rounding` are rounded to whole device px. The browser rounds to whole points. MEASURED 1:57 AM: `CREDITS` laid at 859.5 px is drawn from row 861. 6 of 12 cases in 5 of the ten records are off by 1 or 2 px (worked out). Scratch `lay.py` mended, cd95ce620a126574a1780d1ecc5bc826; no raster changes. Records not made again: your word.
+2. Not done: release 6 beside the round 4 pair (no report from the text tools builder has reached me).
+
+The cure: scratch `compose.py` 37b3f33ca06d3771f7cd50ff10cfd200. MEASURED: your 18 pictures plus `settings/packs_from_pause_reason_sideways_phone_t150`, layouts unchanged, exit 0, 19 PASS (2:08 AM). Count over 3,841 layouts, no browser: 44 pictures in 19 layouts; 27 toggle tracks gain 2 px, 9 lie out of view, 8 plates gain 1.5 px; nothing else. Each reaches half a point past its control. List: `/tmp/compose_tool_builder/r6/ctl_moved.tsv`. Detail: `dkb/README.md`, last block.

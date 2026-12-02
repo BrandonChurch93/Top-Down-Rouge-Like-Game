@@ -1,0 +1,363 @@
+searched.py: words looked for in the base game-plan/SCREENS-run.md (1360 lines), letter case ignored
+
+LR334
+  `LR-U5`: no line
+  `LR302`: 3 lines: 250, 320, 1252
+  `px table`: no line
+  `superseded`: 3 lines: 250, 320, 1252
+  `Composed size and place`: no line
+
+LR335
+  `levelups_waiting`: no line
+  `level-ups waiting`: no line
+  `+{n}`: no line
+  `run.card.queue`: no line
+  `{from} of {to}`: no line
+  `waiting`: no line
+  `queued`: 2 lines: 1125, 1261
+  `pending`: 7 lines: 81-82, 776, 972, 995, 1008, 1081
+
+LR336
+  `125%`: 1 lines: 83
+  `150%`: 1 lines: 83
+
+LR337
+  `key cap`: no line
+  `controller cap`: no line
+  `glyph`: no line
+  `keycap`: no line
+  `key hint`: no line
+  `Pause button`: 20 lines: 109-110, 125, 168-169, 184, 217-218, 244, 260, 298, 313, 318, 331, 336, 356, 893, 918, 954, 1240
+
+LR338
+  `floating`: no line
+  `fixed`: 3 lines: 46, 975, 1351
+  `touch stick`: no line
+  `joystick`: no line
+  `virtual stick`: no line
+  `thumb`: 3 lines: 268, 882, 925
+  `103 pt`: no line
+  `ring appears`: no line
+
+LR339
+  `324 L^2`: 6 lines: 34, 54, 1170, 1176, 1326, 1335
+  `225 L^2`: 5 lines: 34, 1169, 1176, 1325, 1335
+  `View choice`: 13 lines: 5, 34, 36, 64-65, 850, 1159, 1173, 1228, 1319, 1324, 1335, 1351
+  `zoom pick`: 1 lines: 1335
+  `Recommended`: 5 lines: 34, 1170, 1176, 1326, 1335
+  `Option B`: 7 lines: 34, 1023, 1070, 1169-1170, 1176, 1326
+
+LR340
+  `first_chest`: 2 lines: 861, 867
+  `first-chest`: 3 lines: 12, 861, 874
+  `three sentences`: no line
+  `Four `ui.caption``: no line
+
+LR341
+  `Hold to ride`: 8 lines: 12, 69, 856, 865, 872, 874, 879, 1312
+  `run.teach.ride`: 1 lines: 865
+  `device last used`: no line
+  `active input`: 1 lines: 856
+  `active-device`: 2 lines: 12, 1312
+  `mouse`: 26 lines: 289, 293-302, 856, 872, 890, 915, 951, 1006-1007, 1034, 1062, 1091, 1108, 1113, 1120, 1123, 1317
+
+LR342
+  `05:00`: 1 lines: 922
+  `first boss warning`: 2 lines: 856, 868
+  `trace`: 1 lines: 739
+  `Layout fixture`: 2 lines: 840, 984
+
+LR343
+  `land-rule`: 3 lines: 71, 965, 1246
+  `land rule`: 4 lines: 11, 46, 1210, 1237
+  `Borderland Keep`: 41 lines, first 9, 33-34, 111, 122, 126, 140, 146, last 1324
+
+LR344
+  `five kinds`: no line
+  `longest name`: no line
+  `longest boss name`: no line
+  `one layout`: 2 lines: 412, 425
+  `boss kinds`: no line
+
+LR345
+  `banner.danger`: no line
+  `kind word`: no line
+  `kind label`: no line
+  `shortened`: no line
+  `LORD`: 83 lines, first 9-10, 17, 19, 31, 33, 36, 43, last 1359
+
+LR346
+  `got away`: 2 lines: 936, 950
+  `run.boss.escaped`: 2 lines: 936, 950
+  `escaped`: 2 lines: 936, 950
+
+LR347
+  `no extra tile`: 2 lines: 19, 1315
+  `Guarded`: 12 lines: 17, 19, 265, 268, 942, 944-945, 950, 958, 960, 1255, 1315
+  `Level clear`: 14 lines: 19, 265, 268, 353, 941-942, 945, 950, 953, 958, 960, 1215, 1255, 1315
+  `LR231`: 2 lines: 250, 320
+
+LR348
+  `Giant`: 13 lines: 18, 793, 798, 840, 906, 910-911, 933, 963, 1198, 1214, 1302, 1314
+  `plain level boss`: no line
+
+LR349
+  `pick_hold`: no line
+  `pick_banish`: no line
+  `pick step`: no line
+  `Held`: 13 lines: 10, 19, 882, 900, 925, 944, 961, 1017, 1044, 1072, 1102, 1132, 1315
+  `Back cancels`: 1 lines: 26
+  `Back does nothing`: 12 lines: 27, 84, 494, 533, 572, 873, 1008, 1189, 1194-1195, 1278, 1355
+
+LR350
+  `on focus/hover`: 1 lines: 1006
+  `hover`: 1 lines: 1006
+  `helper`: 17 lines: 14, 122-123, 139, 181, 194, 274, 399, 406, 416, 856, 866, 1030, 1081, 1265, 1349, 1354
+
+LR351
+  `key cap`: no line
+  `trailing end`: no line
+
+LR352
+  `+1 XP`: 1 lines: 860
+  `LR234`: 1 lines: 860
+
+LR353
+  `48 pt`: 6 lines: 83, 260, 318, 336, 1252, 1278
+  `8 pt`: 10 lines: 57, 83, 250, 260, 318, 331, 336, 984, 1252, 1278
+  `does not scroll`: no line
+  `never scroll`: no line
+
+LR354
+  `Banish confirm`: 12 lines: 15, 1000-1002, 1007-1008, 1010, 1014-1017, 1257
+  ``Cancel``: 18 lines: 26, 84, 729, 1001-1002, 1007-1008, 1016, 1052-1053, 1057-1058, 1062-1063, 1069, 1266, 1296, 1358
+  `default focus`: no line
+  `focus on`: 2 lines: 1057, 1296
+
+LR355
+  `Redraw (0)`: 5 lines: 82, 451, 461, 1280, 1356
+  `Redraw (1)`: 10 lines: 20, 82, 451, 454, 461, 466, 1190, 1217, 1280, 1356
+  `redraw_dim`: no line
+  `Used this run`: no line
+  `Redraw`: 59 lines, first 3, 7, 9, 14, 17, 20-22, last 1358
+
+LR356
+  `run.chest.gold`: no line
+  `run.chest.overflow`: no line
+  `war chest`: 6 lines: 20, 82, 448, 466, 936, 1355
+  `war_chest`: 5 lines: 82, 448, 571, 936, 1277
+  `overflow`: 3 lines: 571, 861, 1277
+
+LR357
+  `Quick Chests`: no line
+  `Quick`: 1 lines: 1037
+  `skipped reveal`: no line
+
+LR358
+  `Skip`: 48 lines, first 12, 14, 20, 22, 381, 399, 406, 416, last 1355
+  `tap anywhere`: no line
+  `LR144`: 18 lines: 466, 504, 539, 543, 578, 582, 619, 623, 627, 661, 665, 1190-1193, 1278, 1286-1287
+  `card_input_delay_s`: 1 lines: 400
+
+LR359
+  `card_input_delay_s`: 1 lines: 400
+  `0.35`: no line
+  `first card in focus`: no line
+  `Not now`: 15 lines: 21, 82, 452, 1023, 1030, 1034, 1036-1037, 1041-1044, 1218, 1281, 1355
+
+LR360
+  `2 to 3`: 8 lines: 320, 394, 570, 861, 1042, 1044, 1218, 1270
+  `two or three`: no line
+  `ready change`: 2 lines: 82, 452
+  `no cap`: no line
+  `Not now`: 15 lines: 21, 82, 452, 1023, 1030, 1034, 1036-1037, 1041-1044, 1218, 1281, 1355
+  `Barding`: 7 lines: 127, 396, 861, 1029, 1144, 1247, 1270
+
+LR361
+  `run.evolve.continue`: no line
+  `Continue``: 9 lines: 23, 600, 612, 643, 654, 684, 767, 781, 1219
+
+LR362
+  `Hits taken`: 8 lines: 24, 728, 736, 739, 746, 1197, 1293, 1358
+  `20015`: 13 lines: 28, 736, 778-779, 790-791, 798, 1057, 1198, 1293, 1296, 1302, 1304
+  `07:42`: 34 lines: 24, 34, 64-65, 106-107, 122, 146, 166-167, 181, 199, 216, 242, 274, 352, 389, 725, 735-737, 739, 746, 860, 1057, 1163, 1186-1187, 1197, 1221, 1228, 1259, 1293, 1324
+
+LR363
+  `LR223`: 1 lines: 627
+  `Build`: 45 lines, first 14, 24, 43-44, 46, 81, 127, 180, last 1358
+  `Stats`: 14 lines: 24, 82, 728, 738-739, 741, 746, 1197, 1293, 1297, 1302-1303, 1358-1359
+  `scroll`: 7 lines: 25, 83, 738, 1041, 1043, 1221, 1297
+
+LR364
+  `background`: 35 lines: 30-31, 111, 170, 224, 383, 412, 440, 484, 522, 562, 601, 644, 685, 719, 746, 768, 774, 783, 798, 819, 825, 840, 844, 1190-1193, 1199, 1225, 1303, 1306, 1310, 1336, 1359
+  `rotation`: no line
+  `rotat`: 1 lines: 1354
+  `interrupt`: 8 lines: 1104, 1108, 1118-1122, 1317
+
+LR365
+  `Save and leave`: 15 lines: 24, 26, 84, 727, 729, 742, 746, 1052, 1057, 1062, 1069, 1197, 1222, 1296, 1358
+  `Progress cannot be saved`: 3 lines: 38, 84, 1052
+  `Retry save`: no line
+  `Storage`: no line
+
+LR366
+  `End the run`: 16 lines: 24, 26, 84, 727, 729, 741-742, 746, 1052, 1057, 1062, 1069, 1197, 1222, 1296, 1358
+  `Restart`: 21 lines: 24, 26, 84, 726, 728-730, 742, 746, 1046, 1048, 1053, 1058, 1062, 1081, 1197, 1222, 1291, 1295-1296, 1358
+  `returns to Leave`: no line
+  `returns to Pause`: 2 lines: 1052, 1063
+
+LR367
+  `Kept {amount} gold`: 1 lines: 1058
+  `restart_kept`: 2 lines: 1053, 1058
+  `Found banner`: no line
+  `last run`: 1 lines: 1058
+
+LR368
+  `75 / 150`: 2 lines: 1081, 1316
+  `0 / 150`: 7 lines: 79, 103, 120, 163, 215, 241, 348
+  `Revive`: 20 lines: 27, 84, 142, 738, 936, 1074, 1076, 1078, 1080-1081, 1083, 1085-1087, 1091-1093, 1095, 1223, 1316
+
+LR369
+  `vignette`: 5 lines: 16, 906, 918, 1080, 1313
+  `local dim`: no line
+  `LR153`: no line
+  `FALLEN`: 7 lines: 819, 825, 975, 1085, 1095, 1316, 1336
+  `crimson`: 73 lines, first 9-10, 17, 22, 75, 80, 118, 123, last 1357
+  `fog`: 3 lines: 82, 776, 1095
+  `tint`: no line
+
+LR370
+  `CONTROLLER LOST`: 6 lines: 32, 1104, 1106, 1112, 1226, 1317
+  `controller lost`: 6 lines: 32, 1104, 1106, 1112, 1226, 1317
+  `fresh press`: no line
+  `RESUME`: 30 lines: 24, 26, 32, 38, 84, 716, 726, 728, 730, 741-742, 746, 916, 1052, 1057, 1081, 1108, 1114, 1120-1121, 1130-1132, 1197, 1205, 1295-1296, 1316-1317, 1358
+
+LR371
+  `Mount won`: 10 lines: 38, 82, 776, 793, 798, 1198, 1205, 1302, 1305, 1359
+  `is open.`: 4 lines: 793, 798, 1198, 1302
+  `Weapon revealed`: 8 lines: 28, 782, 793, 798, 830, 1198, 1302, 1359
+  `Look won`: no line
+  `look_won`: no line
+
+LR372
+  `{achievement}`: no line
+  `achievement`: 1 lines: 46
+  `of {count}`: no line
+
+LR373
+  `Unopened chests`: 6 lines: 28, 776, 779, 789, 1198, 1351
+  `1,310`: no line
+  `1,250`: 4 lines: 779, 798, 1198, 1302
+
+LR374
+  `NEXT LEVEL`: 12 lines: 28, 82, 741, 776, 781, 793-794, 798, 1198, 1302, 1305, 1359
+  `CONTINUE`: 10 lines: 23, 600, 612, 643, 654, 684, 767, 781, 861, 1219
+  `run.victory.next`: no line
+  `run.victory.continue`: no line
+
+LR375
+  `Giant Boar Raider`: 1 lines: 840
+  `boss ring`: 4 lines: 27, 63, 1171, 1303
+
+LR376
+  `age-rating`: 2 lines: 825, 1336
+  `age rating`: 1 lines: 1360
+
+LR377
+  `scroll frame`: no line
+  `sample D`: 8 lines: 827, 829, 837, 839, 844, 1199, 1303-1304
+  `six damage rows`: no line
+
+rule PN (LR346, LR367)
+  `How long it stays`: 10 lines: 874, 892, 917, 953, 985, 1009, 1036, 1064, 1093, 1123
+  `passing notice`: no line
+  `notice`: no line
+
+rule DR (LR350, LR355)
+  `dimmed`: 63 lines, first 14-15, 20-25, last 1356
+  `says why`: no line
+  `reason`: 1 lines: 1184
+
+LR333 (3), (8), (10)
+  `mark_paint_outset_L`: no line
+  `0.47 L`: no line
+  `0.15 L`: no line
+  `0.40 L`: no line
+  `0.60 L`: 3 lines: 1154, 1157, 1323
+  `footprint`: no line
+  `sample point`: no line
+  `dodge`: no line
+  `LR333`: no line
+
+LR467
+  `Cantor`: no line
+  `bolt`: 9 lines: 63, 973-974, 977, 981, 1154, 1157, 1246, 1323
+  `ground mark`: 6 lines: 11, 965, 1180, 1210, 1246, 1351
+  `telegraph`: no line
+  `Ram lane`: 1 lines: 977
+  `projectile`: no line
+  `LA8`: 7 lines: 11, 360, 967, 977, 981, 1210, 1246
+  `MW1`: no line
+  `LR467`: no line
+
+LR472 (1), (2)
+  `LR472`: no line
+  `widest`: no line
+  `grows with`: 1 lines: 263
+  `locked`: 11 lines: 38, 64, 260, 264, 737, 782, 830, 981, 1052, 1354-1355
+  `padlock`: no line
+  `placeholder`: 2 lines: 610, 653
+  `not judged`: no line
+
+LR473
+  `LR473`: no line
+  `preview`: 2 lines: 861, 1023
+  `wind-up`: 2 lines: 1145, 1171
+  `family`: no line
+
+LR474
+  `LA7`: 4 lines: 11, 976, 981, 1246
+  `P8-B1`: no line
+  `LR474`: no line
+
+answer A17 point 2 (LR340, N6)
+  `Four lightweight`: 1 lines: 856
+  `teaching captions`: 5 lines: 12, 852, 856, 1211, 1312
+  `four captions`: no line
+  `mouse button`: 1 lines: 856
+  `active-device`: 2 lines: 12, 1312
+
+answer A17 point 3 (N6, LR90)
+  `Mouse press`: 1 lines: 872
+  `mouse_control_mode`: no line
+  `steers the knight`: 1 lines: 872
+  `mouse`: 26 lines: 289, 293-302, 856, 872, 890, 915, 951, 1006-1007, 1034, 1062, 1091, 1108, 1113, 1120, 1123, 1317
+
+answer A17 point 4 (LR360)
+  `2 to 3`: 8 lines: 320, 394, 570, 861, 1042, 1044, 1218, 1270
+
+answer A17 point 5 (LR354, N5)
+  `full-width `Banish``: 1 lines: 1016
+  `Banish confirm`: 12 lines: 15, 1000-1002, 1007-1008, 1010, 1014-1017, 1257
+  `stacked`: 45 lines, first 9, 15, 21, 23, 29, 31, 81, 109, last 1353
+
+answer A17 point 6 (LR370)
+  `clicking `RESUME``: 1 lines: 1120
+  `tapping `RESUME``: 1 lines: 1121
+  `RESUME`: 30 lines: 24, 26, 32, 38, 84, 716, 726, 728, 730, 741-742, 746, 916, 1052, 1057, 1081, 1108, 1114, 1120-1121, 1130-1132, 1197, 1205, 1295-1296, 1316-1317, 1358
+
+answer A17 point 7 (LR371)
+  `Weapon revealed on a lost run`: 1 lines: 830
+  `unlocks stick`: 1 lines: 830
+  `things-won`: no line
+  `things won`: no line
+
+answer A17 points 8 and 9 (LR151)
+  `LR151`: no line
+  ``LR26``: 14 lines: 28, 82, 776, 779, 781, 789, 793-794, 798, 1198, 1224, 1302, 1305, 1359
+  `Single `CONTINUE` button`: 1 lines: 781
+  ``DR-14``: 9 lines: 779, 781, 789, 791, 794, 827-828, 835, 837
+
+answer A17 point 10 (LR339)
+  `pick gameplay zoom`: 1 lines: 34
+  `lock gameplay zoom`: 1 lines: 1321

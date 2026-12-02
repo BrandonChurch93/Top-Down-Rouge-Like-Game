@@ -1,0 +1,69 @@
+LR511: what is live after P2C-194 (the lead's mail of 9:40 AM MT, Dec 2, point 3): stamps 23B, 24, 24a
+and 24b of the library, releases 6 and 6a of the tool, the text tools' pair of round 4, each as (18)(c),
+(18)(d) and the two files of the compose folder give it. Then the Point cell, the Why and the summary.
+
+== replace LR511.ruling
+live at 11:43 PM MT are the tool's release 5 and the library's twenty-third stamp.
+== with
+live at 9:57 AM MT, Dec 2, 2026, are the tool's release 6a, the library's stamp 24b and the text tools' pair of round 4.
+== refuse
+live at 11:43 PM MT are the tool's release 5 and the library's twenty-third stamp.
+
+== replace LR511.ruling
+Release 6 is a scope for round 4 and is not live ((17)(bf)).
+== with
+Release 6 was a scope for round 4 then ((17)(bf)).
+Stamp 23B moved in at 12:49 AM MT, Dec 2, under the hold, with stamp 23 kept as the way back: `dk/widgets.py` md5 9537e3225eba1e5a1b035a44063fa649; the head under a crest by its ink, which replaces item B of (17)(x) ((18)(c) (1) to (6); `research/round7/reports/layout_library_builder/STAMP-23B.md`, md5 5d559e66b3f3013add61e1872139a2d9).
+The load of round 4 ran under a hold from 4:48:00 AM to 5:00:21 AM MT, Dec 2 ((18)(a) (10)). Stamp 24 moved in at 4:48 AM MT: `dk/widgets.py` md5 92213d8061c6501ae21d49c24aeb9a4c, `dk/chrome.py` ca094fc3f7962f129a3a3ac9c85eb809, `dk/tabs2.py` 5bf4b25b6a820116b1abeac40fbb092c, `dk/el.py` ac509cc2ea77b79bb11115c293ae0716 (MEASURED by the lead after the load, (18)(c) (32); `research/round7/reports/layout_library_builder/STAMP-24.md`, md5 a6c1056be8870e78157ecc0122d9c9e9): the label rule at a resting foot and a brought place that takes the foot's test among its items ((18)(b) (4) and (5)).
+The text tools' pair of round 4 moved in with that load: `dk/measure.py` md5 934a860806393c29b8ac3b006636653d, `dk/strings.py` dc9c1034570dea68cb40622561c07cd8 ((18)(a) (10), (18)(e) (24)).
+Release 6 moved in at 4:49 AM MT, on the lead's word of 4:48 AM MT, and was taken as loaded at 4:57 AM MT: `compose.py` md5 81d9ebdc95243f123d00176288e94449, `lay.py` cd95ce620a126574a1780d1ecc5bc826, `rules.json` f63baa0174641fa36d22ab18be06c710, `parts/parts.json` 8ada74b6805562dc0dee50dc68a34da3 with 246 ids ((18)(d) (14); `research/round7/compose/README.md`, the block that begins `Release 6 is live`).
+Stamp 24a moved in at 4:58 AM MT: a card's `frame=` takes a kit id of kind `frame` ((18)(c) (34)). The files read for this row give no md5 for it.
+Stamp 24b moved in at 5:24 AM MT: `dk/widgets.py` md5 10f080cfdd97033f5eb3c7c7d18baaab; `tight=` on `w.notice` and `w.notice_h` and nothing else ((18)(c) (36)). The snapshot of round 4, the last drawing, was taken after it, at 5:48:58 AM MT ((18), its head).
+Release 6a moved in at 6:35:01 AM MT, after round 4 was whole: `lay.py` md5 9af7567b502671e82ca07fb3445b0358, with `compose.py`, `rules.json` and `parts/parts.json` as release 6 has them ((18)(d) (18) and (19)).
+MEASURED by the row's writer on the live folder at 9:57 AM MT, Dec 2: `compose.py`, `lay.py` 9af7567b502671e82ca07fb3445b0358, `rules.json`, `parts/parts.json`, `dk/widgets.py` 10f080cfdd97033f5eb3c7c7d18baaab, `dk/chrome.py`, `dk/tabs2.py`, `dk/el.py`, `dk/measure.py` and `dk/strings.py` each have the md5 these lines give last for them.
+== refuse
+Release 6 is a scope for round 4 and is not live ((17)(bf)).
+
+== replace LR511.point
+the lead's answers on the composed screens of pass 1 and pass 2 (the render rounds, the sliver rule, the browser's placing of a line, the words, stamp 23, releases 5 and 6, the K record and the seam rules), and what is live since the switch
+== with
+the lead's answers on the composed screens of pass 1 and pass 2 (the render rounds, the sliver rule, the browser's placing of a line, the words, stamp 23, releases 5 and 6, the K record and the seam rules), the close of the composed screens (rounds 3 and 4, round 4 the last drawing; the foot rule and the other rules for every screen; stamps 23B and 24; releases 6 and 6a; what each of the twenty screens keeps as a known item), and what is live since the switch
+
+== replace LR511.point
+P2C-147, P2C-186, P2C-188 and P2C-193 to G2R-13 Part 2;
+== with
+P2C-147, P2C-186, P2C-188, P2C-193 and P2C-194 to G2R-13 Part 2;
+
+== replace LR511.why
+What moved in after that is of the same two files as they stood at 11:43 PM MT
+== with
+What moved in on Dec 2 is of the same two files as they stand since the close of the composed screens (`research/round7/compose/README.md` md5 bcbcb2f3ef45970dc409726ff54dc953 and `research/round7/compose/dk/README.md` 3260c539b07045729e25595ac44629d8, MEASURED by the lead at 9:38 AM MT, Dec 2, and named in the lead's mail of 9:40 AM MT; MEASURED again by the row's writer at 9:57 AM MT, the same), of the library builder's two reports with the md5 given beside them, and of (18)(a), (18)(c), (18)(d) and (18)(e); the row's writer's own md5 of 9:57 AM MT were taken with `md5sum` on the live folder. What moved in before that, after 3:24 PM MT, Dec 1, is of the same two files as they stood at 11:43 PM MT
+
+== replace LR511.why
+For (15), (16) and (17): each ruling is written whole, letter for letter with its list marks dropped, and carries its own reasons with their labels MEASURED, STATED and UNKNOWN; `by me` in them is the lead (`research/round7/lead/integrate3/rulings_out/P2C-186.md`, `research/round7/lead/integrate3/rulings_out/P2C-188.md` and `research/round7/lead/integrate3/rulings_out/P2C-193.md`, each the same words as the second list).
+== with
+For (15), (16), (17) and (18): each ruling is written whole, letter for letter with its list marks dropped, and carries its own reasons with their labels MEASURED, STATED and UNKNOWN; `by me` in them is the lead (`research/round7/lead/integrate3/rulings_out/P2C-186.md`, `research/round7/lead/integrate3/rulings_out/P2C-188.md`, `research/round7/lead/integrate3/rulings_out/P2C-193.md` and `research/round7/lead/integrate3/rulings_out/P2C-194.md`, each the same words as the second list). (18) is P2C-194 as it stands since its one mend of 9:55 AM MT, Dec 2 (md5 dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters, 30 lines: the head and 29 points, (a) to (ac)); its points hold numbered parts, so a place is named as (18)(c) (6). In (18) twelve changes of form are made that a row's cell asks: the folder of the lead's machine is written by its repo path, an upright bar is written in words (in six triples of figures, in two format lines and in one code mark), and one bare address is a named link; the commands, folders and files of the lead's machine that it names stand as the ruling has them, and its two strings in quotation marks are Brandon's own words and stay in them.
+
+== replace LR511.why
+Where a later ruling changed a sentence of (15) or (16), the sentence is changed where it stands and names that ruling;
+== with
+Where a later ruling changed a sentence of (14), (15), (16) or (17), the sentence is changed where it stands and names that ruling, (18) by its point and part; a point of (17) that (18) completes or amends without taking a word of it keeps its letters and takes one sentence at its end;
+
+== replace LR511.why
+then at 12:57 PM, 5:11 PM, 5:23 PM and 11:44 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-42, P2C-47, P2C-55, P2C-67, P2C-93, P2C-96 (f), P2C-99, P2C-103, P2C-108, P2C-122 (a) to (f), P2C-124, P2C-128, P2C-137, P2C-147, P2C-186, P2C-188 and P2C-193), answering
+== with
+then at 12:57 PM, 5:11 PM, 5:23 PM and 11:44 PM MT, and the last at 9:36 AM MT, Dec 2, 2026 (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, P2C-42, P2C-47, P2C-55, P2C-67, P2C-93, P2C-96 (f), P2C-99, P2C-103, P2C-108, P2C-122 (a) to (f), P2C-124, P2C-128, P2C-137, P2C-147, P2C-186, P2C-188, P2C-193 and P2C-194), answering
+
+== replace LR511.why
+and in (15) to (17) the reports of the layout writers and the builders on the composed screens of pass 1 and pass 2.
+== with
+and in (15) to (18) the reports of the layout writers and the builders on the composed screens of pass 1 and pass 2 and on rounds 3 and 4.
+
+== replace LR511.sum_why
+from 2:29 AM to 10:55 AM MT and the last four at 12:57 PM, 5:11 PM, 5:23 PM and 11:44 PM MT (
+== with
+from 2:29 AM to 10:55 AM MT, then at 12:57 PM, 5:11 PM, 5:23 PM and 11:44 PM MT, and the last at 9:36 AM MT, Dec 2 (
+
+== write LR511.sum_ruling
+Eighteen corrections to G2R-13 Part 2 on the compose tool and the library, one numbered point each, in this order. (1) P2C-42, the library's second stamp. (2) P2C-47, small answers to the tools. (3) P2C-55, the compose tool, release 2. (4) P2C-67, the tools after mail 2. (5) P2C-93, the library's three. (6) P2C-96 (f), the tenth stamp. (7) P2C-99, the eleventh stamp. (8) P2C-103, the twelfth stamp. (9) P2C-108, release 4. (10) P2C-122 (a) to (f), the fourteenth stamp. (11) P2C-124, the tool's next. (12) P2C-128, the fifteenth stamp. (13) P2C-137, open points. (14) P2C-147, the kit switch seen. (15) P2C-186, pass 1, first lot. (16) P2C-188, pass 1, second lot. (17) P2C-193, pass 2: the rounds, the sliver rule, stamp 23, releases 5 and 6. (18) P2C-194, the close: round 4, the foot rule, stamps 23B and 24. Then what is live: release 6a and stamp 24b. Twelve notes close the cell: Changed by LR489 (P2C-71) on (4)(h); by LR491 (P2C-96 (e)) on (5)(b); by LR507 (P2C-116 (b)) and LR489 (P2C-120) on (8)(c); by LR491 (P2C-130) on (11)(d), (12)(d) and (12)(e); by LR492 (P2C-143) on (2)(e), (3)(c), (5)(a) and (10)(d); by LR515 (P2C-161) on (14)(j) and (14)(o); by LR515 (P2C-170) on (14)(i); by LR515 (P2C-172) on (12)(c); by LR491 (P2C-178) on (2)(c) and (4)(c); by LR491 (P2C-181) on (14)(i) and (14)(o); by LR491 (P2C-190) on (15); by LR517 (P2C-192) on (15) and (16). This summary rules nothing by itself. Whole in game-plan/rulings/LR511.md.
+== end

@@ -1,0 +1,9 @@
+Boss layout writer, 5:13 AM MT, Wed Dec 2 (clock read). No answer needed. Your 5:07 AM word is read; the modules are untouched (MEASURED 5:13 AM: `boss_bar.py` 1655c3c9..., `boss_warning.py` 89f18313...).
+
+One thing I decided, for your eye: my plan edits are now 11, not 10. Plan line 914 says the banner's name is "never under its size" (LR345). Your iPad step amends R12 there, so I added edit LR496-11 on that sentence (the iPad alone, one step, 26 pt, never under the kind word's size) and LR496-02's bracket now points to it. `check_edits.py`: "OK: 11 edits" (MEASURED 5:13 AM). If you want the plan line left alone, say so and I take it out.
+
+Papers brought up, no picture made: bar `RULES.md` rulings 44 (steel ramp), 45 (floor), 46 (own words, five STUD AIR plates); warning ruling 26 (iPad step); both `DIFF.md`; `READING.md` (b) 13 to 16 answered; the row cites P2C-194 by (b), (c), (e), (f), (l).
+
+One small note: your 5:07 mail names the `Own words` rule as of 1:55 AM; its words stand in `R4-RULINGS-A.txt` (2:57 AM). I cite that file.
+
+I wait for `round 4 drawn`.

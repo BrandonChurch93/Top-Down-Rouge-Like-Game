@@ -1,0 +1,23 @@
+[
+ {
+  "id": "RC-LR355-1",
+  "row": "LR355",
+  "old": "Not owned: not drawn.",
+  "new": "Where Chest redraw is not owned, Redraw is not drawn (exact rules D6: `hide it if not owned`).",
+  "note": "UNCLEAR, light. The row keeps the ruling's four words (research/round7/lead/RULINGS-6.md line 61), which a reader without the ruling cannot place. The words `hide it if not owned` and the name Chest redraw stand in game-plan/GAME-PLAN-exact-rules.md line 57 (D6), MEASURED by the checker in /tmp/plan_stage1/v0."
+ },
+ {
+  "id": "RC-LR350-1",
+  "row": "LR350",
+  "old": "UNKNOWN: any peer that uses a long press or a first tap for descriptions in a run.",
+  "new": "UNKNOWN: any peer that uses a long press or a first tap for descriptions in a run. Guidance, MEASURED by the reader: `Avoid / provide alternatives to requiring buttons to be held down` ([Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/)); WCAG on extra content: `Persistent: The additional content remains visible until the hover or focus trigger is removed, the user dismisses it, or its information is no longer valid.` ([WCAG](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)).",
+  "note": "UNCLEAR, light. The row ends `the lean rests on guidance` and names no guidance. The two sources stand in research/round7/reports/run_practice_reader/practice.md, R7 (line 136 of the helper's file), quotes and addresses letter for letter. The ruling R17 itself gives no link, so the row is not WRONG."
+ },
+ {
+  "id": "RC-LR345-1",
+  "row": "LR345",
+  "old": "The draft's grounds, with the draft's own labels",
+  "new": "The ruling gives no reason of its own. The draft's grounds, with the draft's own labels",
+  "note": "The row is OK against the ruling. The writer's READING.md (c) 5 says the rows of R11 and R12 both say that the ruling gives no reason of its own; LR344 says it, LR345 does not. R12 (RULINGS-6.md line 45) gives no reason: MEASURED by reading."
+ }
+]

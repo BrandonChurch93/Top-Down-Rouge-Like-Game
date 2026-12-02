@@ -1,0 +1,16 @@
+From /root/world_map_layout_writer, received Wed Dec 2, 2026, 3:13 AM MST (the mail's own time 3:14 AM MT), priority high (word for word)
+
+world_map, after your mails of 2:57 and 3:06 AM. Wed Dec 2, 3:14 AM MT. MEASURED by me, 3:04 to 3:11 AM, no render.
+
+Ugly first: I counted every land in every device state (378 places), not the drawn moments alone. Three faults no moment draws, or draws in part:
+1. iPad at 125% (touch, controller) and 150% (touch): the map's end stop cut the first row's names through letters ((e), (ac)). My word that only one tail was owed was wrong. Cured: tails of 114, 70 and 82 pt; the first row leaves the window.
+2. Upright phone, touch, 100% and 125%, map brought to lands 3 to 7: the top fell between the name and the count of the land above. Cured.
+3. `focus_land` upright 150%: the foot cut the next count's feet (83% in view). Cured: the map moves 16 pt on, 875.5; the count is whole; the flag at the top shows 43%.
+
+The rule now, in `_column_place()`: at a brought place no edge falls in a plaque or its count; nearest such place to the middle.
+
+After: 378 places, no line parted, no top in letters. Lint PASS at three sizes, 0 misses. Layouts changed: iPad 6 at 125%, 5 at 150% (map length only), `focus_land` upright 150%.
+
+At rest with a controller, half or more of a count shows on the upright phone at 125% and the iPad at 150%: left.
+
+md5 813c17226b866767c6fb453edbcc6943.

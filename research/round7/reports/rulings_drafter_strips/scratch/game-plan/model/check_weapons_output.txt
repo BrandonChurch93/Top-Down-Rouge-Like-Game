@@ -1,0 +1,172 @@
+Per weapon: DPS from the rows against the kind budget. Boss in reach (LR82): every cast lands on a boss
+that stays in reach, LR78 returns counted, checked against the ONE-TARGET budget (plus a named bonus).
+Boss in the model = boss in reach x the kind's boss share (BALANCE.md section 3): a model assumption, not checked.
+| Weapon | Rank | One target | Budget | Off % | Crowd | Budget | Off % | Boss in reach | Limit | Off % | Named bonus | Boss in the model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Greatsword | r1 | 9.2 | 9.0 | +2 | 27.5 | 27.0 | +2 | 9.2 | 9.0 | +2 | none | 8.2 |
+| Greatsword | r2 | 12.2 | 12.2 | +1 | 36.7 | 36.5 | +1 | 12.2 | 12.2 | +1 | none | 11.0 |
+| Greatsword | r3 | 15.0 | 15.8 | -5 | 49.2 | 47.2 | +4 | 15.0 | 15.8 | -5 | none | 13.5 |
+| Greatsword | r4 | 19.7 | 19.8 | -1 | 64.5 | 59.4 | +9 | 19.7 | 19.8 | -1 | none | 17.7 |
+| Greatsword | r5 | 23.3 | 24.3 | -4 | 79.6 | 72.9 | +9 | 23.3 | 24.3 | -4 | none | 21.0 |
+| Greatsword | evolved | 39.0 | 40.5 | -4 | 165.5 | 158.0 | +5 | 39.0 | 40.5 | -4 | none | 35.1 |
+| Knight's Lance | r1 | 9.5 | 9.0 | +6 | 20.7 | 22.5 | -8 | 9.5 | 9.0 | +6 | none | 9.5 |
+| Knight's Lance | r2 | 12.7 | 12.2 | +5 | 27.8 | 30.4 | -9 | 12.7 | 12.2 | +5 | none | 12.7 |
+| Knight's Lance | r3 | 16.0 | 15.8 | +1 | 35.5 | 39.4 | -10 | 17.5 | 17.2 | +1 | Smite | 17.5 |
+| Knight's Lance | r4 | 19.8 | 19.8 | -0 | 48.6 | 49.5 | -2 | 21.6 | 21.6 | -0 | Smite | 21.6 |
+| Knight's Lance | r5 | 24.2 | 24.3 | -1 | 60.0 | 60.8 | -1 | 26.5 | 26.6 | -1 | Smite | 26.5 |
+| Knight's Lance | evolved | 38.0 | 40.5 | -6 | 129.4 | 131.6 | -2 | 41.9 | 44.7 | -6 | Smite | 41.9 |
+| Spiked Flail | r1 | 5.0 | 5.0 | +0 | 20.0 | 20.0 | +0 | 5.0 | 5.0 | +0 | none | 3.0 |
+| Spiked Flail | r2 | 6.7 | 6.8 | -1 | 26.7 | 27.0 | -1 | 6.7 | 6.8 | -1 | none | 4.0 |
+| Spiked Flail | r3 | 8.1 | 8.8 | -7 | 36.7 | 35.0 | +5 | 8.1 | 8.8 | -7 | none | 4.9 |
+| Spiked Flail | r4 | 10.4 | 11.0 | -5 | 47.0 | 44.0 | +7 | 10.4 | 11.0 | -5 | none | 6.3 |
+| Spiked Flail | r5 | 13.0 | 13.5 | -3 | 58.7 | 54.0 | +9 | 13.0 | 13.5 | -3 | none | 7.8 |
+| Spiked Flail | evolved | 22.6 | 22.5 | +0 | 118.7 | 117.0 | +1 | 22.6 | 22.5 | +0 | none | 13.6 |
+| Longbow | r1 | 14.1 | 14.0 | +1 | 16.2 | 16.8 | -3 | 14.1 | 14.0 | +1 | none | 14.1 |
+| Longbow | r2 | 17.6 | 18.9 | -7 | 22.9 | 22.7 | +1 | 17.6 | 18.9 | -7 | none | 17.6 |
+| Longbow | r3 | 23.5 | 24.5 | -4 | 30.6 | 29.4 | +4 | 23.5 | 24.5 | -4 | none | 23.5 |
+| Longbow | r4 | 30.8 | 30.8 | -0 | 40.0 | 37.0 | +8 | 30.8 | 30.8 | -0 | none | 30.8 |
+| Longbow | r5 | 36.9 | 37.8 | -2 | 48.0 | 45.4 | +6 | 36.9 | 37.8 | -2 | none | 36.9 |
+| Longbow | evolved | 60.0 | 63.0 | -5 | 96.0 | 98.3 | -2 | 69.0 | 72.4 | -5 | big-target bonus | 69.0 |
+| Fireball | r1 | 6.2 | 6.0 | +4 | 28.1 | 27.0 | +4 | 6.2 | 6.0 | +4 | none | 5.0 |
+| Fireball | r2 | 7.7 | 8.1 | -4 | 37.8 | 36.5 | +4 | 7.7 | 8.1 | -4 | none | 6.2 |
+| Fireball | r3 | 10.6 | 10.5 | +1 | 51.6 | 47.2 | +9 | 10.6 | 10.5 | +1 | none | 8.5 |
+| Fireball | r4 | 12.4 | 13.2 | -6 | 60.7 | 59.4 | +2 | 12.4 | 13.2 | -6 | none | 10.0 |
+| Fireball | r5 | 15.8 | 16.2 | -3 | 76.9 | 72.9 | +6 | 15.8 | 16.2 | -3 | none | 12.6 |
+| Fireball | evolved | 26.3 | 27.0 | -2 | 143.3 | 158.0 | -9 | 26.3 | 27.0 | -2 | none | 21.1 |
+| Cinder Hatchets | r1 | 9.0 | 9.0 | +0 | 23.3 | 22.5 | +3 | 9.0 | 9.0 | +0 | none | 9.0 |
+| Cinder Hatchets | r2 | 12.0 | 12.2 | -1 | 31.0 | 30.4 | +2 | 12.0 | 12.2 | -1 | none | 12.0 |
+| Cinder Hatchets | r3 | 15.3 | 15.8 | -3 | 39.9 | 39.4 | +1 | 15.3 | 15.8 | -3 | none | 15.3 |
+| Cinder Hatchets | r4 | 19.0 | 19.8 | -4 | 49.4 | 49.5 | -0 | 19.0 | 19.8 | -4 | none | 19.0 |
+| Cinder Hatchets | r5 | 24.1 | 24.3 | -1 | 65.3 | 60.8 | +7 | 24.1 | 24.3 | -1 | none | 24.1 |
+| Cinder Hatchets | evolved | 40.9 | 40.5 | +1 | 132.7 | 131.6 | +1 | 40.9 | 40.5 | +1 | none | 40.9 |
+| Pyre Nova | r1 | 4.4 | 4.5 | -3 | 23.3 | 24.0 | -3 | 4.4 | 4.5 | -3 | none | 3.8 |
+| Pyre Nova | r2 | 5.6 | 6.1 | -7 | 34.1 | 32.4 | +5 | 5.6 | 6.1 | -7 | none | 4.9 |
+| Pyre Nova | r3 | 7.5 | 7.9 | -5 | 45.5 | 42.0 | +8 | 7.5 | 7.9 | -5 | none | 6.5 |
+| Pyre Nova | r4 | 9.3 | 9.9 | -6 | 56.2 | 52.8 | +6 | 9.3 | 9.9 | -6 | none | 8.0 |
+| Pyre Nova | r5 | 11.5 | 12.2 | -6 | 69.7 | 64.8 | +8 | 11.5 | 12.2 | -6 | none | 10.0 |
+| Pyre Nova | evolved | 20.8 | 20.2 | +3 | 142.6 | 140.4 | +2 | 20.8 | 20.2 | +3 | none | 18.0 |
+| Frost Horn | r1 | 9.0 | 9.0 | +0 | 27.0 | 27.0 | +0 | 9.0 | 9.0 | +0 | none | 8.1 |
+| Frost Horn | r2 | 11.5 | 12.2 | -5 | 39.3 | 36.5 | +8 | 11.5 | 12.2 | -5 | none | 10.4 |
+| Frost Horn | r3 | 15.0 | 15.8 | -5 | 51.2 | 47.2 | +8 | 15.0 | 15.8 | -5 | none | 13.5 |
+| Frost Horn | r4 | 18.8 | 19.8 | -5 | 64.0 | 59.4 | +8 | 18.8 | 19.8 | -5 | none | 16.9 |
+| Frost Horn | r5 | 23.1 | 24.3 | -5 | 78.9 | 72.9 | +8 | 23.1 | 24.3 | -5 | none | 20.8 |
+| Frost Horn | evolved | 37.5 | 40.5 | -7 | 170.7 | 158.0 | +8 | 37.5 | 40.5 | -7 | none | 33.8 |
+| Rime Glaive | r1 | 8.9 | 9.0 | -1 | 22.2 | 22.5 | -1 | 8.9 | 9.0 | -1 | none | 8.9 |
+| Rime Glaive | r2 | 11.8 | 12.2 | -3 | 32.5 | 30.4 | +7 | 11.8 | 12.2 | -3 | none | 11.8 |
+| Rime Glaive | r3 | 15.3 | 15.8 | -3 | 42.3 | 39.4 | +7 | 15.3 | 15.8 | -3 | none | 15.3 |
+| Rime Glaive | r4 | 19.3 | 19.8 | -3 | 53.2 | 49.5 | +8 | 19.3 | 19.8 | -3 | none | 19.3 |
+| Rime Glaive | r5 | 23.7 | 24.3 | -2 | 65.5 | 60.8 | +8 | 23.7 | 24.3 | -2 | none | 23.7 |
+| Rime Glaive | evolved | 38.5 | 40.5 | -5 | 144.2 | 131.6 | +10 | 38.5 | 40.5 | -5 | none | 38.5 |
+| Iron Bulwark | r1 | 5.9 | 6.0 | -1 | 26.7 | 27.0 | -1 | 5.9 | 6.0 | -1 | none | 4.8 |
+| Iron Bulwark | r2 | 7.5 | 8.1 | -7 | 33.8 | 36.5 | -7 | 7.5 | 8.1 | -7 | none | 6.0 |
+| Iron Bulwark | r3 | 9.8 | 10.5 | -6 | 44.2 | 47.2 | -6 | 9.8 | 10.5 | -6 | none | 7.9 |
+| Iron Bulwark | r4 | 12.2 | 13.2 | -8 | 62.5 | 59.4 | +5 | 12.2 | 13.2 | -8 | none | 9.7 |
+| Iron Bulwark | r5 | 15.0 | 16.2 | -7 | 77.1 | 72.9 | +6 | 15.0 | 16.2 | -7 | none | 12.0 |
+| Iron Bulwark | evolved | 24.9 | 27.0 | -8 | 156.7 | 158.0 | -1 | 24.9 | 27.0 | -8 | none | 19.9 |
+| Iron Snares | r1 | 6.2 | 6.0 | +3 | 27.7 | 27.0 | +3 | 6.2 | 6.0 | +3 | none | 4.9 |
+| Iron Snares | r2 | 7.8 | 8.1 | -3 | 35.3 | 36.5 | -3 | 7.8 | 8.1 | -3 | none | 6.3 |
+| Iron Snares | r3 | 10.8 | 10.5 | +3 | 48.7 | 47.2 | +3 | 10.8 | 10.5 | +3 | none | 8.7 |
+| Iron Snares | r4 | 13.4 | 13.2 | +1 | 60.1 | 59.4 | +1 | 13.4 | 13.2 | +1 | none | 10.7 |
+| Iron Snares | r5 | 16.6 | 16.2 | +3 | 74.8 | 72.9 | +3 | 16.6 | 16.2 | +3 | none | 13.3 |
+| Iron Snares | evolved | 26.9 | 27.0 | -0 | 150.5 | 158.0 | -5 | 26.9 | 27.0 | -0 | none | 21.5 |
+| Thunder Bell | r1 | 14.3 | 14.0 | +2 | 16.4 | 16.8 | -2 | 14.3 | 14.0 | +2 | none | 14.3 |
+| Thunder Bell | r2 | 18.8 | 18.9 | -1 | 21.6 | 22.7 | -5 | 18.8 | 18.9 | -1 | none | 18.8 |
+| Thunder Bell | r3 | 24.4 | 24.5 | -1 | 28.0 | 29.4 | -5 | 24.4 | 24.5 | -1 | none | 24.4 |
+| Thunder Bell | r4 | 30.0 | 30.8 | -3 | 34.5 | 37.0 | -7 | 30.0 | 30.8 | -3 | none | 30.0 |
+| Thunder Bell | r5 | 37.1 | 37.8 | -2 | 42.7 | 45.4 | -6 | 37.1 | 37.8 | -2 | none | 37.1 |
+| Thunder Bell | evolved | 57.7 | 63.0 | -8 | 89.4 | 98.3 | -9 | 63.5 | 63.0 | +1 | none | 63.5 |
+| Rune Stones | r1 | 6.2 | 6.0 | +3 | 22.2 | 24.0 | -8 | 6.3 | 6.0 | +6 | none | 4.4 |
+| Rune Stones | r2 | 8.2 | 8.1 | +1 | 29.5 | 32.4 | -9 | 8.5 | 8.1 | +4 | none | 5.9 |
+| Rune Stones | r3 | 11.0 | 10.5 | +5 | 39.6 | 42.0 | -6 | 11.3 | 10.5 | +8 | none | 7.9 |
+| Rune Stones | r4 | 13.8 | 13.2 | +4 | 49.5 | 52.8 | -6 | 14.2 | 13.2 | +7 | none | 9.9 |
+| Rune Stones | r5 | 15.5 | 16.2 | -4 | 69.7 | 64.8 | +8 | 15.9 | 16.2 | -2 | none | 11.2 |
+| Rune Stones | evolved | 27.1 | 27.0 | +0 | 146.3 | 140.4 | +4 | 27.9 | 27.0 | +3 | none | 19.5 |
+| Storm Falcons | r1 | 14.3 | 14.0 | +2 | 17.1 | 16.8 | +2 | 14.3 | 14.0 | +2 | none | 14.3 |
+| Storm Falcons | r2 | 19.0 | 18.9 | +1 | 22.9 | 22.7 | +1 | 19.0 | 18.9 | +1 | none | 19.0 |
+| Storm Falcons | r3 | 24.2 | 24.5 | -1 | 29.1 | 29.4 | -1 | 24.2 | 24.5 | -1 | none | 24.2 |
+| Storm Falcons | r4 | 30.3 | 30.8 | -2 | 36.4 | 37.0 | -2 | 30.3 | 30.8 | -2 | none | 30.3 |
+| Storm Falcons | r5 | 37.5 | 37.8 | -1 | 45.0 | 45.4 | -1 | 37.5 | 37.8 | -1 | none | 37.5 |
+| Storm Falcons | evolved | 63.8 | 63.0 | +1 | 95.5 | 98.3 | -3 | 63.8 | 63.0 | +1 | none | 63.8 |
+| Censer | r1 | 3.0 | 3.0 | +0 | 21.0 | 21.0 | +0 | 3.0 | 3.0 | +0 | none | 3.0 |
+| Censer | r2 | 4.0 | 4.1 | -1 | 30.0 | 28.4 | +6 | 4.0 | 4.1 | -1 | none | 4.0 |
+| Censer | r3 | 5.0 | 5.2 | -5 | 37.5 | 36.8 | +2 | 5.6 | 5.9 | -5 | Smite | 5.6 |
+| Censer | r4 | 6.2 | 6.6 | -5 | 46.9 | 46.2 | +2 | 7.0 | 7.4 | -5 | Smite | 7.0 |
+| Censer | r5 | 7.5 | 8.1 | -7 | 60.3 | 56.7 | +6 | 8.4 | 9.1 | -7 | Smite | 8.4 |
+| Censer | evolved | 12.7 | 13.5 | -6 | 131.4 | 122.9 | +7 | 14.3 | 15.1 | -6 | Smite | 14.3 |
+| Saint's Ray | r1 | 6.1 | 6.0 | +1 | 24.3 | 24.0 | +1 | 6.1 | 6.0 | +1 | none | 5.6 |
+| Saint's Ray | r2 | 7.9 | 8.1 | -3 | 34.7 | 32.4 | +7 | 7.9 | 8.1 | -3 | none | 7.3 |
+| Saint's Ray | r3 | 10.0 | 10.5 | -5 | 44.1 | 42.0 | +5 | 11.2 | 11.8 | -5 | Smite | 10.4 |
+| Saint's Ray | r4 | 12.5 | 13.2 | -5 | 55.1 | 52.8 | +4 | 14.0 | 14.8 | -5 | Smite | 13.0 |
+| Saint's Ray | r5 | 15.8 | 16.2 | -2 | 69.8 | 64.8 | +8 | 17.7 | 18.1 | -2 | Smite | 16.4 |
+| Saint's Ray | evolved | 25.5 | 27.0 | -6 | 140.6 | 140.4 | +0 | 28.5 | 30.2 | -6 | Smite | 26.4 |
+| Blight Curse | r1 | 6.1 | 6.0 | +1 | 22.5 | 24.0 | -6 | 6.4 | 6.0 | +6 | none | 4.5 |
+| Blight Curse | r2 | 8.1 | 8.1 | +0 | 30.1 | 32.4 | -7 | 8.5 | 8.1 | +5 | none | 6.0 |
+| Blight Curse | r3 | 10.0 | 10.5 | -5 | 45.2 | 42.0 | +8 | 10.5 | 10.5 | +0 | none | 7.3 |
+| Blight Curse | r4 | 12.8 | 13.2 | -3 | 57.9 | 52.8 | +10 | 13.4 | 13.2 | +2 | none | 9.4 |
+| Blight Curse | r5 | 15.2 | 16.2 | -6 | 68.8 | 64.8 | +6 | 16.0 | 16.2 | -1 | none | 11.2 |
+| Blight Curse | evolved | 26.7 | 27.0 | -1 | 151.1 | 140.4 | +8 | 28.0 | 27.0 | +4 | none | 19.6 |
+| Plague Mire | r1 | 3.0 | 3.0 | +0 | 21.0 | 21.0 | +0 | 3.0 | 3.0 | +0 | none | 3.0 |
+| Plague Mire | r2 | 4.0 | 4.1 | -1 | 28.0 | 28.4 | -1 | 4.0 | 4.1 | -1 | none | 4.0 |
+| Plague Mire | r3 | 5.6 | 5.2 | +7 | 35.3 | 36.8 | -4 | 5.6 | 5.2 | +7 | none | 5.6 |
+| Plague Mire | r4 | 6.4 | 6.6 | -3 | 43.8 | 46.2 | -5 | 6.4 | 6.6 | -3 | none | 6.4 |
+| Plague Mire | r5 | 8.4 | 8.1 | +4 | 52.1 | 56.7 | -8 | 8.4 | 8.1 | +4 | none | 8.4 |
+| Plague Mire | evolved | 12.8 | 13.5 | -5 | 119.5 | 122.9 | -3 | 12.8 | 13.5 | -5 | none | 12.8 |
+
+Rows outside 10 percent (must be empty): none
+Lone returns (LR78), lone_return_total_share per first strike: Thunder Bell 0.1, Rune Stones 0.03, Blight Curse 0.05, Stormward Snares 0.1
+
+Fusions (budget = fusion_budget_share 0.75 x sum of both parents' evolved budgets)
+| Fusion | One target | Budget | Off % | Crowd | Budget | Off % | Boss in reach | Limit | Off % | Named bonus | Boss in the model |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Unbroken Charge | 47.0 | 50.6 | -7 | 195.5 | 217.2 | -10 | 50.6 | 54.5 | -7 | Smite | 46.6 |
+| Stormward Snares | 61.7 | 67.5 | -9 | 190.3 | 192.2 | -1 | 65.9 | 67.5 | -2 | none | 62.0 |
+| Frostfire Maelstrom | 46.9 | 45.6 | +3 | 233.6 | 223.8 | +4 | 42.9 | 45.6 | -6 | none | 38.1 |
+| The Wild Hunt | 101.9 | 94.5 | +8 | 137.9 | 147.4 | -6 | 101.9 | 94.5 | +8 | none | 101.9 |
+| Cathedral of Dawn | 27.6 | 30.4 | -9 | 209.8 | 197.4 | +6 | 30.9 | 34.0 | -9 | Smite | 29.4 |
+| Comet Flail | 35.1 | 37.1 | -6 | 208.7 | 206.2 | +1 | 35.1 | 37.1 | -6 | none | 24.9 |
+Fusion rows outside 10 percent (must be empty): none
+
+First minute fixture, land 1 level 1, one foe in reach, each starter at rank 1 alone (hits to kill, seconds from first contact)
+| Starter | Fodder 8 | Light 20 | Medium 45 |
+|---|---|---|---|
+| Greatsword r1 | 1 hits, 0.00 s | 3 hits, 2.20 s | 5 hits, 4.40 s |
+| Knight's Lance r1 jab | 1 hits, 0.00 s | 2 hits, 1.50 s | 5 hits, 6.00 s |
+| Knight's Lance r1 couched | 1 hits, 0.00 s | 2 hits, 1.50 s | 3 hits, 3.00 s |
+| Spiked Flail r1 | 1 hits, 0.00 s | 3 hits, 3.20 s | 6 hits, 8.00 s |
+| Longbow r1 | 1 hits, 0.00 s | 2 hits, 0.85 s | 4 hits, 2.55 s |
+Opening crowd: not tested here (first-minute enemy spacing is a model assumption, UNKNOWN until play).
+
+Minute 10 kind-model comparison (not a build simulation): rows x hand-typed relic and mutation rates
+| Weapon | Rank | Crowd DPS | Boss DPS |
+|---|---|---|---|
+| Greatsword | evolved | 527 | 80 |
+| Knight's Lance | evolved | 412 | 95 |
+| Spiked Flail | r5 | 187 | 18 |
+| Longbow | r5 | 153 | 84 |
+| Fireball | r5 | 245 | 29 |
+| Rune Stones | r5 | 222 | 25 |
+Total crowd 1746 vs 1,677 in BALANCE.md section 3 (+4.1 %); boss 331 vs 335 (-1.2 %).
+Separate amplifier line (not in budgets): Rot +8 % from the Flail on every foe it touched, Shock +12 % on the next hit after a Shock: at most x1.08 x 1.12 = x1.21 on a struck foe.
+
+Screen load ESTIMATES at the largest (typed in by hand, not computed from the rows)
+| Weapon | What counts | Most bodies | Cap setting | Largest size |
+|---|---|---|---|---|
+| Greatsword | cut arcs (live 0.15 s, 0.15 s, then the circle 0.25 s) | 3 | none needed | radius 3.30 L |
+| Knight's Lance | lance lane + end burst | 2 | none needed | lane 12.0 L, burst 1.98 L |
+| Spiked Flail | balls (Quiver ignored) | 2 | none needed | chain 3.47 L |
+| Longbow | arrows in flight (6 per volley, up to 0.44 s flight to 8 L at 18 L/s) | 6 | none needed | arrow 0.6 L |
+| Fireball | blasts per cast (5 + 3 child blasts) + 1 ball in flight | 9 | none needed | blast 2.15 L |
+| Cinder Hatchets | hatchets in flight (9, 0.6 s) + bursts | 12 | none needed | hatchet 0.40 L |
+| Pyre Nova | rings | 2 | none needed | ring 5.0 L (Area capped at 5.0 L) |
+| Frost Horn | cone gust | 1 | none needed | cone 5.28 L |
+| Rime Glaive | glaives (2 + 3) | 5 | none needed | glaive 0.58 L |
+| Iron Bulwark | waves | 2 | none needed | wave 4.29 L |
+| Iron Snares | armed Maw snares (4 per drop, 9.0 s life, 3.0 s drops) | 12 | w_snares_max_alive | snare 0.99 L |
+| Thunder Bell | bolts (5 + 3, live 0.10 s) and their chain jumps 0.08 s later, which overlap the bolts | 16 | none needed | strike 0.58 L |
+| Rune Stones | stones (6 per cast x 4.5 s life / 1.55 s = 18) | 12 | w_runestones_max_alive | stone 0.41 L |
+| Storm Falcons | eagles (4 + 3) + bolts | 10 | none needed | bolt 1.65 L |
+| Censer | smoke circle | 1 | none needed | circle 2.81 L |
+| Saint's Ray | beams | 2 | none needed | beam 5.87 L (radial cap) |
+| Blight Curse | curse threads and bursts | 6 | w_curse_max_threads | thread 2.5 L jumps |
+| Plague Mire | pools (4 per cast x 6.0 s / 3.0 s = 8) | 8 | w_mire_max_pools | pool 2.97 L |
+Sum of the six largest estimates: 71 weapon bodies (estimate).

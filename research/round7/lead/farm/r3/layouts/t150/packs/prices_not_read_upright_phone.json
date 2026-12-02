@@ -1,0 +1,476 @@
+{
+ "screen": "Packs, the list, prices_not_read",
+ "screen_id": "packs",
+ "shape": "upright_phone",
+ "proposals": [
+  "CURE, upright_phone at Text size 1.5: the restore's answer stands on a row of its own over the button (361 by 25.5 pt, the same in every state), not beside it, where it asked 3 lines in 113 pt (STATED by Project Planner, 7:42 PM MT, Dec 1, for P2C-193).",
+  "STATED P2C-192 (g) (1), (2), (7), built as the writer proposed: how the cards stand. Upright phone: one column of tall cards, the picture across the card (321 by 180.5 pt) over the name, the line and the price place: two packs stand whole and the list scrolls. Sideways phone: one column of row cards, the picture at the left (160 by 90 pt), the name over the line, the price place at the right end, as Vampire Survivors lays its own list: two rows stand whole. iPad: two columns of tall cards. Computer: three columns of tall cards. Why: the painting is what sells a pack, so it is as large as the shape lets two packs be seen at once. The other arrangement (not drawn): row cards on every shape, three or more packs in view and each picture about a quarter of the size.",
+  "STATED P2C-192 (g) (1): the price place: at the card's foot, at its right end, in `number`: the store's price string; or `Owned` with the tick; or, while the price is not read yet, the waiting mark. One place, one thing in it. It is no button and has no plate: the whole card is the control and opens the page.",
+  "PROPOSAL, the store not reached: the price place of a pack not owned stands EMPTY (nothing stands in for a price that is not known, and a waiting mark would promise one); a note with `Cannot reach the store.` and `TRY AGAIN` stands over the list, under the header, and the list starts under it. An owned pack still reads `Owned`. The other arrangement (not drawn): the waiting mark stays in the price place.",
+  "STATED P2C-192 (g) (3), (4): `RESTORE PURCHASES` is a `second` button at the foot's trailing end on every shape, as wide as its word asks; it spans nowhere. The restore's answer is a line in the foot's row at the button's leading side, set against the button, on up to two lines (`small`); where it asks more than two lines there (the upright phone at 125% and 150%) it stands on a row of its own over the button (P2C-193); it stays until the list is left or the button is pressed again; the row has one height in every state at a Text size. No tooltip is drawn on this page. Which answer shows when: P2C-189 (g).",
+  "PROPOSAL, focus: the first focus stands on the first card; the order is the cards, `RESTORE PURCHASES`, Back. Nothing on this screen starts a purchase."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "screen title",
+   "box": [
+    150.0,
+    95.0,
+    93.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.packs.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    96.5,
+    123.5,
+    200.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      92.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      108.0,
+      3.5,
+      92.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      96.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "restore purchases",
+   "box": [
+    141.0,
+    766.0,
+    236.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "menu.packs.restore"
+  },
+  {
+   "name": "packs",
+   "clip": "y",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    570.0
+   ],
+   "content_h": 1000.5,
+   "children": [
+    {
+     "name": "card pack a",
+     "box": [
+      7.0,
+      7.0,
+      337.0,
+      323.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "pack picture a",
+     "box": [
+      15.0,
+      15.0,
+      321.0,
+      180.5
+     ],
+     "picture": "art/cache/LA1_1280.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band a",
+     "box": [
+      15.0,
+      87.0,
+      321.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word a",
+     "box": [
+      15.0,
+      87.0,
+      321.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true
+    },
+    {
+     "name": "pack name a",
+     "box": [
+      15.0,
+      203.5,
+      321.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample Pack A",
+     "free": true
+    },
+    {
+     "name": "pack line a",
+     "box": [
+      15.0,
+      236.5,
+      321.0,
+      50.5
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample only. Not a real pack.",
+     "free": true
+    },
+    {
+     "name": "price place a",
+     "box": [
+      305.0,
+      291.0,
+      31.0,
+      31.0
+     ],
+     "part": "icon.stat.hourglass",
+     "note": "STAND-IN: the kit's `icon.stat.hourglass` stands in for a waiting mark; the kit has none (P2C-184 (f) 1 asks one)"
+    },
+    {
+     "name": "card pack b",
+     "box": [
+      7.0,
+      338.5,
+      337.0,
+      323.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "pack picture b",
+     "box": [
+      15.0,
+      346.5,
+      321.0,
+      180.5
+     ],
+     "picture": "art/cache/LA2_1280.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band b",
+     "box": [
+      15.0,
+      418.0,
+      321.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word b",
+     "box": [
+      15.0,
+      418.0,
+      321.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true
+    },
+    {
+     "name": "pack name b",
+     "box": [
+      15.0,
+      535.0,
+      321.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample Pack B",
+     "free": true
+    },
+    {
+     "name": "pack line b",
+     "box": [
+      15.0,
+      568.0,
+      321.0,
+      50.5
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample only. Not a real pack.",
+     "free": true
+    },
+    {
+     "name": "price place b",
+     "box": [
+      15.0,
+      622.5,
+      321.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "lines": 2,
+     "icon": "icon.tick",
+     "icon_h": 24.5,
+     "gap": 4.0,
+     "text_key": "menu.packs.owned"
+    },
+    {
+     "name": "card pack long",
+     "box": [
+      7.0,
+      670.0,
+      337.0,
+      323.5
+     ],
+     "role": "row",
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "pack picture long",
+     "box": [
+      15.0,
+      678.0,
+      321.0,
+      180.5
+     ],
+     "picture": "art/cache/LA3_1280.webp",
+     "fit": "contain",
+     "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+    },
+    {
+     "name": "sample band long",
+     "box": [
+      15.0,
+      750.0,
+      321.0,
+      37.0
+     ],
+     "dim": "panel",
+     "bleed": true
+    },
+    {
+     "name": "sample word long",
+     "box": [
+      15.0,
+      750.0,
+      321.0,
+      37.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "text": "SAMPLE",
+     "free": true
+    },
+    {
+     "name": "pack name long",
+     "box": [
+      15.0,
+      866.5,
+      321.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "text": "Sample pack of 25 letters",
+     "free": true
+    },
+    {
+     "name": "pack line long",
+     "box": [
+      15.0,
+      899.5,
+      321.0,
+      50.5
+     ],
+     "style": "text",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text": "Sample line at the longest a line may be: 45.",
+     "free": true
+    },
+    {
+     "name": "price place long",
+     "box": [
+      305.0,
+      954.0,
+      31.0,
+      31.0
+     ],
+     "part": "icon.stat.hourglass",
+     "note": "STAND-IN: the kit's `icon.stat.hourglass` stands in for a waiting mark; the kit has none (P2C-184 (f) 1 asks one)"
+    }
+   ],
+   "note": "FOOT ROSE 2.5: at the list's first place the foot of this window would show a sliver of a line of words (some of its ink, under half of its capitals): it stands 2.5 higher than its room (572.5) at every place of the list; the band under it is bare floor (the lead, Dec 1, 9:41 PM MT)"
+  }
+ ]
+}

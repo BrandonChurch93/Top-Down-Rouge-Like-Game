@@ -1,0 +1,70 @@
+icon.back	button.iconbox	computer	plate 76 high	icon 56.5 by 38	abandon_confirm, buy_confirm, codex_achievements, codex_armoury, codex_bestiary, credits, delete_save, import_save, land_view, loadout, main_menu, outfitter, refund_confirm, remap_keys, resume_panel, save_notices, settings, stable, store, upgrades, world_map
+icon.back	button.iconbox	ipad	plate 56 high	icon 42 by 28	abandon_confirm, buy_confirm, codex_achievements, codex_armoury, codex_bestiary, credits, delete_save, import_save, land_view, loadout, outfitter, refund_confirm, remap_keys, save_notices, settings, stable, store, upgrades, world_map
+icon.back	button.iconbox	sideways_phone	plate 48 high	icon 36 by 24	abandon_confirm, buy_confirm, codex_achievements, codex_armoury, codex_bestiary, credits, delete_save, import_save, land_view, loadout, outfitter, refund_confirm, save_notices, settings, stable, store, upgrades, world_map
+icon.back	button.iconbox	upright_phone	plate 48 high	icon 36 by 24	abandon_confirm, buy_confirm, codex_achievements, codex_armoury, codex_bestiary, credits, delete_save, import_save, land_view, loadout, outfitter, refund_confirm, save_notices, settings, stable, store, upgrades, world_map
+icon.book	button.dock	computer	plate 96 high	icon 47.5 by 29.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.book	button.dock	ipad	plate 80 high	icon 39.5 by 24.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.book	button.dock	sideways_phone	plate 52 high	icon 26 by 16	abandon_confirm, main_menu, resume_panel, save_notices
+icon.book	button.dock	upright_phone	plate 56 high	icon 27.5 by 17	abandon_confirm, main_menu, resume_panel, save_notices
+icon.castle	button.disabled	computer	plate 118 high	icon 50 by 43	main_menu, save_notices
+icon.castle	button.disabled	ipad	plate 84 high	icon 33.5 by 29	main_menu, save_notices
+icon.castle	button.disabled	sideways_phone	plate 60 high	icon 30 by 26	main_menu, save_notices
+icon.castle	button.gold	computer	plate 118 high	icon 50 by 43	main_menu, resume_panel
+icon.castle	button.gold	computer	plate 149.5 high	icon 50 by 43	main_menu
+icon.castle	button.gold	ipad	plate 84 high	icon 33.5 by 29	main_menu, resume_panel
+icon.castle	button.gold	ipad	plate 103.5 high	icon 33.5 by 29	main_menu
+icon.castle	button.gold	sideways_phone	plate 60 high	icon 30 by 26	main_menu, resume_panel
+icon.castle	button.gold	sideways_phone	plate 74.5 high	icon 30 by 26	main_menu
+icon.castle	button.second2	computer	plate 118 high	icon 50 by 43	abandon_confirm, main_menu, resume_panel
+icon.castle	button.second2	ipad	plate 84 high	icon 33.5 by 29	abandon_confirm, main_menu, resume_panel
+icon.castle	button.second2	sideways_phone	plate 60 high	icon 30 by 26	abandon_confirm, main_menu, resume_panel
+icon.coin	button.disabled	computer	plate 96 high	icon 48 by 34.5	main_menu, save_notices
+icon.coin	button.disabled	computer	plate 102 high	icon 62.5 by 45	upgrades
+icon.coin	button.disabled	computer	plate 102 high	icon 73.5 by 53	store
+icon.coin	button.disabled	ipad	plate 80 high	icon 39.5 by 28.5	main_menu, save_notices
+icon.coin	button.disabled	ipad	plate 80 high	icon 50 by 36	store, upgrades
+icon.coin	button.disabled	sideways_phone	plate 52 high	icon 23.5 by 17	upgrades
+icon.coin	button.disabled	sideways_phone	plate 52 high	icon 26 by 18.5	main_menu, save_notices
+icon.coin	button.disabled	sideways_phone	plate 52 high	icon 39.5 by 28.5	store
+icon.coin	button.disabled	upright_phone	plate 56 high	icon 28 by 20	main_menu, save_notices
+icon.coin	button.disabled	upright_phone	plate 56 high	icon 42.5 by 30.5	store, upgrades
+icon.coin	button.dock	computer	plate 96 high	icon 48 by 34.5	abandon_confirm, main_menu, resume_panel
+icon.coin	button.dock	ipad	plate 80 high	icon 39.5 by 28.5	abandon_confirm, main_menu, resume_panel
+icon.coin	button.dock	sideways_phone	plate 52 high	icon 26 by 18.5	abandon_confirm, main_menu, resume_panel
+icon.coin	button.dock	upright_phone	plate 56 high	icon 28 by 20	abandon_confirm, main_menu, resume_panel
+icon.coin	button.gold	computer	plate 102 high	icon 62.5 by 45	buy_confirm, refund_confirm, upgrades
+icon.coin	button.gold	computer	plate 102 high	icon 73.5 by 53	buy_confirm, store
+icon.coin	button.gold	ipad	plate 80 high	icon 50 by 36	buy_confirm, refund_confirm, store, upgrades
+icon.coin	button.gold	sideways_phone	plate 52 high	icon 23.5 by 17	buy_confirm, refund_confirm, upgrades
+icon.coin	button.gold	sideways_phone	plate 52 high	icon 39.5 by 28.5	buy_confirm, store
+icon.coin	button.gold	upright_phone	plate 56 high	icon 42.5 by 30.5	buy_confirm, refund_confirm, store, upgrades
+icon.crossed_swords	button.disabled	computer	plate 90 high	icon 46.5 by 43	main_menu, save_notices
+icon.crossed_swords	button.disabled	ipad	plate 68 high	icon 31.5 by 29	main_menu, save_notices
+icon.crossed_swords	button.disabled	sideways_phone	plate 52 high	icon 28 by 26	main_menu, save_notices
+icon.crossed_swords	button.iron	computer	plate 90 high	icon 46.5 by 43	abandon_confirm, main_menu, resume_panel
+icon.crossed_swords	button.iron	ipad	plate 68 high	icon 31.5 by 29	abandon_confirm, main_menu, resume_panel
+icon.crossed_swords	button.iron	sideways_phone	plate 52 high	icon 28 by 26	abandon_confirm, main_menu, resume_panel
+icon.horse.gold	button.dock	computer	plate 96 high	icon 48 by 45.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.horse.gold	button.dock	ipad	plate 80 high	icon 39.5 by 37.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.horse.gold	button.dock	sideways_phone	plate 52 high	icon 26 by 24.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.horse.gold	button.dock	upright_phone	plate 56 high	icon 28 by 26.5	abandon_confirm, main_menu, resume_panel, save_notices
+icon.reroll	button.disabled	computer	plate 76 high	icon 40.5 by 38	banish_confirm, level_up
+icon.reroll	button.disabled	ipad	plate 64 high	icon 34 by 32	banish_confirm, level_up
+icon.reroll	button.disabled	sideways_phone	plate 52 high	icon 28 by 26	banish_confirm, level_up
+icon.reroll	button.disabled	upright_phone	plate 52 high	icon 28 by 26	banish_confirm, level_up
+icon.reroll	button.small.gold	computer	plate 76 high	icon 40.5 by 38	level_up, teach_captions
+icon.reroll	button.small.gold	ipad	plate 64 high	icon 34 by 32	level_up, teach_captions
+icon.reroll	button.small.gold	sideways_phone	plate 52 high	icon 28 by 26	level_up, teach_captions
+icon.reroll	button.small.gold	upright_phone	plate 52 high	icon 28 by 26	level_up, teach_captions
+icon.skip	button.disabled	computer	plate 76 high	icon 36.5 by 30	banish_confirm, level_up
+icon.skip	button.disabled	ipad	plate 64 high	icon 33 by 27	banish_confirm, level_up
+icon.skip	button.disabled	sideways_phone	plate 52 high	icon 25.5 by 21	banish_confirm, level_up
+icon.skip	button.disabled	upright_phone	plate 52 high	icon 25.5 by 21	banish_confirm, level_up
+icon.skip	button.small	computer	plate 76 high	icon 46 by 38	chest, evolution, fusion, teach_captions
+icon.skip	button.small	ipad	plate 64 high	icon 39 by 32	chest, evolution, fusion, teach_captions
+icon.skip	button.small	sideways_phone	plate 52 high	icon 31.5 by 26	chest, evolution, fusion, teach_captions
+icon.skip	button.small	upright_phone	plate 52 high	icon 31.5 by 26	chest, evolution, fusion, teach_captions
+icon.skip	button.small.iron	computer	plate 76 high	icon 36.5 by 30	level_up, teach_captions
+icon.skip	button.small.iron	ipad	plate 64 high	icon 33 by 27	level_up, teach_captions
+icon.skip	button.small.iron	sideways_phone	plate 52 high	icon 25.5 by 21	level_up, teach_captions
+icon.skip	button.small.iron	upright_phone	plate 52 high	icon 25.5 by 21	level_up, teach_captions

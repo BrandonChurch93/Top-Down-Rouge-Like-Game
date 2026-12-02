@@ -1,0 +1,3 @@
+Condensed by Project Planner from the mail as received (the mail's own words stand in this chat's record; a writer's known lines stand word for word in his RULES.md). Times MT, Wed Dec 2.
+
+Chest writer, 7:19 AM. The 7:17 mail written in; `## Known items` unchanged (two lines). The overflow note of two sentences holds one line on all 12 pictures. md5: RULES.md 5278f29a6f8d42bc870a02ef7e763753, READING.md f1078179cab96176468d679f1e744be6, DIFF.md f8fca12ab6031ac4cb3725363203bf7e, row.md 97905a659b2309f7663f5be253e9e43d, edits.json ce99f1e5b71bd3ff2de6dc3cc5beeaed; check exit 0.

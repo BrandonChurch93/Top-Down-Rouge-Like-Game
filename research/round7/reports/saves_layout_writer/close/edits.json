@@ -1,0 +1,10 @@
+[
+ {
+  "id": "LR509-01",
+  "ruling": "P2C-88 (a), (d) and P2C-110 (b), as LR509 point 5 states them",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "then three worded buttons: `Export code` (main, in focus), `Play without saving` (second; `menu.save.play_unsaved`)",
+  "new": "then three worded buttons: `EXPORT CODE` (`menu.save.export_code`; main, in focus), `PLAY WITHOUT SAVING` (second; `menu.save.play_unsaved`) (LR509)",
+  "note": "Line 530 of v0, the row `Storage and tab notices` under `### Copy for new screens and states`. Two words in capitals and the new key of the gold plate. The view's heading `SAVE NOT LOADED` (`menu.save.incompatible_title`) is not in this line and is not added: it is in LR509 point 5. The words are ruled by P2C-88 (LR512): if the LR512 writer also edits this line, one of the two edits is to be dropped."
+ }
+]

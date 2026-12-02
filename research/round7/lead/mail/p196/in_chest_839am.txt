@@ -1,0 +1,3 @@
+FROM /root/chest_layout_writer, received 8:39 AM MT, Wed Dec 2. As received.
+
+FINAL. Chest, 8:39 AM MT, Dec 2. Two files changed, in one sentence each: the table's count for the chest was 16 rows (7 drawn) from the copy of 8:11 AM MT; it is now 56 rows, 21 drawn, on the 14 pictures of the broken stat, against the final table cac3bced8b26997a65e04da25bf985fe. `chest` RULES.md 793c99b56e251cb361f6d964c7f45a22; close/READING.md 8981b4ccfe8e9b0cde0a75f70fb8b11f. Unchanged: close/row.md 97905a659b2309f7663f5be253e9e43d; close/edits.json ce99f1e5b71bd3ff2de6dc3cc5beeaed. The two known lines did not change (the cure is in my own words). Known items: Chest 2.

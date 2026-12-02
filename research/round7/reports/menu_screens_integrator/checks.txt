@@ -1,0 +1,23 @@
+Checks of /root/menu_screens_integrator on a fresh work copy (origin/main d72b5aec), after apply.py with the lead's answer A20 ran twice. Mon Nov 30 19:52:06 MST 2026
+
+check_feel.py: exit 1 on the work copy; output the same as on the base, byte for byte
+check_text.py: exit 1 on the work copy; output the same as on the base, byte for byte
+check_build.py: exit 0 on the work copy; output the same as on the base, byte for byte
+check_catalogue.py: exit 0 on the work copy; output the same as on the base, byte for byte
+check_weapons.py: exit 0 on the work copy; output the same as on the base, byte for byte
+check_settings.py: exit 0 on the work copy; output the same as on the base, byte for byte
+style_check.py on the two files: exit 0 (its output differs from the base's only in the two lines that count lines and bytes)
+verify_quotes.py on the two files: exit 0; output the same as on the base, byte for byte
+
+check_feel.py fails on the base too: 6 lines `Art file missing on disk and in git`, since the copy holds no pictures. Not from these edits.
+check_text.py fails on the base too: 1 error, GAME-PLAN-text.md line 528 `menu.codex.tab_bestiary` (room 68/13/1), a file that is not mine. Not from these edits.
+check_settings.py was run from the copy's root as
+  GIT_NO_LAZY_FETCH=1 GIT_DIR=/home/user/workspace/tdr/.git/worktrees/tdr_r6 python3 game-plan/model/check_settings.py
+since the copy is no git checkout and the script asks git for the art list. Before and after it printed the same 99 lines:
+39 PASS, 0 FAIL, last line `OVERALL: ALL CHECKS PASSED`.
+balance_model.py was not run (COMMON.md).
+apply.py: 58 edits (32 in SCREENS-menus.md, 626 to 715 lines; 26 in GAME-PLAN-settings.md, 305 to 305 lines); run 1 and run 2 are in run1.txt and run2.txt; a copy with one `old` standing twice gave exit 1 and changed nothing; a copy with one file edited and the other not gave exit 1 and changed nothing.
+numbers_check.py: exit 0; 58 edits, 243 numbers and labels read, 4 left over, each explained (numbers_check.txt, READING.md).
+grep -n "Settings or Main" on the two files after the script: nothing found (grep exit 1).
+check_text.py writes game-plan/model/check_text_output.txt in the copy it runs on (on the base copy too); changes.diff was made before the checks ran and holds my two files only.
+The 19 edits of /root/mark_settings_integrator in GAME-PLAN-settings.md and my 26, applied in both orders on a copy: every `old` stands once and the same file comes out.

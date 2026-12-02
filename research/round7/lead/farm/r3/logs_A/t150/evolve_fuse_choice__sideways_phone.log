@@ -1,0 +1,38 @@
+5 layout file(s) in layouts/evolve_fuse_choice/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  choice_one_evolution_sideways_phone_t150  2556x1179 px  2 controls, 11 texts, 13 checks, 15 notes, 7.81 s
+   NOTE  run mirrored and repeated: element "card Sunderlance": card.frame.gold: an edge run (264 pt across, 108 pt down at this band) is shorter than this use (547 by 293 pt); it is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f4e8ca on their own outline #0c0906: 16.31 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.31 to 1
+   NOTE  contrast not measured: screen: 2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96
+   NOTE  piece drawn larger than its pixels: element "card Sunderlance": floor.iron: drawn 558.8 by 303.3 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  piece drawn larger than its pixels: element "kind badge": badge.gold: drawn 122 by 30 pt; its height is 90 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.25
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: not judged: badge.gold, bar.fill.red, bar.health.track, button.iron, card.frame.gold, panel.crest, seal, seal.star.wax
+PASS  choice_two_changes_sideways_phone_t150  2556x1179 px  3 controls, 14 texts, 16 checks, 15 notes, 7.18 s
+   NOTE  run mirrored and repeated: element "card Sunderlance": card.frame.gold: an edge run (264 pt across, 108 pt down at this band) is shorter than this use (323 by 337 pt); it is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f4e8ca on their own outline #0c0906: 16.31 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.31 to 1
+   NOTE  contrast not measured: screen: 2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96
+   NOTE  piece drawn larger than its pixels: element "card Sunderlance": floor.iron: drawn 334.8 by 347.3 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 5 of its 5 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "kind badge": badge.gold: drawn 122 by 30 pt; its height is 90 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.25; 2 of its 2 draws on this page are over 1
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: not judged: badge.gold, bar.fill.red, bar.health.track, button.iron, card.frame.gold, panel.crest, seal, seal.star.wax
+PASS  choice_one_fusion_sideways_phone_t150  2556x1179 px  2 controls, 12 texts, 13 checks, 15 notes, 7.31 s
+   NOTE  run mirrored and repeated: element "card Unbroken Charge": card.frame.gold: an edge run (264 pt across, 108 pt down at this band) is shorter than this use (547 by 337 pt); it is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f4e8ca on their own outline #0c0906: 16.31 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.31 to 1
+   NOTE  contrast not measured: screen: 2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96
+   NOTE  piece drawn larger than its pixels: element "card Unbroken Charge": floor.iron: drawn 558.8 by 347.3 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  piece drawn larger than its pixels: element "kind badge": badge.gold: drawn 94 by 30 pt; its height is 90 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.25
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: not judged: badge.gold, bar.fill.red, bar.health.track, button.iron, card.frame.gold, panel.crest, seal, seal.star.wax
+PASS  choice_closes_lines_sideways_phone_t150  2556x1179 px  3 controls, 14 texts, 17 checks, 15 notes, 7.4 s
+   NOTE  run mirrored and repeated: element "card Aegis of the Last Keep": card.frame.gold: an edge run (264 pt across, 108 pt down at this band) is shorter than this use (323 by 311 pt); it is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f4e8ca on their own outline #0c0906: 16.31 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.31 to 1
+   NOTE  contrast not measured: screen: 2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96
+   NOTE  piece drawn larger than its pixels: element "card Aegis of the Last Keep": floor.iron: drawn 334.8 by 321.8 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 5 of its 5 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "kind badge": badge.gold: drawn 122 by 30 pt; its height is 90 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.25; 2 of its 2 draws on this page are over 1
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: not judged: badge.gold, bar.fill.red, bar.health.track, button.iron, card.frame.gold, panel.crest, seal, seal.star.wax
+PASS  choice_many_scrolling_sideways_phone_t150  2556x1179 px  4 controls, 16 texts, 19 checks, 15 notes, 7.51 s
+   NOTE  run mirrored and repeated: element "card Sunderlance": card.frame.gold: an edge run (264 pt across, 108 pt down at this band) is shorter than this use (323 by 337 pt); it is mirrored and repeated
+   NOTE  outline read as the ground: health: letters #f4e8ca on their own outline #0c0906: 16.31 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.31 to 1
+   NOTE  contrast not measured: screen: 2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96
+   NOTE  piece drawn larger than its pixels: element "card Sunderlance": floor.iron: drawn 334.8 by 347.3 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 6 of its 6 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "kind badge": badge.gold: drawn 122 by 30 pt; its height is 90 px on this shape (3 px per pt) and the picture has 72 px there: factor 1.25; 3 of its 3 draws on this page are over 1
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: not judged: badge.gold, bar.fill.red, bar.health.track, button.iron, card.frame.gold, panel.crest, seal, seal.star.wax
+PASS: evolve_fuse_choice, 5 picture(s) in out/evolve_fuse_choice/, tool exit 0, 39 s

@@ -1,0 +1,44 @@
+# The reference chat's Mail 14 (2:53:54 PM MT) and the lead's answers of 2:59 PM MT to Mails 13 and 14, with three asks.
+@@AFTER RULING
+STATED by the reference chat in its Mail 12 of 11:01 AM MT
+STATED by the reference chat in its Mail 14 of 2:53:54 PM MT (`research/round7/lead/mail/in/FROM-REF-CHAT-1454-mail14-jr19-idle-helpers.md`): main is still a055147630a98b768f447ab6f5a57633a5f731f1 (MEASURED by the reference chat, 2:47 PM MT); landing 12 (seventeen pictures) is not begun and is next after the scoring of JR19; landing 13 (six pictures) and the final kit report with the K01 to K31 path table follow it.
+Landing 13 brings four long pieces, each as the cut that lands: `bar.boss.dread` take 3, `plate.boss_name` take 2, the credits' flourish rule take 2 and `ribbon.card` take 2; JR19 is their blind reading, not scored at that hour; the reading goes on the four rows and all four land in landing 13 either way.
+Whether anything of the kit landed between landing 10 and that hour, none of the files this row is written from says: UNKNOWN here.
+@@REPLACE RULING
+`frame_t6` loads as a take and is drawn by nothing unless JR16 reads clear
+`frame_t6` loads as a take and is drawn by nothing: by the lead's answer of 2:59 PM MT on JR16, take 5 stays the take the lead's side draws and the mended take 6 lands beside it as a held take (see (21)).
+@@REFUSE
+unless JR16 reads clear
+@@NEWPART RULING
+(21) The lead's answers of Dec 1, 2:59 PM MT, to the reference chat's Mails 13 and 14, and three asks.
+Mail 13, 1. JR16: `card.frame.evolved` take 5 stays the take the lead's side draws; the mended take 6 lands beside it as a held take; both go on Brandon's list of looks and the lead does not pick for him.
+Mail 13, 2. JR17 and JR18 are read; pick 324 stands.
+Mail 13, 3. The javelin's head, v2 against v3: the lead rules by eye when landing 12 puts the two side by side under `research/round6/run-tools/follow-up/recolour-v3/`; the landing mail says where the two full frames lie.
+Mail 13, 4. The sizes (the reference chat's point 7): a piece painted larger than its largest use is no fault; before the reference chat changes a size it lays it against the lead's order of 11:04 AM MT.
+Mail 14, 1. JR19 is read; the lead makes no call; the reading goes on the four rows, and all four land in landing 13.
+Mail 14, 2. The order of work is agreed: the scoring, landing 12, landing 13, the final kit report with the K01 to K31 path table.
+Mail 14, 3. Brandon and the reference chat's wake-up are noted: the lead's final message to Brandon will also say that the wake-up ended at 9:00 AM MT on Dec 1 and that only he can set a new one.
+Mail 14, 4. The reference chat's question (eight of its helpers have no open order, and its working pick is the painted-outline work, Phase 24): three things for the lead's side first, in this order; after them its pick stands.
+Ask 1. Three icons for the Upgrades' rows `REVIVE`, `EXTRA REROLL` and `CHEST REDRAW` (P2C-147 (i)): they are the `three single-purchase icons (winged heart, card, chest)` of the order's icon table (crop `icon.single`, cut from Round 5 `UI37-1_m1`, opened by the lead again at that hour).
+Their names on the lead's side: `icon.stat.revive` (the red heart with gold wings), `icon.stat.reroll` (the card between two turning arrows), `icon.stat.redraw` (the chest with one turning arrow).
+They are painted like the stat icons of landings 9 and 10 (the same outline, light and weight), each blank on a clear ground, and read at their true 36 px on a pale and on a dark ground before they land.
+Reroll and redraw must not be mistaken for one another at 36 px.
+If they are in landing 12 or 13 already, one line with their paths is the answer.
+At that hour the rows wear a lettered disc and the kit's dark arrows in light ink, both listed as stand-ins.
+Ask 2. The parchment panel's corner ornament, larger: the landed `panel.parchment.ornament.corner` is 72 by 54 px; its largest use is 33 pt on the phones, 99 px at three picture px to the pt, so it is drawn at 1.38 times its pixels; asked is the same ornament, the same shape, painted 150 px wide or more.
+Ask 3. One reference picture, final forms in a slot (P2C-166 (d)): no painting, sample or fixture holds an evolved or a fused weapon in a slot (LR102).
+The rules the screens rest on: a final form (an evolved or a fused weapon) has no ranks, shows its own evolved icon, is never offered on a hand, and is never READY; what says final in a slot beyond the icon is not painted anywhere.
+To paint, in the kit's look, at the phone's size: the HUD's two slot rows, the Level up hand's build strip, and one Build row of the Pause, each holding one evolved and one fused weapon beside ranked weapons.
+Two takes that differ only in the mark: take A, where the rank pips stand, one mark of another colour; take B, no pips and the slot's rim in the gold of `card.frame.evolved`.
+Nothing else changes: the slot's size and place, the pips of the ranked weapons, the READY frame on a ranked weapon that is ready.
+Both takes go on Brandon's list of looks and the lead picks neither; until Brandon picks, the lead's side draws the icon with no pips, a stand-in.
+The landing mail says where the pictures lie.
+A fourth ask will follow and is not begun yet: the Land view painted again; P2C-169 (2:55 PM MT) moves the knight behind and above his own seal and lays the ten seals in tiers (the mail says two tiers of five; P2C-169 (e), in LR502, gives the iPad three tiers); the lead mails it with the composed sheet as the guide once he has ruled on that sheet.
+Nothing else on the lead's side waits for the reference chat.
+@@WHY
+For (15), Mail 14: the pictures' counts, the hours and main's commit are the reference chat's own account, not measured by the lead in these files.
+For (21), Mail 13, 4, MEASURED by the lead on the composed layouts: the largest use of `ribbon.red` is 696 by 165 px and of `slot` 186 px; no layout draws a part named `ribbon.card` yet, and the iron badge stands in until it lands.
+For (21), ask 2: the 72 by 54 px are MEASURED by the lead on the file; the 1.38 is STATED by the layout library builder, and is 99 / 72 by the lead's arithmetic.
+For (21), ask 3: what Survivor.io and Vampire Survivors do with a final form is STATED with its sources in the mail and in P2C-166 (d), which LR492 writes whole; this row does not carry it.
+For (21), the fourth ask, MEASURED by the Land view writer: the painted place at seal 4's right gives a seat to 2 levels of 10 on the upright phone.
+The reference chat's Mail 13 is not among the files this row is written from; (21) carries the lead's answers to it and nothing of the mail itself.

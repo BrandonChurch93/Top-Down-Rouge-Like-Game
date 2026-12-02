@@ -1,0 +1,16 @@
+1 layout file(s) in layouts/defeat/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  defeat_lord_ring_ipad_t125  2048x1536 px  3 controls, 42 texts, 15 checks, 12 notes, 5.4 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 1024 by 768 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Defeat panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (742 by 594 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Defeat panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 793 by 630 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "RETRY": button.gold: its plain run is 177 pt long at this height and this use needs 204 pt; the run is mirrored and repeated
+   NOTE  run laid from its cross-section (G22 way 3): element "boss health bar": bar.boss.track: way 3: the run (360 pt) is laid from the row colours of its 1916 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  run mirrored and repeated: element "gold box (box.block: plate.stat at block size, LA15)": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (325 by 252 pt); it is mirrored and repeated
+   NOTE  note of the layout: gold lines list: LABEL AT FOOT: no foot within half of this window's height shows none or all of every label; the foot stands by the line rule (none or half of a line)
+   NOTE  run mirrored and repeated: element "damage box (box.block: plate.stat at block size, LA15)": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (415 by 252 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Damage by weapon": section.pill: its plain run is 241 pt long at this height and this use needs 300 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "total gold coin": icon.coin: drawn 47.64 by 34.5 pt; its height is 69 px on this shape (2 px per pt) and the picture has 42 px there: factor 1.64; 5 of its 5 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "strip GOLD": section.strip.gold: drawn 246 by 60 pt; its height is 120 px on this shape (2 px per pt) and the picture has 108 px there: factor 1.11
+   NOTE  parts not passed: screen: 20 kit parts used, 17 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: bar.boss.track, bar.fill.red, box.block, button.gold, button.iron, icon.coin, icon.skull.large, icon.stat.hourglass, icon.stat.level, panel.crest, pill.dark.riveted, pips.diamond.filled, seal, seal.star.wax, section.pill, section.strip.gold
+PASS: defeat, 1 picture(s) in out/defeat/, tool exit 0, 7 s

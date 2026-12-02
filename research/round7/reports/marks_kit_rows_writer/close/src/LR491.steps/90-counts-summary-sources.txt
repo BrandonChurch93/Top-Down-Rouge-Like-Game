@@ -1,0 +1,64 @@
+# The row's count of parts, its reading rule, the files of the later rulings in the Why, the table row's summary and short Why.
+# A later ruling (P2C-194 was the last): one more step file before this one, and its name here where the summary or the Why must carry it
+# (the count of parts, the line `Of the same list, written whole in other rows`, the summary's line for its part, the short Why).
+@@REPLACE RULING
+Nineteen parts.
+Twenty-seven parts.
+@@REFUSE
+Twenty-six parts.
+Twenty-one parts.
+Twenty-two parts.
+Twenty-four parts.
+Twenty-five parts.
+@@CHANGE RULING
+A ruling that a later one changed is written as it was ruled
+A ruling that a later one changed is written as it was ruled, and the change stands in brackets behind it; from P2C-140 on (Dec 1, 11:30 AM MT) a sentence that a later ruling or answer changed is changed where it stands.
+@@AFTER WHY
+The second corrections list, Dec 1, 2026 (
+Of the same list after P2C-139, written whole in this row: P2C-145, 12:21 PM MT, on the compose tool builder's mails of 12:09 PM MT and 12:12 PM MT, read by the lead, who did not open the proof's picture; P2C-168, 2:32 PM MT, on the library builder's mails of 2:13 and 2:26 PM MT and section 0b of the library's README, `The batch after the switch`, read by the lead, and the lead's note of 1:53 PM MT; P2C-178, 3:38 PM MT, on the report of this row's writer of 3:27 PM MT and its ten points, with the head of main MEASURED by the lead at 3:30 PM MT; P2C-181, 4:28 PM MT, on the reference chat's Mail 15 of 3:50 PM MT and its Mail 18 of 4:17 PM MT and on the 24 landed pictures, opened by the lead.
+Of the same list, laid into this row by their letters: P2C-175, 3:32 PM MT (its first row is LR505), beside the order's line, as its (e) says, on point 1 of the same report, with lines 63 to 65 of `research/round7/reports/layout_library_builder/SWITCH-PARTS.tsv` and the order's line 292 read by the lead; P2C-182, 4:32 PM MT (its first row is LR470, a closed row that takes a note), in (18) at P2C-135 (d), the letter it changes, on the reference chat's three versions of the javelin's head; P2C-186, 5:11 PM MT (its first row is LR511), for its (g) at the end of (17) and its (h) at the end of (18), on two kit files the lead read pixel by pixel and on the six points of this row's writer on the build to P2C-182; P2C-190, 5:58 PM MT (its first row by the map is LR491), whole, as his second mail of 7:21 PM MT decides: its (h), (i) and (j) at the end of (17) and its (k) at the end of (23), the four letters the lead's mail of 5:58 PM MT names as this row's, and the other ten in part (25), on the reference chat's final kit report and its edge scan's result, the commits of landings 2 to 5 in the clone and the live parts list against the composed layouts, opened by the lead.
+Of the same list, written whole in other rows and named here in one sentence each: P2C-140, 11:30 AM MT (LR495); P2C-147, 12:57 PM MT (LR511); P2C-159, 1:43 PM MT (LR502); P2C-161, 2:12 PM MT (LR515); P2C-162, 2:12 PM MT (LR510); P2C-166, 2:32 PM MT (LR492); P2C-169, 2:55 PM MT (LR502); P2C-170, 3:00 PM MT (LR515); P2C-179, 4:16 PM MT (LR498); P2C-180, 4:26 PM MT (LR502); P2C-183, 4:45 PM MT (LR504), in two sentences, its (f) in (20) and its (e) in (16), as P2C-188 (e), 5:23 PM MT (LR511), has this row carry them; P2C-192, 6:26 PM MT (LR517), in three sentences, its (k) in (15), its (e) in (16) and its (f) in (25); P2C-193, 11:44 PM MT (LR511), in nine sentences, its (b) and (c) in (15), its (v), (bk), (bf) and (bj) in (17) and its (u), (bg) and (bh) in (26); and, of Dec 2, P2C-194, 9:36 AM MT (LR511, where it stands whole as part (18)), in eleven sentences on its (f) and (g): on (f) (1) and on (f) (10) and (11) in (15), on (f) (2) to (6), (7) and (8), (9) and (15) to (20) in (17), and on (f) (12) to (14) and on (g) (1), (2), (3) to (9) and (18) to (24) in (26).
+@@AFTER WHY
+The lead's mails to the reference chat of Dec 1, 2026:
+The lead's later mail to the reference chat: `research/round7/lead/mail/TO-REF-CHAT-1459-mail13-14-answers-three-asks.md` (Dec 1, 2026, 2:59 PM MT), answering the reference chat's Mail 13 and its Mail 14 (`research/round7/lead/mail/in/FROM-REF-CHAT-1454-mail14-jr19-idle-helpers.md`, 2:53:54 PM MT).
+The lead's mail that corrects it: `research/round7/lead/mail/TO-REF-CHAT-335-ask1-withdrawn-two-corrections.md` (Dec 1, 2026, 3:35 PM MT): Ask 1 withdrawn, Ask 2 and Ask 3 standing, the pointer to the sizes and the tiers corrected.
+The lead's mails after it: `research/round7/lead/mail/TO-REF-CHAT-mail15-answer.md` (Dec 1, 2026, 3:53 PM MT), answering the reference chat's Mail 15, and `research/round7/lead/mail/TO-REF-CHAT-mail18-answer-asks-4-5.md` (Dec 1, 2026, 4:33 PM MT), answering its Mail 18 and carrying the fourth and the fifth ask.
+The lead's Mails 22, 23 and 24 to the reference chat (Dec 1, 2026, 8:00 PM MT, 8:24 PM MT and 11:01 PM MT) and the mails they answer are named in the line for (26), below.
+The lead's Mails 25 to 31 to the reference chat (Dec 2, 2026, 12:52 AM MT to 7:31 AM MT) and the mails they answer are named in the line for (27), below.
+@@WHOLE SUMMARY
+Twenty-seven parts.
+(1) The order: painted blank, judged on the composed screens.
+(2) 14 entries of priority 1, 13 of priority 2, 35 rows and 27 rows of icons; three icons landed and worn (P2C-175).
+(3), (4), (5) The lead's additions, points 0 to 13.
+(6) The comparer's third list and P2C-41.
+(7) The mount's name plate (P2C-53).
+(8) The boss's pieces and the HUD's set (P2C-63).
+(9) Answers of 4:56 AM MT.
+(10) A landed piece is switched in by hand (P2C-77).
+(11) What binds a repeat is what is seen (P2C-96).
+(12) Answers of 8:15 AM MT, 8:46 AM MT and 8:47 AM MT.
+(13) The plinth at 0.24 (P2C-122 (g)); answers of 9:37 AM MT.
+(14) Answers of 1:21 AM MT and 1:38 AM MT: the cut.
+(15) Landings 1 to 6, 9, 10 and 12 to 26; kit loads 2 and 3; the final kit report.
+(16) Held: fifteen entries, the switch's names, the stat icons, the dash ahead.
+(17) Stand-ins: `research/round7/compose/STAND-INS.md`; after load 3; the key's line; P2C-190 (h) to (j).
+(18) The open points (P2C-135); the javelin's head: version 2 (P2C-182).
+(19) The last points (P2C-139).
+(20) The library's eighteenth stamp (P2C-168).
+(21) Answers of 2:59 PM MT, corrected 3:35 PM MT.
+(22) The writer's ten points (P2C-178).
+(23) The kit after landings 12 and 13 (P2C-181); P2C-190 (k).
+(24) Answers of 3:53 PM MT and 4:33 PM MT; asks 4 and 5.
+(25) The rest of P2C-190.
+(26) Mails 22 to 24: K17, the seam rules, `panel.gold`, the K record.
+(27) Mails 25 to 31: the lays, the K records, round 4.
+Whole in game-plan/rulings/LR491.md.
+@@WHOLE WHYSUM
+STATED by Project Planner in the order to paint the kit pieces again, Nov 30, 2026, 10:36 PM MT (`research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md`, whole), on the kit's pieces set beside the paintings they follow.
+Also STATED by Project Planner in `research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` (Nov 30, 2026, 11:55 PM MT, to Dec 1, 4:15 AM MT); in P2C-41, P2C-53 (3:42 AM MT), P2C-63 (4:15 AM MT), P2C-77 (5:26 AM MT), P2C-96 (6:56 AM MT), P2C-122 (g) (9:40 AM MT), P2C-130 (10:20 AM MT), P2C-131 (10:40 AM MT), P2C-135 (10:55 AM MT), P2C-138 (11:03 AM MT), P2C-139 (11:10 AM MT), P2C-145 (12:21 PM MT), P2C-168 (2:32 PM MT), P2C-175 (3:32 PM MT), P2C-178 (3:38 PM MT), P2C-181 (4:28 PM MT), P2C-182 (4:32 PM MT), P2C-186 (g) and (h) (5:11 PM MT) and P2C-190 (5:58 PM MT) of `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, Dec 1, 2026; in the lead's mails to the reference chat from Nov 30, 11:57 PM MT, to Dec 2, 7:31 AM MT; and, for the kit load 2 and the final kit report, in his mails to this row's writer of Dec 1, 5:33 PM MT and 5:44 PM MT; for load 3, in his mails of 7:31 PM MT and 7:49 PM MT.
+One sentence each stands in the row on P2C-140 (LR495), P2C-147 (LR511), P2C-159 (LR502), P2C-161 (LR515), P2C-162 (LR510), P2C-166 (LR492), P2C-169 (LR502), P2C-170 (LR515), P2C-179 (LR498), P2C-180 (LR502) and P2C-188 (LR511), two sentences on P2C-183 (LR504), three on P2C-192 (LR517), nine on P2C-193 (LR511) and eleven on P2C-194 (LR511; Dec 2, 9:36 AM MT), which those rows write whole.
+The comparer's list is `research/round7/lead/kit-redraw/THIRD-LIST.md` (Dec 1, 2:28 AM MT).
+Brandon's words behind the order: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like."
+Vampire Survivors and Survivor.io: UNKNOWN, not looked for.
+PROPOSAL of Project Planner.
+Whole in game-plan/rulings/LR491.md.

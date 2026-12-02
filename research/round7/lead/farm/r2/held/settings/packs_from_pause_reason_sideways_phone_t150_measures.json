@@ -1,0 +1,2372 @@
+{
+ "layout": "packs_from_pause_reason_sideways_phone_t150",
+ "file": "layouts/settings/packs_from_pause_reason_sideways_phone.json",
+ "screen": "Settings, packs_from_pause_reason",
+ "screen_id": "settings",
+ "shape": "sideways_phone",
+ "pt": [
+  852,
+  393
+ ],
+ "px": [
+  2556,
+  1179
+ ],
+ "px_per_pt": 3,
+ "text_scale": 1.5,
+ "design_box": [
+  59,
+  12,
+  793,
+  369
+ ],
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    2556,
+    1179
+   ],
+   "asked": [
+    2556,
+    1179
+   ],
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Sound",
+   "measured": "left 5.2, right 6.1 (content 46.4 wide; 57.7 between the ends' art, which stops 17.1 and 16.2 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Display",
+   "measured": "left 5.3, right 6.1 (content 55.8 wide; 67.2 between the ends' art, which stops 17.1 and 16.2 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Danger Marks",
+   "measured": "left 5.4, right 6.2 (content 104.6 wide; 116.2 between the ends' art, which stops 17.1 and 16.2 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Controls",
+   "measured": "left 5.4, right 6.2 (content 63.6 wide; 75.2 between the ends' art, which stops 17.1 and 16.2 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Gameplay",
+   "measured": "left 5.2, right 6.1 (content 73.9 wide; 85.2 between the ends' art, which stops 17.1 and 16.2 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "tab word clear of its rivets, pt",
+   "element": "tab Save",
+   "measured": "left 11.2, right 10.1 (content 33.1 wide; 54.4 between the ends' art, which stops 16.2 and 17.3 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): the word stands between the rivets of the tab's ends (P2C-135 (a))",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "EXPORT SAVE CODE",
+   "measured": "left 25.4, right 25.4 (content 232.5 wide; 283.3 between the ends' art, which stops 20.3 and 20.3 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "IMPORT SAVE CODE",
+   "measured": "left 38.5, right 38.5 (content 233.1 wide; 310.1 between the ends' art, which stops 6.9 and 6.9 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "DELETE SAVE",
+   "measured": "left 76.6, right 76.6 (content 157.0 wide; 310.1 between the ends' art, which stops 6.9 and 6.9 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "RESTORE PURCHASES",
+   "measured": "left 25.7, right 25.7 (content 258.8 wide; 310.1 between the ends' art, which stops 6.9 and 6.9 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "button content clear of its rivets, pt",
+   "element": "CREDITS",
+   "measured": "left 90.0, right 90.0 (content 103.3 wide; 283.3 between the ends' art, which stops 20.3 and 20.3 in)",
+   "asked": ">= 0.33 each side (1 px of the picture): nothing touches or lies over the art of the plate's ends",
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "tab Sound",
+   "measured": "15 pt, capitals 10.14 pt (Vollkorn-wght.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "tab Gameplay",
+   "measured": "5.36 to 1",
+   "asked": ">= 4.5 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 59 to 793, y 12 to 369 pt; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Back",
+   "measured": "48.00 x 48.00",
+   "asked": "iconbox: wide 48 or more, high 48 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Sound",
+   "measured": "91.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Display",
+   "measured": "101.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Danger Marks",
+   "measured": "149.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Controls",
+   "measured": "109.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Gameplay",
+   "measured": "118.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab Save",
+   "measured": "88.00 x 52.00",
+   "asked": "tab: high 52 or more, wide 88 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "EXPORT SAVE CODE",
+   "measured": "324.00 x 51.67",
+   "asked": "secondary: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "IMPORT SAVE CODE",
+   "measured": "324.00 x 52.00",
+   "asked": "secondary: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "DELETE SAVE",
+   "measured": "324.00 x 52.00",
+   "asked": "secondary: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "RESTORE PURCHASES",
+   "measured": "324.00 x 52.00",
+   "asked": "secondary: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "CREDITS",
+   "measured": "324.00 x 51.67",
+   "asked": "secondary: high 52 or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Back",
+   "measured": "48.00 x 48.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Sound",
+   "measured": "91.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Display",
+   "measured": "100.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Danger Marks",
+   "measured": "149.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Controls",
+   "measured": "108.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Gameplay",
+   "measured": "118.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab Save",
+   "measured": "88.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "EXPORT SAVE CODE",
+   "measured": "324.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "IMPORT SAVE CODE",
+   "measured": "324.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "DELETE SAVE",
+   "measured": "324.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "RESTORE PURCHASES",
+   "measured": "324.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": 8,
+   "asked": ">= 8",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Sound",
+   "measured": "left 22.3, right 22.3 pt (plate 91 wide, label 46.4)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Display",
+   "measured": "left 22.3, right 22.3 pt (plate 100.5 wide, label 55.8)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Danger Marks",
+   "measured": "left 22.5, right 22.5 pt (plate 149.5 wide, label 104.6)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Controls",
+   "measured": "left 22.4, right 22.4 pt (plate 108.5 wide, label 63.6)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Gameplay",
+   "measured": "left 22.3, right 22.3 pt (plate 118.5 wide, label 73.9)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label stands clear of its plate ends",
+   "element": "tab Save",
+   "measured": "left 27.4, right 27.5 pt (plate 88 wide, label 33.1)",
+   "asked": ">= 8 each side (G2R-13 point 17)",
+   "ok": true
+  },
+  {
+   "check": "tab label size in one row",
+   "element": "tab Sound / tab Display / tab Danger Marks / tab Controls / tab Gameplay / tab Save",
+   "measured": "15, 15, 15, 15, 15, 15 pt",
+   "asked": "one size for the whole row, 15 or more (G2R-13 points 14 and 17)",
+   "ok": true
+  },
+  {
+   "check": "tab widths in one row",
+   "element": "tab Sound / tab Display / tab Danger Marks / tab Controls / tab Gameplay / tab Save",
+   "measured": "by content: 91, 100.5, 149.5, 108.5, 118.5, 88; labels 46.4, 55.8, 104.6, 63.6, 73.9, 33.1; beside each label 22.3, 22.3, 22.5, 22.4, 22.3, 27.4",
+   "asked": "each tab its label plus the same padding (within 1), none under 88 (RULINGS-3 F2)",
+   "ok": true
+  },
+  {
+   "check": "tab row fills its box",
+   "element": "tab Sound / tab Display / tab Danger Marks / tab Controls / tab Gameplay / tab Save",
+   "measured": "0.0 left and 0.0 right of the row inside its group \"tabs\" (696 wide)",
+   "asked": "the row fills its box (RULINGS-3 F2)",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile -1 -1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 0 -1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 1 -1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile -1 0\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 0 0\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 1 0\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile -1 1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 0 1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "LOOK: picture drawn above its own pixels",
+   "element": "element \"field tile 1 1\"",
+   "text": "field_upright_phone.jpg is 1179 by 2556 px; the piece of it shown (1179 by 800 px) is drawn 1182 by 802 px, 1.00 times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Settings panel\"",
+   "text": "panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (662 by 283 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "note of the layout",
+   "element": "Settings panel head crest",
+   "text": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+  },
+  {
+   "note": "note of the layout",
+   "element": "tab Sound",
+   "text": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 22.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"Save status 1\"",
+   "text": "plate.row: an edge run (198 pt across, 30 pt down at this band) is shorter than this use (652 by 23 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"tip over restore words\"",
+   "text": "tooltip: an edge run (134 pt across, 45 pt down at this band) is shorter than this use (311 by 55 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "floating piece over the word of a control",
+   "element": "tip over restore words",
+   "text": "\"tip over restore words\" (tooltip) lies over 100% of the word \"IMPORT SAVE CODE\" of the control \"IMPORT SAVE CODE\", which it does not stand in (the word x 469.5 to 702.5, y 194.1 to 209.9); the covered letters are left out of the contrast read (P2C-147 (c))"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "Save status 1 value",
+   "text": "covered by \"tip over restore words\", drawn later"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "Save status line 1",
+   "text": "covered by \"tip over restore words\", drawn later"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "Save status line 2",
+   "text": "covered by \"tip over restore words\", drawn later"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "IMPORT SAVE CODE",
+   "text": "covered by \"tip over restore words\", drawn later"
+  },
+  {
+   "note": "contrast not measured",
+   "element": "screen",
+   "text": "2 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96"
+  },
+  {
+   "note": "control cut by a clip",
+   "element": "CREDITS",
+   "text": "23% of it is cut off by its list; it is measured whole and its touch rectangle is the part in view"
+  },
+  {
+   "note": "drawn over a control",
+   "element": "IMPORT SAVE CODE",
+   "text": "\"tip over restore words\", drawn later, covers 100% of it"
+  },
+  {
+   "note": "tab row at a smaller label size",
+   "element": "tab Sound / tab Display / tab Danger Marks / tab Controls / tab Gameplay / tab Save",
+   "text": "every label of this row is 15 pt, not 18 (G2R-13 point 17: step 1 of the ladder 18, 15.3)"
+  },
+  {
+   "note": "piece drawn larger than its pixels",
+   "element": "element \"Settings panel\"",
+   "text": "floor.iron: drawn 713 by 319 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50"
+  },
+  {
+   "note": "parts not passed",
+   "element": "screen",
+   "text": "14 kit parts used, 13 not passed: fault: button.disabled (cap join: read by eye, not by dE; the cut the readers read: Source cut only. No 970\u00d790 use of take 3; no way 2 lay. No approval implied. (knight_builder_a, CUT FACTS.json, sha256 f56ff6e25a9238b5); cut 2083 x 210 px from raw box [45, 257, 2128, 467], caps 44/44 px; it serves 1566 x 156 and 1002 x 102 px (root, PAB-REDRAW-18 point 2a); the way of each lay, from CUT FACTS: at 1002 x 102 px (JR11-007), \"One contiguous native crop. Original caps. Native start chosen for the lowest worst mismatch between both joins.\", native x 57.0 to 2033.5, caps 21/21 px at the lay, worst CIE76 dE 15.59 at the joins (the cutter: \"Numeric crop selection only; visual join not judged by this measure.\"); at 1566 x 156 px (JR11-032, use 522 x 52 pt), \"Pick 221: widen whole native plate in one resample at fixed height; no cut, repeat, or made run.\", scale x 0.7518, y 0.7429; read blind in JR11 at both: JR11-007 1002 x 102 px (One contiguous native crop. Original caps. Native start chosen for the lowest worst mismatch between both joins.): join does not show, rivet or blotch does not show; JR11-032 1566 x 156 px (Pick 221: widen whole native plate in one resample at fixed height; no cut, repeat, or made run.): join does not show, rivet or blotch does not show (r6/kit/redraw/ledger_in/JR11-cards-sizes.tsv, sha256 0efe8e34f7e97abb, and JR11-words-to-measure.tsv, sha256 14b548bc67fb1817; JR11 scored 8:21:28 AM MT, STATED by root; every seat 8 of 8 on the controls of both questions, STATED by root; clear is a reading at the sizes on the cards, not a pass); it lands on \"Where JR11 reads take 3 clear at both sizes it lands\" (STATED Project Planner proposal, 8:15 AM MT (r6/pp/in/mail_pp_dec1_0815AM_answers_H1toH4.txt, sha256 6e6e47790f2cca68)); the 970 x 90 px use keeps take 2's route: R3.3 take 2, laid by G22 way 3 from its row medians, original caps 75/75 px, no added field or mirror, read blind clear in JR10 (JR10-022 970 x 90 px: join does not show, rivet or blotch does not show; r6/kit/redraw/ledger_in/JR10-cards-sizes.tsv); its cut basename in the cutter's held files is button.disabled.webp (WEBP sha256 4dc9156c69622ebb); take 2 is not in landings 1 to 4 by their facts files (MEASURED by painter_ab) and is not in landing 5, so for 970 x 90 px the build has no landed piece of this entry (root, PAB-REDRAW-18 point 2a; JR11 rule 3b; CUT FACTS short_use: \"UNKNOWN from the held source files; root can verify. Keep the existing take 2 route and give take 3 a distinct filename.\"); measured faults the cutter holds on this take: native rim probe T 23, B 25, L 25, R 25 px against the limit of 19 px; end rails 8.18 (L) and 8.73 (R) CIE76 dE along their own length, \"Along each end rail, compare cut y[84,126) with y[126,168). The 3.0 dE rail gate was exceeded at both ends.\"; held native faults at the 1566 x 156 lay: T3, T4 (MEASURED by knight_builder_a, CUT FACTS.json); a band reading goes on the row as a measured fault (root's working pick 253; Project Planner, 8:15 AM MT: \"253 yes\"), and the cutter's CUT FACTS mark these as faults (held native faults, the rail gate exceeded): fault; mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F046), 1,833 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 d5101fbbc0cd0385d4cd19aa501530818e735eafaba40ba97985cce715983708, 444,466 B, md5 bf7356062fabe2ef7ace0c52f36cf903; the mended file md5 622378f596c0d7da72109c9238d34027; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.), panel.frame (The joins failed the phone-size test.), plate.row (cap join: read by eye, not by dE; plate.row.normal, R1.12n take 3 laid by way 3 (rails from their own guarded medians on all four sides, whole corners, the same whole painted face resampled between the rails), cut 2040 x 478 px (raw sha256 8b4a33cb5fbbdd43; guards L/T/R/B 111/101/111/101 px) (MEASURED by knight_builder_a, r6/kit/redraw/cut_only/plate.row.normal R1.12n_t3 way 3 cut only.tar (sha256 8bf0dae0381768fb), CUT FACTS.json (sha256 6e6f5dac8ec63d63), extracted to out/pab53/land_r3/from_cut_only/R1.12n_t3_way3); JR14 (a reading, not a pass): JR14-011 1824 x 95 px: join does not show, rivet or blotch does not show; JR14-012 862 x 436 px: join does not show, rivet or blotch does not show; JR14-017 2202 x 183 px: join does not show, rivet or blotch does not show; JR14-018 1952 x 138 px: join does not show, rivet or blotch does not show; JR14-019 1047 x 858 px: join does not show, rivet or blotch does not show; the readers' free words: \"Thin gold-edged panel; small rivets in the four corners\"; \"small corner rivets only\"; \"Large gold-edged panel, corner rivets; faint even vertical grain on face\"; \"corner rivets only; faint vertical streaks over the dark face\"; \"Long gold-edged panel; rivets near four corners; faint even grain\"; \"corner rivets only; brown band inside bottom rail\"; \"Long gold-edged panel; rivets near four corners\"; \"corner rivets only\"; \"Big gold-edged panel; one rivet in each corner; faint even grain\"; \"corner rivets only; faint vertical streaks over the dark face\" (r6/kit/redraw/ledger_in/JR14-cards-sizes.tsv, sha256 3b604479f1e4ee96, JR14-RESULT-states.tsv, sha256 067baf82e85980bb, and JR14-words-to-measure.tsv, sha256 e03e72e866eb8004; JR14 scored (STATED by root, PAB-REDRAW-21)); clear at all five uses (1047 x 858, 2202 x 183, 1952 x 138, 862 x 436, 1824 x 95 px); it stands there (root, PAB-REDRAW-21); T3 is held by Project Planner's measure, his words \"Take 3's 13 px at 9 a pt (1.44 pt) holds T3, and its core of 6 to 8 px (0.67 to 0.89 pt) is the painted core.\" (STATED by root, PAB-REDRAW-21); the band, from the first alpha 128 pixel through the darkest inner seam: 13 px at the top (0.02720 H) and 12 px at the bottom (0.02510 H) of the 478 px cut (MEASURED by knight_builder_a, CUT FACTS library_band); the T4 readings of the rails as painted, steel-bronze at a 36 px window T/B/L/R 11.41/9.07/8.01/6.33 dE, and its T4 thirds T/B/L/R 1.35/0.16/7.82/2.42 dE, against the 3.0 gate (MEASURED by knight_builder_a, CUT FACTS six_tests_prior_to_T3_ruling; r6/kit/redraw/ledger_in/R1.12n_t3 six checks MEASURED by the cutter.json, sha256 dcb950b0fad7d529); the rails are laid from their own medians, not kept as painted; a second, dimmer line remains visible (a fact; the cutter's words: \"JR14 clear, all five sizes. T3 holds per Planner: nominal full line and bevel 13 px (~1.44 pt at 9 px/pt); bright painted core 6\u20138 px. Cutter alpha128 edge through inner seam: see separate top and bottom measures. A second dimmer line remains visible. Original guarded steel-bronze T/B/L/R local dE 11.41/9.07/8.01/6.33; JR14 rails are laid from their own medians, not kept as painted. Original corners held; fourth call not spent.\"); the one-line 52 px row on the computer (Project Planner's ruling P2C-121, STATED by root): UNKNOWN until loaded; the fourth call is not made (root, PAB-REDRAW-21); by the ledger's rule from the cutter's tests, not the reading: fault (the cutter's T4 names the rails as painted over the 3.0 gate, the left third at 7.82 dE); the row redraw/plate.row.row.png (R1.12 take 3) is not changed here; the faces keep a weak upright grain: column L* within -0.01 to +0.13 (per use, smoothed p05 to p95: 1047 x 858 px -0.003 to +0.123, 2202 x 183 px -0.007 to +0.107, 862 x 436 px -0.010 to +0.123) (MEASURED by knight_builder_a); the readers' \"brown band\" at 2202 x 183 px is the bottom rail's own median rows, y 174 to 178, flat along the run (MEASURED by knight_builder_a, STATED by root, PAB-REDRAW-22; r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5); a measure, not a bin; Project Planner's correction of his \"8 px or less\": \"ten ranks hold at once only where the band is 5 px or less on the computer's row; the painted line is 2.1 px (MEASURED by the Upgrades writer). Your 1.4 px at a 52 px row is inside it.\" (STATED Project Planner proposal, 10:41 AM MT (r6/pp/in/mail_pp_dec1_1041.txt)); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 3 line positions read as the key's line (F085, F086, F084), 326 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 d5c35eb609ea7d7985f164027c014563080648ce1220c3b9a79b2c8dca6668bb, 448,402 B, md5 a09b432a9fc84118c89061b186338cd0; the mended file md5 efbc387ddf4cd70cab44dcb3c8ba33ae; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.), tooltip.pointer (The pointer outline tripped the letter check.); not judged: button.iconbox, button.iron, icon.back, panel.crest, seal, seal.star.wax, tab.selected, tab.unselected, tooltip"
+  }
+ ],
+ "proposals": [
+  "Opened from Pause on the sideways phone nothing of the HUD is drawn, as under Pause there (P2C-52 (b)); the other shapes lay the whole HUD under the dim (P2C-62 (e)). Why: the panel takes the design box whole, so only slivers of the HUD would show at its edge, and Pause, which opened it, shows none.",
+  "On the sideways phone the air between the Save status block and the first pair of buttons is half the small padding (4 pt), not the common gap (8). Why: with the common gap the group is 182 pt in a window of 178 at Text size 100% and the list scrolls 4 pt; the two pairs keep the common gap between them.",
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "controls": [
+  {
+   "id": "2.0",
+   "name": "Back",
+   "role": "iconbox",
+   "box": [
+    78,
+    48,
+    48,
+    48
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    48.0,
+    48.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "wide 48 or more, high 48 or more",
+   "touch": [
+    [
+     78,
+     48,
+     48,
+     48
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.0",
+   "name": "tab Sound",
+   "role": "tab",
+   "box": [
+    78,
+    104,
+    91,
+    52
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    91.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     78,
+     104,
+     91,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.1",
+   "name": "tab Display",
+   "role": "tab",
+   "box": [
+    177,
+    104,
+    100.5,
+    52
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    101.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     177,
+     104,
+     100.5,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.2",
+   "name": "tab Danger Marks",
+   "role": "tab",
+   "box": [
+    285.5,
+    104,
+    149.5,
+    52
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    149.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     285.5,
+     104,
+     149.5,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.3",
+   "name": "tab Controls",
+   "role": "tab",
+   "box": [
+    443,
+    104,
+    108.5,
+    52
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    109.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     443,
+     104,
+     108.5,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.4",
+   "name": "tab Gameplay",
+   "role": "tab",
+   "box": [
+    559.5,
+    104,
+    118.5,
+    52
+   ],
+   "states": [
+    "unselected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    118.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     559.5,
+     104,
+     118.5,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "3.5",
+   "name": "tab Save",
+   "role": "tab",
+   "box": [
+    686,
+    104,
+    88,
+    52
+   ],
+   "states": [
+    "selected"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    88.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more, wide 88 or more",
+   "touch": [
+    [
+     686,
+     104,
+     88,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5.1",
+   "name": "EXPORT SAVE CODE",
+   "role": "secondary",
+   "box": [
+    92,
+    176,
+    324,
+    52
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    324.0,
+    51.67
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     92,
+     176,
+     324,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5.2",
+   "name": "IMPORT SAVE CODE",
+   "role": "secondary",
+   "box": [
+    424,
+    176,
+    324,
+    52
+   ],
+   "states": [
+    "disabled"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    324.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     424,
+     176,
+     324,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5.3",
+   "name": "DELETE SAVE",
+   "role": "secondary",
+   "box": [
+    92,
+    236,
+    324,
+    52
+   ],
+   "states": [
+    "disabled"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    324.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     92,
+     236,
+     324,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5.4",
+   "name": "RESTORE PURCHASES",
+   "role": "secondary",
+   "box": [
+    424,
+    236,
+    324,
+    52
+   ],
+   "states": [
+    "disabled"
+   ],
+   "cut": 0.0,
+   "drawn": [
+    324.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     424,
+     236,
+     324,
+     52
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "5.5",
+   "name": "CREDITS",
+   "role": "secondary",
+   "box": [
+    92,
+    296,
+    324,
+    52
+   ],
+   "states": [],
+   "cut": 0.23,
+   "drawn": [
+    324.0,
+    51.67
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 52 or more",
+   "touch": [
+    [
+     92,
+     296,
+     324,
+     40
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "Back",
+   "control": "2.0",
+   "rect": [
+    78,
+    48,
+    48,
+    48
+   ],
+   "cut": false,
+   "plate": [
+    78,
+    48,
+    48,
+    48
+   ],
+   "nearest": [
+    "tab Sound",
+    8
+   ]
+  },
+  {
+   "name": "tab Sound",
+   "control": "3.0",
+   "rect": [
+    78,
+    104,
+    91,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    78,
+    104,
+    91,
+    52
+   ],
+   "nearest": [
+    "Back",
+    8
+   ]
+  },
+  {
+   "name": "tab Display",
+   "control": "3.1",
+   "rect": [
+    177,
+    104,
+    100.5,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    177,
+    104,
+    100.5,
+    52
+   ],
+   "nearest": [
+    "tab Sound",
+    8
+   ]
+  },
+  {
+   "name": "tab Danger Marks",
+   "control": "3.2",
+   "rect": [
+    285.5,
+    104,
+    149.5,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    285.5,
+    104,
+    149.5,
+    52
+   ],
+   "nearest": [
+    "tab Display",
+    8.0
+   ]
+  },
+  {
+   "name": "tab Controls",
+   "control": "3.3",
+   "rect": [
+    443,
+    104,
+    108.5,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    443,
+    104,
+    108.5,
+    52
+   ],
+   "nearest": [
+    "tab Danger Marks",
+    8.0
+   ]
+  },
+  {
+   "name": "tab Gameplay",
+   "control": "3.4",
+   "rect": [
+    559.5,
+    104,
+    118.5,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    559.5,
+    104,
+    118.5,
+    52
+   ],
+   "nearest": [
+    "tab Controls",
+    8.0
+   ]
+  },
+  {
+   "name": "tab Save",
+   "control": "3.5",
+   "rect": [
+    686,
+    104,
+    88,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    686,
+    104,
+    88,
+    52
+   ],
+   "nearest": [
+    "tab Gameplay",
+    8.0
+   ]
+  },
+  {
+   "name": "EXPORT SAVE CODE",
+   "control": "5.1",
+   "rect": [
+    92,
+    176,
+    324,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    92,
+    176,
+    324,
+    52
+   ],
+   "nearest": [
+    "IMPORT SAVE CODE",
+    8
+   ]
+  },
+  {
+   "name": "IMPORT SAVE CODE",
+   "control": "5.2",
+   "rect": [
+    424,
+    176,
+    324,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    424,
+    176,
+    324,
+    52
+   ],
+   "nearest": [
+    "EXPORT SAVE CODE",
+    8
+   ]
+  },
+  {
+   "name": "DELETE SAVE",
+   "control": "5.3",
+   "rect": [
+    92,
+    236,
+    324,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    92,
+    236,
+    324,
+    52
+   ],
+   "nearest": [
+    "EXPORT SAVE CODE",
+    8
+   ]
+  },
+  {
+   "name": "RESTORE PURCHASES",
+   "control": "5.4",
+   "rect": [
+    424,
+    236,
+    324,
+    52
+   ],
+   "cut": false,
+   "plate": [
+    424,
+    236,
+    324,
+    52
+   ],
+   "nearest": [
+    "EXPORT SAVE CODE",
+    8
+   ]
+  },
+  {
+   "name": "CREDITS",
+   "control": "5.5",
+   "rect": [
+    92,
+    296,
+    324,
+    40
+   ],
+   "cut": true,
+   "plate": [
+    92,
+    296,
+    324,
+    40
+   ],
+   "nearest": [
+    "DELETE SAVE",
+    8
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "0.30",
+   "name": "damage number 164",
+   "text": "164",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 16,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.82,
+   "cap_px": 32.4,
+   "box": [
+    451.297,
+    61.906,
+    26.406,
+    19.188
+   ],
+   "room_w": 31,
+   "width": 26.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    451.297,
+    61.906,
+    26.406,
+    19.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    451.297,
+    477.703
+   ],
+   "group": [
+    451.297,
+    477.703
+   ]
+  },
+  {
+   "id": "0.32",
+   "name": "damage number 96",
+   "text": "96",
+   "key": null,
+   "free": true,
+   "style": "number_gold",
+   "pt": 16,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.82,
+   "cap_px": 32.4,
+   "box": [
+    555.188,
+    128.906,
+    17.609,
+    19.188
+   ],
+   "room_w": 22,
+   "width": 17.61,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "under the dim layer",
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    555.188,
+    128.906,
+    17.609,
+    19.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    555.188,
+    572.797
+   ],
+   "group": [
+    555.188,
+    572.797
+   ]
+  },
+  {
+   "id": "2.2",
+   "name": "Settings panel head word",
+   "text": "SETTINGS",
+   "key": "menu.settings.title",
+   "free": false,
+   "style": "title",
+   "pt": 32,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 21.63,
+   "cap_px": 64.9,
+   "box": [
+    347.563,
+    53.5,
+    156.859,
+    32
+   ],
+   "room_w": 159,
+   "width": 156.86,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 10.14,
+    "worst": 9.49,
+    "face": "#fbc241",
+    "ground": "#221e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    347.563,
+    53.5,
+    156.859,
+    32
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    347.563,
+    504.422
+   ],
+   "group": [
+    347.563,
+    504.422
+   ]
+  },
+  {
+   "id": "3.0",
+   "name": "tab Sound",
+   "text": "Sound",
+   "key": "menu.settings.group_sound",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    100.297,
+    121,
+    46.391,
+    18
+   ],
+   "room_w": 56,
+   "width": 46.39,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Sound",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.47,
+    "worst": 5.4,
+    "face": "#b9b3a6",
+    "ground": "#42382e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    100.297,
+    121,
+    46.391,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    100.297,
+    146.688
+   ],
+   "group": [
+    100.297,
+    146.688
+   ]
+  },
+  {
+   "id": "3.1",
+   "name": "tab Display",
+   "text": "Display",
+   "key": "menu.settings.group_display",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    199.328,
+    121,
+    55.844,
+    18
+   ],
+   "room_w": 65.5,
+   "width": 55.84,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Display",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.42,
+    "worst": 5.36,
+    "face": "#b8b2a6",
+    "ground": "#42382e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    199.328,
+    121,
+    55.844,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    199.328,
+    255.172
+   ],
+   "group": [
+    199.328,
+    255.172
+   ]
+  },
+  {
+   "id": "3.2",
+   "name": "tab Danger Marks",
+   "text": "Danger Marks",
+   "key": "menu.settings.group_danger",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    307.969,
+    121,
+    104.563,
+    18
+   ],
+   "room_w": 114.5,
+   "width": 104.56,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Danger Marks",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.42,
+    "worst": 5.34,
+    "face": "#b8b2a6",
+    "ground": "#42382e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    307.969,
+    121,
+    104.563,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    307.969,
+    412.531
+   ],
+   "group": [
+    307.969,
+    412.531
+   ]
+  },
+  {
+   "id": "3.3",
+   "name": "tab Controls",
+   "text": "Controls",
+   "key": "menu.settings.group_controls",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    465.438,
+    121,
+    63.625,
+    18
+   ],
+   "room_w": 73.5,
+   "width": 63.62,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Controls",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.48,
+    "worst": 5.42,
+    "face": "#b9b3a6",
+    "ground": "#42382e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    465.438,
+    121,
+    63.625,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    465.438,
+    529.063
+   ],
+   "group": [
+    465.438,
+    529.063
+   ]
+  },
+  {
+   "id": "3.4",
+   "name": "tab Gameplay",
+   "text": "Gameplay",
+   "key": "menu.settings.group_gameplay",
+   "free": false,
+   "style": "tab_unselected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    581.797,
+    121,
+    73.891,
+    18
+   ],
+   "room_w": 83.5,
+   "width": 73.89,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Gameplay",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 5.36,
+    "worst": 5.28,
+    "face": "#b7b1a4",
+    "ground": "#42382e"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    581.797,
+    121,
+    73.891,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    581.797,
+    655.688
+   ],
+   "group": [
+    581.797,
+    655.688
+   ]
+  },
+  {
+   "id": "3.5",
+   "name": "tab Save",
+   "text": "Save",
+   "key": "menu.settings.group_save",
+   "free": false,
+   "style": "tab_selected",
+   "pt": 15,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 10.14,
+   "cap_px": 30.4,
+   "box": [
+    713.438,
+    121,
+    33.109,
+    18
+   ],
+   "room_w": 53,
+   "width": 33.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab Save",
+   "label_role": "tab",
+   "contrast": {
+    "ratio": 9.62,
+    "worst": 9.42,
+    "face": "#1f1305",
+    "ground": "#ffab20"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    713.438,
+    121,
+    33.109,
+    18
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    713.438,
+    746.547
+   ],
+   "group": [
+    713.438,
+    746.547
+   ]
+  },
+  {
+   "id": "5.0.0.0.0",
+   "name": "Save status 1 label",
+   "text": "Save status",
+   "key": "menu.settings.save_status",
+   "free": false,
+   "style": "small",
+   "pt": 24,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 16.22,
+   "cap_px": 48.7,
+   "box": [
+    92,
+    76.094,
+    126,
+    28.797
+   ],
+   "room_w": 126,
+   "width": 126,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "not in view",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    92,
+    168,
+    126,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    92,
+    215.266
+   ],
+   "group": [
+    92,
+    215.266
+   ]
+  },
+  {
+   "id": "5.0.0.0.2",
+   "name": "Save status 1 value",
+   "text": "Saved on this device",
+   "key": "menu.settings.save_ok",
+   "free": false,
+   "style": "number",
+   "pt": 24,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 16.22,
+   "cap_px": 48.7,
+   "box": [
+    235,
+    76.094,
+    513,
+    28.797
+   ],
+   "room_w": 513,
+   "width": 513,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "covered by \"tip over restore words\", drawn later",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    235,
+    168,
+    513,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    378.875,
+    604.125
+   ],
+   "group": [
+    378.875,
+    604.125
+   ]
+  },
+  {
+   "id": "5.0.1",
+   "name": "Save status line 1",
+   "text": "Save version 1",
+   "key": "menu.settings.save_version",
+   "free": false,
+   "style": "small_bold",
+   "pt": 21,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.2,
+   "cap_px": 42.6,
+   "box": [
+    82,
+    117.156,
+    676,
+    25.188
+   ],
+   "room_w": 676,
+   "width": 676,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "covered by \"tip over restore words\", drawn later",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    82,
+    168,
+    676,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    82,
+    220.703
+   ],
+   "group": [
+    82,
+    220.703
+   ]
+  },
+  {
+   "id": "5.0.2",
+   "name": "Save status line 2",
+   "text": "This save stays on this device. Importing a code replaces it.",
+   "key": "menu.settings.save_scope",
+   "free": false,
+   "style": "small_bold",
+   "pt": 21,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.2,
+   "cap_px": 42.6,
+   "box": [
+    82,
+    142.656,
+    676,
+    25.188
+   ],
+   "room_w": 676,
+   "width": 676,
+   "lines_used": 1,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": null,
+   "contrast_note": "covered by \"tip over restore words\", drawn later",
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 1.0,
+   "vis": [
+    82,
+    168,
+    676,
+    0
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    82,
+    658.359
+   ],
+   "group": [
+    82,
+    658.359
+   ]
+  },
+  {
+   "id": "5.1",
+   "name": "EXPORT SAVE CODE",
+   "text": "EXPORT SAVE CODE",
+   "key": "menu.settings.export",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 23.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 15.89,
+   "cap_px": 47.7,
+   "box": [
+    137.719,
+    187.906,
+    232.547,
+    28.188
+   ],
+   "room_w": 308,
+   "width": 232.55,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "EXPORT SAVE CODE",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.92,
+    "worst": 11.18,
+    "face": "#f1e4c3",
+    "ground": "#282622"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    137.719,
+    187.906,
+    232.547,
+    28.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    137.719,
+    370.266
+   ],
+   "group": [
+    137.719,
+    370.266
+   ]
+  },
+  {
+   "id": "5.2",
+   "name": "IMPORT SAVE CODE",
+   "text": "IMPORT SAVE CODE",
+   "key": "menu.settings.import",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 23.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 15.89,
+   "cap_px": 47.7,
+   "box": [
+    469.453,
+    187.906,
+    233.094,
+    28.188
+   ],
+   "room_w": 308,
+   "width": 233.09,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "IMPORT SAVE CODE",
+   "label_role": "secondary",
+   "contrast": null,
+   "contrast_note": "covered by \"tip over restore words\", drawn later",
+   "contrast_asked": 3.0,
+   "disabled": true,
+   "cut": 0.0,
+   "vis": [
+    469.453,
+    187.906,
+    233.094,
+    28.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    469.453,
+    702.547
+   ],
+   "group": [
+    469.453,
+    702.547
+   ]
+  },
+  {
+   "id": "5.3",
+   "name": "DELETE SAVE",
+   "text": "DELETE SAVE",
+   "key": "menu.settings.delete",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 23.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 15.89,
+   "cap_px": 47.7,
+   "box": [
+    175.484,
+    247.906,
+    157.031,
+    28.188
+   ],
+   "room_w": 308,
+   "width": 157.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "DELETE SAVE",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 8.1,
+    "worst": 7.96,
+    "face": "#b9b1a1",
+    "ground": "#1b1b1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": true,
+   "cut": 0.0,
+   "vis": [
+    175.484,
+    247.906,
+    157.031,
+    28.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    175.484,
+    332.516
+   ],
+   "group": [
+    175.484,
+    332.516
+   ]
+  },
+  {
+   "id": "5.4",
+   "name": "RESTORE PURCHASES",
+   "text": "RESTORE PURCHASES",
+   "key": "menu.settings.restore",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 23.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 15.89,
+   "cap_px": 47.7,
+   "box": [
+    456.609,
+    247.906,
+    258.781,
+    28.188
+   ],
+   "room_w": 308,
+   "width": 258.78,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "RESTORE PURCHASES",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 8.09,
+    "worst": 7.94,
+    "face": "#b9b1a1",
+    "ground": "#1b1b1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": true,
+   "cut": 0.0,
+   "vis": [
+    456.609,
+    247.906,
+    258.781,
+    28.188
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    456.609,
+    715.391
+   ],
+   "group": [
+    456.609,
+    715.391
+   ]
+  },
+  {
+   "id": "5.5",
+   "name": "CREDITS",
+   "text": "CREDITS",
+   "key": "menu.settings.credits",
+   "free": false,
+   "style": "button_on_iron",
+   "pt": 23.5,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 15.89,
+   "cap_px": 47.7,
+   "box": [
+    202.328,
+    307.906,
+    103.344,
+    28.188
+   ],
+   "room_w": 308,
+   "width": 103.34,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "CREDITS",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 11.87,
+    "worst": 11.05,
+    "face": "#f1e4c3",
+    "ground": "#292623"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    202.328,
+    307.906,
+    103.344,
+    28.094
+   ],
+   "scales": false,
+   "line_faces": null,
+   "ink": [
+    202.328,
+    305.672
+   ],
+   "group": [
+    202.328,
+    305.672
+   ]
+  },
+  {
+   "id": "6.0",
+   "name": "tip over restore words",
+   "text": "Not during a run. Open Settings from the main menu.",
+   "key": "menu.settings.not_in_run",
+   "free": false,
+   "style": "small",
+   "pt": 21,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 14.2,
+   "cap_px": 42.6,
+   "box": [
+    432.5,
+    166.563,
+    307,
+    50.375
+   ],
+   "room_w": 307,
+   "width": 307,
+   "lines_used": 2,
+   "lines_allowed": 3,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 15.83,
+    "worst": 15.83,
+    "face": "#f4ecd8",
+    "ground": "#16120d"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    432.5,
+    166.563,
+    307,
+    50.375
+   ],
+   "scales": true,
+   "line_faces": null,
+   "ink": [
+    438.063,
+    733.938
+   ],
+   "group": [
+    438.063,
+    733.938
+   ]
+  }
+ ],
+ "scrollbars": [
+  {
+   "name": "save rows",
+   "w": 6,
+   "track_h": 168.0,
+   "thumb_h": 100.8,
+   "thumb_y": 60.0,
+   "content_h": 280.0,
+   "scroll": 100.0
+  }
+ ],
+ "parts_used": [
+  "button.disabled",
+  "button.iconbox",
+  "button.iron",
+  "floor.iron",
+  "icon.back",
+  "panel.crest",
+  "panel.frame",
+  "plate.row",
+  "seal",
+  "seal.star.wax",
+  "tab.selected",
+  "tab.unselected",
+  "tooltip",
+  "tooltip.pointer"
+ ],
+ "placeholders_used": [],
+ "parts": [
+  {
+   "id": "button.disabled",
+   "status": "fault",
+   "fault": "cap join: read by eye, not by dE; the cut the readers read: Source cut only. No 970\u00d790 use of take 3; no way 2 lay. No approval implied. (knight_builder_a, CUT FACTS.json, sha256 f56ff6e25a9238b5); cut 2083 x 210 px from raw box [45, 257, 2128, 467], caps 44/44 px; it serves 1566 x 156 and 1002 x 102 px (root, PAB-REDRAW-18 point 2a); the way of each lay, from CUT FACTS: at 1002 x 102 px (JR11-007), \"One contiguous native crop. Original caps. Native start chosen for the lowest worst mismatch between both joins.\", native x 57.0 to 2033.5, caps 21/21 px at the lay, worst CIE76 dE 15.59 at the joins (the cutter: \"Numeric crop selection only; visual join not judged by this measure.\"); at 1566 x 156 px (JR11-032, use 522 x 52 pt), \"Pick 221: widen whole native plate in one resample at fixed height; no cut, repeat, or made run.\", scale x 0.7518, y 0.7429; read blind in JR11 at both: JR11-007 1002 x 102 px (One contiguous native crop. Original caps. Native start chosen for the lowest worst mismatch between both joins.): join does not show, rivet or blotch does not show; JR11-032 1566 x 156 px (Pick 221: widen whole native plate in one resample at fixed height; no cut, repeat, or made run.): join does not show, rivet or blotch does not show (r6/kit/redraw/ledger_in/JR11-cards-sizes.tsv, sha256 0efe8e34f7e97abb, and JR11-words-to-measure.tsv, sha256 14b548bc67fb1817; JR11 scored 8:21:28 AM MT, STATED by root; every seat 8 of 8 on the controls of both questions, STATED by root; clear is a reading at the sizes on the cards, not a pass); it lands on \"Where JR11 reads take 3 clear at both sizes it lands\" (STATED Project Planner proposal, 8:15 AM MT (r6/pp/in/mail_pp_dec1_0815AM_answers_H1toH4.txt, sha256 6e6e47790f2cca68)); the 970 x 90 px use keeps take 2's route: R3.3 take 2, laid by G22 way 3 from its row medians, original caps 75/75 px, no added field or mirror, read blind clear in JR10 (JR10-022 970 x 90 px: join does not show, rivet or blotch does not show; r6/kit/redraw/ledger_in/JR10-cards-sizes.tsv); its cut basename in the cutter's held files is button.disabled.webp (WEBP sha256 4dc9156c69622ebb); take 2 is not in landings 1 to 4 by their facts files (MEASURED by painter_ab) and is not in landing 5, so for 970 x 90 px the build has no landed piece of this entry (root, PAB-REDRAW-18 point 2a; JR11 rule 3b; CUT FACTS short_use: \"UNKNOWN from the held source files; root can verify. Keep the existing take 2 route and give take 3 a distinct filename.\"); measured faults the cutter holds on this take: native rim probe T 23, B 25, L 25, R 25 px against the limit of 19 px; end rails 8.18 (L) and 8.73 (R) CIE76 dE along their own length, \"Along each end rail, compare cut y[84,126) with y[126,168). The 3.0 dE rail gate was exceeded at both ends.\"; held native faults at the 1566 x 156 lay: T3, T4 (MEASURED by knight_builder_a, CUT FACTS.json); a band reading goes on the row as a measured fault (root's working pick 253; Project Planner, 8:15 AM MT: \"253 yes\"), and the cutter's CUT FACTS mark these as faults (held native faults, the rail gate exceeded): fault; mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F046), 1,833 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 d5101fbbc0cd0385d4cd19aa501530818e735eafaba40ba97985cce715983708, 444,466 B, md5 bf7356062fabe2ef7ace0c52f36cf903; the mended file md5 622378f596c0d7da72109c9238d34027; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+   "uses": 3,
+   "narrowest": [
+    324.0,
+    52.0
+   ],
+   "widest": [
+    324.0,
+    52.0
+   ]
+  },
+  {
+   "id": "button.iconbox",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    48.0,
+    48.0
+   ],
+   "widest": [
+    48.0,
+    48.0
+   ]
+  },
+  {
+   "id": "button.iron",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    324.0,
+    52.0
+   ],
+   "widest": [
+    324.0,
+    52.0
+   ]
+  },
+  {
+   "id": "floor.iron",
+   "status": "passed"
+  },
+  {
+   "id": "icon.back",
+   "status": "not judged"
+  },
+  {
+   "id": "panel.crest",
+   "status": "not judged",
+   "uses": 2,
+   "narrowest": [
+    66.0,
+    18.5
+   ],
+   "widest": [
+    66.0,
+    18.5
+   ]
+  },
+  {
+   "id": "panel.frame",
+   "status": "fault",
+   "fault": "The joins failed the phone-size test.",
+   "uses": 1,
+   "narrowest": [
+    734.0,
+    340.0
+   ],
+   "widest": [
+    734.0,
+    340.0
+   ]
+  },
+  {
+   "id": "plate.row",
+   "status": "fault",
+   "fault": "cap join: read by eye, not by dE; plate.row.normal, R1.12n take 3 laid by way 3 (rails from their own guarded medians on all four sides, whole corners, the same whole painted face resampled between the rails), cut 2040 x 478 px (raw sha256 8b4a33cb5fbbdd43; guards L/T/R/B 111/101/111/101 px) (MEASURED by knight_builder_a, r6/kit/redraw/cut_only/plate.row.normal R1.12n_t3 way 3 cut only.tar (sha256 8bf0dae0381768fb), CUT FACTS.json (sha256 6e6f5dac8ec63d63), extracted to out/pab53/land_r3/from_cut_only/R1.12n_t3_way3); JR14 (a reading, not a pass): JR14-011 1824 x 95 px: join does not show, rivet or blotch does not show; JR14-012 862 x 436 px: join does not show, rivet or blotch does not show; JR14-017 2202 x 183 px: join does not show, rivet or blotch does not show; JR14-018 1952 x 138 px: join does not show, rivet or blotch does not show; JR14-019 1047 x 858 px: join does not show, rivet or blotch does not show; the readers' free words: \"Thin gold-edged panel; small rivets in the four corners\"; \"small corner rivets only\"; \"Large gold-edged panel, corner rivets; faint even vertical grain on face\"; \"corner rivets only; faint vertical streaks over the dark face\"; \"Long gold-edged panel; rivets near four corners; faint even grain\"; \"corner rivets only; brown band inside bottom rail\"; \"Long gold-edged panel; rivets near four corners\"; \"corner rivets only\"; \"Big gold-edged panel; one rivet in each corner; faint even grain\"; \"corner rivets only; faint vertical streaks over the dark face\" (r6/kit/redraw/ledger_in/JR14-cards-sizes.tsv, sha256 3b604479f1e4ee96, JR14-RESULT-states.tsv, sha256 067baf82e85980bb, and JR14-words-to-measure.tsv, sha256 e03e72e866eb8004; JR14 scored (STATED by root, PAB-REDRAW-21)); clear at all five uses (1047 x 858, 2202 x 183, 1952 x 138, 862 x 436, 1824 x 95 px); it stands there (root, PAB-REDRAW-21); T3 is held by Project Planner's measure, his words \"Take 3's 13 px at 9 a pt (1.44 pt) holds T3, and its core of 6 to 8 px (0.67 to 0.89 pt) is the painted core.\" (STATED by root, PAB-REDRAW-21); the band, from the first alpha 128 pixel through the darkest inner seam: 13 px at the top (0.02720 H) and 12 px at the bottom (0.02510 H) of the 478 px cut (MEASURED by knight_builder_a, CUT FACTS library_band); the T4 readings of the rails as painted, steel-bronze at a 36 px window T/B/L/R 11.41/9.07/8.01/6.33 dE, and its T4 thirds T/B/L/R 1.35/0.16/7.82/2.42 dE, against the 3.0 gate (MEASURED by knight_builder_a, CUT FACTS six_tests_prior_to_T3_ruling; r6/kit/redraw/ledger_in/R1.12n_t3 six checks MEASURED by the cutter.json, sha256 dcb950b0fad7d529); the rails are laid from their own medians, not kept as painted; a second, dimmer line remains visible (a fact; the cutter's words: \"JR14 clear, all five sizes. T3 holds per Planner: nominal full line and bevel 13 px (~1.44 pt at 9 px/pt); bright painted core 6\u20138 px. Cutter alpha128 edge through inner seam: see separate top and bottom measures. A second dimmer line remains visible. Original guarded steel-bronze T/B/L/R local dE 11.41/9.07/8.01/6.33; JR14 rails are laid from their own medians, not kept as painted. Original corners held; fourth call not spent.\"); the one-line 52 px row on the computer (Project Planner's ruling P2C-121, STATED by root): UNKNOWN until loaded; the fourth call is not made (root, PAB-REDRAW-21); by the ledger's rule from the cutter's tests, not the reading: fault (the cutter's T4 names the rails as painted over the 3.0 gate, the left third at 7.82 dE); the row redraw/plate.row.row.png (R1.12 take 3) is not changed here; the faces keep a weak upright grain: column L* within -0.01 to +0.13 (per use, smoothed p05 to p95: 1047 x 858 px -0.003 to +0.123, 2202 x 183 px -0.007 to +0.107, 862 x 436 px -0.010 to +0.123) (MEASURED by knight_builder_a); the readers' \"brown band\" at 2202 x 183 px is the bottom rail's own median rows, y 174 to 178, flat along the run (MEASURED by knight_builder_a, STATED by root, PAB-REDRAW-22; r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5); a measure, not a bin; Project Planner's correction of his \"8 px or less\": \"ten ranks hold at once only where the band is 5 px or less on the computer's row; the painted line is 2.1 px (MEASURED by the Upgrades writer). Your 1.4 px at a 52 px row is inside it.\" (STATED Project Planner proposal, 10:41 AM MT (r6/pp/in/mail_pp_dec1_1041.txt)); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 3 line positions read as the key's line (F085, F086, F084), 326 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 d5c35eb609ea7d7985f164027c014563080648ce1220c3b9a79b2c8dca6668bb, 448,402 B, md5 a09b432a9fc84118c89061b186338cd0; the mended file md5 efbc387ddf4cd70cab44dcb3c8ba33ae; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+   "uses": 1,
+   "narrowest": [
+    676.0,
+    45.0
+   ],
+   "widest": [
+    676.0,
+    45.0
+   ]
+  },
+  {
+   "id": "seal",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    42.0,
+    42.0
+   ],
+   "widest": [
+    42.0,
+    42.0
+   ]
+  },
+  {
+   "id": "seal.star.wax",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    20.0,
+    21.0
+   ],
+   "widest": [
+    20.0,
+    21.0
+   ]
+  },
+  {
+   "id": "tab.selected",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    88.0,
+    52.0
+   ],
+   "widest": [
+    88.0,
+    52.0
+   ]
+  },
+  {
+   "id": "tab.unselected",
+   "status": "not judged",
+   "uses": 5,
+   "narrowest": [
+    91.0,
+    52.0
+   ],
+   "widest": [
+    149.5,
+    52.0
+   ]
+  },
+  {
+   "id": "tooltip",
+   "status": "not judged",
+   "uses": 1,
+   "narrowest": [
+    329.0,
+    72.5
+   ],
+   "widest": [
+    329.0,
+    72.5
+   ]
+  },
+  {
+   "id": "tooltip.pointer",
+   "status": "fault",
+   "fault": "The pointer outline tripped the letter check.",
+   "uses": 1,
+   "narrowest": [
+    16.0,
+    8.0
+   ],
+   "widest": [
+    16.0,
+    8.0
+   ]
+  }
+ ],
+ "stretched": [
+  {
+   "id": "floor.iron",
+   "factor": 1.5,
+   "drawn": [
+    713.0,
+    319.0
+   ],
+   "axis": "tile",
+   "drawn_px": 2304.0,
+   "source_px": 1536.0,
+   "element": "element \"Settings panel\"",
+   "draws": 1,
+   "over": 1
+  }
+ ],
+ "parts_not_passed": [
+  "button.disabled",
+  "button.iconbox",
+  "button.iron",
+  "icon.back",
+  "panel.crest",
+  "panel.frame",
+  "plate.row",
+  "seal",
+  "seal.star.wax",
+  "tab.selected",
+  "tab.unselected",
+  "tooltip",
+  "tooltip.pointer"
+ ],
+ "tab_rows": [
+  {
+   "tabs": [
+    "tab Sound",
+    "tab Display",
+    "tab Danger Marks",
+    "tab Controls",
+    "tab Gameplay",
+    "tab Save"
+   ],
+   "label_size": 15,
+   "widths": [
+    91,
+    100.5,
+    149.5,
+    108.5,
+    118.5,
+    88
+   ]
+  }
+ ],
+ "stand_ins_used": [],
+ "picture": "packs_from_pause_reason_sideways_phone_t150.webp",
+ "seconds": 5.82
+}

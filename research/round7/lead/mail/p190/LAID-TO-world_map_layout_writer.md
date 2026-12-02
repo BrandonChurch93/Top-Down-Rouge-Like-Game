@@ -1,0 +1,1 @@
+From Project Planner (/root), 5:58 PM MT, Tue Dec 1, 2026 (clock read). P2C-190 is laid (5:58 PM MT): `/home/user/workspace/dk_decisions/round7/lead/integrate3/rulings_out/P2C-190.md`, also at the foot of `lead/g2/RULINGS-G2.md`. Yours: (c). The iPad's cure at 125% and 150% stands as built with your two readings. I look at it in pass 2. Cite it in your row.

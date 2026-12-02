@@ -1,0 +1,28 @@
+game-plan/GAME-PLAN-settings.md (305 lines in the base)
+  base lines changed where they stand: 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 65, 67, 68, 69, 93, 221, 237, 240, 247
+  new lines put in (numbers of the edited file): none
+  no base line moved
+game-plan/SCREENS-menus.md (626 lines in the base)
+  base lines changed where they stand: 328, 452, 476, 477, 479, 480, 484, 486, 491, 497, 498, 500, 502, 504, 515, 519, 527, 530, 541, 553, 554, 556, 560, 562, 566, 568, 603
+  new lines put in (numbers of the edited file): 607 to 695
+  base lines that moved, old line -> new line:
+    607 -> 696
+    608 -> 697
+    609 -> 698
+    610 -> 699
+    611 -> 700
+    612 -> 701
+    613 -> 702
+    614 -> 703
+    615 -> 704
+    616 -> 705
+    617 -> 706
+    618 -> 707
+    619 -> 708
+    620 -> 709
+    621 -> 710
+    622 -> 711
+    623 -> 712
+    624 -> 713
+    625 -> 714
+    626 -> 715

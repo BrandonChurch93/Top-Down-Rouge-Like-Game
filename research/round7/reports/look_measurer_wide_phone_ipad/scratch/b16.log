@@ -1,0 +1,38 @@
+hint box[469, 65, 1364, 220] z2
+timer box[788, 4, 1052, 98] z2
+scratch/mt_side_R6UI86-4m1_c_hint_0.png (1882, 402)
+scratch/mt_side_R6UI86-4m1_c_hint_1.png (620, 280)
+hint box[518, 78, 1309, 220] z2
+scratch/mt_side_R6UI86-4m6_hint_0.png (1674, 376)
+title box[885, 47, 1260, 183] z2
+seal box[1081, 0, 1236, 116] z2
+sub box[885, 139, 1370, 220] z2
+stat box[677, 231, 1077, 349] z2
+goldhead box[763, 310, 1028, 397] z2
+goldrows box[702, 359, 1211, 465] z2
+total box[702, 530, 1211, 661] z2
+retry box[671, 628, 1058, 783] z2
+upgrades box[1020, 628, 1395, 783] z2
+mainmenu box[1363, 628, 1750, 783] z2
+scratch/mt_side_R5defeat_title_0.png (1244, 946)
+scratch/mt_side_R5defeat_title_1.png (1110, 924)
+scratch/mt_side_R5defeat_title_2.png (866, 1206)
+title box[1253, 267, 1664, 397] z2
+seal box[1363, 151, 1542, 312] z2
+line box[1130, 371, 1799, 471] z2
+rise box[1124, 439, 1499, 667] z2
+fall box[1461, 439, 1799, 667] z2
+scratch/mt_side_R5revive_title_0.png (1430, 706)
+scratch/mt_side_R5revive_title_1.png (842, 1096)
+title box[628, 47, 1224, 208] z2
+seal box[824, 0, 1016, 122] z2
+stat box[359, 218, 832, 336] z2
+goldhead box[445, 298, 783, 404] z2
+total box[359, 543, 881, 691] z2
+next box[347, 671, 722, 814] z2
+upgrades box[683, 671, 973, 814] z2
+retry box[940, 671, 1205, 814] z2
+mainmenu box[1167, 671, 1493, 814] z2
+scratch/mt_side_R5victory_title_0.png (1514, 750)
+scratch/mt_side_R5victory_title_1.png (1136, 692)
+scratch/mt_side_R5victory_title_2.png (1514, 756)

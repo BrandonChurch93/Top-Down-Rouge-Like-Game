@@ -1,0 +1,89 @@
+# P2C-190 (Dec 1, 5:58 PM MT), by the lead's mail of 5:58 PM MT (lead/mail/p190/LAID-TO-marks_kit_rows_writer.md): its (h), (i), (j)
+# and (k) are this row's. (h), (i) and (j) stand by their letters at the end of (17), (k) at the end of (23); the sentences
+# they change are changed where they stand. Landing 16's commit and load 3's minute and md5 come in one more mail after
+# 7:30 PM MT: one more sentence in place of the line of (15) that begins `Landing 16's commit and load 3's minute and md5`.
+@@REPLACE RULING
+Kit load 2 is live since 5:30 PM MT on Dec 1, 2026
+Kit load 2 is live since 5:30 PM MT on Dec 1, 2026 (STATED by the compose tool builder in the tool's README, `research/round7/compose/README.md`, the block `5:30 PM MT, Dec 1: kit load 2, the 21 names of P2C-131 (a)`; the lead's order for it is `research/round7/lead/integrate3/KIT-LOAD-2.md` of 4:23 PM MT): the live `parts/parts.json` goes from 219 ids to 240; 21 names are in (the nine `icon.achievement.<id>`, the six `icon.element.<name>`, `icon.lesson.mouse` and `icon.lesson.mouse_hold`, `slot.hud`, `plate.boss_name`, `ribbon.card` with the status fault by the cutter's T4, and `flourish.rule` as a whole piece until release 4); 2 are changed (`panel.parchment.ornament`, its `size` from [72, 54] to [216, 162], and `toggle.track.off`, the kit's painted piece in place of the stand-in the load made); `bar.boss.dread` is not changed by the load (MEASURED by the lead in the live file: still the plate with the band picture); its frame comes in with load 3, which carries the compose tool's release 4 (P2C-190 (k), its third sentence, at the foot of (23), makes one of two: the lead's mail of 5:44 PM MT, `research/round7/lead/mail/p190/TO-marks_kit_rows_writer.md`, named load 3, and the tool's README names release 4 for the frame with whole round studs).
+@@REPLACE RULING
+The library's twenty-first stamp is live since 5:35 PM MT
+The library's twenty-first stamp is live since 5:35 PM MT on Dec 1 (the lead's mail of 5:44 PM MT). MEASURED by the lead at 5:37 PM MT: `dk/widgets.py` md5 1c970870ea555a7e984ada09f03ba597; `dk/chrome.py` as at the twentieth. STATED by the library builder: counted without render on these parts, 50 modules, 3,774 layouts, 0 stops, 0 MISS lines; in the stamp are `slot.hud` and an element's mark in `medallion.element`; `ribbon.card` is held back and the iron badge stays, ruled by the lead at 5:23 PM MT as his mail of 5:33 PM MT gives it and written since as P2C-190 (k), its first sentence, at the foot of (23) (with its real `clear_from` the ribbon costs Level up seven MISS lines). The two new modules `pack_page` and `packs` were not in that count; the builder was counting them at 5:44 PM MT.
+@@REPLACE RULING
+A later kit load (load 3) gets one more sentence here
+Landed since, and not in the screens before load 3: landing 14, commit e54c7411d9183c599f7028a882cf60ab06a2c7b2, which brings `slot.hud.final` (STATED by the reference chat, as P2C-190 (h) gives it), and landing 15, commit 95ac3578ae8d90061e52bd36e68999e530ad5772, which clears the two lines of the key colour that P2C-186 (g) named (P2C-190 (i)); both letters stand at the foot of (17).
+@@AFTER RULING
+Landed since, and not in the screens before load 3
+Load 3 is the last load: landings 14, 15 and 16, the compose tool's release 4 and the library's twenty-second stamp, in one minute that the lead announces, 7:30 PM MT as planned (P2C-190 (l), of which this row keeps this one sentence; its other words are other rows').
+Landing 16's commit and load 3's minute and md5: not in the files this row is written from, and to come in one more mail of the lead's after 7:30 PM MT (his mail of 5:58 PM MT, `research/round7/lead/mail/p190/LAID-TO-marks_kit_rows_writer.md`); they get one more sentence here and no new part.
+@@APPEND RULING
+The report's counts are carried with root's corrections
+Of the six K rows P2C-190 (j) rules that they are no stand-ins (see the foot of (17)).
+@@REPLACE RULING
+The report's text also names the commits of landings 1 to 11
+The report's text also names the commits of landings 1 to 11 in one row (8ad5862, dbde5eaf, 27fe086d, 5ed368d, 7f90a1e, c44d981, 34871fe, ed9c602, f85372e1 and c521c4be, MEASURED by root through the repo's API; a055147630a98b768f447ab6f5a57633a5f731f1, landing 11, STATED by root), and root's note names landing 3 as 27fe086d and landing 5 as 7f90a1eb. The four of landings 2 to 5 are ruled since: the next line.
+@@REPLACE RULING
+The commits of landings 2 to 5 stand in none of the mails
+The commits of landings 2 to 5 are dbde5eaf, 27fe086d, 5ed368d and 7f90a1e, each a commit on main whose subject names its landing, committed 6:59, 7:21, 8:11 and 8:49 AM MT (P2C-190 (k), its second sentence, at the foot of (23): MEASURED by the lead in the clone at about 5:57 PM MT). No mail this row is written from gave them, and until that ruling the row left them open.
+@@APPEND RULING
+Until the ribbon lands the iron badge stands on the computer and the iPad (STAND-IN).
+Since P2C-190 (k) this is ruled: the ribbon is loaded as a part and is not drawn on a card.
+@@APPEND RULING
+P2C-179 (g) (Dec 1, 4:16 PM MT, written whole in LR498), for this row:
+By P2C-190 (h), at the foot of this part, one word of it is changed: the piece is laid by code on the painted `slot.hud.slot.png` and is not painted anew, and it is accepted as made.
+@@REPLACE RULING
+What stands in for what after the kit load 2 and the library's twenty-first stamp
+What stands in for what after the kit load 2 and the library's twenty-first stamp, as the compose tool's README, `research/round7/lead/integrate3/KIT-LOAD-2.md` and the lead's mails of 5:33 PM MT and 5:44 PM MT give it on Dec 1, and P2C-190 after them; each is a stand-in on the composed screens and is named as one: the slot with the gold rim, asked as Ask 5: it is `slot.hud.final`, laid by code on the painted slot and landed with landing 14, and it comes in with load 3 (P2C-190 (h), below); until the library's twenty-second stamp the ordinary slot with the final form's icon and no pips stands, the form of P2C-166 (b); the Land view painted again on the four shapes, asked as Ask 4 and not yet painted (the Round 6 paintings UI71 stay the look references, each under the note that its route and its knight's place are given up); `bar.boss.dread`, landed and not changed by the load: the plate with the band picture stands until load 3 brings the frame, with the compose tool's release 4 (P2C-190 (k), at the foot of (23)); `ribbon.card`, loaded as a part and not drawn on a card, so that the iron badge stays on the iPad and the computer until the lead has seen the ribbon composed and said so (P2C-190 (k), at the foot of (23)); the line of the key colour on kit pictures: the two lines P2C-186 (g) named are cleared by landing 15, a second mend is ordered as landing 16, and what the compose tool's release 4 still finds goes into the list by name (P2C-190 (i), below); and what waits for its module's own line, put in after the library's stamp and not before (KIT-LOAD-2): the Boss's name plate (`NAME_PART = 'plate.boss_name'`), the credits' rule (`flourish.rule`) and the Codex's emblems (`icon.achievement.<id>`), each with the stand-in the lines above name for it until that line is in, and the lessons' mouse, whose two names are already the module's and whose stand-in note leaves with that line. Whether a module's line is in is not in the files this row is written from.
+@@REPLACE RULING
+The final kit report's own list of stand-ins
+The final kit report's own list of stand-ins (its section `STAND-IN list for Brandon`) is not copied into this row: by root's note 25 entry rows and 6 K rows carry a STAND-IN, and the six K rows are K10, K11, K12, K16, K25 and K27, numbers with no picture of kit 3.2. By P2C-190 (j), below, these six are numbers with no picture and no piece: not pictures owed and not stand-ins. Still open by the report at landing 13 (its last section but one, STATED by root and by Project Planner as that section's head has it): Brandon's eyes on every not judged row, and the rim and corners of `slot.hud`, a look question for the lead and Brandon.
+@@REPLACE RULING
+A scan of the four edge lines of each of the folder's 161 pictures finds no other.
+Withdrawn by P2C-190 (i), below, is the sentence that stood here, that a scan of the four edge lines of each of the folder's 161 pictures found no other: it read the outermost line only and with a coarser test.
+@@APPEND RULING
+Until then the hairline stands in the composed pictures
+Landing 15 clears the two lines and comes in with load 3 (P2C-190 (i), below).
+@@INPART RULING (17)
+Four points of P2C-190 are laid into this row, three here and the fourth at the foot of (23) (P2C-190, Dec 1, 5:58 PM MT; its first row is LR491 by the map, and the lead's mail of 5:58 PM MT names h, i, j and k as this row's, so these four are laid in by its letters and its other points stand in the rows they name).
+P2C-190 (h) `slot.hud.final` (changes one word of P2C-179 (g)).
+The piece is laid by code on the painted `slot.hud.slot.png` and is not painted anew: 220 by 220 px, md5 c9499ed589b006032fa29a1be9ee75e6, landing 14, commit e54c7411d9183c599f7028a882cf60ab06a2c7b2 (STATED by the reference chat, its Mails 19 and 20).
+P2C-179 (g) asked for the slot's shape and box at 186 px or more, and that holds: accepted as made.
+It stays not judged and is seen by the lead composed.
+It comes in with load 3, and the stand-in form of P2C-166 (b) leaves with the library's twenty-second stamp.
+P2C-190 (i) The key colour's line on more kit pictures (completes P2C-186 (g); LR491).
+The lead's sentence in P2C-186 (g), that a scan of the folder's 161 pictures found no other, is withdrawn: it read the outermost line only and with a coarser test.
+The reference chat's scan (its record `Edge Scan Of Kit Parts Result painter_cd.md`, read by the lead) took the four lines at each of four depths on the kit's 257 pictures and found 110 line positions on 63 pictures; read at 8 times, 76 are the key's line (on 42 pictures, in magenta or in green), 2 are the piece's own colour (a leaf) and 32 cannot be told, each of those a few pixels.
+Landing 15 (commit 95ac3578ae8d90061e52bd36e68999e530ad5772) clears the two lines P2C-186 (g) named: accepted as a repair.
+A second mend is ordered (the lead's Mail 20, 5:50 PM MT): the 74 positions still standing of the 76, and on the two buttons the lines further in wherever a reading at 8 times calls them the key's line.
+The 32 and the 2 are not touched.
+Takes and bins stay; the cutter's readings are not taken again.
+It lands as landing 16, by 7:10 PM MT (STATED by the reference chat).
+The compose tool's release 4 scans every loaded picture's edge lines and names what is left; what is left goes into `STAND-INS.md` by name.
+P2C-190 (j) The K numbers (LR491).
+K10, K11, K12, K16, K25 and K27 are numbers with no picture and no piece: no order listed them, and nothing is painted for them.
+MEASURED by the lead at 5:50 PM MT: the live parts list holds 240 names, its list of pieces to come is empty, and the 1,334 composed layouts name no piece outside it.
+They are not pictures owed and not stand-ins.
+The nine that owe a measure (K02, K03, K06, K07, K17, K20, K21, K29, K30) get it from the lead's side with the closing push: for each piece their rows name, its least and greatest drawn width and height on the four shapes at the three Text sizes, the layout that holds each extreme, and a cut of the composed picture there, under `research/round7/compose/`.
+@@REPLACE RULING
+Landings 2 to 5 stay UNKNOWN in the row where no mail gives a commit.
+Landings 2 to 5 stayed open in the row where no mail gave a commit; since P2C-190 (k), its second sentence, the row carries their four commits in (15).
+@@APPEND RULING
+Both takes go on Brandon's list of looks
+The slot with the gold rim landed with landing 14 as `slot.hud.final` and comes in with load 3 (P2C-190 (h), at the foot of (17)).
+@@APPEND RULING
+Ask 5, one kit piece (P2C-179 (g))
+It is made: `slot.hud.final`, laid by code, landing 14 (P2C-190 (h), at the foot of (17)).
+@@REPLACE RULING
+It is drawn (KIT-LOAD-2); the lead's look
+It is loaded as a part and is not drawn on a card: so P2C-190 (k), its first sentence, at the foot of this part, which changes the words of this point that it is drawn (they stood on KIT-LOAD-2); the lead's look at the composed card on the iPad and the computer decides whether it is drawn, and until he has seen it and said so the iron badge stays.
+@@INPART RULING (23)
+P2C-190 (k) Three sentences for LR491.
+Sentence (1). `ribbon.card` is loaded as a part and is not drawn on a card: this changes P2C-181 (f)'s `It is drawn`.
+With its real `clear_from` it costs the Level up seven MISS lines (STATED by the library builder), and the cutter reads it as a fault (T4).
+The iron badge stays, and `STAND-INS.md` names the ribbon.
+It is drawn only after the lead has seen it composed and said so.
+Sentence (2). The commits of landings 2 to 5, which P2C-135 (g) left UNKNOWN, are dbde5eaf, 27fe086d, 5ed368d and 7f90a1e, each a commit on main whose subject names its landing (MEASURED by the lead in the clone at about 5:57 PM MT; committed 6:59, 7:21, 8:11 and 8:49 AM MT).
+The row carries them and drops the UNKNOWN.
+Sentence (3). The Dread bar's frame comes in with load 3, which carries the compose tool's release 4: both of the row's sentences are true and stand as one.
+The frame is laid with its two pointed end caps fixed whole and its rails repeating one whole stud; the slice of 42 px on four sides in `KIT-LOAD-2.md` is the template row's figure and is wrong for this piece.
+@@WHY
+For (17), P2C-190 (h) to (k) (the lead's mail of Dec 1, 2026, 5:58 PM MT, `research/round7/lead/mail/p190/LAID-TO-marks_kit_rows_writer.md`, names these four letters as this row's): their reasons and measures stand in the letters themselves, whole, each with the label the ruling gives it. The reference chat's Mails 19 and 20, the lead's Mail 20 and `research/round7/lead/integrate3/KIT-LOAD-3.md` are not laid in: of them the row carries what P2C-190 says.

@@ -1,0 +1,77 @@
+Test in-app billing and Age Signals API with application licensing - Play Console Help
+
+You can now request help from the Help page in your Play Console account. If you don't have access to Play Console, ask your account admin for an invite.
+
+# Test in-app billing and Age Signals API with application licensing
+
+With application licensing, you can set up a list of Google Accounts (Gmail or Google Groups) to test your in-app billing and subscription integration as well as Age Signals API. Note that your own publishing account is always considered a licensed tester.
+
+## Set up application licensing
+
+To set up application licensing, start by adding your testers in Play Console.
+
+1. Sign in to Play Console.
+2. Go to the **License testing** page (**Manage account > Play apps settings > Monetization settings > License testing**).
+3. Choose your license testers by using either email lists or Google Groups.
+   - **To use email lists**: Select Email lists. Choose your license testers from the email lists shown, or click Create list to make a new one. Each email list can contain up to 2,000 email addresses.
+   - **To use Google Groups**: Select Google Groups. Enter Google Group email addresses (for example, `yourgroup@googlegroups.com`). All members of the specified Google Groups will be license testers. Unlike email lists, Google Groups do not have a user limit.
+
+   **Tip:** Email lists and Google Groups for license testing work in a similar way to managing testers for closed tests. For more information, see Set up an open, closed, or internal test.
+4. Click **Save changes**.
+
+Once you're ready, make sure that:
+
+- Your app has been published to the open, closed, internal test, or production track. We recommend that you publish your app to the internal test track. Make sure that your testers are also eligible to receive your release by following the instructions for managing testers by email address or using Google Groups.
+- You've set up a test environment.
+
+## Test in-app billing and subscriptions
+
+You can purchase your own app, one-time product, or subscription as a test purchase. Once you've set up application licensing, authorized users can also purchase one-time products and subscriptions without charging their accounts.
+
+**Note**: You must publish your one-time products and subscriptions before they can be tested.
+
+For more information, see Test your Google Play Billing Library integration on the Android Developers site.
+
+## Test Age Signals API
+
+You can use debug builds with debug signatures without uploading a new version of your app. Once you've set up your application licensing, authorized users can bypass the `APP_NOT_OWNED` error ordinarily returned for sideloaded apps to test your live Age Signals API integration.
+
+Before it can be tested, your application's package name must match the app that is configured for Google Play, and the active Google Account on the testing device must be registered as a license tester for your account.
+
+For more information, see Play Age Signals overview on the Android Developers site.
+
+## Need more help?
+
+### Try these next steps:
+
+## Play Console Help
+- 1 of 15
+  Paid apps, in-app products & subscriptions
+- 2 of 15
+  Understand your release performance and get recommendations on the Test and release overview
+- 3 of 15
+  Set up an open, closed, or internal test
+- 4 of 15
+  Run A/B tests on your store listing
+- 5 of 15
+  Use a pre-launch report to identify issues
+- 6 of 15
+  Understand your pre-launch report
+- 7 of 15
+  Get a high-level view of your app’s growth performance and opportunities
+- 8 of 15
+  Deobfuscate or symbolicate crash stack traces
+- 9 of 15
+  View reports, statistics, and insights
+- 10 of 15
+  Optimize your app’s size and stay within Google Play app size limits
+- 11 of 15
+  Verify and maintain deep links
+- 12 of 15
+  Test in-app billing and Age Signals API with application licensing
+- 13 of 15
+  Receive performance notifications
+- 14 of 15
+  Share app bundles and APKs internally
+- 15 of 15
+  Play Console technical quality requirements

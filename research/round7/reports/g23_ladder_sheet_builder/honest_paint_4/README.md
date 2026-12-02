@@ -91,3 +91,26 @@ Seen at 1:1, land by land, first frame:
 - LA8 0.50 (cap, +7.08): found without hunting; lit less faint 7.83.
 Ugly: on the three pale lands the cap leaves the track short of 8.0 and the lit bar less than 9 L* over the faint stretch;
 raising the cap would bring the two closer still. The raised numbers are my eye only, on one crop per land.
+
+## Part 1. Brandon's picture, squared up
+
+File: `brandon_honest_paint.jpg` (1318 x 1802, as before). Log `brandon3_run.log`; numbers in `numbers.json` (key `brandon`).
+
+- a. All three hit pairs are 640 x 340 at x 14 and 664; the way-out pair 640 x 500 at the same two edges. The cone (LA1) and
+  lane (LA2) pairs are painted again by Board A2's own steps in a cell 640 wide. MEASURED: the middle 420 columns of each new
+  cell equal Board A2's cell pixel for pixel (0 px differ, four cells); the same steps at 420 wide give A2's cells exactly;
+  no paint clipped. So nothing moved: the wider cell shows 110 px more of the same floor on each side.
+- b. The two captions stand once, over the first row, at x 14 and 664. The title and the captions moved from x 234 (and 664) to x 14 (and 664). No word changed.
+- c. Way-out pair: one place for the rider in both cells. His sprite's middle row is on the gap's axis (0.5 px off), he faces
+  the gap, and he stands as far toward the mouth as leaves 20 empty px between every pixel of him (lance and ground shadow
+  included) and the paint in the tight cell: MEASURED clear 20.4 px (1.25 L cell), 50.6 px (2.1 L cell); lance tip 8 px short
+  of the paint's mouth line. The lanes are laid 40 px further right on the same floor so that he is not cut by the cell's
+  edge. Must-fail: at the old place he read -1.0 px (touching). My reading of "level with the middle": his body, not his
+  ground pivot; the pivot is 40.5 px below the axis and the lance 16 px above it.
+- d. Left Bolt cell: the cross is 13 px across (arm 5; a cross centred on one pixel is odd, 14 was asked; it was 21). Of the
+  thin mark's 210 px from its round end to the cross's centre, 151 are not under the cross. The tick stays.
+- e. Gold arc and 24 px margins untouched (the Bolt cells are honest_paint_3's; the old-cross cell rebuilt here equals it).
+
+Seen at full size (three crops at 1:1): one left edge for every line; the four pairs read. Ugly: the cone is small in a wide
+cell with much empty floor; in the tight way-out cell the lance points at the upper lane's corner rather than down the gap's
+middle; the cross on the thin mark covers its middle rows, the round end shows left of and around it.

@@ -1,0 +1,155 @@
+numbers_check.py: every number in each `new`, looked for in `old` and in the cited ruling lines
+rulings read under /home/user/workspace/dk_decisions/round7/lead
+
+LD01 (LR471 (10) point 4; LR458; LR471 (1) point 1)
+   ruling lines: g23/RULING-WIDTHS.md 193-193 ("4. Lords 30, the lords checker's sentence. O"); g23/RULING-D.md 30-34 ("1. A way out is one the player can see. It c"); g23/RULING-WIDTHS.md 13-13 ("1. A place counts as a way out when a clear ")
+   numbers in new: 1.16 L, 1.63 L, 2.1 L
+   citations taken out, not checked as numbers: LR458, LR471 (1) point 1, LR471 (10) point 4
+   all found
+LD02 (LR333 point 8 (and point 3 for what the painted footprint is))
+   ruling lines: g23/RULING.md 29-29 ("3. The painted footprint. Every floor mark t"); g23/RULING.md 34-34 ("8. Which shape a test uses. Tests of what th")
+   numbers in new: 0.30 s, 12 px
+   citations taken out, not checked as numbers: LR29, LR333 points 3 and 8
+   all found
+LD03 (LR467 (1) point 1, (2) and (6))
+   ruling lines: g23/RULING-MARKS-WHO.md 19-29 ("**MW1. Who gets a ground mark.** A ground ma"); g23/RULING-MARKS-WHO.md 31-31 ("**MW2. What warns the rider instead.** For M"); g23/RULING-MARKS-WHO.md 44-44 ("**MW6. Helpers.** A regular body that acts o")
+   numbers in new: 1 L
+   citations taken out, not checked as numbers: LR467 (1) point 1, (2) and (6)
+   all found
+LD04 (LR471 (11) point 1)
+   ruling lines: g23/RULING-WIDTHS.md 205-205 ("1. V3 Pike Wall (Lords 85). "leaving a 2.0 L")
+   numbers in new: 2.1 L
+   citations taken out, not checked as numbers: LR471 (11) point 1
+   all found
+LD05 (LR467 (1) point 3, (2) and (6))
+   ruling lines: g23/RULING-MARKS-WHO.md 27-27 ("3. A regular enemy's close strike has no gro"); g23/RULING-MARKS-WHO.md 31-31 ("**MW2. What warns the rider instead.** For M"); g23/RULING-MARKS-WHO.md 44-44 ("**MW6. Helpers.** A regular body that acts o")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR467 (1) point 3, (2) and (6)
+   all found
+LD06 (LR471 (11) point 6)
+   ruling lines: g23/RULING-WIDTHS.md 210-210 ("6. W1 Antler Rush (Lords 142, 147). The stri")
+   numbers in new: 0.45 L, 1.25 L, 1.5 L, 2.4 L
+   citations taken out, not checked as numbers: LR471 (11) point 6
+   all found
+LD07 (LR471 (11) point 6)
+   ruling lines: g23/RULING-WIDTHS.md 210-210 ("6. W1 Antler Rush (Lords 142, 147). The stri")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR471 (11) point 6
+   all found
+LD08 (LR471 (11) point 7)
+   ruling lines: g23/RULING-WIDTHS.md 211-211 ("7. W2 Crooked Axe (Lords 158), the checker's")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR471 (11) point 7
+   all found
+LD09 (LR471 (11) point 8)
+   ruling lines: g23/RULING-WIDTHS.md 212-212 ("8. W6 Crown in the Oak (Lords 196): "From 3.")
+   numbers in new: 2.1 L, 3.8 L
+   citations taken out, not checked as numbers: LR471 (11) point 8
+   all found
+LD10 (LR471 (11) point 9)
+   ruling lines: g23/RULING-WIDTHS.md 213-213 ("9. B4 Undertow Mooring (Lords 252, 258), the")
+   numbers in new: 2.1 L, 4.8 L
+   citations taken out, not checked as numbers: LR471 (11) point 9
+   all found
+LD11 (LR471 (11) point 9)
+   ruling lines: g23/RULING-WIDTHS.md 213-213 ("9. B4 Undertow Mooring (Lords 252, 258), the")
+   numbers in new: 4.8 L
+   citations taken out, not checked as numbers: LR471 (11) point 9
+   all found
+LD12 (LR471 (11) point 10)
+   ruling lines: g23/RULING-WIDTHS.md 214-214 ("10. B5 The Toll Returns (Lords 263): "select")
+   numbers in new: 1.75 L
+   citations taken out, not checked as numbers: LR471 (11) point 10
+   all found
+LD13 (LR471 (11) point 13)
+   ruling lines: g23/RULING-WIDTHS.md 221-221 ("- B6 Empty Basin (Lords 274): "a 1.0 L cross")
+   numbers in new: 1.0 L, 3 L
+   citations taken out, not checked as numbers: LR471 (11) point 13
+   all found
+LD14 (LR471 (14) point 8)
+   ruling lines: g23/RULING-WIDTHS.md 310-310 ("8. Margins, so nobody shaves them (MEASURED "); g23/RULING-WIDTHS.md 271-271 ("- Where this file says "as proposed" or "the")
+   numbers in new: 0.105 L
+   citations taken out, not checked as numbers: LR471 (14) point 8
+   all found
+LD15 (LR471 (11) point 2)
+   ruling lines: g23/RULING-WIDTHS.md 206-206 ("2. D1 Twin Pillar Sight (Lords 298). "Keep 1")
+   numbers in new: 2.1 L
+   citations taken out, not checked as numbers: LR471 (11) point 2
+   all found
+LD16 (LR471 (11) point 13)
+   ruling lines: g23/RULING-WIDTHS.md 218-218 ("- D5 Crossed Horizons (Lords 341): a wedge c")
+   numbers in new: 1.0 L, 2.2 L, 90 degrees
+   citations taken out, not checked as numbers: LR471 (11) point 13
+   all found
+LD17 (LR471 (11) point 4)
+   ruling lines: g23/RULING-WIDTHS.md 208-208 ("4. D6 The Two Sand Glasses (Lords 352). The ")
+   numbers in new: 1 L, 2.4 L
+   citations taken out, not checked as numbers: LR471 (11) point 4
+   all found
+LD18 (LR471 (14) point 8)
+   ruling lines: g23/RULING-WIDTHS.md 310-310 ("8. Margins, so nobody shaves them (MEASURED "); g23/RULING-WIDTHS.md 271-271 ("- Where this file says "as proposed" or "the")
+   numbers in new: 2.1 L
+   citations taken out, not checked as numbers: LR471 (14) point 8
+   all found
+LD19 (LR471 (11) point 13)
+   ruling lines: g23/RULING-WIDTHS.md 219-219 ("- F4 Low Diamonds (Lords 419): "The near poi"); integrate2/LEAD-ANSWERS.md 30-30 ("2. F4 (LD19): the card's own words give one ")
+   numbers in new: 1.8 L, 2.3 L
+   citations taken out, not checked as numbers: LR471 (11) point 13
+   all found
+LD20 (LR471 (14) point 8)
+   ruling lines: g23/RULING-WIDTHS.md 310-310 ("8. Margins, so nobody shaves them (MEASURED "); g23/RULING-WIDTHS.md 271-271 ("- Where this file says "as proposed" or "the")
+   numbers in new: 0.09 L, 4.05 L, 6.25 L
+   citations taken out, not checked as numbers: LR471 (14) point 8
+   all found
+LD21 (LR471 (11) point 3)
+   ruling lines: g23/RULING-WIDTHS.md 207-207 ("3. A5 Ember Litany (Lords 519). Both "2.3 L"")
+   numbers in new: 2.85 L
+   citations taken out, not checked as numbers: LR471 (11) point 3
+   all found
+LD22 (LR471 (11) point 5)
+   ruling lines: g23/RULING-WIDTHS.md 209-209 ("5. G3 Bad Ground for Dancing (Lords 587). "r")
+   numbers in new: 0.65 L, 2.4 L
+   citations taken out, not checked as numbers: LR471 (11) point 5
+   all found
+LD23 (LR471 (11) point 11)
+   ruling lines: g23/RULING-WIDTHS.md 215-215 ("11. G8 Last Court (Lords 641): "Rotate to ke")
+   numbers in new: 105 degrees, 3.5 L, 35 degrees
+   citations taken out, not checked as numbers: LR471 (11) point 11
+   all found
+LD24 (LR471 (11) point 13)
+   ruling lines: g23/RULING-WIDTHS.md 220-220 ("- R2 Divide the Terrace (Lords 675): a blank")
+   numbers in new: 2.1 L, 45 degrees
+   citations taken out, not checked as numbers: LR471 (11) point 13
+   all found
+LD25 (LR471 (2) points 2, 3 and 4)
+   ruling lines: g23/RULING-WIDTHS.md 20-33 ("## WD2. Attacks in two beats: the rule is ap")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR471 (2) point 2, LR471 (2) points 3 and 4
+   all found
+LD26 (LR471 (2); LR471 (14) point 7)
+   ruling lines: g23/RULING-WIDTHS.md 31-31 ("Why: the alternating-quarters attack is the "); g23/RULING-WIDTHS.md 309-309 ("- Before the build, on a sheet: whether the ")
+   numbers in new: 0.94 L
+   citations taken out, not checked as numbers: LR471 (2)
+   all found
+LD27 (LR333 point 3)
+   ruling lines: g23/RULING.md 29-29 ("3. The painted footprint. Every floor mark t"); integrate2/LEAD-ANSWERS.md 32-32 ("- Line 28: "Mark the same world-space footpr")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR333 point 3
+   all found
+LD28 (LR333 point 3)
+   ruling lines: g23/RULING.md 29-29 ("3. The painted footprint. Every floor mark t"); integrate2/LEAD-ANSWERS.md 33-33 ("- Line 31: "all inside the footprint" become")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR333 point 3
+   all found
+LD29 (LR333 points 3 and 4)
+   ruling lines: g23/RULING.md 29-30 ("3. The painted footprint. Every floor mark t"); integrate2/LEAD-ANSWERS.md 34-34 ("- Line 867: "the mark matches the hit bounda")
+   numbers in new: none
+   citations taken out, not checked as numbers: LR333 points 3 and 4
+   all found
+LD30 (LR471 (1) point 4)
+   ruling lines: g23/RULING-WIDTHS.md 16-16 ("4. A gap or pocket that does not count may s"); integrate2/LEAD-ANSWERS.md 35-35 ("4. Line 253 (B4, Tell): "nothing bubbles in ")
+   numbers in new: none
+   citations taken out, not checked as numbers: none
+   all found
+
+30 edits, 41 numbers checked, 0 not found.

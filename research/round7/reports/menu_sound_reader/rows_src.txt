@@ -1,0 +1,935 @@
+# Source of events.tsv. One block a row, blank line between. Read by make_events.py.
+# shares: ids of other blocks. sound: =id copies that block's sound. members: @flag @slider @stepper are filled from the settings table by script.
+
+id: focus
+group: U
+event: Focus moves to another control
+ref: GAME-PLAN-settings.md section 4, heading `Focus order and focus rules` (line 311); bindings table under `Bindings for every screen` (line 270)
+when: With keys or a controller the gold focus frame steps to the next button, row, tile or tab
+often: per second
+says: no
+sound: One very soft tick, like a fingernail tapped on dry stretched parchment, mid pitch and dull, dry and close, ending at once. No voice, no music, no ring.
+len: 0.06
+loop: one-shot
+var: 3
+tier: should
+members: every screen outside a run; lists (focus loops); grids (focus stops at the edge); UI17-1 (the kit swatch that draws the focus frame)
+old: U01
+note: FAMILY: one sound for every screen, because the move is the same act everywhere and it is the most frequent sound outside a run; keep it the quietest. Touch has no focus, so a phone never plays it. PROPOSAL: no sound when focus stops at a grid edge.
+
+id: press_main
+group: U
+event: Gold primary button pressed
+ref: SCREENS-menus.md `Main menu` (line 68), `Copy for new screens and states` (line 531); GAME-PLAN-text.md section 10 (line 320) and 11a (line 399), keys in members
+when: A gold button is pressed and the next view opens
+often: per minute
+says: yes `Scales weapon hits, enemy tells, pickups, chests and menu cues.` (GAME-PLAN-settings.md section 1, `audio_sfx_pct`; general words, no single cue named)
+sound: A gloved thumb presses a thick brass-rimmed plate into oak: one firm low knock with a small bright metal edge on top, dry and close, ending at once. No voice, no music.
+len: 0.25
+loop: one-shot
+var: 2
+tier: must
+members: menu.title.main_menu `MAIN MENU`; menu.main.level_select `LEVEL SELECT`; menu.map.enter `ENTER`; menu.land.start `START`; menu.common.continue `CONTINUE`; menu.common.confirm `CONFIRM`; menu.mount_won.continue `CONTINUE`; menu.credits.to_map `WORLD MAP`; menu.main.view_victory `VIEW VICTORY`; menu.save.play_unsaved `PLAY WITHOUT SAVING`; menu.save.import_btn `IMPORT` (the press; the result is its own row); Import entry `CONTINUE`; UI10-1; UI10-2; UI10-3; UI10-4; Title
+old: U03
+note: FAMILY: one sound for every gold button on every screen, because the plan draws them from one kit part (`main` and `hero`, UI17-1). The three presses that start a ride have their own row. UI10-1 and UI10-2 are the archived layout A of Main and hold the same controls as UI10-3 and UI10-4.
+
+id: press_second
+group: U
+event: Iron button, small button, icon box or tapped row pressed
+ref: SCREENS-menus.md `Main menu` (line 68), `Brief for the painter` (line 466); GAME-PLAN-text.md section 10 and 11, keys in members; GAME-PLAN-settings.md `Save and About rows in Settings (5 action rows)` (line 61)
+when: A plain iron control is pressed: a door on Main, the gear, a tile in a grid, a row that opens a view
+often: per minute
+says: yes `Scales weapon hits, enemy tells, pickups, chests and menu cues.` (GAME-PLAN-settings.md section 1, `audio_sfx_pct`; general words, no single cue named)
+sound: A short dull iron click, like a small latch tongue dropping onto a wooden frame, mid-low pitch, dry and close, no ring. No voice, no music.
+len: 0.15
+loop: one-shot
+var: 3
+tier: must
+members: menu.main.upgrades `UPGRADES`; menu.main.store `STORE`; menu.main.stable `STABLE`; menu.main.codex `CODEX`; gear icon box (Settings); wallet coin pill; Resume card on Main; dark Resume card of a run this build cannot read; menu.loadout.outfitter `OUTFITTER`; menu.upgrades.refund `REFUND` (opens the prompt); menu.upgrades.buy `BUY` (opens the prompt); menu.store.buy `BUY` (opens the prompt); menu.resume.abandon `ABANDON` (opens the prompt); menu.resume.discard `DISCARD RUN` (opens the prompt); menu.save.retry `Retry save`; menu.save.export_btn `Export code`; menu.save.export_code `EXPORT CODE`; Settings row `Export save code`; Settings row `Import save code`; Settings row `Delete save`; Settings row `Credits`; Settings row `Remap keys` (`key_bindings`); Settings row `Save status` (read only, no press); land jump chips (`All lands` and the eight land names); upgrade row; Store item tile; Loadout tile; Stable mount tile; Armoury tile; Bestiary tile; Achievements row; mutation preview row in the Stable (Steel; Fire; Frost; Storm; Holy; Blight); Remap action row (17 actions, slots `Primary` and `Secondary`)
+old: U02
+note: FAMILY: one sound for every plain control on every screen; the result (a tab changes, a prompt opens, a thing is bought) has its own row and plays after it or in its place. PROPOSAL: where a result sound plays within 0.1 s, the press is dropped so two sounds do not stack.
+
+id: tab
+group: U
+event: Tab changed
+ref: SCREENS-menus.md `UI16-2: layout B, Store with tabs` (line 387), `UI8-2: old Outfitter` (line 350), `UI7-1: old Codex, Armoury open` (line 293), `Layouts by device` (line 509: `Outfitter's five tabs`); GAME-PLAN-text.md 11c keys `menu.store.tab_*` (lines 497 on), 11e `menu.settings.group_*` (line 605)
+when: Another tab is chosen and the grid or list under it changes
+often: per minute
+says: no
+sound: A stiff parchment divider flicked over on a wooden rod: a short papery slap with a faint wood tap under it, mid pitch, dry and close, ending at once. No voice, no music.
+len: 0.2
+loop: one-shot
+var: 3
+tier: must
+members: Store tabs (6): menu.store.tab_weapons `WEAPONS`; menu.store.tab_armour `ARMOUR`; menu.store.tab_dyes `DYES`; menu.store.tab_banners `BANNERS`; menu.store.tab_card_frames `CARD FRAMES`; menu.store.tab_horse_cloth `HORSE CLOTH`; Outfitter tabs (5); Codex tabs (3): `ARMOURY`; `BESTIARY`; `ACHIEVEMENTS`; Settings groups (6): `Sound`; `Display`; `Danger Marks`; `Controls`; `Gameplay`; `Save`; Remap tabs (2): `KEYBOARD`; `CONTROLLER`; UI16-2; UI40; UI16-1 (archived Store directory A: its doors are the same six kinds)
+old: U08
+note: FAMILY: one tab sound serves the Store, the Outfitter, the Codex, Settings and Remap, because the tab is one kit part (`tab`) and the act is the same. No screen needs its own. The store_sound_reader may also list the Store tabs: one cue.
+
+id: toggle_on
+group: U
+event: Toggle switched on
+ref: GAME-PLAN-settings.md section 1, master settings table (lines 28 to 58), every setting whose unit is `flag`
+when: A flag row in Settings flips to `On`
+often: per minute
+says: no
+sound: A small iron lever thrown up into its catch: one short crisp clack, mid-high pitch, dry and close, ending at once. No voice, no music.
+len: 0.12
+loop: one-shot
+var: 1
+tier: should
+members: @flag
+old:
+note: FAMILY: all flag settings share, because the control is one kit part and the plan gives no setting its own sound. On and off are two sounds so the ear can tell which way it went; the word `On` or `Off` shows it too. PROPOSAL: `audio_mute_background` and the three sliders are heard through the game's own sound.
+
+id: toggle_off
+group: U
+event: Toggle switched off
+ref: GAME-PLAN-settings.md section 1, master settings table (lines 28 to 58), every setting whose unit is `flag`
+when: A flag row in Settings flips to `Off`
+often: per minute
+says: no
+sound: The same small iron lever dropped down out of its catch: one short dull clack a little lower than the on sound, dry and close, ending at once. No voice, no music.
+len: 0.12
+loop: one-shot
+var: 1
+tier: should
+members: @flag
+old:
+note: FAMILY: as the on row. PROPOSAL: if credits are short, make it from the on take pitched down in code, at zero credits.
+
+id: slider
+group: U
+event: Slider moves one step
+ref: GAME-PLAN-settings.md section 1, master settings table (lines 28 to 58), every setting whose range has a `step`
+when: A slider knob is dragged or stepped and the value beside it changes
+often: per second
+says: no
+sound: A tiny bead pushed one notch along a wooden rail: one very short dry tick with a faint wood knock, mid pitch, close, ending at once. No voice, no music.
+len: 0.05
+loop: one-shot
+var: 3
+tier: should
+members: @slider
+old:
+note: FAMILY: all sliders share. PROPOSAL: the code raises the pitch a little with the value, and plays at most 12 ticks a second on a fast drag.
+
+id: slider_sample
+group: U
+event: Volume slider released: a sample is heard at the new loudness
+ref: GAME-PLAN-settings.md section 1 (line 20 on): `Every setting takes effect immediately`; rows `audio_master_pct`, `audio_sfx_pct` (lines 28 and 30)
+when: The player lets go of `Master volume` or `Effects volume`
+often: rare
+says: no
+sound: =press_main
+len: 0.25
+loop: one-shot
+var: 1
+tier: should
+shares: press_main
+members: audio_master_pct `Master volume`; audio_sfx_pct `Effects volume`
+old:
+note: PROPOSAL, zero credits: it reuses the gold button sound so the player can judge the loudness. `audio_music_pct` needs none, since the menu music is playing and changes as the knob moves.
+
+id: stepper
+group: U
+event: Stepper arrow pressed
+ref: GAME-PLAN-settings.md section 1, master settings table (lines 28 to 58), every setting with named choices; SCREENS-menus.md `UI8-1: old Stable` (line 328) for the horse cloth stepper
+when: The left or right arrow of a stepper is pressed and the value between the arrows changes
+often: per minute
+says: no
+sound: =press_second
+len: 0.15
+loop: one-shot
+var: 3
+tier: should
+shares: press_second
+members: @stepper; horse cloth stepper in the Stable
+old:
+note: FAMILY: all steppers share, and they share the iron click of the plain press, at zero credits. No screen needs its own.
+
+id: scroll
+group: U
+event: A list or grid scrolls past a row
+ref: SCREENS-menus.md `UI11-3: forge` (line 138), `UI15-1: Bestiary grid` (line 218), `UI15-3: Achievements` (line 266), `UI16-2` (line 387); GAME-PLAN-settings.md section 1 (the Settings list)
+when: A long list is dragged or wheeled and a new row comes under the frame
+often: per second
+says: no
+sound: =focus
+len: 0.06
+loop: one-shot
+var: 3
+tier: could
+shares: focus
+members: Upgrades list; Store grids; Outfitter grids; Armoury grid; Bestiary grid (176 entries); Achievements list; Settings list; Remap list; Credits roll
+old:
+note: FAMILY: all lists share the focus tick, at zero credits. PROPOSAL `could`: leave it silent on touch if it tires the ear; nothing depends on it.
+
+id: back
+group: U
+event: Back pressed
+ref: SCREENS-menus.md `Parent and Back` (line 569); GAME-PLAN-text.md section 10 `menu.common.back` (line 352)
+when: The arrow in its icon box, Esc or the controller's back button returns to the parent view
+often: per minute
+says: no
+sound: A soft leather flap dropped shut over wood: one low muffled pat with a faint wooden knock, lower and softer than the button press, dry and close, ending at once. No voice, no music.
+len: 0.2
+loop: one-shot
+var: 2
+tier: must
+members: Back on Upgrades; World Map; Land view; Loadout; Outfitter; Stable; Store; Codex; Bestiary entry; Achievements; Settings; Remap keys; Credits; Import entry view; Import preview
+old: U04
+note: FAMILY: one Back sound for every screen, because Back is one control (`Back is the arrow in its icon box and carries no word`, LR242, cited in SCREENS-menus.md).
+
+id: panel_open
+group: U
+event: Panel or prompt opens
+ref: SCREENS-menus.md `Copy for new screens and states` (line 531), `Round 6 Store, Loadout and prompts` (line 557), `Views not yet shown in the supplied pictures` (line 592); GAME-PLAN-text.md section 10, keys in members
+when: A panel rises over the dimmed screen with its title and two buttons
+often: per minute
+says: no
+sound: A sheet of heavy parchment unrolled quickly onto a table and held: a short dry rustle ending in a soft flat pat, mid-low pitch, close. No voice, no music.
+len: 0.35
+loop: one-shot
+var: 2
+tier: should
+members: Resume panel (menu.resume.title `RESUME RUN`); Abandon prompt (menu.abandon.title `ABANDON THIS RUN?`); Abandon-and-ride prompt (menu.abandon.title_ride `ABANDON AND RIDE?`); Discard prompt (menu.resume.discard_title `DISCARD THIS RUN?`); Buy confirm (menu.upgrades.buy_title); Refund confirm (menu.upgrades.refund_title `REFUND UPGRADES?`); Delete step one (menu.save.delete1_title `DELETE LOCAL SAVE?`); Delete step two (menu.save.delete2_title `DELETE THIS SAVE FOR GOOD?`); Import entry view (menu.save.import_title `IMPORT SAVE`); Import preview; UI45 (buy confirm proof); UI38 (Loadout fixture)
+old: U06
+note: FAMILY: every panel and prompt shares, because each is the same kit panel over a dim. The Buy confirm is also in the store_sound_reader's part: one cue.
+
+id: panel_close
+group: U
+event: Panel closed or Cancel pressed
+ref: GAME-PLAN-text.md section 10 `menu.common.cancel` `CANCEL`, `menu.common.close` `CLOSE` (lines 353 on); SCREENS-menus.md `Parent and Back` (line 569)
+when: `CANCEL`, the X in its icon box or Esc closes a panel and nothing changes
+often: per minute
+says: no
+sound: =back
+len: 0.2
+loop: one-shot
+var: 2
+tier: should
+shares: back
+members: menu.common.cancel `CANCEL`; menu.common.close (the X); Esc on a panel; `CANCEL` of the Remap key capture
+old: U07
+note: PROPOSAL: uses the Back sound, at zero credits; stepping out of a panel and stepping back a screen are the same kind of act.
+
+id: denied
+group: U
+event: Locked or disabled control pressed
+ref: GAME-PLAN-text.md section 10 `menu.main.codex_lock`, `menu.main.stable_lock`; 11a `menu.map.land_lock`, `menu.land.level_lock`; 11b `menu.upgrades.short`, `menu.upgrades.refund_none`, `menu.upgrades.maxed`; 11c `menu.store.lock_lord`, `menu.store.short`, `menu.loadout.mount_lock`; GAME-PLAN-settings.md `Save and About rows in Settings` (line 61) for the two dimmed rows
+when: The press does nothing and a lock line or the lock `tooltip` shows why
+often: per minute
+says: no
+sound: A heavy iron padlock tugged once against its hasp: a short dull double clunk, low pitch, no ring, dry and close, ending dead. No voice, no music.
+len: 0.3
+loop: one-shot
+var: 2
+tier: must
+members: menu.main.codex_lock `Defeat your first boss`; menu.main.stable_lock `Trigger your first mutation`; menu.map.land_lock `Beat {lord}`; menu.land.level_lock `Win the level before`; menu.store.lock_lord `Beat {lord}`; menu.store.achievement `ACHIEVEMENT`; menu.loadout.mount_lock `Beat {lord}`; locked mount in the Stable; menu.outfitter.get_in_store `Buy this look in the Store.`; menu.upgrades.short `Need {amount} more gold.`; menu.store.short `Need {amount} more gold.`; menu.upgrades.refund_none `No upgrades to refund.`; menu.upgrades.maxed `All ranks bought`; menu.store.found_none `No weapons revealed yet.`; `Not yet found` in the Armoury; menu.settings.not_in_run (Import and Delete dimmed from Pause); menu.settings.needs_steer (`Hold click to steer` dimmed); Export disabled in a read-only second tab; locked level seal (padlock); land under fog
+old: U05
+note: FAMILY: one refusal sound for every lock and every dimmed control, so the player learns it once. Each has its words on screen, so nothing is in sound alone (lead's decision 6).
+
+id: save_failed
+group: U
+event: Save failed: the banner appears
+ref: GAME-PLAN-text.md section 10 `menu.save.cannot_save` `Progress cannot be saved` with `menu.save.retry`, `menu.save.export_btn`; SCREENS-menus.md `Copy for new screens and states` (line 531, rule BN); GAME-PLAN-systems.md section 13 (line 604)
+when: The storage banner comes in at the top of the first screen where it stands; it never takes focus
+often: rare
+says: yes `The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture`; `the sound and the banner together` (GAME-PLAN-systems.md section 13)
+sound: Two slow knocks of a wooden mallet on a hollow oak chest, the second lower than the first, then a short dull rattle of a loose iron ring; dry and close, ending flat and unresolved. No voice, no music.
+len: 0.8
+loop: one-shot
+var: 1
+tier: must
+members: menu.save.cannot_save; rule BN banner; Exact Rules H7
+old:
+note: One take, never varied in pitch: the plan says a cue with meaning is the same every time. During a ride the plan holds it until the first screen where the banner stands, so the run_screen_sound_reader may list the same moment: one cue.
+
+id: save_not_loaded
+group: U
+event: Unreadable or newer save: the full view opens at launch
+ref: GAME-PLAN-text.md section 10 `menu.save.incompatible_title` `SAVE NOT LOADED`, `menu.save.incompatible`, `menu.save.unreadable`; SCREENS-menus.md `Views not yet shown in the supplied pictures` (line 592)
+when: In place of the Title the view `SAVE NOT LOADED` opens with `EXPORT CODE`, `PLAY WITHOUT SAVING` and `DELETE SAVE`
+often: rare
+says: no
+sound: =save_failed
+len: 0.8
+loop: one-shot
+var: 1
+tier: should
+shares: save_failed
+members: menu.save.incompatible_title; menu.save.incompatible; menu.save.unreadable
+old:
+note: PROPOSAL: the save-failed sound, since it is the same kind of news; zero credits.
+
+id: import_rejected
+group: U
+event: Import code rejected
+ref: GAME-PLAN-text.md section 10 `menu.save.import_invalid`, `menu.save.import_newer`, `menu.save.import_unknown`; GAME-PLAN-settings.md section 5 (line 329)
+when: `CONTINUE` is pressed on a pasted code that fails a check and one of three lines shows under the box
+often: rare
+says: no
+sound: =denied
+len: 0.3
+loop: one-shot
+var: 2
+tier: should
+shares: denied
+members: menu.save.import_invalid; menu.save.import_newer; menu.save.import_unknown; paste box (menu.save.import_paste; typing and pasting are silent)
+old:
+note: PROPOSAL: the refusal sound, not the save-failed sound, because the lines say `Your save has not changed.`
+
+id: other_tab
+group: U
+event: Second tab notice appears
+ref: GAME-PLAN-text.md section 10 `menu.save.other_tab` `Dusk Knight is open in another tab`, `menu.save.take_over` `Take over` (line 384)
+when: The read-only banner comes in because the game is open in another tab
+often: rare
+says: no
+sound: =denied
+len: 0.3
+loop: one-shot
+var: 2
+tier: could
+shares: denied
+members: menu.save.other_tab; Exact Rules H6
+old:
+note: PROPOSAL `could`: a browser-only state; silence is acceptable since the banner says it.
+
+id: small_done
+group: U
+event: Small task done
+ref: GAME-PLAN-text.md section 10 `menu.save.export_done` `Save code copied.` (line 374), `menu.save.take_over`; 11e `menu.remap.reset` `RESET TO DEFAULTS` (line 691); GAME-PLAN-settings.md section 4 `Remappable vs fixed bindings` (line 299)
+when: A line or a changed value confirms that a small task worked
+often: rare
+says: no
+sound: One quick stroke of a quill on parchment and a soft stamp pressed after it: a short dry scratch then a muffled pat, mid pitch, close, ending at once. No voice, no music.
+len: 0.4
+loop: one-shot
+var: 1
+tier: should
+members: menu.save.export_done `Save code copied.`; `Retry save` worked and the banner leaves; menu.save.take_over `Take over` done; menu.remap.reset `RESET TO DEFAULTS` done; a key bound in Remap (the slot shows the new key); two actions swap keys in Remap (swap highlight)
+old:
+note: FAMILY: small confirmations share one modest sound, because none is a reward and each shows its own words or change on screen.
+
+id: remap_listen
+group: U
+event: Remap: key capture starts
+ref: SCREENS-menus.md rulings LR401, LR403 (line 629 on); GAME-PLAN-text.md 11e `menu.remap.*` (lines 688 on); GAME-PLAN-settings.md section 4 `Remappable vs fixed bindings` (line 299)
+when: A slot is pressed and the prompt `Press any key, or Esc to cancel` shows while the game waits for a key
+often: rare
+says: no
+sound: =toggle_on
+len: 0.12
+loop: one-shot
+var: 1
+tier: could
+shares: toggle_on
+members: Remap keys view (full view, LR403); capture prompt; slots `Primary` and `Secondary`
+old:
+note: PROPOSAL: the lever-up sound marks that the game is listening; the key that lands plays the small-done sound; `CANCEL` plays the close sound. Zero credits.
+
+id: import_done
+group: U
+event: Import done: this profile is replaced
+ref: GAME-PLAN-text.md section 10 `menu.save.import_btn` `IMPORT`, `menu.save.import_warning`; GAME-PLAN-settings.md `Save and About rows in Settings` (line 61) and section 5 (line 329)
+when: `IMPORT` is pressed on the preview and the game returns with the imported progress
+often: rare
+says: no
+sound: =small_done
+len: 0.4
+loop: one-shot
+var: 1
+tier: should
+shares: small_done
+members: Import preview (menu.save.import_version; menu.save.import_cleared; menu.save.import_gold; menu.save.import_mounts; menu.save.import_weapons)
+old:
+note: PROPOSAL: shares the small-done sound; no fanfare, since it replaces a save.
+
+id: warn_confirm
+group: U
+event: Destructive confirm pressed
+ref: SCREENS-menus.md rulings (line 334 of LEAD-RULINGS.md, LR247 read with LR390, LR392, LR407, LR409: `button.warn` is `CONFIRM of the Abandon confirm, CONTINUE of Delete step one, DISCARD of the discard prompt and DELETE SAVE on the recovery view`); GAME-PLAN-text.md section 10 keys in members
+when: The red or orange button of a prompt is pressed and a run or a save is given up
+often: rare
+says: no
+sound: A wax seal snapped in two and a parchment torn once across: a short crack, then one dry rip, mid-low pitch, close, ending dead. No voice, no music.
+len: 0.5
+loop: one-shot
+var: 1
+tier: should
+members: menu.abandon.action `ABANDON` (confirm of the Abandon prompt; receipt menu.abandon.receipt `Run abandoned. {amount} gold kept.`); menu.resume.discard_btn `DISCARD`; `CONTINUE` of Delete step one; menu.save.delete_btn `DELETE SAVE` (step two and the recovery view)
+old:
+note: FAMILY: the four acts that cannot be undone share one sound that is plainly not a reward. On Delete step two the focus starts on `CANCEL`. PROPOSAL: on Abandon-and-ride the ride-out sound follows it.
+
+id: buy
+group: U
+event: Purchase confirmed: gold leaves the wallet
+ref: SCREENS-menus.md `Round 6 Store, Loadout and prompts` (line 557); GAME-PLAN-text.md 11b `menu.upgrades.buy_title` `BUY {item_caps}?`, `menu.upgrades.buy_refundable`, `menu.upgrades.buy_final`; 11c `menu.store.buy`
+when: `BUY` is pressed in the Buy confirm, the wallet count drops and the thing shows as owned
+often: per minute
+says: no
+sound: A small handful of coins dropped into a leather purse and the drawstring pulled tight: three or four bright short clinks falling into a soft thud, close and dry, ending on the cloth. No voice, no music.
+len: 0.6
+loop: one-shot
+var: 2
+tier: must
+members: Buy confirm shared by Store, Upgrades and Loadout; menu.store.owned `OWNED`; found weapon `BUY` in the Loadout; menu.store.found_heading `Found weapons`; UI45
+old: U13
+note: The store_sound_reader has the buying flows of the Store and the pack pages; this row is the shared confirm as the menus see it: one cue. In Upgrades the forge sound of the next row follows it.
+
+id: upgrade_rank
+group: U
+event: Upgrade rank bought at the forge
+ref: SCREENS-menus.md `UI11-3: forge` (line 138); GAME-PLAN-text.md 11b (line 439) `menu.upgrades.up_*`, `menu.upgrades.rank` `Rank {rank} of 5`, `menu.upgrades.single_*`
+when: A pip on the row fills, `Now` and `Next` change, the wallet has dropped
+often: per minute
+says: no
+sound: One hammer blow on hot iron on an anvil, mid pitch with a short bright ring, cut off by a brief hiss of quenching water, in a small stone forge; it ends on the hiss. No voice, no music.
+len: 0.8
+loop: one-shot
+var: 2
+tier: should
+members: up_damage `MIGHT`; up_health `HEALTH`; up_armour `ARMOUR`; up_healing `HEALING`; up_attack_speed `ATTACK SPEED`; up_area `AREA`; up_mount_speed `SPEED`; up_pickup `PICKUP RANGE`; up_xp `EXPERIENCE`; up_gold `GOLD GAIN`; single_revive `REVIVE`; single_extra_reroll `EXTRA REROLL`; single_chest_redraw `CHEST REDRAW`; UI11-3
+old: U13
+note: FAMILY: the ten rank rows and the three single purchases share, because all are bought at the one painted forge. This is the one screen that earns its own buy sound (PROPOSAL); if credits are short it falls back to the purse sound. PROPOSAL: the code raises the pitch a little with each rank, and rank 5 (`All ranks bought`) plays the higher take.
+
+id: refund
+group: U
+event: Refund confirmed: gold returns
+ref: GAME-PLAN-text.md 11b `menu.upgrades.refund_title` `REFUND UPGRADES?`, `menu.upgrades.refund_body`, `menu.upgrades.refund_saved`
+when: The confirm is pressed, every pip empties and the wallet count climbs
+often: rare
+says: no
+sound: A purse of coins poured back into a wooden coffer: a quick run of bright clinks that thins out, the last coin spinning down flat, close and dry. No voice, no music.
+len: 1.0
+loop: one-shot
+var: 1
+tier: should
+members: Refund confirm; menu.upgrades.refund
+old:
+note: The wallet count shows the same thing. The store_sound_reader may also hold a refund: one cue.
+
+id: equip_look
+group: U
+event: Look equipped
+ref: SCREENS-menus.md `UI8-2: old Outfitter` (line 350), `UI6-2: old Loadout` (line 311); GAME-PLAN-text.md 11c `menu.outfitter.equip` `EQUIP`, `menu.outfitter.equipped` `EQUIPPED`, `menu.loadout.equipped`
+when: `EQUIP` is pressed or an owned tile is chosen; the knight on the plinth wears it and the tile reads `EQUIPPED`
+often: per minute
+says: no
+sound: A leather strap pulled through an iron buckle and tugged home: a short creak, one small metal click, a soft pat of cloth, dry and close, ending at once. No voice, no music.
+len: 0.4
+loop: one-shot
+var: 3
+tier: must
+members: armour; dyes; banners; card frames; horse cloth; rider look in the Loadout; UI8-2; UI6-2
+old: U11
+note: FAMILY: every look shares one equip sound. PROPOSAL: the three takes differ by material, so the variation also tells the kinds apart: take 1 plate (armour), take 2 cloth (dyes, banners, horse cloth), take 3 parchment (card frames). The plan has no unequip: choosing another owned thing equips it at once, so old cue U12 has no event.
+
+id: equip_weapon
+group: U
+event: Starter weapon chosen in the Loadout
+ref: SCREENS-menus.md `UI6-2: old Loadout` (line 311); GAME-PLAN-text.md 11c `menu.loadout.starter` `STARTER`; GAME-PLAN-catalogue.md weapons table (line 15)
+when: A starter tile is chosen and becomes the equipped one
+often: per run
+says: no
+sound: A steel blade pushed a hand's width home into a wood and leather scabbard: a short smooth scrape ending in a firm seat, mid pitch, dry and close. No voice, no music.
+len: 0.4
+loop: one-shot
+var: 1
+tier: should
+members: greatsword `Greatsword`; knight_lance `Knight's Lance`; spiked_flail `Spiked Flail`; longbow `Longbow`
+old: U11
+note: FAMILY: the four starters share one sound. PROPOSAL: if the weapon reader's sheet has a draw sound for each starter, play that in its place at zero credits.
+
+id: equip_mount
+group: U
+event: Mount equipped
+ref: SCREENS-menus.md `UI8-1: old Stable` (line 328), `UI6-2: old Loadout` (line 311); GAME-PLAN-text.md 11c `menu.stable.*`, `menu.loadout.mount` `MOUNT`; GAME-PLAN-catalogue.md `Stable` (line 134)
+when: `EQUIP` is pressed in the Stable or a mount tile is chosen in the Loadout; the mount stands on the stall floor
+often: per run
+says: no
+sound: A bridle shaken once and a heavy animal shifting its weight on straw over planks: a jingle of small iron, one soft thud, a short breath through the nose, in a small wooden stall. No human voice, no music.
+len: 0.6
+loop: one-shot
+var: 2
+tier: should
+members: mount_destrier `Destrier`; mount_giant_boar `Giant Boar`; mount_war_wolf `War Wolf`; mount_aurochs `Aurochs`; mount_sabre_cat `Sabre Cat`; mount_war_bear `War Bear`; mount_wingless_drake `Wingless Drake`; mount_ninth `White Hart`; mount_gryphon `Gryphon`; UI8-1
+old: U11
+note: FAMILY: the nine mounts share one tack-and-weight sound that names no one animal. PROPOSAL: if the rider_sound_reader's sheet has a call for each mount, the code may add it after this sound at zero credits.
+
+id: plinth_step
+group: U
+event: Plinth turns one step
+ref: SCREENS-menus.md `UI16-2` (line 387), `UI8-2` (line 350), `UI6-2` (line 311), `UI8-1` (line 328); GAME-PLAN-settings.md section 2 `Exact list of what Reduce Motion changes` (line 91) for the 45 degree steps
+when: A curved gold arrow, `[` or `]`, or a trigger turns the knight or the mount by 45 degrees
+often: per minute
+says: no
+sound: A heavy stone disc turned one notch on a stone base: a short low grind that ends in a soft stop knock, dry, close. No voice, no music.
+len: 0.3
+loop: one-shot
+var: 3
+tier: should
+members: plinth in the Store; plinth in the Outfitter; plinth in the Loadout; stall floor turn in the Stable
+old:
+note: FAMILY: one sound for every plinth. PROPOSAL: a smooth drag turn plays the same step sound each 45 degrees passed, so no loop is needed and Reduce Motion (which makes every turn a 45 degree snap) sounds the same.
+
+id: unlock_notice
+group: U
+event: Something new is marked
+ref: GAME-PLAN-text.md section 10 `menu.main.new` `NEW`; LEAD-RULINGS.md LR308 read with LR430 (line 395): the badge stands `from the moment the thing is revealed, won or granted until the player has focused it once`; SCREENS-menus.md `Main menu` (line 68), `Found-weapon proofs` (line 195)
+when: Main opens after a run and a gold `NEW` badge stands on a door, or a locked door (Codex, Stable) now stands open
+often: rare
+says: no
+sound: A small bronze hand bell struck once with a wooden striker: one soft warm note with a short tail, in a stone room, no tune. No voice, no music.
+len: 0.9
+loop: one-shot
+var: 1
+tier: should
+members: menu.main.new `NEW` on Main's `STORE` door; `NEW` on a tab; `NEW` on the new thing; Codex door opens (after the first boss); Stable door opens (after the first mutation); menu.land.found_named `Found here: {weapon}`; menu.land.found_hint; Found-weapon proofs; found-weapon badge on a level seal
+old: U14
+note: FAMILY: every new mark shares. PROPOSAL: play it once on arrival at Main however many badges stand, and never when a badge clears. The reveal itself happens in a run or at settlement and is the run_screen_sound_reader's.
+
+id: achievement
+group: U
+event: Achievement shown as done
+ref: SCREENS-menus.md `UI15-3: Achievements` (line 266); GAME-PLAN-text.md section 15 (line 992); GAME-PLAN-catalogue.md achievements (line 163 on)
+when: A task row shows `DONE` and its reward look is open; the grant is made at settlement with no claim button
+often: rare
+says: no
+sound: =unlock_notice
+len: 0.9
+loop: one-shot
+var: 1
+tier: could
+shares: unlock_notice
+members: Forge Master; Bound in Union; Unscathed; All Six Ablaze; Rider of Every Beast; Dawnbringer; Slayer of Hosts; Keeper of the Bestiary; Unbroken Oath; UI15-3
+old: U14
+note: FAMILY: nine tasks, one sound. The grant happens at settlement on the Victory or Defeat screen, which is the run_screen_sound_reader's; in the menus there is no claim press, so this row only covers the first sight of `DONE` and may stay silent.
+
+id: codex_open
+group: U
+event: Codex opens
+ref: SCREENS-menus.md `Codex and Achievements` (line 212), `UI7-1: old Codex, Armoury open` (line 293); GAME-PLAN-text.md 11d (line 551)
+when: The Codex door on Main is pressed and the book view opens on the Armoury
+often: per minute
+says: no
+sound: A heavy leather-bound book opened on a wooden lectern: the cover lands with a soft thump and the spine gives one dry crack, close, in a small stone room. No voice, no music.
+len: 0.6
+loop: one-shot
+var: 1
+tier: could
+members: UI7-1; Codex
+old:
+note: PROPOSAL `could`: the plain press serves if credits are short.
+
+id: page
+group: U
+event: Codex entry opened or page turned
+ref: SCREENS-menus.md `UI15-1: Bestiary grid` (line 218), `UI15-2: Gargoyle Hound entry` (line 231), `Bestiary land pages, lords and elites` (line 244), `UI7-1` (line 293); GAME-PLAN-text.md 11d (line 551), section 16 (line 1009)
+when: A tile is pressed and its entry page opens, or the next land page is shown
+often: per minute
+says: no
+sound: One thick parchment page turned and laid flat: a soft dry sweep ending in a light pat, mid pitch, close. No voice, no music.
+len: 0.35
+loop: one-shot
+var: 3
+tier: should
+members: UI15-1; UI15-2; Bestiary entry (176 entries); Bestiary land pages (eight lands); lord entries with their phases; elite entries; Armoury sections: Weapons; Evolved Forms; Relics; Fusions; Armoury entry detail
+old:
+note: FAMILY: every entry and page of the Codex shares, because the Codex is drawn as a book. No creature call plays in the Bestiary (PROPOSAL; the plan asks for none).
+
+id: land_select
+group: U
+event: Land selected on the World Map
+ref: SCREENS-menus.md `UI12-1: Idea A, wide realm` (line 157); GAME-PLAN-text.md 11a (line 399) `menu.map.land_name`, `menu.map.land_count`
+when: A land plaque is pressed or focused; the knight marker moves to it and the land tip shows `ENTER` or a lock line
+often: per minute
+says: no
+sound: A carved wooden map token set down on thick parchment over a table: one soft low knock with a faint paper rustle, dry and close, ending at once. No voice, no music.
+len: 0.25
+loop: one-shot
+var: 3
+tier: should
+members: Borderland Keep; Blackwood Weald; Blighted Mire; Scorched Wastes; Frostpeak Pass; Ashen Citadel; Gloaming Glade; Highdawn Terrace; knight marker; land tip; plaques with `{n}/10`; eight lord flags (painted, no event); UI12-1
+old:
+note: FAMILY: the eight lands share one sound; the land's own feel is carried by the map music and, in a run, by its ambience. The eight lord flags are painted marks with no event of their own in my files, so they have no sound.
+
+id: land_enter
+group: U
+event: Land entered: the Land view opens
+ref: SCREENS-menus.md `UI12-2: Idea A, Borderland Keep on upright phone` (line 175); GAME-PLAN-text.md 11a `menu.map.enter` `ENTER`
+when: `ENTER` is pressed and the map gives way to the land's ten numbered seals
+often: per run
+says: no
+sound: =panel_open
+len: 0.35
+loop: one-shot
+var: 2
+tier: should
+shares: panel_open
+members: UI12-2; Land view
+old: U06
+note: PROPOSAL: the parchment unroll of the panel row, at zero credits.
+
+id: seal_select
+group: U
+event: Level seal selected
+ref: SCREENS-menus.md `UI12-2` (line 175); GAME-PLAN-text.md 11a `menu.land.level` `LEVEL {level}`, `menu.land.bosses`, `menu.land.length`, `menu.land.first_clear`, `menu.land.best_lord`
+when: A numbered wax seal is pressed or focused and the level panel fills with its bosses, length and reward
+often: per minute
+says: no
+sound: A fingertip tap on a hard wax seal lying on parchment: one tiny dull tock, mid-low pitch, dry and close, ending at once. No voice, no music.
+len: 0.12
+loop: one-shot
+var: 3
+tier: should
+members: level seals 1 to 10; seal states: cleared (tick); open (glint); locked (padlock, plays the refusal sound); level panel; menu.land.featured `FEATURED EVENT`; menu.land.best_lord `Best lord fight`
+old:
+note: FAMILY: all ten seals in all eight lands share. A cleared tick or a new open seal seen on return has no event in my files (UNKNOWN whether it animates); PROPOSAL: silent.
+
+id: ride_out
+group: U
+event: Ride begins: leaving the menus for a run
+ref: SCREENS-menus.md `UI6-2: old Loadout` (line 311), Title (under `Main menu`, line 68: first launch `RIDE` goes straight into Keep Level 1); GAME-PLAN-text.md section 10 `menu.title.ride` `RIDE`, `menu.resume.resume` `RESUME`, 11c `menu.loadout.ride_out` `RIDE OUT`
+when: The button is pressed, the menu cross-fades away and the level begins
+often: per run
+says: no
+sound: A heavy wooden gate bar lifted clear and a horse breaking into a gallop on packed earth: one wood and iron clunk, then four hoof beats moving off, open air at dusk; it ends as the hooves fade. No voice, no music.
+len: 1.6
+loop: one-shot
+var: 1
+tier: must
+members: menu.loadout.ride_out `RIDE OUT`; menu.title.ride `RIDE` (first launch); menu.resume.resume `RESUME`; menu.title.resume `RESUME`; Abandon and ride (after its confirm)
+old: R01
+note: FAMILY: the ways into a run share one sound, the strongest press outside a run. It overlaps the old run start sting (R01) and the run_screen_sound_reader's start of a run: one cue, or this one hands over to theirs.
+
+id: mount_won
+group: U
+event: Mount won: the reveal view opens
+ref: SCREENS-menus.md `Copy for new screens and states` (line 531), decision record at line 727 (`After a first lord win, Victory goes to mount reveal then the opening` of the map); GAME-PLAN-text.md section 10 `menu.mount_won.title` `MOUNT WON`, `menu.mount_won.name` (lines 390 to 392); GAME-PLAN-catalogue.md `Stable` (line 134)
+when: After the first clear of a land's level 10 the new mount stands under `MOUNT WON` with `CONTINUE`
+often: rare
+says: no
+sound: A heavy stable door bar thrown back and the door swung wide on iron hinges: one wood and iron clunk, a low creak, then a soft rush of air into a stone hall; it ends as the air settles. No human voice, no music.
+len: 1.8
+loop: one-shot
+var: 1
+tier: must
+members: Giant Boar (after Castellan Vane); War Wolf (after The Horned Warden); Aurochs (after The Drowned Baron); Sabre Cat (after Pharaoh of Dust); War Bear (after The Winter Sovereign); Wingless Drake (after The Ashen Monarch); White Hart (after The Gloaming Queen); Gryphon (after The Dawn Archon)
+old: U14
+note: FAMILY: the eight lord mounts share one reveal sound that names no one animal; it plays eight times in a whole campaign. The music stinger for the same moment is its own row in group S. PROPOSAL: the mount's own call from the rider_sound_reader's sheet may follow it.
+
+id: fog_lift
+group: U
+event: Map opening: the fog lifts off the next land
+ref: SCREENS-menus.md decision record at line 727 (`Apply fog to unreached lands and levels`; mount reveal `then the opening`), `UI12-1` (line 157), `Views not yet shown in the supplied pictures` (line 592)
+when: After Mount won the World Map shows and the fog draws off the next land; its plaque and seals come clear
+often: rare
+says: no
+sound: A slow breath of wind drawing off over open ground: a soft airy swell that thins and brightens, with one light flutter of a cloth flag near the end, wide and outdoors; it fades to nothing. No voice, no music.
+len: 2.5
+loop: one-shot
+var: 1
+tier: must
+members: Blackwood Weald; Blighted Mire; Scorched Wastes; Frostpeak Pass; Ashen Citadel; Gloaming Glade; Highdawn Terrace; fog on unreached lands; fog on unreached levels
+old: U14
+note: FAMILY: seven openings, one sound. After the credits every land stands open and the plan has no new fog event, so nothing plays then. PROPOSAL: fog on a level inside a land clears without a sound.
+
+id: ending_open
+group: U
+event: Campaign ending view opens
+ref: SCREENS-menus.md `Copy for new screens and states` (line 531), rulings LR453 (line 629 on); GAME-PLAN-text.md section 10 `menu.ending.title` `DUSK KNIGHT` (line 393), section 18 (line 1156): ending prose UNKNOWN
+when: After the last lord falls and the last mount is shown, the view `DUSK KNIGHT` stands with `CONTINUE`
+often: rare
+says: no
+sound: No effect of its own: the ending music of group S carries the moment, and `CONTINUE` plays the gold button sound.
+len: 0
+loop: one-shot
+var: 1
+tier: could
+shares: press_main
+members: Campaign ending; menu.ending.title
+old:
+note: No new sound, zero credits. The view has no prose and no line to speak (LR453: prose UNKNOWN).
+
+id: credits_open
+group: U
+event: Credits open and roll
+ref: SCREENS-menus.md rulings LR455, LR456, LR457 (line 629 on); GAME-PLAN-text.md section 10 `menu.credits.title` `CREDITS`, `menu.credits.to_map` `WORLD MAP` (lines 394, 395); GAME-PLAN-settings.md `Save and About rows in Settings` (line 61)
+when: From the ending or from the Settings row; names roll (names UNKNOWN, LR455); `WORLD MAP` shows on the finale viewing, Back on any other
+often: rare
+says: no
+sound: No effect of its own: the credits music of group S plays, Back and `WORLD MAP` play their button sounds.
+len: 0
+loop: one-shot
+var: 1
+tier: could
+shares: press_main; back
+members: Credits; menu.credits.title
+old:
+note: No new sound, zero credits.
+
+id: bed_title
+group: A
+event: Title and Main: evening air at the keep (bed under the music)
+ref: SCREENS-menus.md `Main menu` (line 68), `UI10-3: layout B, wide` (line 104); GAME-PLAN-settings.md section 2 `Exact list of what Reduce Motion changes` (line 91) for the moving parts
+when: The painted sunset keep stands behind the Title and Main with drifting clouds, floating embers, swaying grass and a fluttering cape and banner
+often: constant
+says: no
+sound: A light evening wind over an open hillside with long grass moving and a cloth banner fluttering slowly now and then, far and soft, wide and outdoors; it loops without a seam. No voice, no music, no birds.
+len: 20
+loop: loop
+var: 1
+tier: could
+members: Title; UI10-3; UI10-4
+old:
+note: PROPOSAL, group A although it comes from my screens: a quiet bed under the menu music, the first thing a player hears. If the lead keeps A to the lands only, drop it; the music stands alone. Under Reduce Motion the picture holds still; PROPOSAL: the bed still plays.
+
+id: bed_forge
+group: A
+event: Upgrades: forge fire (bed under the music)
+ref: SCREENS-menus.md `UI11-3: forge` (line 138)
+when: The Upgrades screen stands in its painted forge with fire and anvil
+often: constant
+says: no
+sound: A low coal fire in a stone forge: a steady soft roar with small dry crackles and a slow leather bellows breath now and then, close, in a small stone room; it loops without a seam. No voice, no music, no hammering.
+len: 15
+loop: loop
+var: 1
+tier: could
+members: UI11-3
+old:
+note: PROPOSAL `could`, group A. It gives the forge buy sound a place to sit.
+
+id: bed_stable
+group: A
+event: Stable: stall at night (bed under the music)
+ref: SCREENS-menus.md `UI8-1: old Stable` (line 328)
+when: The Stable stands in its painted stall of wood, lantern and straw
+often: constant
+says: no
+sound: A quiet wooden stable at night: straw shifting softly, a slow creak of a beam, a lantern flame's faint flutter, close and dry; it loops without a seam. No voice, no music, no animal calls.
+len: 15
+loop: loop
+var: 1
+tier: could
+members: UI8-1
+old:
+note: PROPOSAL `could`, group A.
+
+id: mus_menu
+group: S
+event: Music: Title and menus theme
+ref: GAME-PLAN-settings.md section 1 `audio_music_pct` (line 29): `Scales background music; starts below 100 so boss tells and hits stay clear.`; no track is named in SCREENS-menus.md, GAME-PLAN-settings.md or GAME-PLAN-text.md
+when: Plays from the Title on, through Main and every menu that has no track of its own
+often: constant
+says: no
+sound: Slow and low: bowed low strings holding long notes under a lone plucked lute motif of a few notes, about 66 beats a minute, minor key with one warm turn; dusk calm with resolve. It loops without a seam and leaves room for button sounds. No voice, no choir words, no drums louder than a soft frame drum.
+len: 90
+loop: loop
+var: 1
+tier: must
+members: Title; UI10-3; UI10-4; UI10-1; UI10-2; UI11-3 Upgrades; Codex (UI7-1; UI15-1; UI15-2; UI15-3); UI8-1 Stable; UI8-2 Outfitter; UI6-2 Loadout; Settings; Remap keys; Resume panel; save views; UI9-4 (app icon: the launch that leads to the Title)
+old:
+note: PROPOSAL throughout; the plan names no music. The Nov 27 research proposed one track `Title and keep` for `Main menu, map, camp or between-run loadout` with `Low strings and a lone plucked motif that can return at the end.` (sound_plan_researcher.md, line 233); it has no cue ID. Price two ways: ElevenLabs, or supplied by Brandon at zero credits ("I can use royalty, free music").
+
+id: mus_map
+group: S
+event: Music: World Map theme
+ref: SCREENS-menus.md `World map` (line 151), `UI12-1`, `UI12-2`; no track is named in my three files
+when: Plays on the World Map and the Land view
+often: constant
+says: no
+sound: The menu motif opened out for travel: plucked lute and a soft wooden flute over low strings with a slow walking pulse on a frame drum, about 76 beats a minute; wide and unhurried, a little hopeful. It loops without a seam. No voice, no brass fanfare.
+len: 90
+loop: loop
+var: 1
+tier: should
+shares: mus_menu
+members: UI12-1; UI12-2; Land view; level panel; Found-weapon proofs
+old:
+note: PROPOSAL. If the budget holds one track outside a run, the menu theme serves here too (the Nov 27 research put the map under the one menu track).
+
+id: mus_store
+group: S
+event: Music: Store theme
+ref: SCREENS-menus.md `Outfitter and Store` (line 346), `UI16-2` (line 387); no track is named in my three files
+when: Plays in the Store
+often: constant
+says: no
+sound: A lighter turn of the menu motif: plucked lute and a small hand drum with a quiet hurdy-gurdy drone, about 84 beats a minute; warm, a market stall at dusk, never jolly. It loops without a seam. No voice.
+len: 60
+loop: loop
+var: 1
+tier: could
+shares: mus_menu
+members: UI16-2; UI40; UI16-1; Store
+old:
+note: PROPOSAL `could`: the menu theme serves the Store at zero credits. The store_sound_reader may list the same track: one track.
+
+id: sting_mount
+group: S
+event: Stinger: Mount won
+ref: GAME-PLAN-text.md section 10 `menu.mount_won.title` `MOUNT WON` (line 390); SCREENS-menus.md decision record at line 727
+when: The reveal view opens; the menu or victory music dips under it
+often: rare
+says: no
+sound: A short rising call on a hunting horn answered by low strings and one soft bell stroke, landing on a warm held chord that dies away, in a stone hall; about four seconds, no tune that carries on. No voice.
+len: 4
+loop: one-shot
+var: 1
+tier: should
+members: Mount won (eight lord mounts)
+old:
+note: PROPOSAL. One stinger for all eight. It plays over the stable-door sound of the U row.
+
+id: sting_map_open
+group: S
+event: Stinger: a new land opens
+ref: SCREENS-menus.md decision record at line 727; `UI12-1` (line 157)
+when: The fog lifts off the next land on the World Map
+often: rare
+says: no
+sound: Three slow rising notes on plucked lute and flute over a soft swell of strings, ending open and unresolved as if a road goes on; about three seconds. No voice, no drums.
+len: 3
+loop: one-shot
+var: 1
+tier: could
+shares: sting_mount
+members: Map opening (seven lands)
+old:
+note: PROPOSAL `could`: the wind sound of the U row can carry the moment alone, with the map music coming in under it.
+
+id: mus_ending
+group: S
+event: Music: campaign ending
+ref: GAME-PLAN-text.md section 10 `menu.ending.title` (line 393), section 18 (line 1156); SCREENS-menus.md rulings LR453
+when: The ending view stands after the last lord; it plays once and holds its last chord until `CONTINUE`
+often: rare
+says: no
+sound: The menu motif returned full and at rest: lute joined by strings, a low horn and a slow drum, about 60 beats a minute, turning from minor to major at the end and holding a long warm chord; dawn after dusk. No voice, no choir words.
+len: 45
+loop: one-shot
+var: 1
+tier: should
+members: Campaign ending; menu.main.view_victory `VIEW VICTORY` (seeing it again from Main)
+old:
+note: PROPOSAL. Length is a guess: the view has no prose yet (UNKNOWN, LR453), so how long a player stays is UNKNOWN. The Nov 27 research asked for a motif that `can return at the end`.
+
+id: mus_credits
+group: S
+event: Music: credits
+ref: GAME-PLAN-text.md section 10 `menu.credits.title` (line 394); SCREENS-menus.md rulings LR455 to LR457
+when: The credits roll, in the finale and when opened from Settings
+often: rare
+says: no
+sound: A quiet walking version of the menu motif: solo lute first, then flute and soft strings, about 72 beats a minute, plain and grateful. It loops without a seam so any length of roll is covered. No voice.
+len: 75
+loop: loop
+var: 1
+tier: could
+shares: mus_ending; mus_menu
+members: Credits
+old:
+note: PROPOSAL `could`: the ending music or the menu theme serves at zero credits. The length of the roll is UNKNOWN (credit names UNKNOWN, LR455).
+
+id: mus_start
+group: S
+event: Music starts at launch
+ref: SCREENS-menus.md `Main menu` (line 68, the Title); GAME-PLAN-settings.md section 1 `audio_music_pct` default 80, `audio_master_pct` default 100
+when: The Title is first shown; on a web page the music may have to wait for the first press
+often: per run
+says: no
+sound: No new sound: the menu theme fades in over about one second.
+len: 1
+loop: one-shot
+var: 1
+tier: must
+shares: mus_menu
+members: Title; first launch; returning launch
+old:
+note: Code only, zero credits. UNKNOWN in my files: whether sound may start before the first press on a web page; PROPOSAL: start on the first press if the browser holds it back.
+
+id: mus_change
+group: S
+event: Music changes between menu screens
+ref: SCREENS-menus.md `Parent and Back` (line 569) for the routes between screens
+when: The player goes from Main to the World Map or the Store and back
+often: per minute
+says: no
+sound: No new sound: one track fades out as the next fades in, over about one second, with no gap of silence.
+len: 1
+loop: one-shot
+var: 1
+tier: should
+shares: mus_menu; mus_map; mus_store
+members: Main to World Map; Main to Store; World Map to Loadout; any return
+old:
+note: Code only, zero credits. PROPOSAL: a track that is returned to carries on from where it left, not from its start. Needed only if the map or the Store has its own track.
+
+id: mus_to_run
+group: S
+event: Music changes: menus to a run and back
+ref: GAME-PLAN-text.md 11c `menu.loadout.ride_out`; section 10 `menu.title.ride`, `menu.resume.resume`
+when: `RIDE OUT`, first-launch `RIDE` or `RESUME` starts a level; later Victory or Defeat returns to the menus
+often: per run
+says: no
+sound: No new sound: the menu or map track fades out under the ride-out sound, and the land's track begins with the level; on return the menu track fades in.
+len: 1.5
+loop: one-shot
+var: 1
+tier: must
+shares: mus_menu; mus_map
+members: `RIDE OUT`; `RIDE`; `RESUME`; return from Victory; return from Defeat; return after Abandon
+old:
+note: Code only, zero credits. The music inside a run and on Victory and Defeat is the other readers'.
+
+id: mus_duck
+group: S
+event: Music dips under a stinger
+ref: GAME-PLAN-text.md section 10 `menu.mount_won.title`; SCREENS-menus.md decision record at line 727
+when: Mount won or a new land's opening plays its stinger
+often: rare
+says: no
+sound: No new sound: the playing track drops in loudness for the length of the stinger and comes back slowly.
+len: 4
+loop: one-shot
+var: 1
+tier: should
+shares: sting_mount; sting_map_open
+members: Mount won; Map opening
+old:
+note: Code only, zero credits. PROPOSAL from the Nov 27 research: `Duck only when the player needs to hear something` (sound_plan_researcher.md, line 223).
+
+id: mus_background
+group: S
+event: Music and all sound stop in the background
+ref: GAME-PLAN-settings.md section 1 `audio_mute_background` (line 31)
+when: The tab or app moves to the background with the setting on; sound returns when it comes back
+often: rare
+says: yes `Silences all game audio when the tab or app moves to the background.`
+sound: No new sound: everything is silenced at once and the track carries on from the same place on return.
+len: 0
+loop: one-shot
+var: 1
+tier: must
+members: audio_mute_background `Mute in background`
+old:
+note: Code only, zero credits. STATED default `on`, saved on the device.
+
+id: mus_volume
+group: S
+event: Music loudness changed by the slider
+ref: GAME-PLAN-settings.md section 1 `audio_music_pct` (line 29) and `Every setting takes effect immediately`
+when: `Music volume` is moved in Settings; the playing track gets louder or softer as the knob moves
+often: rare
+says: yes `Scales background music; starts below 100 so boss tells and hits stay clear.`
+sound: No new sound: the playing track follows the slider at once.
+len: 0
+loop: one-shot
+var: 1
+tier: must
+members: audio_music_pct `Music volume`
+old:
+note: Code only, zero credits. STATED default 80, 0 to 100, step 5. At 0 the music is silent and still keeps its place.

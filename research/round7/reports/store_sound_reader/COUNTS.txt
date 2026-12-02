@@ -1,0 +1,37 @@
+COUNTS for store_sound_reader/events.tsv, made by counts.py on Dec 2, 2026, 11:11 AM MT
+rows: 27
+rows by group
+  U: 27
+rows by tier
+  must: 20
+  should: 7
+  could: 0
+rows by how_often
+  constant: 0
+  many per second: 0
+  per second: 1
+  per minute: 2
+  per run: 10
+  rare: 14
+family rows (rows with a members cell that is not empty): 25
+names in all members cells: 78
+different names in all members cells: 77
+rows by the first build that needs them (showcase, then 1.0, then 1.1, then the version with the first pack)
+  showcase: 6
+  1.0: 2
+  1.1: 6
+  packs: 13
+rows that name each build in their version note
+  showcase: 6
+  1.0: 5
+  1.1: 8
+  packs: 13
+rows by what they ask for
+  new sound to make: 2
+  no sound file (mix behaviour or another reader's cue): 10
+  reuse of another sheet's interface cue: 13
+  the sound of another row of this sheet: 2
+new sounds to make: 2 (rows 8, 11), takes: 2, seconds in all: 1.6
+rows where the plan itself speaks of sound (plan_says_sound yes): 4
+rows with an old cue ID: 14
+loops: 0, one-shots: 27

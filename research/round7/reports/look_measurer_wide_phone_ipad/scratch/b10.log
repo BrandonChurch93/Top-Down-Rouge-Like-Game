@@ -1,0 +1,21 @@
+title box[934, 396, 1297, 501] z2
+seal box[922, 292, 1303, 416] z2
+line box[855, 488, 1383, 550] z2
+rise box[855, 555, 1148, 685] z2
+fall box[1124, 555, 1385, 685] z2
+hudlevel box[0, 29, 214, 122] z2
+hudhealth box[188, 41, 428, 116] z2
+hudtimer box[592, 35, 856, 116] z2
+hudcoin box[1063, 35, 1223, 122] z2
+hudpause box[1350, 31, 1448, 125] z2
+hudslot box[0, 112, 159, 205] z2
+scratch/mt_ipad_UI65-2m1_title_0.png (1148, 858)
+scratch/mt_ipad_UI65-2m1_title_1.png (1292, 896)
+scratch/mt_ipad_UI65-2m1_title_2.png (698, 280)
+title box[231, 408, 1230, 501] z1
+seal box[469, 249, 979, 416] z1
+line box[234, 533, 1223, 593] z1
+cancel box[218, 598, 724, 777] z2
+delete box[716, 598, 1230, 777] z2
+scratch/mt_ipad_UI69-2m5_title_0.png (1104, 1046)
+scratch/mt_ipad_UI69-2m5_title_1.png (1120, 450)

@@ -1,0 +1,133 @@
+moment	beat	shape	text size	chest now (share of painted width)	chest now (pt)	chest in round 2 (share)	chest in round 2 (pt)	change	why (for a chest lost or gained)
+chest_summary_no_redraw	summary	upright_phone	100%	none		0.8	139.5 by 109	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_summary_no_redraw	summary	upright_phone	125%	none		none		none then, none now	
+chest_summary_no_redraw	summary	upright_phone	150%	none		none		none then, none now	
+chest_summary_no_redraw	summary	sideways_phone	100%	none		none		none then, none now	
+chest_summary_no_redraw	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_no_redraw	summary	sideways_phone	150%	0.8	137.5 by 107.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_no_redraw	summary	ipad	100%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_summary_no_redraw	summary	ipad	125%	0.9	192.5 by 150.5	0.9	192.5 by 150.5	same size	
+chest_summary_no_redraw	summary	ipad	150%	none		0.8	171 by 133.5	loses it	in round 2 it stood clear with the field at 65.5 of 125, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_summary_no_redraw	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_summary_no_redraw	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_summary_no_redraw	summary	computer	150%	none		none		none then, none now	
+chest_summary_redraw_1	summary	upright_phone	100%	none		0.7	122 by 95.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_summary_redraw_1	summary	upright_phone	125%	none		none		none then, none now	
+chest_summary_redraw_1	summary	upright_phone	150%	none		none		none then, none now	
+chest_summary_redraw_1	summary	sideways_phone	100%	none		none		none then, none now	
+chest_summary_redraw_1	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_1	summary	sideways_phone	150%	0.8	137.5 by 107.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_1	summary	ipad	100%	1	214 by 167.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_1	summary	ipad	125%	0.9	192.5 by 150.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_1	summary	ipad	150%	none		none		none then, none now	
+chest_summary_redraw_1	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_summary_redraw_1	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_summary_redraw_1	summary	computer	150%	none		none		none then, none now	
+chest_summary_redraw_0	summary	upright_phone	100%	none		0.7	122 by 95.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_summary_redraw_0	summary	upright_phone	125%	none		none		none then, none now	
+chest_summary_redraw_0	summary	upright_phone	150%	none		none		none then, none now	
+chest_summary_redraw_0	summary	sideways_phone	100%	none		none		none then, none now	
+chest_summary_redraw_0	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_0	summary	sideways_phone	150%	0.8	137.5 by 107.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_0	summary	ipad	100%	1	214 by 167.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_0	summary	ipad	125%	0.9	192.5 by 150.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_0	summary	ipad	150%	none		none		none then, none now	
+chest_summary_redraw_0	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_summary_redraw_0	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_summary_redraw_0	summary	computer	150%	none		none		none then, none now	
+chest_summary_redraw_1_dim	summary	upright_phone	100%	none		0.7	122 by 95.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_summary_redraw_1_dim	summary	upright_phone	125%	none		none		none then, none now	
+chest_summary_redraw_1_dim	summary	upright_phone	150%	none		none		none then, none now	
+chest_summary_redraw_1_dim	summary	sideways_phone	100%	none		none		none then, none now	
+chest_summary_redraw_1_dim	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_1_dim	summary	sideways_phone	150%	0.8	137.5 by 107.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_summary_redraw_1_dim	summary	ipad	100%	1	214 by 167.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_1_dim	summary	ipad	125%	0.9	192.5 by 150.5	none		gains it	the reason at the pair's left (10:50 PM MT, (2))
+chest_summary_redraw_1_dim	summary	ipad	150%	none		none		none then, none now	
+chest_summary_redraw_1_dim	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_summary_redraw_1_dim	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_summary_redraw_1_dim	summary	computer	150%	none		none		none then, none now	
+chest_summary_one	summary	upright_phone	100%	1	174.5 by 136.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	upright_phone	125%	1	174.5 by 136.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	upright_phone	150%	1	174.5 by 136.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	sideways_phone	100%	none		not a moment in round 2		new moment, draws none	
+chest_summary_one	summary	sideways_phone	125%	1	172 by 134.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	sideways_phone	150%	1	172 by 134.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	ipad	100%	1	214 by 167.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	ipad	125%	1	214 by 167.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	ipad	150%	1	214 by 167.5	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	computer	100%	0.8	344 by 269	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	computer	125%	0.8	344 by 269	not a moment in round 2		new moment, draws it	
+chest_summary_one	summary	computer	150%	0.7	301 by 235.5	not a moment in round 2		new moment, draws it	
+chest_peak_one	peak	upright_phone	100%	1	174.5 by 136.5	1	174.5 by 136.5	same size	
+chest_peak_one	peak	upright_phone	125%	1	174.5 by 136.5	1	174.5 by 136.5	same size	
+chest_peak_one	peak	upright_phone	150%	1	174.5 by 136.5	1	174.5 by 136.5	same size	
+chest_peak_one	peak	sideways_phone	100%	0.7	120.5 by 94	1	172 by 134.5	smaller	
+chest_peak_one	peak	sideways_phone	125%	none		0.8	137.5 by 107.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_peak_one	peak	sideways_phone	150%	none		none		none then, none now	
+chest_peak_one	peak	ipad	100%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_peak_one	peak	ipad	125%	0.9	192.5 by 150.5	1	214 by 167.5	smaller	
+chest_peak_one	peak	ipad	150%	0.7	150 by 117.5	1	214 by 167.5	smaller	
+chest_peak_one	peak	computer	100%	0.7	301 by 235.5	1	430 by 336.5	smaller	
+chest_peak_one	peak	computer	125%	2/3	286.5 by 224	1	430 by 336.5	smaller	
+chest_peak_one	peak	computer	150%	2/3	286.5 by 224	0.9	387 by 302.5	smaller	
+chest_peak_three	peak	upright_phone	100%	1	174.5 by 136.5	1	174.5 by 136.5	same size	
+chest_peak_three	peak	upright_phone	125%	none		0.7	122 by 95.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_peak_three	peak	upright_phone	150%	none		none		none then, none now	
+chest_peak_three	peak	sideways_phone	100%	0.9	155 by 121	1	172 by 134.5	smaller	
+chest_peak_three	peak	sideways_phone	125%	0.8	137.5 by 107.5	1	172 by 134.5	smaller	
+chest_peak_three	peak	sideways_phone	150%	2/3	114.5 by 89.5	0.9	155 by 121	smaller	
+chest_peak_three	peak	ipad	100%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_peak_three	peak	ipad	125%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_peak_three	peak	ipad	150%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_peak_three	peak	computer	100%	0.8	344 by 269	1	430 by 336.5	smaller	
+chest_peak_three	peak	computer	125%	0.7	301 by 235.5	1	430 by 336.5	smaller	
+chest_peak_three	peak	computer	150%	0.7	301 by 235.5	1	430 by 336.5	smaller	
+chest_peak_five	peak	upright_phone	100%	0.7	122 by 95.5	1	174.5 by 136.5	smaller	
+chest_peak_five	peak	upright_phone	125%	none		0.8	139.5 by 109	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_peak_five	peak	upright_phone	150%	none		none		none then, none now	
+chest_peak_five	peak	sideways_phone	100%	0.8	137.5 by 107.5	1	172 by 134.5	smaller	
+chest_peak_five	peak	sideways_phone	125%	0.7	120.5 by 94	1	172 by 134.5	smaller	
+chest_peak_five	peak	sideways_phone	150%	0.7	120.5 by 94	1	172 by 134.5	smaller	
+chest_peak_five	peak	ipad	100%	2/3	142.5 by 111.5	0.9	192.5 by 150.5	smaller	
+chest_peak_five	peak	ipad	125%	2/3	142.5 by 111.5	0.7	150 by 117.5	smaller	
+chest_peak_five	peak	ipad	150%	none		0.7	150 by 117.5	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_peak_five	peak	computer	100%	2/3	286.5 by 224	1	430 by 336.5	smaller	
+chest_peak_five	peak	computer	125%	0.7	301 by 235.5	1	430 by 336.5	smaller	
+chest_peak_five	peak	computer	150%	0.7	301 by 235.5	1	430 by 336.5	smaller	
+chest_war_chest	summary	upright_phone	100%	0.9	157 by 123	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_war_chest	summary	upright_phone	125%	none		none		none then, none now	
+chest_war_chest	summary	upright_phone	150%	none		none		none then, none now	
+chest_war_chest	summary	sideways_phone	100%	none		none		none then, none now	
+chest_war_chest	summary	sideways_phone	125%	none		none		none then, none now	
+chest_war_chest	summary	sideways_phone	150%	none		none		none then, none now	
+chest_war_chest	summary	ipad	100%	none		0.8	171 by 133.5	loses it	in round 2 it stood clear with the field at 70.5 of 125, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_war_chest	summary	ipad	125%	none		none		none then, none now	
+chest_war_chest	summary	ipad	150%	none		none		none then, none now	
+chest_war_chest	summary	computer	100%	none		none		none then, none now	
+chest_war_chest	summary	computer	125%	none		none		none then, none now	
+chest_war_chest	summary	computer	150%	none		none		none then, none now	
+chest_overflow	summary	upright_phone	100%	1	174.5 by 136.5	1	174.5 by 136.5	same size	
+chest_overflow	summary	upright_phone	125%	none		0.9	157 by 123	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_overflow	summary	upright_phone	150%	none		none		none then, none now	
+chest_overflow	summary	sideways_phone	100%	none		none		none then, none now	
+chest_overflow	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_overflow	summary	sideways_phone	150%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_overflow	summary	ipad	100%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_overflow	summary	ipad	125%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_overflow	summary	ipad	150%	0.8	171 by 133.5	0.8	171 by 133.5	same size	
+chest_overflow	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_overflow	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_overflow	summary	computer	150%	none		none		none then, none now	
+chest_focus_collect	summary	upright_phone	100%	none		0.8	139.5 by 109	loses it	in round 2 the cards lay over its lid (9:31 PM MT, (2))
+chest_focus_collect	summary	upright_phone	125%	none		none		none then, none now	
+chest_focus_collect	summary	upright_phone	150%	none		none		none then, none now	
+chest_focus_collect	summary	sideways_phone	100%	none		none		none then, none now	
+chest_focus_collect	summary	sideways_phone	125%	1	172 by 134.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_focus_collect	summary	sideways_phone	150%	0.8	137.5 by 107.5	none		gains it	the chest under a list (10:50 PM MT, (4))
+chest_focus_collect	summary	ipad	100%	1	214 by 167.5	1	214 by 167.5	same size	
+chest_focus_collect	summary	ipad	125%	0.9	192.5 by 150.5	0.9	192.5 by 150.5	same size	
+chest_focus_collect	summary	ipad	150%	none		0.8	171 by 133.5	loses it	in round 2 it stood clear with the field at 65.5 of 125, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_focus_collect	summary	computer	100%	0.7	301 by 235.5	0.7	301 by 235.5	same size	
+chest_focus_collect	summary	computer	125%	none		0.7	301 by 235.5	loses it	in round 2 it stood clear with the field at 87 of 186, under two thirds (10:02 PM MT; 9:31 PM MT, (2))
+chest_focus_collect	summary	computer	150%	none		none		none then, none now	

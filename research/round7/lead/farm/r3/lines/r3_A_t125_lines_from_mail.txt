@@ -1,0 +1,19 @@
+Worker A, job 3, 125%, from its mail of 1:28 AM MT (clock read by it), word for word as it gave them:
+settings ipad, exit 1; 26 pictures drawn, 13 carry a MISS.
+MISS  group_sound_ipad_t125  2048x1536 px  12 controls, 15 texts, 43 checks, 15 notes, 6.22 s
+MISS  group_display_ipad_t125  2048x1536 px  21 controls, 30 texts, 58 checks, 19 notes, 6.15 s
+MISS  group_danger_ipad_t125  2048x1536 px  10 controls, 11 texts, 40 checks, 14 notes, 5.75 s
+MISS  group_controls_touch_ipad_t125  2048x1536 px  17 controls, 23 texts, 53 checks, 19 notes, 6.22 s
+MISS  group_gameplay_ipad_t125  2048x1536 px  12 controls, 13 texts, 44 checks, 12 notes, 6.03 s
+MISS  toggle_off_ipad_t125  2048x1536 px  12 controls, 13 texts, 44 checks, 12 notes, 5.43 s
+MISS  slider_part_full_ipad_t125  2048x1536 px  12 controls, 15 texts, 43 checks, 15 notes, 5.26 s
+MISS  slider_forced_zero_ipad_t125  2048x1536 px  21 controls, 30 texts, 57 checks, 18 notes, 5.39 s
+MISS  stepper_choice_ipad_t125  2048x1536 px  21 controls, 30 texts, 55 checks, 26 notes, 5.52 s
+MISS  text_size_125_ipad_t125  2048x1536 px  21 controls, 30 texts, 53 checks, 22 notes, 5.73 s
+MISS  focus_group_tab_ipad_t125  2048x1536 px  21 controls, 36 texts, 57 checks, 22 notes, 5.47 s
+MISS  focus_rail_and_row_ipad_t125  2048x1536 px  21 controls, 36 texts, 57 checks, 23 notes, 5.61 s
+MISS  scrolled_list_ipad_t125  2048x1536 px  21 controls, 30 texts, 55 checks, 24 notes, 5.58 s
+MISS: settings, 26 picture(s) in out/settings/, tool exit 1, 158 s
+Reason lines, 22 in all, 9 toggles, the first word for word:
+MISS  drawn size, pt: Mute in background toggle: 79.00 x 33.00, knob 28 (asked toggle: track wide 64 or more, track high 34 or more, knob 28 or more)
+The same line with: Guide arrows (5 times), Health bar under mount (4), Blood (4), Mute in background (2), Pause on focus loss (2), Quick chests (2), Highlight enemy attacks (1), Right-stick facing (1), Controller vibration (1). Every one 79.00 x 33.00, knob 28.

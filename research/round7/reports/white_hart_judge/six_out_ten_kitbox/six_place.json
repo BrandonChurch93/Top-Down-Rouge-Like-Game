@@ -1,0 +1,552 @@
+{
+ "MO14-2": {
+  "B": 93,
+  "sites": {
+   "fire_hind": {
+    "kind": "body",
+    "ask": "11",
+    "found": "23",
+    "scale": 2.1,
+    "verdict": "PASS",
+    "px": 209
+   },
+   "fire_fore": {
+    "kind": "body",
+    "ask": "11",
+    "found": "20",
+    "scale": 1.8,
+    "verdict": "PASS",
+    "px": 257
+   },
+   "fire_ground": {
+    "kind": "air",
+    "ask": "33",
+    "found": "45",
+    "scale": 1.35,
+    "verdict": "PASS",
+    "px": 660
+   },
+   "storm_ridge": {
+    "kind": "coat",
+    "ask": "15x5",
+    "found": "22x7",
+    "scale": 1.45,
+    "verdict": "PASS",
+    "px": 294
+   },
+   "storm_ridge_croup": {
+    "kind": "coat",
+    "ask": "15x5",
+    "found": "18x6",
+    "scale": 1.2,
+    "verdict": "PASS",
+    "px": 226
+   },
+   "storm_tail": {
+    "kind": "body",
+    "ask": "6",
+    "found": "18",
+    "scale": 3.05,
+    "verdict": "PASS",
+    "px": 198
+   },
+   "steel_breast": {
+    "kind": "coat",
+    "ask": "13x8",
+    "found": "22x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 483
+   },
+   "steel_rump": {
+    "kind": "coat",
+    "ask": "13x8",
+    "found": "23x14",
+    "scale": 1.75,
+    "verdict": "PASS",
+    "px": 497
+   },
+   "blight_flank": {
+    "kind": "coat",
+    "ask": "11x7",
+    "found": "22x14",
+    "scale": 2.0,
+    "verdict": "PASS",
+    "px": 832
+   },
+   "blight_area": {
+    "kind": "coat",
+    "ask": "519 px",
+    "found": "832 px",
+    "scale": 1.6,
+    "verdict": "PASS",
+    "px": 832
+   },
+   "frost_muzzle": {
+    "kind": "coat",
+    "ask": "11",
+    "found": "23",
+    "scale": 2.05,
+    "verdict": "PASS",
+    "px": 248
+   },
+   "frost_brow_air": {
+    "kind": "air",
+    "ask": "13x9",
+    "found": "18x12",
+    "scale": 1.35,
+    "verdict": "PASS",
+    "px": 375
+   },
+   "frost_brow_air_above_lance": {
+    "kind": "air",
+    "ask": "13x9",
+    "found": "29x20",
+    "scale": 2.2,
+    "verdict": "PASS",
+    "px": 874
+   },
+   "frost_breath": {
+    "kind": "air",
+    "ask": "23",
+    "found": "41",
+    "scale": 1.8,
+    "verdict": "PASS",
+    "px": 761
+   },
+   "holy_root": {
+    "kind": "coat",
+    "ask": "11x9",
+    "found": "18x14",
+    "scale": 1.6,
+    "verdict": "PASS",
+    "px": 379
+   },
+   "holy_air": {
+    "kind": "air",
+    "ask": "14x8",
+    "found": "13x8",
+    "scale": 0.95,
+    "verdict": "TIE",
+    "px": 406
+   },
+   "holy_air_above_lance": {
+    "kind": "air",
+    "ask": "14x8",
+    "found": "31x18",
+    "scale": 2.25,
+    "verdict": "PASS",
+    "px": 608
+   }
+  },
+  "places": {
+   "Fire, near hind limb end": {
+    "site": "fire_hind",
+    "kind": "body",
+    "ask": "11",
+    "found": "23",
+    "scale": 2.1,
+    "verdict": "PASS",
+    "px": 209
+   },
+   "Fire, near fore limb end": {
+    "site": "fire_fore",
+    "kind": "body",
+    "ask": "11",
+    "found": "20",
+    "scale": 1.8,
+    "verdict": "PASS",
+    "px": 257
+   },
+   "Fire, rear ground lane": {
+    "site": "fire_ground",
+    "kind": "air",
+    "ask": "33",
+    "found": "45",
+    "scale": 1.35,
+    "verdict": "PASS",
+    "px": 660
+   },
+   "Storm, ridge": {
+    "site": "storm_ridge",
+    "kind": "coat",
+    "ask": "15x5",
+    "found": "22x7",
+    "scale": 1.45,
+    "verdict": "PASS",
+    "px": 294
+   },
+   "Storm, free tail": {
+    "site": "storm_tail",
+    "kind": "body",
+    "ask": "6",
+    "found": "18",
+    "scale": 3.05,
+    "verdict": "PASS",
+    "px": 198
+   },
+   "Steel, breast": {
+    "site": "steel_breast",
+    "kind": "coat",
+    "ask": "13x8",
+    "found": "22x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 483
+   },
+   "Steel, high rump": {
+    "site": "steel_rump",
+    "kind": "coat",
+    "ask": "13x8",
+    "found": "23x14",
+    "scale": 1.75,
+    "verdict": "PASS",
+    "px": 497
+   },
+   "Blight, one piece of bare coat": {
+    "site": "blight_flank",
+    "kind": "coat",
+    "ask": "11x7",
+    "found": "22x14",
+    "scale": 2.0,
+    "verdict": "PASS",
+    "px": 832
+   },
+   "Blight, bare coat in all": {
+    "site": "blight_area",
+    "kind": "coat",
+    "ask": "519 px",
+    "found": "832 px",
+    "scale": 1.6,
+    "verdict": "PASS",
+    "px": 832
+   },
+   "Frost, muzzle": {
+    "site": "frost_muzzle",
+    "kind": "coat",
+    "ask": "11",
+    "found": "23",
+    "scale": 2.05,
+    "verdict": "PASS",
+    "px": 248
+   },
+   "Frost, brow air": {
+    "site": "frost_brow_air_above_lance",
+    "kind": "air",
+    "ask": "13x9",
+    "found": "29x20",
+    "scale": 2.2,
+    "verdict": "PASS",
+    "px": 874
+   },
+   "Frost, breath lane": {
+    "site": "frost_breath",
+    "kind": "air",
+    "ask": "23",
+    "found": "41",
+    "scale": 1.8,
+    "verdict": "PASS",
+    "px": 761
+   },
+   "Holy, shoulder root": {
+    "site": "holy_root",
+    "kind": "coat",
+    "ask": "11x9",
+    "found": "18x14",
+    "scale": 1.6,
+    "verdict": "PASS",
+    "px": 379
+   },
+   "Holy, halo place": {
+    "site": "holy_air_above_lance",
+    "kind": "air",
+    "ask": "14x8",
+    "found": "31x18",
+    "scale": 2.25,
+    "verdict": "PASS",
+    "px": 608
+   }
+  },
+  "summary": {
+   "PASS": 14,
+   "TIE": 0,
+   "FAIL": 0
+  },
+  "picture": "/home/user/workspace/dk_decisions/round7/white_hart_judge/six_out_ten_kitbox/six_place_MO14-2.png"
+ },
+ "MO12-3": {
+  "B": 86,
+  "sites": {
+   "fire_hind": {
+    "kind": "body",
+    "ask": "10",
+    "found": "22",
+    "scale": 2.25,
+    "verdict": "PASS",
+    "px": 260
+   },
+   "fire_fore": {
+    "kind": "body",
+    "ask": "10",
+    "found": "29",
+    "scale": 2.95,
+    "verdict": "PASS",
+    "px": 403
+   },
+   "fire_ground": {
+    "kind": "air",
+    "ask": "30",
+    "found": "43",
+    "scale": 1.45,
+    "verdict": "PASS",
+    "px": 660
+   },
+   "storm_ridge": {
+    "kind": "coat",
+    "ask": "14x4",
+    "found": "25x7",
+    "scale": 1.8,
+    "verdict": "PASS",
+    "px": 326
+   },
+   "storm_ridge_croup": {
+    "kind": "coat",
+    "ask": "14x4",
+    "found": "31x9",
+    "scale": 2.2,
+    "verdict": "PASS",
+    "px": 478
+   },
+   "storm_tail": {
+    "kind": "body",
+    "ask": "5",
+    "found": "15",
+    "scale": 3.1,
+    "verdict": "PASS",
+    "px": 258
+   },
+   "steel_breast": {
+    "kind": "coat",
+    "ask": "12x8",
+    "found": "20x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 407
+   },
+   "steel_rump": {
+    "kind": "coat",
+    "ask": "12x8",
+    "found": "20x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 527
+   },
+   "blight_flank": {
+    "kind": "coat",
+    "ask": "10x7",
+    "found": "23x16",
+    "scale": 2.3,
+    "verdict": "PASS",
+    "px": 916
+   },
+   "blight_area": {
+    "kind": "coat",
+    "ask": "444 px",
+    "found": "916 px",
+    "scale": 2.06,
+    "verdict": "PASS",
+    "px": 916
+   },
+   "frost_muzzle": {
+    "kind": "coat",
+    "ask": "10",
+    "found": "19",
+    "scale": 1.95,
+    "verdict": "PASS",
+    "px": 202
+   },
+   "frost_brow_air": {
+    "kind": "air",
+    "ask": "12x9",
+    "found": "19x14",
+    "scale": 1.55,
+    "verdict": "PASS",
+    "px": 444
+   },
+   "frost_brow_air_above_lance": {
+    "kind": "air",
+    "ask": "12x9",
+    "found": "29x22",
+    "scale": 2.4,
+    "verdict": "PASS",
+    "px": 966
+   },
+   "frost_breath": {
+    "kind": "air",
+    "ask": "22",
+    "found": "41",
+    "scale": 1.85,
+    "verdict": "PASS",
+    "px": 767
+   },
+   "holy_root": {
+    "kind": "coat",
+    "ask": "10x9",
+    "found": "15x14",
+    "scale": 1.55,
+    "verdict": "PASS",
+    "px": 404
+   },
+   "holy_air": {
+    "kind": "air",
+    "ask": "13x8",
+    "found": "12x7",
+    "scale": 0.9,
+    "verdict": "FAIL",
+    "px": 362
+   },
+   "holy_air_above_lance": {
+    "kind": "air",
+    "ask": "13x8",
+    "found": "34x21",
+    "scale": 2.6,
+    "verdict": "PASS",
+    "px": 714
+   }
+  },
+  "places": {
+   "Fire, near hind limb end": {
+    "site": "fire_hind",
+    "kind": "body",
+    "ask": "10",
+    "found": "22",
+    "scale": 2.25,
+    "verdict": "PASS",
+    "px": 260
+   },
+   "Fire, near fore limb end": {
+    "site": "fire_fore",
+    "kind": "body",
+    "ask": "10",
+    "found": "29",
+    "scale": 2.95,
+    "verdict": "PASS",
+    "px": 403
+   },
+   "Fire, rear ground lane": {
+    "site": "fire_ground",
+    "kind": "air",
+    "ask": "30",
+    "found": "43",
+    "scale": 1.45,
+    "verdict": "PASS",
+    "px": 660
+   },
+   "Storm, ridge": {
+    "site": "storm_ridge_croup",
+    "kind": "coat",
+    "ask": "14x4",
+    "found": "31x9",
+    "scale": 2.2,
+    "verdict": "PASS",
+    "px": 478
+   },
+   "Storm, free tail": {
+    "site": "storm_tail",
+    "kind": "body",
+    "ask": "5",
+    "found": "15",
+    "scale": 3.1,
+    "verdict": "PASS",
+    "px": 258
+   },
+   "Steel, breast": {
+    "site": "steel_breast",
+    "kind": "coat",
+    "ask": "12x8",
+    "found": "20x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 407
+   },
+   "Steel, high rump": {
+    "site": "steel_rump",
+    "kind": "coat",
+    "ask": "12x8",
+    "found": "20x14",
+    "scale": 1.7,
+    "verdict": "PASS",
+    "px": 527
+   },
+   "Blight, one piece of bare coat": {
+    "site": "blight_flank",
+    "kind": "coat",
+    "ask": "10x7",
+    "found": "23x16",
+    "scale": 2.3,
+    "verdict": "PASS",
+    "px": 916
+   },
+   "Blight, bare coat in all": {
+    "site": "blight_area",
+    "kind": "coat",
+    "ask": "444 px",
+    "found": "916 px",
+    "scale": 2.06,
+    "verdict": "PASS",
+    "px": 916
+   },
+   "Frost, muzzle": {
+    "site": "frost_muzzle",
+    "kind": "coat",
+    "ask": "10",
+    "found": "19",
+    "scale": 1.95,
+    "verdict": "PASS",
+    "px": 202
+   },
+   "Frost, brow air": {
+    "site": "frost_brow_air_above_lance",
+    "kind": "air",
+    "ask": "12x9",
+    "found": "29x22",
+    "scale": 2.4,
+    "verdict": "PASS",
+    "px": 966
+   },
+   "Frost, breath lane": {
+    "site": "frost_breath",
+    "kind": "air",
+    "ask": "22",
+    "found": "41",
+    "scale": 1.85,
+    "verdict": "PASS",
+    "px": 767
+   },
+   "Holy, shoulder root": {
+    "site": "holy_root",
+    "kind": "coat",
+    "ask": "10x9",
+    "found": "15x14",
+    "scale": 1.55,
+    "verdict": "PASS",
+    "px": 404
+   },
+   "Holy, halo place": {
+    "site": "holy_air_above_lance",
+    "kind": "air",
+    "ask": "13x8",
+    "found": "34x21",
+    "scale": 2.6,
+    "verdict": "PASS",
+    "px": 714
+   }
+  },
+  "summary": {
+   "PASS": 14,
+   "TIE": 0,
+   "FAIL": 0
+  },
+  "picture": "/home/user/workspace/dk_decisions/round7/white_hart_judge/six_out_ten_kitbox/six_place_MO12-3.png"
+ }
+}

@@ -1,0 +1,137 @@
+numbers_check: every number an edit adds, and where it stands.
+Rulings read under /home/user/workspace/dk_decisions/round7/lead. Line spans are given per edit.
+
+== S10-UI17-title  (LR459 (1), (2), (3))
+   cited: RULINGS-6.md lines 11 to 13
+   no number added
+   ref: LR459  <- the edit's ruling field
+   ref: UI17-1  <- old
+
+== S10-codes-AT-tile  (LR467 (1) points 3, 4)
+   cited: integrate2/LEAD-ANSWERS.md line 264; g23/RULING-MARKS-WHO.md lines 27 to 28
+   no number added
+   ref: LR467  <- the edit's ruling field
+
+== S10-codes-short-strip  (LR467 (1))
+   cited: integrate2/LEAD-ANSWERS.md line 264
+   no number added
+   ref: LR467  <- the edit's ruling field
+
+== S10-UI54-glamour  (LR474 (1), (3); LR467 (1) points 2, 3, 4, 5, (4), (7))
+   cited: g23/RULING-PART8.md lines 36 to 48; g23/RULING-MARKS-WHO.md line 27; g23/RULING-MARKS-WHO.md line 46; integrate2/LEAD-ANSWERS.md line 267; g23/RULING-MARKS-WHO.md lines 97 to 103
+   ok (with unit): 0.22 s  <- g23/RULING-PART8.md:44
+   ok (with unit): 0.72 s  <- g23/RULING-PART8.md:44
+   ok (in words): six  <- integrate2/LEAD-ANSWERS.md:267
+   ok (in words): two  <- integrate2/LEAD-ANSWERS.md:267
+   ok (in words): three  <- integrate2/LEAD-ANSWERS.md:267
+   ref: LR314  <- cited lines
+   ref: LR467  <- the edit's ruling field
+   ref: LR474  <- the edit's ruling field
+
+== S10-G3-who  (LR467 (1) points 1, 2, 3, 4, (2), (3), (4), (7), (8); LR473; LR474 (3), (5))
+   cited: g23/RULING-MARKS-WHO.md lines 19 to 46; g23/RULING-MARKS-WHO.md line 56; g23/RULING-MARKS-WHO.md line 86; g23/RULING-MARKS-WHO.md lines 100 to 102; g23/RULING-PART8.md lines 24 to 25; g23/RULING-PART8.md line 52; g23/RULING-PART8.md line 56; integrate2/LEAD-ANSWERS.md line 264
+   ok (no unit): 3  <- g23/RULING-MARKS-WHO.md:27
+   ok (in words): five  <- g23/RULING-MARKS-WHO.md:38
+   ok (in words): three  <- g23/RULING-MARKS-WHO.md:40
+   ref: LR467  <- the edit's ruling field
+   ref: LR473  <- the edit's ruling field
+   ref: LR474  <- the edit's ruling field
+   ref: AT1-3  <- cited lines
+   ref: LA8  <- cited lines
+
+== S11-rules-paint  (LR333 points 2, 3, 5, 6, 7, 8, 9, 10; LR464 (1), (4), (7), (9); LR465 (1); LR466 (2) a; LR467 (1) points 3, 4; LR477 (1), (3), (4))
+   cited: g23/RULING.md lines 27 to 38; g23/MARKS-ORDER-ref-chat.md lines 15 to 23; g23/MARKS-ORDER-ref-chat.md line 47; g23/RULING-BOARDS-2.md line 13; g23/RULING-BOARDS-4.md lines 32 to 39; g23/RULING-BOARDS-6.md lines 45 to 47; g23/RULING-BOARDS-7.md lines 15 to 20; g23/RULING-PART8.md lines 155 to 160; g23/RULING-PART8.md lines 170 to 189; g23/RULING-M5b.md line 61; g23/RULING-MARKS-WHO.md lines 27 to 28
+   ok (with unit): 0.47 L  <- g23/RULING.md:29
+   ok (with unit): 0.22 L  <- g23/RULING.md:32
+   ok (with unit): 1.16 L  <- g23/RULING.md:32
+   ok (with unit): 0.025 L  <- g23/RULING-BOARDS-7.md:20
+   ok (with unit): 2 px  <- g23/RULING-BOARDS-6.md:46
+   ok (with unit): 80 px  <- g23/RULING-BOARDS-6.md:46
+   ok (with unit): 0.38 L  <- g23/RULING.md:33
+   ok (with unit): 0.15 L  <- g23/RULING.md:30
+   ok (with unit): 0.40 L  <- g23/RULING.md:36
+   ok (in words): both  <- g23/RULING-BOARDS-6.md:46
+   ok (in words): once  <- g23/MARKS-ORDER-ref-chat.md:21
+   ok (in words): two  <- g23/MARKS-ORDER-ref-chat.md:21
+   ok (in words): twice  <- g23/RULING.md:38
+   ok (in words): three  <- g23/MARKS-ORDER-ref-chat.md:21
+   ref: LR226  <- cited lines
+   ref: LR333  <- the edit's ruling field
+   ref: LR464  <- the edit's ruling field
+   ref: LR465  <- the edit's ruling field
+   ref: LR466  <- the edit's ruling field
+   ref: LR467  <- the edit's ruling field
+   ref: LR477  <- the edit's ruling field
+
+== S11-rules-bolt-width  (LR333 point 6; LR467 (1) point 4, (4))
+   cited: g23/RULING.md line 32; g23/RULING-MARKS-WHO.md line 28; g23/RULING-MARKS-WHO.md line 38
+   ok (with unit): 0.22 L  <- g23/RULING.md:32
+   ok (with unit): 1.16 L  <- g23/RULING.md:32
+   ref: LR333  <- the edit's ruling field
+   ref: LR467  <- the edit's ruling field
+   ref: LA8  <- cited lines
+
+== S11-codes-AT183  (LR329)
+   cited: integrate2/LEAD-ANSWERS.md line 260
+   ok (in words): three  <- integrate2/LEAD-ANSWERS.md:260
+   ref: LR329  <- the edit's ruling field
+   ref: AT183  <- cited lines
+   ref: AT185  <- cited lines
+
+== S11-glance-records  (LR466 (2) b, d; LR465 (5); LR473; LR467 (1) points 3, 4; LR474 (1), (4), (8); LR333 point 7)
+   cited: g23/RULING-M5b.md lines 33 to 37; g23/RULING-M5b.md line 62; g23/MARKS-ORDER-ref-chat.md line 42; g23/RULING-PART8.md line 32; g23/RULING-PART8.md lines 44 to 48; g23/RULING-PART8.md line 54; g23/RULING-PART8.md line 66; g23/RULING-PART8.md lines 75 to 80; g23/RULING-PART8.md line 93; g23/RULING.md line 33; g23/RULING-MARKS-WHO.md lines 27 to 28; integrate2/LEAD-ANSWERS.md line 256; integrate2/LEAD-ANSWERS.md line 261; integrate2/LEAD-ANSWERS.md line 266; integrate2/NEW-SMALL-RULINGS.md lines 31 to 35
+   ok (with unit): 0.47 L  <- g23/RULING-M5b.md:37
+   ok (with unit): 0.38 L  <- g23/RULING-PART8.md:66
+   ok (with unit): 0.22 s  <- g23/RULING-PART8.md:44
+   ok (with unit): 0.72 s  <- g23/RULING-PART8.md:44
+   ok (in words): five  <- g23/RULING-M5b.md:33
+   ok (in words): two  <- g23/RULING-PART8.md:78
+   ok (in words): once  <- integrate2/LEAD-ANSWERS.md:266
+   ok (in words): four  <- g23/RULING-PART8.md:46
+   ref: LR160  <- cited lines
+   ref: LR164  <- cited lines
+   ref: LR314  <- cited lines
+   ref: LR333  <- the edit's ruling field
+   ref: LR465  <- the edit's ruling field
+   ref: LR466  <- the edit's ruling field
+   ref: LR467  <- the edit's ruling field
+   ref: LR473  <- the edit's ruling field
+   ref: LR474  <- the edit's ruling field
+   ref: FX11  <- cited lines
+   ref: FX11-1  <- cited lines
+   ref: FX12  <- cited lines
+   ref: FX3  <- cited lines
+   ref: FX6  <- cited lines
+   ref: FX6-1  <- cited lines
+   ref: FX8  <- cited lines
+   ref: UI86  <- cited lines
+
+== S11-plates  (LR333 point 3; LR466 (2) a; LR467 (7))
+   cited: g23/RULING.md line 29; g23/MARKS-ORDER-ref-chat.md line 18; g23/RULING-M5b.md line 28; g23/RULING-MARKS-WHO.md lines 27 to 28; g23/RULING-MARKS-WHO.md line 46
+   ok (with unit): 0.47 L  <- g23/RULING.md:29
+   ref: LR164  <- cited lines
+   ref: LR272  <- old
+   ref: LR333  <- the edit's ruling field
+   ref: LR466  <- the edit's ruling field
+   ref: LR467  <- the edit's ruling field
+
+== S11-preview-who  (LR467 (1) points 3, 4, (3), (7); LR473; LR466 (4))
+   cited: g23/RULING-MARKS-WHO.md lines 27 to 28; g23/RULING-MARKS-WHO.md line 33; g23/RULING-MARKS-WHO.md line 46; g23/RULING-PART8.md lines 13 to 30; g23/RULING-M5b.md line 45; integrate2/LEAD-ANSWERS.md line 262
+   ok (in words): three  <- g23/RULING-PART8.md:15
+   ref: LR212  <- cited lines
+   ref: LR466  <- the edit's ruling field
+   ref: LR467  <- the edit's ruling field
+   ref: LR473  <- the edit's ruling field
+   ref: AT1-1  <- cited lines
+   ref: AT1-2  <- cited lines
+   ref: AT1-3  <- cited lines
+   ref: AT1-4  <- cited lines
+   ref: AT18-4  <- cited lines
+   ref: AT2-3  <- cited lines
+   ref: AT22-5  <- cited lines
+   ref: AT28-5  <- cited lines
+   ref: AT3-1  <- cited lines
+   ref: AT8-4  <- cited lines
+   ref: LA8  <- cited lines
+
+11 edits read. Leftovers: 0. Every number added stands in old or in the cited ruling lines.

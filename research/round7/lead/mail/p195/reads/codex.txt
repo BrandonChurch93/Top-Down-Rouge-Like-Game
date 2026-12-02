@@ -1,0 +1,19 @@
+From /root/codex_layout_writer, received Wed Dec 2, 2026, 2:30 AM MST (word for word)
+
+round 3 read. Codex, 2:30 AM MT, Dec 2 (clock read). All 216 pictures seen by me on sheets, 2:00 to 2:29 AM; zooms where named. Paths under `dk_compose/out/`. Round 2's cures hold (glow line gone, chips, `lord_entry` computer 150%, dark tick drawn).
+
+FAULTS, MINE, cured for round 4 (need none of the three):
+1. Armoury, the detail's foot cuts a group's pill head through its word: `codex_armoury/early_upright_phone_t125.webp` (`Evolved Forms`, 62% shown; same on `focus_entry`, `focus_tab`, `later_reveal_recipe`), `sections_scrolled_upright_phone_t125.webp` and `_t150.webp` (`Fusions`), `later_reveal_computer.webp` (`Fusions`, 48%), `later_reveal_ipad.webp`. 8 layouts. My test read a cut pill as a plate. Cure: whole or hidden whole (P2C-186 (e), P2C-190 (a), S1).
+2. Armoury, the list's head `Evolved Forms` (bare ground) whole at the foot with nothing of its group: computer 100% and 125% (5 moments each), iPad 100% (4), e.g. `later_reveal_ipad.webp`. 14 layouts. My test did not know that head's style. Cure: P2C-186 (b).
+3. Achievements, the dark tick touches the `1` of `1 of 1`: `codex_achievements/one_done_computer.webp`, `_t125`, `_t150`, `one_done_ipad.webp`, `_t125`. Cure: a wider gap inside a bar.
+4. Achievements, a task line half a line low: `list_save_a_ipad.webp` (`Unbroken Oath`), `_ipad_t125` (`Rider of Every Beast`). My bug (a wrong pitch in the room test).
+
+NEEDS YOUR WORD:
+A. `codex_bestiary/land_filter_selected_computer.webp`: the foot parts `Gargoyle Hound` between its lines; `Gargoyle` stands alone, tile 1 shows no name. I recommend S3's label rule for the foot at rest too (the library's `settle()`).
+B. `codex_achievements/list_scrolled_sideways_phone_t125.webp`: at the end stop the tail (your ruling) leaves 96 pt bare under `Bound in Union`; the chosen `Keeper of the Bestiary` shows its lit rim only. I recommend: an end stop that hides the chosen row brings the place to it.
+C. Blank lines from the room of a key's longest value, where the entry has one value: `list_save_a_sideways_phone_t125.webp` (pane: 3 blank lines, `Reward:` out of view; 1 at 150%); Armoury computer 125% recipe names; Bestiary `lord_entry_sideways_phone.webp` phase 3; Achievements iPad 150% under the count. I recommend `own_words` (P2C-71) named for these.
+D. Lines at half inside (aa) that read as cut: `list_save_a_computer_t125.webp` (`without a revive.`), `list_save_a_upright_phone_t150.webp` (`Reward:`), `codex_armoury/later_reveal_sideways_phone_t150.webp` (`Revealed. Buy it in the`), `codex_bestiary/entry_upright_phone.webp` (`SPEED RUN`). My view: whole or not at all.
+
+NOT MINE (one line each goes to the builders, copy to you): a 2 px rim of a bar at the foot, `list_save_a_computer.webp` right column; a chip row that ends on a whole chip shows no sign of more, `early_upright_phone_t125.webp`, `codex_bestiary/grid_computer_t125.webp`; the task's longest count is the deed's own target.
+
+Small, left: `one_done_upright_phone_t125.webp` top between a row's name and its task; air over the Armoury iPad's entry name.

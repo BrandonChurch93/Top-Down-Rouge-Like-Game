@@ -1,0 +1,91 @@
+@@ LR371
+@P
+Where the lines for things won stand on a lord's level
+@R
+Things won are the headline. `Mount won: {mount}`, `{land} is open.`, `Weapon revealed: {weapon}` with its price line, and `Look won: {look}` stand in one strip directly under the title and the header's values: above the gold lines on the upright phone, at the head of the left column on the two-column shapes. They are never in the scrolling rows. Each is one line in `name` (18 pt, gold); the price line is in `small`. No cap on their number.
+Owed: the rooms of these lines in the text file are measured again from the layout. Screen 13 of [[R]] takes this ruling. The results rows and the things-won strip are parts not yet in the layout library.
+@W
+{OPEN:38}
+Why first: on a lord's level the mount and the new land are what the player rode for, and on the upright phone a line under the gold rows would be below the fold.
+{DRAFT} The plan: the left column carries ([[R]] line 1297) "`Mount won: Giant Boar` and `Blackwood Weald is open.`"; the rooms are at [[T]] lines 290 and 291 (313 pt, 11 pt, 1 line). The fixture is sample C, [[B]] line 711: `Collected 1,160; kept 1,160; not kept 0; survival bonuses 3 x 25 = 75; clear bonus 300; first-clear bonus 400; defeat floor 0; total banked 1,935`. The layout library names no results part; rows can stand in a `w.Scroll` frame over `chrome.dock`, and the list of things won is not covered.
+{NOCOMP}
+{END}
+
+@@ LR372
+@P
+Where the achievement lines stand, and how many at once
+@R
+`{achievement}: {done} of {count}` lines are detail: all of them, no cap, in `small`, after the gold lines, in the rows that scroll. A look that an achievement pays is a thing won and stands in the strip of LR371.
+Owed: the rooms of these lines in the text file are measured again from the layout. Screen 13 of [[R]] takes this ruling.
+@W
+{OPEN:39}
+Why no cap: practice R8 found no cap in any game.
+{DRAFT} [[T]] lines 292 and 293 give two keys of room 313/11/1, a line on Results when a count moves. UNKNOWN in the draft: the place and any limit on the count. PROPOSAL of the run list builder: under the lines for things won, in the same list. The ruling puts them after the gold lines instead and keeps the strip for things won.
+{PRAC:8}
+Vampire Survivors: MEASURED: `If the player unlocked at least one item in a run, which would be indicated at the bottom of the Results dialog, there would be a green button that allows for the player to show or hide the unlocked items/achievements.` So its unlocks live on the results screen behind a show and hide button, not in a chain of pop-ups ([Vampire Survivors Wiki, Results](https://vampire.survivors.wiki/w/Results)).
+Survivor.io: UNKNOWN, its clear screen.
+UNKNOWN: how many unlocks any game shows at once.
+The reader's lean: list unlocks on the results screen itself, in a strip the player can open, and not as a train of pop-ups after it. How sure, by the reader: fair for Vampire Survivors, none for Survivor.io, none for how many at once. The lines of practice R8 on the main button stand in LR374.
+{END}
+
+@@ LR373
+@P
+Unopened chests on Victory: which fixture, and what amount
+@R
+Unopened chests: sample A with one unopened one-item chest, the line `Unopened chests 60`, total 1,310, the tile labelled by LR102 (`Layout fixture: values not modelled`). The sum is the run list builder's, not a checked sample. As drafted: no checked sample has an unopened chest; the smallest new fixture is sample A with one unopened one-item chest, which pays its stored base chest gold, 60; the total would be 1,310, which is 1,250 plus 60.
+@W
+{OPEN:40}
+{DRAFT} No checked sample has one ([[B]] lines 701 and 710 print opened chests only). STATED [[L]] line 208: `Unopened chests` shows only when one is settled; STATED [[X]] line 63: `pays its stored base chest gold`; the base gold is at [[B]] line 1005 (60, 150, 250). PROPOSAL of the run list builder: the sum, 1,250 from [[B]] line 702 plus 60; it is not a checked sample, so the tile carries the LR102 label.
+{NOCOMP}
+{END}
+
+@@ LR374
+@P
+Whether the main button keeps `NEXT LEVEL` where there is no next level
+@R
+The main button says what the next press does. `NEXT LEVEL` on levels 1 to 9, where it opens the next level's Loadout. `CONTINUE` (new key `run.victory.continue`, same room) on every lord's level, where it never opens a level: the first defeat plays the mount reveal (and, after the Dawn Archon, the ending and credits), and a replay goes straight to the World Map (exact rules F6, [[X]] line 89). The four buttons of LR151 (Next Level, Upgrades, Retry and Main Menu) stay, in the same places.
+Owed: the new key `run.victory.continue` (`CONTINUE`) in the text file. Screen 13 of [[R]] takes this ruling.
+@W
+{OPEN:41} {LEADLINES}
+Why: practice R8: never a `Next` that is not one. The ruling's file first said `The four buttons of LR26`; LR26 names no four buttons, and the lead corrected the line to LR151 at 6:14 PM MT, Nov 30, 2026.
+{DRAFT} STATED [[R]] line 1300: "primary gold `NEXT LEVEL` (routes to next level Loadout on levels 1 to 9", and the same line routes it to Mount won and to the ending; [[T]] line 294 is one key. So the plan, as it stood, kept the one word on every level. The ruling changes that.
+{PRAC:8}
+Vampire Survivors: MEASURED, picture `Stage_completed_without_revival.jpg`: first a banner over the field, `STAGE COMPLETED`, `Bonus Coins: 1100`, and one red button, `QUIT` ([Vampire Survivors Wiki, Stages](https://vampire.survivors.wiki/w/Stages)). MEASURED, then the Results screen: `One button that always appears is the "DONE" button, which leads back to the main menu.` There is no button for a next level. On an upright phone the results are split into pages, marked `1 / 2` with arrows. On phones a green button offers a video advertisement for bonus gold ([Vampire Survivors Wiki, Results](https://vampire.survivors.wiki/w/Results)).
+Survivor.io: UNKNOWN, its clear screen and button.
+Brotato: MEASURED: `Once the Boss or Bosses have been defeated, the wave ends, and you've won the run.`; the button's wording is UNKNOWN ([Brotato Wiki, Waves](https://brotato.wiki.spellsandguns.com/Waves)). UNKNOWN: what Hades, Dead Cells or Archero say on a last level.
+The reader's lean: on a last level the main button uses a plain exit word (Vampire Survivors says `Done`) and goes to the map or menu; never a dead `Next`. How sure, by the reader: fair for Vampire Survivors, none for Survivor.io. The lines of practice R8 on unlocks stand in LR372.
+{END}
+
+@@ LR375
+@P
+Defeat in a boss ring: which boss, health and gold
+@R
+Defeat in a boss ring stands as drawn in Round 5: the Giant Boar Raider loss, a dash for every value no sample holds, the LR102 label (`Layout fixture: values not modelled`). As drafted: it is a fixture question the plan already answers. Moment 2 is the Giant Boar Raider loss, for which no checked sample exists; it stands as drawn in Round 5: a dash for every value the plan does not sample, no percent on the bar, a bar fill that states nothing, and no buy hint.
+@W
+{OPEN:42}
+{DRAFT} STATED [[R]] line 835: `Moment 2 is the Giant Boar Raider loss, for which no checked sample exists. It stands as drawn in Round 5: a dash for every value the plan does not sample, no percent on the bar, a bar fill that states nothing, and no buy hint.` The tile label is LR102's ([[L]] line 159).
+{NOCOMP}
+{END}
+
+@@ LR376
+@P
+Whether the store's age-rating check changes what is composed
+@R
+The store's age-rating check changes nothing that is composed; the question is kept for the store release. As drafted: no. The background stays as Brandon picked it, and the check is not a redraw change. The question is kept for the store release and is not asked now.
+@W
+{OPEN:43}
+{DRAFT} STATED [[L]] line 101: `The background stays as Brandon picked it`; STATED [[R]] line 1331: `NOT a redraw change`.
+{NOCOMP}
+{END}
+
+@@ LR377
+@P
+Whether Defeat scrolls on the upright phone
+@R
+Defeat on the upright phone: the rows in a scroll frame over the dock with the main action; it scrolls only if sample D with the ring block and six damage rows misses at LR223 sizes. As drafted: the rows stand in `w.Scroll` over `chrome.dock`, which holds the main action; sample D with the ring block and six damage rows is composed first, and the screen scrolls only if that misses at LR223 sizes.
+Owed: the results rows are a part not yet in the layout library; by the draft the ring block is not covered by it either.
+@W
+{OPEN:44}
+{DRAFT} The layout library's rules: `w.Scroll` for the rows ([[DK]] line 153) over `chrome.dock` for the main action ([[DK]] line 177). The plan: [[R]] line 31, `stacked single column on upright phone`; STATED [[U]] line 7: `Scrolling is the fallback.` PROPOSAL of the run list builder: compose sample D with the ring block and six damage rows first; it scrolls only if that misses at LR223 sizes.
+{NOCOMP}
+{END}

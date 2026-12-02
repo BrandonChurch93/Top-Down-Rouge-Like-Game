@@ -1,0 +1,44 @@
+[
+ {
+  "id": "RC-LR356-1",
+  "row": "LR356",
+  "old": "The chest's gold block is a part not yet in the layout library.",
+  "new": "The chest's gold block is a part not yet in the layout library. (Changed by LR489 (P2C-10, the gold block) and LR494 (P2C-21 (a) and P2C-60 (e), the chest's summary): `War chest: +{amount}` stands on a dark pill centred just over the gold block, in `small` Bold, not under the number in `fine`; `run.chest.overflow` is told once, on a note plate, in `small`, centred under the last row of cards and over the chest, one line for every position that had no rank to give, the amount their sum, and such a position draws no card; where no position gives a rank the line stands alone in the cards' place; on the sideways phone it stands under the cards, not in the rail.)",
+  "note": "MISSED. Later rulings amend R23 by name: `research/round7/lead/g2/RULINGS-G2.md` line 667 (R23's `fine` is amended), line 754 (P2C-10), line 786 (P2C-21 (a)), line 1135 (P2C-60 (e), amends R23 in where it is told). Row numbers LR489 and LR494 are from `integrate3/P2C-MAP.tsv`; the lead confirms them."
+ },
+ {
+  "id": "RC-LR360-1",
+  "row": "LR360",
+  "old": "and its stale lines on scrolling are struck or amended.",
+  "new": "and its stale lines on scrolling are struck or amended. (Changed by LR495 (P2C-22 and P2C-40, the Evolve or Fuse choice): the half on one or two cards shown whole no longer holds on every shape. MEASURED by the screen's writer: two cards whole hold on the computer at every Text size, on the iPad at 100% and 125% and on the upright phone at 100%. On the upright phone at 125% and 150% and on the iPad at 150% one card is open, as the Level up has it on that shape. On the sideways phone, at every Text size, the choice takes the sideways Level up's form, with `Not now` and its helper line at the rail's foot. Nothing scrolls. On the upright phone the head stands under the HUD's level row at every Text size.)",
+  "note": "MISSED. `research/round7/lead/g2/RULINGS-G2.md` lines 794 to 797 (P2C-22: amends R27 in its \"two cards whole\" half; still nothing scrolls) and lines 952 and 953 (P2C-40). Row number LR495 is from `integrate3/P2C-MAP.tsv`. Whether \"still nothing scrolls\" also ends R27's scroll for three or more ready changes is for the lead; the note repeats the ruling's two words and does not choose."
+ },
+ {
+  "id": "RC-LR361-1",
+  "row": "LR361",
+  "old": "the same word in the same place, and nothing for the player to notice.",
+  "new": "the same word in the same place, and nothing for the player to notice. (Changed by LR512 (P2C-88 (c), the case of the words on buttons and tabs): the key's word is `CONTINUE`, in capitals.)",
+  "note": "MISSED. `research/round7/lead/g2/RULINGS-G2.md` line 1360 (P2C-88 (c)): `run.evolve.continue` `CONTINUE`. The row gives the key's word as `Continue`. Row number LR512 is from `integrate3/P2C-MAP.tsv`."
+ },
+ {
+  "id": "RC-LR362-1",
+  "row": "LR362",
+  "old": "Whether that trace holds the count is UNKNOWN.",
+  "new": "The count is UNKNOWN until the trace is read.",
+  "note": "ADDED. Neither R29 (`research/round7/lead/RULINGS-6.md` line 71) nor the draft's row 29 (`research/round7/compose/list/answers_run_draft.md` line 39) doubts that the trace holds the count; the draft labels the count itself UNKNOWN."
+ },
+ {
+  "id": "RC-LR365-1",
+  "row": "LR365",
+  "old": "(Part 3 of the sixth file of rulings, rule BN, a standing banner)",
+  "new": "(rule BN, a standing banner, in the head of this section)",
+  "note": "UNCLEAR. The row sends the reader to a ruling file; rule BN is quoted whole in the head of the section (`research/round7/lead/integrate2/assemble/head.md` line 27), and the menus' rows name it that way."
+ },
+ {
+  "id": "RC-LR371-1",
+  "row": "LR371",
+  "old": "No cap on their number.",
+  "new": "No cap on their number. The strip stands on Defeat too, directly under the title and the header's values, as on Victory (the lead's answer of 6:40 PM MT, Nov 30, 2026: R38 stands under the heading Victory and Defeat).",
+  "note": "UNCLEAR. The Point cell says \"on a lord's level\" and the row never names Defeat. `research/round7/lead/RULINGS-6.md` line 81 (heading `### Victory and Defeat`) and `research/round7/lead/integrate2/LEAD-ANSWERS.md` line 235 (A17 point 7: LR371's strip stands on Defeat too)."
+ }
+]

@@ -1,0 +1,353 @@
+View and edit In-App Purchase information - Manage In-App Purchases - App Store Connect - Help - Apple Developer
+
+- Reference > Reporting
+- Promotional codes
+
+  Reference > Reporting
+- Product type identifiers
+
+  Reference > Reporting
+- Cancellation reasons
+
+  Reference > Reporting
+- Sales and Trends metrics and dimensions
+
+  Reference > Reporting
+- Sales and Trends reports availability
+
+  Reference > Reporting
+- Banking information
+
+  Reference > Reporting
+- No results
+
+  If you have any questions about membership, your account, or App Store Connect, please review developer support.
+
+### App Store Connect Help
+
+App Store Connect / Manage In-App Purchases / View and edit In-App Purchase information
+
+- Configure In-App Purchase settings
+- - Overview for configuring In-App Purchases
+  -
+  - Generate keys for In-App Purchases
+  -
+  - Generate a shared secret to verify receipts
+  -
+  - Enter server URLs for App Store Server Notifications
+  -
+  - Set a tax category for In-App Purchases
+  -
+  - Turn on Family Sharing for In-App Purchases
+  -
+  - Promote In-App Purchases
+  -
+-
+- Manage In-App Purchases
+- - Create consumable or non-consumable In-App Purchases
+  -
+  - View and edit In-App Purchase information
+  -
+  - Set a price for an In-App Purchase
+  -
+  - Schedule price changes for In-App Purchases
+  -
+  - Set availability for In-App Purchases
+  -
+  - Create offer codes for In-App Purchases
+  -
+-
+- Manage subscriptions
+- - Offer auto-renewable subscriptions
+  -
+  - Set availability for an auto-renewable subscription
+  -
+  - Manage pricing for auto-renewable subscriptions
+  -
+  - Manage purchase options for an auto-renewable subscription
+  -
+  - Set up introductory offers for auto-renewable subscriptions
+  -
+  - Set up promotional offers for auto-renewable subscriptions
+  -
+  - Set up subscription offer codes
+  -
+  - Set up win-back offers
+  -
+  - Manage Streamlined Purchasing
+  -
+  - Enable billing grace period for auto-renewable subscriptions
+  -
+  - Create non-renewing subscriptions
+  -
+  - Configure retention messages
+  -
+-
+- Test In-App Purchases
+- - Overview of testing in sandbox
+  -
+  - Create Sandbox Apple Account
+  -
+  - Manage Sandbox Apple Account settings
+  -
+-
+- Configure Game Center
+- - Overview of Game Center
+  -
+  - Manage leaderboards
+  -
+  - Manage leaderboard sets
+  -
+  - Manage achievements
+  -
+  - Manage challenges
+  -
+  - Manage activities
+  -
+  - Overview of Game Center groups
+  -
+  - Manage groups
+  -
+  - Overview of testing Game Center
+  -
+  - Remove leaderboard test data
+  -
+  - Manage an app version for Game Center
+  -
+  - Add multiplayer compatibility
+  -
+  - Manage scores and players
+  -
+-
+- Managing alternative distribution
+- - Manage distribution on an alternative app marketplace
+  -
+  - Get an alternative distribution package ID
+  -
+  - Submit for Notarization
+  -
+  - Create a marketplace app
+  -
+-
+- Reference
+- - Account management
+  - - Role permissions
+  -
+  - User notifications
+  -
+  - Compliance review
+  -
+  - Tax ID formats
+  -
+  -
+  - App information
+  - - App and submission statuses
+  -
+  - App and compliance information
+  -
+  - Platform version information
+  -
+  - App Store asset statuses
+  -
+  - App preview specifications
+  -
+  - Screenshot specifications
+  -
+  - Creative assets specifications
+  -
+  - Required, localizable, and editable properties
+  -
+  - App Store localizations
+  -
+  - App privacy
+  -
+  - Age ratings values and definitions
+  -
+  - Provide app motion information
+  -
+  - Export compliance documentation for encryption
+  -
+  - App bundle information
+  -
+  -
+  - Pricing and availability
+  - - App pricing and availability
+  -
+  - App Store pricing and availability start times by country or region
+  -
+  - In-App Purchase and subscriptions pricing and availability
+  -
+  -
+  - App uploads
+  - - Build upload statuses
+  -
+  - App build statuses
+  -
+  - Maximum build file sizes
+  -
+  - On-Demand Resources size limits
+  -
+  - App Sandbox information
+  -
+  - Apple-hosted asset pack statuses
+  -
+  - Apple-hosted asset pack size limits
+  -
+  -
+  - TestFlight
+  - - TestFlight tester information
+  -
+  - Beta tester feedback
+  -
+  -
+  - In-App Purchases and subscriptions
+  - - In-App Purchase types
+  -
+  - In-App Purchase information
+  -
+  - In-App Purchase statuses
+  -
+  - In-App Purchase localization statuses
+  -
+  - Auto-renewable subscription information
+  -
+  - Auto-renewable subscription price increase thresholds
+  -
+  - Consent for subscription offer conversions
+  -
+  - Retention message statuses
+  -
+  -
+  - Game Center
+  - - Leaderboards
+  -
+  - Achievements
+  -
+  - Challenges
+  -
+  - Game activities
+  -
+  - Group properties
+  -
+  - Game Center properties
+  -
+  -
+  - Nominations
+  - - Nominations template
+  -
+  -
+  - In-App Events
+  - - In-App Event statuses
+  -
+  - In-App Event badges
+  -
+  - In-App Event media specifications
+  -
+  -
+  - Reporting
+  - - Payment information
+  -
+  - Financial report fields
+  -
+  - Transaction tax report fields
+  -
+  - Apple legal entities
+  -
+  - Currency codes
+  -
+  - Financial report regions and currencies
+  -
+  - Minimum payment threshold
+  -
+  - Summary Sales Report
+  -
+  - Pre-Order Report
+  -
+  - Subscription Report
+  -
+  - Subscription Event Report
+  -
+  - Subscriber Report
+  -
+  - Subscription Offer Redemption Report
+  -
+  - Win-back eligibility report
+  -
+  - Report file names
+  -
+  - Subscription events
+  -
+  - Promotional codes
+  -
+  - Product type identifiers
+  -
+  - Cancellation reasons
+  -
+  - Sales and Trends metrics and dimensions
+  -
+  - Sales and Trends reports availability
+  -
+  - Banking information
+  -
+  -
+-
+Manage In-App Purchases
+
+# View and edit In-App Purchase information
+
+You can edit most metadata elements for your In-App Purchases, except for the product ID and purchase type. If your In-App Purchase was never submitted to Apple for review, you can make changes to its metadata. However, if your In-App Purchase was already submitted, some changes require approval by App Review.
+
+Learn how to modify In-App Purchases using the App Store Connect API.
+
+**Required role:** Account Holder, Admin, or App Manager. View role permissions.
+
+**Note:**
+
+- Developer has read-only access.
+- It may take up to 1 hour for changes you make to product metadata to appear in the sandbox environment.
+
+- ## Add and remove localizations
+
+  1. In Apps, select the app you want to view.
+  2. In the sidebar, under Monetization, click In-App Purchases. (For non-renewing subscriptions, click Subscriptions, then scroll down to Non-Renewing Subscriptions and click Manage.)
+  3. Click the In-App Purchase you want to view or edit.
+  4. Under App Store, in the Localization section, click Add Localization or the add button (+).
+  5. To delete a localization, hold the pointer over the language listed under App Store Localizations, then click the remove button (—).
+  6. Click Delete in the dialog.
+- ### Add or remove an Image
+
+  To promote your In-App Purchase on your App Store product page, set up win-back offers or Contingent Pricing, or display your offer codes and payment sheet, you must provide an image. This image represents your In-App Purchase in all countries or regions where your product is available. Your image must meet the following requirements:
+
+  - JPG or PNG
+  - Dimensions of 1024 x 1024 pixels.
+  - 72 dpi, RGB, flattened and no rounded corners.
+
+  To add or remove your image:
+
+  1. In Apps, select the app you want to view.
+  2. In the sidebar, under Monetization, click In-App Purchases. (For non-renewing subscriptions, click Subscriptions, then scroll down to Non-Renewing Subscriptions and click Manage.)
+  3. Click the In-App Purchase you want to modify.
+  4. Scroll down to the Image section.
+  5. To add an image, click Choose File and upload the image. To delete an image, move your pointer over it and click the remove icon (—).
+
+  When you're ready, submit your In-App Purchase for review. Your Image must be approved by App Review before it will appear on the App Store.
+- ### Add App Review information
+
+  When submitting your In-App Purchase for review, include review notes and a screenshot to help Apple's review process. This information is for Apple’s review only and isn’t displayed on the App Store. You can change it before you submit to App Review, or if your In-App Purchase is rejected.
+
+  1. In Apps, select the app you want to view.
+  2. In the sidebar, under Monetization, click In-App Purchases. (For non-renewing subscriptions, click Subscriptions, then scroll down to Non-Renewing Subscriptions and click Manage.)
+  3. Click the In-App Purchase you want to view or edit.
+  4. Scroll down to the Review Information section.
+  5. Click Choose File to upload your image.
+  6. Add information under Review Notes, then click Save.
+
+**Related** In-App Purchase information
+
+Contact Apple Developer Support
+
+1. Developer
+2. Help
+3. App Store Connect
+4. Manage In-App Purchases
+5. View and edit In-App Purchase information

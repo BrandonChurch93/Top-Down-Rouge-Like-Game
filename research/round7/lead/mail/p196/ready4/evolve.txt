@@ -1,0 +1,13 @@
+ready for round 4 (evolve_layout_writer, 5:39 AM MT)
+
+Ugly: on stamp 24 my second count said a false `NOT BOTH` on `choice_many_scrolling`, iPad, 150% (the open card shares the list's room). Cured: the third is read at the risen foot first.
+
+md5: evolution.py 47c1e085c3189a9d2f77deb497549512; fusion.py e35a511c2dd2495d92b623308c2c40bf; evolve_fuse_choice.py 23e4604afdbded689d3ac027d2fcc7ca.
+
+MEASURED by me 5:35 to 5:38 AM, no render, on `dk/widgets.py` 10f080cfdd97033f5eb3c7c7d18baaab: PASS at 100%, 125%, 150%, 0 MISS. `LABEL ROSE` 1 (that list, 401 to 353). `NOT BOTH`, `LABEL AT FOOT`, `STUD AIR`: none.
+
+`_foot_twice` in evolution.py reads a trial's rise and gives the room up: 0 of 27 windows. Unchanged.
+
+No `place()` or `bring()` of mine: nothing out. READY frame 28 by 28 stands.
+
+Your word: none.

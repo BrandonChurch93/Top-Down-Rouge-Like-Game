@@ -1,0 +1,53 @@
+module	shape	exit_code	seconds	pictures_drawn	log_last_line
+abandon_confirm	upright_phone	0	43.9	3	PASS: abandon_confirm, 3 picture(s) in out/abandon_confirm/, tool exit 0, 37 s
+abandon_confirm	sideways_phone	0	34.0	3	PASS: abandon_confirm, 3 picture(s) in out/abandon_confirm/, tool exit 0, 33 s
+abandon_confirm	ipad	0	45.6	3	PASS: abandon_confirm, 3 picture(s) in out/abandon_confirm/, tool exit 0, 35 s
+abandon_confirm	computer	0	24.6	3	PASS: abandon_confirm, 3 picture(s) in out/abandon_confirm/, tool exit 0, 23 s
+app_icon	upright_phone	0	0.2	0	0 layout file(s) in layouts/app_icon/
+app_icon	sideways_phone	0	0.2	0	0 layout file(s) in layouts/app_icon/
+app_icon	ipad	0	0.2	0	0 layout file(s) in layouts/app_icon/
+app_icon	computer	0	3.7	1	PASS: app_icon, 1 picture(s) in out/app_icon/, tool exit 0, 3 s
+buy_confirm	upright_phone	0	82.9	7	PASS: buy_confirm, 7 picture(s) in out/buy_confirm/, tool exit 0, 57 s
+buy_confirm	sideways_phone	0	118.5	7	PASS: buy_confirm, 7 picture(s) in out/buy_confirm/, tool exit 0, 73 s
+buy_confirm	ipad	0	102.5	7	PASS: buy_confirm, 7 picture(s) in out/buy_confirm/, tool exit 0, 55 s
+buy_confirm	computer	0	46.1	7	PASS: buy_confirm, 7 picture(s) in out/buy_confirm/, tool exit 0, 44 s
+campaign_ending	upright_phone	0	6.1	1	PASS: campaign_ending, 1 picture(s) in out/campaign_ending/, tool exit 0, 6 s
+campaign_ending	sideways_phone	0	7.0	1	PASS: campaign_ending, 1 picture(s) in out/campaign_ending/, tool exit 0, 7 s
+campaign_ending	ipad	0	7.4	1	PASS: campaign_ending, 1 picture(s) in out/campaign_ending/, tool exit 0, 7 s
+campaign_ending	computer	0	5.5	1	PASS: campaign_ending, 1 picture(s) in out/campaign_ending/, tool exit 0, 5 s
+chest	upright_phone	0	107.5	14	PASS: chest, 14 picture(s) in out/chest/, tool exit 0, 106 s
+chest	sideways_phone	0	94.0	14	PASS: chest, 14 picture(s) in out/chest/, tool exit 0, 93 s
+chest	ipad	1	110.5	14	MISS: chest, 14 picture(s) in out/chest/, tool exit 1, 109 s
+chest	computer	1	76.7	14	MISS: chest, 14 picture(s) in out/chest/, tool exit 1, 76 s
+codex_achievements	upright_phone	0	29.0	4	PASS: codex_achievements, 4 picture(s) in out/codex_achievements/, tool exit 0, 28 s
+codex_achievements	sideways_phone	0	29.2	4	PASS: codex_achievements, 4 picture(s) in out/codex_achievements/, tool exit 0, 27 s
+codex_achievements	ipad	0	22.3	3	PASS: codex_achievements, 3 picture(s) in out/codex_achievements/, tool exit 0, 22 s
+codex_achievements	computer	0	21.6	3	PASS: codex_achievements, 3 picture(s) in out/codex_achievements/, tool exit 0, 18 s
+end_run_confirm	upright_phone	0	17.1	1	PASS: end_run_confirm, 1 picture(s) in out/end_run_confirm/, tool exit 0, 17 s
+end_run_confirm	sideways_phone	0	15.9	1	PASS: end_run_confirm, 1 picture(s) in out/end_run_confirm/, tool exit 0, 14 s
+end_run_confirm	ipad	0	16.3	1	PASS: end_run_confirm, 1 picture(s) in out/end_run_confirm/, tool exit 0, 16 s
+end_run_confirm	computer	0	12.2	1	PASS: end_run_confirm, 1 picture(s) in out/end_run_confirm/, tool exit 0, 12 s
+import_save	upright_phone	0	61.9	6	PASS: import_save, 6 picture(s) in out/import_save/, tool exit 0, 61 s
+import_save	sideways_phone	0	62.8	6	PASS: import_save, 6 picture(s) in out/import_save/, tool exit 0, 62 s
+import_save	ipad	0	65.5	6	PASS: import_save, 6 picture(s) in out/import_save/, tool exit 0, 65 s
+import_save	computer	0	37.2	6	PASS: import_save, 6 picture(s) in out/import_save/, tool exit 0, 37 s
+land_view	upright_phone	0	121.3	17	PASS: land_view, 17 picture(s) in out/land_view/, tool exit 0, 120 s
+land_view	sideways_phone	0	69.2	10	PASS: land_view, 10 picture(s) in out/land_view/, tool exit 0, 68 s
+land_view	ipad	0	71.0	10	PASS: land_view, 10 picture(s) in out/land_view/, tool exit 0, 70 s
+land_view	computer	0	53.3	11	PASS: land_view, 11 picture(s) in out/land_view/, tool exit 0, 51 s
+remap_keys	upright_phone	0	0.2	0	0 layout file(s) in layouts/remap_keys/
+remap_keys	sideways_phone	0	0.2	0	0 layout file(s) in layouts/remap_keys/
+remap_keys	ipad	0	58.5	9	PASS: remap_keys, 9 picture(s) in out/remap_keys/, tool exit 0, 58 s
+remap_keys	computer	0	35.1	9	PASS: remap_keys, 9 picture(s) in out/remap_keys/, tool exit 0, 35 s
+resume_panel	upright_phone	0	54.9	6	PASS: resume_panel, 6 picture(s) in out/resume_panel/, tool exit 0, 54 s
+resume_panel	sideways_phone	0	45.3	6	PASS: resume_panel, 6 picture(s) in out/resume_panel/, tool exit 0, 45 s
+resume_panel	ipad	0	39.7	5	PASS: resume_panel, 5 picture(s) in out/resume_panel/, tool exit 0, 39 s
+resume_panel	computer	0	26.7	5	PASS: resume_panel, 5 picture(s) in out/resume_panel/, tool exit 0, 26 s
+save_notices	upright_phone	0	40.0	7	PASS: save_notices, 7 picture(s) in out/save_notices/, tool exit 0, 39 s
+save_notices	sideways_phone	0	37.4	7	PASS: save_notices, 7 picture(s) in out/save_notices/, tool exit 0, 37 s
+save_notices	ipad	0	38.4	7	PASS: save_notices, 7 picture(s) in out/save_notices/, tool exit 0, 38 s
+save_notices	computer	0	25.9	7	PASS: save_notices, 7 picture(s) in out/save_notices/, tool exit 0, 25 s
+store	upright_phone	0	94.3	17	PASS: store, 17 picture(s) in out/store/, tool exit 0, 92 s
+store	sideways_phone	0	136.0	15	PASS: store, 15 picture(s) in out/store/, tool exit 0, 68 s
+store	ipad	0	80.3	15	PASS: store, 15 picture(s) in out/store/, tool exit 0, 78 s
+store	computer	0	60.7	15	PASS: store, 15 picture(s) in out/store/, tool exit 0, 58 s

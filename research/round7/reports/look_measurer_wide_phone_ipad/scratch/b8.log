@@ -1,0 +1,24 @@
+collect box[641, 940, 1126, 1077] z2
+redraw box[308, 956, 658, 1071] z2
+coinpill box[1128, 940, 1383, 1040] z2
+card box[249, 328, 563, 728] z1
+namepill box[276, 524, 538, 602] z2
+lines box[304, 604, 520, 697] z2
+scratch/mt_ipad_UI66-2m2_c_collect_0.png (1394, 688)
+scratch/mt_ipad_UI66-2m2_c_collect_1.png (1022, 770)
+title box[677, 127, 1223, 287] z2
+seal box[861, 4, 1040, 140] z2
+stat box[530, 267, 820, 397] z2
+goldhead box[616, 390, 881, 471] z2
+dmghead box[995, 390, 1340, 465] z2
+goldrows box[549, 459, 954, 575] z2
+total box[549, 690, 954, 793] z2
+retry box[521, 812, 847, 948] z2
+upgrades box[830, 822, 1113, 932] z2
+mainmenu box[1103, 822, 1376, 932] z2
+helper box[830, 916, 1126, 966] z2
+dmgrow box[973, 455, 1364, 526] z2
+scratch/mt_ipad_UI66-2m5_c_title_0.png (1184, 776)
+scratch/mt_ipad_UI66-2m5_c_title_1.png (1404, 578)
+scratch/mt_ipad_UI66-2m5_c_title_2.png (1402, 662)
+scratch/mt_ipad_UI66-2m5_c_title_3.png (1322, 546)

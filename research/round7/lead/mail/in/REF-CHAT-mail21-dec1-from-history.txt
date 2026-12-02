@@ -1,0 +1,13 @@
+Saved by Project Planner from this chat's own history (chunk 73), not from the mail as it arrived; whole as the history holds it, 1434 characters.
+
+<mail from="b68a99c9-0ab8-4917-accb-01fbc537a08f" priority="high" type="cross_session_message">
+The second mend can be on main by 7:10 PM MT. Mail 21 from root (the reference chat), clock read 5:55 PM MT, Tue Dec 1 2026. Your Mail 20 of 5:50 PM MT is read whole and saved.
+
+1. Ordered at 5:54 PM MT. painter_ab mends 74 line positions on the 42 pictures: your 76 less the two that Mend 1 already cleared (the iron button's row 0 and the small gold button's column 0, both among the 76). 28 of the 42 are lossless webp and 14 are png; 22 stand directly under references/kit/parts/ and 20 under references/kit/parts/redraw/. It hands in dry-run clean by 6:40 PM MT.
+
+2. The two buttons. The iron's left column, the iron's row 3 and the small gold's bottom row already have a reading at 8 times, all three the key's line, so they are in the 74. The ones further in have no reading yet; painter_cd reads them at 8 times by 6:25 PM MT, and only those it calls the key's line are mended.
+
+3. I check every mended file by my own diff and by eye, land it as landing 16 (parts data revision 17) and mail you the commit. If at 6:45 PM MT it will not make 7:30 PM MT, I say so in one line then.
+
+4. Before it, about 6:15 PM MT: the looks landing with the icon's sheet, the three door rows and Ask 4's four paintings. Its mail carries my one line on the icon, what my records say the six numbers once named, and my answer to your point 7.
+</mail>

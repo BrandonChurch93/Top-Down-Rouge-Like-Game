@@ -1,0 +1,1348 @@
+{
+ "plan_cures": [
+  {
+   "id": "C19-1",
+   "item": 19,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "(LR354; the stacked order is a PROPOSAL of Project Planner, Nov 30, 2026)",
+   "new": "(LR354; the stacked order is LR490 (5))",
+   "line": 1019,
+   "count": 1,
+   "worded": "sheet item 19",
+   "note": ""
+  },
+  {
+   "id": "C19-2",
+   "item": 19,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "LR341; the mouse's part is a PROPOSAL of Project Planner, Nov 30, 2026)",
+   "new": "LR341; the mouse's part is LR490 (6))",
+   "line": 859,
+   "count": 1,
+   "worded": "sheet item 19",
+   "note": ""
+  },
+  {
+   "id": "C49",
+   "item": 49,
+   "file": "game-plan/ENEMIES-lords.md",
+   "old": "nothing bubbles in the dry pocket. Hear two hollow pulls through iron.",
+   "new": "nothing bubbles in the dry pocket. Hear two hollow pulls through iron. (LR471 (1) point 4)",
+   "line": 253,
+   "count": 1,
+   "worded": "P2C-144 (a) 49",
+   "note": ""
+  },
+  {
+   "id": "C50",
+   "item": 50,
+   "file": "PLAN.md",
+   "old": "Until the compose tool's next release lands under `research/round7/compose/`, the check stands in the working folder only.",
+   "new": "The text-fit check stands under research/round7/compose/dk/tests/check_text_real.py, in the compose tool's release.",
+   "line": 656,
+   "count": 1,
+   "worded": "P2C-144 (a) 50",
+   "note": ""
+  },
+  {
+   "id": "C51",
+   "item": 51,
+   "file": "PLAN.md",
+   "old": "\n\nThe section Rulings LR231 to LR332 above lists three points as still being worked at 3:30 AM MT.",
+   "new": "\n\nHow the rulings LR333 to LR477 were written into the plan: fourteen integrators wrote them in, each checked by a second helper, and the edits were assembled on one copy. Four Bestiary entries of `game-plan/ENEMIES-rosters.md` stand as edited and carry no citation, since they are game text and the check measures the whole line: line 520 (`off their sightline`), line 632 (`off their aim line`), line 746 (`as the aim locks`) and line 860 (`their chime-line`). The ruling behind the four is LR467 (1) point 4.\n\nThe section Rulings LR231 to LR332 above lists three points as still being worked at 3:30 AM MT.",
+   "line": 757,
+   "count": 1,
+   "worded": "assembler",
+   "note": "a new paragraph before the line"
+  },
+  {
+   "id": "C57-1",
+   "item": 57,
+   "file": "game-plan/BALANCE-feel.md",
+   "old": "for a regular's close strike or shot, which has no ground mark (LR467 (2))",
+   "new": "for a regular's close strike or shot, which has no ground mark (LR467 (1) points 3 and 4)",
+   "line": 123,
+   "count": 1,
+   "worded": "sheet item 57 (F02)",
+   "note": ""
+  },
+  {
+   "id": "C57-2",
+   "item": 57,
+   "file": "game-plan/BALANCE-build.md",
+   "old": "but not from a closed lane or a marked reach attack.",
+   "new": "but not from a closed lane or a reach attack.",
+   "line": 39,
+   "count": 1,
+   "worded": "P2C-144 (a) 57",
+   "note": ""
+  },
+  {
+   "id": "C79",
+   "item": 79,
+   "file": "game-plan/ENEMIES-elites.md",
+   "old": "into a diagonal quadrant, where",
+   "new": "into a diagonal quadrant, 1.95 L or more from his boots (LR471 (13) point 4), where",
+   "line": "501 and 605",
+   "count": 2,
+   "worded": "P2C-144 (k) 79",
+   "note": ""
+  },
+  {
+   "id": "C84",
+   "item": 84,
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "old": "naming the lord who gives it (LR441).",
+   "new": "naming the lord who gives it (LR243, LR441).",
+   "line": 397,
+   "count": 1,
+   "worded": "sheet item 84 (SY04)",
+   "note": ""
+  },
+  {
+   "id": "C85-1",
+   "item": 85,
+   "file": "game-plan/GAME-PLAN-settings.md",
+   "old": "The sizes are start values, judged before the build",
+   "new": "The sizes are start values, to be judged before the build",
+   "line": 173,
+   "count": 1,
+   "worded": "sheet item 85",
+   "note": ""
+  },
+  {
+   "id": "C85-2",
+   "item": 85,
+   "file": "game-plan/GAME-PLAN-settings.md",
+   "old": "and never under 2 px, and the game draws the true width. Why (MEASURED by the builder on Board C5",
+   "new": "and never under 2 px, and the moving preview and the game draw the true width. Why (MEASURED by the builder on Board C5",
+   "line": 154,
+   "count": 1,
+   "worded": "sheet item 85",
+   "note": ""
+  },
+  {
+   "id": "C86-1",
+   "item": 86,
+   "file": "game-plan/SCREENS-menus.md",
+   "old": "not a disabled Resume on Title or Main.",
+   "new": "not a disabled Resume on Title or Main (an unreadable run shows the dark card of LR490 (15)).",
+   "line": 524,
+   "count": 1,
+   "worded": "assembler",
+   "note": "P2C-144 (k) 86 orders the pointer; the words in the brackets are mine"
+  },
+  {
+   "id": "C86-2",
+   "item": 86,
+   "file": "game-plan/SCREENS-menus.md",
+   "old": "`BUY {item}?` (`menu.upgrades.buy_title`), keeping the exact name case, plus coin,",
+   "new": "`BUY {item}?` (`menu.upgrades.buy_title`), plus coin,",
+   "line": 532,
+   "count": 1,
+   "worded": "P2C-144 (k) 86",
+   "note": ""
+  },
+  {
+   "id": "C87",
+   "item": 87,
+   "file": "game-plan/GAME-PLAN-exact-rules.md",
+   "old": "overflow count and gold and a total.",
+   "new": "overflow count and gold and a total (how they are laid: LR356).",
+   "line": 59,
+   "count": 1,
+   "worded": "assembler",
+   "note": "P2C-144 (k) 87 orders the pointer; the words in the brackets are mine"
+  },
+  {
+   "id": "C88-1",
+   "item": 88,
+   "file": "README.md",
+   "old": "and on Nov 30, 2026, after rulings LR222 to LR477:",
+   "new": "and on Nov 30, 2026, after rulings LR222 to LR477, and on Dec 1, 2026, after rulings LR478 to LR517:",
+   "line": 30,
+   "count": 1,
+   "worded": "P2C-144 (m) 88; LR517 by P2C-186 (i)",
+   "note": ""
+  },
+  {
+   "id": "C88-2",
+   "item": 88,
+   "file": "PLAN.md",
+   "old": "the credits stay the title `CREDITS` over an empty panel with `BACK` and `WORLD MAP`;",
+   "new": "the credits stay the title `CREDITS` over an empty panel;",
+   "line": 782,
+   "count": 1,
+   "worded": "P2C-144 (m) 88",
+   "note": ""
+  },
+  {
+   "id": "C88-3",
+   "item": 88,
+   "file": "game-plan/GAME-PLAN-systems.md",
+   "old": " with `BACK` and `WORLD MAP`",
+   "new": "",
+   "line": 628,
+   "count": 0,
+   "worded": "P2C-144 (m) 88",
+   "note": "S04: the half sentence is looked for and not found"
+  },
+  {
+   "id": "C90",
+   "item": 90,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "`0.75 s` three narrow Bolt warning lines (center plus 35 degrees each side)",
+   "new": "`0.75 s` three Bolt warning lines (width by LR333 (6); center plus 35 degrees each side)",
+   "line": 977,
+   "count": 1,
+   "worded": "assembler",
+   "note": "P2C-144 (k) 90: narrow is struck and LR333 (6) is cited; where the citation stands is mine"
+  },
+  {
+   "id": "C92-1",
+   "item": 92,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "(`run.card.tool_dim_reroll`) there (rule DR, LR350).",
+   "new": "(`run.card.tool_dim_reroll`) there (rule DR, LR350). If the lines do not fit on a shape at a text size, the writer reports the miss; they are not hidden.",
+   "line": 1009,
+   "count": 1,
+   "worded": "P2C-144 (k) 92, the sentence is LR350's",
+   "note": ""
+  },
+  {
+   "id": "C92-2",
+   "item": 92,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "Option B, `324 L^2` (LR339); the sheet stands as the record of what he chose from.",
+   "new": "Option B, `324 L^2` (LR339).",
+   "line": 1166,
+   "count": 1,
+   "worded": "P2C-144 (k) 92",
+   "note": ""
+  },
+  {
+   "id": "C92-3",
+   "item": 92,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "Each `UI54` tile is labelled by code `Layout fixture: values not modelled` (`LR102`).",
+   "new": "Each `UI54` tile is labelled by code `Layout fixture: values not modelled` (`LR102`). The pictures carry the Borderland Keep sample's values, with the label (LR102, LR343).",
+   "line": 987,
+   "count": 1,
+   "worded": "assembler",
+   "note": "P2C-144 (k) 92 orders one sentence after the line; its words are mine"
+  },
+  {
+   "id": "C93-1",
+   "item": 93,
+   "file": "references/SHEETS-PLAN.md",
+   "old": "`FX6-1` stays as the painted first picture of the shot in flight (the missile",
+   "new": "`FX6-1` stays as the painted first picture of the family (the missile",
+   "line": 2822,
+   "count": 1,
+   "worded": "sheet item 93",
+   "note": ""
+  },
+  {
+   "id": "C93-2",
+   "item": 93,
+   "file": "references/SHEETS-PLAN.md",
+   "old": "as it already is on `AT1-1` and `AT1-3`.",
+   "new": "as it already is on `AT1-1`, `AT1-3` and the two tell-key clips.",
+   "line": 3060,
+   "count": 1,
+   "worded": "sheet item 93",
+   "note": ""
+  },
+  {
+   "id": "C82-1",
+   "item": 82,
+   "file": "references/SHEETS-PLAN.md",
+   "old": "(The form of the lead's answer A18, point 2, and its small ruling N7.)",
+   "new": "(LR490 (7).)",
+   "line": 3121,
+   "count": 1,
+   "worded": "P2C-144 (l) 82",
+   "note": ""
+  },
+  {
+   "id": "C82-2",
+   "item": 82,
+   "file": "references/SHEETS-PLAN.md",
+   "old": "after the lead confirms the start values (N8).",
+   "new": "after the lead confirms the start values (LR490 (8)).",
+   "line": 3128,
+   "count": 1,
+   "worded": "P2C-144 (l) 82",
+   "note": ""
+  },
+  {
+   "id": "C83-1",
+   "item": 83,
+   "file": "references/ROUND6-marks.md",
+   "old": "0 pictures to draw (MEASURED by code from the list).\n\nHow to read it:",
+   "new": "0 pictures to draw (MEASURED by code from the list).\n\nThe makers of Round 6 are closed. From Dec 1, 2026 this file is edited by hand (LR514).\n\nHow to read it:",
+   "line": 3,
+   "count": 1,
+   "worded": "assembler",
+   "note": ""
+  },
+  {
+   "id": "C83-2",
+   "item": 83,
+   "file": "references/ROUND6-plates.md",
+   "old": "23 entries, no picture to draw (MEASURED by code from the list).\n\nHow to read it:",
+   "new": "23 entries, no picture to draw (MEASURED by code from the list).\n\nThe makers of Round 6 are closed. From Dec 1, 2026 this file is edited by hand (LR514).\n\nHow to read it:",
+   "line": 3,
+   "count": 1,
+   "worded": "assembler",
+   "note": ""
+  },
+  {
+   "id": "C94-1",
+   "item": 94,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "above the gold lines on the upright phone, at the head of the left column on the two-column shapes.",
+   "new": "above the gold lines on the upright phone, across the whole panel, directly under the stat plates, over both boxes on the two-column shapes (LR499 changes LR371).",
+   "line": 796,
+   "count": 1,
+   "worded": "P2C-144 (n), the clause; where it stands is mine",
+   "note": ""
+  },
+  {
+   "id": "C94-2",
+   "item": 94,
+   "file": "game-plan/SCREENS-run.md",
+   "old": "plus, in one strip at the head of this column, directly under the title and the header's values (LR371),",
+   "new": "plus, in one strip across the whole panel, directly under the stat plates, over both boxes (LR499 changes LR371),",
+   "line": 1305,
+   "count": 1,
+   "worded": "P2C-144 (n), the clause; where it stands is mine",
+   "note": ""
+  }
+ ],
+ "new_files": [
+  {
+   "id": "C91",
+   "item": 91,
+   "file": "references/ROUND6-ENTRIES.NOTE.md",
+   "worded": "assembler",
+   "text": "# Dusk Knight - Round 6 entries as data: the record note\n\n`references/ROUND6-ENTRIES.json` is the record of what Round 6 ordered. It is not edited (the lead's answers A2 point 6 and A16 point 8, `research/round7/lead/integrate2/LEAD-ANSWERS.md`).\n\nOne exception stands: the Change 6 lines of `UI86`, which the text file integrator's eight edits C09 to C16 changed by the lead's answer A18 in the same file. They stay (LR514, P2C-144 (l)).\n\nThis note stands beside the file because a file of data carries no line of words at its head.\n"
+  }
+ ],
+ "row_cure_verdicts": {
+  "RC-LR449-1": {
+   "fate": "take"
+  },
+  "RC-LR460-1": {
+   "fate": "take"
+  },
+  "RC-LR462-1": {
+   "fate": "take"
+  },
+  "RC-LR468-1": {
+   "fate": "take"
+  },
+  "RC-LR468-2": {
+   "fate": "take"
+  },
+  "RC-LR468-3": {
+   "fate": "take"
+  },
+  "RC-LR469-1": {
+   "fate": "take"
+  },
+  "RC-LR470-1": {
+   "fate": "take"
+  },
+  "RC-LR408-1": {
+   "fate": "take"
+  },
+  "RC-LR415-1": {
+   "fate": "take"
+  },
+  "RC-LR417-1": {
+   "fate": "take"
+  },
+  "RC-LR428-1": {
+   "fate": "take"
+  },
+  "RC-LR429-1": {
+   "fate": "take"
+  },
+  "RC-LR379-1": {
+   "fate": "take"
+  },
+  "RC-LR385-1": {
+   "fate": "take"
+  },
+  "RC-LR385-2": {
+   "fate": "take"
+  },
+  "RC-LR386-1": {
+   "fate": "take"
+  },
+  "RC-LR396-1": {
+   "fate": "take"
+  },
+  "RC-LR396-2": {
+   "fate": "take"
+  },
+  "RC-LR400-1": {
+   "fate": "take"
+  },
+  "RC-LR393-1": {
+   "fate": "take"
+  },
+  "RC-LR362-1": {
+   "fate": "take"
+  },
+  "RC-LR365-1": {
+   "fate": "take"
+  },
+  "RC-LR371-1": {
+   "fate": "take"
+  },
+  "RC-LR465-1": {
+   "fate": "take"
+  },
+  "RC-LR466-1": {
+   "fate": "take"
+  },
+  "RC-LR471-1": {
+   "fate": "take"
+  },
+  "RC-LR474-1": {
+   "fate": "take"
+  },
+  "RC-LR474-2": {
+   "fate": "take"
+  },
+  "RC-LR355-1": {
+   "fate": "take"
+  },
+  "RC-LR350-1": {
+   "fate": "take"
+  },
+  "RC-LR345-1": {
+   "fate": "take"
+  },
+  "CB-LR335-1": {
+   "fate": "take"
+  },
+  "RC-LR409-1": {
+   "fate": "changed",
+   "new": "LR490 (3) of 6:17 PM MT, Nov 30, 2026",
+   "why": "P2C-144 (a) 20: one form for a point of the small rulings, LR490 (3)"
+  },
+  "RC-LR414-1": {
+   "fate": "changed",
+   "new": "(Read with LR460 (5):",
+   "why": "P2C-144 (c) 70: Read with LR460 (5)"
+  },
+  "RC-LR472-1": {
+   "fate": "changed",
+   "append_inside": " The focus glow and the ring are drawn on a locked tile as on any tile.",
+   "why": "P2C-144 (e) 66: the cure with that sentence at its end; the board rows writer's note on LR472 is left out, since the cure says the same in fuller words"
+  },
+  "RC-LR360-1": {
+   "fate": "changed",
+   "swap": [
+    "Nothing scrolls.",
+    "One or two ready changes never scroll; three or more keep the scroll of this ruling."
+   ],
+   "why": "P2C-144 (e) 65: the cure's last sentence reworded, in the words of the sheet's item 65 (its carry-out)"
+  },
+  "RC-LR401-1": {
+   "fate": "changed",
+   "cut_from": " (Changed by LR512 (P2C-88 (c)):",
+   "why": "P2C-144 (c) 71: the first half; the second half is part 8's note"
+  },
+  "RC-LR356-1": {
+   "fate": "changed",
+   "new_tail": "(Changed by LR494 (P2C-21 (a) and P2C-60 (e), the chest's summary): ",
+   "keep_from": "`run.chest.overflow` is told once",
+   "why": "P2C-144 (e) 64: the second half of the cure for the overflow; the war chest is the menu rows writer's note"
+  },
+  "RC-LR435-1": {
+   "fate": "drop",
+   "why": "sheet item 62: the menu rows writer's note stands, with LR506 added to its opening"
+  },
+  "RC-LR439-1": {
+   "fate": "drop",
+   "why": "sheet item 17: the menu rows writer's note"
+  },
+  "RC-LR441-1": {
+   "fate": "drop",
+   "why": "sheet item 9: the menu rows writer's note"
+  },
+  "RC-LR442-1": {
+   "fate": "drop",
+   "why": "sheet item 8: the menu rows writer's note (P2C-136 (b))"
+  },
+  "RC-LR444-1": {
+   "fate": "drop",
+   "why": "sheet item 16: the board rows writer's note"
+  },
+  "RC-LR379-2": {
+   "fate": "drop",
+   "why": "sheet item 63 and P2C-144 (c): the menu rows writer's note with the cure's sentence on the panel"
+  },
+  "RC-LR400-2": {
+   "fate": "drop",
+   "why": "sheet item 15: part 8's note"
+  },
+  "RC-LR403-1": {
+   "fate": "drop",
+   "why": "P2C-144 (f) 72: the note in the ruling's words is laid in its place"
+  },
+  "RC-LR361-1": {
+   "fate": "drop",
+   "why": "sheet item 14: part 8's note"
+  },
+  "CB-LR345-1": {
+   "fate": "drop",
+   "why": "sheet item 59: the menu rows writer's note with LR489"
+  },
+  "CB-LR346-1": {
+   "fate": "drop",
+   "why": "sheet item 18: the menu rows writer's note"
+  },
+  "CB-LR350-1": {
+   "fate": "drop",
+   "why": "sheet item 60 and P2C-144 (d): the menu rows writer's note with the state of today"
+  }
+ },
+ "row_cures_own": [
+  {
+   "id": "C75",
+   "item": 75,
+   "row": "LR409",
+   "old": "at 6:17 PM MT the same day, on the button kinds:",
+   "new": "at 6:17 PM MT the same day, on the button kinds (`research/round7/lead/integrate2/LEAD-ANSWERS.md`, A11 point 3):",
+   "worded": "P2C-144 (i) 75"
+  },
+  {
+   "id": "C77-1",
+   "item": 77,
+   "row": "LR468",
+   "old": "R3 is not carried forward (KP3).",
+   "new": "R3, the edges laid by way 3, is not carried forward (KP3).",
+   "worded": "P2C-144 (i) 77"
+  },
+  {
+   "id": "C77-2",
+   "item": 77,
+   "row": "LR468",
+   "old": "(6) KG6 (R1 by data).",
+   "new": "(6) KG6 (R1, the corners cut at the outer step, by data).",
+   "worded": "P2C-144 (i) 77"
+  },
+  {
+   "id": "C77-3",
+   "item": 77,
+   "row": "LR468",
+   "old": " PROPOSAL of Project Planner. |",
+   "new": " The bare names R1, R3 and R4 are those of the reference chat's mail of 7:19 AM MT, Nov 30, 2026 (`research/round7/lead/mail/REF-CHAT-0719.md`, lines 60 to 63). PROPOSAL of Project Planner. |",
+   "worded": "assembler",
+   "note": "the source of the bare names, in the Why cell"
+  }
+ ],
+ "notes_own": [
+  {
+   "row": "LR410",
+   "by": "LR500",
+   "where": "head",
+   "note": "(Changed by LR500 (P2C-111) for M33's draft.)",
+   "old": [],
+   "src": "P2C-144 (c) 76"
+  },
+  {
+   "row": "LR29",
+   "by": "LR471 (1)",
+   "where": "head",
+   "note": "(Read with LR471 (1) point 2, which says what the reached place must be.)",
+   "old": [],
+   "src": "P2C-144 (c) 81"
+  },
+  {
+   "row": "LR353",
+   "by": "LR487",
+   "where": "head",
+   "note": "(Read with LR487 (points 14 (h), 20 (e), 20 (f) and 22 (b)), LR489 (P2-39) and LR493 (P2C-6): these add steps to the order of what gives way; the order in this row is no longer the whole order.)",
+   "old": [],
+   "src": "P2C-144 (g) 73"
+  },
+  {
+   "row": "LR403",
+   "by": "LR511",
+   "where": "head",
+   "note": "(Read with LR511 (P2C-67 (e)): the three keys stand in the text file while (a) stays; whether (a) stays is still Brandon's to give.)",
+   "old": [],
+   "src": "P2C-144 (f) 72"
+  },
+  {
+   "row": "LR371",
+   "by": "LR499",
+   "where": "head",
+   "note": "(Changed by LR499: on the two-column shapes the strip stands across the whole panel, directly under the stat plates, over both boxes, not at the head of the left column.)",
+   "old": [],
+   "src": "P2C-144 (n) 94"
+  },
+  {
+   "row": "LR341",
+   "by": "LR497",
+   "where": "head",
+   "note": "(Read with LR497 (P2C-3).)",
+   "old": [],
+   "src": "P2C-144 (g) 73",
+   "worded": "assembler",
+   "skip_if_row_has": "LR497 (P2C-3)"
+  }
+ ],
+ "note_changes": [
+  {
+   "writer": "board",
+   "row": "LR444",
+   "kind": "opener",
+   "old": "(Read with LR487",
+   "new": "(Changed by LR487",
+   "src": "P2C-144 (b): Changed by where the later row re-rules"
+  },
+  {
+   "writer": "board",
+   "row": "LR243",
+   "kind": "opener",
+   "old": "(Read with LR487",
+   "new": "(Changed by LR487",
+   "src": "P2C-144 (b): Changed by where the later row re-rules"
+  },
+  {
+   "writer": "board",
+   "row": "LR472",
+   "kind": "leave_out",
+   "src": "P2C-144 (e) 66: RC-LR472-1 carries it in fuller words"
+  },
+  {
+   "writer": "menu",
+   "row": "LR435",
+   "kind": "swap",
+   "have": "and LR506",
+   "old": "(P2-44 (b), P2-11):",
+   "new": "(P2-44 (b), P2-11) and LR506:",
+   "src": "P2C-144 (c) 62: LR489 (P2-44) and LR506"
+  },
+  {
+   "writer": "menu",
+   "row": "LR379",
+   "kind": "swap",
+   "have": "draws no name under a tile",
+   "old": " LR500 changes the panel on the sideways phone.)",
+   "new": " LR500 (P2C-81 (d)) changes the panel: on the sideways phone only, the Resume panel draws no name under a tile; a tap on a tile, or the focus on it, shows its name in the `tooltip` part.)",
+   "src": "P2C-144 (c) 63: the cure's sentence on the panel (RC-LR379-2)"
+  },
+  {
+   "writer": "menu",
+   "row": "LR350",
+   "kind": "swap",
+   "have": "and nowhere else",
+   "old": "wherever helper lines are not drawn.)",
+   "new": "wherever helper lines are not drawn. As it stands on Dec 1, 2026: the tool captions are drawn on the iPad at 100% and on the computer at 100% and 125%, and nowhere else; on the two phones they are never drawn.)",
+   "src": "P2C-144 (d) 60; the five words before the colon are mine"
+  }
+ ],
+ "row_gains": [
+  {
+   "id": "G-LR499",
+   "row": "LR499",
+   "have": "across the whole panel",
+   "where": "ruling_end",
+   "text": "By LR514 (P2C-144 (n)), as built: on the two-column shapes the things won strip stands across the whole panel, directly under the stat plates, over both boxes; P2C-80 (d)'s bracket is read for the achievement lines. This changes LR371 for the strip's place.",
+   "src": "P2C-144 (n) 94",
+   "worded": "assembler (the sentence is the ruling's, the first and last words are mine)"
+  },
+  {
+   "id": "G-LR487",
+   "row": "LR487",
+   "have": "focus glow and the ring",
+   "where": "file_note",
+   "text": "(Read with LR514 (P2C-144 (e)): for point 30, the focus glow and the ring are drawn on a locked tile as on any tile.)",
+   "src": "P2C-144 (e) 66",
+   "worded": "assembler (the sentence is the ruling's, the opening is mine)"
+  }
+ ],
+ "row_says": [
+  {
+   "row": "LR492",
+   "want": "LR335",
+   "what": "that it changes LR335 (the count on the seal, CB-LR335-1)"
+  },
+  {
+   "row": "LR504",
+   "want": "LR442",
+   "what": "that it changes LR442 (the lock lines in the foot bar)"
+  },
+  {
+   "row": "LR495",
+   "want": "LR360",
+   "what": "that three or more ready changes keep the scroll of LR360 (P2C-144 (e) 65)"
+  }
+ ],
+ "pointers": [
+  {
+   "id": "O-1",
+   "file": "game-plan/SCREENS-run.md",
+   "after_edit": "LR499-10",
+   "add": " Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.",
+   "src": "P2C-146 (g) by P2C-144 (o)"
+  },
+  {
+   "id": "O-2",
+   "file": "game-plan/GAME-PLAN-text.md",
+   "after_edit": "TX-049",
+   "add": " Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).",
+   "before_end": " |",
+   "src": "P2C-146 (g) by P2C-144 (o)"
+  },
+  {
+   "id": "O-3",
+   "file": "game-plan/BALANCE.md",
+   "table_after": "caps",
+   "add": "Which row a window takes is chosen at the run's start and kept to its end (LR515): no touch, Computer; a touch window whose shorter side is 600 pt or more, iPad; any other, Phone.",
+   "src": "P2C-144 (o)"
+  }
+ ],
+ "w89": [
+  {
+   "id": "W89-01",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 81,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": ", metal scrape.",
+   "new": ", metal rasp."
+  },
+  {
+   "id": "W89-02",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 93,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": " breath/scrape each ti",
+   "new": " breath/rasp each ti"
+  },
+  {
+   "id": "W89-03",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 104,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "cleaver scrape or matc",
+   "new": "cleaver rasp or matc"
+  },
+  {
+   "id": "W89-04",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 168,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": ": plate scrape, low gr",
+   "new": ": plate rasp, low gr"
+  },
+  {
+   "id": "W89-05",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 170,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": " bright scrape on the ",
+   "new": " bright scuff on the "
+  },
+  {
+   "id": "W89-06",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 180,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "e plate scrape and low",
+   "new": "e plate rasp and low"
+  },
+  {
+   "id": "W89-07",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 191,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "or bark scrape and low",
+   "new": "or bark rasp and low"
+  },
+  {
+   "id": "W89-08",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 206,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "d: hoof scrape or iron",
+   "new": "d: hoof rasp or iron"
+  },
+  {
+   "id": "W89-09",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 217,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "st uses scrape or grin",
+   "new": "st uses rasp or grin"
+  },
+  {
+   "id": "W89-10",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 228,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "nd: big scrape, then o",
+   "new": "nd: big rasp, then o"
+  },
+  {
+   "id": "W89-11",
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 606,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "ane and scrape/snort; ",
+   "new": "ane and rasp/snort; "
+  },
+  {
+   "id": "W89-12",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 84,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "a short scrape sound a",
+   "new": "a short rasp sound a"
+  },
+  {
+   "id": "W89-13",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 260,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": " a boot scraping stone t",
+   "new": " a boot rasping stone t"
+  },
+  {
+   "id": "W89-14",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 261,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ck boot scrapes twice, ",
+   "new": "ck boot scuffs twice, "
+  },
+  {
+   "id": "W89-15",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 510,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": "a blade scraping out of ",
+   "new": "a blade rasping out of "
+  },
+  {
+   "id": "W89-16",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 649,
+   "kind": "sound",
+   "word": "scraped",
+   "to": "rasped",
+   "old": "ron cap scraped on ston",
+   "new": "ron cap rasped on ston"
+  },
+  {
+   "id": "W89-17",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 1204,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "nd boot scraping, over t",
+   "new": "nd boot scuffing, over t"
+  },
+  {
+   "id": "W89-18",
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 1251,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "olid, a scrape and a p",
+   "new": "olid, a rasp and a p"
+  },
+  {
+   "id": "W89-19",
+   "file": "game-plan/ENEMIES-elites.md",
+   "line": 54,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "y steel scrape rising,",
+   "new": "y steel rasp rising,"
+  },
+  {
+   "id": "W89-20",
+   "file": "game-plan/ENEMIES-elites.md",
+   "line": 109,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": "n chain scraping dirt, d",
+   "new": "n chain rasping dirt, d"
+  },
+  {
+   "id": "W89-21",
+   "file": "game-plan/ENEMIES-elites.md",
+   "line": 218,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "et claw-scrape, two ri",
+   "new": "et claw-rasp, two ri"
+  },
+  {
+   "id": "W89-22",
+   "file": "game-plan/ENEMIES-elites.md",
+   "line": 318,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": "n blade scraping hard ic",
+   "new": "n blade rasping hard ic"
+  },
+  {
+   "id": "W89-23",
+   "file": "game-plan/ENEMIES-elites.md",
+   "line": 373,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": " blades scraping togethe",
+   "new": " blades rasping togethe"
+  },
+  {
+   "id": "W89-24",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 64,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "One low scrape of stee",
+   "new": "One low rasp of stee"
+  },
+  {
+   "id": "W89-25",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 75,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "ry boot scrape.",
+   "new": "ry boot rasp."
+  },
+  {
+   "id": "W89-26",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 509,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": "in iron scraping.",
+   "new": "in iron rasping."
+  },
+  {
+   "id": "W89-27",
+   "file": "game-plan/ENEMIES-lords.md",
+   "line": 642,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "e viola scrape and one",
+   "new": "e viola rasp and one"
+  },
+  {
+   "id": "W89-28",
+   "file": "game-plan/ENEMIES-rosters.md",
+   "line": 53,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "repaws, scraping sparks ",
+   "new": "repaws, scuffing sparks "
+  },
+  {
+   "id": "W89-29",
+   "file": "game-plan/ENEMIES-rosters.md",
+   "line": 93,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "Wind-up scrapes his boo",
+   "new": "Wind-up scuffs his boo"
+  },
+  {
+   "id": "W89-30",
+   "file": "game-plan/ENEMIES-rosters.md",
+   "line": 536,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ts hoof scrapes the cru",
+   "new": "ts hoof scuffs the cru"
+  },
+  {
+   "id": "W89-31",
+   "file": "game-plan/ENEMIES-rosters.md",
+   "line": 722,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "n boots scrape the mos",
+   "new": "n boots scuff the mos"
+  },
+  {
+   "id": "W89-32",
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 31,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ck boot scrapes once, d",
+   "new": "ck boot scuffs once, d"
+  },
+  {
+   "id": "W89-33",
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 31,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "t; boot scrapes again, ",
+   "new": "t; boot scuffs again, "
+  },
+  {
+   "id": "W89-34",
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 220,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "e head; scrapes a foot ",
+   "new": "e head; scuffs a foot "
+  },
+  {
+   "id": "W89-35",
+   "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+   "line": 136,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ht hand scrapes spear i",
+   "new": "ht hand scuffs spear i"
+  },
+  {
+   "id": "W89-36",
+   "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+   "line": 145,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "s, hook scrape, muffle",
+   "new": "s, hook rasp, muffle"
+  },
+  {
+   "id": "W89-37",
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 37,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "ell lip scrape, drowne",
+   "new": "ell lip rasp, drowne"
+  },
+  {
+   "id": "W89-38",
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 82,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "k; pole scrapes away at",
+   "new": "k; pole scuffs away at"
+  },
+  {
+   "id": "W89-39",
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 146,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "p, hook scrape, marchi",
+   "new": "p, hook rasp, marchi"
+  },
+  {
+   "id": "W89-40",
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 192,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "et hook scrape, shackl",
+   "new": "et hook rasp, shackl"
+  },
+  {
+   "id": "W89-41",
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 186,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": "ic claw-scraping sand, h",
+   "new": "ic claw-rasping sand, h"
+  },
+  {
+   "id": "W89-42",
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 22,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ar foot scrapes snow, c",
+   "new": "ar foot scuffs snow, c"
+  },
+  {
+   "id": "W89-43",
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 95,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": " talons scraping the sno",
+   "new": " talons scuffing the sno"
+  },
+  {
+   "id": "W89-44",
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 129,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "orefeet scrape twin fu",
+   "new": "orefeet scuff twin fu"
+  },
+  {
+   "id": "W89-45",
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 206,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "rp hoof scrape, ice sp",
+   "new": "rp hoof scuff, ice sp"
+  },
+  {
+   "id": "W89-46",
+   "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+   "line": 208,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "ht hoof scraping snow ba",
+   "new": "ht hoof scuffing snow ba"
+  },
+  {
+   "id": "W89-47",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 14,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "y stone scrape, lava s",
+   "new": "y stone scuff, lava s"
+  },
+  {
+   "id": "W89-48",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 22,
+   "kind": "mark",
+   "word": "Scrapes",
+   "to": "Scuffs",
+   "old": "| 4: 1. Scrapes its rea",
+   "new": "| 4: 1. Scuffs its rea"
+  },
+  {
+   "id": "W89-49",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 25,
+   "kind": "mark",
+   "word": "scrapes",
+   "to": "scuffs",
+   "old": "ar heel scrapes the sto",
+   "new": "ar heel scuffs the sto"
+  },
+  {
+   "id": "W89-50",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 25,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "1. Long scraping stone s",
+   "new": "1. Long scuffing stone s"
+  },
+  {
+   "id": "W89-51",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 59,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": ", visor-scrape grunt.",
+   "new": ", visor-rasp grunt."
+  },
+  {
+   "id": "W89-52",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 75,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "greaves scraping tiles, ",
+   "new": "greaves scuffing tiles, "
+  },
+  {
+   "id": "W89-53",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 154,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": "h claws scraping sparks ",
+   "new": "h claws scuffing sparks "
+  },
+  {
+   "id": "W89-54",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 191,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "p stone scrape, jaws s",
+   "new": "p stone scuff, jaws s"
+  },
+  {
+   "id": "W89-55",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 193,
+   "kind": "mark",
+   "word": "scrape",
+   "to": "scuff",
+   "old": "d claws scrape bright ",
+   "new": "d claws scuff bright "
+  },
+  {
+   "id": "W89-56",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 195,
+   "kind": "sound",
+   "word": "scraping",
+   "to": "rasping",
+   "old": ", claws scraping basalt,",
+   "new": ", claws rasping basalt,"
+  },
+  {
+   "id": "W89-57",
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 207,
+   "kind": "mark",
+   "word": "scraping",
+   "to": "scuffing",
+   "old": " greave scraping sparks ",
+   "new": " greave scuffing sparks "
+  },
+  {
+   "id": "W89-58",
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 245,
+   "kind": "mark",
+   "word": "scraped",
+   "to": "scuffed",
+   "old": " a foot scraped on the ",
+   "new": " a foot scuffed on the "
+  },
+  {
+   "id": "W89-59",
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 246,
+   "kind": "sound",
+   "word": "scrape",
+   "to": "rasp",
+   "old": "ne with scrape and sno",
+   "new": "ne with rasp and sno"
+  }
+ ],
+ "w89_left": [
+  {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 44,
+   "name": "`ogre_boot_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 154,
+   "name": "`warchief_blade_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 222,
+   "name": "`ram_iron_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 47,
+   "name": "`la4_scorpion_charge_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 163,
+   "name": "`la4_sandkhan_khopesh_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 260,
+   "name": "`la4_ggolem_shove_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 62,
+   "name": "`capital_scrape`"
+  },
+  {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 249,
+   "name": "`lance_couch_scrape`"
+  }
+ ]
+}

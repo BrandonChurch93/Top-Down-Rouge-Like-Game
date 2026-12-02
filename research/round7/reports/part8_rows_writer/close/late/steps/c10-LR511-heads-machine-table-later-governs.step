@@ -1,0 +1,20 @@
+LR511: the row's own sentences at the head of (17) and of (18) (the lead's mail of 10:18 AM MT, Dec 2,
+late/LEAD-WORD-8.md, points 2 and 3). They stand after the point's name and time and before the ruling's
+own letters; rows_check.py holds them by name (HEADS) and takes the head of the ruling letter for letter
+around them. The Why says they are the row's and not the rulings'.
+
+== replace LR511.ruling
+(17) P2C-193 (11:44 PM). Pass 2 answered, second lot:
+== with
+(17) P2C-193 (11:44 PM). Where this point names a file, a folder or a command of the planning machine, the name stands as the ruling has it, and `research/round7/lead/machine/README.md` says for each where it stands in the repo or that it was not kept. Pass 2 answered, second lot:
+
+== replace LR511.ruling
+(18) P2C-194 (9:36 AM). Pass 2 answered, third lot,
+== with
+(18) P2C-194 (9:36 AM). Where this point names a file, a folder or a command of the planning machine, the name stands as the ruling has it, and `research/round7/lead/machine/README.md` says for each where it stands in the repo or that it was not kept. Where an earlier point of this row says otherwise and is not named here, this point governs, as the later ruling. Pass 2 answered, third lot,
+
+== replace LR511.why
+One command and one file name of the lead's machine stand in (17)(bf) and (17)(bl) as the ruling has them.
+== with
+One command and one file name of the lead's machine stand in (17)(bf) and (17)(bl) as the ruling has them. The first sentence after the name and the time at the head of (17), and the first two at the head of (18), are this row's and not those rulings' (the lead's mail of 10:18 AM MT, Dec 2, 2026): the first names the table of those names, `research/round7/lead/machine/README.md` (41 rows, md5 d7912eb126c4b47b35891aa49f8ff664, MEASURED by the lead at 10:17 AM MT), and the second of (18) is the standing rule that the later ruling governs, which is no new ruling.
+== end

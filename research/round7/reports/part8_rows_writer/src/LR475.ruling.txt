@@ -1,0 +1,6 @@
+P8-C. Lines (b) and (c) of LR322 (2) are passed on seats 3, 4 and 5. Line (a) is owed; with it the sheet is passed.
+Line (c), the controls (a reader who gets one wrong is replaced by a fresh reader and the sheet is read again): seat 1 missed a control and is void, as the line says. Its replacement has already read the sheet (seats 4 and 5 were fresh and read all 225). Seat 1's form is kept as a record and counts for nothing. Seat 2 is not needed and is left out, for the reason in the lead's 2:47 PM mail (its record no longer shows the strips of cells 001 to 148).
+Line (b), every cell read right by at least two of three readers: passed, 225 of 225.
+Line (a), `the measure reads 3.0 to 1 or more on every cell, ties by LR229 (2)`: owed by the reference chat, the reading for this take (the lowest cell and the count under 3.0). If it holds, the sheet is passed and C1 is closed with no further reading. If a cell is under 3.0, the cell is sent and the lead rules on it.
+The misses and the edge line: nothing is changed in the paint for them.
+Stated plainly, as in the 2:47 PM mail: the five seats are one reader model, so this shows that the reading repeats, not that five different eyes agree.

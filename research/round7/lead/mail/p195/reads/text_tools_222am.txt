@@ -1,0 +1,13 @@
+From /root/text_tools_builder, received Wed Dec 2, 2026, 2:22 AM MST (word for word)
+
+Text tools builder, 2:22 AM MT, Dec 2 (clock read). After rulings 2, 3, 4, on round 3's layouts. Scratch only; live is the frozen pair.
+
+Ugly first.
+1. 13 turns add a little word at a line end (my 1:36 AM `0` was the older copy). 9 are `menu.codex.recipe_evolve` at 150%: `Horn of the` / `Long Winter at rank 5`, no whole way. PROPOSAL (mine, not built): leave the breaker's lines there.
+2. 5 turns part `Black and white dye, quartered` twice (`run.card.banish_new`).
+3. `carry on`: 2 of 24 texts (125%, iPad) end line 1 on `or`; neither form fits. PROPOSAL (mine, built): a joined little word ends a line without fault.
+4. My first run was wrong (frozen side loaded scratch); rerun before any mail.
+
+MEASURED by me, 2:03 to 2:19 AM MT, 59,495 texts: turned 1,119 in 694 layouts; no way 579 (little word), 3,418 (name; 2,839 all capitals); count of lines changed 0; MISS lines that change 0; comma rows 0; point 3 moves 39 texts. Lint and tests exit 0; Chromium breaks that differ 0.
+
+Pair, `/tmp/text_tools_builder/nb/dk/`: `measure.py` 79303c34214445b172ed520948735b52, `strings.py` 0272c3300f0e0d8abeac880b63e351a3. `TURNED.tsv` 895b05b73c52f5485c0d0c5701912595. Table and `carry on` lines: `research/round7/reports/text_tools_builder/round4/ROUND4-SCRATCH.md`, parts 0 and 5.

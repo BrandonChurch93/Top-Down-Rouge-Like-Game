@@ -1,0 +1,161 @@
+numbers_check.py: 39 edits
+
+LB01  LR471 (8) point 4  RULING-WIDTHS.md lines 158 to 170
+      in old:    1.0 s, 1.2 L, three
+      in ruling: 180, 270 degrees, 3.5 L, 90
+
+LB02  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 2
+      in ruling: none
+
+LB03  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    none
+      in ruling: none
+
+LB04  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    none
+      in ruling: none
+
+LB05  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 120 degrees, 2
+      in ruling: none
+
+LB06  LR471 (6) point 3  RULING-WIDTHS.md lines 123 to 137
+      in old:    2.5 L
+      in ruling: none
+
+LB07  LR471 (6) point 3  RULING-WIDTHS.md lines 123 to 137
+      in old:    2.5 L
+      in ruling: none
+
+LB08  LR471 (8) point 5  RULING-WIDTHS.md lines 158 to 170
+      in old:    1.0 L
+      in ruling: none
+
+LB09  LR471 (8) point 5  RULING-WIDTHS.md lines 158 to 170
+      in old:    none
+      in ruling: none
+
+LB10  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    none
+      in ruling: 2.1 L
+
+LB11  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    none
+      in ruling: 2.1 L
+
+LB12  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    1.2 s
+      in ruling: 2.1 L
+
+LB13  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 2
+      in ruling: none
+
+LB14  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 120 degrees, 2
+      in ruling: none
+
+LB15  LR471 (6) point 3  RULING-WIDTHS.md lines 123 to 137
+      in old:    2.5 L
+      in ruling: none
+
+LB16  LR471 (6) point 3  RULING-WIDTHS.md lines 123 to 137
+      in old:    none
+      in ruling: none
+
+LB17  LR471 (6) point 3  RULING-WIDTHS.md lines 123 to 137
+      in old:    none
+      in ruling: none
+
+LB18  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    none
+      in ruling: 2.1 L
+
+LB19  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    none
+      in ruling: 2.1 L
+
+LB20  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    none
+      in ruling: 2.1 L
+
+LB21  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    1.2 s
+      in ruling: 2.1 L
+
+LB22  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    1.5 L
+      in ruling: none
+
+LB23  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 0.3 L, 1.16 L, 2.1 L
+
+LB24  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 2.1 L
+
+LB25  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 2.1 L
+
+LB26  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 120 degrees, two
+      in ruling: none
+
+LB27  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    1.2 s
+      in ruling: 2.1 L
+
+LB28  LR471 (9) point 3  RULING-WIDTHS.md lines 172 to 184
+      in old:    1.2 L
+      in ruling: none
+
+LB29  LR471 (9) point 3  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 1.2 L
+      NOT FOUND: 1
+
+LB30  LR467 (6)          RULING-MARKS-WHO.md lines 19 to 57
+      in old:    0.22 s
+      in ruling: none
+
+LB31  LR471 (6) point 2  RULING-WIDTHS.md lines 123 to 137
+      in old:    1 L, 4 L, 90
+      in ruling: none
+
+LB32  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 2.1 L
+
+LB33  LR471 (9) point 1  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 2.1
+
+LB34  LR471 (9) point 5  RULING-WIDTHS.md lines 172 to 184
+      in old:    40 degrees, four
+      in ruling: 2.1 L, 3.07 L
+
+LB35  LR471 (4)          RULING-WIDTHS.md lines 51 to 88
+      in old:    12, 120 degrees, two
+      in ruling: none
+
+LB36  LR471 (5)          RULING-WIDTHS.md lines 90 to 121
+      in old:    1.2 s
+      in ruling: 2.1 L
+
+LB37  LR471 (9) point 4  RULING-WIDTHS.md lines 172 to 184
+      in old:    three, two
+      in ruling: 0.75 L
+
+LB38  LR467 (6)          RULING-MARKS-WHO.md lines 19 to 57
+      in old:    none
+      in ruling: none
+
+LB39  LR471 (9) point 2  RULING-WIDTHS.md lines 172 to 184
+      in old:    none
+      in ruling: 1.63 L, 2.1 L, two
+
+LEFT OVER: 1
+  LB29  1

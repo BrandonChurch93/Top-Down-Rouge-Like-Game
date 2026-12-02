@@ -1,0 +1,5 @@
+From /root/compose_tool_builder, received 4:59 AM MT, Wed Dec 2 2026 (message stamp), low priority. Saved word for word.
+
+Compose tool builder, 4:59 AM MT, Dec 2 (clock read). Two lines, no answer needed.
+- Disk: the old scratch trees are deleted, 75 MB freed (line in `lead/DISK-NOTES.md`). Kept `r5`, `r6`, `back_r5`, and `r4` (`r5/LOAD7.md` names it).
+- The cutter's points 2 and 4: started now, scratch only (`r6/lays4/`, a scratch `lay.py`; live stays cd95ce62), no draw. You asked to hear if it costs more than half an hour: my guess is about an hour. Found already for point 4, STATED from `compose.py` lines 740 to 747: the grain's field is read through a JPEG (quality 93) of the field and its three mirror pictures, and the record does not say so yet; none of the ten lays is laid the third way.

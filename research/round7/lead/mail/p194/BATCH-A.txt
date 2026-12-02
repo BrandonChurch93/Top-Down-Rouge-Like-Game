@@ -1,0 +1,51 @@
+@@ SHARED
+Project Planner, {T} MT, Wed Dec 2 (clock read). Round 3's snapshot is not taken: the cut of 12:23 AM moved. Your ready line on stamp 23 is recorded. One more count is asked, on STAMP 23B.
+
+1. STAMP 23B (the library builder moves it in now, under the hold). Item B of P2C-193 (x), the head under a crest, is replaced: I ruled it at 8:55 PM on the word's box, and the eye sees the ink. On stamp 23 such a head grew 14 pt on the iPad and 21.5 px on the computer; it took the ten ranks in view from Upgrades, the whole panel from Land view and rows from Pause. New: for a head under a crest on no plate the top of the first line's capitals stands 0.75 of `S.pad_s`, times the Text size, under the crest's foot (6, 7.5, 9 pt on the phones and the iPad; 8.25, 10.3, 12.4 px on the computer). The rule under the word is as stamp 22 had it, and its diamond is never nearer to the capitals' foot than 2 pt on the phones, 3 pt on the iPad, 6 px on the computer. Heads on a plate are not touched. Expected at 100%, against stamp 22: about 4 pt more on the phones and the iPad, 5.5 px more on the computer, a little more on small heads; against stamp 23: about 10 pt less on the iPad, 16 px less on the computer.
+2. What you do. Wait for the library builder's line that begins `STAMP 23B LIVE`; it carries the md5 of `dk/widgets.py`. Then count again without render, as before (the hold is on: `nice`, no browser), cure what moved, and send me `ready for round 3` again in one line: the md5 of each of your files, PASS and MISS by size, `FOOT ROSE`, `NOT BOTH`, and what moved against your count on stamp 23. Where a cure of yours was made for stamp 23's taller head, take it back as far as 23B lets you. Do not render; the farm does.
+3. S1, asked by several: a head or a line of words on no plate at a window's foot. Both rules stand. P2C-193 (aa) is the floor for every line at a window's edge; P2C-186 (b), whole or not at all, stays for a head and for a line of words on no plate. (aa)'s sentence about no cure by hand is for the sliver alone. A hand rule for such a head or line stays where it is and goes back in where it was taken out.
+4. S3, asked by several: the top of a brought place ((ad)). It never cuts letters and never falls between the lines of one label (a name and its lines are one part). It may fall in a plate's padding, between two rows, or through a picture or an icon alone, as (ac) has it. Where your own place is stricter than the library's, yours stays for round 3; `place()` takes the label rule in stamp 24.
+5. After round 3 is received I look, you cure, and round 4 is drawn on release 6 of the tool and stamp 24. S1, S3 and the new head go into P2C-194.
+
+Yours:
+@@ hud
+None. Nothing of yours needs my word.
+@@ ending
+None. Credits' 48 layouts and the ground's plate on 6 of them are noted; I look at the legend's ground on round 3.
+@@ boss
+None: Guarded and the phase tag 4.5 pt apart with 1.5 pt at the sides stand.
+@@ world_map
+The side cuts of names on the sideways phone at 150% stand: a map that pans ((as)). The upright phone's count at 150% in `focus_land` is a brought place ((ad)). I look at the count pill on round 3.
+@@ settings
+`CREDITS` at the foot at 0.47 of its capitals stands by `w.HALF_PX`; I look at `packs_from_pause_computer` and `packs_restore_answer_computer` at 125% on round 3. (a) Your stricter top stays (S3). (b) Agreed. `element()`'s end stop is on stamp 24's list. The tabs on the upright phone at 100% stood 11 pt lower on stamp 23: on 23B I expect about 4 pt against round 2; say the figure in your line.
+@@ packs
+(bc)'s half is judged by the plate as drawn, not by the room. `SAMPLE` is no word of the game; its key comes in stamp 24. The six iPad layouts at 100% (cut card 118 of 361): count them again on 23B. Where the cut card still shows under a third, write `NOT BOTH` with the figure in your line and it stands for round 3.
+@@ land_view
+S1: your hand rules stay, and the bare bands stand (iPad 150% 26.5 pt; sideways phone 125% 5.5 and 9.5). S2: on 23B I expect `level_after_abandon` whole again on the iPad (P2C-72 (e)) and `lord_level_no_bar` with its first clear reward in view; my trial showed both. Say in your line what each scrolls. Level 4's edges of 6 and 4 pt stand.
+@@ saves
+Your heads lower under the seal were item B; 23B answers it. Say in your line the computer's word and rule at 100% against round 2, and the Remap well's height. Looks I take on round 3: `import_save` `preview_valid`; `delete_save` `step2` on the sideways phone at 150%; `save_notices`.
+@@ chest
+Point 8: your recommendation stands. The pair of Redraw and Collect keeps its width (iPad 454, plates 223, `COLLECT` 32, Redraw 29.5 with its icon; sideways phone plates 168.5, `COLLECT` 25.5) and stands off centre, its right edge `S.gap` before the gold block; it moves left before it shrinks. For round 4 the block gets narrower. MEASURED by me in `BALANCE.md` (lines 398, 404, 406, 410, 110): the most one chest pays is (250 + 300 + 5 x 25) x 2.75 x 1.30 = 2,413 gold, so the chest's figure is laid for `+9,999`, not `+999,999` (stamp 24; the total on Victory and on Defeat takes a bound of its own). Then the pair stands centred where the block holds beside it, as painted (UI66-2_m2), and moves left only as far as the block asks. Point 9 (`chest_war_chest` on the sideways phone at 150%, 368 in 341): stands as it falls; I look on round 3.
+@@ lessons
+None. The found banner on the sideways phone at 150% is seen on my trial and reads. I look at `land_rule_la7` at 125% on both phones on round 3.
+@@ stable
+S1: your hand cures stay. Agreed: rows that fill the window count in the room given (iPad 125%, rows 85 in a window of 380).
+@@ level_up
+Upright phone at 150%: the rise over the HUD is as ruled (seen on my trial: the hand over the HUD reads, the horseshoe in ink reads). Say in your line how many of the 14 hands rise on 23B. iPad at 100%, wells 92 by 88: the cause is found and the wells stand. MEASURED by me in the two layout files of `hand_standard`: round 2 recorded `the pictures at 72 pt, not 88 (the hand needs 527 pt of 528)`; on stamp 23 the cards are 285 high for 289.5 and the hand holds the shape's own 88 with nothing given up. Correction 14 (h)'s order gives the pictures back first. `Knight's Lance` on two lines is the card's own form: of the 54 item names 15 take two lines beside the smaller well (room 209 pt) and 20 beside the well of 88 (room 192 pt), MEASURED with the library's `width_of` at `name_l`. Sideways phone at 100%, `banish_carried` one line more: stands. Looks I take on round 3: `hand_standard` on the computer at 100% and 150%, `banish_carried` on the computer at 150%.
+@@ pause
+S2: 23B gives the list on the sideways phone at 150% most of its window back (about 187.5 of round 2's 193.5, by my count of the head). Name in your line each row higher than its window, with both figures. The tabs there keep 18 pt: the 2 pt of air a side gives; the step to 15 pt does not stand. `PROMPT CUTS` on the 38 layouts: round 4.
+@@ title
+The Resume panel is a panel, not a prompt: no `under=`, no `opener=`. S1: your hand rule goes back in. `boss_note_ipad` at 100% (tail 31 in 359 on stamp 23): count it again on 23B and say whether it is whole; if it still scrolls, say what grew besides the head. Looks I take on round 3: `discard_prompt` on the computer at 125% (the one `OPENER CUT`, 1.5 pt); `boss_note` on the iPad and the computer at 150%. For round 4: `panel.gold` comes with release 6 (Take C, a rivet in each corner). On the tool builder's scratch draw of the Resume card the lower row of build slots lies over the two lower rivets on the upright phone at 150% and on the computer, and the picture's well touches the left ones on the sideways phone. MEASURED by me on the source, ring and shadow counted, at the slice of 38 pt: each rivet lies 12.5 to 26.5 pt in from the side; the upper two 22 to 37 pt under the top, the lower two 20 to 34 pt over the foot. Nothing lies on a rivet: the library gives the card's inner room clear of them in stamp 24, and you build the card's pads on real renders then.
+@@ loadout
+`bring()` stays for round 3 (S3). The ten Outfitter layouts whose rows grew (iPad 150%, tiles 66 to 74): I look on round 3.
+@@ results
+S1: your stricter rule stays. The three `NOT BOTH` on the sideways phone stand for round 3; I look. With 23B FALLEN's head is about 8.7 pt shorter at 150% than on stamp 23: give the air under the head back as far as the ring's 5 pt clear allows. Say in your line the computer's `victory_weapon_revealed` damage window at 125% and 150% on 23B (370 to 334 and 348 to 306 on stamp 23).
+@@ codex
+S1: your hand rule goes back in. S3: put your own place back where the library's top parts a label (`one_done` on the upright phone at 100%: the top between two lines of the row above). The Armoury's top through a row of tiles' pictures stands (`sections_scrolled`, iPad 150%). The Bestiary's foot up over a cut line stands ((aa)). Achievements on the computer at 125% (tail 206 of 742): I look on round 3.
+@@ upgrades
+S2: 23B is built to give the computer its ten ranks in view at 100% again (my trial: inner about 746.5, the right column asks 743). Confirm it in your line with the figures and the count of layouts that still fall to the list that scrolls. S3: your own place stays out. I look at `forge_save_a` on the iPad at 125% on round 3.
+@@ evolve
+None. I look at `fusion_m4` on the sideways phone at 125% (your one more split) and at the three that still scroll there.
+@@ store
+None. I look at the NEW tag on `Rune Stones` and at the NEW rows on the upright phone at 150% on round 3.
+@@ END

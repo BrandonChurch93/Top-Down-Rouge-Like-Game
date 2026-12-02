@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LR510-01",
+  "ruling": "Part 2 `kit_swatch 9` and `app_icon 10`; P2C-62 (g)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "## Kit and app icon\n",
+  "new": "## Kit and app icon\n\nRead with LR510 of Dec 1, 2026: the kit swatch and the app icon were composed as proof sheets, each once on the computer's canvas at the three Text sizes, after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/kit_swatch/` and `research/round7/compose/layouts/app_icon/`, with the rules in words in `research/round7/compose/look/kit_swatch/RULES.md` and `research/round7/compose/look/app_icon/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the two sheets hold and do stands, except where LR510 says otherwise.\n",
+  "note": "The pointer line. The fixed words `this screen was composed on the four shapes` are not true of these two: each is a proof sheet laid once on the computer's canvas (the plan's own row: no device screen cuts for these two references). So the line says that, and `the screen holds and does` reads `the two sheets hold and do`. See READING (b) 1."
+ },
+ {
+  "id": "LR510-02",
+  "ruling": "P2-51 (Part 2 `campaign_ending 1`); P2C-18",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Final result route through Gryphon reveal; first-viewing Back returns to Victory with the ending still pending.",
+  "new": "Final result route through Gryphon reveal; first-viewing Back returns to Victory with the ending still pending. The Ending draws no Back arrow: `CONTINUE` is the one thing to press; Escape, `B` and the device's Back take this route (LR510).",
+  "note": "Which control stands there. The table `Parent and Back`, row `Campaign ending`. In the form the row above it has for Mount won (LR451). The route itself stands."
+ },
+ {
+  "id": "LR510-03",
+  "ruling": "P2-51 (Part 2 `campaign_ending 1`)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "After Gryphon reveal and before credits. Back returns to Victory; the ending stays pending and the grant is kept.",
+  "new": "After Gryphon reveal and before credits. Back returns to Victory; the ending stays pending and the grant is kept. No Back arrow is drawn: `CONTINUE` is the one thing to press; Escape, `B` and the device's Back take that route (LR510).",
+  "note": "Which control stands there. The redraw list for the reference chat, row `Campaign ending`: all four Round 5 paintings (UI46 m4) show an arrow at the top left, and this row is what a painter reads. Kept after the clerk's sheet, item 85 (taken by P2C-143 (c)): its `Do:` line names no drop. The lead may drop this one if LR510-02 is enough."
+ }
+]

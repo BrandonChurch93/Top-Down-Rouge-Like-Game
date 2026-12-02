@@ -1,0 +1,7 @@
+ready for round 4 (5:09 AM MT, Wed Dec 2). Counted without render 5:07 to 5:09 AM MT on stamp 24, release 6.
+- Ugly: `focus_tile_row_b_upright_phone` still shows half a word at its foot (6.3 of 11.7 pt); the library's place does not move it.
+- The known item is 18 layouts, not 15: all 9 of the iPad at 125% and all 9 at 150%.
+- `stable.py` eb4081b17239e0e12b9a9be85fa97dd5: 36 PASS, 0 MISS at each size. `mount_won.py` 557dbe2d3270a6dd4c3a57272c5bc23d, unchanged: 16 PASS, 0 MISS at each.
+- My `place()` is out: 6 of 108 layouts moved against it, by 0.5 to 15.5 pt. Chosen rows cut 0, rails cut 0, no line cut at a top, none under half at a foot.
+- No `LABEL ROSE`, `LABEL AT FOOT` or `STUD AIR`. None of mine in B-FALLS-28. Line 237 kept.
+Your word: none.

@@ -1,0 +1,9 @@
+table 7 in point 7 of the file: 14 roles read against lines 187 to 200
+late rulings laid in (after P2C-139): 3, of the map's lines for these rows
+rows read: 2 (LR487, LR488)
+LR487: file, 79512 characters whole in 211 paragraphs; table row 3254 characters, summary 1443
+LR488: row, 8064 characters
+ruling files read: 1
+notes for old rows read: 11
+MISSES: 0
+ALL CHECKS HOLD

@@ -1,0 +1,42 @@
+From /root/render_farm_b, received 6:01 AM MT, Wed Dec 2, 2026 (word for word)
+
+Farm B, job 4, size 100% (t100) done and attached, 6:00 AM MT (clock read). 125% is drawing now. All MEASURED here.
+
+Ugly parts: none at this size. All 52 commands exit 0. No MISS, ERROR or OWED line in any log (0 at line start, 0 indented). No git line in any log, no command run twice, none killed, none died. No new cache file cut (art/cache still 807). The one thing to know: this size was slower than the earlier jobs' (29.8 pictures a minute against 37 to 39); level_up took 160 to 177 s a shape.
+
+Counts against your table: every module as you expect at 100%, pictures and layout files alike; 318 in all.
+
+Setup, as written: the two parts and dk_repo_bits.tar match your md5s; joined dk_tree.tar md5 2c46e67a616e47b3b74dbf709ee8ecc4, 56,412,160 bytes; new tree had no out and no art/cache; cache moved in from dk_compose_r3, 807 files; `md5sum -c --quiet kit_md5.tsv` printed nothing, exit 0 (208 lines). Free disk after moving the round 3 tree: 14,357 MB, so nothing was deleted. Tools unchanged (Python 3.14.8, playwright 1.65.2, greenlet 3.5.6, uharfbuzz 0.57.0, pillow 13.0.0, numpy 2.5.5, chromium-1255). As before, I renamed the earlier joined tar to farm/dk_tree_r3.tar before writing the new farm/dk_tree.tar.
+
+Files (name, bytes, md5):
+- r4_B_t100_01.tar, 44,697,600, 6f2d2a282c4a834b85e31646b9d65303 (165 members)
+- r4_B_t100_02.tar, 44,625,920, 05e2c553a38c18fa7bec4015f5eb6bf6 (209 members)
+- r4_B_t100_03.tar, 44,564,480, cb7915677ba3dfb4d66d356e91367c2d (209 members)
+- r4_B_t100_04.tar, 43,960,320, 30a66d2c98b9c692b4ceb213b30599b9 (197 members)
+- r4_B_t100_05.tar, 35,993,600, 6f20494f1481061d10269b5538cc703c (174 members)
+- r4_B_t100_layouts.tar, 9,123,840, f20fce190251b41fa4c1153d119c0d69 (318 layout files)
+The five picture tars hold 954 members: 318 webp, 318 measures.json, 318 measures.md; no file of another kind was in out.
+
+Pictures drawn (upright_phone / sideways_phone / ipad / computer; total; your expected; exit codes same order):
+| module | upright | sideways | ipad | computer | total | expected | exit codes |
+|---|---|---|---|---|---|---|---|
+| banish_confirm | 2 | 2 | 2 | 2 | 8 | 8 | 0 0 0 0 |
+| boss_bar | 14 | 14 | 14 | 14 | 56 | 56 | 0 0 0 0 |
+| boss_warning | 6 | 6 | 6 | 6 | 24 | 24 | 0 0 0 0 |
+| buy_confirm | 7 | 7 | 7 | 7 | 28 | 28 | 0 0 0 0 |
+| codex_achievements | 4 | 4 | 3 | 3 | 14 | 14 | 0 0 0 0 |
+| codex_armoury | 6 | 5 | 5 | 6 | 22 | 22 | 0 0 0 0 |
+| found_banner | 1 | 1 | 1 | 1 | 4 | 4 | 0 0 0 0 |
+| kit_swatch | 0 | 0 | 0 | 1 | 1 | 1 | 0 0 0 0 |
+| leave_prompt | 2 | 2 | 2 | 2 | 8 | 8 | 0 0 0 0 |
+| level_up | 18 | 18 | 18 | 18 | 72 | 72 | 0 0 0 0 |
+| packs | 7 | 7 | 7 | 7 | 28 | 28 | 0 0 0 0 |
+| pause | 5 | 4 | 4 | 4 | 17 | 17 | 0 0 0 0 |
+| stable | 9 | 9 | 9 | 9 | 36 | 36 | 0 0 0 0 |
+| total | 81 | 79 | 78 | 80 | 318 | 318 | 52 of 52 exit 0 |
+
+Whole with no moment on that shape (under a second, last line `0 layout file(s) in layouts/kit_swatch/`, not run again): kit_swatch upright_phone, kit_swatch sideways_phone, kit_swatch ipad.
+
+Exit codes not 0: none. Lines starting MISS, ERROR or OWED: none.
+
+Wall time of this size: 5:49:54 AM to 6:00:34 AM, 640 s (10.7 min); 318 pictures, 29.8 pictures per minute. Slowest command: level_up upright_phone, 176.8 s.

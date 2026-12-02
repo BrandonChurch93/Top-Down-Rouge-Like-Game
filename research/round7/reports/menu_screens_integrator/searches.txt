@@ -1,0 +1,315 @@
+Search record. M = game-plan/SCREENS-menus.md, S = game-plan/GAME-PLAN-settings.md, lines of the unedited files. Case ignored.
+LR378
+  DUSK KNIGHT: M 1, 7, 48, 72, 78, 93, 106, 121, 395, 476, 477, 487, 519, 530 and 6 more; S 1, 65, 265, 281
+  header lettering: M 476
+  menu.title.logo: nothing
+  stand-in: nothing
+LR379
+  build strip: M 114, 128, 462, 476, 477, 506, 515, 556, 613
+  rows of three: M 515
+  row of six: M 496
+  LR305: M 515
+LR380
+  first launch: M 114, 477, 519, 553, 613
+  banner: M 14, 143, 159, 160, 161, 162, 163, 164, 165, 167, 178, 254, 265, 340 and 8 more; S 97, 248
+  Progress cannot be saved: M 476, 530; S 65, 248
+LR381
+  Main menu: M 8, 9, 11, 57, 68, 114, 477, 519, 525, 554, 565, 577, 602, 613 and 2 more; S 18, 97, 205, 222, 246
+  coin balance: M 477, 485
+LR382
+  NEW mark: M 602, 613
+  `NEW`: M 83, 98, 111, 126
+  equipped rider: M 602
+  title art: M 7, 84, 86, 94, 576, 602, 613
+LR383
+  Back arrow: M 287, 495, 496, 541, 542, 549, 554; S 222, 223, 228
+  LR124: M 495, 554; S 222
+  drawn Back: nothing
+LR384
+  second equipped: M 86, 100, 128, 477
+  equipped look: M 86, 100, 477, 561; S 271
+  Tourney Champion: M 465, 485, 486
+LR385
+  Run abandoned: M 463
+  receipt: M 452, 557; S 68, 271
+LR386
+  Resume panel: M 11, 525, 556
+  RESUME RUN: M 525
+LR387
+  `BACK`: M 11, 525, 545
+  closed by the X: M 11, 525
+LR388
+  over the dimmed: M 11, 525
+  dimmed Main: M 11, 525
+LR389
+  boss-restart: M 11
+  restarts at its: M 525, 556
+  Boss checkpoint: M 525
+LR390
+  incompatible: M 476
+  cannot read: M 328
+  H9: M 476; S 8, 260, 262, 269, 270, 273
+  DISCARD: nothing
+  valid: M 12, 80, 476, 477, 519, 527, 553, 555, 556; S 8, 67, 268, 269, 270, 272
+LR391
+  Abandon and ride: M 526
+  ABANDON AND: M 35, 526, 625
+  Abandon confirmation: M 8, 35, 114, 128
+LR392
+  destructive: M 476, 506; S 247, 288
+  #CC2C16: M 476
+  button.warn: nothing
+  `CONFIRM`: M 526
+LR393
+  Settings: M 10, 56, 79, 92, 107, 120, 476, 485, 496, 509, 513, 515, 520, 521 and 13 more; S 1, 6, 9, 12, 18, 24, 34, 39, 61, 69, 81, 82, 83, 87 and 18 more
+  settings list: M 476
+LR394
+  Hidden on: S 45, 46, 47, 48, 49, 55
+  touch-only: S 49, 55
+  attached: M 497; S 113
+LR395
+  Card input delay: M 523; S 58
+  dead zone: M 522; S 47, 52, 175, 226
+  stepper: S 18, 228
+  slider: S 18, 34, 93, 228, 283
+LR396
+  Saved in this browser: S 65
+  Save version: M 86, 476, 527
+  Reduce Motion): S 93, 226
+  device-scope: S 65
+  disabled from Pause: S 67, 68
+  helper note: S 67
+LR397
+  125%: M 515; S 305
+  150%: M 515; S 287, 305
+  Text size: M 515, 521; S 40, 287
+LR398
+  from Pause: M 476, 477, 589; S 67, 68
+  Pause: M 10, 476, 477, 523, 540, 555, 556, 589, 625; S 8, 18, 56, 66, 67, 68, 95, 181, 197, 211, 219, 234, 245, 246 and 5 more
+LR399
+  Hold click to steer: M 522; S 50, 205
+  mouse_steer_hold_required: S 50
+LR400
+  Remap: M 522; S 18, 55, 230, 232, 234, 240, 286
+  Rebinding: S 236, 237
+  Press any key: S 237
+  Reset to defaults: S 55, 234
+LR401
+  17 : nothing
+  action name: nothing
+  remappable: S 55, 230, 234, 286
+LR402
+  key cap: nothing
+  button cap: nothing
+  legend: M 56, 513
+  glyph: M 142, 540; S 54, 127, 133, 183
+  active device: S 185
+LR403
+  Sub-panel: S 55
+  remap dialog: S 240
+  controller: M 114, 381, 406, 477, 509, 522, 543, 549, 577, 624; S 8, 51, 52, 53, 54, 183, 199, 203, 207, 214, 240, 251, 253, 254 and 3 more
+LR404
+  Import: M 12, 476, 523, 527, 555, 589; S 8, 22, 67, 247, 268, 269, 272, 273
+  paste box: S 67
+  DK1: S 263, 265, 266, 268, 272, 288, 301
+LR405
+  entry view: M 527
+  Paste: S 67
+  CONTINUE: M 38, 41, 217, 507, 528, 534, 535, 556, 566, 567, 568; S 69, 221
+LR406
+  import_invalid: M 527
+  import_newer: nothing
+  import_unknown: nothing
+  wrong version: M 527
+  unknown ID: M 12, 527; S 301
+LR407
+  Delete: M 13, 476, 523, 528, 529, 555, 589; S 68, 247, 288
+  DELETE SAVE: M 476, 523, 529; S 68, 247, 288
+LR408
+  banner: M 14, 143, 159, 160, 161, 162, 163, 164, 165, 167, 178, 254, 265, 340 and 8 more; S 97, 248
+  another tab: M 476, 530; S 65
+  Retry save: M 476, 530; S 65
+LR409
+  incompatible: M 476
+  recovery: M 476; S 288
+  Play without saving: nothing
+  Export code: M 530; S 3, 21, 260, 264, 288, 298
+LR410
+  read-only: M 14, 476; S 65, 66
+  second tab: nothing
+  duplicate tab: M 476; S 66
+  Take over: M 14, 476, 530
+LR411
+  World Map: M 15, 16, 41, 58, 147, 158, 479, 480, 497, 535, 554, 558, 559, 565 and 3 more; S 69, 223, 246
+  World map, realm: M 479, 579, 603
+LR412
+  knight marker: M 165, 479, 603
+LR413
+  lord flags: M 479, 603, 616
+  emblem: M 603
+LR414
+  land tip: M 479, 497, 558, 565
+  lock tip: M 16, 17, 565
+  pinned tip: nothing
+  plaque: M 80, 165, 328, 479, 497, 590
+LR415
+  wallet: M 42, 328, 362, 367, 404, 454, 456, 457, 463, 464, 465, 467, 468, 469 and 11 more
+  coin pill: nothing
+  coin balance: M 477, 485
+LR416
+  Land view: M 17, 18, 151, 559, 565, 580
+  Level Panel: M 17, 18, 480, 498, 559, 565
+  level panel: M 17, 18, 480, 498, 559, 565
+LR417
+  lock line: M 479, 497, 515, 545, 554, 558, 562, 565; S 40
+  tooltip: M 314, 330, 515, 554, 565, 590; S 40, 239
+LR418
+  found_hint: nothing
+  found-weapon: M 17, 25, 185, 187, 189, 202, 457, 466, 480, 481, 531
+  dark shape: M 617
+  Found here: nothing
+LR419
+  Start stays fixed: M 498
+  `START`: M 181, 480, 559; S 223
+  details can scroll: M 498
+LR420
+  FEATURED EVENT: M 185, 480
+  land rule: M 55, 480
+  event_rule: M 480
+LR421
+  Loadout: M 21, 22, 23, 26, 36, 181, 189, 295, 297, 301, 305, 310, 340, 356 and 25 more; S 180, 225, 226
+LR422
+  picker: M 314, 481, 500, 544
+  LR315: M 500
+LR423
+  detail area: M 479, 515, 545, 562, 565, 590
+  RIDE OUT: M 312, 481, 500, 560, 618
+  locked mount: M 330, 527, 562
+LR424
+  wallet: M 42, 328, 362, 367, 404, 454, 456, 457, 463, 464, 465, 467, 468, 469 and 11 more
+  Loadout: M 21, 22, 23, 26, 36, 181, 189, 295, 297, 301, 305, 310, 340, 356 and 25 more; S 180, 225, 226
+LR425
+  Outfitter: M 23, 24, 281, 314, 332, 336, 340, 356, 363, 443, 456, 465, 481, 486 and 8 more; S 102, 180, 225, 226, 245
+  wallet: M 42, 328, 362, 367, 404, 454, 456, 457, 463, 464, 465, 467, 468, 469 and 11 more
+  LR127: M 486
+LR426
+  five cosmetic tab: M 486
+  tabs scroll: M 496
+  row of tabs: M 496, 501
+  tab_armour: M 486
+LR427
+  get_in_store: M 486
+  Beat {lord}: M 531
+  land armour: M 379, 380, 456, 531, 623
+  ACHIEVEMENT: M 33, 34, 56, 59, 114, 204, 206, 213, 225, 256, 260, 274, 277, 287 and 22 more; S 227, 271
+LR428
+  Store: M 23, 25, 26, 36, 48, 56, 57, 83, 98, 111, 126, 189, 281, 295 and 47 more; S 21, 22, 102, 179, 180, 225, 226, 245, 246, 247, 255, 256, 288
+  UI16-2: M 25, 342, 371, 438, 584, 623
+LR429
+  115 . 48: M 541
+  52 pt: M 479, 480, 501, 502, 540, 542
+  LR244: M 496, 501, 541, 542; S 228
+LR430
+  `NEW`: M 83, 98, 111, 126
+  NEW mark: M 602, 613
+  clears: M 33, 159, 275, 468, 617; S 68
+LR431
+  short-gold: M 485, 543, 615
+  short of gold: nothing
+  not enough gold: nothing
+  cannot afford: nothing
+LR432
+  take room from: M 541
+  Larger text: M 541
+  preview or stock: M 541
+LR433
+  default focus: S 247
+  buy_final: M 532, 545
+  focus on: M 37, 477
+LR434
+  buy_title: M 532
+  buy_final: M 532, 545
+  upgrades.buy: M 532, 545
+LR435
+  Buy and Refund: M 36, 457, 532
+  confirmation: M 8, 13, 35, 36, 114, 128, 145, 189, 476, 478, 481, 486, 496, 506 and 2 more; S 68, 288
+LR436
+  saved-run line: nothing
+  saved run: M 8, 476, 524, 527, 528, 532, 556, 625; S 264, 270
+  Refund: M 19, 20, 36, 132, 142, 145, 452, 457, 464, 469, 478, 499, 524, 532 and 5 more; S 224, 247
+LR437
+  Upgrades: M 19, 20, 36, 60, 82, 97, 110, 125, 130, 138, 139, 140, 141, 142 and 20 more; S 179, 221, 224, 246, 256
+LR438
+  UI11-3: M 19, 134, 431, 581, 615
+  Upgrades and refund: M 19, 20
+LR439
+  LR-K6: nothing
+  locked: M 8, 9, 18, 23, 24, 37, 48, 114, 128, 160, 176, 177, 183, 185 and 40 more; S 240, 271
+LR440
+  Stable: M 27, 28, 83, 98, 111, 114, 126, 297, 314, 316, 320, 328, 364, 376 and 15 more; S 133, 180, 225, 226
+LR441
+  Stable opens: M 562
+  horse cloth: M 340, 356, 376, 385, 482, 485, 584, 623; S 119
+  owned cosmetic choice: M 482
+  EQUIP: M 21, 23, 24, 84, 86, 100, 114, 128, 306, 330, 353, 354, 356, 454 and 14 more; S 245, 271
+LR442
+  pin selected mount name: M 502
+  locked mount: M 330, 527, 562
+  Level 10: M 17, 18, 179, 185, 457, 467, 479, 480, 482, 531, 544, 545, 580
+LR443
+  mutation name: M 604
+  confirmed before final art: nothing
+  line_stage: M 502
+LR444
+  Codex: M 33, 83, 98, 111, 114, 126, 204, 212, 225, 232, 260, 267, 283, 287 and 21 more; S 179, 227, 245, 256
+  two by two: nothing
+  12 pt tabs: nothing
+  tab: M 14, 25, 26, 27, 28, 61, 66, 83, 98, 111, 114, 126, 225, 260 and 46 more; S 3, 21, 24, 31, 40, 65, 66, 133, 151, 178, 180, 193, 194, 212 and 21 more
+LR445
+  UI7-1: M 29, 283, 441, 586, 620
+  Armoury: M 29, 30, 189, 206, 213, 225, 283, 287, 396, 456, 457, 483, 501, 503 and 3 more; S 227
+LR446
+  Bestiary: M 31, 32, 55, 56, 59, 206, 208, 213, 225, 234, 278, 287, 434, 483 and 6 more; S 227, 246, 271
+  entry: M 9, 31, 32, 46, 83, 111, 189, 221, 232, 236, 253, 421, 435, 479 and 6 more; S 39, 118, 134, 227
+LR447
+  UI15-1: M 31, 208, 225, 434, 587, 621
+  UI15-2: M 31, 221, 435, 587, 621
+  Bestiary: M 31, 32, 55, 56, 59, 206, 208, 213, 225, 234, 278, 287, 434, 483 and 6 more; S 227, 246, 271
+LR448
+  bestiary_count: M 504
+  jump row: M 504
+  filter_all: M 504
+LR449
+  granted: M 484
+  finished: M 477
+  Achievements: M 33, 34, 59, 114, 204, 206, 213, 225, 256, 260, 287, 366, 456, 457 and 9 more; S 227
+LR450
+  five rows: M 484
+  nine: M 27, 33, 54, 260, 265, 267, 275, 308, 314, 330, 436, 481, 482, 484 and 1 more
+  D43: M 261, 262, 263, 264, 267, 281, 484, 622
+  claim: M 281, 622; S 279
+LR451
+  Mount reveal: M 566, 591, 616; S 221
+  Mount won: M 38, 39, 507, 534, 594
+  pending reveal: M 566
+LR452
+  Giant Boar: M 38, 468, 482, 484, 534, 544, 545
+  longest mount name: nothing
+  reveal: M 25, 29, 30, 40, 177, 189, 191, 202, 215, 216, 219, 253, 293, 385 and 17 more; S 57, 96, 218, 221
+LR453
+  Campaign ending: M 40, 567, 568
+  ending: M 40, 41, 507, 519, 535, 566, 567, 568, 591, 594, 616; S 69, 221, 271
+  LR103: nothing
+LR454
+  Campaign ending: M 40, 567, 568
+  Round 5: M 604; S 114, 134
+LR455
+  Credits: M 10, 39, 40, 41, 476, 507, 523, 535, 567, 568, 591, 594, 616; S 69, 221
+  credits: M 10, 39, 40, 41, 476, 507, 523, 535, 567, 568, 591, 594, 616; S 69, 221
+LR456
+  WORLD MAP: M 15, 16, 41, 58, 147, 158, 479, 480, 497, 535, 554, 558, 559, 565 and 3 more; S 69, 223, 246
+  later viewing: M 568
+  Continue/World Map: S 69
+LR457
+  Settings or Main: M 568; S 69
+  Credits: M 10, 39, 40, 41, 476, 507, 523, 535, 567, 568, 591, 594, 616; S 69, 221

@@ -1,0 +1,120 @@
+@@ LR340
+@P
+What the first-chest summary prints
+@R
+The first-chest lesson is two keys, each where its control is: `run.teach.first_chest` (`Skip the show any time. The reward is the same.`) on the reveal beside Skip, and `run.teach.first_chest_collect` (`Press Collect to take it.`) on the summary before Collect. Both are in the text file now ([[T]] lines 107 and 108). Any screen line that still prints the three sentences as one is struck.
+@W
+{OPEN:7} {LEADLINES}
+MEASURED by Project Planner: both keys are in the text file now (lines 107 and 108).
+{DRAFT} STATED [[U]] line 16: `The first-chest lesson is two keys, so that each sentence stands where its control is.` The words of the two keys: [[RUL3]] line 73. At that commit the ruling disagreed with [[T]] line 105, `Skip the show any time. The reward is the same. Press Collect to take it.`, and with [[R]] line 862; the ruling is later, and the text file's edit was owed then. In the draft's list of plan lines that disagree: those two lines (one line of three sentences) against LR-U17 (2), the screens drafter's number for the row on the first hand and first chest, and F10 of the third file of rulings (two keys).
+{NOCOMP}
+{END}
+
+@@ LR341
+@P
+Which device's icon `Hold to ride` shows
+@R
+`Hold to ride` shows the icon of the device last used: touch, the ring and knob; keyboard, the `W` `A` `S` `D` caps; controller, the left stick in the glyph family the Settings row names. It changes at once when the player changes device.
+@W
+{OPEN:8}
+Why: as practice R4 leans.
+{DRAFT} [[T]] line 102: `active device's icon`; [[S]] line 209 gives the move input for each device (touch stick, `WASD` or Arrows, controller stick). UNKNOWN in the draft: the icon for each device and controller family. The layout library's part is `cap`, not yet proved ([[DK]] line 252).
+{PRAC:4}
+The lean: swap the set to whichever device sent the last input, match the controller brand, and show none on touch. How sure, by the reader: fair.
+MEASURED, [Apple, Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls): `If there are multiple controllers connected, use labels and glyphs that match the one that the player is actively using.` and `Prefer using symbols, not text, to refer to game controller elements.`
+MEASURED, Halls of Torment patch notes: `When a PS5 controller is connected, button prompts will swap to match the PS5.` ([SteamDB, Halls of Torment patch notes](https://steamdb.info/patchnotes/20367126/)).
+MEASURED, [Xbox Accessibility Guideline 107](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107): a remapped control is labelled correctly across hints, tips and tutorials.
+Vampire Survivors: UNKNOWN with a controller connected; its keyboard and mouse captures show no key cap or glyph on the hand's tools ([Vampire Survivors Wiki, Level up](https://vampire.survivors.wiki/w/Level_up)).
+Survivor.io: MEASURED, App Store screenshots (touch): no key caps or glyphs ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)).
+The other links of practice R4 stand in LR337.
+{END}
+
+@@ LR342
+@P
+HUD values on the first boss warning, at 05:00
+@R
+The first boss warning at 05:00 shows: clock 05:00; a dash for level, health, gold and kills; the tile carries `Layout fixture: values not modelled` (LR102).
+Owed: seed 20015 read at 05:00 from its own trace, nothing modelled again; if no trace is kept, the dashes stay.
+@W
+{OPEN:9}
+{DRAFT} No checked sample prints 05:00. STATED [[R]] line 855: `Use actual early gold`. [[B]] line 703, `At 07:42: health 79 / 100, kills 2,504, gold collected 624, level 21, chests 5`, is the nearest sample, and line 855 says not to use it. The row for 05:00 in the table of [[B]] line 746 is gold banked by a defeat at 05:00 (line 740), not a HUD reading. The tile label is LR102's ([[L]] line 159). The smallest new fixture: seed 20015 ([[B]] line 701) read at 05:00 from the trace it already has; nothing is modelled again.
+{NOCOMP}
+{END}
+
+@@ LR343
+@P
+HUD values on the seven land-rule lessons
+@R
+The seven land-rule lessons keep the Borderland Keep sample's values with the LR102 label, `Layout fixture: values not modelled`. As drafted: it is a fixture question the plan already answers. LR102 names the land-rule frames of lands 2 to 8 (UI54), and every checked sample is of land 1, Borderland Keep. So the pictures carry the Borderland Keep sample's values, with the label.
+@W
+{OPEN:10}
+{DRAFT} STATED [[L]] line 159 (LR102): "the picture keeps the nearest checked sample's values, or a dash where a value would state a fact about a fight that no sample holds, and its tile is labelled by code `Layout fixture: values not modelled`", and it names `the land-rule frames of lands 2 to 8 (UI54)`. STATED [[B]] line 697: `fixed seeds; Borderland Keep`. The screen's own line: [[R]] line 979.
+{NOCOMP}
+{END}
+
+@@ LR344
+@P
+The boss warning: one banner with a swapped word, or five pictures
+@R
+The boss warning is one layout filled by code for the five kinds. Pictures are kept for the longest name and for LORD.
+@W
+{OPEN:11}
+The ruling gives no reason of its own; it takes the run list builder's proposal.
+{DRAFT} [[R]] line 901 gives one banner with the name and the kind; line 906 lists the five kind words; the name's key is at [[T]] line 172 (room 340/16/1). PROPOSAL of the run list builder: one layout filled five times by code; keep pictures for the longest name and for LORD.
+The ruling cites no practice, and the pages below were read by the run practice reader, not by the lead. The draft maps the question to practice R10; what the reader found there is carried so that the two games are not left blank.
+{PRAC:10}
+Survivor.io: MEASURED, App Store screenshot `Challenge Now!`: a horde alert reads `ZOMBIES INCOMING` under a red warning triangle on a red band across the middle of the field; screenshot `Defeat Mighty Bosses!!`: in the fight a boss bar with a skull runs along the top and a red ring bounds the arena ([App Store, Survivor.io](https://apps.apple.com/us/app/survivor-io/id1528941310)). STATED, only the major bosses get a warning ([TalkAndroid, Survivor.io game guide](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/); [WhatIfGaming, Survivor.io guide](https://whatifgaming.com/survivor-io-guide/)). STATED, a chapter guide lists a `zombies incoming alert` at minutes 2, 4 and 8 and bosses at 5, 10 and 15 ([Simple Game Guide, Survivor.io chapter 1](https://simplegameguide.com/how-to-beat-chapter-1-survivor-io/)). UNKNOWN: whether its boss warning shows the boss's name or differs by boss.
+Vampire Survivors: STATED, no warning at all, and players ask for one ([Steam discussions, Vampire Survivors, a boss indicator](https://steamcommunity.com/app/1794680/discussions/0/4634861089657535404/)).
+The reader's lean: warn, as Survivor.io does; one banner design that carries the boss's name, with rank marked by a small step and not by a new design for each rank. How sure, by the reader: fair that a warning is wanted, thin on a look for each rank.
+{END}
+
+@@ LR345
+@P
+Room for the longest boss name on the upright phone
+@R
+The warning is the kit part `banner.danger`: the kind word on its own row above the name; the name is never shortened and never under its size; the room grows, then wraps to a second line. The tool measures it with the longest boss name at each text size.
+@W
+{OPEN:12}
+{DRAFT} The layout library's rule: the `caption` ribbon ([[DK]] line 200), which grows a line; measure with the longest name. The plan: STATED [[U]] line 8: `a name is never shortened and text never drops under its size; the room grows, stacks or wraps, in that order`; [[T]] line 172 gives 340 pt, 16 pt, 1 line; [[L]] line 212 reserves the clear zones first. Not covered by the layout library, by the draft: a danger-coloured banner part, and the name and the kind word on two rows. The ruling names that part.
+{NOCOMP}
+{END}
+
+@@ LR346
+@P
+`{boss} got away.`: where, how long, and in which part
+@R
+`{boss} got away.` (`run.boss.escaped`, [[T]] line 181) stands where the boss's name stood on its bar, in `ribbon.caption`, as the bar empties, and follows rule PN (the passing notice, quoted at the head of this section).
+@W
+{OPEN:13} {LEADLINES}
+Why there: the player has been watching that bar's gate clock drain for 30 s ([[R]] line 936), so the eye is already on it. Practice R9 is thin (nobody documents such a line); its lean, never silent and a timer first, is met by the gate clock.
+{DRAFT} STATED [[R]] line 931: `flashes briefly`; [[T]] line 178 gives the room 340/12/1; the line is a caption and grows with Text size ([[RUL4]] line 75). UNKNOWN in the draft: place and seconds. PROPOSAL of the run list builder: the caption ribbon in the place the bar leaves.
+{PRAC:9}
+Vampire Survivors: STATED, bosses do not leave: a boss that is run from does not despawn but comes back on another side of the screen ([Steam discussions, Vampire Survivors, a boss indicator](https://steamcommunity.com/app/1794680/discussions/0/4634861089657535404/)).
+Survivor.io: UNKNOWN, as are Halls of Torment, HoloCure, Hades, Dead Cells and Archero. No game read has a boss that leaves in the middle of a fight with a message.
+Brotato: MEASURED, the boss wave lasts 90 seconds ([Brotato Wiki, Waves](https://brotato.wiki.spellsandguns.com/Waves)); guides say that outliving the timer is a win (a search excerpt, [GameGeeks, Brotato boss](https://gamegeeks.net/games/brotato/wiki/boss/)); how the game words it is UNKNOWN.
+Deep Rock Galactic: Survivor, the nearest case of something leaving on a timer: STATED, a visible 30-second timer, then a message that the drop pod left without the player ([Item Level, the drop pod](https://itemlevel.net/deep-rock-galactic-survivor-what-happens-if-you-dont-reach-the-drop-pod/)).
+Guidance: MEASURED, [Xbox Accessibility Guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114): `If a change in context isn't player-initiated, a notification should be provided.`
+The reader's lean (guidance only): never in silence; the boss bar's name line changes to a `got away` line and fades, with a short toast; if the leaving is on a timer, the timer is shown beforehand. How sure, by the reader: thin; no competitor does exactly this.
+{END}
+
+@@ LR347
+@P
+A composed computer picture for Guarded and Level clear
+@R
+Guarded and Level clear get a composed computer picture, as every screen does (LR231). As drafted: yes. Every screen is composed again by code, and its layout file holds one table in pt for each of the four shapes. The older line `no extra` of [[R]] spoke of generated tiles; the ruling is later.
+@W
+{OPEN:14}
+{DRAFT} STATED [[U]] line 12: `Every screen is composed again by code (LR231).`, and the layout file holds, line 14, `for each of the four shapes, one table in pt`. The older line is [[R]] line 19, `no extra`.
+{NOCOMP}
+{END}
+
+@@ LR348
+@P
+A plain level boss and a Giant: one picture for both
+@R
+A plain level boss and a Giant share one layout, the name swapped. As drafted: one layout, the name swapped; both carry a red health bar with the boss's name and no numbers.
+@W
+{OPEN:15}
+{DRAFT} STATED [[R]] line 928: `Standard boss and Giant: red health bar with boss name` and `no numbers`.
+{NOCOMP}
+{END}

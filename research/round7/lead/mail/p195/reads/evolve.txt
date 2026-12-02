@@ -1,0 +1,14 @@
+/root/evolve_layout_writer, received 2:12 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read, 2:11 AM MT. All 168 pictures of my three modules read, three sizes, four shapes.
+
+Faults by sight:
+1. `out/fusion/fusion_m4_upright_phone_t150.webp` and `out/evolution/evolution_m4_upright_phone_t150.webp`, the resting card's top: the picture (49.5 and 48 pt) stands with its top under the seal, 2.5 and 6.5 pt (MEASURED by me in round 3's layouts). It reads as an ornament, not the weapon.
+2. The five `out/evolve_fuse_choice/choice_*_sideways_phone_t150.webp`, helper under NOT NOW: `Take` stands alone on its first line, five lines.
+3. `out/evolution/evolution_m4_sideways_phone_t150.webp`, the window's foot: it cuts the strip through its first line, the `g` of `Knight's` loses its tail. Stands under P2C-186 (b).
+
+Round 2's cures, 23B's head and health plate, `fusion_m4` sideways at 125%: nothing wrong seen.
+
+I cure for round 4: the second count of (ab); fault 1, by letting the two gaps give (floor `S.pad_s`) so the picture starts under the seal's foot. That widens your 9:34 PM ruling to the upright phone: PROPOSAL, your word.
+
+Your word: fault 2 is the text tools' break, not mine to cure; fault 3. `choice_closes_lines` scrolls on no shape at 150%: it has no tail. Widening the upright card to the page I tried without render (2:07 AM): 3 to 16 pt, no cure, not built.

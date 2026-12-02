@@ -1,0 +1,301 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/user/workspace/farm/dk_compose/make.py", line 74, in main
+    lay = mod.build(S, m)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 769, in build
+    return _build(S, m, True)
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 810, in _build
+    spare = room.h - S.gap - column_h(S, room.w, blocks)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in column_h
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 724, in <genexpr>
+    return sum(blk(0, 0, width, {})[1] for blk in blocks) + S.gap * (len(blocks) - 1)
+               ~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 791, in <lambda>
+    mount = lambda x, y, wd, where: mount_panel(S, x, y, wd, save, at, at_ring, where)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 484, in mount_panel
+    out.append(headed(S, plan.tile(cell, art.path(i), selected=s[0] == 'equipped', focus=ring and i == at,
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   locked='known' if s[0] == 'lord' else None, label=f'mount {N(i).text}'), i, said=n == 0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 262, in headed
+    path, crop = head_art(S, pid, t.pic)
+                 ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/screens/loadout.py", line 249, in head_art
+    path = art.path(pid, max_px=px); iw, ih = _px(path)
+  File "/home/user/workspace/farm/dk_compose/dk/art.py", line 43, in path
+    im = _lib().piece(pid)
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 35, in piece
+    im = load(p['path'])
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 23, in load
+    im = Image.open(io.BytesIO(blob(path, rev))); im.load(); return im
+                               ~~~~^^^^^^^^^^^
+  File "/home/user/workspace/farm/dk_compose/art/artlib.py", line 20, in blob
+    return subprocess.check_output(['git', '-C', REPO, 'cat-file', 'blob', f'{rev}:{path}'])
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+ERROR loadout save_a upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+ERROR loadout locked_mount_focus upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+ERROR loadout save_b_found upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+ERROR loadout upright_second_picker upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+ERROR loadout picker_scrolled upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+ERROR loadout focus_ride_out upright_phone: CalledProcessError: Command '['git', '-C', '/home/user/workspace/tdr_r6', 'cat-file', 'blob', '0163011230bdc61429fdf94de8baa99c0f0ca3e6:references/drafts/round-3/clean/Rouge lite Game - Round 3 MO9 - Clean - 1672x941.png']' returned non-zero exit status 128.
+      at screens/loadout.py line 249: path = art.path(pid, max_px=px); iw, ih = _px(path)
+0 layout file(s) in layouts/loadout/, 6 not built

@@ -1,0 +1,912 @@
+
+== UI59-1 | computer | edit | follows UI24-1 m1 | pictures 1
+PASS_IN: ['UI24-1 m1 clean', 'UI22-1 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.778 (1920x1080) within 0.005, measured by code on the returned picture.
+
+== UI59-1 | computer | edit | follows UI24-1 m2 | pictures 1
+PASS_IN: ['UI24-1 m2 clean', 'UI22-1 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.778 (1920x1080) within 0.005, measured by code on the returned picture.
+
+== UI59-1 | computer | edit | follows UI24-1 m3 | pictures 1
+PASS_IN: ['UI24-1 m3 clean', 'UI22-1 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.778 (1920x1080) within 0.005, measured by code on the returned picture.
+
+== UI59-1 | computer | edit | follows UI24-1 m4 | pictures 1
+PASS_IN: ['UI24-1 m4 clean', 'UI22-1 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.778 (1920x1080) within 0.005, measured by code on the returned picture.
+
+== UI59-2 | iPad | edit | follows UI24-2 m1 | pictures 1
+PASS_IN: ['UI24-2 m1 clean', 'UI22-2 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.333 (2048x1536) within 0.005, measured by code on the returned picture; every button and the Pause box at least 96x96 px by bounding box, measured by code; every word at least 22 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-2 | iPad | edit | follows UI24-2 m2 | pictures 1
+PASS_IN: ['UI24-2 m2 clean', 'UI22-2 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.333 (2048x1536) within 0.005, measured by code on the returned picture; every button and the Pause box at least 96x96 px by bounding box, measured by code; every word at least 22 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-2 | iPad | edit | follows UI24-2 m3 | pictures 1
+PASS_IN: ['UI24-2 m3 clean', 'UI22-2 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.333 (2048x1536) within 0.005, measured by code on the returned picture; every button and the Pause box at least 96x96 px by bounding box, measured by code; every word at least 22 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-2 | iPad | edit | follows UI24-2 m4 | pictures 1
+PASS_IN: ['UI24-2 m4 clean', 'UI22-2 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 1.333 (2048x1536) within 0.005, measured by code on the returned picture; every button and the Pause box at least 96x96 px by bounding box, measured by code; every word at least 22 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-3 | upright phone | by code | follows UI24-3 m1 | pictures 0
+PASS_IN: ['UI24-3 m1 clean']
+CHANGE: Crop. Cut the picture by code to y 0 to 1722 of 1981 (794 by 1722, 0.461): only the bottom 259 px are cut, which hold field and crowd. The top is not cut: the HUD (experience bar, level, health, timer, gold, Pause, kill count) lies in the top 150 px. Done before the edit below.
+KEEP: Rows 0 to 1722, pixel for pixel: the whole HUD, the Skip mark, the banner, both cards and the joystick ring.
+TEST: By code: width over height 0.461 within 0.005, and rows 0 to 1722 unchanged pixel for pixel. A reviewer ticks that the HUD is whole.
+
+== UI59-3 | upright phone | edit | follows UI24-3 m1 | pictures 1
+PASS_IN: ['UI24-3 m1 clean (after the crop)', 'UI22-3 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 0.461 (1179x2556) within 0.005, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-3 | upright phone | edit | follows UI24-3 m2 | pictures 1
+PASS_IN: ['UI24-3 m2 clean', 'UI22-3 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 0.461 (1179x2556) within 0.005, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-3 | upright phone | edit | follows UI24-3 m3 | pictures 1
+PASS_IN: ['UI24-3 m3 clean', 'UI22-3 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 0.461 (1179x2556) within 0.005, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-3 | upright phone | edit | follows UI24-3 m4 | pictures 1
+PASS_IN: ['UI24-3 m4 clean', 'UI22-3 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 0.461 (1179x2556) within 0.005, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-4 | sideways phone | edit | follows UI24-4 m1 | pictures 1
+PASS_IN: ['UI24-4 m1 clean', 'UI22-4 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 2.168 (2556x1179), passing between 2.146 and 2.193, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-4 | sideways phone | edit | follows UI24-4 m2 | pictures 1
+PASS_IN: ['UI24-4 m2 clean', 'UI22-4 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 2.168 (2556x1179), passing between 2.146 and 2.193, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-4 | sideways phone | edit | follows UI24-4 m3 | pictures 1
+PASS_IN: ['UI24-4 m3 clean', 'UI22-4 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 2.168 (2556x1179), passing between 2.146 and 2.193, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI59-4 | sideways phone | edit | follows UI24-4 m4 | pictures 1
+PASS_IN: ['UI24-4 m4 clean', 'UI22-4 m1 clean, Skip button crop']
+CHANGE: Write Sunderlance in this moment's caption line; replace the Skip mark with UI22's plated Skip button (dark iron, gold rim, fast-forward icon and the word Skip, bottom left).
+KEEP: Spark, weapon art, panel and the fight behind.
+TEST: The word Sunderlance is present (read by eye, yes or no) and the Skip button matches UI22's on the same shape within 10% of width; Frame width/height = 2.168 (2556x1179), passing between 2.146 and 2.193, measured by code on the returned picture; every button and the Pause box at least 144x144 px by bounding box, measured by code; every word at least 33 px type height (11 pt), measured by code on the cap height scaled to type size.
+
+== UI61-1 | computer | edit | follows UI26-1 m1 | pictures 1
+PASS_IN: ['UI26-1 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show STATS selected with its detached controller outline and fill the fourteen rows from the Screen 12 widget fixture. Keep the header blank for uncaptured Hits taken; label this as an illustrative widget fixture outside the art, not as a run trace.
+KEEP: Same Pause shell and frozen field, hierarchy, active-tab position, time/gold/kills header, and four existing actions; no change to Leave or End confirmation.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Check 14 named rows and values from the fixture in the plan, all four actions usable; compare action and header anchors before/after tab switching. Toggle controller focus and check the highlight is on STATS (not RESUME), ≥2 logical px with a visible dark gap and ≥3:1 contrast on the same pixels with focus off.
+
+== UI61-1 | computer | by code | follows UI26-1 m1 | pictures 0
+PASS_IN: ['UI26-1 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Put the default controller focus on BUILD, not RESUME; use the same detached focus outline as UI31. If the old outline is baked in, replace only its action facing with the clean kit facing.
+KEEP: Same rows and header; Resume remains gold as a recommended action, not as a focus signal. Keep all four actions and the untouched battle frame.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Toggle focus off/on: verify exactly one extra detached ring; it tracks BUILD on open, tracks STATS when selected, and leaves RESUME's idle gold face pixel-identical. Show ≥2 logical px ring, at least one clear logical pixel of gap, and ≥3:1 against the idle pixels on at least one unit at each edge, grayscale.
+
+== UI61-2 | iPad | edit | follows UI26-2 m1 | pictures 1
+PASS_IN: ['UI26-2 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show STATS selected with its detached controller outline and fill the fourteen rows from the Screen 12 widget fixture. Keep the header blank for uncaptured Hits taken; label this as an illustrative widget fixture outside the art, not as a run trace.
+KEEP: Same Pause shell and frozen field, hierarchy, active-tab position, time/gold/kills header, and four existing actions; no change to Leave or End confirmation.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Check 14 named rows and values from the fixture in the plan, all four actions usable; compare action and header anchors before/after tab switching. Toggle controller focus and check the highlight is on STATS (not RESUME), ≥2 logical px with a visible dark gap and ≥3:1 contrast on the same pixels with focus off.
+
+== UI61-2 | iPad | by code | follows UI26-2 m1 | pictures 0
+PASS_IN: ['UI26-2 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Put the default controller focus on BUILD, not RESUME; use the same detached focus outline as UI31. If the old outline is baked in, replace only its action facing with the clean kit facing.
+KEEP: Same rows and header; Resume remains gold as a recommended action, not as a focus signal. Keep all four actions and the untouched battle frame.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Toggle focus off/on: verify exactly one extra detached ring; it tracks BUILD on open, tracks STATS when selected, and leaves RESUME's idle gold face pixel-identical. Show ≥2 logical px ring, at least one clear logical pixel of gap, and ≥3:1 against the idle pixels on at least one unit at each edge, grayscale.
+
+== UI61-3 | upright phone | edit | follows UI26-3 m1 | pictures 1
+PASS_IN: ['UI26-3 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show STATS selected with its detached controller outline and fill the fourteen rows from the Screen 12 widget fixture. Keep the header blank for uncaptured Hits taken; label this as an illustrative widget fixture outside the art, not as a run trace. Scroll the rows above the sticky two-row action footer.
+KEEP: Same Pause shell and frozen field, hierarchy, active-tab position, time/gold/kills header, and four existing actions; no change to Leave or End confirmation.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Check 14 named rows and values from the fixture in the plan, all four actions usable; compare action and header anchors before/after tab switching. Toggle controller focus and check the highlight is on STATS (not RESUME), ≥2 logical px with a visible dark gap and ≥3:1 contrast on the same pixels with focus off.
+
+== UI61-3 | upright phone | by code | follows UI26-3 m1 | pictures 0
+PASS_IN: ['UI26-3 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Put the default controller focus on BUILD, not RESUME; use the same detached focus outline as UI31. If the old outline is baked in, replace only its action facing with the clean kit facing.
+KEEP: Same rows and header; Resume remains gold as a recommended action, not as a focus signal. Keep all four actions and the untouched battle frame.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Toggle focus off/on: verify exactly one extra detached ring; it tracks BUILD on open, tracks STATS when selected, and leaves RESUME's idle gold face pixel-identical. Show ≥2 logical px ring, at least one clear logical pixel of gap, and ≥3:1 against the idle pixels on at least one unit at each edge, grayscale.
+
+== UI61-4 | sideways phone | edit | follows UI26-4 m1 | pictures 1
+PASS_IN: ['UI26-4 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show STATS selected with its detached controller outline and fill the fourteen rows from the Screen 12 widget fixture. Keep the header blank for uncaptured Hits taken; label this as an illustrative widget fixture outside the art, not as a run trace.
+KEEP: Same Pause shell and frozen field, hierarchy, active-tab position, time/gold/kills header, and four existing actions; no change to Leave or End confirmation.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Check 14 named rows and values from the fixture in the plan, all four actions usable; compare action and header anchors before/after tab switching. Toggle controller focus and check the highlight is on STATS (not RESUME), ≥2 logical px with a visible dark gap and ≥3:1 contrast on the same pixels with focus off.
+
+== UI61-4 | sideways phone | by code | follows UI26-4 m1 | pictures 0
+PASS_IN: ['UI26-4 m1 clean Pause panel and tab/action facings', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Put the default controller focus on BUILD, not RESUME; use the same detached focus outline as UI31. If the old outline is baked in, replace only its action facing with the clean kit facing.
+KEEP: Same rows and header; Resume remains gold as a recommended action, not as a focus signal. Keep all four actions and the untouched battle frame.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Toggle focus off/on: verify exactly one extra detached ring; it tracks BUILD on open, tracks STATS when selected, and leaves RESUME's idle gold face pixel-identical. Show ≥2 logical px ring, at least one clear logical pixel of gap, and ≥3:1 against the idle pixels on at least one unit at each edge, grayscale.
+
+== UI63-1 | computer | by code | follows UI28-1 m2 label | pictures 0
+PASS_IN: ['UI28-1 moment 2 as Round 5 drew it (the clean original)']
+CHANGE: Label. Moment 2 stands as Round 5 drew it: a dash for every value no checked sample holds, the boss the plan names for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage and no buy hint. By code, print `Layout fixture: values not modelled` under the tile. Nothing in the picture changes.
+KEEP: The picture, pixel for pixel.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`; the moment is the Round 5 clean original, unchanged (same file hash).
+
+== UI63-1 | computer | by code | follows UI28-1 m3 | pictures 0
+PASS_IN: ['UI28-1 m3 clean panel, inner rail and LR75 field crop', 'UI11-4 chosen background crop for LR75 comparison']
+CHANGE: Overlay the health rail with the exact sample D snapshot: 62% red fill and both phase notches from one normalized rail, on all four shapes. This is a displayed readout, not a world ring overlay.
+KEEP: LR75 art, Phase 2 of 3, three result actions, and the checked gold/score amounts unchanged. No ring bonus; do not reuse this bar for the Giant Boar Raider.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Measure offsets from the inner rail's left edge divided by its width, with ±1 raster px rounding: red ends at 0.62, two notches at 1/3 and 2/3. Check 15:55 / 7,021 / level 36 and 743 kept / 248 lost / 75 survival / 10 base / 828 banked.
+
+== UI63-2 | iPad | by code | follows UI28-2 m2 label | pictures 0
+PASS_IN: ['UI28-2 moment 2 as Round 5 drew it (the clean original)']
+CHANGE: Label. Moment 2 stands as Round 5 drew it: a dash for every value no checked sample holds, the boss the plan names for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage and no buy hint. By code, print `Layout fixture: values not modelled` under the tile. Nothing in the picture changes.
+KEEP: The picture, pixel for pixel.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`; the moment is the Round 5 clean original, unchanged (same file hash).
+
+== UI63-2 | iPad | by code | follows UI28-2 m3 | pictures 0
+PASS_IN: ['UI28-2 m3 clean panel, inner rail and LR75 field crop', 'UI11-4 chosen background crop for LR75 comparison']
+CHANGE: Overlay the health rail with the exact sample D snapshot: 62% red fill and both phase notches from one normalized rail, on all four shapes. This is a displayed readout, not a world ring overlay.
+KEEP: LR75 art, Phase 2 of 3, three result actions, and the checked gold/score amounts unchanged. No ring bonus; do not reuse this bar for the Giant Boar Raider.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Measure offsets from the inner rail's left edge divided by its width, with ±1 raster px rounding: red ends at 0.62, two notches at 1/3 and 2/3. Check 15:55 / 7,021 / level 36 and 743 kept / 248 lost / 75 survival / 10 base / 828 banked.
+
+== UI63-3 | upright phone | draw again | follows UI28-3 m1 | pictures 1
+PASS_IN: ['UI28-3 m1 clean results-panel crop only', 'UI11-4 LR75 selected fallen rider and field, art crop only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Rebuild standard Defeat at the exact upright aspect from a phone-size plate, not a squeeze of the narrow image. Give the gold kept/lost lines and the MIGHT buy hint their own space, with touch-safe rows.
+KEEP: Keep the LR75 fallen rider and field, primary RETRY and secondary UPGRADES and MAIN MENU; no fight ring. Show only verified sample B values.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare the LR75 art crop to the approved art, with no new ring or recolouring. Check 06:39, 2,014 kills, run level 19, 401 kept, 134 lost, 50 survival, 10 base, total 461, and `Your gold can buy MIGHT.`; measure at least 48 pt per action.
+
+== UI63-3 | upright phone | by code | follows UI28-3 m2 label | pictures 0
+PASS_IN: ['UI28-3 moment 2 as Round 5 drew it (the clean original)']
+CHANGE: Label. Moment 2 stands as Round 5 drew it: a dash for every value no checked sample holds, the boss the plan names for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage and no buy hint. By code, print `Layout fixture: values not modelled` under the tile. Nothing in the picture changes.
+KEEP: The picture, pixel for pixel.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`; the moment is the Round 5 clean original, unchanged (same file hash).
+
+== UI63-3 | upright phone | by code | follows UI28-3 m3 | pictures 0
+PASS_IN: ['UI28-3 m3 clean panel, inner rail and LR75 field crop', 'UI11-4 chosen background crop for LR75 comparison']
+CHANGE: Overlay the health rail with the exact sample D snapshot: 62% red fill and both phase notches from one normalized rail, on all four shapes. This is a displayed readout, not a world ring overlay.
+KEEP: LR75 art, Phase 2 of 3, three result actions, and the checked gold/score amounts unchanged. No ring bonus; do not reuse this bar for the Giant Boar Raider.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Measure offsets from the inner rail's left edge divided by its width, with ±1 raster px rounding: red ends at 0.62, two notches at 1/3 and 2/3. Check 15:55 / 7,021 / level 36 and 743 kept / 248 lost / 75 survival / 10 base / 828 banked.
+
+== UI63-4 | sideways phone | by code | follows UI28-4 m2 label | pictures 0
+PASS_IN: ['UI28-4 moment 2 as Round 5 drew it (the clean original)']
+CHANGE: Label. Moment 2 stands as Round 5 drew it: a dash for every value no checked sample holds, the boss the plan names for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage and no buy hint. By code, print `Layout fixture: values not modelled` under the tile. Nothing in the picture changes.
+KEEP: The picture, pixel for pixel.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`; the moment is the Round 5 clean original, unchanged (same file hash).
+
+== UI63-4 | sideways phone | by code | follows UI28-4 m3 | pictures 0
+PASS_IN: ['UI28-4 m3 clean panel, inner rail and LR75 field crop', 'UI11-4 chosen background crop for LR75 comparison']
+CHANGE: Overlay the health rail with the exact sample D snapshot: 62% red fill and both phase notches from one normalized rail, on all four shapes. This is a displayed readout, not a world ring overlay.
+KEEP: LR75 art, Phase 2 of 3, three result actions, and the checked gold/score amounts unchanged. No ring bonus; do not reuse this bar for the Giant Boar Raider.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Measure offsets from the inner rail's left edge divided by its width, with ±1 raster px rounding: red ends at 0.62, two notches at 1/3 and 2/3. Check 15:55 / 7,021 / level 36 and 743 kept / 248 lost / 75 survival / 10 base / 828 banked.
+
+== UI64-1 | upright phone | by code | follows UI29-3 m2 | pictures 0
+PASS_IN: ['UI29-3 m2 clean HUD and Found ribbon crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Wrap the exact Found sentence after the colon into one two-line neutral banner, with Pyre Nova on its second line. Put the banner below slots and above the steering field, not on a button.
+KEEP: The original 6+6 HUD and rider, unclaimed Pyre Nova and field art; the Greatsword rank-1 working starter; no seal or threat red on the ribbon.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Measure 12 pt/36 px or larger; bound it in upright audit y=286 to 372 (941 px audit width); compare mask to slots, Pause, rider, ground mark and lower 40% steering zone, requiring zero overlaps. Verify banner stays 4.0 s without capturing input and Pyre Nova not yet equipped.
+
+== UI64-1 | upright phone | draw again | follows UI29-3 m3 | pictures 1
+PASS_IN: ['UI29-3 m3 clean warning panel, danger shapes and edge arrow crops', 'UI18-2 clean portrait HUD region', 'UI29-3 m2 clean Borderland Keep ground crop']
+CHANGE: Rebuild the Giant Boar Raider warning on a correct portrait plate. Keep the ring tracking the rider during the warning, a single edge arrow pointing to the entry, and the loose gems/coins on the ground; do not copy late-run HUD as 05:00 telemetry.
+KEEP: GIANT title, warning hierarchy, rider, held level/weapon/relic HUD positions and loot retention; no second top wax seal. Unverified counters are reference-only, not player output.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. For a ring use that fight's camera fit from references/SHEETS-PLAN.md section 10 / BALANCE-feel, not the wave zoom. Capture a 3.0 s warning to ring lock: at start and lock compare coin/gem IDs and positions, no kill increment from field clear, no intersection of banner and rider/arrow/Pause/drop masks. The actual 05:00 header must come from a captured run before sign-off, not from 07:42.
+
+== UI66-1 | computer | by code | follows UI31-1 m1 | pictures 0
+PASS_IN: ['UI31-1 m1 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the first card focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus first card then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-1 | computer | by code | follows UI31-1 m2 | pictures 0
+PASS_IN: ['UI31-1 m2 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the Collect focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus Collect then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-1 | computer | by code | follows UI31-1 m3 | pictures 0
+PASS_IN: ['UI31-1 m3 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the active BUILD tab focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-1 | computer | by code | follows UI31-1 m4 | pictures 0
+PASS_IN: ['UI31-1 m4 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the NEXT LEVEL focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus NEXT LEVEL then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-1 | computer | by code | follows UI31-1 m5 | pictures 0
+PASS_IN: ['UI31-1 m5 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the RETRY focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus RETRY then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-2 | iPad | by code | follows UI31-2 m1 | pictures 0
+PASS_IN: ['UI31-2 m1 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the first card focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus first card then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-2 | iPad | by code | follows UI31-2 m2 | pictures 0
+PASS_IN: ['UI31-2 m2 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the Collect focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus Collect then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-2 | iPad | by code | follows UI31-2 m3 | pictures 0
+PASS_IN: ['UI31-2 m3 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the active BUILD tab focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-2 | iPad | by code | follows UI31-2 m4 | pictures 0
+PASS_IN: ['UI31-2 m4 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the NEXT LEVEL focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus NEXT LEVEL then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-2 | iPad | by code | follows UI31-2 m5 | pictures 0
+PASS_IN: ['UI31-2 m5 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the RETRY focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus RETRY then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-3 | sideways phone | by code | follows UI31-3 m1 | pictures 0
+PASS_IN: ['UI31-3 m1 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the first card focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus first card then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-3 | sideways phone | by code | follows UI31-3 m2 | pictures 0
+PASS_IN: ['UI31-3 m2 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the Collect focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus Collect then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-3 | sideways phone | by code | follows UI31-3 m3 | pictures 0
+PASS_IN: ['UI31-3 m3 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the active BUILD tab focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-3 | sideways phone | by code | follows UI31-3 m4 | pictures 0
+PASS_IN: ['UI31-3 m4 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the NEXT LEVEL focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus NEXT LEVEL then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI66-3 | sideways phone | by code | follows UI31-3 m5 | pictures 0
+PASS_IN: ['UI31-3 m5 clean control facings and area around focused control', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the RETRY focus edge with one detached warm-gold outline separated by a dark gap. Add the existing weight cue; preserve normal gold finish when the focus moves.
+KEEP: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus RETRY then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+
+== UI67-1 | computer | edit | follows UI32-1 m3 take 2 | pictures 1
+PASS_IN: ['UI32-1 m3 take 2 clean original', 'UI47-1 slot rank strip']
+CHANGE: Expand the RESUME card on the left to include Save A's ranked build strip (weapons: Greatsword 3, Spiked Flail 2, Fireball 3, Longbow 1, Frost Horn 1, Thunder Bell 1; relics: Fletching 2, Barding 1, Grimoire 2, Whetstone 1, two empty slots) below Borderland Keep, Level 4, Saved time 04:30.
+KEEP: UI17-1 DUSK KNIGHT lettering, crimson rider with Greatsword on bay Destrier, top-right gear button, MAIN MENU secondary button.
+TEST: RESUME card displays Borderland Keep, Level 4, Saved time 04:30 plus 6 ranked weapon slots and 6 relic slots (4 filled, 2 empty) matching Save A; smallest text >= 11 pt.
+
+== UI67-1 | computer | edit | follows UI32-1 m4 | pictures 1
+PASS_IN: ['UI32-1 m1 clean original', 'UI19-1 m1 Keep run ground']
+CHANGE: Replace the darkened Title picture with the motionless Reduce Motion transition from Title into Borderland Keep Level 1 starting at 00:00 (still camera cross-fade into the sunlit Keep courtyard with run HUD fading in, no camera zoom or motion streaks, and no unpressed RIDE button).
+KEEP: 16:9 1672x941 frame, crimson knight on bay Destrier holding Greatsword.
+TEST: Shows Borderland Keep Level 1 opening at 00:00 without motion blur, camera zoom streaks or an idle Title RIDE button; HUD text >= 11 pt.
+
+== UI67-2 | iPad | edit | follows UI32-2 m3 | pictures 1
+PASS_IN: ['UI32-2 m3 clean original', 'UI47-1 slot rank strip']
+CHANGE: Widen/deepen the RESUME card on iPad to add Save A's ranked weapon and relic strip (6 weapons, 4 relics plus 2 empty slots) below Borderland Keep, Level 4, Saved time 04:30 at >= 11 pt text.
+KEEP: 4:3 1448x1086 iPad composition, UI17-1 DUSK KNIGHT lettering, crimson rider on Destrier, gear (75.7x64.4 pt) and MAIN MENU button.
+TEST: Gear, RESUME card and MAIN MENU >= 48x48 pt (96x96 px at 2048 px width, scaled by width); RESUME card shows Save A's 6 weapon + 6 relic slots; smallest text >= 11 pt.
+
+== UI67-2 | iPad | edit | follows UI32-2 m4 take 2 | pictures 1
+PASS_IN: ['UI32-2 m1 clean original', 'UI19-2 m1 Keep run ground']
+CHANGE: Replace the dimmed Title frame with a motionless Reduce Motion cross-fade into Borderland Keep Level 1 at 00:00 without zoom streaks or an idle RIDE button.
+KEEP: 4:3 iPad aspect ratio, crimson knight with Greatsword on bay Destrier.
+TEST: Shows Keep Level 1 starting at 00:00 with zero zoom/pan blur and no Title RIDE button; visible controls >= 48x48 pt and text >= 11 pt.
+
+== UI67-3 | upright phone | draw again | follows UI32-3 m1 | pictures 1
+PASS_IN: ['UI32-3 m1 clean original']
+CHANGE: Frame at the upright-phone 0.461 aspect ratio (1179x2556 or 794x1722) and enlarge the top-right Settings gear button to at least 48x48 pt. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
+KEEP: UI17-1 DUSK KNIGHT lettering, sunrise Keep artwork, crimson rider with Greatsword on Destrier, primary RIDE button.
+TEST: Width/height = 0.461 within 0.005. Gear and RIDE buttons >= 48x48 pt (144x144 px at 1179 px width, or 97x97 px at 794 px width); text >= 11 pt.
+
+== UI67-3 | upright phone | draw again | follows UI32-3 m2 | pictures 1
+PASS_IN: ['UI32-3 m2 clean original']
+CHANGE: Frame at the upright-phone 0.461 aspect ratio and enlarge the top-right Settings gear button to at least 48x48 pt. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
+KEEP: UI17-1 DUSK KNIGHT lettering, sunrise Keep artwork, crimson rider with Greatsword, primary MAIN MENU button.
+TEST: Width/height = 0.461 within 0.005. Gear and MAIN MENU buttons >= 48x48 pt (144x144 px at 1179 px width, scaled by width); text >= 11 pt.
+
+== UI67-3 | upright phone | draw again | follows UI32-3 m3 | pictures 1
+PASS_IN: ['UI32-3 m3 clean original', 'UI47-1 slot rank strip']
+CHANGE: Frame at the upright-phone 0.461 aspect ratio, enlarge the top-right gear button and secondary MAIN MENU button to at least 48x48 pt, and add Save A's ranked weapon/relic strip inside the RESUME card with >= 11 pt text. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
+KEEP: UI17-1 DUSK KNIGHT lettering, crimson rider on Destrier, Borderland Keep Level 4 04:30 RESUME summary.
+TEST: Width/height = 0.461 within 0.005. Gear, RESUME and MAIN MENU >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px at 1179 px width); Save A ranked strip visible.
+
+== UI67-3 | upright phone | draw again | follows UI32-3 m4 | pictures 1
+PASS_IN: ['UI32-3 m1 clean original', 'UI19-3 m1 Keep run ground']
+CHANGE: Frame at the upright-phone 0.461 aspect ratio and replace the darkened Title screen with a motionless Reduce Motion cross-fade into Borderland Keep Level 1 starting at 00:00. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
+KEEP: Crimson knight with Greatsword on bay Destrier, Reduce Motion stillness (no zoom or motion blur).
+TEST: Width/height = 0.461 within 0.005. Shows Keep Level 1 opening at 00:00 without an unpressed RIDE button; visible controls >= 48x48 pt and text >= 11 pt.
+
+== UI67-4 | sideways phone | draw again | follows UI32-4 | pictures 4
+PASS_IN: ['UI32-1 m1 clean original title lettering and rider', 'UI17-1 primary button and gear button', 'UI19-4 m1 Keep run ground']
+CHANGE: Redraw all four sideways-phone Title moments at 2.168 (2556x1179) with DUSK KNIGHT in the UI17-1 header lettering floating directly over the open sunrise sky (removing the heavy dark-iron modal frame around the title and buttons) and enlarge the top-right gear button to the 48x48 pt touch floor. Moment 3 includes Save A's ranked weapon and relic strip inside the RESUME card; Moment 4 shows RIDE cross-fading motionlessly into Borderland Keep Level 1 (00:00) with Reduce Motion honoured rather than dimming the Title button.
+KEEP: Crimson knight with Greatsword on bay Destrier at right, UI17-1 gold DUSK KNIGHT lettering, four-moment sequence (RIDE, MAIN MENU, RESUME + MAIN MENU, first ride starting).
+TEST: Width/height = 2.168, passing between 2.146 and 2.193 (2556x1179). No rectangular modal panel behind DUSK KNIGHT; gear, RIDE, MAIN MENU and RESUME >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (33 px type); Moment 3 shows 6 weapon + 4 relic rank badges; Moment 4 shows Keep Level 1 at 00:00.
+
+== UI68-1 | computer | edit | follows UI33-1 m1-m4 | pictures 4
+PASS_IN: ['UI33-1 m1 to m4 clean originals (each moment passed with its own call)', 'UI17-1 kit: gold plaque and NEW badge part', 'UI33-1 Store coin, Stable horse head and Codex book icons']
+CHANGE: Add the gold NEW badge to the Store entry in the moments where an unseen item exists. In m2 set 'Run abandoned. 266 gold kept.' as plain text above the row, not inside a button plaque. Keep the drawn Back arrow: the computer keeps it.
+KEEP: Painting, title, layout B order, coin then gear at top right, Resume card, every other label and lock. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation).
+TEST: Three yes-or-no checks on each moment: a NEW badge sits on the Store entry where an unseen item exists; the m2 abandoned line has no frame or plaque behind it; the Back arrow is drawn. Everything named in keep is unchanged when the new and old pictures are overlaid. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip.
+
+== UI68-2 | iPad | edit | follows UI33-2 m1-m4 | pictures 4
+PASS_IN: ['UI33-2 m1 to m4 clean originals', 'UI17-1 kit: NEW badge part', 'UI33-1 Store coin, Stable horse head and Codex book icons']
+CHANGE: Remove the drawn Back arrow. Make every finger control, the bottom row and the gear included, at least 96 by 96 px on the 2048 px wide picture, add the NEW badge on Store and move the abandoned line out of the plaque. Set lock tips at the text floor or the plan's 16 pt for notes.
+KEEP: Painting, title, B order, Resume card content, coin balance, icons as on UI33-1. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation).
+TEST: Picture is 2048 by 1536 px (ratio 1.333). Each control's drawn frame is at least 96 px tall and 96 px wide. Lock tip cap height at least 22 px (16 pt at 2x, cap about 0.7 of type size). No Back arrow drawn. NEW badge on Store present. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip.
+
+== UI68-3 | upright phone | draw again | follows UI33-3 m1-m4 | pictures 4
+PASS_IN: ['UI33-3 m1 to m4 clean originals', 'UI33-1 Store coin, Stable horse head and Codex book icons', 'UI17-1 kit: NEW badge part']
+CHANGE: Refit the screen to 1179 by 2556 px (0.461), remove the drawn Back arrow and make the bottom row and the gear at least 144 px tall. Put coin, horse head and book icons on Store, Stable and Codex, add the NEW badge, move the m2 abandoned line out of the plaque, and set lock tips in a full panel at the plan's 16 pt. Make the Resume card one target with its build slots unframed. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
+KEEP: Painting, title, B order, coin then gear at top right, lock wording 'Trigger your first mutation' and 'Defeat your first boss'. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation). In m1, m2 and m4 every word, number and control of the Round 5 moment that this entry does not change, among them the Resume card's land, level and saved time, the wallet numbers 1,997, 2,263 and 6,533, the lines that name the land and the level, and m4's View victory button.
+TEST: Width over height 0.461 within 0.005. Each control's drawn frame at least 144 by 144 px at 1179 px width. Lock tip cap height at least 34 px (16 pt at 3x). Store, Stable and Codex each show their icon. No Back arrow drawn. Build slots carry no frame of their own. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip. A reviewer reads m1, m2 and m4 against the Round 5 moments: no word or number differs except those this entry changes.
+
+== UI68-4 | sideways phone | draw again | follows UI33-4 m1-m4 | pictures 4
+PASS_IN: ['UI33-1 m1 (layout and icons)', 'UI17-1 kit', 'KN1-1 knight', 'UI10-4 painting']
+CHANGE: Draw the sideways menu again at 2556 by 1179 px with the crest in one piece (seal, leaves and DUSK KNIGHT title together). Make the bottom row at least 144 px tall, draw no Back arrow, and set lock tips at the plan's 16 pt.
+KEEP: Painting, B order, the same three icons, NEW badge, the abandoned line as plain text, coin then gear. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation).
+TEST: Width over height 2.168, passing between 2.146 and 2.193. Crest drawn as one group: yes or no. Each control at least 144 by 144 px at 1179 px height. Lock tip cap height at least 34 px. No Back arrow. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip.
+
+== UI69-1 | computer | edit | follows UI34-1 m1 | pictures 1
+PASS_IN: ['UI34-1 m1 clean original', 'UI26-1 m1 paused Keep backdrop']
+CHANGE: Keep UI34-1 m1 as the Title/Main caller view and derive an eighth computer Settings moment opened from Pause, showing Import save code and Delete save visibly disabled (locked/dimmed) while Export save code and Credits stay enabled.
+KEEP: UI17-1 Settings shell, six category tabs with Save selected, Save status: Saved on this device.
+TEST: Paused arena backdrop visible behind Settings; Export save code and Credits look active; Import save code and Delete save are dimmed/disabled; text >= 11 pt (16 pt on labels).
+
+== UI69-1 | computer | edit | follows UI34-1 m5 | pictures 1
+PASS_IN: ['UI34-1 m5 clean original']
+CHANGE: Repaint the DELETE SAVE button in a brighter, distinct destructive crimson-vermilion that separates clearly from the dark-red UI17-1 decorative wax seal above the modal, keep CANCEL focused by default. The frame keeps its Round 5 shape (1717 by 916): the computer has no shape test, and an edit does not change a frame (LR104).
+KEEP: DELETE THIS SAVE FOR GOOD? heading, body warning copy, CANCEL button on left, dimmed Settings behind.
+TEST: Frame as passed in (1717 by 916). DELETE SAVE button fill has CIE76 dE >= 28 against the header wax seal and >= 4.5:1 contrast behind its label; CANCEL carries the default focus highlight; text >= 11 pt.
+
+== UI69-2 | iPad | edit | follows UI34-2 m1 | pictures 1
+PASS_IN: ['UI34-2 m1 clean original', 'UI26-2 m1 paused Keep backdrop']
+CHANGE: Keep UI34-2 m1 as the Title/Main caller view and derive an eighth iPad Settings moment opened from Pause with Import save code and Delete save visibly disabled while Export save code and Credits remain active, keeping all touch targets >= 48x48 pt.
+KEEP: 4:3 1448x1086 iPad Settings layout with large 2x3 left category tiles and Save pane on right.
+TEST: BACK, category tiles and Save action buttons >= 48x48 pt (96x96 px at 2048 px width, scaled by width); Import save code and Delete save visibly disabled while Export save code and Credits stay active; text >= 11 pt.
+
+== UI69-2 | iPad | edit | follows UI34-2 m5 | pictures 1
+PASS_IN: ['UI34-2 m5 clean original']
+CHANGE: Repaint the DELETE SAVE button in a high-contrast destructive red distinct from the header wax seal above the modal, keep CANCEL focused by default, and ensure both modal buttons meet 48x48 pt.
+KEEP: 4:3 iPad frame, DELETE THIS SAVE FOR GOOD? modal copy and dimmed Settings backdrop.
+TEST: CANCEL and DELETE SAVE >= 48x48 pt (96x96 px at 2048 px width, scaled by width); DELETE SAVE fill CIE76 dE >= 28 from the header wax seal and label contrast >= 4.5:1; text >= 11 pt.
+
+== UI69-2 | iPad | edit | follows UI34-2 m6 | pictures 1
+PASS_IN: ['UI34-2 m6 clean original']
+CHANGE: Make the right-hand Display settings pane vertically scrollable with a visible scrollbar so each visible row and toggle/stepper control is at least 48x48 pt and Guide arrows help text meets 13 pt.
+KEEP: 4:3 iPad frame, Progress cannot be saved banner with Retry save and Export code, 2x3 category tiles with Display active, Guide arrows row and help line.
+TEST: BACK, Retry save, Export code, category tiles and every visible Display row/toggle >= 48x48 pt (96x96 px at 2048 px width, scaled by width); Guide arrows help text >= 13 pt (16 pt on row labels).
+
+== UI69-3 | upright phone | draw again | follows UI34-3 | pictures 8
+PASS_IN: ['UI34-1 m1 clean original', 'UI34-1 m6 clean original', 'UI17-1 dark-iron panel and toggles']
+CHANGE: Redraw upright-phone Settings at 0.461 (1179x2556) across eight moments (Save from Title/Main, valid Import preview, invalid Import error, Delete step 1, Delete step 2, Display with Progress cannot be saved banner and Guide arrows help line, extra-tab Take over, plus Save opened from Pause with Import save code and Delete save disabled). Use a scrollable settings list and full-width modal subviews so every tab, row, pill and button meets 48x48 pt and help text meets 13 pt, and paint DELETE SAVE in Moment 5 in a high-contrast destructive red distinct from the header wax seal.
+KEEP: Six English categories (Sound, Display, Danger Marks, Controls, Gameplay, Save; no Language row), keyed GAME-PLAN-text strings and Save B import preview values.
+TEST: Width/height = 0.461 within 0.005 (1179x2556). Every button, category tab, row and toggle/stepper pill >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px; >= 13 pt / 39 px on Guide arrows help; >= 16 pt / 48 px on setting labels); Moment 5 DELETE SAVE CIE76 dE >= 28 from wax seal and contrast >= 4.5:1; Moment 8 shows Import and Delete disabled.
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m1 | pictures 2
+PASS_IN: ['UI34-4 m1 clean original', 'UI26-4 m1 paused Keep backdrop']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and make both the left category rail and right Save action list scroll vertically so every visible tab and button is at least 48x48 pt. Produce two moments from this base: Save opened from Title/Main (all four buttons enabled) and Save opened from Pause (Import save code and Delete save disabled). Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: UI17-1 Settings header and BACK, six English categories, Save status: Saved on this device, Export/Import/Delete/Credits order.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. BACK, visible category tabs and visible Save buttons >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (16 pt on labels); second moment disables Import and Delete.
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m2 | pictures 1
+PASS_IN: ['UI34-4 m2 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), let the IMPORT SAVE preview rows scroll if needed, and enlarge CANCEL and IMPORT at the bottom of the modal to at least 48x48 pt with >= 11 pt text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: IMPORT SAVE heading, Save version 1, Borderland Keep 9/10, Gold 4,825, Destrier, Greatsword and replacement warning.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and IMPORT >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (33 px at 2556 px width).
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m3 | pictures 1
+PASS_IN: ['UI34-4 m3 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and enlarge the code input box, CANCEL button and disabled IMPORT button to at least 48x48 pt with >= 11 pt error copy. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: IMPORT SAVE heading, sample invalid code string, This code could not be read. Your save has not changed., disabled IMPORT.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. Code field, CANCEL and disabled IMPORT >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m4 | pictures 1
+PASS_IN: ['UI34-4 m4 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and enlarge CANCEL and CONTINUE in the DELETE LOCAL SAVE? modal to at least 48x48 pt with >= 11 pt body text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: DELETE LOCAL SAVE? heading, This removes progress and any saved run on this device only., dimmed Settings behind.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and CONTINUE >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m5 | pictures 1
+PASS_IN: ['UI34-4 m5 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), enlarge CANCEL and DELETE SAVE to at least 48x48 pt, keep CANCEL focused by default, and repaint DELETE SAVE in a high-contrast destructive red distinct from the header wax seal. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: DELETE THIS SAVE FOR GOOD? heading and body warning copy over dimmed Settings.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and DELETE SAVE >= 48x48 pt (144x144 px at 2556 px width, scaled by width); DELETE SAVE CIE76 dE >= 28 from wax seal and contrast >= 4.5:1; text >= 11 pt.
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m6 | pictures 1
+PASS_IN: ['UI34-4 m6 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and make both the left category rail and right Display list scroll vertically (showing scrollbars) so every visible row, toggle/stepper pill and banner button is at least 48x48 pt and Guide arrows help text meets 13 pt. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: Progress cannot be saved top banner with Retry save and Export code, Display active, Guide arrows toggle and help copy.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. BACK, Retry save, Export code, visible tabs and visible Display rows/controls >= 48x48 pt (144x144 px at 2556 px width, scaled by width); Guide arrows help text >= 13 pt (>= 11 pt floor).
+
+== UI69-4 | sideways phone | draw again | follows UI34-4 m7 | pictures 1
+PASS_IN: ['UI34-4 m7 clean original']
+CHANGE: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and scroll the left category rail and right Save pane so BACK, Take over, visible category tabs and disabled Export/Import/Delete rows each meet 48x48 pt with >= 11 pt text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
+KEEP: Dusk Knight is open in another tab notice with active Take over button, disabled Export/Import/Delete rows, enabled Credits.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. BACK, Take over, visible tabs and Save rows >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
+
+== UI70-1 | computer | draw again | follows UI35-1 | pictures 1
+PASS_IN: ['UI12-1 fogged realm terrain', 'UI17-1 dark-iron plaque and header', 'UI12-2 crimson rider marker']
+CHANGE: Shroud all seven locked 0/10 lands in dense cool grey-blue fog matching UI12-1 so only Borderland Keep stands in sunlit full colour, while landmark silhouettes, roads, plaques and padlocks remain readable. Replace the eight identical sunburst flags with eight distinct lord flags as listed in game-plan/SCREENS-menus.md, row `World map, realm` (LA1 white tower, LA2 bone stag antlers, LA3 two-fluke anchor, LA4 split crown mask, LA5 ice-spire crown, LA6 spiked iron censer, LA7 silver-birch split crown, LA8 double halo and stone wing). Keep Blackwood Weald's focused lock tip in the dark-iron UI17-1 plate reading Beat Castellan Vane and Borderland Keep • Level 10. Paint the eighth land plaque (the last stop of the route; leftmost of the second row on the Round 5 picture) as `HIGHDAWN TERRACE`, the words key `menu.map.land_name` gives for LA8 in `game-plan/GAME-PLAN-text.md`; the Round 5 picture reads `DAWNREACH TERRACE` there, and the route order named in keep runs from Borderland Keep to Highdawn Terrace.
+KEEP: Eight-land serpentine route order (Borderland Keep to Highdawn Terrace), Save A 3/10 Keep counter and 0/10 locked counters, UI17-1 header bar and BACK control.
+TEST: Run python3 research/round6/tools/fog_check.py --preset wide_8: every locked land has mean HSV saturation <= 0.45 * open_sat and <= 0.24, 17x17 local luma std <= 0.78 * open_contrast (mean <= 0.65), and Sobel edge mean <= 0.75 * open_edge (mean <= 0.60). Eight visibly distinct lord flag emblems; smallest text >= 11 pt (16 pt on lock tip). Also: the eighth land plaque reads `HIGHDAWN TERRACE` letter for letter (row `{land_caps}` in section 2 of `game-plan/GAME-PLAN-text.md`) and none of the eight old names is painted anywhere in the picture, in any letter case (`Dawnreach Terrace`, `Sun-Wheel`, `Lady of the Ring`, `Gilded Hob-King`, `Dusk Moth`, `Seraph of the Choir`, `Colossus of the Gate`, `Thurifer`).
+
+== UI70-2 | iPad | draw again | follows UI35-2 | pictures 1
+PASS_IN: ['UI12-1 fogged realm terrain', 'UI17-1 dark-iron plaque and header', 'UI12-2 crimson rider marker']
+CHANGE: Shroud all seven locked 0/10 lands in dense UI12-1 fog so unreached biomes lose full daylight colour and sharp edge detail. Replace the tan parchment speech-bubble tooltip with a dark-iron UI17-1 lock plate reading Beat Castellan Vane and Borderland Keep • Level 10, and plant the eight distinct lord flags instead of repeating the player sunburst. Paint the eighth land plaque (the last stop of the route; leftmost of the second row on the Round 5 picture) as `HIGHDAWN TERRACE`, the words key `menu.map.land_name` gives for LA8 in `game-plan/GAME-PLAN-text.md`; the Round 5 picture reads `DAWNREACH TERRACE` there.
+KEEP: 4:3 iPad framing, eight-land route order, Save A 3/10 Keep and 0/10 locked plaques, UI17-1 WORLD MAP header.
+TEST: research/round6/tools/fog_check.py --preset wide_8 passes (locked sat <= 0.45 * open_sat and <= 0.24, local contrast <= 0.78x with mean <= 0.65x, Sobel edge <= 0.75x with mean <= 0.60x). Lock plate interior CIE76 dE <= 15 from UI17-1 dark iron; BACK and every land plaque >= 48x48 pt (96x96 px at 2048 px width, scaled by width); smallest text >= 11 pt. Also: the eighth land plaque reads `HIGHDAWN TERRACE` letter for letter (row `{land_caps}` in section 2 of `game-plan/GAME-PLAN-text.md`) and none of the eight old names is painted anywhere in the picture, in any letter case (`Dawnreach Terrace`, `Sun-Wheel`, `Lady of the Ring`, `Gilded Hob-King`, `Dusk Moth`, `Seraph of the Choir`, `Colossus of the Gate`, `Thurifer`).
+
+== UI70-3 | upright phone | draw again | follows UI35-3 take 2 | pictures 1
+PASS_IN: ['UI12-1 fogged realm terrain', 'UI17-1 dark-iron plaque and header', 'UI12-2 crimson rider marker']
+CHANGE: Redraw at the upright-phone 0.461 aspect ratio (1179x2556) as a vertical-scrolling realm segment with a bottom-pinned dark-iron UI17-1 lock plate (Beat Castellan Vane / Borderland Keep • Level 10) and enlarged land plaques. Shroud locked 0/10 lands in dense UI12-1 fog and draw each visible land's own lord flag instead of the player sunburst. Where the eighth land plaque is in the drawn part of the realm, paint it as `HIGHDAWN TERRACE`, the words key `menu.map.land_name` gives for LA8 in `game-plan/GAME-PLAN-text.md`; the Round 5 picture reads `DAWNREACH TERRACE` on its lowest plaque.
+KEEP: Top-to-bottom winding road from sunlit Borderland Keep 3/10 into fogged locked lands, UI17-1 header and BACK.
+TEST: Width/height = 0.461 within 0.005 (1179x2556). BACK and every visible land plaque >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px type, cap height ~23 px; 16 pt / 48 px on lock tip). Locked lands pass research/round6/tools/fog_check.py ratios against Keep. Also: if the eighth land plaque is in the picture it reads `HIGHDAWN TERRACE` letter for letter (row `{land_caps}` in section 2 of `game-plan/GAME-PLAN-text.md`), and none of the eight old names is painted anywhere in the picture, in any letter case (`Dawnreach Terrace`, `Sun-Wheel`, `Lady of the Ring`, `Gilded Hob-King`, `Dusk Moth`, `Seraph of the Choir`, `Colossus of the Gate`, `Thurifer`).
+
+== UI70-4 | sideways phone | draw again | follows UI35-4 | pictures 1
+PASS_IN: ['UI12-1 fogged realm terrain', 'UI17-1 dark-iron plaque and header', 'UI12-2 crimson rider marker']
+CHANGE: Redraw at the sideways-phone 2.168 aspect ratio (2556x1179) as a horizontally panning realm viewport with a side-pinned dark-iron UI17-1 lock plate rather than cramming all eight plaques across one row. Shroud visible locked 0/10 lands in dense UI12-1 fog and give each land its own lord flag. Where the eighth land plaque is in the drawn part of the realm, paint it as `HIGHDAWN TERRACE`, the words key `menu.map.land_name` gives for LA8 in `game-plan/GAME-PLAN-text.md`; the Round 5 picture reads `DAWNREACH` over `TERRACE` on its rightmost plaque.
+KEEP: Left-to-right route progression from sunlit Borderland Keep 3/10 into fogged locked lands, UI17-1 header and BACK.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193 (2556x1179). BACK and every visible land plaque >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (33 px type at 2556 px width; 16 pt on lock tip). Visible locked lands pass research/round6/tools/fog_check.py ratios against Keep. Also: if the eighth land plaque is in the picture it reads `HIGHDAWN TERRACE` letter for letter (row `{land_caps}` in section 2 of `game-plan/GAME-PLAN-text.md`), and none of the eight old names is painted anywhere in the picture, in any letter case (`Dawnreach Terrace`, `Sun-Wheel`, `Lady of the Ring`, `Gilded Hob-King`, `Dusk Moth`, `Seraph of the Choir`, `Colossus of the Gate`, `Thurifer`).
+
+== UI71-1 | computer | edit | follows UI36-1 m1 | pictures 1
+PASS_IN: ['UI36-1 m1 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud the unreached Borderland Keep ground around Levels 5 to 10 in dense cool grey-blue fog matching UI12-1 while keeping numbered lock seals 5 to 10 crisp above the fog. Move the dark found-weapon silhouettes (Pyre Nova ring on 5, Rune Stones shard on 8) onto high-contrast badges attached to seals 5 and 8 instead of loose on the grass.
+KEEP: Sunlit open Keep ground on Levels 1 to 4, crimson rider on seal 4, right-hand LEVEL 4 panel (Ring or wall, 3 bosses, LENGTH 10:00, FIRST CLEAR REWARD +200, START).
+TEST: Run python3 research/round6/tools/fog_check.py --preset keep_land: locked Levels 5-10 ground has sat <= 0.45 * open_sat and <= 0.24, local contrast <= 0.78x, Sobel edge <= 0.75x. Found-weapon badges overlap seals 5 and 8 with >= 3:1 contrast; text >= 11 pt.
+
+== UI71-1 | computer | edit | follows UI36-1 m2 | pictures 1
+PASS_IN: ['UI36-1 m2 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Apply the same dense UI12-1 fog over unreached Keep ground around Levels 5 to 10 while keeping lock seals 5 to 10 readable, and place high-contrast dark found-weapon badges directly on seals 5 and 8.
+KEEP: Sunlit Levels 1 to 4 with seal 3 highlighted, right-hand LEVEL 3 panel (Cleared tick, no Featured Event, 3 bosses, LENGTH 10:00, no first-clear reward, START).
+TEST: research/round6/tools/fog_check.py --preset keep_land passes on Levels 5-10 ground vs Levels 1-4; found-weapon badges sit on seals 5 and 8 at >= 3:1 contrast; text >= 11 pt.
+
+== UI71-1 | computer | edit | follows UI36-1 m3 | pictures 1
+PASS_IN: ['UI36-1 m3 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Apply the same dense UI12-1 fog over unreached Keep ground around Levels 5 to 10 while keeping selected lock seal 5 and lock seals 6 to 10 crisp above the fog, and place high-contrast dark found-weapon badges directly on seals 5 and 8.
+KEEP: Sunlit Levels 1 to 4, right-hand locked LEVEL 5 panel (Win the level before, A weapon can be found on this level, Crow Sweep, 3 bosses, LENGTH 10:00, +200, no START button).
+TEST: research/round6/tools/fog_check.py --preset keep_land passes on Levels 5-10 ground; found-weapon badges sit on seals 5 and 8 at >= 3:1 contrast; zero START button on locked Level 5; text >= 11 pt.
+
+== UI71-2 | iPad | edit | follows UI36-2 m1 | pictures 1
+PASS_IN: ['UI36-2 m1 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, place high-contrast dark found-weapon badges directly on seals 5 and 8, and enlarge rear lock seals 5 to 10 so every map seal meets the 48x48 pt iPad touch floor.
+KEEP: 4:3 iPad split map and LEVEL 4 right panel, sunlit Levels 1 to 4, rider on seal 4, START button.
+TEST: research/round6/tools/fog_check.py --preset keep_land passes on Levels 5-10 ground; BACK, START and all 10 numbered seals >= 48x48 pt (96x96 px at 2048 px width, or 68x68 px at 1448 px width); found-weapon badges on seals 5 and 8 at >= 3:1 contrast between silhouette and badge; text >= 11 pt.
+
+== UI71-2 | iPad | edit | follows UI36-2 m2 | pictures 1
+PASS_IN: ['UI36-2 m2 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, attach dark found-weapon badges to seals 5 and 8, and enlarge rear lock seals 5 to 10 to at least 48x48 pt.
+KEEP: 4:3 iPad frame, seal 3 selected, LEVEL 3 Cleared right panel without Featured Event or first-clear reward.
+TEST: research/round6/tools/fog_check.py --preset keep_land passes; BACK, START and all 10 seals >= 48x48 pt (96x96 px at 2048 px width, scaled by width); found-weapon badges on seals 5 and 8 at >= 3:1 contrast between silhouette and badge; text >= 11 pt.
+
+== UI71-2 | iPad | edit | follows UI36-2 m3 | pictures 1
+PASS_IN: ['UI36-2 m3 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, attach dark found-weapon badges to seals 5 and 8, and enlarge rear lock seals 5 to 10 to at least 48x48 pt.
+KEEP: 4:3 iPad frame, locked LEVEL 5 right panel (Win the level before, A weapon can be found on this level, Crow Sweep, +200, no START button).
+TEST: research/round6/tools/fog_check.py --preset keep_land passes; BACK and all 10 seals >= 48x48 pt (96x96 px at 2048 px width, scaled by width); found-weapon badges on seals 5 and 8 at >= 3:1 contrast between silhouette and badge; no START button; text >= 11 pt.
+
+== UI71-3 | upright phone | draw again | follows UI36-3 | pictures 4
+PASS_IN: ['UI12-2 upright Keep route and bottom panel', 'UI36-1 m4 Weald Level 10 panel', 'UI17-1 dark-iron panel and gold START']
+CHANGE: Redraw all four upright-phone Land view moments at 0.461 (1179x2556) with a scrollable bottom Level Panel, shrouding unreached Keep ground (Levels 5 to 10 in Moments 1 to 3) in dense UI12-1 fog while keeping numbered lock seals crisp above the fog. Place high-contrast dark found-weapon badges directly on Keep seals 5 (Pyre Nova) and 8 (Rune Stones), and enlarge every map seal and button to at least 48x48 pt.
+KEEP: Four moments (Keep Level 4 open, Keep Level 3 Cleared without Featured Event, Keep Level 5 locked without START, Blackwood Weald Level 10 with 34% phase II best-lord bar and +500 reward).
+TEST: Width/height = 0.461 within 0.005 (1179x2556). BACK, START and all 10 numbered map seals >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px; >= 16 pt / 48 px on level lines). Keep Moments 1-3 pass research/round6/tools/fog_check.py ratios on Levels 5-10 ground vs Levels 1-4. Also: where seals 5 and 8 show, the found-weapon badges sit on them at >= 3:1 contrast between silhouette and badge (LR126).
+
+== UI71-4 | sideways phone | edit | follows UI36-4 m1 | pictures 1
+PASS_IN: ['UI36-4 m1 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, attach dark found-weapon badges to seals 5 and 8, enlarge map seals (panning/scrolling the route viewport as needed) so every visible seal is >= 48x48 pt, and remove the trailing period in Ring or wall.
+KEEP: Sideways-phone 2.168 (1846x852) split layout, sunlit open Keep ground, LEVEL 4 side panel with fixed START button.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. research/round6/tools/fog_check.py --preset keep_land passes on unreached Keep ground; BACK, START and every visible map seal >= 48x48 pt (144x144 px at 2556 px width, or 104x104 px at 1846 px width); event reads Ring or wall (no period); text >= 11 pt. Also: where seals 5 and 8 show, the found-weapon badges sit on them at >= 3:1 contrast between silhouette and badge (LR126).
+
+== UI71-4 | sideways phone | edit | follows UI36-4 m2 | pictures 1
+PASS_IN: ['UI36-4 m2 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, attach dark found-weapon badges to seals 5 and 8, and enlarge visible map seals to at least 48x48 pt.
+KEEP: Sideways-phone 2.168 frame, seal 3 selected, LEVEL 3 Cleared side panel without Featured Event or first-clear reward.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. research/round6/tools/fog_check.py --preset keep_land passes; BACK, START and every visible seal >= 48x48 pt (144x144 px at 2556 px width, scaled by width); text >= 11 pt. Also: where seals 5 and 8 show, the found-weapon badges sit on them at >= 3:1 contrast between silhouette and badge (LR126).
+
+== UI71-4 | sideways phone | edit | follows UI36-4 m3 | pictures 1
+PASS_IN: ['UI36-4 m3 clean original', 'UI12-1 fogged realm terrain']
+CHANGE: Shroud unreached Keep ground around Levels 5 to 10 in dense UI12-1 fog, attach dark found-weapon badges to seals 5 and 8, and enlarge visible map seals to at least 48x48 pt (scrolling the side panel if needed so text stays >= 11 pt).
+KEEP: Sideways-phone 2.168 frame, locked LEVEL 5 side panel (Win the level before, A weapon can be found on this level, Crow Sweep, +200, no START button).
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. research/round6/tools/fog_check.py --preset keep_land passes; BACK and every visible seal >= 48x48 pt (144x144 px at 2556 px width, scaled by width); no START button; smallest text >= 11 pt. Also: where seals 5 and 8 show, the found-weapon badges sit on them at >= 3:1 contrast between silhouette and badge (LR126).
+
+== UI71-4 | sideways phone | edit | follows UI36-4 m4 | pictures 1
+PASS_IN: ['UI36-4 m4 clean original']
+CHANGE: Enlarge the Blackwood Weald numbered seals on the left route viewport (panning/cropping the route view slightly if needed) so every visible seal meets the 48x48 pt sideways-phone touch floor.
+KEEP: Sideways-phone 2.168 frame, cleared Weald seals 1 to 9 and open Level 10, right-hand LEVEL 10 panel (Longest survived 15:00, Best lord fight 34% phase II bar, +500, START).
+TEST: Width/height = 2.168, passing between 2.146 and 2.193. BACK, START and every visible numbered seal >= 48x48 pt (144x144 px at 2556 px width, or 104x104 px at 1846 px width); smallest text >= 11 pt.
+
+== UI73-1 | computer | edit | follows UI38-1 m1 | pictures 1
+PASS_IN: ['UI38-1 m1 single clean original', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)"]
+CHANGE: Edit the Loadout panel in place. Show the White Hart as the locked ninth mount: named `White Hart` on focus, with `Beat The Gloaming Queen` and no price. Its tile is the MO15-1 mount-only crop until the second take passes, then the second take's crop; never a dark unnamed shape. Use coin plus 200 on each purchasable starter without an in-tray BUY label.
+KEEP: Borderland Keep • Level 4, wallet 1,997, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use the 1920×1080 device box; check 11 logical px minimum type (larger keyed sizes win) and visible focus. If touch is supported, apply the same 48×48 logical-px target and 8 px gap. Read back Greatsword EQUIPPED, Knight's Lance/Spiked Flail/Longbow each coin + 200, and Found weapons: No weapons revealed yet. Tap a priced starter to open confirm without equipping or spending before confirmation. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-1 | computer | edit | follows UI38-1 m2 | pictures 1
+PASS_IN: ['UI38-1 m2 single clean original', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'WE3-2 Pyre Nova ring and WE3-4 Rune Stones shard cut-outs; shared UI45 same-device Buy shell only']
+CHANGE: Edit the Loadout panel in place. Use the Store's Pyre Nova ring and Rune Stones shard, with each unowned starter still 200 in Save B; open the shared Pyre Nova confirm over Loadout. Keep the same ninth-mount tile and lock as the Save A view.
+KEEP: Borderland Keep • Level 10, wallet 4,825, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use the 1920×1080 device box; check 11 logical px minimum type (larger keyed sizes win) and visible focus. If touch is supported, apply the same 48×48 logical-px target and 8 px gap. Check the undimmed underlying Loadout layer for all three starters at 200. Tick one WE3-2 ring for Pyre Nova, one WE3-4 shard for Rune Stones, coin + 400 per card, and Buy outside the starter tray; modal shows Pyre Nova ring, 400, the pool note and the no-refund line. Cancel keeps 4,825; Buy only changes wallet to 4,425 and Pyre Nova's found-pool ownership. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-2 | iPad | draw again | follows UI38-2 m1 | pictures 1
+PASS_IN: ['UI38-2 m1 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only']
+CHANGE: Rebuild the iPad Loadout with the rider left and the touch pickers to the right. Show the White Hart as the locked ninth mount: named `White Hart` on focus, with `Beat The Gloaming Queen` and no price. Its tile is the MO15-1 mount-only crop until the second take passes, then the second take's crop; never a dark unnamed shape. Use coin plus 200 on each purchasable starter without an in-tray BUY label.
+KEEP: Borderland Keep • Level 4, wallet 1,997, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 2048×1536 content, not the surround. Mark each touch rectangle on a separate proof layer; measure at least 96×96 px with 16 px gaps and type at least 22 px nominal or keyed size if larger. Read back Greatsword EQUIPPED, Knight's Lance/Spiked Flail/Longbow each coin + 200, and Found weapons: No weapons revealed yet. Tap a priced starter to open confirm without equipping or spending before confirmation. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-2 | iPad | draw again | follows UI38-2 m2 | pictures 1
+PASS_IN: ['UI38-2 m2 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only', 'WE3-2 Pyre Nova ring and WE3-4 Rune Stones shard cut-outs; shared UI45 same-device Buy shell only']
+CHANGE: Rebuild the iPad Loadout with the rider left and the touch pickers to the right. Use the Store's Pyre Nova ring and Rune Stones shard, with each unowned starter still 200 in Save B; open the shared Pyre Nova confirm over Loadout. Keep the same ninth-mount tile and lock as the Save A view.
+KEEP: Borderland Keep • Level 10, wallet 4,825, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 2048×1536 content, not the surround. Mark each touch rectangle on a separate proof layer; measure at least 96×96 px with 16 px gaps and type at least 22 px nominal or keyed size if larger. Check the undimmed underlying Loadout layer for all three starters at 200. Tick one WE3-2 ring for Pyre Nova, one WE3-4 shard for Rune Stones, coin + 400 per card, and Buy outside the starter tray; modal shows Pyre Nova ring, 400, the pool note and the no-refund line. Cancel keeps 4,825; Buy only changes wallet to 4,425 and Pyre Nova's found-pool ownership. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-3 | upright phone | draw again | follows UI38-3 m1 | pictures 1
+PASS_IN: ['UI38-3 m1 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only']
+CHANGE: Rebuild on the true upright phone: compact preview, one picker open at a time, and Ride Out fixed at the bottom. Show the White Hart as the locked ninth mount: named `White Hart` on focus, with `Beat The Gloaming Queen` and no price. Its tile is the MO15-1 mount-only crop until the second take passes, then the second take's crop; never a dark unnamed shape. Use coin plus 200 on each purchasable starter without an in-tray BUY label.
+KEEP: Borderland Keep • Level 4, wallet 1,997, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 1179×2556 content (0.461±0.005), not the surround. On a proof layer measure all touch rectangles ≥144×144 px and gaps ≥24 px; type ≥33 px nominal (about 23 px cap height) or larger keyed size. Read back Greatsword EQUIPPED, Knight's Lance/Spiked Flail/Longbow each coin + 200, and Found weapons: No weapons revealed yet. Tap a priced starter to open confirm without equipping or spending before confirmation. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-3 | upright phone | draw again | follows UI38-3 m2 | pictures 1
+PASS_IN: ['UI38-3 m2 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only', 'WE3-2 Pyre Nova ring and WE3-4 Rune Stones shard cut-outs; shared UI45 same-device Buy shell only']
+CHANGE: Rebuild on the true upright phone: compact preview, one picker open at a time, and Ride Out fixed at the bottom. Use the Store's Pyre Nova ring and Rune Stones shard, with each unowned starter still 200 in Save B; open the shared Pyre Nova confirm over Loadout. Keep the same ninth-mount tile and lock as the Save A view.
+KEEP: Borderland Keep • Level 10, wallet 4,825, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 1179×2556 content (0.461±0.005), not the surround. On a proof layer measure all touch rectangles ≥144×144 px and gaps ≥24 px; type ≥33 px nominal (about 23 px cap height) or larger keyed size. Check the undimmed underlying Loadout layer for all three starters at 200. Tick one WE3-2 ring for Pyre Nova, one WE3-4 shard for Rune Stones, coin + 400 per card, and Buy outside the starter tray; modal shows Pyre Nova ring, 400, the pool note and the no-refund line. Cancel keeps 4,825; Buy only changes wallet to 4,425 and Pyre Nova's found-pool ownership. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-4 | sideways phone | draw again | follows UI38-4 m1 | pictures 1
+PASS_IN: ['UI38-4 m1 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only']
+CHANGE: Rebuild on the true sideways phone: rider at left, short right-hand scrolling picker, and Ride Out outside the scroll. Show the White Hart as the locked ninth mount: named `White Hart` on focus, with `Beat The Gloaming Queen` and no price. Its tile is the MO15-1 mount-only crop until the second take passes, then the second take's crop; never a dark unnamed shape. Use coin plus 200 on each purchasable starter without an in-tray BUY label.
+KEEP: Borderland Keep • Level 4, wallet 1,997, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 2556×1179 content (2.168, passing between 2.146 and 2.193), not the surround. On a proof layer measure all touch rectangles ≥144×144 px and gaps ≥24 px; type ≥33 px nominal (about 23 px cap height) or larger keyed size. Read back Greatsword EQUIPPED, Knight's Lance/Spiked Flail/Longbow each coin + 200, and Found weapons: No weapons revealed yet. Tap a priced starter to open confirm without equipping or spending before confirmation. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI73-4 | sideways phone | draw again | follows UI38-4 m2 | pictures 1
+PASS_IN: ['UI38-4 m2 single clean original as a part reference for the preview and picker only', "MO15-1 mount-only crop for the White Hart tile; the unmutated second take's crop replaces it once that take passes (the second take is the Round 6 tile `MO16-1`)", 'UI47-1 metal and wax swatch only', 'WE3-2 Pyre Nova ring and WE3-4 Rune Stones shard cut-outs; shared UI45 same-device Buy shell only']
+CHANGE: Rebuild on the true sideways phone: rider at left, short right-hand scrolling picker, and Ride Out outside the scroll. Use the Store's Pyre Nova ring and Rune Stones shard, with each unowned starter still 200 in Save B; open the shared Pyre Nova confirm over Loadout. Keep the same ninth-mount tile and lock as the Save A view.
+KEEP: Borderland Keep • Level 10, wallet 4,825, Greatsword and Destrier equipped, Knight's Plate, Outfitter, nine mount slots, Giant Boar shown separately, Ride Out and the UI47-1 finish.
+TEST: Use 2556×1179 content (2.168, passing between 2.146 and 2.193), not the surround. On a proof layer measure all touch rectangles ≥144×144 px and gaps ≥24 px; type ≥33 px nominal (about 23 px cap height) or larger keyed size. Check the undimmed underlying Loadout layer for all three starters at 200. Tick one WE3-2 ring for Pyre Nova, one WE3-4 shard for Rune Stones, coin + 400 per card, and Buy outside the starter tray; modal shows Pyre Nova ring, 400, the pool note and the no-refund line. Cancel keeps 4,825; Buy only changes wallet to 4,425 and Pyre Nova's found-pool ownership. Count nine mount slots including the separate Giant Boar; the White Hart slot shows the MO15-1 mount-only crop with its lock and no price, never a dark unnamed shape; where the picture puts focus on it, it reads `White Hart` and `Beat The Gloaming Queen`.
+
+== UI74-1 | computer | draw again | follows UI39-1 | pictures 2
+PASS_IN: ['UI17-1 dark-iron frame and active tab', 'KN1-1 crimson rider with Greatsword', 'CO9-1 Tourney Champion armour']
+CHANGE: Draw two moments on computer: Moment 1 focuses owned Tourney Champion with EQUIP active beside EQUIPPED Knight's Plate; Moment 2 focuses an unowned look, replacing EQUIP with Buy this look in the Store. (menu.outfitter.get_in_store) and showing ACHIEVEMENT with task and count (`Rider of Every Beast: 0 of 9`, key `menu.store.achievement_task`) on an achievement-locked card, with no prices, wallet or Store button. Both moments use the save `A, an owned look after buying` (game-plan/SCREENS-menus.md, Which save each proof uses). Put the equipped Greatsword in the mounted knight's hand instead of a lance and keep the look title in a dark-iron nameplate.
+KEEP: Five tabs (ARMOUR, DYES, BANNERS, CARD FRAMES, HORSE CLOTH), catalogue grid order with scrollbar, bay Destrier plinth with 45-degree turn arrows, BACK to Loadout.
+TEST: Preview rider holds Greatsword (no lance); zero coin icons, prices or BUY buttons; Moment 1 shows EQUIPPED and EQUIP; Moment 2 shows Buy this look in the Store. and ACHIEVEMENT with `Rider of Every Beast: 0 of 9`; smallest text >= 12 pt on tabs and >= 11 pt floor.
+
+== UI74-2 | iPad | draw again | follows UI39-2 | pictures 2
+PASS_IN: ['UI17-1 dark-iron frame and active tab', 'KN1-1 crimson rider with Greatsword', 'CO9-1 Tourney Champion armour']
+CHANGE: Draw the same two moments on 4:3 iPad (Moment 1 owned Tourney Champion with EQUIP; Moment 2 locked look with Buy this look in the Store. and visible ACHIEVEMENT task and count, `Rider of Every Beast: 0 of 9`, no prices or wallet). Both moments use the save `A, an owned look after buying` (game-plan/SCREENS-menus.md, Which save each proof uses). Put the equipped Greatsword in the rider's hand instead of a lance and raise all five category tabs to the 48x48 pt touch floor.
+KEEP: 4:3 iPad split plinth and 12-card scrollable catalogue grid, dark-iron Tourney Champion nameplate, BACK control.
+TEST: BACK, EQUIP, plinth arrows, grid cards and all five tabs >= 48x48 pt (96x96 px at 2048 px width, scaled by width). Rider holds Greatsword; zero prices or wallet; smallest text >= 12 pt on tabs and >= 11 pt floor.
+
+== UI74-3 | upright phone | draw again | follows UI39-3 | pictures 2
+PASS_IN: ['UI17-1 dark-iron frame and active tab', 'KN1-1 crimson rider with Greatsword', 'CO9-1 Tourney Champion armour']
+CHANGE: Redraw both moments at the upright-phone 0.461 aspect ratio (1179x2556): replace the lance with Greatsword, restyle the look title from a gold button into a dark-iron nameplate, and wrap or horizontally scroll the five tabs so every tab is at least 48x48 pt with 12 pt labels. Moment 1 shows owned Tourney Champion with EQUIP; Moment 2 focuses a locked look showing Buy this look in the Store. alongside an ACHIEVEMENT task and count, `Rider of Every Beast: 0 of 9`, with no prices or wallet. Both moments use the save `A, an owned look after buying` (game-plan/SCREENS-menus.md, Which save each proof uses).
+KEEP: Plinth above scrollable armour grid and bottom action bar, catalogue item order, BACK to Loadout.
+TEST: Width/height = 0.461 within 0.005 (1179x2556). BACK, tabs, grid cells and EQUIP >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px type; >= 12 pt / 36 px on tabs). Nameplate interior matches dark iron (not gold button fill); rider holds Greatsword.
+
+== UI74-4 | sideways phone | draw again | follows UI39-4 | pictures 2
+PASS_IN: ['UI17-1 dark-iron frame and active tab', 'KN1-1 crimson rider with Greatsword', 'CO9-1 Tourney Champion armour']
+CHANGE: Redraw both moments at the sideways-phone 2.168 aspect ratio (2556x1179): replace the lance with Greatsword, restyle the Tourney Champion plaque from a gold button into a dark-iron nameplate, and grow all five tabs and controls to at least 48x48 pt. Moment 1 shows owned Tourney Champion with EQUIP; Moment 2 focuses a locked look showing Buy this look in the Store. and ACHIEVEMENT task and count, `Rider of Every Beast: 0 of 9`, without prices or wallet. Both moments use the save `A, an owned look after buying` (game-plan/SCREENS-menus.md, Which save each proof uses).
+KEEP: Left plinth preview and right scrollable stock grid, catalogue order, BACK to Loadout.
+TEST: Width/height = 2.168, passing between 2.146 and 2.193 (2556x1179). BACK, all five tabs, grid cards and EQUIP >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (33 px type; >= 12 pt on tabs). Dark-iron nameplate; Greatsword in hand.
+
+== UI76-1 | computer | edit | follows UI41-1 m1 | pictures 1
+PASS_IN: ['UI41-1 m1 clean original', 'MO15-1 White Hart cut-out as drawn in Round 5 (LR134: the cut-out of the second take replaces it by code once that take has passed)']
+CHANGE: Put the element word before each stage name (`Fire: Blazing Hooves`), add `Mounts change how you look, not how strong you are.` once under the mount strip, and show the White Hart (`MO15-1`) with its name `White Hart` in the ninth slot (LR111, LR134).
+KEEP: Stall, Destrier, mount tiles, mutation rows, lock card, colours and kit
+TEST: Six of six mutation rows start with one of the six element words; the no-stats line appears exactly once; the ninth slot shows the White Hart and the words `White Hart`; shape 1.778 (1920x1080) within 0.005; no text floor on computer
+
+== UI76-2 | iPad | edit | follows UI41-2 m1 | pictures 1
+PASS_IN: ['UI41-2 m1 clean original', 'MO15-1 White Hart cut-out as drawn in Round 5 (LR134: the cut-out of the second take replaces it by code once that take has passed)']
+CHANGE: Put the element word before each stage name (`Fire: Blazing Hooves`), add `Mounts change how you look, not how strong you are.` once under the mount strip, and show the White Hart (`MO15-1`) with its name `White Hart` in the ninth slot (LR111, LR134). Raise the stage lines to 14 pt, mount names and Equipped chips to 16 pt, and the back arrow to 96 px tall.
+KEEP: Stall, Destrier, mount strip, mutation rows, lock card, colours and kit
+TEST: Six of six mutation rows start with one of the six element words; the no-stats line appears exactly once; the ninth slot shows the White Hart and the words `White Hart`; stage lines cap >=19.6 px (14 pt); mount names, ninth name and Equipped chips cap >=22.4 px (16 pt); all other text cap >=15.4 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 1.333 (2048x1536) within 0.005; every control >=96x96 px on the 2048-wide picture
+
+== UI76-3 | upright phone | draw again | follows UI41-3 m1 | pictures 1
+PASS_IN: ['UI41-3 m1 clean original', 'MO15-1 White Hart cut-out as drawn in Round 5 (LR134: the cut-out of the second take replaces it by code once that take has passed)']
+CHANGE: Redraw at 1179x2556. Put the element word before each stage name (`Fire: Blazing Hooves`), add `Mounts change how you look, not how strong you are.` once under the mount strip, and show the White Hart (`MO15-1`) with its name `White Hart` in the ninth slot (LR111, LR134). Stage lines at 14 pt, mount names and Equipped chips at 16 pt, back arrow at 144 px.
+KEEP: Stall, Destrier, mount strip, mutation rows, lock card, colours and kit
+TEST: Six of six mutation rows start with one of the six element words; the no-stats line appears exactly once; the ninth slot shows the White Hart and the words `White Hart`; stage lines cap >=29.4 px (14 pt); mount names, ninth name and Equipped chips cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 0.461 (1179x2556) within 0.005; every control >=144x144 px on the 1179-wide picture
+
+== UI76-4 | sideways phone | edit | follows UI41-4 m1 | pictures 1
+PASS_IN: ['UI41-4 m1 clean original', 'MO15-1 White Hart cut-out as drawn in Round 5 (LR134: the cut-out of the second take replaces it by code once that take has passed)']
+CHANGE: Put the element word before each stage name (`Fire: Blazing Hooves`), add `Mounts change how you look, not how strong you are.` once under the mount strip, and show the White Hart (`MO15-1`) with its name `White Hart` in the ninth slot (LR111, LR134). Stage lines at 14 pt, mount names, ninth name and Equipped chips at 16 pt, back arrow and mutation rows at 144 px tall.
+KEEP: Stall, Destrier, mount grid, lock card, colours and kit
+TEST: Six of six mutation rows start with one of the six element words; the no-stats line appears exactly once; the ninth slot shows the White Hart and the words `White Hart`; stage lines cap >=29.4 px (14 pt); mount names, ninth name and Equipped chips cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 2.168 (2556x1179), passing between 2.146 and 2.193; every control >=144x144 px on the 2556-wide picture
+
+== UI82-1 | upright phone | draw again | follows UI48-3 m1 | pictures 1
+PASS_IN: ['UI48-3 m1 clean original']
+CHANGE: Redraw at 1179x2556. land and level lines at 16 pt; build-strip captions at 11 pt or more; BACK at 144 px tall.
+KEEP: Land card, build strip, warning wording, RESUME and ABANDON
+TEST: land, level and saved-time lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 0.461 (1179x2556) within 0.005; every control >=144x144 px on the 1179-wide picture
+
+== UI82-1 | upright phone | draw again | follows UI48-3 m2 | pictures 1
+PASS_IN: ['UI48-3 m2 clean original']
+CHANGE: Redraw at 1179x2556. Boss note at 16 pt; land and level lines at 16 pt; build-strip captions at 11 pt or more; BACK at 144 px tall.
+KEEP: Land card, build strip, warning wording, RESUME and ABANDON
+TEST: boss note cap >=33.6 px (16 pt); land, level and saved-time lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 0.461 (1179x2556) within 0.005; every control >=144x144 px on the 1179-wide picture
+
+== UI82-2 | sideways phone | edit | follows UI48-4 m1 | pictures 1
+PASS_IN: ['UI48-4 m1 clean original']
+CHANGE: land and level lines at 16 pt; build-strip captions at 11 pt or more; BACK at 144 px tall.
+KEEP: Land card, build strip, warning wording, RESUME and ABANDON
+TEST: land, level and saved-time lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 2.168 (2556x1179), passing between 2.146 and 2.193; every control >=144x144 px on the 2556-wide picture
+
+== UI82-2 | sideways phone | edit | follows UI48-4 m2 | pictures 1
+PASS_IN: ['UI48-4 m2 clean original']
+CHANGE: Boss note at 16 pt; land and level lines at 16 pt; build-strip captions at 11 pt or more; BACK at 144 px tall.
+KEEP: Land card, build strip, warning wording, RESUME and ABANDON
+TEST: boss note cap >=33.6 px (16 pt); land, level and saved-time lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 2.168 (2556x1179), passing between 2.146 and 2.193; every control >=144x144 px on the 2556-wide picture
+
+== UI85-1 | computer | draw again | follows UI53-1 m1 | pictures 1
+PASS_IN: ['UI53-1 m1 clean caption and widget-placement crop only', 'UI21-1 m1 clean card/tool facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build a fresh Borderland Keep level 1 hand at 00:11, Level 2, 100/100 HP, Greatsword rank 1 on the Destrier with Steel stage 1, and no loan. Show Longbow New, Greatsword 1→2 and Whetstone New; show Reroll/Banish/Hold 1 and Skip with no number. Set the keyed teaching copy exactly; the tools line reads `Reroll, Banish and Hold use charges. Skip is free.` (key `run.teach.first_card_tools`).
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Count 1/6 carried weapon slots and 0/6 relic slots, three legal unpicked offers, three charged tools with 1 each, Skip unnumbered. Tick exact `Reroll, Banish and Hold use charges. Skip is free.` Test Skip leaves charges unchanged and closes a legal hand; all captions clear of the card/tool, rider and HUD masks.
+
+== UI85-1 | computer | draw again | follows UI53-1 m2 | pictures 1
+PASS_IN: ['UI53-1 m2 clean caption and widget-placement crop only', 'UI22-1 m5 clean chest summary and Collect facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build the legal 02:06 first chest from Screen 15: Greatsword, Longbow and Fireball carried rank 2, Whetstone and Barding rank 1. Preview those three weapons at rank 3 plus 150 baseline gold before Collect, without any rank or gold committed. Keep the keyed chest lesson during both reveal and summary.
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Count 3/6 weapons and 2/6 relics before Collect. Check two traces, full reveal then Collect and Skip then Collect, same rank steps/150 gold; a Skip alone commits nothing. Verify no Redraw for fresh profile or Skip on summary and the 12 pt chest line covers neither Collect nor HUD nor rider. HUD gold and kills must be captured or identified outside art as illustrative.
+
+== UI85-2 | iPad | draw again | follows UI53-2 m1 | pictures 1
+PASS_IN: ['UI53-2 m1 clean caption and widget-placement crop only', 'UI21-2 m1 clean card/tool facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build a fresh Borderland Keep level 1 hand at 00:11, Level 2, 100/100 HP, Greatsword rank 1 on the Destrier with Steel stage 1, and no loan. Show Longbow New, Greatsword 1→2 and Whetstone New; show Reroll/Banish/Hold 1 and Skip with no number. Set the keyed teaching copy exactly; the tools line reads `Reroll, Banish and Hold use charges. Skip is free.` (key `run.teach.first_card_tools`).
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Count 1/6 carried weapon slots and 0/6 relic slots, three legal unpicked offers, three charged tools with 1 each, Skip unnumbered. Tick exact `Reroll, Banish and Hold use charges. Skip is free.` Test Skip leaves charges unchanged and closes a legal hand; all captions clear of the card/tool, rider and HUD masks.
+
+== UI85-2 | iPad | draw again | follows UI53-2 m2 | pictures 1
+PASS_IN: ['UI53-2 m2 clean caption and widget-placement crop only', 'UI22-2 m5 clean chest summary and Collect facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build the legal 02:06 first chest from Screen 15: Greatsword, Longbow and Fireball carried rank 2, Whetstone and Barding rank 1. Preview those three weapons at rank 3 plus 150 baseline gold before Collect, without any rank or gold committed. Keep the keyed chest lesson during both reveal and summary.
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Count 3/6 weapons and 2/6 relics before Collect. Check two traces, full reveal then Collect and Skip then Collect, same rank steps/150 gold; a Skip alone commits nothing. Verify no Redraw for fresh profile or Skip on summary and the 12 pt chest line covers neither Collect nor HUD nor rider. HUD gold and kills must be captured or identified outside art as illustrative.
+
+== UI85-3 | upright phone | draw again | follows UI53-3 m1 | pictures 1
+PASS_IN: ['UI53-3 m1 clean caption and widget-placement crop only', 'UI21-3 m1 clean card/tool facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build a fresh Borderland Keep level 1 hand at 00:11, Level 2, 100/100 HP, Greatsword rank 1 on the Destrier with Steel stage 1, and no loan. Show Longbow New, Greatsword 1→2 and Whetstone New; show Reroll/Banish/Hold 1 and Skip with no number. Set the keyed teaching copy exactly; the tools line reads `Reroll, Banish and Hold use charges. Skip is free.` (key `run.teach.first_card_tools`).
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Count 1/6 carried weapon slots and 0/6 relic slots, three legal unpicked offers, three charged tools with 1 each, Skip unnumbered. Tick exact `Reroll, Banish and Hold use charges. Skip is free.` Test Skip leaves charges unchanged and closes a legal hand; all captions clear of the card/tool, rider and HUD masks.
+
+== UI85-3 | upright phone | draw again | follows UI53-3 m2 | pictures 1
+PASS_IN: ['UI53-3 m2 clean caption and widget-placement crop only', 'UI22-3 m5 clean chest summary and Collect facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build the legal 02:06 first chest from Screen 15: Greatsword, Longbow and Fireball carried rank 2, Whetstone and Barding rank 1. Preview those three weapons at rank 3 plus 150 baseline gold before Collect, without any rank or gold committed. Keep the keyed chest lesson during both reveal and summary.
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Count 3/6 weapons and 2/6 relics before Collect. Check two traces, full reveal then Collect and Skip then Collect, same rank steps/150 gold; a Skip alone commits nothing. Verify no Redraw for fresh profile or Skip on summary and the 12 pt chest line covers neither Collect nor HUD nor rider. HUD gold and kills must be captured or identified outside art as illustrative.
+
+== UI85-4 | sideways phone | draw again | follows UI53-4 m1 | pictures 1
+PASS_IN: ['UI53-4 m1 clean caption and widget-placement crop only', 'UI21-4 m1 clean card/tool facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build a fresh Borderland Keep level 1 hand at 00:11, Level 2, 100/100 HP, Greatsword rank 1 on the Destrier with Steel stage 1, and no loan. Show Longbow New, Greatsword 1→2 and Whetstone New; show Reroll/Banish/Hold 1 and Skip with no number. Set the keyed teaching copy exactly; the tools line reads `Reroll, Banish and Hold use charges. Skip is free.` (key `run.teach.first_card_tools`).
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Count 1/6 carried weapon slots and 0/6 relic slots, three legal unpicked offers, three charged tools with 1 each, Skip unnumbered. Tick exact `Reroll, Banish and Hold use charges. Skip is free.` Test Skip leaves charges unchanged and closes a legal hand; all captions clear of the card/tool, rider and HUD masks.
+
+== UI85-4 | sideways phone | draw again | follows UI53-4 m2 | pictures 1
+PASS_IN: ['UI53-4 m2 clean caption and widget-placement crop only', 'UI22-4 m5 clean chest summary and Collect facings only, no run data', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Build the legal 02:06 first chest from Screen 15: Greatsword, Longbow and Fireball carried rank 2, Whetstone and Barding rank 1. Preview those three weapons at rank 3 plus 150 baseline gold before Collect, without any rank or gold committed. Keep the keyed chest lesson during both reveal and summary.
+KEEP: Keep early Keep play-view scale, 6+6 slot positions, chest/card kit and non-blocking caption; no late HUD or advanced mutations. Keep UI53 m3 out of this send-back.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Count 3/6 weapons and 2/6 relics before Collect. Check two traces, full reveal then Collect and Skip then Collect, same rank steps/150 gold; a Skip alone commits nothing. Verify no Redraw for fresh profile or Skip on summary and the 12 pt chest line covers neither Collect nor HUD nor rider. HUD gold and kills must be captured or identified outside art as illustrative.
+
+== UI86-1 | computer | by code | follows UI54-1 m1 | pictures 0
+PASS_IN: ['UI54-1 m1 clean land-floor, rider and single ribbon zone crop', 'AT21-1 m3 broken amber root circle crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a 0.90 L broken amber circle; neutral mark, no damage colour. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la2; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Fit a 0.90 L circle from the ruler; replay confirms slowing without HP loss.
+
+== UI86-1 | computer | edit | follows UI54-1 m2 | pictures 1
+PASS_IN: ['UI54-1 m2 clean land-floor, rider and single ribbon zone crop', 'AT21-3 m3 and AT21-4 m3, separate marked bile rim crops', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show two distinct live 1.00 L bile pools from separate legal carrier deposits in a level 4 wave; no overlap, with an open route. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la3; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count exactly two distinct damaging rim masks, each 1.00 L across; prove two valid sources in replay, cap one at levels 1 to 3 and never use a neutral splash as pool two.
+
+== UI86-1 | computer | by code | follows UI54-1 m3 | pictures 0
+PASS_IN: ['UI54-1 m3 clean land-floor, rider and single ribbon zone crop', 'AT22-1 m3 broken tan bracket crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the oversized tan bracket with a 1.50×0.45 L version aligned crosswise to the carrier's attack; no danger red. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la4; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Measure outer dimensions in mark-local axes using the play-view ruler (±1 px rounding), and replay the 0.70 s warn/2.00 s non-damaging solid.
+
+== UI86-1 | computer | by code | follows UI54-1 m4 | pictures 0
+PASS_IN: ['UI54-1 m4 clean land-floor, rider and single ribbon zone crop', 'AT22-4 m3 three Bolt warning lines only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep its three shard rays and make the ribbon straight, not slanted. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la5; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count three rays from one origin; compare ±35° around the centre bearing with the plan; caption has zero overlap with marks.
+
+== UI86-1 | computer | by code | follows UI54-1 m5 | pictures 0
+PASS_IN: ['UI54-1 m5 clean land-floor, rider and single ribbon zone crop', 'AT23-1 m1-m2 fixed Cinder ring crops only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a fixed open ring and embers at an actual fallen carrier. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la6; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check ring centred at corpse, radius 0.70 L, telegraph 0.85 s and Graze pulse 0.12 s from runtime; no second pool or drifting ring.
+
+== UI86-1 | computer | edit | follows UI54-1 m6 | pictures 1
+PASS_IN: ['UI54-1 m6 clean land-floor, rider and single ribbon zone crop', 'AT23-4 m1-m3 individual copy, physical step and lane crops; EN30-2 Gloam Hound body cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: For the main frame, put the real Gloam Hound on the copy's old footing with a shadow, copy gone, and draw its full Cut-in tell from its new feet. Compare with the two earlier crops in order by code, not extra paintings. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la7; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check three timed frames: copy without mark/shadow, physical step with moving real shadow and no mark, then copy absent and lane starts at real feet. Step 0.22 s; 1.50×0.52 L lane and full 0.72 s warning.
+
+== UI86-1 | computer | by code | follows UI54-1 m7 | pictures 0
+PASS_IN: ['UI54-1 m7 clean land-floor, rider and single ribbon zone crop', 'AT24-1 m1 neutral ivory file-bracket crop; EN36-1 Marble Acolyte cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show only the Marble Acolyte's single open file and neutral ivory bracket, no Choir Cantor. Use the kept EN36-1 Acolyte; EN36-4 is the separate edit. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la8; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the computer (1920 by 1080): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144 px on phones, 96 px on iPad; a picture drawn at another size scales from the width of its own shape), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 80.0 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count up to three Acolytes in a single file at 0.80 L spacing with independent shadows, bracket centered on the floor axis for the 0.40 s arrival grace. No active lane or crimson mark in this open-file beat.
+
+== UI86-1 | computer | by code | follows UI54-1 label | pictures 0
+PASS_IN: ['the seven moments of UI54-1 as Round 6 leaves them']
+CHANGE: Label. By code, print `Layout fixture: values not modelled` under the tile. The HUD values and the crowd in the seven frames are the Borderland Keep sample the frame was drawn over; they are a fixture for the layout, not a record of a ride in lands 2 to 8.
+KEEP: Every moment as its own entry leaves it.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`.
+
+== UI86-2 | iPad | by code | follows UI54-2 m1 | pictures 0
+PASS_IN: ['UI54-2 m1 clean land-floor, rider and single ribbon zone crop', 'AT21-1 m3 broken amber root circle crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a 0.90 L broken amber circle; neutral mark, no damage colour. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la2; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Fit a 0.90 L circle from the ruler; replay confirms slowing without HP loss.
+
+== UI86-2 | iPad | edit | follows UI54-2 m2 | pictures 1
+PASS_IN: ['UI54-2 m2 clean land-floor, rider and single ribbon zone crop', 'AT21-3 m3 and AT21-4 m3, separate marked bile rim crops', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show two distinct live 1.00 L bile pools from separate legal carrier deposits in a level 4 wave; no overlap, with an open route. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la3; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count exactly two distinct damaging rim masks, each 1.00 L across; prove two valid sources in replay, cap one at levels 1 to 3 and never use a neutral splash as pool two.
+
+== UI86-2 | iPad | by code | follows UI54-2 m3 | pictures 0
+PASS_IN: ['UI54-2 m3 clean land-floor, rider and single ribbon zone crop', 'AT22-1 m3 broken tan bracket crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the oversized tan bracket with a 1.50×0.45 L version aligned crosswise to the carrier's attack; no danger red. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la4; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Measure outer dimensions in mark-local axes using the play-view ruler (±1 px rounding), and replay the 0.70 s warn/2.00 s non-damaging solid.
+
+== UI86-2 | iPad | by code | follows UI54-2 m4 | pictures 0
+PASS_IN: ['UI54-2 m4 clean land-floor, rider and single ribbon zone crop', 'AT22-4 m3 three Bolt warning lines only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep its three shard rays and make the ribbon straight, not slanted. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la5; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count three rays from one origin; compare ±35° around the centre bearing with the plan; caption has zero overlap with marks.
+
+== UI86-2 | iPad | by code | follows UI54-2 m5 | pictures 0
+PASS_IN: ['UI54-2 m5 clean land-floor, rider and single ribbon zone crop', 'AT23-1 m1-m2 fixed Cinder ring crops only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a fixed open ring and embers at an actual fallen carrier. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la6; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check ring centred at corpse, radius 0.70 L, telegraph 0.85 s and Graze pulse 0.12 s from runtime; no second pool or drifting ring.
+
+== UI86-2 | iPad | edit | follows UI54-2 m6 | pictures 1
+PASS_IN: ['UI54-2 m6 clean land-floor, rider and single ribbon zone crop', 'AT23-4 m1-m3 individual copy, physical step and lane crops; EN30-2 Gloam Hound body cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: For the main frame, put the real Gloam Hound on the copy's old footing with a shadow, copy gone, and draw its full Cut-in tell from its new feet. Compare with the two earlier crops in order by code, not extra paintings. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la7; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check three timed frames: copy without mark/shadow, physical step with moving real shadow and no mark, then copy absent and lane starts at real feet. Step 0.22 s; 1.50×0.52 L lane and full 0.72 s warning.
+
+== UI86-2 | iPad | by code | follows UI54-2 m7 | pictures 0
+PASS_IN: ['UI54-2 m7 clean land-floor, rider and single ribbon zone crop', 'AT24-1 m1 neutral ivory file-bracket crop; EN36-1 Marble Acolyte cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show only the Marble Acolyte's single open file and neutral ivory bracket, no Choir Cantor. Use the kept EN36-1 Acolyte; EN36-4 is the separate edit. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la8; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count up to three Acolytes in a single file at 0.80 L spacing with independent shadows, bracket centered on the floor axis for the 0.40 s arrival grace. No active lane or crimson mark in this open-file beat.
+
+== UI86-2 | iPad | by code | follows UI54-2 label | pictures 0
+PASS_IN: ['the seven moments of UI54-2 as Round 6 leaves them']
+CHANGE: Label. By code, print `Layout fixture: values not modelled` under the tile. The HUD values and the crowd in the seven frames are the Borderland Keep sample the frame was drawn over; they are a fixture for the layout, not a record of a ride in lands 2 to 8.
+KEEP: Every moment as its own entry leaves it.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`.
+
+== UI86-3 | upright phone | draw again | follows UI54-3 m1 | pictures 1
+PASS_IN: ['UI54-3 m1 clean land-floor, rider and single ribbon zone crop', 'AT21-1 m3 broken amber root circle crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a 0.90 L broken amber circle; neutral mark, no damage colour. Rebuild at true portrait width with the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la2; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Fit a 0.90 L circle from the ruler; replay confirms slowing without HP loss.
+
+== UI86-3 | upright phone | edit | follows UI54-3 m2 | pictures 1
+PASS_IN: ['UI54-3 m2 clean land-floor, rider and single ribbon zone crop', 'AT21-3 m3 and AT21-4 m3, separate marked bile rim crops', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show two distinct live 1.00 L bile pools from separate legal carrier deposits in a level 4 wave; no overlap, with an open route. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la3; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count exactly two distinct damaging rim masks, each 1.00 L across; prove two valid sources in replay, cap one at levels 1 to 3 and never use a neutral splash as pool two.
+
+== UI86-3 | upright phone | by code | follows UI54-3 m3 | pictures 0
+PASS_IN: ['UI54-3 m3 clean land-floor, rider and single ribbon zone crop', 'AT22-1 m3 broken tan bracket crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the oversized tan bracket with a 1.50×0.45 L version aligned crosswise to the carrier's attack; no danger red. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la4; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Measure outer dimensions in mark-local axes using the play-view ruler (±1 px rounding), and replay the 0.70 s warn/2.00 s non-damaging solid.
+
+== UI86-3 | upright phone | by code | follows UI54-3 m4 | pictures 0
+PASS_IN: ['UI54-3 m4 clean land-floor, rider and single ribbon zone crop', 'AT22-4 m3 three Bolt warning lines only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep its three shard rays and make the ribbon straight, not slanted. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la5; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count three rays from one origin; compare ±35° around the centre bearing with the plan; caption has zero overlap with marks.
+
+== UI86-3 | upright phone | by code | follows UI54-3 m5 | pictures 0
+PASS_IN: ['UI54-3 m5 clean land-floor, rider and single ribbon zone crop', 'AT23-1 m1-m2 fixed Cinder ring crops only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a fixed open ring and embers at an actual fallen carrier. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la6; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check ring centred at corpse, radius 0.70 L, telegraph 0.85 s and Graze pulse 0.12 s from runtime; no second pool or drifting ring.
+
+== UI86-3 | upright phone | draw again | follows UI54-3 m6 | pictures 1
+PASS_IN: ['UI54-3 m6 clean land-floor, rider and single ribbon zone crop', 'AT23-4 m1-m3 individual copy, physical step and lane crops; EN30-2 Gloam Hound body cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: For the main frame, put the real Gloam Hound on the copy's old footing with a shadow, copy gone, and draw its full Cut-in tell from its new feet. Compare with the two earlier crops in order by code, not extra paintings. Rebuild at true portrait width with the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la7; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check three timed frames: copy without mark/shadow, physical step with moving real shadow and no mark, then copy absent and lane starts at real feet. Step 0.22 s; 1.50×0.52 L lane and full 0.72 s warning.
+
+== UI86-3 | upright phone | draw again | follows UI54-3 m7 | pictures 1
+PASS_IN: ['UI54-3 m7 clean land-floor, rider and single ribbon zone crop', 'AT24-1 m1 neutral ivory file-bracket crop; EN36-1 Marble Acolyte cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show only the Marble Acolyte's single open file and neutral ivory bracket, no Choir Cantor. Use the kept EN36-1 Acolyte; EN36-4 is the separate edit. Rebuild at true portrait width with the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la8; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the upright phone (1179 by 2556), so its width over height is 0.461 within 0.005, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 1179 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count up to three Acolytes in a single file at 0.80 L spacing with independent shadows, bracket centered on the floor axis for the 0.40 s arrival grace. No active lane or crimson mark in this open-file beat.
+
+== UI86-3 | upright phone | by code | follows UI54-3 label | pictures 0
+PASS_IN: ['the seven moments of UI54-3 as Round 6 leaves them']
+CHANGE: Label. By code, print `Layout fixture: values not modelled` under the tile. The HUD values and the crowd in the seven frames are the Borderland Keep sample the frame was drawn over; they are a fixture for the layout, not a record of a ride in lands 2 to 8.
+KEEP: Every moment as its own entry leaves it.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 m1 | pictures 0
+PASS_IN: ['UI54-4 m1 clean land-floor, rider and single ribbon zone crop', 'AT21-1 m3 broken amber root circle crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a 0.90 L broken amber circle; neutral mark, no damage colour. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la2; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Fit a 0.90 L circle from the ruler; replay confirms slowing without HP loss.
+
+== UI86-4 | sideways phone | edit | follows UI54-4 m2 | pictures 1
+PASS_IN: ['UI54-4 m2 clean land-floor, rider and single ribbon zone crop', 'AT21-3 m3 and AT21-4 m3, separate marked bile rim crops', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show two distinct live 1.00 L bile pools from separate legal carrier deposits in a level 4 wave; no overlap, with an open route. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la3; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count exactly two distinct damaging rim masks, each 1.00 L across; prove two valid sources in replay, cap one at levels 1 to 3 and never use a neutral splash as pool two.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 m3 | pictures 0
+PASS_IN: ['UI54-4 m3 clean land-floor, rider and single ribbon zone crop', 'AT22-1 m3 broken tan bracket crop', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Replace the oversized tan bracket with a 1.50×0.45 L version aligned crosswise to the carrier's attack; no danger red. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la4; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Measure outer dimensions in mark-local axes using the play-view ruler (±1 px rounding), and replay the 0.70 s warn/2.00 s non-damaging solid.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 m4 | pictures 0
+PASS_IN: ['UI54-4 m4 clean land-floor, rider and single ribbon zone crop', 'AT22-4 m3 three Bolt warning lines only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep its three shard rays and make the ribbon straight, not slanted. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la5; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count three rays from one origin; compare ±35° around the centre bearing with the plan; caption has zero overlap with marks.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 m5 | pictures 0
+PASS_IN: ['UI54-4 m5 clean land-floor, rider and single ribbon zone crop', 'AT23-1 m1-m2 fixed Cinder ring crops only', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Keep a fixed open ring and embers at an actual fallen carrier. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la6; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check ring centred at corpse, radius 0.70 L, telegraph 0.85 s and Graze pulse 0.12 s from runtime; no second pool or drifting ring.
+
+== UI86-4 | sideways phone | edit | follows UI54-4 m6 | pictures 1
+PASS_IN: ['UI54-4 m6 clean land-floor, rider and single ribbon zone crop', 'AT23-4 m1-m3 individual copy, physical step and lane crops; EN30-2 Gloam Hound body cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: For the main frame, put the real Gloam Hound on the copy's old footing with a shadow, copy gone, and draw its full Cut-in tell from its new feet. Compare with the two earlier crops in order by code, not extra paintings. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la7; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Check three timed frames: copy without mark/shadow, physical step with moving real shadow and no mark, then copy absent and lane starts at real feet. Step 0.22 s; 1.50×0.52 L lane and full 0.72 s warning.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 m7 | pictures 0
+PASS_IN: ['UI54-4 m7 clean land-floor, rider and single ribbon zone crop', 'AT24-1 m1 neutral ivory file-bracket crop; EN36-1 Marble Acolyte cut-out', 'UI17-1 clean dark iron and gold kit swatches, no labels']
+CHANGE: Show only the Marble Acolyte's single open file and neutral ivory bracket, no Choir Cantor. Use the kept EN36-1 Acolyte; EN36-4 is the separate edit. Use the common level iron ribbon with light text, gold trim and consistent padding. Use run.hud.land_rule_la8; do not reuse late HUD numbers as reached telemetry.
+KEEP: Keep ground/lighting, true-scale land identity, one top level seal, clear rider, safe route and all unobscured marks; keep danger colour reserved for harmful effects.
+TEST: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Compare all seven ribbon masks for matching padding/trim and all baselines at 0°; type ≥12 pt, x-centred in the Screen 19 zone, no rider, HUD, Pause or ground hazard overlap. In runtime ribbon lasts 4.5 s with steering still live. Count up to three Acolytes in a single file at 0.80 L spacing with independent shadows, bracket centered on the floor axis for the 0.40 s arrival grace. No active lane or crimson mark in this open-file beat.
+
+== UI86-4 | sideways phone | by code | follows UI54-4 label | pictures 0
+PASS_IN: ['the seven moments of UI54-4 as Round 6 leaves them']
+CHANGE: Label. By code, print `Layout fixture: values not modelled` under the tile. The HUD values and the crowd in the seven frames are the Borderland Keep sample the frame was drawn over; they are a fixture for the layout, not a record of a ride in lands 2 to 8.
+KEEP: Every moment as its own entry leaves it.
+TEST: By code: the label under the tile reads back `Layout fixture: values not modelled`.

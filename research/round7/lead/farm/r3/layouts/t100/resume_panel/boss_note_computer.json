@@ -1,0 +1,2506 @@
+{
+ "screen": "Resume Run panel, boss_note",
+ "screen_id": "resume_panel",
+ "shape": "computer",
+ "proposals": [
+  "On the wide shapes ABANDON is at the left and RESUME (gold) at the right, a centred pair under the details. Why: RULINGS-5 L6 puts the main action at the right of a row on every shape (Round 6 UI82-2 drew RESUME at the left).",
+  "The land's column is 295 pt wide here (P2C-81 (e)): its longest line on one line asks 365 (the longest land's name, Highdawn Terrace, in `name`), and the six cells leave it less, so a line breaks between two words; no word is cut. Its picture is 205 pt wide and 196.5 high (the library's named values resume_land_w 205 and resume_land_pic_min 186; the sideways figure is read off UI82-2_m1, the iPad's and the computer's are grown as the tile grows: no reference shows them).",
+  "The words Weapons and Relics over the two kinds use the Codex's keys (menu.codex.section_weapons, menu.codex.section_relics). Why: Round 6 drew the two words and the text file has no key of the Resume panel's own for them; the text tools builder is told."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1920 x 1080 px",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1920 x 1080 px",
+     "box": [
+      864.0,
+      48.0,
+      657.5,
+      76.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    938.0,
+    251.0,
+    908.0,
+    622.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    48.0,
+    48.0,
+    796.0,
+    98.5
+   ],
+   "style": "title",
+   "size": 82.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "Back",
+   "box": [
+    48.0,
+    48.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1541.5,
+    47.0,
+    243.5,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 46.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    1796.0,
+    48.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 38.0
+  },
+  {
+   "name": "Resume card",
+   "box": [
+    48.0,
+    166.5,
+    796.0,
+    476.5
+   ],
+   "role": "row",
+   "part": "panel.gold",
+   "children": [
+    {
+     "name": "tile Resume card picture, LA1",
+     "box": [
+      44.5,
+      33.5,
+      161.0,
+      154.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Resume card picture, LA1 picture",
+       "box": [
+        9.0,
+        9.0,
+        143.0,
+        136.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      250.0,
+      20.0,
+      526.0,
+      66.0
+     ],
+     "style": "ink_name",
+     "size": 55,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      250.0,
+      86.0,
+      526.0,
+      38.5
+     ],
+     "style": "ink_name",
+     "size": 32,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     }
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      250.0,
+      124.5,
+      526.0,
+      38.5
+     ],
+     "style": "ink_name",
+     "size": 32,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      250.0,
+      163.0,
+      526.0,
+      38.5
+     ],
+     "style": "ink_name",
+     "size": 32,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     }
+    },
+    {
+     "name": "Resume card build",
+     "box": [
+      20.0,
+      212.5,
+      756.0,
+      244.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Resume card build slot 1, Greatsword",
+       "box": [
+        1.0,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 1, Greatsword art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/greatsword.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 1, Greatsword rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 1, Greatsword rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 1, Greatsword rank pip 3",
+         "box": [
+          44.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 1, Greatsword rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 1, Greatsword rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 2, Spiked Flail",
+       "box": [
+        128.5,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 2, Spiked Flail art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/spiked_flail.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail rank pip 3",
+         "box": [
+          43.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 2, Spiked Flail rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 3, Fireball",
+       "box": [
+        256.0,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 3, Fireball art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/fireball.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 3, Fireball rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 3, Fireball rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 3, Fireball rank pip 3",
+         "box": [
+          44.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 3, Fireball rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 3, Fireball rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 4, Longbow",
+       "box": [
+        383.5,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 4, Longbow art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/longbow.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 4, Longbow rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 4, Longbow rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 4, Longbow rank pip 3",
+         "box": [
+          43.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 4, Longbow rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 4, Longbow rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 5, Frost Horn",
+       "box": [
+        511.0,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 5, Frost Horn art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/frost_horn.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn rank pip 3",
+         "box": [
+          44.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 5, Frost Horn rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 6, Thunder Bell",
+       "box": [
+        638.5,
+        0.0,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 6, Thunder Bell art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/thunder_bell.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell rank pip 3",
+         "box": [
+          43.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 6, Thunder Bell rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 7, Fletching",
+       "box": [
+        1.0,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 7, Fletching art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/relic_fletching.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 7, Fletching rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 7, Fletching rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 7, Fletching rank pip 3",
+         "box": [
+          44.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 7, Fletching rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 7, Fletching rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 8, Barding",
+       "box": [
+        128.5,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 8, Barding art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/relic_barding.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 8, Barding rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 8, Barding rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 8, Barding rank pip 3",
+         "box": [
+          43.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 8, Barding rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 8, Barding rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 9, Grimoire",
+       "box": [
+        256.0,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 9, Grimoire art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/relic_grimoire.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire rank pip 3",
+         "box": [
+          44.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 9, Grimoire rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 10, Whetstone",
+       "box": [
+        383.5,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "state": "filled",
+       "children": [
+        {
+         "name": "Resume card build slot 10, Whetstone art",
+         "box": [
+          9.5,
+          9.5,
+          97.5,
+          97.5
+         ],
+         "picture": "art/cache/relic_whetstone.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone rank pip 1",
+         "box": [
+          1.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone rank pip 2",
+         "box": [
+          22.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone rank pip 3",
+         "box": [
+          43.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone rank pip 4",
+         "box": [
+          65.0,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "Resume card build slot 10, Whetstone rank pip 5",
+         "box": [
+          86.5,
+          86.5,
+          29.0,
+          29.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Resume card build slot 11, empty",
+       "box": [
+        511.0,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "opacity": 0.35
+      },
+      {
+       "name": "Resume card build slot 12, empty",
+       "box": [
+        638.5,
+        127.5,
+        116.5,
+        116.5
+       ],
+       "part": "slot",
+       "opacity": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    48.0,
+    654.0,
+    796.0,
+    118.0
+   ],
+   "role": "secondary",
+   "part": "button.second2",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      16.0,
+      796.0,
+      54.0
+     ],
+     "style": "button_on_iron",
+     "size": 45.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 43.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      16.5,
+      70.0,
+      763.0,
+      31.5
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    48.0,
+    783.0,
+    796.0,
+    90.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 45.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 43.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    48.0,
+    902.0,
+    258.0,
+    96.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      258.0,
+      96.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 36.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 34.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      140.0,
+      -18.0,
+      107.0,
+      36.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    317.0,
+    902.0,
+    258.0,
+    96.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 36.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 45.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    586.0,
+    902.0,
+    258.0,
+    96.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 36.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 29.5,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "panel",
+   "box": [
+    0.0,
+    64.0,
+    1920.0,
+    996.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Close",
+     "box": [
+      1836.0,
+      28.0,
+      56.0,
+      56.0
+     ],
+     "role": "icon",
+     "part": "button.iconbox",
+     "icon": "icon.close",
+     "icon_h": 28.0
+    },
+    {
+     "name": "panel head crest",
+     "box": [
+      747.5,
+      -45.0,
+      425.0,
+      112.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "panel head crest sprig left",
+       "box": [
+        0.0,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest sprig right",
+       "box": [
+        249.5,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest seal",
+       "box": [
+        156.5,
+        0.0,
+        112.0,
+        112.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "panel head crest seal star",
+         "box": [
+          29.0,
+          28.0,
+          53.5,
+          56.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "panel head word",
+     "box": [
+      689.0,
+      69.0,
+      542.0,
+      82.0
+     ],
+     "style": "title",
+     "size": 82.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.resume.title"
+    },
+    {
+     "name": "panel head rule",
+     "box": [
+      762.5,
+      141.5,
+      395.0,
+      12.0
+     ],
+     "children": [
+      {
+       "name": "panel head rule left",
+       "box": [
+        0.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "panel head rule right",
+       "box": [
+        209.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "panel head rule diamond",
+       "box": [
+        191.5,
+        0.0,
+        12.0,
+        12.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "PROMPT CUTS 0; plates only 2"
+  },
+  {
+   "name": "boss note",
+   "box": [
+    28.0,
+    821.5,
+    1864.0,
+    89.0
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "boss note stud 1",
+     "box": [
+      8.0,
+      40.5,
+      8.5,
+      8.5
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "boss note stud 2",
+     "box": [
+      1847.0,
+      40.5,
+      8.5,
+      8.5
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "boss note lead",
+     "box": [
+      20.0,
+      8.5,
+      72.0,
+      72.0
+     ],
+     "icon": "icon.warning",
+     "icon_h": 72.0
+    },
+    {
+     "name": "boss note words",
+     "box": [
+      103.0,
+      0.0,
+      1741.0,
+      89.0
+     ],
+     "style": "small_bold",
+     "size": 30,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.boss_note"
+    }
+   ]
+  },
+  {
+   "name": "tile saved run picture, LA1",
+   "box": [
+    73.0,
+    228.5,
+    205.0,
+    196.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "saved run picture, LA1 picture",
+     "box": [
+      10.0,
+      10.0,
+      185.0,
+      176.5
+     ],
+     "picture": "art/cache/LA1.webp",
+     "fit": "cover"
+    }
+   ]
+  },
+  {
+   "name": "saved run line 1",
+   "box": [
+    28.0,
+    436.0,
+    295.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.resume.land",
+   "vars": {
+    "land": "Borderland Keep"
+   }
+  },
+  {
+   "name": "saved run line 2",
+   "box": [
+    28.0,
+    537.0,
+    295.0,
+    36.0
+   ],
+   "style": "small_bold",
+   "size": 30,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.resume.level",
+   "vars": {
+    "level": 4
+   }
+  },
+  {
+   "name": "saved run line 3",
+   "box": [
+    28.0,
+    573.0,
+    295.0,
+    36.0
+   ],
+   "style": "small_bold",
+   "size": 30,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.resume.clock",
+   "vars": {
+    "clock": "07:00"
+   }
+  },
+  {
+   "name": "weapons head rule",
+   "box": [
+    343.0,
+    253.5,
+    1549.0,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "weapons head",
+   "box": [
+    1017.5,
+    230.5,
+    200.0,
+    47.0
+   ],
+   "part": "section.pill",
+   "style": "heading",
+   "size": 32,
+   "scales": true,
+   "text_key": "menu.codex.section_weapons"
+  },
+  {
+   "name": "tile weapons tile 1, greatsword",
+   "box": [
+    413.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 1, greatsword picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 1 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 1 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 1 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 1 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 1 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 1",
+   "box": [
+    343.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "greatsword"
+  },
+  {
+   "name": "tile weapons tile 2, spiked_flail",
+   "box": [
+    673.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 2, spiked_flail picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/spiked_flail.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 2 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 2 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 2 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 2 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 2 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 2",
+   "box": [
+    603.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "spiked_flail"
+  },
+  {
+   "name": "tile weapons tile 3, fireball",
+   "box": [
+    933.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 3, fireball picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/fireball.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 3 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 3 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 3 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 3 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 3 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 3",
+   "box": [
+    863.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "fireball"
+  },
+  {
+   "name": "tile weapons tile 4, longbow",
+   "box": [
+    1193.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 4, longbow picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/longbow.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 4 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 4 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 4 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 4 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 4 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 4",
+   "box": [
+    1123.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "longbow"
+  },
+  {
+   "name": "tile weapons tile 5, frost_horn",
+   "box": [
+    1453.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 5, frost_horn picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/frost_horn.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 5 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 5 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 5 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 5 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 5 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 5",
+   "box": [
+    1383.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "frost_horn"
+  },
+  {
+   "name": "tile weapons tile 6, thunder_bell",
+   "box": [
+    1713.5,
+    293.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "weapons tile 6, thunder_bell picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/thunder_bell.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapons tile 6 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapons tile 6 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 6 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 6 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapons tile 6 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "weapons name 6",
+   "box": [
+    1643.0,
+    404.0,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "thunder_bell"
+  },
+  {
+   "name": "relics head rule",
+   "box": [
+    343.0,
+    550.0,
+    1549.0,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "relics head",
+   "box": [
+    1041.5,
+    527.0,
+    152.0,
+    47.0
+   ],
+   "part": "section.pill",
+   "style": "heading",
+   "size": 32,
+   "scales": true,
+   "text_key": "menu.codex.section_relics"
+  },
+  {
+   "name": "tile relics tile 1, relic_fletching",
+   "box": [
+    413.5,
+    589.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "relics tile 1, relic_fletching picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/relic_fletching.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relics tile 1 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 1 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 1 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 1 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 1 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "relics name 1",
+   "box": [
+    343.0,
+    700.5,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "relic_fletching"
+  },
+  {
+   "name": "tile relics tile 2, relic_barding",
+   "box": [
+    673.5,
+    589.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "relics tile 2, relic_barding picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/relic_barding.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relics tile 2 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 2 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 2 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 2 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 2 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "relics name 2",
+   "box": [
+    603.0,
+    700.5,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "relic_barding"
+  },
+  {
+   "name": "tile relics tile 3, relic_grimoire",
+   "box": [
+    933.5,
+    589.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "relics tile 3, relic_grimoire picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/relic_grimoire.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relics tile 3 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 3 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 3 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 3 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 3 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "relics name 3",
+   "box": [
+    863.0,
+    700.5,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "relic_grimoire"
+  },
+  {
+   "name": "tile relics tile 4, relic_whetstone",
+   "box": [
+    1193.5,
+    589.0,
+    108.0,
+    103.5
+   ],
+   "part": "well.art",
+   "children": [
+    {
+     "name": "relics tile 4, relic_whetstone picture",
+     "box": [
+      8.0,
+      8.0,
+      92.0,
+      87.5
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relics tile 4 rank pip 1",
+     "box": [
+      1.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relics tile 4 rank pip 2",
+     "box": [
+      20.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 4 rank pip 3",
+     "box": [
+      40.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 4 rank pip 4",
+     "box": [
+      60.5,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relics tile 4 rank pip 5",
+     "box": [
+      80.0,
+      75.5,
+      27.0,
+      27.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ]
+  },
+  {
+   "name": "relics name 4",
+   "box": [
+    1123.0,
+    700.5,
+    249.0,
+    101.0
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "valign": "top",
+   "lines": 2,
+   "name_id": "relic_whetstone"
+  },
+  {
+   "name": "relics slot 5, empty",
+   "box": [
+    1453.5,
+    587.0,
+    108.0,
+    108.0
+   ],
+   "part": "slot",
+   "opacity": 0.35
+  },
+  {
+   "name": "relics slot 6, empty",
+   "box": [
+    1713.5,
+    587.0,
+    108.0,
+    108.0
+   ],
+   "part": "slot",
+   "opacity": 0.35
+  },
+  {
+   "name": "ABANDON",
+   "box": [
+    506.5,
+    930.5,
+    448.0,
+    102.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 51.0,
+   "scales": false,
+   "text_key": "menu.resume.abandon"
+  },
+  {
+   "name": "RESUME",
+   "box": [
+    965.5,
+    930.5,
+    448.0,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 56.0,
+   "scales": false,
+   "text_key": "menu.resume.resume"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (rule FX): no checked save holds a boss checkpoint. The land, the level and the build are Save A's; the saved clock is 07:00, the second boss's warning on Level 4 (P2C-111 (e))."
+ ]
+}

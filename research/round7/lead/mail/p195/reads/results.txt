@@ -1,0 +1,14 @@
+From /root/results_layout_writer, received Wed Dec 2, 2026, 2:16 AM MST (word for word)
+
+round 3 read (results, LR499), 2:16 AM MT, clock read. All 165 pictures opened, three sizes, four shapes; 128 window feet zoomed. Full list, thinned nowhere: `dk_decisions/round7/results_layout_writer/R3-READ.md`.
+
+Ugly first, mine: `out/victory/victory_achievement_lines_sideways_phone.webp`, top of the right column: the feet of `Fireball`, `18,059`, `31 DPS` showed under the window's top. Drawn at offset 177, note says 184: my `settle()` and the library's tail counted the content 317 for 290. My count missed it (it read the module's place, not the layout's). Cured: `victory.py` 7774131db4811561231df3498832223d; 24, 24, 24 PASS, 3 layouts moved, one look drawn 2:13 AM, clean. MEASURED by me.
+
+Your word:
+1. Rows cut through their letters at a resting foot (stand by (aa)): computer `victory_weapon_revealed` 125%, 150%; `defeat_standard` computer 150%; iPad Defeat 125%, 150%; 14 more in the file. PROPOSAL: whole rows where the rows can grow to them. Not built.
+2. Stacked row cut between name and figure at a foot: one part there too?
+3. iPad Defeat 125%: rows stack and scroll (round 2: six whole rows); the library's gold block went 253 to 301.
+4. Sideways 150% `defeat_weapon_revealed`: the notice alone at rest.
+5. `defeat_lord_ring` sideways: the 5.5 pt strip reads as a line, not a row.
+
+Prompt, safety window, FALLEN's head: nothing wrong seen.

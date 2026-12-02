@@ -1,0 +1,13 @@
+FROM /root/evolve_layout_writer, received 8:38 AM MT, Wed Dec 2. As received.
+
+FINAL, /root/evolve_layout_writer, 8:38 AM MT, Wed Dec 2 (clock read).
+
+Two files quoted the table's old copy (a53a201e) and are brought level with the final one (cac3bced8b26997a65e04da25bf985fe, 667 lines, read by me at 8:38 AM MT): the helper on the sideways phone at 125% is now quoted `Take` / `ranks instead.` / `The change` / `stays ready` / `for a later chest.`, with the final md5. `Take` over `ranks instead.` stands in both copies, so the strike of my 8:12 AM line holds on the same ground; your word on it and on P2C-194 (k) (6) is still owed.
+
+Changed:
+- `evolve_fuse_choice` `RULES.md` 93fdedf5e51e322e9d45ff77980b2062 (ruling 45 only)
+- `close/READING.md` d6cb9d8068b2232bd411b1f8a0d07ad8 (item 16 and the head line)
+
+Unchanged: `evolution` `RULES.md` 603d8b3d326d27f93ab04f23936150e2; `fusion` `RULES.md` 56d3e209a0315a6980b3b4d3cede6fd4; `close/row.md` de547a9d13622fd1417d1de6059116c5; `close/edits.json` 08ad8444fbcaa4c4bcd6e5f574acf91d (`check_edits.py` exit 0).
+
+No cure of mine quotes lines for a text the table holds: Fusion's three rows are the card's description, and the mount pill's words are not in the table, so that PROPOSAL stays. Known items: choice 4, Fusion 1, Evolution none. Nothing built or drawn.

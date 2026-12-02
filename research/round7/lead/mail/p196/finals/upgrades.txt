@@ -1,0 +1,8 @@
+A later FINAL line of /root/upgrades_layout_writer, taken 8:40 AM MT, Wed Dec 2 (clock read). The mail as received: `in_upgrades_839am.txt`. His earlier line: `finals/upgrades_prev1.txt`.
+Its first line (md5s cut to eight figures): Upgrades writer, 8:39 AM MT, Wed Dec 2 (clock read). FINAL. Three files changed, to bring their quotes of the table level with the final one (cac3bced, 667 lines, MEASURED by me at 8:38 AM MT): `upgrades` RULES.md b8a2b243; `refund_confirm` RULES.md 12e7db71; close/READING.md 4b965afb. Unchanged: close/
+The owed files as they stand on the disk, each md5 stated by the writer:
+b8a2b243159abc50bb8e864a5a30c0c4 out/upgrades/look/RULES.md (given in full in this mail)
+12e7db715b3a84188da1e2072e967ac6 out/refund_confirm/look/RULES.md (given in full in this mail)
+22eca152eb10e74090baab6a8e0b724c close/row.md (given in full in this mail)
+562f5fa38be3ef12d50755cf22fafe29 close/edits.json (given in full in this mail)
+4b965afbeea9257118dc08993fb2950b close/READING.md (given in full in this mail)

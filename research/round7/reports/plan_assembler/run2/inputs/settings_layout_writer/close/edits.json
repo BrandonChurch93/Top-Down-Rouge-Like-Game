@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LR508-01",
+  "ruling": "Part 2, menus_a.md, settings 9, as changed by P2C-88 (c)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "`Touch stick sensitivity`, `Remap keys`, `Mouse control`",
+  "new": "`Touch stick sensitivity`, `REMAP KEYS` (a `second` iron button, the last of Controls, shown only with a keyboard; LR508), `Mouse control`",
+  "note": "Line 522, the table under `### Copy for new screens and states`, row `Settings, Danger Marks and Controls`. The word of `menu.settings.key_bindings.label` is in capitals (P2C-88 (c)) and the control is a button, not a tapped row (`settings 9`). The other names of the row are not touched."
+ },
+ {
+  "id": "LR508-02",
+  "ruling": "P2C-88 (c); P2C-107 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "`Save status`, `Export save code`, `Import save code`, `Delete save`. Also provide `Credits` via",
+  "new": "`Save status`, `EXPORT SAVE CODE`, `IMPORT SAVE CODE`, `DELETE SAVE`. Also provide `CREDITS` (the four are iron buttons with their words in capitals, LR508) via",
+  "note": "Line 523, the same table, row `Settings, Gameplay and Save`. The words of `menu.settings.export`, `menu.settings.import`, `menu.settings.delete` and `menu.settings.credits` (P2C-88 (c)), which P2C-107 (a) names as built on Settings. `Save status` is a fact row and keeps its case."
+ },
+ {
+  "id": "LR508-03",
+  "ruling": "P2C-88 (c); P2C-107 (b)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "show `Import save code` and `Delete save` visibly disabled (`Export save code` and `Credits` remain active)",
+  "new": "show `IMPORT SAVE CODE` and `DELETE SAVE` visibly disabled (`EXPORT SAVE CODE` and `CREDITS` remain active; the words in capitals, LR508)",
+  "note": "Line 476, `## Brief for the painter`, row `Title, Settings and save states`. Only the four buttons' words change. The rest of the cell, the account of what the painter shows, is not touched."
+ }
+]

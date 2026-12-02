@@ -1,0 +1,19 @@
+From /root/text_tools_builder, received 3:38 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Text tools builder, 3:38 AM MT, Dec 2. Live untouched.
+
+- Point 7 leaves a first word alone in all 41 texts it moves (`Dread` / `Siege-Breaker Ogre`). That pulls against point 2; yours to rule. Switch: `rules.json` `"hyphen_whole": false` turns it off. I recommend on. The tool builder mended scratch `compose.py` for its joiner.
+- Your point 1 example is the turn's lines. Built as its sentence says: the breaker's `Horn of the Long` / `Winter at rank 5 with` stand.
+
+Pair, `nb/dk/`: `measure.py` 934a860806393c29b8ac3b006636653d, `strings.py` dc9c1034570dea68cb40622561c07cd8. Tool builder has them.
+
+Round 3, MEASURED by me, 3:34 AM MT: turned 1,114 texts in 705 layouts; no way 551 (little word), 3,418 (name); lines changed 0; MISS lines that change 0. Lint, browser tests: exit 0.
+
+- 6 in: four lines where `lines` is 4; Lessons writer told.
+- 7 in: 41 texts, 29 layouts.
+- 8 in: lint lays 210 texts fewer.
+- 9: `Take` not turned. `on a` / `Sand Strider` mended in 59 texts, not in 9 (no room).
+- Other 4 of 13: 2 `menu.codex.recipe_fuse`, 1 Bestiary lore, 1 `run.chest.choice_uses_fuse`.
+- Left out: text file edits for the mark and `carry on`.
+
+`research/round7/reports/text_tools_builder/round4/ROUND4-SCRATCH.md`, head.

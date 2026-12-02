@@ -1,0 +1,69 @@
+# P2C-181, Dec 1, 4:28 PM MT (first row LR491: whole, new part (23)). Named by the lead's mail of 4:34 PM MT.
+# Each sentence it changes is changed where it stands; the ruling whole stands in (23).
+# (a): the struck hour, in (2), under P2C-175 (a).
+@@REPLACE RULING
+P2C-147 (i), at 11:37 AM MT as this ruling gives its hour
+P2C-147 (i), at 12:57 PM MT, asked the reference chat for the same three under other names (`icon.stat.revive`, `icon.stat.reroll`, `icon.stat.redraw`), and the lead's mail of 2:59 PM MT asked again; the hour is the one of P2C-147's own head, and the hour this ruling first gave was struck by P2C-181 (a) (see (23)).
+# (c) and (e): what has landed, in (15); and the place for what is still to come.
+@@APPEND RULING
+MEASURED by the lead at 3:30 PM MT on Dec 1 (P2C-178 (f))
+They landed after that hour: see the next line.
+@@AFTER RULING
+MEASURED by the lead at 3:30 PM MT on Dec 1 (P2C-178 (f))
+Landings 12 and 13 are landed (P2C-181 (c) and (e), in (23)): landing 12 brings eight emblems, the six element marks, `slot.hud` and the mouse lit and unlit; landing 13 the Dread bar's frame take 3, `plate.boss_name` take 2, `flourish.rule` take 2, `ribbon.card` take 2, `toggle.track.off` take 2, the keeper emblem take 2 and the parchment panel's corner ornament at 216 by 162 px; the lead's clone moved to landing 13 at 4:18:40 PM MT and stands at 22e6f41f since that minute (his mail to the reference chat of 4:33 PM MT); the parts data is revision 14: 170 rows, 0 passed, 17 fault, 153 not judged (STATED by the reference chat).
+Not in the files this row is written from, and to come: the minute of the kit load 2 (`research/round7/lead/integrate3/KIT-LOAD-2.md`), with what loaded and what stays a stand-in; and the reference chat's final kit report with its reports landing, asked by the lead at 4:33 PM MT with the landing's commit id in its first line.
+# (e): the nine entries, in (16).
+@@AFTER RULING
+The nine of (a) get parts when they land; none is waited for.
+All nine entries of P2C-131 (a) are landed since landings 12 and 13 (P2C-181 (e), in (23)); they come into the screens by the kit load 2, at a minute the lead names.
+# (i): take 6, in (16).
+@@APPEND RULING
+`frame_t6` loads as a take and is drawn by nothing: by the lead's answer
+Take 6 is on main since landing 9 as `references/kit/parts/redraw/card.frame.evolved.frame_t6.webp`, beside take 5 (P2C-181 (i), STATED by the reference chat).
+# (c): the ornament, in (17) at P2C-147 (o).
+@@APPEND RULING
+P2C-147 (Dec 1, 12:57 PM MT, written whole in LR511)
+The larger ornament came with landing 13, 216 by 162 px at its old path (P2C-181 (c)).
+# (b), (c): the asks, in (21).
+@@APPEND RULING
+Ask 1 is withdrawn (P2C-175 (d)
+It had begun before the withdrawal reached the reference chat and is stopped: three cuts of 36 px on the long side are kept as takes on its disk and do not land, no call was spent, and the layouts keep the three 48 px files (P2C-181 (b), in (23)).
+@@APPEND RULING
+Ask 2. The parchment panel's corner ornament, larger
+Ask 2 is met: the ornament is cut again from the same raw at 216 by 162 px and stands at its old path since landing 13 (P2C-181 (c), in (23)).
+@@APPEND RULING
+Ask 2 and Ask 3 stand as mailed
+Ask 1 was begun, and the reference chat's Mail 15 of 3:50 PM MT answered; see (23) (b) and (24).
+# (23): P2C-181 whole.
+@@NEWPART RULING
+(23) Corrections and the kit's state after landings 12 and 13 (P2C-181, Dec 1, 4:28 PM MT; its head also names row LR511, the map LR505 and LR514 besides, and this row writes it whole).
+(a) A wrong hour of the lead's, struck: P2C-175 (a) says `P2C-147 (i), at 11:37 AM MT`.
+P2C-147 was laid at 12:57 PM MT (its head).
+The sentence reads: P2C-147 (i), at 12:57 PM MT, asked the reference chat for the same three under other names.
+Nothing else of P2C-175 changes.
+(b) Ask 1 of the lead's mail of 2:59 PM MT (three icons under `icon.stat.*`) was begun before his withdrawal reached the reference chat, and is stopped (STATED by it): the cutter had cut the three from the raws of landing 3 at 36 px on the long side; they are kept as takes on its disk and do not land; no call was spent.
+The layouts keep the three 48 px files of P2C-175 (c).
+No blind reader has named the three at the size a layout draws them; the lead's look at eight times their size stands as what it is.
+(c) Ask 2 is met: the parchment panel's corner ornament is cut again from the same raw at 216 by 162 px and stands at its old path since landing 13 (MEASURED by the lead in the clone: 216 by 162).
+The clone moved to landing 13 at 4:18:40 PM MT; every picture drawn since holds the larger file in the same box.
+(d) Ask 3 is in and ruled: P2C-179.
+(e) All nine entries of P2C-131 (a) are landed (landing 12: eight emblems, six element marks, `slot.hud`, the mouse lit and unlit; landing 13: the Dread bar's frame take 3, `plate.boss_name` take 2, `flourish.rule` take 2, `ribbon.card` take 2, `toggle.track.off` take 2, the keeper emblem take 2).
+The parts data is revision 14: 170 rows, 0 passed, 17 fault, 153 not judged (STATED by the reference chat).
+They come into the screens by the kit load 2 (`research/round7/lead/integrate3/KIT-LOAD-2.md`), at a minute the lead names.
+(f) The join reading JR19 of the four long pieces (STATED by the reference chat): the Dread bar's frame, the flourish rule and the ribbon read `does not show` by three seats; the name plate by two seats, and by three without its set-aside.
+`ribbon.card` keeps the cutter's own status, fault (`T4: greater than 3.0 dE in actual LONG run.`).
+Seen by the lead on the piece at its own pixels on both grounds: no step in its long run.
+It is drawn (KIT-LOAD-2); the lead's look at the composed card on the iPad and the computer decides whether the iron badge returns.
+(g) Seen by the lead on the 24 pictures: each emblem and each mark is told from every other by its shape, not by its colour alone; the off toggle is a dark pill with a thin gold rim beside the bright gold on piece, apart by lightness and by the knob's side; the Dread bar's frame has a pointed cap with a large boss at each end and six studs on each rail, so its caps are laid fixed and its studs are not stretched (asked of the tool builder).
+(h) `icon.achievement.unscathed` carries a red heart on a steel shield, as its model in the painted Codex does.
+G21 withdrew the heart vial as the healing pickup because a thing the knight rides to must not wear the danger colour in the field; an emblem on a Codex row is no pickup and stands in no field, and a heart is already this kit's sign for health (the Revive's winged heart, P2C-175 (b)).
+It stays.
+It is on Brandon's list of kit pieces with the other emblems, his to turn.
+(i) `card.frame.evolved` take 6 is on main since landing 9 as `references/kit/parts/redraw/card.frame.evolved.frame_t6.webp`, beside take 5 (STATED by the reference chat).
+P2C-178 stands: take 5 is drawn, take 6 is held, and both go on Brandon's list.
+(j) A prompt as it was sent is a record.
+The quote pass of P2C-174 and P2C-176 does not change the words of a sent prompt or of a sent mail, wherever the plan keeps one.
+@@WHY
+For (23) as a whole, read whole by the lead: the reference chat's Mail 15 of 3:50 PM MT and its Mail 18 of 4:17 PM MT; opened by him on a dark and on a parchment ground: the 24 landed pictures; and read by him: `RULINGS-G2.md` line 1914 and `RULINGS-3.md` G21.
+@@REFUSE
+at 11:37 AM MT as this ruling gives its hour

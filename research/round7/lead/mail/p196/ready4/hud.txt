@@ -1,0 +1,6 @@
+ready for round 4. HUD writer, 5:04 AM MT, Dec 2. All MEASURED, counted without render at 5:04 AM MT.
+`dk/hud.py` 07dd23a6a263f718ff87218ea592490c, `screens/hud.py` cc4887c3663e7513f06a8ec58c1a854c; with `screens/boss_bar.py` 1655c3c94c9d1fcf6459f2e02b0b507f.
+100%, 125%, 150%: 58 PASS, 0 MISS each. Lint PASS. No note of `FOOT ROSE`, `LABEL ROSE`, `LABEL AT FOOT`, `STUD AIR`. No window, no `place()` of mine.
+One READY slot: `hud._slot` equals `w.ready_frame` on 144 slots; the Level up's 70 frames in its layouts of 5:03 AM equal it, all on whole points.
+Against stamp 23B: 30 layouts a size move (90), sideways phone and iPad, rank marks and art only. The boss's Dread floor is the kit's piece.
+Nothing needs your word.

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "LR498-01",
+  "ruling": "LR498",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 12: Pause (`UI11-1`)\n",
+  "new": "## Screen 12: Pause (`UI11-1`)\n\nRead with LR498 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/pause/`, with the rules in words in `research/round7/compose/look/pause/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR498 says otherwise.\n",
+  "note": "Pointer line (CLOSE-TASK A3, kind 1). v0 line 707. Folder: pause."
+ },
+ {
+  "id": "LR498-02",
+  "ruling": "LR498",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 22 (New): Leave prompt (`LR59`) and Restart confirm\n",
+  "new": "## Screen 22 (New): Leave prompt (`LR59`) and Restart confirm\n\nRead with LR498 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/leave_prompt/`, `research/round7/compose/layouts/end_run_confirm/` and `research/round7/compose/layouts/restart_confirm/`, with the rules in words in `research/round7/compose/look/leave_prompt/RULES.md`, `research/round7/compose/look/end_run_confirm/RULES.md` and `research/round7/compose/look/restart_confirm/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR498 says otherwise.\n",
+  "note": "Pointer line (CLOSE-TASK A3, kind 1). v0 line 1049. Folders: leave_prompt, end_run_confirm, restart_confirm. The End the run confirm and the kept line have no heading of their own; they are described inside this section."
+ },
+ {
+  "id": "LR498-03",
+  "ruling": "LR498",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 24 (New): Controller lost interruption\n",
+  "new": "## Screen 24 (New): Controller lost interruption\n\nRead with LR498 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/controller_lost/`, with the rules in words in `research/round7/compose/look/controller_lost/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR498 says otherwise.\n",
+  "note": "Pointer line (CLOSE-TASK A3, kind 1). v0 line 1107. Folder: controller_lost."
+ },
+ {
+  "id": "LR498-04",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "(`Save and leave` vs `End the run`, `LR59`, Screen 22)",
+  "new": "(`SAVE AND LEAVE` vs `END THE RUN`, `LR59`, Screen 22; capitals by LR498)",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 730. Case only."
+ },
+ {
+  "id": "LR498-05",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "offering `Save and leave` or `End the run` plus `Cancel`, Screen 22)",
+  "new": "offering `SAVE AND LEAVE` or `END THE RUN` plus `CANCEL`, Screen 22; capitals by LR498)",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 732. Case only."
+ },
+ {
+  "id": "LR498-06",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "opening the `LR59` `Save and leave` / `End the run` prompt (Screen 22).",
+  "new": "opening the `LR59` `SAVE AND LEAVE` / `END THE RUN` prompt (Screen 22; capitals by LR498).",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 745. Case only."
+ },
+ {
+  "id": "LR498-07",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "routing to the new `LR59` `Save and leave` / `End the run` prompt in Screen 22)",
+  "new": "routing to the new `LR59` `SAVE AND LEAVE` / `END THE RUN` prompt in Screen 22, capitals by LR498)",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 749. Case only."
+ },
+ {
+  "id": "LR498-08",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Offers two clear exit paths plus `Cancel`: (1) **Save and leave** (gold primary)",
+  "new": "Offers two clear exit paths plus `CANCEL` (the three buttons' words are in capitals, LR498): (1) **Save and leave** (gold primary)",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1055. Case only. The bold names of the three paths stay as they are."
+ },
+ {
+  "id": "LR498-09",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with `Cancel` (gold default) and `Restart` (muted warning).",
+  "new": "with `CANCEL` (gold default) and `RESTART` (muted warning), both in capitals (LR498).",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1056. Case only."
+ },
+ {
+  "id": "LR498-10",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Option 1 `Save and leave` (`run.pause.leave_save_btn`)",
+  "new": "Option 1 `SAVE AND LEAVE` (`run.pause.leave_save_btn`; the buttons' words are in capitals, LR498)",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1060. Case only."
+ },
+ {
+  "id": "LR498-11",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Option 2 `End the run` (`run.pause.leave_end_btn`) with",
+  "new": "Option 2 `END THE RUN` (`run.pause.leave_end_btn`) with",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1060. Case only."
+ },
+ {
+  "id": "LR498-12",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "and `Cancel` (`run.pause.leave_cancel`). Pressing `End the run` opens its own confirmation",
+  "new": "and `CANCEL` (`run.pause.leave_cancel`). Pressing `END THE RUN` opens its own confirmation",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1060. Case only."
+ },
+ {
+  "id": "LR498-13",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "and buttons `End the run` (`run.pause.leave_end_btn`) and `Cancel` (`run.pause.leave_cancel`), with focus on `Cancel` as it opens.",
+  "new": "and buttons `END THE RUN` (`run.pause.leave_end_btn`) and `CANCEL` (`run.pause.leave_cancel`), with focus on `CANCEL` as it opens.",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1060. Case only. The End the run confirm."
+ },
+ {
+  "id": "LR498-14",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "buttons `Restart` (`run.pause.restart_btn`) and `Cancel` (`run.pause.leave_cancel`). After restart:",
+  "new": "buttons `RESTART` (`run.pause.restart_btn`) and `CANCEL` (`run.pause.leave_cancel`), in capitals (LR498). After restart:",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1061. Case only."
+ },
+ {
+  "id": "LR498-15",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "triggers `Save and leave`, `End the run` (opens final confirm before ending the run), `Restart`, or `Cancel`.",
+  "new": "triggers `SAVE AND LEAVE`, `END THE RUN` (opens final confirm before ending the run), `RESTART`, or `CANCEL` (capitals by LR498).",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1065. Case only."
+ },
+ {
+  "id": "LR498-16",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "a prompt draws no Back arrow, LR242) triggers `Cancel`:",
+  "new": "a prompt draws no Back arrow, LR242) triggers `CANCEL`:",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1066. Case only."
+ },
+ {
+  "id": "LR498-17",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with stacked option cards (`Save and leave`, `End the run`) and `Cancel` below.",
+  "new": "with stacked option cards (`SAVE AND LEAVE`, `END THE RUN`) and `CANCEL` below.",
+  "note": "A button's word (kind 2): the words of the Leave prompt's and the confirms' buttons are in capitals. v0 line 1072. Case only. Where the cards and the button stand is the composed layouts' (the pointer line, LR498-02)."
+ },
+ {
+  "id": "LR498-18",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "with `LEAVE` opening the new `Save and leave` / `End the run` prompt (`LR59`). | Redraw |",
+  "new": "with `LEAVE` opening the new `SAVE AND LEAVE` / `END THE RUN` prompt (`LR59`; capitals by LR498). | Redraw |",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Redraw list). v0 line 24. Case only."
+ },
+ {
+  "id": "LR498-19",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Leave prompt offering `Save and leave` (keeps saved run",
+  "new": "Leave prompt offering `SAVE AND LEAVE` (the buttons' words in capitals, LR498; keeps saved run",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Redraw list). v0 line 26. Case only."
+ },
+ {
+  "id": "LR498-20",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "or `End the run` (requires separate confirmation",
+  "new": "or `END THE RUN` (requires separate confirmation",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Redraw list). v0 line 26. Case only."
+ },
+ {
+  "id": "LR498-21",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "defeat floor) plus `Cancel` (Back cancels)",
+  "new": "defeat floor) plus `CANCEL` (Back cancels)",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Redraw list). v0 line 26. Case only."
+ },
+ {
+  "id": "LR498-22",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "offering `Save and leave` (`Your run is kept. Resume it from the menu.`; if saving",
+  "new": "offering `SAVE AND LEAVE` (`Your run is kept. Resume it from the menu.`; if saving",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Shared visual kit). v0 line 84. Case only."
+ },
+ {
+  "id": "LR498-23",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "or `End the run` (`You keep {amount} gold. No survival or clear bonuses.`, ",
+  "new": "or `END THE RUN` (`You keep {amount} gold. No survival or clear bonuses.`, ",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Shared visual kit). v0 line 84. Case only."
+ },
+ {
+  "id": "LR498-24",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "G6) plus `Cancel`. Every screen obeys",
+  "new": "G6) plus `CANCEL` (the three in capitals, LR498). Every screen obeys",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Shared visual kit). v0 line 84. Case only."
+ },
+ {
+  "id": "LR498-25",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "routing `LEAVE` to the new `Save and leave` / `End the run` prompt (`LR59`), Back-to-res",
+  "new": "routing `LEAVE` to the new `SAVE AND LEAVE` / `END THE RUN` prompt (`LR59`; capitals by LR498), Back-to-res",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Summary verdict table). v0 line 1200. Case only."
+ },
+ {
+  "id": "LR498-26",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "| Leave prompt (`Save and leave` / `End the run`, `LR59`) and Restart confirm (Screen 22) |",
+  "new": "| Leave prompt (`SAVE AND LEAVE` / `END THE RUN`, `LR59`; capitals by LR498) and Restart confirm (Screen 22) |",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Device-shape coverage). v0 line 1225. Case only."
+ },
+ {
+  "id": "LR498-27",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "(a) `LEAVE THE RUN?` offering `Save and leave` (`Your run is kept. Resume it from the menu.`), `End the run` (`You keep 468 gold.",
+  "new": "(a) `LEAVE THE RUN?` offering `SAVE AND LEAVE` (`Your run is kept. Resume it from the menu.`), `END THE RUN` (`You keep 468 gold.",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Painter redraw briefs). v0 line 1299. Case only."
+ },
+ {
+  "id": "LR498-28",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "the same line, `End the run` and `Cancel`, with focus on `Cancel`), and `Cancel`; and (b)",
+  "new": "the same line, `END THE RUN` and `CANCEL`, with focus on `CANCEL`), and `CANCEL`; and (b)",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Painter redraw briefs). v0 line 1299. Case only."
+ },
+ {
+  "id": "LR498-29",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Restart`, and `Cancel`.",
+  "new": "`RESTART`, and `CANCEL` (the buttons' words in capitals, LR498).",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Painter redraw briefs). v0 line 1299. Case only."
+ },
+ {
+  "id": "LR498-30",
+  "ruling": "P2C-88 (a) and (c) (LR512)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Leave prompt (`Save and leave` or `End the run` + `Cancel`). |",
+  "new": "Leave prompt (`SAVE AND LEAVE` or `END THE RUN` + `CANCEL`; capitals by LR498). |",
+  "note": "A button's word (kind 2), in a table or list outside the screens' sections (Decision records, DR-13). v0 line 1414. Case only."
+ }
+]

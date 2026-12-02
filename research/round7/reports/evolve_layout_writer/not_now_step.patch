@@ -1,0 +1,30 @@
+--- /tmp/evolve_layout_writer/evolve_fuse_choice_pre_s10.py	2026-12-01 17:29:02.890636021 +0000
++++ screens/evolve_fuse_choice.py	2026-12-01 17:29:17.670636021 +0000
+@@ -937,9 +937,25 @@
+ 
+ 
+ # ------------------------------------------------------------------ Not now
++def _not_now_step(S):
++    """The step of `second`'s ladder NOT NOW's word takes on this shape, one for the three Text sizes (P2C-88 (f)).
++    SHARED S10 has `second` at 52 / 28, 52 / 28, 68 / 30, 90 / 45: the iPad and the computer take that full word
++    (MEASURED 10:27 AM MT, Dec 1, over the 54 legal cards: no cell of the two shapes changes by it). On the sideways
++    phone the plate stands on the rail (P2C-5), so the word takes the largest step whose plate the rail holds. On the
++    upright phone the word keeps the ladder's least step: F. MEASURED 10:28 AM MT, Dec 1: at the next step up the
++    plate is 150 pt and none of the 90 legal pairs holds at 150% Text size, where NOT NOW shares its row with the
++    helper's three lines."""
++    if S.name == 'upright_phone': return -1
++    if S.rail_w:
++        n = len(w.button_sizes(S, 'second', None))
++        return next((i for i in range(n) if w.button_w(S, K('run.chest.not_now'), 'second', i=i) <= S.rail_w), -1)
++    return 0
++
++
+ def _not_now_w(S):
+-    """Not now is `second`, as wide as its word asks between the plate's rivets (G2R-13 point 16)."""
+-    return max(S.main_min_w, w.button_w(S, K('run.chest.not_now'), 'second'))
++    """NOT NOW is `second`, as wide as its word asks between the plate's rivets (G2R-13 point 16) at the step
++    _not_now_step() names."""
++    return max(S.main_min_w, w.button_w(S, K('run.chest.not_now'), 'second', i=_not_now_step(S)))
+ 
+ 
+ def _helper(S): return ln(K('run.chest.not_now_helper'), 'small', 'dark', 'dim', 2)

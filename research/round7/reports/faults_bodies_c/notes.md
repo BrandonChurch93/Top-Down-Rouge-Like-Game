@@ -62,3 +62,6 @@ With it, for any "add one part, repaint nothing" job: do it by code. Keep the ol
 - `sheet1.jpg`, `sheet2.jpg`, `sheet3.jpg`: Round 5 | take 1 | take 2, each with a 130 px copy. Row LB10-2 shows LB2-2, the wrong Round 5 tile.
 - `r5/`: Round 5 clean originals from git (5 MB).
 Run the scripts from `/home/user/workspace/tdr_r6`.
+
+## Follow-up, Nov 30
+The fix was built and proved: see `veteran_v2.md` and `veteran_check_v2.py` in this folder.

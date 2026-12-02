@@ -1,0 +1,10 @@
+rows 72 boss 48 giant 24 sound items in all lines 545 distinct items (exact text) 538
+lines with names in code marks 36 lines with plain items 36
+LA1 cards 9 boss 6 giant 3 sound items 90
+LA2 cards 9 boss 6 giant 3 sound items 48
+LA3 cards 9 boss 6 giant 3 sound items 50
+LA4 cards 9 boss 6 giant 3 sound items 85
+LA5 cards 9 boss 6 giant 3 sound items 48
+LA6 cards 9 boss 6 giant 3 sound items 46
+LA7 cards 9 boss 6 giant 3 sound items 90
+LA8 cards 9 boss 6 giant 3 sound items 88

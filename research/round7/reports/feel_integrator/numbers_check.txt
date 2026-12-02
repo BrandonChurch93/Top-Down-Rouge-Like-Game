@@ -1,0 +1,174 @@
+F01 [LR333 point 4] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING.md 16; g23/RULING.md 29-30; g23/RULING.md 49
+   in old (2): 0.30 s, 0.08 s
+   in the ruling (3): 0.32, 0.15, 0.47 L
+   LEFTOVER (0): none
+F02 [LR467 (2)] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-MARKS-WHO.md 19-33
+   in old (1): 1
+   in the ruling (0): none
+   LEFTOVER (0): none
+F03 [LR333 point 1] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING.md 27
+   in old (0): none
+   in the ruling (2): 0.32 L, 0.36 L
+   LEFTOVER (0): none
+F04 [LR333 point 3; LR333 point 4] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING.md 12; g23/RULING.md 29-30; g23/RULING.md 49-50
+   in old (1): 0.36 L
+   in the ruling (9): 0.47 L, 0.32, 0.15, 45.3 px, 96.4 px, 0.15 L, 14.5 px, 12 px, 0.125 L
+   LEFTOVER (0): none
+F05 [LR471 (10) point 5] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 194
+   in old (5): 0.15 L, 2, 0.36, 0.15, 1.02 L
+   in the ruling (1): 1.16 L
+   LEFTOVER (0): none
+F06 [LR333 point 7; LR474 (8)] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING.md 33; g23/RULING-PART8.md 62-93; g23/RULING-MARKS-WHO.md 63
+   in old (0): none
+   in the ruling (23): 0.38 L, 1.0, 0.5, 0.22, 0.11 L, 0.18, 0.09 L, 0.45, 0.02 L, 0.031 L, 3 px, 96.4 px, 2 px, 0.021 L, 0.062 L, 0.45 L, 0.60, 0.04 L, 0.50 L, 0.14 L, 0, 0.10 s, 0.40
+   LEFTOVER (0): none
+F07 [LR471 (10) point 6] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 195
+   in old (3): 2, 0.36 L, 0.15 L
+   in the ruling (2): 2.10 L, 3.12 L
+   LEFTOVER (0): none
+F08 [LR471 (10) point 7] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 196
+   in old (1): 1.20 L
+   in the ruling (2): 2.1 L, 3.12 L
+   LEFTOVER (0): none
+F09 [LR471 (10) point 10] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 199
+   in old (0): none
+   in the ruling (1): 0.50 L
+   LEFTOVER (0): none
+F10 [LR471 (9) point 5] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 182; g23/RULING-WIDTHS.md 199
+   in old (1): 40-degree
+   in the ruling (1): 3.07 L
+   LEFTOVER (0): none
+F11 [LR471 (10) point 8] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING-WIDTHS.md 197
+   in old (0): none
+   in the ruling (1): 1.16 L
+   LEFTOVER (0): none
+F12 [LR333 point 3; LR333 point 7; LR474 (8)] game-plan/BALANCE-feel.md
+   ruling text read: g23/RULING.md 29; g23/RULING.md 33; g23/RULING-PART8.md 75-87
+   in old (1): 0.36
+   in the ruling (12): 0.47, 0.38, 1.0, 0.5, 0.45, 0.02, 0.031, 2 px, 0.062 L, 0.021, 0.60, 0.04
+   LEFTOVER (0): none
+C01 [LR333 point 4] game-plan/model/check_feel.py
+   ruling text read: g23/RULING.md 30
+   in old (1): 0.15
+   in the ruling (3): 0.125, 0.125 L, 12 px
+   LEFTOVER (0): none
+C02 [LR471 (10) point 9] game-plan/model/check_feel.py
+   ruling text read: g23/RULING-WIDTHS.md 198
+   in old (0): none
+   in the ruling (1): 2.10
+   LEFTOVER (0): none
+C03 [LR333 point 4] game-plan/model/check_feel.py
+   ruling text read: g23/RULING.md 30
+   in old (0): none
+   in the ruling (0): none
+   LEFTOVER (0): none
+C04 [LR471 (10) point 9] game-plan/model/check_feel.py
+   ruling text read: g23/RULING-WIDTHS.md 198
+   in old (2): 2, 0.51
+   in the ruling (1): 2.10
+   LEFTOVER (0): none
+B01 [LR467 (2)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-MARKS-WHO.md 19-33
+   in old (4): 80%, 85%, 86%, 88%
+   in the ruling (0): none
+   LEFTOVER (0): none
+B02 [LR467 (2)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-MARKS-WHO.md 19-33
+   in old (1): 85%
+   in the ruling (0): none
+   LEFTOVER (0): none
+B03 [LR467 (2); LR467 (3)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-MARKS-WHO.md 19-33
+   in old (1): 0.0030
+   in the ruling (0): none
+   LEFTOVER (0): none
+B04 [LR471 (5)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 97-121; g23/RULING-WIDTHS.md 288
+   in old (1): 0.35
+   in the ruling (2): 2.5, 0
+   LEFTOVER (0): none
+B05 [LR471 (2)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 20-33; g23/RULING-WIDTHS.md 285
+   in old (0): none
+   in the ruling (0): none
+   LEFTOVER (0): none
+B06 [LR471 (7) point 3] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 156; g23/RULING-WIDTHS.md 290
+   in old (1): 120
+   in the ruling (2): 1.2, 6.0 L
+   LEFTOVER (0): none
+B07 [LR458; LR471 (10)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-D.md 30-34; g23/RULING-WIDTHS.md 186-192; g23/RULING-WIDTHS.md 283-284; g23/RULING-WIDTHS.md 295
+   in old (0): none
+   in the ruling (4): 2.1, 1.63, 1.16, 0.47 L
+   LEFTOVER (0): none
+B08 [LR471 (4)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 59-77; g23/RULING-WIDTHS.md 286-287; g23/RULING-WIDTHS.md 295
+   in old (2): 120, 12
+   in the ruling (5): 2.1, 2, 2.5, 2.1 L, 2.5 L
+   LEFTOVER (0): none
+B09 [LR471 (14) point 4] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 139-184; g23/RULING-WIDTHS.md 279-295
+   in old (0): none
+   in the ruling (1): 2.1 L
+   LEFTOVER (1): 194
+B10 [LR471 (5)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 97-111
+   in old (0): none
+   in the ruling (0): none
+   LEFTOVER (0): none
+B11 [LR471 (7) point 1] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 143-148; g23/RULING-WIDTHS.md 289
+   in old (2): 2, 1.6 s
+   in the ruling (1): 23
+   LEFTOVER (0): none
+B12 [LR471 (8) point 3] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 167; g23/RULING-WIDTHS.md 291
+   in old (2): 3, 1.4 L
+   in the ruling (1): 2.9 L
+   LEFTOVER (0): none
+B13 [LR471 (8) point 4] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 168; g23/RULING-WIDTHS.md 292
+   in old (2): 5, 1.8
+   in the ruling (1): 3.5 L
+   LEFTOVER (0): none
+B14 [LR471 (9) point 1] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 174-176; g23/RULING-WIDTHS.md 295
+   in old (1): 7
+   in the ruling (1): 2.1 L
+   LEFTOVER (0): none
+B15 [LR471 (9) point 4] game-plan/BALANCE.md
+   ruling text read: g23/RULING-WIDTHS.md 181; g23/RULING-WIDTHS.md 293
+   in old (2): 8, 3.0 L
+   in the ruling (1): 0.75 L
+   LEFTOVER (0): none
+B16 [LR467 (3)] game-plan/BALANCE.md
+   ruling text read: g23/RULING-MARKS-WHO.md 33
+   in old (0): none
+   in the ruling (0): none
+   LEFTOVER (0): none
+W01 [LR474 (8) point 7] game-plan/BALANCE-weapons.md
+   ruling text read: g23/RULING-PART8.md 86
+   in old (1): 0.40
+   in the ruling (0): none
+   LEFTOVER (0): none
+W02 [LR474 (8) point 7] game-plan/BALANCE-weapons.md
+   ruling text read: g23/RULING-PART8.md 86
+   in old (1): 0.40
+   in the ruling (0): none
+   LEFTOVER (0): none
+
+34 edits, 121 different numbers in their new text.
+LEFTOVERS: 1 (each has a line in READING.md)
+   B09: 194

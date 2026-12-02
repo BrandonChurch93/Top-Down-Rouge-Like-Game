@@ -1,0 +1,58 @@
+[
+ {
+  "id": "LR494-01",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 5: Chest opening as five moments (`UI13-1`)\n",
+  "new": "## Screen 5: Chest opening as five moments (`UI13-1`)\n\nRead with LR494 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/chest/`, with the rules in words in `research/round7/compose/look/chest/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR494 says otherwise.\n",
+  "note": "The pointer line under Screen 5. The chest's one folder, `chest`, covers it: the reveal and the summaries (`chest_lands`, `chest_open`, `chest_burst`, `chest_lock_in`, the summaries, `chest_overflow`, `chest_focus_collect`)."
+ },
+ {
+  "id": "LR494-02",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 6: Chest peak, one item (`UI13-2`)\n",
+  "new": "## Screen 6: Chest peak, one item (`UI13-2`)\n\nRead with LR494 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/chest/`, with the rules in words in `research/round7/compose/look/chest/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR494 says otherwise.\n",
+  "note": "The pointer line under Screen 6. The chest's one folder, `chest`, covers it: `chest_peak_one`."
+ },
+ {
+  "id": "LR494-03",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 7: Chest peak, three items (`UI13-3`)\n",
+  "new": "## Screen 7: Chest peak, three items (`UI13-3`)\n\nRead with LR494 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/chest/`, with the rules in words in `research/round7/compose/look/chest/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR494 says otherwise.\n",
+  "note": "The pointer line under Screen 7. The chest's one folder, `chest`, covers it: `chest_peak_three`."
+ },
+ {
+  "id": "LR494-04",
+  "ruling": "ENDGAME.md point 2; CLOSE-TASK.md A3 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 8: Chest peak, five items (`UI13-4`)\n",
+  "new": "## Screen 8: Chest peak, five items (`UI13-4`)\n\nRead with LR494 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/chest/`, with the rules in words in `research/round7/compose/look/chest/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR494 says otherwise.\n",
+  "note": "The pointer line under Screen 8. The chest's one folder, `chest`, covers it: `chest_peak_five` and `chest_war_chest`."
+ },
+ {
+  "id": "LR494-05",
+  "ruling": "P2C-88 (c); P2C-101 (e)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Skip`, `Redraw (1)`, and `Collect` come from `game-plan/GAME-PLAN-text.md`",
+  "new": "`Skip`, `Redraw (1)`, and `COLLECT` (the button's word is in capitals, key `run.chest.collect`; a sentence that names the button writes `Collect`; LR494) come from `game-plan/GAME-PLAN-text.md`",
+  "note": "The button's word. The other places of this section name the button in a sentence and keep `Collect` (P2C-101 (e)); the Inventory's row is the account of the painted picture and stays."
+ },
+ {
+  "id": "LR494-06",
+  "ruling": "P2C-21 (f); P2C-35 (c)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "`Nothing to redraw in this chest` (`run.chest.redraw_dim_none`) under it (rule DR, LR355);",
+  "new": "`Nothing to redraw in this chest` (`run.chest.redraw_dim_none`) under it (rule DR, LR355); on the sideways phone either reason line stands at Redraw's left in the foot row, and over Redraw where the summary takes the rail (LR494);",
+  "note": "Where the reason line of a dimmed Redraw stands on the sideways phone. Under it stays true on the upright phone, the iPad and the computer."
+ },
+ {
+  "id": "LR494-07",
+  "ruling": "P2C-21 (a); P2C-60 (e); P2C-10",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "Each extra is told once, where it arises: an overflow by its item, in the place of that item's rank line (`run.chest.overflow`); a war chest by one line under the number, `War chest: +{amount}` (`run.chest.war_gold`). A plain chest shows the number alone (LR356).",
+  "new": "Each extra is told once: an overflow by one line on a note plate under the last row of cards, for every position that had no rank to give, the amount their sum (`run.chest.overflow`), and such a position draws no card (LR494); a war chest by one line on a dark pill just over the gold block, `War chest: +{amount}` (`run.chest.war_gold`) (LR494). A plain chest shows the number alone (LR356).",
+  "note": "Where the overflow and the war chest's line are told. The sentence is LR356's; the rulings name R23, not LR356, and the row's Point names LR356 as changed (the sheet's item 34, taken by P2C-143 (c); READING.md (b) 8)."
+ }
+]

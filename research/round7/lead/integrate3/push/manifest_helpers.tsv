@@ -1,0 +1,117 @@
+helper	txt_n	txt_MB	pic_n	pic_MB	other_n	other_MB	tracked_n	big_n	big_MB	other_exts
+ads_and_purchases_researcher	4	0.2	0	0.0	0	0.0	0	0	0.0	
+apple_store_researcher	209	4.4	24	1.4	0	0.0	0	0	0.0	
+assembler_asks_clerk	2	0.2	0	0.0	0	0.0	0	0	0.0	
+board_rows_writer	24	0.4	0	0.0	0	0.0	0	0	0.0	
+boss_kit_integrator	8	0.1	0	0.0	0	0.0	0	0	0.0	
+boss_layout_writer	4	0.1	0	0.0	0	0.0	0	0	0.0	
+chest_layout_writer	4	0.1	0	0.0	0	0.0	0	0	0.0	
+codex_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+competitor_buttons_measurer	17	0.5	154	144.3	0	0.0	67	0	0.0	
+compose_tool	28	0.3	48	43.8	2	2.6	0	0	0.0	.ttf:2
+danger_inherit_judge	3	0.0	40	15.4	0	0.0	3	0	0.0	
+edit_checker_elites	4	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_feel_lords_systems	5	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_land_cards	6	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_menu_screens	4	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_record_text	6	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_regulars_bosses	4	0.0	0	0.0	0	0.0	0	0	0.0	
+edit_checker_run_screens	5	0.0	0	0.0	0	0.0	0	0	0.0	
+elites_integrator	8	0.5	0	0.0	0	0.0	0	0	0.0	
+ending_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+evolve_layout_writer	11	0.1	0	0.0	0	0.0	0	0	0.0	
+faults_bodies_a	6	0.1	15	2.6	0	0.0	7	0	0.0	
+faults_bodies_b	3	0.0	14	6.1	0	0.0	3	0	0.0	
+faults_bodies_c	14	0.2	31	11.6	0	0.0	14	0	0.0	
+faults_plates	3	0.0	1	1.0	0	0.0	3	0	0.0	
+faults_screens_a	4	0.0	14	7.8	0	0.0	3	0	0.0	
+faults_screens_b	4	0.1	15	12.0	0	0.0	3	0	0.0	
+faults_strips_a	10	0.3	11	7.5	0	0.0	6	0	0.0	
+faults_strips_b	8	0.1	10	6.0	0	0.0	8	0	0.0	
+feel_integrator	9	0.2	0	0.0	0	0.0	0	0	0.0	
+floor_join_judge	5	0.0	25	11.5	0	0.0	5	0	0.0	
+g23_ladder_packet	1	0.0	8	12.6	0	0.0	0	0	0.0	
+g23_ladder_reader_a	1	0.0	0	0.0	0	0.0	0	0	0.0	
+g23_ladder_reader_b	1	0.0	0	0.0	0	0.0	0	0	0.0	
+g23_ladder_reader_c	1	0.0	0	0.0	0	0.0	0	0	0.0	
+g23_ladder_sheet_builder	101	1.1	100	148.4	0	0.0	50	0	0.0	
+g23_reader_a	1	0.0	0	0.0	0	0.0	1	0	0.0	
+g23_reader_b	1	0.0	0	0.0	0	0.0	0	0	0.0	
+g23_reader_c	1	0.0	0	0.0	0	0.0	1	0	0.0	
+gap_recheck	22	0.5	0	0.0	0	0.0	0	0	0.0	
+google_play_researcher	167	4.8	2	0.8	0	0.0	0	0	0.0	
+ground_view_judge	9	0.0	14	5.9	0	0.0	9	0	0.0	
+hit_area_practice_reader	1	0.0	0	0.0	0	0.0	1	0	0.0	
+hud_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+kept_controls_judge	5	0.0	13	5.1	0	0.0	4	0	0.0	
+kit_against_references_comparer	59	0.4	131	31.2	0	0.0	0	0	0.0	
+kit_parts_lister	16	1.4	0	0.0	0	0.0	0	0	0.0	
+kit_switch_runner	7	0.3	0	0.0	0	0.0	0	0	0.0	
+land_cards_integrator_a	8	0.1	0	0.0	0	0.0	0	0	0.0	
+land_cards_integrator_b	8	0.2	0	0.0	0	0.0	0	0	0.0	
+land_view_layout_writer	5	0.1	4	6.4	0	0.0	0	0	0.0	
+layout_library_builder	28	1.7	9	2.9	0	0.0	0	0	0.0	
+lessons_layout_writer	4	0.0	0	0.0	0	0.0	0	0	0.0	
+level_up_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+loadout_layout_writer	5	0.1	0	0.0	0	0.0	0	0	0.0	
+look_diff_collator	152	7.3	0	0.0	1	9.6	0	1	9.6	.tar:1
+look_measurer_computer	9	0.2	230	46.0	0	0.0	0	0	0.0	
+look_measurer_upright_menus	18	0.3	118	23.8	0	0.0	0	0	0.0	
+look_measurer_upright_run	12	0.1	174	35.1	0	0.0	0	0	0.0	
+look_measurer_wide_phone_ipad	55	0.5	427	27.2	0	0.0	0	0	0.0	
+lords_integrator	9	0.1	0	0.0	0	0.0	0	0	0.0	
+mark_edge_judge	4	0.0	2	1.2	0	0.0	4	0	0.0	
+mark_settings_integrator	14	0.2	0	0.0	0	0.0	0	0	0.0	
+marks_kit_rows_writer	51	0.8	0	0.0	0	0.0	0	0	0.0	
+menu_practice_reader	201	6.4	94	18.2	11	0.1	1	0	0.0	.plain:11
+menu_rows_writer	25	0.7	0	0.0	0	0.0	0	0	0.0	
+menu_screens_integrator	17	0.3	0	0.0	0	0.0	0	0	0.0	
+overlap_practice_reader	1	0.0	0	0.0	0	0.0	1	0	0.0	
+packs_layout_writer	23	0.1	4	0.7	0	0.0	0	0	0.0	
+part8_rows_writer	73	1.8	0	0.0	22	0.6	0	0	0.0	.step:22
+pause_layout_writer	3	0.1	0	0.0	0	0.0	0	0	0.0	
+plan_assembler	273	22.6	0	0.0	0	0.0	0	0	0.0	
+plan_gaps_reader_a	3	0.0	0	0.0	0	0.0	3	0	0.0	
+plan_gaps_reader_b	2	0.0	0	0.0	0	0.0	2	0	0.0	
+plan_record_integrator	16	0.4	0	0.0	0	0.0	0	0	0.0	
+regulars_integrator	8	0.2	0	0.0	0	0.0	0	0	0.0	
+results_layout_writer	5	0.1	0	0.0	0	0.0	0	0	0.0	
+rights_and_name_researcher	7	0.1	0	0.0	0	0.0	0	0	0.0	
+ruling_drafter	71	0.9	0	0.0	185	8.5	0	0	0.0	.bak19:7 .bak23:3 .bak34:3 .bak12:7 .bak14:7 .bak33:7 .bak40:2 .bak13:6 .bak6:7 .bak3:3 .bak15:3 .bak17:7 .bak5:5 .bak41:7 .bak37:2 .bak16:5 .bak11:2 .bak26:7 .bak35:7 .bak21:4 .bak32:6 .bak24:3 .bak20:3 .bak36:4 .bak7:2 .bak39:3 .bak8:3 .bak4:6 .bak27:2 .bak28:2 .bak30:3 .bak43:5 .bak25:5 .bak10:1 .bak9:6 .bak18:6 .bak31:7 .bak22:2 .bak2:4 .bak44:2 .bak38:3 .bak42:2 .bak29:3 .bak:1
+rulings_drafter_bodies	26	0.4	3	0.4	0	0.0	28	0	0.0	
+rulings_drafter_screens	87	5.2	0	0.0	0	0.0	19	0	0.0	
+rulings_drafter_strips	122	8.3	0	0.0	0	0.0	14	0	0.0	
+run_practice_reader	1	0.0	0	0.0	0	0.0	1	0	0.0	
+run_rows_writer	97	2.8	0	0.0	18	1.1	0	0	0.0	.bak:18
+run_screens_integrator	14	0.3	0	0.0	0	0.0	0	0	0.0	
+saves_layout_writer	4	0.1	0	0.0	0	0.0	0	0	0.0	
+screen_compose_pilot	35	0.3	85	75.6	4	1.0	20	0	0.0	.ttf:4
+second_pass_assembler	16	1.2	0	0.0	0	0.0	16	0	0.0	
+second_pass_integrator	14	0.4	0	0.0	0	0.0	14	0	0.0	
+settings_layout_writer	5	0.1	0	0.0	0	0.0	0	0	0.0	
+sheets_plan_integrator	8	0.1	0	0.0	0	0.0	0	0	0.0	
+slices	8	0.0	0	0.0	0	0.0	0	0	0.0	
+stable_layout_writer	3	0.1	0	0.0	0	0.0	0	0	0.0	
+stag_coat_judge	8	0.1	8	8.3	0	0.0	7	0	0.0	
+store_fit_reader	2	0.1	0	0.0	0	0.0	0	0	0.0	
+store_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+store_plan_checker	221	11.6	0	0.0	0	0.0	0	0	0.0	
+store_plan_writer	91	5.5	0	0.0	4	0.2	0	0	0.0	.before_check8:4
+store_route_researcher	2	0.1	0	0.0	0	0.0	0	0	0.0	
+systems_integrator	9	0.1	0	0.0	0	0.0	0	0	0.0	
+text_file_integrator	12	0.2	0	0.0	0	0.0	0	0	0.0	
+text_tools_builder	38	1.3	0	0.0	0	0.0	0	0	0.0	
+title_layout_writer	7	0.1	0	0.0	0	0.0	0	0	0.0	
+title_word_sweeper	31	3.2	66	24.4	0	0.0	0	0	0.0	
+typeface_judge	25	0.1	42	16.5	19	15.4	9	0	0.0	.ttf:19
+ui86_judge	1	0.0	8	3.3	0	0.0	1	0	0.0	
+undrawn_inventory_a	4	0.1	0	0.0	0	0.0	4	0	0.0	
+undrawn_inventory_b	8	0.6	0	0.0	0	0.0	8	0	0.0	
+upgrades_layout_writer	3	0.1	0	0.0	0	0.0	0	0	0.0	
+white_hart_judge	29	0.3	29	3.6	0	0.0	22	0	0.0	
+window_mock_maker	12	1.5	58	55.6	0	0.0	0	0	0.0	
+window_rule_researcher	6	0.3	0	0.0	0	0.0	0	0	0.0	
+working_picks_reader_a	3	0.1	4	0.7	0	0.0	3	0	0.0	
+working_picks_reader_b	2	0.0	5	1.1	0	0.0	2	0	0.0	
+world_map_layout_writer	3	0.0	0	0.0	0	0.0	0	0	0.0	
+writers_asks_clerk	1	0.1	0	0.0	0	0.0	0	0	0.0	

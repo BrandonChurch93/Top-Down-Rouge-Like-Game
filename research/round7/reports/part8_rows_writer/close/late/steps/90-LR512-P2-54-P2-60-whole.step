@@ -1,0 +1,70 @@
+LR512: P2-54 and P2-60 of G2R-13 Part 2 itself, written whole as point (9) (the lead's mail
+of 3:43 PM MT, point 3: LR512 is their home, by item 89 of the writers' asks). Each line stands
+as `lead/g2/part2/PART2-RULING.md` has it (lines 217 to 224 and 242 to 247), its list mark
+dropped. The one pair of quotation marks in P2-60 stays; the assembler's pass turns it.
+Then one line of P2-54 is changed where it stands: P2C-143 (c), item 40, the blank of the
+evolve recipe.
+
+== before LR512.ruling
+P2C-137 (b) (LR511 (13)(b), 10:55 AM): the first two notes that follow, which complete (4)(g), stand.
+== put
+(9) P2-54 and P2-60, two rulings of G2R-13 Part 2 itself (1:09 AM), older than every correction above, written whole here because this row is their home and no other row writes them (P2C-143 (c), LR492, item 89 of the writers' asks). Each stands as Part 2 wrote it, a line to each of its points, with the one line of P2-54 on the recipes changed where it stands.
+P2-54. Text keys, one order to the text tools builder. All PROPOSAL; the names are its to better. Until a key lands, a layout carries the line marked STAND-IN.
+`menu.store.achievement_task` gains `{goal}` (S11).
+`{charges}` and the three tool keys of N17 (`integrate2/NEW-SMALL-RULINGS.md`).
+`menu.upgrades.rank_count`, `{rank}/5` (`upgrades UQ7`).
+`run.evolve.recipe`, `{weapon} + {relic}`, and `run.fuse.recipe`, `{weapon_a} + {weapon_b}` (`evolution O7`; LR76: no sentence is assembled from pieces).
+`menu.save.incompatible_title`, `SAVE NOT LOADED` (`remap_keys 10`).
+`menu.stable.equip`, `EQUIP` (N7; the Stable has `Equipped` only).
+The placeholder rows and the two keys of P2-60.
+P2-60. The fill of a relic's foot line (asked by the Level up writer, 1:02 AM). By the method of N17 of `integrate2/NEW-SMALL-RULINGS.md`.
+`run.card.partner_evolves_one` (`Evolves {weapon}`) and `run.card.partner_evolves_two` (`Evolves {weapon_a} or {weapon_b}`) are filled by the placeholder table with `Horn of the Long Winter`, an evolved name. No play reaches that: a relic evolves a base weapon (exact rules A1 and D3; the relic table of `GAME-PLAN-systems.md` names one or two base weapons for each relic).
+The placeholder table gains `{base_weapon}`, `{base_weapon_a}` and `{base_weapon_b}`, longest `Cinder Hatchets`, "A base weapon a relic evolves", and the two keys take them. Until the text file carries the rows the strings tool fills the two keys so (`_RULED_FILL`).
+MEASURED by me (`dk.measure`, 12 pt Bold): `Cinder Hatchets` is the widest of the 18 base names, 90.7 pt (next `Knight's Lance` 83.2, `Storm Falcons` 80.6). `Evolves Cinder Hatchets or Cinder Hatchets` is 244.1 pt and breaks 151.1 over 90.7 in the upright card's foot column of 164: two lines. The widest real pair, `Evolves Cinder Hatchets or Storm Falcons`, is 234.0.
+No third line is kept for that foot. STATED by the writer: a third line costs 13.5 pt on every hand with a two-weapon relic and puts both phones' pick steps over at 100% (8.5 and 11 pt).
+The lint still guards the day the catalogue changes: a base name wider than the row's fails the text check.
+
+== replace LR512.ruling
+`run.evolve.recipe`, `{weapon} + {relic}`, and `run.fuse.recipe`,
+== with
+`run.evolve.recipe`, `{weapon} + {relic}` as Part 2 wrote it and with the blank `{base_weapon}` in the place of `{weapon}` since P2C-143 (c) (LR492, 12:14 PM, item 40 of the writers' asks: the text tools builder's name, which P2-60 already gives the blank of `run.card.partner_evolves_one`), and `run.fuse.recipe`,
+== refuse
+`run.evolve.recipe`, `{weapon} + {relic}`, and `run.fuse.recipe`
+
+== replace LR512.point
+which stay whole in `research/round7/lead/g2/part2/PART2-RULING.md`;
+== with
+which its point (9) writes whole;
+== refuse
+which stay whole in `research/round7/lead/g2/part2/PART2-RULING.md`
+
+== replace LR512.ruling
+for this row item 89 makes it the row of P2-54 and P2-60, which its title now names;
+== with
+for this row item 89 makes it the row of P2-54 and P2-60, which (9) writes whole, and item 40 changes one line of P2-54 there;
+== refuse
+makes it the row of P2-54 and P2-60, which its title now names
+
+== replace LR512.why
+For the first two notes at the end of the Ruling cell: STATED
+== with
+For (9): STATED by Project Planner in G2R-13 Part 2, 1:09 AM MT, Dec 1, 2026 (`research/round7/lead/g2/part2/PART2-RULING.md`, lines 217 to 224 and 242 to 247), whose head says every line is a PROPOSAL of the lead, Brandon's to overturn. That this row is their home: P2C-143 (c), item 89, and the lead's mail of 3:43 PM MT to this row's writer. The reasons are P2-60's own and stand in the Ruling cell: what a relic evolves, MEASURED by the lead (`dk.measure`), and what a third line costs, STATED by the Level up writer. The one pair of quotation marks in P2-60 is not Brandon's words and is left as Part 2 wrote it; the assembler's pass turns it to code marks (P2C-174 (a), LR514).
+For the first two notes at the end of the Ruling cell: STATED
+
+== replace LR512.sum_ruling
+(8) P2C-167, three asks on the text file: TX-113, the key `run.teach.ride_point`, where a caption breaks.
+== with
+(8) P2C-167, three asks on the text file: TX-113, the key `run.teach.ride_point`, where a caption breaks.
+Then (9), P2-54 and P2-60 of Part 2 itself, whole: the order of text keys, the fill of a relic's foot line.
+
+== replace LR512.sum_ruling
+by LR492 (P2C-143) on the title, (3), (5) and (6);
+== with
+by LR492 (P2C-143) on the title, (3), (5), (6) and (9);
+
+== replace LR512.sum_why
+and the last ruling at 2:32 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`),
+== with
+and the last ruling at 2:32 PM MT (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`), with two rulings of Part 2 itself, 1:09 AM MT (`research/round7/lead/g2/part2/PART2-RULING.md`),
+
+== end

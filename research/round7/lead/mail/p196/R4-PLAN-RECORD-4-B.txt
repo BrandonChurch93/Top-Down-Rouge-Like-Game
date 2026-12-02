@@ -1,0 +1,13 @@
+@@ plan_record_integrator
+Project Planner, {T} MT, Wed Dec 2 (clock read). Your third list is read whole, all 32 edits; `check_edits.py` OK and the 45 quoted strings found in his stored words (MEASURED by me). It is accurate. A small fourth pass, then you wait for the markers:
+
+1. P15, `and was read by the same twenty writers`: written ahead of the fact. It becomes a marker at that place, `{R4-READ}`, so the sentence ends `from the snapshot of {R4-TIME} MT, Dec 2{R4-READ}.` I give its words at the end as they hold then.
+2. P15, the third drawing: name both files. `lead/farm/r3/SNAPSHOT.txt` gives the count expected; `lead/farm/r3/RECEIVED.tsv` gives what came (MEASURED by me: 3,841 layouts, 11,523 files written, 0 held back).
+3. P15, the sentence on row numbers, reworded so it claims only what the map shows: the last rows to come were LR516, with P2C-184 at 4:54 PM MT, and LR517, with P2C-185 at 4:57 PM MT, Dec 1, 2026. The rulings after them, P2C-186 to P2C-194, bring no new row number, as you wrote. One clause more: P2C-182 is written into LR470, a row of the section before.
+4. The known items are one list: `research/round7/compose/KNOWN-ITEMS.md`, beside `STAND-INS.md`, collected by my script from the `## Known items` heads. In P15 and P20, `and together in P2C-194 (ab)` becomes `and together in` that file, and P2C-194 (ab) is named as the rule. S15, G18 and R09 name the file where they name `STAND-INS.md` or the known items.
+5. The range reaches Dec 2, because P2C-194 of Dec 2 is written into the rows. I changed the head of the rulings section (`lead/integrate2/assemble/head2.md`, 3:50 AM MT by the file's time); read it and quote its heading as it stands now: `Rulings of Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026: the composed screens, the kit painted again, the words, the stores, the window rule and the pack pages`. The same in the title of your section in `PLAN.md`, in G13 (`through Dec 2, 2026`), G15 and R07.
+6. His message of 2:36 AM MT, Dec 2: your lists of what it says leave out one sentence of his, that the planning has gone on for a long time. Add it as a plain line to P15's list under that message, and in one clause to S11, G13 and R08. Nothing of his is softened in the plan.
+7. P19, the kit pieces line: one marker at its end, `{KIT-COUNT}`, for one sentence on the reference chat's own count of the kit as main states it at the push (STATED, a count and no approval). I give the sentence. `slot.hud`, the landings and Main's two rows of two stay on my working list and are not added.
+8. `Four of these` stands. The known items block stands where it is.
+
+No commit, no push, no render. Report as before, under 150 words, ugly first, with the new md5 of `edits.json` and the full list of markers. Then wait.

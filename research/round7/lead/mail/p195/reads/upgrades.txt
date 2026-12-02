@@ -1,0 +1,13 @@
+/root/upgrades_layout_writer, received 2:09 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read. Dec 2, 2:09 AM MT. All 132 pictures read; 132 PASS; md5s equal the snapshot. Paths under `dk_compose/out/`. MEASURED by me.
+
+Faults by sight:
+1. Sliver of letters at the foot of a brought place: `upgrades/forge_save_a_ipad_t125.webp`, `focus_row_buy_ipad_t125`, both at t150, `refund_confirm/refund_with_saved_run_ipad_t125`, t150 (EXPERIENCE 4.5 of 22 pt, its price 0.5 of 21.5); `maxed_and_owned_sideways_phone`, all three sizes (REVIVE under the head). Your word: (ad) lets the foot fall. I recommend `place()` goes on to the nearest place with no sliver.
+2. `maxed_and_owned_computer_t150`: the head `SINGLE PURCHASES` cut in its second line; `single_selected_computer_t150`: `CHEST` cut. Your word: P2C-186 (b) or (ad).
+3. Computer t150 `focus_row_buy`, `forge_save_a`, `longest_value`: the top falls between a row's name and price. Stamp 24's label rule; I check it.
+4. At rest, letters cut at the foot, passing (aa): computer t125, t150 (half), iPad t125, t150 (feet shaved). Mine: I build now that rows grow the least so the foot cuts no letters, and look once.
+5. `refund_confirm/refund_with_saved_run_sideways_phone_t125`, t150: the prompt's seal covers the `G` of `UPGRADES`. Your word.
+6. Upright t150: singles 179.5 pt with empty room (P2C-186 (b)). No better cure of mine.
+
+Wallet: 23 lit, 1 under the dim: `/home/user/workspace/dk_compose/out/refund_confirm/refund_with_saved_run_sideways_phone_t150.webp`.

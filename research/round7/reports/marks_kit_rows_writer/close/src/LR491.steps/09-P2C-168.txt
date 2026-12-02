@@ -1,0 +1,21 @@
+# P2C-168, Dec 1, 2:32 PM MT. First row LR491: written whole, a part of its own, as P2C-139 is.
+@@NEWPART RULING
+(20) The library's eighteenth stamp: a door's icon, three proposals of the library builder, and a seal that is not as wide as high (P2C-168, Dec 1, 2:32 PM MT; its head also names rows LR500 and LR502, the map LR487 besides, and this row writes it whole).
+(a) A door's icon, a note to P2C-91 (a) (LR500): on a plate of the kind `dock` the icon stands in a square whose side is half the plate's height; an icon wider than high is as wide as the square, keeps its own shape and is centred on the square's height.
+Doors only; every other plate draws its icon half the plate high.
+Main's three doors keep their icons on every shape again.
+(b) A head is never drawn larger at 125% or 150% than the same head is laid at 100% on that shape.
+Accepted as a general rule, not the prompt's alone.
+(c) Buttons outside a prompt are not capped at their 100% size.
+Accepted: a word that stepped down at 100% for want of room may stand at its role's size where a larger Text size gives the button a row of its own, never above the role's size.
+A prompt's pair is capped, as built (P2C-143 (m), LR492).
+(d) The tick badge stands on the iron face.
+Accepted; the lead looks at it in the second half.
+(e) A seal that is not as wide as high: the kit's `node.current` is 176 by 183 px; in a seal's box of 52 it is drawn whole, 50 by 52, centred.
+The control's box stays the square that was asked: it is what the finger meets and what the gaps are counted on.
+The tool reads a piece drawn whole in its box and smaller across by its own shape as drawn by its shape: a NOTE, not a MISS (the tool builder's).
+(f) The plate's diamond rule under `EVOLUTION READY` on the upright phone stands close under the word (seen by the library builder): the lead looks at it in the second half.
+@@WHY
+For (20) (a), MEASURED by the library builder, no render: on the upright phone the doors take 334 pt in a column of 343 at the word's 15, on the iPad 423 in 456 at 20; seen by the builder in a picture, and by the lead in the second half.
+For (20) (b): `head` is a role that does not grow with the Text size, so a room that grew gives its word no size.
+For (20) (d), MEASURED by the Loadout writer on the kit's files: the kit's tick is gold and does not read on the gold face, 1.03 to 1 by the mean colours.

@@ -1,0 +1,2 @@
+nice python3 scratch/m.py ipad UI65-2 m1 @title:800,360,1080,430:2 @seal:790,275,1085,360:2 @line:735,435,1150,470:2 @rise:735,490,958,580:2 @fall:955,490,1152,580:2 @hudlevel:35,60,195,120:2 @hudhealth:190,70,370,115:2 @hudtimer:520,65,720,115:2 @hudcoin:905,65,1020,120:2 @hudpause:1140,62,1205,122:2 @hudslot:35,128,150,188:2
+nice python3 scratch/m.py ipad UI69-2 m5 @title:225,370,1025,430:1 @seal:420,240,820,360:1 @line:228,472,1020,505:1 @cancel:215,525,612,655:2 @delete:622,525,1025,655:2

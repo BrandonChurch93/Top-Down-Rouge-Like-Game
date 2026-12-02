@@ -1,0 +1,58 @@
+[
+ {
+  "id": "LR492-01",
+  "ruling": "LR492 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 1: HUD on a computer (`UI2-1`)\n",
+  "new": "## Screen 1: HUD on a computer (`UI2-1`)\n\nRead with LR492 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/hud/`, with the rules in words in `research/round7/compose/look/hud/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR492 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 1, the HUD on a computer (v0 line 94). The screen folder is `hud`."
+ },
+ {
+  "id": "LR492-02",
+  "ruling": "LR492 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 2: HUD on an iPad (`UI18-1`)\n",
+  "new": "## Screen 2: HUD on an iPad (`UI18-1`)\n\nRead with LR492 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/hud/`, with the rules in words in `research/round7/compose/look/hud/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR492 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 2, the HUD on an iPad (v0 line 153). The screen folder is `hud`."
+ },
+ {
+  "id": "LR492-03",
+  "ruling": "LR492 (1)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "## Screen 3: HUD on an upright phone (`UI18-2`)\n",
+  "new": "## Screen 3: HUD on an upright phone (`UI18-2`)\n\nRead with LR492 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/hud/`, with the rules in words in `research/round7/compose/look/hud/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR492 says otherwise.\n",
+  "note": "The pointer line under the heading of Screen 3, the HUD on an upright phone, which also holds the Round 6 tables of the computer, the iPad and the sideways phone (v0 line 206). The screen folder is `hud`."
+ },
+ {
+  "id": "LR492-04",
+  "ruling": "P2-30 (amends LR142)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "on both phones READY is a gold double frame plus a corner star on the slot, no word; the word stays on computer and iPad",
+  "new": "on every shape READY is a gold double frame plus a corner star on the slot, no word, and `run.hud.ready` is read out for a screen reader (LR492; until Dec 1, 2026 the word stayed on computer and iPad)",
+  "note": "Screen 3, the table of the redrawn upright HUD, the row \"Evolution `READY` mark on a slot\" (v0 line 269). P2-30: LR142's phone form on every shape; the key stays and is read out."
+ },
+ {
+  "id": "LR492-05",
+  "ruling": "P2-44 (`hud 7`, pick (c))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "67 x 67 px, square (LR241; 61 to 122 and 67 x 61 px until Nov 30, 2026); n/a (mouse; no touch rectangle test)",
+  "new": "67 x 67 px, square (LR241; 61 to 122 and 67 x 61 px until Nov 30, 2026); 76 x 76 px in the composed HUD (LR492); n/a (mouse; no touch rectangle test)",
+  "note": "Screen 3, the table \"Computer HUD, `UI19-1`\", the row \"Pause button\" (v0 line 301). P2-44: the Pause box is 76 px on the computer, Back's twin. The measured 67 stays as the table wrote it."
+ },
+ {
+  "id": "LR492-06",
+  "ruling": "P2-44 (`hud 7`, pick (c))",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "96 x 96 px; 48 x 48 pt; right edge kept; Kill pill keeps 1743 to 1921 (11 px gap)",
+  "new": "96 x 96 px; 48 x 48 pt; right edge kept; Kill pill keeps 1743 to 1921 (11 px gap); 64 x 64 pt in the composed HUD (LR492)",
+  "note": "Screen 3, the table \"iPad HUD, `UI19-2`\", the row \"Pause button, corrected (Round 6)\" (v0 line 321). P2-44: the Pause box is 64 pt on the iPad, the gear's cell."
+ },
+ {
+  "id": "LR492-07",
+  "ruling": "P2-30 (amends LR142)",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "the `READY` mark (the word on computer and iPad; on both phones a gold double frame plus a corner star, no word, `LR142`)",
+  "new": "the `READY` mark (on every shape a gold double frame plus a corner star, no word, `LR142` as amended by LR492)",
+  "note": "\"Redraw brief A: Run HUDs\", step 4 (v0 line 1245). P2-30: LR142's phone form on every shape."
+ }
+]

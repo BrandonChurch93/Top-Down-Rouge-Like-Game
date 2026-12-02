@@ -1,0 +1,51 @@
+NOTE LR491: file: 262594 characters as one line, word for word the row as built
+NOTE LR491: file: `research/round7/compose/STAND-INS.md` is named as the task, ENDGAME.md and P2C-135 (g) name it; the list stands on this machine
+NOTE LR491: file: `research/round7/compose/STAND-INS.md` is named as the task, ENDGAME.md and P2C-135 (g) name it; the list stands on this machine
+NOTE LR491: the map gives LR491: P2C-122, P2C-130, P2C-131, P2C-135, P2C-138, P2C-139, P2C-145, P2C-168, P2C-178, P2C-181, P2C-190, P2C-41, P2C-53, P2C-63, P2C-77, P2C-96
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-135) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-135) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR489 (P2C-57) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-53) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-139) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-130) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-96) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-96) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-96) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-131) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-135) agrees with the map
+NOTE LR491: Changed by LR511 (P2C-99) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-122) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-130) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-135) agrees with the map
+NOTE LR491: Changed by LR491 (P2C-138) agrees with the map
+NOTE LR491: Changed by LR470 (P2C-182) agrees with the map
+NOTE LR491: file: 23 later rulings named with their times and rows; 92 refused sentences stand nowhere
+NOTE LR491: file: the final kit report at e8143bf5 (5:15 PM MT, 178839 bytes, 420 lines) with root's corrected figures; 434 figures of the load and the stamp as their files give them; kit load 3 with its labels and its four commits; the old place line for it stands 0 time(s)
+NOTE LR491: file: 12 points of P2C-192 and P2C-193, one sentence each with time and first row; 11 groups of items of P2C-194, one sentence each with day, time, first row and its part; the lead's Mails 22 to 31 by their points; the numbers of 134 lines held to what each is written from; 19 labels MEASURED or STATED of those sentences held to the items; Mail 31 answers Mail 24: True
+NOTE LR491: file: the lead's Mail 31 is answered in its points 9 and 11 by the reference chat's Mail 45 (9:53:11 AM MT), and the row says so; every mail of the reference chat's in the lead's folders from Mail 25 on is a source
+NOTE LR491: file: the second K record at c48d0457, 480 files, on main; `K-FIELDS-mail29.md` not in that commit, as the row says; on main as the clone has it now: no (not asked: the lead lays it with the plan's final push, ruled 10:43 AM MT, and the line ends with that ruling)
+NOTE LR491: file: 10 of 10 commits of the landings after 18 are in the repo, each on the one before, each at the second the row gives
+NOTE LR491: file: 27 parts, and the row says so
+NOTE LR491: counted in the order file: Priority 1, 14 entries
+NOTE LR491: counted in the order file: Priority 2, 13 entries
+NOTE LR491: counted in the order file: a table of 35 rows
+NOTE LR491: counted in the order file: a table of 27 rows of icons
+NOTE LR491: counted in the order file: (343 lines
+NOTE LR491: table row: summary 1497 characters; the line 3659
+NOTE LR491: table row: `research/round7/compose/STAND-INS.md` is named as the task, ENDGAME.md and P2C-135 (g) name it; the list stands on this machine
+NOTE LR491: table row: the summary names parts 1 to 27 in order
+NOTE notes.json 1 (LR238): old words found in LR238; names, numbers, times and row numbers stand in rulings/LR491.md
+NOTE notes.json 2 (LR247): old words found in LR247; names, numbers, times and row numbers stand in rulings/LR491.md
+NOTE notes.json 3 (LR310): old words found in LR310; names, numbers, times and row numbers stand in rulings/LR491.md
+NOTE notes.json 4 (LR332): old words found in LR332; names, numbers, times and row numbers stand in rulings/LR491.md
+NOTE notes.json 5 (LR468): old words found in LR468; names, numbers, times and row numbers stand in rulings/LR491.md
+NOTE notes.json 6 (LR470): old words found in LR470; names, numbers, times and row numbers stand in rulings/LR491.md
+1 rows, 1 files, 6 notes for old rows, 0 misses, 49 notes of the check
+exit 0, run Wed Dec 2, 2026, 10:46 AM MT

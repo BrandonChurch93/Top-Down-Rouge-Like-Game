@@ -1,0 +1,86 @@
+[
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR498",
+  "string": "It goes on the list of decisions shown to him.",
+  "why": "a ruling's sentence (P2C-88); the words before it name him because the buttons change paintings he has seen"
+ },
+ {
+  "file": "game-plan/LEAD-RULINGS.md",
+  "row": "LR501",
+  "string": "On the home screen, on the Battle tab, you will see the current chapter you are facing, and you can select previously beaten Chapters to replay",
+  "why": "a page's words (The Clashify, Survivor.io wiki); the sentence before it names the picture he chose"
+ },
+ {
+  "file": "game-plan/STORES.md",
+  "row": "",
+  "string": "Store chat",
+  "why": "the file's own term for a build chat; the next sentence names him for who makes the signed builds"
+ },
+ {
+  "file": "game-plan/STORES.md",
+  "row": "",
+  "string": "both baselines",
+  "why": "a ruling's words (S5); the next sentence says the decision is his"
+ },
+ {
+  "file": "game-plan/STORES.md",
+  "row": "",
+  "string": "The first store release adds the optional ad.",
+  "why": "Project Planner's sentence, what he was told; `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md` has it under What I answered"
+ },
+ {
+  "file": "game-plan/rulings/LR487.md",
+  "row": "LR487",
+  "string": "beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen",
+  "why": "a ruling's words (LR231's gate); his own words follow it on the line"
+ },
+ {
+  "file": "game-plan/rulings/LR487.md",
+  "row": "LR487",
+  "string": "No painted pill has round ends",
+  "why": "the redraw order's words; the words after it say what he approves"
+ },
+ {
+  "file": "game-plan/rulings/LR490.md",
+  "row": "LR490",
+  "string": "when one is attached",
+  "why": "a ruling's words (LR403 (a)); the words before it say he can cut the addition"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "The first store release adds the optional ad",
+  "why": "Project Planner's sentence, what he was told"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "Which direction is the game's primary one is not ruled",
+  "why": "a sentence of `game-plan/STORES.md`; the sentence before it says what he sees"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "For the pack brainstorm",
+  "why": "the name of a list in `game-plan/STORES.md`; his words stand before it on the line"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).",
+  "why": "the words of a note in the text file (TX-049); the pointer before it names him"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "Whether the store release belongs to this project or to a later one is open.",
+  "why": "a line of `PLAN.md` (line 101), not in quotation marks there; his words follow it on the line"
+ },
+ {
+  "file": "game-plan/rulings/LR513.md",
+  "row": "LR513",
+  "string": "Survivor.io shows ad and paid choices together",
+  "why": "a line of the ads researcher's file; his words follow it on the line"
+ }
+]

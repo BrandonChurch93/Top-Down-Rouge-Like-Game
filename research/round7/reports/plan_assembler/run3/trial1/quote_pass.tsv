@@ -1,0 +1,608 @@
+file	line	the string whole	what was done	the 60 characters before it
+game-plan/BALANCE.md	29	The balancing has to be right. The player actually has to have fun at this. The game can't feel super easy but it also can't feel like brutally hard. We need to do a lot of test testing to really dial that in while we're developing.	his	- HIS (Nov 27, about 4:43 PM MT): 
+game-plan/BALANCE.md	30	some levels you just can't beat, but you're still making progress even though you die because you get points or currency or whatever to buy upgrades to your character small, but over time they stack up and really make a difference. so some of it's luck are in G and the other part is strategically upgrading your character	his	- HIS (Nov 27, about 6:13 PM MT): 
+game-plan/BALANCE.md	31	I agree with your recommendations. Sounds great	his	ll upgrades, free refunds, settings judged at play review): 
+game-plan/BALANCE.md	32	8 to 10 minutes is probably good for each level with 15 minutes being for the final level	his	- HIS (Nov 27, about 4:30 PM MT): 
+game-plan/BALANCE.md	33	I think gold is collected as you play the game similar to our competitors. You can also get it out of chest and then you're awarded bonuses at the end of various things? And if you die, you lose a portion of your gold.	his	- HIS (Nov 27, about 7:20 PM MT): 
+game-plan/BALANCE.md	33	I'll go with your recommendations on pretty much everything here	his	ings? And if you die, you lose a portion of your gold." and 
+game-plan/BALANCE.md	34	this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress	his	- HIS (message 37, Nov 28, about 5:20 PM MT): 
+game-plan/BALANCE.md	35	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- HIS (message 38, Nov 28, about 5:42 PM MT): 
+game-plan/BALANCE.md	47	can't feel super easy but it also can't feel like brutally hard	his	level 9 of lands 6 to 8 is a play-test item | 95% or more | 
+game-plan/BALANCE.md	50	some levels you just can't beat, but you're still making progress	his	ed rider | Many or never | 1 to 3 (1.8 to 4 attempts) | 0 | 
+game-plan/BALANCE.md	404	if you die, you lose a portion of your gold	his	hat a share is lost is HIS (Nov 27, 2026, about 7:20 PM MT: 
+game-plan/BALANCE.md	482	some levels you just can't beat	his	d rarely (5%), and almost nothing after land 2. That is the 
+game-plan/BALANCE.md	1308	if you die, you lose a portion of your gold	his	n/survivor-io/)) | 75% plus survival quarters plus 10; HIS: 
+game-plan/BALANCE.md	1322	I agree with your recommendations. Sounds great	his	that each land's lord is the wall is one Brandon agreed to: 
+game-plan/ENEMIES-behaviours.md	5	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress	his	- HIS (Nov 28, 2026, about 5:20 PM MT): 
+game-plan/ENEMIES-behaviours.md	5	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	scales, also we should figure out how enemies progress" and 
+game-plan/ENEMIES-behaviours.md	6	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- HIS (Nov 28, 2026, about 5:42 PM MT): 
+game-plan/ENEMIES-behaviours.md	7	All the enemies look really good, as well as the land areas	his	- HIS (Nov 28, 2026, about 12:50 PM MT): 
+game-plan/ENEMIES-behaviours.md	7	I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color	his	look really good, as well as the land areas". On the marks: 
+game-plan/ENEMIES-behaviours.md	7	an animated arrow like pointing direction the attacks gonna go	his	e color as the border but a lighter transparency color" and 
+game-plan/ENEMIES-behaviours.md	8	For the blood, I'm all for blood, but we don't have to have it there, especially if that changes the rating because of Gore as long as the deaths look cool they don't have to be super gory	his	- HIS (Nov 27, 2026, about 4:30 PM MT): 
+game-plan/ENEMIES-behaviours.md	8	I like your proposal on the death scary show by element	his	ve to be super gory". HIS (Nov 27, 2026, about 4:43 PM MT): 
+game-plan/ENEMIES-behaviours.md	9	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	 the first clock reading after his message was 2:17 PM MT): 
+game-plan/ENEMIES-behaviours.md	36	elite and bosses	his	giant, a boss or a lord keeps the mark its card names (HIS: 
+game-plan/ENEMIES-behaviours.md	36	when it actually go across the map	his	_mark_min_travel_L` 2.0 L): Ram, the Crow Sweep event (HIS: 
+game-plan/ENEMIES-behaviours.md	36	things that happen fast you can't really predict	his	ds from the air or from under the ground: Dive, Erupt (HIS: 
+game-plan/ENEMIES-behaviours.md	36	just a swing in front of them	his	 L: Hook, Shield Shove, Shell Snap, Back Kick, Cut-in (HIS: 
+game-plan/ENEMIES-behaviours.md	36	aren't projectiles either	his	 seen in flight, with its dark edge and ground shadow (HIS: 
+game-plan/ENEMIES-bosses.md	9	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales	his	- HIS (Nov 28, 2026, about 5:20 PM MT, message 37): 
+game-plan/ENEMIES-bosses.md	10	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- HIS (same message): 
+game-plan/ENEMIES-bosses.md	11	the end of each level should have a boss to it and bosses throughout just like vampire survivors, and survivors.io does	his	- HIS (Nov 27, 2026, about 7:20 PM MT): 
+game-plan/ENEMIES-bosses.md	12	I say each level probably has two or three bosses	his	- HIS (same message): 
+game-plan/ENEMIES-bosses.md	13	they're the baseline I don't wanna look at something and be like huh? Let's just do this to make it easier and simpler of a build.	his	- HIS (same message): 
+game-plan/ENEMIES-bosses.md	14	on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there.	his	- HIS (Nov 28, message 37, on the phone HUD): 
+game-plan/ENEMIES-bosses.md	15	All the enemies look really good	his	- HIS (Nov 28): 
+game-plan/ENEMIES-bosses.md	94	I think it should be centered right there in that space or just use all the available space right there.	his	On a phone held upright (UI18-2): HIS (Nov 28, message 37): 
+game-plan/ENEMIES-bosses.md	1267	two or three bosses	his	to 10 of lands 2 to 8 a stronger form | HIS (Nov 27, 2026): 
+game-plan/ENEMIES-elites.md	5	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- HIS (Nov 28, 2026, about 5:20 PM MT): 
+game-plan/ENEMIES-elites.md	6	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- HIS (Nov 28, 2026, about 5:42 PM MT): 
+game-plan/ENEMIES-lords.md	7	we have yet to find what all the enemy attacks are going to look like	his	- HIS, STATED, about 5:20 PM MT, Nov 28, 2026: 
+game-plan/ENEMIES-lords.md	7	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	find what all the enemy attacks are going to look like" and 
+game-plan/ENEMIES-lords.md	8	some levels you just can't beat, but you're still making progress even though you die	his	- HIS, STATED, about 6:13 PM MT, Nov 27, 2026: 
+game-plan/ENEMIES-lords.md	8	I agree with your recommendations. Sounds great	his	he same day, after the proposal that each lord be the wall: 
+game-plan/ENEMIES-lords.md	9	The game can't feel super easy but it also can't feel like brutally hard.	his	- HIS, STATED, about 4:43 PM MT, Nov 27, 2026: 
+game-plan/ENEMIES-lords.md	9	All the enemies look really good, as well as the land areas	his	utally hard." HIS, STATED, about 12:50 PM MT, Nov 28, 2026: 
+game-plan/ENEMIES-lords.md	10	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- HIS, STATED, about 5:42 PM MT, Nov 28, 2026: 
+game-plan/ENEMIES-rosters.md	9	All the enemies look really good, as well as the land areas	his	- STATED (Nov 28, 2026, `PLAN.md`): 
+game-plan/ENEMIES-rosters.md	10	can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas	his	, `PLAN.md` (his words of about 5:20 PM MT, Nov 28, 2026)): 
+game-plan/ENEMIES-rosters.md	11	Another big aspect of this game are the enemies, and we have yet to find what all the enemy attacks are going to look like	his	, `PLAN.md` (his words of about 5:20 PM MT, Nov 28, 2026)): 
+game-plan/ENEMIES-rosters.md	12	I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats.	his	- STATED (Nov 28, 2026, `PLAN.md`): 
+game-plan/ENEMIES-rosters.md	13	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	, `PLAN.md` (his words of about 5:42 PM MT, Nov 28, 2026)): 
+game-plan/ENEMIES-rosters.md	27	just a swing in front of them	his	 his words of about 2:15 PM MT, Nov 30, 2026, in `PLAN.md`: 
+game-plan/ENEMIES-rosters.md	27	aren't projectiles either	his	ov 30, 2026, in `PLAN.md`: "just a swing in front of them", 
+game-plan/GAME-PLAN-exact-rules.md	5	if you die, you lose a portion of your gold	his	STATED: Brandon Church, Nov 27, 2026, asked that 
+game-plan/GAME-PLAN-exact-rules.md	5	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do.	his	on of your gold" (`PLAN.md`, Gold). Nov 28, 2026, he asked: 
+game-plan/GAME-PLAN-systems.md	11	I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	 gains. HIS (Nov 28, about 5:42 PM MT, whole in `PLAN.md`): 
+game-plan/GAME-PLAN-systems.md	54	mutations will stack	his	t carries: six lines, three stages each, all stacking. HIS: 
+game-plan/GAME-PLAN-systems.md	55	8 to 10 minutes is probably good for each level with 15 minutes being for the final level	his	- A level lasts 10 minutes, the last of each land 15. HIS: 
+game-plan/GAME-PLAN-systems.md	428	I like that the levels you haven't unlocked yet are in fog	his	nd or level opens. HIS (Nov 28, about 5:20 PM, message 37): 
+game-plan/GAME-PLAN-systems.md	460	if you die, you lose a portion of your gold	his	art of the run's gold is lost. HIS (Nov 27, about 7:20 PM): 
+game-plan/GAME-PLAN-systems.md	482	I agree with your recommendations. Sounds great	his	HIS: 
+game-plan/GAME-PLAN-systems.md	601	It's OK if they lose their same data the whole point is you checked out the game now you can download it on your mobile device if you'd like	his	- HIS: 
+game-plan/GAME-PLAN-systems.md	613	I'll go with your recommendations on pretty much everything here	his	HIS (Nov 27, about 7:20 PM): 
+game-plan/GAME-PLAN-systems.md	615	Looks great to me! Let's get to work on this	his	dations on Round 5, `research/round6/ROUND5-DECISIONS.md`): 
+game-plan/GAME-PLAN-systems.md	617	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let’s go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality.	his	LR477. HIS (Nov 30, about 12:30 AM MT, to Project Planner): 
+game-plan/GAME-PLAN-systems.md	617	Keep working until this project is finished!	his	nce and the highest quality." [rogue light = roguelite] and 
+game-plan/GAME-PLAN-systems.md	617	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	change. HIS (Nov 30, about 2:15 PM MT, to Project Planner): 
+game-plan/GAME-PLAN-systems.md	622	playable characters I don't really have many in mind	his	le character. HIS (Nov 27, 2026, `PLAN.md`, What is built): 
+game-plan/GAME-PLAN-systems.md	623	I think we should have like four or five of those	his	re is a fifth starting weapon. HIS (Nov 27, about 4:43 PM): 
+game-plan/GAME-PLAN-systems.md	623	I actually don't think we should have a magic weapon to start with	his	five of those"; and it is not a spell, HIS (about 7:20 PM): 
+game-plan/GAME-PLAN-systems.md	628	UI9-4 is my pick for the icon	his	The export of the app icon. HIS (Nov 28, about 2:33 PM MT): 
+game-plan/GAME-PLAN-systems.md	645	Pick the Recommended view size for the Round 5 run screens	his	ew. HIS (Nov 29, about 12:24 PM MT, in the reference chat): 
+game-plan/GAME-PLAN-systems.md	739	mutations will stack	his	h | No match | All six at once, each on its own part | HIS: 
+game-plan/GAME-PLAN-text.md	23	When a label is all uppercase, use sentence case	code marks	s://developers.google.com/style/ui-elements) says the same, 
+game-plan/GAME-PLAN-text.md	464	Worth of each permanent rank	code marks	lines 97 to 110 (Permanent upgrades) and line 1014 (the row 
+game-plan/LEAD-RULINGS.md	652	"their animation can be skipped by pressing ESC, right mouse button, or \"B\"/cancel on a gamepad"	odd, cured by hand: becomes `their animation can be skipped by pressing ESC, right mouse button, or "B"/cancel on a gamepad` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
+game-plan/LEAD-RULINGS.md	652	"The \"done\" button now rotates in instead of appearing."	odd, cured by hand: becomes `The "done" button now rotates in instead of appearing.` (a page's words that hold quotation marks of their own, written with a backslash before each; in code marks the page's own marks stand as they are and are not read)	
+game-plan/LEAD-RULINGS.md	28	The	short, found	| LR2 | 
+game-plan/LEAD-RULINGS.md	28	The	short, found	 keep their titles as written. Bosses in every land have no 
+game-plan/LEAD-RULINGS.md	32	maybe that's a perk you can add in	his	esearch/round3/ROUND3-DECISIONS.md` line 67, from Brandon's 
+game-plan/LEAD-RULINGS.md	37	should be centered right there in that space or just use all the available space right there	his	mputer it stays where it is drawn. | Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	47	It does give you one reroll chance I think or maybe that's a perk you can add in.	his	ore and take the luck out of builds. Brandon, Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	48	if you die, you lose a portion of your gold	his	a defeat | That a share is lost is Brandon's (Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	49	we should probably get the weapons behind a currency, unlock as well	his	and it is found in (`BALANCE.md`). | Brandon, Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	49	that way we can even have stuff locked behind certain challenges instead of just a currency- based system	his	ably get the weapons behind a currency, unlock as well" and 
+game-plan/LEAD-RULINGS.md	56	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	. Format in `BOSS-CARD-FORMAT.md`. | Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	63	I'll go with your recommendations on pretty much everything here	his	6:23 PM), not questions asked now. | He said, Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	65	especially the animation side	his	d to match (UNKNOWN until tested). | Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	68	also we should figure out how enemies progress	his	ttack must not copy the Swarmer's. | Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	83	it shows our level I actually think levels are really cool	his	n's words on that picture (Nov 28, 2026, about 5:20 PM MT): 
+game-plan/LEAD-RULINGS.md	84	you're still making progress even though you die	his	buy (a rank, or a starter weapon). | Brandon, Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	118	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	for Project Planner to decide later. Brandon, Nov 27, 2026: 
+game-plan/LEAD-RULINGS.md	124	Looks great to me! Let's get to work on this	his	ONS.md`) and answered on Nov 29, 2026, at about 3:48 PM MT: 
+game-plan/LEAD-RULINGS.md	152	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	e or change, the fault is class 1. | Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	158	All the enemies look really good, as well as the land areas	his	floor is UNKNOWN. Brandon, Nov 28, 2026, about 12:50 PM MT: 
+game-plan/LEAD-RULINGS.md	161	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	und a body Brandon has not yet seen. Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	165	that way we can go ahead and have all those defined and our agent isn't just guessing	his	ts its own timing (Brandon, Nov 28, 2026, about 5:20 PM MT: 
+game-plan/LEAD-RULINGS.md	166	I think it should be centered right there in that space or just use all the available space right there.	his	tred over the bar (Brandon, Nov 28, 2026, about 5:20 PM MT: 
+game-plan/LEAD-RULINGS.md	168	Looks great to me! Let's get to work on this	his	 Brandon on Nov 29, 2026 with the Round 5 decisions report (
+game-plan/LEAD-RULINGS.md	180	Looks great to me! Let's get to work on this	his	B (UI33).`, after the Round 5 decisions report was answered 
+game-plan/LEAD-RULINGS.md	183	UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog	his	s both rules. | STATED in `PLAN.md`: Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	216	UI9-4 is my pick for the icon	his	ter and store exports (UI9-4) | `UI9-4` stays the app icon (
+game-plan/LEAD-RULINGS.md	300	For the night, my favorite is KN1-1	his	, `PLAN.md` (Knight, mounts, enemies, lands), Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	312	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	e under Brandon's words of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	312	Keep working until this project is finished!	his	r the funnest best experience and the highest quality." and 
+game-plan/LEAD-RULINGS.md	320	mutations will stack	his	at a time today. STATED: Brandon, Nov 28, 2026 (`PLAN.md`): 
+game-plan/LEAD-RULINGS.md	325	the weapons	short, found	Brandon, Nov 27, 2026: reference photos before approval for 
+game-plan/LEAD-RULINGS.md	397	In general, keep segment size consistent. When all segments have equal width, a segmented control feels balanced.	code marks	 are unequal, where Apple's page on segmented controls says 
+game-plan/LEAD-RULINGS.md	425	Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality. Keep working until this project is finished!	named his, not found	s as the section above, of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	425	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	and LR467 on his message of about 2:15 PM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	462	Pick the Recommended view size for the Round 5 run screens	his	w size is picked. Brandon, about 12:24 PM MT, Nov 29, 2026: 
+game-plan/LEAD-RULINGS.md	462	Pick the Recommended view size for the Round 5 run screens	his	PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words:` 
+game-plan/LEAD-RULINGS.md	582	You can disregard I'm sure it's fine? It was a page with a bunch of assets with purple backgrounds, and some of them showed rogue light, and Blackwood wheel	his	age on it (about 10:24 AM MT, Nov 30, 2026), word for word: 
+game-plan/LEAD-RULINGS.md	582	Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's aware that the game title has changed and he's accounting for that. Just wanted to point that out in case it's something you missed.	his	swering Brandon's words of about 10:10 AM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	587	You do research and do what our competitors do.	his	with two whole rings in the second). Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	589	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	es pictures.` It stands on Brandon's words of Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	589	so we get finalize views of whatever everything is actually going to look like	his	attack. That is not a finished view (Brandon, Nov 28, 2026: 
+game-plan/LEAD-RULINGS.md	590	Hey, for the rogue light game, I was reviewing some of the panels were it showing the enemy attacks the ones that have the outline on the ground indicating where the attacks will end up going I just wanna make sure we're not doing that for all enemies right? Cause if so, it would be an absolute mess on screen. We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict	his	k reading after his message was 2:17 PM MT), word for word: 
+game-plan/LEAD-RULINGS.md	590	elite and bosses	his	 mark its card names. Nothing changes on those cards. (HIS: 
+game-plan/LEAD-RULINGS.md	590	when it actually go across the map	his	ar_mark_min_travel_L` 2.0): Ram, the Crow Sweep event (HIS: 
+game-plan/LEAD-RULINGS.md	590	things that happen fast you can't really predict	his	ds from the air or from under the ground: Dive, Erupt (HIS: 
+game-plan/LEAD-RULINGS.md	590	just a swing in front of them	his	l Snap (0.80 L), Back Kick (0.75 L), Cut-in (1.50 L). (HIS: 
+game-plan/LEAD-RULINGS.md	590	aren't projectiles either	his	 with its dark edge and ground shadow (FX6-1 family). (HIS: 
+game-plan/LEAD-RULINGS.md	606	OK, well just keep working until you're finished and let me know when that is. You're doing great!	his	ve), and under his words of about 8:35 PM MT, Nov 30, 2026: 
+game-plan/LEAD-RULINGS.md	635	No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of two.	code marks	ne weapon is a parent of two fusions; its row's note gains: 
+game-plan/LEAD-RULINGS.md	635	reserve lines	code marks	 100%, 125% and 150% and prints the reading under a heading 
+game-plan/LEAD-RULINGS.md	635	A fusion needs both parents carried at cap; an evolved parent counts	code marks	ent of two. STATED `game-plan/GAME-PLAN-exact-rules.md` D3: 
+game-plan/LEAD-RULINGS.md	635	any recipe that needs a consumed parent is now unavailable	code marks	olved parent counts", so an evolution closes no fusion; D4: 
+game-plan/LEAD-RULINGS.md	635	Only if a recipe is actually closed; never merely because a parent evolved	code marks	`game-plan/GAME-PLAN-text.md` line 207, the key's own note: 
+game-plan/LEAD-RULINGS.md	636	frame read not yet run	code marks	as a kit fault to read (the kit lists `.1` as `not judged`, 
+game-plan/LEAD-RULINGS.md	636	All sides lack even length.	code marks	not judged`, "frame read not yet run", and `.4` as a fault, 
+game-plan/LEAD-RULINGS.md	636	The joins failed the phone-size test.	code marks	ictures. (b) `panel.frame` is listed by the kit as a fault, 
+game-plan/LEAD-RULINGS.md	637	the main button, which keeps its rivets	code marks	S-5 L15 (2) took them off the selected tab for that reason: 
+game-plan/LEAD-RULINGS.md	641	Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly	code marks	 move when a state changes are a known fault of interfaces: 
+game-plan/LEAD-RULINGS.md	641	Give the element a transparent border of the same width from the start and change only the color	code marks	v, the border property](https://css.dev/properties/border): 
+game-plan/LEAD-RULINGS.md	642	Detect the active device and swap glyphs live	code marks	and guidance (pages read through an extract, Nov 30, 2026): 
+game-plan/LEAD-RULINGS.md	642	Give glyphs their own sprite set with consistent optical size, so a round PlayStation glyph and a letter-based Xbox glyph do not change the width of the prompt bar	code marks	 2026): "Detect the active device and swap glyphs live" and 
+game-plan/LEAD-RULINGS.md	642	Clearly display corresponding gamepad button icons next to interactive UI elements	code marks	](https://h-idris.com/blog/controller-ui-navigation.html)); 
+game-plan/LEAD-RULINGS.md	642	keeping on-screen guide icons updated to match the reassigned inputs	code marks	g gamepad button icons next to interactive UI elements" and 
+game-plan/LEAD-RULINGS.md	643	Small points held for this stamp	code marks	2R-12; what was to be G2R-12 is section H of G2R-13 Part 1, 
+game-plan/LEAD-RULINGS.md	645	Set a look's name at 16 pt on up to two lines	code marks	he iPad (was 26), 42 on the computer. This is LR316's size (
+game-plan/LEAD-RULINGS.md	645	Part 1 against the paintings	code marks	eports/look_measurer_wide_phone_ipad/SUMMARY.md` (its table 
+game-plan/LEAD-RULINGS.md	645	Console: Font size should equal or exceed 26 px at 1080p	code marks	1; and it is the size asked for a screen read from a couch, 
+game-plan/LEAD-RULINGS.md	648	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	.md` (Dec 1, 2:28 AM MT). Brandon's words behind the order: 
+game-plan/LEAD-RULINGS.md	649	with no exception for the HUD	code marks	starts 5 pt from the screen's top; LR302 rules the safe box 
+game-plan/LEAD-RULINGS.md	650	The strip is what a choice is weighed against; the captions teach four words	code marks	heets the ruling names as opened by the lead. Helper lines: 
+game-plan/LEAD-RULINGS.md	650	Prioritize important content when responding to text-size changes	code marks	pple.com/design/human-interface-guidelines/typography) says 
+game-plan/LEAD-RULINGS.md	650	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
+game-plan/LEAD-RULINGS.md	651	The new treasure screens look great	his	 none; Brandon's words on these screens' paintings, Nov 28: 
+game-plan/LEAD-RULINGS.md	651	When a label is all uppercase, use sentence case	code marks	dark plate. The sentence that names a button (P2C-101 (e)): 
+game-plan/LEAD-RULINGS.md	652	it is the same act on the same shape, pick one card of a few. One form to learn.	code marks	d by the lead. The Level up's forms on the choice (P2C-22): 
+game-plan/LEAD-RULINGS.md	652	This card is the run's prize and the one moment the new weapon is shown before it is taken.	code marks	ne card of a few. One form to learn." The picture (P2C-49): 
+game-plan/LEAD-RULINGS.md	652	a card that stands alone has the screen's width free, and the weapon's picture is what the screen is for	code marks	is shown before it is taken." One card alone (P2C-115 (c)): 
+game-plan/LEAD-RULINGS.md	652	a card that changes form with the Text size is two designs to build and to keep right, for no gain to the player.	code marks	st, is 469 with 112. One form a shape at rest (P2C-84 (c)): 
+game-plan/LEAD-RULINGS.md	652	the prizes pop in, then DONE	code marks	utton now rotates in instead of appearing.`, the same page; 
+game-plan/LEAD-RULINGS.md	653	Bosses display their name then their title below that	code marks	pmwiki/pmwiki.php/Main/BossSubtitles) says of Torchlight II 
+game-plan/LEAD-RULINGS.md	653	a gray bar over their Health and shields	code marks	ss_warning 9`: Warframe marks a boss that cannot be hurt by 
+game-plan/LEAD-RULINGS.md	654	Place frequently used buttons near a player's thumb, avoiding the circular regions where players expect movement and camera input to happen	code marks	inted where LR338 sets the fixed ring on the upright phone; 
+game-plan/LEAD-RULINGS.md	654	The ideal line-break will be at a piece of punctuation like a full stop, comma or dash	code marks	sign/human-interface-guidelines/game-controls)). The break: 
+game-plan/LEAD-RULINGS.md	654	When a label is all uppercase, use sentence case	code marks	forproducts/guides/subtitles/)). `Collect` in the sentence: 
+game-plan/LEAD-RULINGS.md	655	the exact stat tags	code marks	-52 (a); P2C-68 (1)). Replaces the plan's words: line 740's 
+game-plan/LEAD-RULINGS.md	655	It goes on the list of decisions shown to him.	not his (read by the assembler), code marks	buttons change the paintings he has seen; STATED in P2C-88: 
+game-plan/LEAD-RULINGS.md	655	a list that scrolls beside 400 px of empty screen.	code marks	g names as opened by the lead. The panel's height (P2C-30): 
+game-plan/LEAD-RULINGS.md	655	The player who pauses wants the build at a glance.	code marks	de 400 px of empty screen." The Build row (P2C-52, P2C-59): 
+game-plan/LEAD-RULINGS.md	655	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	s wiki, Results](https://vampire.survivors.wiki/w/Results): 
+game-plan/LEAD-RULINGS.md	655	Total Damage	code marks	llclash.com/survivor-io-evo-skill-guide-tier-list/) names a 
+game-plan/LEAD-RULINGS.md	655	Cancel buttons are typically on the leading side of a row or at the bottom of a stack	code marks	 menu. The stacked pair (`pause 6`): MEASURED on the pages, 
+game-plan/LEAD-RULINGS.md	655	Confirming actions appear above dismissive actions	code marks	loper.apple.com/design/human-interface-guidelines/alerts)); 
+game-plan/LEAD-RULINGS.md	655	reads as a list that goes on	code marks	urvivor-io/)). The cut row (P2C-147 (j)): a row cut through 
+game-plan/LEAD-RULINGS.md	655	A control that shrinks when a player asks for larger text is a fault a player sees.	code marks	d the rider stays whole in view. A button's word (P2C-109): 
+game-plan/LEAD-RULINGS.md	656	it keeps R38's first clause, directly under the title and the header's values and never in the scrolling rows, better than a place inside the gold box	code marks	iew are those a player reads first (P2C-80 (b)). The strip: 
+game-plan/LEAD-RULINGS.md	656	each weapon's stats for the run are shown, including their level, damage, amount of time used, and the damage per second (DPS)	code marks	 second step (P2C-100 (a), (b)). Vampire Survivors: STATED, 
+game-plan/LEAD-RULINGS.md	657	no peer's main menu hides a main button at the default size	code marks	ad. The doors move and the column does not scroll (P2C-81): 
+game-plan/LEAD-RULINGS.md	657	Brandon asked for the screens as painted, and a door with its picture is found faster than a word alone	code marks	for this line). The doors keep their pictures (P2C-91 (a)): 
+game-plan/LEAD-RULINGS.md	657	the only two buttons in the main menu that have a lower height and are in lowercase are the 'quick start' and the 'credits' buttons	code marks	and dock plate among them; Vampire Survivors does the same: 
+game-plan/LEAD-RULINGS.md	657	use them sparingly and not for labels of more than a few words	code marks	menu), read by the lead); capitals are not for long labels: 
+game-plan/LEAD-RULINGS.md	657	the two run prompts name their act (`Restart`, `End the run`); one design; a button that names its act is read without its title	code marks, two	-2026-r1/typography.md)). `ABANDON` for `CONFIRM` (P2C-26): 
+game-plan/LEAD-RULINGS.md	657	a rule made for a stand-in would have to be unmade the day the piece lands	code marks	es). The stretched plate is not built around (P2C-125 (b)): 
+game-plan/LEAD-RULINGS.md	658	world map UI12-1 idea A with fog	named his, not found	 the writer's count). The map is the picture Brandon chose (
+game-plan/LEAD-RULINGS.md	658	never a centred lock panel, a hanging plaque or a parchment speech bubble	code marks	 one place (KIT-RULINGS LR-K6 point 4; the plan's line 479, 
+game-plan/LEAD-RULINGS.md	658	On the home screen, on the Battle tab, you will see the current chapter you are facing, and you can select previously beaten Chapters to replay	not his (read by the assembler), code marks	itors (STATED in `menus_b.md`, `world_map 8`): Survivor.io: 
+game-plan/LEAD-RULINGS.md	659	the found row under it	code marks	ENT on every level that holds both (P2C-112 (f), which ends 
+game-plan/LEAD-RULINGS.md	659	a small round token base	code marks	 68, taken by P2C-143 (c)). The base, as painted in UI71-1, 
+game-plan/LEAD-RULINGS.md	659	Every boss has a unique portrait shown at the top of the Spire map	code marks	. Slay the Spire shows where its boss waits from the start: 
+game-plan/LEAD-RULINGS.md	661	one active list at a time	code marks	e columns fall, and `game-plan/SCREENS-menus.md` line 502's 
+game-plan/LEAD-RULINGS.md	661	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward. Vampire Survivors does the same: 
+game-plan/LEAD-RULINGS.md	661	When you click on a locked character, it should say below whats needed to unlock them	code marks	w/Character), read by the menus_c drafter); `stable 1` adds 
+game-plan/LEAD-RULINGS.md	661	Nine mounts are a collection, and it reads as one only when all nine stand in view.	code marks	ideways phone, 3.5 on the iPad, under five on the computer; 
+game-plan/LEAD-RULINGS.md	661	what a player does with a mount (equip it, or read what unlocks it) is then at the thumb on every state, in one place, as on the Outfitter.	code marks	en all nine stand in view." Why the foot bar (P2C-136 (b)): 
+game-plan/LEAD-RULINGS.md	661	the mount turns, and a figure that changed size with its facing would be wrong.	code marks	unt stood 359.5 px wide in a stall of 1,112; a box, because 
+game-plan/LEAD-RULINGS.md	661	the reveal is the prize for a lord, and a panel in the middle of the computer's screen shows it far smaller than the screen can.	code marks	s facing would be wrong." Mount won (`mount_won stable 8`): 
+game-plan/LEAD-RULINGS.md	662	There is no touch rectangle test on the computer	code marks	e 73 from the iPad's touch row of 52 pt times 1.40 and says 
+game-plan/LEAD-RULINGS.md	663	a button that vanishes makes the view jump and hides where the action is; a dead button with its reason beside it is the plainer pattern, and it is what the paintings show when gold is short	code marks	, P2C-147, P2C-151, P2C-153). The price on the plate (N11): 
+game-plan/LEAD-RULINGS.md	663	If a PowerUp is not bought or fully upgraded, then there will be an option to buy or upgrade it	code marks	mpetitors (`store 3`): the Vampire Survivors wiki says only 
+game-plan/LEAD-RULINGS.md	663	accompanied by explanations of why they are currently unavailable	code marks	ig_troubler/)); practice, disabled features are shown muted 
+game-plan/LEAD-RULINGS.md	663	where a camera hole can lie	code marks	tus-bar-dimensions)); P2C-141 (e) brings it inside the box, 
+game-plan/LEAD-RULINGS.md	663	don't make nonclickable items look like buttons	code marks	ing; STATED, a search excerpt, the page not opened in full: 
+game-plan/LEAD-RULINGS.md	664	Competitors: UNKNOWN, not fetched for this; nothing here rests on them.	code marks	is higher than the built one (mean 163.8 against 154.3 pt); 
+game-plan/LEAD-RULINGS.md	664	Items cut off by a fade read as 'more of the same'	code marks	b-guidance/guides/ui-atoms/scrollability-affordance-hints): 
+game-plan/LEAD-RULINGS.md	664	works on any background	code marks	Items cut off by a fade read as 'more of the same'"; a mask 
+game-plan/LEAD-RULINGS.md	664	a visual indicator that more tabs are available off screen	code marks	esign](https://m2.material.io/design/components/tabs.html): 
+game-plan/LEAD-RULINGS.md	664	include weapons, passive items, pickups, relics, and arcanas	code marks	rt 2 (`menus_c.md`): its Collection is one menu whose items 
+game-plan/LEAD-RULINGS.md	664	on the background of a stage that they are from	code marks	.survivors.wiki/w/Collection)); its Bestiary shows an enemy 
+game-plan/LEAD-RULINGS.md	664	persistently highlight the current selection	code marks	(https://vampire.survivors.wiki/w/Bestiary)). A split view: 
+game-plan/LEAD-RULINGS.md	665	No painting shows an off toggle on any shape in either round	code marks	ts, as the Codex paints it. The off switch (P2C-131 (a) 8): 
+game-plan/LEAD-RULINGS.md	665	opens a view	code marks	t open a view are painted as iron buttons, so one look says 
+game-plan/LEAD-RULINGS.md	665	Competitors: UNKNOWN (`competitor_buttons_measurer/notes_controls.md` line 50: no picture of a peer's sound rows)	code marks, two	rs the rulings say of this screen only, of the slider rows: 
+game-plan/LEAD-RULINGS.md	667	while both pieces carry the status `fault` in the kit, a frame drawn from them is a STAND-IN and says so	code marks, two	ays_phone`. The frame as a stand-in: STATED in P2C-147 (o), 
+game-plan/README.md	7	Looks great to me! Let's get to work on this	his	ISIONS.md`) and answered at about 3:48 PM MT, Nov 29, 2026: 
+game-plan/README.md	19	Do you have a plan for the game?	his	- 
+game-plan/README.md	20	if we don't have a finalized plan in place, I say we take the time right now and go ahead and get that done. Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	- 
+game-plan/README.md	21	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress.	his	- 
+game-plan/README.md	22	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- 
+game-plan/README.md	26	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- 
+game-plan/README.md	127	Pick the Recommended view size for the Round 5 run screens	his	 of about 12:24 PM MT, Nov 29, 2026, in the reference chat: 
+game-plan/SCREENS-menus.md	48	Dusk Knight	short, found	STATED: Brandon picked 
+game-plan/SCREENS-menus.md	48	I like that the levels you haven't unlocked yet are in fog	his	 (PLAN.md, Name). Later that day, about 5:20 PM MT, he said 
+game-plan/SCREENS-menus.md	48	For the store, I might prefer a layout B	his	ke that the levels you haven't unlocked yet are in fog" and 
+game-plan/SCREENS-menus.md	437	UI9-4 is my pick for the icon	his	, PICTURE DOES NOT: four painted 90-degree corners. STATED: 
+game-plan/SCREENS-run.md	80	I'm looking at the user interface HUD on iPad and it shows our level I actually think levels are really cool but is that something we had anticipated and planned?	his	o `DR-7`): Brandon asked on November 28, 2026 (message 37): 
+game-plan/SCREENS-run.md	239	Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there.	his	Brandon noted on November 28, 2026 (message 37): 
+game-plan/SCREENS-run.md	440	The new treasure screens look great and the evolve cards	his	Note: On November 28, 2026 (message 37), Brandon said: 
+game-plan/SCREENS-run.md	858	if you die, you lose a portion of your gold	his	at`, D34, D55; `DR-14`). Per `LR22` (Brandon, Nov 27, 2026: 
+game-plan/SCREENS-run.md	1388	Pick the Recommended view size for the Round 5 run screens	his	oice`)**: picked. Brandon, about 12:24 PM MT, Nov 29, 2026: 
+game-plan/SPINE.md	40	I'll go with your recommendations on pretty much everything here	his	 build easier. His words of about 7:20 PM MT, Nov 27, 2026: 
+game-plan/SPINE.md	56	tons of enemies coming at you in different waves getting harder	his	- HIS: a top-down roguelite, 
+game-plan/SPINE.md	78	8 to 10 minutes is probably good for each level with 15 minutes being for the final level	his	- HIS (Nov 27, about 4:30 PM): 
+game-plan/SPINE.md	79	the end of each level should have a boss to it and bosses throughout	his	- HIS: 
+game-plan/SPINE.md	79	each level probably has two or three bosses	his	each level should have a boss to it and bosses throughout"; 
+game-plan/SPINE.md	84	All the enemies look really good	his	- Already drawn and liked by Brandon (Nov 28: 
+game-plan/SPINE.md	153	Everything is just something step and they don't all apply to the feet anymore.	his	- HIS (message 37): the mutations must be renamed; 
+game-plan/SPINE.md	167	I might prefer a layout B	his	ution, fusion and the evolved card: UI14. Store: UI16; HIS: 
+game-plan/SPINE.md	168	look great	short, found	 red). Effects FX4 to FX7 and mutation pictures MU5 to MU10 
+game-plan/SPINE.md	180	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	
+game-plan/STORES.md	8	Read by me	code marks	- STATED: a page says it. The page is linked by its name. 
+game-plan/STORES.md	8	Read by the checker	code marks	e" means this file's writer opened the page on Dec 1, 2026. 
+game-plan/STORES.md	8	STATED by players	code marks	ned the page on Dec 1, 2026 and this file's writer did not. 
+game-plan/STORES.md	17	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	e it part of the plan. HIS, Dec 1, 2026, about 10:16 AM MT: 
+game-plan/STORES.md	22	No, I do not have paid developer account so I'd have to purchase one.	his	developer account yet. HIS, Dec 1, 2026, about 10:21 AM MT: 
+game-plan/STORES.md	23	I think pretty much all the content we've come up with up to this point should probably be free and included. I think the paid content needs to be Crazy stuff! That we can plan later if we decide to go that route	his	ncluded, in his words. HIS, Dec 1, 2026, about 10:21 AM MT: 
+game-plan/STORES.md	24	I don't want people to have to pay to play the game, but I don't mind putting ads in it to make money and having actual purchasable cosmetic content or packs	his	ds and packs are fine. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	25	ads are completely optional if they die they don't have to watch it.	his	- An ad is a choice. HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	26	I don't think buying a pack should turn ads off because ads just don't ever randomly happen. They're a choice. It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad, there's no reason to turn that off.	his	does not turn ads off. HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	27	after V one is finished and the showcase video has been approved in the Slack channel	his	 are thought up later. HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	48	Perplexity AI	code marks	ount this work runs in is a member seat of the organisation 
+game-plan/STORES.md	52	Websites served in an iOS app	code marks	- Apple's guideline 4.2. Apple names 
+game-plan/STORES.md	80	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	- Google's page adds: 
+game-plan/STORES.md	81	If you monetize on Google Play, Google displays your full address.	code marks	ersonal account has one more line on Google's account page: 
+game-plan/STORES.md	100	Showcase chat	code marks	spent before the shell has been measured on his own phones. 
+game-plan/STORES.md	100	Store chat	not his (read by the assembler), code marks	"Showcase chat" is the build chat that builds the showcase. 
+game-plan/STORES.md	137	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks	 is signed (P2C-157 a). Android installs no unsigned build: 
+game-plan/STORES.md	138	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks	by nobody here). The debug key is no store key in any case: 
+game-plan/STORES.md	139	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two	l`, named in `signingConfigs {}` of `build.gradle.kts`, and 
+game-plan/STORES.md	140	Before you can run your app on a device, you must enable USB debugging on your device.	code marks	w it reaches his phone: by adb from a computer (P2C-157 b). 
+game-plan/STORES.md	140	macOS: No additional configuration required.	code marks	oper.android.com/build/building-cmdline)). On the computer: 
+game-plan/STORES.md	140	Windows: Install a USB driver for ADB (if applicable).	code marks	omputer: "macOS: No additional configuration required." and 
+game-plan/STORES.md	141	Apps installed using ADB won't require verification.	code marks	 when its developer verification reaches the United States. 
+game-plan/STORES.md	141	No, there are no changes to how ADB works.	code marks	 "Apps installed using ADB won't require verification." and 
+game-plan/STORES.md	141	will be in effect on March 1, 2027	code marks	id.com/blog/posts/android-developer-verification-2027)) and 
+game-plan/STORES.md	142	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks	e and open it. It works today after the phone's own opt-in: 
+game-plan/STORES.md	142	There is a one-time, one-day wait	code marks	less the phone's advanced flow was switched on a day ahead: 
+game-plan/STORES.md	177	Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.	code marks	line 2.5.19, read on the page by me with that number, says: 
+game-plan/STORES.md	177	not on offer	code marks	ot drawn. The one implementation behind the doorway answers 
+game-plan/STORES.md	215	both baselines	not his (read by the assembler), code marks	vorio/comments/1eacznl/which_engine_does_it_use/)). So S5's 
+game-plan/STORES.md	232	If you monetize on Google Play, Google displays your full address.	code marks	e, country and developer email; and Google's next sentence: 
+game-plan/STORES.md	233	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	| Google Play: changing later | Google's sentence 
+game-plan/STORES.md	237	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	A third way (P2C-146 b). Google's page says: 
+game-plan/STORES.md	240	If you monetize on Google Play, Google displays your full address.	code marks	still a personal one, and Google's account page says of it: 
+game-plan/STORES.md	249	If you monetize on Google Play, Google displays your full address.	code marks	- Google says it in two places. 
+game-plan/STORES.md	249	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks	/googleplay/android-developer/answer/13628312?hl=en)). And: 
+game-plan/STORES.md	250	if your app is paid or if you have in-app purchases or subscriptions	code marks	 on Google's forum answer both ways. One: the address shows 
+game-plan/STORES.md	250	Advertising will be counted as monetisation too	code marks	/googleplay/android-developer/thread/471006867/)). Another: 
+game-plan/STORES.md	251	ad-sponsored apps	code marks	 second road to a shown address. Google's trader page names 
+game-plan/STORES.md	251	may consider	code marks	 apps" as an example of being paid, in a list the developer 
+game-plan/STORES.md	251	Google cannot evaluate your business activities or provide legal determinations of your trader status.	code marks	e developer "may consider", and leaves the judgment to him: 
+game-plan/STORES.md	251	If you don’t distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	roid-developer/answer/17594752?hl=en)). The same page says: 
+game-plan/STORES.md	253	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks	shows what Google's sentence names, whatever the answer is: 
+game-plan/STORES.md	254	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	UNKNOWN for an account made today (P2C-158 b). The sentence 
+game-plan/STORES.md	254	Creating a new target account requires a US$25 registration fee.	code marks	loper/answer/14177239?hl=en)). Google's transfer page says: 
+game-plan/STORES.md	254	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks	 new target account requires a US$25 registration fee." and 
+game-plan/STORES.md	254	Test groups (open, closed, internal test, and internal sharing) do not transfer between accounts.	code marks	6230247?hl=en)). What the page also states of any transfer: 
+game-plan/STORES.md	254	After transferring your apps, update all ad SDK integrations in your APK files to make sure ad traffic attributes correctly to the target account.	code marks	, and internal sharing) do not transfer between accounts."; 
+game-plan/STORES.md	254	support can refund the registration fee for the original account	code marks	re ad traffic attributes correctly to the target account."; 
+game-plan/STORES.md	254	support reviews and responds to transfer requests within two business days	code marks	 refund the registration fee for the original account"; and 
+game-plan/STORES.md	259	To monetize apps on Google Play, you must create a merchant account.	code marks	he lead's inference, P2C-158 f). The account page also says 
+game-plan/STORES.md	259	paid apps or in-app purchases	code marks	eveloper/answer/13628312?hl=en)), and the second page names 
+game-plan/STORES.md	261	acting for purposes relating to their trade, business, craft or profession	code marks	Is he a trader. Google's words: a trader is anyone 
+game-plan/STORES.md	269	Annual report ... No fee	code marks	 showed the legislature's own file of the same chapter with 
+game-plan/STORES.md	270	Use this tool to get an EIN directly from the IRS in minutes for free.	code marks	the company gets its tax number (EIN) from the IRS, online: 
+game-plan/STORES.md	270	If you are creating a corporation or LLC, form your entity through the secretary of state before you apply for an EIN.	code marks	y from the IRS in minutes for free." The state comes first: 
+game-plan/STORES.md	272	Consider consulting a legal or tax professional.	code marks	- The state itself says: 
+game-plan/STORES.md	278	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks	eed may not help with Apple. Apple's words on its own wait: 
+game-plan/STORES.md	287	As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains all ownership rights in Input and (ii) owns all Output.	code marks	- STATED, the ownership sentence whole: 
+game-plan/STORES.md	288	Images generated through our service by users in Free and individual Pro and Max plans are for personal, non-commercial use only.	code marks	- STATED, the pictures page, both sentences whole: 
+game-plan/STORES.md	288	Users on Enterprise Pro and Enterprise Max plans can use images generated with Perplexity for commercial purposes.	code marks	d Max plans are for personal, non-commercial use only." and 
+game-plan/STORES.md	328	you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.	code marks	- STATED, Apple: in those regions 
+game-plan/STORES.md	329	Google Play doesn't mandate the use of these features.	code marks	- STATED, Google: 
+game-plan/STORES.md	355	macOS Tahoe 26.6 or later	code marks	- Xcode 27 needs 
+game-plan/STORES.md	356	You need to configure your first Xcode Cloud workflow in Xcode.	code marks	oper.apple.com/xcode-cloud/)). Its start still needs Xcode: 
+game-plan/STORES.md	427	must lead to actual contact information (legal address, email address, telephone number), as may be required by local law	code marks	| Support | A support web address, required. It 
+game-plan/STORES.md	447	If your app’s user interface is consistent across multiple device sizes and localizations, you only need to provide screenshots for the highest required resolution.	code marks	- The page also says: 
+game-plan/STORES.md	448	2752 x 2064 pixels (landscape)	code marks	- The iPad's are captured sideways, at 2752 by 2064 px: 
+game-plan/STORES.md	456	Screenshots should match your game's primary supported orientation.	code marks	 on Google Play: Google says two things. Its Help page puts 
+game-plan/STORES.md	456	or both	code marks	) and lets a phone set hold upright pictures, sideways ones 
+game-plan/STORES.md	456	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks	oper/answer/9866151?hl=en)). Its blog of Nov 18, 2026 says: 
+game-plan/STORES.md	459	Depending on the orientation of your screenshots, the first one to three images will appear in search results when no app preview is available	code marks	t the orientation decides how many pictures show in search: 
+game-plan/STORES.md	463	Highly recommended	code marks	- Google's words, under 
+game-plan/STORES.md	463	To be eligible for recommendations in formats that use screenshots, the following guidelines are a requirement	code marks	- Google's words, under "Highly recommended": 
+game-plan/STORES.md	463	at least three 16:9 landscape screenshots (minimum 1920x1080px) or three 9:16 portrait screenshots (minimum 1080x1920px)	code marks	 the following guidelines are a requirement", and for games 
+game-plan/STORES.md	466	or	short, found	 withdrawn (P2C-157 c). Google's line joins the two sets by 
+game-plan/STORES.md	468	Use a 16:9 aspect ratio for landscape	code marks	e Google's form asks at that time. Today its Help page says 
+game-plan/STORES.md	474	for any app using the iOS 27.1 SDK or later	code marks	ey are required is worded in two ways. The screenshot page: 
+game-plan/STORES.md	475	Screenshots should match your game's primary supported orientation.	code marks	reen at 16:10 or 10:16; each side between 960 and 3,840 px; 
+game-plan/STORES.md	478	should	short, found	s. Whether Google's form does is UNKNOWN: its sentence says 
+game-plan/STORES.md	489	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks	- The doubt on GitHub. Its own page says GitHub Pages 
+game-plan/STORES.md	490	in our sole discretion	code marks	 pages do not do, and it lets Cloudflare end a free service 
+game-plan/STORES.md	490	For personal or hobby projects that aren't business-critical.	code marks	are.com/terms/)). Its plans page describes the Free plan as 
+game-plan/STORES.md	520	The first store release adds the optional ad.	not his (read by the assembler), code marks	randon on Dec 1, 2026, between about 10:25 and 10:29 AM MT: 
+game-plan/STORES.md	544	typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours	code marks	| Apple | A submission | 
+game-plan/STORES.md	546	Review usually takes seven days or less, but can occasionally take longer.	code marks	| Google | The request of a personal account to go public | 
+game-plan/STORES.md	547	review times of up to seven days or longer in exceptional cases	code marks	| Google | An app or update | 
+game-plan/STORES.md	548	Reviews typically take 2-3 days, but in some cases we may require more time	code marks	| The ad network | The published app | 
+game-plan/STORES.md	552	You can fix the issue and resubmit, or you can submit an appeal.	code marks	r an app or an update that is rejected, Google's page says: 
+game-plan/STORES.md	552	App rejected	code marks	le.com/googleplay/android-developer/answer/9859751?hl=en)). 
+game-plan/STORES.md	558	Your app should include features, content, and UI that elevate it beyond a repackaged website.	code marks	| Apple 4.2, Minimum Functionality | 
+game-plan/STORES.md	559	Apps should be self-contained in their bundles	code marks	| Apple 2.5.2 | 
+game-plan/STORES.md	561	Don’t include any hidden, dormant, or undocumented features in your app	code marks	| Apple 2.5.19 (the number as the page gives it) | 
+game-plan/STORES.md	564	Don’t simply copy the latest popular app on the App Store	code marks	| Apple 4.1, Copycats | 
+game-plan/STORES.md	565	Don’t submit apps that are indistinguishable from what's already widely available.	code marks	| Apple 4.3(b), Spam | 
+game-plan/STORES.md	566	owns or has licensed the intellectual property	code marks	| Apple 5.2.1 | Sent in by whoever 
+game-plan/STORES.md	587	ads are completely optional if they die they don't have to watch it.	his	HIS, Dec 1, 2026, about 10:25 AM MT: 
+game-plan/STORES.md	597	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	ir labels (P2C-142 e): HIS, Dec 1, 2026, about 10:29 AM MT: 
+game-plan/STORES.md	630	picture first	code marks	The words it adds. Every row is PROPOSAL and 
+game-plan/STORES.md	630	we have to get reference photos on the visuals before we approve them and that means the UI	his	 PROPOSAL and "picture first": by his rule of Nov 27, 2026 (
+game-plan/STORES.md	662	When your earnings reach the verification threshold, you are required to: Verify your identity. Verify your address.	code marks	- Proof of who he is. 
+game-plan/STORES.md	665	Not all publishers are required to provide tax information. If you are required, it must be provided before the 20th of the month in order to receive a payment that month.	code marks	- Tax. 
+game-plan/STORES.md	687	Cloud backup and restore can be performed using a single device	code marks	age was read for it). On Android the page for testing says: 
+game-plan/STORES.md	698	To express a preferred minimum size of your scene’s content, use `UISceneSizeRestrictions`.	code marks, two	erred least window of 400 by 820 pt (LR515). Apple's words: 
+game-plan/STORES.md	698	The `UISceneSizeRestrictions` object does not prohibit other resizing behavior like rotation.	code marks, two	f your scene’s content, use `UISceneSizeRestrictions`." and 
+game-plan/STORES.md	712	after V one is finished and the showcase video has been approved in the Slack channel	his	. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up 
+game-plan/STORES.md	733	nothing paid sells gold, strength or a shortcut	code marks	s starting line of this morning, his to change (P2C-146 h): 
+game-plan/STORES.md	744	read by me	code marks	Soonest first. Each is STATED on the page named; 
+game-plan/STORES.md	755	will be in effect	code marks	| March 1, 2027 | Android developer verification 
+game-plan/STORES.md	855	no ads	code marks	| `GAME-PLAN-systems.md`, 
+game-plan/boss-cards/LA7-gloaming-glade.md	7	of course we would have to make some new enemies/bosse for those areas	his	Brandon added this land on Nov 28, 2026 and wrote 
+game-plan/boss-cards/LA7-gloaming-glade.md	7	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	om it alone, because he asked for the attacks to be planned 
+game-plan/boss-cards/LA8-dawnreach-terrace.md	7	I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	Brandon set the bar for this work on Nov 28, 2026: 
+game-plan/rulings/LR487.md	35	every LR223 and LR240 number is multiplied by 1.40	code marks	 and the computer have their own scale (re-rules LR241 (1), 
+game-plan/rulings/LR487.md	79	drawn darkened	code marks	Point 30. Locked things (re-rules LR243 (1), 
+game-plan/rulings/LR487.md	89	black 60% with 3 pt blur	code marks	s no blur anywhere (re-rules LR-K2 (4), which is LR239 (4): 
+game-plan/rulings/LR487.md	89	black at 60% with a blur of 3 pt	code marks	-134 (b): that quotation is the lead's, and LR239 (4) reads 
+game-plan/rulings/LR487.md	127	secondary (iron) button 52 pt high; tab 52 pt high	code marks	ook the painted sideways plates, which are under LR223 (3), 
+game-plan/rulings/LR487.md	127	a tab is 52 pt high on every touch shape	code marks	y (iron) button 52 pt high; tab 52 pt high", its head note, 
+game-plan/rulings/LR487.md	135	under 12 pt the face is Noto Sans	code marks	point 17). The old ladder of 15, 14, 13 goes. The lint line 
+game-plan/rulings/LR487.md	141	under the third	code marks	above (the first text named four steps and then sent a head 
+game-plan/rulings/LR487.md	145	Set a look's name at 16 pt on up to two lines ... text does not shrink to a cell	code marks	ction 10. A name in a grid. LR316 stands and is named here: 
+game-plan/rulings/LR487.md	147	A screen that offers a choice (level up, chest, a prompt) shows every choice without scrolling at every text size on every shape. To make room the layout gives up, in order, spare padding down to 8 pt, then the card picture down to 48 pt. If it still misses, the writer reports it; type is not shrunk.	code marks	st sentence. RULINGS-3 T1 point 3 stands and is named here: 
+game-plan/rulings/LR487.md	149	A name inside a title keeps its own case	code marks	Correction 12. Point 8's last sentence falls (
+game-plan/rulings/LR487.md	151	on one or two lines inside the 52 pt tab	code marks	ion 9; LR244 (2) stands as the last cure and is named here: 
+game-plan/rulings/LR487.md	151	rows differ by one step at most	code marks	ds at the size the set's hardest label needs (this replaces 
+game-plan/rulings/LR487.md	155	fourth list point 14 (a)	code marks	he last step of LR493 (P2C-56 (e)).) (P2C-134 (b): P2C-40's 
+game-plan/rulings/LR487.md	159	up to 72	code marks	m the panel's top edge to the strip, as painted (point 22's 
+game-plan/rulings/LR487.md	167	no panel of its own	code marks	 own under the plate, as painted on both sheets (point 32's 
+game-plan/rulings/LR487.md	175	this size or more	code marks	d `label` stays 26. `rules.json` keeps its 52 as the floor (
+game-plan/rulings/LR487.md	189	The writer names the most rows its view allows	code marks	view's own decision and the writer names it (correction 13: 
+game-plan/rulings/LR487.md	207	Use visible helper copy	code marks	ones the helper lines are not drawn. Exact rules C6 stands: 
+game-plan/rulings/LR487.md	231	cell 56 pt against touch 62	code marks	 The helper reports `codex_armoury` stopping on the iPad at 
+game-plan/rulings/LR487.md	235	Use visible helper copy	code marks	 (g) already said it for the sideways phone. Exact rule C6 (
+game-plan/rulings/LR487.md	285	Changed by	code marks	(a) 
+game-plan/rulings/LR487.md	285	Reads	code marks	(a) "Changed by" stands for the five heads that say 
+game-plan/rulings/LR487.md	285	Completes	code marks	 "Changed by" stands for the five heads that say "Reads" or 
+game-plan/rulings/LR487.md	287	a group keeps its icons while the words step	code marks	e ruling's words. P2C-111 (g)'s quotation of correction 15 (
+game-plan/rulings/LR487.md	287	the cap to the seat first, then the word down to 0.72, the icons off only after that	code marks	e the words step") is the lead's paraphrase; answer 5 reads 
+game-plan/rulings/LR487.md	287	fourth list point 14 (a)	code marks	word down to 0.72, the icons off only after that". P2C-40's 
+game-plan/rulings/LR487.md	287	black at 60% with a blur of 3 pt	code marks	on 14 (a). Point 34's quotation of LR-K2 (4) is LR239 (4)'s 
+game-plan/rulings/LR487.md	289	but for a hand that takes the last step of LR493 (P2C-56 (e))	code marks	(c) Three clauses. At correction 14 (a) and (b): 
+game-plan/rulings/LR487.md	289	(LR488 (6): 26 px)	code marks	t step of LR493 (P2C-56 (e))". At point 12's last sentence: 
+game-plan/rulings/LR487.md	289	11 pt	code marks	n the two phones, 16 pt on the iPad, 26 px on the computer; 
+game-plan/rulings/LR487.md	297	spare padding down to 8 pt	code marks	ction 11 and third list point 20 (e) quote G2R-6 point 3 as 
+game-plan/rulings/LR487.md	297	spare padding down to the frame's band plus 2 pt, never under 8 pt	code marks	3 as "spare padding down to 8 pt"; the amended words stand, 
+game-plan/rulings/LR487.md	305	one step or less	code marks	(Changed by LR489 (P2C-109 (a)): point 16's 
+game-plan/rulings/LR487.md	313	a group keeps its icons while the words step	code marks	xt size.) (P2C-134 (b): P2C-111 (g) quotes correction 15 as 
+game-plan/rulings/LR487.md	313	the cap to the seat first, then the word down to 0.72, the icons off only after that	code marks	ds step"; that is the lead's paraphrase, and answer 5 reads 
+game-plan/rulings/LR487.md	345	beside its painted reference at phone size a composed screen does not read poorer; if it does, the parts are painted again, not the screen	not his (read by the assembler), code marks	STATED: LR231's gate (
+game-plan/rulings/LR487.md	345	we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	are painted again, not the screen"). Brandon, Nov 27, 2026: 
+game-plan/rulings/LR487.md	345	that way… our agent isn't just guessing.	named his, not found	cosmetics, the mounts, the weapons." Brandon, Nov 28, 2026: 
+game-plan/rulings/LR487.md	359	Console: Font size should equal or exceed 26 px at 1080p	code marks	x also meets the size asked for a screen read from a couch: 
+game-plan/rulings/LR487.md	369	No banner plate anywhere: titles are gold words on the panel, seal lapping the top edge 17 to 27 pt	code marks	Point 20: MEASURED by the upright menus measurer: 
+game-plan/rulings/LR487.md	377	Characters that are locked have their selection icon entirely colored blue-gray	code marks	uettes (`UI78-3_m1 take 2`). Competitors: Vampire Survivors 
+game-plan/rulings/LR487.md	383	Reroll, Banish and Hold use charges. Skip is free.	code marks	our carries the rule the lesson line teaches word for word (
+game-plan/rulings/LR487.md	383	this spends a charge	code marks	his panel the cards are the choice, so gold is free to mean 
+game-plan/rulings/LR487.md	387	are the computer layout shrunk to 393 pt of height	code marks	ction 1: STATED, LR223 (5): the sideways screens as painted 
+game-plan/rulings/LR487.md	407	Prioritize important content when responding to text-size changes	code marks	ography) says what to do when the larger size does not fit: 
+game-plan/rulings/LR487.md	407	Avoid truncating text in scrollable regions unless people can open a separate view to read the rest of the content.	code marks	important content when responding to text-size changes" and 
+game-plan/rulings/LR487.md	417	No painted pill has round ends	not his (read by the assembler), code marks	 has cut corners and none has round ones (the redraw order: 
+game-plan/rulings/LR489.md	438	Equal widths come first where that costs one step or less	code marks	t the price of one step, and point 16 buys them (its words: 
+game-plan/rulings/LR489.md	474	Cancel (gold default) and Restart (muted warning)	code marks	and Restart, and `game-plan/SCREENS-run.md` line 1053 reads 
+game-plan/rulings/LR489.md	485	Make sure if you have to make a decision you really think about it. You do research and do what our competitors do.	his	bind it, as the file quotes them (Nov 28 and Nov 30, 2026): 
+game-plan/rulings/LR489.md	485	Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	 about it. You do research and do what our competitors do." 
+game-plan/rulings/LR489.md	496	Main and Upgrades do not throw away an unseen earned reveal or ending. Main shows View victory for an unfinished presentation	code marks	P2-26: exact rule F6 reads 
+game-plan/rulings/LR489.md	498	stacked single column + 2x2 button grid	code marks	2-44 (i): the plan's own brief for the upright Victory read 
+game-plan/rulings/LR489.md	504	Every boss has a unique portrait shown at the top of the Spire map	code marks	: Slay the Spire shows where its boss waits from the start: 
+game-plan/rulings/LR489.md	506	Selecting a specific character tile will modify the bottom character information panel	code marks	ount he is working toward; Vampire Survivors does the same: 
+game-plan/rulings/LR489.md	523	Items cut off by a fade read as 'more of the same'	code marks	r goes sideways through a row of items (tabs, chips), since 
+game-plan/rulings/LR489.md	523	works on any background	code marks	ade read as 'more of the same'"; draw it with a mask, which 
+game-plan/rulings/LR489.md	523	a visual indicator that more tabs are available off screen	code marks	ponents/tabs.html) for tabs that scroll: on a computer give 
+game-plan/rulings/LR489.md	523	to become fully visible on screen	code marks	more tabs are available off screen", and a tapped tab moves 
+game-plan/rulings/LR490.md	25	where a bright floor hides	code marks	 file, that a front is backed with up to 3 px of dark paint 
+game-plan/rulings/LR490.md	29	ticks, stripes	code marks	The settings file's sentence that `Core stroke` is kept for 
+game-plan/rulings/LR490.md	65	where it was	code marks	cannot read (hangs from LR390). LR390 keeps the Resume card 
+game-plan/rulings/LR490.md	65	no invented run value	code marks	he build, which the build cannot read here (exact rules H9: 
+game-plan/rulings/LR490.md	81	when one is attached	not his (read by the assembler), code marks	ddition Brandon can cut, gives the view a controller's list 
+game-plan/rulings/LR490.md	83	the longest value it can take	code marks	5). The text file's placeholder table fills each blank with 
+game-plan/rulings/LR490.md	85	Charges left of a card tool: Reroll, Banish, Hold (`starting_rerolls` and `extra_reroll_charges`, `starting_banishes`, `starting_holds`; 2 at most today). One digit is the bound: a setting that lets a tool hold ten charges is a layout change, and the level up layouts are linted again.	code marks, two	new row in the placeholder table: `{charges}`, longest `9`, 
+game-plan/rulings/LR490.md	89	Skip's experience: `skip_xp_share` of the level's cost, 2,551 at run level 199; four digits hold to about run level 400.	code marks, two	` (used by `run.card.tool_skip_xp` alone): longest `9,999`, 
+game-plan/rulings/LR490.md	113	Cancel buttons are typically on the leading side of a row or at the bottom of a stack	code marks	top of the strip, cancel at its bottom. Why: Apple, Alerts: 
+game-plan/rulings/LR490.md	113	Confirming actions appear above dismissive actions	code marks	ign/human-interface-guidelines/alerts)); Material, Dialogs: 
+game-plan/rulings/LR490.md	121	the strengths are set by look, on the board, and stay settings	code marks	 (LR464 (9), `research/round7/lead/g23/RULING-BOARDS-7.md`: 
+game-plan/rulings/LR490.md	127	the ends are rounded	code marks	mage shapes). For (2), MEASURED: `mark_paint.py`, `course`, 
+game-plan/rulings/LR490.md	129	Align dashes to corners and path ends, adjusting lengths to fit: This makes the dashes at the corners and ends of the paths consistent and predictable	code marks	apply-and-edit-strokes/create-dotted-or-dashed-lines.html): 
+game-plan/rulings/LR490.md	133	the save format changed, so older runs cannot be continued. Achievements are kept.	code marks	ve in an update say so in plain words and say what is kept: 
+game-plan/rulings/LR490.md	133	current games will not be compatible with the new Update 1.3.0. This does not affect unlocks or game progress.	code marks	ple.com/ua/app/the-company-roguelike-tycoon/id6756307024)); 
+game-plan/rulings/LR491.md	471	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	 the order, Nov 28, as the mail of 11:57 PM MT quotes them: 
+game-plan/rulings/LR513.md	23	Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan	his	HIS, about 10:16 AM MT: 
+game-plan/rulings/LR513.md	25	pretty much all the content we've come up with up to this point should probably be free and included	his	HIS, about 10:21 and 10:25 AM: nobody pays to play; 
+game-plan/rulings/LR513.md	25	an extra try	his	obably be free and included"; ads are a choice at death for 
+game-plan/rulings/LR513.md	25	needs to be Crazy stuff! That we can plan later	his	asable cosmetic content or packs are fine; the paid content 
+game-plan/rulings/LR513.md	27	ads just don't ever randomly happen. They're a choice	his	HIS, about 10:29 AM: buying a pack does not turn ads off (
+game-plan/rulings/LR513.md	27	You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	st don't ever randomly happen. They're a choice"); at death 
+game-plan/rulings/LR513.md	27	after V one is finished and the showcase video has been approved in the Slack channel	his	io has that or you could watch an ad"; packs are thought up 
+game-plan/rulings/LR513.md	53	holding the signing keys	code marks	, and one script then makes both builds. `PLAN.md` line 99 (
+game-plan/rulings/LR513.md	61	a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine	code marks	. `PLAN.md` line 95 records, MEASURED on Nov 27, 2026, that 
+game-plan/rulings/LR513.md	61	Android requires that all APKs be digitally signed with a certificate before they are installed on a device or updated.	code marks	". It records no unsigned build, and Android installs none: 
+game-plan/rulings/LR513.md	63	Android blocks such installs until the user opts into allowing the installation of apps from other sources.	code marks	e and opening it, works today after the phone's own opt-in: 
+game-plan/rulings/LR513.md	63	There is a one-time, one-day wait	code marks	less the phone's advanced flow was switched on a day ahead (
+game-plan/rulings/LR513.md	83	both baselines	code marks	Added by P2C-146 (g), the differences. C5: S5's 
+game-plan/rulings/LR513.md	123	The first store release adds the optional ad	not his (read by the assembler), code marks	 the lead told Brandon between about 10:25 and 10:29 AM MT (
+game-plan/rulings/LR513.md	129	not on offer	code marks	rawn, and the one implementation behind the doorway answers 
+game-plan/rulings/LR513.md	131	The first store release adds the optional ad	not his (read by the assembler), code marks	.1 changes what the lead told Brandon at about 10:29 AM MT (
+game-plan/rulings/LR513.md	145	if you die to get like an extra try	his	very rider, whether or not the Revive is bought (HIS: an ad 
+game-plan/rulings/LR513.md	149	the choice to potentially use an item to continue the run ... or you could watch an ad	named his, not found	Both ways are shown together when both are on offer (HIS: 
+game-plan/rulings/LR513.md	169	up to 5 business days	code marks	ness days (Dun and Bradstreet's own page) and names Apple's 
+game-plan/rulings/LR513.md	171	an Apple Account with two-factor authentication turned on	code marks	 as the checker's file gives them under B14: Apple asks for 
+game-plan/rulings/LR513.md	171	Expediting your D-U-N-S Number creation process will not shorten this waiting period.	code marks	ation turned on" to enrol; and Apple on the D-U-N-S number: 
+game-plan/rulings/LR513.md	177	Xcode Cloud must first be set up from Xcode	code marks	 players' pages the checker could not open are labelled so. 
+game-plan/rulings/LR513.md	201	The window rule (the next ruling)	code marks	run; turning freely is not demanded) go to the window rule. 
+game-plan/rulings/LR513.md	221	Highly recommended	code marks	ortrait screenshots of at least 1080 by 1920 px stand under 
+game-plan/rulings/LR513.md	221	to be eligible for recommendations	code marks	 1920 px stand under "Highly recommended", as the condition 
+game-plan/rulings/LR513.md	227	2752 x 2064 pixels (landscape)	code marks	le's upright size. The iPad's pictures are 2752 by 2064 px: 
+game-plan/rulings/LR513.md	227	Use a 16:9 aspect ratio for landscape	code marks	the one Google's form asks at that time: its Help page says 
+game-plan/rulings/LR513.md	229	2752 x 2064 pixels (landscape)	code marks	 P2C-158 (i). A label. `game-plan/STORES.md` line 438 marks 
+game-plan/rulings/LR513.md	231	should	short, found	.) Whether Google's form does is UNKNOWN: its sentence says 
+game-plan/rulings/LR513.md	231	Which direction is the game's primary one is not ruled	not his (read by the assembler), code marks	efore the listing goes up. `game-plan/STORES.md`'s sentence 
+game-plan/rulings/LR513.md	237	For personal or hobby projects that aren't business-critical	code marks	read them fresh: no ban and no permission; the free plan is 
+game-plan/rulings/LR513.md	239	is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS)	code marks	Pages. The writer then read GitHub's own page: GitHub Pages 
+game-plan/rulings/LR513.md	251	after V one is finished and the showcase video has been approved in the Slack channel	his	e game. HIS, Dec 1, 2026 (message 52): packs are thought up 
+game-plan/rulings/LR513.md	251	For the pack brainstorm	not his (read by the assembler), code marks	Slack channel". Both go on a list in `game-plan/STORES.md`, 
+game-plan/rulings/LR513.md	253	are edited	code marks	6 (g). C10: the writer's table (d) stands as written; S23's 
+game-plan/rulings/LR513.md	253	Store build from version 1.1: the ad way is added to this prompt (`game-plan/STORES.md` section 11); its picture is shown to Brandon first.	code marks, two	r LR499-10's words on `game-plan/SCREENS-run.md` line 1090, 
+game-plan/rulings/LR513.md	253	Showcase wording; not shown in the store build (`game-plan/STORES.md` section 16).	not his (read by the assembler), code marks, two	don first."; and in TX-049's note on `menu.save.other_tab`, 
+game-plan/rulings/LR513.md	255	Nothing paid sells gold, strength or a shortcut	code marks	 What the writer added beyond the ruling. C12: the sentence 
+game-plan/rulings/LR513.md	255	For the pack brainstorm	code marks	rtcut" leaves sections 1 and 13's rules and stands once, in 
+game-plan/rulings/LR513.md	259	we have to get reference photos on the visuals before we approve them and that means the UI	his	Under Brandon's rule of Nov 27, 2026 (
+game-plan/rulings/LR513.md	273	If you monetize on Google Play, Google displays your full address.	code marks	ATED by Google's account page as the checker read it fresh: 
+game-plan/rulings/LR513.md	279	Google displays your legal name, your country (based on your legal address), and your developer email address on Google Play.	code marks	e developer's email address whatever the answer is. STATED: 
+game-plan/rulings/LR513.md	295	any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn't always the best. We really need to think what's going to give the user the funnest best experience and the highest quality.	his	, under Brandon's words of about 12:30 AM MT, Nov 30, 2026: 
+game-plan/rulings/LR513.md	315	Whether the store release belongs to this project or to a later one is open.	not his (read by the assembler), code marks	e outside the plan; they leave it open (`PLAN.md` line 101: 
+game-plan/rulings/LR513.md	315	Make sure we include the App Store plan as well.	his	r one is open."). HIS, Dec 1, 2026 (message 49) settles it: 
+game-plan/rulings/LR513.md	317	Because the debug certificate is created by the build tools and is insecure by design, most app stores (including the Google Play Store) do not accept apps signed with a debug certificate for publishing.	code marks	ing). The same page says why the debug key is no store key: 
+game-plan/rulings/LR513.md	317	So you can build, align, sign, and install the release APK on an emulator or device all with the `installRelease` task.	code marks, two	s`, named in `signingConfigs {}` of `build.gradle.kts`, and 
+game-plan/rulings/LR513.md	319	Before you can run your app on a device, you must enable USB debugging on your device.	code marks	S2, by P2C-157 (b). On adb. STATED, read by the lead: 
+game-plan/rulings/LR513.md	319	macOS: No additional configuration required.	code marks	tall path/to/your_app.apk` (the same page); on the computer 
+game-plan/rulings/LR513.md	319	Windows: Install a USB driver for ADB (if applicable).	code marks	computer "macOS: No additional configuration required." and 
+game-plan/rulings/LR513.md	319	Apps installed using ADB won't require verification.	code marks	ED by the pages as the researcher read them on Dec 1, 2026: 
+game-plan/rulings/LR513.md	319	No, there are no changes to how ADB works.	code marks	 "Apps installed using ADB won't require verification." and 
+game-plan/rulings/LR513.md	319	will be in effect on March 1, 2027	code marks	per-verification/guides)); it spreads from January 2027 and 
+game-plan/rulings/LR513.md	321	macOS Tahoe 26.6 or later	code marks	e as the Apple researcher read it (line 64): Xcode 27 needs 
+game-plan/rulings/LR513.md	323	the mobile version was absolutely unplayable	code marks	phone version of Vampire Survivors, which was the web game: 
+game-plan/rulings/LR513.md	333	Your app must be published	code marks	l=en), Dec 1, 2026: the ad network reviews an app only when 
+game-plan/rulings/LR513.md	333	During the review, apps may experience limited ad serving. Reviews typically take 2-3 days	code marks	ed", listed in a supported store and linked to its listing; 
+game-plan/rulings/LR513.md	335	Don’t include any hidden, dormant, or undocumented features	code marks	STATED: Apple's guideline 2.5.19, new on Oct 16, 2026: 
+game-plan/rulings/LR513.md	335	new on	short, found	 switched off in 1.0 and be turned on from afar. (The words 
+game-plan/rulings/LR513.md	337	Contains ads	code marks	ad code collects nothing, shows no consent form, carries no 
+game-plan/rulings/LR513.md	339	between about 10:25 and 10:29 AM MT	code marks	search/round7/lead/integrate3/BRANDON-STORES-WORDS.md` says 
+game-plan/rulings/LR513.md	339	started 11:35 AM MT	code marks	:25 and 10:29 AM MT" in both places. The Why of LR513 opens 
+game-plan/rulings/LR513.md	341	games must secure an approval number	code marks	S8. STATED: Apple, China mainland: 
+game-plan/rulings/LR513.md	341	be licensed	code marks	"games must secure an approval number"; Vietnam: games must 
+game-plan/rulings/LR513.md	345	half health	code marks	S9, by P2C-146 (g). C9: 
+game-plan/rulings/LR513.md	345	once	short, found	 TheGamer's link as the ground of `revive_health` 0.50, and 
+game-plan/rulings/LR513.md	347	Survivor.io shows both	code marks	ays together: Survivor.io shows both. By P2C-142 (e), S10's 
+game-plan/rulings/LR513.md	347	Survivor.io shows ad and paid choices together	not his (read by the assembler), code marks	 48: an ad revives to 50%, coins or gems to 100%; line 197: 
+game-plan/rulings/LR513.md	347	It's like when you die. You get the choice to potentially use an item to continue the run if that's planned and I know Survivor io has that or you could watch an ad	his	paid choices together"); and HIS, Dec 1, 2026 (message 52): 
+game-plan/rulings/LR513.md	347	ads are completely optional if they die they don't have to watch it	his	 the ad button is iron and `Rise again` alone is gold: HIS, 
+game-plan/rulings/LR513.md	349	They're a choice	his	 known to the ad network, which is the plain meaning of his 
+game-plan/rulings/LR513.md	355	cannot be changed later	code marks	droid-developer/answer/14151465?hl=en)); the account's type 
+game-plan/rulings/LR513.md	355	ad-sponsored apps	code marks	ldwide from March 1, 2027, and the trader declaration names 
+game-plan/rulings/LR513.md	361	Perplexity AI	code marks	`: the pictures are made in a work seat of the organisation 
+game-plan/rulings/LR513.md	361	Customer (i) retains all ownership rights in Input and (ii) owns all Output	code marks	in a work seat of the organisation "Perplexity AI". STATED: 
+game-plan/rulings/LR513.md	361	should be submitted by the person or legal entity that owns or has licensed the intellectual property	code marks	 is the organisation. STATED: Apple's guideline 5.2.1: apps 
+game-plan/rulings/LR513.md	363	Content created outside of a paid subscription (before or after) cannot be used commercially	code marks	S16. STATED: 
+game-plan/rulings/LR513.md	367	Dungeons of DUSK	code marks	s not registered; the holder of the mark DUSK is publishing 
+game-plan/rulings/LR513.md	375	Screenshots should match your game's primary supported orientation.	code marks	57 (c). Why (c). Google says two things. Its Help page puts 
+game-plan/rulings/LR513.md	375	or both	code marks	y and lets a phone set hold upright pictures, sideways ones 
+game-plan/rulings/LR513.md	375	Standard phones: Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait).	code marks	res, sideways ones "or both"; its blog of Nov 18, 2026 says 
+game-plan/rulings/LR513.md	379	even if your app doesn't access personal or sensitive user data	code marks	S22. STATED: Google asks for the policy 
+game-plan/rulings/LR513.md	381	For questions about your compliance obligations, consult your legal counsel.	code marks	 Louisiana (July 1, 2026) (ads researcher, line 37); Apple: 
+game-plan/rulings/LR513.md	381	Google Play doesn't mandate the use of these features.	code marks	t your legal counsel." (Apple researcher, line 80); Google: 
+game-plan/rulings/LR513.md	383	If you monetize on Google Play, Google displays your full address.	code marks	by P2C-157 (g). STATED by Google as the researcher read it: 
+game-plan/rulings/LR513.md	383	merchant accounts (developer accounts with apps that monetize via paid apps or in-app purchases) must show their full address on Google Play.	code marks	om/googleplay/android-developer/answer/13628312?hl=en)) and 
+game-plan/rulings/LR513.md	383	ad-sponsored apps	code marks	r declaration is a second road to a shown address: it names 
+game-plan/rulings/LR513.md	383	If you don't distribute apps in the European Economic Area or the United Kingdom, you can declare as a non-trader.	code marks	 being paid, leaves the judgment to the developer, and says 
+game-plan/rulings/LR513.md	385	This selection determines the verifications you're required to complete, and cannot be changed later.	code marks	S24, by P2C-158 (b). The sentence 
+game-plan/rulings/LR513.md	385	Creating a new target account requires a US$25 registration fee.	code marks	/android-developer/answer/6230247?hl=en), read by the lead: 
+game-plan/rulings/LR513.md	385	Google Play transfers all users, statistics, data, comments, ratings, subscriptions, and related app information to the target account.	code marks	 new target account requires a US$25 registration fee." and 
+game-plan/rulings/LR513.md	387	To monetize apps on Google Play, you must create a merchant account.	code marks	tes above. A reading aid, not a finding. The same page says 
+game-plan/rulings/LR513.md	387	paid apps or in-app purchases	code marks	 must create a merchant account." and the second page names 
+game-plan/rulings/LR515.md	41	preserve state and touch alignment across folding, unfolding, rotation, and multi-window resizing	code marks	.md` part 2). Google Play asks from August 2027 that a game 
+game-plan/rulings/LR515.md	49	MEASURED by (f) as laid, on each family's reference window times s: no hit side under 44 pt. Upright phone 48.0 at 1.0, 0.916, 0.871, 0.836. Sideways phone 48.0 at 1.0 and 0.916, 47.0 at 0.871, 45.1 at 0.836. iPad family 48.0 at 1.0 and 0.90, 47.2 at 0.80, 44.2 at 0.75.	code marks	 which follows the rule as laid, in the mock maker's words: 
+game-plan/rulings/LR515.md	51	MEASURED by me (touch_p2c141.py, on the live layouts as they stood at 1:06 PM MT, by the hit rule as P2C-141 (f) lays it, a list's window being no stop), no hit side is under 44 pt on either real window of the iPhone SE 3 and iPhone 8: upright, 375 by 667 pt with a top inset of 20, gets the upright phone family at s 0.835 (0.8346), smallest text 10.02 pt, and a smallest hit side of 48.0 pt over all 293 layouts with touch things (none under 48; Pause and the other squares at the block's edge take the rest from the margin beside the block); sideways, 667 by 375 pt with no insets stated, gets the sideways phone family at s 0.871 (0.8708), smallest text 10.45 pt, and a smallest hit side of 47.0 pt over all 285 layouts, on the Touch stick size stepper's left arrow (drawn 40 by 40, hit 48.0 by 47.0) on settings/controls_touch_only_sideways_phone, stopped below by the Touch stick dead zone slider 12 pt away, the only thing under 48 pt there, on 2 layouts.	code marks	aker's words, from its mail with the clock read 1:06 PM MT: 
+references/SHEETS-PLAN.md	6	I'd also want a rough draft of what all of these should look like we should have character sheets with multiple different enemies on them all within our art style generated so we can take a look and approve	his	- 
+references/SHEETS-PLAN.md	7	I think the same goes for the weapons and all the cosmetics going forward we need character sheets, and item sheets, so there's no guessing on what something looks like we already have the art style down so it shouldn't be a lot of work	his	- 
+references/SHEETS-PLAN.md	8	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	- 
+references/SHEETS-PLAN.md	9	Darn, he sent me a couple videos. I approved the look of the videos.	his	- 
+references/SHEETS-PLAN.md	33	Darn, he sent me a couple videos. I approved the look of the videos.	his	The look is settled in Brandon's words: 
+references/SHEETS-PLAN.md	33	These came out great. I love the look and feel	his	the last clip sent, which he answered with words that begin 
+references/SHEETS-PLAN.md	254	Let's just go with the painted game. I think that's totally fine!	his	- 
+references/SHEETS-PLAN.md	255	Can you go ahead and give me a prompt for him to start building out the character, the mounts, with a few different options, and then all of the the enemies, and whatever else that needs to be generated? It'd be nice if he could put them all on a single page with their name so I could go through and review them and ones that I wanna update I can let him know that I don't like. You should also generate different areas as well	his	- 
+references/SHEETS-PLAN.md	256	It's just that I'm about to go to sleep and there will be about 10 hours where I will be inactive. That's plenty of time for him to keep generating and building all the assets. I'll review what needs to be changed in the morning	his	- 
+references/SHEETS-PLAN.md	264	generating and building all the assets	his	- Project Planner reads 
+references/SHEETS-PLAN.md	264	I'm just firm that we have to get reference photos on the visuals before we approve them	his	ame itself, because of his words of about 7:20 PM MT above (
+references/SHEETS-PLAN.md	266	a few different options	his	Sheets added for 
+references/SHEETS-PLAN.md	312	For the night, my favorite is KN1-1	his	| Knight | `KN1` (his `KN1-1` is its game view) | 
+references/SHEETS-PLAN.md	313	For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3	his	ed), `MO9-3` Sabre Cat, `MO2-2` Aurochs, `MO12-3` Gryphon | 
+references/SHEETS-PLAN.md	313	MO1	short, found	O4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3". 
+references/SHEETS-PLAN.md	314	All the enemies look really good, as well as the land areas	his	s and lands | `EN1` to `EN27` and `LA1` to `LA6` as drawn | 
+references/SHEETS-PLAN.md	315	I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool	his	play pictures on `WE-EV1` to `WE-EV5`, `WE-FU1`, `WE-FU2` | 
+references/SHEETS-PLAN.md	316	For the armor cosmetics that you picked out all of these look great	his	| Armour and dyes | `CO1` to `CO4` | 
+references/SHEETS-PLAN.md	316	I really like the dice too nice touch	his	 cosmetics that you picked out all of these look great" and 
+references/SHEETS-PLAN.md	317	For the hood, my favorite is definitely UI2-1	his	| HUD | `UI2-1` | 
+references/SHEETS-PLAN.md	318	For the level up screen, I like UI3-1	his	| Level-up screen | `UI3-1` | 
+references/SHEETS-PLAN.md	319	The load out screen looks great. I don't really have any complaints there.	his	| Loadout | `UI6-2` | 
+references/SHEETS-PLAN.md	320	Stable cosmetics, and outfitter look really good.	his	| Stable and Outfitter | `UI8-1`, `UI8-2` | 
+references/SHEETS-PLAN.md	321	For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here.	his	| Main menu, the look | `UI5-1` | 
+references/SHEETS-PLAN.md	322	The first views look really good	his	| Finished views | `SC1` to `SC6` | 
+references/SHEETS-PLAN.md	323	UI9-4 is my pick for the icon	his	| App icon | `UI9-4` | 
+references/SHEETS-PLAN.md	325	We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?	his	eet, where `UI1-1` is on the left and `UI1-2` on the right: 
+references/SHEETS-PLAN.md	397	UI9-4 is my pick for the icon	his	 this round. He picked `UI9-4` at about 2:33 PM MT, Nov 28 (
+references/SHEETS-PLAN.md	399	mo1-6 (but red?)	his	 oxblood, `MO14-2` ember red, `MO14-3` scarlet). His words: 
+references/SHEETS-PLAN.md	406	We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?	his	seal in gold). His words of about 2:33 PM MT, Nov 28, 2026: 
+references/SHEETS-PLAN.md	415	The first views look really good, but it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes,	his	, `LA8` leaning heavenly, `LA9` mixing the two). His words: 
+references/SHEETS-PLAN.md	423	After reviewing the weapons, I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool however, the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super powerful evolved weapon when you look at the icon.	his	His words: 
+references/SHEETS-PLAN.md	425	some	short, found	4`, in the groups and the order of the table above. He said 
+references/SHEETS-PLAN.md	434	Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better.	his	His words on the effects: 
+references/SHEETS-PLAN.md	436	Keep the effect crisp, small and local	code marks	- Why Round 3's were weak: every Round 3 effect prompt says 
+references/SHEETS-PLAN.md	436	nothing fills the picture with glow, smoke or flame	code marks	ct prompt says "Keep the effect crisp, small and local" and 
+references/SHEETS-PLAN.md	444	as long as the deaths look cool they don't have to be super gory	his	it off), made after his words of about 4:30 PM MT that day: 
+references/SHEETS-PLAN.md	447	The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent, and then we could have like an animated arrow like pointing direction the attacks gonna go or like an animated cylinder or something that moves for the circle we could have it kinda like spinning in a circle indicating that this is how he's going to attack.	his	His words on the danger marks: 
+references/SHEETS-PLAN.md	452	animated arrow	short, found	t travel along the lane in the direction of the attack (his 
+references/SHEETS-PLAN.md	452	animated cylinder or something that moves	his	that sweeps down the lane (Project Planner's reading of his 
+references/SHEETS-PLAN.md	453	spinning in a circle	his	 (airdrop ring, boss shockwave). Way A: the ring turns (his 
+references/SHEETS-PLAN.md	468	I do have some major issues with the mutations themselves. They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet for example, lightning can change the color of the hair of the horse on its main tail to white or yellow with like blue lightning coming around it. I do like the idea of fire being on the feet though, and leaving like a trail behind them when they run, we should reconsider these mutations to figure out how it changes the actual look of our amount. It's OK if like the amount still doesn't look like it's normal self by the end maybe one thing puts on armor maybe another thing changes the skin color of it there's a lot we can do here we just have to brainstorm	his	His words: 
+references/SHEETS-PLAN.md	493	For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch. Why don't we double the number of dies we have here. Let's also add in three really unique color combinations like something like galaxy or multicolored one that's like Dedric looking.	his	His words: 
+references/SHEETS-PLAN.md	512	For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up	his	 B wide, `UI10-4` layout B on an upright phone). His words: 
+references/SHEETS-PLAN.md	512	Maybe we'll need a store section or something on the main menu for all of these different screens	his	 a gold counter kinda like how the second UI is set up" and 
+references/SHEETS-PLAN.md	516	New	short, found	 land and level he is on, and his best time there); a small 
+references/SHEETS-PLAN.md	519	I feel like we should probably regenerate the menu. It definitely doesn't look as good as the main menu screen.	his	2` victory, `UI11-3` upgrades, `UI11-4` defeat). His words: 
+references/SHEETS-PLAN.md	525	The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that.	his	re A, and so on to `UI12-7` and `UI12-8` for D). His words: 
+references/SHEETS-PLAN.md	534	the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivors is a great job at this. Their chest opening is like super nice feeling in the animation. Looks great. I should be the same. The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together and you get this new and maybe the frame of the car should be animated on the evolution to make it feel special	his	`UI13` and `UI14`, chest opening and evolution. His words: 
+references/SHEETS-PLAN.md	540	I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats. Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users.	his	e entry open, `UI15-3` the Achievements screen). His words: 
+references/SHEETS-PLAN.md	548	I mean game currency by the way, not actual US dollars	his	as real money. His words of about 4:52 PM MT, Nov 27, 2026: 
+references/SHEETS-PLAN.md	556	an animated arrow	his	- Why: his words are about movement (
+references/SHEETS-PLAN.md	556	spinning in a circle	his	- Why: his words are about movement ("an animated arrow", 
+references/SHEETS-PLAN.md	556	Maybe they're a bit more animated	his	bout movement ("an animated arrow", "spinning in a circle", 
+references/SHEETS-PLAN.md	556	the frame of the car should be animated	his	spinning in a circle", "Maybe they're a bit more animated", 
+references/SHEETS-PLAN.md	567	for the most part	his	- His words on the weapons in play were 
+references/SHEETS-PLAN.md	579	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for	his	- Nov 28, about 5:20 PM MT: 
+references/SHEETS-PLAN.md	579	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	efinitely be planned for" [yet to find = yet to define] and 
+references/SHEETS-PLAN.md	580	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	- Nov 28, about 5:20 PM MT: 
+references/SHEETS-PLAN.md	581	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	- Nov 27, about 7:20 PM MT: 
+references/SHEETS-PLAN.md	582	I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- Nov 28, about 5:42 PM MT: 
+references/SHEETS-PLAN.md	590	UI17-1, m014-2 can we do LA7 and LA8?	his	| Interface kit | `UI17-1`, the crimson wax seal | 
+references/SHEETS-PLAN.md	591	UI17-1, m014-2	short, found	| Red drake | `MO14-2`, ember red | 
+references/SHEETS-PLAN.md	592	can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas	his	o more lands | `LA7` and `LA8` as drawn; `LA9` not picked | 
+references/SHEETS-PLAN.md	593	For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog	his	World map | `UI12-1`, idea A, with unopened levels in fog | 
+references/SHEETS-PLAN.md	594	For the store, I might prefer a layout B	his	makes it the working layout; A is kept as the comparison) | 
+references/SHEETS-PLAN.md	595	All the new effects, mutations look great to me	his	tions (`MU5` to `MU10`), with new names for the mutations | 
+references/SHEETS-PLAN.md	595	But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore.	his	ons | "All the new effects, mutations look great to me" and 
+references/SHEETS-PLAN.md	596	The new treasure screens look great and the evolve cards	his	| Treasure screens and evolve cards | `UI13` and `UI14` | 
+references/SHEETS-PLAN.md	597	Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there.	his	| HUD heights | Both heights of `UI18` | 
+references/SHEETS-PLAN.md	603	I'm looking at the user interface HUD on iPad and it shows our level I actually think levels are really cool but is that something we had anticipated and planned?	his	His question about levels on the iPad HUD (
+references/SHEETS-PLAN.md	872	Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like.	his	His words: 
+references/SHEETS-PLAN.md	872	on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons.	his	k like." [finalize views = finalized views] And on the HUD: 
+references/SHEETS-PLAN.md	1117	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	no sheet covers yet. His words of Nov 27, about 7:20 PM MT: 
+references/SHEETS-PLAN.md	1170	can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas	his	His words: 
+references/SHEETS-PLAN.md	1320	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for	his	His words: 
+references/SHEETS-PLAN.md	1320	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	efinitely be planned for" [yet to find = yet to define] and 
+references/SHEETS-PLAN.md	1497	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	, read item by item. His words of Nov 27, about 7:20 PM MT: 
+references/SHEETS-PLAN.md	1699	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for	his	1 is drawn in full). His words of Nov 28, about 5:20 PM MT: 
+references/SHEETS-PLAN.md	1739	All the enemies look really good, as well as the land areas	his	or Borderland Keep. His words of Nov 28, about 12:50 PM MT: 
+references/SHEETS-PLAN.md	2001	I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons.	his	nature props (LR92). His words of Nov 27, about 7:20 PM MT: 
+references/SHEETS-PLAN.md	2281	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for	his	six for every lord). His words of Nov 28, about 5:20 PM MT: 
+references/SHEETS-PLAN.md	2655	we have yet to find what all the enemy attacks are going to look like that should definitely be planned for	his	e veteran trim body. His words of Nov 28, about 5:20 PM MT: 
+references/SHEETS-PLAN.md	2697	especially the animation side on what their attacks are gonna look like	his	- Why: his words are about movement (
+references/SHEETS-PLAN.md	2721	Looks great to me! Let's get to work on this	his	- Nov 29, about 3:48 PM MT: 
+references/SHEETS-PLAN.md	2722	Once you finished with what you’re currently working on. Please get our rogue light game back to work. There is so much for him to do. He should never not be working, unless he’s waiting on direction from you	his	- Nov 29, about 5:41 PM MT: 
+references/SHEETS-PLAN.md	2723	I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually.	his	- Nov 28, about 5:42 PM MT: 
+references/SHEETS-PLAN.md	2724	especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing	his	- Nov 28, about 5:20 PM MT: 

@@ -1,0 +1,416 @@
+~3 (was 3), 670 chars:
+  -[M MT. The window rule is P2C-141 of 12:35 PM MT, row LR515. Every page named here was read on Dec 1, 2026. Times are Mou]
+  +[M MT. The window rule is P2C-141 of 12:35 PM MT, row LR515. The pack pages are ruled by P2C-184 of 4:54 PM MT and P2C-185 of 4:57 PM MT, with P2C-187 of 5:16 PM MT and P2C-189 of 5:30 PM MT (rows LR516 and LR517; the rows now run to LR517, P2C-186 i), and they stand in `game-plan/PACKS.md`. Every page named here was read on Dec 1, 2026. Times are Mou]
++29: - The pages where a pack is bought are planned now and built with the game. They are not in the showcase. HIS, Dec 1, 2026, about 3:58 PM MT: "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content".
++35: - The pack pages are built with the game behind one build setting, `packs`. It is off in the showcase build and in every store version before the first pack, and a build with it off holds no purchase code (P2C-184 b). Versions 1.0 and 1.1 take no money (S7).
++36: - The purchase plugin is the one that talks to the two stores directly, with RevenueCat's plugin as the stand-in, decided by a proof in stage 2 (P2C-184 k; `PACKS.md` section 11).
++37: - Nothing inside the game makes a new pack known (P2C-184 n; `PACKS.md` section 3).
+~111 (was 107), 239 chars:
+  -[| 3. Build the store seams into the showcase (section 4) | Showcase chat | none | none | nothing |]
+  +[| 3. Build the store seams into the showcase (section 4). Beside them the pack pages are built with the game and proven in a proof build that is not the showcase build (under the table; `PACKS.md`) | Showcase chat | none | none | nothing |]
+~134 (was 130), 488 chars:
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores]
+  +[| 26. The store version that carries the first pack: `packs` is switched on in it (section 13; `PACKS.md` section 1]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' sh]
+  +[| 26. The store version that carries the first pack: `packs` is switched on in it (section 13; `PACKS.md` section 14) | Brandon decides the p]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms ]
+  +[ies the first pack: `packs` is switched on in it (section 13; `PACKS.md` section 14) | Brandon decides the pack at his brainstorm and enters th]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and ]
+  +[ched on in it (section 13; `PACKS.md` section 14) | Brandon decides the pack at his brainstorm and enters the product in each console; store chat adds the ]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank ]
+  +[ection 14) | Brandon decides the pack at his brainstorm and enters the product in each console; store chat adds the pack and builds;]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1]
+  +[randon decides the pack at his brainstorm and enters the product in each console; store chat adds the pack and builds; Bra]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 fin]
+  +[n decides the pack at his brainstorm and enters the product in each console; store chat adds the pack and builds; Brandon uploads | t]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 fini]
+  +[pack at his brainstorm and enters the product in each console; store chat adds the pack and builds; Brandon uploads | the stores' share of each sale]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finish]
+  +[ers the product in each console; store chat adds the pack and builds; Brandon uploads | the stores' share of each sale (section 13) |]
+  -[| 26. Packs (section 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished ]
+  +[t in each console; store chat adds the pack and builds; Brandon uploads | the stores' share of each sale (section 13) | review as i]
+  -[ction 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved]
+  +[ds the pack and builds; Brandon uploads | the stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (]
+  -[ion 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HI]
+  +[don uploads | the stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HI]
+  -[ 13) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS)]
+  +[on uploads | the stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HIS); the ]
+  -[) | Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS) |]
+  +[s | the stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HIS); the plug]
+  -[Brandon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS) |]
+  +[ the stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HIS); the plugin]
+  -[randon and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS) |]
+  +[he stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HIS); the plugin's ]
+  -[don and Project Planner | the stores' share | forms for tax and bank | V1 finished and the film approved (HIS) |]
+  +[stores' share of each sale (section 13) | review as in step 22 | V1 finished and the film approved (HIS); the plugin's pro]
+  -[s for tax and bank | V1 finished and the film approved (HIS) |]
+  +[view as in step 22 | V1 finished and the film approved (HIS); the plugin's proof (under the table); the paid agreement, the tax form and the bank details on each store (section 13) |]
++155: - What the pack pages add to the road (P2C-184; his words of about 3:58 PM MT are in section 13). In the showcase stage, beside step 3: the pages are built with the game and proven on the test adapter with the sample packs, in a proof build with `packs` on. The showcase build itself has `packs` off and holds no purchase code (section 4).
++156: - He sees the pictures of the pack pages before the pages are built (P2C-184 m).
++157: - In stage 2, once step 7 has made his Mac ready: the plugin's proof on an iPhone in Xcode with a local StoreKit file. It needs no account: `Set up a local configuration file if you haven’t set up your app in App Store Connect` (STATED, read by me, [Apple Developer Documentation: Setting up StoreKit Testing in Xcode](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)).
++158: - After the Google Play developer account of step 16: Google's side of the same proof. Nothing of it can be tried before the account exists (section 13).
++159: - At step 26: `packs` is switched on in the store version that carries the first pack, whichever number it has.
+-162: - [ ] One doorway for the phone: Back, pause and resume, haptics, keep awake, orientation, open a link, the extra try, purchases. In the browser each does nothing or answers no. Why: the store build fills these in without touching the game. Proved by: a list of the doorway's calls, and a test in which each answers no and the game goes on.
++171: - [ ] One doorway for the phone: Back, pause and resume, haptics, keep awake, orientation, open a link, the extra try, purchases (for purchases the doorway is `PurchaseService`, `PACKS.md` section 10). In the browser each does nothing or answers no. Why: the store build fills these in without touching the game. Proved by: a list of the doorway's calls, and a test in which each answers no and the game goes on.
++172: - [ ] The build setting `packs` is off in the showcase build. The build holds no `PACKS` door, no restore row in Settings and no purchase code; `PurchaseService` has its `none` adapter alone and answers that no store is there. Why: the pack pages are built with the game and are not in the showcase (HIS, section 13), and Apple forbids dormant features (the paragraph on seams below). Proved by: the test `packs_off_build_holds_no_purchase_code` (`PACKS.md` section 2), run on the showcase build.
+~188 (was 178), 1309 chars:
+  -[`extra_try_used` is a field of the run save, not a feature. PROPOSAL for the notes for review of 1.0, one sentence: `Dus]
+  +[`extra_try_used` is a field of the run save, not a feature. The pack pages keep the same rule (P2C-184 b): their code is in a build only when the build setting `packs` is on, the setting is read when the build is made and never from the network, and it is off in 1.0 and 1.1. They arrive in the store version that carries the first pack, which both stores review and whose notes for review name them (section 13). PROPOSAL for the notes for review of 1.0, one sentence: `Dus]
+~263 (was 253), 320 chars:
+  -[he United States and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account s]
+  +[he United States and Canada. From the first thing sold (the first pack; its pages are built already and switched off until the]
+  -[nited States and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows]
+  +[States and Canada. From the first thing sold (the first pack; its pages are built already and switched off until then, secti]
+  -[ted States and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows h]
+  +[ and Canada. From the first thing sold (the first pack; its pages are built already and switched off until then, section 13) a personal account shows his]
+  -[d States and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows his]
+  +[old (the first pack; its pages are built already and switched off until then, section 13) a personal account shows his fu]
+  -[ States and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows his ful]
+  +[d (the first pack; its pages are built already and switched off until then, section 13) a personal account shows his full add]
+  -[tes and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows his full ]
+  +[ first pack; its pages are built already and switched off until then, section 13) a personal account shows his full address]
+  -[ and Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows his full add]
+  +[t pack; its pages are built already and switched off until then, section 13) a personal account shows his full address; that]
+  -[nd Canada. From the first thing sold (the packs he means to plan after version 1) a personal account shows his full address; th]
+  +[k; its pages are built already and switched off until then, section 13) a personal account shows his full address; that par]
+  -[a. From the first thing sold (the packs he means to plan after version 1) a personal account shows his full address; that part ]
+  +[ts pages are built already and switched off until then, section 13) a personal account shows his full address; that part]
+  -[first thing sold (the packs he means to plan after version 1) a personal account shows his full address; that part is ST]
+  +[ges are built already and switched off until then, section 13) a personal account shows his full address; that part is ST]
+-351: - From version 1.1: the ad plugin (STATED, [capacitor-community/admob on GitHub](https://github.com/capacitor-community/admob)). With the first pack: a purchase plugin (STATED, [RevenueCat](https://www.revenuecat.com/docs/getting-started/installation/capacitor), STATED, [GitHub](https://github.com/j3k0/cordova-plugin-purchase)).
++361: - From version 1.1: the ad plugin (STATED, [capacitor-community/admob on GitHub](https://github.com/capacitor-community/admob)).
++362: - With the first pack: the purchase plugin, behind the game's own `PurchaseService`. Which one is decided by a proof in stage 2: first `@capgo/native-purchases`, which talks to the two stores directly, then RevenueCat's plugin (STATED, [RevenueCat](https://www.revenuecat.com/docs/getting-started/installation/capacitor)) as the stand-in (P2C-184 k; `PACKS.md` section 11). The free open plugin of the first reading (STATED, [GitHub](https://github.com/j3k0/cordova-plugin-purchase)) does not name Capacitor 9 (MEASURED by me, [npm registry: capacitor-plugin-cdv-purchase](https://registry.npmjs.org/capacitor-plugin-cdv-purchase)).
++363: The screen's edges during a run (PROPOSAL of Project Planner, his mail of 5:12 PM MT; every page below read by me):
++364: 
++365: - Why. Steering by touch can ride to the screen's edge, where the phone's own gestures live. During a run the shell asks the phone to put the game's touch first at the edges. The gesture is deferred, not removed: the player can still leave the game.
++366: - iPhone and iPad, what the system offers. A view controller names `The screen edges for which you want your gestures to take precedence over the system gestures.` (STATED, read by me, [Apple, UIKit: preferredScreenEdgesDeferringSystemGestures](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures)). It is there from iOS 11.0. Apple's advice on the same page: `Whenever possible, you should allow the system gestures to take precedence. However, immersive apps can use this property to allow app-defined gestures to take precedence over the system gestures.` (STATED, read by me, [Apple, UIKit: preferredScreenEdgesDeferringSystemGestures](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures)). The edges can change while the app runs: ``If you change the edges preferred by your view controller, update the value of this property and call the `setNeedsUpdateOfScreenEdgesDeferringSystemGestures()` method to notify the system that the edges have changed.`` (STATED, read by me, [Apple, UIKit: preferredScreenEdgesDeferringSystemGestures](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures)).
++367: - iPhone and iPad, the home indicator. An app can ask for it to hide by itself. It is a preference only: ``The system takes your preference into account, but returning `true` is no guarantee that the indicator will be hidden.`` (STATED, read by me, [Apple, UIKit: prefersHomeIndicatorAutoHidden](https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden)).
++368: - iPhone and iPad, what it does not do. The pages read do not say what the player then does to reach the system's gesture: UNKNOWN (not on the two pages read). No page read lets an app switch a system gesture off.
++369: - Android, what the system offers. Immersive mode hides the bars: `Immersive mode helps users avoid accidental exits during a game` (STATED, read by me, [Android Developers, Hide system bars for immersive mode](https://developer.android.com/develop/ui/views/layout/immersive)). Of a game laid out in immersive mode: `This disables the system gestures while the user is interacting with the game, but lets the user re-enable the system gestures by swiping from the bottom of the screen.` (STATED, read by me, [Android Developers, Ensure compatibility with gesture navigation](https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav)). The hidden bars can be set to come back for a moment on a swipe: `These transient system bars overlay your app’s content, might have some degree of transparency, and are automatically hidden after a short timeout.` (STATED, read by me, [Android Developers, Hide system bars for immersive mode](https://developer.android.com/develop/ui/views/layout/immersive)). The store build already runs with its bars hidden (LR515, section 12).
++370: - Android, the back gesture at the left and right edges. An app can `opt out of the back gesture selectively by indicating to the system which regions need to receive touch input.` (STATED, read by me, [Android Developers, Ensure compatibility with gesture navigation](https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav)). For a game: `Games must make sure to only exclude these areas when necessary, such as during gameplay.` (STATED, read by me, [Android Developers, Ensure compatibility with gesture navigation](https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav)). The limit: `the system will put a limit of 200dp on the vertical extent of the exclusions it takes into account.` (STATED, read by me, [Android Developers, View (API reference)](https://developer.android.com/reference/android/view/View)). And: `The limit does not apply while the navigation bar is stickily hidden` (STATED, read by me, [Android Developers, View (API reference)](https://developer.android.com/reference/android/view/View)).
++371: - Android, what it does not do. The home and quick-switch gestures at the bottom stay: apps `can't opt out of these gestures as they can with the back gesture.` (STATED, read by me, [Android Developers, Ensure compatibility with gesture navigation](https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav)).
++372: - How the Capacitor shell reaches it on iPhone. The System Bars plugin comes with Capacitor's core: ``This plugin is bundled with `@capacitor/core`.`` (STATED, read by me, [Capacitor, System Bars](https://capacitorjs.com/docs/apis/system-bars)). In Capacitor 9.0.0 its `hide` asks for the home indicator to hide by itself (MEASURED by me, [Capacitor on GitHub, SystemBars.swift](https://github.com/ionic-team/capacitor/blob/main/ios/Sources/Capacitor/Plugins/SystemBars.swift); MEASURED by me, [Capacitor on GitHub, CAPBridgeViewController.swift](https://github.com/ionic-team/capacitor/blob/main/ios/Sources/Capacitor/CAPBridgeViewController.swift)). The plugin's own page lists `hide()/show()` as supported and does not name the home indicator (STATED, read by me, [Capacitor, System Bars](https://capacitorjs.com/docs/apis/system-bars)). Deferring the edge gestures is not in Capacitor: its view controller holds no line for it (MEASURED by me, [Capacitor on GitHub, CAPBridgeViewController.swift](https://github.com/ionic-team/capacitor/blob/main/ios/Sources/Capacitor/CAPBridgeViewController.swift)). It takes a few native lines in a subclass of that view controller, which Capacitor allows: ``Since Capacitor 3.0, you can subclass `CAPBridgeViewController` within your application.`` (STATED, read by me, [Capacitor, Subclassing CAPBridgeViewController](https://capacitorjs.com/docs/ios/viewcontroller)).
++373: - How the Capacitor shell reaches it on Android. The same plugin's `hide` hides the bars (MEASURED by me, [Capacitor on GitHub, SystemBars.java](https://github.com/ionic-team/capacitor/blob/main/android/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java)). The file sets no behaviour for the hidden bars and no gesture exclusion, so both take a few native lines in the app's activity. Which behaviour the hidden bars have when none is set is UNKNOWN (not on the pages read).
++374: - A plugin that does either for both phones: UNKNOWN. None was read. Three addresses came up in one search and were not opened: Capacitor's issue 6747 on GitHub, Capawesome's guide to edge to edge, and Capgo's home indicator plugin.
++375: - Tried by nobody here. Every line above is read from a page or a source file. The shell's proof on his phones (step 8 of section 3) tries a ride to each edge during a run.
++376: - Pause still opens when the app loses focus, as the plan already rules (`GAME-PLAN-exact-rules.md`, I6). So a player who does leave finds the run paused and saved.
++377: - Outside a run the system's gestures are left alone: the shell names no edge, asks for no exclusion and lets the home indicator show.
+~541 (was 515), 176 chars:
+  -[S7): the whole game, free, with no ad code and no purchases.]
+  +[S7): the whole game, free, with no ad code and no purchases. The pack pages are built and switched off: `packs` is off, so 1.0 holds no purchase code (section 13).]
+~666 (was 640), 0 chars:
+  -[| `menu.settings.privacy_choices` | `Privacy choices` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[]
+~667 (was 641), 289 chars:
+  -[| `menu.settings.report_ad` | `Report an ad` | Settings row, ]
+  +[The two Settings rows of 1.1 are named Privacy choices and Repo]
+  -[| `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 ]
+  +[The two Settings rows of 1.1 are named Privacy choices and Repor]
+  -[| `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PR]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report ]
+  -[| `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report a]
+  -[| `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report an ad (S22). Th]
+  -[ `menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report an ad (S22). Thos]
+  -[`menu.settings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report an ad (S22). Those]
+  -[ettings.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[The two Settings rows of 1.1 are named Privacy choices and Report an ad (S22). Those are the rows' names, not their words. Their wo]
+  -[s.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[rows of 1.1 are named Privacy choices and Report an ad (S22). Those are the rows' names, not their words. Their words, ke]
+  -[.report_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[ws of 1.1 are named Privacy choices and Report an ad (S22). Those are the rows' names, not their words. Their words, keys and]
+  -[eport_ad` | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[1.1 are named Privacy choices and Report an ad (S22). Those are the rows' names, not their words. Their words, keys and rooms are set with ]
+  -[ | `Report an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[y choices and Report an ad (S22). Those are the rows' names, not their words. Their words, keys and rooms are set with the store pictures that S22 owes before stage 2 builds them; where a ]
+  -[rt an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[. Their words, keys and rooms are set with the store pictures that S22 owes before stage 2 builds them; where a row is a button its word follows P2C-88 (c) (P2C-189 e).]
+  -[ an ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[fore stage 2 builds them; where a row is a button its word follows P2C-88 (c) (P2C-189 e).]
+  -[ ad` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[tage 2 builds them; where a row is a button its word follows P2C-88 (c) (P2C-189 e).]
+  -[d` | Settings row, from 1.1 (S22) | PROPOSAL, picture first |]
+  +[age 2 builds them; where a row is a button its word follows P2C-88 (c) (P2C-189 e).]
+~700 (was 674), 154 chars:
+  -[- When packs exist they are restored from the store's own record]
+  +[- What a player owns of packs is read from the store's own record. It is ]
+  -[- When packs exist they are restored from the store's own record,]
+  +[- What a player owns of packs is read from the store's own record. It is never]
+  -[- When packs exist they are restored from the store's own record, ]
+  +[- What a player owns of packs is read from the store's own record. It is never in t]
+  -[- When packs exist they are restored from the store's own record, never fro]
+  +[- What a player owns of packs is read from the store's own record. It is never in the save]
+  -[- When packs exist they are restored from the store's own record, never from the export]
+  +[- What a player owns of packs is read from the store's own record. It is never in the save a]
+  -[- When packs exist they are restored from the store's own record, never from the export code.]
+  +[- What a player owns of packs is read from the store's own record. It is never in the save and n]
+  -[en packs exist they are restored from the store's own record, never from the export code.]
+  +[t a player owns of packs is read from the store's own record. It is never in the save and never in the export code (P2C-184 i; ]
+  -[ exist they are restored from the store's own record, never from the export code.]
+  +[s of packs is read from the store's own record. It is never in the save and never in the export code (P2C-184 i; `PACKS.md` section 9).]
+  -[xist they are restored from the store's own record, never from the export code.]
+  +[om the store's own record. It is never in the save and never in the export code (P2C-184 i; `PACKS.md` section 9).]
+  -[ored from the store's own record, never from the export code.]
+  +[record. It is never in the save and never in the export code (P2C-184 i; `PACKS.md` section 9).]
+  -[red from the store's own record, never from the export code.]
+  +[in the save and never in the export code (P2C-184 i; `PACKS.md` section 9).]
++725: - During a run the shell defers the system's edge gestures, so that a ride to the screen's edge does not leave the game. Outside a run they are left alone (section 8).
+~738 (was 711), 30 chars:
+  -[## 13. Later, packs]
+  +[## 13. Packs: the stores' side]
+  -[## 13. Later, packs]
+  +[## 13. Packs: the stores' side]
+~740 (was 713), 226 chars:
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT:]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door]
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs ]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list]
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a]
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pac]
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pack's]
+  -[No pack is designed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase v]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pack's ]
+  -[signed here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video h]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pack's page, the twelve states, restor]
+  -[gned here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has]
+  +[The pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pack's page, the twelve states, restore, sa]
+  -[ned here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has ]
+  +[he pack pages themselves are in `game-plan/PACKS.md`: the door, the list, a pack's page, the twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores]
+  -[d here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has be]
+  +[ page, the twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side ]
+  -[ here. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been]
+  +[ the twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side al]
+  -[ere. HIS, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been approv]
+  +[he twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alo]
+  -[, Dec 1, 2026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been approved in the S]
+  +[ twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone]
+  -[026, about 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack c]
+  +[twelve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (]
+  -[bout 10:29 AM MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack chann]
+  +[elve states, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P]
+  -[M MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack channel". HIS:]
+  +[es, restore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[ MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack channel". HIS: ]
+  +[estore, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[MT: packs are thought up "after V one is finished and the showcase video has been approved in the Slack channel". HIS: buying a ]
+  +[re, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[ are thought up "after V one is finished and the showcase video has been approved in the Slack channel". HIS: buying a pack do]
+  +[e, saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[ught up "after V one is finished and the showcase video has been approved in the Slack channel". HIS: buying a pack does not turn ads off (section 1).]
+  +[ saves, the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[channel". HIS: buying a pack does not turn ads off (section 1).]
+  +[the seam, the plugin, the tests and the words. This section holds the stores' side alone (P2C-184 o).]
+  -[hannel". HIS: buying a pack does not turn ads off (section 1).]
+  +[ the words. This section holds the stores' side alone (P2C-184 o).]
+-715: This section holds only what the stores ask on the day he starts charging, so that it is known.
++742: HIS, Dec 1, 2026, about 3:58 PM MT: "Let's go ahead and plan to add in those purchasable pages where users can actually buy packs so they're already built and ready again. We won't be including that in the showcase, but as soon as the showcase is approved, we need those there so we can start creating and adding that content".
++743: 
++744: What that changes and what it leaves (P2C-184 a, b):
++745: 
++746: - The pages and the machinery of a purchase are planned now and built with the game. They sit behind one build setting, `packs`, which is off in the showcase build and in every store version before the first pack. A build with it off holds no purchase code (section 4).
++747: - No pack is designed here. What a pack holds, its name, its picture and its price wait for his brainstorm. HIS, Dec 1, 2026, about 10:29 AM MT: "after V one is finished and the showcase video has been approved in the Slack channel".
++748: - Versions 1.0 and 1.1 take no money (S7). `packs` goes on in the store version that carries the first pack, whichever number it has.
++749: - A pack does not turn ads off (HIS, section 1).
++750: 
++751: What the stores ask on the day he starts charging:
+~755 (was 719), 1185 chars:
+  -[le.com/help/app-store-connect/manage-app-pricing/set-a-price)) | A payments profile, which is the merchant account (STAT]
+  +[le.com/help/app-store-connect/manage-app-pricing/set-a-price)). It must be active even to test a purchase in the sandbox: `The agreement must be Active to test In-App Purchases in the sandbox environment.` (STATED, read by me, [Apple, App Store Connect Help: Overview for configuring In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases)) | A payments profile, which is the merchant account (STAT]
+~758 (was 722), 753 chars:
+  -[nect/reference/in-app-purchase-types)) | A one-time product that is not used up; the name of the kind was not read: UNKNOWN |]
+  +[nect/reference/in-app-purchase-types)) | A one-time product of the non-consumable kind (STATED, read by me, [Android Dev]
+  -[) | A one-time product that is not used up; the name of the kind was not read: UNKNOWN |]
+  +[ference/in-app-purchase-types)) | A one-time product of the non-consumable kind (STATED, read by me, [Android Developers: One-time prod]
+  -[ one-time product that is not used up; the name of the kind was not read: UNKNOWN |]
+  +[ase-types)) | A one-time product of the non-consumable kind (STATED, read by me, [Android Developers: One-time products](https:/]
+  -[oduct that is not used up; the name of the kind was not read: UNKNOWN |]
+  +[ A one-time product of the non-consumable kind (STATED, read by me, [Android Developers: One-time products](https://developer.android.com/google/play/billing/one-time-products); STATED, read by me, [Google, Play Console Help: Understand product types and catalog considerations](https]
+  -[ct that is not used up; the name of the kind was not read: UNKNOWN |]
+  +[products); STATED, read by me, [Google, Play Console Help: Understand product types and catalog considerations](https://support.google.com/googleplay/android-developer/answer/16431770?hl=en)). Its older name is in-app product (STATED, read by me, [Google, Play Console Help: Overview of one-time products](https://support.google.com/go]
+  -[hat is not used up; the name of the kind was not read: UNKNOWN |]
+  +[p product (STATED, read by me, [Google, Play Console Help: Overview of one-time products](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en)) |]
+~759 (was 723), 801 chars:
+  -[/developer.android.com/google/play/billing/deprecation-faq)) |]
+  +[/developer.android.com/google/play/billing/deprecation-faq)); the newest is 9.1.0 (STATED, read by me, [Android Developers: Google Play Billing Library release notes](https://developer.android.com/google/play/billing/release-notes)) |]
+~760 (was 724), 930 chars:
+  -[ttps://developer.android.com/google/play/billing/integrate)) |]
+  +[ttps://developer.android.com/google/play/billing/integrate)). Whether Google asks for a restore control is UNKNOWN (looked on [Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate)) |]
+~764 (was 728), 183 chars:
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[| In the game | The pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings c]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[| In the game | The pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stan]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[| In the game | The pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stands ]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[| In the game | The pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stands after `DELET]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[e | The pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stands after `DELETE ]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[ pack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stands after `DELETE SAVE` an]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[ack pages and the two restore controls (`PACKS.md` sections 3 to 7). The Settings control stands after `DELETE SAVE` and before `CREDITS` (P2C-189 b) | The same |]
+  -[| In the game | The `Restore purchases` row (section 16) | The same |]
+  +[ntrol stands after `DELETE SAVE` and before `CREDITS` (P2C-189 b) | The same |]
+~766 (was 730), 155 chars:
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-1]
+  +[The product of a pack in each console. The strings are the on]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142]
+  +[The product of a pack in each console. The strings are the ones in the game']
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and w]
+  +[The product of a pack in each console. The strings are the ones in the game's pack]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wai]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PAC]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait ]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PACK]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PACKS.m]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his ]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PACKS.md` sec]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his br]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PACKS.md` section 10]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainst]
+  +[The product of a pack in each console. The strings are the ones in the game's pack list (`PACKS.md` section 10), so a pack is typed once and en]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm]
+  +[ each console. The strings are the ones in the game's pack list (`PACKS.md` section 10), so a pack is typed once and enter]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[h console. The strings are the ones in the game's pack list (`PACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[ngs are the ones in the game's pack list (`PACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[e's pack list (`PACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[For the pack brainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[s pack list (`PACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[ainstorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[k list (`PACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[instorm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[ACKS.md` section 10), so a pack is typed once and entered twice.]
+  -[storm. These are left unruled on purpose (P2C-142 g) and wait for his brainstorm:]
+  +[CKS.md` section 10), so a pack is typed once and entered twice.]
+-732: - What Refund on the Upgrades screen does once packs exist.
+-733: - Whether `BUY` stays the Store's word once real money is in the game.
++768: | Field | App Store Connect | Play Console |
++769: |---|---|---|
++770: | The product | An In-App Purchase of the Non-Consumable type (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/in-app-purchase-types)) | A one-time product (STATED, read by me, [Android Developers: One-time products](https://developer.android.com/google/play/billing/one-time-products)) |
++771: | A name for his own lists | The reference name, up to 64 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)) | none read |
++772: | Product id | Letters, numbers, hyphens, periods and underscores, up to 100 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). It cannot be edited afterwards (STATED, read by me, [Apple, App Store Connect Help: View and edit In-App Purchase information](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/view-and-edit-in-app-purchase-information)) | `Product IDs must start with a number or lowercase letter and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.).` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). It cannot be changed or used again (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)) |
++773: | Name shown to players | The display name, 2 to 30 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)) | The title, up to 55 characters, 25 advised (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)) |
++774: | Description | 45 characters at most (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)) | Up to 200 characters (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)) |
++775: | Picture | A picture for review only (below) | A product icon: `Your product icon is shown on your store listing and during the purchase flow.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). Its size is `512 x 512 pixels` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)), a 32-bit PNG of up to 1 MB, with no text, promotion or branding in it. Whether a product must have one is UNKNOWN (not said in the sentences read) |
++776: | How many at once | not a setting of this type | The page offers `Allow multi-quantity checkout for this product.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). It stays off: a pack is bought once |
++777: | Putting it on offer | With a version of the app (below) | `Save your changes and click Activate to make your in-app product available to users.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)) |
++778: | How many products | Up to 10,000 for an app (STATED, read by me, [Apple, App Store Connect Help: Overview for configuring In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases)) | 1,000 for an app by default (STATED, read by me, [Google, Play Console Help: Understand product types and catalog considerations](https://support.google.com/googleplay/android-developer/answer/16431770?hl=en)) |
++779: 
++780: Before the first product:
++781: 
++782: - Apple. The Paid Apps Agreement, the W-9 and the bank details come first, since the sandbox needs the agreement active (the table above). The proof in Xcode needs none of them: `Set up a local configuration file if you haven’t set up your app in App Store Connect` (STATED, read by me, [Apple Developer Documentation: Setting up StoreKit Testing in Xcode](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)).
++783: - Google. A payments profile, and a build that carries the billing library, published on a track: `publish to any track, including the internal test track.` (STATED, read by me, [Android Developers: Getting ready](https://developer.android.com/google/play/billing/getting-ready)). So nothing of Google's side can be tried before the developer account of step 16 exists.
++784: - Trying a purchase on Google: a licence tester can run a build that was never uploaded (STATED, read by me, [Android Developers: Test your Google Play Billing Library integration](https://developer.android.com/google/play/billing/test)). The package name must match an app set up in Play, and the account must be a licence tester (STATED, read by me, [Android Developers: Test your Google Play Billing Library integration](https://developer.android.com/google/play/billing/test)). His own publishing account always is one (STATED, read by me, [Google, Play Console Help: Test in-app billing with application licensing](https://support.google.com/googleplay/android-developer/answer/6062777?hl=en)). A tester pays with a test method (STATED, read by me, [Android Developers: Test your Google Play Billing Library integration](https://developer.android.com/google/play/billing/test)).
++785: 
++786: Review, on Apple:
++787: 
++788: - The first product goes in with a new version of the app: `If you’re submitting your first In-App Purchase, you must submit it with a new version of your app.` (STATED, read by me, [Apple, App Store Connect Help: Overview for configuring In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases)). In full: `The first consumable, non-consumable, auto-renewable subscription, and non-renewing subscription In-App Purchase of each type must be submitted with a new app version. After the first item of a given type is approved, you can submit additional items of that type without a new app version, as long as your app has at least one approved app version at the time of submission.` (STATED, read by me, [Apple, App Store Connect Help: Submit an In-App Purchase](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase)). That version is the one where `packs` goes on.
++789: - A later pack still needs a new version of the game, because every file of the game ships in the app (section 4), so its things arrive with a build.
++790: - Each product carries a picture for review: `A screenshot of the In-App Purchase that clearly shows the item or service being offered. This screenshot is used for review only and isn't displayed on the App Store.` (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). Its size: `Upload a screenshot that meets any of the screenshot specifications your app supports.` (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). PROPOSAL: it is a capture of the pack's own page, taken from the build at one of the listing's sizes (section 9).
++791: - Each product carries notes for review, up to 4000 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)).
++792: - The version's notes for review name the pack pages and say where the reviewer finds them. Apple: `All new features, functionality, and product changes must be described with specificity in the Notes for Review section of App Store Connect (generic descriptions will be rejected) and accessible for review.` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)). And: `If you offer in-app purchases in your app, make sure they are complete, up-to-date, visible to the reviewer and functional. If any configured in-app purchase items cannot be found or reviewed in your app, explain the reason in your review notes.` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)). Purchases that are not obvious delay the review (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)).
++793: - PROPOSAL for the version's notes, the words his to turn: `New in this version: the PACKS page, opened from the PACKS door on the main menu. Each pack is a Non-Consumable In-App Purchase. Restore is at the foot of the PACKS page and in Settings.`
++794: 
++795: Review, on Google: whether a later product needs a new build by Google's own rule is UNKNOWN (looked on [Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). The first one needs the published build named above.
++796: 
++797: Family Sharing (Apple). It lets a buyer share a Non-Consumable with up to five more family members, by a switch on each product (STATED, read by me, [Apple, App Store Connect Help: Turn on Family Sharing for In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases)). `Keep in mind that once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.` (STATED, read by me, [Apple, App Store Connect Help: Turn on Family Sharing for In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases)). A family member may have to press restore to get the pack (STATED, read by me, [Apple Developer Documentation: Supporting Family Sharing in your app](https://developer.apple.com/documentation/storekit/supporting-family-sharing-in-your-app)). Whether it is on for a pack is his alone, at the first pack (P2C-184 n).
++798: 
++799: Refunds:
++800: 
++801: - Apple. A refunded or revoked product leaves the list of what is owned: `Products that the App Store has refunded or revoked don’t appear in the current entitlements.` (STATED, read by me, [Apple Developer Documentation: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements)). The transaction also carries the day of the refund (STATED, [Apple Developer Documentation: revocationDate](https://developer.apple.com/documentation/storekit/transaction/revocationdate)).
++802: - Google. A refund of a one-time product reaches the developer through a tool made for a server (STATED, read by me, [Android Developers: One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)), and Google strongly advises a server of the developer's own (STATED, read by me, [Android Developers: Google Play's billing system](https://developer.android.com/google/play/billing)). This game has no server (section 4). Whether a refunded pack leaves what the phone is told it owns, with no server, is UNKNOWN (looked on [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)).
++803: - What the game does with a refund is state 10 of `PACKS.md` section 6.
++804: 
++805: The privacy forms under each plugin (the forms are in section 9):
++806: 
++807: - With the first plugin, the one that talks to the two stores directly, nothing about a purchase goes to a third party (P2C-184 k). What that plugin puts on Apple's privacy label and on Google's Data safety form is not said in its README (UNKNOWN, looked on [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md)).
++808: - With the stand-in, RevenueCat's plugin, both forms gain a line. For Apple's label: `RevenueCat collects purchase history from users` (STATED, read by me, [RevenueCat docs: Apple App Privacy](https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy)). For Google's form: `RevenueCat collects a customer's purchase history.` (STATED, read by me, [RevenueCat docs: Google Play's Data Safety](https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety)).
++809: - Both forms of section 9 are answered again for the version that carries the first pack, with the plugin that passed the proof.
++810: 
++811: Billing code on Google: old versions of the billing library are retired on fixed dates (section 14).
++812: 
++813: Settled by P2C-184 (l), where P2C-142 (g) had left them open: the Store's `BUY` and the Upgrades' Refund speak of gold and stay as they are. The price button of a pack carries the price alone. Whether the words buy and purchase may stand on the pack pages at all under California's law is a lawyer's question (`PACKS.md` section 13; section 15).
++814: 
++815: Still for his brainstorm:
++816: 
++817: - What a pack holds, its name, its picture and its price.
+-735: - Nothing of a pack is designed before that brainstorm.
+-737: What holds until then: nothing in versions 1.0 and 1.1 takes real money (S7), so `BUY` and Refund speak of gold only.
+-738: 
+-739: Known fault to test for on that day: a Vampire Survivors player could not get packs back on a new phone with restore purchases (STATED by players, on a page the checker could not open, [Reddit, r/VampireSurvivors](https://www.reddit.com/r/VampireSurvivors/comments/1rqvojm/anyway_to_get_my_dlc_back_after_upgrading_my_phone/)).
++820: Known fault to test for: a Vampire Survivors player could not get packs back on a new phone with restore purchases (STATED by players, on a page the checker could not open, [Reddit, r/VampireSurvivors](https://www.reddit.com/r/VampireSurvivors/comments/1rqvojm/anyway_to_get_my_dlc_back_after_upgrading_my_phone/)). The pack pages are tested against it by name (`PACKS.md` section 12).
++870: 18. For the first pack: decides at his brainstorm what the pack holds, its name, its picture and its price; looks at the pack's pictures before they are built; signs the paid agreement and gives the tax form and the bank details on each store; runs the plugin's proof on his iPhone from Xcode; enters the product in each console; uploads the version that carries the pack (section 13; `PACKS.md` section 14).
+~874 (was 792), 1050 chars:
+  -[the three ways of section 6. From the first thing sold (the packs he means to plan after version 1) a personal Google ac]
+  +[the three ways of section 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full a]
+  -[three ways of section 6. From the first thing sold (the packs he means to plan after version 1) a personal Google accoun]
+  +[ways of section 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full address]
+  -[hree ways of section 6. From the first thing sold (the packs he means to plan after version 1) a personal Google account s]
+  +[s of section 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full address ]
+  -[e ways of section 6. From the first thing sold (the packs he means to plan after version 1) a personal Google account shows his]
+  +[ of section 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full address on]
+  -[f section 6. From the first thing sold (the packs he means to plan after version 1) a personal Google account shows his full address on G]
+  +[f section 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full address on ]
+  -[first thing sold (the packs he means to plan after version 1) a personal Google account shows his full address on Google]
+  +[tion 6. From the first thing sold (the first pack, section 13) a personal Google account shows his full address on Google]
++885: - At the first pack, his alone (P2C-184 n): whether Family Sharing is on for a pack, which cannot be turned off once it is on; the prices; and the lawyer's answer on the words buy and purchase, if a lawyer is asked (section 13; `PACKS.md` section 13).
+~887 (was 804), 1479 chars:
+  -[ before that answer is in the record and he has read it (e).]
+  +[ before that answer is in the record and he has read it (e). From P2C-184 (n), the pack pages: the order of the purchase plugins, the direct one first and RevenueCat's as the stand-in; version 1.0 without purchases, the pack pages going on with the first pack; nothing inside the game makes a new pack known. From the mail of 5:12 PM MT: during a run the shell defers the system's edge gestures (section 8).]
+-824: - Google Play's category list and the exact rating questions; Google's name for the kind of product (sections 9 and 13).
++907: - Google Play's category list and the exact rating questions (section 9).
++908: - Of the pack pages: every UNKNOWN is listed in `PACKS.md` section 15. The ones that touch the stores: whether any purchase plugin runs on Capacitor 9; whether a refunded pack leaves what Google returns when there is no server; whether Google asks for a restore control; whether a later product on Google needs a new build; whether a product on Google must have an icon; what the direct plugin puts on the two privacy forms (section 13).
++909: - Of the screen's edges: what a player does on an iPhone to reach a deferred gesture; which behaviour Android's hidden bars have when the shell sets none; whether a published plugin defers the gestures on both phones. None of it was tried on a phone (section 8).
+~923 (was 838), 383 chars:
+  -[cture is made and shown to Brandon before it is built (S23).]
+  +[cture is made and shown to Brandon before it is built (S23). The pack pages are the one exception: their rows are written into the plan now by their own writers (`PACKS.md` section 15), and nothing of them is drawn in the showcase build.]
+~929 (was 844), 685 chars:
+  -[ave and About rows | Five rows, ending with Credits | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`.]
+  +[ave and About rows | Five rows, ending with Credits | After `CREDITS`, unbroken: the rows named `Version`, `Licences`, `P]
+  -[ve and About rows | Five rows, ending with Credits | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`. ]
+  +[e and About rows | Five rows, ending with Credits | After `CREDITS`, unbroken: the rows named `Version`, `Licences`, `Privacy policy]
+  -[e and About rows | Five rows, ending with Credits | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`. F]
+  +[ows | Five rows, ending with Credits | After `CREDITS`, unbroken: the rows named `Version`, `Licences`, `Privacy policy` and `Support`. Fr]
+  -[and About rows | Five rows, ending with Credits | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`. From 1.]
+  +[ing with Credits | After `CREDITS`, unbroken: the rows named `Version`, `Licences`, `Privacy policy` and `Support`. From]
+  -[its | After Credits: `Version`, `Licences`, `Privacy policy`, `Support`. From 1.1: `Privacy choices`, `Report an ad`. Wit]
+  +[oken: the rows named `Version`, `Licences`, `Privacy policy` and `Support`. From 1.1: `Privacy choices` and `Report an ad`. ]
+  -[s`, `Privacy policy`, `Support`. From 1.1: `Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S]
+  +[ `Privacy policy` and `Support`. From 1.1: `Privacy choices` and `Report an ad`. These six are the rows' names, not their wo]
+  -[icy`, `Support`. From 1.1: `Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[nd `Support`. From 1.1: `Privacy choices` and `Report an ad`. These six are the rows' names, not their words; their words, keys and rooms are set with the store pictures that S22 owes, and where a row is a button its word follows P2C-88 (c) (P2C-189 e). With the first pack: `RESTORE PURCHASES` (in capitals by P]
+  -[: `Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[word follows P2C-88 (c) (P2C-189 e). With the first pack: `RESTORE PURCHASES` (in capitals by P2C-187 a), in the Save group after `DELETE SAVE` and before `CREDITS`, not a]
+  -[ `Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[pack: `RESTORE PURCHASES` (in capitals by P2C-187 a), in the Save group after `DELETE SAVE` and before `CREDITS`, not after `CREDITS` ]
+  -[Privacy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[PURCHASES` (in capitals by P2C-187 a), in the Save group after `DELETE SAVE` and before `CREDITS`, not after `CREDITS` as S22 placed it (P2C-189]
+  -[acy choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[2C-187 a), in the Save group after `DELETE SAVE` and before `CREDITS`, not after `CREDITS` as S22 placed it (P2C-189 b). It is drawn only i]
+  -[ choices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[ve group after `DELETE SAVE` and before `CREDITS`, not after `CREDITS` as S22 placed it (P2C-189 b). It is drawn only in a build wi]
+  -[ices`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[r `DELETE SAVE` and before `CREDITS`, not after `CREDITS` as S22 placed it (P2C-189 b). It is drawn only in a build with `packs` ]
+  -[ces`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[SAVE` and before `CREDITS`, not after `CREDITS` as S22 placed it (P2C-189 b). It is drawn only in a build with `packs` on. The row is the Settings writer's (LR508) |]
+  -[`, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[ed it (P2C-189 b). It is drawn only in a build with `packs` on. The row is the Settings writer's (LR508) |]
+  -[, `Report an ad`. With the first pack: `Restore purchases` (S22) |]
+  +[ a build with `packs` on. The row is the Settings writer's (LR508) |]
+~937 (was 852), 241 chars:
+  -[, driven by the phone's pause and resume through the doorway |]
+  +[, driven by the phone's pause and resume through the doorway. During a run the shell defers the system's edge gestures (section 8) |]
++941: | `SCREENS-menus.md`, Main and the pack pages | Main has three `dock` doors. No pack page is drawn | In a build with `packs` on: a fourth door `PACKS`, the list and a pack's page (`PACKS.md`; the layouts are LR517's and Main's door is the Title writer's, LR500) |
++942: | `GAME-PLAN-text.md`, the pack pages' keys | Not shown | The seventeen keys of `PACKS.md` section 13, entered by the text tools builder (LR516) |
++943: | `GAME-PLAN-catalogue.md`, a thing of a pack | No thing belongs to a pack | An entry names its pack; it shows outside the pack pages only when the pack is owned (`PACKS.md` section 8) |

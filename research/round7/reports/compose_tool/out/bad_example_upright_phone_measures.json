@@ -1,0 +1,484 @@
+{
+ "layout": "bad_example_upright_phone",
+ "screen": "Wrong on purpose",
+ "shape": "upright_phone",
+ "pt": [
+  393,
+  852
+ ],
+ "px": [
+  1179,
+  2556
+ ],
+ "px_per_pt": 3,
+ "safe": {
+  "top": 59,
+  "bottom": 34,
+  "left": 0,
+  "right": 0
+ },
+ "touch_checked": true,
+ "result": "MISS",
+ "misses": 16,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1179,
+    2556
+   ],
+   "asked": [
+    1179,
+    2556
+   ],
+   "ok": true
+  },
+  {
+   "check": "text inside its box",
+   "element": "RESUME",
+   "measured": "\"RESUME THE RUN NOW\" is 195.89 pt wide in 84 pt of room; over by 55.95 pt sideways, 0 pt down (1 lines, 1 allowed)",
+   "asked": "no overflow",
+   "ok": false
+  },
+  {
+   "check": "button label size, pt",
+   "element": "RESUME",
+   "measured": 14,
+   "asked": ">= 15",
+   "ok": false
+  },
+  {
+   "check": "text size, pt",
+   "element": "small print",
+   "measured": 10,
+   "asked": ">= 11",
+   "ok": false
+  },
+  {
+   "check": "capital height",
+   "element": "small print",
+   "measured": "7.14 pt = 21.4 px",
+   "asked": ">= 7.5 pt = 22.5 px",
+   "ok": false
+  },
+  {
+   "check": "text inside its box",
+   "element": "small print",
+   "measured": "\"Evolves Greatsword or Spiked Flail\" is 160.11 pt wide in 120 pt of room; over by 20.06 pt sideways, 0 pt down (1 lines, 1 allowed)",
+   "asked": "no overflow",
+   "ok": false
+  },
+  {
+   "check": "smallest text",
+   "element": "small print",
+   "measured": "10 pt, capitals 7.14 pt = 21.4 px (NotoSans-var.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": false
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_text",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "inside the safe area",
+   "element": "Pause box",
+   "measured": [
+    345,
+    26,
+    40,
+    40
+   ],
+   "asked": "x 0 to 393, y 59 to 818",
+   "ok": false
+  },
+  {
+   "check": "everything inside the safe area",
+   "element": "screen",
+   "measured": "1 element(s) outside",
+   "asked": "x 0 to 393, y 59 to 818 pt",
+   "ok": false
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Pause box",
+   "measured": "40.00 x 40.00",
+   "asked": "pause: 48 by 48 or more",
+   "ok": false
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Pause box",
+   "measured": "40.00 x 40.00",
+   "asked": ">= 48 x 48",
+   "ok": false
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "RESUME",
+   "measured": "100.00 x 50.00",
+   "asked": "primary: 56 high or more, 120 wide or more",
+   "ok": false
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "RESUME",
+   "measured": "100.00 x 50.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "SETTINGS",
+   "measured": "160.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "SETTINGS",
+   "measured": "160.00 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "tab BUILD",
+   "measured": "80.00 x 44.00",
+   "asked": "tab: 52 high or more, 88 wide or more",
+   "ok": false
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "tab BUILD",
+   "measured": "80.00 x 44.00",
+   "asked": ">= 48 x 48",
+   "ok": false
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "close",
+   "measured": "18.67 x 19.00",
+   "asked": "icon: no drawn size; touch rectangle only",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "close",
+   "measured": "48.00 x 48.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "info",
+   "measured": "18.67 x 19.00",
+   "asked": "icon: no drawn size; touch rectangle only",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "info",
+   "measured": "48.00 x 48.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "gap between touch rectangles, pt",
+   "element": "RESUME / SETTINGS",
+   "measured": 4,
+   "asked": ">= 8",
+   "ok": false
+  },
+  {
+   "check": "touch rectangles overlap",
+   "element": "close / info",
+   "measured": -18.0,
+   "asked": ">= 8",
+   "ok": false
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": -18.0,
+   "asked": ">= 8",
+   "ok": false
+  }
+ ],
+ "controls": [
+  {
+   "id": "2",
+   "name": "Pause box",
+   "role": "pause",
+   "box": [
+    345,
+    26,
+    40,
+    40
+   ],
+   "drawn": [
+    40.0,
+    40.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "48 by 48 or more",
+   "touch": [
+    345,
+    26,
+    40,
+    40
+   ],
+   "nearest": [
+    "RESUME",
+    234
+   ]
+  },
+  {
+   "id": "3",
+   "name": "RESUME",
+   "role": "primary",
+   "box": [
+    30,
+    300,
+    100,
+    50
+   ],
+   "drawn": [
+    100.0,
+    50.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "56 high or more, 120 wide or more",
+   "touch": [
+    30,
+    300,
+    100,
+    50
+   ],
+   "nearest": [
+    "SETTINGS",
+    4
+   ]
+  },
+  {
+   "id": "4",
+   "name": "SETTINGS",
+   "role": "secondary",
+   "box": [
+    134,
+    300,
+    160,
+    52
+   ],
+   "drawn": [
+    160.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    134,
+    300,
+    160,
+    52
+   ],
+   "nearest": [
+    "RESUME",
+    4
+   ]
+  },
+  {
+   "id": "5",
+   "name": "tab BUILD",
+   "role": "tab",
+   "box": [
+    30,
+    380,
+    80,
+    44
+   ],
+   "drawn": [
+    80.0,
+    44.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more, 88 wide or more",
+   "touch": [
+    30,
+    380,
+    80,
+    44
+   ],
+   "nearest": [
+    "SETTINGS",
+    28
+   ]
+  },
+  {
+   "id": "7",
+   "name": "close",
+   "role": "icon",
+   "box": [
+    300,
+    380,
+    20,
+    20
+   ],
+   "drawn": [
+    18.67,
+    19.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "no drawn size; touch rectangle only",
+   "touch": [
+    286.0,
+    366.0,
+    48,
+    48
+   ],
+   "nearest": [
+    "info",
+    -18.0
+   ]
+  },
+  {
+   "id": "8",
+   "name": "info",
+   "role": "icon",
+   "box": [
+    330,
+    380,
+    20,
+    20
+   ],
+   "drawn": [
+    18.67,
+    19.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "no drawn size; touch rectangle only",
+   "touch": [
+    316.0,
+    366.0,
+    48,
+    48
+   ],
+   "nearest": [
+    "close",
+    -18.0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "3",
+   "name": "RESUME",
+   "text": "RESUME THE RUN NOW",
+   "style": "button_on_gold",
+   "pt": 14,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 9.46,
+   "cap_px": 28.4,
+   "box": [
+    14.063,
+    316.594,
+    163.891,
+    16.797
+   ],
+   "room_w": 84,
+   "width": 195.89,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 55.95,
+   "over_y": 0,
+   "label_of": "RESUME",
+   "label_role": "primary"
+  },
+  {
+   "id": "4",
+   "name": "SETTINGS",
+   "text": "SETTINGS",
+   "style": "button_on_iron",
+   "pt": 17,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 11.49,
+   "cap_px": 34.5,
+   "box": [
+    188.078,
+    315.797,
+    84.703,
+    20.391
+   ],
+   "room_w": 144,
+   "width": 117.58,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "SETTINGS",
+   "label_role": "secondary"
+  },
+  {
+   "id": "5",
+   "name": "tab BUILD",
+   "text": "BUILD",
+   "style": "tab_selected",
+   "pt": 19,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 12.84,
+   "cap_px": 38.5,
+   "box": [
+    39.828,
+    390.594,
+    60.328,
+    22.797
+   ],
+   "room_w": 64,
+   "width": 60.33,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "tab BUILD",
+   "label_role": "tab"
+  },
+  {
+   "id": "6",
+   "name": "small print",
+   "text": "Evolves Greatsword or Spiked Flail",
+   "style": "small",
+   "pt": 10,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 7.14,
+   "cap_px": 21.4,
+   "box": [
+    9.953,
+    441,
+    160.109,
+    12
+   ],
+   "room_w": 120,
+   "width": 160.11,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 20.06,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  }
+ ]
+}

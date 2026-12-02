@@ -1,0 +1,914 @@
+[
+ {
+  "id": "TX-001",
+  "ruling": "LR512 P2C-114 (a) and (b); LR512 P2C-117 (a); LR494 P2C-101 (e); LR512 P2C-88 (a), (b); LR512 P2C-94 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "- The player's word for a whole attempt is run (`End the run`, LR59). `RIDE` and `RIDE OUT` stay as drawn and as the Title button.",
+  "new": "- The player's word for a whole attempt is run (`End the run`, LR59). `RIDE` and `RIDE OUT` stay as drawn and as the Title button.\n- No last word stands alone on the last line of a centred paragraph: the build brings the word before it down too (LR487 point 41). Two words joined by a no-break space (U+00A0) count as two words for the last line, so no word is brought down to them (LR512 P2C-114, LR512 P2C-117).\n- A sentence names a button by its word with a capital first letter, never in the button's capitals: `Press Collect to take it.` stands under a button that reads `COLLECT` (LR494 P2C-101 (e); STATED there: [Google's style guide for interface text](https://developers.google.com/style/ui-elements) says the same, \"When a label is all uppercase, use sentence case\").\n- The case of a word goes by its plate. A command plate's word is in capitals: every `hero`, `main`, `second`, `second2`, `dock`, `warn` and `danger` plate, on every screen and prompt. A tab's word is in capitals. The word on a `tool` plate or a `small` plate is as its key gives: mixed case on the tools and inside notices; the small `BUY` on the Loadout keeps its capitals. A chip is mixed case; a badge is as its key gives. The one exception: the six group plates of Settings stay in mixed case (`Sound`, `Display`, `Danger Marks`, `Controls`, `Gameplay`, `Save`) (LR512 P2C-88 (a) and (b); the `danger` plate: LR512 P2C-94 (e)).",
+  "note": "Line 21 of v0. Insert after line 21 of v0, text rule (rule). LR512 P2C-114 (a) and (b), LR512 P2C-117 (a): two words joined by a no-break space count as two words for the last line. Insert after line 21 of v0, rule: a sentence names a button (closing edit). LR494 P2C-101 (e): the rule, for every sentence of the text file that names a command; the ruling's link carried over. Insert after line 21 of v0, rule: case by the plate (closing edit). LR512 P2C-88 (a) and (b), LR512 P2C-94 (e): the rule of case by the plate, in the rulings' words."
+ },
+ {
+  "id": "TX-002",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "- The string passes if the wrapped lines are no more than the room's lines.",
+  "new": "- The string passes if the wrapped lines are no more than the room's lines.\n- The gate for fit is the real measure, `research/round7/compose/dk/tests/check_text_real.py`, which lays each string in the real typefaces. This model is an estimate: where it refuses a string that the real measure passes, `check_text.py` prints the refusal as a note, not an error, and the row's last cell says so with the real widths (LR512 P2C-94 (a)).",
+  "note": "Line 29 of v0. Insert after line 29 of v0, rule: the gate for fit (closing edit). LR512 P2C-94 (a): section 1 says which tool is the gate for fit."
+ },
+ {
+  "id": "TX-003",
+  "ruling": "LR512 P2C-88 (f)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "- At Text size 125% and 150% (settings) reading text scales, which is every word set in mixed case; a label set in capitals on a control or a bar (buttons, tabs, header titles), the title lettering and the HUD's numerals and name plate keep their size; every badge grows, and its plate with it, whatever case its word is set in (LR321). A screen answers in this order: a row or card grows in height, a pair of controls side by side stacks, a line wraps to a second line; never smaller type, an ellipsis, an overlap or a touch rectangle under 48 by 48 pt, as `SCREENS-menus.md` says (wrap or stack, not shrink). The compose tool runs every layout at 1.25 and 1.5 on all four shapes, and a miss is a layout fault.",
+  "new": "- At Text size 125% and 150% (settings) reading text scales: sentences, names, descriptions, values, row labels, tooltips, lock lines, prompt bodies, captions, teach lines, card text and the words on chips; the word on a button or a tab, in whatever case it is set, a header title, the title lettering and the HUD's numerals and name plate keep their size; every badge grows, and its plate with it, whatever case its word is set in (LR321). A screen answers in this order: a row or card grows in height, a pair of controls side by side stacks, a line wraps to a second line; never smaller type, an ellipsis, an overlap or a touch rectangle under 48 by 48 pt, as `SCREENS-menus.md` says (wrap or stack, not shrink). The compose tool runs every layout at 1.25 and 1.5 on all four shapes, and a miss is a layout fault.",
+  "note": "Line 30 of v0. Change, line 30 (line). LR512 P2C-88 (f)."
+ },
+ {
+  "id": "TX-004",
+  "ruling": "LR502 P2C-106 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{clock}` | `15:00` | Wave clock, minutes and seconds (`BALANCE.md`, level length) |",
+  "new": "| `{clock}` | `15:00` | Wave clock, two digits of minutes and two of seconds |",
+  "note": "Line 41 of v0. Change, `{clock}` (placeholder meaning). LR502 P2C-106 (a)."
+ },
+ {
+  "id": "TX-005",
+  "ruling": "LR502 P2C-106 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{gold}` | `9,999,999` | Gold in the wallet or in a run, with thousands commas |",
+  "new": "| `{gold}` | `9,999,999` | Gold in the wallet or in a run, with thousands commas. The wallet stops at `9,999,999`: gold banked past it is not added (LR502 P2C-106 (d); exact rules H10) |",
+  "note": "Line 42 of v0. Change, `{gold}` (closing edit). LR502 P2C-106 (d): the wallet's bound is seven digits, the text file's longest `{gold}`; the wallet stops there."
+ },
+ {
+  "id": "TX-006",
+  "ruling": "LR490 N17 (1)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{n}` | `99` | A small count (charges, ranks, items, waiting level-ups) |",
+  "new": "| `{n}` | `99` | A small count (charges, ranks, items, waiting level-ups) |\n| `{charges}` | `9` | Charges left of a card tool: Reroll, Banish, Hold (`starting_rerolls` and `extra_reroll_charges`, `starting_banishes`, `starting_holds`; 2 at most today). One digit is the bound: a setting that lets a tool hold ten charges is a layout change, and the level up layouts are linted again. |",
+  "note": "Line 46 of v0. Insert after line 46 of v0, `{charges}` (placeholder row). LR490 N17 (1)."
+ },
+ {
+  "id": "TX-007",
+  "ruling": "LR490 N17 (3)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{xp}` | `99,999` | Experience points |",
+  "new": "| `{xp}` | `9,999` | Skip's experience: `skip_xp_share` of the level's cost, 2,551 at run level 199; four digits hold to about run level 400. |",
+  "note": "Line 52 of v0. Change, `{xp}` (placeholder value). LR490 N17 (3)."
+ },
+ {
+  "id": "TX-008",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-60",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{weapon}` | `Horn of the Long Winter` | Any weapon, evolved form or fusion name (`GAME-PLAN-catalogue.md`) |",
+  "new": "| `{weapon}` | `Horn of the Long Winter` | Any weapon, evolved form or fusion name (`GAME-PLAN-catalogue.md`) |\n| `{base_weapon}`, `{base_weapon_a}`, `{base_weapon_b}` | `Cinder Hatchets` | A base weapon a relic evolves |",
+  "note": "Line 55 of v0. Insert after line 55 of v0, `{base_weapon}` (placeholder row). G2R-13 Part 2 P2-60."
+ },
+ {
+  "id": "TX-009",
+  "ruling": "LR512 P2C-43 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{mount}` | `Wingless Drake` | Mount name (`GAME-PLAN-catalogue.md`) |",
+  "new": "| `{mount}` | `Wingless Drake` | Mount name (`GAME-PLAN-catalogue.md`) |\n| `{state}` | `Beat The Winter Sovereign` | A mount's state in the Loadout's focus line: `menu.loadout.owned`, `menu.loadout.equipped`, or the lock sentence `menu.loadout.mount_lock` with its lord |",
+  "note": "Line 66 of v0. Insert after line 66 of v0, `{state}` (placeholder row). LR512 P2C-43 (a)."
+ },
+ {
+  "id": "TX-010",
+  "ruling": "LR512 P2C-94 (f)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{dps}` | `999,999` | Whole damage per second, displayed beside damage totals when its ledger supplies the value |",
+  "new": "| `{dps}` | `9,999` | Whole damage per second, displayed beside damage totals when its ledger supplies the value. Four digits: the bound and its reason stand on `run.result.damage_dps`, the one key that holds it (LR512 P2C-94 (f); `999,999` until Dec 1, 2026) |",
+  "note": "Line 70 of v0. Change, `{dps}` (closing edit). LR512 P2C-94 (f): `{dps}` is bound at `9,999`; the placeholder table says what the one key that holds it says."
+ },
+ {
+  "id": "TX-011",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{achievement}` | `Keeper of the Bestiary` | Achievement name (`GAME-PLAN-catalogue.md`) |",
+  "new": "| `{achievement}` | `Keeper of the Bestiary` | Achievement name (`GAME-PLAN-catalogue.md`) |\n| `{goal}` | `Beat a lord riding each of the 9 mounts, your first horse too.` | An achievement's goal sentence: its line `achievement.<id>.task` with the count filled (`goal(id)` of `research/round7/compose/dk/strings.py`) |",
+  "note": "Line 73 of v0. Insert after line 73 of v0, `{goal}` (placeholder row). G2R-13 Part 2 P2-54 (SHARED S11)."
+ },
+ {
+  "id": "TX-012",
+  "ruling": "LR512 P2C-43 (d); LR512 P2C-61 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{rule}` | `Geometric Formation` | Land rule name (`menu.codex.rule_la2` to `_la8`) |",
+  "new": "| `{rule}` | `Geometric Formation` | Land rule name (`menu.codex.rule_la2` to `_la8`) |\n| `{attack}` | `Judgement Halberd-Cross` | An attack's shown name, as `ENEMIES-elites.md` and `ENEMIES-lords.md` write it in the head of its card (`GAME-PLAN-catalogue.md`, Attacks, holds them by ID) |",
+  "note": "Line 74 of v0. Insert after line 74 of v0, `{attack}` (placeholder row). LR512 P2C-43 (d); the spelling `Judgement` is LR512 P2C-61 (b), and the cards of `ENEMIES-elites.md` still write `Judgment` until that row of the plan is made."
+ },
+ {
+  "id": "TX-013",
+  "ruling": "LR507 P2C-97 (h)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `{class_caps}` | `CRUSHING` | A Bestiary class word in capitals, for the capitals lines `menu.codex.health`, `menu.codex.damage` and `menu.codex.speed` (LR327 and LR331; a new row of Nov 30, 2026) |",
+  "new": "| `{class_caps}` | `CRUSHING` | A Bestiary class word in capitals, for the capitals lines `menu.codex.health`, `menu.codex.damage` and `menu.codex.speed` (LR327 and LR331; a new row of Nov 30, 2026). The class words of an entry are read from the enemy's data by one rule, not typed for each: HEALTH is its health class; DAMAGE is the class of its strongest strike; SPEED is its fastest gait between attacks. For the eight lords that gives `LORD`, `CRUSHING`, `WALK` (LR507 P2C-97 (h)) |",
+  "note": "Line 76 of v0. Change, `{class_caps}` (closing edit). LR507 P2C-97 (h): the rule that gives an entry its three class words, in the ruling's words; LR507 P2C-116 (f) accepts it as built."
+ },
+ {
+  "id": "TX-014",
+  "ruling": "LR492 P2C-23 (a); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.level` | `Level {run_level}` | MEASURED UI18-2 (`Level 12`) | 79/12/1 | Run level |",
+  "new": "| `run.hud.level` | `Level {run_level}` | MEASURED UI18-2 (`Level 12`) | 79/12/1 | Run level. Longest: `{run_level}` `99`. No rule caps the run level. MEASURED by the HUD writer on the plan's model (`model/balance_model.py`, 1,000 seeds a lord level, 10:26 PM MT, Nov 30, 2026): the largest seen is 48. Two digits are laid for; past them the numeral steps down to `fine` Bold (LR492 P2C-23 (a)). (LR492 P2C-23 (a), LR512 P2C-24) |",
+  "note": "Line 97 of v0. Change, `run.hud.level` (longest of a key). LR492 P2C-23 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-015",
+  "ruling": "LR492 P2C-23 (a); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.health` | `{hp} / {max_hp}` | MEASURED UI18-2 (`120 / 150`) | 120/11/1 | Health now and most health |",
+  "new": "| `run.hud.health` | `{hp} / {max_hp}` | MEASURED UI18-2 (`120 / 150`) | 120/11/1 | Health now and most health. Longest: `{hp}` `200`, `{max_hp}` `200`. STATED `BALANCE-build.md` line 40: `max_health_mult_cap` = 2.00, times `knight_health` = 100 (`BALANCE.md` line 69). (LR492 P2C-23 (a), LR512 P2C-24) |",
+  "note": "Line 98 of v0. Change, `run.hud.health` (longest of a key). LR492 P2C-23 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-016",
+  "ruling": "LR492 P2C-23 (a); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.gold` | `{gold}` | MEASURED UI18-2 (`1,284`) | 70/12/1 | Gold collected this run |",
+  "new": "| `run.hud.gold` | `{gold}` | MEASURED UI18-2 (`1,284`) | 70/12/1 | Gold collected this run. Longest: `{gold}` `99,999`. No rule caps gold in a run. MEASURED by the HUD writer on the plan's model (`model/balance_model.py`, 1,000 seeds a lord level, 10:26 PM MT, Nov 30, 2026): the largest seen is 6,190. Five digits are laid for; past them the numeral steps down to `fine` Bold (LR492 P2C-23 (a)). (LR492 P2C-23 (a), LR512 P2C-24) |",
+  "note": "Line 100 of v0. Change, `run.hud.gold` (longest of a key). LR492 P2C-23 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-017",
+  "ruling": "LR492 P2C-23 (a); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.kills` | `{kills}` | PROPOSAL (LR35, kill count under gold) | 61/12/1 | True kills this run |",
+  "new": "| `run.hud.kills` | `{kills}` | PROPOSAL (LR35, kill count under gold) | 61/12/1 | True kills this run. Longest: `{kills}` `99,999`. No rule caps kills in a run. MEASURED by the HUD writer on the plan's model (`model/balance_model.py`, 1,000 seeds a lord level, 10:26 PM MT, Nov 30, 2026): the largest seen is 11,578. Five digits are laid for; past them the numeral steps down to `fine` Bold (LR492 P2C-23 (a)). (LR492 P2C-23 (a), LR512 P2C-24) |",
+  "note": "Line 101 of v0. Change, `run.hud.kills` (longest of a key). LR492 P2C-23 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-018",
+  "ruling": "LR492 P2C-23 (a); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.levelups_waiting` | `+{n}` | PROPOSAL (Systems section 5, count waiting) | 40/11/1 | Level-ups queued |",
+  "new": "| `run.hud.levelups_waiting` | `+{n}` | PROPOSAL (Systems section 5, count waiting) | 40/11/1 | Level-ups queued. Longest: `{n}` `9`. No rule caps the count. MEASURED by the HUD writer on the plan's model (`model/balance_model.py`, 1,000 seeds a lord level, 10:26 PM MT, Nov 30, 2026): the largest seen is +2, from one boss. One digit is laid for. (LR492 P2C-23 (a), LR512 P2C-24) |",
+  "note": "Line 102 of v0. Change, `run.hud.levelups_waiting` (longest of a key). LR492 P2C-23 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-019",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-60",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.partner_evolves_one` | `Evolves {weapon}` | PROPOSAL | 250/11/1 | Relic card with one weapon |",
+  "new": "| `run.card.partner_evolves_one` | `Evolves {base_weapon}` | PROPOSAL | 250/11/1 | Relic card with one weapon |",
+  "note": "Line 138 of v0. Change, `run.card.partner_evolves_one` (words). G2R-13 Part 2 P2-60."
+ },
+ {
+  "id": "TX-020",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-60",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.partner_evolves_two` | `Evolves {weapon_a} or {weapon_b}` | PROPOSAL | 250/11/2 | Relic card with two weapons |",
+  "new": "| `run.card.partner_evolves_two` | `Evolves {base_weapon_a} or {base_weapon_b}` | PROPOSAL | 250/11/2 | Relic card with two weapons |",
+  "note": "Line 139 of v0. Change, `run.card.partner_evolves_two` (words). G2R-13 Part 2 P2-60."
+ },
+ {
+  "id": "TX-021",
+  "ruling": "LR490 N17 (2)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.tool_reroll` | `Reroll {n}` | MEASURED UI3-1 (`Reroll 2`) | 86/12/1 | Reroll charges left |",
+  "new": "| `run.card.tool_reroll` | `Reroll {charges}` | MEASURED UI3-1 (`Reroll 2`) | 86/12/1 | Reroll charges left |",
+  "note": "Line 147 of v0. Change, `run.card.tool_reroll` (words). LR490 N17 (2)."
+ },
+ {
+  "id": "TX-022",
+  "ruling": "LR490 N17 (2)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.tool_banish` | `Banish {n}` | MEASURED UI3-1 (`Banish 1`) | 86/12/1 | Banish charges left |",
+  "new": "| `run.card.tool_banish` | `Banish {charges}` | MEASURED UI3-1 (`Banish 1`) | 86/12/1 | Banish charges left |",
+  "note": "Line 148 of v0. Change, `run.card.tool_banish` (words). LR490 N17 (2)."
+ },
+ {
+  "id": "TX-023",
+  "ruling": "LR490 N17 (2)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.tool_hold` | `Hold {n}` | PROPOSAL (not on UI3-1; same shape as the drawn tools) | 86/12/1 | Hold charges left |",
+  "new": "| `run.card.tool_hold` | `Hold {charges}` | PROPOSAL (not on UI3-1; same shape as the drawn tools) | 86/12/1 | Hold charges left |",
+  "note": "Line 149 of v0. Change, `run.card.tool_hold` (words). LR490 N17 (2)."
+ },
+ {
+  "id": "TX-024",
+  "ruling": "LR512 P2C-88 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.tool_skip` | `Skip` | MEASURED UI3-1 | 86/12/1 | |",
+  "new": "| `run.card.tool_skip` | `Skip` | MEASURED UI3-1 | 86/12/1 | |\n| `run.card.tool_cancel` | `Cancel` | PROPOSAL (LR512 P2C-88 (d)) | 86/12/1 | The tool plate's word while a card is being picked (the level-up and the banish prompt), in mixed case as the tools are; `run.card.cancel` (`CANCEL`) stays for command plates. Room PROPOSAL of the text tools builder: the room of the other tool words (`run.card.tool_skip`, line 150) |",
+  "note": "Line 150 of v0. Insert after line 150 of v0, `run.card.tool_cancel` (new key). LR512 P2C-88 (d)."
+ },
+ {
+  "id": "TX-025",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.banish_confirm` | `Banish` | PROPOSAL | 132/13/1 | |",
+  "new": "| `run.card.banish_confirm` | `BANISH` | PROPOSAL | 132/13/1 | |",
+  "note": "Line 163 of v0. Change, `run.card.banish_confirm` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-026",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.cancel` | `Cancel` | PROPOSAL | 132/13/1 | Shared Cancel on run prompts |",
+  "new": "| `run.card.cancel` | `CANCEL` | PROPOSAL | 132/13/1 | Shared Cancel on run prompts |",
+  "note": "Line 164 of v0. Change, `run.card.cancel` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-027",
+  "ruling": "LR512 P2C-88 (c); LR512 P2C-94 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.chest.collect` | `Collect` | MEASURED UI13-1 | 180/14/1 | |",
+  "new": "| `run.chest.collect` | `COLLECT` | PROPOSAL (LR512 P2C-88 (c); UI13-1 paints `Collect`) | 180/14/1 | |",
+  "note": "Line 192 of v0. Change, `run.chest.collect` (words). LR512 P2C-88 (c); the status no longer says MEASURED, since the painting it names shows `Collect` (LR512 P2C-94 (c))."
+ },
+ {
+  "id": "TX-028",
+  "ruling": "LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.chest.redraw` | `Redraw ({n})` | PROPOSAL (Systems section 6, `Redraw (1)`) | 140/14/1 | `chest_redraw_charges` left |",
+  "new": "| `run.chest.redraw` | `Redraw ({n})` | PROPOSAL (Systems section 6, `Redraw (1)`) | 140/14/1 | `chest_redraw_charges` left. Longest: `{n}` `9`. STATED `BALANCE.md` line 1046: `chest_redraw_charges` = 1. One digit is the bound: a setting of ten or more is a layout change. (LR512 P2C-24) |",
+  "note": "Line 194 of v0. Change, `run.chest.redraw` (longest of a key). LR512 P2C-24."
+ },
+ {
+  "id": "TX-029",
+  "ruling": "LR478 G2R-3 (2)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.chest.choice_closes_fusion` | `{weapon} can no longer be fused this run.` | PROPOSAL (LR25) | 300/14/2 | Only if a recipe is actually closed; never merely because a parent evolved |",
+  "new": "| `run.chest.choice_closes_fusion` | `{weapon} can no longer be fused this run.` | PROPOSAL (LR25) | 300/14/2 | Only if a recipe is actually closed; never merely because a parent evolved. No state shows this with the six fusions of the catalogue (each of the twelve parents is in one fusion only). Kept for a catalogue where a weapon is a parent of two (LR478). |",
+  "note": "Line 210 of v0. Change, `run.chest.choice_closes_fusion` (closing edit). G2R-3 (2): the row's note gains the ruling's two sentences, word for word."
+ },
+ {
+  "id": "TX-030",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.chest.not_now` | `Not now` | PROPOSAL (exact rules D3) | 180/14/1 | |",
+  "new": "| `run.chest.not_now` | `NOT NOW` | PROPOSAL (exact rules D3) | 180/14/1 | |",
+  "note": "Line 212 of v0. Change, `run.chest.not_now` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-031",
+  "ruling": "LR512 P2C-88 (c); LR512 P2C-94 (c); LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.evolve.continue` | `Continue` | MEASURED UI14-1 | 180/14/1 | |",
+  "new": "| `run.evolve.continue` | `CONTINUE` | PROPOSAL (LR512 P2C-88 (c); UI14-1 paints `Continue`) | 180/14/1 | |\n| `run.evolve.recipe` | `{base_weapon} + {relic}` | PROPOSAL (G2R-13 Part 2 P2-54 (`evolution O7`, LR76)) | 250/14/1 | Moment 3: the recipe line on its parchment strip, in `small`. The blank is `{base_weapon}`, not the ruling's `{weapon}` (PROPOSAL of the text tools builder, by G2R-13 Part 2 P2-60: a relic evolves a base weapon). Room PROPOSAL: the card's 250 pt of `run.fuse.slot_freed`; MEASURED widest fill 228.8 pt at 14, widest real pair 204.7. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 32 characters at 14 pt; it makes 2 lines of these words, the longest of 27 characters, for a room of 1 line), the real measure passes it (1 line, the widest 228.8 pt in Vollkorn 700), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 216 of v0. Change, `run.evolve.continue` (words). LR512 P2C-88 (c); the status no longer says MEASURED, since the painting it names shows `Continue` (LR512 P2C-94 (c)). Insert after line 216 of v0, `run.evolve.recipe` (new key). G2R-13 Part 2 P2-54 (`evolution O7`, LR76)."
+ },
+ {
+  "id": "TX-032",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.fuse.slot_freed` | `One weapon slot freed` | PROPOSAL (SCREENS-run Screen 10) | 250/11/1 | |",
+  "new": "| `run.fuse.slot_freed` | `One weapon slot freed` | PROPOSAL (SCREENS-run Screen 10) | 250/11/1 | |\n| `run.fuse.recipe` | `{weapon_a} + {weapon_b}` | PROPOSAL (G2R-13 Part 2 P2-54 (`evolution O7`, LR76)) | 250/14/2 | Moment 3 of a fusion: the recipe line. An evolved weapon can be a parent (`GAME-PLAN-systems.md` line 218), so the blanks stay `{weapon_a}`, `{weapon_b}`. Room PROPOSAL of the text tools builder: 250 pt, two lines; MEASURED widest fill 336.1 pt at 14, widest real pair 264.0 |",
+  "note": "Line 217 of v0. Insert after line 217 of v0, `run.fuse.recipe` (new key). G2R-13 Part 2 P2-54 (`evolution O7`, LR76)."
+ },
+ {
+  "id": "TX-033",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) | 140/15/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026) |",
+  "new": "| `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) | 94.5/18/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 140/15/1. |",
+  "note": "Line 230 of v0. Change, `run.pause.tab_build` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-034",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) | 140/15/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026) |",
+  "new": "| `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) | 94.5/18/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 140/15/1. |",
+  "note": "Line 231 of v0. Change, `run.pause.tab_stats` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-035",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.leave_save_btn` | `Save and leave` | PROPOSAL (LR59) | 293/13/1 | |",
+  "new": "| `run.pause.leave_save_btn` | `SAVE AND LEAVE` | PROPOSAL (LR59) | 293/13/1 | |",
+  "note": "Line 254 of v0. Change, `run.pause.leave_save_btn` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-036",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.leave_end_btn` | `End the run` | PROPOSAL (LR59) | 293/13/1 | |",
+  "new": "| `run.pause.leave_end_btn` | `END THE RUN` | PROPOSAL (LR59) | 293/13/1 | |",
+  "note": "Line 256 of v0. Change, `run.pause.leave_end_btn` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-037",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.leave_cancel` | `Cancel` | PROPOSAL (LR59) | 293/13/1 | |",
+  "new": "| `run.pause.leave_cancel` | `CANCEL` | PROPOSAL (LR59) | 293/13/1 | |",
+  "note": "Line 258 of v0. Change, `run.pause.leave_cancel` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-038",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.pause.restart_btn` | `Restart` | PROPOSAL | 132/13/1 | |",
+  "new": "| `run.pause.restart_btn` | `RESTART` | PROPOSAL | 132/13/1 | |",
+  "note": "Line 261 of v0. Change, `run.pause.restart_btn` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-039",
+  "ruling": "LR512 P2C-24; LR499 P2C-100 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.revive.subline` | `Rise with {pct}% health. Revives left this run: {n}` | PROPOSAL | 313/11/2 | `revive_health`, `revive_charges` left |",
+  "new": "| `run.revive.subline` | `Rise with {pct}% health. Revives left this run: {n}` | PROPOSAL | 313/11/2 | `revive_health`, `revive_charges` left. Longest: `{pct}` `50`, `{n}` `1`. STATED `BALANCE.md` line 117: one revive in every run, back on the field at 50% health; line 1019: `revive_health` 0.50; line 1047: `revive_charges` 1; `SCREENS-run.md` line 1086 gives the same line. The prompt is shown only while a revive is left. Two digits and one digit are laid for: 100% or ten revives is a layout change. (LR512 P2C-24 (asked by the Results writer, Dec 1, 2026, for LR499 P2C-100 (a))) |",
+  "note": "Line 265 of v0. Change, `run.revive.subline` (longest of a key). LR512 P2C-24 (asked by the Results writer, Dec 1, 2026, for LR499 P2C-100 (a))."
+ },
+ {
+  "id": "TX-040",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.revive.rise` | `Rise again` | PROPOSAL (exact rules G1) | 293/13/1 | |",
+  "new": "| `run.revive.rise` | `RISE AGAIN` | PROPOSAL (exact rules G1) | 293/13/1 | |",
+  "note": "Line 266 of v0. Change, `run.revive.rise` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-041",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.revive.fall` | `Fall` | PROPOSAL (exact rules G1) | 293/13/1 | |",
+  "new": "| `run.revive.fall` | `FALL` | PROPOSAL (exact rules G1) | 293/13/1 | |",
+  "note": "Line 267 of v0. Change, `run.revive.fall` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-042",
+  "ruling": "LR512 P2C-24; LR512 P2C-94 (f)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.result.damage_dps` | `{dps} DPS` | PROPOSAL (SCREENS-run Screens 13 and 14) | 105/11/1 | Optional value in the existing results row when known; does not open another view |",
+  "new": "| `run.result.damage_dps` | `{dps} DPS` | PROPOSAL (SCREENS-run Screens 13 and 14) | 105/11/1 | Optional value in the existing results row when known; does not open another view. Longest: `{dps}` `9,999`. No rule of play caps it; the bound is a PROPOSAL of the text tools builder, accepted (LR512 P2C-94 (f)). STATED `BALANCE.md` line 162, from the model's arithmetic: the whole build's ceiling, all six weapons evolved with all upgrades, is 3,960 crowd DPS, and one weapon is a share of it; the largest in the sample runs of lines 705 to 722 is 103. Four digits are laid for. (LR512 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)) |",
+  "note": "Line 283 of v0. Change, `run.result.damage_dps` (longest of a key). LR512 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)."
+ },
+ {
+  "id": "TX-043",
+  "ruling": "LR499 P2C-112 (c); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.result.survival_bonus` | `{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}` | PROPOSAL | 180/12/1 | Quarters survived x `quarter_bonus` |",
+  "new": "| `run.result.survival_bonus` | `{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}` | PROPOSAL | 180/12/1 | Quarters survived x `quarter_bonus`. Longest: `{n}` `3`. STATED `BALANCE.md` line 1007: `quarter_bonus_marks` are three, a quarter, a half and three quarters of the level's length; a clear pays the three it has passed. (LR512 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)). A no-break space (U+00A0) stands between the number and quarter or quarters in both forms, so the number never ends a line and the label breaks after the comma (LR499 P2C-112 (c)): copy this row, do not retype it. |",
+  "note": "Line 286 of v0. Change, `run.result.survival_bonus` (words). LR499 P2C-112 (c); LR512 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)."
+ },
+ {
+  "id": "TX-044",
+  "ruling": "LR499 P2C-80 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.result.base_pay` | `Base pay` | PROPOSAL (SCREENS-run wrote Defeat Floor) | 180/12/1 | `defeat_floor` |\n| `run.result.total` | `Total gold` | PROPOSAL | 180/12/1 | |",
+  "new": "| `run.result.base_pay` | `Base pay` | PROPOSAL (SCREENS-run wrote Defeat Floor) | 180/12/1 | `defeat_floor` |",
+  "note": "Lines 291 to 292 of v0. Delete, `run.result.total` (closing edit). LR499 P2C-80 (a): `run.result.total` (`Total gold`) is drawn nowhere and leaves the text file."
+ },
+ {
+  "id": "TX-045",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.main.view_victory` | `View victory` | PROPOSAL (exact rules F6) | 290/16/1 | |",
+  "new": "| `menu.main.view_victory` | `VIEW VICTORY` | PROPOSAL (exact rules F6) | 290/16/1 | |",
+  "note": "Line 324 of v0. Change, `menu.main.view_victory` (words). LR512 P2C-88 (c) (amends Part 2 `title 9`, G2R-13 Part 2 P2-26)."
+ },
+ {
+  "id": "TX-046",
+  "ruling": "LR500 P2C-111 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.resume.clock` | `Saved time {clock}` | PROPOSAL (SCREENS-menus) | 150/16/2 | |",
+  "new": "| `menu.resume.clock` | `Saved time {clock}` | PROPOSAL (SCREENS-menus) | 150/16/2 | A no-break space (U+00A0) stands between Saved and time, so the line breaks only before the clock (LR500 P2C-111 (d)): copy this row, do not retype it. |",
+  "note": "Line 332 of v0. Change, `menu.resume.clock` (words). LR500 P2C-111 (d)."
+ },
+ {
+  "id": "TX-047",
+  "ruling": "LR500 P2C-26",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.abandon.title_ride` | `ABANDON AND RIDE?` | PROPOSAL (SCREENS-menus) | 312/22/1 | Ride would replace a saved run |",
+  "new": "| `menu.abandon.title_ride` | `ABANDON AND RIDE?` | PROPOSAL (SCREENS-menus) | 312/22/1 | Ride would replace a saved run |\n| `menu.abandon.action` | `ABANDON` | PROPOSAL (LR500 P2C-26) | 132/16/1 | The action of the Abandon prompt on both of its titles, in place of `menu.common.confirm` (`CONFIRM`): a button that names its act is read without its title. Room as `menu.resume.abandon` (line 331) |",
+  "note": "Line 347 of v0. Insert after line 347 of v0, `menu.abandon.action` (new key). LR500 P2C-26."
+ },
+ {
+  "id": "TX-048",
+  "ruling": "LR512 P2C-88 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.save.export_btn` | `Export code` | PROPOSAL (exact rules H7) | 132/16/1 | |",
+  "new": "| `menu.save.export_btn` | `Export code` | PROPOSAL (exact rules H7) | 132/16/1 | |\n| `menu.save.export_code` | `EXPORT CODE` | PROPOSAL (LR512 P2C-88 (d)) | 323/23/1 | The gold plate of the prompt for a save that cannot be read (`save_notices/incompatible`), over `PLAY WITHOUT SAVING` and `DELETE SAVE`; `menu.save.export_btn` (`Export code`) stays for the small plates in notices. Room PROPOSAL of the text tools builder, by the rule of LR512 P2C-61 (e) (the upright phone's box in the layout that draws it): MEASURED on `research/round7/compose/layouts/save_notices/incompatible_upright_phone.json`, 6:35 AM MT, Dec 1, 2026: 323 pt wide at 23, one line (the word is 164.4 pt) |",
+  "note": "Line 370 of v0. Insert after line 370 of v0, `menu.save.export_code` (new key). LR512 P2C-88 (d)."
+ },
+ {
+  "id": "TX-049",
+  "ruling": "LR500 P2C-111 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.save.other_tab` | `Dusk Knight is open in another tab` | PROPOSAL (exact rules H6) | 312/16/2 | Read-only notice |",
+  "new": "| `menu.save.other_tab` | `Dusk Knight is open in another tab` | PROPOSAL (exact rules H6) | 312/16/2 | Read-only notice. On a view where the banner of rule BN stands, the banner is rule DR's one reason line for everything its condition dims, and the sentence is not drawn a second time (LR500 P2C-111 (b)) |",
+  "note": "Line 371 of v0. Change, `menu.save.other_tab` (closing edit). LR500 P2C-111 (b): the note on rules DR and BN, in the ruling's words, on the row of the sentence it is about."
+ },
+ {
+  "id": "TX-050",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.save.take_over` | `Take over` | PROPOSAL (exact rules H6) | 132/16/1 | |",
+  "new": "| `menu.save.take_over` | `Take over` | PROPOSAL (exact rules H6) | 132/16/1 | |\n| `menu.save.incompatible_title` | `SAVE NOT LOADED` | PROPOSAL (G2R-13 Part 2 P2-54 (`remap_keys 10`)) | 312/32/1 | Title of the panel for a save this build cannot read, in `display2` under its seal; stands before `menu.save.incompatible`. Room PROPOSAL of the text tools builder: the prompt's 312 pt; MEASURED 294.6 pt at 32. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 14 characters at 32 pt; it makes 2 lines of these words, the longest of 8 characters, for a room of 1 line), the real measure passes it (1 line, the widest 299.4 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 372 of v0. Insert after line 372 of v0, `menu.save.incompatible_title` (new key). G2R-13 Part 2 P2-54 (`remap_keys 10`)."
+ },
+ {
+  "id": "TX-051",
+  "ruling": "LR512 P2C-88 (c); LR512 P2C-94 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.save.play_unsaved` | `Play without saving` | PROPOSAL (LR409) | 132/16/2 | Second button on the view for a save this build cannot read |",
+  "new": "| `menu.save.play_unsaved` | `PLAY WITHOUT SAVING` | PROPOSAL (LR409; capitals LR512 P2C-88 (c)) | 132/16/2 | Second button on the view for a save this build cannot read. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 11 characters at 16 pt; it makes 3 lines of these words, the longest of 7 characters, for a room of 2 lines), the real measure passes it (2 lines, the widest 123.9 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 375 of v0. Change, `menu.save.play_unsaved` (closing edit). LR512 P2C-88 (c): the key reads `PLAY WITHOUT SAVING`. LR512 P2C-94 (a): the last cell says that the old length model refuses the row and the real measure passes it."
+ },
+ {
+  "id": "TX-052",
+  "ruling": "LR502 P2C-106 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.land.featured` | `FEATURED EVENT` | PROPOSAL (SCREENS-menus) | 312/16/1 | Event name from Systems section 9 shows under it |",
+  "new": "| `menu.land.featured` | `FEATURED EVENT` | PROPOSAL (SCREENS-menus) | 312/16/1 | Event name from Systems section 9 shows under it. The row names what happens in play on that level; a found weapon is not an event and has its own row, `menu.land.found_hint` (LR502 P2C-106 (b)) |",
+  "note": "Line 396 of v0. Change, `menu.land.featured` (closing edit). LR502 P2C-106 (b): the FEATURED EVENT row names what happens in play on that level."
+ },
+ {
+  "id": "TX-053",
+  "ruling": "LR502 P2C-106 (a)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.land.boss_time` | `{clock}` | PROPOSAL | 44/16/1 | |",
+  "new": "| `menu.land.boss_time` | `{clock}` | PROPOSAL | 44/16/1 | Two digits of minutes: `03:30`, `07:00`, `10:00` (LR502 P2C-106 (a)) |",
+  "note": "Line 399 of v0. Change, `menu.land.boss_time` (closing edit). LR502 P2C-106 (a): a boss's time on the Level Panel has the clock's one form."
+ },
+ {
+  "id": "TX-054",
+  "ruling": "LR502 P2C-106 (b), (c); LR502 P2C-112 (f)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.land.found_hint` | `A weapon can be found on this level` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/2 | Dark found-weapon shape |",
+  "new": "| `menu.land.found_hint` | `A weapon can be found on this level` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/2 | Dark found-weapon shape. A found weapon is told by this row with the seal's badge, then by `menu.land.found_named` once revealed, on every level that holds one (LR502 P2C-106 (b)): Levels 5 and 8 of land 1 and Level 3 of lands 2 to 7 (`GAME-PLAN-systems.md` lines 187 and 684). It stands over FEATURED EVENT where a level holds both rows (LR502 P2C-112 (f)) |",
+  "note": "Line 407 of v0. Change, `menu.land.found_hint` (closing edit). LR502 P2C-106 (b) and (c): a found weapon is told by its own row on every level that holds one, and the levels are STATED. LR502 P2C-112 (f): the found row stands over FEATURED EVENT."
+ },
+ {
+  "id": "TX-055",
+  "ruling": "LR502 P2C-106 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.land.event_rule` | `Land rule: {rule}` | PROPOSAL | 312/16/1 | Levels 2 and 3 in LA2 to LA8 |\n| `menu.land.event_found` | `A weapon to find` | PROPOSAL | 312/16/1 | Found-weapon levels |",
+  "new": "| `menu.land.event_rule` | `Land rule: {rule}` | PROPOSAL | 312/16/1 | Levels 2 and 3 in LA2 to LA8 |",
+  "note": "Lines 417 to 418 of v0. Delete, `menu.land.event_found` (gone). LR502 P2C-106 (b): the key leaves the text file and no key takes its place; it is drawn nowhere: the FEATURED EVENT row names the event of Systems section 9, and a found weapon is told by its own row, `menu.land.found_hint`, then `menu.land.found_named` once revealed."
+ },
+ {
+  "id": "TX-056",
+  "ruling": "LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.upgrades.value_pct` | `+{pct}%` | PROPOSAL | 70/16/1 | Total for percent kinds: rank x `up_*` |",
+  "new": "| `menu.upgrades.value_pct` | `+{pct}%` | PROPOSAL | 70/16/1 | Total for percent kinds: rank x `up_*`. Longest: one case of the plan's own, by id. STATED `BALANCE.md` lines 97 to 110 (Permanent upgrades) and line 1014 (the row \"Worth of each permanent rank\"): five ranks, rank times the kind's worth; no percent kind passes +50% (Health, Pickup range). (LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)) |",
+  "note": "Line 451 of v0. Change, `menu.upgrades.value_pct` (longest of a key). LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)."
+ },
+ {
+  "id": "TX-057",
+  "ruling": "LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.upgrades.value_armour` | `+{s}` | PROPOSAL | 70/16/1 | Armour total: rank x `up_armour`, one decimal |",
+  "new": "| `menu.upgrades.value_armour` | `+{s}` | PROPOSAL | 70/16/1 | Armour total: rank x `up_armour`, one decimal. Longest: one case of the plan's own, by id. STATED `BALANCE.md` line 103 and line 1014: Armour is 0.6 a rank, 3.0 at rank 5. (LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)) |",
+  "note": "Line 452 of v0. Change, `menu.upgrades.value_armour` (longest of a key). LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)."
+ },
+ {
+  "id": "TX-058",
+  "ruling": "LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.upgrades.value_healing` | `+{s} a second` | PROPOSAL | 150/16/1 | Healing total: rank x `up_healing` |",
+  "new": "| `menu.upgrades.value_healing` | `+{s} a second` | PROPOSAL | 150/16/1 | Healing total: rank x `up_healing`. Longest: one case of the plan's own, by id. STATED `BALANCE.md` line 104 and line 1014: Healing is +0.1 a second a rank, +0.5 at rank 5. (LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)) |",
+  "note": "Line 453 of v0. Change, `menu.upgrades.value_healing` (longest of a key). LR512 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)."
+ },
+ {
+  "id": "TX-059",
+  "ruling": "LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.upgrades.rank` | `Rank {rank} of 5` | PROPOSAL | 150/14/1 | |",
+  "new": "| `menu.upgrades.rank` | `Rank {rank} of 5` | PROPOSAL | 150/14/1 | |\n| `menu.upgrades.rank_count` | `{rank}/5` | PROPOSAL (G2R-13 Part 2 P2-54 (`upgrades UQ7`)) | 55/18/1 | A maxed row shows it where the price was, in `number`. Room PROPOSAL of the text tools builder: the price's place, as wide as the longest price `99,999` at 18 (MEASURED 54.7 pt); `5/5` is 26.7 |",
+  "note": "Line 456 of v0. Insert after line 456 of v0, `menu.upgrades.rank_count` (new key). G2R-13 Part 2 P2-54 (`upgrades UQ7`)."
+ },
+ {
+  "id": "TX-060",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 77.5/15/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. |",
+  "note": "Line 483 of v0. Change, `menu.store.tab_weapons` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-061",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 99/18/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. |",
+  "note": "Line 484 of v0. Change, `menu.store.tab_armour` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-062",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 99/18/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. |",
+  "note": "Line 485 of v0. Change, `menu.store.tab_dyes` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-063",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 77.5/15/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. |",
+  "note": "Line 486 of v0. Change, `menu.store.tab_banners` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-064",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 111/15/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 10 characters at 15 pt; it makes 2 lines of these words, the longest of 6 characters, for a room of 1 line), the real measure passes it (1 line, the widest 110.3 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 487 of v0. Change, `menu.store.tab_card_frames` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-065",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-menus) | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |",
+  "new": "| `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-menus) | 108.5/15/1 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 83/15/2. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 10 characters at 15 pt; it makes 2 lines of these words, the longest of 5 characters, for a room of 1 line), the real measure passes it (1 line, the widest 108.3 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 488 of v0. Change, `menu.store.tab_horse_cloth` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-066",
+  "ruling": "LR512 P2C-61 (f); LR512 P2C-24; LR512 (my reading of the row: the map lists no point of Part 2) G2R-13 Part 2 P2-54",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.store.achievement_task` | `{achievement}: {done} of {count}` | PROPOSAL (Systems D43) | 312/14/2 | |",
+  "new": "| `menu.store.achievement_task` | `{goal} • {done} of {count}` | PROPOSAL (Systems D43) | 312/14/2 | Longest: one case of the plan's own, by id. The goal and the count are one achievement's: the rows `achievement.<id>.task` and their counts (section 15); `{done}` ends at `{count}`. (LR512 P2C-24). No-break spaces (U+00A0) stand after the dot and on each side of the word of, so the count never splits (LR512 P2C-61 (f)): copy this row, do not retype it. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 40 characters at 14 pt; it makes 3 lines of these words, the longest of 40 characters, for a room of 2 lines), the real measure passes it (2 lines, the widest 291.1 pt in Vollkorn 700), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 494 of v0. Change, `menu.store.achievement_task` (words). G2R-13 Part 2 P2-54 (SHARED S11), LR512 P2C-61 (f); LR512 P2C-24."
+ },
+ {
+  "id": "TX-067",
+  "ruling": "LR512 P2C-43 (a); LR503 P2C-16; LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.loadout.mount_lock` | `Beat {lord}` | PROPOSAL | 312/16/2 | Locked mount |",
+  "new": "| `menu.loadout.mount_lock` | `Beat {lord}` | PROPOSAL | 312/16/2 | Locked mount |\n| `menu.loadout.mount_line` | `{mount} • {state}` | PROPOSAL (LR512 P2C-43 (a) (LR503 P2C-16)) | 478/20/1 | The Loadout's focus line where it holds on one line (iPad, computer): the mount's name, the bullet, then `menu.loadout.owned`, `menu.loadout.equipped` or `menu.loadout.mount_lock`. On the two phones the name stands over the state, two lines, no mark, and this key is not drawn. Room: no phone draws it, so it is the iPad's box, not the upright phone's (PROPOSAL of the text tools builder): MEASURED by the Loadout writer on its layout, 3:03 AM MT, Dec 1, 2026: 478 pt wide at 20, one line, at Text size 100% (the computer: 922 px at 30). MEASURED (dk.measure, `item_name` at 20) the widest real line, `Wingless Drake • Beat The Ashen Monarch`, is 396.9 pt. Longest: one case of the plan's own, by id. STATED `GAME-PLAN-catalogue.md`, the Stable table, column Opened by: a locked mount names its own lord; an owned one reads `menu.loadout.owned` or `menu.loadout.equipped`. (LR512 P2C-43 (a), LR512 P2C-24) |",
+  "note": "Line 508 of v0. Insert after line 508 of v0, `menu.loadout.mount_line` (new key). LR512 P2C-43 (a) (LR503 P2C-16); LR512 P2C-43 (a), LR512 P2C-24."
+ },
+ {
+  "id": "TX-068",
+  "ruling": "LR504 P2C-29",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.stable.equip` | `EQUIP` | PROPOSAL (LR441) | 132/16/1 | Action of an owned mount that is not equipped |",
+  "new": "| `menu.stable.equip` | `EQUIP` | PROPOSAL (LR441; room LR504 P2C-29) | 102/32/1 | Action of an owned mount that is not equipped: gold `main`. The plate is as wide as the word at `main` and the plate's ends ask (`equip_w`, about 148 on the upright phone; LR504 P2C-29). The room is the word's own: MEASURED by the text tools builder (dk.measure), `EQUIP` is 101.7 pt at 32, 102 in whole numbers. The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 4 characters at 32 pt, and the longest of these words has 5), the real measure passes it (1 line, the widest 101.7 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 517 of v0. Change, `menu.stable.equip` (closing edit). LR504 P2C-29: the plate is as wide as the word at `main` and the plate's ends ask; the room of the row becomes the word's own, 102/32/1 (v0 has 132/16/1 from LR441)."
+ },
+ {
+  "id": "TX-069",
+  "ruling": "LR512 P2C-43 (c); LR512 P2C-24",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.title` | `CODEX` | MEASURED UI10-3 | 300/28/1 | |",
+  "new": "| `menu.codex.title` | `CODEX` | MEASURED UI10-3 | 300/28/1 | |\n| `menu.codex.entry_name` | `{item_caps}` | PROPOSAL (LR512 P2C-43 (c)) | 312/22/2 | A Codex entry's name in capitals: an Armoury thing or a Bestiary body. Room PROPOSAL of the text tools builder: as `menu.upgrades.buy_title`, the other capitals name line. Longest: one case of the plan's own, by id. STATED `GAME-PLAN-catalogue.md`: a Codex entry is a row of `Armoury and build IDs`, `Relics` or the Bestiary's eight land tables; a look is not an entry. (LR512 P2C-43 (c), LR512 P2C-24) |",
+  "note": "Line 540 of v0. Insert after line 540 of v0, `menu.codex.entry_name` (new key). LR512 P2C-43 (c); LR512 P2C-43 (c), LR512 P2C-24."
+ },
+ {
+  "id": "TX-070",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 71/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 103.3 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026) |",
+  "new": "| `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 85.5/15/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 103.3 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 71/13/1. |",
+  "note": "Line 541 of v0. Change, `menu.codex.tab_armoury` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-071",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 68/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 100.2 pt tab less 16 pt each side. The old length model of `game-plan/model/check_text.py` refuses this one row (it asks 72.3 pt of room for eight capitals at 13 pt), the real measure passes it (the word is 64.9 pt wide in Vollkorn Bold), and the fit is judged by `dk/tests/check_text_real.py`, which replaces the old tool. On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026) |",
+  "new": "| `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 82/15/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 100.2 pt tab less 16 pt each side. The old length model of `game-plan/model/check_text.py` refuses this one row (it asks 72.3 pt of room for eight capitals at 13 pt), the real measure passes it (the word is 64.9 pt wide in Vollkorn Bold), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 68/13/1. |",
+  "note": "Line 542 of v0. Change, `menu.codex.tab_bestiary` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-072",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (drawn `DEEDS` on UI7-1 is MEASURED, retired) | 109/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 141.6 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 120/14/1 until Nov 30, 2026) |",
+  "new": "| `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (drawn `DEEDS` on UI7-1 is MEASURED, retired) | 129.5/15/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 141.6 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 120/14/1 until Nov 30, 2026). Room: the word's own room inside its tab, the hardest a layout gives it (Dec 1, 2026); what this cell says before of a room is of the room before, 109/13/1. |",
+  "note": "Line 543 of v0. Change, `menu.codex.tab_achievements` (room). P2C-94 (d): a tab key's room is the word's own room inside its tab, in the use with the least to spare; the row's last cell says what the room was."
+ },
+ {
+  "id": "TX-073",
+  "ruling": "LR512 P2C-43 (d)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.phases` | `Phase {phase} of {phases}` | PROPOSAL | 150/14/1 | Lord page picture captions |",
+  "new": "| `menu.codex.phases` | `Phase {phase} of {phases}` | PROPOSAL | 150/14/1 | Lord page picture captions |\n| `menu.codex.attacks` | `ATTACKS` | PROPOSAL (LR512 P2C-43 (d)) | 312/22/1 | The head over an entry's attack plates. Room PROPOSAL of the text tools builder: as `menu.codex.rule_heading`, the page's other head |\n| `menu.codex.attack_name` | `{attack}` | PROPOSAL (LR512 P2C-43 (d)) | 312/16/2 | An attack's shown name on its plate, as the `ENEMIES-*.md` files write it. Room PROPOSAL of the text tools builder: the lore block's 312 pt at the size of the rule names, two lines |",
+  "note": "Line 564 of v0. Insert after line 564 of v0, `menu.codex.attacks` (new key). LR512 P2C-43 (d). Insert after line 564 of v0, `menu.codex.attack_name` (new key). LR512 P2C-43 (d)."
+ },
+ {
+  "id": "TX-074",
+  "ruling": "LR512 P2C-43 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.codex.rule_la8` | `Geometric Formation` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | |",
+  "new": "| `menu.codex.rule_la8` | `Geometric Formation` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | |\n| `menu.codex.lesson_la1` | `This land has no rule of its own. Learn how each foe attacks.` | PROPOSAL (LR512 P2C-43 (e)) | 312/16/2 | The Keep's land page: it stands where the other lands' rule words stand; the page draws no `LAND RULE` head and no rule name (`SCREENS-menus.md` line 240) |",
+  "note": "Line 572 of v0. Insert after line 572 of v0, `menu.codex.lesson_la1` (new key). LR512 P2C-43 (e)."
+ },
+ {
+  "id": "TX-075",
+  "ruling": "LR512 P2C-24; LR512 P2C-43 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.achievements.reward` | `Reward: {look}` | PROPOSAL | 312/14/2 | Reward ID's shown name in the catalogue |",
+  "new": "| `menu.achievements.reward` | `Reward: {look}` | PROPOSAL | 312/14/2 | Reward ID's shown name in the catalogue. Longest: one case of the plan's own, by id. STATED `GAME-PLAN-catalogue.md` lines 160 to 168, column Reward ID: the nine rewards an achievement gives. (LR512 P2C-24) |\n| `menu.achievements.reward_label` | `Reward:` | PROPOSAL (LR512 P2C-43 (b)) | 312/14/1 | The label of an achievement's reward where the prize's name stands beside or under it; the name is the catalogue's shown name of the Reward ID. `menu.achievements.reward` stays where a layout draws one line. Room PROPOSAL of the text tools builder: the width of `menu.achievements.reward`, one line |",
+  "note": "Line 576 of v0. Change, `menu.achievements.reward` (longest of a key). LR512 P2C-24. Insert after line 576 of v0, `menu.achievements.reward_label` (new key). LR512 P2C-43 (b)."
+ },
+ {
+  "id": "TX-076",
+  "ruling": "LR460 (6); LR512 P2C-61 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.screen_shake_pct.label` | `Screen shake` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.screen_shake_pct.label` | `Screen shake` | PROPOSAL (settings writer) | 200/16/1 | |\n| `menu.settings.shake_reduced` | `0 (Reduce Motion)` | PROPOSAL (LR396) | 138/16/1 | Value of Screen shake while Reduce Motion is active. Room: LR460 (6), LR512 P2C-61 (e). The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 15 characters at 16 pt; it makes 2 lines of these words, the longest of 9 characters, for a room of 1 line), the real measure passes it (1 line, the widest 135.1 pt in Vollkorn 700), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |",
+  "note": "Line 598 of v0. Insert after line 598 of v0, `menu.settings.shake_reduced` (tx6 key). LR460 (6), LR512 P2C-61 (e)."
+ },
+ {
+  "id": "TX-077",
+  "ruling": "LR512 P2C-88 (c); LR460 (4)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.key_bindings.label` | `Remap keys` | PROPOSAL (settings writer) | 200/16/1 | |\n| `menu.settings.key_bindings.prompt` | `Press any key, or Esc to cancel` | PROPOSAL (settings writer) | 312/16/2 | |\n| `menu.settings.key_bindings.reset` | `Reset to defaults` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.key_bindings.label` | `REMAP KEYS` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "note": "Lines 620 to 622 of v0. Change, `menu.settings.key_bindings.label` (words). LR512 P2C-88 (c). Delete, `menu.settings.key_bindings.prompt` (retired). LR460 (4): retired, `menu.remap.capture` takes its place. Delete, `menu.settings.key_bindings.reset` (retired). LR460 (4): retired, `menu.remap.reset` takes its place."
+ },
+ {
+  "id": "TX-078",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.export` | `Export save code` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.export` | `EXPORT SAVE CODE` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "note": "Line 628 of v0. Change, `menu.settings.export` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-079",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.import` | `Import save code` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.import` | `IMPORT SAVE CODE` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "note": "Line 629 of v0. Change, `menu.settings.import` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-080",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.delete` | `Delete save` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.delete` | `DELETE SAVE` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "note": "Line 630 of v0. Change, `menu.settings.delete` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-081",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.credits` | `Credits` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "new": "| `menu.settings.credits` | `CREDITS` | PROPOSAL (settings writer) | 200/16/1 | |",
+  "note": "Line 631 of v0. Change, `menu.settings.credits` (words). LR512 P2C-88 (c)."
+ },
+ {
+  "id": "TX-082",
+  "ruling": "LR460 (6); LR512 P2C-61 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.save_ok` | `Saved on this device` | PROPOSAL | 312/16/1 | Save status value |",
+  "new": "| `menu.settings.save_ok` | `Saved on this device` | PROPOSAL | 312/16/1 | Save status value |\n| `menu.settings.save_browser` | `Saved in this browser` | PROPOSAL (LR460 (1) (words: LR396)) | 185/16/2 | Save status value, beside `menu.settings.save_ok`. LR396 named `menu.settings.save_status`, which is the row's label `Save status` and stays (LR460 (1)). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.settings.save_version` | `Save version {version}` | PROPOSAL (LR396) | 311/14/1 | In the Save group; the words of `menu.save.import_version`. Room: LR460 (6), LR512 P2C-61 (e). |",
+  "note": "Line 633 of v0. Insert after line 633 of v0, `menu.settings.save_browser` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 633 of v0, `menu.settings.save_version` (tx6 key). LR460 (6), LR512 P2C-61 (e)."
+ },
+ {
+  "id": "TX-083",
+  "ruling": "LR460 (6); LR512 P2C-61 (e); LR512 P2C-88 (c); LR504 P2C-85 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `menu.settings.choice.delay_s` | `{s} s` | PROPOSAL | 100/16/1 | `0.20`, `0.35`, `0.50` |",
+  "new": "| `menu.settings.choice.delay_s` | `{s} s` | PROPOSAL | 100/16/1 | `0.20`, `0.35`, `0.50` |\n| `menu.remap.title` | `REMAP KEYS` | PROPOSAL (LR401) | 390/60/1 | Title of the Remap keys view. Room: LR460 (6), LR512 P2C-61 (e). The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 9 characters at 60 pt; it makes 2 lines of these words, the longest of 5 characters, for a room of 1 line), the real measure passes it (1 line, the widest 387.8 pt in Vollkorn 700, letter spacing 0.01 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |\n| `menu.remap.primary` | `Primary` | PROPOSAL (LR460 (2) (key: LR401; word: LR400)) | 134/26/1 | Head of the first key slot. Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.secondary` | `Secondary` | PROPOSAL (LR460 (2) (key: LR401; word: LR400)) | 134/26/1 | Head of the second key slot. Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.reset` | `RESET TO DEFAULTS` | PROPOSAL (LR460 (4) (LR401); capitals LR512 P2C-88 (c)) | 211/18/1 | Fixed outside the scroll. Takes the place of `menu.settings.key_bindings.reset`, retired by LR460 (4). Room: LR460 (6), LR512 P2C-61 (e). The old length model of `game-plan/model/check_text.py` refuses this row (by its count a line holds 16 characters at 18 pt; it makes 2 lines of these words, the longest of 8 characters, for a room of 1 line), the real measure passes it (1 line, the widest 183.9 pt in Vollkorn 700, letter spacing 0.02 em), and the fit is judged by `research/round7/compose/dk/tests/check_text_real.py` (LR512 P2C-94 (a)). |\n| `menu.remap.capture` | `Press any key, or Esc to cancel` | PROPOSAL (LR460 (4) (LR401)) | 321/20/4 | The small prompt over the view while a slot waits for a key Takes the place of `menu.settings.key_bindings.prompt`, retired by LR460 (4). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.move_up` | `Move Up` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 1 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.move_down` | `Move Down` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 2 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.move_left` | `Move Left` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 3 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.move_right` | `Move Right` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 4 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.pause` | `Pause` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 5 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.reroll` | `Reroll` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 6 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.banish` | `Banish` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 7 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.hold` | `Hold` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 8 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.skip` | `Skip` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 9 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.quick_pick_1` | `Quick-pick 1` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 10 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.quick_pick_2` | `Quick-pick 2` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 11 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.quick_pick_3` | `Quick-pick 3` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 12 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.previous_tab` | `Previous Tab` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 13 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.next_tab` | `Next Tab` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 14 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.turn_plinth_left` | `Turn Knight Left` | PROPOSAL (LR460 (3) (LR401); words LR504 P2C-85 (e)) | 572/26/2 | Action name, row 15 of 17 (`GAME-PLAN-settings.md` line 234). Words by LR504 P2C-85 (e): line 234 writes `Turn Plinth Left` and changes with this key; the key's name stays. Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.turn_plinth_right` | `Turn Knight Right` | PROPOSAL (LR460 (3) (LR401); words LR504 P2C-85 (e)) | 572/26/2 | Action name, row 16 of 17 (`GAME-PLAN-settings.md` line 234). Words by LR504 P2C-85 (e): line 234 writes `Turn Plinth Right` and changes with this key; the key's name stays. Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.open_settings` | `Open Settings` | PROPOSAL (LR460 (3) (LR401)) | 572/26/2 | Action name, row 17 of 17 (`GAME-PLAN-settings.md` line 234). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.tab_keyboard` | `KEYBOARD` | PROPOSAL (LR403 (a)) | 442/26/1 | Tab of the keyboard list (LR403 (a) stays: LR511 P2C-67 (e)). The room is the word's own inside the tab (the plate less its side rooms), the hardest a layout gives it. Capitals LR512 P2C-88 (c). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.tab_controller` | `CONTROLLER` | PROPOSAL (LR403 (a)) | 442/26/1 | Tab of the controller list (LR403 (a) stays: LR511 P2C-67 (e)). The room is the word's own inside the tab (the plate less its side rooms), the hardest a layout gives it. Capitals LR512 P2C-88 (c). Room: LR460 (6), LR512 P2C-61 (e). |\n| `menu.remap.capture_pad` | `Press a button, or B to cancel` | PROPOSAL (LR403 (a)) | 321/20/4 | The capture line of the controller list (LR403 (a) stays: LR511 P2C-67 (e)). Room: LR460 (6), LR512 P2C-61 (e). |",
+  "note": "Line 666 of v0. Insert after line 666 of v0, `menu.remap.title` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.primary` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.secondary` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.reset` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.capture` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.move_up` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.move_down` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.move_left` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.move_right` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.pause` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.reroll` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.banish` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.hold` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.skip` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.quick_pick_1` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.quick_pick_2` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.quick_pick_3` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.previous_tab` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.next_tab` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.turn_plinth_left` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.turn_plinth_right` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.open_settings` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.tab_keyboard` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.tab_controller` (tx6 key). LR460 (6), LR512 P2C-61 (e). Insert after line 666 of v0, `menu.remap.capture_pad` (tx6 key). LR460 (6), LR512 P2C-61 (e)."
+ },
+ {
+  "id": "TX-084",
+  "ruling": "LR511 P2C-67 (e)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| SCREENS-menus Copy: Settings | `menu.settings.`, `menu.glyph.` |",
+  "new": "| SCREENS-menus Copy: Settings | `menu.settings.`, `menu.remap.`, `menu.glyph.` |",
+  "note": "Line 1100 of v0. Change, coverage row (coverage). LR511 P2C-67 (e): the coverage row names the prefix `menu.remap.`, so the Remap keys view is counted as covered."
+ },
+ {
+  "id": "TX-085",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "ly during Judgment Halberd-C",
+  "new": "ly during Judgement Halberd-C",
+  "note": "Line 500 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-086",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "d prongs. Judgment Halberd-C",
+  "new": "d prongs. Judgement Halberd-C",
+  "note": "Line 503 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-087",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "#### Judgment Halberd-C",
+  "new": "#### Judgement Halberd-C",
+  "note": "Line 516 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-088",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": " 4/4/3) | Judgment Halberd-C",
+  "new": " 4/4/3) | Judgement Halberd-C",
+  "note": "Line 582 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-089",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "N/S/E/W **Judgment Halberd-C",
+  "new": "N/S/E/W **Judgement Halberd-C",
+  "note": "Line 612 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-090",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-elites.md",
+  "old": "y cross (`Judgment Halberd-C",
+  "new": "y cross (`Judgement Halberd-C",
+  "note": "Line 615 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-091",
+  "ruling": "LR512 P2C-61 (b)",
+  "file": "game-plan/ENEMIES-rosters.md",
+  "old": "Judgment",
+  "new": "Judgement",
+  "note": "Line 917 of v0: the attack `Judgment Halberd-Cross` is spelled `Judgement Halberd-Cross`, as the weapon `Thurible of Judgement` is (P2C-61 (b))."
+ },
+ {
+  "id": "TX-092",
+  "ruling": "LR502 P2C-106 (d)",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "ocus; the reset does not wait for an export (LR409). Do not silently downgrade an export or blend old and new versions of the same profile.\n",
+  "new": "ocus; the reset does not wait for an export (LR409). Do not silently downgrade an export or blend old and new versions of the same profile.\n\nH10. The wallet's bound is seven digits, `9,999,999`, the longest `{gold}` of `GAME-PLAN-text.md`. The wallet stops there: gold banked past it is not added (LR502 P2C-106 (d); PROPOSAL of Project Planner).\n",
+  "note": "A new line H10 after H9: the wallet stops at `9,999,999`; gold banked past it is not added (P2C-106 (d): \"it goes into exact rules H as a new line\")."
+ },
+ {
+  "id": "TX-093",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "Leave asks `Save and leave`, `End the run` or `Cancel`.",
+  "new": "Leave asks `SAVE AND LEAVE`, `END THE RUN` or `CANCEL`.",
+  "note": "Line 103 of v0 (G6): the three buttons of the Leave prompt in the case of their keys, `run.pause.leave_save_btn`, `run.pause.leave_end_btn`, `run.pause.leave_cancel` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-094",
+  "ruling": "LR512 P2C-88 (c), (d)",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "`Export code`, `Play without saving` and `DELETE SAVE` are the only ways on",
+  "new": "`EXPORT CODE`, `PLAY WITHOUT SAVING` and `DELETE SAVE` are the only ways on",
+  "note": "Line 184 of v0 (the Back table): the prompt for a save that cannot be read draws `menu.save.export_code` `EXPORT CODE` on its gold plate (P2C-88 (d)) over `PLAY WITHOUT SAVING` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-095",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "`Remap keys` is a tapped row that opens its view",
+  "new": "`REMAP KEYS` is a tapped row that opens its view",
+  "note": "Line 18 of v0: `menu.settings.key_bindings.label` reads `REMAP KEYS` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-096",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "tap `Collect`, `Redraw`, or choice card",
+  "new": "tap `COLLECT`, `Redraw`, or choice card",
+  "note": "Line 285 of v0: `run.chest.collect` reads `COLLECT`; `Redraw` stays (P2C-88 (c), (e))."
+ },
+ {
+  "id": "TX-097",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "Choose `Rise again` or `Fall`",
+  "new": "Choose `RISE AGAIN` or `FALL`",
+  "note": "Line 287 of v0: `run.revive.rise` and `run.revive.fall` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-098",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "and a `Reset to defaults` button",
+  "new": "and a `RESET TO DEFAULTS` button",
+  "note": "Line 301 of v0: `menu.remap.reset` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-099",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "under two tabs `Keyboard` and `Controller`: the same actions",
+  "new": "under two tabs `KEYBOARD` and `CONTROLLER`: the same actions",
+  "note": "Line 307 of v0: `menu.remap.tab_keyboard` and `menu.remap.tab_controller` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-100",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "or `Collect` (Chest). Closing a modal",
+  "new": "or `COLLECT` (Chest). Closing a modal",
+  "note": "Line 314 of v0: `run.chest.collect` (P2C-88 (c))."
+ },
+ {
+  "id": "TX-101",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "under two tabs `Keyboard` and `Controller`; an addition he can cut",
+  "new": "under two tabs `KEYBOARD` and `CONTROLLER`; an addition he can cut",
+  "note": "Line 640 of v0: the two tabs of the Remap view (P2C-88 (c))."
+ },
+ {
+  "id": "TX-102",
+  "ruling": "LR512 P2C-88 (c)",
+  "file": "PLAN.md",
+  "old": "under two tabs `Keyboard` and `Controller`. It is shown to him",
+  "new": "under two tabs `KEYBOARD` and `CONTROLLER`. It is shown to him",
+  "note": "Line 785 of v0: the two tabs of the Remap view (P2C-88 (c))."
+ },
+ {
+  "id": "TX-103",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "4. Every string fits its room on the upright phone under the length model of section 1\n   (placeholders filled with their longest value, plurals in their longest form).",
+  "new": "4. Every string is fitted into its room on the upright phone under the length model of section 1\n   (placeholders filled with their longest value, plurals in their longest form). The model is an\n   estimate: a string it refuses is printed as a NOTE, not an error (LR512 P2C-94 (a)). The gate\n   for fit is the real measure, research/round7/compose/dk/tests/check_text_real.py, which lays\n   each string in the real typefaces.",
+  "note": "The docstring says that a fit refusal of checks 4, 5 and 6 is a note and which tool is the gate."
+ },
+ {
+  "id": "TX-104",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "   file defines, and its joined body fits 250/11/3.\n6. The 96 roster and named-elite Bestiary entries and the 8 lord openings fit 312/15/8.",
+  "new": "   file defines; its joined body is fitted into 250/11/3 (a refusal is a NOTE).\n6. The 96 roster and named-elite Bestiary entries and the 8 lord openings are fitted into 312/15/8\n   (a refusal is a NOTE).",
+  "note": "Checks 5 and 6 of the docstring: the fit is a note."
+ },
+ {
+  "id": "TX-105",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "lines_out, errors = [], []\n\ndef say(s): lines_out.append(s)\ndef err(s): errors.append(s)\n",
+  "new": "lines_out, errors, notes = [], [], []\n\ndef say(s): lines_out.append(s)\ndef err(s): errors.append(s)\ndef note(s): notes.append(s)\n",
+  "note": "A list of notes beside the list of errors."
+ },
+ {
+  "id": "TX-106",
+  "ruling": "LR512 P2C-94 (d)",
+  "file": "game-plan/model/check_text.py",
+  "old": "` \\| `(.*?)` \\| [^|]* \\| (\\d+)/(\\d+)/(\\d+) \\|', r)\n    if m:\n        keyrows.append((i, m.group(1), m.group(2), int(m.group(3)), int(m.group(4)), int(m.group(5))))",
+  "new": "` \\| `(.*?)` \\| [^|]* \\| (\\d+(?:\\.\\d+)?)/(\\d+(?:\\.\\d+)?)/(\\d+) \\|', r)\n    if m:\n        keyrows.append((i, m.group(1), m.group(2), float(m.group(3)), float(m.group(4)), int(m.group(5))))",
+  "note": "A room's width and size may hold a decimal (`94.5/18/1`, the tab keys' rooms of P2C-94 (d)); without this the tool does not read such a row as a key."
+ },
+ {
+  "id": "TX-107",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "    if not ok: err(f'line {i} {k}: {n} lines at {cpl} chars a line, room {w}/{f}/{l}: `{full}`')",
+  "new": "    if not ok: note(f'line {i} {k}: {n} lines at {cpl} chars a line, room {w:g}/{f:g}/{l}: `{full}`')",
+  "note": "Check 4: a refusal of the length model is a note."
+ },
+ {
+  "id": "TX-108",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "    if not ok: err(f'line {i} {k}: body needs {n} lines at 250/11/3: `{joined}`')",
+  "new": "    if not ok: note(f'line {i} {k}: body needs {n} lines at 250/11/3: `{joined}`')",
+  "note": "Check 5: a refusal of the length model is a note."
+ },
+ {
+  "id": "TX-109",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "    if not ok: err(f'existing Bestiary entry over room: {e[:60]}')",
+  "new": "    if not ok: note(f'existing Bestiary entry over room: {e[:60]}')",
+  "note": "Check 6: a refusal of the length model is a note."
+ },
+ {
+  "id": "TX-110",
+  "ruling": "LR512 P2C-94 (a)",
+  "file": "game-plan/model/check_text.py",
+  "old": "say('')\nsay('ERRORS: none' if not errors else f'ERRORS: {len(errors)}')\nfor e in errors: say('- ' + e)\n",
+  "new": "say('')\nsay('NOTES (the length model refuses these; it is an estimate, and the gate for fit is research/round7/compose/dk/tests/check_text_real.py): ' + ('none' if not notes else str(len(notes))))\nfor e in notes: say('- ' + e)\nsay('')\nsay('ERRORS: none' if not errors else f'ERRORS: {len(errors)}')\nfor e in errors: say('- ' + e)\n",
+  "note": "The report prints the notes on lines of their own, over the errors; the exit code counts errors only."
+ },
+ {
+  "id": "TX-111",
+  "ruling": "LR492 P2C-143 (e); LR492",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.hud.ready` | `READY` | PROPOSAL (SCREENS-run Screen 1, Ready mark) | 40/11/1 | Shown on a rank 5 weapon whose relic is carried; on both phones the slot shows the shape cue instead, gold double frame and corner star (LR142) |",
+  "new": "| `run.hud.ready` | `READY` | PROPOSAL (SCREENS-run Screen 1, Ready mark) | 40/11/1 | Said of a rank 5 weapon whose relic is carried. It is read out for a screen reader and not drawn: on every shape the slot shows the shape cue instead, gold double frame and corner star (LR492, G2R-13 Part 2 P2-30; changes LR142 for the iPad and the computer) |",
+  "note": "Line 103 of v0. Change, `run.hud.ready`. LR492 P2C-143 (e), sheet item 29: the note said the cue stood for the word on both phones; G2R-13 Part 2 P2-30 (in LR492) made it every shape and has the word read out, not drawn. The room is left as it is."
+ },
+ {
+  "id": "TX-112",
+  "ruling": "LR493 P2C-156 (b)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "| `run.card.badge_held` | `Held` | PROPOSAL | 80/11/1 | The card picked by Hold in this hand, and the card kept by Hold from the last hand (LR349 (5)) |",
+  "new": "| `run.card.badge_held` | `Held` | PROPOSAL | 80/11/1 | The card picked by Hold in this hand, and the card kept by Hold from the last hand (LR349 (5)). On a held card `Held` stands in the place of `New` (`run.card.badge_new`), always; the rank line still reads `New` (`run.card.rank_new`), and a card never wears more than three tags (LR493 P2C-156 (b)) |",
+  "note": "Line 134 of v0. Change, `run.card.badge_held`. LR493 P2C-156 (b): the line gains that `Held` stands in the place of `New` and the rank line keeps `New`. Listed here once; the Level up writer does not list it."
+ },
+ {
+  "id": "TX-113",
+  "ruling": "LR492 P2C-143 (g)",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "- An evolved form or fusion: its one or two sentences, `card.evolved.<id>.desc` or `card.fusion.<id>.desc`. The same text shows in the Armoury, on the resting card (UI14) and in Pause.",
+  "new": "- An evolved form or fusion: its one or two sentences, `card.evolved.<id>.desc` or `card.fusion.<id>.desc`. The same text shows in the Armoury, on the resting card (UI14) and in Pause. A final form has no rank card and is never offered on a hand: it is not an ordinary card or a rank target (exact rules A1, A3 and A5; LR492 P2C-143 (g)).",
+  "note": "Line 680 of v0. Change, the list of what a card's text is. LR492 P2C-143 (g), sheet item 32, asked what rank rows a fused weapon has. None: `GAME-PLAN-exact-rules.md` A1 (line 9 of v0), A3 (line 13) and A5 (line 17) make an evolved weapon or fusion a final form, no card of a hand and no rank target. The sentence is a PROPOSAL of the text tools builder; it adds no rule."
+ },
+ {
+  "id": "TX-114",
+  "ruling": "LR492 P2C-143 (q); LR512 P2C-43 (d); LR512 P2C-61 (a), (b) and (d)",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "[catalogue-generated-end]: #\n\n## How to verify",
+  "new": "[catalogue-generated-end]: #\n\n### Attacks\n\nAn attack's shown name is a named thing: it is held here under the attack's ID, as the enemy files write it (LR512 P2C-43 (d)). `GAME-PLAN-text.md` reads it into `{attack}` on the line `menu.codex.attack_name`. Only the attacks a Bestiary entry names are here, those of the named elites and of the lords (`SCREENS-menus.md`, the Bestiary: a lord's entry shows each phase with a new attack, and a named elite's entry uses the names, attack and look in `ENEMIES-elites.md`). Which card a lord's entry names on each phase is ruled in LR512 P2C-61 (d). The ID is `attack_`, the body's ID without `enemy_`, then the shown name in small letters with `_` between words (LR512 P2C-61 (a); PROPOSAL of the text tools builder, accepted there). `Card` is the lord's card letter in `ENEMIES-lords.md`. The name's home is the head of the attack's card in the file named: `#### Name, Elite` in `ENEMIES-elites.md`, `### V1. Name, Lord` in `ENEMIES-lords.md`. This table stands outside the marked section, so `check_catalogue.py --update` leaves it; it is made from those heads by `research/round7/compose/dk/tests/attack_names.py`.\n\nMEASURED by that script on the plan with this list's edits in it, 1:27 PM MT, Tue Dec 1, 2026: 87 names, 32 of the 16 named elites and 55 of the 8 lords.\n\n| ID | Shown name | Body ID | Body | Card | File |\n|---|---|---|---|---|---|\n| attack_la1_ironclad_captain_shield_wall_rally | Shield-Wall Rally | enemy_la1_ironclad_captain | Ironclad Captain |  | `ENEMIES-elites.md` |\n| attack_la1_ironclad_captain_heavy_cleave | Heavy Cleave | enemy_la1_ironclad_captain | Ironclad Captain |  | `ENEMIES-elites.md` |\n| attack_la1_houndmaster_kennel_call | Kennel Call | enemy_la1_houndmaster | Houndmaster |  | `ENEMIES-elites.md` |\n| attack_la1_houndmaster_chain_collar_lash | Chain-Collar Lash | enemy_la1_houndmaster | Houndmaster |  | `ENEMIES-elites.md` |\n| attack_la2_alpha_dire_wolf_triple_briar_lunge | Triple Briar Lunge | enemy_la2_alpha_dire_wolf | Alpha Dire Wolf |  | `ENEMIES-elites.md` |\n| attack_la2_alpha_dire_wolf_pack_snarl | Pack Snarl | enemy_la2_alpha_dire_wolf | Alpha Dire Wolf |  | `ENEMIES-elites.md` |\n| attack_la2_elder_briar_witch_crossed_hex_wands | Crossed Hex-Wands | enemy_la2_elder_briar_witch | Elder Briar Witch |  | `ENEMIES-elites.md` |\n| attack_la2_elder_briar_witch_briar_ring_call | Briar Ring Call | enemy_la2_elder_briar_witch | Elder Briar Witch |  | `ENEMIES-elites.md` |\n| attack_la3_bile_belly_troll_acid_stampede | Acid Stampede | enemy_la3_bile_belly_troll | Bile-Belly Troll |  | `ENEMIES-elites.md` |\n| attack_la3_bile_belly_troll_belly_belch | Belly Belch | enemy_la3_bile_belly_troll | Bile-Belly Troll |  | `ENEMIES-elites.md` |\n| attack_la3_coven_mire_witch_drowned_toll | Drowned Toll | enemy_la3_coven_mire_witch | Coven Mire-Witch |  | `ENEMIES-elites.md` |\n| attack_la3_coven_mire_witch_mire_grasp | Mire Grasp | enemy_la3_coven_mire_witch | Coven Mire-Witch |  | `ENEMIES-elites.md` |\n| attack_la4_obsidian_scarab_guard_obsidian_lance_charge | Obsidian Lance-Charge | enemy_la4_obsidian_scarab_guard | Obsidian Scarab-Guard |  | `ENEMIES-elites.md` |\n| attack_la4_obsidian_scarab_guard_horn_toss_fissure | Horn-Toss Fissure | enemy_la4_obsidian_scarab_guard | Obsidian Scarab-Guard |  | `ENEMIES-elites.md` |\n| attack_la4_sun_priestess_solar_standard | Solar Standard | enemy_la4_sun_priestess | Sun-Priestess |  | `ENEMIES-elites.md` |\n| attack_la4_sun_priestess_sunburst_split_orb | Sunburst Split-Orb | enemy_la4_sun_priestess | Sun-Priestess |  | `ENEMIES-elites.md` |\n| attack_la5_frost_giant_jarl_glacial_cleave | Glacial Cleave | enemy_la5_frost_giant_jarl | Frost Giant Jarl |  | `ENEMIES-elites.md` |\n| attack_la5_frost_giant_jarl_frost_wake_drag | Frost-Wake Drag | enemy_la5_frost_giant_jarl | Frost Giant Jarl |  | `ENEMIES-elites.md` |\n| attack_la5_blizzard_caller_crystal_hail_fan | Crystal Hail Fan | enemy_la5_blizzard_caller | Blizzard Caller |  | `ENEMIES-elites.md` |\n| attack_la5_blizzard_caller_drift_summon | Drift Summon | enemy_la5_blizzard_caller | Blizzard Caller |  | `ENEMIES-elites.md` |\n| attack_la6_dread_champion_twin_blade_rush | Twin-Blade Rush | enemy_la6_dread_champion | Dread Champion |  | `ENEMIES-elites.md` |\n| attack_la6_dread_champion_x_cleave_finish | X-Cleave Finish | enemy_la6_dread_champion | Dread Champion |  | `ENEMIES-elites.md` |\n| attack_la6_brimstone_warlock_tri_orb_barrage | Tri-Orb Barrage | enemy_la6_brimstone_warlock | Brimstone Warlock |  | `ENEMIES-elites.md` |\n| attack_la6_brimstone_warlock_cinder_muster | Cinder Muster | enemy_la6_brimstone_warlock | Brimstone Warlock |  | `ENEMIES-elites.md` |\n| attack_la7_huntsman_of_the_glade_glamour_spear_vault | Glamour Spear-Vault | enemy_la7_huntsman_of_the_glade | Huntsman of the Glade |  | `ENEMIES-elites.md` |\n| attack_la7_huntsman_of_the_glade_chain_snare_orbit | Chain-Snare Orbit | enemy_la7_huntsman_of_the_glade | Huntsman of the Glade |  | `ENEMIES-elites.md` |\n| attack_la7_armillary_countess_fairy_ring_snare | Fairy Ring Snare | enemy_la7_armillary_countess | Armillary Countess |  | `ENEMIES-elites.md` |\n| attack_la7_armillary_countess_armillary_ring_volley | Armillary Ring-Volley | enemy_la7_armillary_countess | Armillary Countess |  | `ENEMIES-elites.md` |\n| attack_la8_judicator_of_the_gate_cardinal_bastion_march | Cardinal Bastion March | enemy_la8_judicator_of_the_gate | Judicator of the Gate |  | `ENEMIES-elites.md` |\n| attack_la8_judicator_of_the_gate_judgement_halberd_cross | Judgement Halberd-Cross | enemy_la8_judicator_of_the_gate | Judicator of the Gate |  | `ENEMIES-elites.md` |\n| attack_la8_chime_caller_resonant_chime_staff | Resonant Chime-Staff | enemy_la8_chime_caller | Chime Caller |  | `ENEMIES-elites.md` |\n| attack_la8_chime_caller_harmonic_cadence | Harmonic Cadence | enemy_la8_chime_caller | Chime Caller |  | `ENEMIES-elites.md` |\n| attack_la1_castellan_vane_gate_sweep | Gate Sweep | enemy_la1_castellan_vane | Castellan Vane | V1 | `ENEMIES-lords.md` |\n| attack_la1_castellan_vane_gate_thrust | Gate Thrust | enemy_la1_castellan_vane | Castellan Vane | V2 | `ENEMIES-lords.md` |\n| attack_la1_castellan_vane_pike_wall | Pike Wall | enemy_la1_castellan_vane | Castellan Vane | V3 | `ENEMIES-lords.md` |\n| attack_la1_castellan_vane_last_gate | Last Gate | enemy_la1_castellan_vane | Castellan Vane | V4 | `ENEMIES-lords.md` |\n| attack_la1_castellan_vane_banner_reversal | Banner Reversal | enemy_la1_castellan_vane | Castellan Vane | V5 | `ENEMIES-lords.md` |\n| attack_la1_castellan_vane_to_the_gate | To the Gate | enemy_la1_castellan_vane | Castellan Vane | V6 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_antler_rush | Antler Rush | enemy_la2_the_horned_warden | The Horned Warden | W1 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_crooked_axe | Crooked Axe | enemy_la2_the_horned_warden | The Horned Warden | W2 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_root_snare | Root Snare | enemy_la2_the_horned_warden | The Horned Warden | W3 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_call_the_hunt | Call the Hunt | enemy_la2_the_horned_warden | The Horned Warden | W4 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_cut_down_the_trail | Cut Down the Trail | enemy_la2_the_horned_warden | The Horned Warden | W5 | `ENEMIES-lords.md` |\n| attack_la2_the_horned_warden_crown_in_the_oak | Crown in the Oak | enemy_la2_the_horned_warden | The Horned Warden | W6 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_anchor_fall | Anchor Fall | enemy_la3_the_drowned_baron | The Drowned Baron | B1 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_bog_gates | Bog Gates | enemy_la3_the_drowned_baron | The Drowned Baron | B2 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_mire_breath | Mire Breath | enemy_la3_the_drowned_baron | The Drowned Baron | B3 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_undertow_mooring | Undertow Mooring | enemy_la3_the_drowned_baron | The Drowned Baron | B4 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_the_toll_returns | The Toll Returns | enemy_la3_the_drowned_baron | The Drowned Baron | B5 | `ENEMIES-lords.md` |\n| attack_la3_the_drowned_baron_empty_basin | Empty Basin | enemy_la3_the_drowned_baron | The Drowned Baron | B6 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_twin_pillar_sight | Twin Pillar Sight | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D1 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_sandstorm_wall | Sandstorm Wall | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D2 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_beneath_the_crown | Beneath the Crown | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D3 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_sarcophagus_mouth | Sarcophagus Mouth | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D4 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_crossed_horizons | Crossed Horizons | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D5 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_the_two_sand_glasses | The Two Sand Glasses | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D6 | `ENEMIES-lords.md` |\n| attack_la4_pharaoh_of_dust_pillars_of_the_last_door | Pillars of the Last Door | enemy_la4_pharaoh_of_dust | Pharaoh of Dust | D7 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_boreal_sweep | Boreal Sweep | enemy_la5_the_winter_sovereign | The Winter Sovereign | F1 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_needles_in_the_snow | Needles in the Snow | enemy_la5_the_winter_sovereign | The Winter Sovereign | F2 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_glacier_draws_in | Glacier Draws In | enemy_la5_the_winter_sovereign | The Winter Sovereign | F3 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_low_diamonds | Low Diamonds | enemy_la5_the_winter_sovereign | The Winter Sovereign | F4 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_glass_faults | Glass Faults | enemy_la5_the_winter_sovereign | The Winter Sovereign | F5 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_avalanche_gate | Avalanche Gate | enemy_la5_the_winter_sovereign | The Winter Sovereign | F6 | `ENEMIES-lords.md` |\n| attack_la5_the_winter_sovereign_crown_of_rime | Crown of Rime | enemy_la5_the_winter_sovereign | The Winter Sovereign | F7 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_furnace_lance | Furnace Lance | enemy_la6_the_ashen_monarch | The Ashen Monarch | A1 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_iron_thurible | Iron Thurible | enemy_la6_the_ashen_monarch | The Ashen Monarch | A2 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_bellows_close | Bellows Close | enemy_la6_the_ashen_monarch | The Ashen Monarch | A3 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_rake_the_furnace | Rake the Furnace | enemy_la6_the_ashen_monarch | The Ashen Monarch | A4 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_ember_litany | Ember Litany | enemy_la6_the_ashen_monarch | The Ashen Monarch | A5 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_hung_chain | Hung Chain | enemy_la6_the_ashen_monarch | The Ashen Monarch | A6 | `ENEMIES-lords.md` |\n| attack_la6_the_ashen_monarch_last_draught | Last Draught | enemy_la6_the_ashen_monarch | The Ashen Monarch | A7 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_thorn_courtesy | Thorn Courtesy | enemy_la7_the_gloaming_queen | The Gloaming Queen | G1 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_mirror_court | Mirror Court | enemy_la7_the_gloaming_queen | The Gloaming Queen | G2 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_bad_ground_for_dancing | Bad Ground for Dancing | enemy_la7_the_gloaming_queen | The Gloaming Queen | G3 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_loose_the_pale_hunt | Loose the Pale Hunt | enemy_la7_the_gloaming_queen | The Gloaming Queen | G4 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_kindly_lie | Kindly Lie | enemy_la7_the_gloaming_queen | The Gloaming Queen | G5 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_thorn_through_glass | Thorn Through Glass | enemy_la7_the_gloaming_queen | The Gloaming Queen | G6 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_silver_footfall | Silver Footfall | enemy_la7_the_gloaming_queen | The Gloaming Queen | G7 | `ENEMIES-lords.md` |\n| attack_la7_the_gloaming_queen_last_court | Last Court | enemy_la7_the_gloaming_queen | The Gloaming Queen | G8 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_justiciar_point | Justiciar Point | enemy_la8_the_dawn_archon | The Dawn Archon | R1 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_divide_the_terrace | Divide the Terrace | enemy_la8_the_dawn_archon | The Dawn Archon | R2 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_procession_of_blades | Procession of Blades | enemy_la8_the_dawn_archon | The Dawn Archon | R3 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_marble_sentence | Marble Sentence | enemy_la8_the_dawn_archon | The Dawn Archon | R4 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_the_three_edicts | The Three Edicts | enemy_la8_the_dawn_archon | The Dawn Archon | R5 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_first_light | First Light | enemy_la8_the_dawn_archon | The Dawn Archon | R6 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_hinge_line | Hinge Line | enemy_la8_the_dawn_archon | The Dawn Archon | R7 | `ENEMIES-lords.md` |\n| attack_la8_the_dawn_archon_a_terrace_apart | A Terrace Apart | enemy_la8_the_dawn_archon | The Dawn Archon | R8 | `ENEMIES-lords.md` |\n\n## How to verify",
+  "note": "Lines 432 to 434 of v0. Insert, the head `### Attacks` and its table of 87 names, after the marked Bestiary section and before `## How to verify`. LR492 P2C-143 (q): the table is written only if attack names are shown. They are: `SCREENS-menus.md` line 236 of v0 gives a lord's entry each phase \"with the visible change and a new attack\" and a named elite's entry \"the names, attack and look in `ENEMIES-elites.md`\", and `menu.codex.attack_name` (TX-073) draws them. Place and ID as LR512 P2C-61 (a) rules. PROPOSAL of the text tools builder: the last column names the file and not the line, since a line number goes stale with the next edit above it."
+ }
+]

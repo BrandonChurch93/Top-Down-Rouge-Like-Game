@@ -1,0 +1,100 @@
+PROOF OF THE MEASURE {
+ "ladder_self_test_ok": 5,
+ "outset_px": 45.308,
+ "box_card_depth_N": -30.848,
+ "box_card_depth_W": -30.848,
+ "box_paint_depth_N": 14.152,
+ "box_paint_depth_W": 14.152,
+ "ideal_paint_depth": 14.46,
+ "whole_pixel_outline_px": 45,
+ "corner_reach_px_on_diagonal": 45.25,
+ "corner_reach_if_square": 63.64,
+ "must_fail_3px_shift_reads": 17.152,
+ "must_fail_old_0445_outset_reads": 12.152
+}
+PROOF OF THE RAYS (key) {
+ "box_inside_reads": {
+  "up": 50.75,
+  "up-right": 71.5,
+  "right": 74.5,
+  "down-right": 70.25,
+  "down": 49.5,
+  "down-left": 70.25,
+  "left": 75.75,
+  "up-left": 71.5
+ },
+ "box_inside_wanted": {
+  "up": 50.5,
+  "right": 74.5,
+  "down": 49.5,
+  "left": 75.5,
+  "up-right": 71.42,
+  "down-right": 70.0,
+  "down-left": 70.0,
+  "up-left": 71.42
+ },
+ "outside_down_reads": 59.5,
+ "outside_down_wanted": 59.5,
+ "outside_up_reads": null,
+ "must_fail_3px_slip_up_reads": 53.75,
+ "must_fail_3px_slip_down_reads": 46.5
+}
+PROOF OF THE LAYERED PAINT {
+ "cone_differing_px": 0,
+ "cone_must_fail_differing_px": 13824,
+ "lane_differing_px": 0,
+ "lane_must_fail_differing_px": 41752,
+ "disk_differing_px": 0,
+ "disk_must_fail_differing_px": 72316
+}
+S1 LA1 5 marks; inside yes depth px 85.9 hurt yes | inside: Lit Fuse disk + Single Bolt line + Hook cone + Hook cone
+   dist L: {'up': 2.775, 'up-right': 4.951, 'right': 4.476, 'down-right': 1.325, 'down': 0.921, 'down-left': 1.286, 'left': 2.114, 'up-left': 2.975}
+   first rim L: {'up': 0.472, 'up-right': 0.386, 'right': 0.43, 'down-right': 0.641, 'down': 0.599, 'down-left': 0.788, 'left': 0.475, 'up-left': 0.376}
+   beyond the shortest:  clear floor beyond the way out before more paint (none met on the canvas)
+   body gap px 0.0 Lit Fuse disk ; second 0.0
+   shortest down 0.921 right answers down | nearest far direction / shortest 2.296 | first rim up-left 0.376 is the way out: no | clipped 0
+     {'mark': 'Lit Fuse disk', 'px': 97956, 'body_gap_px': 0.0, 'pivot_depth_px': 60.0, 'pivot_depth_in_card_px': 14.3, 'clipped_px': 0}
+     {'mark': 'Ram lane', 'px': 64488, 'body_gap_px': 58.6, 'pivot_depth_px': -146.2, 'pivot_depth_in_card_px': -192.0, 'clipped_px': 0}
+     {'mark': 'Single Bolt line', 'px': 64517, 'body_gap_px': 0.0, 'pivot_depth_px': 55.6, 'pivot_depth_in_card_px': 10.5, 'clipped_px': 0}
+     {'mark': 'Hook cone', 'px': 18900, 'body_gap_px': 0.0, 'pivot_depth_px': 36.1, 'pivot_depth_in_card_px': -8.9, 'clipped_px': 0}
+     {'mark': 'Hook cone', 'px': 18968, 'body_gap_px': 0.0, 'pivot_depth_px': 35.6, 'pivot_depth_in_card_px': -9.4, 'clipped_px': 0}
+S2 LA8 4 marks; inside no depth px -48.2 hurt no | inside: none
+   dist L: {'up': '', 'up-right': 2.28, 'right': 1.789, 'down-right': 0.814, 'down': 0.506, 'down-left': 0.641, 'left': 1.356, 'up-left': 1.743}
+   first rim L: {'up': '', 'up-right': 2.28, 'right': 1.789, 'down-right': 0.814, 'down': 0.506, 'down-left': 0.641, 'left': 1.356, 'up-left': 1.743}
+   beyond the shortest: 1.727 depth of paint beyond the first rim
+   body gap px 42.7 Ram lane ; second 74.4
+   shortest down 0.506 right answers down | nearest far direction / shortest 2.682 | first rim down 0.506 is the way out: yes | clipped 0
+     {'mark': 'Ram lane', 'px': 64403, 'body_gap_px': 42.7, 'pivot_depth_px': -48.2, 'pivot_depth_in_card_px': -93.8, 'clipped_px': 0}
+     {'mark': 'Lit Fuse disk', 'px': 97956, 'body_gap_px': 76.6, 'pivot_depth_px': -127.0, 'pivot_depth_in_card_px': -172.7, 'clipped_px': 0}
+     {'mark': 'Single Bolt line', 'px': 64587, 'body_gap_px': 98.3, 'pivot_depth_px': -170.7, 'pivot_depth_in_card_px': -216.2, 'clipped_px': 0}
+     {'mark': 'Hook cone', 'px': 18937, 'body_gap_px': 74.4, 'pivot_depth_px': -153.2, 'pivot_depth_in_card_px': -199.0, 'clipped_px': 0}
+S3 LA6 3 marks; inside yes depth px 64.7 hurt yes | inside: Lit Fuse disk
+   dist L: {'up': 2.982, 'up-right': 2.456, 'right': 1.416, 'down-right': 4.497, 'down': 1.553, 'down-left': 0.83, 'left': 1.429, 'up-left': 2.461}
+   first rim L: {'up': 1.447, 'up-right': 2.456, 'right': 1.416, 'down-right': 0.314, 'down': 0.599, 'down-left': 0.83, 'left': 1.429, 'up-left': 1.271}
+   beyond the shortest:  clear floor beyond the way out before more paint (none met on the canvas)
+   body gap px 0.0 Lit Fuse disk ; second 19.5
+   shortest down-left 0.83 right answers down-left | nearest far direction / shortest 1.706 | first rim down-right 0.314 is the way out: no | clipped 0
+     {'mark': 'Lit Fuse disk', 'px': 97956, 'body_gap_px': 0.0, 'pivot_depth_px': 64.5, 'pivot_depth_in_card_px': 19.5, 'clipped_px': 0}
+     {'mark': 'Hook cone', 'px': 18865, 'body_gap_px': 20.2, 'pivot_depth_px': -104.2, 'pivot_depth_in_card_px': -150.0, 'clipped_px': 0}
+     {'mark': 'Ram lane', 'px': 64491, 'body_gap_px': 19.5, 'pivot_depth_px': -29.2, 'pivot_depth_in_card_px': -74.9, 'clipped_px': 0}
+S4 LA2 3 marks; inside yes depth px 71.8 hurt yes | inside: Ram lane
+   dist L: {'up': 1.706, 'up-right': 1.989, 'right': 1.209, 'down-right': 0.858, 'down': 0.775, 'down-left': 3.779, 'left': 2.995, 'up-left': 3.06}
+   first rim L: {'up': 0.503, 'up-right': 0.581, 'right': 1.209, 'down-right': 0.858, 'down': 0.775, 'down-left': 1.037, 'left': 0.537, 'up-left': 0.599}
+   beyond the shortest:  clear floor beyond the way out before more paint (none met on the canvas)
+   body gap px 0.0 Ram lane ; second 0.0
+   shortest down 0.775 right answers down-right down | nearest far direction / shortest 1.559 | first rim up 0.503 is the way out: no | clipped 0
+     {'mark': 'Ram lane', 'px': 64365, 'body_gap_px': 0.0, 'pivot_depth_px': 71.8, 'pivot_depth_in_card_px': 26.2, 'clipped_px': 0}
+     {'mark': 'Ram lane', 'px': 64366, 'body_gap_px': 0.0, 'pivot_depth_px': -49.5, 'pivot_depth_in_card_px': -95.1, 'clipped_px': 0}
+     {'mark': 'Single Bolt line', 'px': 64666, 'body_gap_px': 0.0, 'pivot_depth_px': -47.0, 'pivot_depth_in_card_px': -92.6, 'clipped_px': 0}
+S1 AGAINST BOARD B2 {'union_px': True, 'px_under_two_or_more': True, 'per_mark_px': True}
+PAGES {'S1 way 1': 2, 'S1 way 2': 5, 'S1 way 3': 8, 'S2 way 1': 11, 'S2 way 2': 3, 'S2 way 3': 12, 'S3 way 1': 9, 'S3 way 2': 10, 'S3 way 3': 7, 'S4 way 1': 4, 'S4 way 2': 1, 'S4 way 3': 6}
+SEAT {'seat': 1, 'scene_order': 'S3 S2 S4 S1', 'ways': '2 1 3 3', 'pages': '10 11 6 8', 'last_picture': 'last_picture_1.png', 'A': 1, 'B': 2, 'C': 3}
+SEAT {'seat': 2, 'scene_order': 'S2 S3 S4 S1', 'ways': '2 3 1 1', 'pages': '3 7 4 2', 'last_picture': 'last_picture_2.png', 'A': 2, 'B': 3, 'C': 1}
+SEAT {'seat': 3, 'scene_order': 'S1 S2 S4 S3', 'ways': '2 3 2 1', 'pages': '5 12 1 9', 'last_picture': 'last_picture_3.png', 'A': 3, 'B': 1, 'C': 2}
+SEAT {'seat': 4, 'scene_order': 'S1 S2 S3 S4', 'ways': '3 1 2 3', 'pages': '8 11 10 6', 'last_picture': 'last_picture_1.png', 'A': 1, 'B': 2, 'C': 3}
+SEAT {'seat': 5, 'scene_order': 'S4 S3 S2 S1', 'ways': '1 3 2 1', 'pages': '4 7 3 2', 'last_picture': 'last_picture_2.png', 'A': 2, 'B': 3, 'C': 1}
+SEAT {'seat': 6, 'scene_order': 'S3 S1 S2 S4', 'ways': '1 2 3 2', 'pages': '9 5 12 1', 'last_picture': 'last_picture_3.png', 'A': 3, 'B': 1, 'C': 2}
+SEAT {'seat': 7, 'scene_order': 'S3 S4 S2 S1', 'ways': '2 3 1 3', 'pages': '10 6 11 8', 'last_picture': 'last_picture_1.png', 'A': 1, 'B': 2, 'C': 3}
+SEAT {'seat': 8, 'scene_order': 'S3 S1 S2 S4', 'ways': '3 1 2 1', 'pages': '7 2 3 4', 'last_picture': 'last_picture_2.png', 'A': 2, 'B': 3, 'C': 1}
+SEAT {'seat': 9, 'scene_order': 'S1 S4 S3 S2', 'ways': '2 2 1 3', 'pages': '5 1 9 12', 'last_picture': 'last_picture_3.png', 'A': 3, 'B': 1, 'C': 2}
+way 3 dark rim px left out {'S1_way3': 11222, 'S2_way3': 5717, 'S3_way3': 4382, 'S4_way3': 8218}

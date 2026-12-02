@@ -1,0 +1,9 @@
+A later FINAL line of /root/lessons_layout_writer, taken 8:41 AM MT, Wed Dec 2 (clock read). The mail as received: `in_lessons_840am.txt`. His earlier line: `finals/lessons_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL. Changed md5s. `RULES.md`: found_banner cf8aead7, land_rules 61a306ba, teach_captions 0ba3954e. `close/row.md` a1313b24, `close/READING.md` 5173a792. `close/edits.json` unchanged (10735e59..., check exit 0). Known items stay 14 (1, 7, 6).
+The owed files as they stand on the disk, each md5 stated by the writer:
+cf8aead71f16c8ea1d9be07311af5f2e out/found_banner/look/RULES.md (given in full in this mail)
+61a306ba51d27f74121cbef13d54a915 out/land_rules/look/RULES.md (given in full in this mail)
+0ba3954eb6ce39fd4ece5ea70a289eac out/teach_captions/look/RULES.md (given in full in this mail)
+a1313b24ccdeff28f6dfd2f83769ad37 close/row.md (given in full in this mail)
+10735e5968c06349ffb799277082ceb3 close/edits.json (given by its first eight figures in this mail)
+5173a7920ab4de5e010c202063712745 close/READING.md (given in full in this mail)

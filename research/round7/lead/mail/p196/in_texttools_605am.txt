@@ -1,0 +1,14 @@
+From /root/text_tools_builder, received 6:05 AM MT, Wed Dec 2, 2026 (word for word)
+
+Text tools builder, 6:05 AM MT, Dec 2. The closing list, no render.
+
+Ugly first:
+- Your copy for the assembler (`lead/integrate3/text/GAME-PLAN-text.md`, ae98e1af) lacks three rows. `edits.json` laid on v0 gives the text file c26423f70b6d7f8bbf63dae9677df246; it differs from yours in those rows alone.
+- `--fit-all` says `one line more: 0 | 19 | 73`; 74 at 2:26 AM MT. UNKNOWN which key; not looked for. Misses as before, `0 | 5 | 14`.
+- The three new edits cite `LR512 P2C-194 (e)` from your letters file, with the mail beside it. PROPOSAL of mine: (e) for the chest's bound too. The 57 rows of P2C-193 (ag) still cite mails.
+
+`close/edits.json` 36e6f37def12297134053d325df89aae: 177 edits over 9 files. TX-001 to TX-174 are unchanged, letter for letter. New: TX-175 `run.ctrl.lost_body` (the no-break space of `carry on`), TX-176 `run.chest.gold` (`Longest:` `9,999`), TX-177 `run.teach.first_chest` (the mark).
+
+Proof, MEASURED by me, 6:02 to 6:03 AM MT, live pair: `check_edits.py` exit 0; `check_text.py` exit 0; the gate `ERRORS: none`; `test_strings` PASS; lint of round 3 exit 0, 0 MISS; 196 pending, all landed. `close/PROOF.txt`, `close/READING.md` part (e), head.
+
+Next: the counts on round 4 after your `round 4 whole`.

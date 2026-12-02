@@ -1,0 +1,64 @@
+MS01 (rule FX (RULINGS-6 Part 3 head; used by LR389, LR404, LR409, LR420, LR449)): 8 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 109 to 109; RULINGS-6.md 124 to 124; RULINGS-6.md 143 to 143; RULINGS-6.md 148 to 148; RULINGS-6.md 162 to 162; RULINGS-6.md 200 to 200; RULINGS-7.md 3 to 3
+MS02 (LR378): 8 numbers and labels in new, 2 not found. Cited: RULINGS-6.md 113 to 113; RULINGS-6.md 15 to 15; RULINGS-7.md 3 to 3
+  LEFT OVER MS02 4: the ruling writes TW4; COMMON.md gives TW<n> = LR459 (<n>)
+  LEFT OVER MS02 LR459: the ruling writes TW4; COMMON.md gives TW<n> = LR459 (<n>)
+MS03 (LR412): 4 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 154 to 154; RULINGS-7.md 3 to 3
+MS04 (LR418): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 160 to 160
+MS05 (LR450): 4 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 201 to 201; RULINGS-7.md 3 to 3
+MS06 (LR427): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 172 to 172
+MS07 (LR425): 3 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 170 to 170; RULINGS-7.md 3 to 3
+MS08 (rule WL, rule BN (RULINGS-6 Part 3 head; WL used by LR415, LR424, LR425; BN by LR380, LR408, LR409)): 14 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 107 to 108; RULINGS-6.md 115 to 115; RULINGS-6.md 136 to 136; RULINGS-6.md 147 to 148; RULINGS-6.md 157 to 157; RULINGS-6.md 169 to 170; RULINGS-6.md 62 to 62; RULINGS-6.md 74 to 74; RULINGS-7.md 3 to 3; LEAD-ANSWERS.md 325 to 346
+MS09 (LR422): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 167 to 167
+MS10 (LR442): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 193 to 193
+MS11 (LR446, LR448): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 197 to 197; RULINGS-6.md 199 to 199
+MS12 (LR379): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 114 to 114
+MS13 (LR405): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 144 to 144
+MS14 (LR406): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 145 to 145
+MS15 (LR409): 3 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 148 to 148; LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 13 to 15; RULINGS-7.md 3 to 3
+MS16 (LR432): 5 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 180 to 180; RULINGS-7.md 3 to 3
+MS17 (LR383): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 118 to 118
+MS18 (LR390): 4 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 125 to 125; LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 80 to 91; RULINGS-7.md 3 to 3
+MS19 (LR423): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 168 to 168
+MS20 (LR441): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 192 to 192
+MS21 (LR456, LR457): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 210 to 211
+MS22 (LR412): 4 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 154 to 154; RULINGS-7.md 3 to 3
+MS23 (LR378 to LR457 (the table of pointers)): 108 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 101 to 221; answers_menus_draft.md 1 to 93; SCREENS-menus.md 1 to 47; RULINGS-7.md 3 to 3
+MS24 (LR414): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 156 to 156
+MS25 (LR419): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 161 to 161
+MS26 (LR451): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 205 to 205
+MS27 (LR390 (the lead's answer A20 point 2, N15)): 3 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 80 to 91; RULINGS-7.md 3 to 3
+MS28 (LR390 (the lead's answer A20 point 2, N15)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 80 to 91
+MS29 (LR390 (the lead's answer A20 point 2, N15)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 80 to 91
+MS30 (LR390 (the lead's answer A20 point 2, N15)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 80 to 91
+MS31 (rule WL (the lead's answer A20 point 7)): 2 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 107 to 107; RULINGS-7.md 3 to 3
+MS32 (LR378 (the lead's answer A20 point 8)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 113 to 113
+ST01 (LR394): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 132 to 132
+ST02 (LR399): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 137 to 137
+ST03 (LR403): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 141 to 141
+ST04 (LR394): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 132 to 132; LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 93 to 95
+ST05 (LR396, LR460 (1)): 3 numbers and labels in new, 2 not found. Cited: RULINGS-6.md 134 to 134; RULINGS-7.md 7 to 7
+  LEFT OVER ST05 1: the ruling writes TX1; COMMON.md gives TX<n> = LR460 (<n>)
+  LEFT OVER ST05 LR460: the ruling writes TX1; COMMON.md gives TX<n> = LR460 (<n>)
+ST06 (LR396): 4 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 134 to 134
+ST07 (LR396): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 134 to 134; RULINGS-6.md 136 to 136
+ST08 (LR396): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 134 to 134; RULINGS-6.md 136 to 136
+ST09 (LR456, LR457): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 210 to 211
+ST10 (LR396): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 134 to 134
+ST11 (LR403): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 141 to 141
+ST12 (LR403 (a)): 3 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 141 to 142; LEAD-ANSWERS.md 325 to 346; NEW-SMALL-RULINGS.md 93 to 95; RULINGS-7.md 3 to 3
+ST13 (LR400): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 138 to 138
+ST14 (LR433): 1 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 181 to 181
+ST15 (LR456): 2 numbers and labels in new, 0 not found. Cited: RULINGS-6.md 210 to 210; LEAD-ANSWERS.md 71 to 71; LEAD-ANSWERS.md 325 to 346
+ST16 (LR474 (8) point 7 (the lead's answer A20 point 1)): 3 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346
+ST17 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST18 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST19 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST20 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST21 (LR394 (the lead's answer A20 point 4)): 3 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST22 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST23 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST24 (LR394 (the lead's answer A20 point 4)): 1 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 132 to 132
+ST25 (LR451 (the lead's answer A20 point 6)): 2 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 205 to 205
+ST26 (LR451 (the lead's answer A20 point 6)): 2 numbers and labels in new, 0 not found. Cited: LEAD-ANSWERS.md 325 to 346; RULINGS-6.md 205 to 205
+
+58 edits, 243 numbers and labels read, 4 left over, 0 of them not explained.

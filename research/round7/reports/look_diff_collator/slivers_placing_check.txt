@@ -1,0 +1,11 @@
+1:55 AM MT, Wed Dec 2, 2026
+sets looked at: 500 of 3931 under `out/` (drawn by lot, seed 3); texts compared: 1117; faces: `NotoSans-var.ttf`, `Vollkorn-wght.ttf`; type sizes: 76
+exact rise and fall about the middle of the line: within half a unit of the foot on the picture 672 of 1117, within one device px 726 of 1117; middle value of picture less placing -0.31 units
+whole px rise and fall, upper half lead rounded down: within half a unit of the foot on the picture 1111 of 1117, within one device px 1021 of 1117; middle value of picture less placing +0.00 units
+the same with the top of the line rounded to a whole unit of the page: within half a unit of the foot on the picture 1115 of 1117, within one device px 1111 of 1117; middle value of picture less placing +0.00 units
+`computer` (1 device px to the unit), 421 texts: within 1 device px, exact 378, whole px 419, with the page round 419
+`ipad` (2 device px to the unit), 302 texts: within 1 device px, exact 177, whole px 302, with the page round 302
+`sideways_phone` (3 device px to the unit), 190 texts: within 1 device px, exact 77, whole px 143, with the page round 190
+`upright_phone` (3 device px to the unit), 204 texts: within 1 device px, exact 94, whole px 157, with the page round 200
+the placings stand apart, down the page, less the exact one (under 0: higher): whole px -1.20 to +0.44 units, with the page round -1.54 to +0.84
+off the page placing by more than one device px: 6 of 1117, by structure: 4 [layered letters (`.fx`, treatment `cut_in`)]; 2 [a box over it is turned; layered letters (`.fx`, treatment `gold`)]. Each is named in `research/round7/reports/look_diff_collator/slivers_placing_check_off.tsv`

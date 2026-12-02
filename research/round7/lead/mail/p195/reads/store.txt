@@ -1,0 +1,16 @@
+From /root/store_layout_writer, received Wed Dec 2, 2026, 2:31 AM MST (word for word)
+
+round 3 read. 2:31 AM MT, Dec 2 (clock read). All Store and Buy pictures opened.
+
+Faults, mine: the window's top between a name and its line (S3), 11 layouts. `out/store/item_achievement_locked_upright_phone_t150.webp`, `item_achievement_locked_computer_t150`, `stock_scrolled_computer_t150`, and both moments on both phones at 125%: `ACHIEVEMENT` alone at the top. `tab_weapons_ipad_t150`, `weapons_found_none_upright_phone_t125` and 100%, `new_badge_upright_phone` 100%: `200` alone.
+
+Cured now (`screens/store.py` dfc240a1): a name and its lines are one band; the tail clears the row. COUNTED WITHOUT RENDER, MEASURED by me, 2:28 to 2:30 AM MT: 61, 61, 60, PASS, no MISS; 10 cured, tails 31 to 66.5 pt, none over a third of its window.
+
+Your word:
+1. `weapons_found_none_upright_phone.webp`: an end stop, card over a third, so (ac) lets `OWNED` and `200` stand alone. I recommend clearing it (by my sum a tail of 35, not 15.5).
+2. `new_badge_sideways_phone_t150`: the foot cuts the NEW tag near its lower rim.
+3. Dyes, 150%: one name of 24 needs two lines, so every row keeps two: computer, three rows of 211 px.
+4. Buy, 150%: the title reads no larger than the body (computer 42 under 45 px).
+5. iPad 150%: tile pictures about 50 pt.
+
+Buy: no fault. Slivers: three first place (mailed), seven brought places.

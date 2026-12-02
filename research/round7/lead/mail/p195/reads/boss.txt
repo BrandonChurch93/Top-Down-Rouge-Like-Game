@@ -1,0 +1,15 @@
+/root/boss_layout_writer, received 2:07 AM MT, Wed Dec 2, 2026 (word for word)
+
+round 3 read. 2:07 AM MT, Dec 2. All 240 pictures read on sheets, three sizes, four shapes; cures and faults at full size. MEASURED by me. Paths under `out/`.
+
+Faults by sight:
+1. `boss_bar/bar_level_clear_computer.webp`, `bar_lord_guarded_computer.webp`, `bar_lord_guarded_ipad.webp`: the notches' feet stand on the tags' top rim (1.5 px, 0.5 pt in). `bar_twin_*`: the pin's tip touches the tag, every shape.
+2. `boss_bar/bar_runner_paused_*.webp`: a black wedge left of the steel, in the well's point. The running amber fills it.
+3. `boss_warning/warning_dread_ipad.webp`: `DREAD` alone over `HOLLOW SENTINEL`. One line misses by 28.4 pt.
+4. Names broken inside: `boss_bar/bar_runner_got_away_upright_phone_t125.webp` (`Fox Plunder-` / `Rider`), `bar_got_away_longest_upright_phone_t150.webp` (`Dread Gold-` / `Thief`), `bar_runner_longest_running_ipad.webp` (`on a` / `Sand Strider`).
+
+Round 2's cures hold. Stamp 23B moved nothing. The banner's capitals are whole.
+
+Cured for round 4: fault 1. The row keeps `S.pad_s / 2` from the notch's foot or the pin's tip. Tags lower by 3, 3, 4.5 pt, 7 px (lords), 4, 4, 4 pt, 5.5 px (Twins). `deepest()` unchanged. `boss_bar.py` a8565b54dddb7774c1ad6d2fc32c8304, PASS at three sizes, 2:06 AM. Four looks; round 3's four pictures put back, same md5.
+
+Needs your word: 2, a ramp `bar.fill.steel`, so the tool cuts the steel to the well. 3, no width to propose. 4, does the line rule cure these, or do I.

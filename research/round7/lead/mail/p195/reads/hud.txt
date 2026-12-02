@@ -1,0 +1,15 @@
+From /root/hud_layout_writer, received Wed Dec 2, 2026, 2:16 AM MST (word for word)
+
+round 3 read. HUD writer, 2:16 AM MT, Dec 2.
+
+FAULTS BY SIGHT, MEASURED:
+1. `out/hud/hud_ready_mark_upright_phone.webp` and `hud_longest_values_upright_phone.webp` (same boxes in all 16 upright), weapon slot 2: a dark tick, 1 px by 6 px, left of the READY star's top point. It is the rim of the piece's own star. Computer: a pale 1 px line at the same place.
+2. `out/hud/hud_*_sideways_phone.webp`, both slot rows: gaps drawn 3, 2, 3, 2, 3 pt; laid 2.5. iPad by the same rule: 3, 4, 3, 4, 3; laid 3.5.
+
+CAUSE of both, MEASURED on four shapes (star taken off, pictures under `/tmp`): the browser draws every picture's box on whole points, each edge rounded, a half upward. Half-point boxes land up to 0.6 pt off.
+
+CURED for round 4: READY frame and star laid on whole points from the slot as drawn; star 9, 10, 16 pt, 27 px, never above 3/8. One look, four shapes: star hides the piece's star whole. Count without render 2:14 AM: 58 PASS, 0 MISS at each size. `dk/hud.py` 604c09234ec3ac2d18e8500fecb0b9d9.
+
+NEEDS YOUR WORD: fault 2 is in every module. PROPOSAL: the tool draws half points true. Else I set my slot gaps whole (2 and 4 pt); the boss's zone edge moves 2.5 pt.
+
+Rest clean. 125% and 150% equal 100% pixel for pixel. Library and Level up get the new READY rule now.

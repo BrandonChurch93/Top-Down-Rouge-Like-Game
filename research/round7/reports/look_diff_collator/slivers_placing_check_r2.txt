@@ -1,0 +1,11 @@
+10:35 PM MT, Tue Dec 1, 2026
+sets looked at: 500 of 3915 under `out/` (drawn by lot, seed 3); texts compared: 1164; faces: `NotoSans-var.ttf`, `Vollkorn-wght.ttf`; type sizes: 82
+exact rise and fall about the middle of the line: within half a unit of the foot on the picture 684 of 1164, within one device px 765 of 1164; middle value of picture less placing -0.29 units
+whole px rise and fall, upper half lead rounded down: within half a unit of the foot on the picture 1149 of 1164, within one device px 1036 of 1164; middle value of picture less placing +0.00 units
+the same with the top of the line rounded to a whole unit of the page: within half a unit of the foot on the picture 1154 of 1164, within one device px 1148 of 1164; middle value of picture less placing +0.00 units
+`computer` (1 device px to the unit), 419 texts: within 1 device px, exact 383, whole px 414, with the page round 414
+`ipad` (2 device px to the unit), 321 texts: within 1 device px, exact 181, whole px 318, with the page round 318
+`sideways_phone` (3 device px to the unit), 166 texts: within 1 device px, exact 70, whole px 127, with the page round 164
+`upright_phone` (3 device px to the unit), 258 texts: within 1 device px, exact 131, whole px 177, with the page round 252
+the placings stand apart, down the page, less the exact one (under 0: higher): whole px -1.23 to +0.38 units, with the page round -1.32 to +0.84
+off the page placing by more than one device px: 16 of 1164, by structure: 6 [layered letters (`.fx`, treatment `gold`); the layout file is not read]; 5 [layered letters (`.fx`, treatment `cut_in`)]; 2 [a box over it is turned; layered letters (`.fx`, treatment `gold`)]; 2 [layered letters (`.fx`, treatment `cut_in`); the layout file is not read]; 1 [a box over it is turned]. Each is named in `research/round7/reports/look_diff_collator/slivers_placing_check_off.tsv`

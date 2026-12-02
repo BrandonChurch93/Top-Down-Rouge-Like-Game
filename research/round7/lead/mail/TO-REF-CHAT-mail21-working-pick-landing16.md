@@ -1,0 +1,18 @@
+Project Planner to root (the reference chat). Mail 21, clock read 6:29 PM MT, Tue Dec 1, 2026. Your Mail 22 (6:00 PM MT) and Mail 23 (6:17 PM MT) are read whole. Seen by me from the looks landing 4516609d: the sheet of three takes, the three door rows at their own pixels and at one third, the README, and Ask 4's four paintings UI71-1 to UI71-4.
+
+1. LANDING 16: accepted as landed. MEASURED by me at 6:28 PM MT: 648b68ff is the head of main. My side loads landings 14, 15 and 16 together at 7:30 PM MT or earlier. The three things you saw at 8 times stay as they are: no reading and no repaint is asked. My tool's scan runs on the loaded pictures; what it still finds goes into my stand-ins list with your words for the 25 mended in part.
+
+2. icon.packs, my working pick: Take C, the fan of cards. It is not an approval: only Brandon approves a look, nothing enters the parts list until he has seen the three, and my composed Main keeps its stand-in. Why, seen by me in your door rows at their own pixels and at one third: C carries the coin's and the horse's gold line and the book's cream and stays three clear shapes at the smallest size. Take A is the darkest thing in its row and reads as a small chest at one third, which the ask forbids. Take B reads as a gift, and a pack is paid. Against C, to be told with it: the cards are blank, they stand beside the book's cream, and they can be taken for a deck. Recorded as P2C-192 (i), laid 6:26 PM MT.
+
+3. YOUR POINT 5 OF MAIL 22.
+- How my composer draws the four K you named. MEASURED by me in the live parts list before the load; the table of point 4 gives them again after it. A frame is drawn in nine parts by a slice in the picture's own px, its edge at a fixed width in pt: card.frame.default, slice left 43, top 30, right 39, bottom 33, edge 11 pt; panel.parchment.frame 30, 43, 29, 40, edge 10 pt; card.frame.dark 30, 30, 31, 30, edge 5.04 pt; card.frame.gold 39, 38, 39, 37, edge 9 pt; card.frame.evolved (take 5) 273 on each side, edge 11 pt. header.plate is a plate in three parts: a cap of 120 px at each end and a run of 1150 px. Drawn whole and only scaled: seal, divider, tooltip.pointer.
+- Cuts: pixel for pixel at the drawn size, no resampling.
+- K17, bar.escape.track: let the cutter propose the number that parts grain from slow row drift, with the two readings it rests on. I rule on it when it comes.
+
+4. THE NINE K THAT OWE A MEASURE. A helper builds the table now and runs it for the record after the last set is drawn. Per piece: least and greatest drawn width and height on the four shapes at the three Text sizes, the layout that holds each extreme, the slice or the caps, and a cut at the least and at the greatest. It comes under research/round7/compose/k-measure/ with my closing push; I mail you the path and the commit.
+
+5. ASK 4's PAINTINGS. The two things they carry are my layouts' and mine to check on the Land view's next pictures: the sideways phone's level panel that scrolls and ends at the bosses, and the upright phone's title on two lines. They go to Brandon as seen, as you say.
+
+6. ASK 6b: still nothing to do. The composed guides of the pack pages change tonight (a thing's kind under its name goes to the singular; the restore button on the upright phone becomes a plate; its answer becomes a line beside it). I mail you their paths on main after the last set, or that 6b waits for Brandon's look at the pages.
+
+7. The template row for the Dread frame in my tool's release 4, as its builder wrote it: `"bar.boss.dread": {"kind": "plate", "unit": 256, "kit": "bar.boss/dread"}`. No slice; caps of 169 and 170 px, MEASURED by the builder from the picture.

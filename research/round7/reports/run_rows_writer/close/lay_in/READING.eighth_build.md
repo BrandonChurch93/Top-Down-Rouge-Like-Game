@@ -1,0 +1,381 @@
+# READING for the second set of rows: LR478 to LR486 and LR490
+
+Rows writer `run_rows_writer`, Tue Dec 1, 2026. Ten rows in `rows.md`, built by `build_rows.py` from `src/`; one of them, LR490, is written whole as `rulings/LR490.md` and stands in `rows.md` as a summary with the pointer. The check `rows_check.py` passes (`rows_check.txt`). The notes for old rows are in `notes.json`, written and checked by `make_notes.py` (`notes_check.txt`). No research was done. Every later change named in a row was read in the ruling files, at the lines given below.
+
+Second build, written at 11:07 AM MT, Tue Dec 1, 2026, after the lead's mail of 10:56 AM MT. What changed, and nothing else:
+
+- P2C-133 (a) to (g), the lead's answers to section (c) of this file as it stood at 10:27 AM MT, are written into the rows: whole in LR478 (the map's row for it), and as notes in LR480, LR481, LR485 and LR490 (the map's `also`). LR479, LR482, LR483, LR484 and LR486 are letter for letter as they were.
+- P2C-132: LR490 as built is 31,247 characters, over 12,000, so it takes the file form. LR485 at 11,292 stays a row. `build_rows.py` writes the row and the file from one source; `rows_check.py` checks both.
+- P2C-131 (e), read on the way: it changes N6 (the mouse of the `Hold to ride` lesson). LR490 carries it as a closing note. See (c) 13.
+- Section (c) below keeps points 1 to 12 as they were sent, each with the lead's answer under it, and adds points 13 to 20 from this build.
+
+Third build, written at 11:11 AM MT, after the lead's mail of P2C-139 (11:10 AM MT; C2 line 862, G2 line 1775, the map's line 140). One change: by P2C-139 (d), LR480's Why cell takes a note at the sentence that leans on RULINGS-5 L15 (2), `Changed by LR491 (P2C-135 (a))`, in the lead's words. That answers (c) 14. P2C-139 (e) lets the note of (c) 13 stand; the lead says the notes of (c) 19 are the only ones for their rows, so nothing is doubled. LR480 is now 7,817 characters. One thing left as it was: P2C-139 (h) says a note names its row with the date of that row's ruling, and then "Dec 1, 2026 for the others"; the rulings of LR481, LR485 and LR490 are of Nov 30, 2026, so my notes keep that date, which the applier takes.
+
+Fourth build, written at 11:47 AM MT, Tue Dec 1, 2026, after the lead's mail that asks for one more row, LR513 (the stores). `rows.md` now holds eleven rows; LR478 to LR486 and LR490 are letter for letter as they were, in `rows.md` and in `rulings/LR490.md`. New: `src/40_stores.txt`, the row LR513 in `rows.md`, `rulings/LR513.md`, two notes in `notes.json` (LR5 and LR61), `stores_reworded.txt`, and a check of LR513 against its ruling file in `rows_check.py`. All of it is told in the last section of this file, "LR513, the stores". Sections (a) to (d) and the self-read below are of the first ten rows and are not changed.
+
+Fifth build, written at 12:04 PM MT, Tue Dec 1, 2026, after the lead's mail of 11:58 AM MT: the corrections P2C-142 (a) to (i), of 11:57 AM MT, are laid into LR513, in `rows.md` and in `rulings/LR513.md`. The ten other rows, `rulings/LR490.md` and `notes.json` are as they were (`notes.json` was written again by `make_notes.py` and is the same file, byte for byte). What was done is in the last part of the section "LR513, the stores", under "P2C-142 laid in". Numbers of the fourth build in that section are mended where they changed.
+
+Short names used here: G2 is `research/round7/lead/g2/RULINGS-G2.md` (1,773 lines when the check last ran; it was 1,681 when the rows were first written; the lists added since, P2C-124 to P2C-138, were read: P2C-131 (e), P2C-132 and P2C-133 touch these rows, the others do not). C2 is `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md` (860 lines), which holds the same lists. NS is `research/round7/lead/integrate2/NEW-SMALL-RULINGS.md` (111 lines). v0 is the plan before the integrators' edits, the read-only copy of stage 1.
+
+Sixth build, written at 12:51 PM MT, Tue Dec 1, 2026, after the lead's mails of 12:36 PM MT (row LR515, the window rule, from P2C-141, and two notes) and 12:47 PM MT (the errata P2C-151 laid into LR515). `rows.md` now holds twelve rows; the eleven others, `rulings/LR490.md` and `rulings/LR513.md` are letter for letter as they were. New: `src/50_window.txt`, the row LR515 in `rows.md`, `rulings/LR515.md`, two notes in `notes.json` (LR302 and LR311), `window_reworded.txt`, and the checks of LR515 in `rows_check.py`. What was done is in the last section, "LR515, the window rule". The second part of the 12:47 PM mail (P2C-152 and the corrections 2 to 5 for LR513) is not in this build.
+
+Seventh build, written at 1:09 PM MT, Tue Dec 1, 2026, after the lead's mails of 12:47 PM and 12:57 PM MT: the corrections 2 to 5 (P2C-146 (a) to (i), P2C-148 (a) to (c), P2C-149 (a) to (d), P2C-150 (a) and (b)) and the answers of P2C-152 are laid into LR513, in `rows.md` and in `rulings/LR513.md`. The eleven other rows, `rulings/LR490.md` and `rulings/LR515.md` are letter for letter as they were in the sixth build. `notes.json` lost two notes (LR5 and LR61, by P2C-152 (d)) and holds 22. What was done is in the section "LR513, the stores", under "Corrections 2 to 5 and P2C-152 laid in". Where an older part of that section gives a number or a fact that this build changed, a line in square brackets says so; the older words are left as the record of their build.
+
+Eighth build, written at 1:19 PM MT, Tue Dec 1, 2026, after the lead's mail of 1:05 PM MT: P2C-154 (b) to (g), the lead's answers to the nine points on LR515, are laid into LR515, in `rows.md` and in `rulings/LR515.md`, with the mock maker's sentence of 1:06 PM MT for (f). The eleven other rows, `rulings/LR490.md` and `rulings/LR513.md` are letter for letter as they were in the seventh build. `notes.json` gained two notes (LR125 and LR241, by P2C-154 (b)) and holds 24. What was done is in the section "LR515, the window rule", under "P2C-154 laid in".
+
+## (a) Where each row was read
+
+| Row | Ruling file and lines | Numbered points | Later changes carried in the row, and where they were read |
+|---|---|---|---|
+| LR478 | G2, G2R-3, lines 29 to 37; and P2C-133 whole, C2 lines 814 to 821 (G2 line 1727; the copy `integrate3/rulings_out/P2C-133.md`) | 4, and (a) to (g) of P2C-133 | P2C-133 (a): the note is no longer owed, edit TX-029 writes it |
+| LR479 | G2, G2R-4, lines 39 to 48 | 4, and 3 things not settled, (a) to (c) | P2C-67 (a), G2 line 1204 (LR511) |
+| LR480 | G2, G2R-5, lines 50 to 65 | 6; point 4 has (a) to (c) | Part 1 point 15, line 227; fourth list point 23 (a), line 423 (both LR487); P2C-110 (a), line 1542 (LR509); Part 1 point 14, line 226 (LR487), now `Changed by` under P2C-133 (b) |
+| LR481 | G2, G2R-6, lines 67 to 80 | 5 | G2R-9 points 1 and 2 (LR484); correction 14 (f), line 323, and third list point 20 (a), lines 384 to 396; Part 1 point 38, section H (all LR487); P2C-121 (d), line 1633 (LR505); P2C-133 (c) and (e) (LR478) |
+| LR482 | G2, G2R-7, lines 82 to 90 | 0 (one ruling and one thing owed) | none found: neither `S.panel_in` nor G2R-7 is named after line 160 |
+| LR483 | G2, G2R-8, lines 92 to 98 | 0 | read with Part 1 point 42, line 271 (LR487) |
+| LR484 | G2, G2R-9, lines 100 to 112 | 5 | correction 14 (f) and third list point 20 (a); fourth list point 23 (a) (LR487) |
+| LR485 | G2, G2R-10, lines 115 to 139 | 8; point 3 has steps (i) to (v) | fourth list, continued, point 23 (a) to (d), lines 418 to 426 (LR487); P2C-5, line 744 (LR493); P2C-133 (d) and (f) (LR478) |
+| LR486 | G2, G2R-11, lines 142 to 159 | 4 | read with Part 1 section H, line 265, and its points 25 and 42, lines 245 and 271 (LR487) |
+| LR490 | NS, whole, lines 1 to 111 | 17, N1 to N17 (N11 has 5 sub-points, N12 2, N13 5, N15 6, N17 4) | P2C-88 (a), (c), (d), lines 1356 to 1366, and P2C-24, line 809 (LR512); P2-44 and P2-54, lines 595 to 660; P2C-110 (LR509); P2C-131 (e), C2 line 805 and G2 line 1718 (LR491); P2C-133 (g) (LR478). Whole in `rulings/LR490.md`; a summary in `rows.md` |
+
+The row numbers of the later rulings are from the table of `integrate3/ENDGAME.md` and from `integrate3/P2C-MAP.tsv` (P2C-4 LR489, P2C-5 LR493, P2C-24 LR512, P2C-67 LR511, P2C-88 LR512, P2C-110 LR509, P2C-121 LR505, P2C-131 LR491, P2C-133 LR478). The map was read to its last line, P2C-138.
+
+## (b) Shortenings a reader might ask about
+
+Nothing numbered was dropped: no number, name, condition, exception or order of steps. What was moved or reworded:
+
+1. Grounds went to the Why cell. Where a ruling's text holds "Seen by me" or "MEASURED by me" inside the ruling, the ground stands in the Why cell as "Seen by Project Planner" or "MEASURED by Project Planner", with the file's label kept. The Ruling cell keeps what is ruled. This is so in LR479, LR480, LR481, LR482, LR485, LR486 and through LR490.
+2. "I" and "my" are written "the lead" in the Ruling cell and "Project Planner" in the Why cell.
+3. LR480 (3): G2R-5 says "By the numbers above"; the numbers stand in the Why cell, so the row says "By the lead's measure of the pieces". All the numbers of the point are kept.
+4. LR485: the ruling uses the writer's (A), (B) and (C) before saying what they are. The row says at the head of its Ruling cell what each is, in the file's words gathered from the ruling's first paragraph and its "Rejected" lines. No word was added that the file does not have.
+5. LR485 and LR480: the "Rejected" ways are kept in the Ruling cell, shortened to the way and its reason.
+6. LR490: each N keeps its short name and its title. The label "Ruled:" is dropped. The reasons, the MEASURED grounds and "Found by the menu rows writer" (N3) stand in the Why cell under the N's name and time. N4's source (`answers_menus_draft.md` row 62) stands in the Why cell.
+7. LR490 (15): the thing owed "from `/root/title_layout_writer`" is written "from the Title layout writer" (no machine name in a row).
+8. LR490: the notes of later change are gathered at the end of the Ruling cell, one for each later ruling, and say which N they touch. They are not set inside each N.
+9. LR485 and LR490: "158" (P2C-5's rail) is carried with no unit, as the file has it.
+10. The line on the two games. Where the file gives one of its own, the row carries it letter for letter (LR485: "Vampire Survivors with a controller: UNKNOWN, no picture found (practice R4). Survivor.io: touch only."; N5, N6, N8, N13, N14, N15, N16; and "not a point of play" for N7, N9, N10, N11, N12). Where the file gives the exact sentence and a clause after it (G2R-4, G2R-5, G2R-9, G2R-11), the row gives the sentence and then the clause as a sentence of its own. N4 and N17 have no line on the two games in the file; the row gives the exact sentence, as ROWS-COMMON asks.
+11. LR490's summary (P2C-132). The Ruling cell of the table row is 1,379 characters, under the 1,500 allowed. It names N1 to N17 in order, each in one clause made of the ruling's own words, then the later changes by row, then the pointer. It is not the ruling: nothing is to be built from it. The check holds every name, row number, ruling's name and number of the summary against the file, and the 17 parts in order.
+12. Row numbers I added. The rulings name other rulings by their own names (RULINGS-3 T1 point 3, F12, R18, G2R-5 point 2, N17). The rows keep those names and add the row beside them, "which is LR321 (3)" and the like, so that the plan's reader can find it. The pairings are mine, read in the rows themselves: T1 is LR321, F12 stands in LR240 (10) and LR314 (1), R18 is LR351, G2R-2 is LR472 (2), G2R-n is LR(475+n), N-n is LR490 (n). The row numbers the N rulings name (LR409, LR408 and so on) are the file's own. LR478's Point cell names no row.
+
+## (c) What does not fit
+
+For the lead to read:
+
+1. LR478, the owed note is not in the text file's v0, and the line number has moved. v0 `game-plan/GAME-PLAN-text.md` has the key `run.chest.choice_closes_fusion` at line 210, not 207, and its note still reads only "Only if a recipe is actually closed; never merely because a parent evolved". The row keeps 207 and says it is the ruling's number, of the plan before the integrators' edits. If the text file integrator has added the note, nothing is owed and the last sentence of the Ruling cell can go.
+   Answered by P2C-133 (a): edit TX-029 of the text tools builder's list adds the note; the key stands at line 210 of the plan as assembled, 207 in the ruling. The row's "Owed" sentence is gone; it says that TX-029 writes the note. The row still gives 207 where it quotes the ruling.
+2. Two rulings pull apart, no head says which governs (first). G2R-5 point 2: "The word is never set under its role's size". Part 1 point 14 (G2 line 226): a word steps down 1.0, 0.85, 0.72, 0.61 until it fits, "then G2R-5's cures". Point 14 does not say it amends G2R-5; point 15 beside it does say so, for the air. My recommendation: point 14 governs (it is later, and it places G2R-5's cures after the ladder). I did not choose in the row: LR480 carries "Read point 2's last sentence with LR487 (G2R-13 Part 1 point 14) ... that point does not say that it amends this one."
+   Answered by P2C-133 (b): Part 1 point 14 governs. LR480 now says `Changed by LR487 (G2R-13 Part 1 point 14)` in place of `Read point 2's last sentence with`.
+3. Two rulings pull apart (second). G2R-6 point 3 amended RULINGS-3 T1 point 3 to "spare padding down to the frame's band plus 2 pt, never under 8 pt". Correction 11 (G2 line 303) and third list point 20 (e) later quote T1 point 3 with its first words, "spare padding down to 8 pt". Neither withdraws the amendment. My recommendation: the amended wording stands; with the Level up hand's 6 pt band both give 8 pt on the phones. The row carries G2R-6 as ruled and no note on this.
+   Answered by P2C-133 (c): the amended wording stands; the two quotations of the first wording are an erratum of the lead. LR481 says so in its closing note, and the note for LR321 in `notes.json` can be set.
+4. Two rulings pull apart (third), settled by a head. Correction 15 answer 5 (G2 line 326), third list point 17 (g) (line 377) and `g2/part2/run_panels.md` lines 34 to 37 speak of the cap's seat; the fourth list's point 23 says "there is no seat". Part 2's order of reading (G2 line 447) puts the fourth list over the third and over corrections 1 to 16, so point 23 governs. LR485 says so ("Points 5 and 7 fall"). Named here only so that the writer of LR487 does not carry the seat forward.
+   Answered by P2C-133 (d): as written. LR485 gained one sentence in its closing note that names the answer.
+5. G2R-12 does not exist. G2R-11 point 3 says it goes live "together with G2R-12's library changes". No ruling was made under that name; section H of Part 1 says "they were to be G2R-12". LR486 keeps the ruling's words and says this in its note.
+   Answered by P2C-133 (d): as written. LR486 is not touched.
+6. LR481 (4), the ribbon's 13 pt and 40.5 pt: P2-5 and P2C-4 later move notices off `ribbon.caption` to a notice plate. I did not chase which uses of the ribbon are left; the row carries no note on it. If the ribbon is no longer drawn anywhere, LR481 (4) needs one.
+   Answered by P2C-133 (e): the row takes a note, that the two numbers bind nothing drawn today and stand for a later use of the piece. It is in LR481's closing note, and in the notes for LR314 and LR240.
+7. LR485's proof pictures are not in the repo. The ruling names the lead's scratch folder. The row writes it "the lead's scratch folder `lead_view/g2r10/` on the working machine". Composed pictures are named as the file names them, `out/<screen>/<file>.webp` "of the compose tool"; ENDGAME gives a repo path for the gallery only, so these have no repo path in the rows.
+   Answered by P2C-133 (f): the pictures were scratch and are gone. LR485's Why cell says so and names the composed screens of the Level up, `out/level_up/` of the compose tool, as the proof that remains. The words "on the working machine" are gone from the row.
+8. LR490 N5's two links stand in the files as bare addresses (G2 line 595 and practice.md). The rows carry them as Markdown links named "Apple, Alerts" and "Material Design 3, Dialogs", the names the ruling itself uses for the two pages.
+   Answered by P2C-133 (g): accepted as written.
+9. The N of Part 2 is not the N of these rulings. `g2/part2/SHARED.md` has its own N1 to N11. In G2 after line 160 only two places name the small rulings: line 595 (N5) and line 809 (N17 (1)). The others (lines 405, 432, 496, 565, 797, 1133, 1160, 1161) are SHARED's and change nothing in LR490.
+   Answered by P2C-133 (g): accepted as written.
+10. No P2C ruling is mapped to these rows. Every LR number in a note is another writer's row; if the map changes, the notes change with it: LR487 (named 10 times in the rows), LR484, LR493, LR505, LR509, LR511, LR512.
+   Answered by P2C-133 (g): accepted as written. Since then the map gives these rows one ruling, P2C-133 (row LR478; also LR480, LR481, LR485, LR490).
+11. Not checked by me: that the rows LR487, LR493, LR505, LR509, LR511 and LR512 say of these points what my notes say. I read the ruling files, not those writers' rows.
+   Answered by P2C-133 (g): accepted as written. Still not checked by me.
+12. The check looks at letters, not at meaning. It proves every link address, number with a unit, bare decimal, clock time, quoted passage and backticked name stands in the ruling files. It does not prove a number stands beside the right thing. I read each of the ten rows once more against its source after the build (the self-read below).
+   Answered by P2C-133 (g): accepted as written.
+New with the second build, for the lead to read:
+
+13. P2C-131 (e) is carried in LR490 though the map does not list LR490 under it. The map's line for P2C-131 says only "the lesson's mouse changes LR341". But P2C-131 (e) reverses a sentence of N6 ("No mouse icon is drawn and the kit needs none"), and ROWS-TASK-2 asks that a changed ruling end with `Changed by`. So LR490 ends with "Changed by LR491 (P2C-131 (e)) for N6", in the ruling's words, and the Why cell gives P2C-131 (e)'s reasons. If the lead wants only what the map lists, that note and its paragraph in the Why are one source line each in `src/30_n.txt`.
+14. LR480's Why cell leans on RULINGS-5 L15 (2), that the selected tab loses its rivets. P2C-135 (a) reads to me as turning that round (the selected tab keeps its rivets). No ruling asked me to change LR480 for it, so I did not. For the lead: if P2C-135 (a) does change that ground, LR480 needs one more note, from the lead's words.
+15. LR481's closing note names P2-5 and P2C-4 as the rulings that moved the notices. The map gives a row for P2C-4 (LR489); P2-5 is a point of Part 2 and I wrote no row number beside it.
+16. Two rules meet at the end of a summary row's Why cell. ROWS-COMMON: the Why closes exactly `PROPOSAL of Project Planner.` P2C-132: it ends with the pointer. The row ends `PROPOSAL of Project Planner. Whole in game-plan/rulings/LR490.md.`, so both stand, the pointer last. The file's Why section closes with `PROPOSAL of Project Planner.` alone.
+17. The file's first line is `# LR490. ` and then the row's whole Point cell, 584 characters, since P2C-132 says "the row's title" and the title of a row is its Point cell. If a short title is wanted, the lead gives the words.
+18. The file is laid out for reading: one paragraph for each N and each sub-point, in `## Ruling` and in `## Why`. No word differs from the row as built: the check joins the file's paragraphs and holds them, letter for letter, against the cells `build_rows.py` builds (it imports the build to do so).
+19. Notes that another writer may also send. P2C-135 (e) says LR477 (1) and LR464 take a note on `front_surround_L`; my `notes.json` has one for each from N10. The map says P2C-131 changes LR341; my note for LR341 already says what P2C-131 (e) holds. If the kit rows' writer sends notes for the same rows, two notes will say one thing, and one of them should be dropped when the notes are gathered.
+20. The ruling files grew while I built: G2 has 1,773 lines now, and P2C-138 (11:03 AM MT, the stat icons, row LR491) came after the lead's mail. I read it; it names nothing these rows name.
+
+Every file the rows cite:
+
+- Ruling files: `research/round7/lead/g2/RULINGS-G2.md`, `research/round7/lead/g2/INBOX-FOR-REVIEW.md`, `research/round7/lead/g2/part2/PART2-CORRECTIONS-1.md`, `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, `research/round7/lead/integrate2/NEW-SMALL-RULINGS.md`, `research/round7/lead/integrate2/LEAD-ANSWERS.md`, `research/round7/lead/g23/RULING-BOARDS-7.md`.
+- Compose tool: `research/round7/compose/README.md`, `research/round7/compose/proof/KIT-LOADED.md`, `research/round7/compose/proof/run_reach/`, `research/round7/compose/parts/parts.json`, `research/round7/compose/styles.json`, `research/round7/compose/dk/LIBRARY-2-NOTES.md`, `research/round7/compose/dk/chrome.py`, `research/round7/compose/list/answers_menus_draft.md`; `load_kit.py` by name only.
+- Helpers' reports: `research/round7/reports/run_practice_reader/practice.md`, `research/round7/reports/g23_ladder_sheet_builder/honest_paint_2/hp2.py` (and by short path `honest_paint_4/hp4.py`, `honest_paint_5/boardC5.py`, `honest_paint_2/boardA2_hit_edge.png`).
+- Older tools and the kit: `research/round6/tools/mark_paint.py`, `references/kit/parts/kit_parts_measured.json`, `references/kit/parts/`, `references/SHEETS-PLAN.md`.
+- These rows' own reading, named in LR478's Why cell as what P2C-133 answers: `research/round7/reports/run_rows_writer/close/READING.md`. The compose tool's layouts, in the same cell: `research/round7/compose/layouts/`.
+- Plan files: `game-plan/rulings/LR490.md` (the pointer), `game-plan/GAME-PLAN-text.md`, `game-plan/GAME-PLAN-catalogue.md`, `game-plan/GAME-PLAN-exact-rules.md`, `game-plan/GAME-PLAN-settings.md`, `game-plan/GAME-PLAN-systems.md`, `game-plan/BALANCE.md`, `game-plan/SCREENS-run.md`, `game-plan/SCREENS-menus.md`.
+
+None of these paths was opened in the repo by me; they are the ruling files' paths turned to repo paths by ROWS-COMMON's rule.
+
+## (d) Old rows, LR95 to LR477, that need a note
+
+The notes are in `notes.json`, in the form the part 8 rows writer's `notes_apply.py` reads (`row`, `by`, `where`, `note`, `old`, `from`): 20 notes on 20 rows, all at the head of the Ruling cell. `make_notes.py` writes the file and checks, before it writes, that each old row stands once, that every passage under `old` stands in that row letter for letter, that each note opens `(Read with <the row> of <the date>: `, and that every name in backticks in a note stands in the Ruling of the row it names. I also ran `notes_apply.py` with these notes on a scratch copy under `/tmp` (v0's file with the five writers' first rows added): 20 applied, a second run changed nothing, each row still four cells (`notes_check.txt`). The copy is removed.
+
+The table below is `notes.json` laid out to be read; a name's backticks are left out here, as a note stands inside a code span. Old words: what in the old row no longer holds as it stands.
+
+| Old row | Where it stands | By | Old words | Note |
+|---|---|---|---|---|
+| LR321 | v0 `game-plan/LEAD-RULINGS.md` line 408 | LR481 (3) | "spare padding down to 8 pt" | (Read with LR481 (3) of Nov 30, 2026: spare padding down to the frame's band plus 2 pt, never under 8 pt.) |
+| LR314 | v0 `game-plan/LEAD-RULINGS.md` line 401 | LR481 (4) | "at least 36 pt high"; "The ribbon grows to keep 8 pt above and below its words"; "one line of 12 pt stands in the 36 pt ribbon" | (Read with LR481 (4) of Nov 30, 2026: the ribbon keeps its band plus 2 pt (13 pt) on all four sides of what it holds, a picture included, and one line of 12 pt stands in a ribbon 40.5 pt high; since the notices moved to a notice plate these numbers bind nothing drawn today and stand for a later use of the piece.) |
+| LR240 | v0 `game-plan/LEAD-RULINGS.md` line 327 | LR481 (4) | "ribbon.caption is at least 36 pt high and grows to keep 8 pt above and below its words" | (Read with LR481 (4) of Nov 30, 2026: the ribbon keeps its band plus 2 pt (13 pt) on all four sides of what it holds, a picture included, and one line of 12 pt stands in a ribbon 40.5 pt high; since the notices moved to a notice plate these numbers bind nothing drawn today and stand for a later use of the piece.) |
+| LR351 | `run_rows_writer/rows.md` line 19 | LR485 | "The cap never takes room from the word or the count." | (Read with LR485 of Nov 30, 2026: by its closing note, which is of LR487, the cap stands at the plate's trailing end, inside the frame's band; where icon, word and cap do not hold together the icon is not drawn while a cap is shown, and where the word and the cap still do not hold the word takes its next step in that state only; the plate's size and place never change with the device.) |
+| LR473 | `part8_rows_writer/rows.md` line 1 | LR490 (7) | "Who gets one is in RULING-MARKS-WHO MW1:" | (Read with LR490 (7) of Nov 30, 2026: the line of words names the row and not the lead's file: Who gets one is in LR467.) |
+| LR477 | `part8_rows_writer/rows.md` line 5 | LR490 (10) | "cone_arc_surround_L = 0.031 L" | (Read with LR490 (10) of Nov 30, 2026: it is one setting for every front, front_surround_L = 0.031 L, never under 2 px; cone_arc_surround_L is the same setting under its first name, and the plan uses front_surround_L.) |
+| LR354 | `run_rows_writer/rows.md` line 22 | LR490 (5) | "cancel left and confirm right" | (Read with LR490 (5) of Nov 30, 2026: where the two words do not stand whole side by side the buttons are stacked, the confirm above and the cancel at the bottom; the focus rule does not change.) |
+| LR407 | `menu_rows_writer/rows.md` line 30 | LR490 (5) | "cancel on the left" | (Read with LR490 (5) of Nov 30, 2026: where the two words do not stand whole side by side the buttons are stacked, the confirm above and the cancel at the bottom; the focus rule does not change.) |
+| LR341 | `run_rows_writer/rows.md` line 9 | LR490 (6) | none: the row only gains | (Read with LR490 (6) of Nov 30, 2026: the mouse is the keyboard's device; and, by its closing note of LR491, on the computer, while Mouse control is Steer, the Hold to ride lesson shows the painted mouse in place of the W A S D caps, a movement key turns it to the caps and a mouse press turns it back; with Hold click to steer off the mouse is unlit and the words are Point to ride; for touch the ring and knob stay.) |
+| LR394 | `menu_rows_writer/rows.md` line 17 | LR490 (16) | none: the row only gains | (Read with LR490 (16) of Nov 30, 2026: while LR403 (a) stays, the row shows while a keyboard or a controller is attached; with one of the two the view holds that one list and no tabs.) |
+| LR403 | `menu_rows_writer/rows.md` line 26 | LR490 (16) | none: the row only gains | (Read with LR490 (16) of Nov 30, 2026: with a controller and no keyboard the row still shows and the view holds the controller's list alone, no tabs; if (a) is kept, the lead's proposal for the row and the view's title is Remap controls.) |
+| LR409 | `menu_rows_writer/rows.md` line 32 | LR490 (1) and (3) | "the sentence menu.save.incompatible" | (Read with LR490 (1) and (3) of Nov 30, 2026: Back does nothing on this view; a save that is broken and not of a newer version shows the sentence menu.save.unreadable in the place of menu.save.incompatible, and the three buttons are the same in both cases.) |
+| LR408 | `menu_rows_writer/rows.md` line 31 | LR490 (2) | none: the row only gains | (Read with LR490 (2) of Nov 30, 2026: a save that fails in live play gives no cue at that moment; the cue, sound and banner together, is given on the first screen after it where the banner stands.) |
+| LR390 | `menu_rows_writer/rows.md` line 13 | LR490 (15) | none: the row only gains | (Read with LR490 (15) of Nov 30, 2026: in the Resume card's place stands a dark card with the heading RESUME and the warning line, not gold and without a glow, which can be pressed and opens this panel; after DISCARD it is gone and no receipt stands in its place.) |
+| LR465 | `board_rows_writer/rows.md` line 7 | LR490 (8) and (11) | none: the row only gains | (Read with LR490 (8) and (11) of Nov 30, 2026: FX11-1 is laid again with its missile drawn by the shot's values once the lead has confirmed them; and what a front is painted in, with the one way to move a fixture onto the painted footprint.) |
+| LR474 | `part8_rows_writer/rows.md` line 2 | LR490 (8) and (14) | none: the row only gains | (Read with LR490 (8) and (14) of Nov 30, 2026: FX11-1 is laid again with the game's shot once the shot's start values are confirmed; and what Highlight enemy attacks widens and what keeps its width.) |
+| LR464 | `board_rows_writer/rows.md` line 6 | LR490 (9), (10), (11) and (14) | none: the row only gains | (Read with LR490 (9), (10), (11) and (14) of Nov 30, 2026: bolt_track_ghost_strength is an opacity from 0 to 1 in the blend the boards were painted with; the surround of a front's pale line is one setting for every front, front_surround_L; what a front is painted in and where the three built fronts stand; and what Highlight enemy attacks widens.) |
+| LR333 | `run_rows_writer/rows.md` line 1 | LR490 (12) | none: the row only gains | (Read with LR490 (12) of Nov 30, 2026: where growing by 0.47 L closes a hole or a safe wedge, any place narrower than 0.94 L, the footprint is painted closed there; the hit rule does not change; the Bolt's track has round ends.) |
+| LR458 | `run_rows_writer/rows.md` line 46 | LR490 (12) | none: the row only gains | (Read with LR490 (12) of Nov 30, 2026: where growing by 0.47 L closes a hole or a safe wedge, any place narrower than 0.94 L, the footprint is painted closed there and nothing is drawn to mark where the opening was; the hit rule does not change.) |
+| LR471 | `marks_kit_rows_writer/rows.md` line 5 | LR490 (13) | none: the row only gains | (Read with LR490 (13) of Nov 30, 2026: how the preview's dashes are fitted to the outline, where a preview stands in the order, and how it closes in the first 0.15 s of the later mark's own tell.) |
+
+What to know before these are set:
+
+1. LR321, LR314 and LR240: the notes carry P2C-133 (c) and (e). The ruling gives no new sum for two lines in the ribbon (LR314 had "two lines need 28.8 pt of words and 16 pt of room, 44.8 pt"); I wrote none.
+2. LR354, LR407 and LR409: the old words still hold in the usual case (two words side by side; a save from a newer version). They are listed as old words because they are no longer the whole rule.
+3. LR341: the note carries N6 and P2C-131 (e) together, since N6 alone ("No mouse icon is drawn") no longer holds. See (c) 13 and 19.
+4. LR409: the capitals of its three buttons are LR512's (P2C-88); the part 8 rows writer's `close/notes.json` already has that note for LR409, so mine does not repeat it.
+5. LR477 and LR464: see (c) 19.
+6. LR472 (`board_rows_writer/rows.md`) needs no note. Its Ruling cell is already without Upgrades and its Why cell tells of the 6:17 PM correction (N4).
+7. The points of an old row a note bears on, where the row has numbered points: LR321 (3); LR314 (1); LR240 (10); LR477 (1); LR403 (a); LR465 (5) and (1) point 2; LR474 (8); LR464 (9), (7) and (3); LR471 (2) and (2a). The notes stand at the head of the cell, as the applier places them.
+
+No old row was found for G2R-3, G2R-4, G2R-7, G2R-8 or G2R-11. I looked by the names `run.chest.choice_closes_fusion`, `RUN_REACH`, `S.panel_in`, `w.bar` and `chrome.header`; I did not read all 383 rows whole.
+
+## Self-read of rows.md and rulings/LR490.md, as someone without the ruling files
+
+Read after the last build, against P2C-133, P2C-131 (e) and P2C-132: every sentence that is new in LR478, LR480, LR481 and LR485; LR490's summary whole; and in `rulings/LR490.md` the Ruling section and the new paragraphs of the Why. What was not read again: the old sentences. A script held them against the first build, word for word: LR479, LR482, LR483, LR484 and LR486 are the same lines; LR490 as built differs from the first build by the note on N6 and two paragraphs of the Why (P2C-131 (e), P2C-133 (g)) and by nothing else.
+
+- Each row can be followed alone: what was asked and by whom is in the Point cell, the ruling in numbered points, and a later change in one bracket at the end of the Ruling cell with the row that holds it.
+- LR478 now holds two things: G2R-3 and the lead's seven answers. The answers speak of "point 2" and "point 7"; the row says at their head that these are the points of section (c) of this file.
+- Hard for a reader without the files: LR480 (3) and LR485 (6) are dense with numbers (they are the ruling's, all kept). LR485 is long (11,292 characters) because steps (i) to (iv) are given whole and then said to be replaced; ROWS-TASK-2 asks for a changed ruling as it was ruled.
+- LR490 is now easy to find one's way in: the table row says in a clause what each N settles, and the file gives each N a paragraph. The Why section of the file is ordered N1 to N17 by name, then the later changes.
+- Names a reader meets without a row beside them: RULINGS-3 T1 point 3 (LR321 (3)) and F12 (LR240 (10), LR314 (1)) are given their rows; R16, R18 and R20 in LR485 are given a row only for R18 (LR351), as the ruling gives it. `UI61-3_m1 take 2` and the like are sheet names of Round 6, not explained in the rows, as in the ruling. TX-029 in LR478 is the lead's name for an edit of the text tools builder's list; the row says so and no more, as the ruling does.
+- Nothing in the rows says a picture was seen that the ruling does not say was seen. LR481 keeps "Not seen by the lead when ruled: a picture made with the rule." LR485 now says its proof pictures are gone.
+
+## LR513, the stores (added 11:47 AM MT, Tue Dec 1, 2026)
+
+### Where it was read
+
+`research/round7/lead/integrate3/RULING-STORES.md`, whole, 145 lines: the head (line 3), sections A to K, S1 to S24. `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md`, whole, for his words. The two old rows that take notes were read in the plan with the integrators' edits: `game-plan/LEAD-RULINGS.md` line 31 (LR5) and line 87 (LR61). `PLAN.md` lines 90 to 101 and `game-plan/README.md` line 130 were read for the point on S1 below. The six research files were not read, but for one line of `store_fit_reader/FINDINGS.md` (line 205, which lists LR5 and LR61). No research was done and no page was opened.
+
+### How the row is made
+
+- [Seventh build: the row as built is 52,722 characters and the summary row 1,954, its Ruling cell 1,354.] As built the row is 31,564 characters with P2C-142 laid in (25,202 before), over 12,000, so by P2C-132 it stands whole in `rulings/LR513.md` and `rows.md` keeps a summary row of 1,865 characters (its Ruling cell 1,265). The summary names S1 to S24 in order and says that `game-plan/STORES.md` carries stage 2 whole.
+- Point: the lead's sentence, and "LR5 and LR61 take notes (S23)." No other row is named; the ruling names none.
+- Ruling: a head paragraph, then section A with his four HIS lines as the ruling gives them, then (1) S1 to (24) S24. The section heads B to K stand as short paragraphs of their own. A list mark is dropped and each list item is a paragraph; S2's seven steps keep their numbers.
+- The ruling's sentences are kept letter for letter but for 35 (60 with the corrections; see "P2C-142 laid in"), which are listed in `stores_reworded.txt` and are of these kinds: the file's head lines; "I", "me" and "my" written as "the lead" or "Project Planner"; "his" in the head of section A written as "Brandon's"; a sentence parted where its ground went to the Why cell (the "So" that joined them is dropped in four places); a machine path written as a repo path.
+- What went from the Ruling to the Why: the STATED and MEASURED grounds, the "Why" sentences and all 27 links, so that no Ruling cell holds a link, as in the other rows. They stand in the Why under the name of their point: S3, S5, S6, S7, S8, S9, S10, S12, S13, S14, S15, S16, S18, S20, S21 and S22. Where a whole block went (the limits of the iPhone's web view in S3, the two stores' facts and fees in S14) the Ruling says so in one sentence of mine: "What the route risks and the limits themselves stand in the Why cell, under S3." and "The facts of the two stores, with their fees, stand in the Why cell, under S14." Nothing was dropped: the check counts every sentence.
+- His words: every passage in double quotes in the ruling stands in the row letter for letter (27 passages), with the date and the times the ruling gives. The ruling's times for his words are "about"; they are kept so.
+- Paths: `lead/integrate3/BRANDON-STORES-WORDS.md` is written `research/round7/lead/integrate3/BRANDON-STORES-WORDS.md`; `store_route_researcher/FINDINGS.md` and `store_fit_reader/FINDINGS.md` are written under `research/round7/reports/`; `dk_decisions/round7/<name>/` is written "each in its folder under `research/round7/reports/`". In S23 the ruling says "lines of `/tmp/plan_stage1/v0/game-plan/`"; a machine path may not stand in a row, so the row says "the lines are of the plan with the integrators' edits, the copy the endgame's edit lists are written against", which is what `research/round7/lead/integrate3/ENDGAME.md` line 18 says that folder is.
+- Vampire Survivors and Survivor.io: the ruling speaks of them under S3, S5, S9, S10, S13 and S20, and the Why carries each line with its label and link. The Why closes on that with one sentence of mine: "The ruling speaks of Vampire Survivors and Survivor.io under S3, S5, S9, S10, S13 and S20, as given above; on its other points it gives no line on the two games." The fixed UNKNOWN sentence of ROWS-COMMON is not used, because the ruling does give lines.
+
+### The two notes
+
+[Seventh build: withdrawn. By P2C-152 (d) the notes on LR5 and LR61 are the store plan writer's edits ST-023 and ST-024, and my two notes are out of `notes.json`. What follows is the record of the fourth build.]
+
+`notes.json` now holds 22 notes; the 20 older ones are as they were. The two new ones, both at the head of the Ruling cell, both `by` LR513 and dated Dec 1, 2026 by P2C-139 (h):
+
+- LR5 (the Store button). Its Why cell opens "The game has no real money". The note says that this holds for the showcase and for version 1.0 of the store release, and what the ruling says comes after: the extra try by an ad in 1.1, once a run; packs thought up with Brandon after V1 is finished and the film is approved in the Slack channel, nothing of a pack designed before that; `Restore purchases` in Settings with the first pack.
+- LR61 (Refund). Its Why cell ends "There is no real money in the game, so nothing is lost by it." The note is the same but for its first clause.
+
+The notes say only what S7, S9, S22 and section A point 7 say. The ruling does not say what a refund on the Upgrades screen does once packs exist, or whether BUY stays the Store's word once real money is in the game; the notes say neither.
+
+The applier: the part 8 rows writer's `notes_apply.py` holds "Nov 30, 2026" fixed in a note's opening, so as it stands it refuses these two notes (and passes the 20 others). A scratch copy with that one date made to follow the row placed all 22. Both runs are in `notes_check.txt`. Whoever applies the notes needs that one change, or the date in the two notes must be Nov 30, 2026, which would be false.
+
+### The check
+
+`rows_check.py` now also checks LR513 against its ruling file: every link, every passage in double quotes, every name in backticks, every number and every sentence of `RULING-STORES.md` must stand in the row as built, and the row must carry (1) S1 to (24) S24. A sentence passes if it stands letter for letter or is one of the 35 lines of `stores_reworded.txt`; a line of that list that does stand in the row is a miss too. Last run of the fourth build: 27 links, 27 quoted passages, 43 names, 87 numbers, 396 sentences of which 35 are listed; misses 0; exit 0. The fifth build's counts are under "P2C-142 laid in".
+
+Tried on a scratch copy before the report (the first seven before the sentence check was added, the last after), each caught: a dropped link, a changed address of a link, a changed word inside his quoted words, a dropped key, a dropped line number, a lost point head, a false number in the summary, and "95 of every 100" changed to "90 of every 100" (the number check alone did not catch the last, since both numbers stand elsewhere; the sentence check does).
+
+What the check cannot do: for the 35 listed sentences it proves the numbers, names, quotes and links, not the other words. Those 35 were read by eye against the row, one by one. And it does not prove that a sentence stands under the right point; that was read by eye in `rulings/LR513.md`.
+
+### What reads unclear or wrong in the ruling, for the lead
+
+These nine points were answered by the lead in P2C-142: 1 and 2 by (a), 3 by (b), 4 by (c) and (d), 5 by (i), 6 by (e), 7 and 9 by (f), 8 by (g). They stand here as they were sent; where a point says "the row keeps the ruling's words", the row now carries the mended words.
+
+1. S1 says `PLAN.md` lines 90 to 101 and `README.md` line 130 "put a store release outside the plan". In the plan with the integrators' edits both leave it open: `PLAN.md` line 101, "Whether the store release belongs to this project or to a later one is open."; `game-plan/README.md` line 130 lists "whether the store release is in this project" among what is to be settled. The row keeps the ruling's words.
+2. S23 says its lines are of `game-plan/`, but `PLAN.md` stands at the top of the repo, not in `game-plan/`. The row keeps the ruling's short names.
+3. S6 and S7. Version 1.0 carries seams for what it does not have (the phone doorway for the extra try and for purchases, `extra_try_used` in the run save, Screen 23 "with the seam behind it answering no"), and S7 gives Apple's 2.5.19 against "hidden, dormant, or undocumented features" as a ground for a 1.0 without ad code. The ruling does not say why a seam is not such a feature. A sentence would settle it.
+4. S24 asks him for "a Mac that runs macOS Tahoe 26.6 and Xcode 27, or none". No point rules macOS Tahoe 26.6 (S3 names Xcode 27 only), and no ground is given for it. "The age laws" are named only in S24.
+5. S18 and S5 lean on "the window rule (the next ruling)". It has no row yet; the row names none.
+6. S10, "Survivor.io shows both", carries no label and no source in the ruling. The row carries it as it stands and does not make it STATED.
+7. Times of his words. `BRANDON-STORES-WORDS.md` gives the lead's proposal as "sent about 10:29 AM" and, in its first point, "(About 10:24 AM.)", while message 52, which answers it, is "about 10:29 AM (... saved 10:28 AM)". The row carries the ruling's times.
+8. LR61 and LR5: see "The two notes" above for what the ruling does not say.
+9. The opening the lead dictated for the Why says "11:35 AM MT"; the ruling file gives that as the time it was started ("Started 11:35 AM MT"). The row keeps the dictated opening.
+
+### Self-read of LR513
+
+Read after the last build: the summary row whole; in `rulings/LR513.md` the head, S10 and S11 side by side with the ruling, the opening of each paragraph of the Why against the point it names, the 35 listed sentences each against its place in the row, and the 87 sentences of the file that are not letter for letter in the ruling file (heads, point marks, my two pointer sentences, the parted sentences). The other sentences were not read again by eye after the build; the check holds them letter for letter against the ruling file. One fault was found and mended in this read: the row first called the plan's copy "the plan before the integrators' edits"; ENDGAME.md says the copy holds their edits. A reader without the ruling can follow the row: each point says who acts, and what is Brandon's to decide is named as his in section A, S5, S14, S15, S16 and S24.
+
+### P2C-142 laid in (fifth build, 12:04 PM MT, Tue Dec 1, 2026)
+
+Read: `research/round7/lead/integrate3/rulings_out/P2C-142.md`, whole (10 lines: a head and (a) to (i)); the same words in `RULING-STORES.md` lines 148 to 159 under the heading Corrections 1 (the two are the same, line for line; lines 1 to 145 of the ruling are as they were); `BRANDON-STORES-WORDS.md` again, whole, for the mended times. `game-plan/README.md` line 42 was read to tell which README S23 means.
+
+Where each letter stands in the row. Every sentence that was added or mended says "P2C-142" and its letter, and the head of the Ruling lists them.
+
+- (a) Mended in place, S1: the sentence on `PLAN.md` and `README.md` now reads "Of `PLAN.md` line 101 and `game-plan/README.md` line 130, as mended by P2C-142 (a): the two lines, which leave open whether a store release belongs to this project, are settled by his words; the store release is stage 2 of this plan." The old sentence is gone from the row. Its ground (S1's words were wrong; the line of `PLAN.md` quoted; his words of message 49) is in the Why under S1. In S23 the list now names each file by its own path (`game-plan/SPINE.md` and nine more; `PLAN.md` bare), with the sentence of (a) after it.
+- (b) Added whole as a paragraph at the end of S7, with one pointer sentence of mine at the end of S6.
+- (c) In the Why under S3, beside Xcode 27, and one line under S24 that points there. The Ruling's S3 never named Xcode 27 (that STATED ground was in the Why from the first build), so nothing of (c) is in the Ruling.
+- (d) The mended question, the UNKNOWN and the sentence on the first countries are a paragraph at the end of S24. S24's own sentence is as it was (it also asks of the trader question, which (d) does not touch). The STATED laws and the two quoted sentences of Apple and Google are in the Why under S24.
+- (e) In the Why under S10, after "Survivor.io shows both", whole.
+- (f) Mended in place, S7: "at about 10:29 AM" is now "between about 10:25 and 10:29 AM MT". The Why opens "started 11:35 AM MT", in the row and in the summary row. The sentences of (f) are in the Why under S7.
+- (g) Added whole as a paragraph at the end of S23. The two notes are not changed.
+- (h) Three paragraphs: D-U-N-S and Idaho at the end of S14; Google's words on resizing at the end of S18; the iPhone's store pictures at the end of S21.
+- (i) At the end of S18, in the lead's words, and one pointer sentence of mine at the end of S5.
+- The head of P2C-142 (what it answers and which lines of which files it was read against) is a paragraph of the Why after the labels, with repo paths. "I" and "me" are "the lead" or "Project Planner", as before.
+
+The summary row gained one sentence ("The corrections P2C-142 (a) to (i) are laid in under the points they mend.") and five words at S23.
+
+The check. `rows_check.py` takes `rulings_out/P2C-142.md` as a second source of LR513 and holds it as it holds the ruling file. New besides: the mended words of (a) and (f) must stand in the Ruling, the old words must not stand anywhere in the row, and the Why cell must open as the lead gave it. The list `stores_reworded.txt` now holds 60 lines: the 35 of before and 25 new (the old S1 sentence, which P2C-142 replaced; ten file names of S23, now with their paths; the head of the corrections; the letters' short heads such as "Times." and "S24's Mac."; "I" in two places; two machine paths). Last run: from the ruling file with its Corrections 1, 27 links, 42 quoted passages, 51 names, 106 numbers, 468 sentences of which 60 are listed; from `rulings_out/P2C-142.md`, 15 quoted passages, 12 names, 45 numbers, 71 sentences of which 13 are listed; 11 rows, 2 files, misses 0, exit 0.
+
+Tried on a scratch copy, each caught: "30 business days" made 20; 1290 made 1280; "(Google researcher, line 245)" dropped; "it reads no remote switch of any kind" dropped; a word changed in Apple's quoted sentence; LR515 made LR514; S7's time put back to "at about 10:29 AM"; `game-plan/SPINE.md` put back to `SPINE.md`; "and Refund" dropped from (g); "started" dropped from the opening, in the row and in the summary row. The seventh and the last were not caught at first; the check was mended and they were tried again.
+
+What reads unclear in P2C-142, for the lead:
+
+1. (a) names `PLAN.md` line 101 where S1 named lines 90 to 101. The row writes line 101 in S1 and keeps "90 to 101" in S23's list of edits. If lines 90 to 100 (the road to the stores as proposed, with the Capacitor 8.6.3 measurement of Nov 27, 2026 and the move to Unity) are no longer to be edited, S23 says otherwise.
+2. (a) says "where S23 names lines it names each file by its own path". I mended S23's list only. S5 (`BALANCE.md` lines 299 to 301), S13 (`GAME-PLAN-catalogue.md` line 168) and S18 (`GAME-PLAN-exact-rules.md` line 149) keep the ruling's short names. `README.md` 42 and 130 I took as `game-plan/README.md`: (a) says so for line 130, and line 42 of that file is the one that says "There are no ads"; the README at the top of the repo has an empty line 42.
+3. (b) says the implementation behind the doorway answers "not on offer"; S6 says each "does nothing or answers no" and S23 "answering no". One answer in two wordings; a builder may ask which word the code returns. The row carries all three as written.
+4. (g) says "the notes on LR5 and LR61 say that and no more", where "that" is that `BUY` and Refund speak of gold only since nothing in versions 1.0 and 1.1 takes real money. My two notes say something near it but not that: that the old row's sentence on real money holds for the showcase and for version 1.0, and then they tell of the ad of 1.1, of the packs and of `Restore purchases`. The lead's mail says they stand as they are, so they stand. Read strictly against (g) they say more, and they do not say "1.1" of the money. My recommendation, if the lead wants them to (g)'s letter: "(Read with LR513 of Dec 1, 2026: nothing in versions 1.0 and 1.1 of the store release takes real money, so `BUY` speaks of gold only; what holds once packs exist is not ruled and waits for the pack brainstorm.)" for LR5, and the same with "Refund speaks" for LR61.
+5. (h) and S21. S21 still says "STATED: iPhone 1179 by 2556 px" as a size of the stores; (h) says the store pictures are captured at 1290 x 2796 px and that 1179 x 2556 px stays the layout's own size. The row keeps S21's sentence and gives (h) after it; a reader meets both.
+6. (d) mends the question on the age laws and is silent on "the trader question", which S24 asks in the same clause. The row leaves S24's clause as it was and gives (d) after it.
+7. The head of P2C-142 names lines 81 and 134 of the Apple researcher's file among those read; no letter uses them. Nothing follows for the row.
+8. (i) and (h) name P2C-141 and LR515, which I have not been sent; the row names them as P2C-142 does and says no more of the window rule.
+
+Self-read after this build: every paragraph of `rulings/LR513.md` that names P2C-142 or P2C-141 (18 paragraphs) was read whole against P2C-142; the summary row was read whole. The rest of the file was not read again by eye; its sentences are held letter for letter by the check and were not touched.
+
+### Corrections 2 to 5 and P2C-152 laid in (seventh build, 1:09 PM MT, Tue Dec 1, 2026)
+
+Read, each whole, in `research/round7/lead/integrate3/rulings_out/`: `P2C-146.md` (11 lines), `P2C-148.md` (5), `P2C-149.md` (6), `P2C-150.md` (4), `P2C-152.md` (9), and `P2C-142.md` again. Read for the names only: the headings of the store checker's `CHECK.md` (A1 to A7, B1 to B14, C1 to C14, D1 to D9) and the list of sections of `game-plan/STORES.md` (1 to 16), to tell which point a part of a letter mends. No research was done and no page was opened.
+
+How it is built. `src/40_stores.txt` is now written by `lay_in/lay_in.py` from the source of the sixth build (`lay_in/40_stores.sixth_build.txt`, 137 lines; 177 now). The script cuts each letter's words out of the P2C file itself, so that no sentence is typed again by me, and sets them as paragraphs after a named line of the row. It changes only "I", "my" and "mine" to "the lead" or "the lead's", and `SCREENS-run.md` to `game-plan/SCREENS-run.md`. To change LR513 from here on, change the script and run it; do not edit the source by hand.
+
+Where each letter stands (in the Ruling unless the Why is named). Every paragraph opens with the ruling's number and letter.
+
+- P2C-146 (a): S7 (its first sentence and A3) and S21 (A1 and A7).
+- P2C-146 (b) and (c): S24, with a pointer under S14.
+- P2C-146 (d) and (e): S2.
+- P2C-146 (f): S7 (its first sentence, B11 and B12), S12 (B7), S14 (B5, B6 and B14), S21 (B13), S22 (B8).
+- P2C-146 (g): S5 (C5), S7 (C6), S12 (C7 and C8), S18 (C2), S23 (C10); C9 in the Why under S9.
+- P2C-146 (h): S8 (C11) and S23 (C12 to C14), with pointers under S14 and S24.
+- P2C-146 (i): whole under S15.
+- P2C-148 (a): S22. (b): S7. (c): S2.
+- P2C-149 (a): S24. (b): S21. (c): S2. (d): S22.
+- P2C-150 (a): S4. (b): S18.
+- P2C-152 (a) and (d): S23. (b): the plan files by their paths in S2, S5, S13 and S18. (c): `not on offer` in S6 and in S23. (e): P2C-146 (a) after P2C-142 (h) under S21, with the words that it changes (h). (f): both under S24. (h): the head paragraphs, one sentence of the summary row, and the sentence that the file is the later.
+- The later ruling first, as P2C-152 (h) asks, in three places: the pages' host under S22 (P2C-149 (d), then P2C-148 (a), then P2C-146 (f) B8); the time of the lead's sentence on the ad under S7 (P2C-148 (b), then C6); the measured cap under S4 (S4's own sentence now says "the event cap", P2C-150 (a) below it).
+- The heads of the four corrections and of P2C-152 are paragraphs of the Why. Not laid in, and named once in the Why: P2C-146 (j), P2C-148 (d), P2C-149 (e), P2C-150 (c).
+
+Sentences of mine in this build: the pointers ("See S24 for ..."), the openings that name a letter and its part, the Why notes at S5 and S7, and one gloss under S12 of what C7 and C8 are, read in `CHECK.md`. They carry no number that is not in the ruling files.
+
+The notes. `make_notes.py` no longer writes the notes for LR5 and LR61. `notes.json` holds 22 notes: 10 change, 12 add; 21 at the head, 1 at the end. `notes_check.txt` is written again: the part 8 applier as it stands refuses the two notes of LR515 (exit 1), for the reason told under "The two notes"; a scratch copy with the date and the opener made to follow the row places all 22 (exit 0).
+
+The check. `rows_check.py` takes the four corrections as sources of LR513, each without the letter that is not laid in, and holds them as it holds the ruling file. New besides: 39 openings must each stand under their S point; 4 orders of a later ruling before the earlier one; the words that P2C-150 (a) and P2C-152 (c) mended away must not stand in the row (the one minute of C6 may stand once, as what P2C-148 (b) corrected); a plan file may not be named by a short name; the head must say that the file is the later; the summary must name the four corrections. `stores_reworded.txt` holds 99 lines, 60 before: 7 sentences of the ruling whose words P2C-150 (a) and P2C-152 (b) and (c) mended, the four heads, the short heads of letters, the "I" and "my" sentences, and the path of `SCREENS-run.md`. Last run: 12 rows, 3 files; from the ruling file 468 sentences of which 67 are listed; P2C-142 71 and 13; P2C-146 105 and 11, with 11 quoted passages, 9 names and 44 numbers; P2C-148 36 and 8; P2C-149 44 and 7; P2C-150 21 and 7; links 50, quoted passages 92, names in backticks 556, clock times 127; misses 0; exit 0. The first run of this build gave 42 misses: the expected rewordings, a short `STORES.md` in step 7 of S2, P2C-152 (b) not named, and a marker standing twice. Each was mended in the script or the list, not waved through.
+
+Tried on a scratch copy in `/tmp`, never on these files, fourteen faults, each caught on the first run: 220 made 200; P2C-149 (a) moved under S14; B8 put before P2C-149 (d); S6 put back to its old wording; a short path put back in S5; a word changed in GitHub's quoted sentence; the last clause of C14 dropped; 0.972 made 0.927; P2C-149 dropped from the summary; the sentence on the later file dropped; 150 put back as the measured cap; 12:43 PM made 12:42 PM; P2C-146 (a) put before P2C-142 (h); the sentence of 30 business days dropped from (d).
+
+What the check cannot do. It holds that a letter's opening stands under its point; it does not prove that the point is the right one for that part, which was my reading of `CHECK.md` and of the letters. For the 99 listed sentences it proves numbers, names, quotes and links, not the other words. It does not prove that the row and `game-plan/STORES.md` agree; the row was not read against that file.
+
+What reads unclear, for the lead:
+
+1. "B14: both lines are added" and "C7 and C8 are carried" tell nothing to a reader without the checker's file. The row glosses C7 and C8 in one sentence of mine and leaves B14 as written.
+2. Letters that mend several points were parted by sentence ((a), (f), (g), (h)); a general first sentence stands at the first point in S order. (i) stands whole under S15 though only D3 is of the employer. (e), on signing and keys, is under S2, and C12 to C14 under S23. The lead may want any of these elsewhere.
+3. P2C-148 (d) is not in the row, since P2C-152 (h) lists (a) to (c); it holds things as the writer reports them (26 steps, ST-025, UNKNOWNs).
+4. The map gives P2C-150 "also LR515". LR515 was not touched for it in this build.
+5. The Point still says "LR5 and LR61 take notes (S23)". The notes are now the store plan writer's, as S23 says. The Point names no LR515.
+6. C6's sentence with the one minute stands in the row once, as what P2C-148 (b) corrected.
+7. Whoever applies the notes still needs the applier's change of date and opener for the two notes of LR515.
+
+Self-read after this build: every paragraph of `rulings/LR513.md` that names P2C-146, P2C-148, P2C-149, P2C-150 or P2C-152 was read whole (45 lines of the file name one), and the summary row. No fault was found in that read. The paragraphs were read for sense and place, not letter by letter against the P2C files; the check holds the letters. The rest of the file was not read again by eye.
+
+## LR515, the window rule (added 12:51 PM MT, Tue Dec 1, 2026)
+
+### Where it was read
+
+- The ruling: `research/round7/lead/integrate3/rulings_out/P2C-141.md`, whole (head and points (a) to (l), 11,672 characters). The same words stand in `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md` and `research/round7/lead/g2/RULINGS-G2.md` (looked for by script: the file's text is a part of each).
+- The errata: `research/round7/lead/integrate3/rulings_out/P2C-151.md`, whole (points (a) to (d)), and the mock maker's `ERRATUM_P2C-141.md`, whole.
+- For the links only: `research/round7/reports/window_rule_researcher/FINDINGS.md`, whole. For the numbers, to compare and not to add: the mock maker's `TABLE.md` (head, parts 3 and 7) and `TOUCH.md` (sections 1 to 3.3). `claims.tsv` was not opened; FINDINGS says of each group of pages how it was read.
+- The old rows LR302 and LR311 in the plan with the integrators' edits.
+
+### How the row is made
+
+- The Ruling holds the ruling's points under the ruling's own letters, (a) to (l), so that "(c) to (f)", "Google's line of (a)" and the notes' "P2C-141 (g)" and "(e)" find their place. The sentences are the lead's, letter for letter, but for the ones in `window_reworded.txt` (25 lines: the head; "me" and "my" turned to Project Planner and the lead; short file names turned to repo paths; and what P2C-151 replaced).
+- Grounds went to the Why under their letter: all of (a) but its last sentence; (c)'s MEASURED sentence; (d)'s "Why 0.75" and "Why best fit"; (f)'s measurement; (h)'s line on the baselines; (i)'s three whys. (b), (e), (g), (j), (k) and (l) keep their labels inside the Ruling, because there the label sits inside a sentence that rules.
+- Labels are the ruling's. Where it says MEASURED and names nobody ((d), (g)) the row names nobody.
+- Links: the ruling has none. Each link in the Why is from the researcher's FINDINGS, under the name that file gives the page, and stands beside the claim of the ruling that names that page. Nothing was looked up.
+- P2C-151 in place: (a) the three moved numbers stand as moved (0.835 in (g) of the Ruling; 44.3% and 50.7% in (d) of the Why), each named once at its place, and 0.836 upright, 44.5% and 50.8% are not printed; (b) (f)'s measurement in the Why is the third run in the mock maker's words; (c) the anchor sentence of (e) names `span_top` and `span_bottom`, and P2C-151 (c) follows it in full; (d) the script under (l), the sheets under (d) of the Why. 0.836 still stands once, inside the mock maker's sentence, as a scale that was tried.
+- The row as built is over 12,000 characters, so it is a file with a summary row (P2C-132).
+
+### The two notes
+
+- LR302: `(Changed by LR515 of Dec 1, 2026 (P2C-141 (g)): the last sentence of point (2) falls; the floors are measured on the reference window and scale with the window.)`, a closing note at the end of the old Ruling cell (`where` is `end`), with `old` = "Room that a larger phone gives goes to the play field and to flexible gaps, never to scaling a control."
+- LR311: `(Read with LR515 of Dec 1, 2026 (P2C-141 (e)): a piece shown over the live field names its anchor.)`, at the head.
+- [Eighth build: two more notes, on LR125 and LR241, by P2C-154 (b); see below.]
+- The words are the lead's. The date "of Dec 1, 2026" after the row's number is mine, by P2C-139 (h), as the menu rows' notes have it. The part 8 applier as it stands refuses both (`notes_check.txt`).
+
+### What reads unclear, for the lead
+
+[Eighth build: these nine points are answered by P2C-154; see "P2C-154 laid in" below. They are left as the record of the sixth build.]
+
+1. The mail of 11:58 AM MT said LR515 reads with LR311, LR241 and LR125. P2C-141's head names LR302, LR311 and LR513. The Point names those three and not LR241 or LR125.
+2. (i), "Why 600: Android's own line", has no label and no page in the ruling. The row says so and gives the researcher's page for it. If the lead wants a label there, it is STATED by that page as the researcher read it whole.
+3. (g) said 0.836 for the iPhone SE 3 upright while `TABLE.md` line 23 had 0.835. P2C-151 (a) mends it. The other numbers of the ruling that I compared stand in `TABLE.md` and `TOUCH.md` as printed, except that 400 by 820 pt of (j) is no line of `TABLE.md` (its 500 by 820 line gives 1.012; the erratum file confirms 1.01).
+4. P2C-151 (c) says "eleven values, not ten", and P2C-141 (e) never said ten in words (nine anchors and `span`). The sentence is carried as written.
+5. P2C-141 (e) said a span's "caps keep their size"; P2C-151 (c) says "its height and its caps are times the scale". The row gives the later one and drops the earlier words.
+6. P2C-151 (b)'s sentence tries the upright phone at 0.836 while (a) puts the iPhone SE 3 at 0.835. Nothing in the ruling says the hit sides at 0.835 were measured; (g)'s "hit sides still 44" stands as printed.
+7. (j) names "the iPhone pictures of P2C-146 (a)". P2C-146 is not yet laid into LR513; it comes with the next build.
+8. P2C-150's head names LR515 too. I found nothing in it for LR515 to carry: it reads LR515 (i) and adds a clause to section 12 of the stores file.
+9. `TOUCH.md` has a column "list window" (a thing in a list stops at the list's edge) under which 3 iPad layouts are under 44 pt from 0.75 to 0.821. The rule of (f) has no such stop, so the row says nothing of it.
+
+### The check
+
+`rows_check.py` holds LR515 as its docstring says. Tried on scratch copies (each gave exit 1): a number changed; a sentence dropped; a label "by the mock maker" dropped; a link's name or address changed; the formula changed; LR241 added to the Point; a letter dropped from the Ruling or from the summary; each withdrawn number or word put back; a sentence of P2C-151 dropped.
+
+### Self-read of rulings/LR515.md
+
+Read whole as someone without the ruling files. It reads in order. Two places ask for patience: (d) of the Ruling is long and carries its examples in one sentence, as the lead wrote it; and "the rule" in the errata paragraph means P2C-141's letters while "P2C-151 (a)" means the erratum's.
+
+### P2C-154 laid in (eighth build, 1:19 PM MT, Tue Dec 1, 2026)
+
+Read: `research/round7/lead/integrate3/rulings_out/P2C-154.md`, whole (9 lines: a head and (a) to (h)). The mock maker's mail to me for (f), clock read 1:06 PM MT; it is kept as I received it in `lay_in/mock_maker_mail_p2c154f.txt`, since I know of no file of the mock maker's that holds it. Its numbers were compared, not added to, with the mock maker's `TOUCH.md` lines 275 and 347 (0.835, 48.0, none of 293 under 48; 0.871, 47.0, 2 of 285 under 48, the stepper's left arrow drawn 40 by 40 and hit 48.0 by 47.0, the slider 12 pt away); they agree. The old rows LR125 and LR241 were read by their heads in the plan with the integrators' edits (lines 182 and 328). No research was done and no page was opened.
+
+How it is built. `src/50_window.txt` is now written by `lay_in/lay_in_window.py` from the source of the sixth build (`lay_in/50_window.sixth_build.txt`, 36 lines; 38 now). It cuts the lead's words out of P2C-154 and the mock maker's sentence out of the mail file, and changes only "My", "me", "mine" and "I am told" to the lead. To change LR515, change the script and run it.
+
+Where each letter stands:
+
+- (b) The Point now ends "(changes LR302 (2); read with LR311, LR513, LR125 and LR241)". The letter's words, with the note for the two rows, close a new paragraph of the Why that names P2C-154, its time, its file and what the lead read for it.
+- (c) In the Why under (i), in place of my sentence that the ruling gave Android's line no label: "The label is STATED: ..." with `width < 600dp` and the page.
+- (d) At the end of (j) of the Ruling, since (j) keeps its labels there: the figure is the mock maker's, MEASURED in its erratum, and where it stands.
+- (e) In (e) of the Ruling the two places of P2C-151 (c) are mended ("eleven values" without "not ten"; "its height and its caps are times the scale, its caps are not stretched, and its run lengthens"), the row says there that P2C-154 (e) mends them, and the sentence of the one meaning follows. The rest (which wording meant which half, and why "not ten" falls) is a new paragraph (e) of the Why.
+- (f) In the Why under (g): what the three words rested on, the lead's sentences on the mock maker's run, and the mock maker's sentence whole in double quotes. The Ruling's (g) is as it was, with "hit sides still 44": no side is under 44 pt in the sentence, so by (f) the three words do not fall.
+- (g) The rule's words (a list's window is no stop for a row whole in view; a cut row) at the end of (f) of the Ruling. The stricter reading of `TOUCH.md` with its 3 layouts, and the reason, in the Why under (f).
+- (a) and (h) are not laid in; the Why names each once.
+- The summary row says in one clause that P2C-154 (b) to (g) are laid in; its Ruling cell is 1,477 characters of the 1,500 allowed.
+
+One sentence of mine in the Why was mended: "A number that P2C-151 withdrew is not printed." was too wide once 0.821 stands again for another thing (P2C-154 (g)); it now says so.
+
+The notes. `make_notes.py` writes two more, on LR125 and LR241, both at the head: `(Read with LR515 of Dec 1, 2026: the sizes of this row are those of the reference window; in a real window each is multiplied by the window's scale.)`, held letter for letter against P2C-154. `notes.json` holds 24 notes: 10 change, 14 add; 23 at the head, 1 at the end. `notes_check.txt` is written again: the part 8 applier as it stands refuses the four notes by LR515 (exit 1); a scratch copy with the date and the opener changed places all 24 (exit 0). On LR125 the note lands after the two notes that row already opens with.
+
+The check. `rows_check.py` takes P2C-154, (b) to (g), as a third source of LR515 and holds it as the others. New besides: the Point names LR302, LR311, LR513, LR125 and LR241 in that order; 13 openings and mended wordings, each in its paragraph of the Ruling or the Why; the note of (b) in the head of the Why; the mock maker's sentence in double quotes, letter for letter as in the mail file, once, in the Why under (g); the old wordings gone; the summary names P2C-154. The back-check (the row adds no number) now reads P2C-154 and the mail file too. 0.821 and 20 left the list of withdrawn numbers, because P2C-154 brings both back in other sentences; "from 0.821 up" and "12:20" are held as words instead. `window_reworded.txt` holds 47 lines, 25 before: the two sentences of P2C-151 (c) that (e) mended, the head, the letters' short heads, the "me" and "mine" sentences, the lead's sentence on the third run (replaced by the mock maker's), and two sentences that speak of the row itself. Last run: from P2C-154, 1 link, 12 names in backticks, 29 numbers, 50 sentences of which 20 are listed; back from the row, 126 different numbers; 12 rows, 3 files, misses 0, exit 0.
+
+Tried on a scratch copy in `/tmp`, eighteen faults, each caught on the first run: LR241 dropped from the Point; LR241 put before LR125; a word changed in the note of (b), in the row and in `make_notes.py`; 600dp made 640dp; the label STATED dropped; 1.013 made 1.015; "not ten" put back; the span's wording put back; 48.0 made 46.0, 293 made 295 and a word changed in the mock maker's sentence; that sentence moved to the Ruling; (g)'s words dropped from the Ruling; "whole in view" made "in view"; the three words dropped from (g); P2C-154 dropped from the summary; 1:05 PM made 1:04 PM.
+
+What the check cannot do. The mock maker's sentence is held against my own copy of the mail, not against a file of the mock maker's. For the 22 new listed sentences it proves numbers and names, not the other words.
+
+What reads unclear, for the lead:
+
+1. (f) "in place of mine". I read "mine" as the lead's sentence on what the three words rested on (the third run at 0.836), not as the three words. So the Ruling keeps "hit sides still 44" and the Why gives the mock maker's sentence as its ground; the lead's sentence on 0.836 and 44.1 pt is not in the row. If the three words themselves were to go, one line of the script changes.
+2. (a) says no number changes. None of the row's numbers changed, but the row gained numbers through (d), (f) and (g): 1.013 and 1.012, insets of 32 and 20 pt, the mock maker's 0.8346, 0.8708, 10.02, 10.45, 293, 285, and 0.821.
+3. The mock maker's sentence gives text 10.02 pt upright and 10.45 pt sideways; (g) of the Ruling says "text 10.0 pt" for both holds. Both stand.
+4. (b) gives the note without a letter of P2C-141; the two older notes by LR515 name one. They are left as the lead worded each.
+5. (b) names the rows as "LR241 and LR125"; the lead's mail says the Point names "LR125 and LR241". The Point follows the mail.
+6. The applier's change of date and opener is now needed for four notes.
+
+Self-read after this build: every paragraph of `rulings/LR515.md` that names P2C-154 (nine) was read whole against P2C-154 and the mail, and the summary row. One fault was found and mended, the too wide sentence on withdrawn numbers. The rest of the file was not read again by eye.

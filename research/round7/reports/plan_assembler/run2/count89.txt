@@ -1,0 +1,9 @@
+in code marks: game-plan/boss-cards/LA1-borderland-keep.md:44 `ogre_boot_...`
+in code marks: game-plan/boss-cards/LA1-borderland-keep.md:154 `warchief_blade_...`
+in code marks: game-plan/boss-cards/LA1-borderland-keep.md:222 `ram_iron_...`
+in code marks: game-plan/boss-cards/LA4-scorched-wastes.md:47 `la4_scorpion_charge_...`
+in code marks: game-plan/boss-cards/LA4-scorched-wastes.md:163 `la4_sandkhan_khopesh_...`
+in code marks: game-plan/boss-cards/LA4-scorched-wastes.md:260 `la4_ggolem_shove_...`
+in code marks: game-plan/boss-cards/LA8-dawnreach-terrace.md:62 `capital_...`
+in code marks: game-plan/boss-cards/LA8-dawnreach-terrace.md:249 `lance_couch_...`
+the barred sound word in 42 files: 0 outside code marks, 8 inside code marks; the second barred word: 8

@@ -1,0 +1,59 @@
+== start: 8:20 AM MT, Wed Dec 2, 2026
+== accepted: HEAD is 519f7bb16442f5ca3a9921bd45dc3d75dbf8eb38; the plan's paths (game-plan/, PLAN.md, README.md, references/*.md, references/*.json, research/round5/audit-scripts/verify_quotes.py) are equal to 502a30bf
+== accepted: untracked under research/round7/, not read by stage 2 and not in the patch: research/round7/compose/gallery/ research/round7/compose/layouts/ 
+== the stage 1 state is proved: git diff has the hash of stage1.patch (9a3b22b0fea3d77492ad968043ae6971834a7d59e95899a04835e1d68a35b392), 34 files
+== trial: the inputs are the copy of run 2 (76 files, the same byte for byte)
+== the inputs: 84 files (8 of them the assembler's own), the hash of their list of hashes ff27a0daacb0e838dcd8c1976ff07aca877a4f73efec596d1e72412e95b55e4f
+== step 0: the plan record integrator's list against the stage 1 state
+   39 of 39 already stand in the stage 1 state
+== step 1: the rows LR478 to LR515
+   LR514: the file 12667 characters, 33 paragraphs; the row 2211 characters, its Ruling cell 1210 (limit 1,500); 3 + 16 points proved letter for letter
+   38 rows laid at lines 635 to 672; 9 long rows as files: LR487, LR489, LR490, LR491, LR511, LR512, LR513, LR514, LR515; the longest line of the section 11292 characters
+== step 2: the cures
+   laid 165, already true 2, refused 0, dropped 12, for the lead 0
+== step 3: the notes on older rows
+   laid 103, already true 2, refused 0, left out 1, for the lead 2
+== step 4: the edit lists
+   the shared check over 280 edits of 21 lists (the stores' among them): exit 1, 2 lines of misses
+   laid 255, already true 0, refused 0, for the lead 0
+== step 5: the stores
+   laid 26, already true 0, refused 0, for the lead 0
+== step 6: the pointers of P2C-144 (o)
+== step 7: the plan record integrator's second list
+   the list is not there yet (plan_record_integrator/close/edits.json); nothing is laid
+== fates by step
+   1 head           laid 3
+   1 rows           laid 38
+   2 P2C-144        already true 1, laid 33
+   2 P2C-174        laid 2
+   2 item 89        laid 59
+   2 row cures      dropped 12, laid 39
+   2 taken          already true 1, laid 32
+   3 new rows       already true 2, for the lead 2, laid 1
+   3 note changes   laid 5
+   3 notes          laid 97, left out 1
+   4 lists          laid 255
+   4 record         already true 39
+   5 stores         laid 26
+   6 pointers       laid 4
+== refused or for the lead: 2
+   [3 new rows] S-LR492 for the lead: LR492 | the row does not say that it changes LR335 (the count on the seal, CB-LR335-1); nothing is laid
+   [3 new rows] S-LR495 for the lead: LR495 | the row does not say that three or more ready changes keep the scroll of LR360 (P2C-144 (e) 65); nothing is laid
+== the cure of research/round5/audit-scripts/verify_quotes.py is laid (quotation marks inside a code span or a fenced block are not read)
+== the quote pass and the quote check read 54 Markdown files (the pass does not change PLAN.md)
+   the quote pass over 53 files: code marks 308, code marks, two 10, his 267, named his, not found 4, not his (read by the assembler), code marks 14, not his (read by the assembler), code marks, two 1, not his (the lead's list), code marks 6, odd, cured by hand 2, short, found 9; 10 files changed
+   the pass run again on its own result: 0 files would change, 0 strings would be changed
+== the quote pass a second time: exit 0 (0: it changes nothing)
+== the counts of the quote pass: run3/quote_counts.md
+== check_text.py exit 0
+== check_settings.py exit 0
+== check_feel.py exit 0
+== check_build.py exit 0
+== check_catalogue.py exit 0
+== check_weapons.py exit 0
+== style_check.py exit 0 on 46 Markdown files
+== verify_quotes.py exit 1 on 54 Markdown files (trial: his words of the three files of the lead read as if PLAN.md held them): 4 strings not found
+the barred sound word in 42 files: 0 outside code marks, 8 inside code marks; the second barred word: 8
+== files changed against HEAD: 41; files added: 11
+== trial.patch: 3407467 bytes, sha256 941168a938a0de1c5cb1ac2e088e3a09fd6dec04e60c5f296fa97d3805699af7
+== end: 8:21 AM MT, Wed Dec 2, 2026

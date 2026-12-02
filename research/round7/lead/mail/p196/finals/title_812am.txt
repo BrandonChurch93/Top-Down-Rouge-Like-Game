@@ -1,0 +1,20 @@
+FINAL. /root/title_layout_writer, 8:12 AM MT, Wed Dec 2, 2026 (clock read). Nothing built, nothing drawn; the five modules stand at the snapshot's md5 (MEASURED by him). Known items by screen: Title 4, Main menu 7, Resume panel 5, Abandon confirm none.
+d08bbb59b9c8d6eb596a49c16d8b8897 out/title/look/RULES.md
+624fd6695d5fe231fa67e66cf775e535 out/main_menu/look/RULES.md
+e4d29cf761df76dc9caba8085f238d80 out/resume_panel/look/RULES.md
+ca9bf842ded7824f6a951a48881493c1 out/abandon_confirm/look/RULES.md (unchanged)
+1da4c6356829c774267eec7e647105ee close/row.md (point (6): the counts 4, 7, 5, none, and what stands with no item)
+bf577801f86efdcda0927c1f461a1be7 close/edits.json (unchanged; `check_edits.py` exit 0, 7 edits)
+e49924da7fce9d2efa1d92b2d000b4b5 close/READING.md (item 42)
+Also changed: c6490d327271f00ed3b6ad5448cf4382 close/rulings/LR500.md (`build_row.py` exit 0); ddc3a6e81fb59ef5e6c87847c8eec212, c902feef31c3699ae6b23c3d176edc2c, 17a867224e37841d8d4ac66b4961621f the DIFF.md of Title, Main, Resume panel. `row_summary.md` 66018716d52318e6f055a5d92cf791d2 unchanged.
+Written in, by the lead's mail of 8:05 AM MT (each line's last field as ruled):
+- Title, new line 4: the unreadable row, `returning_unreadable_sideways_phone_t125.webp` and 2 more (the upright phone and the iPad at 150%); `P2C-194 (e) (10)`. SEEN by him in 12 cuts of the row at 8:09 AM MT.
+- Main, new line 5 (M2): `saved_ipad_t150.webp` and 7 more; `P2C-194 (p)`. New line 6 (M6): `after_abandon_upright_phone_t150.webp` and 4 more; `P2C-194 (p)`. New line 7: the unreadable row, `saved_unreadable_sideways_phone_t125.webp` and 5 more; `P2C-194 (e) (10)`. SEEN in 24 cuts of the row and 24 cuts of the plate.
+- M4, M8, the banner's steps and the Resume panel's foot: no item, said so in the files with the lead's reasons.
+Four things he chose and does not hide; each is said in Main's `RULES.md`:
+1. M2, the measure (MEASURED on the pictures, pixels). iPad at 150%, the six saved builds: capitals' faces 40.5 pt high, a quarter 10.1; clear ground between the word as drawn, with its shadow, and the wallet 9.5 pt; from the letters' bright faces to the wallet's box 11.5 pt. So the six are nearer by the word as drawn and clear by the faces. Counted by the word as drawn, which agrees with the lead's sight.
+2. M2, two pictures the lead did not name: `second_tab` and `packs_second_tab` on the iPad at 125%, the word alone on the wallet's row under the banner, the same 9.5 pt against a quarter of 11.1. Counted in the 8. The sideways phone stays out at every size (10 pt against 5.3 at 150%). Left out as not on the wallet's row: the iPad's saved builds at 125% and `second_tab` at 150% (the seal's form, the word under the wallet: 1.5 and 2.5 pt under its foot, 11.5 pt left of its side).
+3. M6, the air. MEASURED in the layouts: the plate already grows with its lines (94 pt against 72 on the upright phone at 150%) and at one Text size two lines and three have the same air (8 and 8 pt there). What takes the air is the Text size: 12, 10, 8 pt on the upright phone; 6, 4, 4 on the sideways phone; 14, 12, 9.5 on the iPad; 16, 12.5, 8.5 px on the computer. So he wrote the cure as `the air they have with two lines at 100%`. The two words `at 100%` are his.
+4. M6, one picture beyond 150%: `after_abandon` on the sideways phone at 125% has the same 4 pt as at 150% and reads the same in the cut. Counted in the 5.
+The lead's mail of 8:10 AM MT, read against his files: both banners have four words or more, no cure of his parts a name of two words, so no line is struck. The four lines that named the sentence rule or the balance rule by the mail's hour (Title 1, Main 1, Resume panel 2) now cite `P2C-194 (e) (28)`. No foot rule line is his.
+His files are not touched again unless the lead writes.

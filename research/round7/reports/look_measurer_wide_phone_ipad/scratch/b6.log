@@ -1,0 +1,39 @@
+back box[10, 4, 171, 116] z2
+title box[151, 0, 587, 116] z2
+tabidle box[634, 4, 912, 110] z2
+tabactive box[892, 4, 1193, 110] z2
+count box[1534, 10, 1829, 104] z2
+subactive box[4, 127, 361, 247] z2
+subidle box[344, 127, 734, 247] z2
+tile box[72, 259, 428, 462] z2
+scratch/mt_side_UI78-4m1_back_0.png (1378, 628)
+scratch/mt_side_UI78-4m1_back_1.png (1488, 664)
+scratch/mt_side_UI78-4m1_back_2.png (804, 498)
+back box[23, 0, 165, 128] z2
+title box[267, 0, 599, 104] z2
+row1 box[10, 120, 685, 269] z2
+row2 box[16, 255, 685, 397] z2
+count box[1601, 4, 1823, 98] z2
+tab box[1222, 4, 1591, 98] z2
+dname box[1406, 500, 1750, 612] z2
+dbar box[1338, 616, 1817, 703] z2
+dreward box[1338, 708, 1811, 814] z2
+scratch/mt_side_UI79-4m1_back_0.png (1442, 738)
+scratch/mt_side_UI79-4m1_back_1.png (1430, 656)
+scratch/mt_side_UI79-4m1_back_2.png (1050, 886)
+title box[757, 176, 1364, 281] z2
+price box[812, 271, 1285, 406] z2
+lines box[479, 445, 1383, 569] z2
+cancel box[463, 567, 920, 732] z2
+buy box[922, 567, 1385, 732] z2
+seal box[855, 72, 991, 183] z2
+scratch/mt_side_UI80-4m2_title_0.png (1306, 664)
+scratch/mt_side_UI80-4m2_title_1.png (1900, 340)
+scratch/mt_side_UI80-4m2_title_2.png (1382, 844)
+name box[653, 322, 1199, 428] z2
+beat box[592, 411, 1260, 495] z2
+where box[592, 506, 1254, 587] z2
+back box[589, 579, 1254, 765] z2
+seal box[855, 72, 991, 183] z2
+scratch/mt_side_UI80-4m4_name_0.png (1428, 818)
+scratch/mt_side_UI80-4m4_name_1.png (1422, 778)

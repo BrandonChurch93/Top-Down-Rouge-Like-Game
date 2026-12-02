@@ -1,0 +1,3 @@
+nice python3 scratch/m.py side UI81-4 m2_c @back:40,40,170,110:2 @bannerL:355,30,790,118:2 @bannerR:780,30,1210,118:2 @landplate:115,130,405,180:2 @score:205,172,325,210:3 @locked:1185,132,1455,180:2
+nice python3 scratch/m.py side UI82-2 m1 @back:275,88,495,175:2 @title:575,95,990,190:2 @seal:740,30,825,100:2 @weaponsHead:835,182,1010,222:2 @slot:585,222,700,365:2 @names:700,320,1050,370:2 @landname:290,385,550,430:2 @level:300,435,550,515:2 @resume:400,575,775,665:2 @abandon:805,580,1160,662:2
+nice python3 scratch/m.py side UI84-4 m1 @bannerL:500,30,790,165:2 @bannerR:780,30,1060,165:2 @evpill:700,328,865,366:2 @name:575,362,990,408:2 @lines:572,412,995,490:2 @mount:600,492,970,525:2 @notnow:632,600,930,665:2 @helper:525,668,1040,696:2

@@ -1,0 +1,24 @@
+== start: 9:29 AM MT, Wed Dec 2, 2026
+== 121 files of 49 screens; other files: research/round7/compose/STAND-INS.md research/round7/compose/gallery/README.md
+== the list of strings not his: --not-his /home/user/workspace/dk_decisions/round7/plan_assembler/look/NOT-HIS-look.tsv
+== PLAN.md read: /tmp/dk_integrate/PLAN.md (c78be5f88ae8c84ec49c63f17206dfa3); the assembled copy: none
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/codex_achievements/DIFF.md line 6: about
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/codex_armoury/DIFF.md line 6: about
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/codex_bestiary/DIFF.md line 6: about
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/main_menu/RULES.md line 35: picture
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/main_menu/RULES.md line 76: rider
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/mount_won/DIFF.md line 5: about
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/settings/RULES.md line 65: where
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/stable/DIFF.md line 7: about
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/stable/RULES.md line 7: Stable
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/store/RULES.md line 119: pass
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/upgrades/OPEN.md line 4: I would
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/world_map/RULES.md line 181: fog
+   NOT-HIS.tsv: no short found string for research/round7/compose/look/world_map/RULES.md line 182: fog
+   the quote pass over 123 files: his 5; 0 files changed
+   the pass run again on its own result: 0 files would change, 0 strings would be changed
+== the pass a second time: exit 0 (0: it changes nothing)
+== files changed: 0
+== no file changed: the lists of the run that turned the strings stay in look/ (sha256 of QUOTE-PASS.tsv: 51d8052e231adace37735e9c771a41a54fb7449fb9759d5fbce116c71fc63b70)
+== the list: look/QUOTE-PASS.tsv (1079 strings); the counts: look/look_counts.md
+== end: 9:29 AM MT, Wed Dec 2, 2026

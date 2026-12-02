@@ -1,0 +1,4 @@
+Condensed by Project Planner from the mail as received (the mail's own words stand in this chat's record; a writer's known lines stand word for word in his RULES.md). Times MT, Wed Dec 2.
+
+Level up writer, 7:00 AM. `round 4 read`, attachment `/home/user/.perplexity/attachments/8b3ebb95f0694695bcd44e7782c71d0a/round4_read_mail.md` (whole). Known items 9; banish_confirm `None.` His count job `/tmp/lu/count_r4/go.sh` runs until 9:00 AM.
+Lead's word (7:17 AM): G final by the capitals' top; item 4 struck; items 3, 5, 6, 8 taken; item 7 by the balance rule; item 9 taken with three keys; point 5 no fault; `list/screens_run.json` left; md5s after 9:00.

@@ -1,0 +1,496 @@
+@@POINT
+The kit painted again: the order, the lead's additions and lists, the rulings on kit pieces of Dec 1, the lead's answers to the reference chat's mails of Dec 1, what has landed, what is held, and the stand-ins on the composed screens
+@@RULING
+The reference chat paints the kit's pieces again from one order, and a piece is judged on the composed screens, not on its own sheet.
+Nineteen parts.
+Sizes run upright phone, sideways phone, iPad (pt), computer (px) unless a line says otherwise.
+A ruling that a later one changed is written as it was ruled, and the change stands in brackets behind it.
+(1) The order and the way it is worked.
+The order is `research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md` (343 lines, by the kit comparer, sent by the lead), read with `research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` and `research/round7/lead/kit-redraw/THIRD-LIST.md`; its crops are in `research/round7/lead/kit-redraw/order_crops/`, each saved as `.webp` where the order names it `.png`.
+Each entry names the piece, the fault, the crop it is painted from, how it stretches, its states and its paint size.
+Every piece is painted blank (no word, number, icon or picture) on a clear ground.
+An entry names each state to paint; a state not named stays with the code (pressed, disabled, focus and dimmed are made by code on every piece).
+Paint size: three times the largest pt figure of the phones and the iPad, which also covers the computer's figure.
+`ends fixed` are the two end caps of a plate; the `run` is the plain middle that repeats, so it carries no rivet, blotch or shading change; a `Nine-slice` has four corners fixed and four sides that repeat.
+A number such as rim 0.11 is a share of the piece's height; sizes are pt on a 393 pt wide phone.
+The way, from the lead's mail of Nov 30, 11:57 PM MT.
+Priority 1 first, then priority 2, then priority 3; each priority lands when it is done, and 1 is not held for 3.
+Before a piece lands it is read at the phone's size, one picture pixel to one screen pixel, beside its crop, stretched to the shortest and the longest size its entry names, the slice set where the run begins.
+A join that shows, or a rivet or blotch in the run, is a fault to cure before landing, not a note.
+The pieces land under `references/kit/parts` with the kit's parts list brought up to date, and the landing is mailed to the lead with the list of pieces.
+The lead loads them into the compose tool and judges them on the composed screens beside the paintings.
+Where an entry says UNKNOWN or leaves a choice the reference chat asks in one line and does not pick.
+The six bought card frames (`card.frame.cosmetic.1` to `.6`) keep their looks.
+Not painted: anything with a word on it; the two pale gold forms of the state badge; a button end without its rivet (withdrawn).
+(Changed by LR491 (P2C-131 (a) 6): the card's cream state ribbon, `ribbon.card`, is painted for the computer and the iPad. See (16).)
+(2) What the order holds.
+Priority 1, 14 entries: 1.1 `card.frame.default` (also serves `panel.parchment.frame`), 1.2 `card.frame.dark`, 1.3 `card.frame.gold`, 1.4 `card.frame.evolved`, 1.5 `panel.crest` (the sprigs), 1.6 `seal` and its star, 1.7 `tab` (selected, unselected), 1.8 `chip` (selected, unselected), 1.9 `badge` (iron, gold), 1.10 `pill.dark`, 1.11 `pill.pale` (new), 1.12 `plate.row` (normal, selected), 1.13 `well.art`, 1.14 `slot`.
+Priority 2, 13 entries: 2.1 `button.gold`, 2.2 `button.iron`, 2.3 `button.small.gold`, 2.4 `button.second2` (new), 2.5 `button.dock` (new), 2.6 `button.warn`, 2.7 `button.tool.spent` (new), 2.8 `header.bar`, 2.9 `plate.wallet` (new), 2.10 `header.plate`, 2.11 `divider`, 2.12 `pips.diamond` (filled, empty), 2.13 `section.pill` (new).
+Priority 3: a table of 35 rows, 3.1 `button.danger` to 3.35 `mark.chevron`, and a table of 27 rows of icons, one painting each, fixed, on a clear ground.
+The entries and the two tables, with every fault, measure, crop, state, stretch and size, stay in the order file (lines 16 to 310).
+Entry 2.6 paints `button.warn` as its own piece, as painted: orange face, bronze rim, no rivets.
+(Changed by LR491 (P2C-135 (b)): `button.warn` is not the painted orange plate; it stays the iron button with its face tinted by code, and entry 2.6 was the lead's error. See (18) (b).)
+Entry 3.1 paints `button.danger` as its own piece, ends and rivets as 2.2.
+(Changed by LR491 (P2C-135 (c)): the plate is painted as the entry says, and the red of its face is set by code. See (18) (c).)
+Entry 2.12 orders no stars: Part 1 rules diamonds.
+Pieces with no clean crop (lines 312 to 320): `plinth` (3.32), which has hooves on it; the full-screen frame of the campaign ending; the scrollwork flourish rules of the credits; the crown icon and the cream New ribbon on a card; the lesson input icons, the ring and knob, key caps and stick; the focus ring of the picture tile, `toggle.track` off, `node.open` and `path.dash.ahead`; and the pieces whose crops come from the tablet, sideways or computer pictures.
+(Changed by LR491 (P2C-131): the credits' flourish rule, the card's ribbon, the lesson's mouse and `toggle.track.off` are ordered, and `node.open` is dropped. See (16).)
+Not ordered, and why (lines 322 to 330).
+`panel.frame`: the same shape and material; its slice goes from 25 to about 29 pt, no painting.
+`plate.stat`, `stepper.plate`, `bar.health.track`, `node.cleared`, `node.locked`, `node.badge`, `frame.ready`, star pips, `icon.coin`, `icon.boss_skull`: SAME in the comparer's table (for `bar.health.track` this is withdrawn in (6)).
+`tooltip`: the kit is the heavier; a lower slice cures it, no painting.
+Cancel as a plain thin outline: not ordered, because the prompt model paints CANCEL with a bevelled rim and four rivets, and 2.2 follows it.
+The thin gold rim look of UI72: no rebuild.
+Hairlines, upright rules, the card's foot strip: by code.
+`card.frame.cosmetic.1` to `.6`, `bubble.count`, `timer.flourish`, `bar.boss.notch`, key caps: not compared, no reference found (for the bought frames see (3), for `timer.flourish` (5)).
+Art owed, not kit: the paintings and layers the writers lettered K are listed in the order file, lines 332 to 343, and are not in the order; (9) adds to that list.
+(3) The lead's additions, points 0 to 6 (Nov 30, 11:55 PM MT).
+Point 1. Every card frame, the default and the six bought, is painted with a band of 5 to 6 pt at phone scale (15 to 18 px at 3 px per pt), corners held in 12 pt.
+A bought frame may be richer in its corners and its colour, not wider in its band.
+Point 2. Reroll, Hold, Banish and Skip are painted without rivets on all four shapes.
+`button.small.iron` is no longer a low need: it is painted with 2.3, from the crop `button.tool.iron.webp`; `button.tool.gold.webp` is the same painting's Reroll with its whole rim.
+No rivet on either.
+Point 3. One painted piece, `badge` (dark face, gold bevel rim, cut ends, a rivet at each end), serves kind and state; the gold word is type, not paint.
+`badge.gold` is painted for `Evolution` only.
+No ribbon and no pale gold plate is painted.
+(Changed by LR491 (P2C-131 (a) 6): a card has three plates, as painted: the kind on `pill.dark`, the state on the ribbon `ribbon.card` (computer, iPad) or on `pill.dark` with gold letters (phones), the element on `pill.pale`. See (16).)
+Point 4. `well.art` is painted as a nine-slice (corners fixed with their cut, sides plain) in three states: normal, chosen (the gold line), locked.
+The same piece also serves the wide tile (about 176 by 56 pt) and the tall tile (about 84 by 136 pt).
+Until it lands both are drawn by code, marked STAND-IN.
+Point 5. The seal alone, its star alone, the left sprig alone: separate pieces; nothing is painted with the seal on it.
+Point 6. The Victory pennant, new: one piece, fixed, scaled whole, rod, cloth and star together, on a clear ground, 780 px wide; the star is the seal's own eight-point star, so the game has one star.
+Until it lands `ribbon.red` stands in (STAND-IN).
+(4) The second list, points 7 to 10 (Dec 1, 1:22 AM MT; points 7 to 9 corrected 2:06 AM MT).
+Point 7, priority 1: two plates, not one; they replace the order's entries 3.15 (`ribbon.caption`) and 3.16 (`bar.hint`).
+`plate.lesson` is for a lesson, which waits for the player: a dark face, a bevelled gold rim of 2.5 to 3.5 pt, wide cut ends that leave a flat end, a domed gold stud at each end (about 6 pt across, its centre about 9 pt in).
+`plate.notice` is for a notice, which passes: a flat dark face, a thin gold rim (a line of 1.4 pt, a gap, a hairline), small cut corners of about 3 pt, one small flat stud at each end (about 3 pt across, its centre about 7 pt in).
+The player learns the difference once: a bevelled plate waits for him, a flat one passes.
+Each skin is a nine-slice with nothing painted on its face; the lesson plate's corner cut is painted at about 9 pt, so two corners hold in the lowest plate (one line, 29.1 pt high, MEASURED by the comparer).
+Each stud is its own small piece (`plate.lesson.stud` domed, `plate.notice.stud` flat), laid by code at mid-height of each end, so it never stretches.
+The crop `ribbon.caption.webp` lacks its left end and is withdrawn.
+Until they land `plate.pointed` stands in for both (STAND-IN).
+Point 8, priority 2: `strip.parchment`, the recipe line's strip on the evolved card, 220 pt wide and about 31 high (MEASURED by the comparer).
+One form on every shape: the gold edge line, no stud.
+A three-slice: ends fixed with their cut, the run plain.
+Until it lands the strip is drawn by code (STAND-IN).
+Point 9, one of the first of the icons: `icon.crown`, a plain crown for a locked seal 10.
+No clean picture paints a crown on a seal, so the plain crown is a new mark and is said to be one.
+It takes the outline of the one painted crown (five points), no jewels, no ground, no ring, read at 12 pt on `node.badge`.
+Three takes; the lead picks on the composed Land view at the phone's size, and Brandon sees it there.
+Until it lands the composed crown stands (STAND-IN).
+Point 10: two faults seen on the first composed sheets of the Level up, with no new entry.
+The redrawn `well.art` must carry the painted soft fall of light and the rim at the phone's size.
+The gold `button.small` reads as a flat yellow face, so entry 2.3 is painted with priority 1.
+(5) The third list, points 11 to 13 (Dec 1, 2:06 AM MT).
+Point 11, no new piece: the blank seal of entry 1.6 is seen alone on the HUD with a count drawn on its face, so its face is plain wax inside the inner ring and must look finished without the star.
+The HUD is the smallest use: the seal is 25 pt across on the upright phone, 31 on the sideways phone, 45 on the iPad, 71 px on the computer (MEASURED by the HUD writer, error about 1.5 pt); both pieces must read at 25 pt.
+Point 12: `timer.flourish` has a reference after all: on the three wide shapes the clock stands between two gold sparks, each a four-point star with one thin tail pointing away from the clock.
+One piece, fixed, on a clear ground: the left spark, 200 px wide; the right one is its mirror.
+Point 13: a further list comes from the writers' second look.
+(6) The comparer's third list and what the lead rules on it (P2C-41; the fourth list, points 14 to 18, Dec 1, 2:41 AM MT).
+The comparer read 464 lines in 59 files and counted 215 rows: 190 covered (125 by an order entry or an icon row, 11 by a point of the additions alone, 54 by the order's lists), 19 not covered, which ask for 13 pieces (T1 to T13), and 6 rows for the lead to rule.
+The rows, the 13 entries with their crops and measures, and six places where a row and the comparer's papers disagree stay in the third list.
+(a) Rank marks in a slot (HUD, Pause): diamonds, the held ranks only; no star is ordered.
+(Changed by LR489 (P2C-57): the empty places are drawn: five places along the slot's foot, the held ranks filled gold diamonds, the rest empty. No star, as before.)
+(b) The focus double rim: by code, the tool's ring.
+(c) Mount won's name: where it stands on the panel's own dark ground it is bare, with its rule and diamond (the two phones); where it stands over the picture (iPad and computer) it stands on its plate.
+The plate takes the head plate's skin without the seal, a rule each side of the name by code.
+(Changed by LR491 (P2C-53): the plate does not take the head plate's skin; it is a piece of its own, `plate.name.mount`. See (7).)
+(d) Upgrades: ruled already in Part 2 (each shape as its own painting; `5/5` by the key `menu.upgrades.rank_count`).
+(e) The pill is one piece in two states.
+Riveted (entry 1.10) where it stands alone on a panel's head or carries a price: the Level up counter, the Buy price.
+Plain (T3) where it is a readout in a row or on another plate: the HUD's gold and kills, `Equipped`, the World map count.
+The plain state takes the HUD's bevel rim.
+Entry 1.10 is painted at 156 px high, not 90.
+(f) The note's face is dark, as on Import, in both prompts; the Refund prompt's brown note is not painted.
+(g) By code, no painting: the dim coin; the dash ahead, in the painted cool white (220, 219, 221); the two bars' fills in the painted colours (red in two flat bands, 224, 12, 8 over 176, 8, 6; cyan 6, 165, 239 with a gloss band of 170, 255, 255).
+(h) `small` buttons carry no rivet on any shape; entry 3.4 stands.
+(i) No painting where a piece in hand serves.
+The stall's name plate (T4) is `plate.notice` with one stud, at the left, the `Equipped` pill inside its right end.
+(Changed by LR491 (P2C-131 (b)): the stall's name takes the landed `plate.name`. See (16).)
+(Changed by LR491 (P2C-139 (f)): `with one stud, at the left` falls with the `plate.notice` it stood on; the landed `plate.name` carries its own stud at each end, and no stud is laid by code. See (19) (f).)
+The results' block box (T6) is the kit's `plate.stat` at the block's size, if its slice holds there.
+The ride lesson's spark (T13) is `timer.flourish` at the lesson's height, in its own proportions.
+(j) Ordered new: `plate.level` (T1); `bar.health.track` with its bronze-gold bevel rim and a domed rivet inside the right tip (T2; the order's SAME for it is withdrawn); `pill.dark` plain (T3); `frame.page` and the mount's name plate, form only, from the Round 5 boards (T5); `link.chain` (T7); `base.knight` (T9); `banner.save`, the plate alone (T11); `plate.note`, dark (T12).
+(k) The HUD's pieces move up: the seal 1.6, the slot 1.14, the Pause box 3.2, the experience track 3.21, T1, T2 and T3 are painted together, straight after the card frames.
+The fourth list calls them one family with bronze-gold bevel rims of 2 to 3 pt (answer 1 (a) in (9) says that figure binds no piece).
+Point 18 asks whether the head's plate serves as Mount won's name plate without its seal, or whether it is a piece of its own.
+(7) The mount's name plate (P2C-53, Dec 1, 3:42 AM MT, and the lead's mail of that minute).
+The plate is a piece of its own, `plate.name.mount` (code RT5b): the note plate's look (dark even face, a gold bevel line, cut corners) with one rivet inside each end, blank.
+The short rule each side of the name stays code, run from the name's two ends, because the name's length changes with the mount (nine mounts).
+One painted plate, listed for the iPad and the computer; the two phones set the name bare.
+`frame.page` (RT5a) waits for the reference chat's mail 2.
+(8) The boss's pieces and the HUD's set (P2C-63, Dec 1, 4:15 AM MT; the fifth list, points 19 and 20).
+(a) One design for every boss on all four shapes: the name plate with pointed ends and a rivet each end (entry 3.5) standing on a separate pointed bar (entry 3.22).
+The upright phone does not take the one framed block of `UI57-3` moments 2, 3 and 7.
+(Changed by LR491 (P2C-131 (a) 4 and 5): the name plate is a part of its own, `plate.boss_name`, with cut corners and a gold stud at each end, and its pointed ends are not painted; the frame of `bar.boss.dread` lies round the bar alone on all four shapes. See (16).)
+(b) The sideways phone's name plate takes the same pointed form, not the plain octagon painted on `UI57-4` moment 2.
+(Changed by LR491 (P2C-131 (a) 5): all four shapes take `plate.boss_name`, as the computer paints it. See (16).)
+(c) The plate stands on the bar as painted: the two gold rims about 2 pt apart with a dark line between and no ground showing.
+The row under the bar (clock strip, twin's pill, tags) keeps P2-32.
+(d) The HUD's set is one painted piece each for the four shapes, painted at three times its largest figure: level plate 145 px high, health track 130, the gold and kills plates 160, the Pause box 245, the slot 220 (STATED by the comparer).
+The slot stays square.
+The rank marks stay the diamonds of P2C-57, by code.
+Point 20: entry 3.5 is painted as a nine-slice along its length; the plate follows the name's width and, by its lines, its height.
+(Changed by LR491 (P2C-131 (a) 5): `plate.boss_name` is painted 1809 by 159 px, the ends fixed through the stud, the middle stretches. See (16).)
+(9) The lead's answers of Dec 1, 4:56 AM MT, to the reference chat's mail 2 (parts a and b, 4:35 AM MT).
+`plate.row` stays landed, `not judged`, as a stand-in; its mottled top rail is a fault to cure: the normal row is painted again over the same guide as the selected row, and the two land as a pair; it is laid as a nine-slice far taller than a row (to 349 by 286 pt on the upright phone, 862 by 435.5 px on the computer), so all four rails must be even.
+(Changed by LR491 (P2C-130 (a)): `plate.row` is `plate.row/normal_t3` of landing 7; the first piece is drawn no more; the selected row has no piece, and its gold rim and glow stay by code on the normal piece, a STAND-IN. See (16).)
+`card.frame.default`: pick 221 stands (the whole frame scaled up, band kept at 5 to 6 pt), and it is read at its other longest uses before its words change: 323 by 251.5 pt (upright), 566 by 101 pt (sideways), 481 by 367 pt (iPad), 594.5 by 623.5 px and 695.5 by 234 px (computer).
+Answer 1. (a) The 2 to 3 pt of point 17 binds no piece: each piece keeps its own row's share, so the Pause box stands at about 5 pt. (b) The HUD's Pause box is a second piece beside `button.iconbox`'s box. (c) The slot has two skins: R1.14 take 3 stands for the panels; the HUD takes a second skin, `slot.hud`, a thinner, paler bronze rim, about 0.05 of the side, square, 220 px, scaled whole. (d) The riveted pill is right for the riveted state and lands.
+Answer 2. Bought frames .3, .4 and .5 are painted again long, every rail even; scaling whole serves only while the band stays at 5 to 6 pt and the corner inside 12 pt.
+Laid once the rails must reach the Level up card on every shape: 481 pt along and 367 pt down (iPad), 323 by 251.5 pt (upright), 594.5 by 623.5 px (computer); on the sideways phone's long card (566 by 101 pt) a repeat is allowed.
+(Changed by LR491 (P2C-96): the laid-once rule yields to what the seats see. See (11) (a).)
+Answer 3. The picture well is laid whole at its own shape (564 to 540), no slices, no mirror; the composer scales a fixed piece whole.
+The wide, tall and low tiles (Store, Stable, Outfitter) take two layers cut from the same take: the rim alone as a nine-slice with a clear middle, and the face alone, scaled whole to the rim's inside; three states each (normal, chosen, locked).
+Answer 4. `frame.page`: four corners with tiled rails, painted as one small whole frame so the corners agree in light, the rails even, and cut.
+Answer 5. T11's hairline is code; its place follows the head's height.
+Answer 6. `base.knight` lies at the map's angle, as painted: an oval about 41 by 17 pt showing its front edge.
+Answer 7. Both stars, each in its place: the red wax relief on the heads' seal; the cream star, `seal.star.pale`, on the HUD's level seal, because red on red cannot be read at 25 pt.
+Answer 8. The longest uses are MEASURED by script on 1,136 layout files; the whole table is `research/round7/lead/kit-redraw/LONGEST-USES.md` (every part, every shape: widest, tallest, narrowest, lowest).
+`button.danger`: its run laid once must reach 242 pt; beyond that it may repeat on an even rail, to the iron button's lengths.
+`button.disabled`: no part of that name is laid yet; the dead state is made by code on the gold and the iron plate, and when the piece lands the library lays it for a dead button of either kind.
+`bar.xp.track` is drawn to 1880 by 27 px on the computer; no painting is that long, so its run must be even enough to repeat without a fold.
+(Changed by LR491 (P2C-96): the laid-once rule yields to what the seats see. See (11) (a).)
+Answer 9. `plaque.land` is painted as a nine-slice: four corners with their cut, four plain sides, the gold band about 2.7 pt, no rivet painted on it; the rivet at each end is `plate.lesson.stud`, laid by code at mid-height.
+One piece serves three uses: the phones' thin plaque, one line, 267 by 32 pt (to 351 by 42 at the largest Text size); the iPad's tall plaque, 222 by 113 pt (to 291 by 149); the computer's, 331 to 415 by 73 px (to 574 by 135).
+The order's 147 by 21 pt is void.
+(Changed by LR491 (P2C-96): the band is 0.13 of the one-line plaque's height, drawn 4 pt on the phones, 5 pt on the iPad's tall plaque and 9.5 px on the computer. See (11) (c).)
+Answer 10. A piece whose fault is measured but does not show at the phone's size lands marked `fault`, with the reading written on it: each is nearer the paintings than revision 2.
+First each is read once more at the largest size it is drawn; where a fault shows there the lead grants two more calls by a way not yet tried.
+The cap of four calls is the lead's own rule LR229 (two tries a way, then a change of way), not Brandon's.
+Answer 11. Yes to both, as cuts: key residue is removed by the cutter's matte, logged with the count of pixels, and a run may be cut to its even stretch.
+Never a rim, a rivet or a face made by code.
+Answer 12. The layout guide drawn by code and handed to the generator after two failed tries stands.
+Answer 13. A row that carries `slices_b1` is taken as given, and `RUN_REACH` guards only the rows without; this is live in the compose tool since 6:17 AM MT (STATED by its builder, checked by its own test).
+Answer 14. `panel.gold` take 3 lands `not judged` with the reading, no `fault`.
+Answer 15. The leaf and drop icon lands with the reading, no call.
+Answer 16. The same three seats are enough for landing as `not judged`; the judging is on the composed screens: the layout writers who saw no take, the lead's own look, then Brandon.
+Answer 17. Nothing new on the held entries.
+Part b, points 21 to 24, painted and carried by neither the order nor the additions.
+21. The Stable's lock plate: entry 2.8's form (rusted steel bevel, cut corners, a gold ball rivet in each corner, a thin gold inner line), 283 by 73 pt (sideways phone), about 656 by 107 pt (iPad), about 301 by 277 px (computer); entry 2.8 as a three-slice serves the sideways phone only, so this one is painted as a nine-slice, priority 3 (crops `plate.lock.stable.webp`, `plate.lock.stable.computer.webp`).
+(Changed by LR491 (P2C-131 (b)): point 21 is withdrawn; the Stable's detail plate is `plate.row` with the landed `icon.padlock`. See (16).)
+22. The Pause frame's stepped top (iPad only; the top rail rises about 42 pt over about 330 pt): not ordered, one painting on one shape; the Pause keeps the common frame.
+23. The gold star medallion on a chest card's top edge: not ordered; entry 1.6's star seal serves.
+24. `icon.hits_taken`: no painting shows it; one icon, a cracked shield or a struck heart in the icon set's one-colour form, two shown to the lead before it lands.
+Art owed, not kit, lines the order's list lacks: the default dye tile (`dye_default`, 23 of 24 placed); the default banner tile, Crimson Standard (12 of 13 placed); the six bought card frames as a kit entry beside 1.1 to 1.4, each with a clear well; the Android one-colour icon (432 px), one new drawing; the Ending painting, one clean plate per shape with no word on it; the Title painting, one per shape, with no controls and no lettering, and the DUSK KNIGHT lettering as a cut-out; one name, `the menu landscape`, for the painting that serves the Main menu and Settings.
+None of these is ahead of the kit pieces.
+Rows read again, no new piece: Settings joins entry 1.7's askers; the tab lands as the Codex paints it, rivets and all, and no second skin is asked; the World map's iPad plaques carry one rivet at each end, not at each corner.
+(10) A landed kit piece (P2C-77, Dec 1, 5:26 AM MT).
+A kit piece that lands is switched in by hand in `w.KIT_OWED` after a count, never by itself when its file appears.
+The switch is the library's; the lead says when (after the reference chat's landing is on main and the lead has opened the piece).
+P2C-66 needs no library mark (STATED by the builder); accepted.
+(11) The kit pieces after the reference chat's mail of 6:41 AM MT (P2C-96, Dec 1, 6:56 AM MT, and the lead's answers F1 to F9 of 6:55 AM MT).
+(a) What binds a repeat is what is seen.
+A mirrored repeat is a way the order already allows (G22 way 4: an edge goes to way 3 only if a repeat can be seen).
+(Changed by LR491 (P2C-135 (f)): `a mirrored repeat` is an erratum of the lead's; way 4 is laid as painted and joined by a short cross-fade with no flip. See (18) (f).)
+A piece whose repeat the blind seats read clear, laid at a use at the size it is drawn there, stands at that use.
+The seats read every longest use of the piece, not the run's crop, and are not told where a joint lies.
+The `laid once must reach` of answers 2 and 8 yields to this: `card.frame.default`, `slider.track`, `plate.row` (uprights and long rails), `plaque.land`, the bought frames, and `button.danger`, whose take 3 (676 by 204 px) lands: a painted fault shows on every use, a short run on an even face does not; its run may repeat to reach 180, 242, 348.5 pt and 474.5 px.
+The sizes the seats read for each piece are in answers F1, F3 and F6 of the mail of 6:55 AM MT and in the table of longest uses.
+A bought frame lands where the three readers see no repeat on the Level up card at its drawn sizes; where one reader sees it, that frame alone takes call 3 and is read again.
+`plate.row` is one piece for the four shapes: gold line 1.5 pt, notched corner 10 pt, rivet 4 pt, selected rim 3.8 pt; on the computer the composer draws a pt as 1.4 px (2.1, 14, 5.6 and 5.3 px); the band never changes with the row's height or the Text size.
+(b) `card.frame.evolved`: two more calls by a way not yet tried; if the fault still shows, the best take lands with the reading and goes to Brandon with the composed screens.
+(c) `plaque.land`, amending P2C-66 (e) (LR501) in its band and its studs.
+The band is 0.13 of the one-line plaque's height at 100%, the corner with its cut about 0.3 of it: drawn 4 pt on the phones, 5 pt on the iPad's tall plaque, 9.5 px on the computer, the same at every Text size.
+The piece is painted one-line, 150 px high or more.
+The studs are code: one at each end at mid-height on a one-line plaque, one in each corner on the iPad's tall plaque.
+When the piece lands the layout names the band (`slice_pt`), as a choice card does.
+(d) `frame.page` is drawn on the iPad and the computer only.
+Working numbers, MEASURED by the lead on the Ending's iPad painting at 0.84 px per pt: an iron rail about 8 pt with a dark line each side, about 14 pt in all; the corner block with its gold rivet about 30 pt, the rivet about 11 pt; times 1.4 on the computer (about 20 px and 42 px).
+(e) `header.bar`, completing P2C-93 (b) (LR511): the piece is painted so that nothing of a corner rivet lies further from an end than 0.125 of the plate's height (9, 6.5 and 12 pt and 16 px on plates 72, 52 and 96 pt and 128 px high, where the Back box and the wallet stand 12, 8 and 14 pt and 20 px in; painted about 0.146, MEASURED on the order's crop).
+On the sideways phone the Back box and the wallet stand 8 pt in from the bar's ends, not 4.
+(Changed by LR511 (P2C-99 (a)): 8 pt at 100% and wherever the title holds its row; where a title does not hold its row at a larger Text size, the inset closes to 6 before the header takes a second row.)
+(f) The library's tenth stamp belongs to LR511; of it this row keeps one line: the dock is drawn as `button.small` in iron, marked STAND-IN, until `button.dock` lands.
+`button.dock` is painted without end rivets: the icon stands where a rivet would be.
+(12) The lead's answers of Dec 1, 8:15 AM MT, 8:46 AM MT and 8:47 AM MT.
+`header.bar`: two more calls (where a rivet lies further in than 0.125 of the plate's height the Back box and the wallet stand on it, and on the sideways phone at the inset of 6 the rivet must end by 6.5), by two ways not yet tried: the plate painted with its four corner rivets small; or the plate painted bare, and one rivet as a piece of its own, which the composer lays in the four corners.
+The one that holds lands; if neither does, take 3 stays shown with its fault.
+`frame_3`: where the three seats read the call-3 cut with no studs and no join, it lands with the new side rails; where a seat names studs on it again, the cut fewer seats named lands, take 2 if they are level, with the reading on its row, and it goes to Brandon with the composed screens.
+The same words apply to frames 4 and 5.
+`field.text`: clearing the fringe outside the edge is cutting, not painting; the tint on the edge's own pixels is left and written on the row; if a seat still names pink at a drawn size, the cutter may take the key's hue out of the edge's own pixels, no deeper than 2 px, and writes the count on the row.
+The cleaned cut lands in landing 5 as take 3 cut 2, with the reading recorded as a fault.
+`button.danger`: where a seat still sees the run, two more calls by a way not yet tried: the plate painted at the proportion of its longest use (474.5 by 90 px), so it is laid once at every use.
+`button.disabled`: where a fault still shows it does not land; the dead state made by code on the gold and the iron plate stays, and the row says so.
+`icon.hits_taken` is RI.28a, the cracked shield: its crack shows at 28, 36, 48 and 60 px, and the heart's scar closes under 48 px.
+`frame.page`: the board bears the thin iron, not the large rivet (an iron of about 5 pt for 8 is the same form drawn finer; a rivet twice the size changes the form); take 2 is seated at the next reading, and no third call is made.
+Picks: 251, `frame.page` takes one retake with the rivets about 11 pt; 253, a band reading goes on the row as a measured fault, and what is seen binds; 254, `button.dock` as landed is what was meant, no repaint.
+The tools made from `mark_paint7_bd7.py` (bd7b, bd7c, e3, e3r2, w5, w5r2) are checked for the fixed 3 px and the 1 px floor by reading the code only, no render.
+The long plate (B.3 of the reference chat's Mail 6): one long plate, its two caps kept, the run cut shorter for the shorter uses; no mirror and no repeat.
+`card.frame.evolved` is drawn on two cards only, the Evolution reveal card and the Fusion card, with the piece's own slice: the library reads the band off the landed piece.
+Today's stand-in piece has a band of about 19.7 pt; the painted band of about 11 pt is then drawn at about 11 pt on the phones and the iPad and about 15.4 px on the computer.
+The widest raster the band is drawn at is 33 px, and the painted band of 50 px covers every use.
+`S.card_band` (6, 6, 8 pt and 12 px) is another thing: the bought card frames on the choice cards.
+The choice of evolve or fuse uses the gold frame, a stand-in today.
+The order of the art owed: the plinth first; the chest cards after the kit's open calls; the ten head portraits last (the nine mounts and the knight's helm), and until then each Loadout tile shows a box cut from the passed picture, marked STAND-IN.
+When the portraits are drawn the eye and the muzzle stand outside the tile's upper right quarter, where the worn mount's tick badge lies (20 pt square, 4 pt in from the two edges, on a tile 48 by 52 pt at the least).
+On the chest's cards the light burst is a stand-in, so the composed chest is flatter than the painting.
+The turning plinth, to the library's proportions: as wide as 0.8 of the figure's box, as high as 0.16 of its own width, the feet standing 0.25 of its height in from its top.
+(Changed by LR491 (P2C-122): the height and the foot line are withdrawn; the piece is painted at 0.24. See (13).)
+How this ends: the plan does not wait for the kit.
+What has not landed when the plan is assembled goes to the build as a recorded STAND-IN with its row and its fault, and the build's first step loads the landed kit and renders every screen once.
+(13) The plinth (P2C-122 (g), Dec 1, 9:40 AM MT; its points (a) to (f) belong to LR511) and the lead's answers of 9:37 AM MT.
+The painted look binds: the piece is painted at 0.24 (the order's crop is 379 by 91), its row carries its width, its height and its foot line, and the library's plinth takes its proportion and its foot line from the row.
+The width (0.8 of the figure's box) stands.
+Until the piece is loaded the stand-in keeps 0.16, so that no layout moves twice.
+One plinth serves the four screens, and it is the Loadout's: slab top, a dark band between two bronze rims, two studs; the scrollwork may stay where it paints clean, and a plain band is no fault.
+The centre mark is the kit's four-point star, not the fleur-de-lis and not a round stud.
+(Changed by LR491 (P2C-130 (h)): until the star's last take is judged by the cutter the plinth drawn is `plinth/turning_t1`, the round stud. See (16).)
+The order's about 570 px is too small for the computer: it lands no narrower than 1,140 px, or at the painted 1,710 where the cut is clean.
+`frame.page`: where take 2 and the hybrid both read clear, the hybrid stands and take 2 is written on its row as the fallback; take 2 shows and the hybrid is clear, the hybrid; the hybrid shows and take 2 is clear, take 2, the iron's measure on its row as a fault; both show, take 1 with its rivet fault; no further call.
+`header.bar`, the rivet on the bare plate: agreed at 0.0915 of the height.
+The rule restated: the centre lies at the painted place (0.083 in from the plate's end, 0.076 in from its long edge) where the whole rivet lies on the bare plate with 1 px spare; where the corner asks for more it moves in along the diagonal, the rivet's far edge no further than 0.135 of the height from the plate's end; past that the rivet is drawn smaller, down to the dome's 0.083, before it moves again.
+The cutter writes the inset on the row as two fractions of the bar's height, measured from the plate's end between the blocks.
+Picks 277 (`button.danger` take 1 stands where it reads clear, with its faults on the row), 278 and 280 are agreed.
+`plate.row`: the order's 1.5 pt is the line with its bevel, from the edge to the bright line's inner seam, not the bright core alone; take 3's 13 px at 9 px a pt (1.44 pt) holds, and its core of 6 to 8 px is the painted core; the fourth call is held until take 3 has been read with its rails laid from their own medians, and is made only if that shows; the second, dimmer line is a fact for the row's draft, not a test.
+(14) The lead's answers of Dec 1, 1:21 AM MT and 1:38 AM MT, on the cut, and on things that are not kit.
+Landing 23 is on main (MEASURED by the lead by git, 1:20 AM MT: main = 610b3991).
+B1, the cut: every redraw piece is cut where its run begins.
+The 2.000 dE check is not a proved test at a cap join, so it judges nothing there.
+A cap join is read by eye: by one of the reference chat's readers who has not been told where the seam is, at the phone's size, one to one, on the piece stretched to its shortest and its longest; then by the lead on the composed screens.
+The landing note of each piece says `cap join: read by eye, not by dE`; the run joins keep the dE check.
+A2: TK12 stands, and the lead's A2 of Nov 30, 11:57 PM MT is withdrawn (ruled without TK12 in view; fault of the lead).
+W1 and W2 are right as painted; the kept moments 1 (W3) and 2 (S2) of AT22-5 are recoloured by code inside the head's own box, lightness kept, hue and chroma from EN18-4's head, and both versions are kept; the side by side comes to the lead at 200% and at the phone's size, one picture pixel to one screen pixel, beside W2.
+(Changed by LR491 (P2C-135 (d)): LR470 governs; the recoloured head's median `L*` is moved to EN18-4's head median. See (18) (d).)
+B4: the settings are in L and scale with px per L: `front_surround_L` 0.031 L, `bolt_lit_surround_L` 0.025 L; on a still both are laid in whole pixels and never under 2 px.
+`mark_paint7_bd7.py` is the recipe at 96.4 px per L; at any other scale the setting rules, not the tool: its fixed 3 px and its floor of 1 px on the lit stretch are not the rule.
+B5: the plan names `research/round6/run-tools/bd7/mark_paint7_bd7.py` as the tool of record.
+B6: the same blend as N9; nothing changes.
+B7: the patch's draining arc at a share of the grown radius is taken as built; the landing ring is marked `not judged`; when FX11 and FX12 are laid again by code it is laid both ways side by side at the smallest and the largest radius any card gives a landing, at 96.4 px per L and at the phone's size, and the lead judges it there.
+Blind Line Packet QF (1:38 AM MT): 3 of 3 seats name no picture out of place; 1 of 3 says a step is missing between places 2 and 3; no control was seated with this packet.
+The line AT183-1 Change 2 stands in the order of the packet: AT1-3 m1, AT183-1 S2, AT1-3 m2, then the moved key as a recovery key.
+The tile's fault line of the first reading comes off; in its place the tile carries both readings as facts.
+No key is drawn for the step between S2 and AT1-3 m2; it is written on the card as a note for the build.
+Pick 204 (the moved key at 0.853 s) is taken on one condition: 0.853 s lies after AT1-3 m2's time and before the next key or the move's end on the card.
+Pick 205 (the name R1b) is taken: the file keeps its bytes, and the old name AT183-1 S3 stays in the tile's record.
+(15) What has landed.
+STATED by the reference chat in its mail 2 (4:35 AM MT): redraw landing 1 is on main, [commit 8ad5862](https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/8ad5862), 2:38 AM MT, 13 pieces under `references/kit/parts/redraw/`, beside the revision 2 parts, not over them; every piece is `not judged` and its row begins `cap join: read by eye, not by dE`.
+Landing 2 (28 pieces, each `not judged`) was ready and not pushed at that hour, blocked on free disk only; landing 3 was planned behind it.
+The lead asked for the commit of landing 5 at 8:46 AM MT and 8:47 AM MT and began the kit switch's dry run on landing 5 at 9:37 AM MT.
+STATED by the reference chat in its mail 9, as the lead's digest of 10:01 AM MT gives it: landing 6 is on main, [commit c44d981](https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/c44d981) (9:46:52 AM MT); parts data revision 8: 132 redraw rows; passed 0, fault 8, not judged 124.
+STATED by the reference chat in its Mail 12 of 11:01 AM MT (`research/round7/lead/mail/REF-CHAT-1101-mail12.md`; P2C-139 (f) gives the line to this part): landing 9 is commit f85372e1d6f0ca82a96f3a6f392055497702e667, 10:51:41 AM MT, 17 files, parts data revision 11: 141 redraw rows; passed 0, fault 16, not judged 125; landing 10 is commit c521c4be642547198c17de5934d7e92ae13bd24b, 10:54:11 AM MT, 18 files, revision 12: 147 redraw rows; passed 0, fault 16, not judged 131.
+The commits of landings 2 to 5 stand in none of the mails this row is written from: UNKNOWN here.
+No redraw piece is passed: a piece is passed on the composed screens.
+(16) What is held, and why.
+STATED by the reference chat (mail 2, question 17): held and waiting on the lead's earlier lists were 2.7 `button.tool.spent`, 3.5 `plate.pointed`, 3.25 `bar.boss.dread`, 3.29 `tag.ready`, 3.32 `plinth`, RI.22 the wing, RI.25 the six element marks, RI.26 the nine emblems, O1 the parchment floor, O3 `toggle.track` off, O4 `node.open`; for each its ledger names what is missing (a size, a model or a reference).
+The lead's point 20 in (8) says it gives what entry 3.5 was held for, and the plinth is answered in (13); both still stand in the list that follows.
+At 9:37 AM MT the lead names sixteen held entries (2.7, 3.25, 3.29, 3.32, 3.5, O1, O3, O4, O5, O6, O7, O9, O10, RI.22, RI.25, RI.26) and owes his answers on one sheet in a later mail; the reference chat's last landing waits on that sheet.
+Shown with their fault and in no landing at 4:35 AM MT, all calls spent at that hour: `button.second2`, `header.bar`, `bar.xp.track`; answer 10 in (9) lands them marked `fault`.
+The lead's answers on the held entries (P2C-131, Dec 1, 10:40 AM MT): fifteen entries, which are the sixteen above without 3.32, the plinth (see (13)).
+Three lines of the order were wrong and are mended: RI.25, all six marks are painted; RI.26, all nine emblems are painted; O7, a hand and a mouse are painted (Round 5 UI29).
+P2C-131 (a) PAINT, nine entries, in this order of need; sizes are three times the largest use (MEASURED by the comparer).
+1. RI.26, the nine achievement emblems, each in its gold ring: 228 px square each, clear ground; models `order_crops/icon.achievement.<id>.webp`, nine, from `R6 UI79-1_m1`.
+2. RI.25, the six element marks: 186 px square each, clear ground, to sit in the landed `medallion.element`; models `order_crops/icon.element.<name>.webp`, six, from `R6 UI76-1_m1`.
+3. O9, `slot.hud`: 220 px square, fixed; models `order_crops/slot.hud.<shape>.webp`, four.
+4. 3.25, `bar.boss.dread`: the heavy frame round the bar alone, as the computer, the iPad and the sideways phone paint it (crops `order_crops/bar.boss.dread.computer.webp`, `.ipad.webp`, `.sideways.webp`, cut by the lead).
+The model is the iPad's: an iron band edged in gold, a pointed cap at each end with one large gold boss, whole studs along both rails; 1875 by 152 px; the two end caps are fixed (each about as wide as the frame is high) and the rails repeat one whole stud.
+There are no corner brackets.
+The upright phone's form (`UI57-3_m3`, the name and the bar in one gold frame with star corners) is not painted, and the order's crop `bar.boss.dread.webp` (the upright's) is no longer the model.
+5. 3.5, the lord's name plate, a part of its own, `plate.boss_name`: a dark plate, a gold double rim, cut corners, a gold stud at each end, as the computer paints it (`order_crops/plate.pointed.computer.webp`); 1809 by 159 px; the ends fixed through the stud, the middle stretches.
+All four shapes take it; the upright's painted pointed ends are not painted.
+The revision-2 `plate.pointed` stays in the kit for whatever else names it.
+6. O6, the card's state ribbon, `ribbon.card` (it carries `New`, `Evolve Ready` and `Mutation`): cream with a gold rim and notched ends, as the computer and the iPad paint it (crop `order_crops/ribbon.new.card.webp`); 555 by 108 px (three times `Evolve Ready`'s 185 by 36); the notched ends fixed, the middle stretches.
+On the two phones the state tag is the landed `pill.dark` with gold letters.
+So a card has three plates, as painted: the kind (`Weapon`, `Relic`) on `pill.dark`; the state on the ribbon (computer, iPad) or on `pill.dark` with gold letters (phones); the element (`Steel`, `Holy`) on `pill.pale`.
+`pill.pale` is not used for the state.
+Until the ribbon lands the iron badge stands on the computer and the iPad (STAND-IN).
+7. O5, the credits' flourish rule: a thin gold line, a diamond at the middle, a scroll curl each side of it; 1185 by 72 px; the middle (diamond and curls) fixed, the line each side stretches.
+The full-size `Round 5 UI46` picture m5 is not on disk with the lead (only the boards), and the reference chat is asked for it; `order_crops/flourish.rule.credits.look.webp` shows the form only.
+The landed `timer.flourish` is another thing.
+8. O3, `toggle.track.off`: made from the landed `toggle.track.on` (273 by 117), the same canvas and the same outline, the face dark, the rim's gold dimmed; the knob is the landed `knob.round` at the left.
+The piece is made with no reference picture of its own and goes on Brandon's list as that.
+The revision-2 off piece is drawn no more.
+Until the piece lands the tool draws off by darkening the on piece (STAND-IN).
+9. O7, the mouse of the lessons, `icon.lesson.mouse`, two states: the left button lit (as painted, `order_crops/icon.lesson.mouse.webp`, Round 5 `UI29-1_m1`) and the same mouse unlit; 114 px high each, clear ground.
+P2C-131 (b) REUSE, nothing to paint.
+O1: the card's foot stays on `floor.parchment` (revision 2, passed); the strips drawn by code (the recipe, what it used, a weapon's line) take the landed `strip.parchment`.
+O10: the Stable's detail plate is `plate.row` (`normal_t3`) with the landed `icon.padlock` (entry 1.12, not 2.8; point 21 of 4:56 AM MT is withdrawn).
+3.5's other uses: the lessons take the landed `plate.lesson`, the stall's name the landed `plate.name`.
+O7's key caps and controller caps: the revision-2 caps (passed); no painting shows one.
+P2C-131 (c) CODE.
+2.7, the spent tool's plate: the tool draws a dashed outline with rounded corners and a see-through dark face in the plate's box, the dashes whole at every width, the colours off `order_crops/button.tool.spent.webp`; the picture and the words on it are dimmed as the crop has them.
+No piece is owed.
+P2C-131 (d) DROPPED.
+O4 `node.open`: no screen draws it.
+RI.22 the wing: dropped; the pill is `pill.dark`.
+3.29 `tag.ready`: P2-30 stands; the word stands on the card (`Evolve Ready`).
+P2C-131 (e) O7, what the lesson shows.
+The painted hand is not used: for touch the ring and knob stay (R8, LR341).
+The painted mouse is used, which changes LR341's `a mouse press counts as the keyboard's, so the caps show and no mouse icon is drawn`: on the computer, while `Mouse control` is `Steer`, the `Hold to ride` lesson shows the mouse in place of the W A S D caps; pressing a movement key turns it to the caps, a mouse press turns it back.
+With `Hold click to steer` on: the lit mouse and the words `Hold to ride`.
+With it off (the default of Steer): the unlit mouse and the words `Point to ride`, a new key `run.teach.ride_point` (PROPOSAL), and the mount rides toward the pointer (`mouse_steer_deadzone_L`, `mouse_steer_full_L`).
+The lessons writer fits the new words and adds the two computer states at Part B; until the mouse lands, a marked disc stands (STAND-IN).
+P2C-131 (f) For the builders now: the tool draws (c) and the stand-in of (a) 8; the library names `plate.lesson`, `plate.name`, `strip.parchment`, `plate.row` for the Stable's detail plate, and `pill.dark` for the state tag on the two phones.
+The nine of (a) get parts when they land; none is waited for.
+The kit switch: which picture takes a name where two want it (P2C-130, Dec 1, 10:20 AM MT).
+It adds to P2C-124 (d) and to P2C-128 (d) and (e), which belong to LR511.
+P2C-130 (a) `plate.row` is `plate.row/normal_t3` (landing 7: one gold line, notched corners, a rivet in each corner, as entry 1.12 of the order paints it).
+The first `plate.row/row` (the rusted rail with the mottled top, landed as a stand-in on the lead's answer of 4:56 AM MT) is drawn no more.
+The selected row has no piece: its gold rim and glow stay by code on the normal piece, a STAND-IN.
+P2C-130 (b) The page's header is `header.bar` (entry 2.8: the header of the Store, Land view, Codex, Stable, Upgrades); `header.plate` stays the plate of a head inside a panel (entry 2.10).
+P2C-130 (c) `icon.crown` is take 1 until the lead picks on the composed Land view at the phone's size.
+P2C-130 (d) Victory's pennant is `pennant.victory/pennant` (the additions' point 6: forked tails, the seal's eight-point star).
+`banner.red/banner` (entry 3.13, asked by no screen) loads under its own name and is drawn by nothing.
+P2C-130 (e) `icon.skull/large` is a part of its own, `icon.skull.large`, named by the stat rows of Defeat and Victory; `icon.boss_skull` stays the first kit's piece.
+P2C-130 (f) The stat icons: `sword` is `icon.stat.damage`, `shield` `icon.stat.armour`, `leaf_drop` `icon.stat.healing`, `crossed_swords` `icon.stat.attack_speed`; `hits_taken` is Pause's `icon.hits_taken`.
+Six kinds have no picture (health, area, mount speed, pickup, xp, gold): asked of the reference chat on Dec 1; until they land the tool's marked disc stands, a STAND-IN.
+(Changed by LR491 (P2C-138 (a)): the six have their pictures since landing 10; the marked disc leaves the stat rows and the six leave the list of stand-ins. See P2C-138 below.)
+No landed icon is borrowed for them.
+P2C-130 (g) `button.danger` (`plate` 676 by 204, `plate_c_t1` 1589 by 300) and `button.disabled` (`plate`, `run970_t2`): both takes load, each a part of its own, and the library draws a use with the take whose served box is nearest in width to height (P2C-128 (e)).
+`pill.dark`'s takes go by drawn height.
+P2C-130 (h) The plinth is `plinth/turning_t1` (the round stud) until the star's last take is judged by the cutter; `turning_t2` loads and is drawn by nothing.
+The stat icons of landing 10, and the takes of landings 9 and 10 (P2C-138, Dec 1, 11:03 AM MT, on the reference chat's Mail 12 of 11:01 AM MT; it adds to P2C-130 (f)).
+P2C-138 (a) The six kinds that had no picture have one: `heart` is `icon.stat.health`, `sun_ring` `icon.stat.area`, `horseshoe` `icon.stat.mount_speed`, `magnet` `icon.stat.pickup`, `blue_gem` `icon.stat.xp`, `pouch` `icon.stat.gold`.
+With P2C-130 (f)'s four (`sword` damage, `shield` armour, `leaf_drop` healing, `crossed_swords` attack speed) the ten kinds of `game-plan/GAME-PLAN-text.md` lines 421 to 430 each have their picture; the marked disc leaves the stat rows and the six leave the list of stand-ins.
+Each is a first take, bin not judged (the reference chat's pick 296).
+P2C-138 (b) `icon.stat.horseshoe` (bronze, nail holes) is the mount speed's icon and nothing else; the Level up's `icon.horseshoe` (plain gold) stays its own piece.
+P2C-130 (f)'s last sentence stands.
+P2C-138 (c) Landing 9: `card.frame.evolved.frame_t5` is the shown take: `card.frame.evolved` draws it, with its fault on its row (the step at the joins, MEASURED by the cutter at every join of the seven uses; the reference chat's pick 293).
+`frame_t6` loads as a take and is drawn by nothing unless JR16 reads clear (the lead's mail of 10:41 AM MT).
+`plinth.turning_t3` (the star look) loads as a take and is drawn by nothing; `plinth/turning_t1` stays the drawn piece (P2C-130).
+The two undrawn takes are for Brandon's list of looks.
+P2C-138 (d) Landing 10: `field.text.field.png` is gone from main; `field_c2` is the piece.
+A map that still names the old file fails by its name; nothing falls back to it in silence.
+(17) Stand-ins.
+Until a painted piece is loaded into the compose tool, the composed screens show a stand-in in its place: the kit's first piece, another piece, or a drawing by code, as the lines above name them.
+The list of what on the composed screens is not final, and what ends it, is `research/round7/compose/STAND-INS.md`.
+(18) The row's open points (P2C-135, Dec 1, 10:55 AM MT).
+(a) The selected tab keeps its rivets, as the Codex paints it: entry 1.7 and the lead's mail of 4:56 AM MT are later than LR310 and LR332 (12b) and govern.
+What LR310 guarded stays guarded another way: the tab's word is laid rivet to rivet (Part 1 point 15) and steps down the ladder of point 14 before it may touch a rivet; a word on a rivet at any shape or Text size is a MISS and stops the build.
+LR310's sentence `The selected tab's plate carries no rivets on any screen` and LR332 (12b) take that note.
+(b) `button.warn` is not the painted orange plate.
+It stays what LR247 (7) made it: the iron button (now the landed `button.iron/normal`) with its face tinted by code to the muted crimson-iron `#5D2B28`, cream word, for `End the run`, `Restart`, the Abandon's `CONFIRM`, `DISCARD`, Delete's step one and the storage view's `DELETE SAVE`.
+The landed `button.warn/normal` (orange face, bronze rim, no rivets) loads under the name `button.warn.painted` and is drawn by nothing.
+Entry 2.6 of the order was the lead's error: the crop is the last step of the Delete prompt, the plan's `button.danger`, and LR247 (8) had already ruled that face out (`The painted orange-red face leaves K10`).
+(c) `button.danger` is the painted plate of entry 3.1 (gold rim, cut corners, a rivet each end), both takes, as P2C-130 (g) loads them; LR247 (8)'s `is not painted` is changed by this.
+Its colour stays LR301's: the red face inside the rim is set by code so that its mean lies within CIE76 dE 2 of `#CC2C16`, the painted light and shade kept, the rim and rivets untouched, white word.
+For the tool builder: the tint takes a face mask by hue; the test is LR301's on each take, and the rim's mean moves by less than dE 1.
+The lead looks at the composed Delete prompt after the switch.
+(d) The javelin's head: LR470 governs.
+The recoloured head takes hue and chroma from EN18-4's head and its median `L*` is moved to EN18-4's head median, its own shading kept round that median.
+The lead's mail of 1:21 AM MT quoted TK12's first recipe (`lightness kept`) without LR470 in view (fault of the lead).
+The reference chat is told, and asked which recipe its recoloured moments used.
+(e) A setting's name: the plan's name is `front_surround_L` (0.031 L), one setting for every front (`game-plan/GAME-PLAN-settings.md`, the paragraph of the screen-space widths, which says that LR477 (1) named it `cone_arc_surround_L` for the Cone).
+LR477 (1) and LR464 take the note.
+(f) A word: P2C-96 (a)'s `a mirrored repeat` for G22 way 4 is an erratum of the lead's; LR468 (5) lays way 4 as painted, joined by a short cross-fade with no flip, and stands for the join.
+(g) Counts and paths.
+No count of 133 is stated; the row gives the counts it can measure, each with its file.
+The one list of stand-ins is `research/round7/compose/STAND-INS.md` in the repo.
+The P2C rulings are cited from `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`.
+The two mails outside the range stay.
+Landings 2 to 5 stay UNKNOWN in the row where no mail gives a commit.
+(h) Part (14) stays: the marks' answers of 1:21 AM MT and 1:38 AM MT have no other row.
+Part (16) takes P2C-131 and P2C-130; the row is not split.
+Where the row writes P2C-96 (f) or P2C-122 (a) to (f), it keeps one clause that names LR511, which carries the stamp's half whole.
+(19) The rebuilt rows' last points, the iron button's rivets, and one line of the Title's rules (P2C-139, Dec 1, 11:10 AM MT; it also names rows LR480, LR487, LR490, LR511 and LR512, and this row writes it whole).
+(a) The iron button keeps its four rivets (row LR491).
+The landed piece has two at each end, as the order's entries 2.1 and 2.2 ask (`one in each corner`, read off the Buy prompt's `CANCEL` and `BUY`, `Round 6 UI80-3_m2 take 2`, which carry four each).
+One piece serves every screen, the gold and the iron button then match each other, and the order named the Buy prompt as the model.
+No further take is ordered.
+What follows for the layouts: a word stands clear of the rivets at both ends (P2C-135 (a)), and the loader reads `clear_from` off the rivets and not off the middle rows (the runner's fault B, the tool builder's).
+The look goes on the list of decisions made for Brandon, one line.
+(b) The Title's `look/RULES.md`, line 7, is wrong where it says UI67 has no painting of the iPad or the computer.
+MEASURED by the lead on main: `Round 6 UI67-1_m3`, `UI67-1_m4`, `UI67-2_m3` and `UI67-2_m4` are there.
+`look/DIFF.md` line 65 stands: the computer and the iPad have paintings of `returning_resume` (m3) and of m4 only, and `first_ride` and `returning_main` on those two shapes carry over m3.
+The Title's writer mends line 7 at Part B.
+(c) LR487 takes the note the board writer recommends at (15), in its words (the erratum of P2C-133 (c)).
+Table 7 goes into `rulings/LR487.md` whole, all fourteen roles on the four shapes, in the writer's ready sentence: a row written as a file has no cut table (P2C-134 (e) meant this).
+(d) LR480's Why leans on `RULINGS-5` L15 (2), rivets off the selected tab.
+It takes a note at that sentence: Changed by LR491 (P2C-135 (a)): the selected tab keeps its rivets, and the tab's word stands clear of them.
+(e) LR490's note for N6 (Changed by LR491, P2C-131 (e): the painted mouse is drawn) stands, though the map did not list it.
+LR511's sentence naming P2C-138 (a) stands.
+(f) LR491.
+The Changed-by notes the writer wrote from P2C-131 are held as written: (a) 4 and 5 on P2C-63 (a) and (b) and on the additions' point 20; (a) 6 on the additions' point 3 and on the order mail's line on the cream ribbon; (b) on point 21.
+The stall's name plate is the landed `plate.name`, which carries its own stud at each end; P2C-41 (i)'s `with one stud, at the left` falls with the `plate.notice` it stood on, and no stud is laid by code.
+The entry that left the sixteen is 3.32, the plinth (`research/round7/lead/integrate3/KIT-HELD-TASK.md` line 29).
+Part (15) takes one line for landings 9 and 10 with their commits and revisions, STATED in the reference chat's Mail 12 (`research/round7/lead/mail/REF-CHAT-1101-mail12.md`).
+The notes for LR238, LR468 (4) and LR247 (9) stand as the writer's reading, their `from` field saying so.
+(g) Seven more notes for old rows, written by the words rows' writer in the words of its `READING.md`, section (d), second table: LR247 (19) and LR304 (on the two phones the row of chips scrolls sideways as written and gains the fade; on the iPad and the computer P2C-103 (c) stands), LR305 and LR316 (the note of LR331, with LR512 (1) beside (5)(a)), LR354 (the Banish confirm's words), LR349 and LR468 (pointing notes).
+LR359, LR381 and LR457 take none: the word stands only in a Why that quotes an older file.
+(h) For all six long rows: in the table the Why ends `PROPOSAL of Project Planner.` and then the pointer; in the file the Why ends with the PROPOSAL line.
+A note names its row with the date of that row's ruling (Nov 30, 2026 for LR487, Dec 1, 2026 for the others); the assembler's `notes_apply.py` takes both dates.
+Notes of several writers on one old row are merged in row order by the assembler.
+The menu rows' LR489 is accepted as built.
+@@WHY
+STATED by Project Planner in the order to paint the kit pieces again, Nov 30, 2026, 10:36 PM MT, last change 10:43 PM MT (`research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md`, whole; written by the kit comparer and sent by the lead in `research/round7/lead/mail/TO-REF-CHAT-2357-kit-redraw-order.md`, 11:57 PM MT), on the kit's pieces set beside the paintings they follow.
+The other files of rulings, each STATED by Project Planner.
+The additions: `research/round7/lead/kit-redraw/LEAD-ADDITIONS.md`, points 0 to 6 of Nov 30, 2026, 11:55 PM MT; the second list of Dec 1, 2026, 1:22 AM MT; the third of 2:06 AM MT; the fourth of 2:41 AM MT; the fifth of 4:15 AM MT.
+The comparer's list: `research/round7/lead/kit-redraw/THIRD-LIST.md`, Dec 1, 2026, 2:28 AM MT, with parts appended 2:48 AM MT and 4:29 AM MT (MEASURED and STATED by the kit comparer, not by the lead).
+The second corrections list, Dec 1, 2026 (`research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`): P2C-41 (the file gives it no time of its own; it answers the third list of 2:28 AM MT, the lead's looks are of 2:39 AM MT and 2:40 AM MT, and the fourth list written from it is of 2:41 AM MT); P2C-53, 3:42 AM MT, answering the reference chat's mail of 3:41 AM MT on point 18; P2C-63, 4:15 AM MT, on the comparer's question about the boss's pieces; P2C-77, 5:26 AM MT, on the library builder's mail of 5:25 AM MT; P2C-96, 6:56 AM MT, after the reference chat's mail of 6:41 AM MT; P2C-122 (g), 9:40 AM MT, on the reference chat's Mail 8; P2C-130, 10:20 AM MT, on the runner's and the library builder's lists of pieces for the switch; P2C-131, 10:40 AM MT, on the comparer's sheet of the held entries; P2C-135, 10:55 AM MT, on the open points this row's writer put to the lead; P2C-138, 11:03 AM MT, on the reference chat's Mail 12 of 11:01 AM MT (`research/round7/lead/mail/REF-CHAT-1101-mail12.md`), the eleven `icon.stat` pictures of `references/kit/parts/redraw/` opened by the lead on one sheet; P2C-139, 11:10 AM MT, on the five row writers' mails of 11:06 AM MT to 11:08 AM MT and the kit switch runner's mail of 11:05 AM MT, with the landed `references/kit/parts/redraw/button.iron.normal.png` opened by the lead beside the first kit's piece, the order's crop `order_crops/button.iron.webp`, the paintings' halves of four look sheets (Main menu, Loadout, Upgrades and the Buy prompt, upright phone), the landed `plate.name.mount` and `plate.notice.frame`, and the five rows' summary cells.
+The lead's mails to the reference chat of Dec 1, 2026: `research/round7/lead/mail/TO-REF-CHAT-0121-answer-to-mail-1.md` (1:21 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0138-qf-forms.md` (1:38 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0208-kit-redraw-additions.md` (2:08 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0242-kit-redraw-fourth-list.md` (2:41 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0342-name-plate-answers.md` (3:42 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0456-mail2-answers-a.md` and `research/round7/lead/mail/TO-REF-CHAT-0456-mail2-answers-b.md` (4:56 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0655-f1-f9-answers.md` (6:55 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0815-h1-h4-picks-hits-icon.md` (8:15 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0846-mail6-answers.md` (8:46 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0847-mail7-frame-page.md` (8:47 AM MT), `research/round7/lead/mail/TO-REF-CHAT-0937-mail8-answers.md` (9:37 AM MT).
+The reference chat's mail 2 is `research/round7/lead/mail/REF-CHAT-0435-mail2a.md` and `research/round7/lead/mail/REF-CHAT-0435-mail2b.md`; its mail 9 is read only in the lead's digest, `research/round7/lead/mail/REF-CHAT-0956-mail9-DIGEST.md`.
+Every line of these files is a PROPOSAL of Project Planner unless it says MEASURED, STATED or UNKNOWN; none of the answers is Brandon's words.
+Brandon's words behind the order, Nov 28, as the mail of 11:57 PM MT quotes them: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like."
+Why the order, STATED in that mail: every screen has been composed by code from the kit's cut parts and laid beside the Round 6 painting it follows, at the phone's size, and the composed screens read as another, plainer game; part of that was type and layout, the rest is the kit.
+MEASURED by the kit comparer piece by piece: many parts are another shape or plainer than what the paintings show (card frames with a dark square band where the painting has a bright gold bevel and cut corners; pills with round ends where no painted pill has them; tabs, chips, badges, rows, wells and slots without the painted gold rims, cut corners and end rivets).
+For (1), MEASURED by the comparer: all 92 crops were opened on contact sheets and each shows what its entry says, except where an entry says otherwise.
+For (3), point 1: the Level up card's words stand by one inset on every frame, and a bought frame with a wider band would push the words of that card alone.
+For (3), point 2, MEASURED by the lead on `UI58-3_m1 take 2`, `UI58-4_m1 take 2`, `UI58-2_m1` and `UI58-1_m1`: the four tools are painted without rivets on all four shapes.
+For (3), point 3: the four Level up paintings do not agree on the state badge, and the ruling is one form on every shape, the phones'.
+For (4), point 7, MEASURED by the lead on the crops of both rounds: the four painted lessons are all bevelled and the painted notices are flat.
+For (4), point 8: the paintings do not agree on studs; the stud is the lesson plate's mark and a button's, and this strip is neither.
+For (4), point 10: the four tools stand on every hand of the game's most seen screen.
+For (6) (a): one sign for a rank through the game; at 3.5 pt a star and a diamond cannot be told apart, and the diamond keeps its shape.
+For (6) (b): the ring wraps a control of any size and it pulses; a painting does neither better.
+For (6) (c), seen by the lead at 2:39 AM MT on the Round 5 computer board `UI46-1`: the bare `GRYPHON` over pale marble is the weakest of the four names.
+For (6) (f), seen by the lead at 2:40 AM MT: the Refund's brown face with its wide gold rim reads as a button beside the prompt's actions; a note is an aside.
+For (6) (h): a rivet at each end is the mark of the buttons a screen ends on; the tools go without; and a small plate's word is laid with 8 pt at each end, which two rivets would take.
+For (6) (k): the HUD is on screen through every run.
+For (7): the head's plate carries heavy corner brackets, paired rivets and the seal's seat, and none of them belongs under a mount's name; a painted rule would fix the rules' place, and the name's length changes.
+For (8) (a): the two HUD paintings of the upright phone disagree; the bar of 16 pt reads better than a track of 10 on the smallest screen, and the boss's health is what the player reads through the fight; one form serves the four shapes with the two pieces the order already carries.
+For (9), answer 1 (c): the HUD lies over the fight and stays quiet.
+For (9), answer 4: the computer's window has no fixed shape, and one frame scaled up goes soft at 4K.
+For (10): a layout must not move without a count that shows what moved.
+For (11) (c), MEASURED by the lead on the model sheets: UI70-1 about 7 px of 55; UI70-3 and UI70-4 about 4 pt of 30 and 35; the order's 2.7 pt was 0.13 of UI81-3's 21 pt plaque.
+For (11) (e): at 4 no rivet of any size clears the Back box and the wallet.
+For (12): the header is on every menu; a bought frame is looked at on every card of a run; `card.frame.evolved` frames the best moment of a run; the plinth is a marked box today on the Store's, the Stable's, the Loadout's and the Outfitter's previews, the four pages a player sees most outside a run.
+For (13), MEASURED by view by the lead on seven paintings: the painted bases stand between about 0.17 and about 0.34 of their width; the four-point star is on three of the four Loadout paintings and is the kit's own mark on its dividers; the fleur-de-lis stands on one painting of seven and the kit's painting words bar heraldry.
+For (13), the width, MEASURED by the lead from the layouts: the Loadout on the computer draws the plinth 542.5 px wide on a screen of 1920 by 1080, so 1,085 px where the screen is 3840 by 2160.
+For (14), A2: LR199 and LR255 keep the javelin's head in the reserved danger colour, EN18-4 is a body Brandon passed as drawn, and on the palest floor ice-blue is the hardest colour to see.
+For (16), P2C-131 (a) 1 and 2: a player sees nine boxes that read ART, and Storm and Steel both read ST.
+For (16), P2C-131 (a) 4: the layouts lay the frame round the bar alone on all four shapes, and one lord's frame should read the same on every device.
+For (16), P2C-131 (a) 5: a long name on two lines needs the room at the ends.
+For (16), P2C-131 (a) 6, SEEN by the lead and the comparer on the Level up paintings: the computer and the iPad paint the cream ribbon, the two phones a dark pill with a gold rim and gold letters; `pill.pale` landed steel grey.
+For (16), P2C-131 (a) 8, SEEN by the comparer: no painting shows an off toggle on any shape in either round (26 of 40 `R6 UI69` files and the four `Round 5 UI34` boards); the revision-2 off piece's proportion (2 to 1 against 2.33 to 1) and its steel rim would make the track change shape when it is flipped.
+For (16), P2C-131 (d): the mount's own cut-out beside the line says which mount gains, which a wing does not; the word of `tag.ready` is painted on three shapes at about 4 pt on the sideways phone, 9 pt on the iPad and 9 px on the computer (MEASURED off the comparer's tag sizes, within a point), under the smallest letters the game allows, and at the smallest allowed size it is wider than its slot on every shape (P2-30's measure: 47.2 pt against 24 or 28, 60.7 against 44, 87.6 px against 72); the gold double frame and the corner star say it.
+For (16), P2C-131 (e): the ring and knob are the control the lesson teaches and a tapping hand says tap; with `Hold click to steer` off nothing is held.
+For (16), P2C-130 (f), SEEN by the lead on the crop, top to bottom: sword, heart, shield, leaf with a drop, crossed swords with speed lines, a burst, a horseshoe, a magnet, a gem, a bag; the kinds' order is STATED in `game-plan/GAME-PLAN-text.md` lines 421 to 430; a coin stack for the bag or the Level up's horseshoe at another size would be a second look for one thing.
+For (16), P2C-138 (a), SEEN by the lead at five times and at their true 36 px on a pale and on a dark ground: the six read at 36 px on the pale plate and on the dark well, and sit with the first five in outline, light and weight.
+For (18) (b), MEASURED by the lead on the landed pieces: the orange face is (223, 95, 8), 20 CIE76 from `button.gold`'s (243, 138, 6); beside a gold `Cancel` the action that ends a run would be the second bright warm button of the pair.
+STATED, [Apple, Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): `Don't assign the primary role to a button that performs a destructive action`.
+The loud colour is kept for the one choice that cannot be undone (LR301).
+For (19) (a): the runner SEES one rivet at each end on the painted iron plates of his seven screens and four on the landed piece; SEEN by the lead, the paintings do not agree among themselves (four on the Buy prompt and on the Main menu's `LEVEL SELECT`, one at each end on `UPGRADES`, none that can be seen on the Upgrades' `REFUND` and `BUY` or on the Loadout's `RIDE OUT`).
+For (19) (f), SEEN by the lead: the landed `plate.name` carries its own stud at each end.
+For (18) (c), MEASURED by the lead: the two takes' faces are (163, 2, 0) and (136, 2, 1), 12 apart and 12.4 and 23.2 from `#CC2C16`; drawn as painted, the one destructive button would be two reds on two shapes.
+For (18) (d): LR470's reason was measured on the result: with the ice head's lightness kept the head reads lighter and pinker than the danger colour.
+For (15) and the reference chat's lists in (16): what is STATED there is the reference chat's own account; the lead's own look at `plate.row` and `card.frame.default` is in his answers of 4:56 AM MT, and the counts and commits of the landings are the reference chat's, not measured by the lead in these mails.
+Vampire Survivors and Survivor.io: UNKNOWN, not looked for.
+PROPOSAL of Project Planner.
+@@SUMMARY
+Nineteen parts.
+(1) The order, `research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md`: each piece painted blank at three times its largest pt figure and judged on the composed screens.
+(2) The order holds: 14 entries of priority 1, 13 of priority 2, a table of 35 rows and 27 rows of icons; what is not ordered.
+(3), (4), (5) The lead's additions, points 0 to 13.
+(6) The comparer's third list and P2C-41.
+(7) The mount's name plate, `plate.name.mount` (P2C-53).
+(8) The boss's pieces and the HUD's set (P2C-63).
+(9) The lead's answers of 4:56 AM MT.
+(10) A landed piece is switched in by hand (P2C-77).
+(11) What binds a repeat is what is seen (P2C-96).
+(12) The answers of 8:15 AM MT, 8:46 AM MT and 8:47 AM MT.
+(13) The plinth, painted at 0.24 (P2C-122 (g)), and the answers of 9:37 AM MT.
+(14) The answers of 1:21 AM MT and 1:38 AM MT: the cut, and things that are not kit.
+(15) What has landed: landings 1, 6, 9 and 10 with their commits; 2 to 5 UNKNOWN.
+(16) What is held: the fifteen held entries (P2C-131), the kit switch's names (P2C-130), the stat icons of landing 10 (P2C-138).
+(17) Stand-ins: the list is `research/round7/compose/STAND-INS.md`.
+(18) The open points (P2C-135): the selected tab keeps its rivets; `button.warn` stays the tinted iron button; `button.danger` is the painted plate, its red by code; LR470 governs the javelin's head; the setting is `front_surround_L`.
+(19) The last points (P2C-139): the iron button keeps its four rivets.
+Whole in game-plan/rulings/LR491.md.
+@@WHYSUM
+STATED by Project Planner in the order to paint the kit pieces again, Nov 30, 2026, 10:36 PM MT (`research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md`, whole), on the kit's pieces set beside the paintings they follow.
+Also STATED by Project Planner in `research/round7/lead/kit-redraw/LEAD-ADDITIONS.md` (Nov 30, 2026, 11:55 PM MT, to Dec 1, 4:15 AM MT); in P2C-41, P2C-53 (3:42 AM MT), P2C-63 (4:15 AM MT), P2C-77 (5:26 AM MT), P2C-96 (6:56 AM MT), P2C-122 (g) (9:40 AM MT), P2C-130 (10:20 AM MT), P2C-131 (10:40 AM MT), P2C-135 (10:55 AM MT), P2C-138 (11:03 AM MT) and P2C-139 (11:10 AM MT) of `research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md`, Dec 1, 2026; and in the lead's mails to the reference chat from Nov 30, 11:57 PM MT, to Dec 1, 9:37 AM MT.
+The comparer's list is `research/round7/lead/kit-redraw/THIRD-LIST.md` (Dec 1, 2:28 AM MT).
+Brandon's words behind the order: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like."
+Vampire Survivors and Survivor.io: UNKNOWN, not looked for.
+PROPOSAL of Project Planner.
+Whole in game-plan/rulings/LR491.md.

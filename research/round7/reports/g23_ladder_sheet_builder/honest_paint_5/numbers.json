@@ -1,0 +1,3040 @@
+{
+ "boardC5": {
+  "proof_of_step_measure": {
+   "W0": {
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_L": 75.49,
+    "faint_L": 57.97,
+    "lit_L_sd": 0.0,
+    "faint_L_sd": 0.0,
+    "step": 17.52,
+    "step_between": "lit | faint",
+    "step_by_hand": 17.51,
+    "must_fail_masks_slid_8_px__step": 13.99,
+    "must_fail_lit_L_sd": 7.02,
+    "half_step": 17.52,
+    "half_steps_all": "lit | faint 17.52",
+    "half_sur_share_of_px": ""
+   },
+   "W1": {
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_L": 75.49,
+    "faint_L": 57.97,
+    "lit_L_sd": 0.0,
+    "faint_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "dark_px_after_the_tip_on_the_middle_line": 2,
+    "dark_px_above_the_beam_60_px_before_the_tip": 2,
+    "surround_L": 5.35,
+    "surround_L_sd": 0.0,
+    "Lstar_of_dark": 5.35,
+    "step_by_hand": 70.13,
+    "must_fail_masks_slid_8_px__step": 11.01,
+    "must_fail_lit_L_sd": 16.75,
+    "half_step": 41.77,
+    "half_steps_all": "lit | surround 41.77; surround | faint 24.25",
+    "half_sur_share_of_px": 0.56
+   },
+   "W2": {
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_L": 95.78,
+    "faint_L": 57.97,
+    "lit_L_sd": 2.29,
+    "faint_L_sd": 0.0,
+    "step": 37.81,
+    "step_between": "lit | faint",
+    "core_L_by_hand": 96.04,
+    "Lstar_of_FFF0F4": 96.04,
+    "lit_zone_px_not_core": 4,
+    "core_rows": 8,
+    "core_ends_at_tip": true,
+    "core_reaches_shooter_end": true,
+    "step_by_hand": 38.07,
+    "must_fail_masks_slid_8_px__step": 30.15,
+    "must_fail_lit_L_sd": 15.31,
+    "half_step": 37.94,
+    "half_steps_all": "lit | faint 37.94",
+    "half_sur_share_of_px": ""
+   }
+  },
+  "proof_of_track_measure": {
+   "flat_floor_colours_in_cell": 5,
+   "track_L": 57.97,
+   "beside_L": 48.24,
+   "dL": 9.73,
+   "dE00": 9.92,
+   "track_L_sd": 0.0,
+   "beside_L_sd": 0.0,
+   "hand_track_rgb": [
+    188,
+    120,
+    137
+   ],
+   "hand_wash_rgb": [
+    152,
+    100,
+    113
+   ],
+   "hand_dL": 9.73,
+   "must_fail_8px_slide_reads_dL": 1.47,
+   "must_fail_track_L_sd": 4.69,
+   "Lstar_of_white": 100.0,
+   "Lstar_of_black": 0.0,
+   "dE00_same_colour": 0.0,
+   "dE00_L50_to_L51_grey": 0.9992
+  },
+  "w0_cells_against_board_C4": {
+   "LA4": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 6.62,
+    "faint_less_wash_as_C4": 6.27
+   },
+   "LA5": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 8.54,
+    "faint_less_wash_as_C4": 6.36
+   },
+   "LA8": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 7.83,
+    "faint_less_wash_as_C4": 7.56
+   },
+   "LA1": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 14.95,
+    "faint_less_wash_as_C4": 8.27
+   },
+   "LA2": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 26.39,
+    "faint_less_wash_as_C4": 9.65
+   },
+   "LA6": {
+    "px_differing_from_board_C4s_cell": 0,
+    "lit_less_faint_whole_width_as_C4": 28.53,
+    "faint_less_wash_as_C4": 8.0
+   }
+  },
+  "table": [
+   {
+    "land": "LA4",
+    "way": "W0",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.17,
+    "floor_crop_Lstar_99th_percentile": 78.89,
+    "floor_crop_Lstar_max": 93.6,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 70.4,
+    "faint_L_sd": 0.88,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 5.09,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 5.09",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 62.77,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 12.72,
+    "faint_less_wash": 7.63,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 70.44,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 5.05,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 5.05"
+   },
+   {
+    "land": "LA4",
+    "way": "W1",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.17,
+    "floor_crop_Lstar_99th_percentile": 78.89,
+    "floor_crop_Lstar_max": 93.6,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 70.42,
+    "faint_L_sd": 0.89,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 65.07",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 62.69,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 12.8,
+    "faint_less_wash": 7.73,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 70.47,
+    "half_sur_L": 37.09,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 38.4,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 38.40; surround | faint 33.38"
+   },
+   {
+    "land": "LA4",
+    "way": "W2",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.17,
+    "floor_crop_Lstar_99th_percentile": 78.89,
+    "floor_crop_Lstar_max": 93.6,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 70.4,
+    "faint_L_sd": 0.88,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 25.38,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 25.38",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 62.77,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 20.1,
+    "faint_less_wash": 7.63,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 70.44,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 25.47,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 25.47"
+   },
+   {
+    "land": "LA5",
+    "way": "W0",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 66.98,
+    "floor_crop_Lstar_99th_percentile": 87.25,
+    "floor_crop_Lstar_max": 99.21,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 67.06,
+    "faint_L_sd": 1.91,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 8.43,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 8.43",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 60.85,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 14.64,
+    "faint_less_wash": 6.21,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 67.04,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 8.45,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 8.45"
+   },
+   {
+    "land": "LA5",
+    "way": "W1",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 66.98,
+    "floor_crop_Lstar_99th_percentile": 87.25,
+    "floor_crop_Lstar_max": 99.21,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 67.04,
+    "faint_L_sd": 1.95,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 61.69",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 60.75,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 14.74,
+    "faint_less_wash": 6.29,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 67.04,
+    "half_sur_L": 36.19,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 39.3,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 39.30; surround | faint 30.85"
+   },
+   {
+    "land": "LA5",
+    "way": "W2",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 66.98,
+    "floor_crop_Lstar_99th_percentile": 87.25,
+    "floor_crop_Lstar_max": 99.21,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 67.06,
+    "faint_L_sd": 1.91,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 28.72,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 28.72",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 60.85,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 22.02,
+    "faint_less_wash": 6.21,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 67.04,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 28.87,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 28.87"
+   },
+   {
+    "land": "LA8",
+    "way": "W0",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.23,
+    "floor_crop_Lstar_99th_percentile": 82.47,
+    "floor_crop_Lstar_max": 98.03,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 66.79,
+    "faint_L_sd": 0.86,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 8.7,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 8.70",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 61.96,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 13.53,
+    "faint_less_wash": 4.83,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 66.82,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 8.67,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 8.67"
+   },
+   {
+    "land": "LA8",
+    "way": "W1",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.23,
+    "floor_crop_Lstar_99th_percentile": 82.47,
+    "floor_crop_Lstar_max": 98.03,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 66.75,
+    "faint_L_sd": 0.84,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 61.40",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 62.0,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 13.49,
+    "faint_less_wash": 4.75,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 66.79,
+    "half_sur_L": 36.26,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 39.23,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 39.23; surround | faint 30.53"
+   },
+   {
+    "land": "LA8",
+    "way": "W2",
+    "faint_strength": 0.5,
+    "floor_crop_mean_Lstar": 68.23,
+    "floor_crop_Lstar_99th_percentile": 82.47,
+    "floor_crop_Lstar_max": 98.03,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 66.79,
+    "faint_L_sd": 0.86,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 28.99,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 28.99",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 61.96,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 20.91,
+    "faint_less_wash": 4.83,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 66.82,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 29.09,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 29.09"
+   },
+   {
+    "land": "LA1",
+    "way": "W0",
+    "faint_strength": 0.34,
+    "floor_crop_mean_Lstar": 55.68,
+    "floor_crop_Lstar_99th_percentile": 75.27,
+    "floor_crop_Lstar_max": 99.56,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 59.85,
+    "faint_L_sd": 2.41,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 15.64,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 15.64",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 53.79,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 21.7,
+    "faint_less_wash": 6.06,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 59.92,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 15.57,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 15.57"
+   },
+   {
+    "land": "LA1",
+    "way": "W1",
+    "faint_strength": 0.34,
+    "floor_crop_mean_Lstar": 55.68,
+    "floor_crop_Lstar_99th_percentile": 75.27,
+    "floor_crop_Lstar_max": 99.56,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 59.88,
+    "faint_L_sd": 2.47,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 54.53",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 53.94,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 21.55,
+    "faint_less_wash": 5.94,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 59.96,
+    "half_sur_L": 34.06,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 41.43,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 41.43; surround | faint 25.90"
+   },
+   {
+    "land": "LA1",
+    "way": "W2",
+    "faint_strength": 0.34,
+    "floor_crop_mean_Lstar": 55.68,
+    "floor_crop_Lstar_99th_percentile": 75.27,
+    "floor_crop_Lstar_max": 99.56,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 59.85,
+    "faint_L_sd": 2.41,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 35.93,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 35.93",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 53.79,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 29.08,
+    "faint_less_wash": 6.06,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 59.92,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 35.99,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 35.99"
+   },
+   {
+    "land": "LA2",
+    "way": "W0",
+    "faint_strength": 0.24,
+    "floor_crop_mean_Lstar": 35.05,
+    "floor_crop_Lstar_99th_percentile": 63.78,
+    "floor_crop_Lstar_max": 99.68,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 47.65,
+    "faint_L_sd": 3.55,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.84,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.84",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 35.61,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 39.88,
+    "faint_less_wash": 12.04,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 47.59,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 27.9,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 27.90"
+   },
+   {
+    "land": "LA2",
+    "way": "W1",
+    "faint_strength": 0.24,
+    "floor_crop_mean_Lstar": 35.05,
+    "floor_crop_Lstar_99th_percentile": 63.78,
+    "floor_crop_Lstar_max": 99.68,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 47.59,
+    "faint_L_sd": 3.36,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 42.24",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 35.85,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 39.64,
+    "faint_less_wash": 11.74,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 47.55,
+    "half_sur_L": 30.96,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 44.53,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 44.53; surround | faint 16.59"
+   },
+   {
+    "land": "LA2",
+    "way": "W2",
+    "faint_strength": 0.24,
+    "floor_crop_mean_Lstar": 35.05,
+    "floor_crop_Lstar_99th_percentile": 63.78,
+    "floor_crop_Lstar_max": 99.68,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 47.65,
+    "faint_L_sd": 3.55,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 48.13,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 48.13",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 35.61,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 47.26,
+    "faint_less_wash": 12.04,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 47.59,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 48.32,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 48.32"
+   },
+   {
+    "land": "LA6",
+    "way": "W0",
+    "faint_strength": 0.22,
+    "floor_crop_mean_Lstar": 37.09,
+    "floor_crop_Lstar_99th_percentile": 55.23,
+    "floor_crop_Lstar_max": 87.97,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 320,
+    "faint_L": 45.95,
+    "faint_L_sd": 2.49,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 29.54,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 29.54",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 40.11,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 35.38,
+    "faint_less_wash": 5.84,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 75.49,
+    "half_faint_L": 46.09,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 29.4,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 29.40"
+   },
+   {
+    "land": "LA6",
+    "way": "W1",
+    "faint_strength": 0.22,
+    "floor_crop_mean_Lstar": 37.09,
+    "floor_crop_Lstar_99th_percentile": 55.23,
+    "floor_crop_Lstar_max": 87.97,
+    "core_Lstar": "",
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 46.02,
+    "faint_L_sd": 2.53,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 40.67",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 40.12,
+    "wash_beside_px": 3328,
+    "lit_whole_less_wash": 35.37,
+    "faint_less_wash": 5.9,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 46.17,
+    "half_sur_L": 30.15,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 45.34,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 45.34; surround | faint 16.02"
+   },
+   {
+    "land": "LA6",
+    "way": "W2",
+    "faint_strength": 0.22,
+    "floor_crop_mean_Lstar": 37.09,
+    "floor_crop_Lstar_99th_percentile": 55.23,
+    "floor_crop_Lstar_max": 87.97,
+    "core_Lstar": 96.04,
+    "tip_x": 340,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 45.95,
+    "faint_L_sd": 2.49,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 49.83,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 49.83",
+    "lit_whole_L": 82.87,
+    "wash_beside_L": 40.11,
+    "wash_beside_px": 3244,
+    "lit_whole_less_wash": 42.76,
+    "faint_less_wash": 5.84,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 46.09,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 49.82,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 49.82"
+   }
+  ],
+  "quarters": [
+   {
+    "land": "LA4",
+    "way": "W1",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 69.44,
+    "faint_L_sd": 1.59,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 64.09",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 63.04,
+    "wash_beside_px": 1888,
+    "lit_whole_less_wash": 12.45,
+    "faint_less_wash": 6.4,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 69.47,
+    "half_sur_L": 37.03,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 38.46,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 38.46; surround | faint 32.44"
+   },
+   {
+    "land": "LA4",
+    "way": "W1",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 68.22,
+    "faint_L_sd": 1.24,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 62.87",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 63.13,
+    "wash_beside_px": 4780,
+    "lit_whole_less_wash": 12.36,
+    "faint_less_wash": 5.09,
+    "half_lit_px": 78,
+    "half_faint_px": 76,
+    "half_sur_px": 4,
+    "half_lit_L": 75.49,
+    "half_faint_L": 68.26,
+    "half_sur_L": 5.35,
+    "half_sur_share_of_px": 1.0,
+    "half_step": 70.14,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 70.14; surround | faint 62.91"
+   },
+   {
+    "land": "LA4",
+    "way": "W2",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 69.44,
+    "faint_L_sd": 1.59,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 26.34,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 26.34",
+    "lit_whole_L": 82.78,
+    "wash_beside_L": 63.04,
+    "wash_beside_px": 1804,
+    "lit_whole_less_wash": 19.74,
+    "faint_less_wash": 6.4,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 69.48,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 26.43,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 26.43"
+   },
+   {
+    "land": "LA4",
+    "way": "W2",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 68.24,
+    "faint_L_sd": 1.26,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.54,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.54",
+    "lit_whole_L": 82.9,
+    "wash_beside_L": 63.21,
+    "wash_beside_px": 4696,
+    "lit_whole_less_wash": 19.69,
+    "faint_less_wash": 5.03,
+    "half_lit_px": 78,
+    "half_faint_px": 80,
+    "half_sur_px": 0,
+    "half_lit_L": 96.04,
+    "half_faint_L": 68.27,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 27.77,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 27.77"
+   },
+   {
+    "land": "LA5",
+    "way": "W1",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 68.08,
+    "faint_L_sd": 2.57,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 62.73",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 61.17,
+    "wash_beside_px": 1888,
+    "lit_whole_less_wash": 14.32,
+    "faint_less_wash": 6.91,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 68.14,
+    "half_sur_L": 36.08,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 39.41,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 39.41; surround | faint 32.06"
+   },
+   {
+    "land": "LA5",
+    "way": "W1",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 68.08,
+    "faint_L_sd": 1.76,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 62.73",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 61.29,
+    "wash_beside_px": 4780,
+    "lit_whole_less_wash": 14.2,
+    "faint_less_wash": 6.79,
+    "half_lit_px": 78,
+    "half_faint_px": 76,
+    "half_sur_px": 4,
+    "half_lit_L": 75.49,
+    "half_faint_L": 68.1,
+    "half_sur_L": 5.35,
+    "half_sur_share_of_px": 1.0,
+    "half_step": 70.14,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 70.14; surround | faint 62.75"
+   },
+   {
+    "land": "LA5",
+    "way": "W2",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 67.94,
+    "faint_L_sd": 2.6,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.84,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.84",
+    "lit_whole_L": 82.78,
+    "wash_beside_L": 60.7,
+    "wash_beside_px": 1804,
+    "lit_whole_less_wash": 22.08,
+    "faint_less_wash": 7.24,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 68.04,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 27.87,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 27.87"
+   },
+   {
+    "land": "LA5",
+    "way": "W2",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 67.94,
+    "faint_L_sd": 1.86,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.84,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.84",
+    "lit_whole_L": 82.9,
+    "wash_beside_L": 61.07,
+    "wash_beside_px": 4696,
+    "lit_whole_less_wash": 21.83,
+    "faint_less_wash": 6.87,
+    "half_lit_px": 78,
+    "half_faint_px": 80,
+    "half_sur_px": 0,
+    "half_lit_L": 96.04,
+    "half_faint_L": 67.97,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 28.07,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 28.07"
+   },
+   {
+    "land": "LA8",
+    "way": "W1",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 68.58,
+    "faint_L_sd": 2.02,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 63.23",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 61.87,
+    "wash_beside_px": 1888,
+    "lit_whole_less_wash": 13.62,
+    "faint_less_wash": 6.71,
+    "half_lit_px": 76,
+    "half_faint_px": 72,
+    "half_sur_px": 8,
+    "half_lit_L": 75.49,
+    "half_faint_L": 68.54,
+    "half_sur_L": 36.38,
+    "half_sur_share_of_px": 0.56,
+    "half_step": 39.11,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 39.11; surround | faint 32.16"
+   },
+   {
+    "land": "LA8",
+    "way": "W1",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 75.49,
+    "lit_L_sd": 0.0,
+    "faint_px": 304,
+    "faint_L": 68.05,
+    "faint_L_sd": 1.35,
+    "sur_px": 18,
+    "sur_L": 5.35,
+    "sur_L_sd": 0.0,
+    "step": 70.14,
+    "step_between": "lit | surround",
+    "steps_all": "lit | surround 70.14; surround | faint 62.70",
+    "lit_whole_L": 75.49,
+    "wash_beside_L": 61.14,
+    "wash_beside_px": 4780,
+    "lit_whole_less_wash": 14.35,
+    "faint_less_wash": 6.91,
+    "half_lit_px": 78,
+    "half_faint_px": 76,
+    "half_sur_px": 4,
+    "half_lit_L": 75.49,
+    "half_faint_L": 68.1,
+    "half_sur_L": 5.35,
+    "half_sur_share_of_px": 1.0,
+    "half_step": 70.14,
+    "half_step_between": "lit | surround",
+    "half_steps_all": "lit | surround 70.14; surround | faint 62.75"
+   },
+   {
+    "land": "LA8",
+    "way": "W2",
+    "tip_at": 0.25,
+    "faint_strength": 0.5,
+    "tip_x": 220,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 68.52,
+    "faint_L_sd": 1.99,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.26,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.26",
+    "lit_whole_L": 82.78,
+    "wash_beside_L": 62.05,
+    "wash_beside_px": 1804,
+    "lit_whole_less_wash": 20.73,
+    "faint_less_wash": 6.47,
+    "half_lit_px": 76,
+    "half_faint_px": 76,
+    "half_sur_px": 0,
+    "half_lit_L": 95.91,
+    "half_faint_L": 68.49,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 27.42,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 27.42"
+   },
+   {
+    "land": "LA8",
+    "way": "W2",
+    "tip_at": 0.75,
+    "faint_strength": 0.5,
+    "tip_x": 461,
+    "axis_y": 154,
+    "beam_rows": 22,
+    "middle_rows": 8,
+    "lit_px": 318,
+    "lit_L": 95.78,
+    "lit_L_sd": 2.29,
+    "faint_px": 320,
+    "faint_L": 67.96,
+    "faint_L_sd": 1.39,
+    "sur_px": 0,
+    "sur_L": "",
+    "sur_L_sd": "",
+    "step": 27.82,
+    "step_between": "lit | faint",
+    "steps_all": "lit | faint 27.82",
+    "lit_whole_L": 82.9,
+    "wash_beside_L": 61.1,
+    "wash_beside_px": 4696,
+    "lit_whole_less_wash": 21.8,
+    "faint_less_wash": 6.86,
+    "half_lit_px": 78,
+    "half_faint_px": 80,
+    "half_sur_px": 0,
+    "half_lit_L": 96.04,
+    "half_faint_L": 68.0,
+    "half_sur_L": "",
+    "half_sur_share_of_px": "",
+    "half_step": 28.04,
+    "half_step_between": "lit | faint",
+    "half_steps_all": "lit | faint 28.04"
+   }
+  ],
+  "step_at_least_12": {
+   "W0": {
+    "step_at_least_12_on_lands": [
+     "LA1",
+     "LA2",
+     "LA6"
+    ],
+    "smallest_step": 5.09,
+    "smallest_step_half_size": 5.05
+   },
+   "W1": {
+    "step_at_least_12_on_lands": [
+     "LA4",
+     "LA5",
+     "LA8",
+     "LA1",
+     "LA2",
+     "LA6"
+    ],
+    "smallest_step": 70.14,
+    "smallest_step_half_size": 38.4
+   },
+   "W2": {
+    "step_at_least_12_on_lands": [
+     "LA4",
+     "LA5",
+     "LA8",
+     "LA1",
+     "LA2",
+     "LA6"
+    ],
+    "smallest_step": 25.38,
+    "smallest_step_half_size": 25.47
+   }
+  },
+  "boards": {
+   "half_way": {
+    "file": "boardC5_half_way.png",
+    "size_px": [
+     2020,
+     2058
+    ],
+    "cell_origins": {
+     "LA4   W0 as now   faint 0.50": [
+      12,
+      84
+     ],
+     "LA4   W1 dark surround 2 px   faint 0.50": [
+      680,
+      84
+     ],
+     "LA4   W2 pale core   faint 0.50": [
+      1348,
+      84
+     ],
+     "LA5   W0 as now   faint 0.50": [
+      12,
+      416
+     ],
+     "LA5   W1 dark surround 2 px   faint 0.50": [
+      680,
+      416
+     ],
+     "LA5   W2 pale core   faint 0.50": [
+      1348,
+      416
+     ],
+     "LA8   W0 as now   faint 0.50": [
+      12,
+      748
+     ],
+     "LA8   W1 dark surround 2 px   faint 0.50": [
+      680,
+      748
+     ],
+     "LA8   W2 pale core   faint 0.50": [
+      1348,
+      748
+     ],
+     "LA1   W0 as now   faint 0.34": [
+      12,
+      1080
+     ],
+     "LA1   W1 dark surround 2 px   faint 0.34": [
+      680,
+      1080
+     ],
+     "LA1   W2 pale core   faint 0.34": [
+      1348,
+      1080
+     ],
+     "LA2   W0 as now   faint 0.24": [
+      12,
+      1412
+     ],
+     "LA2   W1 dark surround 2 px   faint 0.24": [
+      680,
+      1412
+     ],
+     "LA2   W2 pale core   faint 0.24": [
+      1348,
+      1412
+     ],
+     "LA6   W0 as now   faint 0.22": [
+      12,
+      1744
+     ],
+     "LA6   W1 dark surround 2 px   faint 0.22": [
+      680,
+      1744
+     ],
+     "LA6   W2 pale core   faint 0.22": [
+      1348,
+      1744
+     ]
+    }
+   },
+   "half_size": {
+    "file": "boardC5_half_way_half_size.png",
+    "size_px": [
+     1010,
+     1029
+    ]
+   },
+   "quarters": {
+    "file": "boardC5_quarters.png",
+    "size_px": [
+     1352,
+     2058
+    ],
+    "cell_origins": {
+     "LA4   W1 dark surround 2 px   tip at one quarter": [
+      12,
+      84
+     ],
+     "LA4   W1 dark surround 2 px   tip at three quarters": [
+      680,
+      84
+     ],
+     "LA4   W2 pale core   tip at one quarter": [
+      12,
+      416
+     ],
+     "LA4   W2 pale core   tip at three quarters": [
+      680,
+      416
+     ],
+     "LA5   W1 dark surround 2 px   tip at one quarter": [
+      12,
+      748
+     ],
+     "LA5   W1 dark surround 2 px   tip at three quarters": [
+      680,
+      748
+     ],
+     "LA5   W2 pale core   tip at one quarter": [
+      12,
+      1080
+     ],
+     "LA5   W2 pale core   tip at three quarters": [
+      680,
+      1080
+     ],
+     "LA8   W1 dark surround 2 px   tip at one quarter": [
+      12,
+      1412
+     ],
+     "LA8   W1 dark surround 2 px   tip at three quarters": [
+      680,
+      1412
+     ],
+     "LA8   W2 pale core   tip at one quarter": [
+      12,
+      1744
+     ],
+     "LA8   W2 pale core   tip at three quarters": [
+      680,
+      1744
+     ]
+    }
+   }
+  },
+  "faint_strengths_BD6": {
+   "1": 0.34,
+   "2": 0.24,
+   "3": 0.3,
+   "4": 0.5,
+   "5": 0.5,
+   "6": 0.22,
+   "7": 0.28,
+   "8": 0.5
+  }
+ },
+ "brandon_overlap": {
+  "votes": {
+   "reading_1": {
+    "seats": 9,
+    "easiest_by_way": {
+     "3": 9
+    },
+    "hardest_by_way": {
+     "1": 7,
+     "2": 2
+    },
+    "votes": 9,
+    "page_px": [
+     1000,
+     944
+    ],
+    "asks": [
+     "ATTACKS",
+     "DANGER",
+     "RIDE"
+    ]
+   },
+   "reading_2": {
+    "seats": 12,
+    "votes": 24,
+    "easiest": {
+     "S1 way 1": 8,
+     "S1 way 2": 4,
+     "S3 way 1": 11,
+     "S3 way 2": 1
+    },
+    "hardest": {
+     "S1 way 3": 11,
+     "S1 way 4": 1,
+     "S3 way 3": 12
+    },
+    "way_1_easiest": 19,
+    "way_3_hardest": 23,
+    "page_px": [
+     500,
+     472
+    ],
+    "asks": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ]
+   },
+   "reading_3": {
+    "seats": 24,
+    "votes": 48,
+    "easiest": {
+     "set 1 S1 way 1c": 6,
+     "set 1 S1 way 3": 3,
+     "set 1 S1 way 5c": 3,
+     "set 1 S3 way 1c": 11,
+     "set 1 S3 way 5": 1,
+     "set 2 S1 way 1c": 8,
+     "set 2 S1 way 5": 2,
+     "set 2 S1 way 5c": 2,
+     "set 2 S3 way 1c": 10,
+     "set 2 S3 way 5": 1,
+     "set 2 S3 way 5c": 1
+    },
+    "hardest": {
+     "set 1 S1 way 1c": 4,
+     "set 1 S1 way 3": 7,
+     "set 1 S1 way 5c": 1,
+     "set 1 S3 way 3": 11,
+     "set 1 S3 way 5c": 1,
+     "set 2 S1 way 1c": 2,
+     "set 2 S1 way 3": 10,
+     "set 2 S3 way 3": 12
+    },
+    "easiest_all": {
+     "1c": 35,
+     "5": 4,
+     "5c": 6,
+     "3": 3
+    },
+    "hardest_all": {
+     "1c": 6,
+     "5": 0,
+     "5c": 2,
+     "3": 40
+    },
+    "easiest_S1": {
+     "1c": 14,
+     "5": 2,
+     "5c": 5,
+     "3": 3
+    },
+    "hardest_S1": {
+     "1c": 6,
+     "5": 0,
+     "5c": 1,
+     "3": 17
+    },
+    "easiest_S3": {
+     "1c": 21,
+     "5": 2,
+     "5c": 1,
+     "3": 0
+    },
+    "hardest_S3": {
+     "1c": 0,
+     "5": 0,
+     "5c": 1,
+     "3": 23
+    },
+    "page_px": {
+     "1": [
+      500,
+      472
+     ],
+     "2": [
+      1000,
+      944
+     ]
+    },
+    "asks": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ]
+   }
+  },
+  "numbers_printed": {
+   "reading 1: 9 readers": {
+    "counted": 9,
+    "printed": 9,
+    "agree": true
+   },
+   "reading 1: one outline easiest 9 of 9": {
+    "counted": [
+     9,
+     9
+    ],
+    "printed": [
+     9,
+     9
+    ],
+    "agree": true
+   },
+   "reading 1: computer size (page px)": {
+    "counted": [
+     1000,
+     944
+    ],
+    "printed": [
+     1000,
+     944
+    ],
+    "agree": true
+   },
+   "reading 1 asked": {
+    "counted": [
+     "ATTACKS",
+     "DANGER",
+     "RIDE"
+    ],
+    "printed": [
+     "ATTACKS",
+     "DANGER",
+     "RIDE"
+    ],
+    "agree": true
+   },
+   "reading 2: 12 readers": {
+    "counted": 12,
+    "printed": 12,
+    "agree": true
+   },
+   "reading 2: whole outlines easiest 19 of 24": {
+    "counted": [
+     19,
+     24
+    ],
+    "printed": [
+     19,
+     24
+    ],
+    "agree": true
+   },
+   "reading 2: one outline hardest 23 of 24": {
+    "counted": 23,
+    "printed": 23,
+    "agree": true
+   },
+   "reading 2: phone size (page px)": {
+    "counted": [
+     500,
+     472
+    ],
+    "printed": [
+     500,
+     472
+    ],
+    "agree": true
+   },
+   "reading 2 asked": {
+    "counted": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ],
+    "printed": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ],
+    "agree": true
+   },
+   "reading 3: 24 readers": {
+    "counted": 24,
+    "printed": 24,
+    "agree": true
+   },
+   "reading 3: whole outlines easiest 35 of 48": {
+    "counted": [
+     35,
+     48
+    ],
+    "printed": [
+     35,
+     48
+    ],
+    "agree": true
+   },
+   "reading 3: one outline hardest 40 of 48": {
+    "counted": 40,
+    "printed": 40,
+    "agree": true
+   },
+   "reading 3: in-between paints easiest 4 and 6 of 48": {
+    "counted": [
+     4,
+     6
+    ],
+    "printed": [
+     4,
+     6
+    ],
+    "agree": true
+   },
+   "reading 3: both sizes (page px)": {
+    "counted": {
+     "1": [
+      500,
+      472
+     ],
+     "2": [
+      1000,
+      944
+     ]
+    },
+    "printed": {
+     "1": [
+      500,
+      472
+     ],
+     "2": [
+      1000,
+      944
+     ]
+    },
+    "agree": true
+   },
+   "reading 3 asked": {
+    "counted": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ],
+    "printed": [
+     "DANGER",
+     "RIDE",
+     "UNDER",
+     "FIRST"
+    ],
+    "agree": true
+   },
+   "stress test: whole outlines easiest 14 of 24, hardest 6": {
+    "counted": [
+     14,
+     6,
+     24
+    ],
+    "printed": [
+     14,
+     6,
+     24
+    ],
+    "agree": true
+   },
+   "stress test: one outline easiest 3, hardest 17": {
+    "counted": [
+     3,
+     17
+    ],
+    "printed": [
+     3,
+     17
+    ],
+    "agree": true
+   }
+  },
+  "paintings_against_the_readers_files": {
+   "S3 way 1c set 1": {
+    "file": "pictures_1/picture_05.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 5239,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 1271,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.6,
+    "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+    "painting_px": [
+     500,
+     450
+    ]
+   },
+   "S3 way 1c set 2": {
+    "file": "pictures_2/picture_12.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 19479,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 4423,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 22.7,
+    "half_side_of_the_square_a_disk_is_pasted_in": 22.5,
+    "painting_px": [
+     1000,
+     900
+    ]
+   },
+   "S3 way 3 set 1": {
+    "file": "pictures_1/picture_08.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 5239,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 1255,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.4,
+    "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+    "painting_px": [
+     500,
+     450
+    ]
+   },
+   "S3 way 3 set 2": {
+    "file": "pictures_2/picture_05.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 19479,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 4402,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 22.7,
+    "half_side_of_the_square_a_disk_is_pasted_in": 22.5,
+    "painting_px": [
+     1000,
+     900
+    ]
+   },
+   "S1 way 1c set 1": {
+    "file": "pictures_1/picture_03.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 7271,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 2105,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.7,
+    "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+    "painting_px": [
+     500,
+     450
+    ]
+   },
+   "S1 way 3 set 1": {
+    "file": "pictures_1/picture_11.png",
+    "page_built_from_this_painting_px_differing_from_the_file": 0,
+    "must_fail_page_built_from_the_other_way_px_differing": 7271,
+    "file_under_its_strip_px_differing_from_the_bare_painting": 2123,
+    "those_px_farthest_from_a_lettered_disk_centre_along_x_or_y": 12.7,
+    "half_side_of_the_square_a_disk_is_pasted_in": 12.5,
+    "painting_px": [
+     500,
+     450
+    ]
+   }
+  },
+  "scenes": {
+   "S3": {
+    "floor": "LA6",
+    "marks": 3,
+    "mark_list": "Lit Fuse disk + Hook cone + Ram lane",
+    "first_to_land": "Hook cone",
+    "first_share": 0.935,
+    "rider_under": "Lit Fuse disk",
+    "rider_bbox": [
+     406,
+     394,
+     536,
+     484
+    ],
+    "mark_bboxes": {
+     "disk0": [
+      294,
+      193,
+      645,
+      544
+     ],
+     "cone1": [
+      338,
+      232,
+      491,
+      394
+     ],
+     "lane2": [
+      449,
+      481,
+      842,
+      789
+     ]
+    },
+    "most_washes_on_one_px": 2,
+    "draw_order_soonest_last": "2 0 1",
+    "shares": [
+     0.37,
+     0.935,
+     0.35
+    ]
+   },
+   "small_swing_outline": {
+    "dark_ring_px_clear_of_the_rider": 2806,
+    "of_those_outside_every_other_mark": 0,
+    "dark_px_on_the_ring_left_painting": 2806,
+    "dark_px_on_the_ring_right_painting": 72,
+    "of_those_where_another_attack_s_clock_line_crosses_the_ring": 72,
+    "dark_px_on_the_ring_right_painting_off_those_crossings": 0,
+    "pale_line_px_clear_of_the_rider": 1359,
+    "pale_colour_px_on_it_left": 1359,
+    "pale_colour_px_on_it_right": 1359,
+    "pale_line_width_px": 3,
+    "must_fail_dark_px_on_the_disk_s_ring_right_painting": 5644
+   },
+   "row_2_window": {
+    "x0": 240,
+    "y0": 180,
+    "w": 640,
+    "h": 500,
+    "holds": {
+     "rider": {
+      "px": 4876,
+      "px_in_window": 4876,
+      "whole": true,
+      "bbox": [
+       406,
+       394,
+       536,
+       484
+      ]
+     },
+     "cone": {
+      "px": 18865,
+      "px_in_window": 18865,
+      "whole": true,
+      "bbox": [
+       338,
+       232,
+       491,
+       394
+      ]
+     },
+     "place where the lane crosses the disk": {
+      "px": 4316,
+      "px_in_window": 4316,
+      "whole": true,
+      "bbox": [
+       467,
+       481,
+       582,
+       544
+      ]
+     },
+     "disk": {
+      "px": 97956,
+      "px_in_window": 97956,
+      "whole": true,
+      "bbox": [
+       294,
+       193,
+       645,
+       544
+      ]
+     },
+     "lane": {
+      "px": 64491,
+      "px_in_window": 46259,
+      "whole": false,
+      "bbox": [
+       449,
+       481,
+       842,
+       789
+      ]
+     }
+    },
+    "lane_rows_cut_below": [
+     680,
+     789
+    ],
+    "attackers_spots_full_px": {
+     "Lit Fuse disk": [
+      470.1,
+      369.1
+     ],
+     "Hook cone": [
+      395.7,
+      349.1
+     ],
+     "Ram lane": [
+      778.7,
+      711.3
+     ]
+    },
+    "attackers_spots_in_window": {
+     "Lit Fuse disk": true,
+     "Hook cone": true,
+     "Ram lane": false
+    }
+   },
+   "S1": {
+    "floor": "LA1",
+    "marks": 5,
+    "mark_list": "Lit Fuse disk + Ram lane + Single Bolt line + Hook cone + Hook cone",
+    "first_to_land": "Single Bolt line",
+    "first_share": 0.8,
+    "rider_under": "Lit Fuse disk + Single Bolt line + Hook cone + Hook cone",
+    "rider_bbox": [
+     336,
+     474,
+     466,
+     564
+    ],
+    "mark_bboxes": {
+     "disk0": [
+      166,
+      284,
+      517,
+      635
+     ],
+     "lane1": [
+      436,
+      84,
+      763,
+      468
+     ],
+     "bolt2": [
+      249,
+      471,
+      840,
+      624
+     ],
+     "cone3": [
+      288,
+      498,
+      449,
+      652
+     ],
+     "cone4": [
+      344,
+      504,
+      503,
+      663
+     ]
+    },
+    "most_washes_on_one_px": 2,
+    "draw_order_soonest_last": "1 0 3 4 2",
+    "shares": [
+     0.37,
+     0.35,
+     0.8,
+     0.482,
+     0.482
+    ]
+   }
+  },
+  "page": {
+   "file": "brandon_overlap_paint.jpg",
+   "size_px": [
+    1318,
+    2120
+   ],
+   "megapixels": 2.794,
+   "cells_x": [
+    14,
+    664
+   ],
+   "cell_width": 640,
+   "jpeg_quality": 93,
+   "jpeg_largest_channel_error": 31,
+   "jpeg_mean_channel_error": 1.642,
+   "head_y_range": [
+    0,
+    120
+   ],
+   "rows": [
+    {
+     "row": 1,
+     "heading": "A moment from the game, at phone size",
+     "y_range": [
+      121,
+      669
+     ],
+     "heading_y": 121,
+     "pictures_y": [
+      153,
+      602
+     ],
+     "caption_y": [
+      612,
+      657
+     ],
+     "picture_px": [
+      500,
+      450
+     ],
+     "pictures_x": [
+      [
+       84,
+       583
+      ],
+      [
+       734,
+       1233
+      ]
+     ]
+    },
+    {
+     "row": 2,
+     "heading": "The same moment at computer size (part of the screen)",
+     "y_range": [
+      686,
+      1238
+     ],
+     "heading_y": 686,
+     "pictures_y": [
+      718,
+      1217
+     ],
+     "caption_y": null,
+     "picture_px": [
+      640,
+      500
+     ],
+     "pictures_x": [
+      [
+       14,
+       653
+      ],
+      [
+       664,
+       1303
+      ]
+     ]
+    },
+    {
+     "row": 3,
+     "heading": "A stress test, not a moment from the game",
+     "y_range": [
+      1255,
+      1826
+     ],
+     "heading_y": 1255,
+     "pictures_y": [
+      1310,
+      1759
+     ],
+     "caption_y": [
+      1769,
+      1814
+     ],
+     "picture_px": [
+      500,
+      450
+     ],
+     "pictures_x": [
+      [
+       84,
+       583
+      ],
+      [
+       734,
+       1233
+      ]
+     ]
+    }
+   ],
+   "rules_y": [
+    670,
+    1239,
+    1827
+   ],
+   "foot_y_range": [
+    1843,
+    2119
+   ],
+   "pictures": {
+    "row 1 left": {
+     "scene": "S3",
+     "way": "1c",
+     "size": "half size, whole",
+     "px": [
+      500,
+      450
+     ],
+     "at": [
+      84,
+      153
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 5484
+    },
+    "row 1 right": {
+     "scene": "S3",
+     "way": "3",
+     "size": "half size, whole",
+     "px": [
+      500,
+      450
+     ],
+     "at": [
+      734,
+      153
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 5484
+    },
+    "row 2 left": {
+     "scene": "S3",
+     "way": "1c",
+     "size": "one to one, window",
+     "px": [
+      640,
+      500
+     ],
+     "at": [
+      14,
+      718
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 20611
+    },
+    "row 2 right": {
+     "scene": "S3",
+     "way": "3",
+     "size": "one to one, window",
+     "px": [
+      640,
+      500
+     ],
+     "at": [
+      664,
+      718
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 20611
+    },
+    "row 3 left": {
+     "scene": "S1",
+     "way": "1c",
+     "size": "half size, whole",
+     "px": [
+      500,
+      450
+     ],
+     "at": [
+      84,
+      1310
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 7576
+    },
+    "row 3 right": {
+     "scene": "S1",
+     "way": "3",
+     "size": "half size, whole",
+     "px": [
+      500,
+      450
+     ],
+     "at": [
+      734,
+      1310
+     ],
+     "px_differing_from_reading_3s_painting": 0,
+     "must_fail_px_differing_from_the_other_way": 7576
+    }
+   },
+   "crosses": [
+    {
+     "picture": "row 1 left",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      235,
+      184
+     ],
+     "at_on_page": [
+      319,
+      337
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 1 left",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      198,
+      174
+     ],
+     "at_on_page": [
+      282,
+      327
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 1 left",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      389,
+      355
+     ],
+     "at_on_page": [
+      473,
+      508
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 1 right",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      235,
+      184
+     ],
+     "at_on_page": [
+      969,
+      337
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 1 right",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      198,
+      174
+     ],
+     "at_on_page": [
+      932,
+      327
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 1 right",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      389,
+      355
+     ],
+     "at_on_page": [
+      1123,
+      508
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 2 left",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      230,
+      189
+     ],
+     "at_on_page": [
+      244,
+      907
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 2 left",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      156,
+      169
+     ],
+     "at_on_page": [
+      170,
+      887
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 2 left",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      539,
+      531
+     ],
+     "at_on_page": [
+      553,
+      1249
+     ],
+     "span_px": null,
+     "px_changed": 0,
+     "px_on_the_rider": 0,
+     "whole": false
+    },
+    {
+     "picture": "row 2 right",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      230,
+      189
+     ],
+     "at_on_page": [
+      894,
+      907
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 2 right",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      156,
+      169
+     ],
+     "at_on_page": [
+      820,
+      887
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 2 right",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      539,
+      531
+     ],
+     "at_on_page": [
+      1203,
+      1249
+     ],
+     "span_px": null,
+     "px_changed": 0,
+     "px_on_the_rider": 0,
+     "whole": false
+    },
+    {
+     "picture": "row 3 left",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      171,
+      230
+     ],
+     "at_on_page": [
+      255,
+      1540
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 left",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      344,
+      74
+     ],
+     "at_on_page": [
+      428,
+      1384
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 left",
+     "attacker": "Single Bolt line",
+     "at_in_picture": [
+      392,
+      263
+     ],
+     "at_on_page": [
+      476,
+      1573
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 left",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      166,
+      303
+     ],
+     "at_on_page": [
+      250,
+      1613
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 left",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      229,
+      309
+     ],
+     "at_on_page": [
+      313,
+      1619
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 right",
+     "attacker": "Lit Fuse disk",
+     "at_in_picture": [
+      171,
+      230
+     ],
+     "at_on_page": [
+      905,
+      1540
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 right",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      344,
+      74
+     ],
+     "at_on_page": [
+      1078,
+      1384
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 right",
+     "attacker": "Single Bolt line",
+     "at_in_picture": [
+      392,
+      263
+     ],
+     "at_on_page": [
+      1126,
+      1573
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 right",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      166,
+      303
+     ],
+     "at_on_page": [
+      900,
+      1613
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    },
+    {
+     "picture": "row 3 right",
+     "attacker": "Hook cone",
+     "at_in_picture": [
+      229,
+      309
+     ],
+     "at_on_page": [
+      963,
+      1619
+     ],
+     "span_px": [
+      13,
+      13
+     ],
+     "px_changed": 105,
+     "px_on_the_rider": 0,
+     "whole": true
+    }
+   ],
+   "cross_arm": 5,
+   "cross_span_px_of_every_whole_cross": [
+    13,
+    13
+   ],
+   "crosses_cut_or_missing": [
+    {
+     "picture": "row 2 left",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      539,
+      531
+     ],
+     "at_on_page": [
+      553,
+      1249
+     ],
+     "span_px": null,
+     "px_changed": 0,
+     "px_on_the_rider": 0,
+     "whole": false
+    },
+    {
+     "picture": "row 2 right",
+     "attacker": "Ram lane",
+     "at_in_picture": [
+      539,
+      531
+     ],
+     "at_on_page": [
+      1203,
+      1249
+     ],
+     "span_px": null,
+     "px_changed": 0,
+     "px_on_the_rider": 0,
+     "whole": false
+    }
+   ],
+   "text_lines": [
+    {
+     "text": "Dusk Knight: when attacks overlap",
+     "x": 14,
+     "y": 14,
+     "drawn_width_px": 533,
+     "room_px": 1290,
+     "spare_px": 757,
+     "rows": [
+      19,
+      45
+     ]
+    },
+    {
+     "text": "Every attack keeps its whole outline. The one that lands soonest is drawn on top. A pile never gets darker than two attacks deep.",
+     "x": 14,
+     "y": 52,
+     "drawn_width_px": 1104,
+     "room_px": 1290,
+     "spare_px": 186,
+     "rows": [
+      55,
+      71
+     ]
+    },
+    {
+     "text": "Chosen: every attack keeps its whole outline.",
+     "x": 14,
+     "y": 88,
+     "drawn_width_px": 437,
+     "room_px": 640,
+     "spare_px": 203,
+     "rows": [
+      91,
+      107
+     ]
+    },
+    {
+     "text": "Not chosen: one outline round everything.",
+     "x": 664,
+     "y": 88,
+     "drawn_width_px": 407,
+     "room_px": 640,
+     "spare_px": 233,
+     "rows": [
+      91,
+      107
+     ]
+    },
+    {
+     "text": "A moment from the game, at phone size",
+     "x": 14,
+     "y": 121,
+     "drawn_width_px": 409,
+     "room_px": 1290,
+     "spare_px": 881,
+     "rows": [
+      124,
+      141
+     ]
+    },
+    {
+     "text": "An elite's swing inside a Sapper's blast, with a Charger's lane across. The small swing is the next attack to land.",
+     "x": 14,
+     "y": 612,
+     "drawn_width_px": 954,
+     "room_px": 1290,
+     "spare_px": 336,
+     "rows": [
+      615,
+      631
+     ]
+    },
+    {
+     "text": "In the right-hand picture it has no dark outline left, only a thin pale line.",
+     "x": 14,
+     "y": 635,
+     "drawn_width_px": 612,
+     "room_px": 1290,
+     "spare_px": 678,
+     "rows": [
+      638,
+      654
+     ]
+    },
+    {
+     "text": "The same moment at computer size (part of the screen)",
+     "x": 14,
+     "y": 686,
+     "drawn_width_px": 569,
+     "room_px": 1290,
+     "spare_px": 721,
+     "rows": [
+      689,
+      706
+     ]
+    },
+    {
+     "text": "A stress test, not a moment from the game",
+     "x": 14,
+     "y": 1255,
+     "drawn_width_px": 440,
+     "room_px": 1290,
+     "spare_px": 850,
+     "rows": [
+      1258,
+      1275
+     ]
+    },
+    {
+     "text": "Five attacks at once on the first land, where the plan allows two, and a third in a set-piece. Phone size.",
+     "x": 14,
+     "y": 1280,
+     "drawn_width_px": 875,
+     "room_px": 1290,
+     "spare_px": 415,
+     "rows": [
+      1283,
+      1299
+     ]
+    },
+    {
+     "text": "This is where the chosen paint is heaviest. On this pile the readers called whole outlines easiest 14 times of 24 and hardest 6 times;",
+     "x": 14,
+     "y": 1769,
+     "drawn_width_px": 1129,
+     "room_px": 1290,
+     "spare_px": 162,
+     "rows": [
+      1772,
+      1788
+     ]
+    },
+    {
+     "text": "one outline easiest 3 times and hardest 17 times.",
+     "x": 14,
+     "y": 1792,
+     "drawn_width_px": 423,
+     "room_px": 1290,
+     "spare_px": 867,
+     "rows": [
+      1795,
+      1807
+     ]
+    },
+    {
+     "text": "How it was chosen",
+     "x": 14,
+     "y": 1843,
+     "drawn_width_px": 189,
+     "room_px": 1290,
+     "spare_px": 1101,
+     "rows": [
+      1846,
+      1859
+     ]
+    },
+    {
+     "text": "Reading 1: 9 readers, computer size. Asked: how many attacks, is he in danger, which way out. One outline called easiest 9 of 9.",
+     "x": 14,
+     "y": 1870,
+     "drawn_width_px": 1099,
+     "room_px": 1290,
+     "spare_px": 191,
+     "rows": [
+      1873,
+      1889
+     ]
+    },
+    {
+     "text": "Reading 2: 12 readers, phone size. Asked also: which attacks cover him, and which lands first.",
+     "x": 14,
+     "y": 1894,
+     "drawn_width_px": 803,
+     "room_px": 1290,
+     "spare_px": 487,
+     "rows": [
+      1897,
+      1913
+     ]
+    },
+    {
+     "text": "Whole outlines called easiest 19 of 24; one outline hardest 23 of 24.",
+     "x": 110,
+     "y": 1918,
+     "drawn_width_px": 582,
+     "room_px": 1194,
+     "spare_px": 612,
+     "rows": [
+      1921,
+      1935
+     ]
+    },
+    {
+     "text": "Reading 3: 24 readers, both sizes, the same questions as Reading 2, four paints. Whole outlines as chosen called easiest 35 of 48;",
+     "x": 14,
+     "y": 1942,
+     "drawn_width_px": 1112,
+     "room_px": 1290,
+     "spare_px": 178,
+     "rows": [
+      1945,
+      1961
+     ]
+    },
+    {
+     "text": "one outline hardest 40 of 48. Two in-between paints: easiest 4 and 6 of 48.",
+     "x": 110,
+     "y": 1966,
+     "drawn_width_px": 638,
+     "room_px": 1194,
+     "spare_px": 556,
+     "rows": [
+      1969,
+      1985
+     ]
+    },
+    {
+     "text": "Reading 1 went the other way. It differed in several things: it did not ask which attacks cover him or which lands first,",
+     "x": 14,
+     "y": 1990,
+     "drawn_width_px": 1001,
+     "room_px": 1290,
+     "spare_px": 289,
+     "rows": [
+      1993,
+      2009
+     ]
+    },
+    {
+     "text": "it showed three paints, and its attackers had no letters. Why the vote turned is not proven.",
+     "x": 110,
+     "y": 2014,
+     "drawn_width_px": 776,
+     "room_px": 1194,
+     "spare_px": 418,
+     "rows": [
+      2017,
+      2033
+     ]
+    },
+    {
+     "text": "The readers are AI readers. Each saw only a picture and the questions.",
+     "x": 14,
+     "y": 2038,
+     "drawn_width_px": 604,
+     "room_px": 1290,
+     "spare_px": 687,
+     "rows": [
+      2041,
+      2057
+     ]
+    },
+    {
+     "text": "Since Nov 30 an ordinary enemy's close swing or shot has no ground mark. Piles come from elites, bosses, charges, dives and blasts.",
+     "x": 14,
+     "y": 2062,
+     "drawn_width_px": 1137,
+     "room_px": 1290,
+     "spare_px": 153,
+     "rows": [
+      2065,
+      2081
+     ]
+    },
+    {
+     "text": "Small cross: where an attacker stands.",
+     "x": 14,
+     "y": 2086,
+     "drawn_width_px": 329,
+     "room_px": 1290,
+     "spare_px": 961,
+     "rows": [
+      2089,
+      2101
+     ]
+    }
+   ],
+   "least_spare_px": 153,
+   "lines_under_a_picture": [],
+   "lines_on_each_other": [],
+   "words": [
+    "Dusk Knight: when attacks overlap",
+    "Every attack keeps its whole outline. The one that lands soonest is drawn on top. A pile never gets darker than two attacks deep.",
+    "Chosen: every attack keeps its whole outline.",
+    "Not chosen: one outline round everything.",
+    "A moment from the game, at phone size",
+    "An elite's swing inside a Sapper's blast, with a Charger's lane across. The small swing is the next attack to land. In the right-hand picture it has no dark outline left, only a thin pale line.",
+    "The same moment at computer size (part of the screen)",
+    "A stress test, not a moment from the game",
+    "Five attacks at once on the first land, where the plan allows two, and a third in a set-piece. Phone size.",
+    "This is where the chosen paint is heaviest. On this pile the readers called whole outlines easiest 14 times of 24 and hardest 6 times; one outline easiest 3 times and hardest 17 times.",
+    "How it was chosen",
+    "Reading 1: 9 readers, computer size. Asked: how many attacks, is he in danger, which way out. One outline called easiest 9 of 9.",
+    "Reading 2: 12 readers, phone size. Asked also: which attacks cover him, and which lands first.\nWhole outlines called easiest 19 of 24; one outline hardest 23 of 24.",
+    "Reading 3: 24 readers, both sizes, the same questions as Reading 2, four paints. Whole outlines as chosen called easiest 35 of 48;\none outline hardest 40 of 48. Two in-between paints: easiest 4 and 6 of 48.",
+    "Reading 1 went the other way. It differed in several things: it did not ask which attacks cover him or which lands first,\nit showed three paints, and its attackers had no letters. Why the vote turned is not proven.",
+    "The readers are AI readers. Each saw only a picture and the questions.",
+    "Since Nov 30 an ordinary enemy's close swing or shot has no ground mark. Piles come from elites, bosses, charges, dives and blasts.",
+    "Small cross: where an attacker stands."
+   ]
+  }
+ }
+}

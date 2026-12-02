@@ -1,0 +1,37 @@
+banner box[567, 4, 1285, 159] z2
+cardname box[396, 304, 893, 385] z2
+cardlines box[384, 359, 899, 489] z2
+fused box[384, 506, 899, 624] z2
+notnow box[567, 647, 1285, 795] z2
+scratch/mt_side_UI84-4m2_banner_0.png (1528, 656)
+scratch/mt_side_UI84-4m2_banner_1.png (1122, 680)
+scratch/mt_side_UI84-4m2_banner_2.png (1528, 388)
+title box[1179, 304, 1799, 422] z2
+line box[1179, 402, 1799, 563] z2
+resume box[1216, 543, 1750, 697] z2
+scratch/mt_side_UI65-4m3_title_0.png (1332, 742)
+scratch/mt_side_UI65-4m3_title_1.png (1160, 400)
+title box[567, 200, 1273, 336] z2
+field box[433, 353, 1419, 477] z2
+warn box[433, 475, 1419, 563] z2
+cancel box[445, 555, 930, 710] z2
+import box[910, 555, 1407, 710] z2
+scratch/mt_side_UI69-4m3_title_0.png (1504, 364)
+scratch/mt_side_UI69-4m3_title_1.png (2064, 340)
+scratch/mt_side_UI69-4m3_title_2.png (2064, 268)
+scratch/mt_side_UI69-4m3_title_3.png (1086, 804)
+card box[78, 194, 807, 697] z1
+resumeword box[359, 218, 710, 330] z2
+cardlines box[359, 298, 759, 453] z2
+mainmenu box[114, 671, 759, 807] z2
+scratch/mt_side_UI68-4m4_card_0.png (892, 1313)
+scratch/mt_side_UI68-4m4_card_1.png (1382, 364)
+title box[714, 243, 1077, 367] z2
+line box[763, 335, 1211, 477] z2
+banish box[665, 445, 942, 587] z2
+cancel box[916, 445, 1199, 587] z2
+scratch/mt_side_UI58-4m2_title_0.png (988, 1092)
+scratch/mt_side_UI58-4m2_title_1.png (658, 376)
+continue box[690, 726, 1150, 852] z2
+cardlines box[751, 506, 1107, 734] z2
+scratch/mt_side_UI59-4m4_continue_0.png (1012, 892)

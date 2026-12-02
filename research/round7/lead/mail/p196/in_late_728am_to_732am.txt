@@ -1,0 +1,6 @@
+Noted 7:32 AM MT, Wed Dec 2, 2026 (clock read in this command). Mails that came after my 7:28 AM MT rulings, in short (the mails themselves were read whole; the md5s are in MD5-MAILED.tsv and each was matched against the file on disk at 7:32 AM MT, MEASURED):
+- Land view writer: READING.md and RULES.md changed for the rulings; no question.
+- Stable writer: RULES.md, close/row.md, READING.md changed (line 4 takes the tail, the list-and-pane rule named); no question.
+- Evolve writer: evolve_fuse_choice RULES.md and READING.md changed; he kept one sentence of his own beside my words: stays.
+- Loadout writer: outfitter RULES.md and READING.md changed; no question.
+No answer owed to any of the four.

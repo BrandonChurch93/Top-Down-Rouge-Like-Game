@@ -1,0 +1,6 @@
+https://www.cloudflare.com/terms/
+https://www.cloudflare.com/plans/
+https://developer.android.com/studio/run/device
+https://capacitorjs.com/docs/getting-started/environment-setup
+https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key
+https://developer.apple.com/design/human-interface-guidelines/designing-for-games

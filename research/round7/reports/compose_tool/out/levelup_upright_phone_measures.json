@@ -1,0 +1,964 @@
+{
+ "layout": "levelup_upright_phone",
+ "screen": "Level-up cards (UI21), three stacked cards",
+ "shape": "upright_phone",
+ "pt": [
+  393,
+  852
+ ],
+ "px": [
+  1179,
+  2556
+ ],
+ "px_per_pt": 3,
+ "safe": {
+  "top": 59,
+  "bottom": 34,
+  "left": 0,
+  "right": 0
+ },
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1179,
+    2556
+   ],
+   "asked": [
+    1179,
+    2556
+   ],
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "Pyre Nova kind",
+   "measured": "11 pt, capitals 7.85 pt = 23.6 px (NotoSans-var.ttf)",
+   "asked": ">= 11 pt and capitals >= 7.5 pt",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_text",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the safe area",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 393, y 59 to 818 pt",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "card Pyre Nova",
+   "measured": "353.00 x 128.00",
+   "asked": "row: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "card Pyre Nova",
+   "measured": "353.00 x 128.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "card Greatsword",
+   "measured": "353.00 x 128.00",
+   "asked": "row: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "card Greatsword",
+   "measured": "353.00 x 128.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "card Whetstone",
+   "measured": "353.00 x 128.00",
+   "asked": "row: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "card Whetstone",
+   "measured": "353.00 x 128.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Reroll 2",
+   "measured": "173.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Reroll 2",
+   "measured": "172.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Hold 1",
+   "measured": "172.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Hold 1",
+   "measured": "172.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Banish 1",
+   "measured": "173.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Banish 1",
+   "measured": "172.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "drawn size, pt",
+   "element": "Skip +8 XP",
+   "measured": "172.00 x 52.00",
+   "asked": "secondary: 52 high or more",
+   "ok": true
+  },
+  {
+   "check": "touch rectangle, pt",
+   "element": "Skip +8 XP",
+   "measured": "172.50 x 52.00",
+   "asked": ">= 48 x 48",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between touch rectangles, pt",
+   "element": "screen",
+   "measured": 8,
+   "asked": ">= 8",
+   "ok": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "6",
+   "name": "card Pyre Nova",
+   "role": "row",
+   "box": [
+    20,
+    220,
+    353,
+    128
+   ],
+   "drawn": [
+    353.0,
+    128.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    20,
+    220,
+    353,
+    128
+   ],
+   "nearest": [
+    "card Greatsword",
+    8
+   ]
+  },
+  {
+   "id": "7",
+   "name": "card Greatsword",
+   "role": "row",
+   "box": [
+    20,
+    356,
+    353,
+    128
+   ],
+   "drawn": [
+    353.0,
+    128.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    20,
+    356,
+    353,
+    128
+   ],
+   "nearest": [
+    "card Pyre Nova",
+    8
+   ]
+  },
+  {
+   "id": "8",
+   "name": "card Whetstone",
+   "role": "row",
+   "box": [
+    20,
+    492,
+    353,
+    128
+   ],
+   "drawn": [
+    353.0,
+    128.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    20,
+    492,
+    353,
+    128
+   ],
+   "nearest": [
+    "card Greatsword",
+    8
+   ]
+  },
+  {
+   "id": "9",
+   "name": "Reroll 2",
+   "role": "secondary",
+   "box": [
+    20,
+    632,
+    172.5,
+    52
+   ],
+   "drawn": [
+    173.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    20,
+    632,
+    172.5,
+    52
+   ],
+   "nearest": [
+    "Hold 1",
+    8.0
+   ]
+  },
+  {
+   "id": "11",
+   "name": "Hold 1",
+   "role": "secondary",
+   "box": [
+    200.5,
+    632,
+    172.5,
+    52
+   ],
+   "drawn": [
+    172.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    200.5,
+    632,
+    172.5,
+    52
+   ],
+   "nearest": [
+    "Reroll 2",
+    8.0
+   ]
+  },
+  {
+   "id": "13",
+   "name": "Banish 1",
+   "role": "secondary",
+   "box": [
+    20,
+    724,
+    172.5,
+    52
+   ],
+   "drawn": [
+    173.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    20,
+    724,
+    172.5,
+    52
+   ],
+   "nearest": [
+    "Skip +8 XP",
+    8.0
+   ]
+  },
+  {
+   "id": "15",
+   "name": "Skip +8 XP",
+   "role": "secondary",
+   "box": [
+    200.5,
+    724,
+    172.5,
+    52
+   ],
+   "drawn": [
+    172.0,
+    52.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "52 high or more",
+   "touch": [
+    200.5,
+    724,
+    172.5,
+    52
+   ],
+   "nearest": [
+    "Banish 1",
+    8.0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "4",
+   "name": "title",
+   "text": "LEVEL UP",
+   "style": "title",
+   "pt": 30,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 20.28,
+   "cap_px": 60.8,
+   "box": [
+    125.297,
+    112,
+    142.406,
+    36
+   ],
+   "room_w": 353,
+   "width": 142.41,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "6.1",
+   "name": "Pyre Nova kind",
+   "text": "Weapon",
+   "style": "ink_tag",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    147,
+    232.406,
+    45.813,
+    13.188
+   ],
+   "room_w": 214,
+   "width": 45.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Pyre Nova",
+   "label_role": "row"
+  },
+  {
+   "id": "6.2",
+   "name": "Pyre Nova name",
+   "text": "Pyre Nova",
+   "style": "ink_name",
+   "pt": 22,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    147,
+    244.297,
+    104.75,
+    26.391
+   ],
+   "room_w": 214,
+   "width": 104.75,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Pyre Nova",
+   "label_role": "row"
+  },
+  {
+   "id": "6.3",
+   "name": "Pyre Nova rank",
+   "text": "New",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    272.203,
+    27.781,
+    15.594
+   ],
+   "room_w": 214,
+   "width": 27.78,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Pyre Nova",
+   "label_role": "row"
+  },
+  {
+   "id": "6.4",
+   "name": "Pyre Nova words",
+   "text": "A ring of flame spreads from you and pushes foes back.",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    288,
+    214,
+    31.188
+   ],
+   "room_w": 214,
+   "width": 214,
+   "lines_used": 2,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Pyre Nova",
+   "label_role": "row"
+  },
+  {
+   "id": "6.5",
+   "name": "Pyre Nova evolves",
+   "text": "Evolves with Hourglass",
+   "style": "ink_tag",
+   "pt": 12,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 8.57,
+   "cap_px": 25.7,
+   "box": [
+    147,
+    321.297,
+    142.594,
+    14.391
+   ],
+   "room_w": 214,
+   "width": 142.59,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Pyre Nova",
+   "label_role": "row"
+  },
+  {
+   "id": "7.1",
+   "name": "Greatsword kind",
+   "text": "Weapon",
+   "style": "ink_tag",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    147,
+    368.406,
+    45.813,
+    13.188
+   ],
+   "room_w": 214,
+   "width": 45.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Greatsword",
+   "label_role": "row"
+  },
+  {
+   "id": "7.2",
+   "name": "Greatsword name",
+   "text": "Greatsword",
+   "style": "ink_name",
+   "pt": 22,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    147,
+    380.297,
+    120.297,
+    26.391
+   ],
+   "room_w": 214,
+   "width": 120.3,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Greatsword",
+   "label_role": "row"
+  },
+  {
+   "id": "7.3",
+   "name": "Greatsword rank",
+   "text": "Rank 1 to 2",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    408.203,
+    69.016,
+    15.594
+   ],
+   "room_w": 214,
+   "width": 69.02,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Greatsword",
+   "label_role": "row"
+  },
+  {
+   "id": "7.4",
+   "name": "Greatsword words",
+   "text": "Damage +33%",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    424,
+    214,
+    15.594
+   ],
+   "room_w": 214,
+   "width": 214,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Greatsword",
+   "label_role": "row"
+  },
+  {
+   "id": "7.5",
+   "name": "Greatsword evolves",
+   "text": "Evolves with Whetstone",
+   "style": "ink_tag",
+   "pt": 12,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 8.57,
+   "cap_px": 25.7,
+   "box": [
+    147,
+    457.297,
+    147.469,
+    14.391
+   ],
+   "room_w": 214,
+   "width": 147.47,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Greatsword",
+   "label_role": "row"
+  },
+  {
+   "id": "8.1",
+   "name": "Whetstone kind",
+   "text": "Relic",
+   "style": "ink_tag",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    147,
+    504.406,
+    26.906,
+    13.188
+   ],
+   "room_w": 214,
+   "width": 26.91,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Whetstone",
+   "label_role": "row"
+  },
+  {
+   "id": "8.2",
+   "name": "Whetstone name",
+   "text": "Whetstone",
+   "style": "ink_name",
+   "pt": 22,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 14.87,
+   "cap_px": 44.6,
+   "box": [
+    147,
+    516.297,
+    111.484,
+    26.391
+   ],
+   "room_w": 214,
+   "width": 111.48,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Whetstone",
+   "label_role": "row"
+  },
+  {
+   "id": "8.3",
+   "name": "Whetstone rank",
+   "text": "New",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    544.203,
+    27.781,
+    15.594
+   ],
+   "room_w": 214,
+   "width": 27.78,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Whetstone",
+   "label_role": "row"
+  },
+  {
+   "id": "8.4",
+   "name": "Whetstone words",
+   "text": "Sharpens every weapon you carry. Damage +8%",
+   "style": "ink_text",
+   "pt": 13,
+   "font": "NotoSans-var.ttf",
+   "weight": "500",
+   "cap_pt": 9.28,
+   "cap_px": 27.8,
+   "box": [
+    147,
+    560,
+    214,
+    31.188
+   ],
+   "room_w": 214,
+   "width": 214,
+   "lines_used": 2,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Whetstone",
+   "label_role": "row"
+  },
+  {
+   "id": "8.5",
+   "name": "Whetstone evolves",
+   "text": "Evolves Greatsword or Spiked Flail",
+   "style": "ink_tag",
+   "pt": 12,
+   "font": "NotoSans-var.ttf",
+   "weight": "600",
+   "cap_pt": 8.57,
+   "cap_px": 25.7,
+   "box": [
+    147,
+    593.297,
+    212.016,
+    14.391
+   ],
+   "room_w": 214,
+   "width": 212.02,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "card Whetstone",
+   "label_role": "row"
+  },
+  {
+   "id": "9",
+   "name": "Reroll 2",
+   "text": "Reroll 2",
+   "style": "button_on_iron",
+   "pt": 17,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 11.49,
+   "cap_px": 34.5,
+   "box": [
+    88.734,
+    647.797,
+    65.031,
+    20.391
+   ],
+   "room_w": 156.5,
+   "width": 95.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Reroll 2",
+   "label_role": "secondary"
+  },
+  {
+   "id": "10",
+   "name": "Reroll 2 caption",
+   "text": "Redraw unheld choices. Guarantees stay.",
+   "style": "small",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    20,
+    687,
+    172.5,
+    26.375
+   ],
+   "room_w": 172.5,
+   "width": 172.5,
+   "lines_used": 2,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "11",
+   "name": "Hold 1",
+   "text": "Hold 1",
+   "style": "button_on_iron",
+   "pt": 17,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 11.49,
+   "cap_px": 34.5,
+   "box": [
+    259.844,
+    647.797,
+    53.813,
+    20.391
+   ],
+   "room_w": 156.5,
+   "width": 53.81,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Hold 1",
+   "label_role": "secondary"
+  },
+  {
+   "id": "12",
+   "name": "Hold 1 caption",
+   "text": "Save an item for the next hand.",
+   "style": "small",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    200.5,
+    687,
+    172.5,
+    13.188
+   ],
+   "room_w": 172.5,
+   "width": 172.5,
+   "lines_used": 1,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "13",
+   "name": "Banish 1",
+   "text": "Banish 1",
+   "style": "button_on_iron",
+   "pt": 17,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 11.49,
+   "cap_px": 34.5,
+   "box": [
+    70.094,
+    739.797,
+    72.297,
+    20.391
+   ],
+   "room_w": 156.5,
+   "width": 72.3,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Banish 1",
+   "label_role": "secondary"
+  },
+  {
+   "id": "14",
+   "name": "Banish 1 caption",
+   "text": "Remove an item for this run. You still choose.",
+   "style": "small",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    20,
+    779,
+    172.5,
+    26.375
+   ],
+   "room_w": 172.5,
+   "width": 172.5,
+   "lines_used": 2,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  },
+  {
+   "id": "15",
+   "name": "Skip +8 XP",
+   "text": "Skip +8 XP",
+   "style": "button_on_iron",
+   "pt": 17,
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap_pt": 11.49,
+   "cap_px": 34.5,
+   "box": [
+    242.656,
+    739.797,
+    88.188,
+    20.391
+   ],
+   "room_w": 156.5,
+   "width": 88.19,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "Skip +8 XP",
+   "label_role": "secondary"
+  },
+  {
+   "id": "16",
+   "name": "Skip +8 XP caption",
+   "text": "Pass and regain part of this level\u2019s experience.",
+   "style": "small",
+   "pt": 11,
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap_pt": 7.85,
+   "cap_px": 23.6,
+   "box": [
+    200.5,
+    779,
+    172.5,
+    26.375
+   ],
+   "room_w": 172.5,
+   "width": 172.5,
+   "lines_used": 2,
+   "lines_allowed": 2,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null
+  }
+ ]
+}

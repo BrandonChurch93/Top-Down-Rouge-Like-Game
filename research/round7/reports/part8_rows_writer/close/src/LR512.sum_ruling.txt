@@ -1,0 +1,14 @@
+Nine corrections to G2R-13 Part 2 on the words of the composed screens, one numbered point each, in this order.
+(1) P2C-24, a key's longest value is its own where a rule or a measure bounds it.
+(2) P2C-43, keys the writers asked for.
+(3) P2C-61, the text tools builder's open asks: the attacks' IDs, the spelling `Judgement`, the rooms of the 28 keys, `menu.store.achievement_task`.
+(4) P2C-88, the case of the words on buttons and tabs: 21 keys change to capitals, 15 stay, two are new.
+(5) P2C-94, the text tools after (4).
+(6) P2C-114, the last-two-words glue and a no-break space.
+(7) P2C-117, the glue and the count after a separator dot.
+(8) P2C-167, three asks on the text file.
+Then (9), P2-54 and P2-60 of Part 2 itself, whole.
+(10) P2C-187, the pack pages' words.
+Seventeen notes close the cell, and P2C-137 (b) (LR511) says the first two stand: Changed by LR509 (P2C-110) for `PLAY WITHOUT SAVING`; by LR500 (P2C-111 (i)) for `VIEW VICTORY`; by LR492 (P2C-143) on the title, (3), (5), (6) and (9); by LR492 (P2C-166) on the Build row; by LR498 (P2C-179) on that note; by LR500 (P2C-189) on (10)(c); by LR491 (P2C-190) and LR500 (P2C-191) on Main's doors; by LR517 (P2C-192) on (10)(c); by LR511 (P2C-193) on (6), (8)(c) and where a text breaks; by LR511 (P2C-194 (e)), seven, on (1), (6), (7), (8)(c) and the breaker's rules for the build.
+This summary rules nothing by itself.
+Whole in game-plan/rulings/LR512.md.

@@ -1,0 +1,27 @@
+4 layout file(s) in layouts/credits/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  first_viewing_sideways_phone_t125  2556x1179 px  2 controls, 2 texts, 11 checks, 5 notes, 6.53 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "credits panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (490 by 267 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "WORLD MAP": button.gold: its plain run is 115 pt long at this height and this use needs 214 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 2 of its 2 draws on this page are over 1
+   NOTE  parts not passed: screen: 10 kit parts used, 9 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.gold, button.iconbox, flourish.rule, icon.back, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  from_settings_sideways_phone_t125  2556x1179 px  1 controls, 1 texts, 7 checks, 4 notes, 5.28 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "credits panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (490 by 267 pt); it is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 2 of its 2 draws on this page are over 1
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.iconbox, flourish.rule, icon.back, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS  from_settings_paused_sideways_phone_t125  2556x1179 px  2 controls, 8 texts, 10 checks, 16 notes, 7.84 s
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (650 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  run mirrored and repeated: element "credits panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (490 by 267 pt); it is mirrored and repeated
+   NOTE  contrast not measured: screen: 7 texts lie under a dim layer drawn after them; their contrast is not measured: damage number 164, damage number 96, health, level, clock, gold, kills
+   NOTE  controls under a dim layer: screen: 1 controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: Pause
+   NOTE  piece drawn larger than its pixels: element "credits panel": floor.iron: drawn 541 by 303 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78.5 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  parts not passed: screen: 25 kit parts used, 23 not passed: fault: panel.frame (The joins failed the phone-size test.), pips.star.filled (Alpha path (KG23): body, loose-island and halo rows pass (halo 6 of 10 levels on dark iron, 9 of 10 on parchment); the danger-hue row fails on 572 soft pixels at alpha 1 to 7. Not ruled: whether that row counts a pixel so faint.); not judged: bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox, button.iconbox.pause, flourish.rule, icon.back, icon.coin, icon.pause, panel.crest, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, seal.star.wax, slot.hud, timer.flourish; placeholder: icon.boss_skull
+PASS  from_settings_seen_sideways_phone_t125  2556x1179 px  1 controls, 1 texts, 7 checks, 4 notes, 5.54 s
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "credits panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (490 by 267 pt); it is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 2 of its 2 draws on this page are over 1
+   NOTE  parts not passed: screen: 9 kit parts used, 8 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: button.iconbox, flourish.rule, icon.back, panel.crest, pips.diamond.filled, seal, seal.star.wax
+PASS: credits, 4 picture(s) in out/credits/, tool exit 0, 27 s

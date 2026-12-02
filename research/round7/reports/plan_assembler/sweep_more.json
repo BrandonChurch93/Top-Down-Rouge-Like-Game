@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LS10",
+  "ruling": "LR225, LR233",
+  "file": "game-plan/ENEMIES-lords.md",
+  "old": "White Hart (MO15-1 until its second take passes; working name, LR111)",
+  "new": "White Hart (MO15-1, the working picture, LR233; working name, LR111)",
+  "note": "The sweep's check, MISSED 1. The words of LS01."
+ },
+ {
+  "id": "LS11",
+  "ruling": "LR225, LR233",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "the White Hart (MO15-1 until its second take passes; LR111), a working name",
+  "new": "the White Hart (MO15-1, the working picture, LR233; LR111), a working name",
+  "note": "The sweep's check, MISSED 3. The words of LS08."
+ },
+ {
+  "id": "LS12",
+  "ruling": "LR225 (3), LR233",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Its tile is the MO15-1 mount-only crop until the second take passes (LR111), then the second take's crop.",
+  "new": "Its tile is the MO15-1 mount-only crop, the working picture (LR233); the second take, MO16-1, replaces it only if Brandon picks it (LR225 (3)).",
+  "note": "The sweep's check, MISSED 2. The form of answer A13 for the systems file. Worded by the assembler."
+ }
+]

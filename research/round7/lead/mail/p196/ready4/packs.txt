@@ -1,0 +1,8 @@
+ready for round 4 (packs_layout_writer), 5:07 AM MT.
+md5: `screens/packs.py` ce2692570895c7f33d5db1cebfa875b1, `screens/pack_page.py` f54fb217173734b0931413679eef621c.
+MEASURED, count without render, stamp 24, release 6: PASS at 100/125/150%, 28 and 56 layouts, MISS 0.
+Out: `foot_parts()`, the whole-rows replan, my own place (now `lst.place()`). In: the `at_edge` line. 0 layouts moved against my own.
+`LABEL ROSE`: the 13 `pack_page` sideways 125% (window 161.5 of 193 pt).
+`STUD AIR`: 14 `pack_page` plates (100%: 3, 125%: 7, 150%: 4), each at its column's full width; named in `packs_layout_writer/close/ROUND4-READY.md`.
+`packs.lay_list()` reads the rise and recounts rows; no layout takes a turn now.
+Your word: none. One lint `LOOK` (`s10_refunded` iPad 150%, longest name) went to the library builder; built with that name it holds.

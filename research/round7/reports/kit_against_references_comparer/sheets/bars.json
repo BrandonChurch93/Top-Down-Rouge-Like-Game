@@ -1,0 +1,142 @@
+[
+{
+"label": "HUD experience bar (kit: bar.xp.track, no fill)",
+"ref": "UI56-1",
+"box": [
+5.0,
+4.0,
+385.0,
+18.5
+],
+"ref_stats": {
+"mean": [
+63,
+200,
+242
+],
+"sd": 42.7,
+"rim_top": 8,
+"rim_bot": 9,
+"H": 31,
+"profile": "0:716517 0.5:302200 1:9d8a56 1.5:fde2a7 2:88713c 2.5:1f231c 3:003756 3.5:1f88b2"
+},
+"kit": "bar.xp.track",
+"kit_stats": {
+"mean": [
+32,
+29,
+29
+],
+"sd": 0.2,
+"rim_top": 3,
+"rim_bot": 4,
+"H": 31,
+"profile": "0:848683 0.5:747174 1:524b4a 1.5:181413 2:211f1e 2.5:201d1d 3:201d1c 3.5:201d1c"
+}
+},
+{
+"label": "HUD health bar (kit: bar.health.track, no fill)",
+"ref": "UI56-1",
+"box": [
+80.0,
+30.0,
+171.0,
+48.0
+],
+"ref_stats": {
+"mean": [
+208,
+11,
+8
+],
+"sd": 8.5,
+"rim_top": 9,
+"rim_bot": 10,
+"H": 39,
+"profile": "0:7e6334 0.5:270d00 1:977d54 1.5:fdde9b 2:b9945c 2.5:573617 3:310100 3.5:6f130f 4:c31815 4.5:dd0c0b"
+},
+"kit": "bar.health.track",
+"kit_stats": {
+"mean": [
+30,
+28,
+28
+],
+"sd": 1.0,
+"rim_top": 5,
+"rim_bot": 4,
+"H": 39,
+"profile": "0:838384 0.5:635e67 1:706047 1.5:3d2813 2:000000 2.5:13120e 3:191615 3.5:1a1817 4:1b1918 4.5:1c1a19"
+}
+},
+{
+"label": "HUD boss bar (kit: bar.boss.track, no fill)",
+"ref": "UI56-1",
+"box": [
+159.0,
+97.5,
+385.0,
+116.0
+],
+"ref_stats": {
+"mean": [
+204,
+9,
+7
+],
+"sd": 8.7,
+"rim_top": 10,
+"rim_bot": 12,
+"H": 40,
+"profile": "0:9a8a32 0.5:594e1a 1:463817 1.5:dccaad 2:e3cdaf 2.5:6e5a49 3:2e1611 3.5:3f0400 4:94120e 4.5:c2130d"
+},
+"kit": "bar.boss.track",
+"kit_stats": {
+"mean": [
+32,
+29,
+28
+],
+"sd": 0.2,
+"rim_top": 5,
+"rim_bot": 5,
+"H": 40,
+"profile": "0:67695e 0.5:716c6a 1:3c3a43 1.5:826f44 2:563e17 2.5:1a181b 3:201d1c 3.5:201d1d 4:201d1d 4.5:201d1d"
+}
+},
+{
+"label": "Codex progress bar (kit: bar.groove.track)",
+"ref": "UI79-3_m1",
+"box": [
+75.0,
+146.0,
+220.0,
+156.0
+],
+"ref_stats": {
+"mean": [
+56,
+48,
+42
+],
+"sd": 5.7,
+"rim_top": 7,
+"rim_bot": 8,
+"H": 24,
+"profile": "0:fffce6 0.5:fff7d6 1:a0845f 1.5:260c00 2:1b1106 2.5:211b14"
+},
+"kit": "bar.groove.track",
+"kit_stats": {
+"mean": [
+32,
+30,
+29
+],
+"sd": 0.5,
+"rim_top": 2,
+"rim_bot": 3,
+"H": 24,
+"profile": "0:666366 0.5:534f4f 1:13110d 1.5:1c1a17 2:1e1c1a 2.5:1f1d1c"
+}
+}
+]

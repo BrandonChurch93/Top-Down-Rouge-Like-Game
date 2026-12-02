@@ -1,0 +1,47 @@
+6028c6028
+< def notice_h(S, w, width, lines=2, *, lead=None, lead_w=None, lead_h=None, trail=None, trail_w=None, trail_h=None, role='body', skin='lesson', follow=False):
+---
+> def notice_h(S, w, width, lines=2, *, lead=None, lead_w=None, lead_h=None, trail=None, trail_w=None, trail_h=None, role='body', skin='lesson', follow=False, tight=None):
+6030,6031c6030,6032
+<     a larger Text size, P2C-31) and 6 pt over and under them (P2-5). Give it what the plate is given."""
+<     return _notice_plan(S, w, width, lines, lead, lead_w, role, skin, lead_h, _trail(S, role, trail, trail_w, trail_h), bool(follow))[3]
+---
+>     a larger Text size, P2C-31) and 6 pt over and under them (P2-5). Give it what the plate is given
+>     (tight= too: see w.notice; stamp 24b)."""
+>     return _notice_plan(S, w, width, lines, lead, lead_w, role, skin, lead_h, _trail(S, role, trail, trail_w, trail_h), bool(follow), tight or None)[3]
+6056c6057
+<            role='body', skin='lesson', follow=False, name=None):
+---
+>            role='body', skin='lesson', follow=False, name=None, tight=None):
+6086c6087,6093
+<     bottom. Ask notice_w() for a plate as wide as its words (never wider than S.notice_w)."""
+---
+>     bottom. Ask notice_w() for a plate as wide as its words (never wider than S.notice_w).
+>     tight (stamp 24b; the lead's order of Dec 2, 5:17 AM MT, asked by the lessons writer): the stud's air of
+>     stamp 24 E (a capital's height between the stud and the words). Left out or False: the library keeps the air
+>     where it costs the plate no line, no height, no lead's size and no side by side, else gives it up. True: the
+>     air is given up, the plate planned as before stamp 24, for a screen whose own break or picture would pay for
+>     the air; the note says `STUD AIR`. Give the same to notice_h."""
+>     tight = tight or None
+6088c6095
+<     ws, side_by, ns, h, side, lw = _notice_plan(S, w, box.w, lines, lead, lead_w, role, skin, lead_h, (tw_, th_), bool(follow))
+---
+>     ws, side_by, ns, h, side, lw = _notice_plan(S, w, box.w, lines, lead, lead_w, role, skin, lead_h, (tw_, th_), bool(follow), tight)
+6090c6097
+<     if _add('E') and follow and follow is not True:
+---
+>     if _add('E') and not tight and follow and follow is not True:
+6100c6107
+<         d_ = _notice_plan(S, w, box.w, lines, lead, lead_w, role, skin, lead_h, (tw_, th_), True)
+---
+>         d_ = _notice_plan(S, w, box.w, lines, lead, lead_w, role, skin, lead_h, (tw_, th_), True, tight)
+6143c6150
+<         fw_ = min(follow, notice_w(S, ws[0], most=follow, role=role, skin=skin)); fp = _notice_plan(S, ws[0], fw_, lines, None, None, role, skin)
+---
+>         fw_ = min(follow, notice_w(S, ws[0], most=follow, role=role, skin=skin)); fp = _notice_plan(S, ws[0], fw_, lines, None, None, role, skin, tight=tight)
+6185c6192,6194
+<         e['note'] = ((e.get('note') + ' | ') if e.get('note') else '') + ('STUD AIR: with the stud a capital\'s height from the words this plate would take a line more '
+---
+>         e['note'] = ((e.get('note') + ' | ') if e.get('note') else '') + (
+>             'STUD AIR: the screen gave the air between the stud and the words up on this plate (tight=True); the stud stands as near as before stamp 24 (the cure is a wider plate)'
+>             if tight else 'STUD AIR: with the stud a capital\'s height from the words this plate would take a line more '

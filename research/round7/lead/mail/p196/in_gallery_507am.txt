@@ -1,0 +1,3 @@
+5:07 AM MT. The draft stands: `lead/gallery/BY-PIECE-FAULTS.draft.tsv`, 16 lines under one head line, md5 48058f57b710e2d7a9c49bb4e04cfb44. My rows are your 16, 18 parts, each fault read whole from `/tmp/lead_look/faults_full.txt`.
+Ugly: A1.3 and A1.3L, A1.4 and A1.4L, A1.5 and A1.5L stand for one part each, so each pair holds the same words. `the cutter` stands for `knight_builder_a`, as the records name him. O8's record names no one who measured, so its line says UNKNOWN. 3.19's line leaves out the earlier mirrored lay, on which readers saw joins and studs: 35 words did not hold it. Five lines say `no pass` short, not the whole sentence.
+Your seven changes of 4:41 AM MT: none looks impossible; I build them now and send nothing until the go.

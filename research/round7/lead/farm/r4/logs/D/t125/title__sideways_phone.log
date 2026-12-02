@@ -1,0 +1,38 @@
+7 layout file(s) in layouts/title/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  first_ride_sideways_phone_t125  2556x1179 px  2 controls, 3 texts, 11 checks, 4 notes, 3.33 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "RIDE": button.gold: its plain run is 141 pt long at this height and this use needs 264 pt; the run is mirrored and repeated
+   NOTE  parts not passed: screen: 7 kit parts used, 7 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.gold, button.iconbox, icon.gear, panel.crest, seal, seal.star.wax
+PASS  returning_main_sideways_phone_t125  2556x1179 px  2 controls, 3 texts, 11 checks, 4 notes, 2.9 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "MAIN MENU": button.gold: its plain run is 141 pt long at this height and this use needs 264 pt; the run is mirrored and repeated
+   NOTE  parts not passed: screen: 7 kit parts used, 7 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.gold, button.iconbox, icon.gear, panel.crest, seal, seal.star.wax
+PASS  returning_resume_sideways_phone_t125  2556x1179 px  3 controls, 7 texts, 13 checks, 5 notes, 3.9 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  note of the layout: Resume card: P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel.
+   NOTE  note of the layout: Resume card line 2: P2C-194, own words (Project Planner, 2:57 AM MT, Dec 2, 2026; P2C-71's mark): the Resume card shows one saved run and is filled anew when the run changes, so its land's name takes the lines of its own words and no empty line stands under RESUME. The land with the longest name is counted on each shape and Text size by the writer.
+   NOTE  parts not passed: screen: 9 kit parts used, 9 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.iconbox, button.iron, icon.gear, panel.crest, panel.gold, seal, seal.star.wax, well.art
+PASS  returning_unreadable_sideways_phone_t125  2556x1179 px  3 controls, 5 texts, 13 checks, 6 notes, 4.17 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "Resume card, unreadable run": card.frame.dark: an edge run (185 pt across, 65 pt down at this band) is shorter than this use (296 by 139 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "MAIN MENU": button.gold: its plain run is 141 pt long at this height and this use needs 264 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "Resume card, unreadable run": floor.iron: drawn 301 by 144 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50
+   NOTE  parts not passed: screen: 11 kit parts used, 10 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.gold, button.iconbox, card.frame.dark, icon.gear, icon.warning, panel.crest, seal, seal.star.wax; placeholder: icon.arrow
+PASS  first_ride_starting_sideways_phone_t125  2556x1179 px  1 controls, 5 texts, 10 checks, 16 notes, 8.0 s
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (650 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  outline read as the ground: health: letters #f3e7c8 on their own outline #0c0906: 16.15 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 16.15 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c4 on their own outline #0c0906: 15.73 to 1; on the nearest tenth of what lies within 1.44 pt of the letters: 15.73 to 1
+   NOTE  drawn over a control: Pause: "PLACEHOLDER ART OWED: Title painting, 2556 x 1179 px", drawn later, covers 100% of it
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78.5 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  parts not passed: screen: 16 kit parts used, 16 not passed: not judged: bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud, timer.flourish; placeholder: icon.boss_skull
+PASS  focus_ride_sideways_phone_t125  2556x1179 px  2 controls, 3 texts, 11 checks, 4 notes, 3.0 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "RIDE": button.gold: its plain run is 141 pt long at this height and this use needs 264 pt; the run is mirrored and repeated
+   NOTE  parts not passed: screen: 7 kit parts used, 7 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: button.gold, button.iconbox, icon.gear, panel.crest, seal, seal.star.wax
+PASS  first_ride_cannot_save_sideways_phone_t125  2556x1179 px  4 controls, 6 texts, 17 checks, 5 notes, 4.06 s
+   NOTE  note of the layout: lettering word: Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it
+   NOTE  run mirrored and repeated: element "RIDE": button.gold: its plain run is 141 pt long at this height and this use needs 264 pt; the run is mirrored and repeated
+   NOTE  run mirrored and repeated: element "banner cannot_save": banner.save: its plain run is 251 pt long at this height and this use needs 722 pt; the run is mirrored and repeated
+   NOTE  parts not passed: screen: 10 kit parts used, 10 not passed: fault: divider (The centre diamond interrupts the plain run.); not judged: banner.save, button.gold, button.iconbox, button.small.iron, icon.gear, icon.warning, panel.crest, seal, seal.star.wax
+PASS: title, 7 picture(s) in out/title/, tool exit 0, 31 s

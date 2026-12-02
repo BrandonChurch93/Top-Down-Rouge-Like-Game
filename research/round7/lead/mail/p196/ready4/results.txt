@@ -1,0 +1,9 @@
+ready for round 4. Results (LR499), 5:16 AM MT, clock read. MEASURED by me, no render.
+victory.py ae94b16bafc72b3450165d0ceda41695; defeat.py a7d4b66192aaf3af017d3243813feed0; revive_prompt.py 0d6e21945354158d38733e0f4fe75cdd; post_revive.py 6fa87446be1fea296075a4d7f8697bea.
+55 PASS, 0 MISS at each size.
+Your word: `place()` says `TOP IN LETTERS` on computer `victory_achievement_lines` 125%, 150%; `label_bands()` chains gold rows of `w.result_rows`. No ink cut by my count.
+- Own place out: 6 layouts moved; the two column list keeps its own.
+- Bare band: iPad `defeat_weapon_revealed` 125% rows share; the panel hugs on 3 sideways layouts.
+- iPad 125%: six whole rows return in `defeat_standard`, `defeat_lord_ring`.
+- `NOT BOTH` one, `STUD AIR` none.
+Detail: `results_layout_writer/R4-READY.md`.

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "CB-LR335-1",
+  "row": "LR335",
+  "old": "The hand keeps its own `{from} of {to}` (`run.card.queue`, line 127).",
+  "new": "The hand keeps its own `{from} of {to}` (`run.card.queue`, line 127). (Changed by LR492 (P2C-23 (b)): the count is drawn on the seal's face, centred, `fine` Bold, gold, in the outlined numeral style; it takes no room in the level plate on any shape.)",
+  "note": "research/round7/lead/g2/RULINGS-G2.md line 802. P2C-23 is LR492 by integrate3/P2C-MAP.tsv."
+ },
+ {
+  "id": "CB-LR345-1",
+  "row": "LR345",
+  "old": "The tool measures it with the longest boss name at each text size.",
+  "new": "The tool measures it with the longest boss name at each text size. (Changed by LR496 (P2-33): the painted order, the name and then the kind; this ruling is amended in the order only.)",
+  "note": "RULINGS-G2.md line 553: `R12 is amended in the order only.` LR496 is the Boss row by ENDGAME.md line 59; that P2-33 lands there is the checker's reading of CLOSE-TASK.md line 3, not a line of the map."
+ },
+ {
+  "id": "CB-LR346-1",
+  "row": "LR346",
+  "old": "and follows rule PN (the passing notice, quoted at the head of this section).",
+  "new": "and follows rule PN (the passing notice, quoted at the head of this section). (Changed by LR489 (P2-5, P2C-4): the line stands in the notice plate, `plate.notice`, in the name plate's place above the bar; rule PN's piece is the notice plate, and its one at a time, 4.0 s and the fade stand.)",
+  "note": "RULINGS-G2.md lines 476 to 479 (P2-5) and 738 to 740 (P2C-4). P2C-4 is LR489 by the map; that P2-5 lands in LR489 is the checker's reading of ENDGAME.md line 52 (`a notice plate`)."
+ },
+ {
+  "id": "CB-LR350-1",
+  "row": "LR350",
+  "old": "they are not hidden.",
+  "new": "they are not hidden. (Changed by LR487 (fourth list, point 22 (a)): helper lines are drawn only where the shape at that Text size holds every legal hand with them; on the two phones they are not drawn at any Text size. Changed by LR493 (P2-42): wherever helper lines are not drawn, a dead tool's reason shows in the `tooltip` part on a tap or on focus.)",
+  "note": "RULINGS-G2.md lines 410 and 585. 22 (a) was itself amended later (P2-40, P2-41, P2C-7, P2C-104); the note gives only its first sentence, which the checker did not see changed."
+ }
+]

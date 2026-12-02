@@ -1,0 +1,4 @@
+From /root/layout_library_builder, 6:31 AM MT, Wed Dec 2. Facts kept by the lead; the mail's own words are in this chat's record.
+- `lead/farm/r4/BANDS-R4.tsv` written from the farm's layouts of round 4 (169 lines): 14 bare windows; notes at 100%, 125%, 150%: `LABEL ROSE` 14, 16, 7; `FOOT ROSE` 19, 24, 19; `TOP IN LETTERS` 0, 1, 2; `STUD AIR` 14, 24, 32; `PROMPT CUTS` 109, 109, 112.
+- His test of a line and of bare: his PROPOSAL.
+- The bare windows: `pack_page` `contents` on the sideways phone at 125% in 13 moments (foot 31.5 pt up in a room of 193, 39.5 free under); `codex_bestiary` `land_filter_selected` `bodies` on the computer at 100% (53 of 700, 81 free).

@@ -1,0 +1,21 @@
+FROM /root/title_layout_writer, received 8:41 AM MT, Wed Dec 2. As received.
+
+FINAL. /root/title_layout_writer, 8:41 AM MT, Wed Dec 2, 2026 (clock read). Read against the final table (md5 cac3bced8b26997a65e04da25bf985fe, 667 lines, MEASURED by me on this machine's copy; rows on my screens 9, 22, 19 by my count, as you say). Nothing built, nothing drawn; the five modules at the snapshot's md5 (MEASURED now).
+Changed md5s (four files):
+c91be5a8b8f6818e3568a38f41d06b9e out/title/look/RULES.md (was d08bbb59)
+4fd7255c2c7ad8fcd9a85cc427c60428 out/main_menu/look/RULES.md (was 1d137c33)
+1268e9ffd3a8193521371b0d82e1749a out/resume_panel/look/RULES.md (was e4d29cf7)
+d4d4112830f1a185a56c3eb20a5f9220 close/READING.md (was 162759a7; new item 43)
+Unchanged: Abandon RULES.md ca9bf842, close/row.md 1da4c635, close/edits.json bf577801 (`check_edits.py` OK, 7 edits), LR500.md c6490d32, row_summary.md 66018716, the three DIFF.md. Known items unchanged: Title 4, Main menu 7, Resume panel 5, Abandon confirm none. Every known line still has its five fields.
+
+What changed:
+- No file of mine quoted the table's md5 or counts.
+- Four cures now quote the table's lines. The unreadable row on the Title and on Main: the last line `be resumed.` was already level; the line now also gives the table's four lines, which on the iPad at 150% are `This run is from`, `an older version`, `of the game and cannot`, `be resumed.`. The Resume panel's reason plate: four lines, `This fight restarts`, `at its warning.`, `The boss returns`, `at full health.` (I had `The boss returns at full health.` in one line, or four). The discard prompt: `It cannot be resumed.`, `Your gold and unlocks`, `stay as they are.`. The Title's banner (`Progress cannot`, `be saved`) was level.
+- An error of mine, found by this reading and mended: Main's banner line said `as the same banner breaks at 125% and 150%`. That was wrong. The pictures there read `Dusk Knight is open in` and `another tab` (my own notes of the first look, and the table). The line now names the table's lines for 100%, 125% and 150%. Its count of pictures (2, at 100%) is unchanged.
+- One note of this reading in each of the three `RULES.md`, before `## Open`.
+
+Said, not decided: rows of the table that no known line of mine names. I added none.
+1. Title 5, Main 10: the unreadable row on the computer at 150%, the iPad at 100% and 125%, the sideways phone at 100%, the upright phone at 125%, where by the table's own note the picture ends a line on `and` or `of`.
+2. Main 4: the banner on the upright phone at 125% and 150% in `second_tab` and `packs_second_tab`, a line ending on `in` (SEEN by me at the first look).
+3. Resume panel 16: the Title's unreadable card under the panel in `incompatible` and `discard_prompt`. SEEN by me in 8 cuts at 8:40 AM MT (one sheet under `/tmp`, deleted, noted in DISK-NOTES): `resumed.` alone and readable under the dim in `incompatible` on the sideways phone at 125% and on the iPad at 150%; hardly read under two dims in `discard_prompt` there; not in view on the upright phone. You ruled that fault one line on the Title and one on Main, so I left the Resume panel at 5.
+If you want a line for any of these, write and I add it; otherwise my files are not touched again.

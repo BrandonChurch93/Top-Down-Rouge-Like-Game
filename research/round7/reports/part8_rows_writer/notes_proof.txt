@@ -1,0 +1,15 @@
+sound run: first exit 0, file changed True; second exit 0, file changed False: as it must be
+check only: exit 0, file changed False: as it must be
+planted, a row that is not in the file: exit 1, file changed False: refused [note 1 (LR999 read with LR369): 0 four-cell lines start "| LR999 | ", wanted exactly one]
+planted, a | character in a note: exit 1, file changed False: refused [note 2 (LR144 read with LR358): a | character in the note]
+planted, a quotation mark in a note: exit 1, file changed False: refused [note 2 (LR144 read with LR358): a quotation mark in the note]
+planted, a note whose brackets do not pair: exit 1, file changed False: refused [note 5 (LR95 read with LR466): the brackets of the note do not pair]
+planted, a note that names another ruling than its by field: exit 1, file changed False: refused [note 1 (LR153 read with LR370): the note does not open "(Read with LR370 of Nov 30, 2026: "]
+planted, where is neither head nor end: exit 1, file changed False: refused [note 1 (LR153 read with LR369): where is neither head nor end]
+planted, the same row and ruling twice: exit 1, file changed False: refused [note 12 (LR153 read with LR369): a second note for the same row by the same ruling]
+planted, words the note answers are gone from the row: exit 1, file changed False: refused [note 1 (LR153 read with LR369): words the note answers are not in the row: local dim only]
+planted, the row stands twice in the file: exit 1, file changed False: refused [note 1 (LR153 read with LR369): 2 four-cell lines start "| LR153 | ", wanted exactly one]
+planted, the row has five cells: exit 1, file changed False: refused [note 1 (LR153 read with LR369): 0 four-cell lines start "| LR153 | ", wanted exactly one]
+planted, the row already carries a note by that ruling in other words: exit 1, file changed False: refused [note 1 (LR153 read with LR369): the row already carries a note by LR369 in other words]
+planted, the last of ten notes is at fault: the nine before it must not be applied: exit 1, file changed False: refused [note 10 (LR998 read with LR474 (1)): 0 four-cell lines start "| LR998 | ", wanted exactly one]
+PASS: the sound runs behave and every planted fault is refused with the file untouched

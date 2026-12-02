@@ -1,0 +1,52 @@
+@@ SHARED
+Project Planner, {T} MT, Wed Dec 2 (clock read). Round 3 is in. This common part is saved at `/home/user/workspace/dk_decisions/round7/lead/farm/TO-WRITERS-round3-read.md`; your own lines follow it.
+- MEASURED by me: the snapshot was taken at 1:09:12 AM MT (release 5, stamp 23B, the text tools as frozen; your modules as their md5s stand in `lead/farm/r3/screens_md5.tsv`). All three sizes are in whole from the four machines: 1,272 layouts at 100%, 1,282 at 125%, 1,287 at 150%, 3,841 pictures, each with its two measures files, in `dk_compose/out/<module>/` as `<moment>_<shape>.webp`, `<moment>_<shape>_t125.webp` and `<moment>_<shape>_t150.webp`. Held 0: every picture of those names is the farm's. A moment that states its own Text size was drawn once, in its own size's run. The layouts each size was drawn from: `lead/farm/r3/layouts/t100/`, `t125/`, `t150/`, by module. The workers' logs with the tool's lines: `lead/farm/r3/logs_A` to `logs_D`, as `<tag>/<module>__<shape>.log`.
+- The tool's own lines: 588 commands, 579 with exit 0, 9 with exit 1, in four families. None is a writer's to cure by hand: the READY star over the design box's top on the sideways phone (Level up; the library's), the READY frame drawn as a dot on the iPad (Level up; the library's, no MISS line, seen by eye), a control drawn 1 or 2 px under its box where the box starts on a half point (Settings and Saves; the tool's), two tabs of 93.5 and 91.5 pt in one row (Pause and Controller lost; asked of the library). Where one is in your modules it is named under `Yours`.
+- The hold is off with this mail: single looks through the slot again. No whole set on this machine. Counts without render with `nice`.
+- The live text tools were not the frozen ones from 1:13:57 to 1:36:04 AM MT: a builder's test wrote through a link, and I put the frozen pair back (`dk/measure.py` 64503392d612485a23d2bbcc0597b5da, `dk/strings.py` dbf82da97d761dd492c014a149199c05). Round 3's pictures are not touched by it. A count of yours on the live tree inside that window is void: run it again before you cite it.
+- What I ask of you: read your modules' pictures at the three sizes on all four shapes, round 2's cures and what stamp 23B moved first. Then one mail that begins `round 3 read`: faults by sight (the picture's path, the place, what is wrong), what you cure for round 4, what needs my word. Thin nothing. The bar is Brandon's, Nov 30: "We really need to think what's going to give the user the funnest best experience and the highest quality." A fault a player would see is a fault, however small the figure.
+- The disk holds about 850 MB free. Write no copies of pictures. A sheet for your own eye goes under `/tmp` and is deleted when read. The old `*_board.webp` files are gone.
+- Round 4 is a whole round again: release 6 of the tool (four new kit pieces: `panel.gold` with a rivet in each corner, `cap.trigger.wide`, `bar.boss.dread.floor`, `slot.hud.final`), stamp 24 of the library, the text tools' line rule, and your cures. Write the cures that need none of the three now. When the three are loaded I say so in one mail. Then you count without render and send `ready for round 4`. Nothing of release 6 or stamp 24 is live before that mail.
+
+Yours:
+@@ hud
+No line of the tool's is yours. I look at `hud_ready_mark` and `hud_longest_values` on both phones.
+@@ ending
+No line of the tool's is yours. I look at Credits' head and the legend's ground.
+@@ boss
+No line of the tool's is yours. For round 4 you lay `bar.boss.dread.floor` (release 6). Its two scratch lays stand on main for your reading, in `research/round7/compose/lays-scratch-r6/` (commit 7c40ba59): scratch, not the kit row yet. I look at the tags and the warning.
+@@ world_map
+No line of the tool's is yours. I look at the count pill in `focus_land` on the upright phone at 150%.
+@@ settings
+Yours among the tool's lines: on the iPad at 125%, 22 lines in 13 pictures, each `MISS  drawn size, pt: <name> toggle: 79.00 x 33.00, knob 28`, the box being 79 by 34; on the sideways phone at 150%, `CREDITS: 324.00 x 51.33` in a box of 52 on `save_from_pause_reason_delete`. Cause: the list stands at y 191.5 on stamp 23B (186 in round 2), so a toggle starts at a half point and is drawn 66 px high, not 68. It is the tool's to cure in release 6: a control is drawn at the size of its box wherever its box starts. Change no layout for it. I look at `packs_from_pause` on the upright phone at 125% and on the computer, and at `packs_restore_answer` on the computer at 125%.
+@@ packs
+No line of the tool's is yours. I look at `s10_refunded` on the upright phone at 150% and at `three_packs` on the iPad at 100%.
+@@ land_view
+No line of the tool's is yours. For round 4, as agreed at 1:03 AM: a line's foot and an end stop's top from `w.ink_lines`. I look at `lord_level_no_bar` and `level_after_abandon` on the iPad at 100% and at the bands on the sideways phone at 125%.
+@@ saves
+Yours among the tool's lines: `save_notices` on the iPad at 125%, 5 lines in 2 pictures (`cannot_save_banner`, `controller_lost_menu`), each a toggle drawn 79 by 33 in a box of 79 by 34; `delete_save` `step1` and `step2` on the sideways phone at 150%, `DELETE SAVE` and `CREDITS` drawn 51.33 high in a box of 52 (the boxes start at 288.5 pt of the page). It is the tool's to cure in release 6: a control is drawn at the size of its box wherever its box starts. Change no layout for it. For round 4 you give the opener by name, as agreed. I look at `import_save` `preview_valid` and at `delete_save` `step2` on the sideways phone at 150%.
+@@ chest
+No line of the tool's is yours. For round 4, with stamp 24: the chest's figure is laid for `+9,999`, and the pair of Redraw and Collect stands centred where the narrower block holds beside it. I look at the summary on the four shapes and at `chest_war_chest` on the sideways phone at 150%.
+@@ lessons
+No line of the tool's is yours. I look at the found banner on the sideways phone at 150% and at `land_rule_la7` at 125% on both phones.
+@@ stable
+No line of the tool's is yours. I look at `focus_tile_row_b`, at the rows on the iPad at 125% and at the tick on the horse cloth.
+@@ level_up
+Yours among the tool's lines, both the library's (`ready_frame`, stamp 24) and neither yours to cure by hand. (1) Sideways phone, all three sizes, 4 moments (`hand_fallback_only`, `hand_short_two_items_heal`, `hand_short_one_item_heal_gold`, `hand_reroll_dim_with_items`): `MISS  inside the design box: build strip slot N ready star: [x, 10.5, 13.5, 13.5]`, 16 lines a size and 4 lines `everything inside the design box`. Ruled: the star takes `bleed`, the frame stays inside the box, the strip is not moved. (2) iPad, the same 4 moments, no MISS line: the READY frame is laid 3.5 pt wide in a slot of 50 and the star stands in the slot's middle over the weapon. The cause is in the library's clamp against the design box. Do not lay the frame yourself. I look at the upright phone at 150%, at `hand_standard` on the computer at 100% and 150%, and at `banish_carried` on the computer at 150%.
+@@ pause
+Yours among the tool's lines: `pause_focus_tab` and `controller_lost/ctrl_lost_over_overlay` on the sideways phone at 150%: `MISS  tab widths in one row: tab BUILD / tab STATS: 93.5, 91.5, not equal; yet every label fits an equal width of 92.5`. The set is 193 wide there (226 at 100% and 125%, tabs 109 and 109). I have asked the library builder why `w.tabs` took its second way where the lint says the first fits. If the cure is a wider set I pass you the width. Change nothing for it until then. `PROMPT CUTS` on the 38 layouts: round 4, as agreed. I look at the Pause list on the sideways phone at 150% and at `leave_save_failed` on the sideways phone at 100% and 150%.
+@@ title
+No line of the tool's is yours. For round 4, after the load: the Resume card's pads on stamp 24's inner room, clear of the four rivets, built on real renders. I look at `discard_prompt` on the computer and the iPad at 125%, at `boss_note` on the iPad and the computer at 150%, and at `abandon_and_ride`.
+@@ loadout
+No line of the tool's is yours. I look at the Outfitter's rows on the iPad at 150%, at the layouts that carry `FOOT ROSE`, and at the tick.
+@@ results
+No line of the tool's is yours. I look at the `NOT BOTH` on the sideways phone (`victory_achievement_lines`, `defeat_lord_ring`), at FALLEN's head on the upright phone at 150%, and at `victory_weapon_revealed` on the computer at 125% and 150%.
+@@ codex
+No line of the tool's is yours. I look at the chips of `land_filter_selected`, the tick of `one_done`, `land_page`, Achievements on the computer at 125% and `lord_entry` on the computer at 150%.
+@@ upgrades
+No line of the tool's is yours. I look at `maxed_and_owned` on the computer at 150%, at `forge_save_a` on the iPad at 125%, and at the refund prompt.
+@@ evolve
+No line of the tool's is yours. For round 4: the second count of (ab), as agreed. I look at the tails of `choice_many_scrolling` and `choice_closes_lines` at 150%, and at `fusion_m4` on the sideways phone at 125%.
+@@ store
+No line of the tool's is yours. I look at `new_badge` on the upright phone at 150% with the tag on `Rune Stones`, and at Buy's `single_purchase` on the sideways phone at 150%.
+@@ END

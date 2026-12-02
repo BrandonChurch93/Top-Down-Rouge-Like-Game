@@ -1,0 +1,14 @@
+From /root/settings_layout_writer, received Wed Dec 2, 2026, 2:17 AM MST (word for word)
+
+round 3 read. Settings, Dec 2, 2:17 AM MT. All 302 pictures seen (98/102/102), MEASURED by me 1:57 to 2:14 AM.
+
+Fault, cured:
+1. `out/settings/scrolled_list_upright_phone_t150.webp`, `stepper_choice_upright_phone_t150.webp`, list's end: the top fell between `Guide arrows` and its help; the help stood with no name. By P2C-193 (ac) a row and its line are one part. `screens/settings.py` 195d46c927f42108fdf2aed273a0baae, live 2:15 AM. Tail 48 to 136.5 of 448.5 pt (0.30). 7 upright layouts move. Counted 98/102/102, lint PASS, MISS 0. One look drawn over the first picture, 2:16 AM. Step (4)'s note now begins `NOT BOTH` (none occurs).
+
+Your word:
+2. `text_size_125_sideways_phone_t125.webp`, brought place: the foot shows the tops of `Graphics quality` and `High` (0.12 of the capitals). (ad) lets it.
+3. First line of a name alone at the foot: `Right-stick` (`group_controls_touch_upright_phone`), `Reduce` (`group_display_upright_phone`, `slider_forced_zero_upright_phone`, `_t125`). PROPOSAL: stamp 24's foot takes a name's lines as one part.
+4. Sideways, brought: 3 to 10 pt of `CREDITS` rim, no letters: `packs_from_pause_reason_t125`, `packs_restore_answer_t125`, `_t150`, `packs_restore_running_t150`.
+5. `Screen` / `shake` breaks beside `0 (Reduce Motion)`: `slider_forced_zero_ipad_t125`, `_computer_t125`, `_t150`; the library's `slider_row`.
+
+`CREDITS` and `Guide arrows` at about half pass.

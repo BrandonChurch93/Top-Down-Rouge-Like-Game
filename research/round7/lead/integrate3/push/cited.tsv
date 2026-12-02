@@ -1,0 +1,359 @@
+path	kind	state	times	first named in	source
+research/round7/compose/	folder	tracked	18	game-plan/LEAD-RULINGS.md	
+research/round7/compose/README.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/compose/STAND-INS.md	file	laid	24	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/STAND-INS.md
+research/round7/compose/dk/LIBRARY-2-NOTES.md	file	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/compose/dk/LOOK-FORMS.md	file	tracked	2	game-plan/rulings/LR487.md	
+research/round7/compose/dk/README.md	file	tracked	23	game-plan/LEAD-RULINGS.md	
+research/round7/compose/dk/chrome.py	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/compose/dk/hud.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/compose/dk/measure.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/compose/dk/strings.py	file	tracked	1	game-plan/GAME-PLAN-text.md	
+research/round7/compose/dk/tests/attack_names.py	file	tracked	1	game-plan/GAME-PLAN-catalogue.md	
+research/round7/compose/dk/tests/check_text_real.py	file	tracked	18	game-plan/GAME-PLAN-text.md	
+research/round7/compose/dk/tests/test_fit_layout.py	file	tracked	1	game-plan/rulings/LR512.md	
+research/round7/compose/dk/tiles.py	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/compose/dk/widgets.py	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/compose/layouts/	folder	laid	3	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts
+research/round7/compose/layouts/<screen>/	pattern	laid	5	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts
+research/round7/compose/layouts/app_icon/	folder	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/layouts/app_icon
+research/round7/compose/layouts/banish_confirm/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/banish_confirm
+research/round7/compose/layouts/boss_bar/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/boss_bar
+research/round7/compose/layouts/boss_warning/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/boss_warning
+research/round7/compose/layouts/buy_confirm/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/buy_confirm
+research/round7/compose/layouts/chest/	folder	laid	5	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/chest
+research/round7/compose/layouts/codex_achievements/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/codex_achievements
+research/round7/compose/layouts/codex_armoury/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/codex_armoury
+research/round7/compose/layouts/codex_bestiary/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/codex_bestiary
+research/round7/compose/layouts/controller_lost/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/controller_lost
+research/round7/compose/layouts/defeat/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/defeat
+research/round7/compose/layouts/end_run_confirm/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/end_run_confirm
+research/round7/compose/layouts/evolution/	folder	laid	2	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/evolution
+research/round7/compose/layouts/evolve_fuse_choice/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/evolve_fuse_choice
+research/round7/compose/layouts/found_banner/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/found_banner
+research/round7/compose/layouts/fusion/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/fusion
+research/round7/compose/layouts/hud/	folder	laid	4	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/hud
+research/round7/compose/layouts/kit_swatch/	folder	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/layouts/kit_swatch
+research/round7/compose/layouts/land_rules/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/land_rules
+research/round7/compose/layouts/land_view/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/land_view
+research/round7/compose/layouts/leave_prompt/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/leave_prompt
+research/round7/compose/layouts/level_up/	folder	laid	3	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/level_up
+research/round7/compose/layouts/loadout/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/loadout
+research/round7/compose/layouts/main_menu/	folder	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/layouts/main_menu
+research/round7/compose/layouts/mount_won/	folder	laid	1	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/mount_won
+research/round7/compose/layouts/outfitter/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/outfitter
+research/round7/compose/layouts/pause/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/pause
+research/round7/compose/layouts/post_revive/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/post_revive
+research/round7/compose/layouts/refund_confirm/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/refund_confirm
+research/round7/compose/layouts/restart_confirm/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/restart_confirm
+research/round7/compose/layouts/revive_prompt/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/revive_prompt
+research/round7/compose/layouts/save_notices/incompatible_upright_phone.json	file	laid	2	game-plan/GAME-PLAN-text.md	/tmp/dk_integrate/research/round7/compose/layouts/save_notices/incompatible_upright_phone.json
+research/round7/compose/layouts/settings/	folder	laid	1	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/settings
+research/round7/compose/layouts/stable/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/stable
+research/round7/compose/layouts/store/	folder	laid	3	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/store
+research/round7/compose/layouts/teach_captions/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/teach_captions
+research/round7/compose/layouts/title/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/title
+research/round7/compose/layouts/upgrades/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/upgrades
+research/round7/compose/layouts/victory/	folder	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/layouts/victory
+research/round7/compose/layouts/world_map/	folder	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/layouts/world_map
+research/round7/compose/list/	folder	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/compose/list/answers_menus_draft.md	file	tracked	81	game-plan/LEAD-RULINGS.md	
+research/round7/compose/list/answers_run_draft.md	file	tracked	44	game-plan/LEAD-RULINGS.md	
+research/round7/compose/list/attack_names.md	file	source	1	game-plan/rulings/LR512.md	/home/user/workspace/dk_compose/list/attack_names.md
+research/round7/compose/list/button_case.md	file	source	1	game-plan/rulings/LR512.md	/home/user/workspace/dk_compose/list/button_case.md
+research/round7/compose/list/text_file_edits_g2.md	file	source	3	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/list/text_file_edits_g2.md
+research/round7/compose/list/text_fit.md	file	tracked	1	game-plan/rulings/LR512.md	
+research/round7/compose/list/tx6_rooms.md	file	source	1	game-plan/rulings/LR512.md	/home/user/workspace/dk_compose/list/tx6_rooms.md
+research/round7/compose/load_kit.py	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/compose/look/<screen>/RULES.md	pattern	laid	10	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look
+research/round7/compose/look/app_icon/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/app_icon/RULES.md
+research/round7/compose/look/banish_confirm/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/banish_confirm/RULES.md
+research/round7/compose/look/boss_bar/DIFF.md	file	laid	1	game-plan/rulings/LR489.md	/tmp/dk_integrate/research/round7/compose/look/boss_bar/DIFF.md
+research/round7/compose/look/boss_bar/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/boss_bar/RULES.md
+research/round7/compose/look/boss_warning/DIFF.md	file	laid	1	game-plan/rulings/LR489.md	/tmp/dk_integrate/research/round7/compose/look/boss_warning/DIFF.md
+research/round7/compose/look/boss_warning/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/boss_warning/RULES.md
+research/round7/compose/look/buy_confirm/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/buy_confirm/RULES.md
+research/round7/compose/look/chest/RULES.md	file	laid	5	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/chest/RULES.md
+research/round7/compose/look/codex_achievements/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/codex_achievements/RULES.md
+research/round7/compose/look/codex_armoury/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/codex_armoury/RULES.md
+research/round7/compose/look/codex_bestiary/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/codex_bestiary/RULES.md
+research/round7/compose/look/controller_lost/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/controller_lost/RULES.md
+research/round7/compose/look/defeat/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/defeat/RULES.md
+research/round7/compose/look/end_run_confirm/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/end_run_confirm/RULES.md
+research/round7/compose/look/evolution/RULES.md	file	laid	2	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/evolution/RULES.md
+research/round7/compose/look/evolve_fuse_choice/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/evolve_fuse_choice/RULES.md
+research/round7/compose/look/found_banner/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/found_banner/RULES.md
+research/round7/compose/look/fusion/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/fusion/RULES.md
+research/round7/compose/look/hud/RULES.md	file	laid	4	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/hud/RULES.md
+research/round7/compose/look/kit_swatch/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/kit_swatch/RULES.md
+research/round7/compose/look/land_rules/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/land_rules/RULES.md
+research/round7/compose/look/land_view/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/land_view/RULES.md
+research/round7/compose/look/leave_prompt/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/leave_prompt/RULES.md
+research/round7/compose/look/level_up/COUNT-14.md	file	laid	2	game-plan/rulings/LR487.md	/tmp/dk_integrate/research/round7/compose/look/level_up/COUNT-14.md
+research/round7/compose/look/level_up/OPEN.md	file	laid	2	game-plan/rulings/LR487.md	/tmp/dk_integrate/research/round7/compose/look/level_up/OPEN.md
+research/round7/compose/look/level_up/RULES.md	file	laid	3	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/level_up/RULES.md
+research/round7/compose/look/loadout/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/loadout/RULES.md
+research/round7/compose/look/main_menu/DIFF.md	file	laid	1	game-plan/rulings/LR489.md	/tmp/dk_integrate/research/round7/compose/look/main_menu/DIFF.md
+research/round7/compose/look/main_menu/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/main_menu/RULES.md
+research/round7/compose/look/mount_won/RULES.md	file	laid	1	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/mount_won/RULES.md
+research/round7/compose/look/outfitter/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/outfitter/RULES.md
+research/round7/compose/look/pause/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/pause/RULES.md
+research/round7/compose/look/post_revive/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/post_revive/RULES.md
+research/round7/compose/look/refund_confirm/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/refund_confirm/RULES.md
+research/round7/compose/look/restart_confirm/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/restart_confirm/RULES.md
+research/round7/compose/look/revive_prompt/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/revive_prompt/RULES.md
+research/round7/compose/look/settings/RULES.md	file	laid	1	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/settings/RULES.md
+research/round7/compose/look/stable/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/stable/RULES.md
+research/round7/compose/look/store/RULES.md	file	laid	2	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/store/RULES.md
+research/round7/compose/look/teach_captions/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/teach_captions/RULES.md
+research/round7/compose/look/title/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/title/RULES.md
+research/round7/compose/look/upgrades/RULES.md	file	laid	1	game-plan/SCREENS-menus.md	/tmp/dk_integrate/research/round7/compose/look/upgrades/RULES.md
+research/round7/compose/look/victory/RULES.md	file	laid	1	game-plan/SCREENS-run.md	/tmp/dk_integrate/research/round7/compose/look/victory/RULES.md
+research/round7/compose/look/world_map/RULES.md	file	laid	2	game-plan/LEAD-RULINGS.md	/tmp/dk_integrate/research/round7/compose/look/world_map/RULES.md
+research/round7/compose/parts.template.json	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/compose/parts/	folder	source	1	game-plan/rulings/LR511.md	/home/user/workspace/dk_compose/parts
+research/round7/compose/parts/parts.json	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/parts/parts.json
+research/round7/compose/proof/KIT-LOADED.md	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/proof/KIT-LOADED.md
+research/round7/compose/proof/run_proofs.py	file	source	1	game-plan/rulings/LR511.md	/home/user/workspace/dk_compose/proof/run_proofs.py
+research/round7/compose/proof/run_reach/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/compose/rules.json	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/compose/screens/<module>.py	pattern	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/compose/screens/<screen>.py	pattern	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/compose/screens/banish_confirm.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/banish_confirm.py
+research/round7/compose/screens/boss_bar.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/boss_bar.py
+research/round7/compose/screens/boss_warning.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/boss_warning.py
+research/round7/compose/screens/chest.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/chest.py
+research/round7/compose/screens/codex_armoury.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/codex_armoury.py
+research/round7/compose/screens/hud.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/hud.py
+research/round7/compose/screens/land_view.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/land_view.py
+research/round7/compose/screens/level_up.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/level_up.py
+research/round7/compose/screens/loadout.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/loadout.py
+research/round7/compose/screens/mount_won.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/mount_won.py
+research/round7/compose/screens/pause.py	file	source	1	game-plan/rulings/LR512.md	/home/user/workspace/dk_compose/screens/pause.py
+research/round7/compose/screens/remap_keys.py	file	source	1	game-plan/rulings/LR512.md	/home/user/workspace/dk_compose/screens/remap_keys.py
+research/round7/compose/screens/settings.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/settings.py
+research/round7/compose/screens/stable.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/stable.py
+research/round7/compose/screens/store.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/store.py
+research/round7/compose/screens/title.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/title.py
+research/round7/compose/screens/upgrades.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/upgrades.py
+research/round7/compose/screens/world_map.py	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_compose/screens/world_map.py
+research/round7/compose/styles.json	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/	folder	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/DECISIONS-SECOND-PASS.md	file	tracked	15	game-plan/LEAD-RULINGS.md	
+research/round7/lead/KIT-GAP-RULINGS.md	file	tracked	11	game-plan/LEAD-RULINGS.md	
+research/round7/lead/KIT-RULINGS-2.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/KIT-RULINGS.md	file	tracked	37	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-3.md	file	tracked	39	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-4.md	file	tracked	11	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-5.md	file	tracked	18	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-6.md	file	tracked	132	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-7.md	file	tracked	8	game-plan/LEAD-RULINGS.md	
+research/round7/lead/RULINGS-ON-REPORTS.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/TELL-KEYS-TASK.md	file	tracked	1	references/ROUND6-tell-keys.md	
+research/round7/lead/g2/COMMON.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/INBOX-FOR-REVIEW.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/RULINGS-G2.md	file	tracked	25	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/look/sbs.py	file	tracked	2	game-plan/rulings/LR487.md	
+research/round7/lead/g2/part2/	folder	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/BUTTON-CASE-PAINTED.md	file	tracked	1	game-plan/rulings/LR512.md	
+research/round7/lead/g2/part2/CROSS-CHECK-2.md	file	tracked	1	game-plan/rulings/LR489.md	
+research/round7/lead/g2/part2/CROSS-CHECK.md	file	tracked	1	game-plan/rulings/LR489.md	
+research/round7/lead/g2/part2/PART2-CORRECTIONS-1.md	file	tracked	27	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/PART2-CORRECTIONS-2.md	file	tracked	30	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/PART2-RULING.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/SHARED.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/menus_a.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g2/part2/run_panels.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/MARKS-ORDER-ref-chat.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/NOTES.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/ORDER-7-builder.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-2.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-3.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-4.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-5.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-6.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-BOARDS-7.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-D.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-DRAFT.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-M5b.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-MARKS-WHO.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-PART8.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING-WIDTHS.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/RULING.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/for_brandon/	folder	tracked	2	game-plan/GAME-PLAN-systems.md	
+research/round7/lead/g23/overlap3_score/score_lead.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/probe_cap/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/probe_cap/probe.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/widths_check/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/g23/widths_check/wd13_quotes.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate2/LEAD-ANSWERS.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate2/NEW-SMALL-RULINGS.md	file	tracked	9	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate2/assemble/head.md	file	tracked	1	game-plan/rulings/LR514.md	
+research/round7/lead/integrate2/assemble/head2.md	file	tracked	1	game-plan/rulings/LR514.md	
+research/round7/lead/integrate3/	folder	tracked	1	game-plan/rulings/LR514.md	
+research/round7/lead/integrate3/BRANDON-STORES-WORDS.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate3/ENDGAME.md	file	tracked	1	game-plan/rulings/LR487.md	
+research/round7/lead/integrate3/KIT-HELD-TASK.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/integrate3/KIT-SWITCH-TASK.md	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/lead/integrate3/P2C-MAP.tsv	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate3/RULING-STORES.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate3/rulings_out/	folder	tracked	11	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate3/rulings_out/P2C-141.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/integrate3/rulings_out/P2C-142.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-146.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-148.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-149.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-150.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-151.md	file	tracked	1	game-plan/rulings/LR515.md	
+research/round7/lead/integrate3/rulings_out/P2C-152.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-154.md	file	tracked	1	game-plan/rulings/LR515.md	
+research/round7/lead/integrate3/rulings_out/P2C-157.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/integrate3/rulings_out/P2C-158.md	file	tracked	1	game-plan/rulings/LR513.md	
+research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md	file	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/lead/kit-redraw/LEAD-ADDITIONS.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/kit-redraw/LONGEST-USES.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/kit-redraw/THIRD-LIST.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/kit-redraw/held/P2C-131.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/kit-redraw/order_crops/	folder	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/kit-redraw/order_crops/header.bar.webp	file	tracked	1	game-plan/rulings/LR511.md	
+research/round7/lead/kit-redraw/order_crops/plate.notice.r6.lesson.webp	file	tracked	1	game-plan/rulings/LR489.md	
+research/round7/lead/mail/2026-11-30_1447_to_ref_chat_qv_forms.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-0202.md	file	tracked	22	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-0433.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-0435-mail2a.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/REF-CHAT-0435-mail2b.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/REF-CHAT-0719.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-0956-mail9-DIGEST.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/REF-CHAT-1000.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-1054-part1.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/REF-CHAT-1101-mail12.md	file	tracked	3	game-plan/rulings/LR491.md	
+research/round7/lead/mail/REF-CHAT-1213-parts5-7-DIGEST.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/lead/mail/TO-REF-CHAT-0121-answer-to-mail-1.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0138-qf-forms.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0208-kit-redraw-additions.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0242-kit-redraw-fourth-list.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0342-name-plate-answers.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0456-mail2-answers-a.md	file	tracked	2	game-plan/rulings/LR511.md	
+research/round7/lead/mail/TO-REF-CHAT-0456-mail2-answers-b.md	file	tracked	2	game-plan/rulings/LR511.md	
+research/round7/lead/mail/TO-REF-CHAT-0655-f1-f9-answers.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0815-h1-h4-picks-hits-icon.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0846-mail6-answers.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0847-mail7-frame-page.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-0937-mail8-answers.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/TO-REF-CHAT-2357-kit-redraw-order.md	file	tracked	1	game-plan/rulings/LR491.md	
+research/round7/lead/mail/ref-chat-fifth-note-part-8-received.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/lead/proof/head_targets.jpg	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/proof/tabs_mock.png	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/lead/qv_forms/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/	folder	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/reports/ads_and_purchases_researcher/FINDINGS.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/ads_and_purchases_researcher/FINDINGS.md
+research/round7/reports/apple_store_researcher/FINDINGS.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/apple_store_researcher/FINDINGS.md
+research/round7/reports/apple_store_researcher/LOOKUP-6.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/apple_store_researcher/LOOKUP-6.md
+research/round7/reports/assembler_asks_clerk/SHEET.md	file	source	2	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/assembler_asks_clerk/SHEET.md
+research/round7/reports/competitor_buttons_measurer/	folder	tracked	1	game-plan/rulings/LR487.md	
+research/round7/reports/competitor_buttons_measurer/notes.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/reports/competitor_buttons_measurer/notes_controls.md	file	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/reports/danger_inherit_judge/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_*/faults.jsonl	pattern	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_a/camo_both.jpg	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_a/notes.md	file	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_a/quick.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_b/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_c/notes.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_c/prove_v2.json	file	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_c/veteran_check_v2.py	file	tracked	15	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_bodies_c/veteran_v2.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_plates/notes.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_a	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_a/faults_new.jsonl	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_a/notes.md	file	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_b/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_b/faults_new.jsonl	file	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_screens_b/notes.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_strips_a/faults.jsonl	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_strips_a/faults_new.jsonl	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/reports/faults_strips_a/tell_keys/rows_held.json	file	tracked	1	references/ROUND6-tell-keys.md	
+research/round7/reports/faults_strips_b/faults.jsonl	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/floor_join_judge/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/g23_ladder_sheet_builder/	folder	tracked	3	game-plan/GAME-PLAN-settings.md	
+research/round7/reports/g23_ladder_sheet_builder/honest_paint/boardA_hit_edge.png	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/g23_ladder_sheet_builder/honest_paint/boardA_hit_edge.png
+research/round7/reports/g23_ladder_sheet_builder/honest_paint_2/boardD_lead/	folder	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/g23_ladder_sheet_builder/honest_paint_2/boardD_lead/score.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/g23_ladder_sheet_builder/honest_paint_2/boardD_reader/	folder	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/g23_ladder_sheet_builder/honest_paint_2/boardD_reader
+research/round7/reports/g23_ladder_sheet_builder/honest_paint_2/hp2.py	file	tracked	1	game-plan/rulings/LR490.md	
+research/round7/reports/g23_ladder_sheet_builder/honest_paint_5/brandon_overlap_paint.jpg	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/g23_ladder_sheet_builder/honest_paint_5/brandon_overlap_paint.jpg
+research/round7/reports/gap_recheck_<group>/REPORT.md	pattern	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_behaviours/REPORT.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_bosses_a/REPORT.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_bosses_b/REPORT.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_bosses_c/REPORT.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_elites/REPORT.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/gap_recheck_lords/REPORT.md	file	tracked	4	game-plan/ENEMIES-lords.md	
+research/round7/reports/google_play_researcher/FINDINGS.md	file	source	2	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/google_play_researcher/FINDINGS.md
+research/round7/reports/google_play_researcher/LOOKUP-6.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/google_play_researcher/LOOKUP-6.md
+research/round7/reports/ground_view_judge/notes.md	file	tracked	6	game-plan/LEAD-RULINGS.md	
+research/round7/reports/hit_area_practice_reader/practice.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/kept_controls_judge/notes.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/kit_against_references_comparer/COMPARE.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/kit_against_references_comparer/COMPARE.md
+research/round7/reports/kit_against_references_comparer/MISSING.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/kit_against_references_comparer/MISSING.md
+research/round7/reports/kit_gaps/gaps_menus.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/kit_gaps/gaps_run.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/kit_switch_runner/PIECES.tsv	file	source	1	game-plan/rulings/LR511.md	/home/user/workspace/dk_decisions/round7/kit_switch_runner/PIECES.tsv
+research/round7/reports/look_diff_collator/DIGEST.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/look_diff_collator/DIGEST.md
+research/round7/reports/look_measurer_computer/SUMMARY.md	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/look_measurer_computer/SUMMARY.md
+research/round7/reports/look_measurer_computer/table.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/look_measurer_computer/table.md
+research/round7/reports/look_measurer_upright_menus/MEASURES.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/look_measurer_upright_menus/MEASURES.md
+research/round7/reports/look_measurer_upright_menus/SUMMARY.md	file	source	2	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/look_measurer_upright_menus/SUMMARY.md
+research/round7/reports/look_measurer_upright_run/MEASURES.md	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/look_measurer_upright_run/MEASURES.md
+research/round7/reports/look_measurer_upright_run/SUMMARY.md	file	source	2	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/look_measurer_upright_run/SUMMARY.md
+research/round7/reports/look_measurer_wide_phone_ipad/SUMMARY.md	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/look_measurer_wide_phone_ipad/SUMMARY.md
+research/round7/reports/look_measurer_wide_phone_ipad/raw.tsv	file	source	1	game-plan/rulings/LR487.md	/home/user/workspace/dk_decisions/round7/look_measurer_wide_phone_ipad/raw.tsv
+research/round7/reports/mark_edge_judge/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/menu_practice_reader/practice.md	file	tracked	26	game-plan/LEAD-RULINGS.md	
+research/round7/reports/menu_rows_writer/close/READING.md	file	source	1	game-plan/rulings/LR489.md	/home/user/workspace/dk_decisions/round7/menu_rows_writer/close/READING.md
+research/round7/reports/overlap_practice_reader/practice.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/part8_rows_writer/close/READING.md	file	source	1	game-plan/rulings/LR511.md	/home/user/workspace/dk_decisions/round7/part8_rows_writer/close/READING.md
+research/round7/reports/plan_gaps_reader_a/gaps.jsonl	file	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/reports/plan_gaps_reader_b/notes.md	file	tracked	7	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/jitter_veteran.json	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/camo_exclude.json	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/camo_exclude.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_dummies.jpg	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_dummies.json	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_sizes.json	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_variants.jpg	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_variants.json	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/head_variants.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/part_dummies.json	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_bodies/proof/ring_scan.json	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_screens/rows.md	file	tracked	27	game-plan/LEAD-RULINGS.md	
+research/round7/reports/rulings_drafter_screens/test.log	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/run_practice_reader/practice.md	file	tracked	21	game-plan/LEAD-RULINGS.md	
+research/round7/reports/run_rows_writer/close/READING.md	file	source	3	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/run_rows_writer/close/READING.md
+research/round7/reports/screen_compose_pilot/notes.md	file	tracked	3	game-plan/LEAD-RULINGS.md	
+research/round7/reports/second_pass_assembler/needs_ruling.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/second_pass_integrator/integrate.py	file	tracked	1	PLAN.md	
+research/round7/reports/second_pass_integrator/run_report.md	file	tracked	1	PLAN.md	
+research/round7/reports/stag_coat_judge/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/store_fit_reader/FINDINGS.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_fit_reader/FINDINGS.md
+research/round7/reports/store_plan_checker/CHECK.md	file	source	3	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_plan_checker/CHECK.md
+research/round7/reports/store_plan_checker/CHECK2.md	file	source	2	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_plan_checker/CHECK2.md
+research/round7/reports/store_plan_checker/CHECK4.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_plan_checker/CHECK4.md
+research/round7/reports/store_plan_writer/READING.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_plan_writer/READING.md
+research/round7/reports/store_route_researcher/FINDINGS.md	file	source	1	game-plan/rulings/LR513.md	/home/user/workspace/dk_decisions/round7/store_route_researcher/FINDINGS.md
+research/round7/reports/title_word_sweeper/REPORT.md	file	source	2	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/title_word_sweeper/REPORT.md
+research/round7/reports/typeface_judge/notes.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/ui86_judge/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/undrawn_inventory_a/notes.md	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/white_hart_judge/notes.md	file	tracked	2	game-plan/LEAD-RULINGS.md	
+research/round7/reports/white_hart_judge/six_place_kitbox.py	file	tracked	1	game-plan/LEAD-RULINGS.md	
+research/round7/reports/window_mock_maker/ERRATUM_P2C-141.md	file	source	2	game-plan/rulings/LR515.md	/home/user/workspace/dk_decisions/round7/window_mock_maker/ERRATUM_P2C-141.md
+research/round7/reports/window_mock_maker/TABLE.md	file	source	1	game-plan/rulings/LR515.md	/home/user/workspace/dk_decisions/round7/window_mock_maker/TABLE.md
+research/round7/reports/window_mock_maker/TOUCH.md	file	source	1	game-plan/rulings/LR515.md	/home/user/workspace/dk_decisions/round7/window_mock_maker/TOUCH.md
+research/round7/reports/window_mock_maker/touch_p2c141.py	file	source	1	game-plan/rulings/LR515.md	/home/user/workspace/dk_decisions/round7/window_mock_maker/touch_p2c141.py
+research/round7/reports/window_rule_researcher/FINDINGS.md	file	source	1	game-plan/rulings/LR515.md	/home/user/workspace/dk_decisions/round7/window_rule_researcher/FINDINGS.md
+research/round7/reports/working_picks_reader_a/notes.md	file	tracked	5	game-plan/LEAD-RULINGS.md	
+research/round7/reports/working_picks_reader_b/notes.md	file	tracked	4	game-plan/LEAD-RULINGS.md	
+research/round7/reports/writers_asks_clerk/SHEET.md	file	source	1	game-plan/LEAD-RULINGS.md	/home/user/workspace/dk_decisions/round7/writers_asks_clerk/SHEET.md
+research/round7/tools/	folder	tracked	1	game-plan/LEAD-RULINGS.md	

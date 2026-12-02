@@ -1,0 +1,13 @@
+Farm C, job 3, 150% (t150), from its mail of 1:41 AM MT, Dec 2, word for word.
+delete_save__sideways_phone.log:
+MISS  step1_sideways_phone_t150  2556x1179 px  13 controls, 19 texts, 54 checks, 14 notes, 8.83 s
+MISS  step2_sideways_phone_t150  2556x1179 px  13 controls, 19 texts, 54 checks, 14 notes, 8.59 s
+MISS: delete_save, 2 picture(s) in out/delete_save/, tool exit 1, 19 s
+pause__sideways_phone.log:
+MISS  pause_focus_tab_sideways_phone_t150  2556x1179 px  6 controls, 40 texts, 29 checks, 22 notes, 9.45 s
+MISS: pause, 5 picture(s) in out/pause/, tool exit 1, 48 s
+under step1_sideways_phone_t150, and the same two again under step2_sideways_phone_t150:
+   MISS  drawn size, pt: DELETE SAVE: 324.00 x 51.33 (asked secondary: high 52 or more)
+   MISS  drawn size, pt: CREDITS: 324.00 x 51.33 (asked secondary: high 52 or more)
+under pause_focus_tab_sideways_phone_t150:
+   MISS  tab widths in one row: tab BUILD / tab STATS: 93.5, 91.5, not equal; yet every label fits an equal width of 92.5 (labels 57.2, 54.9, 16 beside each) (asked equal where every label fits (RULINGS-3 F2))

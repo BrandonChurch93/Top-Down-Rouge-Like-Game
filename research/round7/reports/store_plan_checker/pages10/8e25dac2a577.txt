@@ -1,0 +1,12 @@
+The purchase is pending, and requires action from the customer. case pending StoreKit iOS iPadOS Mac Catalyst macOS tvOS visionOS watchOS Case Product.PurchaseResult.pending case pending Discussion If a pending purchase succeeds, StoreKit delivers the resulting Transaction in the transaction updates. Getting the Purchase Results 
+ REFERENCES ON THE PAGE (title: abstract): Technologies:  [] 
+ StoreKit: Support Apple In-App Purchases and interactions with the App Store. [] 
+ Product: Information about a product that you configure in App Store Connect. [struct Product] 
+ Product.PurchaseResult: The result of a purchase. [enum PurchaseResult] 
+ Product.PurchaseResult.pending: The purchase is pending, and requires action from the customer. [case pending] 
+ Product.PurchaseResult.success(_:): The purchase succeeded and results in a transaction. [case success(VerificationResult<Transaction>)] 
+ Product.PurchaseResult.userCancelled: The user canceled the purchase. [case userCancelled] 
+ Transaction: Information that represents the customer’s purchase of a product in your app. [struct Transaction] 
+ updates: The asynchronous sequence that emits a transaction when the system creates or updates transactions that occur outside the app or on other devices. [static var updates: Transaction.Transactions] 
+ Testing Ask to Buy in the sandbox environment: Verify that your app handles Ask to Buy purchases, including those made outside your app. [] 
+ Testing Ask to Buy in Xcode: Validate your app’s handling of Ask To Buy in the testing environment. []

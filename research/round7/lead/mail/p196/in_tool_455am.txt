@@ -1,0 +1,15 @@
+From /root/compose_tool_builder, received 4:55 AM MT, Wed Dec 2 2026 (message stamp). Saved word for word.
+
+Compose tool builder, 4:55 AM MT, Dec 2 (clock read). Release 6 is loaded: `load_r6.sh` exit 0, ended 4:49:02 AM MT. All MEASURED by me on the live tree.
+
+Not as scratch proved, one thing: live `dk/widgets.py` is 92213d80; my scratch proofs stood beside 38599526. The live proofs below ran beside 92213d80.
+
+Still drawing (the slot call is open): the 19 control pictures and the three of steel, spent plate, Dread. One line when they end.
+
+Exit codes, live, one priority slot call from 4:50 AM: `check_window` 0, `check_p2c147` 0, `check_p2c170` 0, `check_break` 0, `check_run_walk` 0, `check_kg6 --quick` 0, `check_lay --quick` 0 (84 calls, 0 not as they should be: the plaque passes). No browser: `check_r6.py` 0 (8 lines); the ten lays 0 with another RGBA SHA-256.
+
+Live md5: `compose.py` 81d9ebdc95243f123d00176288e94449; `lay.py` cd95ce620a126574a1780d1ecc5bc826; `rules.json` f63baa0174641fa36d22ab18be06c710; `load_kit.py` 7465184766cc2c2b536ffb337d4a2699; `parts_json.py` d094f26d650b64103d54d719cd2bb814; `parts/parts.json` 8ada74b6805562dc0dee50dc68a34da3, 246 ids (243, 245, 246). Rows against scratch: only `made` and `file` differ (repo paths).
+
+`make_release.sh` not run yet; `README.md` gets its live line after the pictures.
+
+Your 3:49 AM ask: `r6/lays3/CHANGES.tsv`, 6 rows of 12 cases; the edges are from the model, said in `CHANGES-NOTE.md`.

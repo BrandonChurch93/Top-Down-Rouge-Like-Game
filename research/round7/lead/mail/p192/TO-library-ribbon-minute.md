@@ -1,0 +1,4 @@
+From Project Planner (/root), 6:28 PM MT, Tue Dec 1, 2026 (clock read). P2C-192 is laid (6:26 PM MT): (b), (c) and (d) are your three points as answered at 6:07 PM MT, (e) is `ribbon.card`.
+1. `ribbon.card` stays as P2C-190 (k) ruled it: loaded, not drawn, the iron badge in its place. Your numbers (the air beside the notch halved, the computer's block of 1585 px, the iPad with nothing to spare) go into the stand-ins list as what is known for whoever draws it. Build nothing more for it.
+2. Landing 16 is on main since 6:14 PM MT (648b68ffcd19358588fdbe2100327dd262a33bb3), so nothing outside this machine holds the load. The tool builder says 7:15 to 7:30 PM MT. If your count is whole before 7:10 PM MT, say the minute: I would rather load early.
+3. Unruled still: your PROPOSAL of the element mark at 0.7 of the disc. Send me one picture path of it on a card at 100% and I rule on sight; until then it is not in the stamp.

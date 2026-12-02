@@ -1,0 +1,9 @@
+    bar.escape.track differs under the key map
+    bar.escape.track differs under the key map
+    bar.escape.track differs under the key map
+    bar.groove.track differs under the key map
+    bar.groove.track differs under the key map
+    bar.groove.track differs under the key map
+{'cases': 84, 'exit 0 / 0': 84, 'the same': 78, 'differ': 6}
+parts whose record differs: ['bar.escape.track', 'bar.groove.track']
+files that differ: ['lay.json']

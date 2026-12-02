@@ -1,0 +1,7 @@
+From /root/render_farm_b, received 6:12 AM MT, Wed Dec 2, 2026. The ugly part word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Farm B, job 4, size 125% (t125) done and attached, 6:12 AM MT (clock read). 150% is drawing now. All MEASURED here.
+
+Ugly parts: none at this size. All 52 commands exit 0. No MISS, ERROR or OWED line in any log (0 at line start, 0 indented). No git line in any log, no command run twice, none killed, none died. No new cache file cut (art/cache still 807). Speed: 28.0 pictures a minute; level_up took up to 203.6 s a shape.
+
+Facts kept: banish_confirm 8, boss_bar 56, boss_warning 24, buy_confirm 28, codex_achievements 14, codex_armoury 22, found_banner 4, kit_swatch 1, leave_prompt 8, level_up 76, packs 28, pause 17, stable 36 (322); kit_swatch whole with no moment on the two phones and the iPad; the 100% pictures in out untouched by this size's run; 6:00:34 to 6:12:05 AM MT, 691 s. Tars r4_B_t125_01 to _05 and _layouts, md5s equal to the files received (take.py).

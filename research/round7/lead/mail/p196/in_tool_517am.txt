@@ -1,0 +1,14 @@
+5:17 AM MT, Dec 2 (clock read). Points 2 and 4 stand in scratch. Nothing live changed, no draw.
+
+Ugly first:
+- `bar_twin_upright_phone` holds no Dread floor in round 3 (its bar is `bar.boss.track`): no lay, said in the note.
+- `key_caps_ipad` at 150% holds no LT or RT cap; the prompt is in `controller_caps_ipad`, 58.5 by 36.5 pt: laid from that.
+- Cap and Dread floor cases come from scratch copies of round 3's files with the part swapped in (round 3 draws `key.wide` and a fill).
+- STATED, `compose.py` lines 740 to 747: the grain is read from a JPEG (quality 93) of the donor. Release 6's record did not say so.
+- The added keys need a scratch `lay.py` 9af7567b502671e82ca07fb3445b0358, not live (live cd95ce62).
+
+MEASURED by me, no browser: 8 records, 0 not as they must be; a run built from the record alone, 2 third-way records, 0 px differ; the ten lays 0 with another RGBA SHA-256; 84 calls live against scratch, 84 the same less the six added keys.
+
+The list: `/tmp/compose_tool_builder/r6/lays4/FILES.tsv` (29 files with bytes and SHA-256; its own SHA-256 7bd12938a1cc42a41a666098f307d4872baa1d7b2cb979bbc3e17f7c667df7d4, 3,198 bytes). The folder: 30 files, 2.4 MB. Note: `lays4/POINTS-2-4.md`.
+
+I wait for your word on the farm.

@@ -1,0 +1,1717 @@
+{
+ "_note": "Windows are x0, y0, x1, y1 on the 91 px high rig picture (origin top left of the tight cut-out), read off by hand from the gridded picture. span is rump x and muzzle x (B = difference), leaving out tail, horns or antlers, kit and rider. rider is the rider's leg box, taken out of bare coat. rider_upper is the rider's body and the air column above the helm, taken out of the Holy halo place. neutral true means the coat is white or grey, so brown strap colour is also treated as kit. kind is coat (bare coat), body (any opaque part that is not red or gold kit) or air (clear, on a padded canvas).",
+ "MO15-1": {
+  "name": "White Hart, first take",
+  "span": [
+   33,
+   104
+  ],
+  "rider": [
+   52,
+   36,
+   65,
+   65
+  ],
+  "rider_upper": [
+   48,
+   0,
+   77,
+   47
+  ],
+  "neutral": true,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     20,
+     62,
+     46,
+     84
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     78,
+     68,
+     102,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     74,
+     26,
+     86
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     66,
+     28,
+     94,
+     50
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     30,
+     44,
+     50,
+     56
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     26,
+     44,
+     37,
+     56
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     70,
+     40,
+     96,
+     70
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     30,
+     46,
+     52,
+     68
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     36,
+     54,
+     82,
+     72
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     86,
+     32,
+     106,
+     50
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     92,
+     31,
+     127,
+     52
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     76,
+     0,
+     114,
+     28
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     103,
+     34,
+     140,
+     52
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     64,
+     38,
+     90,
+     62
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     62,
+     29,
+     94,
+     48
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     66,
+     0,
+     96,
+     28
+    ]
+   ]
+  }
+ },
+ "MO16-1": {
+  "name": "White Hart, second take",
+  "file": "references/drafts/round-6/clean/Rouge lite Game - Round 6 MO16-1 - Clean - 1515x1038.webp",
+  "span": [
+   33,
+   104
+  ],
+  "rider": [
+   52,
+   36,
+   65,
+   65
+  ],
+  "rider_upper": [
+   48,
+   0,
+   77,
+   47
+  ],
+  "neutral": true,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     20,
+     62,
+     46,
+     84
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     78,
+     68,
+     102,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     74,
+     26,
+     86
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     66,
+     28,
+     94,
+     50
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     30,
+     44,
+     50,
+     56
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     26,
+     44,
+     37,
+     56
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     70,
+     40,
+     96,
+     70
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     30,
+     46,
+     52,
+     68
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     36,
+     54,
+     82,
+     72
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     86,
+     32,
+     106,
+     50
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     92,
+     31,
+     127,
+     52
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     76,
+     0,
+     114,
+     28
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     103,
+     34,
+     140,
+     52
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     64,
+     38,
+     90,
+     62
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     62,
+     29,
+     94,
+     48
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     66,
+     0,
+     96,
+     28
+    ]
+   ]
+  }
+ },
+ "MO1-1": {
+  "name": "Destrier",
+  "span": [
+   27,
+   98
+  ],
+  "rider": [
+   49,
+   34,
+   61,
+   64
+  ],
+  "rider_upper": [
+   45,
+   0,
+   72,
+   42
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     22,
+     62,
+     46,
+     91
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     52,
+     60,
+     92,
+     78
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     78,
+     34,
+     91
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     64,
+     24,
+     94,
+     44
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     24,
+     40,
+     44,
+     54
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     0,
+     42,
+     28,
+     62
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     72,
+     40,
+     96,
+     70
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     24,
+     42,
+     44,
+     66
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     32,
+     54,
+     80,
+     74
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     84,
+     36,
+     100,
+     56
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     86,
+     23,
+     117,
+     44
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     72,
+     0,
+     117,
+     19
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     97,
+     40,
+     135,
+     60
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     60,
+     38,
+     88,
+     66
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     62,
+     22,
+     94,
+     36
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     66,
+     0,
+     100,
+     19
+    ]
+   ]
+  }
+ },
+ "MO4-1": {
+  "name": "War Wolf",
+  "span": [
+   33,
+   118
+  ],
+  "rider": [
+   54,
+   38,
+   69,
+   67
+  ],
+  "rider_upper": [
+   50,
+   0,
+   79,
+   47
+  ],
+  "neutral": true,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     6,
+     62,
+     46,
+     90
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     84,
+     68,
+     128,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     78,
+     12,
+     90
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     68,
+     36,
+     100,
+     56
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     26,
+     44,
+     48,
+     58
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     0,
+     44,
+     34,
+     64
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     70,
+     52,
+     110,
+     76
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     26,
+     46,
+     48,
+     70
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     34,
+     58,
+     84,
+     78
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     98,
+     46,
+     122,
+     66
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     100,
+     31,
+     131,
+     52
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     76,
+     0,
+     131,
+     24
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     117,
+     48,
+     160,
+     68
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     68,
+     48,
+     94,
+     70
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     66,
+     29,
+     102,
+     46
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     70,
+     0,
+     110,
+     24
+    ]
+   ]
+  }
+ },
+ "_note_kit_boxes": "PROPOSAL, read only by six_place_kitbox.py: kit_boxes lists hand-drawn boxes of red and gold kit (cloth, cape, rider, lance). When present, kit is those boxes and the colour test is switched off, so an animal whose own body is red or gold (drake, gryphon beak and talons) can be measured.",
+ "MO7-1": {
+  "name": "Giant Boar",
+  "span": [
+   29,
+   105
+  ],
+  "rider": [
+   47,
+   36,
+   58,
+   64
+  ],
+  "rider_upper": [
+   44,
+   0,
+   70,
+   46
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     8,
+     62,
+     32,
+     86
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     80,
+     68,
+     100,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     74,
+     10,
+     88
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     68,
+     28,
+     94,
+     44
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     20,
+     40,
+     48,
+     60
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     4,
+     42,
+     28,
+     60
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     60,
+     56,
+     84,
+     76
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     20,
+     42,
+     48,
+     72
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     24,
+     56,
+     84,
+     76
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     84,
+     40,
+     107,
+     64
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     80,
+     25,
+     117,
+     42
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     70,
+     0,
+     117,
+     21
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     103,
+     46,
+     142,
+     68
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     62,
+     38,
+     90,
+     64
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     64,
+     24,
+     96,
+     40
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     70,
+     0,
+     100,
+     21
+    ]
+   ]
+  }
+ },
+ "MO2-2": {
+  "name": "Aurochs",
+  "span": [
+   20,
+   108
+  ],
+  "rider": [
+   50,
+   36,
+   61,
+   62
+  ],
+  "rider_upper": [
+   46,
+   0,
+   72,
+   44
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     0,
+     60,
+     30,
+     86
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     86,
+     70,
+     108,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     74,
+     2,
+     88
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     68,
+     28,
+     92,
+     48
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     18,
+     40,
+     36,
+     56
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     0,
+     38,
+     20,
+     56
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     68,
+     46,
+     88,
+     74
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     18,
+     42,
+     36,
+     66
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     24,
+     56,
+     88,
+     74
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     88,
+     40,
+     110,
+     62
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     84,
+     25,
+     120,
+     40
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     72,
+     0,
+     120,
+     21
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     106,
+     44,
+     144,
+     66
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     64,
+     40,
+     90,
+     64
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     66,
+     24,
+     98,
+     38
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     72,
+     0,
+     104,
+     21
+    ]
+   ]
+  }
+ },
+ "MO9-3": {
+  "name": "Sabre Cat",
+  "span": [
+   22,
+   94
+  ],
+  "rider": [
+   47,
+   36,
+   58,
+   60
+  ],
+  "rider_upper": [
+   44,
+   0,
+   68,
+   44
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     2,
+     62,
+     28,
+     90
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     66,
+     60,
+     90,
+     84
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     76,
+     3,
+     90
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     62,
+     30,
+     84,
+     46
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     20,
+     40,
+     36,
+     54
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     4,
+     38,
+     22,
+     60
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     64,
+     40,
+     88,
+     66
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     20,
+     42,
+     36,
+     64
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     22,
+     54,
+     78,
+     72
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     76,
+     36,
+     96,
+     58
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     72,
+     28,
+     112,
+     44
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     64,
+     0,
+     112,
+     24
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     92,
+     40,
+     130,
+     60
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     58,
+     38,
+     80,
+     60
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     60,
+     27,
+     90,
+     42
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     64,
+     0,
+     96,
+     24
+    ]
+   ]
+  }
+ },
+ "MO5-3": {
+  "name": "Ivory War Bear",
+  "span": [
+   12,
+   105
+  ],
+  "rider": [
+   42,
+   36,
+   53,
+   63
+  ],
+  "rider_upper": [
+   40,
+   0,
+   61,
+   38
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     10,
+     70,
+     36,
+     91
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     70,
+     70,
+     92,
+     90
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     78,
+     14,
+     91
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     58,
+     34,
+     90,
+     50
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     12,
+     42,
+     30,
+     56
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     8,
+     42,
+     18,
+     54
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     58,
+     40,
+     84,
+     70
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     10,
+     44,
+     28,
+     66
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     20,
+     54,
+     74,
+     74
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     84,
+     40,
+     106,
+     60
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     78,
+     27,
+     106,
+     44
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     62,
+     0,
+     106,
+     23
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     103,
+     44,
+     140,
+     64
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     56,
+     38,
+     82,
+     62
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     58,
+     26,
+     90,
+     42
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     60,
+     0,
+     100,
+     23
+    ]
+   ]
+  }
+ },
+ "MO14-2": {
+  "name": "Ember Wingless Drake",
+  "span": [
+   26,
+   119
+  ],
+  "rider": [
+   61,
+   33,
+   72,
+   58
+  ],
+  "rider_upper": [
+   58,
+   0,
+   80,
+   36
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     8,
+     64,
+     36,
+     86
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     86,
+     60,
+     104,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     76,
+     10,
+     91
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     78,
+     26,
+     102,
+     42
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     8,
+     38,
+     44,
+     48
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     0,
+     40,
+     26,
+     60
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     76,
+     40,
+     100,
+     66
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     24,
+     44,
+     52,
+     64
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     30,
+     46,
+     84,
+     68
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     98,
+     38,
+     120,
+     56
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     96,
+     24,
+     126,
+     42
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     80,
+     0,
+     126,
+     19
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     116,
+     40,
+     155,
+     60
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     74,
+     38,
+     96,
+     60
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     76,
+     22,
+     108,
+     40
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     80,
+     0,
+     112,
+     19
+    ]
+   ]
+  },
+  "kit_boxes": [
+   [
+    51,
+    38,
+    77,
+    58
+   ],
+   [
+    58,
+    0,
+    80,
+    40
+   ],
+   [
+    14,
+    10,
+    62,
+    37
+   ],
+   [
+    78,
+    17,
+    126,
+    27
+   ]
+  ]
+ },
+ "MO12-3": {
+  "name": "Pale Grey Gryphon",
+  "span": [
+   17,
+   103
+  ],
+  "rider": [
+   49,
+   35,
+   62,
+   62
+  ],
+  "rider_upper": [
+   48,
+   0,
+   70,
+   36
+  ],
+  "neutral": false,
+  "windows": {
+   "fire_hind": [
+    "body",
+    [
+     8,
+     60,
+     30,
+     86
+    ]
+   ],
+   "fire_fore": [
+    "body",
+    [
+     80,
+     66,
+     116,
+     91
+    ]
+   ],
+   "fire_ground": [
+    "air",
+    [
+     -34,
+     76,
+     10,
+     91
+    ]
+   ],
+   "storm_ridge": [
+    "coat",
+    [
+     68,
+     26,
+     96,
+     44
+    ]
+   ],
+   "storm_ridge_croup": [
+    "coat",
+    [
+     16,
+     36,
+     50,
+     54
+    ]
+   ],
+   "storm_tail": [
+    "body",
+    [
+     0,
+     44,
+     20,
+     70
+    ]
+   ],
+   "steel_breast": [
+    "coat",
+    [
+     70,
+     38,
+     94,
+     64
+    ]
+   ],
+   "steel_rump": [
+    "coat",
+    [
+     14,
+     46,
+     40,
+     72
+    ]
+   ],
+   "blight_flank": [
+    "coat",
+    [
+     20,
+     48,
+     80,
+     72
+    ]
+   ],
+   "frost_muzzle": [
+    "coat",
+    [
+     86,
+     34,
+     106,
+     50
+    ]
+   ],
+   "frost_brow_air": [
+    "air",
+    [
+     84,
+     25,
+     116,
+     46
+    ]
+   ],
+   "frost_brow_air_above_lance": [
+    "air",
+    [
+     70,
+     0,
+     116,
+     21
+    ]
+   ],
+   "frost_breath": [
+    "air",
+    [
+     101,
+     36,
+     140,
+     56
+    ]
+   ],
+   "holy_root": [
+    "coat",
+    [
+     66,
+     34,
+     92,
+     60
+    ]
+   ],
+   "holy_air": [
+    "air",
+    [
+     64,
+     24,
+     96,
+     40
+    ]
+   ],
+   "holy_air_above_lance": [
+    "air",
+    [
+     68,
+     0,
+     104,
+     21
+    ]
+   ]
+  },
+  "kit_boxes": [
+   [
+    58,
+    38,
+    78,
+    60
+   ],
+   [
+    48,
+    0,
+    70,
+    36
+   ],
+   [
+    0,
+    8,
+    50,
+    37
+   ],
+   [
+    66,
+    19,
+    116,
+    27
+   ]
+  ]
+ }
+}

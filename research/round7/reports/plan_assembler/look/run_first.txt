@@ -1,0 +1,11 @@
+== start: 9:29 AM MT, Wed Dec 2, 2026
+== 121 files of 49 screens; other files: research/round7/compose/STAND-INS.md research/round7/compose/gallery/README.md
+== the list of strings not his: --not-his /home/user/workspace/dk_decisions/round7/plan_assembler/look/NOT-HIS-look.tsv
+== PLAN.md read: /tmp/dk_integrate/PLAN.md (c78be5f88ae8c84ec49c63f17206dfa3); the assembled copy: none
+   the quote pass over 123 files: code marks 884, code marks, two 155, his 5, not his (read by the assembler), code marks 12, not his (read by the assembler), code marks, two 9, not his (the lead's list), code marks 13, odd, cured by hand 1; 88 files changed
+   the pass run again on its own result: 0 files would change, 0 strings would be changed
+== the pass a second time: exit 0 (0: it changes nothing)
+== files changed: 88
+== the lists of this run are kept in look/
+== the list: look/QUOTE-PASS.tsv (1079 strings); the counts: look/look_counts.md
+== end: 9:29 AM MT, Wed Dec 2, 2026

@@ -1,0 +1,13 @@
+MEASURED Weapons: 12 rows, 11 gold offers, 6,950 gold.
+MEASURED Armour: 19 rows, 12 gold offers, 13,500 gold.
+MEASURED Dyes: 24 rows, 20 gold offers, 6,500 gold.
+MEASURED Banners: 13 rows, 12 gold offers, 2,400 gold.
+MEASURED Card Frames: 7 rows, 6 gold offers, 2,400 gold.
+MEASURED Horse Cloth: 6 rows, 5 gold offers, 1,500 gold.
+MEASURED Store: 81 rows, 6 defaults, 66 gold offers, 9 deed items; 33,250 gold with weapons, 26,300 for looks.
+MEASURED Stable: 9 mounts; achievement rewards: 9 distinct matching gated Store IDs (6 armour, 3 dyes).
+MEASURED Bestiary: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodies, 22 per land.
+MEASURED Bestiary art labels: 84 base portraits marked To draw; 92 carry picture references.
+MEASURED Armoury: 18 base IDs, 18 evolved IDs and 6 fusion IDs; all weapon offers and fusion parents join.
+MEASURED Names scan: 30 Markdown files in game-plan/ and 2 outside it (section 10 of the sheets plan, the Round 5 prompt); 265 canonical names across 12 kinds.
+MEASURED Names candidates: 0 unresolved notices.

@@ -1,0 +1,94 @@
+@LA4:47
+E:entry|-|Sand heaves as a huge armoured body bursts through a wall of whirling sand, a low rumble with pouring grit.|1.5
+M:walk|-|Eight hard pointed legs scuttle on packed sand, a quick dry patter of chitin taps, made to loop.|2.0
+P:B1|-|A heavy carapace scrapes along the ground at speed, a long gritty rasp of stone-hard shell on sand.|1.0
+S:wall stun|wall_crack|Stone-hard pincers crack against a wall, a sharp brittle knock with grit bursting loose.|0.9
+T:B2|-|A long jointed tail whips up and back, a hard segmented clatter with a fast whoosh, ending poised.|0.8
+T:Venom Spray|-|Venom hisses at the tip of a stinger, a thin wet sizzle rising in pitch, close.|0.9
+P:Venom Spray|-|A stinger spits a spray of venom, a sharp wet squirt with droplets pattering on sand.|0.5
+I:B3|-|Two massive pincers slam the ground, a deep blunt boom with a rolling sandy rumble after.|1.4
+F:flinch|flinch_stone|A hard stony shell struck, a dull cracked knock with a few grains falling, very short.|0.3
+D:death|death_stone|A stone-shelled giant creature crumbles, plates cracking apart and sliding into a heap of grit.|2.0
+@LA4:76
+E:entry|-|A light armoured figure vaults over a wall and lands, a rush of cloth, a soft two-footed landing on sand.|1.0
+M:walk|-|Quick sandalled strides on sand with bronze scales ticking, light and even, made to loop.|2.0
+T:M1|-|A tall horn greatbow drawn, a slow tight creak of horn and sinew, rising, held.|0.9
+P:M1|-|A greatbow looses a fan of arrows, one deep string twang with a flutter of shafts, gone at once.|0.6
+T:Sun-Mirror Flank|-|A polished bronze mirror gathers sunlight, a soft rising ringing shimmer like a rubbed metal bowl.|1.0
+P:Sun-Mirror Flank|-|An arrow glances off a bronze mirror, one bright hard ping with a short ringing tail.|0.4
+S:Sun-Mirror Flank|-|A bronze mirror knocked aside, a dull clang and a wobbling metallic warble that dies quickly.|0.8
+T:M3|caltrop|Bronze caltrops scattered on sand, a light metallic sprinkle, half muffled by the sand.|0.8
+F:flinch|-|A jackal's short hurt bark, sharp and dry, cut off at once.|0.3
+D:death|-|A jackal-headed archer sinks down, a fading whine, the bow dropping softly into sand and a hiss of grains.|1.8
+@LA4:105
+E:entry|-|A huge beetle rolls a boulder through sand into the ring, a low grinding roll that stops with a thud.|1.5
+M:walk|-|Thick beetle legs scuttling backward on sand, dry scratchy steps, steady, made to loop.|2.0
+T:Bo1|-|Hind legs kick a clod loose, a quick scrape and a short earthy thump of launch.|0.4
+P:Bo2|-|A great smouldering sphere rolls over sand, a deep steady grinding rumble with faint crackle, made to loop.|2.0
+T:Bo1|fuse_hiss|A smouldering clod hisses before it bursts, a thin dry sizzle rising in pitch.|1.0
+I:Bo1|-|A packed burning clod bursts, a dry heavy boom with clods of earth and cinders raining down.|1.2
+T:Chain Blast|fuse_hiss|A line of embers catching one after another, a running hiss that travels and quickens.|1.2
+S:Chain Blast|-|A huge beetle flipped on its back, shell clattering on stone-hard sand and legs scrabbling in air.|1.4
+F:flinch|-|A thick beetle shell struck, a hollow dry knock like a wooden bowl, short.|0.3
+D:death|-|A great beetle collapses in a puff of soot, shell plates settling and a soft cindery crumble.|2.0
+@LA4:134
+E:entry|-|A giant bird of prey screams from above, a long piercing falling cry over open desert, with a single echo.|1.6
+M:fly|-|Enormous feathered wings beating slowly, deep soft whumps of air with a rustle of long feathers, made to loop.|2.5
+P:S1|-|A giant bird dives, a long falling whistle of wind through feathers, steep and fast, passing.|1.2
+T:S2|-|A stone column drum grinds in talons, slow gritty scrape of stone on bronze claw caps.|1.0
+P:S2|-|A stone drum rolls over sand, a heavy hollow stony rumble, steady, made to loop.|2.0
+I:Buck the Downdraft|-|One huge landing wingbeat hits the ground, a deep soft boom of air with sand blasting outward.|1.2
+S:Buck the Downdraft|-|A great wing stalls, a sudden flapping stutter of feathers losing the air, ending in a heavy thump.|1.0
+T:S3|-|A giant bird shrieks a call to its nest, a harsh double scream, high and dry.|1.2
+F:flinch|-|A giant bird's short pained cry, a clipped squawk, harsh and high.|0.3
+D:death|-|A giant bird falls from the air, wings folding with a long feather rush, a heavy thud in sand.|2.0
+@LA4:163
+E:entry|-|One blast of a curved bronze horn, bright and nasal, short, carried over open sand.|1.2
+M:walk|-|A heavy armoured figure pacing on sand, slow firm steps with bronze plates clinking, made to loop.|2.0
+H:W1|-|Sand ripples outward where riders are called, a soft spreading hiss of sliding grains, low.|1.0
+S:Outrider Fork|-|A taut leather tether snaps, a sharp whip crack with a slack flap after.|0.5
+T:W2|-|A jackal lord roars as a flame flares, a hoarse barking roar with a rush of fire behind it.|1.4
+T:W3|-|A sickle sword scrapes free, a curved bronze blade drawn along a rim, bright slow ring.|0.6
+I:W3|-|A sickle sword slashes in a wide arc, a fast heavy whoosh with a bronze ring at the end.|0.5
+X:W4|-|Six beats on wide hide drums, deep and dry, even, like a line advancing.|1.8
+F:flinch|-|A jackal lord's short snarl of pain, low and clipped.|0.3
+D:death|-|An armoured jackal lord falls to his knees then flat, bronze plates clattering, a standard dropping in sand.|2.0
+@LA4:195
+E:entry|-|A long-legged desert beast gallops in, quick light drumming footfalls on sand, arriving and slowing.|1.2
+M:run|-|A long-legged beast running on sand, fast soft padded beats with harness jingling, made to loop.|2.0
+P:Sprint|-|A burst of speed over sand, a sharp hiss of thrown grains and a quickened rush of feet.|0.7
+T:R1|caltrop|A pouch of spiked burrs emptied onto sand, a dry rattle and a soft scatter.|0.7
+P:R2|-|A thin knife flicked from the hand, one quick whip of air with a faint steel ring.|0.3
+T:Sand-Plunge Collapse|-|Fast digging into sand, a flurry of scraping and pouring grains, getting deeper and muffled.|1.0
+S:Sand-Plunge Collapse|-|A burrow caves in, a heavy muffled slump of sand with a choked thud underneath.|1.0
+P:Sand-Plunge Collapse|-|A beast bursts up out of sand, an upward rush of pouring grains and a snort.|0.8
+X:R4|-|A heavy chest on a bronze-runner sledge grinds sideways over sand, a harsh scraping drag with jingling coin.|0.9
+C:escape|-|A gate creaks open and fast soft hoofbeats fade through it into distance, with a faint jingle of coin.|1.5
+D:death|-|A rider tumbles and a gilded chest bursts on sand, a wooden crack and a muffled spill of coin.|2.0
+@LA4:218
+E:entry|-|Hard mandibles clack twice as a huge insect breaks through sand, two sharp bony knocks.|1.0
+M:walk|-|Many thin legs scuttling on sand, a fast dry ticking patter, made to loop.|2.0
+I:Hook|-|Big mandibles snap shut, one hard hollow clack with a short scissoring scrape.|0.3
+T:G1|-|A rapid chittering drumming of legs on shell, a dry rattling roll that rises and stops.|1.0
+I:G1|-|A tremor spreads through sand, a low short rumble with grains hissing outward.|1.2
+F:flinch|-|A chitin shell struck, a dry brittle crack like a split nutshell, short.|0.3
+D:death|-|A giant insect's shell cracks apart, a string of brittle snaps and a dry collapse into sand.|1.8
+@LA4:239
+E:entry|-|A giant jackal snarls as it enters, a low wet growl opening into a snap.|1.0
+M:run|-|A big jackal warrior loping on sand, quick heavy padded steps with a rattle of harness, made to loop.|2.0
+T:G2|-|A curved blade rasped along a bracer, a short dry scrape of bronze on leather and metal.|0.6
+P:G2|-|A giant jackal barks as it lunges, one harsh explosive bark with a rush of body.|0.4
+T:G2|pant3|Three panting breaths of a giant jackal, fast and dry, each shorter than the last.|1.0
+I:G2|-|Clawed feet skid on sand, a spraying hiss of grains and a scrape.|0.5
+F:flinch|-|A giant jackal yelps, a short high hurt cry.|0.3
+D:death|-|A giant jackal warrior drops, a failing whine, blade and harness falling softly into sand.|1.8
+@LA4:260
+E:entry|-|A sandstone giant stomps into the ring, one enormous dull footfall with grit shaking loose.|1.2
+M:walk|-|Sandstone limbs grinding as a giant walks, slow gritty stone-on-stone scrapes with heavy steps, made to loop.|2.5
+I:shield block|-|A blow lands on a great stone slab shield, a flat dull knock of stone with no ring.|0.4
+I:Shield Shove|-|A stone slab shoved along the ground, a short heavy scrape and a blunt stop.|0.6
+T:G4|-|A stone monolith lifted overhead, a long grinding strain of stone with sand pouring off it.|1.0
+I:G4|-|A stone monolith slammed down, a huge flat boom with a crack and a rolling sandy rumble.|1.4
+O:G4|-|Hot air vents from cracks in a stone back, a long dry breathy hiss, sinking.|1.5
+F:flinch|flinch_stone|Sandstone struck, a dull chipped knock with a few crumbs falling, very short.|0.3
+D:death|death_stone|A sandstone giant collapses, blocks splitting and tumbling into a heap with pouring sand.|2.0

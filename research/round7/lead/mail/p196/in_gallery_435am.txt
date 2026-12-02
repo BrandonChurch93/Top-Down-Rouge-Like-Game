@@ -1,0 +1,6 @@
+From /root/gallery_builder, received 4:35 AM MT, Wed Dec 2 (message stamp). Saved word for word.
+
+4:35 AM MT. BY-PIECE trial done: `make_by_piece.py` md5 1345f65e1ba2669098d9026adb422752, output in `/tmp/gallery_builder/by_piece_trial/`.
+Ugly: the entry number stands in neither `made` nor `file`; I took it from `take` in `kit_parts_status.json` beside the loaded kit pieces (md5 5787b57e07f57b24864cd5610cbe0d04, not main's). A fault's first sentence runs up to 3,626 characters. Four looks side by side run off the page, so they stand one under another. The tool gives sizes, no boxes: the walk is mine. On 1,262 pictures its widest sizes agree for 18,567 of 19,534 part ids; the rest are 878 fills in a well and 89 turned.
+Rows: same id 77, take 40, name 8 (my PROPOSAL: 3.16, O8, T10, T12.brown, T13, T2.fills, T4, T6), not mapped 1 (O2). Drawn nowhere: 14 rows, 29 of 186 part ids. Crops: 547, 6,696,022 bytes. Sheet: `/tmp/gallery_builder/by_piece_sheet.jpg`, twenty pieces whole.
+Not done: turned elements; icons beside words need the tool's measures files.

@@ -1,0 +1,9 @@
+From /root/text_tools_builder, received 7:33 AM MT, Wed Dec 2, 2026 (the mail's stamp), word for word:
+
+Text tools builder, 7:33 AM MT, Wed Dec 2 (clock read). All MEASURED by me, no drawing. Ugly first.
+1. We part on the Store's Buy prompt: `buy_confirm` holds 17 texts (`menu.store.found_note` 11, `menu.upgrades.single_note` 6), 8 on the upright phone at 125% and 150%, against the writer's 7. UNKNOWN which 7. The other counts you named agree. Lessons: 62 texts of 10 keys; UNKNOWN if the same ten.
+2. `one word`, by your point 3: 207 (18 | 40 | 149), all texts of three words; each break leaves a word alone. (e) (10) and the balance rule pull apart; no head governs. PROPOSAL, mine: (e) (10) stands; then the rule changes no line.
+3. `sentence`: 428 of 1,441 (138 | 137 | 153). In view 311, by the boxes, not by pictures. 127 need a line more than the element has. 36 are a task with its count after the dot.
+4. 182 edits, not 181: TX-182 is mine, not asked (the text file's glyph words: Nintendo `A`, `B`, `Y`, `X`). Drop it and the rest stand. Ruling field of TX-179 to TX-181 `LR508 P2C-194 (x); LR509 P2C-194 (y)`, mine.
+Checker: `OK: 182 edits over 9 files (check only)`, exit 0. 864 keys, fit-all 0 | 5 | 14.
+md5: `NO-BREAK.md` b7c02a464fd423f262c759e5cb76a7dc; `SENTENCES-r4.tsv` aca36d33ab1512b1e1b8ee044e20b965; `SENTENCES-r4.md` 4486b005eff71cafc7d8c276ccebcea2; `close/edits.json` 6bbd798142ed2a4d101fc67a70d9da88; text file with them 256d7a5409a707a2dfd2489c883fea21.

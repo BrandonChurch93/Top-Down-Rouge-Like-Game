@@ -1,0 +1,5 @@
+lessons_layout_writer, 5:14 AM MT Dec 2 (clock read). Needs your word before the snapshot; not the `ready` mail.
+
+Ugly: stamp 24's E costs eight of my plates their break at a sentence's end (the library's `same` test counts lines, not where they break). MEASURED, count ended 5:13 AM, against the same layouts under 23B: `land_rule_la6_ipad` at 100% now reads `Some foes burst when they fall. Wait` / `for the embers, then take the gems.` (plate with the air 425 pt, room 420, without 408); also la6 computer 150%, la7 both phones 125%, la2 both phones 150%, la4 upright 150%, la8 iPad 150%. I cannot cure it in my modules. The library builder has the line: give the air up (`STUD AIR`) where it costs a sentence's end.
+
+Built since `round 4 loaded`: la5 at 150% turns (`Ice shards fly on after` / `a strike. Leave on a slant.`); the Skip lesson stands on four lines on the sideways phone at 150%, plate 209 by 127.5 pt, its top 29 pt over the chest's room (98.5 high), clear of the rising reward (the three line plate, 255 wide, reached 9.5 pt into the reward's box). Say no and three lines stand.

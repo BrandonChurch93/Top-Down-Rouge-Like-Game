@@ -1,0 +1,59 @@
+@LA3:37
+M:walk|-|A stone giant wades through shallow marsh, slow heavy sloshing steps with stone grinding under water, made to loop.|2.5
+T:B2|-|The lip of a great bronze bell rasped along stone, a slow grating scrape with a faint low ring under it.|1.0
+I:B2|-|A great drowned bell strikes mud, one deep dull bronze boom choked by water, with a heavy splash.|1.4
+S:Bellside Sinkhole|-|Mud sucks downward into a hole, a low drawn-out wet gulp that deepens and closes.|1.5
+T:B1|-|A loose iron clapper rattles inside a bell, dull knocks of metal on bronze, uneven, damped by water.|0.8
+T:B3|-|A heavy foot treads water before a stomp, a slow deep slosh and a drip, low and close.|0.8
+@LA3:63
+T:M1|-|Six serpent throats draw breath one after another, six wet rising gulps, each at a different pitch.|1.2
+P:M1|-|A thick glob of acid spat from a serpent mouth, a wet cough and a heavy droplet flying.|0.4
+L:pool|acid_fizz|An acid pool fizzes on mud, a steady soft sizzle of small bubbles, quiet, made to loop.|3.0
+T:M3|-|A long body pulled under marsh water, a sucking swirl and a stream of bubbles, ending in a plop.|0.9
+S:Acid Backwash|-|A serpent coughs acid back on itself, a wet choking retch with a sharp sizzle after.|1.0
+X:M4|-|Two walls of acid globs hit the ground in pairs, a rolling line of wet double slaps with sizzle.|1.2
+@LA3:90
+T:Bo1|-|A glass jar ticks as gas heats inside it, three small dry glass clicks, quickening.|0.8
+P:Bo1|-|A glass jar falling through air, a thin hollow whistle dropping in pitch, ending before impact.|0.8
+I:Bo1|-|A gas-filled bladder punctured, a sharp pop and a rushing hiss of escaping gas with a wet flap.|0.9
+T:Bo3|-|Marsh gas gulped up through mud, one large slow bubble rising and bursting with a hollow glug.|0.9
+S:False Moorings|-|A wooden ferry pole cracks under load, a sharp dry split of wet timber and a splash.|0.8
+X:Bo4|-|An iron cage of glass jars rattles as it is lifted, wire and glass clinking together, bright and nervous.|1.0
+@LA3:118
+M:fly|-|A giant mosquito's wing buzz cutting in and out, a low dry insect drone that stops abruptly; made to loop with the cut as the tell.|2.0
+P:S1|-|A long bone lance whistles down through air, a narrow falling whine, thin and fast.|0.8
+I:S2|-|A heavy mass dropped into deep mud, one thick wet thud with a slap of thrown mud.|0.8
+T:Feeding Reach|-|Blood pumps through a swollen insect body, slow thick double pulses, low and wet, close.|1.2
+P:Feeding Reach|-|A long needle mouth thrusts forward, a quick wet stab of air with a hard chitin click.|0.4
+O:opening|-|A swollen insect abdomen deflates, a long thin hiss of air through a wet valve, sinking.|1.5
+T:S3|-|A swarm of mosquitoes whines closer, many thin high insect voices gathering and thickening.|1.4
+@LA3:146
+M:walk|-|Boots pulled out of deep mud at a march, slow sucking pops and squelches, made to loop.|2.0
+T:W1|-|A rusted lantern cage hinge swings open, a slow dry iron squeal ending in a small clank.|0.7
+H:W1|-|A cracked bronze hand bell tolls from the bank, wet and dull, a slow single stroke; three takes at different pitches for three banks.|1.5
+S:Empty-Bank Clapper|-|A hanging bell clapper snaps loose, a sharp metallic crack and a dull dropped knock, the toll choked off.|0.8
+T:W3|-|A boathook rasped along a wooden rail, a rough slow scrape of iron on wet wood.|0.6
+X:W4|-|A line of feet marching through shallow water, even heavy splashes in step, six beats.|1.8
+@LA3:174
+T:R1|-|A wet leather pouch opened and upended, a soggy slap and a slop of spilled contents.|0.6
+T:R2|-|Loose knives shaken in a wet sheath, a thin jingle of small blades, bright and short.|0.5
+T:R3|-|A giant toad's throat pulses, a deep rubbery swelling throb, slow, twice.|0.8
+T:R3|-|A giant toad croaks twice, two deep wet belches, the second lower, close.|0.8
+I:Committed Landing|-|A giant toad lands flat on its belly in mud, one broad wet slap with a spray of water.|0.7
+X:R4|-|A barnacled sea chest swings on its chains, heavy iron links creaking with a dull wooden knock.|0.9
+@LA3:192
+I:Hook|-|A wet iron hook rasped in a short pulling arc, a rusty scrape with dripping water.|0.5
+T:rest|-|An iron shackle knocks against a drowned body, two dull wet clanks.|0.5
+T:G1|-|A drowned giant bellows through water in its throat, a long gurgling roar, low and choked.|1.2
+I:G1|-|Boots marching far off through marsh, a faint ragged tramp of wet steps from outside a wall, distant.|1.2
+@LA3:202
+T:G2|-|A giant leech draws itself back through mud, a long thick sucking pull, low and wet.|0.8
+T:G2|-|A round jaw pops open, one wet hollow pop with a click of small teeth.|0.3
+I:G2|-|A slick body skids to a stop in mud with a slurp, a sliding wet smear and a splash.|0.5
+T:G2|pant3|Three wet breaths of a huge soft-bodied creature, bubbling and rhythmic, each shorter.|1.0
+L:pool|acid_fizz|A low sizzle of bile on mud, a soft steady hiss of small bubbles, made to loop.|3.0
+@LA3:211
+T:G4|-|A soggy plank shield flexes under strain, a slow wet wooden creak, low and close.|0.8
+I:Hook|-|An axe chops into a log, one heavy wet wooden thock with a small splash.|0.5
+I:Shield Shove|-|A broad wet board slapped forward, a flat heavy smack of soaked wood.|0.5
+T:G4|-|Wet rope strains around timber, a tight fibrous creak rising in pitch, held.|0.8

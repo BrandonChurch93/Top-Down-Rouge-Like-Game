@@ -1,0 +1,97 @@
+@LA8:62
+M:walk|-|A marble giant steps, one slow grinding footfall of stone on polished stone with a low knock.|0.7
+M:rest|-|Gold seams in marble hum faintly, a low steady ring like a rubbed bronze bowl, quiet, made to loop.|3.0
+T:B1|-|The capital of a marble column scraped along a stone floor, a long harsh gritty drag, low.|1.0
+P:B1|-|A marble giant runs, heavy pounding steps shaking a stone terrace, building and passing.|1.0
+I:B2|-|A marble column end slammed down, a huge hard crack and boom with a clear stone ring after.|1.4
+S:Loose Drum|-|A column drum cracks off its shaft, one sharp stone snap and a heavy drop.|0.8
+P:Loose Drum|-|A column drum rolls over a stone floor, a deep hollow stony rumble, steady, made to loop.|2.0
+S:Loose Drum|-|A rolling stone drum strikes stone shins, a blunt hard knock and a grinding stop.|0.8
+O:Loose Drum|-|A marble giant staggers, slow grinding stone joints and two unsteady heavy steps.|1.5
+I:B3|ground_rumble|A quake rolls out through a stone terrace in four parts, a low rumble with four distinct swells.|1.6
+D:death|death_stone|A marble giant cracks along its gold seams, sharp splitting reports, then slabs sliding apart and falling.|2.0
+X:B4|-|Two marble columns swung at once, a doubled deep whoosh with stone grinding in the grip.|1.1
+@LA8:90
+T:M1|-|A bronze halo clicks round one notch, a single clean hard click like a large lock turning.|0.3
+T:M1|-|A gold sceptre hums as it gathers light, a clear rising ring like a wet finger on a glass rim.|0.9
+P:M1|-|Rays released, a bright quick shimmer like a handful of small bells struck once, gone at once.|0.6
+P:M2|-|One aimed shot of light, a short bright chime with a hard glassy edge.|0.4
+P:M3|-|A robed figure slides back in a streak, a fast smooth rush of air with a faint ringing trail.|0.5
+L:M3|-|A patch of sparks fizzes on stone, a soft steady crackle of tiny pops, made to loop.|3.0
+M:rest|-|A heavy figure sidesteps on stone, a short grinding slide of metal-shod feet.|0.5
+S:Fixed Angles|-|A turning bronze halo jams, a harsh metal screech that judders to a stop.|1.0
+D:death|-|A bronze halo drops and rings on stone, wobbling round and round, faster, then flat.|2.0
+X:M4|-|Two bronze halos whir in opposite turns, a doubled low spinning ring with clicks.|1.0
+@LA8:119
+M:walk|chain_body|A long censer chain rattles as it is carried, light even links, bright and thin.|0.8
+T:Bo1|-|A censer swings on its chain, a heavy slow whoosh in an arc with a breath of smoke.|0.8
+P:Bo1|-|A hot coal cast from a censer, a short hiss through the air, falling in pitch.|0.6
+I:Bo1|-|A hot coal bursts on stone, a dry crack with a spray of sparks and a puff of smoke.|0.9
+P:Bo2|-|A bronze censer bowl rolls over stone, a hollow ringing metallic rumble, steady, made to loop.|2.0
+I:Bo2|-|A censer bowl bursts, a hollow bronze boom with coals scattering and hissing.|1.2
+T:Snag the Chain|-|A chain hauled taut, slow heavy links creaking under strain, rising, held.|1.0
+S:Snag the Chain|-|A chain snags hard, one loud iron clank and a shudder running down the links.|0.6
+S:Snag the Chain|-|A robed figure grunts as he is pulled off his feet, a short breath knocked out, then a heavy fall.|0.8
+T:Bo3|-|Four coals light one after another, four small dry flares a beat apart with soft hisses.|2.0
+O:opening|-|A man coughs in incense smoke, two dry muffled coughs behind cloth.|1.2
+D:death|-|A robed figure falls, a censer clanging on stone and rolling, its chain sliding after it.|2.0
+X:Bo4|-|Light glows through the holes of a great censer, a low rising ring with air whistling through small openings.|1.2
+X:Bo4|-|A great bronze censer bursts, a deep ringing boom with coals raining and hissing over stone.|2.0
+@LA8:148
+M:fly|-|Six feathered wings turning in slow beats, soft layered whumps of air, steady, made to loop.|2.5
+T:S1|-|A rising chime as a winged figure climbs, three small clear bell notes going up, thinning out.|1.2
+P:S1|-|A winged figure dives, a broad rush of feathers and air, passing fast.|1.0
+T:Keep the Head|-|The hand of a great stone dial ticks one step, a single heavy dry tick of stone on bronze.|0.3
+P:S2|-|A statue's stone head falls from above, a short deepening whoosh, ending before impact.|0.6
+I:S2|block_impact|A stone head lands on a marble floor, one hard crack and thud with chips skittering.|1.0
+T:S3|-|One toll of a large clear bell, bright and long, ringing out over an open terrace.|2.0
+T:Keep the Head|-|A reaching hand hums with light, a soft rising glassy ring, held.|0.9
+S:Keep the Head|-|A broken stone head draws back together, a soft shimmer of small chimes with stone chips ticking into place.|1.2
+D:death|-|A winged figure falls apart into feathers, a long soft rush of many feathers drifting down, fading.|2.0
+X:S4|-|Eight wings beating, a fuller layered flutter than six, slow and wide, made to loop.|2.5
+@LA8:176
+T:W1|-|A bronze ring struck once with a mace, one clear ringing note, medium pitch, long tail.|1.2
+T:W1|-|Rings of a staff astrolabe tick round, small even brass clicks, like a slow clock.|1.0
+H:W1|-|Astrolabe rings line up, a bright three-note brass chime landing together, clean.|0.8
+H:Break the Square|-|A square of soldiers reforms, one hard stamp of many feet together on stone.|0.6
+T:W2|-|One struck bell note held, deep and bronze, swelling a little, then damped.|1.4
+I:W3|-|A flanged mace sweeps low, a heavy whoosh with a faint ring of bronze.|0.5
+S:Break the Square|-|A formation breaks, a loose clatter of shields and feet scattering on stone.|1.0
+O:Break the Square|-|Brass rings spin loose and wobble, a whirring rattle that slows unevenly.|1.5
+D:death|-|A robed lord falls, his staff of brass rings striking stone and ringing as each ring settles.|2.0
+X:W4|-|Six strokes of a deep bell, slow and even, each damped before the next.|1.8
+@LA8:207
+M:run|-|Chariot wheels rattling fast over stone paving, iron rims and a jingling harness, made to loop.|2.0
+T:R3|-|A marble horse whinnies, a horse's cry with a hard stony ring in it, short and bright.|0.9
+T:Rails|-|A wheel drops onto a gold rail, a solid metallic clank with a short ring along the rail.|0.5
+T:Rails|-|A rail junction catches the light, one small bright ping, like a tapped coin.|0.3
+T:R1|caltrop|Nails poured from a box onto stone, a bright thin metallic rain that settles.|0.8
+T:R2|-|A dart drawn from a rack, a short slide of wood and metal.|0.3
+P:R2|-|A dart flicked from the hand, a quick thin whip of air.|0.3
+P:R3|-|A chariot leaps a gap, wheels leaving the stone with a rush of air and landing with a jolt and rattle.|0.9
+S:Rails|-|A chariot tilts on one wheel, a long iron screech on stone that drops back with a thump.|1.0
+C:spill|coin_spill|A spray of coins spills from a chest onto stone paving, a bright ringing scatter that settles.|1.0
+C:escape|gate_unbar|A heavy bar lifted from a gate, a scrape, a clunk and the creak of the gate swinging open.|1.2
+C:escape|-|A chariot streaks away, wheels and hooves fading fast into distance with a thin ringing trail.|1.5
+D:death|-|A marble horse cracks and a chariot breaks up, stone splitting, a wheel rolling off and coins spilling.|2.0
+X:R4|-|A chest lid lifts and blazes, a rising roar of flame with a bright metallic ring, cut off as the lid drops.|1.2
+@LA8:221
+T:G1|-|A deep wordless chant from a stone throat, one low held note with a hollow ring, no words.|1.2
+T:G1|-|The flat of a sword tapped on a stone hood, two dull ringing knocks.|0.6
+I:G1|-|Many feet walking in file far off, a faint even tramp on stone from beyond the wall, distant.|1.2
+I:Hook|-|A sword hooks in a short arc, a clean fast whoosh with a faint stone scrape.|0.4
+D:death|death_stone|A marble figure falls and breaks, a crack, then pieces sliding apart on a stone floor.|1.8
+@LA8:234
+T:G2|-|A great bronze wheel spins up, a whirring ring rising in pitch, heavy and smooth.|0.9
+M:run|-|A heavy bronze wheel rolls over stone, a deep even ringing rumble, made to loop.|2.0
+I:G2|-|A bronze wheel skids on stone, a harsh ringing scrape that stops hard.|0.5
+P:G2|-|Sparks spray from a bronze rim on stone, a short bright crackling spit.|0.4
+O:G2|-|A great wheel topples and wobbles round on its rim, a slowing ringing wobble, then flat.|1.6
+D:death|-|A bronze wheel cracks and falls in pieces, a dull broken clang and segments ringing on stone.|1.8
+@LA8:249
+T:G3|-|An armoured foot stamps a stone floor three times, three hard ringing thuds, the last hardest.|1.0
+T:G3|-|A lance couched under the arm scrapes along armour, a long thin slide of wood and metal.|0.7
+P:G3|-|An armoured lancer runs a short lane on foot, pounding plated steps building fast, passing.|0.8
+I:G3|-|A lance tip driven into a stone floor, a hard crack with a splintering shudder up the shaft.|1.0
+O:G3|-|A strained heave as a stuck lance is worked free, a muffled grunt inside a helm with stone grinding.|1.2
+D:death|-|An armoured lancer falls, plate crashing on stone and a lance rolling away with a hollow rattle.|2.0

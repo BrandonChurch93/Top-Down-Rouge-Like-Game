@@ -1,0 +1,1141 @@
+[
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 44,
+  "head": "Siege-Breaker Ogre (Breaker)",
+  "base": [
+   "ogre_snort",
+   "ogre_boot_scrape",
+   "ogre_chain_rattle",
+   "ogre_timber_creak",
+   "ogre_grunt_inhale",
+   "ogre_club_impact",
+   "ogre_quake_rumble",
+   "ogre_wall_crack",
+   "ogre_dazed_groan",
+   "ogre_shuffle_step",
+   "ogre_stumble_thud",
+   "ogre_death_fall"
+  ],
+  "dread": [
+   "ogre_maul_whirl"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 71,
+  "head": "Brigand Quarrelmaster (Marksman)",
+  "base": [
+   "quarrel_crank_ratchet",
+   "quarrel_click",
+   "quarrel_bow_creak",
+   "quarrel_release",
+   "quarrel_caltrop_bag",
+   "quarrel_leap",
+   "quarrel_crank_clatter",
+   "quarrel_fumble",
+   "quarrel_reload_click",
+   "quarrel_death"
+  ],
+  "dread": [
+   "quarrel_double_release"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 100,
+  "head": "Powder-Badger (Bombardier)",
+  "base": [
+   "badger_fuse_hiss",
+   "badger_throw_grunt",
+   "keg_whistle",
+   "keg_burst",
+   "keg_roll",
+   "badger_four_fuses",
+   "badger_cough",
+   "badger_match_strike",
+   "badger_sniff",
+   "badger_yelp",
+   "fuse_sputter",
+   "badger_death"
+  ],
+  "dread": [
+   "barrel_slosh",
+   "barrel_burst"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 127,
+  "head": "Battlement Gargoyle (Skylord)",
+  "base": [
+   "gargoyle_wingbeat",
+   "gargoyle_climb_whistle",
+   "gargoyle_dive",
+   "stone_grind_claws",
+   "block_fall_whoosh",
+   "block_impact",
+   "gargoyle_shriek",
+   "gargoyle_crash",
+   "gargoyle_death_crumble"
+  ],
+  "dread": [
+   "gargoyle_second_wings"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 154,
+  "head": "Skull-Banner Warchief (Warlord)",
+  "base": [
+   "warchief_horn_blast",
+   "warchief_stamp",
+   "warchief_war_cry",
+   "warchief_blade_scrape",
+   "warchief_snarl",
+   "standard_topple",
+   "warchief_heave",
+   "warchief_death"
+  ],
+  "dread": [
+   "muster_drum"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 183,
+  "head": "Fox Plunder-Rider (Runner)",
+  "base": [
+   "fox_yip",
+   "boar_squeal",
+   "boar_hoof_skid",
+   "sack_tear",
+   "caltrop_patter",
+   "knife_draw",
+   "knife_flick",
+   "boar_charge",
+   "coin_spill",
+   "gate_unbar",
+   "fox_escape_laugh",
+   "fox_death"
+  ],
+  "dread": [
+   "cart_wheel_grind",
+   "cart_thump"
+  ]
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 196,
+  "head": "Giant Boar Raider (giant of the Swarmer)",
+  "base": [
+   "giant_boar_snort",
+   "cleaver_on_shield",
+   "giant_boar_warcry",
+   "distant_squeals",
+   "cleaver_hook",
+   "giant_boar_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 209,
+  "head": "Giant Gargoyle Hound (giant of the Pack Flanker)",
+  "base": [
+   "hound_snarl",
+   "hound_pant",
+   "chain_clatter",
+   "hound_lunge",
+   "hound_land",
+   "hound_death_crumble"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA1-borderland-keep.md",
+  "line": 222,
+  "head": "Giant Battering Rammer (giant of the Telegraphed Charger)",
+  "base": [
+   "rammer_growl",
+   "rammer_stamp",
+   "ram_iron_scrape",
+   "ram_run",
+   "ram_ground_impact",
+   "rammer_heave",
+   "rammer_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 38,
+  "head": "Hollow Sentinel (Breaker)",
+  "base": [
+   "root tear",
+   "claw rake",
+   "twin timber hit",
+   "ground rumble",
+   "hedge creak",
+   "heart hush"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 64,
+  "head": "Briar Huntmistress (Marksman)",
+  "base": [
+   "vine pull",
+   "thorns hiss",
+   "burr clatter",
+   "stretched stake",
+   "taut vine snap",
+   "double-limb clap"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 91,
+  "head": "Rotcap Sporemother (Bombardier)",
+  "base": [
+   "bulb hiss",
+   "soft throw",
+   "puffball thump",
+   "cap pop",
+   "cloud sigh",
+   "sack deflate"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 118,
+  "head": "Hollowmoon Owl (Skylord)",
+  "base": [
+   "disappearing wingbeats",
+   "air knife",
+   "riven log",
+   "owl shriek",
+   "quill rattle",
+   "claws settling"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 145,
+  "head": "Wolfmother Thane (Warlord)",
+  "base": [
+   "skull clack",
+   "hunting howl",
+   "ordered barks",
+   "hook rasp",
+   "muffled procession beats"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 173,
+  "head": "Reliquary Hart (Runner)",
+  "base": [
+   "hoofbeats",
+   "dry pods",
+   "flint tick",
+   "antler strain",
+   "shrine straps",
+   "chest thump"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 192,
+  "head": "Giant Briar Thrall (giant of Swarmer)",
+  "base": [
+   "root claw rake",
+   "dry rib grate",
+   "answering root groans",
+   "sap hiss",
+   "light snag creak"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 201,
+  "head": "Giant Dire Wolf (giant of Pack Flanker)",
+  "base": [
+   "claw rasp",
+   "one compressed howl",
+   "three huffs",
+   "dirt skid"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA2-blackwood-weald.md",
+  "line": 210,
+  "head": "Giant Barkskin Treant (giant of Heavy Shieldbearer)",
+  "base": [
+   "bark grind",
+   "orange caps rustle",
+   "root backhand",
+   "buried slab thud"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 37,
+  "head": "Drowned Colossus (Breaker)",
+  "base": [
+   "stone wade",
+   "bell lip rasp",
+   "drowned strike",
+   "low suction",
+   "clapper rattle",
+   "water tread"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 63,
+  "head": "Fen Hydra-Spawn (Marksman)",
+  "base": [
+   "six different throat draws",
+   "spat glob",
+   "pool fizz",
+   "submerged pull",
+   "backwash cough",
+   "paired wall hit"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 90,
+  "head": "Marsh-Gas Ferryman (Bombardier)",
+  "base": [
+   "jar tick",
+   "falling glass",
+   "punctured bladder",
+   "gas gulp",
+   "pole crack",
+   "cage rattle"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 118,
+  "head": "Bloodfen Mosquito Queen (Skylord)",
+  "base": [
+   "wing buzz cut",
+   "lance whistle",
+   "mud thud",
+   "blood pump",
+   "needle thrust",
+   "abdomen deflate hiss",
+   "swarm whine"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 146,
+  "head": "Drowned Bell-Captain (Warlord)",
+  "base": [
+   "boot suction",
+   "cage hinge",
+   "different bank tolls",
+   "hanging clapper snap",
+   "hook rasp",
+   "marching splashes"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 174,
+  "head": "Toadback Smuggler (Runner)",
+  "base": [
+   "wet pouch",
+   "loose knives",
+   "throat pulse",
+   "double croak",
+   "belly slap",
+   "box chain"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 192,
+  "head": "Giant Bog Drowned (giant of Swarmer)",
+  "base": [
+   "wet hook rasp",
+   "shackle knock",
+   "drowned bellow",
+   "distant boots"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 202,
+  "head": "Giant Marsh Leech (giant of Pack Flanker)",
+  "base": [
+   "mud draw",
+   "jaw pop",
+   "slurp skid",
+   "three wet breaths",
+   "low bile sizzle"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA3-blighted-mire.md",
+  "line": 211,
+  "head": "Giant Mire Troll (giant of Heavy Shieldbearer)",
+  "base": [
+   "soggy plank flex",
+   "log chop",
+   "board slap",
+   "wet rope strain"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 47,
+  "head": "Giant Dune Scorpion (Breaker)",
+  "base": [
+   "la4_scorpion_entry_rumble",
+   "la4_scorpion_scuttle_loop",
+   "la4_scorpion_charge_scrape",
+   "la4_scorpion_wall_crack",
+   "la4_scorpion_stinger_whip",
+   "la4_scorpion_venom_hiss",
+   "la4_scorpion_venom_spit",
+   "la4_scorpion_quake_slam",
+   "la4_scorpion_flinch_stone",
+   "la4_scorpion_death_crumble"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 76,
+  "head": "Jackal Sun-Archer (Marksman)",
+  "base": [
+   "la4_sunarcher_entry_vault",
+   "la4_sunarcher_stride_loop",
+   "la4_sunarcher_bow_draw",
+   "la4_sunarcher_volley_twang",
+   "la4_sunarcher_mirror_charge",
+   "la4_sunarcher_mirror_ping",
+   "la4_sunarcher_mirror_disrupt",
+   "la4_sunarcher_caltrop_scatter",
+   "la4_sunarcher_flinch_bark",
+   "la4_sunarcher_death_fade"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 105,
+  "head": "Cinder Dung-Roller (Bombardier)",
+  "base": [
+   "la4_dungroller_entry_roll",
+   "la4_dungroller_scuttle_loop",
+   "la4_dungroller_clod_kick",
+   "la4_dungroller_sphere_rumble",
+   "la4_dungroller_fuse_hiss",
+   "la4_dungroller_blast_boom",
+   "la4_dungroller_chain_hiss",
+   "la4_dungroller_overturn_clatter",
+   "la4_dungroller_flinch_shell",
+   "la4_dungroller_death_soot"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 134,
+  "head": "Great Roc (Skylord)",
+  "base": [
+   "la4_roc_entry_scream",
+   "la4_roc_wingbeat_loop",
+   "la4_roc_dive_whistle",
+   "la4_roc_drum_grind",
+   "la4_roc_drum_roll",
+   "la4_roc_downdraft_boom",
+   "la4_roc_wing_stall",
+   "la4_roc_eyrie_shriek",
+   "la4_roc_flinch_cry",
+   "la4_roc_death_fall"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 163,
+  "head": "Sand-Khan of the Jackals (Warlord)",
+  "base": [
+   "la4_sandkhan_entry_horn",
+   "la4_sandkhan_pace_loop",
+   "la4_sandkhan_sand_ripples",
+   "la4_sandkhan_tether_snap",
+   "la4_sandkhan_roar_flare",
+   "la4_sandkhan_khopesh_scrape",
+   "la4_sandkhan_khopesh_slash",
+   "la4_sandkhan_phalanx_drums",
+   "la4_sandkhan_flinch_snarl",
+   "la4_sandkhan_death_fall"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 195,
+  "head": "Gold-Thief on a Sand Strider (Runner)",
+  "base": [
+   "la4_goldthief_entry_gallop",
+   "la4_goldthief_strider_run",
+   "la4_goldthief_sprint_hiss",
+   "la4_goldthief_burr_pouch",
+   "la4_goldthief_knife_flick",
+   "la4_goldthief_sand_dig",
+   "la4_goldthief_burrow_collapse",
+   "la4_goldthief_sand_breach",
+   "la4_goldthief_sledge_grind",
+   "la4_goldthief_gate_escape",
+   "la4_goldthief_death_chest"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 218,
+  "head": "Giant Sand Skitterer (giant of Swarmer)",
+  "base": [
+   "la4_gskitterer_entry_clack",
+   "la4_gskitterer_scuttle_loop",
+   "la4_gskitterer_mandible_snap",
+   "la4_gskitterer_chitter_drum",
+   "la4_gskitterer_tremor_wave",
+   "la4_gskitterer_flinch_chitin",
+   "la4_gskitterer_death_crack"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 239,
+  "head": "Giant Jackal Raider (giant of Pack Flanker)",
+  "base": [
+   "la4_gjackal_entry_snarl",
+   "la4_gjackal_run_loop",
+   "la4_gjackal_blade_rasp",
+   "la4_gjackal_lunge_bark",
+   "la4_gjackal_chain_pant",
+   "la4_gjackal_skid_sand",
+   "la4_gjackal_flinch_yelp",
+   "la4_gjackal_death_fall"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA4-scorched-wastes.md",
+  "line": 260,
+  "head": "Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3)",
+  "base": [
+   "la4_ggolem_entry_stomp",
+   "la4_ggolem_walk_grind",
+   "la4_ggolem_shield_block",
+   "la4_ggolem_shove_scrape",
+   "la4_ggolem_monolith_lift",
+   "la4_ggolem_monolith_slam",
+   "la4_ggolem_back_vent",
+   "la4_ggolem_flinch_stone",
+   "la4_ggolem_death_collapse"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 33,
+  "head": "Avalanche Ettin (Breaker)",
+  "base": [
+   "Heavy snow crunch footsteps",
+   "twin-voice frost roar",
+   "pine-trunk thud",
+   "ice-chunk crack and shatter",
+   "winded double-head groan"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 59,
+  "head": "Frostbow Draugr (Marksman)",
+  "base": [
+   "Brittle ice-bow creak",
+   "crisp arrow loose",
+   "crystal wall impact",
+   "twin shard chime",
+   "bowstring snap and dry rasp"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 85,
+  "head": "Icebound Mortarman (Bombardier)",
+  "base": [
+   "Heavy boot crunch",
+   "stone mortar thump",
+   "muffled frost-shell boom",
+   "ice-spike crackle",
+   "bowling rumble",
+   "dwarf cough and fizz"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 111,
+  "head": "Crag Wyvern Matriarch (Skylord)",
+  "base": [
+   "Heavy leathery wingbeats",
+   "ice-wall crack and boulder thud",
+   "deep frosty inhale",
+   "roaring frost-breath cone",
+   "choked wyvern hiss and screech"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 138,
+  "head": "Mammoth Bull (Warlord)",
+  "base": [
+   "Deep mammoth trumpet",
+   "earth-shaking four-legged footsteps",
+   "timber platform creak",
+   "spiked-tusk sweep swoosh",
+   "javelin whistle",
+   "rattled wood clatter"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 166,
+  "head": "Draugr Sled-Robber (Runner)",
+  "base": [
+   "Sled runner hiss on snow",
+   "wolf-team panting and trace-snap",
+   "coin-chest rattle and spill",
+   "ice-caltrop scatter",
+   "knife-fan whistle",
+   "heavy snow skid"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 182,
+  "head": "Giant Frost Draugr (giant of Swarmer)",
+  "base": [
+   "Hollow frozen groan",
+   "rusted-blade cleave",
+   "heavy snow crunch",
+   "booming undead warcry",
+   "brittle ice shatter"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 196,
+  "head": "Giant Snow Stalker (giant of Pack Flanker)",
+  "base": [
+   "Low wolf growl",
+   "soft snow-paw lope",
+   "three sharp pounce snarls",
+   "snapping fangs",
+   "heavy panting breath"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA5-frostpeak-pass.md",
+  "line": 210,
+  "head": "Giant Glacial Ram (giant of Telegraphed Charger)",
+  "base": [
+   "Heavy cloven-hoof stomp",
+   "iron fetlock clank",
+   "deep ram snort",
+   "thundering charge hooves",
+   "horn-slam ice crunch"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 33,
+  "head": "Basalt Behemoth (Breaker)",
+  "base": [
+   "Grinding stone footsteps",
+   "deep basalt rumble",
+   "column smash boom",
+   "hissing magma crack cooling to rock",
+   "loud stone armour crack"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 59,
+  "head": "Ruin Arbalester (Marksman)",
+  "base": [
+   "Heavy iron arbalest crank",
+   "sharp steel bowstring snap",
+   "five soft slag pops",
+   "sizzling cinder flash",
+   "visor-rasp grunt"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 85,
+  "head": "Twin Forge-Wardens (Bombardier)",
+  "base": [
+   "Heavy twin iron footsteps",
+   "brass quad-barrel clack and boom",
+   "molten forge-hammer clang",
+   "rolling ingot hiss",
+   "furnace roar",
+   "double iron stagger groan"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 111,
+  "head": "Ember Wyrm (Skylord)",
+  "base": [
+   "Heavy leathery wingbeats",
+   "clinking collar chains",
+   "basalt slab crash",
+   "four sharp shard whistles",
+   "rushing cinder updraft and choking wyrm screech"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 137,
+  "head": "Marshal of Ruin (Warlord)",
+  "base": [
+   "Ringing plate march",
+   "iron banner shaft slam",
+   "roaring rift flame",
+   "heavy greatsword cleave",
+   "sharp flame-snuff recoil hiss"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 165,
+  "head": "Ashen Tithe-Rider (Runner)",
+  "base": [
+   "Clattering Hellhound claws on basalt",
+   "rattling brass coin chests",
+   "sizzling molten gold spill",
+   "bright coin-cooling chime",
+   "angry rein yank and skid"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 181,
+  "head": "Giant Ash Thrall (giant of Swarmer)",
+  "base": [
+   "Rattling bone stride",
+   "heavy notched-cleaver whoosh",
+   "iron blade clang",
+   "rasping ash warcry",
+   "dry cinder crumble"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 195,
+  "head": "Giant Hellhound (giant of Pack Flanker)",
+  "base": [
+   "Deep furnace-throat growl",
+   "claws rasping basalt",
+   "three sharp pounce snarls",
+   "snapping jaws",
+   "panting ember hiss"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA6-ashen-citadel.md",
+  "line": 209,
+  "head": "Giant Iron Juggernaut (giant of Telegraphed Charger)",
+  "base": [
+   "Heavy iron-greave stomp",
+   "clanking waist chain",
+   "roaring helm furnace",
+   "thundering bull-charge hooves-and-iron",
+   "twin spiked-gauntlet slam boom"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 59,
+  "head": "Briar Boggart (Breaker)",
+  "base": [
+   "boggart_snort",
+   "boggart_knuckle_thump",
+   "boggart_moss_tear",
+   "boggart_gallop",
+   "stone_plant_thud",
+   "stone_spiral_glint",
+   "boggart_fists_slam",
+   "boggart_tantrum_pound",
+   "boggart_haul_grunt",
+   "boggart_death_crumble"
+  ],
+  "dread": [
+   "flail_chain_whirl"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 87,
+  "head": "Lantern Courtier (Marksman)",
+  "base": [
+   "courtier_bowstring_creak",
+   "wisp_flame_catch",
+   "courtier_release",
+   "lure_bolt_hum",
+   "vine_arch_grow",
+   "vine_arch_step",
+   "vine_arch_wilt",
+   "thorn_scatter",
+   "courtier_caught_gasp",
+   "mask_slip_clink",
+   "courtier_death_flutter"
+  ],
+  "dread": [
+   "double_string_release"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 115,
+  "head": "Spore Duchess (Bombardier)",
+  "base": [
+   "duchess_cap_pluck",
+   "duchess_blow",
+   "cap_whistle",
+   "cap_burst_puff",
+   "bud_creak_grow",
+   "bud_crush_puff",
+   "puffball_roll",
+   "duchess_curtsey_rustle",
+   "duchess_wilt_sigh",
+   "duchess_sneeze",
+   "duchess_death_collapse"
+  ],
+  "dread": [
+   "great_cap_fissure",
+   "great_cap_burst"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 143,
+  "head": "Death's-Head Moth (Skylord)",
+  "base": [
+   "moth_wing_drone",
+   "moth_climb_rise",
+   "moth_dive_whoosh",
+   "dust_ball_gather",
+   "dust_ball_burst",
+   "dust_cloud_hush",
+   "moth_squeak",
+   "moth_search_click",
+   "moth_wings_fan",
+   "moth_death_flutter"
+  ],
+  "dread": [
+   "moth_eyes_blink"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 171,
+  "head": "Hollow Herald (Warlord)",
+  "base": [
+   "herald_horn_call",
+   "herald_horn_long",
+   "herald_stilt_step",
+   "herald_standard_crack",
+   "toadstool_ring_pop",
+   "herald_pole_sweep",
+   "herald_topple_clatter",
+   "herald_rise_creak",
+   "herald_death_fall"
+  ],
+  "dread": [
+   "herald_muster_pulse"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 202,
+  "head": "Hob Horse-Thief (Runner)",
+  "base": [
+   "hob_cackle",
+   "waterhorse_whinny",
+   "waterhorse_splash_stride",
+   "burr_scatter",
+   "pin_draw",
+   "pin_flick",
+   "waterhorse_charge",
+   "coin_spill",
+   "hob_shadow_stretch",
+   "hob_shadow_pinned",
+   "coffer_lid_clack",
+   "gate_unbar",
+   "hob_escape_splash",
+   "hob_death"
+  ],
+  "dread": [
+   "coffer_chain_swing"
+  ]
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 215,
+  "head": "Giant Redcap Cutthroat (giant of the Swarmer)",
+  "base": [
+   "giant_redcap_cackle",
+   "sickle_whet",
+   "belt_bells_rattle",
+   "sickle_hook",
+   "distant_cackles",
+   "giant_redcap_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 229,
+  "head": "Giant Gloam Hound (giant of the Pack Flanker)",
+  "base": [
+   "gloamhound_growl",
+   "gloamhound_pant",
+   "gloamhound_bound",
+   "gloamhound_land",
+   "glamour_thread_fade",
+   "gloamhound_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA7-gloaming-glade.md",
+  "line": 242,
+  "head": "Giant Blackthorn Knight (giant of the Heavy)",
+  "base": [
+   "blackthorn_bark_creak",
+   "slab_shield_thud",
+   "glaive_swing",
+   "slab_slam_quake",
+   "vine_rustle",
+   "blackthorn_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 62,
+  "head": "Gold-Seam Titan (Breaker)",
+  "base": [
+   "titan_grind_step",
+   "titan_seam_hum",
+   "capital_scrape",
+   "titan_run_quake",
+   "capital_impact",
+   "drum_crack_off",
+   "drum_roll_rumble",
+   "drum_hit_shins",
+   "titan_stagger_grind",
+   "quake_four_gaps_rumble",
+   "titan_death_crack"
+  ],
+  "dread": [
+   "twin_column_swing"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 90,
+  "head": "Arbiter of Rays (Marksman)",
+  "base": [
+   "arbiter_halo_click",
+   "arbiter_sceptre_hum",
+   "ray_release",
+   "bearing_shot_flash",
+   "arbiter_fallback_streak",
+   "spark_patch_fizz",
+   "arbiter_sidestep_grind",
+   "halo_jam_screech",
+   "arbiter_death_ring"
+  ],
+  "dread": [
+   "twin_halo_whir"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 119,
+  "head": "Smoke-Chain Bearer (Bombardier)",
+  "base": [
+   "chainbearer_chain_rattle",
+   "censer_swing_whoosh",
+   "coal_cast_hiss",
+   "coal_burst",
+   "censer_bowl_roll",
+   "censer_burst",
+   "chain_haul_creak",
+   "chain_snag_clank",
+   "chainbearer_fall_grunt",
+   "lattice_four_coals",
+   "chainbearer_cough",
+   "chainbearer_death"
+  ],
+  "dread": [
+   "great_censer_hole_light",
+   "great_censer_burst"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 148,
+  "head": "Seraph of the Long Watch (Skylord)",
+  "base": [
+   "seraph_wingbeat_turn",
+   "seraph_climb_chime",
+   "seraph_dive_rush",
+   "watch_hand_tick",
+   "statue_head_fall",
+   "statue_head_impact",
+   "seraph_toll",
+   "seraph_reach_hum",
+   "head_reform_shimmer",
+   "seraph_death_feathers"
+  ],
+  "dread": [
+   "seraph_eight_wings"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 176,
+  "head": "Hierarch of the Host (Warlord)",
+  "base": [
+   "hierarch_bronze_ring",
+   "astrolabe_tick",
+   "astrolabe_align_chime",
+   "square_reform_stamp",
+   "hierarch_bell_note",
+   "mace_sweep",
+   "square_break_clatter",
+   "rings_spin_loose",
+   "hierarch_death"
+  ],
+  "dread": [
+   "muster_bell_strokes"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 207,
+  "head": "Treasury Chariot (Runner)",
+  "base": [
+   "chariot_wheel_rattle",
+   "marble_horse_whinny",
+   "rail_clank",
+   "junction_glint",
+   "nail_pour",
+   "dart_draw",
+   "dart_flick",
+   "chariot_leap",
+   "chariot_tilt_screech",
+   "coin_spill",
+   "gate_unbar",
+   "chariot_escape_streak",
+   "chariot_death_crack"
+  ],
+  "dread": [
+   "coffer_flare_blaze"
+  ]
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 221,
+  "head": "Giant Marble Acolyte (giant of the Swarmer)",
+  "base": [
+   "giant_acolyte_chant",
+   "sword_on_hood",
+   "acolyte_file_steps",
+   "sword_hook",
+   "giant_acolyte_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 234,
+  "head": "Giant Brazen Eye-Wheel (giant of the Pack Flanker)",
+  "base": [
+   "eyewheel_spin_up",
+   "eyewheel_roll",
+   "eyewheel_skid",
+   "rim_sparks",
+   "eyewheel_topple",
+   "eyewheel_death"
+  ],
+  "dread": []
+ },
+ {
+  "file": "LA8-dawnreach-terrace.md",
+  "line": 249,
+  "head": "Giant Dawn Lancer (giant of the Telegraphed Charger)",
+  "base": [
+   "lancer_stamp",
+   "lance_couch_scrape",
+   "lancer_run",
+   "lance_ground_impact",
+   "lancer_heave",
+   "lancer_death"
+  ],
+  "dread": []
+ }
+]

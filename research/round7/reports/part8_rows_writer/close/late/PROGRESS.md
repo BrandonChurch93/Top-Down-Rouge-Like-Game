@@ -1,0 +1,35 @@
+# Late task: progress (part8_rows_writer)
+
+- 3:18 PM MT: started again. `late/base/` is `src/` as it stood at the close of 11:13 AM MT.
+- Plan: `late/lay_in.py` builds `src/` from `late/base/` by the step files in `late/steps/`, in order, then runs `build_rows.py`. A later ruling is one more step file.
+- 3:27 PM MT: step 10 (LR511, six sentences changed where they stand) laid and built.
+- 3:28 PM MT: step 20 (LR511 (14), P2C-147 whole, with its Why) laid and built; not yet checked.
+- 3:29 PM MT: step 30 (LR511: title, what is live, four notes, summary) laid and built; not yet checked.
+- 3:31 PM MT: step 40 (LR512) laid and built; rows_check.py extended (copy of the close's check in late/rows_check.at-close.py); first run of the check starts.
+- 3:33 PM MT: first run: MISSES 0, two proofs failed (item 87 and P2C-131 hid a dropped number); check mended; step 50 (P2C-175 amends (14)(i)) laid; four new plants; second run starts.
+- 3:35 PM MT: second run: exit 0, MISSES 0, 55 of 55 planted faults refused (each new one for its own reason). READING.md next.
+- 3:36 PM MT: step 60 (P2C-153 completes (14)(n)) laid; third run of the check starts.
+- 3:37 PM MT: third run exit 0; step 70 (bleed, P2C-172 (d)) laid; fourth run starts; READING.md being written.
+- 3:39 PM MT: fourth run exit 0 (0 misses, 55 of 55); READING.md top section written.
+- 3:40 PM MT: fifth run exit 0 after the second md5 measure; READING.md done; mail to the lead next.
+- 3:40 PM MT: P2C-178 (3:38 PM, LR491 with LR511) arrived; step 80 laid; sixth run starts.
+- 3:41 PM MT: sixth run exit 0; READING.md brought to step 80; mail to the lead.
+- 3:46 PM MT: the lead's mail of 3:43 PM (kept in late/LEAD-WORD.md): step 90 laid, P2-54 and P2-60 whole as LR512 (9); the check gains the home rulings; seventh run starts.
+- 3:47 PM MT: seventh run exit 0 (0 misses, 57 of 57); READING.md brought to step 90; report to the lead; waiting for release 3.
+- 11:47 PM MT: the lead's mail of 11:47 PM MT: second late pass begins (P2C-179 to P2C-193, releases 3 to 5, stamps 19 to 23).
+- 11:54 PM MT: late/whole.json and late/whole.py written; steps a10 to a40 (P2C-186, P2C-188, P2C-193 whole in LR511 as (15) to (17); P2C-187 whole in LR512 as (10)) laid and built; not yet checked.
+- 11:59 PM MT: step a50 (LR511: twelve sentences changed where they stand, by P2C-181, P2C-190, P2C-191, P2C-192 and by (17)) laid and built.
+- 12:00 AM MT: step a60 (LR511: what is live with releases 3 to 5 and stamps 20 to 23, two notes changed, three notes added, title, Why, summary) laid and built; late/LEAD-WORD-2.md written.
+- 12:01 AM MT (Dec 2): step a70 (LR512: three sentences changed where they stand, six notes, title, Why, summary) laid and built. The check's extension is next.
+- 12:05 AM MT (Dec 2): rows_check.py extended (ROWS, POINT_NO, LATE, the whole mode from late/whole.json, letters of two, seven new plants); quick run 0 misses; the LR430 note is in notes.json (27 notes). The full run with the proof is next, then READING.md.
+- 12:08 AM MT (Dec 2): full check ended with exit 0: 0 misses, 64 of 64 planted faults refused. READING.md has the second pass's section at its top, three lines in (a) and one in (d). LR511 172,575 characters on one line, LR512 39,480. Report to /root is next; then wait. P2C-194 = one entry in late/whole.json plus steps b10 and after.
+- 12:55 AM MT (Dec 2): the lead's mail of 12:51 AM MT (late/LEAD-WORD-3.md): step a80 says at LR511 (15)(b) that it and (17)(aa) both stand; nothing written from item B of (17)(x) until P2C-194. Check exit 0, 0 misses, 64 of 64 plants refused. LR511 173,035 on one line; LR512 39,480. Reported; waiting.
+- 12:59 AM MT (Dec 2): the lead's mail of 12:56 AM MT (late/LEAD-WORD-4.md): step a90 puts one sentence on its own line after (17)(x), outside P2C-193's letters, on what replaces item B since stamp 23B. Check exit 0, 0 misses, 64 of 64 plants refused. LR511 174,110 on one line (file 174,347, 303 lines); LR512 39,480. Reported; waiting for P2C-194 (b10 and after; its step takes the a90 line out or keeps it as the ruling says).
+- 9:41 AM MT (Dec 2): the last pass begins (the lead's mail of 9:40 AM MT, late/LEAD-WORD-5.md): P2C-194, 30 lines, 421,131 characters, md5 as the lead's. Steps b10 and after. First: the ruling's form (23 upright bars, 9 addresses, 56 words of this machine, 4 quotation marks, 1 multiplication sign).
+- 9:42 AM MT (Dec 2): step b10 (P2C-194 whole as LR511 (18)) made by late/whole.py and built: 12 changes of form (upright bars in six number triples, two format lines and one code mark; one bare address; the folder dk_compose by its repo path), the words of the lead's machine kept as the ruling has them (late/whole.json), two strings of Brandon's in quotation marks. The check is next.
+- 9:55 AM MT (Dec 2): step b20 (LR511 changed where it stands, 21 changes): (14)(f), (14)(j), (15)(b), (17)(x) item B (the a90 line gone), (17)(aa) twice, (17)(ad), (17)(af) (5), (17)(ar), (17)(bh), (17)(bj); one sentence at the end of (17)(ac), (ag), (ay), (bf), (bg), (bi), (bj), (bk). whole.json: `changed` for 193 and 186, new list `completed`. Quick check: only the expected misses left.
+- 9:57 AM MT (Dec 2): the lead's mail of 9:56 AM MT (late/LEAD-WORD-7.md): the last md5 of P2C-194, dc67ef8cf8c66bbe265429b53ff6d66e, 421,675 characters; taken again with late/take194.py (12 changes of form, 39 kept, 2 strings of Brandon's). The two recommendations of 9:50 AM MT stand. Live folder measured by me, 9:57 AM MT (late/LIVE-MEASURED.md).
+- 10:00 AM MT (Dec 2): step b30 (LR511: what is live, the Point cell, the Why, the summary; 11 changes) and step b40 (LR512: seven notes of P2C-194 (e), (8)(c) twice and the note of P2C-193 changed where they stand, Why, summary; 6 changes). Quick check 0 misses. Six plants added; each refused.
+- 10:07 AM MT (Dec 2): full check exit 0, 0 misses, 70 of 70 plants refused (the planted copies now run in four processes; about three minutes). No old row amended: notes.json stands, 27 notes. READING.md: new first section, and one line in (d).
+- 10:11 AM MT (Dec 2): final full check after the last edits of whole.json (about), READING.md and this file: exit 0, 0 misses, 70 of 70 plants refused. Lengths unchanged (LR511 604,786 on one line; LR512 44,767). Report sent to the lead; that closes the work.
+- 10:26 AM MT (Dec 2): the lead's mail of 10:18 AM MT (late/LEAD-WORD-8.md). Step c10 (LR511: the sentence on the planning machine's names at the head of (17) and (18), the sentence that (18) governs at the head of (18), one sentence in the Why; 3 changes). LR511 held no such governing sentence before. whole.json untouched; the lead's make_table.py --check: rows 41 problems 0. Check taught (HEADS, five plants). Full check ended 10:25 AM MT: exit 0, 0 misses, 75 of 75 plants refused. LR511 605,816 on one line (file 606,054); LR512 unchanged.

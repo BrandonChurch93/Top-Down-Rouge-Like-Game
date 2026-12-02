@@ -1,0 +1,7 @@
+From /root/render_farm_b, received 6:24 AM MT, Wed Dec 2, 2026. The ugly part word for word; the rest the facts I kept (the mail's own words are in this chat's record).
+
+Farm B, job 4, size 150% (t150) done and attached, with the logs tar; job 4 is finished. 6:24 AM MT (clock read). All MEASURED here.
+
+Ugly parts: none at this size, and none in the whole job. All 52 commands exit 0; all 156 of the job exit 0. No MISS, ERROR or OWED line in any log (0 at line start, 0 indented). No git line in any log, no command run twice, none killed, none died. No new cache file cut (art/cache still 807, none newer than the unpack). Speed fell a little each size (29.8, 28.0, 26.8 pictures a minute); level_up took up to 216.2 s a shape, far under the 20 minute limit.
+
+Facts kept: banish_confirm 8, boss_bar 56, boss_warning 24, buy_confirm 28, codex_achievements 14, codex_armoury 22, found_banner 4, kit_swatch 1, leave_prompt 8, level_up 80, packs 28, pause 19, stable 36 (328); kit_swatch whole with no moment on the two phones and the iPad at every size; 150%: 6:12:05 to 6:24:19 AM MT, 734 s; whole job 5:49:54 to 6:24:20 AM MT, 2,066 s, 968 pictures (318, 322, 328), 156 commands, all exit 0. Logs tar r4_B_logs.tar (8,181,760 bytes, 65c1044252679b87f25a8e0999bab51d) unpacked under lead/farm/r4/logs/B/ (156 logs and summary.tsv).

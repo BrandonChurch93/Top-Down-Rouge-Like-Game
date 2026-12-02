@@ -1,0 +1,66 @@
+Turn on Family Sharing for In-App Purchases - Configure In-App Purchase settings - App Store Connect - Help - Apple Developer
+
+- If you have any questions about membership, your account, or App Store Connect, please review developer support.
+
+### App Store Connect Help
+
+App Store Connect / Configure In-App Purchase settings / Turn on Family Sharing for In-App Purchases
+
+- - Manage events
+  -
+-
+- Configure In-App Purchase settings
+- - Overview for configuring In-App Purchases
+  -
+  - Generate keys for In-App Purchases
+  -
+  - Turn on Family Sharing for In-App Purchases
+  -
+-
+Configure In-App Purchase settings
+
+# Turn on Family Sharing for In-App Purchases
+
+Family Sharing is a feature supported only by apps that offer auto-renewable subscriptions and non-consumable In-App Purchases. This feature enables users to share their purchases with up to five additional family members. To configure which of your In-App Purchases are eligible for Family Sharing, navigate to App Store Connect.
+
+Whether or not a user’s purchases are automatically shared with their family members depends on the type of In-App Purchase, the user’s sharing preferences, and if the purchase was made before or after Family Sharing was turned on in App Store Connect. Users have the option of turning off Family Sharing in their subscription settings at any time.
+
+**Note:** It may take up to 1 hour for changes you make to product metadata to appear in the sandbox environment.
+
+Learn how to enable Family Sharing for an in-app purchase using the App Store Connect API.
+
+| | |Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Auto-renewable subscriptions|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|Non-consumable In-App Purchases|
+|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
+|New Users|New Users|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default depending on the preference set by the purchaser in Manage Subscriptions.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|Family Sharing is enabled by default if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app isn't hidden from the user's purchase history.|
+|Existing Users|Existing Users|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|Users must opt-in to Family Sharing from within their manage subscriptions page.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|You can unlock access to the In-App Purchase using receipt validation or App Store server notifications if the following conditions are met:- The family organizer has purchase sharing enabled.- The purchaser of a non-consumable In-App Purchase has Share Purchases/Share My Purchases enabled.- The family member you want to share with has Share Purchases/Share My Purchases enabled.- The app is not hidden from the user's purchase history.|
+
+**Required role:** Account Holder or App Manager. View role permissions.
+
+- ## Turn on Family Sharing
+
+  This subscription will be able to be shared by up to six family members. Family Sharing is only available for subscriptions purchased from the App Store.
+
+  If multiseat purchases are turned on for a subscription, only the group purchaser is eligible for Family Sharing — additional seats are for individual use only.
+
+  Keep in mind that once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.
+
+  1. In Apps, select the app you want to view.
+  2. In the sidebar, under Monetization, click In-App Purchases, or Subscriptions then the subscription group.
+  3. Select your In-App Purchase, or subscription, from the list.
+  4. Scroll down to the Family Sharing section.
+  5. Click Turn On.
+  6. In the confirmation dialog, review the Family Sharing terms, then click Confirm.
+- ## Family Sharing and multiseat purchases
+
+  Family Sharing and multiseat purchases interact in the following ways:
+
+  - If a subscription offers both Family Sharing and multiseat purchases, only group organizers can share the subscription with their family members. Other members of multiseat groups cannot share the subscription with their family members.
+  - You can turn multiseat purchases on at any time. If you turn on multiseat purchases for a subscription that already has Family Sharing turned on, a dialog asks you to confirm that you understand that the group purchaser will be able to share with family members.
+
+**Related** Supporting Family Sharing in Your App Enabling App Store Server Notifications Setting Up the Transaction Observer for the Payment Queue Auto-Renewable Subscriptions Manage Sandbox Apple Account settings
+
+1. Developer
+2. Help
+3. App Store Connect
+4. Configure In-App Purchase settings
+5. Turn on Family Sharing for In-App Purchases

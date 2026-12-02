@@ -1,0 +1,56 @@
+# P2C-179 (g) and P2C-180 (f), Dec 1, 4:16 PM MT and 4:26 PM MT: one sentence each, in (17); other rows write them whole
+# (LR498, LR502). The lead's mails to the reference chat of 3:53 PM MT and 4:33 PM MT: new part (24).
+@@AFTER RULING
+P2C-170 (a) (Dec 1, 3:00 PM MT, written whole in LR515)
+P2C-179 (g) (Dec 1, 4:16 PM MT, written whole in LR498), for this row: one kit piece is asked of the reference chat, the slot with the gold rim as Take B lays it (the same shape and box as the slot piece the lead's side draws, painted at 186 px or more, the slot's largest use); until it lands the form of P2C-166 (b) stands in (the ordinary slot, the final form's icon, no pips) and stays in the list of stand-ins under the three modules, with this ruling named; the lead's side loads the piece as `slot.hud.final` (his mail of 4:33 PM MT, Ask 5, in (24)).
+P2C-180 (f) (Dec 1, 4:26 PM MT, written whole in LR502), for this row: asked of the reference chat as the fourth ask is the Land view painted again on the four shapes with the route in tiers and the knight at his seal, the composed pictures as the guide for places and the Round 6 paintings UI71 as the guide for paint; until it lands the Round 6 paintings stay the look references, each under the note that its route and its knight's place are given up (P2C-169 (j)).
+@@APPEND RULING
+P2C-166 (d) (Dec 1, 2:32 PM MT, written whole in LR492)
+P2C-179 completes this letter: the pictures are in, the gold rim of Take B is the lead's working pick, made for Brandon and his to turn, and the slot with that rim is asked as a kit piece (see P2C-179 (g) below).
+@@REPLACE RULING
+Not yet painted by the reference chat, or painted and not yet landed
+Not yet painted by the reference chat, or landed and not yet loaded into the screens, as P2C-179 (g), P2C-180 (f), P2C-181 and the lead's mail of 4:33 PM MT give it at that hour on Dec 1, so each is a stand-in on the composed screens: the slot with the gold rim, asked as Ask 5 (the ordinary slot with the final form's icon and no pips stands, the form of P2C-166 (b)); the Land view painted again on the four shapes, asked as Ask 4 (the Round 6 paintings UI71 stay the look references, each under the note that its route and its knight's place are given up); and the nine entries of P2C-131 (a), landed with landings 12 and 13 and not yet in the screens, which they enter by the kit load 2 at a minute the lead names: until then each keeps the stand-in the lines above name for it (for `ribbon.card` the iron badge on the iPad and the computer, for `slot.hud` the first slot, for the off toggle the on piece darkened, for the lessons' mouse a marked disc). The parchment panel's corner ornament left this list with landing 13: the file of 216 by 162 px is drawn already. The three icons of the Upgrades' rows left it with P2C-175: they are landed and worn.
+# (21): Ask 3 and the fourth ask, as they stand now.
+@@APPEND RULING
+Ask 3. One reference picture, final forms in a slot (P2C-166 (d))
+The pictures are in and ruled on (P2C-181 (d); P2C-179, written whole in LR498).
+@@REPLACE RULING
+Both takes go on Brandon's list of looks and the lead picks neither
+Both takes go on Brandon's list of looks; the ask said that the lead picks neither, and since P2C-179 (a) the gold rim of Take B is his working pick, made for Brandon and his to turn; until the slot with the gold rim lands, the lead's side draws the icon with no pips, a stand-in.
+@@REPLACE RULING
+A fourth ask will follow and is not begun yet
+The fourth ask, which the mail of 2:59 PM MT said would follow, is mailed (the lead's mail of 4:33 PM MT, its Ask 4, in (24); P2C-180 (f)): the Land view painted again; P2C-169 (2:55 PM MT) moves the knight behind and above his own seal and lays the ten seals in tiers by P2C-169 (e) (LR502): two tiers of five on the upright phone, the sideways phone and the computer, three tiers of four, three and three on the iPad; the mail of 2:59 PM MT said two tiers of five and was corrected to the reference chat at 3:35 PM MT (P2C-178 (d)); the composed pictures and the knight sheets, on which the lead has ruled (P2C-180), are the guide for places.
+# (24): the two mails.
+@@NEWPART RULING
+(24) The lead's answers of Dec 1, 3:53 PM MT, to the reference chat's Mail 15, and of 4:33 PM MT, to its Mail 18, with his asks A to C, his fourth ask and his fifth; both mails call what they hold working picks of the lead's, and say that nothing in them is Brandon's rule.
+The mail of 3:53 PM MT, 1. Ask 1 stays withdrawn: the lead asks for no blind reading of the three single-purchase icons; he looks at them composed, at the size the computer's Upgrades panel draws them, at Text size 100%, and writes to the reference chat if one does not read there; the three 36 px cuts stay takes on its disk.
+2. Ask 2 is taken: the lead's side loads the 216 by 162 px ornament at landing 13 into the same box.
+3. Ask 3 is taken as look references, not judged: four rows for the Pause is right; on the words in the rank's place on a final form's row the lead rules when he has seen the reference chat's picture beside the composed row, and tells it (ruled since: P2C-179, written whole in LR498); its third point is read and goes to Brandon with both takes.
+4. JR19 is read; the four long pieces land in landing 13 as the reference chat wrote.
+Ask A. The reference chat pushes Ask 3's four files at once: with landing 12 if it is not pushed yet, else alone, at the place it picked; the HUD, Level up and Pause screens are being composed that afternoon and the lead wants the three pictures open beside them before they close.
+Ask B. When landing 13 is pushed, one line with its commit id: the plan's final assembly waits for it, and the lead's side switches the kit once, on that commit; if landing 13 is more than about two hours away, one line at once that says so and says what holds it.
+Ask C. The reference chat puts its Mails 13, 14 and 15 under its records folder on main and names the path; Mail 13 was not on the lead's disk.
+The fourth ask follows when the composed guide sheets are in.
+The mail of 4:33 PM MT, what the lead's side did with landings 12 and 13: his clone stands at 22e6f41f since 4:18:40 PM MT; all nine entries of P2C-131 (a) go into the composed screens that evening in one load, and the 216 by 162 px ornament is drawn already.
+Opened by the lead on a dark and on a parchment ground: the 24 landed pictures; `ribbon.card` is drawn with its fault named, he saw no step in its long run at its own pixels and looks again on the composed card; the Dread bar's frame is laid with its two pointed caps fixed and its studs not stretched.
+The lead's rulings are on main at 5a73edc1 under `research/round7/lead/integrate3/rulings_out/` (`P2C-132.md` to `P2C-182.md`); the four that touch the reference chat are P2C-179, P2C-180, P2C-181 and P2C-182.
+The javelin's head (P2C-182): as (18) carries it; nothing is to be painted or generated, and if a reference on main shows the two moments in version 1 or 3 as the one in use, the reference chat names the path in its final report.
+Final forms in a slot (P2C-179), for the reference chat's record: the working pick is its Take B, the final form's own icon, no pips, the rim in the gold of `card.frame.evolved`; Take A and the base go to Brandon beside it with the three pictures.
+Measured by the lead in the HUD rows of those pictures, as the mail gives it: the crimson mark stands 2.17 to 1 against the slot's ground (1.64 to 1 with red-weak sight simulated), the gold rim 5.61 to 1.
+The Pause's Build row of a final form reads its name, then `Evolved` or `Fused` where `Rank N` stands, flush at the row's left text edge (not set in by a pip's width as the pictures have it), no pips, no third line.
+Ask 5, one kit piece (P2C-179 (g)): the HUD slot with the gold rim, as Take B lays it: the same shape and the same box as `slot.hud` (`references/kit/parts/redraw/slot.hud.slot.png`, 220 by 220 px), the inside ground the same so that an icon sits in it the same way, the rim in the gold of `card.frame.evolved`; a fixed piece, 186 px or more; the lead's side loads it as `slot.hud.final`; until it lands the ordinary slot stands in.
+Ask 4, the fourth ask (P2C-180 (f)): the Land view painted again on the four shapes.
+Why: P2C-169 gave up the painted winding route and the knight's place at seal 4's right; the route is laid in tiers and he stands behind and above his own seal on every shape and at every level; the Round 6 paintings UI71 no longer show what is built.
+The guides for places are on main at d0d51917, `research/round7/lead/land-view-guides/`: four composed pictures, each at its shape's own pixels (`Dusk Knight - Land View Composed Level Open upright_phone - 1179x2556.webp`, `sideways_phone - 2556x1179.webp`, `ipad - 2048x1536.webp`, `computer - 1920x1080.webp`), and four knight sheets (`Dusk Knight - Land View Knight Sheet <shape>`), which show every level's tile with where he stands.
+The moment: the Borderland Keep with level 4 open and its level panel; levels 1 to 3 won, 4 open, 5 to 10 locked under fog; badges at 5, 8 and 10; the knight on his base behind and above seal 4, drawn before the seals so that he covers no part of any seal.
+What holds from the composed picture: every place (each seal, the way, the knight, the header with Back and the wallet, the level panel and START) and every word and number, letter by letter; on the upright phone, the sideways phone and the computer two tiers of five, 1 to 5 from left to right below, 6 to 10 from right to left above; on the iPad three tiers of four, three and three.
+What the reference chat brings is the paint: the ground, the ruins, the fog and the light as UI71 paints them, and the kit's parts as the kit paints them.
+One painting to a shape, named and filed by the reference chat's own rule beside UI71; they are look references, not judged, and go to Brandon beside the composed pictures and the Round 6 paintings; if time or calls do not reach four, the upright phone first, then the iPad.
+Known in the upright guide and not to be copied: seal 4 is drawn 50 by 52 pt, under the 52 pt a tapped seal must have; the writer cures it.
+For the record: the reference chat puts its Mails 16, 17 and 18 under its records folder on main with the reports landing and names the path (Mail 18 was not on the lead's disk); its final kit report carries the commit id of the reports landing in its first line.
+A sixth ask, the pack pages, follows in a separate mail that night.
+@@WHY
+For (24): the reference chat's Mail 15 is read here as it stands on main (`research/round7/lead/mail/in/FROM-REF-CHAT-mail15-as-on-main.txt`, 3:50:12 PM MT); its Mails 16, 17 and 18 are not among the files this row is written from, so (24) carries the lead's answers to Mail 18 alone.
+@@REFUSE
+a fourth ask not yet mailed
+the lead mails it with the composed sheet as the guide once he has ruled on that sheet

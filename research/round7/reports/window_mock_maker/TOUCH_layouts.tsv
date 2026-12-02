@@ -1,0 +1,866 @@
+family	screen	layout	text_scale	touch_things	left_out	smallest_drawn_side_at_reference	smallest_drawn_thing	smallest_hit_s0.6875	smallest_hit_s0.7	smallest_hit_s0.727	smallest_hit_s0.75	smallest_hit_s0.783	smallest_hit_s0.8	smallest_hit_s0.821	smallest_hit_s0.836	smallest_hit_s0.871	smallest_hit_s0.916	smallest_hit_s1	smallest_hit_thing_s0.6875	smallest_hit_thing_s0.75	smallest_hit_thing_s0.836	smallest_hit_thing_s1
+ipad	abandon_confirm	abandon_and_ride_ipad	1	2	18	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	abandon_confirm	abandon_and_ride_sideways_phone	1	2	18	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	abandon_confirm	abandon_and_ride_upright_phone	1	2	18	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	abandon_confirm	abandon_ipad	1	2	10	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	abandon_confirm	abandon_sideways_phone	1	2	20	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	abandon_confirm	abandon_upright_phone	1	2	10	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	abandon_confirm	focus_cancel_ipad	1	2	10	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	abandon_confirm	focus_cancel_sideways_phone	1	2	20	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	abandon_confirm	focus_cancel_upright_phone	1	2	10	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	banish_confirm	banish_carried_ipad	1	2	8	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	banish_confirm	banish_carried_sideways_phone	1	2	7	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	banish_confirm	banish_carried_upright_phone	1	2	8	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	banish_confirm	banish_new_ipad	1	2	8	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	banish_confirm	banish_new_sideways_phone	1	2	7	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	banish_confirm	banish_new_upright_phone	1	2	8	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	boss_bar	bar_dread_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_dread_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_dread_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_giant_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_giant_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_giant_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_got_away_longest_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_got_away_longest_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_got_away_longest_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_level_clear_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_level_clear_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_level_clear_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_lord_guarded_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_lord_guarded_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_lord_guarded_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_lord_phase_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_lord_phase_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_lord_phase_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_reduce_motion_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_reduce_motion_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_reduce_motion_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_runner_escaping_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_runner_escaping_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_runner_escaping_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_runner_got_away_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_runner_got_away_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_runner_got_away_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_runner_paused_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_runner_paused_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_runner_paused_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_runner_running_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_runner_running_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_runner_running_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_bar	bar_twin_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_bar	bar_twin_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_bar	bar_twin_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_boss_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_boss_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_boss_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_dread_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_dread_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_dread_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_giant_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_giant_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_giant_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_longest_name_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_longest_name_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_longest_name_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_lord_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_lord_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_lord_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	boss_warning	warning_runner_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	boss_warning	warning_runner_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	boss_warning	warning_runner_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	buy_confirm	focus_trap_ipad	1	2	14	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	focus_trap_sideways_phone	1	2	14	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	focus_trap_upright_phone	1	2	14	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	found_weapon_over_loadout_ipad	1	2	20	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	found_weapon_over_loadout_sideways_phone	1	2	20	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	found_weapon_over_loadout_upright_phone	1	2	20	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	found_weapon_over_store_ipad	1	2	14	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	found_weapon_over_store_sideways_phone	1	2	14	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	found_weapon_over_store_upright_phone	1	2	14	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	look_ipad	1	2	29	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	look_sideways_phone	1	2	29	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	look_upright_phone	1	2	29	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	single_purchase_ipad	1	2	16	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	single_purchase_sideways_phone	1	2	16	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	single_purchase_upright_phone	1	2	16	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	starter_weapon_ipad	1	2	18	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	starter_weapon_sideways_phone	1	2	18	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	starter_weapon_upright_phone	1	2	18	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	buy_confirm	upgrade_rank_ipad	1	2	16	80	buy prompt cancel	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+sideways_phone	buy_confirm	upgrade_rank_sideways_phone	1	2	16	52	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+upright_phone	buy_confirm	upgrade_rank_upright_phone	1	2	16	56	buy prompt cancel	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	buy prompt cancel	buy prompt cancel	buy prompt cancel	buy prompt cancel
+ipad	campaign_ending	ending_ipad	1	1	0	88	CONTINUE	60.50	61.60	63.98	66.00	68.90	70.40	72.25	73.57	76.65	80.61	88.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	campaign_ending	ending_sideways_phone	1	1	0	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	campaign_ending	ending_upright_phone	1	1	0	64	CONTINUE	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	chest	chest_burst_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_burst_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_burst_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_focus_collect_ipad	1	1	1	80	COLLECT	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	COLLECT	COLLECT	COLLECT	COLLECT
+sideways_phone	chest	chest_focus_collect_sideways_phone	1	1	1	52	COLLECT	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	COLLECT	COLLECT	COLLECT	COLLECT
+upright_phone	chest	chest_focus_collect_upright_phone	1	1	1	56	COLLECT	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	COLLECT	COLLECT	COLLECT	COLLECT
+ipad	chest	chest_lands_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_lands_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_lands_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_lock_in_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_lock_in_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_lock_in_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_open_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_open_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_open_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_overflow_ipad	1	1	1	80	COLLECT	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	COLLECT	COLLECT	COLLECT	COLLECT
+sideways_phone	chest	chest_overflow_sideways_phone	1	1	1	52	COLLECT	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	COLLECT	COLLECT	COLLECT	COLLECT
+upright_phone	chest	chest_overflow_upright_phone	1	1	1	56	COLLECT	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	COLLECT	COLLECT	COLLECT	COLLECT
+ipad	chest	chest_peak_five_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_peak_five_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_peak_five_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_peak_one_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_peak_one_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_peak_one_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_peak_three_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	chest	chest_peak_three_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	chest	chest_peak_three_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	chest	chest_summary_no_redraw_ipad	1	1	1	80	COLLECT	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	COLLECT	COLLECT	COLLECT	COLLECT
+sideways_phone	chest	chest_summary_no_redraw_sideways_phone	1	1	1	52	COLLECT	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	COLLECT	COLLECT	COLLECT	COLLECT
+upright_phone	chest	chest_summary_no_redraw_upright_phone	1	1	1	56	COLLECT	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	COLLECT	COLLECT	COLLECT	COLLECT
+ipad	chest	chest_summary_redraw_0_ipad	1	2	1	80	Redraw (0)	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	Redraw (0)	Redraw (0)	Redraw (0)	Redraw (0)
+sideways_phone	chest	chest_summary_redraw_0_sideways_phone	1	2	1	52	Redraw (0)	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Redraw (0)	Redraw (0)	Redraw (0)	Redraw (0)
+upright_phone	chest	chest_summary_redraw_0_upright_phone	1	2	1	56	Redraw (0)	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Redraw (0)	Redraw (0)	Redraw (0)	Redraw (0)
+ipad	chest	chest_summary_redraw_1_dim_ipad	1	2	1	80	Redraw (1)	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+sideways_phone	chest	chest_summary_redraw_1_dim_sideways_phone	1	2	1	52	Redraw (1)	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+upright_phone	chest	chest_summary_redraw_1_dim_upright_phone	1	2	1	56	Redraw (1)	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+ipad	chest	chest_summary_redraw_1_ipad	1	2	1	80	Redraw (1)	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+sideways_phone	chest	chest_summary_redraw_1_sideways_phone	1	2	1	52	Redraw (1)	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+upright_phone	chest	chest_summary_redraw_1_upright_phone	1	2	1	56	Redraw (1)	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Redraw (1)	Redraw (1)	Redraw (1)	Redraw (1)
+ipad	chest	chest_war_chest_ipad	1	1	1	80	COLLECT	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	COLLECT	COLLECT	COLLECT	COLLECT
+sideways_phone	chest	chest_war_chest_sideways_phone	1	1	0	52	COLLECT	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	COLLECT	COLLECT	COLLECT	COLLECT
+upright_phone	chest	chest_war_chest_upright_phone	1	1	1	56	COLLECT	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	COLLECT	COLLECT	COLLECT	COLLECT
+ipad	codex_achievements	list_save_a_ipad	1	4	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_achievements	list_save_a_sideways_phone	1	8	5	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_achievements	list_save_a_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_achievements	list_save_b_ipad	1	4	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_achievements	list_save_b_sideways_phone	1	8	5	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_achievements	list_save_b_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+sideways_phone	codex_achievements	list_scrolled_sideways_phone	1	7	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_achievements	list_scrolled_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_achievements	one_done_ipad	1	4	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_achievements	one_done_sideways_phone	1	8	5	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_achievements	one_done_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_armoury	early_ipad	1	34	32	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_armoury	early_sideways_phone	1	26	40	44	chip Weapons	41.42	42.18	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	tile Longbow	Back	Back	Back
+upright_phone	codex_armoury	early_upright_phone	1	21	45	44	chip Weapons	41.59	42.35	43.98	46.69	47.69	48.00	48.00	48.00	48.00	48.00	48.00	tile Longbow	tile Greatsword	Back	Back
+ipad	codex_armoury	focus_entry_ipad	1	34	32	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_armoury	focus_entry_sideways_phone	1	26	40	44	chip Weapons	41.42	42.18	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	tile Longbow	Back	Back	Back
+upright_phone	codex_armoury	focus_entry_upright_phone	1	21	45	44	chip Weapons	41.59	42.35	43.98	46.69	47.69	48.00	48.00	48.00	48.00	48.00	48.00	tile Longbow	tile Greatsword	Back	Back
+upright_phone	codex_armoury	focus_tab_upright_phone	1	21	45	44	chip Weapons	41.59	42.35	43.98	46.69	47.69	48.00	48.00	48.00	48.00	48.00	48.00	tile Longbow	tile Greatsword	Back	Back
+ipad	codex_armoury	later_reveal_ipad	1	34	35	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+ipad	codex_armoury	later_reveal_recipe_ipad	1	34	32	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_armoury	later_reveal_recipe_sideways_phone	1	26	40	44	chip Weapons	41.42	42.18	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	tile Longbow	Back	Back	Back
+upright_phone	codex_armoury	later_reveal_recipe_upright_phone	1	21	45	44	chip Weapons	41.59	42.35	43.98	46.69	47.69	48.00	48.00	48.00	48.00	48.00	48.00	tile Longbow	tile Greatsword	Back	Back
+sideways_phone	codex_armoury	later_reveal_sideways_phone	1	23	46	44	chip Weapons	41.42	42.18	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	tile Longbow	Back	Back	Back
+upright_phone	codex_armoury	later_reveal_upright_phone	1	18	51	44	chip Weapons	41.59	42.35	43.98	46.69	47.69	48.00	48.00	48.00	48.00	48.00	48.00	tile Longbow	tile Greatsword	Back	Back
+ipad	codex_armoury	sections_scrolled_ipad	1	28	38	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	codex_armoury	sections_scrolled_sideways_phone	1	18	48	44	chip Weapons	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_armoury	sections_scrolled_upright_phone	1	18	48	44	chip Weapons	42.91	43.25	43.99	44.62	45.53	46.00	46.58	46.99	47.95	48.00	48.00	chip Weapons	chip Weapons	chip Weapons	Back
+ipad	codex_bestiary	elite_entry_ipad	1	11	178	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	elite_entry_sideways_phone	1	4	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	elite_entry_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_bestiary	entry_ipad	1	14	175	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	entry_sideways_phone	1	4	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	entry_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_bestiary	focus_cell_ipad	1	14	175	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	focus_cell_sideways_phone	1	24	165	40	chip All lands	39.19	39.90	41.44	42.75	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	focus_cell_upright_phone	1	21	168	40	chip All lands	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	chip All lands	chip All lands	chip All lands	Back
+ipad	codex_bestiary	grid_ipad	1	14	175	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+ipad	codex_bestiary	grid_scrolled_ipad	1	14	175	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	grid_scrolled_sideways_phone	1	16	173	40	chip All lands	39.19	39.90	41.44	42.75	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	grid_scrolled_upright_phone	1	18	171	40	chip All lands	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	chip All lands	chip All lands	chip All lands	Back
+sideways_phone	codex_bestiary	grid_sideways_phone	1	24	165	40	chip All lands	39.19	39.90	41.44	42.75	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	grid_upright_phone	1	21	168	40	chip All lands	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	chip All lands	chip All lands	chip All lands	Back
+ipad	codex_bestiary	land_filter_selected_ipad	1	8	27	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	land_filter_selected_sideways_phone	1	8	27	40	chip All lands	39.19	39.90	41.44	42.75	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	land_filter_selected_upright_phone	1	8	27	40	chip All lands	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	chip All lands	chip All lands	chip All lands	Back
+ipad	codex_bestiary	land_page_ipad	1	8	27	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	land_page_sideways_phone	1	8	27	40	chip All lands	39.19	39.90	41.44	42.75	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	land_page_upright_phone	1	7	28	40	chip Blackwood Weald	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	chip Blackwood Weald	chip Blackwood Weald	chip Blackwood Weald	Back
+ipad	codex_bestiary	land_rule_entry_ipad	1	11	178	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	land_rule_entry_sideways_phone	1	4	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	land_rule_entry_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	codex_bestiary	lord_entry_ipad	1	11	178	52	chip All lands	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Back	Back	Back	chip All lands
+sideways_phone	codex_bestiary	lord_entry_sideways_phone	1	4	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	codex_bestiary	lord_entry_upright_phone	1	4	0	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	controller_lost	ctrl_lost_live_ipad	1	2	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	controller_lost	ctrl_lost_live_sideways_phone	1	2	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	controller_lost	ctrl_lost_live_upright_phone	1	2	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	controller_lost	ctrl_lost_over_overlay_ipad	1	1	7	80	RESUME	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	RESUME	RESUME	RESUME	RESUME
+sideways_phone	controller_lost	ctrl_lost_over_overlay_sideways_phone	1	1	6	52	RESUME	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RESUME	RESUME	RESUME	RESUME
+upright_phone	controller_lost	ctrl_lost_over_overlay_upright_phone	1	1	7	56	RESUME	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	RESUME	RESUME	RESUME	RESUME
+ipad	credits	first_viewing_ipad	1	2	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	credits	first_viewing_sideways_phone	1	2	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	credits	first_viewing_upright_phone	1	2	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	credits	from_settings_ipad	1	1	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+ipad	credits	from_settings_paused_ipad	1	1	1	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	credits	from_settings_paused_sideways_phone	1	1	1	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	credits	from_settings_paused_upright_phone	1	1	1	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	credits	from_settings_seen_ipad	1	1	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	credits	from_settings_seen_sideways_phone	1	1	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	credits	from_settings_seen_upright_phone	1	1	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+sideways_phone	credits	from_settings_sideways_phone	1	1	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	credits	from_settings_upright_phone	1	1	0	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	defeat	defeat_boss_ring_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_boss_ring_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+upright_phone	defeat	defeat_boss_ring_upright_phone	1	3	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	RETRY	UPGRADES
+ipad	defeat	defeat_focus_retry_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_focus_retry_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+ipad	defeat	defeat_later_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_later_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+upright_phone	defeat	defeat_later_upright_phone	1	3	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	RETRY	UPGRADES
+ipad	defeat	defeat_lord_ring_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_lord_ring_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+upright_phone	defeat	defeat_lord_ring_upright_phone	1	3	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	RETRY	UPGRADES
+ipad	defeat	defeat_standard_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_standard_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+upright_phone	defeat	defeat_standard_upright_phone	1	3	0	52	UPGRADES	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	RETRY	UPGRADES
+ipad	defeat	defeat_weapon_revealed_ipad	1	3	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	defeat	defeat_weapon_revealed_sideways_phone	1	3	0	52	RETRY	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	RETRY	RETRY	RETRY	RETRY
+upright_phone	defeat	defeat_weapon_revealed_upright_phone	1	3	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	RETRY	UPGRADES
+ipad	delete_save	step1_ipad	1	2	11	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	delete_save	step1_sideways_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	delete_save	step1_upright_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	delete_save	step2_ipad	1	2	11	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	delete_save	step2_sideways_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	delete_save	step2_upright_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	end_run_confirm	end_run_confirm_ipad	1	2	7	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	end_run_confirm	end_run_confirm_sideways_phone	1	2	6	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	end_run_confirm	end_run_confirm_upright_phone	1	2	7	52	END THE RUN	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	END THE RUN	END THE RUN	END THE RUN	END THE RUN
+ipad	evolution	evolution_frame_loop_ipad	1	1	1	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	evolution	evolution_frame_loop_sideways_phone	1	1	1	52	CONTINUE	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	evolution	evolution_frame_loop_upright_phone	1	1	1	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	evolution	evolution_m1_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	evolution	evolution_m1_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	evolution	evolution_m1_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	evolution	evolution_m2_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	evolution	evolution_m2_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	evolution	evolution_m2_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	evolution	evolution_m3_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	evolution	evolution_m3_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	evolution	evolution_m3_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	evolution	evolution_m4_ipad	1	1	1	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	evolution	evolution_m4_sideways_phone	1	1	1	52	CONTINUE	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	evolution	evolution_m4_upright_phone	1	1	1	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	evolve_fuse_choice	choice_closes_lines_ipad	1	3	1	68	NOT NOW	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+sideways_phone	evolve_fuse_choice	choice_closes_lines_sideways_phone	1	3	0	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+upright_phone	evolve_fuse_choice	choice_closes_lines_upright_phone	1	3	1	52	NOT NOW	46.86	47.27	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+ipad	evolve_fuse_choice	choice_many_scrolling_ipad	1	3	2	68	NOT NOW	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+sideways_phone	evolve_fuse_choice	choice_many_scrolling_sideways_phone	1	2	2	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+upright_phone	evolve_fuse_choice	choice_many_scrolling_upright_phone	1	2	3	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+ipad	evolve_fuse_choice	choice_one_evolution_ipad	1	2	1	68	NOT NOW	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+sideways_phone	evolve_fuse_choice	choice_one_evolution_sideways_phone	1	2	0	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+upright_phone	evolve_fuse_choice	choice_one_evolution_upright_phone	1	2	1	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+ipad	evolve_fuse_choice	choice_one_fusion_ipad	1	2	1	68	NOT NOW	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+sideways_phone	evolve_fuse_choice	choice_one_fusion_sideways_phone	1	2	0	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+upright_phone	evolve_fuse_choice	choice_one_fusion_upright_phone	1	2	1	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+ipad	evolve_fuse_choice	choice_two_changes_ipad	1	3	1	68	NOT NOW	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+sideways_phone	evolve_fuse_choice	choice_two_changes_sideways_phone	1	3	0	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+upright_phone	evolve_fuse_choice	choice_two_changes_upright_phone	1	3	1	52	NOT NOW	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NOT NOW	NOT NOW	NOT NOW	NOT NOW
+ipad	found_banner	found_banner_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	found_banner	found_banner_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	found_banner	found_banner_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	fusion	fusion_m1_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	fusion	fusion_m1_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	fusion	fusion_m1_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	fusion	fusion_m2_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	fusion	fusion_m2_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	fusion	fusion_m2_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	fusion	fusion_m3_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	fusion	fusion_m3_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	fusion	fusion_m3_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	fusion	fusion_m4_ipad	1	1	1	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	fusion	fusion_m4_sideways_phone	1	1	1	52	CONTINUE	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	fusion	fusion_m4_upright_phone	1	1	1	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	hud	hud_boss_deepest_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_boss_deepest_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_boss_deepest_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_chest_arrow_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_chest_arrow_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_chest_arrow_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_damage_numbers_all_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_damage_numbers_all_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_damage_numbers_all_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_damage_numbers_big_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_damage_numbers_big_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_damage_numbers_big_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_damage_numbers_off_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_damage_numbers_off_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_damage_numbers_off_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_guide_arrows_off_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_guide_arrows_off_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_guide_arrows_off_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_levelups_waiting_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_levelups_waiting_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_levelups_waiting_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_longest_values_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_longest_values_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_longest_values_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_lord_fight_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_lord_fight_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_lord_fight_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_mount_health_bar_off_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_mount_health_bar_off_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_mount_health_bar_off_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_ready_mark_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_ready_mark_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_ready_mark_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_touch_stick_fixed_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_touch_stick_fixed_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_touch_stick_fixed_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_touch_stick_floating_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_touch_stick_floating_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_touch_stick_floating_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_touch_stick_large_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_touch_stick_large_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_touch_stick_small_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_touch_stick_small_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	hud	hud_wave_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	hud	hud_wave_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	hud	hud_wave_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	import_save	focus_cancel_ipad	1	2	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	focus_cancel_sideways_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	focus_cancel_upright_phone	1	2	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	import_save	invalid_ipad	1	3	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	invalid_sideways_phone	1	3	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	invalid_upright_phone	1	3	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	import_save	paste_empty_ipad	1	3	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	paste_empty_sideways_phone	1	3	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	paste_empty_upright_phone	1	3	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	import_save	preview_valid_ipad	1	2	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	preview_valid_sideways_phone	1	2	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	preview_valid_upright_phone	1	2	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	import_save	rejected_newer_ipad	1	3	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	rejected_newer_sideways_phone	1	3	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	rejected_newer_upright_phone	1	3	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	import_save	rejected_unknown_ipad	1	3	11	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	import_save	rejected_unknown_sideways_phone	1	3	11	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	import_save	rejected_unknown_upright_phone	1	3	11	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	land_rules	land_rule_la2_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la2_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la2_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la3_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la3_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la3_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la4_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la4_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la4_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la5_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la5_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la5_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la6_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la6_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la6_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la7_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la7_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la7_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	land_rules	land_rule_la8_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	land_rules	land_rule_la8_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_rules	land_rule_la8_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	land_view	featured_event_others_ambush_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+upright_phone	land_view	featured_event_others_found_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+upright_phone	land_view	featured_event_others_gold_runner_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	featured_event_others_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+upright_phone	land_view	featured_event_others_new_foes_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+sideways_phone	land_view	featured_event_others_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	featured_event_others_stampede_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+upright_phone	land_view	featured_event_others_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	focus_seal_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	focus_seal_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	focus_seal_start_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+upright_phone	land_view	focus_seal_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	found_mark_revealed_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	found_mark_revealed_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	found_mark_revealed_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	level_after_abandon_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	level_after_abandon_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	level_after_abandon_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	level_cleared_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	level_cleared_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	level_cleared_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	level_locked_ipad	1	11	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	level_locked_sideways_phone	1	11	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	level_locked_upright_phone	1	11	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	level_open_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	level_open_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	level_open_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	lord_level_best_bar_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	lord_level_best_bar_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	lord_level_best_bar_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	lord_level_no_bar_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	lord_level_no_bar_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	lord_level_no_bar_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+upright_phone	land_view	panel_scrolled_upright_phone	1.25	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	land_view	route_fog_ipad	1	12	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	land_view	route_fog_sideways_phone	1	12	0	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	land_view	route_fog_upright_phone	1	12	0	48	Back	39.02	39.72	41.26	42.56	44.36	44.80	45.35	45.74	46.65	47.82	48.00	seal 5	seal 5	seal 1	Back
+ipad	leave_prompt	leave_prompt_ipad	1	3	7	68	END THE RUN	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	END THE RUN	END THE RUN	END THE RUN	END THE RUN
+sideways_phone	leave_prompt	leave_prompt_sideways_phone	1	3	6	52	SAVE AND LEAVE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	SAVE AND LEAVE	SAVE AND LEAVE	SAVE AND LEAVE	SAVE AND LEAVE
+upright_phone	leave_prompt	leave_prompt_upright_phone	1	3	7	52	END THE RUN	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	SAVE AND LEAVE	SAVE AND LEAVE	SAVE AND LEAVE	END THE RUN
+ipad	leave_prompt	leave_save_failed_ipad	1	5	7	48	Retry save	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	END THE RUN	Retry save	Retry save	Retry save
+sideways_phone	leave_prompt	leave_save_failed_sideways_phone	1	5	6	40	Retry save	44.97	45.35	46.17	46.88	47.88	48.00	48.00	48.00	48.00	48.00	48.00	Retry save	Retry save	SAVE AND LEAVE	Retry save
+upright_phone	leave_prompt	leave_save_failed_upright_phone	1	5	7	40	Retry save	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	SAVE AND LEAVE	SAVE AND LEAVE	SAVE AND LEAVE	Retry save
+ipad	level_up	hand_fallback_only_ipad	1	6	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_fallback_only_sideways_phone	1	6	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_fallback_only_upright_phone	1	6	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_focus_first_card_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_focus_first_card_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_focus_first_card_upright_phone	1	7	1	52	tool reroll	42.45	43.22	44.89	46.31	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_found_loan_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_found_loan_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_found_loan_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_held_card_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_held_card_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_held_card_upright_phone	1	7	1	52	tool reroll	42.45	43.22	44.89	46.31	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_key_caps_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_key_caps_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_key_caps_upright_phone	1	7	1	52	tool reroll	42.45	43.22	44.89	46.31	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_partner_none_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_partner_none_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_partner_none_upright_phone	1	7	1	52	tool reroll	41.42	42.17	43.80	45.19	47.18	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_pick_banish_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_pick_banish_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_pick_banish_upright_phone	1	7	1	52	tool reroll	43.31	44.10	45.80	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_pick_hold_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_pick_hold_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_pick_hold_upright_phone	1	7	1	52	tool reroll	43.31	44.10	45.80	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_reroll_dim_with_items_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_reroll_dim_with_items_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_reroll_dim_with_items_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_short_one_item_heal_gold_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_short_one_item_heal_gold_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_short_one_item_heal_gold_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_short_two_items_heal_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_short_two_items_heal_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_short_two_items_heal_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_standard_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_standard_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_standard_upright_phone	1	7	1	52	tool reroll	42.45	43.22	44.89	46.31	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_text_125_ipad	1.25	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_text_125_sideways_phone	1.25	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_text_125_upright_phone	1.25	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_text_150_ipad	1.5	8	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_text_150_sideways_phone	1.5	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_text_150_upright_phone	1.5	7	1	52	tool reroll	42.80	43.57	45.26	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	hand_tools_used_up_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	hand_tools_used_up_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	hand_tools_used_up_upright_phone	1	7	1	52	tool reroll	42.45	43.22	44.89	46.31	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	level_up	look_heaviest_hand_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	level_up	look_heaviest_hand_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	level_up	look_heaviest_hand_upright_phone	1	7	0	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	loadout	focus_ride_out_ipad	1	14	4	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	loadout	focus_ride_out_sideways_phone	1	14	4	48	Back	38.50	39.20	40.71	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	tile mount Giant Boar	Back	Back	Back
+upright_phone	loadout	focus_ride_out_upright_phone	1	14	4	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	loadout	locked_mount_focus_ipad	1	18	0	52	tile starter Greatsword	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tile starter Greatsword	tile starter Greatsword	Back	tile starter Greatsword
+sideways_phone	loadout	locked_mount_focus_sideways_phone	1	14	4	48	Back	38.50	39.20	40.71	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	tile mount Giant Boar	Back	Back	Back
+upright_phone	loadout	locked_mount_focus_upright_phone	1	18	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+sideways_phone	loadout	picker_scrolled_sideways_phone	1	14	4	48	Back	38.50	39.20	40.71	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	tile mount Giant Boar	Back	Back	Back
+upright_phone	loadout	picker_scrolled_upright_phone	1	18	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	loadout	save_a_ipad	1	18	0	52	tile starter Greatsword	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tile starter Greatsword	tile starter Greatsword	Back	tile starter Greatsword
+sideways_phone	loadout	save_a_sideways_phone	1	14	4	48	Back	38.50	39.20	40.71	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	tile mount Giant Boar	Back	Back	Back
+upright_phone	loadout	save_a_upright_phone	1	18	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	loadout	save_b_found_ipad	1	20	0	48	BUY Pyre Nova	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tile starter Greatsword	tile starter Greatsword	Back	BUY Pyre Nova
+sideways_phone	loadout	save_b_found_sideways_phone	1	6	14	40	BUY Pyre Nova	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	loadout	save_b_found_upright_phone	1	14	6	40	BUY Pyre Nova	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	loadout	upright_second_picker_upright_phone	1	18	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	main_menu	after_abandon_ipad	1	6	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	after_abandon_sideways_phone	1	6	0	48	Settings	38.50	39.20	40.71	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	UPGRADES	Settings	Settings	Settings
+upright_phone	main_menu	after_abandon_upright_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	after_discard_ipad	1	6	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	after_discard_sideways_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	after_discard_upright_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	early_locked_ipad	1	6	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	early_locked_sideways_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	early_locked_upright_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	focus_wide_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+ipad	main_menu	focus_wide_iron_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	focus_wide_iron_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	focus_wide_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	locked_row_tooltip_codex_ipad	1	6	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	locked_row_tooltip_codex_sideways_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	locked_row_tooltip_codex_upright_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	locked_row_tooltip_ipad	1	6	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	locked_row_tooltip_sideways_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	locked_row_tooltip_upright_phone	1	6	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	saved_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	saved_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	saved_unreadable_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	saved_unreadable_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	saved_unreadable_upright_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	saved_upright_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	second_look_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	second_look_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	second_look_upright_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	second_tab_ipad	1	7	1	48	Take over	46.86	47.27	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Take over	Settings	Take over	Take over
+sideways_phone	main_menu	second_tab_sideways_phone	1	7	1	40	Take over	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	second_tab_upright_phone	1	8	0	40	Take over	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	main_menu	view_victory_ipad	1	7	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	main_menu	view_victory_sideways_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	main_menu	view_victory_upright_phone	1	7	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	mount_won	giant_boar_ipad	1	1	0	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	mount_won	giant_boar_sideways_phone	1	1	0	52	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	mount_won	giant_boar_upright_phone	1	1	0	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	mount_won	gryphon_ipad	1	1	0	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	mount_won	gryphon_sideways_phone	1	1	0	52	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	mount_won	gryphon_upright_phone	1	1	0	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	mount_won	longest_name_ipad	1	1	0	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	mount_won	longest_name_sideways_phone	1	1	0	52	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	mount_won	longest_name_upright_phone	1	1	0	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	mount_won	white_hart_ipad	1	1	0	80	CONTINUE	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+sideways_phone	mount_won	white_hart_sideways_phone	1	1	0	52	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	mount_won	white_hart_upright_phone	1	1	0	56	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+ipad	outfitter	focus_tab_grid_ipad	1	21	7	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	focus_tab_grid_sideways_phone	1	14	14	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	focus_tab_grid_upright_phone	1	15	13	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	grid_scrolled_ipad	1	20	12	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	grid_scrolled_sideways_phone	1	17	15	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	grid_scrolled_upright_phone	1	16	16	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	locked_look_ipad	1	20	7	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+upright_phone	outfitter	locked_look_lord_upright_phone	1	16	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+sideways_phone	outfitter	locked_look_sideways_phone	1	18	9	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	locked_look_upright_phone	1	16	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	owned_equip_ipad	1	21	7	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	owned_equip_sideways_phone	1	19	9	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	owned_equip_upright_phone	1	17	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	tab_banners_ipad	1	21	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	tab_banners_sideways_phone	1	18	3	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	tab_banners_upright_phone	1	16	5	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	tab_card_frames_ipad	1	15	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	tab_card_frames_sideways_phone	1	15	0	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	tab_card_frames_upright_phone	1	15	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	tab_dyes_ipad	1	20	12	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	tab_dyes_sideways_phone	1	18	14	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	tab_dyes_upright_phone	1	16	16	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	outfitter	tab_horse_cloth_ipad	1	14	0	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	outfitter	tab_horse_cloth_sideways_phone	1	14	0	48	Back	39.19	39.90	41.44	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	outfitter	tab_horse_cloth_upright_phone	1	14	0	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	pause	pause_build_ipad	1	6	1	64	tab BUILD	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tab BUILD	tab BUILD	tab BUILD	tab BUILD
+sideways_phone	pause	pause_build_sideways_phone	1	6	0	52	tab BUILD	46.75	47.60	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	SETTINGS	tab BUILD	tab BUILD	tab BUILD
+upright_phone	pause	pause_build_upright_phone	1	6	1	52	tab BUILD	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	tab BUILD	tab BUILD
+ipad	pause	pause_focus_tab_ipad	1	6	1	64	tab BUILD	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tab BUILD	tab BUILD	tab BUILD	tab BUILD
+sideways_phone	pause	pause_focus_tab_sideways_phone	1	6	0	52	tab BUILD	41.94	42.70	44.35	45.75	47.76	48.00	48.00	48.00	48.00	48.00	52.00	SETTINGS	SETTINGS	tab BUILD	tab BUILD
+upright_phone	pause	pause_focus_tab_upright_phone	1	6	1	52	tab BUILD	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	tab BUILD	tab BUILD
+ipad	pause	pause_key_caps_ipad	1	6	1	64	tab BUILD	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tab BUILD	tab BUILD	tab BUILD	tab BUILD
+sideways_phone	pause	pause_key_caps_sideways_phone	1	6	0	52	tab BUILD	41.94	42.70	44.35	45.75	47.76	48.00	48.00	48.00	48.00	48.00	52.00	SETTINGS	SETTINGS	tab BUILD	tab BUILD
+upright_phone	pause	pause_key_caps_upright_phone	1	6	1	52	tab BUILD	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	tab BUILD	tab BUILD
+ipad	pause	pause_stats_ipad	1	6	1	64	tab BUILD	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tab BUILD	tab BUILD	tab BUILD	tab BUILD
+sideways_phone	pause	pause_stats_sideways_phone	1	6	0	52	tab BUILD	46.75	47.60	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	SETTINGS	tab BUILD	tab BUILD	tab BUILD
+upright_phone	pause	pause_stats_upright_phone	1	6	1	52	tab BUILD	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	tab BUILD	tab BUILD
+upright_phone	pause	pause_upright_scrolled_upright_phone	1	6	1	52	tab BUILD	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	tab BUILD	tab BUILD
+ipad	post_revive	post_revive_safety_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	post_revive	post_revive_safety_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	post_revive	post_revive_safety_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	refund_confirm	refund_ipad	1	2	16	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	refund_confirm	refund_sideways_phone	1	2	16	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	refund_confirm	refund_upright_phone	1	2	16	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	refund_confirm	refund_with_saved_run_ipad	1	2	16	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	refund_confirm	refund_with_saved_run_sideways_phone	1	2	16	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	refund_confirm	refund_with_saved_run_upright_phone	1	2	16	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	remap_keys	after_reset_ipad	1	14	22	48	Move Up slot 1	44.34	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Reroll slot 1	Back	Move Up slot 1
+ipad	remap_keys	capture_ipad	1	1	36	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	remap_keys	capture_pad_ipad	1	1	17	68	CANCEL	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	remap_keys	controller_caps_ipad	1	8	9	48	Pause slot 1	47.44	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Back	Back	Pause slot 1
+ipad	remap_keys	controller_caps_nintendo_ipad	1	8	9	48	Pause slot 1	47.44	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Back	Back	Pause slot 1
+ipad	remap_keys	controller_caps_playstation_ipad	1	8	9	48	Pause slot 1	47.44	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Back	Back	Pause slot 1
+ipad	remap_keys	key_caps_ipad	1	12	24	48	Previous Tab slot 1	47.44	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Next Tab slot 1	Back	Back	Previous Tab slot 1
+ipad	remap_keys	list_ipad	1	14	22	48	Move Up slot 1	44.34	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Reroll slot 1	Back	Move Up slot 1
+ipad	remap_keys	swap_ipad	1	14	22	48	Move Up slot 1	44.34	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	Reroll slot 1	Reroll slot 1	Back	Move Up slot 1
+ipad	restart_confirm	restart_confirm_ipad	1	2	7	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	restart_confirm	restart_confirm_sideways_phone	1	2	6	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	restart_confirm	restart_confirm_upright_phone	1	2	7	52	RESTART	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	RESTART	RESTART	RESTART	RESTART
+ipad	restart_confirm	restart_kept_line_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	restart_confirm	restart_kept_line_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	restart_confirm	restart_kept_line_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	resume_panel	boss_note_ipad	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+sideways_phone	resume_panel	boss_note_sideways_phone	1	13	7	40	Close	45.38	46.05	46.90	47.62	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile weapons tile 2, spiked_flail	Close	Close	Close
+upright_phone	resume_panel	boss_note_upright_phone	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+ipad	resume_panel	discard_prompt_ipad	1	2	10	80	CANCEL	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	CANCEL	CANCEL	CANCEL	CANCEL
+sideways_phone	resume_panel	discard_prompt_sideways_phone	1	2	10	52	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CANCEL	CANCEL	CANCEL	CANCEL
+upright_phone	resume_panel	discard_prompt_upright_phone	1	2	10	56	CANCEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	CANCEL	CANCEL	CANCEL	CANCEL
+ipad	resume_panel	focus_resume_ipad	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+sideways_phone	resume_panel	focus_resume_sideways_phone	1	13	7	40	Close	45.38	46.05	46.90	47.62	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile weapons tile 2, spiked_flail	ABANDON	Close	Close
+upright_phone	resume_panel	focus_resume_upright_phone	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+ipad	resume_panel	incompatible_ipad	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+sideways_phone	resume_panel	incompatible_sideways_phone	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+upright_phone	resume_panel	incompatible_upright_phone	1	3	7	40	Close	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	DISCARD RUN	DISCARD RUN	Close	Close
+upright_phone	resume_panel	over_title_upright_phone	1	3	3	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+ipad	resume_panel	panel_ipad	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+sideways_phone	resume_panel	panel_sideways_phone	1	13	7	40	Close	45.38	46.05	46.90	47.62	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile weapons tile 2, spiked_flail	ABANDON	Close	Close
+upright_phone	resume_panel	panel_upright_phone	1	3	7	40	Close	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Close	Close	Close	Close
+sideways_phone	resume_panel	tile_name_sideways_phone	1	13	7	40	Close	45.38	46.05	46.90	47.62	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile weapons tile 2, spiked_flail	ABANDON	Close	Close
+ipad	revive_prompt	revive_prompt_ipad	1	3	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	revive_prompt	revive_prompt_sideways_phone	1	3	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	revive_prompt	revive_prompt_upright_phone	1	3	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	save_notices	cannot_save_banner_ipad	1	19	7	44	Flashing stepper, left arrow	41.59	42.35	43.98	45.38	47.10	47.60	48.00	48.00	48.00	48.00	48.00	Effect brightness slider	Effect brightness slider	Back	Retry save
+sideways_phone	save_notices	cannot_save_banner_sideways_phone	1	10	13	40	Retry save	44.11	44.48	45.26	45.94	46.90	47.40	48.00	48.00	48.00	48.00	48.00	Retry save	Retry save	Back	Back
+upright_phone	save_notices	cannot_save_banner_upright_phone	1	13	10	40	Retry save	42.62	43.40	45.07	45.94	46.90	47.40	48.00	48.00	48.00	48.00	48.00	tab Controls	Retry save	Back	Back
+ipad	save_notices	cannot_save_first_launch_ipad	1	4	0	48	Retry save	46.86	47.27	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Export code	Settings	Retry save	Retry save
+sideways_phone	save_notices	cannot_save_first_launch_sideways_phone	1	4	0	40	Retry save	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	save_notices	cannot_save_first_launch_upright_phone	1	4	0	40	Retry save	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	save_notices	controller_lost_menu_ipad	1	18	6	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Effect brightness slider
+sideways_phone	save_notices	controller_lost_menu_sideways_phone	1	9	12	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	save_notices	controller_lost_menu_upright_phone	1	13	9	40	Flashing stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	save_notices	incompatible_ipad	1	3	0	68	PLAY WITHOUT SAVING	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	PLAY WITHOUT SAVING	PLAY WITHOUT SAVING	PLAY WITHOUT SAVING	PLAY WITHOUT SAVING
+sideways_phone	save_notices	incompatible_sideways_phone	1	3	0	52	EXPORT CODE	41.94	42.70	44.35	45.75	47.49	48.00	48.00	48.00	48.00	48.00	52.00	PLAY WITHOUT SAVING	PLAY WITHOUT SAVING	EXPORT CODE	EXPORT CODE
+upright_phone	save_notices	incompatible_upright_phone	1	3	0	52	PLAY WITHOUT SAVING	42.62	43.40	45.07	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	PLAY WITHOUT SAVING	PLAY WITHOUT SAVING	EXPORT CODE	PLAY WITHOUT SAVING
+ipad	save_notices	other_tab_ipad	1	12	0	48	Take over	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Take over
+ipad	save_notices	other_tab_read_only_ipad	1	7	1	48	Take over	46.86	47.27	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Take over	Settings	Take over	Take over
+sideways_phone	save_notices	other_tab_read_only_sideways_phone	1	7	1	40	Take over	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	save_notices	other_tab_read_only_upright_phone	1	8	0	40	Take over	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+sideways_phone	save_notices	other_tab_sideways_phone	1	8	4	40	Take over	44.11	44.48	45.26	45.94	46.90	47.40	48.00	48.00	48.00	48.00	48.00	Take over	Take over	Back	Back
+upright_phone	save_notices	other_tab_upright_phone	1	11	1	40	Take over	41.25	42.00	43.62	45.00	46.90	47.40	48.00	48.00	48.00	48.00	48.00	IMPORT SAVE CODE	IMPORT SAVE CODE	Back	Back
+ipad	settings	controls_touch_only_ipad	1	13	0	44	Touch stick placement stepper, left arrow	41.94	42.70	44.35	45.75	47.49	48.00	48.00	48.00	48.00	48.00	48.00	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Back	Touch stick placement stepper, left arrow
+sideways_phone	settings	controls_touch_only_sideways_phone	1	12	1	40	Touch stick placement stepper, left arrow	37.12	37.80	39.26	40.50	42.28	43.20	44.33	45.14	46.65	47.82	48.00	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Back
+upright_phone	settings	controls_touch_only_upright_phone	1	13	0	40	Touch stick placement stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	focus_group_tab_ipad	1	17	7	44	Flashing stepper, left arrow	41.59	42.35	43.98	45.38	47.10	47.60	48.00	48.00	48.00	48.00	48.00	Effect brightness slider	Effect brightness slider	Back	Effect brightness slider
+sideways_phone	settings	focus_group_tab_sideways_phone	1	9	12	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	focus_group_tab_upright_phone	1	11	10	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	focus_rail_and_row_ipad	1	17	7	44	Flashing stepper, left arrow	41.59	42.35	43.98	45.38	47.10	47.60	48.00	48.00	48.00	48.00	48.00	Effect brightness slider	Effect brightness slider	Back	Effect brightness slider
+sideways_phone	settings	focus_rail_and_row_sideways_phone	1	9	12	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	focus_rail_and_row_upright_phone	1	11	10	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_controls_computer_ipad	1	14	0	44	Touch stick placement stepper, left arrow	41.94	42.70	44.35	45.75	47.49	48.00	48.00	48.00	48.00	48.00	48.00	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Back	Touch stick placement stepper, left arrow
+ipad	settings	group_controls_touch_ipad	1	18	2	44	Touch stick placement stepper, left arrow	40.56	41.30	42.89	44.25	46.20	46.80	47.40	47.83	48.00	48.00	48.00	Controller dead zone slider	Controller dead zone slider	Button prompts stepper, left arrow	Touch stick placement stepper, left arrow
+sideways_phone	settings	group_controls_touch_sideways_phone	1	12	7	40	Touch stick placement stepper, left arrow	37.12	37.80	39.26	40.50	42.28	43.20	44.33	45.14	46.65	47.82	48.00	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Touch stick size stepper, left arrow	Back
+upright_phone	settings	group_controls_touch_upright_phone	1	13	6	40	Touch stick placement stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_danger_ipad	1	10	1	44	Danger mark colour stepper, left arrow	43.59	43.95	44.72	45.38	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Danger mark colour stepper, left arrow	Danger mark colour stepper, left arrow	Danger mark colour stepper, left arrow	Danger mark colour stepper, left arrow
+sideways_phone	settings	group_danger_sideways_phone	1	10	1	40	Danger mark colour stepper, left arrow	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	48.00	Danger mark colour stepper, left arrow	Danger mark colour stepper, left arrow	Danger mark colour stepper, left arrow	Back
+upright_phone	settings	group_danger_upright_phone	1	10	1	40	Danger mark colour stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_display_ipad	1	18	6	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Effect brightness slider
+sideways_phone	settings	group_display_sideways_phone	1	10	11	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	row Blood	Back	Back	Back
+upright_phone	settings	group_display_upright_phone	1	13	9	40	Flashing stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_gameplay_ipad	1	11	2	44	Card input delay stepper, left arrow	43.59	43.95	44.72	45.38	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow
+sideways_phone	settings	group_gameplay_sideways_phone	1	11	2	40	Card input delay stepper, left arrow	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Back
+upright_phone	settings	group_gameplay_upright_phone	1	11	2	40	Card input delay stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_save_ipad	1	11	0	56	Back	47.55	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	settings	group_save_sideways_phone	1	11	0	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	group_save_upright_phone	1	11	0	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	group_sound_ipad	1	11	1	48	Master volume slider	41.59	42.35	43.98	45.38	47.10	47.60	48.00	48.00	48.00	48.00	48.00	Effects volume slider	Effects volume slider	Back	Master volume slider
+sideways_phone	settings	group_sound_sideways_phone	1	10	2	48	Back	38.50	39.20	40.71	42.00	43.85	44.80	45.98	46.82	48.00	48.00	48.00	Music volume slider	Music volume slider	Music volume slider	Back
+upright_phone	settings	group_sound_upright_phone	1	11	1	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	save_browser_scope_ipad	1	11	0	56	Back	47.55	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	settings	save_browser_scope_sideways_phone	1	11	0	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	save_browser_scope_upright_phone	1	11	0	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	save_cannot_save_ipad	1	13	0	48	Retry save	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Retry save
+sideways_phone	settings	save_cannot_save_sideways_phone	1	9	4	40	Retry save	44.11	44.48	45.26	45.94	46.90	47.40	48.00	48.00	48.00	48.00	48.00	Retry save	Retry save	Back	Back
+upright_phone	settings	save_cannot_save_upright_phone	1	13	0	40	Retry save	41.25	42.00	43.62	45.00	46.90	47.40	48.00	48.00	48.00	48.00	48.00	IMPORT SAVE CODE	IMPORT SAVE CODE	Back	Back
+ipad	settings	save_export_done_ipad	1	11	0	56	Back	47.55	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	settings	save_export_done_sideways_phone	1	11	0	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	save_export_done_upright_phone	1	11	0	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	save_from_pause_ipad	1	11	1	56	Back	47.55	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	settings	save_from_pause_reason_sideways_phone	1	11	0	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+sideways_phone	settings	save_from_pause_sideways_phone	1	11	0	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	save_from_pause_upright_phone	1	11	1	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	save_no_run_ipad	1	11	0	56	Back	47.55	47.97	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	settings	save_no_run_sideways_phone	1	9	2	48	Back	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	save_no_run_upright_phone	1	11	0	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	save_read_only_ipad	1	12	0	48	Take over	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Take over
+sideways_phone	settings	save_read_only_sideways_phone	1	8	4	40	Take over	44.11	44.48	45.26	45.94	46.90	47.40	48.00	48.00	48.00	48.00	48.00	Take over	Take over	Back	Back
+upright_phone	settings	save_read_only_upright_phone	1	11	1	40	Take over	41.25	42.00	43.62	45.00	46.90	47.40	48.00	48.00	48.00	48.00	48.00	IMPORT SAVE CODE	IMPORT SAVE CODE	Back	Back
+ipad	settings	scrolled_list_ipad	1	20	7	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Flashing stepper, left arrow
+sideways_phone	settings	scrolled_list_sideways_phone	1	13	11	40	Text size stepper, left arrow	38.50	39.20	40.71	42.00	43.85	44.80	45.98	46.82	48.00	48.00	48.00	Graphics quality stepper, left arrow	Graphics quality stepper, left arrow	Graphics quality stepper, left arrow	Back
+upright_phone	settings	scrolled_list_upright_phone	1	16	9	40	Damage numbers stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	slider_forced_zero_ipad	1	18	6	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Effect brightness slider
+sideways_phone	settings	slider_forced_zero_sideways_phone	1	10	11	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	row Blood	Back	Back	Back
+upright_phone	settings	slider_forced_zero_upright_phone	1	13	9	40	Flashing stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	slider_part_full_ipad	1	11	1	48	Master volume slider	41.59	42.35	43.98	45.38	47.10	47.60	48.00	48.00	48.00	48.00	48.00	Effects volume slider	Effects volume slider	Back	Master volume slider
+sideways_phone	settings	slider_part_full_sideways_phone	1	10	2	48	Back	38.50	39.20	40.71	42.00	43.85	44.80	45.98	46.82	48.00	48.00	48.00	Music volume slider	Music volume slider	Music volume slider	Back
+upright_phone	settings	slider_part_full_upright_phone	1	11	1	48	Back	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	stepper_choice_ipad	1	20	7	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Flashing stepper, left arrow
+sideways_phone	settings	stepper_choice_sideways_phone	1	13	11	40	Text size stepper, left arrow	38.50	39.20	40.71	42.00	43.85	44.80	45.98	46.82	48.00	48.00	48.00	Graphics quality stepper, left arrow	Graphics quality stepper, left arrow	Graphics quality stepper, left arrow	Back
+upright_phone	settings	stepper_choice_upright_phone	1	16	9	40	Damage numbers stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	text_size_125_ipad	1.25	17	8	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Screen shake slider
+sideways_phone	settings	text_size_125_sideways_phone	1.25	10	12	40	Text size stepper, left arrow	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	text_size_125_upright_phone	1.25	14	10	40	Reduce motion stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	text_size_150_ipad	1.5	17	8	44	Flashing stepper, left arrow	40.91	41.65	43.26	44.62	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Damage numbers stepper, left arrow	Screen shake slider
+sideways_phone	settings	text_size_150_sideways_phone	1.5	9	13	40	Text size stepper, left arrow	43.25	43.60	44.36	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	Back	Back	Back	Back
+upright_phone	settings	text_size_150_upright_phone	1.5	12	11	40	Damage numbers stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	settings	toggle_off_ipad	1	11	2	44	Card input delay stepper, left arrow	43.59	43.95	44.72	45.38	46.32	46.80	47.40	47.83	48.00	48.00	48.00	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow
+sideways_phone	settings	toggle_off_sideways_phone	1	11	2	40	Card input delay stepper, left arrow	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Card input delay stepper, left arrow	Back
+upright_phone	settings	toggle_off_upright_phone	1	11	2	40	Card input delay stepper, left arrow	41.25	42.00	43.62	45.00	45.92	46.40	46.99	47.41	48.00	48.00	48.00	tab Sound	Back	Back	Back
+ipad	stable	earned_mount_ipad	1	19	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	earned_mount_sideways_phone	1	13	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	earned_mount_upright_phone	1	14	5	48	Back	46.52	46.92	47.81	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile tile Destrier	Back	Back	Back
+ipad	stable	focus_tile_row_b_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	focus_tile_row_b_sideways_phone	1	5	13	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	focus_tile_row_b_upright_phone	1	6	12	48	Back	46.75	47.60	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	row line storm	Back	Back	Back
+ipad	stable	focus_tile_row_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	focus_tile_row_sideways_phone	1	12	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	focus_tile_row_upright_phone	1	12	6	48	Back	46.52	46.92	47.81	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile tile Destrier	Back	Back	Back
+ipad	stable	horse_cloth_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	horse_cloth_sideways_phone	1	12	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+ipad	stable	horse_cloth_stepper_ipad	1	20	0	44	HORSE CLOTH stepper, left arrow	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	48.00	48.00	row line storm	row line storm	Back	HORSE CLOTH stepper, left arrow
+sideways_phone	stable	horse_cloth_stepper_sideways_phone	1	14	6	40	HORSE CLOTH stepper, left arrow	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	horse_cloth_stepper_upright_phone	1	14	6	40	HORSE CLOTH stepper, left arrow	46.00	46.40	47.26	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	HORSE CLOTH stepper, right arrow	Back	Back	Back
+upright_phone	stable	horse_cloth_upright_phone	1	13	5	48	Back	46.52	46.92	47.81	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile tile Destrier	Back	Back	Back
+ipad	stable	locked_mount_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	locked_mount_sideways_phone	1	12	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	locked_mount_upright_phone	1	13	5	48	Back	46.52	46.92	47.81	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile tile Destrier	Back	Back	Back
+ipad	stable	mutation_preview_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	mutation_preview_sideways_phone	1	5	13	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	mutation_preview_upright_phone	1	5	13	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	row line fire	Back	Back	Back
+ipad	stable	preview_scrolled_ipad	1	16	2	55	row line steel	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line frost	row line frost	Back	row line steel
+ipad	stable	stall_save_a_ipad	1	18	0	55	row line fire	43.31	44.10	45.80	47.25	48.00	48.00	48.00	48.00	48.00	50.38	55.00	row line storm	row line storm	Back	row line fire
+sideways_phone	stable	stall_save_a_sideways_phone	1	12	6	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	stall_save_a_upright_phone	1	13	5	48	Back	46.52	46.92	47.81	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	tile tile Destrier	Back	Back	Back
+sideways_phone	stable	tiles_scrolled_sideways_phone	1	4	14	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	stable	tiles_scrolled_upright_phone	1	5	13	48	Back	47.38	47.80	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	row line holy	Back	Back	Back
+ipad	store	focus_tab_stock_buy_ipad	1	14	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	focus_tab_stock_buy_sideways_phone	1	10	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	focus_tab_stock_buy_upright_phone	1	12	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	item_achievement_locked_ipad	1	12	16	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	item_achievement_locked_sideways_phone	1	10	18	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	item_achievement_locked_upright_phone	1	10	18	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	item_lord_locked_ipad	1	13	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	item_lord_locked_sideways_phone	1	11	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	item_lord_locked_upright_phone	1	11	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	item_owned_ipad	1	13	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	item_owned_sideways_phone	1	11	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	item_owned_upright_phone	1	11	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	item_short_gold_ipad	1	14	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	item_short_gold_sideways_phone	1	12	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	item_short_gold_upright_phone	1	12	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	new_badge_ipad	1	10	4	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	new_badge_sideways_phone	1	10	4	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	new_badge_upright_phone	1	10	4	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	store	preview_turned_ipad	1	14	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	preview_turned_sideways_phone	1	10	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	preview_turned_upright_phone	1	12	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	stock_scrolled_ipad	1	13	16	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	stock_scrolled_sideways_phone	1	11	18	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	stock_scrolled_upright_phone	1	11	18	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_armour_ipad	1	14	15	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_armour_sideways_phone	1	12	17	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_armour_upright_phone	1	12	17	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_banners_ipad	1	14	9	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_banners_sideways_phone	1	12	11	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_banners_upright_phone	1	14	9	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_card_frames_ipad	1	14	3	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_card_frames_sideways_phone	1	12	5	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_card_frames_upright_phone	1	14	3	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_dyes_ipad	1	14	20	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_dyes_sideways_phone	1	12	22	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_dyes_upright_phone	1	12	22	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_horse_cloth_ipad	1	14	2	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_horse_cloth_sideways_phone	1	12	4	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_horse_cloth_upright_phone	1	12	4	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	tab_weapons_ipad	1	12	2	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	tab_weapons_sideways_phone	1	10	4	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	tab_weapons_upright_phone	1	10	4	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+upright_phone	store	text_size_125_upright_phone	1.25	13	16	48	Back	43.66	44.45	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tile Lion Knight	tab WEAPONS	Back	Back
+upright_phone	store	text_size_150_upright_phone	1.5	13	16	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	store	weapons_found_none_ipad	1	10	2	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	store	weapons_found_none_sideways_phone	1	8	4	48	Back	37.81	38.50	39.98	41.25	43.07	44.00	45.16	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	store	weapons_found_none_upright_phone	1	10	2	48	Back	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	48.00	tab WEAPONS	tab WEAPONS	Back	Back
+ipad	teach_captions	teach_first_boss_alt_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	teach_captions	teach_first_boss_alt_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	teach_captions	teach_first_boss_alt_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	teach_captions	teach_first_boss_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	teach_captions	teach_first_boss_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	teach_captions	teach_first_boss_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	teach_captions	teach_first_chest_reveal_ipad	1	1	1	64	Skip	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Skip	Skip	Skip	Skip
+sideways_phone	teach_captions	teach_first_chest_reveal_sideways_phone	1	1	1	52	Skip	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	Skip	Skip	Skip	Skip
+upright_phone	teach_captions	teach_first_chest_reveal_upright_phone	1	1	1	52	Skip	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	Skip	Skip	Skip	Skip
+ipad	teach_captions	teach_first_chest_summary_ipad	1	1	1	80	COLLECT	55.00	56.00	58.16	60.00	62.64	64.00	65.68	66.88	69.68	73.28	80.00	COLLECT	COLLECT	COLLECT	COLLECT
+sideways_phone	teach_captions	teach_first_chest_summary_sideways_phone	1	1	1	52	COLLECT	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	52.00	COLLECT	COLLECT	COLLECT	COLLECT
+upright_phone	teach_captions	teach_first_chest_summary_upright_phone	1	1	1	56	COLLECT	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	COLLECT	COLLECT	COLLECT	COLLECT
+ipad	teach_captions	teach_first_hand_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	teach_captions	teach_first_hand_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	teach_captions	teach_first_hand_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	teach_captions	teach_ride_controller_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	teach_captions	teach_ride_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	teach_captions	teach_ride_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	teach_captions	teach_ride_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+ipad	teach_captions	teach_second_hand_ipad	1	7	1	64	tool reroll	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	tool reroll	tool reroll	tool reroll	tool reroll
+sideways_phone	teach_captions	teach_second_hand_sideways_phone	1	7	0	52	tool reroll	38.50	39.20	40.71	42.00	43.85	44.80	45.35	45.74	46.65	47.82	52.00	tool skip	tool skip	tool skip	tool reroll
+upright_phone	teach_captions	teach_second_hand_upright_phone	1	7	1	52	tool reroll	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	tool reroll	tool reroll	tool reroll	tool reroll
+ipad	title	first_ride_cannot_save_ipad	1	4	0	48	Retry save	46.86	47.27	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Export code	Settings	Retry save	Retry save
+sideways_phone	title	first_ride_cannot_save_sideways_phone	1	4	0	40	Retry save	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	title	first_ride_cannot_save_upright_phone	1	4	0	40	Retry save	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	first_ride_ipad	1	2	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	title	first_ride_sideways_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	first_ride_starting_ipad	1	1	0	64	Pause	46.00	46.40	47.26	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Pause	Pause	Pause	Pause
+sideways_phone	title	first_ride_starting_sideways_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	title	first_ride_starting_upright_phone	1	1	0	48	Pause	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Pause	Pause	Pause	Pause
+upright_phone	title	first_ride_upright_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	focus_ride_ipad	1	2	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	title	focus_ride_sideways_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	title	focus_ride_upright_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	returning_main_ipad	1	2	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	title	returning_main_sideways_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	title	returning_main_upright_phone	1	2	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	returning_resume_ipad	1	3	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	title	returning_resume_sideways_phone	1	3	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	title	returning_resume_upright_phone	1	3	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	title	returning_unreadable_ipad	1	3	0	64	Settings	48.00	48.00	48.00	48.00	50.11	51.20	52.54	53.50	55.74	58.62	64.00	Settings	Settings	Settings	Settings
+sideways_phone	title	returning_unreadable_sideways_phone	1	3	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+upright_phone	title	returning_unreadable_upright_phone	1	3	0	48	Settings	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Settings	Settings	Settings	Settings
+ipad	upgrades	first_defeat_buy_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	first_defeat_buy_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row HEALTH	Back	Back	Back
+upright_phone	upgrades	first_defeat_buy_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row HEALTH	row HEALTH	Back	Back
+ipad	upgrades	focus_row_buy_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	focus_row_buy_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row AREA	Back	Back	Back
+upright_phone	upgrades	focus_row_buy_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row ATTACK SPEED	row ATTACK SPEED	Back	Back
+ipad	upgrades	forge_save_a_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	forge_save_a_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row AREA	Back	Back	Back
+upright_phone	upgrades	forge_save_a_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row ATTACK SPEED	row ATTACK SPEED	Back	Back
+ipad	upgrades	list_scrolled_ipad	1	8	8	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	list_scrolled_sideways_phone	1	6	10	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	upgrades	list_scrolled_upright_phone	1	6	10	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	upgrades	longest_value_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	longest_value_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row HEALTH	Back	Back	Back
+upright_phone	upgrades	longest_value_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row HEALTH	row HEALTH	Back	Back
+ipad	upgrades	maxed_and_owned_ipad	1	8	8	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	maxed_and_owned_sideways_phone	1	6	10	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	upgrades	maxed_and_owned_upright_phone	1	6	10	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	upgrades	refund_none_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	refund_none_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row HEALTH	Back	Back	Back
+upright_phone	upgrades	refund_none_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row HEALTH	row HEALTH	Back	Back
+ipad	upgrades	short_gold_ipad	1	10	6	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	short_gold_sideways_phone	1	7	9	48	Back	41.25	42.00	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	row HEALTH	Back	Back	Back
+upright_phone	upgrades	short_gold_upright_phone	1	8	8	48	Back	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	48.00	row HEALTH	row HEALTH	Back	Back
+ipad	upgrades	single_selected_ipad	1	8	8	56	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.78	51.30	56.00	Back	Back	Back	Back
+sideways_phone	upgrades	single_selected_sideways_phone	1	6	10	48	Back	41.88	42.20	42.90	43.50	44.36	44.80	45.35	45.74	46.65	47.82	48.00	Back	Back	Back	Back
+upright_phone	upgrades	single_selected_upright_phone	1	6	10	48	Back	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	Back	Back	Back	Back
+ipad	victory	victory_achievement_lines_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_achievement_lines_sideways_phone	1	4	0	52	NEXT LEVEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL
+upright_phone	victory	victory_achievement_lines_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	NEXT LEVEL	UPGRADES
+ipad	victory	victory_first_clear_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_first_clear_sideways_phone	1	4	0	52	NEXT LEVEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL
+upright_phone	victory	victory_first_clear_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	NEXT LEVEL	UPGRADES
+ipad	victory	victory_focus_next_level_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_focus_next_level_sideways_phone	1	4	0	52	NEXT LEVEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL
+ipad	victory	victory_lord_unlocks_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_lord_unlocks_sideways_phone	1	4	0	52	CONTINUE	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	CONTINUE	CONTINUE	CONTINUE	CONTINUE
+upright_phone	victory	victory_lord_unlocks_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	CONTINUE	UPGRADES
+ipad	victory	victory_unopened_chests_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_unopened_chests_sideways_phone	1	4	0	52	NEXT LEVEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL
+upright_phone	victory	victory_unopened_chests_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	NEXT LEVEL	UPGRADES
+upright_phone	victory	victory_upright_scrolled_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	NEXT LEVEL	UPGRADES
+ipad	victory	victory_weapon_revealed_ipad	1	4	0	68	UPGRADES	48.00	48.00	49.44	51.00	53.24	54.40	55.83	56.85	59.23	62.29	68.00	UPGRADES	UPGRADES	UPGRADES	UPGRADES
+sideways_phone	victory	victory_weapon_revealed_sideways_phone	1	4	0	52	NEXT LEVEL	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	48.00	52.00	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL	NEXT LEVEL
+upright_phone	victory	victory_weapon_revealed_upright_phone	1	4	0	52	UPGRADES	41.25	42.00	43.62	45.00	46.98	48.00	48.00	48.00	48.00	48.00	52.00	UPGRADES	UPGRADES	NEXT LEVEL	UPGRADES
+ipad	world_map	focus_land_ipad	1	17	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	focus_land_sideways_phone	1	4	13	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	focus_land_upright_phone	1	6	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	world_map	fog_lifting_ipad	1	18	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	fog_lifting_sideways_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	fog_lifting_upright_phone	1	7	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	world_map	fully_open_ipad	1	18	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	fully_open_sideways_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	fully_open_upright_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	world_map	locked_land_tooltip_ipad	1	17	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	locked_land_tooltip_sideways_phone	1	5	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	locked_land_tooltip_upright_phone	1	6	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	world_map	realm_save_a_ipad	1	18	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	realm_save_a_sideways_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	realm_save_a_upright_phone	1	7	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+ipad	world_map	realm_save_b_ipad	1	18	0	52	flag LA1	44.62	45.00	45.81	46.50	47.49	48.00	48.00	48.00	48.00	48.00	52.00	flag LA1	flag LA1	flag LA1	flag LA1
+sideways_phone	world_map	realm_save_b_sideways_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	realm_save_b_upright_phone	1	7	11	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+sideways_phone	world_map	scrolled_sideways_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back
+upright_phone	world_map	scrolled_upright_phone	1	6	12	48	Back	40.50	40.80	41.45	42.00	42.79	43.20	43.70	44.06	44.90	45.98	48.00	Back	Back	Back	Back

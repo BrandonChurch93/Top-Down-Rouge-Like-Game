@@ -1,0 +1,15 @@
+# FOR-OTHERS: what my rulings ask of files that are not mine
+
+From lords_integrator, 6:06 PM MT, Mon Nov 30, 2026 (clock read). I edited `game-plan/ENEMIES-lords.md` only. No other integrator is blocked by anything below; each item is something the lords file now leans on, or something my rulings give to another file.
+
+| File | Place | Ruling | Words I would write, or what must hold |
+|---|---|---|---|
+| `game-plan/GAME-PLAN-settings.md` | Section 3, Danger marks in colour (mark_settings_integrator, its points 6 and 7) | LR471 (2) and (2a) | R6's card (Lords 719) now says "The later pair is a preview (`mark_state` = `preview`)" and gives no dash size. The section must define `mark_state` = `live` or `preview` and hold the three dash settings: `mark_preview_dash_L` = 0.30 L, `mark_preview_gap_L` = 0.20 L, `mark_preview_close_s` = 0.15 s, with WD2a's four points. If the section names cards that use a preview, R6 First Light is one (WD2 point 2). |
+| `game-plan/BALANCE-feel.md` | lines 186 to 189 | LR333 points 3 and 4 (its edit list) | Lords 30 now names `mark_paint_outset_L` without a value. The definition (`rider_hurt_radius_L + ClearancePad` = 0.47 L) must stand there. |
+| `game-plan/BALANCE.md` | the settings rows | LR471 (10) and (14) point 4 | Rows for `way_out_clear_L` = 1.16 L (Lords 30 names it), `way_out_solid_L` = 1.63 L and `mark_state` = `live` or `preview`. |
+| `game-plan/ENEMIES-bosses.md` | line 144 | LR471 (10) point 1 | Its new words say "the same widths the lords file and the regulars use". True after my LD01: Lords 30 gives 2.1 L, 1.63 L and 1.16 L. The lords file does not name `boss_safe_gap_L`; if line 144 is worded as if it did, say "the same widths", as the ruling does. |
+| `game-plan/ENEMIES-behaviours.md` | the Cut-in card's Tell line | LR467 (8) | Lords 135 and 558 give helper wolves and hounds the base Cut-in. Lords 31 and 135 now say it has no ground mark for a regular and that the wind-up is the warning; the Cut-in card must say the same ("No ground mark for a regular (MW1). The wind-up is the warning"). |
+| `game-plan/LEAD-RULINGS.md` | the records of LR333, LR458, LR467, LR471, LR473 | COMMON.md map | The lords file now cites `LR333 points 3 and 8`, `LR458`, `LR467 (1) point 1, (2) and (6)`, `LR467 (1) point 3, (2) and (6)`, `LR471 (2)`, `LR471 (2) point 2`, `LR471 (2) points 3 and 4`, `LR471 (10) point 4`, `LR471 (11) point 1` to `point 11` and `point 13`, `LR471 (14) point 8`. Each needs its row. |
+| Reference chat (not a plan file) | WD14 point 6 | LR471 (14) point 6 | Laid or drawn at the new sizes from now on: the preview look on R6's sheet, A5's cross (2.85 L offsets), V3's gap and D1's seam (2.1 L), W1's fork (2.4 L across). The lead's own order; named here only because the cards changed today. |
+
+Brought up to date about 6:10 PM MT: the four lines I had left with words ready (28, 31, 867, 253) are now edited on the lead's answer A3 (LD27 to LD30). `LEAD-RULINGS.md` also needs rows for `LR333 point 3`, `LR333 points 3 and 4`, `LR471 (1) point 1`.

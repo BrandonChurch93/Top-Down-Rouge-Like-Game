@@ -1,0 +1,66 @@
+[
+ {
+  "id": "LR506-01",
+  "ruling": "LR506 (1), What governs",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "### UI16-2: layout B, Store with tabs\n",
+  "new": "### UI16-2: layout B, Store with tabs\n\nRead with LR506 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/store/`, with the rules in words in `research/round7/compose/look/store/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR506 says otherwise.\n",
+  "note": "The pointer line for the Store. The plan file has no `## Screen` heading for the Store: `## Outfitter and Store` (v0 line 332) covers two screens, so the line stands under the Store's own heading, `### UI16-2: layout B, Store with tabs` (v0 line 371)."
+ },
+ {
+  "id": "LR506-02",
+  "ruling": "LR506 (1), What governs",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "### Round 6 Store, Loadout and prompts\n",
+  "new": "### Round 6 Store, Loadout and prompts\n\nRead with LR506 of Dec 1, 2026 for the Store and the Buy prompt: the Store and the Buy prompt were composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/store/` and `research/round7/compose/layouts/buy_confirm/`, with the rules in words in `research/round7/compose/look/store/RULES.md` and `research/round7/compose/look/buy_confirm/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR506 says otherwise.\n",
+  "note": "The pointer line for the Round 6 fixtures of the Store and for the Buy prompt, which has no heading of its own in the plan file (v0 lines 532, 545, 565, 590 speak of it). The line's opening words are widened to name the two screens, because this heading (v0 line 537) is shared with the Loadout. FOR THE LEAD: read by me between 10:30 and 10:34 AM MT, Dec 1, 2026, the Loadout writer's `close/edits.json` as it then stood does not touch this heading, so nothing overlaps; if the Loadout (LR503) is to be named here too, my recommendation is one merged line under the heading."
+ },
+ {
+  "id": "LR506-04",
+  "ruling": "LR506 (2), Store: Part 2 `store 1` as moved by P2C-141 (e)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "at x 16, 139, 262 and y 116, 176 (eight-point gaps)",
+  "new": "at x 16, 139, 262 and y 152, 212 (eight-point gaps; LR506; y 116, 176 until Dec 1, 2026)",
+  "note": "v0 line 541, the upright fixture. The seal stands inside the design box (P2C-141 (e)), so the header plate stands at y 72 to 144 (72 high, Part 1 point 23) and the tabs 36 pt lower than the plan's. The tabs are each 115 wide again on the redrawn plates (the library's step (d)), so the widths and the x of v0 stand and edit LR506-03 of Part A is withdrawn. MEASURED on `research/round7/compose/layouts/store/tab_weapons_upright_phone.json`, Dec 1, 2026, 1:20 PM MT."
+ },
+ {
+  "id": "LR506-05",
+  "ruling": "LR506 (2), Store: Part 2 `store 1` as moved by P2C-141 (e); P2C-70 (f)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "compact inspect preview y 236 to 408; two-column stock scroll y 416 to 682. Keep the name and status in the fixed lower area starting at y 690. Pin the Buy rectangle at x 16, y 746, width 361, height 56.",
+  "new": "compact inspect preview y 272 to 444; two-column stock scroll y 452 to 684. Keep the name and status in the fixed lower area starting at y 692. Pin the Buy rectangle at x 24, y 754, width 345, height 56, inside that area's frame (LR506; preview y 236 to 408, stock y 416 to 682, lower area from y 690 and Buy at x 16, y 746, width 361 until Dec 1, 2026). With a controller's legend at the foot the lower area starts at y 660 and Buy stands at y 722.",
+  "note": "v0 line 541, the upright fixture. The preview keeps 172 pt (`store 1`, `store 4`); the lower area is 126 high as built on the redrawn frames (P2C-70 (f) counted 134 on the old ones), so the stock ends at 684. MEASURED on `tab_weapons_upright_phone.json` and `focus_tab_stock_buy_upright_phone.json`, Dec 1, 2026, 1:20 PM MT."
+ },
+ {
+  "id": "LR506-06",
+  "ruling": "LR506 (2), Store: Part 1 point 24",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Six tabs in one row x 59 to 793 at y 68 to 120, with 8 pt gaps and each 52 pt high (LR244; y 68 to 116 and 48 pt until Nov 30, 2026).",
+  "new": "Six tabs in one row x 59 to 793 at y 72 to 124, with 8 pt gaps and each 52 pt high (LR244, LR506; y 68 to 120 until Dec 1, 2026; y 68 to 116 and 48 pt until Nov 30, 2026).",
+  "note": "v0 line 542, the sideways fixture. The sideways header is the short form, 52 pt high from y 12 (Part 1 point 24), and the tabs stand 8 pt under it. MEASURED on `tab_weapons_sideways_phone.json`. Counted again after the kit switch, Dec 1, 2026, 1:20 PM MT: the same."
+ },
+ {
+  "id": "LR506-07",
+  "ruling": "LR506 (2), Store: P2C-102 (a)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "use x 59 to 328 for left preview and x 344 to 793 for right stock from y 128",
+  "new": "use x 59 to 352 for left preview and x 368 to 793 for right stock from y 132 (LR506; x 59 to 328, x 344 to 793 and y 128 until Dec 1, 2026)",
+  "note": "v0 line 542. The preview's frame is 293 wide at Text size 100%, on touch and with keys or a controller (P2C-102 (a), which amends P2C-70 (a)'s 269). Counted again after the kit switch, Dec 1, 2026, 1:20 PM MT: the same."
+ },
+ {
+  "id": "LR506-08",
+  "ruling": "LR506 (2), Store: Part 1 correction 1",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "with Buy at x 59, y 313, width 269, height 56",
+  "new": "with Buy at x 67, y 309, width 277, height 52, inside the preview's frame (LR506; x 59, y 313, width 269 and height 56 until Dec 1, 2026); with keys or a controller the legend stands at the foot and Buy at y 277",
+  "note": "v0 line 542. The sideways `main` is 52 high with its word at 30 (Part 1 correction 1). The redrawn frame's inset is 8, so Buy is 277 wide at x 67. MEASURED on `tab_weapons_sideways_phone.json` and `focus_tab_stock_buy_sideways_phone.json`, Dec 1, 2026, 1:20 PM MT."
+ },
+ {
+  "id": "LR506-09",
+  "ruling": "LR506 (3), Buy prompt: Part 1 correction 12 (LR331 (5), LR327)",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "`BUY {item}?` (`menu.upgrades.buy_title`), keeping the exact name case",
+  "new": "`BUY {item_caps}?` (`menu.upgrades.buy_title`), the thing's name in capitals (LR327, LR331, LR506; `BUY {item}?`, keeping the exact name case, until Nov 30, 2026)",
+  "note": "v0 line 532, the row `Buy and Refund` of `### Copy for new screens and states`. The text file already has it: v0 `game-plan/GAME-PLAN-text.md` line 474 gives `BUY {item_caps}?` and says `BUY {item}?` stood until Nov 30, 2026."
+ }
+]

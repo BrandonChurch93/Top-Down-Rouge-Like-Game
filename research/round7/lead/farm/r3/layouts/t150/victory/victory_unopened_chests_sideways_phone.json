@@ -1,0 +1,1670 @@
+{
+ "screen": "Victory, victory_unopened_chests",
+ "screen_id": "UI62",
+ "shape": "sideways_phone",
+ "proposals": [
+  "Where the two boxes cannot show two of the gold lines over the total (the sideways phone with a ring block or things won, or a larger Text size), the two boxes stand side by side in one list that scrolls. Why: both lists are read from their tops at once, and nothing is cut inside a box.",
+  "Victory draws no X. Why: it asks the player to pick one of four ways on; Back goes to MAIN MENU (LR28), so an X would be a fifth control for the fourth.",
+  "The panel is one box on a shape and Text size, whatever was won: the room's height on the wide shapes, as on the upright phone. Why: NEXT LEVEL is pressed after every level and must not move with the things won (the first corrections, section C, 5); the spare goes to the two boxes.",
+  "Wide shapes: the panel is the least width at which the words of its four buttons stand at the largest step the screen gives and the two boxes hold the widest name of the names table on one line (P2C-100 (e)), and no wider; where the boxes ask the whole room (larger Text), the row takes point 16 as it falls. Why: the words of the actions stay as large as they can, a late run's evolved and fused names stay on one line, and the two boxes do not stretch into empty iron.",
+  "Sideways phone: where a weapon's name would take two lines in its box, the damage box takes what the names ask on one line and the gold box gives down to its least, as P2C-100 (d) rules for the iPad and the computer; where every name holds, the split stands as built. Why: MEASURED on the widest six names one run can hold, the split by twentieths leaves three names on two lines in a 340.5 pt box where 361.5 pt holds all six, and the gold box loses no line by it.",
+  "The damage rows on the iPad and the computer are as high as the weapon's name in `name` asks with half a small pad over and under, where that is more than the painted pitch. Why: the painted names are smaller than the table's `name`; the table decides (point 3)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "victory",
+   "bleed": true
+  },
+  {
+   "name": "Victory panel",
+   "box": [
+    59.0,
+    29.0,
+    734.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Victory panel head crest",
+     "box": [
+      287.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Victory panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Victory panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Victory panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Victory panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Victory panel head word",
+     "box": [
+      294.5,
+      31.5,
+      145.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "run.victory.title"
+    }
+   ]
+  },
+  {
+   "name": "NEXT LEVEL",
+   "box": [
+    78.0,
+    298.0,
+    168.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 18.0,
+   "scales": false,
+   "text_key": "run.victory.next"
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    254.0,
+    298.0,
+    168.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "run.result.upgrades"
+  },
+  {
+   "name": "RETRY",
+   "box": [
+    430.0,
+    298.0,
+    168.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "run.result.retry"
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    606.0,
+    298.0,
+    168.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "run.result.main_menu"
+  },
+  {
+   "name": "stat plate TIME",
+   "box": [
+    78.0,
+    93.0,
+    229.0,
+    39.5
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat TIME icon",
+     "box": [
+      12.5,
+      4.0,
+      31.5,
+      31.5
+     ],
+     "icon": "icon.stat.hourglass",
+     "icon_h": 31.5
+    },
+    {
+     "name": "stat TIME rule",
+     "box": [
+      47.5,
+      8.5,
+      1.0,
+      22.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat TIME label",
+     "box": [
+      68.0,
+      7.0,
+      57.0,
+      25.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.time"
+    },
+    {
+     "name": "stat TIME value",
+     "box": [
+      133.0,
+      4.0,
+      67.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "10:00",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "stat plate KILLS",
+   "box": [
+    311.5,
+    93.0,
+    229.0,
+    39.5
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat KILLS icon",
+     "box": [
+      12.5,
+      4.0,
+      31.5,
+      31.5
+     ],
+     "icon": "icon.skull.large",
+     "icon_h": 31.5
+    },
+    {
+     "name": "stat KILLS rule",
+     "box": [
+      47.5,
+      8.5,
+      1.0,
+      22.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat KILLS label",
+     "box": [
+      65.5,
+      7.0,
+      63.0,
+      25.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.kills"
+    },
+    {
+     "name": "stat KILLS value",
+     "box": [
+      136.5,
+      4.0,
+      67.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "3,846",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "stat plate LEVEL",
+   "box": [
+    545.0,
+    93.0,
+    229.0,
+    39.5
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat LEVEL icon",
+     "box": [
+      12.5,
+      4.0,
+      31.5,
+      31.5
+     ],
+     "icon": "icon.stat.level",
+     "icon_h": 31.5
+    },
+    {
+     "name": "stat LEVEL rule",
+     "box": [
+      47.5,
+      8.5,
+      1.0,
+      22.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat LEVEL label",
+     "box": [
+      81.0,
+      7.0,
+      68.0,
+      25.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "run.result.level"
+    },
+    {
+     "name": "stat LEVEL value",
+     "box": [
+      157.0,
+      4.0,
+      31.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "align": "right",
+     "text": "27",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "results list",
+   "clip": "y",
+   "box": [
+    78.0,
+    136.5,
+    696.0,
+    147.0
+   ],
+   "content_h": 410.5,
+   "children": [
+    {
+     "name": "gold box (box.block: plate.stat at block size, LA15)",
+     "box": [
+      0.0,
+      35.0,
+      297.0,
+      372.0
+     ],
+     "part": "box.block"
+    },
+    {
+     "name": "strip GOLD",
+     "box": [
+      59.5,
+      17.0,
+      178.0,
+      36.0
+     ],
+     "part": "section.strip",
+     "state": "gold",
+     "style": "button_on_gold",
+     "align": "left",
+     "pad": [
+      42.0,
+      42.0
+     ],
+     "size": 24,
+     "scales": false,
+     "text_key": "run.result.gold"
+    },
+    {
+     "name": "gold lines",
+     "box": [
+      10.0,
+      76.5,
+      277.0,
+      248.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "line Collected",
+       "box": [
+        0.0,
+        12.0,
+        225.0,
+        26.5
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 23.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.collected"
+      },
+      {
+       "name": "line Collected amount",
+       "box": [
+        235.0,
+        12.0,
+        42.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "825",
+       "free": true
+      },
+      {
+       "name": "line Unopened chests",
+       "box": [
+        0.0,
+        70.5,
+        225.0,
+        53.0
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 23.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.ground_chests"
+      },
+      {
+       "name": "line Unopened chests amount",
+       "box": [
+        248.0,
+        70.5,
+        29.0,
+        53.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "60",
+       "free": true
+      },
+      {
+       "name": "line Survival bonus, 3 quarters",
+       "box": [
+        0.0,
+        134.0,
+        225.0,
+        53.0
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 23.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.survival_bonus",
+       "vars": {
+        "n": 3
+       }
+      },
+      {
+       "name": "line Survival bonus, 3 quarters amount",
+       "box": [
+        248.0,
+        134.0,
+        29.0,
+        53.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "75",
+       "free": true
+      },
+      {
+       "name": "line Clear bonus",
+       "box": [
+        0.0,
+        191.0,
+        225.0,
+        26.5
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 23.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.clear_bonus"
+      },
+      {
+       "name": "line Clear bonus amount",
+       "box": [
+        235.0,
+        191.0,
+        42.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "150",
+       "free": true
+      },
+      {
+       "name": "line First clear bonus",
+       "box": [
+        0.0,
+        221.5,
+        225.0,
+        26.5
+       ],
+       "style": "small",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 23.0,
+       "gap": 4.0,
+       "line_height": 1.1,
+       "text_key": "run.result.first_clear_bonus"
+      },
+      {
+       "name": "line First clear bonus amount",
+       "box": [
+        235.0,
+        221.5,
+        42.0,
+        26.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "200",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "total gold: the gold block and its note",
+     "box": [
+      10.0,
+      324.5,
+      277.0,
+      78.5
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "rule above the gold block",
+       "box": [
+        0.0,
+        3.5,
+        277.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "total gold",
+       "box": [
+        28.0,
+        8.0,
+        221.5,
+        45.0
+       ],
+       "children": [
+        {
+         "name": "total gold plate",
+         "box": [
+          0.0,
+          0.0,
+          221.5,
+          45.0
+         ],
+         "role": "read",
+         "part": "pill.dark.riveted",
+         "children": [
+          {
+           "name": "total gold coin",
+           "box": [
+            27.5,
+            11.5,
+            31.5,
+            22.5
+           ],
+           "icon": "icon.coin",
+           "icon_h": 22.5
+          },
+          {
+           "name": "total gold line",
+           "box": [
+            67.0,
+            11.0,
+            1.0,
+            23.0
+           ],
+           "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+          },
+          {
+           "name": "total gold amount",
+           "box": [
+            76.0,
+            0.0,
+            118.0,
+            45.0
+           ],
+           "style": "number_gold",
+           "size": 28,
+           "scales": false,
+           "text_key": "run.chest.gold",
+           "vars": {
+            "amount": "1,310"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "total gold note",
+       "box": [
+        0.0,
+        53.0,
+        277.0,
+        25.5
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "run.result.banked"
+      }
+     ]
+    },
+    {
+     "name": "rule under the pill Damage by weapon",
+     "box": [
+      307.0,
+      34.5,
+      377.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "head Damage by weapon",
+     "box": [
+      363.0,
+      18.5,
+      265.0,
+      33.0
+     ],
+     "part": "section.pill",
+     "style": "heading",
+     "size": 16,
+     "scales": true,
+     "text_key": "run.result.damage_heading"
+    },
+    {
+     "name": "damage rows (STAND-IN: laid by the module until the library holds the damage rows of P2-55; a tool change, no kit piece)",
+     "box": [
+      307.0,
+      74.5,
+      377.0,
+      279.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "damage row Longbow",
+       "box": [
+        0.0,
+        0.0,
+        377.0,
+        71.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate Longbow",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          71.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage row Longbow, lit line (by code over plate.stat: no piece is ordered, third list)",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          71.0
+         ],
+         "radius": 3.0,
+         "stroke": "#e2b24a",
+         "stroke_w": 1.5
+        },
+        {
+         "name": "damage art Longbow",
+         "box": [
+          8.0,
+          18.0,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/longbow.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Longbow",
+         "box": [
+          44.5,
+          23.5,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Longbow",
+         "box": [
+          49.0,
+          16.0,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "longbow"
+        },
+        {
+         "name": "damage Longbow",
+         "box": [
+          200.0,
+          16.0,
+          75.0,
+          37.0
+         ],
+         "style": "number_gold",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "38,077",
+         "free": true
+        },
+        {
+         "name": "damage per second Longbow",
+         "box": [
+          283.0,
+          16.0,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "65"
+         }
+        }
+       ]
+      },
+      {
+       "name": "damage row Greatsword",
+       "box": [
+        0.0,
+        74.0,
+        377.0,
+        47.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate Greatsword",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          47.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage art Greatsword",
+         "box": [
+          8.0,
+          6.5,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/greatsword.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Greatsword",
+         "box": [
+          44.5,
+          12.0,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Greatsword",
+         "box": [
+          49.0,
+          4.5,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "greatsword"
+        },
+        {
+         "name": "damage Greatsword",
+         "box": [
+          200.0,
+          4.5,
+          75.0,
+          37.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "22,095",
+         "free": true
+        },
+        {
+         "name": "damage per second Greatsword",
+         "box": [
+          283.0,
+          4.5,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "37"
+         }
+        }
+       ]
+      },
+      {
+       "name": "damage row Fireball",
+       "box": [
+        0.0,
+        123.5,
+        377.0,
+        38.5
+       ],
+       "children": [
+        {
+         "name": "damage row plate Fireball",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          38.5
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage art Fireball",
+         "box": [
+          8.0,
+          3.5,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/fireball.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Fireball",
+         "box": [
+          44.5,
+          9.0,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Fireball",
+         "box": [
+          49.0,
+          1.5,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "fireball"
+        },
+        {
+         "name": "damage Fireball",
+         "box": [
+          200.0,
+          1.5,
+          75.0,
+          37.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "18,059",
+         "free": true
+        },
+        {
+         "name": "damage per second Fireball",
+         "box": [
+          283.0,
+          1.5,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "31"
+         }
+        }
+       ]
+      },
+      {
+       "name": "damage row Blight Curse",
+       "box": [
+        0.0,
+        164.0,
+        377.0,
+        37.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate Blight Curse",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          37.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage art Blight Curse",
+         "box": [
+          8.0,
+          2.0,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/blight_curse.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Blight Curse",
+         "box": [
+          44.5,
+          7.5,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Blight Curse",
+         "box": [
+          49.0,
+          0.0,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "blight_curse"
+        },
+        {
+         "name": "damage Blight Curse",
+         "box": [
+          200.0,
+          0.0,
+          75.0,
+          37.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "13,277",
+         "free": true
+        },
+        {
+         "name": "damage per second Blight Curse",
+         "box": [
+          283.0,
+          0.0,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "31"
+         }
+        }
+       ]
+      },
+      {
+       "name": "damage row Frost Horn",
+       "box": [
+        0.0,
+        203.0,
+        377.0,
+        37.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate Frost Horn",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          37.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage art Frost Horn",
+         "box": [
+          8.0,
+          2.0,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/frost_horn.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Frost Horn",
+         "box": [
+          44.5,
+          7.5,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Frost Horn",
+         "box": [
+          49.0,
+          0.0,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "frost_horn"
+        },
+        {
+         "name": "damage Frost Horn",
+         "box": [
+          200.0,
+          0.0,
+          75.0,
+          37.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "11,007",
+         "free": true
+        },
+        {
+         "name": "damage per second Frost Horn",
+         "box": [
+          283.0,
+          0.0,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "20"
+         }
+        }
+       ]
+      },
+      {
+       "name": "damage row Censer",
+       "box": [
+        0.0,
+        242.0,
+        377.0,
+        37.0
+       ],
+       "children": [
+        {
+         "name": "damage row plate Censer",
+         "box": [
+          0.0,
+          0.0,
+          377.0,
+          37.0
+         ],
+         "part": "plate.stat"
+        },
+        {
+         "name": "damage art Censer",
+         "box": [
+          8.0,
+          2.0,
+          33.0,
+          33.0
+         ],
+         "picture": "art/cache/censer.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "damage rule Censer",
+         "box": [
+          44.5,
+          7.5,
+          1.0,
+          22.0
+         ],
+         "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+        },
+        {
+         "name": "damage name Censer",
+         "box": [
+          49.0,
+          0.0,
+          143.0,
+          37.0
+         ],
+         "style": "heading",
+         "size": 16,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "name_id": "censer"
+        },
+        {
+         "name": "damage Censer",
+         "box": [
+          200.0,
+          0.0,
+          75.0,
+          37.0
+         ],
+         "style": "number",
+         "size": 16,
+         "scales": true,
+         "align": "right",
+         "text": "4,066",
+         "free": true
+        },
+        {
+         "name": "damage per second Censer",
+         "box": [
+          283.0,
+          0.0,
+          86.0,
+          37.0
+         ],
+         "style": "small_dim",
+         "size": 12,
+         "scales": true,
+         "align": "right",
+         "text_key": "run.result.damage_dps",
+         "vars": {
+          "dps": "14"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (LR102): sample A with one unopened one-item chest: Unopened chests 60, total 1,310 (R40)",
+  "The one list of two columns (P2C-193), window 147 pt high: the left column (GOLD) is 407 pt high and the right column (Damage by weapon) 353.5 pt, both from 0 pt under the list's top. The right column is the shorter: it rests at the list's offset 232.5 pt (its last row then stands 26 pt over the window's foot: the tail that keeps its top's cut out of letters) and moves again when the list is dragged back past that offset. The list's end stop is at offset 263.5 pt, a tail of 3.5 pt of bare ground with it. This picture: offset 0 pt, both columns with the list."
+ ]
+}

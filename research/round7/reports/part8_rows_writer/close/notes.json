@@ -1,0 +1,281 @@
+[
+ {
+  "row": "LR127",
+  "by": "LR512 (3)(f)",
+  "where": "head",
+  "note": "(Read with LR512 (3)(f) of Dec 1, 2026: the value of `menu.store.achievement_task` keeps the painted form, the task, a middle dot and the count, as `Win all 80 levels. • 9 of 80`, with no-break spaces after the dot and inside the count.)",
+  "old": [
+   "`Rider of Every Beast: 0 of 9`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR128",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the words on these Settings buttons are in capitals, `IMPORT SAVE CODE` and `DELETE SAVE`.)",
+  "old": [
+   "`Import save code`",
+   "`Delete save`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR247",
+  "by": "LR512 (4)(a) and (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(a) and (4)(c) of Dec 1, 2026: a command plate's word is in capitals, so the words of point (7) are `END THE RUN`, `RESTART` and `CANCEL`.)",
+  "old": [
+   "`End the run` and `Restart` are not `button.danger`",
+   "`Cancel` or `Keep riding` focused by default"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR247",
+  "by": "LR511 (8)(c) and (13)(a)",
+  "where": "head",
+  "note": "(Read with LR511 (8)(c) and (13)(a) of Dec 1, 2026: for point (19), on the two phones the row of chips scrolls sideways as written and gains the fade of LR511 (11) and (12); on the iPad and the computer LR511 (8)(c) stands: where one row of chips does not hold at a larger Text size the chips flow onto rows, with no sideways scroll.)",
+  "old": [
+   "Where the nine do not fit, the row scrolls sideways with the cut chip showing at the edge"
+  ],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR301",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the two words are `END THE RUN` and `RESTART`.)",
+  "old": [
+   "`End the run` and `Restart` are `button.warn`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR304",
+  "by": "LR511 (8)(c) and (13)(a)",
+  "where": "head",
+  "note": "(Read with LR511 (8)(c) and (13)(a) of Dec 1, 2026: on the two phones the row of chips scrolls sideways as written and gains the fade of LR511 (11) and (12); on the iPad and the computer LR511 (8)(c) stands: where one row of chips does not hold at a larger Text size the chips flow onto rows, with no sideways scroll.)",
+  "old": [
+   "scrolls sideways where its nine chips do not fit"
+  ],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR305",
+  "by": "LR512 (1) and (5)(a)",
+  "where": "head",
+  "note": "(Read with LR512 (1) and (5)(a) of Dec 1, 2026: a string's fit is judged by the real measure alone. The old length model is an estimate; where it refuses a string that the real measure passes, the row's last cell in the text file says so with the real widths, and at integration `game-plan/model/check_text.py` prints its fit refusals as notes, not errors. Which tool is the gate is a row the lead owes.)",
+  "old": [
+   "Every room is checked with its longest value by `game-plan/model/check_text.py` before a layout is accepted, and again with the real widths of the typeface"
+  ],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR310",
+  "by": "LR512 (4)(f)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(f) of Dec 1, 2026: what scales goes by the control and not by the case. Sentences, names, descriptions, values, row labels, tooltips, lock lines, prompt bodies, captions, teach lines, card text and the words on chips scale; the word on a button or a tab, in whatever case it is set, a header title, the title lettering and the HUD's numerals and name plate keep their size; every badge grows, and its plate with it.)",
+  "old": [
+   "reading text, which is every word set in mixed case, scales to 125% and 150%; a label set in capitals on a control or a bar, the title lettering and the HUD's numerals and name plate do not"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR316",
+  "by": "LR512 (1) and (5)(a)",
+  "where": "head",
+  "note": "(Read with LR512 (1) and (5)(a) of Dec 1, 2026: a string's fit is judged by the real measure alone. The old length model is an estimate; where it refuses a string that the real measure passes, the row's last cell in the text file says so with the real widths, and at integration `game-plan/model/check_text.py` prints its fit refusals as notes, not errors. Which tool is the gate is a row the lead owes.)",
+  "old": [
+   "checked by `game-plan/model/check_text.py`"
+  ],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR321",
+  "by": "LR512 (4)(f)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(f) of Dec 1, 2026: what scales goes by the control and not by the case. The word on a button or a tab keeps its size in whatever case it is set, the six group plates of Settings among them; the words on chips scale; the rest of point (1) stands.)",
+  "old": [
+   "reading text, which is every word set in mixed case",
+   "a label set in capitals on a control or a bar (buttons, tabs, header titles)"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR331",
+  "by": "LR512 (5)(a)",
+  "where": "head",
+  "note": "(Read with LR512 (5)(a) of Dec 1, 2026: a string's fit is judged by the real measure alone. The old length model is an estimate; where it refuses a string that the real measure passes, the row's last cell in the text file says so with the real widths, and at integration `game-plan/model/check_text.py` prints its fit refusals as notes, not errors. Which tool is the gate is a row the lead owes.)",
+  "old": [
+   "One refusal of the old file is taken: `menu.codex.tab_bestiary` at its true room 68/13/1",
+   "Any other error of the old file still fails."
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR349",
+  "by": "LR512 (4)(d) and (5)(h)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(d) and (5)(h) of Dec 1, 2026: the `Cancel` of point (2), the tool plate's word while a card is being picked, is the new key `run.card.tool_cancel` and stays in mixed case. No word of this row fails.)",
+  "old": [],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR354",
+  "by": "LR512 (4)(c) and (5)(h)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) and (5)(h) of Dec 1, 2026: the confirm's two words are `BANISH` and `CANCEL` where they stand on command plates; a `Cancel` on a tool plate is `run.card.tool_cancel` and stays in mixed case.)",
+  "old": [
+   "`Cancel` in focus"
+  ],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR360",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the button's word is `NOT NOW`.)",
+  "old": [
+   "`Not now`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR361",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the one key stays and its word is `CONTINUE`.)",
+  "old": [
+   "with the word `Continue`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR365",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the buttons' words are `SAVE AND LEAVE` and `CANCEL`.)",
+  "old": [
+   "`Save and leave` is not dimmed",
+   "`Cancel` is the route back to Pause"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR366",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the word on each confirm's cancel button is `CANCEL`.)",
+  "old": [
+   "its `Cancel` returns to Leave",
+   "its `Cancel` returns to Pause"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR394",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the word is `REMAP KEYS`.)",
+  "old": [
+   "`Remap keys`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR395",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the word is `REMAP KEYS`.)",
+  "old": [
+   "`Remap keys`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR398",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the four words are `IMPORT SAVE CODE`, `DELETE SAVE`, `EXPORT SAVE CODE` and `CREDITS`.)",
+  "old": [
+   "`Import save code` and `Delete save` are dimmed",
+   "`Export save code` and `Credits` work"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR400",
+  "by": "LR512 (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) of Dec 1, 2026: the Settings button's word is `REMAP KEYS` and the word of `menu.remap.reset` is `RESET TO DEFAULTS`.)",
+  "old": [
+   "`Remap keys` opens a full view",
+   "`Reset to defaults` is fixed outside the scroll"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR401",
+  "by": "LR512 (3)(e) and (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (3)(e) and (4)(c) of Dec 1, 2026: the rooms are ruled: every `menu.remap.` action name takes the list row's room, 572/26/2. The word of `menu.settings.key_bindings.label` is `REMAP KEYS` and the word of `menu.remap.reset` is `RESET TO DEFAULTS`. The 17 action names stay in mixed case and grow.)",
+  "old": [
+   "`menu.remap.reset` `Reset to defaults`",
+   "`menu.settings.key_bindings.label`, `Remap keys`, the Settings row, stays",
+   "a key without a room gets one from the layout that shows it, once that layout passes, and stays out of the text file until then"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR403",
+  "by": "LR512 (3)(e) and (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (3)(e) and (4)(c) of Dec 1, 2026: if the addition stays, the two tabs' words are `KEYBOARD` and `CONTROLLER`, and `menu.remap.capture_pad` takes the room of `menu.remap.capture`, 321/20/4.)",
+  "old": [
+   "under two tabs, `Keyboard` and `Controller`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR409",
+  "by": "LR512 (4)(c) and (4)(d)",
+  "where": "head",
+  "note": "(Read with LR512 (4)(c) and (4)(d) of Dec 1, 2026: on this prompt the first button draws the new key `menu.save.export_code`, `EXPORT CODE`, room 323/23/1 by (5)(b), and the second button's word is `PLAY WITHOUT SAVING`; `menu.save.export_btn`, `Export code`, stays for the small plates in notices. The prompt's width for these words is LR509's.)",
+  "old": [
+   "(1) `Export code` (main, in focus)",
+   "(2) `Play without saving`"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR460",
+  "by": "LR512 (3)(e) and (4)(c)",
+  "where": "head",
+  "note": "(Read with LR512 (3)(e) and (4)(c) of Dec 1, 2026: the rooms of the 28 keys are ruled by the builder's rule, the key's home layout, on the upright phone where it draws the key and else on the iPad, with two things changed: every `menu.remap.` action name takes 572/26/2, and `menu.remap.capture_pad` takes 321/20/4. The 28 rows stand in `research/round7/compose/list/text_file_edits_g2.md`. The word of `menu.settings.key_bindings.label` is `REMAP KEYS` and the word of `menu.remap.reset` is `RESET TO DEFAULTS`.)",
+  "old": [
+   "(`Remap keys`, the Settings row) stays",
+   "The 28 keys without a room get one from the layout that shows them, once that layout passes",
+   "until then the rows stay out of the text file"
+  ],
+  "from": "part8_rows_writer"
+ },
+ {
+  "row": "LR468",
+  "by": "LR511 (5)(b)",
+  "where": "head",
+  "note": "(Read with LR511 (5)(b) of Dec 1, 2026: the kit order for `header.bar` gains one line: the rivets keep within the room in front of Back and the wallet on each shape. This row struck the words on the piece's end caps and says nothing of rivets, so no word of it fails.)",
+  "old": [],
+  "from": "part8_rows_writer, by P2C-139 (g)"
+ },
+ {
+  "row": "LR430",
+  "by": "LR511 (17)(ae)",
+  "where": "head",
+  "note": "(Read with LR511 (17)(ae) of Dec 1, 2026: point (1) is amended for every screen that carries the tag, not the Store alone: a thing is NEW from the moment it is revealed, won or granted until it has stood whole in view once in its own place, a tile in its tab or a row in its list, and a focus or a tap on it counts as that; the tag keeps its place until that tab is left or the screen is closed, and on a row it stands at the upper right corner, never on the thing's picture nor on its name.)",
+  "old": [
+   "until the player has focused it once"
+  ],
+  "from": "part8_rows_writer, by the lead's mail of 11:47 PM MT (P2C-193 (ae) amends M53)"
+ }
+]

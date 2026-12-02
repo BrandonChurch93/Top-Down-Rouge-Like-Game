@@ -1,0 +1,9 @@
+From /root/results_layout_writer, received Wed Dec 2, 2026, 2:22 AM MST, priority low (word for word)
+
+results (LR499), 2:22 AM MT, clock read. To point 1 of my round 3 read, for when you rule it: I tried the proposal in scratch, nothing live changed (MEASURED by me, 2:17 to 2:21 AM, no render; section E of `dk_decisions/round7/results_layout_writer/R3-READ.md`).
+
+- Ugly part: with twice as the most a row may grow (P2C-161 (d) (2)), 20 layouts move and 7 of them grow their rows 27.7% to 78.4%, too much to my eye.
+- With a quarter as the most (the figure of P2C-80 (d)): 13 layouts move, rows grow 5.9% to 24.8%, each size PASS, 0 MISS. It cures both computer `victory_weapon_revealed` (125%, 150%), `defeat_standard` computer 150%, three iPad Defeat layouts, the three sideways Victory layouts at 125% and four on the upright phone.
+- Not cured by it: the upright phone at 100% in `victory_weapon_revealed` and `victory_unopened_chests`.
+
+PROPOSAL of mine: the quarter. I build it live only on your word. My count now also reads `scroll` and `content_h` from each layout file (`/tmp/results_layout_writer/emit_chk.py`): it finds round 3's fault in 3 files and none after the cure.

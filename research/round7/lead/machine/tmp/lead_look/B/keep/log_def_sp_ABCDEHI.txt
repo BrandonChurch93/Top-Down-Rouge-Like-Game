@@ -1,0 +1,15 @@
+1 layout file(s) in layouts/defeat/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  defeat_standard_sideways_phone_t150  2556x1179 px  3 controls, 42 texts, 15 checks, 11 notes, 5.82 s
+   NOTE  note of the layout: screen: The one list of two columns (P2C-193), window 148.5 pt high: the left column (GOLD) is 271.5 pt high and the right column (Damage by weapon) 449 pt, both from 73.5 pt under the list's top. The left column is the shorter: it rests at the list's offset 232 pt (its last row then stands 35.5 pt over the window's foot: the tail that keeps its top's cut out of letters) and moves again when the list is dragged back past that offset. The list's end stop is at offset 382.5 pt, a tail of 8.5 pt of bare ground with it. This picture: offset 0 pt, both columns with the list.
+   NOTE  run mirrored and repeated: element "backdrop": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "Defeat panel": panel.frame: an edge run (345 pt across, 209 pt down at this band) is shorter than this use (555 by 283 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "gold box (box.block: plate.stat at block size, LA15)": box.block: an edge run (250 pt across, 19 pt down at this band) is shorter than this use (275 by 243 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "head Damage by weapon": section.pill: its plain run is 191 pt long at this height and this use needs 236 pt; the run is mirrored and repeated
+   NOTE  piece drawn larger than its pixels: element "line Gold kept": icon.coin: drawn 31.76 by 23 pt; its height is 69 px on this shape (3 px per pt) and the picture has 42 px there: factor 1.64; 5 of its 5 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "backdrop": floor.iron: drawn 852 by 393 pt; its tile (the floor's own scale) is 2304 px on this shape (3 px per pt) and the picture has 1536 px there: factor 1.50; 2 of its 2 draws on this page are over 1
+   NOTE  piece drawn larger than its pixels: element "stat LEVEL icon": icon.stat.level: drawn 38.81 by 45.5 pt; its height is 136.5 px on this shape (3 px per pt) and the picture has 102 px there: factor 1.34
+   NOTE  piece drawn larger than its pixels: element "stat KILLS icon": icon.skull.large: drawn 41.33 by 45.5 pt; its height is 136.5 px on this shape (3 px per pt) and the picture has 109 px there: factor 1.25
+   NOTE  piece drawn larger than its pixels: element "stat TIME icon": icon.stat.hourglass: drawn 36.24 by 45.5 pt; its height is 136.5 px on this shape (3 px per pt) and the picture has 113 px there: factor 1.21
+   NOTE  parts not passed: screen: 16 kit parts used, 14 not passed: fault: panel.frame (The joins failed the phone-size test.); not judged: box.block, button.gold, button.iron, icon.coin, icon.skull.large, icon.stat.hourglass, icon.stat.level, panel.crest, pill.dark.riveted, seal, seal.star.wax, section.pill, section.strip.gold
+PASS: defeat, 1 picture(s) in out/defeat/, tool exit 0, 7 s

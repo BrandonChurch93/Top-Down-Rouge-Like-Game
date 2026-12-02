@@ -1,0 +1,7 @@
+A later FINAL line of /root/hud_layout_writer, taken 8:39 AM MT, Wed Dec 2 (clock read). The mail as received: `in_hud_838am.txt`. His earlier line: `finals/hud_prev1.txt`.
+Its first line (md5s cut to eight figures): FINAL, hud_layout_writer, 8:38 AM MT, Wed Dec 2 (clock read). One file changed, one quote in it.
+The owed files as they stand on the disk, each md5 stated by the writer:
+03c1dc7067ec3fa2a45e8c9e6b9f02b7 out/hud/look/RULES.md (given in full in this mail)
+43212d34fe9503063433e3c21983c831 close/row.md (given in full in this mail)
+0e5789b296077c57c9de6920196ceb69 close/edits.json (given in full in this mail)
+44503161926b2e9071e48eed27b84d1a close/READING.md (given in full in this mail)

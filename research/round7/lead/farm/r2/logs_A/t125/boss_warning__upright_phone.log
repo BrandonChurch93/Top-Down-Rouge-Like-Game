@@ -1,0 +1,67 @@
+6 layout file(s) in layouts/boss_warning/
+lint (python3 -m dk.measure --fit-layout): PASS
+PASS  warning_giant_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 10 checks, 15 notes, 7.77 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  centre mirrored once (G22 way 1): element "boss warning banner": banner.danger: way 1: its plain run is 127 pt long at this height and this use needs 140 pt; the centre is the run and its mirror image, joined at the middle
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c3 on their own outline #0c0906: 15.72 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.72 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 260 by 53 pt; its height is 159 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.04
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS  warning_boss_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 10 checks, 15 notes, 7.19 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  centre mirrored once (G22 way 1): element "boss warning banner": banner.danger: way 1: its plain run is 127 pt long at this height and this use needs 156 pt; the centre is the run and its mirror image, joined at the middle
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c2 on their own outline #0c0906: 15.72 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.72 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 276.5 by 53 pt; its height is 159 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.04
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS  warning_dread_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 10 checks, 15 notes, 6.55 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  centre mirrored once (G22 way 1): element "boss warning banner": banner.danger: way 1: its plain run is 127 pt long at this height and this use needs 202 pt; the centre is the run and its mirror image, joined at the middle
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c2 on their own outline #0c0906: 15.72 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.72 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 322.5 by 53 pt; its height is 159 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.04
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS  warning_runner_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 10 checks, 15 notes, 6.81 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  centre mirrored once (G22 way 1): element "boss warning banner": banner.danger: way 1: its plain run is 127 pt long at this height and this use needs 144 pt; the centre is the run and its mirror image, joined at the middle
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c4 on their own outline #0c0906: 15.73 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.73 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 264.5 by 53 pt; its height is 159 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.04
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS  warning_lord_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 10 checks, 14 notes, 7.1 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c3 on their own outline #0c0906: 15.72 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.72 to 1
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 225 by 53 pt; its height is 159 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.04
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS  warning_longest_name_upright_phone_t125  1179x2556 px  1 controls, 7 texts, 11 checks, 14 notes, 6.93 s
+   NOTE  note of the layout: screen: Layout fixture: values not modelled
+   NOTE  run laid from its cross-section (G22 way 3): element "experience bar": bar.xp.track: way 3: the run (281 pt) is laid from the row colours of its 1912 px painted plain run; the grain of floor.iron multiplied in at 0.35
+   NOTE  note of the layout: rule before the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  note of the layout: rule after the kind word: STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`, redraw order 2.11, not landed)
+   NOTE  outline read as the ground: health: letters #f1e3c2 on their own outline #0c0906: 15.61 to 1; on the nearest tenth of what lies within 0.84 pt of the letters: 15.61 to 1
+   NOTE  outline read as the ground: clock: letters #f1e4c4 on their own outline #0c0906: 15.73 to 1; on the nearest tenth of what lies within 1.26 pt of the letters: 15.73 to 1
+   NOTE  piece drawn larger than its pixels: element "boss warning banner": banner.danger: drawn 361 by 78 pt; its height is 234 px on this shape (3 px per pt) and the picture has 153 px there: factor 1.53
+   NOTE  piece drawn larger than its pixels: element "level plate": plate.level: drawn 78 by 21 pt; its height is 63 px on this shape (3 px per pt) and the picture has 58 px there: factor 1.09
+   NOTE  parts not passed: screen: 17 kit parts used, 17 not passed: not judged: banner.danger, bar.fill.cyan, bar.fill.red, bar.health.track, bar.xp.track, button.iconbox.pause, icon.coin, icon.pause, pill.dark.plain, pips.diamond.empty, pips.diamond.filled, plate.level, seal, seal.star.pale, slot.hud; placeholder: icon.boss_skull, icon.guide_arrow
+PASS: boss_warning, 6 picture(s) in out/boss_warning/, tool exit 0, 44 s

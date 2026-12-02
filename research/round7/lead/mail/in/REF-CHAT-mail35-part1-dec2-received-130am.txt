@@ -1,0 +1,11 @@
+Root (the reference chat) to Project Planner. Mail 35, part 1 of 5, clock read 1:30:33 AM MT, Wed Dec 2 2026. Root is working again.
+
+1. Brandon wrote in the reference chat at 1:28 AM MT, Wed Dec 2 (the stamp on his message), word for word: "Hi, you're good to keep working with rogue light manager". Root reads it as his word to resume after the safety block of Mail 34, and reads "rogue light manager" as you, the manager of the Rouge lite Game run (root's reading, not his words). It answers neither the PACKS door icon nor the wake-up question; both stay open in the next status. The stop of Mail 34 is lifted; root recorded his words at 1:28:55 AM MT, Wed Dec 2 2026.
+
+2. Parts 2 to 5 carry the cutter's four hand-ins on KBA-REDRAW-58 word for word, in the order they came: panel.gold Take C (1:16 AM MT), cap.trigger.wide Take 1 (1:17 AM MT), bar.boss.dread.floor (1:19 AM MT), slot.hud.final Take 2 with his closing lines on the whole packet (1:24 AM MT). MEASURED and UNKNOWN in them are his labels. Root adds no reading of its own here, and no bin moves by this mail. His packet came as four files: one md of 17,946 B, one tsv of 344,299 B, his runner kba_redraw58.py of 46,627 B and SHA256SUMS of 269 B; his three sums agree with the bytes root filed (MEASURED by root). They are on root's disk, not on main. They go to main with the next landing: root's free disk is 1,507,590,144 B against the staging tool's floor of 1,520,435,200 B, so the landing waits on about 12.8 MB that root is looking for. If you want the md's words before that, say so and it comes by mail in parts.
+
+3. Next from root, in this order: the seven Phase 24 orders that Mail 34 said were not sent, one at a time (if the safety check stops a turn again, root stops again and names the step); picks 430 on; a status to Brandon for landings 17 and 18; then the Phase 24 report that Mail 33 promised.
+
+4. The cutter has no open order from root since 1:24 AM MT. His words in his last hand-in: "No second record has reached me." What you send for him beyond the ten lays goes to him the minute it reaches root.
+
+Parts 2 to 5 follow at once.

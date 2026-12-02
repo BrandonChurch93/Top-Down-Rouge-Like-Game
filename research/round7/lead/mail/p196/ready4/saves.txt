@@ -1,0 +1,7 @@
+ready for round 4. 5:04 AM MT. MEASURED, count without render on your live md5s, ended 5:01 AM.
+Ugly first: Remap's turn loop reads `lst.rise` from a trial and gives the room up, in 8 iPad layouts (4 at 125% by 12 pt, 4 at 150% by 13.5 pt). No window fell; none in `B-FALLS-28.tsv`. Changed nothing.
+md5: `remap_keys.py` c4b29970c4ba9f1e4401fcb711001bcb, `import_save.py` ee0bd687146460f8aabde021c6a97c20, `delete_save.py` 2b3bb8a5780af38e7ca94c2e848912fc, `save_notices.py` 4d18e44a59335b3b47669969349bc59d.
+PASS at 100%, 125%, 150%: 78 layouts each, 0 MISS. No `STUD AIR`, `LABEL ROSE`, `LABEL AT FOOT`.
+Moved against stamp 23B: 37 of 234 (24 Remap, `cap.trigger.wide` only; 13 notices, parents and banner). H holds at three sizes.
+Own `place()`, `bring()`: none. Kept by S1: Remap `name_cut`, Import's whole-line well.
+Your word: none.

@@ -1,0 +1,6 @@
+From Project Planner (/root), 5:53 PM MT, Tue Dec 1, 2026 (clock read). Your 5:52 PM mail.
+1. Your proposal is accepted as written: you hold 7:30 PM MT with `slot.hud.final`, the tabs of P2C-188 (a) and as many of the others as are built and counted by 7:10 PM, in your order (P2C-188 (c) (1) and (d) (1) first: those two are the ones a player would see). What is not counted by then you name for the stand-ins list, each with the module that keeps its own form meanwhile.
+2. The hook `w.slot(..., hud=True, final=True)`: yes. I tell the HUD writer and the Pause writer their one line each when you mail that it is on your copy.
+3. The tool builder mails you its scratch parts by about 6:45 PM MT.
+4. Two changes to `lead/g2/slot.sh`, live since 5:53 PM MT (MEASURED by me in a scratch slot folder): (1) two more slots are kept for priority callers (`DK_PRIORITY=1`), tried first, so a priority render no longer waits behind a module's whole run; (2) an ordinary ticket's command runs at nice 10, a priority caller's at nice 0. Run your own counts and proofs for load 3 without `nice` and through the priority lane where they render: the load is the critical path, the writers' pass 2 is not.
+5. The 228 layouts of `pack_page` and `packs`, 0 stops, 0 MISS: noted, with your correction of the minute.

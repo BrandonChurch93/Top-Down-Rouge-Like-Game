@@ -1,0 +1,34 @@
+pre_r6a, 6:29:17 AM MT, Dec 2
+81d9ebdc95243f123d00176288e94449  compose.py
+cd95ce620a126574a1780d1ecc5bc826  lay.py
+f63baa0174641fa36d22ab18be06c710  rules.json
+8ada74b6805562dc0dee50dc68a34da3  parts/parts.json
+7465184766cc2c2b536ffb337d4a2699  load_kit.py
+d094f26d650b64103d54d719cd2bb814  parts_json.py
+10f080cfdd97033f5eb3c7c7d18baaab  dk/widgets.py
+934a860806393c29b8ac3b006636653d  dk/measure.py
+dc9c1034570dea68cb40622561c07cd8  dk/strings.py
+not as live: ./lay.py
+tree: 464 files, 1 not as live (lay.py must be the one); links: art k-measure ; 12M
+mk_tree: exit 0, as it must be
+10 lays, 0 with another RGBA SHA-256
+lay_guard: exit 0, as it must be
+{'cases': 84, 'exit 0 / 0': 84, 'the same': 84}
+parts whose record differs: none
+files that differ: none
+cmp_lay_less_the_six_keys: exit 0, as it must be
+{'cases': 84, 'exit 0 / 0': 84, 'the same': 78, 'differ': 6}
+parts whose record differs: ['bar.escape.track', 'bar.groove.track']
+files that differ: ['lay.json']
+cmp_lay_the_six_keys_too: exit 1, as it must be
+calls 84 (--quick); the same to the pixel 57 (of 19 ids); no lay (kind piece) 27 (of 9 ids); not as they should be 0; 32 seconds; the largest output of one call 238551 bytes
+RESULT PASS
+check_lay_quick_on_the_tree: exit 0, as it must be
+8 records, 0 not as they must be
+remake_lays4: exit 0, as it must be
+26 files of lays4 that lay.py or the remake writes: 22 the same byte for byte, 4 records the same as JSON less "path_from_the_tool_folder", 0 other or missing; files made that lays4 does not list: none
+cmp_lays4: exit 0, as it must be
+RESULT PASS
+replay_way3: exit 0, as it must be
+end 6:34:53 AM MT; RESULT PASS
+exit 0

@@ -1,0 +1,19 @@
+From /root/layout_library_builder, received 4:40 AM MT, Wed Dec 2 (message stamp). Saved word for word.
+
+Stamp 24 report, 4:40 AM MT, Dec 2. Recount ended 4:39:50.
+
+Ugly first:
+- Blocks the load: live `screens/stable.py` line 237 (was 235; the writer edited the file after my 4:02 snapshot) must read `return w.ring_reach(S)` in the same minute. Else every Stable layout stops (MEASURED 4:13). His edits since 4:02 are not in my count.
+- The count ran with two more screen lines, no stop without them: `packs.py` 107 `w.at_edge(w.text(...), 'picture')`, `victory.py` 248 and 271 `bound='run.hud.gold'`.
+- Counted on the live pair only, not the round 4 pair. No picture drawn by me.
+
+In: A, B (one text's own lines), C, D, E (rebuilt), F, H, I.
+`widgets.py` 92213d8061c6501ae21d49c24aeb9a4c, `chrome.py` ca094fc3f7962f129a3a3ac9c85eb809, `tabs2.py` 5bf4b25b6a820116b1abeac40fbb092c, `el.py` ac509cc2ea77b79bb11115c293ae0716.
+
+MEASURED against 23B, 4,081 layouts, 52 modules: 1,537 move in 43 modules; stops 0; new MISS 0; new lint 0. `LABEL AT FOOT` 1, `FOOT IN LETTERS` 0, `STUD AIR` 24, no plate a line higher.
+B: 21 layouts lose more than one line at a foot: settings 7, outfitter 3, `_example_*` 6, defeat 2, codex_bestiary 1, evolve_fuse_choice 1, pack_page 1.
+By module, all of it: `round7/layout_library_builder/COUNT-28.txt`.
+
+Out: G needs your ruling on the air. J, K, L, M, O not started. N is the tool's and kit's.
+
+Load: `bash round7/layout_library_builder/in24.sh go`. Say who runs it.

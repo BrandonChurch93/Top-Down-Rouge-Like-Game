@@ -1,0 +1,194 @@
+[
+ {
+  "id": "ST-001",
+  "ruling": "S1",
+  "file": "PLAN.md",
+  "old": "Proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered. He has not confirmed it. Treat it as the working path until he does:",
+  "new": "The store release is stage 2 of this plan, after the showcase (LR513, S1). HIS, Dec 1, 2026, about 10:16 AM MT: \"Make sure we include the App Store plan as well. Essentially once the showcase is finished and the video is recorded we're going to pivot and to actually uploading this to the App Store both Google and Apple prefer preferably so we need to know that whole process and it be part of the plan\". Stage 2 is written whole in `game-plan/STORES.md`: the road in order, the costs, the waits, what can stop the release and what is UNKNOWN.\n\nThe route below was proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered, and is kept by LR513 as a PROPOSAL he can turn, with a measurement on real phones before it is relied on (`game-plan/STORES.md` section 5):",
+  "note": "The two lines left the store release open (P2C-142 a); his words of Dec 1 settle it and the new file is named."
+ },
+ {
+  "id": "ST-002",
+  "ruling": "S5",
+  "file": "PLAN.md",
+  "old": "- Move to Unity through Claude Code only if tests on real phones show the wrapped game cannot hold up. Phone performance is UNKNOWN until then.",
+  "new": "- Phone performance is UNKNOWN until the measurement on real phones is done, early in the showcase build (`game-plan/STORES.md` section 5). If it fails, the answers come in this order: lower the phone's effects and crowd by the measured speed of the device; raise the lowest phones the stores offer the game to; a port to a game engine. The port is a new project in cost and time and is Brandon's decision, with the measurement in hand (LR513, S5).\n- The showcase build already carries the store seams, so that the store build changes nothing inside the game: one doorway for saving that waits for an answer, one doorway for the phone, `extra_try_used` in the run save, one rise routine that takes its source, a lost graphics context that is noticed and survived, and the ledgers of picture memory and of rights. The whole checklist, with how each line is proved, is `game-plan/STORES.md` section 4 (LR513, S6).",
+  "note": "The engine port becomes the last of three answers and his decision; the seams the showcase build must carry are named with a pointer to the checklist."
+ },
+ {
+  "id": "ST-003",
+  "ruling": "S1",
+  "file": "PLAN.md",
+  "old": "Whether the store release belongs to this project or to a later one is open.",
+  "new": "The store release belongs to this project as its stage 2 (LR513, S1; his words of Dec 1, 2026 above). What is still open is his alone and is listed in `game-plan/STORES.md` section 15: his own name or a registered company, the question to his employer, the sound account, a trademark, a Mac, his phones and the Slack channel.",
+  "note": "The open question is answered by his words of Dec 1, 2026."
+ },
+ {
+  "id": "ST-004",
+  "ruling": "S1",
+  "file": "game-plan/README.md",
+  "old": "what is cut, whether the store release is in this project, and the scope of the first build.",
+  "new": "what is cut, and the scope of the first build. The store release is in this project as its stage 2 (LR513; `STORES.md`).",
+  "note": "The store release leaves the list of open decisions."
+ },
+ {
+  "id": "ST-005",
+  "ruling": "S1",
+  "file": "game-plan/README.md",
+  "old": "| `GAME-PLAN-settings.md` | Every player setting with its default, Reduce Motion, the danger-mark colours, keys and buttons |",
+  "new": "| `GAME-PLAN-settings.md` | Every player setting with its default, Reduce Motion, the danger-mark colours, keys and buttons |\n| `STORES.md` | Stage 2: the road to the App Store and Google Play, what the showcase build must already do for it, the accounts, rights, listings, releases, the extra try by an ad in version 1.1, saves on a phone, and what only Brandon can do or answer (LR513) |",
+  "note": "The new file is listed in the README's table of files."
+ },
+ {
+  "id": "ST-006",
+  "ruling": "S7",
+  "file": "game-plan/README.md",
+  "old": "There are no ads, energy, daily rewards or second currency.",
+  "new": "There are no ads, energy, daily rewards or second currency. This holds for the showcase and for store version 1.0. Store version 1.1 adds one thing, an extra try by an ad that the player chooses at death (`STORES.md` section 11, LR513).",
+  "note": "The no-ads line is true for the showcase and 1.0; a pointer names where 1.1 differs."
+ },
+ {
+  "id": "ST-007",
+  "ruling": "S7",
+  "file": "game-plan/SPINE.md",
+  "old": "No ads, energy, daily rewards, mail, events or second currency.",
+  "new": "No ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; what stage 2 adds later, an extra try by an ad chosen at death and, later still, packs, is in `STORES.md` sections 11 and 13 (LR513).",
+  "note": "Pointer where the store behaviour differs."
+ },
+ {
+  "id": "ST-008",
+  "ruling": "S7",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "Gold is the only currency. There are no ads, energy, daily rewards, mail, events or second currency.",
+  "new": "Gold is the only currency. There are no ads, energy, daily rewards, mail, events or second currency. This holds for the showcase and for store version 1.0; the store behaviour after that is in `STORES.md` sections 11 and 13 (LR513).",
+  "note": "Pointer where the store behaviour differs."
+ },
+ {
+  "id": "ST-009",
+  "ruling": "S7",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "No ads, energy, daily rewards, mail, events or second currency (D41).",
+  "new": "No ads, energy, daily rewards, mail, events or second currency (D41). For the stores, see `STORES.md` sections 11 and 13 (LR513).",
+  "note": "Pointer where the store behaviour differs."
+ },
+ {
+  "id": "ST-010",
+  "ruling": "S6",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "- Without a revive, or on Fall: a short death moment (the knight falls, the mount rears), then the defeat screen.",
+  "new": "- Without a revive, or on Fall: a short death moment (the knight falls, the mount rears), then the defeat screen.\n- For the build: the knight is raised by one routine that takes its source (in the showcase the only source is the Revive charge), and the run save carries `extra_try_used`, which stays false in the showcase. The showcase's prompt and its words do not change. A second way to rise exists only in the store build from version 1.1 (`STORES.md` section 11, LR513 S6 and S9).",
+  "note": "The seam for the extra try: one rise routine and the save field, with no change to the showcase's screen."
+ },
+ {
+  "id": "ST-011",
+  "ruling": "S7",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "close to VS's after-run offer, with none at all.",
+  "new": "close to VS's after-run offer, with none at all. Read with LR513: this stands for the showcase and for store version 1.0; from store version 1.1 one ad a run may be chosen at death for an extra try, and there is still no ad for gold (`STORES.md` section 11).",
+  "note": "D41 takes a note on the store build."
+ },
+ {
+  "id": "ST-012",
+  "ruling": "S17",
+  "file": "game-plan/GAME-PLAN-systems.md",
+  "old": "- Phone and tablet app: saved on the device. Browser: saved in the browser, with an export code. The two are never merged on their own (exact rules H1).",
+  "new": "- Phone and tablet app: saved on the device. Browser: saved in the browser, with an export code. The two are never merged on their own (exact rules H1). Where the app's save lives so that the phone's own backup carries it to a new phone is in `STORES.md` section 12 (LR513 S17).",
+  "note": "Pointer for the app's save."
+ },
+ {
+  "id": "ST-013",
+  "ruling": "S6",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "Fall or another lethal hit without a charge leads to Defeat.",
+  "new": "Fall or another lethal hit without a charge leads to Defeat. The rise is one routine that takes its source; in the showcase the only source is the Revive charge (LR513 S6; the store build's second source is in `STORES.md` section 11).",
+  "note": "One rise routine that takes its source."
+ },
+ {
+  "id": "ST-014",
+  "ruling": "S9",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "run stats, charges, banishes,",
+  "new": "run stats, charges, `extra_try_used` (false when the Ride starts and never set in the showcase; LR513 S9), banishes,",
+  "note": "The run save carries extra_try_used from day one."
+ },
+ {
+  "id": "ST-015",
+  "ruling": "S6",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "Never combine browser and app saves automatically.",
+  "new": "Never combine browser and app saves automatically. All saving goes through one doorway that waits for an answer, so that the store build can put the phone's own storage behind it without a change to the game (LR513 S6; `STORES.md` sections 4 and 12).",
+  "note": "The save doorway that waits for an answer."
+ },
+ {
+  "id": "ST-016",
+  "ruling": "S18",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "| Title | None | Stays on Title; no fake browser Quit |",
+  "new": "| Title | None | Stays on Title; no fake browser Quit. Store build on Android only: Back on Title hands to the system (`STORES.md` section 16, LR513 S18) |",
+  "note": "Pointer where Android's Back differs in the store build."
+ },
+ {
+  "id": "ST-017",
+  "ruling": "S6",
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "old": "require Resume or return to the still-frozen decision with a fresh press.",
+  "new": "require Resume or return to the still-frozen decision with a fresh press. A lost graphics context is handled the same way: it is noticed, the game pauses, the pictures load again and the run goes on from the pause (LR513 S6; `STORES.md` section 4).",
+  "note": "The lost graphics context is noticed and survived."
+ },
+ {
+  "id": "ST-018",
+  "ruling": "S23",
+  "file": "game-plan/SCREENS-run.md",
+  "old": "- Phone held sideways (`2556x1179`): compact side modal with buttons side by side.",
+  "new": "- Phone held sideways (`2556x1179`): compact side modal with buttons side by side.\n\nStore build (LR513): this screen is unchanged in the showcase and in store version 1.0. From store version 1.1 the prompt can carry a second way to rise, by an ad the player chooses; its states, order and words are in `STORES.md` sections 11 and 16, and they are painted and shown to Brandon before they are built.",
+  "note": "Pointer at the end of Screen 23; the showcase's screen does not change."
+ },
+ {
+  "id": "ST-019",
+  "ruling": "S6",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "The run waits until you press a button.` | PROPOSAL (exact rules I5) | 307/11/3 | |",
+  "new": "The run waits until you press a button.` | PROPOSAL (exact rules I5) | 307/11/3 | Showcase wording. The wording for touch and for an app is kept in `STORES.md` section 16 (LR513 S6) |",
+  "note": "Pointer to the app wording; the showcase string does not change."
+ },
+ {
+  "id": "ST-020",
+  "ruling": "S22",
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "old": "### Save and About rows in Settings (5 action rows)\n",
+  "new": "### Save and About rows in Settings (5 action rows)\n\nStore build (LR513 S22): the rows the store build adds after Credits, and the app wording of the Save status row, are in `STORES.md` section 16. The showcase has the five rows below.\n",
+  "note": "Pointer for the store-only Settings rows."
+ },
+ {
+  "id": "ST-021",
+  "ruling": "S13",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "Buying the permanent Revive does not count as use.",
+  "new": "Buying the permanent Revive does not count as use. In the store build from version 1.1, a rise by an ad counts as a use (LR513 S13; `STORES.md` section 11).",
+  "note": "The Unbroken Oath and the extra try."
+ },
+ {
+  "id": "ST-022",
+  "ruling": "S13",
+  "file": "game-plan/BALANCE.md",
+  "old": "Never used up, never bought again. |",
+  "new": "Never used up, never bought again. The store build's extra try by an ad (`STORES.md` section 11) is left out of every number in this file: the game is balanced as if it did not exist (LR513 S13). |",
+  "note": "Balance ignores the extra try."
+ },
+ {
+  "id": "ST-023",
+  "ruling": "S23",
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "The game has no real money, so there is nothing to tell apart;",
+  "new": "The game has no real money, so there is nothing to tell apart (note of LR513 and P2C-142: nothing in store versions 1.0 and 1.1 takes real money, so `BUY` speaks of gold only);",
+  "note": "LR5 takes a note that says this and no more (P2C-142 g)."
+ },
+ {
+  "id": "ST-024",
+  "ruling": "S23",
+  "file": "game-plan/LEAD-RULINGS.md",
+  "old": "There is no real money in the game, so nothing is lost by it.",
+  "new": "There is no real money in the game, so nothing is lost by it. (Note of LR513 and P2C-142: nothing in store versions 1.0 and 1.1 takes real money, so Refund speaks of gold only.)",
+  "note": "LR61 takes a note that says this and no more (P2C-142 g)."
+ }
+]

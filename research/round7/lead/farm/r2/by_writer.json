@@ -1,0 +1,398 @@
+{
+ "hud": [
+  {
+   "module": "hud",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "level_up": [
+  {
+   "module": "level_up",
+   "letter": "C",
+   "drawn": 12,
+   "held": [
+    "hand_standard_computer_t150.webp",
+    "hand_standard_upright_phone.webp"
+   ],
+   "lines": []
+  },
+  {
+   "module": "banish_confirm",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "chest": [
+  {
+   "module": "chest",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "evolve": [
+  {
+   "module": "evolve_fuse_choice",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "evolution",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "fusion",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "boss": [
+  {
+   "module": "boss_bar",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "boss_warning",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "lessons": [
+  {
+   "module": "found_banner",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "teach_captions",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "land_rules",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "pause": [
+  {
+   "module": "pause",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "leave_prompt",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "end_run_confirm",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "restart_confirm",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "controller_lost",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "results": [
+  {
+   "module": "victory",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "defeat",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "revive_prompt",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "post_revive",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "title": [
+  {
+   "module": "title",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "main_menu",
+   "letter": "B",
+   "drawn": 0,
+   "held": [
+    "packs_saved_computer.webp",
+    "packs_saved_computer_t150.webp",
+    "packs_saved_ipad.webp",
+    "packs_saved_ipad_t150.webp"
+   ],
+   "lines": []
+  },
+  {
+   "module": "resume_panel",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "abandon_confirm",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "world_map": [
+  {
+   "module": "world_map",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "land_view": [
+  {
+   "module": "land_view",
+   "letter": "C",
+   "drawn": 1,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "loadout": [
+  {
+   "module": "loadout",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "outfitter",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "stable": [
+  {
+   "module": "stable",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "mount_won",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "upgrades": [
+  {
+   "module": "upgrades",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "refund_confirm",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "store": [
+  {
+   "module": "store",
+   "letter": "D",
+   "drawn": 2,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "buy_confirm",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "codex": [
+  {
+   "module": "codex_achievements",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "codex_armoury",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "codex_bestiary",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "settings": [
+  {
+   "module": "settings",
+   "letter": "A",
+   "drawn": 8,
+   "held": [
+    "packs_from_pause_reason_sideways_phone_t150.webp",
+    "packs_restore_answer_upright_phone_t150.webp"
+   ],
+   "lines": []
+  }
+ ],
+ "saves": [
+  {
+   "module": "delete_save",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "import_save",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "save_notices",
+   "letter": "C",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "remap_keys",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "ending": [
+  {
+   "module": "campaign_ending",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "credits",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "app_icon",
+   "letter": "D",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "packs": [
+  {
+   "module": "packs",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  },
+  {
+   "module": "pack_page",
+   "letter": "A",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ],
+ "library": [
+  {
+   "module": "kit_swatch",
+   "letter": "B",
+   "drawn": 0,
+   "held": [],
+   "lines": []
+  }
+ ]
+}

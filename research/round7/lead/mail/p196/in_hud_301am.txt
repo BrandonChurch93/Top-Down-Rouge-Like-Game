@@ -1,0 +1,11 @@
+From /root/hud_layout_writer, received Wed Dec 2, 2026, 3:01 AM MST, priority high (word for word)
+
+HUD writer, 3:01 AM MT, Dec 2. Copy of my line to the Boss writer, and what else moves.
+
+DONE, MEASURED 2:59 AM MT: slot gaps whole. Sideways phone 2 pt between slots, 4 between rows; iPad 4 and 6. Every slot stands on whole points on four shapes. Count without render: 58 PASS, 0 MISS at each size. `dk/hud.py` 07dd23a6a263f718ff87218ea592490c.
+
+To the Boss writer: `boss_zone` and `warning` begin at x 245, 362 wide on the sideways phone (247.5, 357 before); x 302, 420 wide on the iPad (299.5, 425). No box of the boss's block moves in my layouts.
+
+UGLY, for other writers, on these two shapes only: `slots` is 2.5 pt narrower (sideways) and wider (iPad) and 0.5 higher; `caption` moves with the zone; `field` begins 0.5 lower. By grep these read them: `chest`, `evolve_fuse_choice`, `found_banner`, `teach_captions`, `restart_confirm`, `revive_prompt`, `land_rules`. Told in `dk/HUD-STATE.md`; I mail the Lessons, Chest and Evolve writers one line each.
+
+NOT MINE: the five rank marks in a slot (the library's `w.slot`) lie on half points; drawn pitches 5, 5, 4, 5 pt on the sideways phone and 8, 8, 7, 8 on the iPad (reckoned). Sent to the library builder.

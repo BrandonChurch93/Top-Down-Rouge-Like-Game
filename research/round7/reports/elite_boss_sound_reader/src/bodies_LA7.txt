@@ -1,0 +1,99 @@
+@LA7:59
+T:B1|-|A big mossy creature snorts, a damp breathy blast through a wide nose, low and short.|0.6
+T:B1|-|Heavy knuckles thump soft earth twice, two dull padded thuds a beat apart.|0.7
+T:B2|-|A sheet of moss torn up from the ground, a slow wet fibrous rip with soil falling.|0.9
+P:B1|-|A heavy creature gallops on knuckles and feet over turf, fast thudding four-beat with tearing grass.|1.0
+T:Standing Stone|-|A standing stone planted upright in turf, a deep blunt thud with a short earthy settle.|0.8
+T:Standing Stone|-|A spiral carved in stone catches light, a soft high ringing shimmer like a struck pebble on crystal, brief.|0.6
+I:B2|-|Two great fists slam turf, a doubled heavy thud with roots cracking under the soil.|1.2
+I:B3|-|A tantrum of fists pounding the ground, four fast heavy thuds growing harder, with a low shake.|1.4
+O:opening|-|A strained grunt as a creature hauls at a stuck weight, low and breathy, twice.|1.2
+D:death|-|A mossy giant crumbles into leaf mould and stones, a soft earthy collapse with pebbles rolling.|2.0
+X:B4|-|Two stones on a chain whirl round, a heavy low whoosh in circles with links ringing.|1.1
+@LA7:87
+T:M1|-|A slender bowstring creaks back, a thin tight creak of silk cord and light wood, held.|0.9
+T:M1|-|A small cold flame catches on an arrow tip, a soft breathy puff with a faint glassy ring.|0.5
+P:M1|-|A light bow releases, a soft clean thrum and a thin flutter of shafts.|0.5
+P:M2|-|A lure bolt drifts through air humming, a soft wavering low hum that follows a curve, made to loop.|1.5
+T:Follow Her Through|-|A vine arch grows up out of the ground, a quick creaking stretch of green wood with leaves unfolding.|1.0
+P:Follow Her Through|-|A light step through an arch of leaves, a brush of foliage and a soft footfall.|0.4
+S:Follow Her Through|-|A vine arch wilts, a soft drooping rustle of leaves drying and curling, sinking.|1.0
+T:M3|caltrop|Thorns scattered on the ground, a light dry prickly patter on leaves.|0.7
+S:Follow Her Through|-|A startled gasp behind a porcelain mask, one short sharp breath in, muffled.|0.4
+O:opening|-|A porcelain mask slips and clinks, a small bright ceramic tap against a brooch.|0.4
+D:death|-|A robed figure falls away into moths and silk, a soft flutter of many small wings fading upward.|1.8
+X:M4|-|Two bowstrings release a hair apart, a doubled soft thrum with a wide flutter of shafts.|0.6
+@LA7:115
+T:Bo1|-|A mushroom cap plucked from a stem, a soft wet snap and a little squeak of flesh.|0.4
+T:Bo1|-|A puff of breath blown across an open palm, a short soft gust; breath only, not a voiced sound.|0.5
+P:Bo1|-|A small cap spins through the air, a thin fluting whistle that falls in pitch, ending before impact.|0.8
+I:Bo1|-|A mushroom cap bursts in a puff, a soft hollow pop with a breath of fine dust, no bang.|0.7
+T:Trample the Buds|-|A bud creaks as it swells out of the ground, a slow tightening squeak of green flesh, rising.|1.0
+S:Trample the Buds|-|A swelling bud crushed underfoot, a soft squashy burst with a small puff of dust.|0.5
+P:Bo2|-|A round puffball rolls over turf, a soft padded rumble with a faint papery rustle, made to loop.|2.0
+T:Bo3|-|A wide skirt of gills rustles in a curtsey, a slow papery sweep of soft folds.|0.9
+O:opening|-|A tall fungus wilts with a sigh, a long soft breathy sag, sinking in pitch.|1.5
+S:own blast|-|A small dry sneeze in a cloud of spores, quick and high, with a puff of dust.|0.5
+D:death|-|A tall mushroom body collapses, the cap folding with a soft wet slump and a last puff of dust.|2.0
+X:Bo4|-|A great mushroom cap splits along glowing cracks, a slow fibrous tearing with a low rising hum of pressure.|1.4
+X:Bo4|-|A great cap bursts, a deep soft boom of air with a wide breath of dust rolling out.|1.8
+@LA7:143
+M:fly|-|Giant moth wings beating, a low furry fluttering drone, soft and steady, made to loop.|2.5
+T:S1|-|A moth's drone rises as it climbs away, the flutter thinning upward to nothing.|1.2
+P:S1|-|A giant moth dives past, a broad soft whoosh of dusty wings, passing and gone.|1.0
+T:S2|-|Dust gathered into a ball, a soft inward rush of fine powder, tightening and rising.|1.0
+I:S2|-|A ball of dust bursts on the ground, a soft thick puff with a dry patter of grains.|0.7
+L:Lost in the Dust|-|A cloud of wing dust hangs in air, a very soft dry hush, made to loop.|3.0
+T:S3|-|A giant moth squeaks, a thin high rasping chirp, twice, dry and close.|0.6
+S:Lost in the Dust|-|A moth searching blind clicks its feelers, slow dry ticks at an uneven pace.|1.2
+O:Lost in the Dust|-|Great wings fan dust away, three slow soft beats of air with powder drifting.|1.5
+D:death|-|A giant moth falls apart, a soft flutter of wings turning to dust, thinning to silence.|1.8
+X:S4|-|Two painted eyes on a wing blink open, a soft wet double click with a faint papery flick.|0.5
+@LA7:171
+H:W1|-|A thin fluting call on a small curled horn, three short notes, reedy and hollow.|1.2
+T:W2|-|One long note on a small curled horn, reedy and wavering, rising slightly, then cut.|1.4
+M:walk|-|Tall wooden stilts stepping on turf, slow hollow knocks with a creak at each step.|0.6
+T:W1|-|A silk standard cracks like a whip in still air, one sharp snap of cloth.|0.4
+H:W1|-|A ring of toadstools pops up out of turf, a quick run of small soft pops round a circle.|0.9
+I:W3|-|A long pole sweeps low, a thin fast whoosh ending in a wooden knock.|0.5
+S:Between the Stilts|-|A tall figure on stilts topples, a long wooden clatter of poles and a soft heavy fall with cloth.|1.6
+O:Between the Stilts|-|Stilts creak as a tall figure climbs upright again, slow strained wood, rising.|1.4
+D:death|-|A hollow figure on stilts falls and comes apart, light wood clattering and empty cloth settling.|2.0
+X:W4|-|Six soft pulses like a slow drum heard through earth, low and round, even, each with a faint flutter of silk.|1.8
+@LA7:202
+T:R2|-|A small goblin cackles, a quick dry mocking chuckle, high and rough.|0.6
+T:R3|-|A water horse whinnies, a horse's cry with a wet bubbling edge, rising then falling.|0.9
+M:run|-|A horse running with splashing steps as if through shallow water, quick wet hoofbeats, made to loop.|2.0
+I:R1|caltrop|Spiked burrs scattered on turf, a dry light rattle that settles fast.|0.7
+T:R2|-|A long pin drawn from a hat band, a thin short slide of metal on cloth.|0.3
+P:R2|-|A pin flicked from the fingers, a tiny sharp whip of air with a faint high ring.|0.3
+P:R3|-|A water horse charges a short lane, fast splashing hoofbeats building to a rush and stopping.|0.8
+C:spill|coin_spill|A spray of coins spills from a coffer onto turf, a bright scatter that rolls and settles.|1.0
+T:Pin the Shadow|-|A shadow stretches long over the ground, a soft low sliding hush like cloth dragged over grass, with a faint creak.|0.9
+S:Pin the Shadow|-|A shadow pinned in place, a sharp dull thock like a peg driven into turf, with a strangled yelp.|0.8
+O:Pin the Shadow|-|A silver coffer lid clacks shut and open, two small hard metallic taps.|0.5
+C:escape|gate_unbar|A heavy wooden bar lifted from a gate, a scrape, a clunk and the creak of the gate swinging open.|1.2
+C:escape|-|A horse plunges away with a great splash, hoofbeats fading in water and distance.|1.5
+D:death|-|A goblin rider tumbles off with a squawk as his horse dissolves into a rush of falling water.|2.0
+X:R4|-|A silver coffer swings on a sagging chain, links ringing and a hollow metal box whooshing past.|0.9
+@LA7:215
+T:G1|-|A big goblin cackles, a loud rough gloating laugh, lower and slower than a small one.|1.0
+T:rest|-|A sickle drawn along a whetstone, a slow bright scraping ring, twice.|0.8
+T:G1|-|Small bells on a belt rattle as a body shakes, a dull uneven jingle of crude bells.|0.7
+I:Hook|-|A sickle hooks in a short arc, a thin fast whoosh ending in a bite.|0.4
+I:G1|-|Many goblins cackling in answer from far off, a thin ragged chorus beyond the wall, distant and short.|1.2
+D:death|-|A big goblin falls, a wheezing last laugh, a sickle dropping in grass and bells going still.|1.8
+@LA7:229
+T:G2|-|A large shadowy hound growls, a soft hollow rumble that seems to come from two places.|0.9
+T:G2|pant3|Three panting breaths of a large hound, soft and airy, each shorter than the last.|1.0
+P:G2|-|A hound bounds forward, a quick muffled push off turf and a rush of air.|0.4
+I:G2|-|A hound lands on turf, a soft four-footed thud with a brush of grass.|0.4
+S:glamour|-|A thread of glamour fades off a body, a faint dry fraying sound thinning to nothing.|0.8
+D:death|-|A shadowy hound comes apart, a failing whine fading into a soft rush of dry leaves.|1.8
+@LA7:242
+T:rest|-|Bark armour creaks as a tall knight shifts, slow tight groans of wood, close.|0.8
+I:Shield Shove|-|A slab shield thuds forward, a flat heavy knock of thick wood on a body.|0.5
+I:Hook|-|A glaive swings in an arc, a long clean whoosh with a small rattle of thorns.|0.5
+I:G4|-|A slab shield slammed into the ground, a deep wooden boom and a short low quake.|1.2
+M:walk|-|Vines rustle over armour as a figure walks, a soft dry leafy brush at each step.|0.5
+D:death|-|A knight of thorn and bark falls, wood splitting and vines slackening with a long dry rustle.|2.0

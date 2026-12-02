@@ -1,0 +1,2 @@
+game-plan/SCREENS-menus.md: 32 edits applied, lines 626 -> 715
+game-plan/GAME-PLAN-settings.md: 26 edits applied, lines 305 -> 305

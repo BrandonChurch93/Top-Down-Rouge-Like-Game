@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LR507-01",
+  "ruling": "LR507 (1), the pointer line of CLOSE-TASK A3 kind 1",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "## Codex and Achievements\n",
+  "new": "## Codex and Achievements\n\nRead with LR507 of Dec 1, 2026: this screen was composed on the four shapes at the three Text sizes after this section was written. Where each part stands, its size, its order and what changes at 125% and 150% Text size are those of the composed layouts in `research/round7/compose/layouts/codex_armoury/`, `research/round7/compose/layouts/codex_bestiary/` and `research/round7/compose/layouts/codex_achievements/`, with the rules in words in `research/round7/compose/look/codex_armoury/RULES.md`, `research/round7/compose/look/codex_bestiary/RULES.md` and `research/round7/compose/look/codex_achievements/RULES.md`. Where this section differs from them in placement, size or order, the composed layouts hold. What this section says the screen holds and does stands, except where LR507 says otherwise.\n",
+  "note": "The file has no `## Screen` heading for the Codex; `## Codex and Achievements` (line 204 of v0) is the section that covers the three screens, so the line stands under it and names the three folders."
+ },
+ {
+  "id": "LR507-02",
+  "ruling": "SHARED N9; Part 2, menus_c.md, codex_bestiary Q2 (LR507 (2))",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Header shows `menu.codex.bestiary_count` toward 176;",
+  "new": "`menu.codex.bestiary_count` toward 176 stands on a pill on the top rail of the content panel, at its right, not in the header (LR507);",
+  "note": "Line 504 of v0, the Bestiary row of `### Layouts by device`: which place the count stands in. The key and the 176 are kept. The same cell's later words `the met count and the land jump row stay with the grid` (LR448) are not touched."
+ },
+ {
+  "id": "LR507-03",
+  "ruling": "P2C-135 (a); P2C-140 (e) (LR507 (2))",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "the Codex's three tabs (`ARMOURY`, `BESTIARY`, `ACHIEVEMENTS`) stand in one row at 13 pt by (c), 103.3, 100.2 and 141.6 pt wide;",
+  "new": "the Codex's three tabs stand on two rows at 18 pt, `ARMOURY` and `BESTIARY` side by side, each 176.5 pt wide, and `ACHIEVEMENTS` across the row under them, 361 pt wide (LR507);",
+  "note": "Line 501 of v0, the Store row of `### Layouts by device`, upright phone cell: the one place where this file states the Codex's tab row in so many words. The widths are MEASURED by the Codex layout writer in the built layouts, Dec 1, 2026, 2:04 PM MT. The sentences before it in the cell (the 16 pt, the rivets, the ways (a) to (d)) are not mine and are not touched."
+ }
+]
