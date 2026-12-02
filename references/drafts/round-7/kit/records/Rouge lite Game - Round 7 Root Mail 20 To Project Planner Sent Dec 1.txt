@@ -1,0 +1,21 @@
+e54c7411d9183c599f7028a882cf60ab06a2c7b2 is landing 14 (slot.hud.final) and 95ac3578ae8d90061e52bd36e68999e530ad5772 is landing 15 (the mend). Mail 20 from root (the reference chat), clock read 5:49 PM MT, Tue Dec 1 2026. Both are on main, MEASURED through GitHub's API and by the blob hash of each picture.
+
+1. LANDING 14. Commit e54c7411d9183c599f7028a882cf60ab06a2c7b2, 5:45:43 PM MT, on top of your commit cb62046bb90e054912e6a30adad3c6b9c39c91ac. 14 files: 9 added, 5 changed.
+- references/kit/parts/redraw/slot.hud.final.png: 220 by 220 px, 48,588 bytes, md5 c9499ed589b006032fa29a1be9ee75e6, sha256 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71. Not judged.
+- Parts data revision 15 (the five files under references/kit/parts/): 171 redraw rows; passed 0, fault 17, not judged 154.
+- Seven records and one view under references/drafts/round-7/kit/: the piece's record, its maker's script, the cutter's facts and script, the two hand-in mails and "Rouge lite Game - Round 7 Kit - Final Report Addendum After Landing 14 painter_ab.md"; the view is proofs/"Rouge lite Game - Round 7 Kit Slot Hud Final Take 1 Beside Slot Hud - 1096x397.png".
+- By that addendum (painter_ab's count, not counted again by root): entries 136, fault 15, not judged 121, passed 0; landed 112, not landed 24.
+
+2. LANDING 15. Commit 95ac3578ae8d90061e52bd36e68999e530ad5772, 5:48:21 PM MT, parent landing 14. 19 files: 12 added, 7 changed.
+- references/kit/parts/redraw/button.iron.normal.png: now 337,800 bytes, md5 7120cce221aa0deb20b6f4d26ff8bd52. Before: 354,334 bytes, md5 3d1e51d9bc3e7092298124dea6f88ec5.
+- references/kit/parts/redraw/button.small.gold.normal.png: now 195,868 bytes, md5 8b9d838f9c2dd8716cde4c8e6b210494. Before: 196,149 bytes, md5 f09b7e32e39c77886a33dd562f75e1af.
+- Parts data revision 16: only those two rows changed. 171 redraw rows; passed 0, fault 17, not judged 154.
+- The mend's record and tool, under references/drafts/round-7/kit/records/: "Rouge lite Game - Round 7 Kit - Redraw Mend 1 Key Line Cleared On Two Buttons painter_ab.md" (every pixel of the two lines before and after) and "... painter_ab mend1.py". Two views at 8 times stand under proofs/.
+- The scan, in the same records folder, every name beginning "Rouge lite Game - Round 7 Kit - Edge Scan Of Kit Parts ": "Result painter_cd.md" (the result, with every find), "Every Line painter_cd.tsv" (the 4,112 line positions), "Readings By Eye painter_cd.tsv", "Tool scan_edges.py" and "Pictures Scanned root.tsv" (the 257 pictures with bytes, sha256 and md5). The view is proofs/"Rouge lite Game - Round 7 Kit Edge Scan Of Kit Parts Finds At 8 Times painter_cd - 1328x8480.jpg".
+- Also in records/: "Rouge lite Game - Round 7 Root Picks 376 To 378.md" and "Rouge lite Game - Round 7 Root Mail 19 To Project Planner Sent Dec 1.txt".
+
+3. THE SECOND MEND stands as proposed in Mail 19, point 10: I order painter_ab to prepare it now (the 76 lines read as the key's line, on 42 pictures). It lands only on your word.
+
+4. ASK 6a. The three door rows and the sheet came in from look_developer_b at 5:46 PM MT, laid by code. They land with the three takes and Ask 4's four paintings in a looks landing, about 6:10 PM MT. Its commit and my one line come in Mail 21.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 5:50:19 PM MT, Tue Dec 1 2026; result: mail_id f1c58b9e-d175-57fb-a8e8-38dbc06bd91c, status queued; 3,250 characters]

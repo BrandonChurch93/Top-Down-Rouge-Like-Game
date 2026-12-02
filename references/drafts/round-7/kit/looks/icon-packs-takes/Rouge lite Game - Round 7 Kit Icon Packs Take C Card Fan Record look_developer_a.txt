@@ -1,0 +1,37 @@
+ICON-PACKS Take C, card fan. look_developer_a, LDA-REDRAW-25 (Ask 6a). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit Icon Packs Take C Card Fan Raw - 1254x1254.png
+  sha256 e822b13f760e22197d986004ed2ec8d704bde4eca866211202a1365961598533, 1,359,234 B, 1254x1254. The generator wrote it as ICON-PACKS_TakeC_raw.png; it was renamed by mv only, and the sha256 is the same (MEASURED before and after the mv).
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which; no model named), background "opaque", aspect_ratio "1:1", 4 images handed in. Size asked: 1:1, the icon about 650 px on its long side.
+Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 17:27:04 MST 2026; after, Tue Dec  1 17:27:34 MST 2026 (the first clock read after the call returned).
+Key: magenta #FF00FF.
+Handed in (MEASURED sha256; each small icon and its Lanczos enlargement to 600 px on the long side show the same thing; the dock plate was not handed in):
+  image 1: icon.book.png (141x88) d4a5194444169af87b5680535733fa5b907b55a4469630353b9faa9c225e4fb4
+  image 2: icon.book_600_lanczos.png (600x374) e7dfe7f117ba290ee46beec708f389091537f0da02fc620da798c73ec332c39b
+  image 3: icon.horse.gold.png (123x117) b413dbe5cd72d3c01aa3c0d2e4e9d6058227c34a261efe5802057b8028268402
+  image 4: icon.horse.gold_600_lanczos.png (600x571) dcbff3a7da1d99e748c7da5f2af6921e987f71f076202b745cd748bc5a457e27
+
+Words sent, exactly (1,735 characters):
+-----
+Image 1 is a small icon from a painted game screen: an open book. Image 2 is image 1 enlarged; both show the same thing. Image 3 is another small icon from the same screen: a gold horse head. Image 4 is image 3 enlarged; both show the same thing. These images show the look only: the same gold, the same cream-white, the same thin dark outline, the same soft light from above, the same weight of line. They are not shapes to copy: do not paint a book or a horse.
+
+Paint one new clean game interface icon in exactly that painted look.
+
+The icon: three upright cards fanned out from the bottom and overlapping: the left card leans to the left, the middle card stands straight, the right card leans to the right. Each card has a plain cream-white face, a gold rim and a thin dark outline. Nothing is drawn on the faces: they are plain and empty. Only the two side cards lean; the icon as a whole is upright and flat.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+Colours: gold, cream-white, brown and dark iron only. No red, crimson, pink or purple anywhere in the icon: no wax seal, no red ribbon.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no rays, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. A few large simple shapes that still read when the icon is very small; no fine detail. No coin, no chest, no gem, no heart, no bottle. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (tools/read_pack.py; readings_TakeC.json, MEASURED; the tool's proof is tools/proof/PROOF.txt):
+  picture size 1254x1254; 1 piece(s) found, 1 expected; 0 small islands (0 px).
+  icon box x142-1111 y301-967, 970x667 px, long side 970 (floor 300); nearest edge 142 px (at least 100 asked).
+  ground median (252, 3, 250); spread (p95 distance from the median) 1.73; joined patches of 25 px or more over 48 off: 0.
+  red, pink or purple px inside the icon: 0 (a fault at 50 or more): pass.
+By eye at 200% (seen): the icon is alone (no box, plate, frame, word, letter, number or second object); flat front view, upright as a whole. Three cards overlapping in a fan: the middle card upright and in front, the two side cards leaning out behind it. Plain cream-white faces with nothing drawn, a gold rim and a dark outline. No coin, chest or gem. Faults named from the list: none. Notes, not faults: the side cards lean as asked, and their outlines widen a little toward the top, so they look slightly turned; the fan is wide (970x667), so at a fixed height it is the widest of the three takes; plain gold-rimmed faces could read as small frames or tiles at very small size.
