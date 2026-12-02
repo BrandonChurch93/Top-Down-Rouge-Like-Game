@@ -7,6 +7,8 @@ Imports screens/<module>.py, builds each moment on each shape, writes layouts/<m
 compose.py on them (pictures and measures in out/<module>/), prints one line per picture, and makes one board per
 moment with board.py (all four shapes; beside the moment's "ref" picture when it names one).
 A moment may carry "shapes": ["ipad", "computer"] where the list gives it fewer shapes; the others are not built.
+A moment may carry "text_scale": 1.25 or 1.5 where it states its own Text size: it is built and drawn only in the
+run of that size (--text-scale 1.25, 1.5 or all), under that size's tag, and by no other run.
 OWED lines: a prompt's parent screen (chrome.parent) is not written yet or does not build; the exit code is 1 or more.
 --text-scale all runs Text size 100%, 125% and 150% one after the other (RULINGS-3 T1 (4): a miss at any of them
 is a layout fault) and exits with the worst code.
@@ -19,6 +21,26 @@ sys.path.insert(0, ROOT)
 from dk import shapes
 from dk.el import LayoutError
 from dk import strings, chrome
+
+
+OWN_SIZES = (1.25, 1.5)         # the Text sizes a moment may state as its own ("text_scale"); 100% is every moment's size and is not stated
+_TAGS = {1: '', 1.25: '_t125', 1.5: '_t150'}
+
+
+def _other_size(m, scale):
+    """True where the moment states its own Text size and this run is of another."""
+    return 'text_scale' in m and m['text_scale'] != scale
+
+
+def _own_size_strays(out, m):
+    """The files in out/<module>/ that a moment with its own Text size must not have: its pictures, measures and
+    boards under no tag and under every tag but its own. That moment's names alone."""
+    fs = []
+    for sc, t in _TAGS.items():
+        if sc == m['text_scale']: continue
+        fs += [os.path.join(out, f'{m["id"]}_{sn}{t}{x}') for sn in shapes.NAMES for x in ('.webp', '_measures.json', '_measures.md')]
+        fs.append(os.path.join(out, f'{m["id"]}{t}_board.webp'))
+    return fs
 
 
 def main(argv=None):
@@ -54,13 +76,21 @@ def main(argv=None):
         if 'only_shapes' in m: print(f'ERROR moment {m["id"]}: the key is "shapes", e.g. "shapes": ["ipad", "computer"] (dk/README.md section 3)'); return 2
         if 'shapes' in m and (not m['shapes'] or any(x not in shapes.NAMES for x in m['shapes'])):
             print(f'ERROR moment {m["id"]}: "shapes" must be a list of one or more of {list(shapes.NAMES)}, not {m["shapes"]!r}'); return 2
+        if 'text_scale' in m and m['text_scale'] not in OWN_SIZES:
+            print(f'ERROR moment {m["id"]}: "text_scale" is 1.25 or 1.5 (a moment that states its own Text size; leave the key out for a moment drawn at every size), not {m["text_scale"]!r}'); return 2
     if a.moment:
         for mid in a.moment:
             if mid not in ids: print(f'ERROR no moment {mid!r}; moments are {ids}'); return 2
         moments = [m for m in moments if m['id'] in a.moment]
+        for m in moments:
+            if _other_size(m, a.text_scale): print(f'NOTE  moment {m["id"]} states its own Text size, {m["text_scale"] * 100:g}%: it is not built in this run; run it with --text-scale {m["text_scale"]:g}')
     outdir = os.path.join(ROOT, 'layouts', name); os.makedirs(outdir, exist_ok=True)
     files, bad, warns, owed, missed = [], 0, 0, [], 0
     for m in moments:
+        if _other_size(m, a.text_scale):                     # a moment with its own Text size, in a run of another: not built; its pictures and measures under every tag but its own go, its layout file stays
+            for old in _own_size_strays(os.path.join(ROOT, 'out', name), m):
+                if os.path.exists(old): os.remove(old)
+            continue
         for sn in shapes.NAMES:
             p = os.path.join(outdir, f'{m["id"]}_{sn}.json')
             if sn not in m.get('shapes', shapes.NAMES):      # a moment the list gives fewer shapes: no layout, no picture
@@ -122,6 +152,7 @@ def main(argv=None):
     board = os.path.join(ROOT, 'board.py')
     if os.path.exists(board) and not a.no_board and not a.shape and code != 2 and not bad:
         for m in moments:               # the board: the four shapes side by side, beside the moment's reference
+            if _other_size(m, a.text_scale): continue                    # a moment with its own Text size: no board in a run of another size
             if len(m.get('shapes', shapes.NAMES)) < 2: continue          # one shape alone is its own picture
             cmd = [sys.executable, board, os.path.join('layouts', name, m['id']), '--out', out, '--format', 'webp']
             cmd += ['--ref', m['ref']] if m.get('ref') else ['--no-ref']

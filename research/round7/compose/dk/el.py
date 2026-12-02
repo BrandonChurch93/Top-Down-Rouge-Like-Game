@@ -356,8 +356,26 @@ KEYS = set('''box name role bleed opacity rotate flip effect source children fil
 cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side icon_color text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
 clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut break
-as_label icon_filter own_words layer'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
+as_label icon_filter own_words layer fade pin page_frame at_edge longest_key'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
 OWN_WORDS = 'own_words'     # P2C-71. In KEYS since compose.py's EL_KEYS has it (6:17 AM MT, Dec 1, 2026); the tool draws nothing for it, dk.measure's lint reads it
+PINS = ('top_left', 'top', 'top_right', 'left', 'centre', 'right', 'bottom_left', 'bottom', 'bottom_right', 'span_top', 'span_bottom')   # P2C-141 (e), P2C-151 (c): "pin" on a top-level element of a layout over the field (SCHEMA.md 2.1; the tool's key since 1:51 PM MT, Dec 1, 2026). dk/hud.py writes the HUD's; a module writes its own
+PAGE_FRAME_KEY = 'page_frame'   # P2C-161 (c), P2C-170 (b) (2): the page frame is ground at the window's edge. The key is the tool builder's (his mail of 3:10 PM MT, Dec 1, 2026): true on the frame's top element, and on each of its direct children where it stands (PAGE_FRAME_AT)
+PAGE_FRAME_AT = ('top_left', 'top_right', 'bottom_left', 'bottom_right', 'top', 'bottom', 'left', 'right')   # a corner window, or a rail window by its side
+_TOOL_KEYS = {}
+
+
+def tool_takes(key):
+    """True when the compose tool's EL_KEYS holds `key` (read from compose.py's own lines, once). A key the tool
+    does not hold yet stops it (exit 2), so the library writes such a key from the release that takes it and not before."""
+    if key not in _TOOL_KEYS:
+        import re
+        try: src = open(os.path.join(shapes.ROOT, 'compose.py'), encoding='utf-8').read()
+        except OSError: src = ''
+        m = re.search(r'^EL_KEYS\s*=\s*\{(.*?)\}', src, re.S | re.M)
+        _TOOL_KEYS[key] = bool(m and re.search(r"""['"]%s['"]""" % re.escape(key), m.group(1)))
+    return _TOOL_KEYS[key]
+
+
 LAYERS = ('face', 'rim')    # P2C-67 (b): "layer" on an element of the two-layer tile part (tile.art), the tool's key since 6:17 AM MT
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
@@ -383,6 +401,14 @@ def lint(e, path='', out=None):
     if OWN_WORDS in e and OWN_WORDS in KEYS:
         if e[OWN_WORDS] is not True: out.append(f'{here}: "own_words" is true or is not written (P2C-71)')
         elif not str(e.get('note') or '').strip(): out.append(f'{here}: "own_words" needs a "note" that names the ruling (P2C-71)')
+    if 'pin' in e:
+        if e['pin'] not in PINS: out.append(f'{here}: "pin" is one of {list(PINS)} (SCHEMA.md 2.1), not {e["pin"]!r}')
+        elif path: out.append(f'{here}: "pin" stands on a top-level element only (SCHEMA.md 2.1); what lies inside goes with it')
+    if PAGE_FRAME_KEY in e:
+        v = e[PAGE_FRAME_KEY]
+        if not path and v is not True: out.append(f'{here}: "page_frame" on a top-level element is true (P2C-161 (c)), not {v!r}')
+        elif path and v not in PAGE_FRAME_AT: out.append(f'{here}: "page_frame" on a piece of the frame is one of {list(PAGE_FRAME_AT)}, not {v!r}')
+        elif not tool_takes(PAGE_FRAME_KEY): out.append(f'{here}: the compose tool does not take "page_frame" yet; w.page_frame() writes it by itself from the release that does')
     if 'layer' in e and e['layer'] not in LAYERS: out.append(f'{here}: "layer" is one of {list(LAYERS)} (P2C-67 (b)), not {e["layer"]!r}')
     if 'role' in e and e['role'] not in ROLES: out.append(f'{here}: unknown role "{e["role"]}"')
     if 'part' in e and e['part'] not in kit_ids(): out.append(f'{here}: part "{e["part"]}" is not in kit/kit_parts.json')

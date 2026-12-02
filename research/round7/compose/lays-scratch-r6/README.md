@@ -46,3 +46,17 @@ Said first, STATED by the compose tool builder:
 ## What is not here yet
 
 The lays beyond the ten (the two larger gold cards, the trigger prompt of `remap_keys/key_caps_ipad`, the floor on the sideways phone and in the twin bar) and every term of a run laid the third way: both wait until release 6 is live. The page's fields (the words' and slots' extents on the gold card, the ground under the slot, the frame over the floor, the order as painted) come from round 4's layouts.
+
+## Added with the final push: the ten records made again, and the lays that count
+
+Project Planner, 11:06 AM MT, Wed Dec 2, 2026 (clock read).
+
+The section above this one is out of date in one point: release 6 went live, and the lays it names as waiting were made. What is here now:
+
+- The ten records of this folder (`*.lay.json`) were made again by the compose tool builder and lie here in place of the first ten. The ten rasters (`*.lay.webp`) are the ones pushed before and are not touched. STATED by his `CHANGES-NOTE.md` in this folder, MEASURED by him against main at fd26dcc9: rasters with another RGBA SHA-256, 0 of 10; fields that differ, by top key, `cases` 32, `made_from` 14, `run` 40, `tool` 30, each a row of `FIELD-CHANGES.tsv`; 12 cases in the ten records, 6 with another near or far edge after rounding, each a row of `CHANGES.tsv`.
+- Laid over this folder with them, 21 files in all: `CHANGES-NOTE.md`, `CHANGES.tsv`, `FIELD-CHANGES.tsv`, `FIELDS.md`, `FILES.tsv`, the ten records and six layouts under `layouts/`.
+- The lays that count are in `../lays4/`, 30 files: eight lays, each with its record; for the two runs laid the third way (`bar.boss.track`, `bar.xp.track`) the grain, the row field and the run beside the lay; `POINTS-2-4.md`, `replay_way3.py`, `trigger-cap-sizes.json`, `FILES.tsv`; and four layouts under `layouts/`.
+- The builder's own list of the 51 files he handed over, with the bytes and the SHA-256 of each, is `research/round7/lead/machine/tmp/compose_tool_builder/r6a/PUSH-LIST.tsv`. The list's own SHA-256 is a34308218cbacd245debb607fb970c6dc31d9177116906ed71df61f4405ad768 (MEASURED by Project Planner on his file at the time above; 51 rows under one header row).
+- The records name release 6a's `lay.py` (md5 9af7567b502671e82ca07fb3445b0358). `../RELEASE-NOTE.md` says what 6a changes against release 6.
+
+Not checked by Project Planner: the SHA-256 of each of the 51 files against the builder's list after the files were laid here. `FILES.tsv` in each of the two folders carries the same figures for whoever checks.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """board.py: one screen in its four shapes, side by side at one scale, beside a named reference picture.
 
-  python3 board.py pause --ref references/round6/UI26-1.png           -> out/pause_board.webp
+  python3 board.py proof/hand_layouts/pause --ref references/round6/UI26-1.png   -> out/pause_board.webp
   python3 board.py layouts/_example_pause/build --ref /path/ref.webp  -> out/build_board.webp
 
 The screen is the start of the layout file names: <screen>_upright_phone.json, <screen>_sideways_phone.json,

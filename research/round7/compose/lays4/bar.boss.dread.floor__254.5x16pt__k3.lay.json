@@ -1,0 +1,290 @@
+{
+ "part": "bar.boss.dread.floor",
+ "kind": "stretch",
+ "asked": {
+  "w_pt": 254.5,
+  "h_pt": 16.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+  "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+  "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "run": {
+  "id": "lay-1ac0d4ac9039df42",
+  "id_is": "the first 16 hex of the SHA-256 of the layout's SHA-256, its text scale and the recipe below (as JSON, keys sorted): the same layout and recipe give the same id",
+  "layout": {
+   "path_from_the_tool_folder": "../lays4/layouts/t100/boss_bar/bar_dread_sideways_phone.json",
+   "sha256": "262cee4c14898f430a3811aa36701fa6ea43cc5218565ca0be24f2f14d075911",
+   "name": "bar_dread_sideways_phone",
+   "screen": "Boss bar, bar_dread",
+   "shape": "sideways_phone",
+   "text_scale": 1.0
+  },
+  "recipe": {
+   "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+   "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+   "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+   "rules_sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb",
+   "plate_run_from": "ends",
+   "pillow": "13.0.0",
+   "numpy": "2.5.5"
+  },
+  "elements": null
+ },
+ "made_from": {
+  "what": "a size given on the command line (--w, --h, --k), not a case: lay.py laid the part at that size; no page was read to lay it",
+  "cases_are": "1 of the 1 draws of this part at this size that building the page of the layout named in \"run\" makes. The lay was not read from that page: it is the same call, so the same raster, and the walk of a layout (--layout alone) proves that for each lay it writes",
+  "other_draws_at_this_size_in_the_layout": [],
+  "the_layout_is": "a scratch copy of round 3's file research/round7/lead/farm/r3/layouts/t100/boss_bar/bar_dread_sideways_phone.json (SHA-256 a0668d6a9e40f6f34a767098350617428243e62d5440f2cd29ba840caea5d78f), not a layout of a round: 1 of its elements draws the part bar.boss.dread.floor in place of its fill rgb(35,31,23) (the Dread bar's floor; its name says so now); nothing else differs. It lies in this folder as layouts/t100/boss_bar/bar_dread_sideways_phone.json (MEASURED by the tool builder: made by lays4.py from that file)",
+  "first_k_record": {
+   "record": "research/round7/compose/k-measure",
+   "asked": {
+    "ids": [
+     "bar.boss.dread.floor"
+    ],
+    "w_pt": 254.5,
+    "h_pt": 16.0,
+    "device_px_per_pt": 3
+   },
+   "files_read": [
+    "k_ties.tsv",
+    "sizes_panel.gold.tsv"
+   ],
+   "case": null,
+   "lines_with_this_box": 0,
+   "why_none": "no line of the record (k_ties.tsv: the draws that tie at a least or greatest bound; sizes_panel.gold.tsv: every draw of panel.gold) draws bar.boss.dread.floor at 254.5 by 16 pt and 3 px a pt"
+  }
+ },
+ "cases": [
+  {
+   "module": "boss_bar",
+   "layout": "bar_dread_sideways_phone",
+   "layout_file": {
+    "path_from_the_tool_folder": "../lays4/layouts/t100/boss_bar/bar_dread_sideways_phone.json"
+   },
+   "screen": "Boss bar, bar_dread",
+   "shape": "sideways_phone",
+   "text_size": "100%",
+   "text_scale": 1.0,
+   "element": "Dread bar floor (bar.boss.dread.floor, stretched once under the frame's clear well)",
+   "element_id": "29",
+   "states": [],
+   "state_of_the_layout": null,
+   "part_named": "bar.boss.dread.floor",
+   "part_drawn": "bar.boss.dread.floor",
+   "sub_part": null,
+   "box_pt": [
+    299.0,
+    88.5,
+    254.5,
+    16.0
+   ],
+   "box_of_the_part_pt": [
+    254.5,
+    16.0
+   ],
+   "device_px_per_pt": 3,
+   "origin_is": "the origin handed to the part's draw (the element's box on the screen)",
+   "origin_px": {
+    "before_rounding": [
+     897.0,
+     265.5
+    ],
+    "after_rounding": [
+     897,
+     267
+    ]
+   },
+   "far_edge_px": {
+    "before_rounding": [
+     1660.5,
+     313.5
+    ],
+    "after_rounding": [
+     1662,
+     315
+    ]
+   },
+   "size_px": {
+    "before_rounding": [
+     763.5,
+     48.0
+    ],
+    "of_the_lay": [
+     764,
+     48
+    ],
+    "between_the_rounded_edges": [
+     765,
+     48
+    ]
+   },
+   "on_whole_px": false,
+   "rounding_is": "worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. MEASURED by the tool builder on Dec 2, 2026 on two pictures of round 3 (compose.py seen_pt, gain_pt): a plate laid at 286.5 pt at 3 px per pt is drawn from device row 861 (287 pt), not 860; a toggle track 33.86 pt high laid from 278.57 pt at 2 px per pt is drawn 66 px high (279 to 312 pt), not 68. A record made before Dec 2, 2026, 2:10 AM MT rounded to whole device px here: wrong at 2 and 3 px per pt where the box is not on whole points. Where \"between_the_rounded_edges\" is not the lay's size, or the box is not on whole points, Chromium resamples the lay in the page",
+   "clipped_by_a_window": null,
+   "clipped_by_amount": null,
+   "opacity_in_the_page": {
+    "product": 1.0,
+    "of": [],
+    "note": "the \"opacity\" of the element and of the elements it lies in; a state that greys or dims the part is in \"states\" and is laid by the page, not in the lay"
+   }
+  }
+ ],
+ "source": {
+  "repo_path": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png",
+  "sha256": "f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895",
+  "size_px": [
+   1909,
+   38
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    1909,
+    38
+   ],
+   "sha256_of_the_rgba_bytes": "90224bf0cabaf9926f46d64cbf12b9f38b8ce3bcf2c532b92777fb797c5c676a",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "bar.boss.dread.floor__254.5x16pt__k3.lay.webp",
+  "sha256": "59746bd02277cc996fabc6f16fd66012982ad336243d2b40b385582f694e8299",
+  "size_px": [
+   764,
+   48
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "e246a892e7992c879025f868d622785c639cdcf1a8d7e18867c57e4b9c994f42",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.whole() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 254.5 by 16 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px; this size is not whole device px (763.5 by 48): Chromium resamples the raster a little in the page, and that is not in this file"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "way": "the whole picture resampled once to the laid size: nothing cut, mirrored, repeated or tiled (Kit.whole)",
+  "laid_px_per_source_px": [
+   0.4002095337873232,
+   1.263157894736842
+  ],
+  "segments": [
+   {
+    "what": "the whole picture",
+    "x": [
+     0,
+     764
+    ],
+    "y": [
+     0,
+     48
+    ],
+    "source_box": [
+     0,
+     0,
+     1909,
+     38
+    ],
+    "sampled": "the whole source, no box: no px outside the picture can be read"
+   }
+  ],
+  "seams": [],
+  "raster_px": [
+   764,
+   48
+  ]
+ },
+ "support": {
+  "what": "MEASURED by lay.py on the alpha channel of the lay: opaque is alpha 255, translucent 1 to 254, clear 0; spans are half-open, in px of the lay. A px that is not opaque has no full support; the exact mask is the lay's own alpha channel. \"laid_px_per_source_px\" of a segment is [along x, along y], worked out from its laid box and its source box, given only where the segment is one resampled piece (or two named pieces of a run); the sampler is \"sampler\", one for every segment. What the page clips or draws with an opacity is not in the lay: it stands in \"cases\"",
+  "px": {
+   "opaque": 36672,
+   "translucent": 0,
+   "clear": 0
+  },
+  "box_of_px_not_clear": [
+   0,
+   0,
+   764,
+   48
+  ],
+  "box_of_opaque_px": [
+   0,
+   0,
+   764,
+   48
+  ],
+  "columns": {
+   "all_opaque": [
+    [
+     0,
+     764
+    ]
+   ],
+   "hold_translucent_px": [],
+   "no_opaque_px": [],
+   "all_clear": []
+  },
+  "rows": {
+   "all_opaque": [
+    [
+     0,
+     48
+    ]
+   ],
+   "hold_translucent_px": [],
+   "no_opaque_px": [],
+   "all_clear": []
+  },
+  "by_segment": [
+   {
+    "what": "the whole picture",
+    "x": [
+     0,
+     764
+    ],
+    "y": [
+     0,
+     48
+    ],
+    "laid_px_per_source_px": [
+     0.4002095337873232,
+     1.263157894736842
+    ],
+    "px": {
+     "opaque": 36672,
+     "translucent": 0,
+     "clear": 0
+    },
+    "columns_all_opaque": [
+     [
+      0,
+      764
+     ]
+    ],
+    "rows_all_opaque": [
+     [
+      0,
+      48
+     ]
+    ]
+   }
+  ]
+ }
+}

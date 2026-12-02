@@ -1,0 +1,592 @@
+[
+ {
+  "w": 58.5,
+  "h": 36.5,
+  "k": 2,
+  "raster": [
+   117,
+   73
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   37,
+   37
+  ],
+  "scale": 0.15800865800865802,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     37
+    ]
+   ],
+   [
+    "run",
+    [
+     37,
+     80
+    ]
+   ],
+   [
+    "right cap",
+    [
+     80,
+     117
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    37,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    80,
+    "laid"
+   ]
+  ],
+  "layouts": 2,
+  "first": "t150/remap_keys/capture_pad_ipad.json"
+ },
+ {
+  "w": 46.5,
+  "h": 29.0,
+  "k": 2,
+  "raster": [
+   93,
+   58
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   29,
+   29
+  ],
+  "scale": 0.12554112554112554,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     29
+    ]
+   ],
+   [
+    "run",
+    [
+     29,
+     64
+    ]
+   ],
+   [
+    "right cap",
+    [
+     64,
+     93
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    29,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    64,
+    "laid"
+   ]
+  ],
+  "layouts": 2,
+  "first": "t100/remap_keys/capture_pad_ipad.json"
+ },
+ {
+  "w": 38.5,
+  "h": 24.0,
+  "k": 3,
+  "raster": [
+   116,
+   72
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   36,
+   36
+  ],
+  "scale": 0.15584415584415584,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     36
+    ]
+   ],
+   [
+    "run",
+    [
+     36,
+     80
+    ]
+   ],
+   [
+    "right cap",
+    [
+     80,
+     116
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    36,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    80,
+    "laid"
+   ]
+  ],
+  "layouts": 28,
+  "first": "t100/loadout/focus_ride_out_sideways_phone.json"
+ },
+ {
+  "w": 69.0,
+  "h": 43.0,
+  "k": 1,
+  "raster": [
+   69,
+   43
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   22,
+   22
+  ],
+  "scale": 0.09307359307359307,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     22
+    ]
+   ],
+   [
+    "run",
+    [
+     22,
+     47
+    ]
+   ],
+   [
+    "right cap",
+    [
+     47,
+     69
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    22,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    47,
+    "laid"
+   ]
+  ],
+  "layouts": 10,
+  "first": "t100/remap_keys/capture_pad_computer.json"
+ },
+ {
+  "w": 57.0,
+  "h": 35.5,
+  "k": 1,
+  "raster": [
+   57,
+   36
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   18,
+   18
+  ],
+  "scale": 0.07792207792207792,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     18
+    ]
+   ],
+   [
+    "run",
+    [
+     18,
+     39
+    ]
+   ],
+   [
+    "right cap",
+    [
+     39,
+     57
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    18,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    39,
+    "laid"
+   ]
+  ],
+  "layouts": 6,
+  "first": "t100/loadout/focus_ride_out_computer.json"
+ },
+ {
+  "w": 53.0,
+  "h": 33.0,
+  "k": 2,
+  "raster": [
+   106,
+   66
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   33,
+   33
+  ],
+  "scale": 0.14285714285714285,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     33
+    ]
+   ],
+   [
+    "run",
+    [
+     33,
+     73
+    ]
+   ],
+   [
+    "right cap",
+    [
+     73,
+     106
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    33,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    73,
+    "laid"
+   ]
+  ],
+  "layouts": 7,
+  "first": "t150/loadout/focus_ride_out_ipad.json"
+ },
+ {
+  "w": 45.0,
+  "h": 28.0,
+  "k": 2,
+  "raster": [
+   90,
+   56
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   28,
+   28
+  ],
+  "scale": 0.12121212121212122,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     28
+    ]
+   ],
+   [
+    "run",
+    [
+     28,
+     62
+    ]
+   ],
+   [
+    "right cap",
+    [
+     62,
+     90
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    28,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    62,
+    "laid"
+   ]
+  ],
+  "layouts": 14,
+  "first": "t100/loadout/focus_ride_out_ipad.json"
+ },
+ {
+  "w": 82.0,
+  "h": 51.0,
+  "k": 1,
+  "raster": [
+   82,
+   51
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   26,
+   26
+  ],
+  "scale": 0.11038961038961038,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     26
+    ]
+   ],
+   [
+    "run",
+    [
+     26,
+     56
+    ]
+   ],
+   [
+    "right cap",
+    [
+     56,
+     82
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    26,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    56,
+    "laid"
+   ]
+  ],
+  "layouts": 8,
+  "first": "t150/loadout/focus_ride_out_computer.json"
+ },
+ {
+  "w": 50.0,
+  "h": 31.0,
+  "k": 2,
+  "raster": [
+   100,
+   62
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   31,
+   31
+  ],
+  "scale": 0.1341991341991342,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     31
+    ]
+   ],
+   [
+    "run",
+    [
+     31,
+     69
+    ]
+   ],
+   [
+    "right cap",
+    [
+     69,
+     100
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    31,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    69,
+    "laid"
+   ]
+  ],
+  "layouts": 2,
+  "first": "t125/remap_keys/capture_pad_ipad.json"
+ },
+ {
+  "w": 42.0,
+  "h": 26.0,
+  "k": 3,
+  "raster": [
+   126,
+   78
+  ],
+  "exit": 0,
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "caps": [
+   39,
+   39
+  ],
+  "scale": 0.16883116883116883,
+  "run_joins": "1 laid",
+  "segments": [
+   [
+    "left cap",
+    [
+     0,
+     39
+    ]
+   ],
+   [
+    "run",
+    [
+     39,
+     87
+    ]
+   ],
+   [
+    "right cap",
+    [
+     87,
+     126
+    ]
+   ]
+  ],
+  "seams": [
+   [
+    "left cap to run",
+    39,
+    "laid"
+   ],
+   [
+    "fade of the run's two ends (a cross-fade, no flip)",
+    null,
+    "laid"
+   ],
+   [
+    "run to right cap",
+    87,
+    "laid"
+   ]
+  ],
+  "layouts": 11,
+  "first": "t150/loadout/focus_ride_out_sideways_phone.json"
+ }
+]

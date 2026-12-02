@@ -1,0 +1,342 @@
+{
+ "screen": "Main menu, second_look",
+ "screen_id": "main_menu",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "P2C-81 (a), as ruled: the three doors are one row at the right foot, 418 pt from the rider's region's left to the page's right, each 134 pt; the rider stands whole over them at 0.80 of his size on the shape. ",
+  "P2C-153 (b), as ruled: the column does not hold at this Text size on this shape with the Resume card whole, so the card stands without its two rows of build slots; the land's picture and the lines stay. The build is shown whole in the Resume panel, one press on."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "rider layer (armour_tourney_champion; Greatsword rider owed)",
+   "box": [
+    448.5,
+    68.0,
+    330.0,
+    226.0
+   ],
+   "picture": "art/cache/armour_tourney_champion_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    375.0,
+    17.0,
+    218.0,
+    37.5
+   ],
+   "style": "title",
+   "size": 31.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    602.0,
+    18.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    745.0,
+    12.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card",
+   "box": [
+    59.0,
+    12.0,
+    306.0,
+    181.5
+   ],
+   "role": "row",
+   "part": "panel.gold",
+   "children": [
+    {
+     "name": "tile Resume card picture, LA1",
+     "box": [
+      43.0,
+      63.0,
+      58.5,
+      56.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Resume card picture, LA1 picture",
+       "box": [
+        5.5,
+        5.5,
+        47.5,
+        45.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      126.5,
+      10.0,
+      151.0,
+      29.0
+     ],
+     "style": "ink_name",
+     "size": 24,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      126.5,
+      39.0,
+      151.0,
+      53.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "line_height": 1.1,
+     "own_words": true,
+     "note": "P2C-194, own words (Project Planner, 2:57 AM MT, Dec 2, 2026; P2C-71's mark): the Resume card shows one saved run and is filled anew when the run changes, so its land's name takes the lines of its own words and no empty line stands under RESUME. The land with the longest name is counted on each shape and Text size by the writer.",
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     }
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      126.5,
+      92.0,
+      151.0,
+      26.5
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "line_height": 1.1,
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      126.5,
+      118.5,
+      151.0,
+      53.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "line_height": 1.1,
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     }
+    }
+   ],
+   "note": "P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel."
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    59.0,
+    201.5,
+    306.0,
+    64.0
+   ],
+   "role": "secondary",
+   "part": "button.second2",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      4.0,
+      306.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 26.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      10.0,
+      38.0,
+      286.0,
+      22.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    59.0,
+    273.5,
+    306.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 26.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    375.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      134.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 18.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      48.0,
+      -15.0,
+      78.0,
+      30.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    517.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    659.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 16.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  }
+ ]
+}

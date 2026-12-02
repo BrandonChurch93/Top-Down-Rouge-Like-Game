@@ -514,3 +514,77 @@ three Text sizes (`section_head`, `notice`, `button_w`, `header`), and by the co
   MEASURED: the rivets reach 22.3 pt in at 72 pt, the controls stand 12 pt in; so on every upright header since
   the first stamp. Not changed: clear of the rivets the title loses about 21 pt. Put to the lead as a kit
   question (PROPOSAL: a header plate with no corner rivets for the phone; as built until then).
+- The lead, 6:20 AM MT, the Pause writer's fault (6:18 AM MT): `chrome.prompt(width='plain')` counted each
+  button of a pair at its own kind's height, the pair is drawn at the taller kind's. Built: the pair's width is
+  counted at the pair's height (`w.row_h`).
+- The lead, 6:27 AM MT, P2C-91 (a): `dock` with no end rivets. Built: counted as `tool` is (`w.NO_RIVETS`,
+  `frame_in` at each end); drawn as `w.kit_piece('button.dock')`, today `button.small` in iron (PROPOSAL: the
+  kit's own plate with no rivets, so the compose tool needs no change), a marked STAND-IN. One caller:
+  `screens/main_menu.py`. My count and the lead's sums differ by 3.5 to 8 pt a door; the rows hold in both.
+- Stable, 6:26 AM MT, P2C-90 (a): the legend's gap may give from `S.pad` to `S.gap` before a second row.
+  Built in `chrome.legend` for every legend (PROPOSAL), `w.legend(gap=)`.
+- Lessons, 6:14 AM MT: on `plate.pointed` words on two lines lie on the ends' rim. MEASURED on the piece: the
+  rim runs in at 45 degrees (0.10 of the height at the middle row, 0.48 at 12% from the top). Built in private
+  and NOT live: `plate_ends(rows=)` and the side by the words' rows (24.5 pt on two lines at 50.5, 36 on three):
+  17 stops (`teach_captions` 4 at 150%, `resume_panel` 13), 111 of 1,014 layouts moved. Put to the lead at
+  6:33 AM MT with a PROPOSAL (from two lines a plate drawn by code with ends of the one-line size; `plate.lesson`
+  ordered with ends that keep one size). Patch kept: `/tmp/s3/p25b.patch`.
+  The lead, 6:41 AM MT, P2C-93 (a): accepted. Built (eleventh stamp): from two lines the lesson plate is drawn
+  by code with the order's fixed sizes (`w.LESSON_CUT` 9 pt, `w.LESSON_RIM` 3, `w.LESSON_STUD` 6 across and 9 in),
+  a marked STAND-IN until `plate.lesson` lands; one line stays `plate.pointed`. PROPOSAL of mine: the test is the
+  plate's height (higher than one line), so a one-line lesson with a lead two lines high is drawn by code too.
+  No width, height or word moves. SEEN by me on one picture (`teach_captions/teach_second_hand`, upright phone):
+  the words stand clear of cut, rim and stud.
+- The lead, 6:56 AM MT, P2C-96 (e): on the sideways phone Back and the wallet stand 8 pt in from the header
+  plate's ends, not 4. Built in `chrome.header` (the side is `S.pad_s` at the least, where it was half of it).
+- Settings, 6:56 AM MT: a way to name a button's group, so a module need not write `.btn`. Built:
+  `w.button(group=)`; `chrome.Screen` joins buttons of one name on one layer. Settings' private lines
+  (`screens/settings.py`, "One group, one size") come out when the writer takes the name.
+- The lead, 7:24 AM MT, P2C-99 (a): the sideways header's side closes from 8 to 6 at a larger Text size before
+  a second row. Built in `chrome.header` (`.side`). Land view at 125%: one row again.
+- The lead, 7:24 AM MT, P2C-97 (c), P2C-99 (d): a chip whose word takes two lines. Built: `w.chips(wrap='row')`,
+  `w.chips_h(wrap='row')` (`w._chip_row`). PROPOSALS of mine: the order of tries (size before line), the fall to
+  rows at a larger Text size, the two-line chips' height (two lines and `S.pad_s`; 4 pt stood too near the plate's gold line in the one picture I looked at).
+- Title, 7:17 AM MT: `second2` counted its icon at half the plate and drew it at 0.8 of the word's line. Built:
+  counted as drawn (`w._btn_icon_h`), and the icon follows the word when the group steps (`.relay`). The hope
+  that `LEVEL SELECT` holds at 28 on the sideways phone's plate of 74.5 does not come true: 239 pt in 232.4.
+- Loadout, 7:19 AM MT, for the end read: `FreeTiles` (a mount tile with no words at a shape that is not the
+  well's: `tiles.tile(..., name_at='under', low=True, words_h=0)`), `headed` / `head_art` / `HEAD_AT` (a head
+  cut by a box from a picture: `crop` and `fit='cover'` on the tile's picture child). Not lifted yet.
+- The lead, 7:50 AM MT, P2C-103: the twelfth stamp accepted with its three PROPOSALS (size before line; chips
+  flow at a larger Text size; a two-line chip is two lines and `pad_s`). Asked, P2C-102 (e) / P2C-103 (e):
+  `pic_least=` for `tile_grid` and the low tile. Built in `dk/tiles.py` (`low_least`).
+- Title, 7:52 AM MT (to the lead too): a `second` does not step its icon with its word, so beside a `second2`
+  the two discs differ (23 and 26 on the sideways phone; 29 and 34 on the iPad, 43 and 45 on the computer,
+  MEASURED by me). Built in `chrome.Screen._button_groups`, ruled yes by P2C-111 (f), live with the fourteenth stamp: icons of the `second` and `second2`
+  buttons of a group at one word size take the least height of them (a first cut over every kind made Level-up's
+  tools 21 for 26; taken back before it was live).
+- The lead, 8:08 AM MT, P2C-109 (a), (c): a group of buttons keeps at 125% and 150% the step it takes at 100% on
+  that shape; equal widths at a larger Text size only where they cost no step against 100%. Built:
+  `w.buttons_widths` and the group reading in `chrome.Screen._button_groups`; the 100% step is read from the
+  module's own `build(S, m)` laid once more at 100% (`w._seen100`, `shapes.at100`). `w.KEEP_100` (False):
+  True sets a group whose plates grow with the Text size back to its 100% step too (P2C-88 (f) to the letter);
+  left off because it makes the Loadout's OUTFITTER 17 on a plate 325 wide at 125% (upright phone). The lead rules.
+- The lead, 8:33 AM MT, P2C-111 (f) yes; (g): where the icon does not hold beside the word at the 100% step, the
+  group's icons are not drawn at that Text size. Built (`.bare`, `.relay(step, icon_on=)`). PROPOSAL: where the
+  plates do not hold the 100% step with no icon either, the nearest step they hold with no icon. (h) recorded:
+  count the stretched `second2` plate again when `button.second2` lands.
+- Codex, 8:41 AM MT: a picture tile with no words that takes a box of any shape; the Loadout asked the same at
+  7:19 AM (`FreeTiles`). Two writers, so a library part: `w.tile(S, box, art, whole=True)`. Codex keeps
+  `wrap=False` for the Armoury's chips on the phones at 125% and 150% and has told the lead why.
+- The lead, 9:16 AM MT, P2C-120: a row of chips or tabs that scrolls sideways fades out at each side where more
+  lies (a mask on the window, about 24 pt on the phones; no fade at a side whose end is reached; the lit chip
+  whole in view and clear of the fade). Built: `S.fade_w` (24, 24, 28, 38; iPad and computer a PROPOSAL, half the
+  Back box), `w.Scroll(fade=True)`, `.fades`, `w.FADE_KEY` (`'fade'`: asked of the compose
+  tool's builder at 9:43 AM MT with a PROPOSAL for the key; taken at 9:51 AM; in the tool since 10:00 AM MT).
+  A chosen cell that cannot stand whole between the fades stops the build (the tool's check would MISS it).
+- The lead, P2C-121: a one-line row on the computer for the Upgrades' ranks and singles, floor 52 px; the writer
+  calls `w.frame_in(S, 'plate.row', least=0)`. Checked: it is the right call. The tool's `one_line` kind
+  (its builder, 9:26 AM MT) breaks no call; `S.row_min` still reads `row.h`. For the kit's switch: the ten
+  plates hold only when the redrawn `plate.row`'s band is read as its thin border (about 3 px), not its cap.
+- The lead, 9:40 AM MT, P2C-122: the fourteenth stamp accepted; `KEEP_100` stays off; the 13 sideways layouts at
+  150% that hold 23.5 for 28 with no icons are STAND-IN (K), counted again when `button.second2` is loaded;
+  COLLECT at 25.5 for 30 is the chest module's plate. (g): the plinth takes its proportion and its foot line from
+  the piece's row when the kit's plinth is loaded (0.24 on the order's crop); 0.8 of the figure's box stands;
+  0.16 until then. Built: `w.plinth_row()`, `w.KIT_OWED['plinth']` (None), `w.PLINTH_ROW_STAND` ('stand', a
+  PROPOSAL for the key's name, asked of the compose tool builder).

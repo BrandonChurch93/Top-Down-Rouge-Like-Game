@@ -467,6 +467,10 @@ In `rules.json` since 11:16:42 PM MT, Nov 30, 2026 (the code came with the first
   the next block): what a text may gain at
   Text size 125% and 150%. PROPOSED by the text tools builder at 10:23 PM; the numbers are STATED in G2R-13 point 11.
 - `"pair_last_word": true`: no last word alone on the last line of a centred paragraph.
+  Added 8:57 AM MT, Dec 1 (STATED by the text tools builder, 8:57 AM; `dk/measure.py` `_glue`, live since 8:51 AM; no
+  change in this tool): two words joined by a no-break space count as two words for the last line: where the
+  paragraph's last word already holds a no-break space (`3 quarters`, the count `• 3 of 80`), nothing is brought
+  down to it (P2C-114 (a), P2C-117 (a)).
 - The proofs other than `check_g13b.py` run on `proof/rules_proof.json`, which has neither key (PROPOSAL: their
   layouts were laid for the old growth).
 
@@ -768,7 +772,7 @@ written at 6:51 AM MT.
     the four slices, not a stop.
   - UNKNOWN: the names the painted layers land under; how `load_kit.py` takes two pictures for one part (not
     built); the scale the painted rims are made for (`slice_pt` 7.5 is the test pair's).
-- (c) `styles.json` `states` `ahead`: `grayscale(1) brightness(1.23)` (was `.94`).
+- (c) `styles.json` `states` `ahead`: `grayscale(1) brightness(1.23)` (was `.94`). Withdrawn at 12:10 PM MT, Dec 1: 0.94 again, see the last block.
 - (d) `rules.json` `separator_dot_rule` stays true: nothing changed.
 - `"own_words": true` on an element (P2C-71; asked by the text tools builder, 5:12 AM MT): let through. The tool
   draws nothing for it and checks nothing by it. A value that is not true or false stops the tool (exit 2).
@@ -807,3 +811,1152 @@ written at 6:51 AM MT.
     above), and the proof cuts the top rail instead.
 - Not run on the moved-in files: `proof/run_proofs.py` (the whole set; 49 minutes at this load).
   `check_tile.py` is now in its list.
+
+### 9:50 AM MT, Dec 1: `pill.pale`, a rim that cannot be read is seen, the whole proof set (RULINGS-G2 P2C-108, the lead's ruling of 8:04 AM MT)
+
+Moved in together at 8:20 AM MT (clock read). md5 before and after: `compose.py` 41b06b65fcb8cd6ed367b803d99c6294
+to 5f3c9dc35aae0cedeb9c8db11d206bfe; `load_kit.py` 0866a16ab7f8a50348d056a1c470cbec to
+d0ae4a89f36b819028473ab622878adf; `parts.template.json` 486b4923909a5459b7fdc357731eb3c0 to
+a49fd67f5ae6779ee70379404505588e. `styles.json`, `rules.json` and `parts/parts.json` are as they were. `SCHEMA.md`
+has one new row (line 562, stamped 8:20 AM MT). This block was written at 9:50 AM MT.
+
+- P2C-108 (a) to (c): the PROPOSALS of the 6:51 AM block are ruled as built (`slice_pt` kept for a `slices_b1`
+  row; `tile.art` and its states; `"layer"`; the face 2 px under the rim; the face stretched whole with nothing cut
+  off; an unreadable rim as a note, not a stop). STATED P2C-108 (b): a tile's face is a ground with no figure and no
+  letter on it.
+- (c), the addition: a rim that cannot be read is seen.
+  - `compose.py`: a run that met one prints one line at its end, with or without `--quiet`:
+    `NOTE  rim of the tile not read in this run (...)`, with each tile part, in how many layouts, and the first of
+    them. `make.py` shows every line of the tool that holds `NOTE` (STATED `make.py` line 113), so a writer's run
+    shows it. The note in the layout's measures is as before. No key of the measures changed.
+  - `load_kit.py`: the report has a new section, `Two-layer tiles: is the rim read`. Every tile of the parts folder
+    is laid once at its picture's own size (by `compose.py` `Kit.tile()`); a rim that is not read is named there and
+    in the report's first lines. The loader's exit is not changed by it.
+  - Small mend with it: the pictures a run makes for a tile are dropped after each layout, as a plate's and a
+    frame's are (they stayed on the disk until the run's end).
+- (d) `pill.pale` is a part in `parts.template.json`: a plate with caps and a run, as `pill.dark` is. PROPOSAL of
+  the tool builder: `"label": "dark"` on it. Why: its face is rgb(186, 176, 160) (MEASURED on
+  `redraw/pill.pale.pill.png` at its middle); light words would not read on it.
+  - It has no row in the live `parts/parts.json` (P2C-108 (e): the redraw rows are not loaded under the writers).
+    A layout that names it stops with `part "pill.pale" is not in parts.json` until the landed kit is loaded.
+- MEASURED by the tool builder:
+  - No render, on the live files, 8:20 AM: `nice python3 load_kit.py <repo>/references/kit/parts --table
+    redraw_parts --dry-run` exit 0: 13 pieces, 13 loaded, 0 with no part; `pill.pale` caps 15 and 15 px as given,
+    run 176 px. The default table, `--dry-run`: exit 0, 86 pieces, 86 loaded (41 passed, 31 fault, 14 not judged).
+    Both reports: 3 two-layer tiles, 0 with a rim that cannot be read.
+  - Before the move-in, through the slot wrapper, on the scratch copies: `python3 proof/check_tile.py` exit 0, 8
+    lines, 0 not as it must be (ended 8:10 AM). Line 8 is new: with a rim whose top rail is cut through, the run's
+    end line names `tile.art.normal` in 1 layout; the loader's report on that folder says "1 with a rim that
+    cannot be read: tile.art.normal" and `NOT READ` in its table; on the folder with the whole rim, 0 and `read`.
+  - No browser: the HTML of 1,229 layouts of `layouts/`, this tool against the tool before, the same styles and
+    parts (ended 8:20 AM): 1,229 the same.
+- The whole proof set on the moved-in files (P2C-108 (f)), through the slot wrapper:
+  - First run, 8:21 to 8:54 AM: `python3 proof/run_proofs.py` exit 1, 99 lines, 3 not as it must be: `14 right
+    layouts` (exit 1), `right_states_upright_phone.json` (MISS) and `scale_wrong_at_150.json` (exit 1, 1, 1 where
+    0, 0, 1 is wanted). The cause is not the tool. RULINGS-G2 P2C-88 (c) (6:08 AM) set 21 keys in capitals, and the
+    proof's example layouts were laid for the words before: the locked `button.gold` asks 124.2 pt for `COLLECT`
+    in 121 of room, the locked `button.danger` 103 for `RESTART` in 88, and `EXPORT SAVE CODE` 148.44 in 134.
+  - The mend, in the proof only: `proof/make_proofs.py` takes `menu.land.start` (`START`) for the gold column and
+    `run.pause.leave` (`LEAVE`) for the danger column, the boxes as they were, and the long label's box in
+    `scale_wrong` is 172 wide (was 150). MEASURED: the generator before the edit made all 54 proof layouts byte for
+    byte; after it only `proof/right_states_upright_phone.json` and `proof/scale_wrong_at_150.json` differ.
+  - `python3 proof/check_kg6.py --remake` exit 0, 50 pictures (the store made again, since two proof layouts
+    changed).
+  - Second run, 9:05 to 9:36 AM: `python3 proof/run_proofs.py` exit 0, 99 lines, 0 not as it must be.
+  - `dk/measure.py` changed at 8:51 AM, during the first run (the text tools builder, P2C-114 and P2C-117). The
+    second run is on that file.
+- For the text tools builder, 8:57 AM: one line on `pair_last_word` and a no-break space added to this file (the
+  line that starts "`pair_last_word`" in the G2R-13 block) and to `SCHEMA.md` line 528. No code change in the tool.
+- A fault of mine: a mail to the library builder before the move-in carried "8:10 AM", a time I had not read from
+  the clock. Owned up to him at 8:21 AM.
+- Not done: `pill.pale` has no row in the live `parts/parts.json` (above). The loader does not load a tile's two
+  pictures; a tile's rows are written by hand (as in the 6:51 AM block). The run's `NOTE` line counts tiles since
+  the browser of that run started.
+
+
+### 9:50 AM MT, Dec 1: `"kind": "one_line"`, the one-line row's floor on the computer (RULINGS-G2 P2C-121 (k), the lead's ruling of 9:18 AM MT)
+
+Moved in at 9:38 AM MT (clock read). md5 before and after: `compose.py` 5f3c9dc35aae0cedeb9c8db11d206bfe to
+78ab959bb52073358a0273596ff7cb2a; `rules.json` 5776b40ceb6bc86926ee5d4d73070a81 to
+97affe919e36b5848f9e38e1407ccad0. `styles.json`, the parts files and `proof/rules_proof.json` are as they were.
+`SCHEMA.md` has one new row at its end (line 563) and one sentence more on line 518. The library builder and the
+lead were told before the change (9:26 AM).
+
+- What it is. A row (role `row`) may name `"kind": "one_line"`. `rules.json` holds `"one_line": {"h": 52}` in
+  `kinds` of each shape.
+  - Computer: where the words under the row stand on one line, the row is tested at 52 px, this size or more, in
+    place of 73. Where they stand on more than one line it is tested at the row's own 73 and the check names the
+    text. No note "control not at the standard size" between 52 and 73 (P2C-121 (e): the ten share the room).
+  - The other three shapes: the kind tests what the role tests (52 pt or more), nothing else.
+  - "One line" is read from the render, not taken on the layout's word: each text under the row is drawn on one
+    line, and all of them share one band. PROPOSAL of the tool builder: the band they share is at least half the
+    lowest text's line box. Why: a name at 32 px beside a price in another face share nearly all of it; two lines
+    one over the other share none.
+  - So the kind may stay on the row at every Text size; where a name takes a second line the tool asks 73 again.
+  - A lined row with no plate of its own (P2C-121 (g)) takes the same kind; it is read from its layout box.
+- Not changed: a row with no kind (73 on the computer); the row a toggle sits in (`toggle.row_h` 73); `"kind"` on
+  a button; every other shape's numbers. The tool ties no size to a style: a name and a price at 32 px are two
+  texts with `"size": 32`, in `label` and `number`. Whether the library's own lint asks a size of a role is the
+  library builder's to say.
+- Small mend with it: a kind whose name starts with `_` (a note of `rules.json`) now stops the tool with "unknown
+  kind", exit 2. Before, it was let through to the size test.
+- Stops, exit 2, with a sentence: `one_line` on another role; a button's kind on a row.
+- The measures: a control's row carries `"kind": "one_line"` and, on the computer, `"one_line": true` or `false`.
+  No other key changed.
+- MEASURED by the tool builder:
+  - Before the move-in, on scratch copies, through the slot wrapper: `python3 proof/check_row_line.py` exit 0,
+    11 lines, 0 not as it must be (ended 9:38 AM). Its first run said NO once, a fault of the proof: it asked a
+    MISS at 51 px on the computer, and the tool's tolerance there is 1 px (`tolerance_px`). The proof now tests
+    2 under, as `check_g13.py` does.
+  - No browser: the HTML of 1,227 layouts of `layouts/`, this tool with the new rules against the tool before with
+    the rules before, the same styles and parts (ended 9:34 AM): 1,227 the same.
+  - After the move-in, on the live files, one slot call (ended 9:50 AM): `python3 proof/check_row_line.py` exit 0,
+    11 lines; `python3 proof/check_g13.py` exit 0, 28 lines; `python3 proof/check_kg6.py` exit 0, 50 pictures,
+    0 differ. On the computer: a row of one line at 52 and at 60 passes, at 50 is a MISS that asks 52; two lines
+    at 66 is a MISS that asks 73, at 73 passes; a name that takes a second line at Text size 150% puts its row of
+    52 back to a MISS that asks 73; a row with no kind at 52 is a MISS that asks 73, as before.
+- `proof/check_row_line.py` is in the list of `proof/run_proofs.py` (100 lines with it). Not run: the whole set
+  after this move-in. The whole set ran on the files of 8:20 AM (above).
+
+
+### 10:05 AM MT, Dec 1: `"fade"`, a row that scrolls sideways fades out where more of it lies (RULINGS-G2 P2C-120, the lead's ruling of 9:16 AM MT)
+
+Moved in at 10:00 AM MT (clock read). md5 before and after: `compose.py` 78ab959bb52073358a0273596ff7cb2a to
+6b582d8fa1e18f1a19153a0e5088f2e2. No other file of the tool changed. `SCHEMA.md` has one new row at its end (line
+564). The library builder mailed what the tool must draw at 9:43 AM and took this form at 9:52 AM; he and the lead
+were told before the change (9:51 AM).
+
+- What it is. `"fade": [left, right]` on a window with `"clip": "x"` or `"clip": true`: two widths in pt (px on
+  the computer). 0 = no fade at that side.
+  - A mask on the window's children: the row is clear at the window's edge and whole at that width inward. No
+    colour is laid over the ground (STATED P2C-120 (a): "It is not a band of colour laid over the row").
+  - With `"clip": "x"`, what hangs out over and under the window stays whole, as before.
+  - No measure changes. Every read of the page is made with the fade off; only the picture carries it. So a word
+    in a fade is read as if whole, as a word cut by a list is not judged for its cut. It takes no press.
+- Two checks, only on a window that names the key:
+  - `fade where more of the row lies` (P2C-120 (a)): a fade at a side where more than 0.5 pt of the row lies past
+    it, none at a side whose end is reached.
+  - `lit control clear of the fade` (P2C-120 (b)): a control under the window with the state `selected` or a
+    focus stands whole between the two fades.
+- Stops, exit 2: on `"clip": "y"` or no clip; not two numbers of 0 or more; the two wider than the window.
+- PROPOSALS of the tool builder in it: the ramp is straight; the 0.5 pt; the measures are read with the fade off.
+- The widths are the library's (`S.fade_w`: 24, 24 on the phones STATED by the lead; 28 and 38 the library
+  builder's PROPOSAL). The tool holds no width. No layout of `layouts/` names the key yet; the library builder
+  sets it (`w.FADE_KEY`).
+- MEASURED by the tool builder:
+  - Before the move-in, on a scratch copy, through the slot wrapper: `python3 proof/check_fade.py` exit 0, 8
+    lines, 0 not as it must be (ended 9:59 AM). Two earlier runs said NO for faults of the proof: its white bar
+    lay under the chips where nothing could be read, and it read `misses` of the measures as a list (it is a
+    count).
+  - After the move-in, on the live file, one slot call (ended 10:05 AM): `python3 proof/check_fade.py` exit 0, 8
+    lines; `python3 proof/check_kg6.py` exit 0, 50 pictures, 0 differ.
+  - What the proof reads, on a ground of upright stripes of two colours, upright phone, fade 24 and 24: how much
+    of the row is there at 0, 6, 12, 18 and 23.7 pt in from each edge: 0.01, 0.26, 0.50, 0.75, 0.99. At the two
+    edge columns the picture is within 1 of 255 of the ground with no row. Between the two fades and outside the
+    window: 0 px differ from the picture with no fade. A bar that hangs out over the window: 1.00 in the middle,
+    0.50 at 12 pt, 0.01 at the edge. `[0, 0]`: 0 px differ from no key. The page's 12 checks, 6 controls, 6 texts
+    and 3 touch rectangles are the same with and without the key. `"clip": true`: the same curve. The computer
+    with 38 and 38 px: 0.01, 0.51 at 19 px, 0.99 at 37 px.
+  - No browser: the HTML of 1,227 layouts of `layouts/`, this tool against the tool before (ended 10:00 AM):
+    1,227 the same.
+- `proof/check_fade.py` is in the list of `proof/run_proofs.py` (101 lines with it). Not run: the whole set after
+  the 9:38 AM and 10:00 AM move-ins.
+- Not built, waits on the kit: `"stand"` on the plinth's row (P2C-122 (g); agreed with the library builder at
+  9:52 AM: part id `plinth`, `"stand"` = share of the piece's height from its top, written by `load_kit.py` where
+  the kit's row gives a foot line). MEASURED at 9:48 AM: the kit's two tables hold no "plinth". What the kit
+  calls the piece and its foot line is UNKNOWN.
+
+### 11:50 AM MT, Dec 1: the kit switch: `load_kit.py` takes the whole redraw table (RULINGS-G2 P2C-124 (d), P2C-128 (d) and (e); `lead/integrate3/SWITCH-BUILDERS.md`)
+
+- What changed: `load_kit.py`, `parts_json.py`, `parts.template.json`, `compose.py` (nine places, below),
+  `SCHEMA.md` (twelve rows: eleven on keys of `parts.json` and on `to_come.json`, one on a new check of the role
+  `tab`; one sentence more on the stand-in of the selected tab), `proof/check_switch_load.py`, `proof/check_slider_track.py` and `proof/check_p2c135.py` (new),
+  `proof/check_kit_load.py`,
+  `proof/run_proofs.py`, and `rules.json` (one stand-in taken out, below). `styles.json` is not touched.
+- `compose.py`, the first five places: a frame with `"middle": "own"` draws its own painted middle (P2C-130 point 3);
+  the kind `dashed` (P2C-131 (c)); a name of `to_come.json` stops with the words "no piece yet" (P2C-131 point
+  3); the role `slider` draws `slider.track` where the parts hold it as a plate, else `bar.groove.track` as
+  before (a PROPOSAL of the tool builder); the fade of a seated mark stays inside the plate's end. With the
+  first parts each of the five draws as before.
+- `compose.py`, four more places: the role `stepper` mirrors its right arrow where `icon.step_right` is the same
+  picture as `icon.step_left` (the redraw holds one arrow); `"painted_as": "disabled"` on a part (asked by the layout library builder):
+  the state's filter is not laid on a picture that is the dead state already, the children and the label are as
+  before; `"tint_mask": "hue"` (P2C-135 (c)): the face of a painted plate is found by hue and shifted to the
+  tint; the role `tab` has the check `tab word clear of its rivets`, a MISS (P2C-135 (a)). The last can turn a
+  layout that passed into a MISS where a tab's word lies on a stud of the new tabs: that is the ruling.
+- The load, with no `--map` line and no hand-written row:
+  `python3 load_kit.py <repo>/references/kit/parts --table redraw_parts --to parts --report <file>`.
+- A piece's part name, in this order: `--map`; the row of the template that names it (`"kit": "<kit id>/<piece>"`;
+  a tile: `{"rim": ..., "face": ...}`), held for that piece wherever the piece is in the table being loaded; the
+  rules of before (`<id>.<piece>`, `<id>`, `<id>.<last word>`); the same with a take's word `t<n>` left out; then
+  the piece's own dotted name, with a row made from the kit's own row (no side named: a piece; left and right: a
+  plate; four sides: a frame). `--no-new-rows`: the way before the switch (a piece with no row has no part, exit
+  1). `--add-rows`: the made rows are written into the template, after the rows that stood.
+- The names are the library builder's (`layout_library_builder/SWITCH-PARTS.tsv`, 10:15 AM MT) wherever a screen
+  writes another id than the kit's. Two of his are not taken, a PROPOSAL of the tool builder: `well.art/chosen`
+  and `/locked` are `well.art.chosen` and `well.art.locked`, not `tile.art.chosen` and `.locked`, which are the
+  two-layer tile's rows.
+- `plinth` is `plinth/turning_t1`, as the kit's row says ("take 1 ... stays the piece"); the star is
+  `plinth.turning.t2`. Both carry `"stand"`. `icon.crown` is `icon.crown/crown_t1`.
+- `button.danger` is the painted plate in the redraw load (P2C-130 (g), P2C-135 (c)), and so is its second take
+  `button.danger.c.t1`: the face inside the rim is set by code to `#CC2C16`. MEASURED by the tool builder on the
+  two takes (11:13 AM MT): the face is 78% and 80% of the piece; its mean is dE 16.1 and 24.5 from `#CC2C16` as
+  painted, 0.00 and 0.02 as drawn; of the gold pixels (hue 22 to 65 degrees: rim and rivets, 17,651 and 79,207)
+  none changes by more than 8 levels. A fault of the first cut, found by eye on the rivet at 4 times its size: a
+  hue 25 degrees wide took the dark side of take 1's rivets into the face; 10 degrees does not (a PROPOSAL; the
+  face's own hue lies within 1.1 degrees, and its share of the piece is flat from 4 to 15). The template key `"when_kit"` holds what a row
+  takes while its `"kit"` piece is in the table being loaded (never for the first table `parts`). For a folder
+  without the piece the copy's row stands, as before.
+- The selected tab keeps its rivets (P2C-135 (a)): `rules.json` `stand_ins` no longer names `tab.selected`
+  (`"how": "no_rivets"`, RULINGS-5 L15 (2)); the note says why. On the redraw's tab the stand-in smeared the
+  rivets (seen by the layout library builder, 11:21 AM MT). `proof/rules_proof.json` keeps it.
+- `button.warn` stays the copy of `button.iron` with the tint `#5D2B28` (P2C-135 (b)). The orange picture
+  `button.warn/normal` loads as `button.warn.painted` and is drawn by nothing.
+- `panel.crest` is `panel.crest/crest` and holds no `"emblem"` in the redraw load. `plate.row` carries
+  `"band_pt": 1.44` for the library.
+- A `--map` line that does not land is a stop, exit 2, with the line and the cause on stderr, and nothing is
+  written (the runner's refusals 2 and 3, `kit_switch_runner/DRY-RUN.md`). A map onto a name that the template
+  holds for another piece lands, and that other piece takes its own dotted name (MEASURED by hand:
+  `--map plate.row/row=plate.row`, exit 0, `plate.row/normal_t3` loads as `plate.row.t3`).
+- `plate.row` is `plate.row/normal_t3` (P2C-130 (a)): a frame, slices 111, 101, 111, 101 px, `"slice_pt": 11`
+  (a PROPOSAL: the lead's "about 1.4 px at a 52 px row" for the rail), its own middle drawn. The first
+  `plate.row/row` loads as `plate.row.row` and is drawn by nothing.
+- `clear_from` of a redraw plate is MEASURED on the picture: the rows 40% to 60% of the height, and, new, the
+  rivets over and under those rows (P2C-130 point 4). `button.iron` 61 and 61 px (was 20 and 22),
+  `button.gold` 84 and 84 (was 30 and 30), `plate.wallet` 48 and 48 (was 19 and 19).
+- `icon.skull.large` is a part of its own; `icon.boss_skull` stays the first kit's piece (P2C-130 (e)).
+  `pennant.victory`, `header.bar`, `banner.red` and the ten `icon.stat.*` load under those names (the four of
+  P2C-130 (f); P2C-138: `icon.stat.health`, `.area`, `.mount_speed`, `.pickup`, `.xp`, `.gold`).
+- `button.tool.spent` is drawn by the tool (kind `dashed`, P2C-131 (c)); no piece.
+- `toggle.track.off` is a STAND-IN made by the load from `toggle.track.on` (P2C-131 (a) 8), marked a placeholder.
+- 21 names report "no piece yet" (P2C-131 point 3): `plate.boss_name`, `slot.hud`, `ribbon.card`,
+  `flourish.rule`, six `icon.element.*`, nine `icon.achievement.*`, `icon.lesson.mouse`, `icon.lesson.mouse_hold`.
+- A tile's two pictures: two pieces whose names differ by the words `rim` and `face` are one part. The rim's
+  slices are its row's, else MEASURED on the picture. The part's bin is the worse of the two. None has landed.
+- A new frame with no row of this tool is drawn at 3 px per pt (`slice_pt` = top slice / 3), a PROPOSAL: the
+  scale it is painted for is UNKNOWN. The library builder names the `slice_pt` he wants.
+- The measures (`kit_parts_measured.json`) are read from the block of the table being loaded. Fault found on the
+  lead's dry run of 10:03 AM: redraw pieces whose row was not read were fitted by the first pieces' measures.
+- `parts_json.py`: a kit list with no `parts` block is no longer a stop (KeyError before).
+- Not done: the way a long run is made (`"way"`, `"grain_from"`) is still the first pieces', by part name;
+  `repeat_tile_px` of `bar.xp.track` is not read. `frame.page`'s two pictures load as two plain pieces: the tool
+  has no make of one frame from two pictures.
+- MEASURED by the tool builder on the copy that moves in (`compose.py` e1e9ee4d, `rules.json` 4d031612, the same
+  md5 at the start and the end of the run): `proof/run_proofs.py` through the slot wrapper, 11:25 to 11:41 AM:
+  104 lines, 0 not as it must be, exit 0. Three of the 104 are proofs with lines of their own, in that run:
+  `proof/check_switch_load.py` 31 lines, `proof/check_kit_load.py` 19, `proof/check_p2c135.py` 7, each 0 not as
+  it must be. The run before it (11:03 to 11:23 AM, on a copy still being edited): 104 lines,
+  2 not as it must be, exit 1. Both were faults found by the proofs: `check_kit_load.py` counted by the old
+  numbers (`button.tool.spent` is a new entry of every load; the 21 names to come are not parts with no piece),
+  and the stepper drew the left arrow twice (the test for a `copy_of` row never held; the right arrow is now
+  mirrored by the tool).
+
+### 12:10 PM MT, Dec 1: the dash ahead at 0.94 again (the lead's decision after my mail of 12:09 PM MT, to be written as P2C-145 (a), a PROPOSAL of Project Planner)
+
+- The fault, found by the proof set on the live folder after the kit switch (11:51 AM to 12:07 PM: 104 lines, 1 not
+  as it must be, exit 1): `proof/check_p2c47.py` line C1. The travelled dash that landed with the redraw is the
+  cream one, rgb(251, 237, 181) (MEASURED by that line). Through `grayscale(1) brightness(1.23)`, the number of
+  P2C-67 (c) fitted to the first, orange dash rgb(244, 177, 7), the dash ahead drew white 255. Painted: (220, 219, 221)
+  (THIRD-LIST T8, MEASURED by the comparer).
+- Changed: `styles.json` `states` `ahead` is `grayscale(1) brightness(0.94)`, the number of P2C-47 point 2, which was
+  made for the cream. The 1.23 of P2C-67 (c) is withdrawn with the first, orange dash. With it the row of `SCHEMA.md`
+  and the one line of the proof that names the number. Nothing else of the tool changed.
+- MEASURED by the tool builder on the live folder, 12:11 PM and again 12:12 PM, `proof/check_p2c47.py` through the slot wrapper: 11
+  lines, 0 not as it must be, exit 0; the dash ahead is rgb(222, 222, 222), within 3 of the painted.
+- No other proof reads the state `ahead` (MEASURED by a search of `proof/*.py`), so the whole set was not run again:
+  `out/proof/PROOFS.md` still shows the run of 12:07 PM with this one line as NO; `out/proof/P2C47.md` shows it now.
+  The layouts of `layouts/land_view/` use the state; they draw the dash ahead grey from now, with no change of theirs.
+- My gap: on the copy this proof read the copy's own `parts/` (the first pieces), so the copy's run could not show
+  it. The rule from it is in `lead/integrate3/SWITCH-STEPS.md`.
+
+### 1:51 PM MT, Dec 1: P2C-147 (b), (c), (h), (i): the short plate, the open plate, words that cross, the floating piece, Back's square, the light arrows, the faint icon; `pin` and `over_field` taken for form; `plaque.land` a frame; item 100
+
+Asked by the lead (mails of 12:33 PM, 12:36 PM, 12:39 PM, 12:58 PM and 1:10 PM MT; `lead/integrate3/rulings_out/P2C-141.md`,
+`P2C-147.md`, `P2C-151.md`). What a writer must do: nothing to its files for the tool to run; make the layouts again and draw
+them (`make.py <module> --text-scale all` through the slot wrapper). New misses and notes may show; they are listed below.
+
+- (b) A plate asked shorter than its two caps (`pill.dark.plain` is 381 by 72 px with caps of 44 and 165 px; at 20 pt high
+  the caps ask 58.1 pt and the tags are 44 to 52 pt long). Before: each cap was laid at its own size from its end and the
+  middle between stayed open. Now: the picture is scaled whole to the asked height, the left half of the asked length is
+  the picture's own left end, the right half its own right end, and the two meet in the middle over a fade a quarter of
+  the height wide. No end is squeezed, nothing is mirrored. Where the two halves differ at the join by more than 8 of 255
+  on average the tool writes a STAND-IN note with the piece and the asked length (PROPOSAL of the tool builder: the 8;
+  `PLATE_JOIN_SHOWS` in `compose.py`).
+- New MISS `plate drawn whole`: any plate whose inside is left open (a column clear through its middle rows).
+  MEASURED by the tool builder on the whole library made fresh at 100% (1,228 layouts, pages built with no browser,
+  12:40 PM to 12:50 PM): before, 111 open plates in 71 layouts, all `pill.dark.plain` (Level up, Banish, Lessons,
+  Chest, the example parts, the kit swatch); now 0, and 0 STAND-IN join notes.
+- (h) Back's arrow on a darker square. Cause, MEASURED: not in the kit. `redraw/button.iconbox.box.png` is one even face
+  (median 33, 32, 33) and `icon.back.png` has no ground. The square was this tool's own flat floor (`floor_fill` `#17130f`,
+  5 pt in, with its inner shadow), written for the first piece, laid over a frame that is painted solid. Cure in
+  `load_kit.py`: a frame whose own picture is solid inside its slices draws its own middle (`"middle": "own"`) also where
+  the template gives a `floor_fill`; only a floor part keeps it out. In `parts/parts.json` two rows change:
+  `button.iconbox` and `field.text` gain `"middle": "own"`. So `field.text` shows its painted face (about 40, 39, 33)
+  where it showed `#0d0b09`. The computer's Back had the same square.
+- (c) New MISS `words clear of other words`: two elements with words, neither inside the other, whose word boxes cross by
+  more than 1 px of the picture both ways. PROPOSAL of the tool builder for the word box: sideways the letters' own ink,
+  down from the top of the first line's capitals to the foot of the last line's; only what is seen counts; a text under a
+  dim layer or wholly hidden by a later piece is not read.
+- (c) NOTE `floating piece over the word of a control`: a floating piece drawn later than a control and lying over its
+  word gives one note for that word with the control's name and the share of the word covered, the same for part or
+  whole. The covered letters are left out of the contrast read; a word covered whole says `covered by "<piece>", drawn
+  later` and is not a contrast miss. PROPOSAL of the tool builder: the floating parts are `rules.json` `floating_parts`
+  (`tooltip`, `tooltip.pointer`, `plate.notice`, `plate.lesson`).
+- (c) `python3 compose.py --fresh <layouts folder> <out folder>` draws nothing (no slot): exit 1 where a measures file is
+  older than its layout, where its layout is gone, or where a layout given has no measures file at 100% among those given.
+  PROPOSAL of the tool builder: older is by the files' own times.
+- (i) `icon.reroll.light`: a row of `parts.template.json` (`"copy_of": "icon.reroll", "ink": "#f4ecd8"`, the colour of
+  the style `label` in `styles.json`). The tool gives every pixel of the icon that colour and keeps its shape; each draw
+  writes a STAND-IN note until the piece is painted. `"ink"` works on any `copy_of` row of an icon.
+- (i) NOTE `faint icon`: a kit icon under 3 to 1 (`rules.json` `icon_contrast_min`) against the ground under it. PROPOSAL
+  of the tool builder for the measure: the icon's opaque pixels (its own alpha fitted to its drawn box, 0.9 or more) are
+  read in the final picture and in the same page drawn once more without its kit icons; the ratio is the WCAG one between
+  the two median luminances. Not read: an icon under a dim layer, out of view, turned, or hidden by a later piece. It
+  costs one more read of the page for a layout that draws a kit icon.
+- `over_field` and `pin` (P2C-141 (e), P2C-151 (c)): taken for their form only; `SCHEMA.md` sections 1 and 2.1 and the
+  row at its end, with a worked example of a corner piece, an edge middle and a span. A wrong value stops the tool. In a
+  layout with `"over_field": true` a top-level element with no `pin` (not the backdrop, `"bleed": true`; not a dim
+  layer) gives the NOTE `pin missing`; it becomes a stop once Part B has run. The window view that places by them is
+  not in this release.
+- `plaque.land` is a frame (asked by the World map writer at 1:09 PM MT, the lead's word of 1:10 PM, for P2C-96 (c)):
+  slices 36 px on each side as the kit states them, `"middle": "own"`, `"slice_pt": 9`, `"band_pt": 4`, the shadow kept;
+  an element's own `slice_pt` sets the band. The row has no `caps` and no `clear_from` any more.
+- Item 100 (P2C-143 (s); asked by the library builder at 1:03 PM MT, agreed with the text tools builder at 1:11 PM):
+  `rules.json` `"pair_last_word": "all"` pairs the last two words of every wrapped paragraph, centred or not; `true`
+  is the centred paragraph only. The same test as `dk.measure.pairs_last`. MEASURED by the tool builder at 1:15 PM on a
+  left-aligned paragraph of nine short words in boxes 104 and 112 pt wide: with `true` the last of three lines holds one
+  word (39 px of ink), with `"all"` two (120 px); three lines both times.
+- `icon.hold.light` and `icon.banish.light`, made the same way (asked by the Level up writer at 1:37 PM MT: the three
+  tool icons are dark ink for gold and stand on a spent or a dim tool's dark plate). PROPOSAL of the tool builder until
+  the lead rules: P2C-147 (i) names `icon.reroll.light` alone. Each draw says STAND-IN.
+- `box.block` is no stand-in any more (P2C-143 (c) item 58: "`plate.stat` at block size ends the `box.block` stand-in;
+  there is no stand-in after it"; asked by the library builder at 1:24 PM MT). Its row in `parts/parts.json` lost
+  `"status": "placeholder"` and `"stand_in"`; its picture and its 5 pt corners stay; no STAND-IN note where it is drawn.
+  Its status reads `not judged`. `proof/check_p2c47.py` line B2 now asks for no STAND-IN note.
+- Proof: `proof/check_p2c147.py` (parts A to J), `out/proof/P2C147.md`, in `proof/run_proofs.py`.
+- MEASURED by the tool builder on a copy of the tool with the parts file that is now live, through the slot wrapper.
+  The whole proof set, 1:15 PM to 1:37 PM: 105 lines, 2 not as it must be, exit 1. The two: `check_g13b.py` asked
+  `rules.json` for `"pair_last_word": true` (the proof's own line; it now asks `"all"`); `check_kg6.py --quick` could
+  not compare a picture (its stored pictures were older than `styles.json`, changed at 12:10 PM by the file's time).
+  Cured and run again, 1:39 PM to 1:51 PM, each exit 0: `check_kg6.py` whole, against pictures stored anew from the
+  tool of before (`compose.py` md5 e1e9ee4d388dc5a38a6ea33fdddc6c91), on the proof's stand-in parts: 50 pictures, 0
+  differ; `check_g13b.py` 17 lines; `check_p2c47.py` 11; `check_p2c147.py` 24; `check_switch_load.py` 31;
+  `check_kit_load.py` 19. The whole set was not run a second time after the two cures.
+- `parts/parts.json`: 216 ids before, 219 now (the three light icons); changed rows: `button.iconbox`, `field.text`,
+  `plaque.land`, `box.block`. Written beside and moved in; its md5 changes.
+- Not mine, seen in the library run: eight layouts stop in the tool before and now (`chest_summary_redraw_0_*`,
+  `chest_summary_redraw_1_dim_*`: unknown state "iron").
+- Not done here: the window view, the stop for a missing pin, the list of parts outside the design box, the mock
+  maker's hit check in the release. They come with the next release.
+
+### 2:18 PM MT, Dec 1: the window view (`--window`), the stop for a missing pin behind a switch, the hit check in the release (P2C-141 (c) to (f) and (l), P2C-151 (c) and (d))
+
+Asked by the lead (mails of 12:36 PM, 12:39 PM and 12:58 PM MT; `lead/integrate3/rulings_out/P2C-141.md`, `P2C-151.md`).
+What a writer must do: nothing. The normal draw and every check are as before; a layout needs no change to be drawn on a
+window. The pins and `over_field` of Part B are what the view places by.
+
+- The window view: `python3 compose.py <layouts> --window 360x800 --insets 30,0,0,0 [--hits] [--out DIR]`, through the
+  slot wrapper. `--window WxH` is the real window in pt (px on the computer); `--insets` is the system's insets as top,
+  bottom, left, right (none given: 0); `--window reference` is the layout's own reference window with its own insets.
+  It writes `<name>_w<W>x<H>[_i<top>-<bottom>-<left>-<right>][_hits].webp` and `<name>_w..._window.json` (s, the real
+  safe box, the block, where each top-level piece was laid and its real rectangle, the family (d) gives that window,
+  notes, the hit rectangles). No check is run and no measures file is written: exit 0 when drawn, 2 when a layout or an
+  option could not be read. One line per layout starts with `VIEW`.
+- How it lays the layout (P2C-141 (c) and (e)). s by (c): the least of the four fractions on each axis, the upright
+  phone's top inset counted 1 pt more, 2.00 at most on a touch family; the computer `min(W / 1920, H / 1080)`. The real
+  safe box: on each side the larger of the system's inset and the family's own margin times s. The block: the design
+  box times s, centred in the real safe box; every top-level element without a `pin` is part of it. The ground: every
+  top-level element with `"bleed": true` or a `"dim"` whose box is the whole design window is scaled evenly to cover the
+  real window, centred. A top-level element with a `pin` keeps its offset from that anchor of the design box, times s,
+  from the same anchor of the real safe box; a span keeps its two side offsets times s and its box is made as long as
+  that leaves, so its run lengthens and its caps keep their drawn size times s. Each piece is moved to a whole device
+  pixel. The words are fitted at the design size first, as in the normal draw, and scaled with their piece.
+- PROPOSALS of the tool builder in it, each for the lead to rule: (1) what the ground is (the whole design window, so
+  the field stand-in and a dim layer fill the window and a small `bleed` piece does not); (2) a `bleed` piece that is
+  not the whole window and has no `pin` goes with the block, and the file notes it; (3) a tiled ground is scaled to
+  cover like a painting, it is not tiled further; (4) the field behind a HUD is the layout's stand-in scaled to cover,
+  not the play field's equal area of `BALANCE-feel.md`; (5) the numbers live in `rules.json` `window_rule` (own margins
+  and the 1 pt as P2C-141 (b) and (c) state them; the reference insets as the mock maker's script holds them, the
+  iPad's 32 and 20 being its choice).
+- The family (d) gives a window is written beside the picture (`family_by_d`, with s and the block's share for each
+  touch family). The tool does not swap the layout: it draws the file it was given and notes where (d) names another
+  family.
+- `--hits` draws over the picture: each touch thing's drawn box (cyan), its hit rectangle by (f) (magenta at 48 pt or
+  more on its short side, orange under 48, red under 44), the real safe box (yellow), the block (green). The things and
+  the rectangles are the mock maker's own code (`proof/touch_p2c141.py`, `things` and `hits_f`, a copy of
+  `reports/window_mock_maker/touch_p2c141.py`, md5 94fc6f760a51ab63962c43e5f403df2b); the tool only puts each thing
+  where its top-level piece was laid and stops a side at the window's edge less the system's inset.
+- The stop for a missing pin (P2C-141 (e): "stops where one is missing"; the lead's mail of 12:36 PM: a NOTE until
+  Part B has run). `rules.json` `"pin_missing_stops": false` today: the NOTE `pin missing` as in release 1. Turned to
+  `true` on the lead's word, a layout with `"over_field": true` and a top-level element with no `pin` (not `bleed`,
+  not `dim`) stops the tool, exit 2, with the names. MEASURED by the tool builder: no live layout carried `over_field`
+  or a `pin` at 2:04 PM MT.
+- The hit check in the release (P2C-151 (d)): `make_release.sh` copies `proof/touch_p2c141.py` into the release, runs
+  `python3 proof/touch_p2c141.py --check --compose <this folder>` (no browser), writes what it prints to
+  `proof/HIT-CHECK.txt` in the release and ends with exit 1 where the check does not pass. The release folder is made
+  either way.
+- Limits, MEASURED or by the way it is made. A kit plate is drawn at the design size and scaled as a picture, so at s
+  other than 1 it is resampled, not laid again. Children of a span keep their place from the span's left end; a child
+  that should follow the right end does not. A glow or a blend of one piece does not reach into another piece (each
+  top-level piece is a group of its own in the view). The browser draws a box edge that lies on a half pt at the next
+  whole pt, in the normal draw and in the view alike (MEASURED on the proof's layout: a fill at x 206.5 pt starts at
+  px 621 of 3 px per pt).
+- A small find for the lead, cause UNKNOWN: by (c) and (e) the block on 750 by 832 pt (upright, s 1.0532) is 48.6% of
+  the window where P2C-141 (d) prints 48.7%; on 852 by 883 pt (insets 56 and 32, iPad, s 0.8320) it is 73.0% of the
+  window less its insets (72.96) where (d) prints 72.9%. s and the family agree with the ruling on both.
+- Proof: `proof/check_window.py` (parts A to E), `out/proof/WINDOW.md`, in `proof/run_proofs.py`. MEASURED by the tool
+  builder through the slot wrapper, 2:13 PM to 2:14 PM MT on a copy of the tool: 12 lines, 0 not as it must be, exit 0. The four reference windows with
+  their own insets: s 1.0 and the block is the design box to the last digit (upright x 16 to 377, y 60 to 818, with the
+  1 pt; y 59.5 without it); a block layout and a layout over the field drawn as ever and through `--window reference`:
+  8 pairs of pictures, 0 px differ. 360 by 800 with a top inset of 30: upright phone, s 0.9160, the design box's marker
+  at px x 44 to 1036, y 183 to 2266, where (c) and (e) put it. 852 by 883 with 56 and 32: iPad, s 0.8320, px x 17 to
+  1687, y 315 to 1498. 750 by 832 with none: upright phone, s 1.0532 (iPad 0.732, not on offer), px x 555 to 1695, y 51
+  to 2445. On each of the three the ground fills the window and a corner piece, an edge middle, a span with a right
+  offset of 52, a low left piece and a centre piece lie where their anchors put them, to 1 px. `--hits` on 360 by 800:
+  a thing of 30 pt at the block's corner is drawn 27.48 pt and its hit rectangle is 48 by 48 real pt inside the window
+  less the inset.
+- Confirmed on the live folder through the slot wrapper, 2:18 PM to 2:22 PM MT, each exit 0: `proof/check_window.py` 12
+  lines, `proof/check_p2c147.py` 24 lines, `proof/check_kg6.py --quick` 4 lines (the normal draw: 0 px differ from the
+  stored pictures). `sh make_release.sh` at 2:22 PM: the hit check exit 0, RESULT pass (upright phone 294 layouts,
+  smallest hit side 48.0 pt at 0.916; sideways phone 286, 48.0; iPad family 288 at 0.75, 44.2, 15 under 48).
+- Looked at by the tool builder, 2:15 PM MT, on live layouts with the live parts: Pause (`pause_build`, upright) on 360
+  by 800 with `--hits`, the HUD (`hud_boss_deepest`) on 750 by 832 and on 852 by 883, the Store on 852 by 883 and on a
+  computer window of 1280 by 800. The HUD has no pins yet, so it lies with the block in the middle of the field.
+- The lists of P2C-147 (c) and P2C-141 (e), MEASURED 1:53 PM to 2:08 PM MT on the live layouts (1,243 files, 0 stopped):
+  `out/proof/P2C-147_lists/LISTS.md` and four TSV files. Words crossing: 5 pairs in 4 layouts. A floating piece over a
+  control's word: 10 in 10 layouts. A part outside the design box, the backdrop and the dim layers left out: 474 in 48
+  layouts; the field stand-in's tiles apart, 1,761 in 252 layouts.
+- Not done: the whole proof set was not run again (last whole run 1:15 PM to 1:37 PM, before the two cures of release 1);
+  `out/proof/PROOFS.md` still shows the run of 12:07 PM.
+
+### 4:44 PM MT, Dec 1: release 3: the page frame at the window's edge, the seal by its shape, the light tool icons, the list's class (P2C-161, P2C-162 (c), P2C-168 (e), P2C-170, P2C-172 (e); the lead's mails of 3:07 PM and 3:11 PM MT)
+
+No command line changes. No layout that passed misses. `pin_missing_stops` stays `false` until the lead says (P2C-170 (g)).
+
+- The page frame (P2C-161 (c), P2C-170 (b) (2)). New key `page_frame` (`SCHEMA.md` section 2.1), agreed with
+  `/root/layout_library_builder` at 3:10 PM MT: `true` on the frame's top-level element (with `bleed`, no `pin`, the
+  whole design window as its box), and on each direct child where that window stands (`top_left`, `top_right`,
+  `bottom_left`, `bottom_right`, `top`, `bottom`, `left`, `right`). The library writes it by `w.page_frame()` once it
+  finds the key in this file's `EL_KEYS`. The normal draw does not read it. In the window view the frame stands at the
+  real window's edge: rail and corner times s, each corner at its own corner, each side's rail windows laid again from
+  the corner by the first window's length, the last one cut.
+- A smaller `bleed` piece in the window view (P2C-170 (b) (2)): with no `pin`, in a layout with `"over_field": true`, it
+  is the field's and takes the ground's place and scale; in a layout of blocks it goes with its block and the file
+  notes it. A piece with a `pin` is pinned, `bleed` or not.
+- The other four proposals of release 2's block stand as the lead ruled them (P2C-170 (b)): (1) accepted; (3) accepted
+  as a limit of the view alone; (4) accepted; (5) accepted, and the iPad's real insets are UNKNOWN until measured on a
+  device.
+- The find on the percentages in release 2's block is closed (P2C-170 (c)): it is the rounding of the window's size,
+  not the families (749.71 by 832 gives 48.658%, 750 by 832 gives 48.639%; 72.925% and 72.958% likewise). "72.9% of the
+  window" reads "of the window less its insets". No number of the rule changes.
+- The seal (P2C-168 (e)): a seal whose piece is drawn whole in a box of at least the square its role asks, and is
+  smaller one way by its own shape (`node.current`, 176 by 183 px, drawn 50 by 52 in a box of 52), is the NOTE `seal
+  drawn by its shape`, not the MISS `drawn size`. A seal in a box under the square still misses.
+- The light tool icons (P2C-170 (a), amending P2C-147 (i)): `icon.hold.light`, `icon.banish.light` and
+  `icon.reroll.light` are the piece on the tool buttons; the tool writes no STAND-IN note for them. On the Upgrades'
+  two rows `icon.reroll.light` is a STAND-IN until the rows wear the landed `icon.single.card_pair` and
+  `icon.single.chest` (P2C-175 (c), the lead's mail of 3:38 PM MT: the ask for `icon.stat.reroll` and
+  `icon.stat.redraw` is withdrawn; the Upgrades writer names the pieces in its module). PROPOSAL of the
+  tool builder: the tool tells the two uses apart by the layout's `screen_id` (`rules.json` `ink_stand_in`, today
+  `upgrades` and its two confirm panels `buy_confirm` and `refund_confirm`, which show the same rows). The three `made` texts in `parts.template.json` and `parts/parts.json` say so; nothing else in the two
+  files changed.
+- `bleed` (P2C-170 (d), (e), P2C-172 (e)): the mark is for ground, and for the window of a sideways row widened for its
+  glow. The tool gains no marker key; the Land view's knight and base keep `bleed` (P2C-169).
+- The Credits opened from Settings in a paused run (P2C-162 (c)): nothing to build. The view reads any top-level `pin`
+  in any layout, and the library's HUD pieces carry theirs; the Credits' module names none.
+- The five loose hand layouts (P2C-170 (f)): `pause_upright_phone.json`, `pause_sideways_phone.json`,
+  `pause_ipad.json`, `pause_computer.json` and `levelup_upright_phone.json` moved from the top of `layouts/` to
+  `proof/hand_layouts/`. They are proof material of this tool, written by `proof/make_layouts.py`; an `_example_`
+  folder under `layouts/` is the library's and is written again by every `make.py` run. `proof/make_layouts.py`,
+  `proof/run_proofs.py`, `proof/check_kg6.py` and the five keys of `proof/kg6_before.json` name the new folder (no hash
+  changed); so do the examples in `compose.py`'s and `board.py`'s first lines and in `SCHEMA.md` section 9.
+  `out/proof/PROOFS.md`: the three command cells that named `layouts/*.json` are mended, with a dated line at its top.
+- Every release of this tool, in one table (asked by the lead at 3:43 PM MT for the row LR511). Two counts: one before
+  the kit switch, one after it. A release is a state of the tool that got a number in a ruling or a mail; every line
+  is STATED from the file named, and nothing was worked out afterwards. "not recorded" means no file I can read holds it.
+
+| count | name | time, MT, Dec 1, 2026 | `compose.py` md5 | what it brought | where it is STATED |
+|---|---|---|---|---|---|
+| before the kit switch | release 1 | not recorded | not recorded | not recorded: no file names a release 1 of this count | |
+| before the kit switch | release 2 | 3:35:41 AM | f1b671e141471f0e6fe957bedc252108 | `"break"` on a text, `hud_count_outline`, the two bars' fills | RULINGS-G2 P2C-55; this file, the block "3:36 AM MT, Dec 1" |
+| before the kit switch | release 3 | 4:51 AM (moved in 4:51:50 AM) | 7e76d399541ea1c8db03d9b5015f559f | `"as_label"`, `box.block`, the dash ahead, `"icon_filter": "dim"`, `"break": "dot"` | RULINGS-G2 P2C-70 (g) and P2C-74 (f); the block "4:52 AM MT, Dec 1" |
+| before the kit switch | release 4 | moved in 6:17 AM; mailed 6:51 AM | 41b06b65fcb8cd6ed367b803d99c6294 | slices given by the kit, the two-layer tile part, the dash ahead at 1.23, `"own_words"` | RULINGS-G2 P2C-108; the block "6:51 AM MT, Dec 1" |
+| before the kit switch | release 5 | 11:50 AM, the head of the switch's block; the time `make_release.sh` ran: not recorded | e1e9ee4d388dc5a38a6ea33fdddc6c91 | the kit switch: `load_kit.py` takes the whole redraw table | `lead/integrate3/SWITCH-STEPS.md` step 7 (the name); the blocks "11:50 AM MT, Dec 1" and "1:51 PM MT, Dec 1" (the md5, as "the tool of before") |
+| after the kit switch | release 1 | 1:51 PM | not recorded | P2C-147 (b), (c), (h), (i): the short plate, the open plate, words that cross, the floating piece, the light arrows, the faint icon; `pin` and `over_field` taken for form | the block "1:51 PM MT, Dec 1" |
+| after the kit switch | release 2 | 2:18 PM | 65ad40b9c014647fb16023cd5e74392a | the window view (`--window`, `--insets`, `--hits`), `pin_missing_stops`, the hit check in the release | the block "2:18 PM MT, Dec 1"; `lead/integrate3/PART-B2-START.md` line 8 |
+| after the kit switch | release 3 | 4:44 PM | b2bdcb72468d1bbb44df066b1b4af321 | the page frame at the window's edge (`page_frame`), the seal by its shape, the light tool icons, the hand layouts moved | this block |
+
+  Beside the table. Three moves between release 4 and the kit switch carry no release number in any file I can read:
+  8:20 AM (`compose.py` 5f3c9dc35aae0cedeb9c8db11d206bfe: `pill.pale`, P2C-108), 9:38 AM
+  (78ab959bb52073358a0273596ff7cb2a: `"kind": "one_line"`), 10:00 AM (6b582d8fa1e18f1a19153a0e5088f2e2: `"fade"`). The
+  moves before release 2 are in this file's blocks of Nov 30 and Dec 1 with their md5; none is named a release there.
+  For release 1 after the switch no md5 was written at the time; the copy of `compose.py` the tool builder kept when
+  release 2 moved in gives 250712e5b004dd60fadb16ad1d44bba5 (MEASURED by the tool builder at 3:46 PM MT, Dec 1, on that
+  copy, not on the live file of 1:51 PM).
+
+MEASURED by the tool builder on a scratch copy of the tool with this release's files (`compose.py` b2bdcb72468d1bbb44df066b1b4af321), through the
+slot wrapper, 4:07 PM to 4:17 PM MT, Dec 1:
+
+- `proof/check_p2c170.py` (new, in `proof/run_proofs.py`): 5 lines, 0 not as it must be, exit 0. `node.current` (176 by
+  183 px) as a seal in a box of 52 by 52 pt is drawn 50 by 52 and passes with the NOTE; `node.open` (350 by 352 px)
+  draws 52 by 52 with no note; `node.current` in a box of 50 by 52 pt is a MISS, exit 1. Three buttons with the three
+  light icons on a layout with `"screen_id": "level_up"`: 0 STAND-IN notes; with `"screen_id": "upgrades"`: 1, on
+  `icon.reroll.light`.
+- `proof/check_window.py`: 16 lines (12 before), 0 not as it must be, exit 0. New: F, a piece of 40 by 40 pt marked
+  `bleed`, no pin, on 750 by 832: over the field it is laid `ground` at the ground's scale 1.9084, on the picture px x
+  1031 to 1259 (must be 1030.5 to 1259.5); in a layout of blocks it is laid `block` at 1.0532, and the file's note
+  says so. G, the page frame on the iPad (852 by 883, insets top 56, bottom 32: s 0.8320, rail windows a side top 2,
+  bottom 2, left 4, right 4; the frame's least depth 24, 24, 24, 23 px against the reference picture's 28 times s,
+  23.3; 0 px inside the frame that are not the ground) and on the computer (2560 by 1080: s 1, windows 3, 3, 3, 3;
+  depth 20 on every side, as on the reference picture); `--window reference` against the tool's draw: 0 px differ on
+  both. H (P2C-162 (c)): a layout with no `over_field` that holds five pinned pieces and a panel of its own with no
+  pin, rules with `pin_missing_stops` true, on 360 by 800: exit 0, the five laid by their pins, the panel with the
+  block, 0 notes of `over_field`.
+- `proof/check_kg6.py --quick`: 4 lines, 0 not as it must be, exit 0 (the hand layouts read at their new place: 12 pictures drawn
+  against the pictures of the tool before, 0 differ).
+- `proof/check_p2c147.py`: 24 lines, 1 not as it must be, exit 1. The one line is F, which asked for one STAND-IN note
+  on `icon.reroll.light` in a layout that is no Upgrades screen: the demand of P2C-147 (i) that P2C-170 (a) took away.
+  The proof's line now asks for none; the other 23 lines were as they must be.
+
+Not done, said plainly:
+
+- The lists of `out/proof/P2C-147_lists/` with the class column (P2C-161 (h)): the run over the live layouts began at
+  4:17 PM MT and had not ended when this block was written. A block of its own follows when it has.
+- The no-browser compare of every live layout's page, release 2's code against this release's, began at 3:39 PM MT
+  and had not ended either. What stands in its place until then: no live layout holds `page_frame` (MEASURED 4:18 PM
+  MT by a search of `layouts/`: 0 files), and the other changes write notes only or turn a MISS into a NOTE.
+- `proof/check_p2c147.py` with its mended line F, and the three other proofs on the live folder: queued behind the
+  list run; a block follows.
+- The window view of Mount won on the iPad with the real pieces and a frame that carries `page_frame`: not looked at;
+  the library builder writes the key after this release and looks.
+- `out/pause_*.webp` and `out/levelup_upright_phone.*` at the top of `out/` are old pictures of the five hand layouts;
+  they stay where they are.
+
+### 5:00 PM MT, Dec 1: release 3 on the live folder, proven; the lists; the page compare
+
+MEASURED by the compose tool builder on this folder (compose.py b2bdcb72468d1bbb44df066b1b4af321), one call through the slot's
+priority lane, 4:51 PM to 5:00 PM MT:
+
+| proof | lines | exit |
+|---|---|---|
+| `python3 -B proof/check_p2c147.py` | 24, 0 not as it must be | 0 |
+| `python3 -B proof/check_p2c170.py` | 5, 0 not as it must be | 0 |
+| `python3 -B proof/check_window.py` | 16, 0 not as it must be | 0 |
+| `python3 -B proof/check_kg6.py --quick` | 4, 0 not as it must be; 0 px differ on the three build layouts | 0 |
+
+- The lists (`out/proof/P2C-147_lists/LISTS.md`, written 4:47 PM MT): MEASURED 4:17 PM to 4:46 PM MT on the live layouts, 0 not
+  read. Words crossing: 0 pairs. A floating piece over a control's word: 10 in 10 layouts (`resume_panel` 9, `settings` 1). A part
+  outside the design box: 2,145 in 292 layouts: ground by its mark 2,124; light in the window of a sideways row 16
+  (`codex_bestiary` 9, `world_map` 7); the page frame 5 (`mount_won` 4, `campaign_ending` 1); no fault. The field stand-in's
+  tiles: 721 in 108 layouts. Lights within 7 pt, not listed: 2 (`world_map`).
+- Release 2's code against release 3's, every live layout, the page and the notes, no browser (ended 4:51 PM MT): 1,239 layouts;
+  1,194 the same; 44 with the same page and fewer notes (the STAND-IN notes of `icon.hold.light`, `icon.banish.light`,
+  `icon.reroll.light` on `level_up`, `chest`, `banish_confirm`: P2C-170 (a)); 1 with another page, `layouts/pause/pause_build_ipad.json`,
+  which its writer wrote again at 4:47 PM MT while the compare ran; the Pause's 17 layouts compared again: 17 the same.
+- SEEN by the tool builder: Mount won on the iPad in a window of 852 by 883 with insets 56, 32: the page frame stands at the
+  window's edge, its corners at the window's corners.
+- A fault that stands, for release 4 (MEASURED by the Title writer, 4:31 PM MT): with `--window`, a `span_top` piece takes the
+  window's width and its `well` child keeps a `box` of the design width, and the run ends with exit 2. The way round until then:
+  leave `box` out of the `well` child.
+- P2C-175 (2): `icon.reroll.light` stays in the loader. Layouts name it on `level_up` (16 layouts), `chest` (12), `banish_confirm` (8) and
+  `buy_confirm` (2); none of `upgrades` or `refund_confirm` does (counted when this block was written).
+
+### 5:30 PM MT, Dec 1: kit load 2, the 21 names of P2C-131 (a)
+
+The lead's order: `lead/integrate3/KIT-LOAD-2.md` and its word of 4:46 PM MT (the load brings every name but the Dread bar's
+new frame; `bar.boss.dread` keeps its row). No release: `compose.py` is untouched (b2bdcb72468d1bbb44df066b1b4af321), no
+command line of a layout changes, `SCHEMA.md` is untouched.
+
+What changed in this folder:
+
+- `parts/parts.json`: 219 ids to 240. In: `icon.achievement.<id>` (9, 228 px square), `icon.element.<name>` (6, 186 px square),
+  `icon.lesson.mouse` and `icon.lesson.mouse_hold` (78 by 114), `slot.hud` (a fixed piece, 220 px square), `plate.boss_name`
+  (a plate, 1809 by 159, caps [75, 75], `clear_from` [74, 74]), `ribbon.card` (a plate, `"label": "dark"`, 555 by 108, caps
+  [49, 51], `clear_from` [48, 50], status fault: the cutter's T4), `flourish.rule` (a whole piece, 1185 by 72). Changed:
+  `panel.parchment.ornament` (`size` [72, 54] to [216, 162], the same picture file, landed larger) and `toggle.track.off` (the
+  kit's painted piece in place of the stand-in the load made; the same canvas, 273 by 117). `bar.boss.dread`: the same row.
+  The caps and `clear_from` are MEASURED by the loader on the pictures: the kit's rows of these pieces hold no `slices_b1`.
+- `parts/to_come.json`: `{}`. No name is to come.
+- `parts.template.json`: the 21 rows that held `to_come` now hold their kind and their `"kit"` piece.
+- `load_kit.py`: `--hold <kit id>/<piece>` (the piece is left out of the load; the part of its name keeps the row it has), and
+  `to_come.json` is written empty when no row is to come (before, the old file stayed).
+- `proof/check_switch_load.py`: two lines take the new state (the off toggle is the kit's piece; no name is to come).
+- `out/proof/LOAD-2.md`: the load's report.
+
+PROPOSAL of the tool builder, accepted by the lead at 5:01 PM MT: `flourish.rule` is a whole piece until release 4 (the tool has
+no kind with a fixed middle and stretching ends). A layout gives it a box of its own shape (16.46 to 1).
+
+MEASURED by the compose tool builder before the move-in, in a scratch copy:
+
+- The load: `load_kit.py <kit>/references/kit/parts --table redraw_parts --hold bar.boss/dread` into a scratch folder, 5:00 PM MT:
+  exit 0; 169 pieces loaded (17 fault, 152 not judged), 1 held, 0 with no part, 0 with no picture.
+- Against the live `parts.json` (md5 70e67a2454536569361c2390da85eca4): what the list above says, and no other row moved but for
+  the load's time in `made`.
+- `proof/check_switch_load.py`: 31 lines, exit 0. `proof/check_kit_load.py`: 19 lines, exit 0. Both ended 5:12 PM MT, no browser.
+- Three pages through the slot's priority lane at 5:03 PM MT (computer, iPad, upright phone; a proof layout of the tool
+  builder's that names all 21 parts, the ornament and an off toggle): all three drawn, no ERROR. The run's exit is 1 by MISS lines
+  of the proof layout's own sizes (words under the floor, a toggle under its size), none a part's. SEEN by the tool builder on
+  the computer's page: nine emblems, six marks, two mice, the HUD's slot, the name plate at three lengths with its studs whole,
+  the ribbon at four lengths with its notches whole, the flourish whole, the off toggle, the ornament.
+- NOTES the tool writes there, for the writers to know: `faint icon` on each of the nine emblems on a dark ground (1.37 to 2.30
+  to 1 by the median of the emblem's pixels; the rule of P2C-147 (i) was made for one-ink icons, and an emblem is a painted
+  medallion: PROPOSAL of the tool builder, for release 4, that the lead rules whether the note is asked of them); `run mirrored
+  and repeated` on `ribbon.card` at 185 by 36 pt and longer.
+- The live layouts that name the ornament or draw a toggle, the live parts against the scratch parts, the page and the notes,
+  no browser: twenty of the 122 (`upgrades` 4, `buy_confirm` 2,
+  `refund_confirm` 2, `settings` 8, `save_notices` 4), ended 5:10 PM MT: 16 the same; 4 differ (`settings`, `toggle_off` on the
+  four shapes) in the off track's picture file alone, no note changed. The compare of all 122 had not ended at the move-in; its
+  result stands in the next block.
+
+What a writer sees: the off toggle is the painted piece from the move-in on. A layout that names one of the 21 parts is drawn
+with it and no longer ends on "no piece yet"; what the library draws with them comes with its stamp and each module's own line. Not done: the Dread bar's frame with whole
+round studs, the flourish's stretching lines and the `span_top` mend of the window view: release 4. The way back:
+`load2_back.sh` in the tool builder's scratch folder, which puts back every file above as it stood.
+
+### 5:34 PM MT, Dec 1: kit load 2 on the live folder, proven
+
+MEASURED by the compose tool builder after the move-in of 5:30 PM MT (`parts/parts.json` b94f0f643c20c7ea415878ccffb73159, in
+at 5:30:03 PM MT):
+
+- The proof layout's three pages on the live parts, through the slot's priority lane, 5:30 PM MT: each picture the same as the
+  scratch one, 0 px differ (1920 by 1080, 2048 by 1536, 1179 by 2556 px).
+- `python3 -B proof/check_switch_load.py`: 31 lines, exit 0. `python3 -B proof/check_kit_load.py`: 19 lines, exit 0. Both on this
+  folder, ended 5:34 PM MT, no browser; `out/proof/SWITCH-LOAD.md` and `out/proof/KIT-LOAD.md` are theirs.
+- The page compare the block above left open ended 5:28 PM MT: the 122 live layouts that name the ornament or draw a toggle,
+  the parts before against the parts of load 2, no browser: 90 the same; 32 differ (`settings` 16, `_example_parts` 16), each
+  in the off track's picture file alone; no note changed. The ornament's larger picture changes no page.
+- The kit clone moved from 22e6f41f to f87f4b53 between the load and the move-in; `git diff --stat` between the two shows no
+  file changed under `references/kit`.
+- A fault of the tool builder's on the way: it deleted the scratch folders of its own running page compare once and started
+  the compare again; no result above comes from the broken run.
+
+### 7:26 PM MT, Dec 1: release 4 and kit load 3: the Dread frame in whole units, the rule's line, the final slot, the span's well, the window's ground
+
+The lead's order: `lead/integrate3/KIT-LOAD-3.md`, the tool builder's part, and the lead's mails of 5:01 PM to 5:53 PM MT. No
+command line and no layout key changes. `SCHEMA.md` gains one row at its end (told to `/root/layout_library_builder` at 6:07 PM,
+its word at 6:08 PM: no objection; told to `/root` at 6:18 PM, before the change).
+
+| count | name | time, MT, Dec 1, 2026 | `compose.py` md5 | what it brought | where it is STATED |
+|---|---|---|---|---|---|
+| after the kit switch | release 4 | 7:26 PM | 49ac4d01ed32acf64c3f671e9a49bcfd | the Dread frame in whole units (`unit`), the rule's line (`middle`, `tips`), a clear well, a `well` fill in a `span_*` track under `--window`, no dark line between the ground's tiles | this block |
+
+What changed in this folder:
+
+- `parts/parts.json`: 240 ids to 241, loaded from the kit at commit 648b68ffcd19358588fdbe2100327dd262a33bb3 (landings 14, 15
+  and 16; the scratch load took the files by `git show`, and the move-in checked the md5 of every kit picture in the clone
+  against it). MEASURED against the file as it stood (b94f0f643c20c7ea415878ccffb73159): one row in, three rows changed (`bar.boss.dread`, `flourish.rule`, `card.frame.evolved`), the
+  `fault` words of 12 rows (the kit's status text now names the mend of landing 16: `button.danger.c.t1`, `button.disabled`,
+  `card.frame.cosmetic.3`, `.4` and `.5`, `card.frame.evolved.frame.t6`, `field.text`, `frame.page.rails.t1`, `header.bar`,
+  `plate.row`, `plinth.turning.t2` and `.t3`), and nothing else. In: `slot.hud.final` (a fixed piece, 220 by 220 px, as `slot.hud` is). `bar.boss.dread`: from the old band
+  (689 by 188 px, caps 102 and 102, well 22, 23, 22, 24) to the kit's frame `redraw/bar.boss.dread.png`: plate, 1875 by 152 px,
+  caps 169 and 170, run 1536, `unit` 256, `stud` 115 to 140, `clear_from` 169 and 170, `well` 88, 42, 88, 42; no `way`, no
+  `grain_from`. `flourish.rule`: the same picture and kind, new keys `middle` 420 to 764 and `tips` 6 and 6. The mended
+  pictures (landing 15: `button.iron`, `button.small.gold`; landing 16: 42 pictures) keep their sizes and fits: their pixels alone changed. `card.frame.evolved`: `slice_pt` 11 to 52.7 and nothing else (see `load_kit.py` below). `parts/to_come.json`
+  stays `{}`. The load's report: `out/proof/LOAD-3.md`.
+- `parts.template.json`: three rows. `"bar.boss.dread": {"kind": "plate", "unit": 256, "kit": "bar.boss/dread"}` (no slice in the
+  row: the caps are MEASURED from the picture by `parts_json.py` `measure_unit()`, which finds where the run starts and stops
+  repeating by the unit; the 42 px on four sides of `KIT-LOAD-2.md` line 29 is not used, by the lead's mail of 5:53 PM MT);
+  `"flourish.rule": {"kind": "piece", "middle": [420, 764], "tips": [6, 6], "kit": "flourish/rule"}`;
+  `"slot.hud.final": {"kind": "piece", "fixed": true, "kit": "slot.hud/final"}`.
+- `compose.py` (49ac4d01ed32acf64c3f671e9a49bcfd):
+  1. `Kit.unit_run()`: a plate with `unit`. The lead's mail of 5:53 PM MT: "the two pointed end caps fixed whole (each about as
+     wide as the frame is high), the rails repeating one whole stud, nothing stretched through a stud or a point". MEASURED on the
+     picture: the run is six units of 256 px, the same to the pixel. A middle is laid as whole units, the asked length over the
+     unit's, rounded; the studs stand evenly apart; where two pieces of rail meet they are faded into each other over at most
+     16 px of the picture. MEASURED by the code on the Boss writer's four boxes (199 by 21.5 pt and 296 by 21.5 pt at 3 px a
+     point, 400 by 32 pt at 2, 625 by 50.5 pt at 1): 4, 7, 6 and 6 studs a rail. At the painted size the plate differs from the
+     picture in 1,252 pixels that are not opaque, by 5 of 255 at most, and in no opaque pixel. A box shorter than the two caps
+     is laid as release 3 laid it (the note STAND-IN of P2C-147 (a)).
+  2. `Kit.rule()` and `Kit.line_piece()`: a piece with `middle`. At its own shape (16.46 to 1) it is drawn whole, as before, so
+     no layout that draws it so changes. In another box: the height sets the scale, the middle and the tips are laid whole,
+     and each line is cut from the painted line, or mirrored and repeated where the box is longer (NOTE `run mirrored and
+     repeated`). A box too short for the middle and tips at that height: laid whole, NOTE `rule laid whole`.
+  3. `Kit.well()`: a track whose well is painted clear is read by its clear middle; the fill covers the rim's soft inner edge
+     (PROPOSAL of the tool builder: twice the mask's alpha, so no ground shows between frame and fill). MEASURED on a frame of
+     296 by 21.5 pt at 3 px a point, filled whole, over a ground of the key colour: 0 pixels of the ground inside the well's box.
+  4. The fault named in the block of 5:00 PM (MEASURED by the Title writer, 4:31 PM MT): with `--window` a `well` child that
+     keeps the design's whole `box` in a `span_*` track now takes the track's box. `proof/check_window.py` part I.
+  5. The dark line at x 335 (RULINGS-G2 P2C-188 (c) (5)). Cause, MEASURED by the tool builder at 5:57 PM MT on a page of the
+     field's tiles alone: two tiles of the field stand-in lie over each other by half a point (0.36 px in a window of 1366 by
+     768); under a scale that is not a whole number the browser draws each tile's cut edge soft, and the black page shows
+     through both. Tiles grown by one point: no line. The mend: in the window view a ground of more than one piece is drawn
+     as one layer (`will-change:transform` on its box). MEASURED on the Pause writer's layout
+     `layouts/restart_confirm/restart_kept_line_<shape>.json` in eight windows: only computer 1366 by 768 had the line (the
+     column at x 335 read 21.8 of 255 darker than its neighbours; after the mend 0.0). Other writers' windows: UNKNOWN, no
+     window picture of theirs is on this machine's `out/`. The World map's line was its own rounding, cured by its writer.
+- `load_kit.py`: `well_in()` reads a clear well; `edge_lines()` and the report's section "Edge lines near the key colour"
+  (P2C-186 (g)): it paints nothing. Its rule is a PROPOSAL of the tool builder: opaque pixels on the outermost row or column, tinted as the key colour
+  is, 4 or more of them. MEASURED: on landing 15's pictures 26 lines on 19 of the 171 loaded pictures; on landing 16's, 11 lines
+  on 9 (`out/proof/LOAD-3.md` lists them). On the 42 pictures landing 16 mended it still finds 17 lines on 16 pictures (mailed to
+  the lead at 6:36 PM MT for the stand-ins list).
+- `load_kit.py` `RULED_SLICE_PT`, `card.frame.evolved` 52.7 (PROPOSAL of Project Planner, mail of 7:11 PM MT, to go into P2C-193:
+  "the band draws at 11 pt"). The fault, MEASURED by the lead at 6:53 PM and 7:09 PM MT: the row kept `slice_pt` 11 while its
+  slice is a corner block of 273 px (`parts_json.py`: the kit list's corner number scaled to the picture, not measured), so the
+  frame drew at 11 / 273 pt a px and its band as a hairline. The band is 57 px (MEASURED by the lead; by the tool builder on
+  landing 16's picture: top and bottom rails 56 to 57 px, sides 55 to 56 px); 273 x 11 / 57 = 52.68. A ruled band is now also
+  set where neither the kit's measures nor a given slice fitted the row, and the load's report says it (section "A frame's
+  band as ruled"). MEASURED by the tool builder with `Kit.frame()` (no browser) on six boxes the layouts use, at 3, 2 and 1 px
+  a point: before, the top rail drew 2.0 to 2.3 pt thick, 1 pt in from the box's edge; now 11.0 pt (10 to 11 at 1 px a
+  point), 4 to 5 pt in; the corner block reaches 52.7 pt in; factor 1 in all. Who draws it: 20 layouts, `evolution` 12 and
+  `fusion` 8 (no layout of `evolve_fuse_choice` or `level_up` on this machine names the part); the narrowest side of a box is
+  142 pt, so none is under 2 x 52.7 = 105.4 pt and none takes the branch that scales the whole frame down. `floor_inset_pt`
+  4.4 and `inner_shadow_pt` 9.9 stand. On the 20 layouts the page, the MISS lines and the stops are the same before and
+  after (no browser; 7:16 PM MT); the frame's picture alone changes, and no check of this tool measures a card's content
+  against the corner block: the writers were told to look at their paddings.
+- `proof/kg6_layouts/_example_parts/choice_<shape>.json` (four frozen layouts): `run.card.partner_none` was struck from the
+  text file (P2C-179 (f); the text tools builder's mail of 5:41 PM MT). The line "Knight's Lance line 2" is taken out, and the
+  four rows of `proof/kg6_before.json` were measured again with release 3 (`_mended` in that file says how it was proven: the
+  old layout with the words kept had the stored pixels; the mended picture differs only within one point of that line's box;
+  release 4 draws the four to the same pixels).
+
+Proofs, MEASURED by the tool builder on the scratch copy of the tool (the live files untouched), each render through the slot's
+priority lane, Dec 1, 2026. On the final `compose.py` unless said:
+
+| proof | what it gave | exit | when, MT |
+|---|---|---|---|
+| `python3 -B proof/check_window.py` | 17 lines, 0 not as it must be (part I: the span's `well` child) | 0 | ended 6:49 PM |
+| `python3 -B proof/check_kg6.py` (whole) | 4 lines, 0 not as it must be; 46 pictures drawn, 0 differ from the stored pixels; 4 not compared (the four mended layouts, see the next row) | 0 | 6:49 PM to 7:12 PM |
+| the four mended frozen layouts | the old layout with the words kept, drawn by release 3, has the stored pixels: 4 of 4; the mended picture differs from it only within one point of the taken line's box: 4 of 4; release 4 draws the four mended layouts to release 3's pixels: 4 of 4; the four rows written | 0 | ended by 7:23 PM |
+| `python3 -B proof/check_kg6.py --quick` after the four rows were written | 4 lines, 0 not as it must be; 12 pictures, 0 differ (the quick set does not hold the four mended layouts: the row above proves those) | 0 | 7:23 PM |
+| `python3 -B proof/check_p2c170.py` | 5 lines, 0 not as it must be | 0 | ended by 7:13 PM |
+| `python3 -B proof/check_kit_load.py` | 19 lines, 0 not as it must be | 0 | ended 7:15 PM |
+| `python3 -B proof/check_p2c147.py` | 24 lines, 0 not as it must be; on the file before two comments and one note's wording were changed, not on the final one | 0 | 6:27 PM to 6:33 PM |
+| `python3 -B proof/check_switch_load.py` (no browser), on the kit of landing 16 | 31 lines, 0 not as it must be | 0 | 6:38 PM |
+| the page, no browser: release 3 on the old parts against release 4 on the new, for the 28 layouts that name `bar.boss.dread` or `flourish.rule` and every twelfth of the other 1,334 (111) | the 111: page, notes and MISS lines the same. Of the 28, 20 differ: `boss_bar` 8 and `hud` 4 (the note `run mirrored and repeated` is now `run laid in whole units (release 4)`; one page differs), `credits` 8 on the two phones (the rule at another shape; no note). 0 stops on either side. The pieces cut from pictures are not compared here: the mended pictures change them | 0 | 7:11 PM |
+| the same on the 20 layouts with `card.frame.evolved` | page and MISS lines the same; the note's numbers change (an edge run 2 pt down to 11 pt down) | 0 | 7:16 PM |
+
+The whole set was not compared page by page (1,362 layouts: about 7 s each on this machine today). What stands for the rest:
+by the code's difference a page drawn with no `--window` can differ only where a plate has `unit`, a piece has a `middle`
+of two numbers, or a track's middle band is clear; MEASURED on the new `parts.json`: `bar.boss.dread` alone has `unit` and
+alone has a clear middle (of 53 plates with two ends), `flourish.rule` alone is a piece with `middle`. The library builder's
+count on the scratch parts (4,074 layouts, three Text sizes, four shapes, no render, 6:43 to 7:09 PM MT): 0 stops, 0 MISS
+(STATED in its mail of 7:12 PM MT).
+
+What stands:
+
+- `rules.json` `pin_missing_stops` stays `false`. The rule for a faint icon is not changed.
+- The hold of the slot that binds a waiter of any age is not in this folder: a keeper script was mailed to the lead as a
+  PROPOSAL (the slot's file is the lead's).
+
+### 7:35 PM MT, Dec 1: release 4 and kit load 3 on the live folder, proven
+
+MEASURED by the tool builder on this folder after the move-in of 7:26 PM MT (the lead moved the clone to
+ccb7300ff3b87616deca41db7396a1421ff0feb9 at 7:26 PM MT, STATED in the lead's mail of that minute: its kit files are those of
+648b68ff). `compose.py` 49ac4d01ed32acf64c3f671e9a49bcfd, `parts/parts.json` f8e2d7fc438f54402874336df9826149 (241 ids),
+`load_kit.py` a30e45ebd55f2bef72b160e3b309312a. The move-in checked, before it wrote: 206 kit pictures and 6 kit data files in
+the clone have the bytes the scratch load read.
+
+| check, one call through the slot's priority lane | what it gave | exit | ended, MT |
+|---|---|---|---|
+| `python3 -B proof/check_window.py` | 17 lines, 0 not as it must be | 0 | 7:28 PM |
+| `python3 -B proof/check_p2c147.py` (on the final file now) | 24 lines, 0 not as it must be | 0 | 7:29 PM |
+| `python3 -B proof/check_p2c170.py` | 5 lines, 0 not as it must be | 0 | 7:29 PM |
+| `python3 -B proof/check_kg6.py --quick` | 4 lines, 0 not as it must be | 0 | 7:35 PM |
+
+Not run on the live folder: `check_kg6.py` whole and `check_kit_load.py` (both exit 0 on the same files in scratch, the block
+above). The library's stamp was laid at 7:28 PM MT and the hold lifted at 7:30 PM MT (STATED in the lead's mail of 7:31 PM MT).
+Told by one line each at 7:27 PM MT: the Evolve and Level up writers (`card.frame.evolved`), the Boss writer (the Dread
+frame), the Ending writer (`flourish.rule`). Release 4 asks no new package, font or import. Outside this folder it reads, as
+before, the kit pictures of the clone that `parts/parts.json` names (206).
+
+### 11:41 PM MT, Dec 1: release 5: a long run whose ends are not plain is walked end to end (the lit tab's two lines)
+
+The fault (the lead's mail of 7:36 PM MT; MEASURED by the Codex writer at 7:31 PM MT, seen by the lead at the picture's own
+pixels): the lit tab laid 361 pt wide on the upright phone showed the two ends of its 150 pt run as upright lines from rim to
+rim. The cause, MEASURED by the tool builder on `Kit.plate('tab.selected', 361, 52, 3)`, no browser: the art of each cap
+reaches into the run (the rivets' shade; the caps are 60 and 64 px of 677), and release 4 laid a long run as run, mirror, run
+with the middle cut out, so each mirror join showed a run end in the middle of the plate and each cap met columns it was not
+painted beside.
+
+The cure (the tool builder's PROPOSAL, taken by the lead for round 3 in the mail of 7:42 PM MT): the run's own ends stay
+beside the caps, the mirror turns lie in the plain middle. No command line, no layout key, no note's words and no box
+changes; `SCHEMA.md` is not changed. `compose.py` md5 4502097299c00e9373bf95fb7da7092b; `parts/parts.json` md5 c16bba823d4435c44a3fb046298f8582 (two new rows, see below).
+
+- `Kit.run_ends()` reads on the piece how far each cap's art reaches into the run: each column's mean colour against the
+  median column of the run's middle half; an end is the columns from the cap inward up to the first four in a row within
+  `RUN_END_PLAIN` = 1 of 255 of it, a quarter of the run at most.
+- `Kit.walked_run()` lays the run from its first column to its last; on the way it turns back and forth inside the plain
+  middle as often as the length asks. Every turn is a mirror join in the plain part. Nothing is stretched.
+- It is used only in the last branch of `Kit.plate()` (the run laid longer than painted by mirror and repeat), and only
+  when the run's outer column stands further than `RUN_END_SHOWS` = 2 of 255 from the middle colour. Both numbers are a
+  PROPOSAL of the tool builder ("The threshold of 2 of 255 is yours to use", the lead, 7:42 PM MT). A plate laid by a unit,
+  by way 3, by way 1 within twice its run, or shorter than its run is drawn as release 4 drew it.
+- `DK_RUN_WALK_OLD=1` draws as release 4 did, for a proof's "before" only.
+
+The horseshoe with its ink given by code (the lead's mail of 8:24 PM MT, Dec 1; asked by the Level up writer, whose
+PROPOSAL the name is): `icon.horseshoe.ink` is in `parts/parts.json` and `parts.template.json`, made as the light forms of
+P2C-170 (a) are (`copy_of` `icon.horseshoe`, `ink` `#070100`, the colour of the treatment `ink` that the style `ink_text`
+wears in `styles.json`, `by_code`). It is for the mount line on a card's parchment. It gets no STAND-IN note. No other row
+is changed by it: 242 ids then; with `icon.tick.dark` (below) 243 ids now, 241 before.
+
+MEASURED by the tool builder on a scratch copy of the tool (`/tmp/compose_tool_builder/r5/dkb`: the live folder with
+release 5's `compose.py`, the two parts files and `proof/`), Dec 1, 7:44 to 8:32 PM MT, before the move-in:
+
+| Proof | What it showed | Exit |
+|---|---|---|
+| `proof/check_run_walk.py` (new; no browser; the live parts) | 23 of 56 plates have run ends that stand over the threshold (21 read; `plate.pointed` and `button.iron.way2` wear another part's face and are walked but not read). Walked, each cap meets the columns it was painted beside and no column of the middle stands further from the middle colour than the painted middle does: `tab.selected` at 361 by 52 pt, 3 px a pt: 4.6 of 255 walked (painted middle 4.7), 22.7 at 254.7 pt as release 4 laid it. 125 cuts that must not change are the same to the pixel as release 4's. Control: all 21 fail when laid release 4's way | 0 |
+| every layout of the library built as a page, no browser (1,294 layouts, 1,016 different plate cuts), 7:58 to 8:10 PM MT | 90 cuts differ from release 4, in 234 layouts of 25 modules, of 11 parts: `tab.unselected` 172 layouts, `tab.selected` 145, `chip.unselected` 34, `plate.stat` 23, `button.iron` 21, `button.second2` 12, `pill.dark.plain` 9, `chip.selected` 8, `plate.boss_name` 4, `pill.dark.plain.h160` 4, `button.danger` 1. All other cuts are the same to the pixel. The layouts are a reading at that time: `make.py` writes them again on every run | 0 |
+| a look at 13 of those layouts drawn both ways in Chromium (`out/proof/r5/look_1.webp` to `look_6.webp`, release 4 above, release 5 below) | seen by the tool builder: the lit tab's two upright lines, the dark tab's two faint marks, the fleck on `plate.boss_name` and the rim notches of the two chips are gone; no new line or notch seen. `pill.dark.plain` and `pill.dark.plain.h160` show no mark either way (their run ends stand 2.1 of 255 from the middle). `section.strip.iron` and `button.warn` have no long use in the library, so no page: their lay is on the sheets `walk13_1.webp` and `walk13_2.webp` | 0 |
+| `proof/check_kg6.py` whole | 50 pictures drawn, 0 differ from `proof/kg6_before.json`, after one row of it was written again: `_example_store/buy_computer.json` (the button BUY, the stand-in `button.gold` at 801.5 by 78 pt) differs from release 4 in 55,502 px, all within 1 pt of that button's box; release 4 and release 5 with `DK_RUN_WALK_OLD=1` both give the stored pixels (the row's key `_mended_r5` says so) | 0 |
+| `proof/check_window.py`, `check_p2c147.py`, `check_p2c170.py`, `check_no_stretch.py`, `check_stretch.py`, `check_rivets.py`, `check_ways.py`; with the new row once more `check_p2c147.py` and `check_p2c170.py`, and `check_kit_load.py` (19 lines), `check_switch_load.py` (31 lines) | 17, 24 and 5 lines as they must be for the first three; every one ends with 0 | 0 |
+| the horseshoe: one layout drawn in Chromium, both forms beside the words on a parchment fill | `icon.horseshoe.ink`: PASS, 0 MISS, no STAND-IN note, no faint icon note; its drawn pixels have the median colour (8, 1, 1). The painted `icon.horseshoe` beside it gets the NOTE `faint icon` (1.45 to 1). Its shape is the painted one's: the alpha of the two is the same to the pixel (49 by 51 px) | 0 |
+| `load_kit.py` run again with the new template into a scratch folder, no browser (the last time 11:05 PM MT, with `icon.tick.dark`) | 243 ids; every row the same as the new `parts.json` but for the folder the pictures lie in and the time in `made`: the next kit load keeps the row | 0 |
+
+What a writer sees: a plate of the 11 parts above, laid longer than its painted run, has no cap art in its middle; its box
+and its text are as before. The results, MEASURED on the 13 layouts of the look, each drawn both ways in Chromium (8:35 PM MT;
+`out/proof/r5/res5.txt`): 13 PASS before and after, 335 check lines, no line's yes or no differs, no note differs; two
+measured values differ (`lowest contrast against its floor` of a tab on the two Bestiary layouts: 5.55 to 1 before, 5.58 to 1
+after). The other 221 layouts were not drawn both ways: that none of their lines turns is UNKNOWN until the farm draws them.
+`icon.horseshoe.ink` is a new id
+to use; `icon.horseshoe` draws as before.
+
+`lay.py` (new with release 5, asked by the lead at 8:06 PM MT for the reference chat's cutter): one read-only entry point.
+`python3 lay.py <part id> --w <pt> --h <pt> --k <device px per pt> --out <folder> [--seat] [--slice-pt <pt>]`. No browser,
+no slot. It calls `Kit.plate()` or `Kit.frame()` as they are and writes into `--out` alone: `<stem>.lay.webp` (the raster
+the tool saves for the page, lossless, before any ink, glow, shadow or floor), `<stem>.lay.json` (the source's repo path, no
+path of this machine (the collator's find of 9:29 PM MT), and SHA-256, the native cuts, and in laid px every cap, run, corner, rail, fade, fold, mirror turn, repeat and join with
+its axis and its px pair, half-open; the convention is one line in the file), and for a run laid the third way of G22
+`<stem>.run.webp`, `<stem>.row_field.webp` (the same call with the grain left out: constant along each row) and
+`<stem>.grain.npy`, with the texture's identity and the sampler's recipe. The map is written only when the piece laid a
+second time from the map's numbers is the tool's raster px for px (exit 2 if not). Not available, and named so in the
+file: a part of kind `piece` (Chromium scales it in the page, the tool makes no lay); a px pair for a fold or turn inside
+a run that is resampled after the fold (the place is given as the tool's own number); what Chromium does to a box that
+does not lie on whole device px. MEASURED by the tool builder with `proof/check_lay.py` (no browser; the result and its
+times are in `out/proof/r5/lay_test.txt`): every case of K02, K03, K06, K07, K17, K20, K21, K29 and K30 with a drawn size in
+`k-measure/k_measure.tsv`, 569 calls, all exit 0; 475 plates and frames (19 ids), each the same to the pixel; 94 of
+kind `piece` (9 ids), no lay; no JSON holds a path of this machine. Four more calls beside release 4's `compose.py`, and one each with `--seat` (`button.gold`),
+`--slice-pt`, `plate.row.row`, `card.frame.cosmetic.1` and `.2` (no case of these three is in the list): exit 0, the same
+to the pixel. `make_release.sh` copies `lay.py` into the release.
+
+The sentence-end break for every text (new with release 5; the lead's mails of 9:43, 9:58, 10:39 and 10:50 PM MT, Dec 1; the
+lines in `Composer.glue_last` are the text tools builder's, 9:46 and 10:00 PM, the cap's two arguments were asked by the tool
+builder at 10:25 PM). Three switches in `rules.json`, all true; `SCHEMA.md` is not changed; no command line changes.
+
+- `"sentence_first"`: a text that names no `"break"` and whose room is known breaks as `"break": "sentence"` does: a line ends
+  at a sentence's end where the text keeps its count of lines; else the breaker's lines stand. One switch for the tool and
+  the lint of `dk/measure.py`.
+- `"sentence_line_more"`: only an element that carries `"break": "sentence"` may take one line more at a sentence's end. The
+  cap is `dk.measure.line_cap(lines, break, rules, room_h, line_h)`: the element's `lines`, and no more than the lines its
+  box holds (`box` height over `size` times `line_height`). The library, the tool and the lint call that one function.
+  Where `dk/measure.py` has no `line_cap`, no line more is taken.
+- `"sentence_even"`: the text tools' even break inside a sentence that takes two lines after a sentence-end break.
+  `compose.py` does not read it. What does not hold by construction: `dk/measure.py` reads this key from the `rules.json` of
+  the tool folder (or of `$DK_COMPOSE`), not from the file `--rules` or `$DK_RULES` names; a run on other rules still gets
+  the even break on a text laid as `sentence`. PROPOSAL of the tool builder for after the hold, agreed in shape by the text
+  tools builder at 10:57 PM: `broken(..., even=)` given by the tool from the rules it reads.
+- The word joiner U+2060 (the lead's mail of 10:22 PM as the text tools builder passed it on at 10:33 PM: `dk/strings.py`
+  puts it after a dash that a no-break space follows): the check of signs does not name it (it draws nothing in any face),
+  and `words equal their key` compares a layout's own copy of the words without it.
+- To switch off: set the key false in `rules.json`. The frozen rules of the proofs (`proof/rules_proof.json`) have none of
+  the three.
+
+MEASURED by the tool builder on the text tools builder's frozen scratch (`dk/measure.py` 64503392d612485a23d2bbcc0597b5da,
+`dk/strings.py` dbf82da97d761dd492c014a149199c05, text file ae98e1afdb040b83d230d9617e840899) unless a line says otherwise:
+
+| Proof | MEASURED |
+|---|---|
+| every live layout built as a page with `sentence_first` off and on, no browser (9:52 to 10:34 PM MT, on his scratch of that hour, the old text file) | at each layout's own size: 1,377 layouts, 12,723 texts that may wrap, 242 turn in 211 layouts of 21 modules; with 125% forced: 300 texts in 259 layouts (1,368 built, 52 stopped: the Store's files were written again during the run); with 150% forced: 349 in 272 (62 stopped, the same cause). No text gains or loses a line. `out/proof/r5/turn5.tsv` |
+| every live layout built as a page with `sentence_even` off and on, the other two on, no browser (10:56 to 11:10 PM MT, the frozen files, the new text file) | 1,381 layouts built, 0 stopped; 12,753 texts that may wrap; 70 texts turn, in 64 layouts of 10 modules; no text gains or loses a line. `out/proof/r5/turn5e.tsv` |
+| the line more, no browser: the 167 layouts that hold the key, at 1, 1.25 and 1.5 | 654 texts with the key met. With the cap by `lines` alone (10:06 PM) 15 layouts took the line more; drawn in Chromium both ways (10:18 PM), 4 that passed turned to MISS on `text inside its box` (`lines` 5 or 6 on a box two lines tall). With the cap by the box too (10:47 PM): 3 layouts take it, all `_example_*`. `out/proof/r5/more5.tsv` |
+| drawn in Chromium with the three switches off and on (11:03 PM MT): one layout of each of the 21 modules whose text turns, and the 3 that take the line more | 24 layouts, 778 check lines: no line's yes or no differs, no result differs, no note differs, no measured value differs. `out/proof/r5/res6.txt` |
+| `proof/check_break.py` with the switches off and on (10:57 PM MT) | exit 0 both; 16 lines each. Its rows changed: the control of 2 expects the sentence break where `sentence_first` is on; 2b is new (the line more with the key, not without, not past `lines`); the words of rows 5 and 6 are read from `dk/strings.py`, not typed (they hold a no-break space now) |
+| the word joiner: a proof page drawn by this `compose.py` and by release 4's (11:03 PM MT) | this one: no note on a sign, the same width and lines with and without U+2060; release 4's names it `sign drawn in the fallback face`. `out/proof/r5/joiner.log`. No key of the text file gives a joiner without fills (691 keys filled, 0 hold it), so `words equal their key` with it is not drawn |
+
+`icon.tick.dark` (new row of `parts/parts.json`, 243 ids; the lead's ruling of 10:02 PM MT as the Codex writer quotes it;
+asked by the Codex writer at 10:10 PM, whose PROPOSAL the name and the ink `#0c0906` are): `icon.tick` with its ink given
+by code, its shape kept. MEASURED on a proof page with a gold fill (11:03 PM MT; `out/proof/r5/tick.log`, `tick_look.webp`):
+PASS, no STAND-IN note; its drawn pixels have the median 14, 10, 4.
+
+`screens/_example_pause.py` (the tool builder's example): the fills of `run.card.partner_evolves_one` and `_two` take the
+text file's new names (`base_weapon`, `base_weapon_a`, `base_weapon_b`). With the new text file the layouts written before
+stop on `words by key`; MEASURED 11:00 PM MT with `make.py _example_pause --text-scale all --no-render` in a scratch root:
+lint PASS at the three text sizes. The layouts are made again right after the move-in.
+
+The 12 frozen layouts of `proof/kg6_layouts/` that fill those two keys (`_example_parts/choice_*`, `_example_pause/build_*` and
+`restart_*`) take the new fill names too, and their 12 rows of `proof/kg6_before.json` carry the new `layout_sha256`; no stored
+`pixels_sha256` is changed. MEASURED: `proof/check_kg6.py` whole on the new text file, 11:12 PM MT, before the mend: exit 1, 50
+pictures drawn, 12 differ (those 12; built as pages with the old and the new text file, no browser, the only lines that differ
+are the words `Evolves {base_weapon}` and `Evolves {base_weapon_a} or {base_weapon_b}` drawn unfilled); after the mend, 11:17 PM
+MT: exit 0, 50 pictures drawn, 0 differ from the stored pixels.
+
+Not done: the walk does not cure a run that is laid by a `unit` or by way 3; none of those showed a mark on the sheets.
+
+### 11:58 PM MT, Dec 1: release 5 proven on the live folder
+
+MEASURED by the tool builder on this folder after the hold's three moves (STATED by their mails: text tools in 11:40 PM, release 5 in
+11:41 PM, stamp 23 in 11:42 PM MT), in one priority slot call, 11:43 to 11:56 PM MT: `proof/check_window.py` exit 0 (17 lines),
+`proof/check_p2c147.py` 0 (24), `proof/check_p2c170.py` 0 (5), `proof/check_break.py` 0 (16), `proof/check_run_walk.py` 0 (36),
+`proof/check_kg6.py --quick` 0, `proof/check_lay.py --quick` 0 (84 calls, 57 the same to the pixel, 27 of kind piece).
+What does not hold: `make.py _example_pause --text-scale all` exit 1. The lint passes at the three text sizes and 21 of 24 pictures
+pass (`restart_computer` at 150% with them); `build_sideways_phone` is MISS at each size on the same five lines, the contrast of the
+HUD's `health`, `clock`, `gold` and `kills`. Release 4's tool (`compose.py` 49ac4d01ed32acf64c3f671e9a49bcfd with its rules and
+parts) drawn on the same layout file at 11:57 PM MT gives the same five lines, so the miss is not release 5's. UNKNOWN: since when
+the layout carries it; the copy of that layout frozen in `proof/kg6_layouts/` before 1:42 PM MT does not show those lines.
+The way back: `sh /tmp/compose_tool_builder/r5/r5_back.sh`.
+
+### 12:06 AM MT, Dec 2: the example `screens/_example_pause.py` mended; it passes
+
+The miss of 11:48 PM MT was the example's own (STATED by the library builder, 12:00 AM MT: the HUD's readouts are laid at full
+strength after the dim layer, and on the sideways phone the panel's top lay over their letters). The example now gives the HUD
+`run_panel='level_up'` on the sideways phone, as `screens/pause.py` does, so nothing of the HUD is drawn there. MEASURED by the
+tool builder, one priority slot call, ended 12:05 AM MT: `make.py _example_pause --text-scale all` exit 0, lint PASS, 24 of 24
+pictures PASS. `screens/_example_pause.py` md5 b32f3381851d92b373ac2f16fbb08ea5.
+
+### Release 6, written in scratch at 1:24 AM MT, Dec 2 (not live when written; the time it went live is in the block after this one)
+
+The scope is a PROPOSAL of Project Planner (its mails of 11:07 PM MT, Dec 1, and 12:51 AM and 12:54 AM MT, Dec 2): four new
+pictures of the kit and the ways to lay them, the lays for the reference chat's cutter, and one element key. The four rows are
+draft takes, not judged. No command line of `compose.py` changes. No layout key that stood changes.
+
+What changed, file by file:
+
+- `compose.py`. A part of kind `stretch` (`bar.boss.dread.floor`): `Kit.whole()` resamples the whole picture once to the
+  element's box; nothing is cut, mirrored or tiled; with `"amount"` the page clips the right share away. A frame whose row
+  says `"rails": "stretch"` (`panel.gold`): the corners whole at `slice_pt`, each rail its whole painted run resampled once
+  between them. A piece whose row says `"lay": "tool"` (`slot.hud.final`): the tool resamples the picture whole to the size
+  it is drawn at, so the page carries the tool's own raster. Two element keys are let through and draw nothing:
+  `"longest_key"` (ruled by Project Planner at 12:54 AM MT) and `"at_edge"`, `"picture"` or `"whole"` (asked by the layout
+  library builder at 1:03 AM MT; the name is its PROPOSAL). The even break's switch `sentence_even` is handed to
+  `dk/measure.py` `broken` from the rules file the run is given (the PROPOSAL in release 5's block; asked for by the text
+  tools builder at 1:09 AM MT), no longer left to its own read of the tool folder's `rules.json`.
+- `lay.py`. Serves the kinds `stretch` and a piece with `"lay": "tool"`, and a frame's stretched rails. New: `--layout`
+  alone lays every lay of one layout and writes `<layout name>.run.json`; `--element`, `--run`, `--text-scale`, `--styles`;
+  each record names its pixel format and, in a run, the run: an id, the layout and the recipe. The file's head says how.
+- `parts.template.json`. `panel.gold`: `slice_pt` 38, `corner_of_width` 0.1099, `"rails": "stretch"`. `slot.hud.final`:
+  `"lay": "tool"`. New rows `bar.boss.dread.floor` (kind `stretch`) and `cap.trigger.wide` (a plate).
+- `load_kit.py`, `parts_json.py`. A row of kind `stretch` stays a stretch whatever sides the kit names; `rails` and `lay`
+  are kept through the fit; `panel.gold`'s corner block is ruled at 38 pt.
+- `rules.json`. The note of `sentence_even` alone; no value changes.
+- `SCHEMA.md`. Four rows at the end of section 10 (the three sentence switches of release 5, which were owed; the parts keys;
+  `longest_key`; `at_edge`) and the `break` row of section 2.2.
+
+MEASURED by the tool builder, in scratch (`compose.py` md5 f2875d6daa8ee691ccc4aa634e2572b5, `lay.py` md5
+f36acc62c51cf693c5dbe32d67efd3aa). These runs are superseded by the block "The case of a lay" below (1:49 AM MT): between
+1:13:57 and 1:36:04 AM the live `dk/measure.py` and `dk/strings.py` were not the frozen pair, and the scratch read them:
+
+| Proof | MEASURED |
+|---|---|
+| `proof/check_r6.py`, no browser, on stand-in parts (1:23 AM MT) | exit 0; 8 lines, 0 not as it must be; `out/proof/R6.md` |
+| release 5's proofs, the scratch tool with the live parts, one priority slot call (1:16 to 1:21 AM MT) | `check_window` exit 0 (17 lines), `check_p2c147` 0 (24), `check_p2c170` 0 (5), `check_break` 0 (16), `check_run_walk` 0 (36; walked plates 23 of 56), `check_kg6 --quick` 0 (4), `check_lay --quick` 0, RESULT PASS |
+| release 5's `lay.py` beside this one, live parts, 84 cases, no browser (ended 1:09 AM MT, on `compose.py` md5 f0c552ada290e6738cc301b328812be4, the one before the `sentence_even` line) | each exit 0 and 0; the lay files byte for byte the same; the records the same but for `pixel_format`, `run` and `tool` |
+| the ten single lays of the scratch laid again (1:23 AM MT) | 10 lays, 0 with another RGBA SHA-256, 0 with another file SHA-256 |
+| a mock kit of the four pictures loaded by `load_kit.py` (12:54 AM MT) | exit 0; 245 ids; no row but the four differs from the live rows; `cap.trigger.wide` gains `"clear_from": [34, 33]` |
+
+What does not hold, and what is not done:
+
+- The kit ids of the four pieces are UNKNOWN. The mock used `panel.gold/panel`, `slot.hud/final`, `bar.boss/dread_floor`
+  and `cap.trigger/wide`; other names need `--map` or the template's `kit` key.
+- `cap.trigger.wide`: Project Planner's ends are 232 px. This tool's own measure of the picture's caps is 166 and 166 px.
+  Where the kit's row names no sides the load needs `--caps cap.trigger.wide=232,232`.
+- The template's row of `panel.gold` says `slice_pt` 38 and stretched rails. It is right only with the new picture.
+- `dk/widgets.py` `cap()` and `screens/boss_bar.py` are not the tool builder's: the library builder names
+  `cap.trigger.wide` for LT and RT (its mail of 1:03 AM MT), the Boss bar's writer lays the floor.
+- A run id is worked out from the SHA-256 of `compose.py`, `lay.py`, `parts.json` and the rules file: a change of a comment
+  in one of them gives another id for the same raster.
+- No check sees content over a rivet of `panel.gold`: by Project Planner's mail of 12:51 AM MT that is a layout's fault.
+
+### The case of a lay (written in scratch at 1:49 AM MT, Dec 2)
+
+Asked by the cutter (KBA-REDRAW-57), told by Project Planner at 1:07 AM MT; his points 1 and 3. No raster changes.
+
+- `lay.py`. Each `.lay.json` gains `made_from` (what the lay was made from), `support` (MEASURED on the lay's own alpha: the
+  px and the spans of columns and rows that are opaque, translucent and clear, for the lay and for each segment, with each
+  segment's scale) and, where a layout is read, `cases`: each draw of the part at that size, with module, layout, element,
+  states, Text size, the box in pt on the screen, px per pt, the origin and the far edge in device px before and after
+  rounding (worked out, a half up; not read from a picture), what a window or an amount cuts away, and the opacity.
+  New arguments of the first form: `--layout` now builds that layout's page (no browser) to find the cases; `--text-scale`,
+  `--layout-as <repo path>`, `--layout-is "<words>"`, `--k-record <folder>` (the first K record: its first line with that
+  box, or that there is none) and `--k-as <id>`. A call without them writes what it wrote before, plus `made_from` and
+  `support`.
+- `proof/check_r6.py` line 5c says which `dk/measure.py` it ran on and passes with one whose `broken` has no `even`
+  (both pages the same) and with one that takes it (3 forced line ends against 1).
+
+The scratch folders held `dk` as a link to the live `dk/` folder: an open door onto the live files. From 1:13:57 to 1:36:04
+AM MT the live `dk/measure.py` and `dk/strings.py` were the text tools builder's scratch pair of 1:09 AM. STATED by Project
+Planner at 1:52 AM MT: the layout library builder wrote them at 1:13:57 AM (a copy onto two links in a test folder), and
+Project Planner put the frozen pair back at 1:36:04 AM. The tool builder's links were a second open door of the same kind.
+They are gone: the scratch holds its own copies of `dk/`.
+
+MEASURED by the tool builder (`compose.py` md5 f2875d6daa8ee691ccc4aa634e2572b5, `lay.py` md5
+b0bf27e425fc0aad9a032b437ec19665, `dk/measure.py` md5 64503392d612485a23d2bbcc0597b5da, the frozen one):
+
+| Proof | MEASURED |
+|---|---|
+| release 5's proofs, the scratch tool with the live parts, one priority slot call (1:43 to 1:48 AM MT) | `check_window` exit 0 (17 lines), `check_p2c147` 0 (24), `check_p2c170` 0 (5), `check_break` 0 (16), `check_run_walk` 0 (36; walked plates 23 of 56), `check_kg6 --quick` 0 (4), `check_lay --quick` 0, RESULT PASS |
+| `proof/check_r6.py`, no browser, on stand-in parts (1:49 AM MT) | exit 0; 8 lines, 0 not as it must be. With the text tools builder's scratch pair (md5 f9b3695798f3b8ca998c0b827b85be5f) laid over the scratch copy alone (1:40 AM MT): exit 0, 8 lines, line 5c 3 forced line ends against 1 |
+| release 5's `lay.py` beside this one, live parts, 84 cases, no browser (ended 1:42 AM MT) | each exit 0 and 0; the lay files byte for byte the same; the records the same but for `pixel_format`, `run`, `tool`, `support`, `made_from`, `cases` |
+| the ten single lays laid again by this `lay.py` (1:40 AM MT) | 10 lays, 0 with another RGBA SHA-256, 0 with another file SHA-256 |
+| the ten records made again with their cases (`lays2.py`, 1:39 AM MT) | 10 records; each raster the same file and RGBA bytes; every key of the old record but `tool` and `run` holds the same value; each has one case or two |
+
+Not done: the cutter's point 2 (more lays) and point 4 (every term of a run laid the third way). They wait until release 6
+is live (Project Planner, 1:29 AM MT).
+
+
+### Release 6: a control is drawn at the size of its box wherever its box starts (written in scratch at 2:13 AM MT, Dec 2)
+
+A fault of the tool, shown by round 3 (STATED by Project Planner, 1:52 AM MT; MEASURED by the tool builder on two of the
+pictures at 1:57 AM MT). Ruled by Project Planner for release 6: a control is drawn at the size of its box wherever its box
+starts. No layout changes.
+
+What was MEASURED, on the metal renders of the scratch tool before the cure:
+
+- The browser draws a picture from a whole point to a whole point of the page (a CSS px), a half up, at 2 and 3 px per pt
+  too. `CREDITS` on the sideways phone at 150% (3 px per pt) is laid at 286.5 pt, 859.5 px: its plate stands in the render
+  from row 861 (287 pt), not from 860 (the plate made again by the tool and laid over the render at rows 859 to 862: the
+  render equals it at 861 alone).
+- The edge of a window that is cut one way (`"clip": "y"` or `"x"`, a CSS clip-path) is not moved to a whole point: the
+  window of that picture ends at 338.5 pt, and row 1015 of the render is the plate's row 154 mixed half with the ground.
+  So the plate, drawn half a point low, lost a row and a half under the window's foot and was read 51.33 pt high in a box
+  of 52 (its top row is clear, so on a whole point it reads 51.67, inside the one px that is let through).
+- The toggle's track is a fixed piece of 273 by 117 px: in a box of 79 by 34 it is 33.86 pt high. In a box on a half point
+  it was drawn from 279 to 312, 33 pt. The cure of Nov 30 for the seals (`gain_pt`) left the track out.
+
+The cure, two rules in `compose.py`, for a control's own picture only:
+
+1. `gain_pt` now holds for the toggle's track too: the track is laid from the whole point where the browser then draws it
+   a point larger.
+2. `seen_pt`, new: a plate, frame, tile or stretched picture of a control whose box lies whole inside its window by its
+   own numbers, and that the browser would draw past that window's edge, is laid from the whole point on the other side
+   where that one is inside the window. It looks only at a window cut one way. A box the window cuts by its own numbers, a
+   size that is not a whole number of pt, a part with `amount`, and a turned element stay as they were.
+
+Nothing else is drawn another way. The words, the touch rectangles and the layout boxes stay where they were.
+
+What a writer sees: the MISS lines `drawn size ... toggle: 79.00 x 33.00` (iPad, 125%) and `... 324.00 x 51.33` (sideways
+phone, 150%) are gone. A toggle that now passes gets the NOTE `control not at the standard size` the tool always gave a
+passing control wider than the standard.
+
+MEASURED by the tool builder (`compose.py` md5 37b3f33ca06d3771f7cd50ff10cfd200, live parts, the frozen `dk/` pair):
+
+| Proof | MEASURED |
+|---|---|
+| the 18 pictures of the fault and one more the count names, round 3's layouts unchanged, one priority slot call (ended 2:08 AM MT) | exit 0; 19 of 19 PASS, 0 MISS |
+| two of them against the scratch tool before the cure (`compose.py` md5 f2875d6daa8ee691ccc4aa634e2572b5, rendered 1:57 AM MT; `cannot_save_banner_ipad_t125`, `save_from_pause_reason_delete_sideways_phone_t150`) | drawn: two toggles 79 by 33 to 79 by 34; `DELETE SAVE` 51.67 to 52, `CREDITS` 51.33 to 51.67. Touch rectangles the same. Outside the moved controls (3 pt around) no px differs by more than 13 of 255. The lines differ by the MISS lines gone and, for the toggles, the NOTE above; in the measures the contrast of the label `CREDITS` reads 11.87 where it read 11.85 (its plate lies half a point higher under it), no other text changes |
+| a count over round 3's 3,841 layouts, no browser (`ctl_count.py`, ended 2:11 AM MT): every page built by this tool, the moves read from it; sizes worked out by the rule above, not read from pictures | 3,841 built, 51,350 controls, 44 pictures moved in 19 layouts. 36 toggle tracks (iPad, 125%): 27 gain 2 px of height, 9 lie outside their window and gain nothing in view. 8 plates (sideways phone, 150%): each gains 1.5 px of height in view. No other size changes |
+| the ten single lays laid again (`lay_guard.py`, 2:11 AM MT) | 10 lays, 0 with another RGBA SHA-256 |
+| `proof/check_r6.py` (2:12 AM MT) | exit 0; 8 lines, 0 not as it must be |
+
+What reaches past its control or its window after the cure (worked out by `ctl_count.py`; the list is `ctl_moved.tsv`):
+
+- Each of the 36 tracks reaches half a point below its control's box (drawn from 279 to 313 in a box of 278.5 to 312.5).
+  Before, it reached nowhere past and was a point short.
+- Each of the 8 plates reaches half a point above its control's box. Before, the browser drew it half a point below.
+- Three tracks (`Guide arrows toggle` in `settings/focus_group_tab_ipad_t125`, `settings/focus_rail_and_row_ipad_t125`
+  and `save_notices/cannot_save_banner_ipad_t125`) lie under the foot of their window by their box's own numbers and now
+  lie half a point more under it. No picture that its window did not cut reaches past its window.
+
+Not done, and UNKNOWN in a picture: a control that the foot of such a window cuts in part is read with the window's edge
+taken at a whole point (`cut_off`), so where that edge stands on a half point the reading is half a point short. Worked
+out, not read from a picture: 141 controls of round 3's layouts are cut so, and the tool builder has not looked up their
+lines one by one; Project Planner's list of round 3's faults (1:52 AM MT) names no such line. How the
+browser draws the edge of a window cut on all four sides (`"clip": true`) on a part of a point is not MEASURED either.
+
+A fault of the tool builder's in the lay records, found by this work: `lay.py` wrote the edges a lay is drawn at
+(`cases[].origin_px.after_rounding`, `.far_edge_px.after_rounding`, `.size_px.between_the_rounded_edges`) rounded to whole
+device px. The browser rounds to whole points (above). The records said the numbers were worked out, not read; they are
+wrong at 2 and 3 px per pt where the box is not on whole points. `lay.py` in scratch rounds to whole points since 2:10 AM
+MT; no raster changes.
+
+## Release 6: the rows and small things ruled at 3:05 AM MT, Dec 2 (written in scratch at 3:09 AM MT, Dec 2)
+
+PROPOSALS of Project Planner (his mail of 3:05 AM MT, Dec 2, 2026), done by `rows2.py` after `hand_rows.py`:
+
+- `plaque.land`: the picture is the one of main at 4dae2c7e (`references/kit/parts/redraw/plaque.land.plaque.png`, 1927 by 681, file
+  SHA-256 41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43, RGBA SHA-256
+  304b2183f997a56849025972b7f631aa7bdf83e8ac5d50860e6da7f804d8ea8a). At the load `rows2.py` writes it as a plain file to the path the row names in the
+  repo copy of this machine (his word of 3:12 AM MT; nothing is checked out there); the row keeps its `"file"`. In the scratch proofs the picture lay
+  in the scratch parts folder instead (`--plaque-at parts`), which is why `proof/check_lay.py` named a path of this machine on its three cases there.
+  MEASURED by the tool builder: the picture it replaces has RGBA SHA-256 6cbdedafd7d6f89699b72ad30babdcc52294ebb92213dfb3cd6880984d3b570a; 93 px
+  differ, all in row 0, which is clear now.
+- `button.tool.spent`: `"face"` #211F1B and `"face_alpha"` 1 (before #282622 and 0.75): the plate lets nothing through (his ruling 1 on the
+  chest, 2:57 AM MT). A picture that holds the spent plate changes there.
+- `bar.fill.steel`: a new ramp, so a steel fill with `"well": true` is cut to the well of its track as the other fills are. Colours: PROPOSAL, the
+  two the Boss writer draws by code today (`screens/boss_bar.py`, #aeb6bd over #6f7880), no gloss. The kit holds no steel fill piece to bind.
+- `bar.boss.dread.floor` and `cap.trigger.wide`: `"made"` names them stand-ins.
+- `proof/check_lay.py`: `--tsv` is `k-measure/k_measure.tsv` by default (the default before named a folder that is not there).
+- `proof/check_break.py`, line 1's control (found by the tool builder on Dec 2 beside the text tools' round 4 pair, where it read NO): a text that names no
+  `"break"` breaks as `"sentence"` does (`sentence_first`), and round 4's `broken` lays one sentence on even lines too, so the Found line with `Censer`
+  in 265 pt is drawn 215.7 and 188.3 pt wide, not 244.0 and 160.3. The control asked the plain wrap's lines; it asks the breaker's own now. Beside
+  release 5's pair the two are the same. This is the pair's change, not the tool's: `compose.py` hands the words to `broken` as before.
+- The word joiner (found by the tool builder at 3:36 AM MT, Dec 2, on the text tools builder's note of 3:34 AM): round 4's `broken` may give words with a
+  word joiner (U+2060) after a hyphen inside a name of the catalogue. The tool compares the words it gets back with the words it gave, and the
+  joiner made them read as other words: the text was then drawn unbroken while the lint counted the breaker's lines. The joiner is left out of that
+  comparison now, on both sides; the words go to the browser as `broken` gives them. MEASURED with `joiner_proof.py` (no browser, beside `dk/measure.py`
+  934a860806393c29b8ac3b006636653d): `Defeat the Twin Forge-Wardens before the gate closes on the keep.` in 220 pt, small_bold 16: before, no forced
+  line end in the page; after, two, and the joiner stands in the words. Beside release 5's pair nothing changes.
+  A count over round 3's 3,841 layouts (`joiner_count.py`, no browser, the same pair): 23 pages differ before and after (land_view 22, boss_bar 1);
+  those 23 drawn after the mend, one priority slot call ended 3:53 AM MT: exit 0, 23 PASS, 0 MISS. What they measured before the mend is UNKNOWN (not drawn).
+
+Not done: the lint does not ask the rivets' reach for a tab's room. `tab_label_room_pt` is one number times the shape's scale (16; computer 22.4);
+the reach the library builder names is 17.67 pt on the phones, 21.83 on the iPad and 26 px on the computer (STATED: his mail of 2:18 AM MT, Dec 2),
+which no one number gives. It would take a number for each shape.
+
+Proofs of release 6 in scratch, on real copies (the tree `dkd/` of `mk_dkd.sh`: only `art` and `k-measure` are links), MEASURED by the compose tool
+builder, written 3:54 AM MT, Dec 2 (clock read). Beside `dk/measure.py` 934a860806393c29b8ac3b006636653d, `dk/strings.py` dc9c1034570dea68cb40622561c07cd8
+(round 4's pair, STATED by the text tools builder, 3:34 AM MT) and `dk/widgets.py` 3859952664fc2ca7787db2b6ec6ef0ff (stamp 24's scratch, STATED by the
+layout library builder, 2:18 AM MT); `compose.py` 81d9ebdc95243f123d00176288e94449, `lay.py` cd95ce620a126574a1780d1ecc5bc826, scratch parts f1ad6a3845725ec0cebce1603b1cbf5f.
+
+| proof | result |
+|---|---|
+| seven proofs, one priority slot call (3:36 to 3:46 AM MT) | `check_window`, `check_p2c147`, `check_p2c170`, `check_break`, `check_run_walk`, `check_kg6 --quick` each exit 0; `check_lay --quick` exit 1: 3 of 84 calls not as they should be, all `plaque.land`, each "a path of this machine, or no repo path" (the scratch row keeps the new picture under `/tmp`; the rasters are the same to the pixel). To be run again live, with the picture at the repo path |
+| the 19 layouts of the control size cure, drawn | exit 0, 19 PASS, 0 MISS |
+| 13 layouts drawn both ways (live release 5, this tree) | exit 0; 335 check lines, 0 `ok` differ, 0 `measured` differ, 0 results differ, 1 note differs |
+| steel fill, spent plate, the Dread bar as round 3 has it, drawn | exit 0, 3 PASS, 0 MISS |
+| the layout lint over round 3's 3,841 layouts, no browser | this tree: exit 0, 0 MISS, 0 LOOK at each size; live: exit 0, 0 MISS, LOOK 92, 93, 93; 86,575 texts both ways, no layout with another count of texts or of misses (`lint_cmp.py`) |
+| `proof/check_r6.py`, no browser | exit 0, 8 lines, 0 not as it must be |
+| the ten single lays (`lay_guard.py`) and release 5's `lay.py` beside this one (`cmp_lay.py`), no browser | 10 lays, 0 with another RGBA SHA-256; 84 cases, 84 the same |
+| the count (`r6_count.py`, no browser) | 376 of 3,841 layouts hold a thing whose picture changes; what a measure then reads is not counted (that takes a browser) |
+
+
+Release 6 is live: loaded at 4:49 AM MT, Dec 2, 2026, on the word of Project Planner of 4:48 AM MT (`load_r6.sh`, exit 0; written 4:56 AM MT, clock read).
+MEASURED by the compose tool builder on the live tree, beside `dk/measure.py` 934a860806393c29b8ac3b006636653d, `dk/strings.py` dc9c1034570dea68cb40622561c07cd8
+and `dk/widgets.py` 92213d8061c6501ae21d49c24aeb9a4c (stamp 24 as it went live; the scratch proofs above stood beside 38599526): `compose.py`
+81d9ebdc95243f123d00176288e94449, `lay.py` cd95ce620a126574a1780d1ecc5bc826, `rules.json` f63baa0174641fa36d22ab18be06c710, `parts/parts.json`
+8ada74b6805562dc0dee50dc68a34da3 (246 ids). One priority slot call, 4:50 to 4:56 AM MT: `check_window`, `check_p2c147`, `check_p2c170`, `check_break`,
+`check_run_walk`, `check_kg6 --quick` and `check_lay --quick` each exit 0 (`check_lay`: 84 calls, 0 not as they should be); the 19 layouts of the
+control size cure 19 PASS, 0 MISS; steel fill, spent plate and the Dread bar 3 PASS, 0 MISS. No browser: `proof/check_r6.py` exit 0, 8 lines; the ten
+single lays 0 with another RGBA SHA-256. The files before the load: the tool builder's scratch `r6/back_live/`; the parts before: `parts/parts.json.before_r6`.
+
+
+### Release 6a: a run laid the third way, every term in the record (written in scratch at 6:03 AM MT, Dec 2, 2026; a PROPOSAL of Project Planner of 5:53 AM MT)
+
+One file changes: `lay.py` (cd95ce620a126574a1780d1ecc5bc826 to 9af7567b502671e82ca07fb3445b0358). `compose.py`, `rules.json`, the parts and `SCHEMA.md` are not touched: no page, no
+picture and no result of a layout changes, and no command line. `lay.py` writes records only. It is the cutter's point 4 (KBA-REDRAW-57): he builds a run laid the third way again from the
+painted run's row medians and the grain-only control, and asked for every term.
+
+What a record (`.lay.json`) of a part with `"way": 3` holds more, under `map.segments[]`, the segment with `"generated": true`, in `recipe`:
+
+| key | what it gives |
+|---|---|
+| `medians_taken_over` | the source box the row medians are taken over, its columns and rows, which px count |
+| `row_field_scale` | source rows, laid rows, laid px a source px, the call |
+| `alpha_terms` | the five alpha terms in one list |
+| `arithmetic_in_order` | the ten steps in the order the code does them |
+| `texture.tile_the_tool_reads.how`, `.is_a_jpeg` | how the tile the grain is read from is made |
+
+The grain is read from a JPEG. STATED, `compose.py` lines 740 to 747 (`Kit.floor_tile`): the donor is read as RGB, laid with its three mirror pictures in one picture, saved as a JPEG of
+quality 93 and read back; the grain is the grey of that JPEG, not of the donor's own px. Release 6's record gave the SHA-256 of the JPEG as read back and did not say it was one. The record says
+so now. Another JPEG library may give other px (UNKNOWN: not tried on another machine), so the term to build with is the grain-only control, the file `<stem>.grain.npy` (`files.grain`), and the
+record names it so.
+
+No other record changes: a record of a part that is not laid the third way is the same as release 6's but for the tool's own hash of `lay.py` (`tool`, and a run's id, which is made from it).
+
+MEASURED by the compose tool builder before the load, 5:56 to 6:02 AM MT, Dec 2, 2026, no browser, on a tree of copies of the live tool of that minute with `lay.py` alone changed
+(464 files, 1 not as live), beside `compose.py` 81d9ebdc95243f123d00176288e94449, `rules.json` f63baa0174641fa36d22ab18be06c710, `parts/parts.json` 8ada74b6805562dc0dee50dc68a34da3
+(scripts of the tool builder's scratch `r6a/`, the whole of it in `r6a/pre_r6a.log`):
+
+| proof | result |
+|---|---|
+| the ten single lays laid again (`lay_guard.py`) | 10 lays, 0 with another RGBA SHA-256 |
+| the 84 calls of `proof/check_lay.py --quick`, release 6's `lay.py` beside this one (`cmp_lay.py`): every file but the record byte for byte, the record as JSON less the keys above | 84 cases, 84 the same |
+| the same with the keys above compared too | 78 the same; 6 differ, all in the record alone, all of `bar.escape.track` and `bar.groove.track` (laid the third way) |
+| `proof/check_lay.py --quick` on the tree | 84 calls, 0 not as they should be |
+| the eight records of the scratch `r6/lays4/` made again (`remake_lays4.py`, `cmp_lays4.py`) | 26 files: 22 the same byte for byte, 4 records the same as JSON less `path_from_the_tool_folder` |
+| a run built from the record alone, nothing of `compose.py` or `lay.py` called (`replay_way3.py` of `lays4/`), on the two third-way records made again | RESULT PASS: 0 px differ |
+
+Not done: no page was drawn for this release (nothing that draws a page changed). The head of `lay.py` does not list the added keys: a changed line would give `lay.py` another SHA-256 than the
+one the records of `lays4/` carry; this block is the place they are listed.
+
+Release 6a is live: loaded at 6:35:01 AM MT, Dec 2, 2026 (clock read by `load_r6a.sh`), on the word of Project Planner of 6:29 AM MT.
+The proof before the load, run again on the live tool of that minute (`pre_r6a.sh`): pre_r6a, 6:29:17 AM MT, Dec 2; end 6:34:53 AM MT; RESULT PASS.
+The files before the load: the tool builder's scratch `r6a/back_live/`.

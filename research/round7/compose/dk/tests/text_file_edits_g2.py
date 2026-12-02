@@ -48,7 +48,14 @@ def tab_rooms():
 def _room_cell(line, old, new):
     cell = ' | %g/%g/%d | ' % tuple(old); assert line.count(cell) == 1, (line, cell)
     return line.replace(cell, ' | %g/%g/%d | ' % tuple(new))
-NBSP_NOTE = {'menu.store.achievement_task': 'No-break spaces (U+00A0) stand after the dot and on each side of the word of, so the count never splits (P2C-61 (f)): copy this row, do not retype it.'}
+# P2C-114 (b), P2C-117: the plan's text rules take one row, after the last rule of "Rules every string follows"
+RULE_AFTER = '- The player\'s word for a whole attempt is run'
+RULE_GLUE = ('- No last word stands alone on the last line of a centred paragraph: the build brings the word before it down too (G2R-13 point 41). '
+             'Two words joined by a no-break space (U+00A0) count as two words for the last line, so no word is brought down to them (P2C-114, P2C-117).')
+RULE_WHY = 'RULINGS-G2 P2C-114 (a) and (b), P2C-117 (a): two words joined by a no-break space count as two words for the last line'
+NBSP_NOTE = {'menu.store.achievement_task': 'No-break spaces (U+00A0) stand after the dot and on each side of the word of, so the count never splits (P2C-61 (f)): copy this row, do not retype it.',
+             'menu.resume.clock': 'A no-break space (U+00A0) stands between Saved and time, so the line breaks only before the clock (P2C-111 (d)): copy this row, do not retype it.',
+             'run.result.survival_bonus': 'A no-break space (U+00A0) stands between the number and quarter or quarters in both forms, so the number never ends a line and the label breaks after the comma (P2C-112 (c)): copy this row, do not retype it.'}
 
 
 def edits():
@@ -75,6 +82,10 @@ def edits():
             n = ph_at[d['name']]; old = src[n - 1]; cell = '| `{%s}` | `%s` | ' % (d['name'], d['was'])
             if not old.startswith(cell): raise SystemExit('MISS  {%s}: line %d is not as strings.py says' % (d['name'], n))
             out.append(dict(kind='placeholder value', line=n, old=old, new='| `{%s}` | `%s` | %s |' % (d['name'], d['now'], d['meaning']), why=d['ruling'], name=d['name']))
+        elif d['what'] == 'placeholder meaning':          # the words of a placeholder's row change, its value stays (P2C-106 (a))
+            n = ph_at[d['name']]; old = src[n - 1]; tail = '| %s |' % d['was']
+            if not old.rstrip().endswith(tail): raise SystemExit('MISS  {%s}: line %d is not as strings.py says' % (d['name'], n))
+            out.append(dict(kind='placeholder meaning', line=n, old=old, new=old.rstrip()[:-len(tail)] + '| %s |' % d['now'], why=d['ruling'], name=d['name']))
     seen = set()
     for nms, val, meaning, ruling, was in strings.PENDING_PH:          # a new row: one line for all its names
         live = [nm for nm in nms if any(d['what'] == 'placeholder row' and d['name'] == nm for d in pend)]
@@ -109,10 +120,16 @@ def edits():
         out.append(dict(kind='tx6 key', line=p['line'], old=None, new=body + ('' if body.endswith(('|', '.')) else '.') + ' ' + TX6_NOTE + ' |', why=strings.TX6_RULING, name=r['key'], after=p['anchor'], section=p['section']))
     if any(e['kind'] == 'tx6 key' for e in out):          # the two edits that go in with them (Part C of list/text_file_edits_r6.md)
         for k, v in sorted(strings.retired().items(), key=lambda kv: kv[1]['line'] or 0):
-            if v['line']: out.append(dict(kind='retired', line=v['line'], old=src[v['line'] - 1], new=None, why='%s: retired, `%s` takes its place' % (v['ruling'], v['use']), name=k))
+            if v['line'] and v['use']: out.append(dict(kind='retired', line=v['line'], old=src[v['line'] - 1], new=None, why='%s: retired, `%s` takes its place' % (v['ruling'], v['use']), name=k))
         cl = [n for n, l in enumerate(src, 1) if l == r6.COV_OLD]
         if len(cl) != 1: raise SystemExit('MISS  the coverage row of the Settings copy is not in %s as listed' % REL)
         out.append(dict(kind='coverage', line=cl[0], old=r6.COV_OLD, new=r6.COV_NEW, why='RULINGS-G2 P2C-67 (e): the coverage row names the prefix `menu.remap.`, so the Remap keys view is counted as covered', name='coverage row'))
+    for k, v in sorted(strings.retired().items(), key=lambda kv: kv[1]['line'] or 0):          # a key that leaves with no key in its place (P2C-106 (b)): section C2
+        if v['line'] and not v['use'] and G2(v['ruling']): out.append(dict(kind='gone', line=v['line'], old=src[v['line'] - 1], new=None, why='%s: the key leaves the text file and no key takes its place; %s' % (v['ruling'], v['why']), name=k))
+    if RULE_GLUE not in src:          # P2C-114 (b): one row for the text rules
+        ra = [n for n, l in enumerate(src, 1) if l.startswith(RULE_AFTER)]
+        if len(ra) != 1 or not src[ra[0]].strip() == '': raise SystemExit('MISS  the last rule of "Rules every string follows" is not in %s as listed' % REL)
+        out.append(dict(kind='rule', line=ra[0], old=None, new=RULE_GLUE, why=RULE_WHY, name='text rule'))
     l30 = [n for n, l in enumerate(src, 1) if LINE30_OLD in l]          # P2C-88 (f)
     if len(l30) == 1: out.append(dict(kind='line', line=l30[0], old=src[l30[0] - 1], new=src[l30[0] - 1].replace(LINE30_OLD, LINE30_NEW), why='RULINGS-G2 P2C-88 (f)', name='line 30'))
     elif not any(LINE30_NEW in l for l in src): raise SystemExit('MISS  the sentence of line 30 that P2C-88 (f) rewords is not in %s as the ruling quotes it' % REL)
@@ -130,7 +147,7 @@ def edits():
         if prev: prev['new'] = noted(prev['new']); prev['why'] += '; room: ' + TAB_WHY; prev['tab'] = dict(was=have, now=want, use=u)
         else: out.append(dict(kind='room', line=n, old=src[n - 1], new=noted(src[n - 1]), why=TAB_WHY, name=k, tab=dict(was=have, now=want, use=u)))
     for e in out:          # P2C-61 (f): words that hold a no-break space say so in the row, where the eye cannot see it
-        if e['new'] and e['kind'] != 'line' and '\u00a0' in e['new'].split('|')[2]:
+        if e['new'] and e['kind'] not in ('line', 'rule') and '\u00a0' in e['new'].split('|')[2]:
             if e['name'] not in NBSP_NOTE: raise SystemExit('MISS  %s: its words hold a no-break space and NBSP_NOTE has no line for it' % e['name'])
             l = e['new'].rstrip(); body = l[:-1].rstrip(); e['new'] = body + ('' if body.endswith(('|', '.')) else '.') + ' ' + NBSP_NOTE[e['name']] + ' |'
     return src, out
@@ -192,7 +209,7 @@ def prove(newtext, ed):
                 'rn={r["key"]: [r["in_file"], r["file_text"] == r["text"], [float(x) for x in strings.get(r["key"])["room"]] == [float(x) for x in r["room"]], r["tx6"]] for r in strings.ruled_new()}, '
                 'tabrooms={k: list(strings.get(k)["room"]) for k in json.loads(__import__("os").environ["DK_TABKEYS"])}, '
                 'l30=sum(1 for l in open(strings.TEXT_FILE, encoding="utf-8").read().split(chr(10)) if __import__("os").environ["DK_L30"] in l), '
-                'retired={k: v["line"] for k, v in strings.retired().items()}, cover=sum(1 for l in open(strings.TEXT_FILE, encoding="utf-8").read().split(chr(10)) if "`menu.remap.`" in l and l.startswith("| SCREENS-menus Copy: Settings")))))')
+                'retired={k: v["line"] for k, v in strings.retired().items()}, clock=[strings._ph_mean.get("clock"), strings.clock_ok(strings.placeholders().get("clock"))], cover=sum(1 for l in open(strings.TEXT_FILE, encoding="utf-8").read().split(chr(10)) if "`menu.remap.`" in l and l.startswith("| SCREENS-menus Copy: Settings")))))')
         r = subprocess.run([sys.executable, '-B', '-c', code], cwd=ROOT, capture_output=True, text=True, env=env)
         try: d = json.loads(r.stdout.strip().split('\n')[-1])
         except Exception as ex: return res + ['- `dk/strings.py` reading the copy: not read (%s).' % (r.stderr.strip().split('\n')[-1] if r.stderr.strip() else ex)], False
@@ -213,7 +230,18 @@ def prove(newtext, ed):
         tabok = [k for k, v in tabs.items() if [float(x) for x in d['tabrooms'].get(k, ())] == [float(x) for x in v]]
         want30 = sum(1 for e in ed if e['kind'] == 'line'); good3 = len(tabok) == len(tabs) and d['l30'] == 1
         ok &= good3
-        res.append('- P2C-88 and the tab keys on the copy: %d of %d tab keys give the layout\'s room from the file\'s own row; the reworded sentence of line 30 stands in %d line (%d edit of it in this list).' % (len(tabok), len(tabs), d['l30'], want30))
+        rule_n = sum(1 for l in newtext.split('\n') if l == RULE_GLUE); good3 &= rule_n == 1; ok &= good3
+        res.append('- P2C-88 and the tab keys on the copy: %d of %d tab keys give the layout\'s room from the file\'s own row; the reworded sentence of line 30 stands in %d line (%d edit of it in this list). P2C-114 (b): the rule of the last line and the no-break space stands in %d line of the copy.' % (len(tabok), len(tabs), d['l30'], want30, rule_n))
+        cm = [x for x in allp if x['what'] == 'placeholder meaning' and x['name'] == 'clock']; want_c = cm[0]['now'] if cm else None
+        left = [e['name'] for e in ed if e['kind'] == 'gone']; left_gone = [k for k in left if d['retired'].get(k, 0) is None]
+        def refused(k):          # get() on the key raises with the ruling and the reason (the same in every copy: RETIRED is in strings.py)
+            try: strings.get(k); return False
+            except strings.RetiredKey as ex: v = strings.retired()[k]; return v['ruling'] in str(ex) and bool(v['why']) and v['why'] in str(ex)
+        ref_ok = [k for k in left if refused(k)]
+        good4 = d['clock'][0] == want_c and d['clock'][1] is True and len(left_gone) == len(left) and len(ref_ok) == len(left)
+        ok &= good4
+        res.append('- P2C-106 on the copy: the row of `{clock}` reads `%s` (the ruled words: %s) and its longest value is in the form of two digits, a colon and two digits (%s); %d of %d keys that leave with no key in their place have no row left (%s), and `strings.get` refuses %d of them with the ruling and the reason.'
+                   % (d['clock'][0], 'yes' if d['clock'][0] == want_c else 'no', 'yes' if d['clock'][1] else 'no', len(left_gone), len(left), ', '.join('`%s`' % k for k in left) or 'none', len(ref_ok)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return res, ok
@@ -232,8 +260,8 @@ def main():
         if len(at) == 1 and r6.OLD_MARK not in src[at[0] - 1] and not any(e['line'] == at[0] and e['old'] is not None for e in ed):
             ed.append(dict(kind='note', line=at[0], old=src[at[0] - 1], new=r6.noted_old(src[at[0] - 1]), why='RULINGS-G2 P2C-94 (a): the old length model refuses the row, the real measure passes it', name=d['key'])); old_noted.append(d['key'])
     new = applied(src, ed + pa); res, ok = prove(new, ed)
-    tx = [e for e in ed if e['kind'] == 'tx6 key']; dele = [e for e in ed if e['kind'] == 'retired']; G = ('tx6 key', 'retired', 'coverage')
-    o = ['# Edits to `%s` for G2R-13 Part 2 (P2-54, P2-60; corrections P2C-24, P2C-26, P2C-29, P2C-43, P2C-61, P2C-67, P2C-85, P2C-88, P2C-94), N17, the rooms of RULINGS-7 TX6, and the tab keys\' rooms' % REL, '',
+    tx = [e for e in ed if e['kind'] == 'tx6 key']; dele = [e for e in ed if e['kind'] == 'retired']; gone = [e for e in ed if e['kind'] == 'gone']; G = ('tx6 key', 'retired', 'coverage', 'gone')
+    o = ['# Edits to `%s` for G2R-13 Part 2 (P2-54, P2-60; corrections P2C-24, P2C-26, P2C-29, P2C-43, P2C-61, P2C-67, P2C-85, P2C-88, P2C-94, P2C-106, P2C-111, P2C-112, P2C-114, P2C-117), N17, the rooms of RULINGS-7 TX6, and the tab keys\' rooms' % REL, '',
          'Written %s by `python3 -B -m dk.tests.text_file_edits_g2` (text tools builder). Read from `strings.pending()` in `dk/strings.py`, which holds each entry until the text file carries it; '
          'the text file read is commit %s, %d lines. The plan is not written by this tool: the text file integrator makes the edits.' % (r6.now(), r6.commit(), len(src) - (1 if src[-1] == '' else 0)), '',
          'STATED: `dk_decisions/round7/lead/g2/RULINGS-G2.md` P2-54 and P2-60, and `lead/g2/part2/PART2-CORRECTIONS-1.md` P2C-24 (a key\'s own longest values, in the last cell of its row as `Longest:`), P2C-26, P2C-29, and `lead/g2/RULINGS-G2.md` P2C-43 (the keys the writers asked for; the attack names are a draft table for the catalogue, `list/attack_names.md`); `dk_decisions/round7/lead/integrate2/NEW-SMALL-RULINGS.md` N17. All PROPOSAL of the lead; '
@@ -250,8 +278,17 @@ def main():
          'the hardest box is the one that leaves the word the least width to spare at the box\'s own size. The layouts move as the writers work: the %d rooms are MEASURED at this run and are run again before the integration (section A2).' % sum(1 for e in ed if e.get('tab')), '',
          'STATED `lead/g2/RULINGS-G2.md` P2C-94 (a): a string\'s fit is judged by the real measure, `dk/tests/check_text_real.py`; the old length model of `game-plan/model/check_text.py` is an estimate. Where the old model refuses a row of this list that the real measure passes, '
          'the row\'s last cell says so with the real widths, as the text file\'s line 528 does (%d rows here: %s), and the proof of section E stands on the gate, with the old model\'s refusals on a line of their own.' % (len(old_noted), ', '.join('`%s`' % k for k in old_noted) or 'none'), '',
+         'STATED `lead/g2/RULINGS-G2.md` P2C-106: (a) the clock has one form on every screen, two digits of minutes, a colon, two digits of seconds (`03:30`, `07:42`, `15:00`), so the words of the row of `{clock}` change (section A; its longest value `15:00` stands); '
+         '(b) `menu.land.event_found` (`A weapon to find`) is drawn nowhere and leaves the text file with no key in its place (section C2): the FEATURED EVENT row names the event of Systems section 9, and a found weapon keeps its own row, `menu.land.found_hint`, then `menu.land.found_named` once revealed. '
+         'The lint (`python3 -B -m dk.measure --fit-layout`) fails a fill of `{clock}` that has digits and not that form; `strings.get` refuses the key that left.', '',
+         'STATED `lead/g2/RULINGS-G2.md` P2C-111 (d): `menu.resume.clock` carries a no-break space between `Saved` and `time`, so that where the line breaks the label stays whole and the clock stands under it (on the iPad\'s Resume panel the last-two-words glue gave `Saved` over `time 04:30`). '
+         'STATED P2C-112 (c): `run.result.survival_bonus` carries a no-break space between the number and `quarter` or `quarters`, in both plural forms, so that it breaks after the comma (it broke after the `3` at some widths). '
+         'How the file writes a no-break space (P2C-61 (f)): the character U+00A0 itself stands in the words, which the eye cannot tell from a space, so the last cell of each such row says where it stands and says to copy the row and not to retype it (%d rows here: %s).'
+         % (sum(1 for e in ed if e['new'] and e['kind'] not in ('line', 'rule') and '\u00a0' in e['new'].split('|')[2]), ', '.join('`%s`' % e['name'] for e in sorted(ed, key=lambda e: e['line']) if e['new'] and e['kind'] not in ('line', 'rule') and '\u00a0' in e['new'].split('|')[2])), '',
+         'STATED `lead/g2/RULINGS-G2.md` P2C-114 (a) and P2C-117 (a): where a paragraph\'s last word already holds a no-break space, the glue of the last two words (G2R-13 point 41) leaves the paragraph alone; the count after a separator dot is such a word. '
+         'P2C-114 (b): the plan\'s text rules take one row for it (section B, after the last of the rules every string follows): two words joined by a no-break space count as two words for the last line.', '',
          'The line numbers are those of the commit named above. Where the file has moved since (the %d rows of Part A of `list/text_file_edits_r6.md` are not in the copy read), go by the key each edit names.' % len(pa), '',
-         'Counts, MEASURED by this script: %d lines to change, %d lines to add, %d lines to delete.' % (sum(1 for e in ed if e['old'] is not None and e['new'] is not None), sum(1 for e in ed if e['old'] is None), len(dele)), '',
+         'Counts, MEASURED by this script: %d lines to change, %d lines to add, %d lines to delete.' % (sum(1 for e in ed if e['old'] is not None and e['new'] is not None), sum(1 for e in ed if e['old'] is None), len(dele) + len(gone)), '',
          '## A. Lines to change (%d)' % sum(1 for e in ed if e['old'] is not None and e['kind'] not in G), '']
     for e in sorted((e for e in ed if e['old'] is not None and e['kind'] not in G), key=lambda e: e['line']):
         o += ['Line %d (%s):' % (e['line'], e['why']), '', '```', e['old'], '```', '', 'becomes', '', '```', e['new'], '```', '']
@@ -263,7 +300,7 @@ def main():
     o += ['', 'The two tab keys new by a ruling, `menu.remap.tab_keyboard` and `menu.remap.tab_controller`, carry their layout\'s room in their rows of section C (442/26/1: the plate of 458 pt less 8 at each side).', '']
     o += ['## B. Lines to add (%d)' % sum(1 for e in ed if e['old'] is None and e['kind'] not in G), '']
     for e in sorted((e for e in ed if e['old'] is None and e['kind'] not in G), key=lambda e: e['line']):
-        o += ['After line %d (%s; %s):' % (e['line'], 'the row of `%s`' % e['after'] if e.get('after') else 'the placeholder table', e['why']), '', '```', e['new'], '```', '']
+        o += ['After line %d (%s; %s):' % (e['line'], 'the row of `%s`' % e['after'] if e.get('after') else 'the last of the rules every string follows' if e['kind'] == 'rule' else 'the placeholder table', e['why']), '', '```', e['new'], '```', '']
     o += ['## C. The keys of RULINGS-6 that had no room: %d lines to add, %d to delete, 1 to change (RULINGS-7 TX6, ruled in P2C-61 (e))' % (len(tx), len(dele)), '',
           'STATED P2C-61 (e): each key takes the room of the layout that draws it (the key\'s home layout; the upright phone where it draws the key, else the iPad, since no phone draws the Remap view); every `menu.remap.` action name takes the list row\'s room, 572/26/2; '
           '`menu.remap.capture_pad` takes the room of `menu.remap.capture`. The boxes were MEASURED by `dk/tests/tx6_rooms.py` on the layouts at 100%% at 2:56 AM MT, Dec 1, 2026 (`list/tx6_rooms.md`). '
@@ -277,15 +314,18 @@ def main():
     o += ['Delete (STATED RULINGS-7 TX4: `menu.remap.reset` and `menu.remap.capture` take the place of these two keys; `menu.settings.key_bindings.label` stays):', '', '```'] + ['line %d: %s' % (e['line'], e['old']) for e in dele] + ['```', '']
     for e in ed:
         if e['kind'] == 'coverage': o += ['Line %d (%s):' % (e['line'], e['why']), '', '```', e['old'], '```', '', 'becomes', '', '```', e['new'], '```', '']
+    o += ['## C2. Keys that leave with no key in their place: %d line%s to delete' % (len(gone), '' if len(gone) == 1 else 's'), '']
+    for e in sorted(gone, key=lambda e: e['line']):
+        o += ['Delete line %d (%s):' % (e['line'], e['why']), '', '```', e['old'], '```', '']
     o += ['## D. The widths (MEASURED by `dk/measure.py`, Text size 100%; the style of a row of section C is the style of the box its room was read from)', '', '| key | words, widest fill | style | size | width (pt) | room | lines |', '|---|---|---|---|---|---|---|']
     for e in ed:
         if e['kind'] not in ('words', 'new key', 'longest of a key', 'tx6 key'): continue
         r = strings.get(e['name']); size = r['room'][1]; st = measure.style_for(strings.longest(e['name']), size, r['text'], key=e['name'])
         w = measure.widest_fill(e['name'], st, size)[0]; lw = measure.line_widths(w, st, size, r['room'][0])
         o.append('| `%s` | `%s` | `%s` (%s) | %g | %s | %g/%g/%d | %d |' % (e['name'], w, st, measure.face_of(st), size, ' + '.join('%.1f' % x for x in lw), r['room'][0], r['room'][1], r['room'][2], len(lw)))
-    o += ['', '## E. Proof on a copy', '', 'The copy is a temporary folder that links every plan file and holds its own `GAME-PLAN-text.md` with every edit of sections A, B and C made, and with the %d rows of Part A of `list/text_file_edits_r6.md` added too (the text file integrator took those from that list; the copy read does not hold them). It was deleted after the run.' % len(pa), ''] + res + ['', 'Result: ' + ('PASS' if ok else 'MISS') + '.', '']
+    o += ['', '## E. Proof on a copy', '', 'The copy is a temporary folder that links every plan file and holds its own `GAME-PLAN-text.md` with every edit of sections A, B, C and C2 made, and with the %d rows of Part A of `list/text_file_edits_r6.md` added too (the text file integrator took those from that list; the copy read does not hold them). It was deleted after the run.' % len(pa), ''] + res + ['', 'Result: ' + ('PASS' if ok else 'MISS') + '.', '']
     with open(OUTFILE, 'w', encoding='utf-8') as f: f.write('\n'.join(o))
-    print('%d lines to change, %d to add, %d to delete; %s; wrote %s' % (sum(1 for e in ed if e['old'] is not None and e['new'] is not None), sum(1 for e in ed if e['old'] is None), len(dele), 'PASS' if ok else 'MISS', OUTFILE))
+    print('%d lines to change, %d to add, %d to delete; %s; wrote %s' % (sum(1 for e in ed if e['old'] is not None and e['new'] is not None), sum(1 for e in ed if e['old'] is None), len(dele) + len(gone), 'PASS' if ok else 'MISS', OUTFILE))
     for x in res: print('  ' + x[:400])
     return 0 if ok else 1
 

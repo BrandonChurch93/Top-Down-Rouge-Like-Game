@@ -29,12 +29,9 @@
   ]
  },
  "bar.boss.dread": {
-  "kind": "frame",
-  "band": 14,
-  "slice_pt": 6,
-  "floor_inset_pt": 2.4,
-  "inner_shadow_pt": 5.4,
-  "corner_of_width": 0.0225
+  "kind": "plate",
+  "unit": 256,
+  "kit": "bar.boss/dread"
  },
  "bar.boss.notch": {
   "kind": "piece"
@@ -112,7 +109,13 @@
  },
  "button.danger": {
   "copy_of": "button.iron",
-  "tint": "#CC2C16"
+  "tint": "#CC2C16",
+  "kit": "button.danger/plate",
+  "when_kit": {
+   "effect_shadow": true,
+   "tint": "#CC2C16",
+   "tint_mask": "hue"
+  }
  },
  "button.gold": {
   "kind": "plate",
@@ -383,7 +386,8 @@
   "kind": "piece"
  },
  "icon.coin": {
-  "kind": "piece"
+  "kind": "piece",
+  "kit": "icon/coin_stack"
  },
  "icon.emblem": {
   "kind": "piece"
@@ -447,7 +451,9 @@
  },
  "panel.crest": {
   "kind": "piece",
-  "emblem": true
+  "emblem": true,
+  "kit": "panel.crest/crest",
+  "when_kit": {}
  },
  "panel.frame": {
   "kind": "frame",
@@ -487,6 +493,14 @@
    0.5
   ]
  },
+ "pill.pale": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.278,
+   0.278
+  ],
+  "label": "dark"
+ },
  "pips": {
   "states": {
    "diamond filled": "pips.diamond.filled",
@@ -525,12 +539,10 @@
   "kind": "piece"
  },
  "plaque.land": {
-  "kind": "plate",
+  "kind": "frame",
   "effect_shadow": true,
-  "caps_of_height": [
-   0.296,
-   0.296
-  ]
+  "slice_pt": 9,
+  "band_pt": 4
  },
  "plate.pointed": {
   "kind": "plate",
@@ -545,7 +557,12 @@
   "floor": "floor.iron",
   "floor_inset_pt": 2.5,
   "inner_shadow_pt": 4.5,
-  "corner_of_width": 0.0058
+  "corner_of_width": 0.0058,
+  "kit": "plate.row/normal_t3",
+  "when_kit": {
+   "slice_pt": 11,
+   "band_pt": 1.44
+  }
  },
  "plate.stat": {
   "kind": "plate",
@@ -691,7 +708,8 @@
   "caps_of_height": [
    0.5,
    0.5
-  ]
+  ],
+  "stand_in_from": "toggle.track.on"
  },
  "toggle.track.on": {
   "kind": "plate",
@@ -750,5 +768,625 @@
  "tile.art.locked": {
   "kind": "tile",
   "slice_pt": 7.5
+ },
+ "banner.red": {
+  "kind": "piece",
+  "kit": "banner.red/banner"
+ },
+ "banner.save": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.105,
+   0.105
+  ],
+  "kit": "banner.save/plate"
+ },
+ "bar.bestlord.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.695,
+   0.537
+  ],
+  "kit": "bar.bestlord.track/track"
+ },
+ "base.knight": {
+  "kind": "piece",
+  "kit": "base.knight/base"
+ },
+ "button.danger.c.t1": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ],
+  "kit": "button.danger/plate_c_t1",
+  "tint": "#CC2C16",
+  "tint_mask": "hue",
+  "checked_as": "button.danger",
+  "effect_shadow": true
+ },
+ "button.disabled": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.21,
+   0.21
+  ],
+  "kit": "button.disabled/plate",
+  "painted_as": "disabled"
+ },
+ "button.disabled.run970": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.832,
+   0.832
+  ],
+  "kit": "button.disabled/run970_t2",
+  "painted_as": "disabled"
+ },
+ "button.dock": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.646,
+   0.5
+  ],
+  "kit": "button.dock/normal"
+ },
+ "button.iconbox.pause": {
+  "kind": "frame",
+  "slice_pt": 17.67,
+  "corner_of_width": 0.212,
+  "kit": "button.iconbox/pause"
+ },
+ "button.second2": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.482,
+   0.482
+  ],
+  "kit": "button.second2/plate"
+ },
+ "frame.page.corners.t2": {
+  "kind": "piece",
+  "kit": "frame.page/corners_t2"
+ },
+ "frame.page.rails.t1": {
+  "kind": "piece",
+  "kit": "frame.page/rails_t1"
+ },
+ "icon.back": {
+  "kind": "piece",
+  "kit": "icon/back"
+ },
+ "icon.banish": {
+  "kind": "piece",
+  "kit": "icon/banish"
+ },
+ "icon.banish.light": {
+  "copy_of": "icon.banish",
+  "ink": "#f4ecd8",
+  "by_code": true,
+  "made": "icon.banish with its ink given the row label's colour (styles.json: style \"label\", treatment \"light\") by compose.py, its shape kept; the piece on the tool buttons, not a STAND-IN (P2C-170 (a), amending P2C-147 (i); asked by the Level up writer at 1:37 PM MT, Dec 1, 2026)"
+ },
+ "icon.book": {
+  "kind": "piece",
+  "kit": "icon/book"
+ },
+ "icon.castle": {
+  "kind": "piece",
+  "kit": "icon.menu/castle"
+ },
+ "icon.chevrons": {
+  "kind": "piece",
+  "kit": "mark.chevron/mark"
+ },
+ "icon.controller_lost": {
+  "kind": "piece",
+  "kit": "icon/controller_lost"
+ },
+ "icon.crossed_swords": {
+  "kind": "piece",
+  "kit": "icon.menu/crossed_swords"
+ },
+ "icon.crown": {
+  "kind": "piece",
+  "kit": "icon.crown/crown_t1"
+ },
+ "icon.crown.t2": {
+  "kind": "piece",
+  "kit": "icon.crown/crown_t2"
+ },
+ "icon.crown.t4": {
+  "kind": "piece",
+  "kit": "icon.crown/crown_t4"
+ },
+ "icon.gate": {
+  "kind": "piece",
+  "kit": "icon/portcullis"
+ },
+ "icon.hits_taken": {
+  "kind": "piece",
+  "kit": "icon.stat/hits_taken"
+ },
+ "icon.hold": {
+  "kind": "piece",
+  "kit": "icon/hold"
+ },
+ "icon.hold.light": {
+  "copy_of": "icon.hold",
+  "ink": "#f4ecd8",
+  "by_code": true,
+  "made": "icon.hold with its ink given the row label's colour (styles.json: style \"label\", treatment \"light\") by compose.py, its shape kept; the piece on the tool buttons, not a STAND-IN (P2C-170 (a), amending P2C-147 (i); asked by the Level up writer at 1:37 PM MT, Dec 1, 2026)"
+ },
+ "icon.horse.gold": {
+  "kind": "piece",
+  "kit": "icon.horse/gold"
+ },
+ "icon.horse_head": {
+  "kind": "piece",
+  "kit": "icon.horse/black"
+ },
+ "icon.horseshoe": {
+  "kind": "piece",
+  "kit": "icon/horseshoe"
+ },
+ "icon.horseshoe.ink": {
+  "copy_of": "icon.horseshoe",
+  "ink": "#070100",
+  "by_code": true,
+  "made": "icon.horseshoe with its ink given the colour of the words on parchment (styles.json: style \"ink_text\", treatment \"ink\", #070100) by compose.py, its shape kept; for the mount line on a card's parchment, where the painted gold is thin and weaker than the words; the piece there, as the light forms of P2C-170 (a) are, not a STAND-IN (PROPOSAL of Project Planner, 8:24 PM MT, Dec 1, 2026; asked by the Level up writer, whose PROPOSAL the name is)"
+ },
+ "icon.tick.dark": {
+  "copy_of": "icon.tick",
+  "ink": "#0c0906",
+  "by_code": true,
+  "made": "icon.tick with its ink given the dark of the outline treatments' base (styles.json, #0c0906; the dark of the bar's marks) by compose.py, its shape kept; for the tick of a finished task where the count stands inside a full gold bar and the gold tick is lost; the piece there, as the light forms of P2C-170 (a) are, not a STAND-IN (the lead's ruling of 10:02 PM MT, Dec 1, 2026, as the Codex writer quotes it: \"the tick in the bar's dark ink on a full gold bar ... Build it\"; asked by the Codex writer at 10:10 PM, whose PROPOSAL the name and the ink's value are; added 10:24 PM MT)"
+ },
+ "icon.land_badge.flame": {
+  "kind": "piece",
+  "kit": "icon.land_badge/flame"
+ },
+ "icon.land_badge.tower": {
+  "kind": "piece",
+  "kit": "icon.land_badge/tower"
+ },
+ "icon.laurel_padlock": {
+  "kind": "piece",
+  "kit": "icon/laurel_padlock"
+ },
+ "icon.padlock": {
+  "kind": "piece",
+  "kit": "icon/padlock"
+ },
+ "icon.reroll": {
+  "kind": "piece",
+  "kit": "icon/reroll"
+ },
+ "icon.reroll.light": {
+  "copy_of": "icon.reroll",
+  "ink": "#f4ecd8",
+  "by_code": true,
+  "made": "icon.reroll with its ink given the row label's colour (styles.json: style \"label\", treatment \"light\") by compose.py, its shape kept; the piece on the tool buttons; a STAND-IN on the Upgrades' two rows only, until they wear icon.single.card_pair and icon.single.chest (P2C-170 (a) and P2C-175 (c), amending P2C-147 (i))"
+ },
+ "icon.settings_tile.bell": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/bell"
+ },
+ "icon.settings_tile.book": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/book"
+ },
+ "icon.settings_tile.controller": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/controller"
+ },
+ "icon.settings_tile.flag": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/flag"
+ },
+ "icon.settings_tile.letter": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/letter"
+ },
+ "icon.settings_tile.painting": {
+  "kind": "piece",
+  "kit": "icon.settings_tile/painting"
+ },
+ "icon.single.card_pair": {
+  "kind": "piece",
+  "kit": "icon.single/card_pair"
+ },
+ "icon.single.chest": {
+  "kind": "piece",
+  "kit": "icon.single/chest"
+ },
+ "icon.single.winged_heart": {
+  "kind": "piece",
+  "kit": "icon.single/winged_heart"
+ },
+ "icon.skip": {
+  "kind": "piece",
+  "kit": "icon/skip"
+ },
+ "icon.stat.armour": {
+  "kind": "piece",
+  "kit": "icon.stat/shield"
+ },
+ "icon.stat.attack_speed": {
+  "kind": "piece",
+  "kit": "icon.stat/crossed_swords"
+ },
+ "icon.stat.damage": {
+  "kind": "piece",
+  "kit": "icon.stat/sword"
+ },
+ "icon.stat.healing": {
+  "kind": "piece",
+  "kit": "icon.stat/leaf_drop"
+ },
+ "icon.stat.hourglass": {
+  "kind": "piece",
+  "kit": "icon/hourglass"
+ },
+ "icon.stat.level": {
+  "kind": "piece",
+  "kit": "icon/level_star"
+ },
+ "icon.step_left": {
+  "kind": "piece",
+  "kit": "icon/stepper"
+ },
+ "icon.step_right": {
+  "copy_of": "icon.step_left"
+ },
+ "icon.tick": {
+  "kind": "piece",
+  "kit": "icon/tick"
+ },
+ "icon.turn_left": {
+  "kind": "piece",
+  "kit": "icon/turn"
+ },
+ "icon.turn_right": {
+  "copy_of": "icon.turn_left"
+ },
+ "icon.warning": {
+  "kind": "piece",
+  "kit": "icon/warning"
+ },
+ "link.chain": {
+  "kind": "piece",
+  "kit": "link.chain/link"
+ },
+ "marker.chest": {
+  "kind": "piece",
+  "kit": "marker.chest/plate"
+ },
+ "medallion.element": {
+  "kind": "piece",
+  "kit": "medallion.element/medallion"
+ },
+ "panel.gold": {
+  "kind": "frame",
+  "slice_pt": 38,
+  "corner_of_width": 0.1099,
+  "kit": "panel.gold/panel",
+  "rails": "stretch"
+ },
+ "panel.parchment.ornament": {
+  "kind": "piece",
+  "kit": "panel.parchment.ornament/corner"
+ },
+ "pennant.victory": {
+  "kind": "piece",
+  "kit": "pennant.victory/pennant"
+ },
+ "pill.dark.plain": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.611,
+   2.292
+  ],
+  "kit": "pill.dark/plain"
+ },
+ "pill.dark.plain.h160": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.613,
+   2.294
+  ],
+  "kit": "pill.dark/plain_h160"
+ },
+ "pill.dark.riveted": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.603,
+   2.276
+  ],
+  "kit": "pill.dark/riveted"
+ },
+ "plate.lesson": {
+  "kind": "frame",
+  "slice_pt": 9.67,
+  "corner_of_width": 0.0252,
+  "kit": "plate.lesson/frame"
+ },
+ "plate.lesson.stud": {
+  "kind": "piece",
+  "kit": "plate.lesson/stud"
+ },
+ "plate.level": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.603,
+   0.603
+  ],
+  "kit": "plate.level/plate"
+ },
+ "plate.level.h145": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.607,
+   0.607
+  ],
+  "kit": "plate.level/plate_h145"
+ },
+ "plate.name.mount": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.364,
+   0.37
+  ],
+  "kit": "plate.name/mount"
+ },
+ "plate.note": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.187,
+   0.133
+  ],
+  "kit": "plate.note/plate"
+ },
+ "plate.notice": {
+  "kind": "frame",
+  "slice_pt": 4.67,
+  "corner_of_width": 0.0848,
+  "kit": "plate.notice/frame"
+ },
+ "plate.notice.stud": {
+  "kind": "piece",
+  "kit": "plate.notice/stud"
+ },
+ "plate.wallet": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.346,
+   0.346
+  ],
+  "kit": "plate.wallet/plate"
+ },
+ "plinth": {
+  "kind": "piece",
+  "kit": "plinth/turning_t1"
+ },
+ "plinth.turning.t2": {
+  "kind": "piece",
+  "kit": "plinth/turning_t2"
+ },
+ "seal.collar": {
+  "kind": "piece",
+  "kit": "seal.collar/collar"
+ },
+ "seal.star.pale": {
+  "kind": "piece",
+  "kit": "seal/star.pale"
+ },
+ "seal.star.wax": {
+  "kind": "piece",
+  "kit": "seal/star_wax"
+ },
+ "section.pill": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.433,
+   0.433
+  ],
+  "kit": "section.pill/pill"
+ },
+ "slider.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   1.15,
+   1.15
+  ],
+  "kit": "slider.track/track"
+ },
+ "strip.parchment": {
+  "kind": "plate",
+  "caps_of_height": [
+   2.258,
+   0.398
+  ],
+  "kit": "strip.parchment/strip"
+ },
+ "tag.new": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.506,
+   0.506
+  ],
+  "kit": "tag.new/tag"
+ },
+ "well.art.chosen": {
+  "kind": "piece",
+  "kit": "well.art/chosen"
+ },
+ "well.art.locked": {
+  "kind": "piece",
+  "kit": "well.art/locked"
+ },
+ "icon.skull.large": {
+  "kind": "piece",
+  "kit": "icon.skull/large"
+ },
+ "button.tool.spent": {
+  "kind": "dashed",
+  "by_code": true,
+  "stroke": "#D5D3CE",
+  "face": "#282622",
+  "face_alpha": 0.75,
+  "line_pt": 1,
+  "dash_pt": 5.5,
+  "gap_pt": 4,
+  "radius_pt": 5,
+  "content": "#A09E9A",
+  "made": "by code (RULINGS-G2 P2C-131 (c), Dec 1, 2026): a dashed outline with rounded corners and a see-through dark face. Colours MEASURED by the compose tool builder on lead/kit-redraw/order_crops/button.tool.spent.webp: the dashes (213, 211, 206); the face (33, 31, 27) over a ground of (11, 10, 2), which \"face\" at \"face_alpha\" gives back over that ground (the pair is a PROPOSAL: one crop cannot say how see-through the face is); \"content\": the words and the picture on it as the crop has them, (160, 158, 154), for the library. Sizes: the line 1 pt (the lead: about 1 px at the painting's size); on the crop the line is about 2.5 px, a dash 14, a gap 10 to 11, the corner about 12, so the dash, the gap and the radius are 5.5, 4 and 5 times the line (PROPOSAL)",
+  "painted_as": "disabled"
+ },
+ "plate.boss_name": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.472,
+   0.472
+  ],
+  "kit": "plate/boss_name"
+ },
+ "slot.hud": {
+  "kind": "piece",
+  "fixed": true,
+  "kit": "slot.hud/slot"
+ },
+ "slot.hud.final": {
+  "kind": "piece",
+  "fixed": true,
+  "kit": "slot.hud/final",
+  "lay": "tool"
+ },
+ "ribbon.card": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.454,
+   0.472
+  ],
+  "label": "dark",
+  "kit": "ribbon/card"
+ },
+ "flourish.rule": {
+  "kind": "piece",
+  "middle": [
+   420,
+   764
+  ],
+  "tips": [
+   6,
+   6
+  ],
+  "kit": "flourish/rule"
+ },
+ "icon.lesson.mouse": {
+  "kind": "piece",
+  "kit": "icon.lesson.mouse/unlit"
+ },
+ "icon.lesson.mouse_hold": {
+  "kind": "piece",
+  "kit": "icon.lesson.mouse/lit"
+ },
+ "icon.element.blight": {
+  "kind": "piece",
+  "kit": "icon.element/blight"
+ },
+ "icon.element.fire": {
+  "kind": "piece",
+  "kit": "icon.element/fire"
+ },
+ "icon.element.frost": {
+  "kind": "piece",
+  "kit": "icon.element/frost"
+ },
+ "icon.element.holy": {
+  "kind": "piece",
+  "kit": "icon.element/holy"
+ },
+ "icon.element.steel": {
+  "kind": "piece",
+  "kit": "icon.element/steel"
+ },
+ "icon.element.storm": {
+  "kind": "piece",
+  "kit": "icon.element/storm"
+ },
+ "icon.achievement.all_six_ablaze": {
+  "kind": "piece",
+  "kit": "icon.achievement/all_six_ablaze"
+ },
+ "icon.achievement.bound_in_union": {
+  "kind": "piece",
+  "kit": "icon.achievement/bound_in_union"
+ },
+ "icon.achievement.dawnbringer": {
+  "kind": "piece",
+  "kit": "icon.achievement/dawnbringer"
+ },
+ "icon.achievement.forge_master": {
+  "kind": "piece",
+  "kit": "icon.achievement/forge_master"
+ },
+ "icon.achievement.keeper_of_the_bestiary": {
+  "kind": "piece",
+  "kit": "icon.achievement/keeper_of_the_bestiary"
+ },
+ "icon.achievement.rider_of_every_beast": {
+  "kind": "piece",
+  "kit": "icon.achievement/rider_of_every_beast"
+ },
+ "icon.achievement.slayer_of_hosts": {
+  "kind": "piece",
+  "kit": "icon.achievement/slayer_of_hosts"
+ },
+ "icon.achievement.unbroken_oath": {
+  "kind": "piece",
+  "kit": "icon.achievement/unbroken_oath"
+ },
+ "icon.achievement.unscathed": {
+  "kind": "piece",
+  "kit": "icon.achievement/unscathed"
+ },
+ "button.warn.painted": {
+  "kind": "plate",
+  "kit": "button.warn/normal",
+  "when_kit": {}
+ },
+ "icon.stat.health": {
+  "kind": "piece",
+  "kit": "icon.stat/heart"
+ },
+ "icon.stat.area": {
+  "kind": "piece",
+  "kit": "icon.stat/sun_ring"
+ },
+ "icon.stat.mount_speed": {
+  "kind": "piece",
+  "kit": "icon.stat/horseshoe"
+ },
+ "icon.stat.pickup": {
+  "kind": "piece",
+  "kit": "icon.stat/magnet"
+ },
+ "icon.stat.xp": {
+  "kind": "piece",
+  "kit": "icon.stat/blue_gem"
+ },
+ "icon.stat.gold": {
+  "kind": "piece",
+  "kit": "icon.stat/pouch"
+ },
+ "bar.boss.dread.floor": {
+  "kind": "stretch"
+ },
+ "cap.trigger.wide": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.502,
+   0.502
+  ]
  }
 }

@@ -10,9 +10,9 @@
  },
  "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
  "tool": {
-  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
-  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
-  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+  "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+  "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
   "rules": {
    "file": "rules.json",
    "plate_run_from": "ends"
@@ -20,6 +20,150 @@
   "pillow": "13.0.0",
   "numpy": "2.5.5"
  },
+ "run": {
+  "id": "lay-fbe4a278d82c636d",
+  "id_is": "the first 16 hex of the SHA-256 of the layout's SHA-256, its text scale and the recipe below (as JSON, keys sorted): the same layout and recipe give the same id",
+  "layout": {
+   "repo_path": "research/round7/lead/farm/r4/layouts/t150/codex_achievements/list_save_a_ipad.json",
+   "repo_path_is": "given with --layout-as; lay.py did not check it against the repo. The SHA-256 of the file that was read is in \"run\".\"layout\"",
+   "sha256": "3c1b749a219b401fb03ecc7fe712e062e9b4d9b13cbca0cd801fd04c4fd50435",
+   "name": "list_save_a_ipad",
+   "screen": "Codex: Achievements, list_save_a",
+   "shape": "ipad",
+   "text_scale": 1.5
+  },
+  "recipe": {
+   "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+   "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+   "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+   "rules_sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb",
+   "plate_run_from": "ends",
+   "pillow": "13.0.0",
+   "numpy": "2.5.5"
+  },
+  "elements": [
+   "All Six Ablaze bar"
+  ]
+ },
+ "made_from": {
+  "what": "a size given on the command line (--w, --h, --k), not a case: lay.py laid the part at that size; no page was read to lay it",
+  "cases_are": "1 of the 9 draws of this part at this size that building the page of the layout named in \"run\" makes, those of the element \"All Six Ablaze bar\". The lay was not read from that page: it is the same call, so the same raster, and the walk of a layout (--layout alone) proves that for each lay it writes",
+  "other_draws_at_this_size_in_the_layout": [
+   "Bound in Union bar",
+   "Dawnbringer bar",
+   "Forge Master bar",
+   "Keeper of the Bestiary bar",
+   "Rider of Every Beast bar",
+   "Slayer of Hosts bar",
+   "Unbroken Oath bar",
+   "Unscathed bar"
+  ],
+  "first_k_record": {
+   "record": "research/round7/compose/k-measure",
+   "asked": {
+    "ids": [
+     "bar.groove.track"
+    ],
+    "w_pt": 303.0,
+    "h_pt": 14.0,
+    "device_px_per_pt": 2
+   },
+   "files_read": [],
+   "case": null,
+   "lines_with_this_box": 0,
+   "why_none": "the record was not read: no folder was given (--k-record)"
+  }
+ },
+ "cases": [
+  {
+   "module": "codex_achievements",
+   "layout": "list_save_a_ipad_t150",
+   "layout_file": {
+    "repo_path": "research/round7/lead/farm/r4/layouts/t150/codex_achievements/list_save_a_ipad.json",
+    "repo_path_is": "given with --layout-as; lay.py did not check it against the repo. The SHA-256 of the file that was read is in \"run\".\"layout\""
+   },
+   "screen": "Codex: Achievements, list_save_a",
+   "shape": "ipad",
+   "text_size": "150%",
+   "text_scale": 1.5,
+   "element": "All Six Ablaze bar",
+   "element_id": "8.6.5",
+   "states": [],
+   "state_of_the_layout": null,
+   "part_named": "bar.groove.track",
+   "part_drawn": "bar.groove.track",
+   "sub_part": null,
+   "box_pt": [
+    647.0,
+    631.5,
+    303.0,
+    14.0
+   ],
+   "box_of_the_part_pt": [
+    303.0,
+    14.0
+   ],
+   "device_px_per_pt": 2,
+   "origin_is": "the origin handed to the part's draw (the element's box on the screen)",
+   "origin_px": {
+    "before_rounding": [
+     1294.0,
+     1263.0
+    ],
+    "after_rounding": [
+     1294,
+     1264
+    ]
+   },
+   "far_edge_px": {
+    "before_rounding": [
+     1900.0,
+     1291.0
+    ],
+    "after_rounding": [
+     1900,
+     1292
+    ]
+   },
+   "size_px": {
+    "before_rounding": [
+     606.0,
+     28.0
+    ],
+    "of_the_lay": [
+     606,
+     28
+    ],
+    "between_the_rounded_edges": [
+     606,
+     28
+    ]
+   },
+   "on_whole_px": true,
+   "rounding_is": "worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. MEASURED by the tool builder on Dec 2, 2026 on two pictures of round 3 (compose.py seen_pt, gain_pt): a plate laid at 286.5 pt at 3 px per pt is drawn from device row 861 (287 pt), not 860; a toggle track 33.86 pt high laid from 278.57 pt at 2 px per pt is drawn 66 px high (279 to 312 pt), not 68. A record made before Dec 2, 2026, 2:10 AM MT rounded to whole device px here: wrong at 2 and 3 px per pt where the box is not on whole points. Where \"between_the_rounded_edges\" is not the lay's size, or the box is not on whole points, Chromium resamples the lay in the page",
+   "clipped_by_a_window": {
+    "window": "tasks",
+    "window_id": "8",
+    "window_clip": "y",
+    "window_box_pt": [
+     44.0,
+     264.5,
+     936.0,
+     444.5
+    ],
+    "columns_of_the_lay_cut_away": [],
+    "rows_of_the_lay_cut_away": [],
+    "fade": null,
+    "note": "worked out from the two boxes, in px of the lay, half-open; a column or row the window's edge crosses is counted as cut away; only the nearest window is read"
+   },
+   "clipped_by_amount": null,
+   "opacity_in_the_page": {
+    "product": 1.0,
+    "of": [],
+    "note": "the \"opacity\" of the element and of the elements it lies in; a state that greys or dims the part is in \"states\" and is laid by the page, not in the lay"
+   }
+  }
+ ],
  "source": {
   "repo_path": "references/kit/parts/redraw/bar.groove.track.track.png",
   "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
@@ -27,6 +171,12 @@
    515,
    30
   ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
   "as_the_tool_reads_it": {
    "size_px": [
     515,
@@ -44,6 +194,7 @@
    606,
    28
   ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
   "sha256_of_the_rgba_bytes": "a23fb974d2fc4b2ee5dcb1f71c899c1757a8822e6087465e7ccedf5ba27112ff",
   "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
   "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
@@ -113,6 +264,46 @@
      "quantization": "clipped to 0..255 and cut down to a whole number (numpy astype uint8), not rounded",
      "seed": "none: nothing is random",
      "mask": "none beyond the row field's alpha",
+     "medians_taken_over": {
+      "source_box": [
+       30,
+       0,
+       485,
+       30
+      ],
+      "columns": 455,
+      "rows": 30,
+      "what": "the plain run between the two caps, every column of it and the picture's whole height: one median for each of its rows; no column and no row is left out",
+      "px_that_count_for_rgb": "alpha over 128",
+      "a_row_counts_with": "more than 4 such px",
+      "alpha": "the median of the alpha of all px of the row, the clear ones too"
+     },
+     "row_field_scale": {
+      "source_rows": 30,
+      "laid_rows": 28,
+      "laid_px_per_source_px": 0.9333333333333333,
+      "along_the_row": "none: one column of medians, repeated W times",
+      "sampler": "Pillow Image.resize((1, H), LANCZOS) on the column of medians as an 8-bit RGBA picture 1 px wide and 30 px high, no box: the taps run along y only; Pillow turns RGBA to premultiplied alpha for the resampling and back"
+     },
+     "alpha_terms": [
+      "RGB medians read only px with alpha over 128; a row needs more than 4 of them",
+      "alpha of a row = the median alpha of all its px",
+      "the column is resampled along y as RGBA (premultiplied inside Pillow, turned back after)",
+      "the grain multiplies RGB only; alpha is the row field's",
+      "the run is pasted into the lay at x = lw with all four channels, no mask (Image.paste): under it nothing shows, it is not blended with the caps"
+     ],
+     "arithmetic_in_order": [
+      "1. R = the crop medians_taken_over.source_box of the source as the tool reads it, RGBA, as float",
+      "2. for each row y, top to bottom: if more than 4 px have alpha over 128, rgb[y] = the median of those px, each channel alone (numpy median: the mean of the two middle values where the count is even); else rgb[y] = rgb of the last row above that had them; alpha[y] = the median of the alpha of all px of row y",
+      "3. the rows above the first row that had them take that row's rgb",
+      "4. the column (rows by 1 px) is clipped to 0..255 and cut down to whole numbers (astype uint8, not rounded): an 8-bit RGBA picture",
+      "5. that picture is resampled to 1 by H px with row_field_scale.sampler, and read back as float",
+      "6. the column is repeated along x, W times: the row field (the file \"row_field\")",
+      "7. grain = 1 + strength * (field_light - 1), H by W, float64 (the file \"grain\"; how field_light is made is in \"field_light\", \"crop\" and \"texture\")",
+      "8. RGB = row field RGB * grain, in float64; alpha is left as it is",
+      "9. clipped to 0..255 and cut down to whole numbers (astype uint8, not rounded): the run (the file \"run\")",
+      "10. the run is pasted into the lay at x = lw (the segment's \"x\"), all four channels, no mask"
+     ],
      "strength": 0.35,
      "texture": {
       "part": "floor.iron",
@@ -123,6 +314,12 @@
         1536,
         1024
        ],
+       "pixel_format": {
+        "file_format": "WEBP",
+        "mode_as_stored": "RGB",
+        "has_a_colour_profile": false,
+        "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+       },
        "as_the_tool_reads_it": {
         "size_px": [
          1536,
@@ -143,7 +340,9 @@
        "field_px": [
         1536,
         1024
-       ]
+       ],
+       "how": "the field read as RGB (Pillow convert(\"RGB\")), laid four times in a picture twice as wide and twice as high: as it is at the top left, its mirror image (left to right) at the top right, turned top to bottom at the bottom left, both at the bottom right; saved as a JPEG of quality 93 by Pillow 13.0.0 (libjpeg 6.2) and read back: the px the grain is taken from are the JPEG's, not the field's own (the SHA-256 here is of the JPEG as read back). Another JPEG library may give other px; the grain-only control (the file \"grain\") is the term to build with",
+       "is_a_jpeg": true
       }
      },
      "field_light": "the tile as 8-bit grey (Pillow convert(\"L\")); a crop of 550 by 28 px (W / k * px_per_pt by H / k * px_per_pt, rounded) with its top left at (493, 498), px taken with wrap-around past the tile's edge (numpy take, mode \"wrap\"); written as 8-bit grey and resampled to W by H = 550 by 28 px with the sampler; divided by its own mean (or by 1 if the mean is under 1)",
@@ -179,6 +378,7 @@
        550,
        28
       ],
+      "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
       "sha256_of_the_rgba_bytes": "f0098a8481c49d59e46f008eff6388cfade092d35f8531ca8adab9f542e02581",
       "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
       "what": "the generated run alone, as it lies in the lay at x = 28 to 578: the row field, constant along each row, times the grain"
@@ -190,6 +390,7 @@
        550,
        28
       ],
+      "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
       "sha256_of_the_rgba_bytes": "da684aeb1410ba56d0e77e490b6249b0e203c8e6cec60850edc0fad3503c85cd",
       "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
       "what": "the same call with the grain left out, all else the same: one colour for each row, constant along the row",
@@ -265,6 +466,186 @@
   "raster_px": [
    606,
    28
+  ]
+ },
+ "support": {
+  "what": "MEASURED by lay.py on the alpha channel of the lay: opaque is alpha 255, translucent 1 to 254, clear 0; spans are half-open, in px of the lay. A px that is not opaque has no full support; the exact mask is the lay's own alpha channel. \"laid_px_per_source_px\" of a segment is [along x, along y], worked out from its laid box and its source box, given only where the segment is one resampled piece (or two named pieces of a run); the sampler is \"sampler\", one for every segment. What the page clips or draws with an opacity is not in the lay: it stands in \"cases\"",
+  "px": {
+   "opaque": 16445,
+   "translucent": 275,
+   "clear": 248
+  },
+  "box_of_px_not_clear": [
+   0,
+   0,
+   606,
+   28
+  ],
+  "box_of_opaque_px": [
+   1,
+   0,
+   605,
+   28
+  ],
+  "columns": {
+   "all_opaque": [
+    [
+     18,
+     27
+    ],
+    [
+     28,
+     580
+    ],
+    [
+     583,
+     587
+    ],
+    [
+     588,
+     590
+    ]
+   ],
+   "hold_translucent_px": [
+    [
+     0,
+     18
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     580,
+     583
+    ],
+    [
+     587,
+     588
+    ],
+    [
+     590,
+     606
+    ]
+   ],
+   "no_opaque_px": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     605,
+     606
+    ]
+   ],
+   "all_clear": []
+  },
+  "rows": {
+   "all_opaque": [],
+   "hold_translucent_px": [
+    [
+     0,
+     28
+    ]
+   ],
+   "no_opaque_px": [],
+   "all_clear": []
+  },
+  "by_segment": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     28
+    ],
+    "y": [
+     0,
+     28
+    ],
+    "laid_px_per_source_px": [
+     0.9333333333333333,
+     0.9333333333333333
+    ],
+    "px": {
+     "opaque": 520,
+     "translucent": 138,
+     "clear": 126
+    },
+    "columns_all_opaque": [
+     [
+      18,
+      27
+     ]
+    ],
+    "rows_all_opaque": []
+   },
+   {
+    "what": "run",
+    "x": [
+     28,
+     578
+    ],
+    "y": [
+     0,
+     28
+    ],
+    "px": {
+     "opaque": 15400,
+     "translucent": 0,
+     "clear": 0
+    },
+    "columns_all_opaque": [
+     [
+      28,
+      578
+     ]
+    ],
+    "rows_all_opaque": [
+     [
+      0,
+      28
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     578,
+     606
+    ],
+    "y": [
+     0,
+     28
+    ],
+    "laid_px_per_source_px": [
+     0.9333333333333333,
+     0.9333333333333333
+    ],
+    "px": {
+     "opaque": 525,
+     "translucent": 137,
+     "clear": 122
+    },
+    "columns_all_opaque": [
+     [
+      578,
+      580
+     ],
+     [
+      583,
+      587
+     ],
+     [
+      588,
+      590
+     ]
+    ],
+    "rows_all_opaque": []
+   }
   ]
  }
 }

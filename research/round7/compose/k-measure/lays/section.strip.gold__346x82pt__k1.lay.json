@@ -1,0 +1,531 @@
+{
+ "part": "section.strip.gold",
+ "kind": "plate",
+ "asked": {
+  "w_pt": 346.0,
+  "h_pt": 82.0,
+  "device_px_per_pt": 1,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+  "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+  "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "run": {
+  "id": "lay-241a89d94ee37c87",
+  "id_is": "the first 16 hex of the SHA-256 of the layout's SHA-256, its text scale and the recipe below (as JSON, keys sorted): the same layout and recipe give the same id",
+  "layout": {
+   "repo_path": "research/round7/lead/farm/r4/layouts/t100/defeat/defeat_focus_retry_computer.json",
+   "repo_path_is": "given with --layout-as; lay.py did not check it against the repo. The SHA-256 of the file that was read is in \"run\".\"layout\"",
+   "sha256": "6296d62f3132cca7c0d1bc088df19b21030fdd4495ad4c86309734207e5ca166",
+   "name": "defeat_focus_retry_computer",
+   "screen": "Defeat, defeat_focus_retry",
+   "shape": "computer",
+   "text_scale": 1.0
+  },
+  "recipe": {
+   "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+   "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+   "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+   "rules_sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb",
+   "plate_run_from": "ends",
+   "pillow": "13.0.0",
+   "numpy": "2.5.5"
+  },
+  "elements": [
+   "strip GOLD"
+  ]
+ },
+ "made_from": {
+  "what": "a size given on the command line (--w, --h, --k), not a case: lay.py laid the part at that size; no page was read to lay it",
+  "cases_are": "1 of the 1 draws of this part at this size that building the page of the layout named in \"run\" makes, those of the element \"strip GOLD\". The lay was not read from that page: it is the same call, so the same raster, and the walk of a layout (--layout alone) proves that for each lay it writes",
+  "other_draws_at_this_size_in_the_layout": [],
+  "first_k_record": {
+   "record": "research/round7/compose/k-measure",
+   "asked": {
+    "ids": [
+     "section.strip.gold"
+    ],
+    "w_pt": 346.0,
+    "h_pt": 82.0,
+    "device_px_per_pt": 1
+   },
+   "files_read": [],
+   "case": null,
+   "lines_with_this_box": 0,
+   "why_none": "the record was not read: no folder was given (--k-record)"
+  }
+ },
+ "cases": [
+  {
+   "module": "defeat",
+   "layout": "defeat_focus_retry_computer",
+   "layout_file": {
+    "repo_path": "research/round7/lead/farm/r4/layouts/t100/defeat/defeat_focus_retry_computer.json",
+    "repo_path_is": "given with --layout-as; lay.py did not check it against the repo. The SHA-256 of the file that was read is in \"run\".\"layout\""
+   },
+   "screen": "Defeat, defeat_focus_retry",
+   "shape": "computer",
+   "text_size": "100%",
+   "text_scale": 1.0,
+   "element": "strip GOLD",
+   "element_id": "11",
+   "states": [
+    "gold"
+   ],
+   "state_of_the_layout": null,
+   "part_named": "section.strip",
+   "part_drawn": "section.strip.gold",
+   "sub_part": null,
+   "box_pt": [
+    667.0,
+    351.0,
+    346.0,
+    82.0
+   ],
+   "box_of_the_part_pt": [
+    346.0,
+    82.0
+   ],
+   "device_px_per_pt": 1,
+   "origin_is": "the origin handed to the part's draw (the element's box on the screen)",
+   "origin_px": {
+    "before_rounding": [
+     667.0,
+     351.0
+    ],
+    "after_rounding": [
+     667,
+     351
+    ]
+   },
+   "far_edge_px": {
+    "before_rounding": [
+     1013.0,
+     433.0
+    ],
+    "after_rounding": [
+     1013,
+     433
+    ]
+   },
+   "size_px": {
+    "before_rounding": [
+     346.0,
+     82.0
+    ],
+    "of_the_lay": [
+     346,
+     82
+    ],
+    "between_the_rounded_edges": [
+     346,
+     82
+    ]
+   },
+   "on_whole_px": true,
+   "rounding_is": "worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. MEASURED by the tool builder on Dec 2, 2026 on two pictures of round 3 (compose.py seen_pt, gain_pt): a plate laid at 286.5 pt at 3 px per pt is drawn from device row 861 (287 pt), not 860; a toggle track 33.86 pt high laid from 278.57 pt at 2 px per pt is drawn 66 px high (279 to 312 pt), not 68. A record made before Dec 2, 2026, 2:10 AM MT rounded to whole device px here: wrong at 2 and 3 px per pt where the box is not on whole points. Where \"between_the_rounded_edges\" is not the lay's size, or the box is not on whole points, Chromium resamples the lay in the page",
+   "clipped_by_a_window": null,
+   "clipped_by_amount": null,
+   "opacity_in_the_page": {
+    "product": 1.0,
+    "of": [],
+    "note": "the \"opacity\" of the element and of the elements it lies in; a state that greys or dims the part is in \"states\" and is laid by the page, not in the lay"
+   }
+  }
+ ],
+ "source": {
+  "repo_path": "references/kit/parts/redraw/section.strip.gold.strip.png",
+  "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+  "size_px": [
+   864,
+   108
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    864,
+    108
+   ],
+   "sha256_of_the_rgba_bytes": "3a63c9e52874e1d1d9ae31f83a5dbfc6a0f26df3f77d87fd14767aaf7eea703b",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "section.strip.gold__346x82pt__k1.lay.webp",
+  "sha256": "883bd1687f91eb1ac6d365904b14fb399dd0d829ca0bad6e9e2a18b6b971fea4",
+  "size_px": [
+   346,
+   82
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "5b3120958084049c944e32d0dd3730f10e2f450cdab33424c3cfc9ee4540e323",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 346 by 82 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "scale_laid_px_per_source_px": 0.7592592592592593,
+  "caps_source_px": [
+   108,
+   108
+  ],
+  "run_source_px": [
+   108,
+   756
+  ],
+  "caps_at_this_height_px": [
+   82,
+   82
+  ],
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "run_joins": "1 laid",
+  "segments": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     82
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "source_box": [
+     0,
+     0,
+     108,
+     108
+    ],
+    "sampled": "the whole source, box as given, to 82 by 82 px",
+    "reads_past_the_cut_px": 3
+   },
+   {
+    "what": "run",
+    "x": [
+     82,
+     264
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "source_box": [
+     108,
+     0,
+     756,
+     108
+    ],
+    "need_source_px": 239.7073170731707,
+    "left_piece": {
+     "x": [
+      82,
+      183
+     ],
+     "run_source_x": [
+      0,
+      133.02439024390245
+     ]
+    },
+    "right_piece": {
+     "x": [
+      163,
+      264
+     ],
+     "run_source_x": [
+      514.9756097560976,
+      648
+     ]
+    },
+    "fade_px": 20,
+    "sampled": "each piece: the crop of the run, box as given",
+    "spans_with_no_seam": [
+     [
+      82,
+      163
+     ],
+     [
+      183,
+      264
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     264,
+     346
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "source_box": [
+     756,
+     0,
+     864,
+     108
+    ],
+    "sampled": "the whole source, box as given, to 82 by 82 px",
+    "reads_past_the_cut_px": 3
+   }
+  ],
+  "seams": [
+   {
+    "what": "left cap to run",
+    "axis": "x",
+    "at": 82,
+    "between_px": [
+     81,
+     82
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      79
+     ],
+     [
+      80,
+      81
+     ]
+    ]
+   },
+   {
+    "what": "fade of the run's two ends (a cross-fade, no flip)",
+    "axis": "x",
+    "span": [
+     163,
+     183
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "weight_of_the_right": "(i + 0.5) / n for the i-th of its n columns"
+   },
+   {
+    "what": "run to right cap",
+    "axis": "x",
+    "at": 264,
+    "between_px": [
+     263,
+     264
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      79
+     ],
+     [
+      80,
+      81
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   346,
+   82
+  ]
+ },
+ "support": {
+  "what": "MEASURED by lay.py on the alpha channel of the lay: opaque is alpha 255, translucent 1 to 254, clear 0; spans are half-open, in px of the lay. A px that is not opaque has no full support; the exact mask is the lay's own alpha channel. \"laid_px_per_source_px\" of a segment is [along x, along y], worked out from its laid box and its source box, given only where the segment is one resampled piece (or two named pieces of a run); the sampler is \"sampler\", one for every segment. What the page clips or draws with an opacity is not in the lay: it stands in \"cases\"",
+  "px": {
+   "opaque": 26456,
+   "translucent": 1098,
+   "clear": 818
+  },
+  "box_of_px_not_clear": [
+   0,
+   0,
+   346,
+   82
+  ],
+  "box_of_opaque_px": [
+   0,
+   0,
+   345,
+   81
+  ],
+  "columns": {
+   "all_opaque": [],
+   "hold_translucent_px": [
+    [
+     0,
+     346
+    ]
+   ],
+   "no_opaque_px": [
+    [
+     345,
+     346
+    ]
+   ],
+   "all_clear": []
+  },
+  "rows": {
+   "all_opaque": [],
+   "hold_translucent_px": [
+    [
+     0,
+     82
+    ]
+   ],
+   "no_opaque_px": [
+    [
+     81,
+     82
+    ]
+   ],
+   "all_clear": []
+  },
+  "by_segment": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     82
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "laid_px_per_source_px": [
+     0.7592592592592593,
+     0.7592592592592593
+    ],
+    "px": {
+     "opaque": 5979,
+     "translucent": 332,
+     "clear": 413
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": [
+     [
+      25,
+      27
+     ],
+     [
+      29,
+      36
+     ],
+     [
+      39,
+      43
+     ],
+     [
+      45,
+      50
+     ],
+     [
+      55,
+      57
+     ]
+    ]
+   },
+   {
+    "what": "run",
+    "x": [
+     82,
+     264
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "pieces": [
+     {
+      "piece": "left_piece",
+      "x": [
+       82,
+       183
+      ],
+      "run_source_x": [
+       0,
+       133.02439024390245
+      ],
+      "laid_px_per_source_px": [
+       0.7592592592592592,
+       0.7592592592592593
+      ]
+     },
+     {
+      "piece": "right_piece",
+      "x": [
+       163,
+       264
+      ],
+      "run_source_x": [
+       514.9756097560976,
+       648
+      ],
+      "laid_px_per_source_px": [
+       0.7592592592592594,
+       0.7592592592592593
+      ]
+     }
+    ],
+    "px": {
+     "opaque": 14560,
+     "translucent": 364,
+     "clear": 0
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": [
+     [
+      0,
+      79
+     ],
+     [
+      80,
+      81
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     264,
+     346
+    ],
+    "y": [
+     0,
+     82
+    ],
+    "laid_px_per_source_px": [
+     0.7592592592592593,
+     0.7592592592592593
+    ],
+    "px": {
+     "opaque": 5917,
+     "translucent": 402,
+     "clear": 405
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": []
+   }
+  ]
+ }
+}

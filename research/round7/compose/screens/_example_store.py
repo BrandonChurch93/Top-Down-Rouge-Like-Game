@@ -15,6 +15,7 @@ TABS = ['menu.store.tab_weapons', 'menu.store.tab_armour', 'menu.store.tab_dyes'
         'menu.store.tab_banners', 'menu.store.tab_card_frames', 'menu.store.tab_horse_cloth']
 
 # The plan's own numbers, named here with their source (a module has no other bare number).
+TAB_ROWS = 2                        # STATED RULINGS-G2 third corrections list, point 18: the upright Store's tabs take two rows; a view names its rows, one where it names none
 PREVIEW_H = 172                     # STATED SCREENS-menus.md line 541 as amended by LR-K7: preview y 236 to 408
 NAME_H = 48                         # STATED the same line: name and status from y 690, Buy at y 746, 8 pt between
 CARD_W = 135                        # PROPOSAL: the least width of a stock card at 100% text (a two-line name fits)
@@ -46,9 +47,9 @@ def status(S, entry, long=False):
     if kind == 'price':
         return w.L(K('menu.store.price', price=num(price(entry[0]))), 'count', tone='gold', icon='coin')
     if kind == 'lord':
-        return w.L(K('menu.store.lock_lord', lord=N(entry[2])), 'small', tone='dim', icon='padlock', lines=2)
+        return w.L(K('menu.store.lock_lord', lord=N(entry[2])), 'lock', lines=2)      # P2-3: the role `lock`; the tile draws the padlock itself
     if long:
-        return w.L(K('menu.store.achievement_task', achievement=N(entry[2]), done=entry[3], count=entry[4]), 'small', tone='dim', lines=2)
+        return w.L(K('menu.store.achievement_task', goal=strings.goal(entry[2]), done=entry[3], count=entry[4]), 'lock', tone='dim', lines=2)      # P2-54: the goal sentence; P2-3: the role `lock`
     return w.L(K('menu.store.achievement'), 'small', tone='dim')
 
 
@@ -60,10 +61,12 @@ def build(S, m):
     # 1. Header: Back arrow, title, wallet. .body is the room under it.
     head = scr.add(chrome.header(S, K('menu.store.title'), coins=WALLET))
 
-    # 2. Six tabs, every one in view (LR-K7). The widget lays them by the ruled order (RULINGS-5 L15): here 3 by 2
-    #    on the upright phone and one row on the rest. The module does not pick; it asks for the height.
-    tabs_box, room = head.body.cut_top(w.tabs_h(S, TABS, head.body.w), S.gap)
-    scr.add(w.tabs(S, tabs_box, TABS, selected=st['tab']))
+    # 2. Six tabs, every one in view (LR-K7). The widget lays them by the ruled order (RULINGS-G2 G2R-13 correction
+    #    13): one size for the set, and the rows the view names. The upright Store names two (point 18): 3 by 2 there,
+    #    one row on the rest. The module picks no size and no width; it names its rows and asks for the height.
+    rows = TAB_ROWS if S.is_upright else None
+    tabs_box, room = head.body.cut_top(w.tabs_h(S, TABS, head.body.w, rows=rows), S.gap)
+    scr.add(w.tabs(S, tabs_box, TABS, selected=st['tab'], rows=rows))
 
     # 3. Split the room: the list of stock, and the pane of the one look that is shown (preview, name, action).
     if S.is_upright:

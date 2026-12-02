@@ -1,0 +1,7 @@
+touch check by ruling P2C-141 (f) and (g); layouts of /home/user/workspace/dk_compose; window: tight; floor 44 pt
+upright_phone: s = 0.916, 334 layouts with touch things, smallest hit side 48.0 pt, under 44: 0, under 48: 0
+sideways_phone: s = 0.916, 329 layouts with touch things, smallest hit side 48.0 pt, under 44: 0, under 48: 0
+ipad: s = 0.75, 328 layouts with touch things, smallest hit side 44.2 pt, under 44: 0, under 48: 15
+not measured (as the tool leaves them out): upright_phone: 425 under a dim layer (not live), 1451 more than half cut off by its list (out of view), 81 cut in part by its list (scrolled half out of view), 39 toggle (no rectangle of its own; its row is tapped); sideways_phone: 403 under a dim layer (not live), 1463 more than half cut off by its list (out of view), 40 cut in part by its list (scrolled half out of view), 39 toggle (no rectangle of its own; its row is tapped); ipad: 455 under a dim layer (not live), 1977 more than half cut off by its list (out of view), 25 cut in part by its list (scrolled half out of view), 39 toggle (no rectangle of its own; its row is tapped)
+RESULT: pass
+made 10:36 AM MT, Dec 2, 2026; exit code 0

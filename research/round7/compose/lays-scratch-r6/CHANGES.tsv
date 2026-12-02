@@ -1,0 +1,7 @@
+record	case id	old near x, y (device px)	old far x, y (device px)	new near x, y (device px)	new far x, y (device px)	box x, y, w, h (pt)	device px per pt
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0]: boss_bar / bar_dread_upright_phone / element "Dread bar floor (bar.boss.dread.floor, stretched once under the frame's clear well)" (element_id 27)	597, 557	1070, 605	597, 558	1071, 606	199, 185.5, 157.5, 16	3
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0]: capx / controller_caps_ipad / element "Turn Knight Left slot 1 cap LT" (element_id 8.10.1.0)	1694, 2111	1787, 2169	1694, 2112	1788, 2170	847, 1055.5, 46.5, 29	2
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1]: capx / controller_caps_ipad / element "Turn Knight Right slot 1 cap RT" (element_id 8.11.1.0)	1694, 2249	1787, 2307	1694, 2250	1788, 2308	847, 1124.5, 46.5, 29	2
+panel.gold__323x121pt__k3.lay.json	cases[0]: abandon_confirm / abandon_upright_phone / element "saved run plate" (element_id 13)	105, 548	1074, 911	105, 549	1074, 912	35, 182.5, 323, 121	3
+panel.gold__343x340.5pt__k3.lay.json	cases[0]: abandon_confirm / abandon_upright_phone_t150 / element "Resume card" (element_id 4)	75, 687	1104, 1709	75, 687	1104, 1710	25, 229, 343, 340.5	3
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0]: slotx / pause_final_scrolled_upright_phone_t150 / element "slot Sunderlance" (element_id 22.1.0)	147, 1460	398, 1710	147, 1461	399, 1710	49, 486.5, 83.5, 83.5	3

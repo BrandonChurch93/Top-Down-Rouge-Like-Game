@@ -145,7 +145,9 @@ for i, k, t, w, f, l in keyrows:
     for ch, name in BANNED.items():
         if ch in t: err(f'line {i} {k}: {name}')
     if EMOJI.search(t): err(f'line {i} {k}: emoji')
-    full = fill(t)
+    try: own = strings.key_longest(k) if hasattr(strings, 'key_longest') else None          # P2C-24: the row's own `Longest:` (pending is off, so only the file's own cell)
+    except Exception: own = None
+    full = fill(t, own['cases'][0] if own and len(own['cases']) == 1 else None)
     old = fits_old(full, w, f, l); new = fits(full, w, f, l, t, key=k)
     ok, n, wide, st = new
     compare(f'line {i}', k, full, f'{w}/{f}/{l}', old, new)
@@ -166,7 +168,7 @@ for (p, tv, best), ks in sorted(widest_err.items()):
     else: err(f'placeholder {{{p}}}: the table gives `{tv}`; `{best}` is wider in the real typeface (keys {", ".join(ks)})')
 worst.sort(reverse=True)
 say('Tightest five strings (lines used / lines allowed, then widest line / room width): ' + '; '.join(f'{k} {n}/{l}, {wide:.1f}/{w} pt' for _, _, k, n, l, wide, w in worst[:5]))
-if retired_rows: say('Rows of keys a ruling retired, still in the file (fit checked; they leave with the delete of section C of list/text_file_edits_g2.md): ' + '; '.join(f'line {i} {k} ({RETIRED[k]["ruling"]}, use {RETIRED[k]["use"]})' for i, k in retired_rows))
+if retired_rows: say('Rows of keys a ruling retired, still in the file (fit checked; they leave with the deletes of sections C and C2 of list/text_file_edits_g2.md): ' + '; '.join(f'line {i} {k} ({RETIRED[k]["ruling"]}, ' + (f'use {RETIRED[k]["use"]}' if RETIRED[k]["use"] else 'no key takes its place') + ')' for i, k in retired_rows))
 
 # rank rows
 texts = {k: t for _, k, t, *_ in keyrows}
@@ -260,14 +262,14 @@ o = ['# check_text.py against check_text_real.py: every row whose verdict differ
      f'- MEASURED by this script on `game-plan/GAME-PLAN-text.md` as it stands in `{REPO}`: {counts["rows"]} fits judged twice in one run '
      f'({len(keyrows)} strings, {len(rankrows)} rank card bodies, {len(ent)} existing Bestiary entries).',
      '- Old: the length model of `game-plan/model/check_text.py`, its function `fits` carried over unchanged as `fits_old` (characters per line = floor(0.95 x width / (size x k)), k 0.52 or 0.66; Python `textwrap`).',
-     '- New: `dk.measure` in the real typefaces; the face by `dk.measure.style_for`; a rank card body as whole tags three spaces apart. Both fill a placeholder with the value of section 2, so a difference comes from the width alone.',
+     '- New: `dk.measure` in the real typefaces; the face by `dk.measure.style_for`; a rank card body as whole tags three spaces apart. Both fill a placeholder with the value of section 2, or with the row\'s own `Longest:` where its last cell carries one (P2C-24), so a difference comes from the width alone.',
      f'- Same verdict: {counts["same"]} of {counts["rows"]} ({counts["lines_differ"]} of them with another count of lines). Verdict differs: {len(diffs)}.', '']
 for title, pick in (('Old says it fits, the real measure says it does not', lambda d: d['old_ok'] and not d['new_ok']),
                     ('Old says it does not fit, the real measure says it does', lambda d: not d['old_ok'] and d['new_ok'])):
     sel = [d for d in diffs if pick(d)]
     o += [f'## {title}: {len(sel)}', '']
     if not sel: o += ['None.', '']; continue
-    o += ['| where | key | room | words, longest values of section 2 | old: lines at characters a line (longest line) | new: lines, widest line in pt, style |', '|---|---|---|---|---|---|']
+    o += ['| where | key | room | words, longest values of section 2 or the row\'s own | old: lines at characters a line (longest line) | new: lines, widest line in pt, style |', '|---|---|---|---|---|---|']
     for d in sel:
         o.append(f'| {d["where"]} | `{d["key"]}` | {d["room"]} | `{esc(d["words"])}` | {d["old_n"]} at {d["cpl"]} ({d["longest_line"]}) | {d["new_n"]}, {d["wide"]:.1f}, {d["style"]} |')
     o.append('')

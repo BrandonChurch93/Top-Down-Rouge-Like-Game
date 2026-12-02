@@ -1,0 +1,117 @@
+record	field	main at fd26dcc9	this folder
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0].far_edge_px.after_rounding[0]	1070	1071
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0].far_edge_px.after_rounding[1]	605	606
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0].origin_px.after_rounding[1]	557	558
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	cases[0].size_px.between_the_rounded_edges[0]	473	474
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	made_from.the_layout_is	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 1 of its 56 elements differ from the live layout fi	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 1 of its 56 elements differ from the live layout fi
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	run.id	"lay-ed2b33c33dcfd23a"	"lay-a88b0f7064e22917"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+bar.boss.dread.floor__157.5x16pt__k3.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	made_from.the_layout_is	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 1 of its 62 elements differ from the live layout fi	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 1 of its 62 elements differ from the live layout fi
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	run.id	"lay-ed0d87f1b19a2c1d"	"lay-0cc94da98e86ad52"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+bar.boss.dread.floor__526.5x38pt__k1.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0].far_edge_px.after_rounding[0]	1787	1788
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0].far_edge_px.after_rounding[1]	2169	2170
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0].origin_px.after_rounding[1]	2111	2112
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[0].size_px.between_the_rounded_edges[0]	93	94
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1].far_edge_px.after_rounding[0]	1787	1788
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1].far_edge_px.after_rounding[1]	2307	2308
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1].origin_px.after_rounding[1]	2249	2250
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+cap.trigger.wide__46.5x29pt__k2.lay.json	cases[1].size_px.between_the_rounded_edges[0]	93	94
+cap.trigger.wide__46.5x29pt__k2.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t100/remap_keys/after_reset_ipad.json"	"research/round7/lead/farm/r3/layouts/t100/remap_keys/after_reset_ipad.json"
+cap.trigger.wide__46.5x29pt__k2.lay.json	made_from.first_k_record.case.line	11072	11039
+cap.trigger.wide__46.5x29pt__k2.lay.json	made_from.first_k_record.case.origin_pt[1]	"508.5"	"510"
+cap.trigger.wide__46.5x29pt__k2.lay.json	made_from.the_layout_is	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 60 of its 96 elements differ from the live layout f	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 60 of its 96 elements differ from the live layout f
+cap.trigger.wide__46.5x29pt__k2.lay.json	run.id	"lay-4ad8914c51bcd8bb"	"lay-582326574902834a"
+cap.trigger.wide__46.5x29pt__k2.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+cap.trigger.wide__46.5x29pt__k2.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+cap.trigger.wide__46.5x29pt__k2.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+cap.trigger.wide__46.5x29pt__k2.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+cap.trigger.wide__46.5x29pt__k2.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+cap.trigger.wide__46.5x29pt__k2.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+cap.trigger.wide__57x35.5pt__k1.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+cap.trigger.wide__57x35.5pt__k1.lay.json	cases[1].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+cap.trigger.wide__57x35.5pt__k1.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t100/loadout/focus_ride_out_computer.json"	"research/round7/lead/farm/r3/layouts/t100/loadout/focus_ride_out_computer.json"
+cap.trigger.wide__57x35.5pt__k1.lay.json	made_from.first_k_record.case.line	11212	11179
+cap.trigger.wide__57x35.5pt__k1.lay.json	made_from.the_layout_is	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 2 of its 82 elements differ from the live layout fi	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 2 of its 82 elements differ from the live layout fi
+cap.trigger.wide__57x35.5pt__k1.lay.json	run.id	"lay-a7cb16ddd6b7cd12"	"lay-41d20bb86f6cfdff"
+cap.trigger.wide__57x35.5pt__k1.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+cap.trigger.wide__57x35.5pt__k1.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+cap.trigger.wide__57x35.5pt__k1.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+cap.trigger.wide__57x35.5pt__k1.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+cap.trigger.wide__57x35.5pt__k1.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+cap.trigger.wide__57x35.5pt__k1.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__306x103pt__k3.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+panel.gold__306x103pt__k3.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t100/main_menu/packs_second_tab_sideways_phone.json"	"research/round7/lead/farm/r3/layouts/t100/main_menu/packs_second_tab_sideways_phone.json"
+panel.gold__306x103pt__k3.lay.json	run.id	"lay-e07b97035222e60e"	"lay-b16b71e17d23b982"
+panel.gold__306x103pt__k3.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__306x103pt__k3.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__306x103pt__k3.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__306x103pt__k3.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__306x103pt__k3.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__306x103pt__k3.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__323x121pt__k3.lay.json	cases[0].far_edge_px.after_rounding[1]	911	912
+panel.gold__323x121pt__k3.lay.json	cases[0].origin_px.after_rounding[1]	548	549
+panel.gold__323x121pt__k3.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+panel.gold__323x121pt__k3.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t100/abandon_confirm/abandon_upright_phone.json"	"research/round7/lead/farm/r3/layouts/t100/abandon_confirm/abandon_upright_phone.json"
+panel.gold__323x121pt__k3.lay.json	run.id	"lay-7fa8c792c25959fd"	"lay-0cd5c98d88b0c2bd"
+panel.gold__323x121pt__k3.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__323x121pt__k3.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__323x121pt__k3.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__323x121pt__k3.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__323x121pt__k3.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__323x121pt__k3.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__343x340.5pt__k3.lay.json	cases[0].far_edge_px.after_rounding[1]	1709	1710
+panel.gold__343x340.5pt__k3.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+panel.gold__343x340.5pt__k3.lay.json	cases[0].size_px.between_the_rounded_edges[1]	1022	1023
+panel.gold__343x340.5pt__k3.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t150/abandon_confirm/abandon_upright_phone.json"	"research/round7/lead/farm/r3/layouts/t150/abandon_confirm/abandon_upright_phone.json"
+panel.gold__343x340.5pt__k3.lay.json	run.id	"lay-fd7a05c8fac625be"	"lay-22a865a43f5b7d4e"
+panel.gold__343x340.5pt__k3.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__343x340.5pt__k3.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__343x340.5pt__k3.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__343x340.5pt__k3.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__343x340.5pt__k3.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__343x340.5pt__k3.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__796x221.5pt__k1.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+panel.gold__796x221.5pt__k1.lay.json	made_from.first_k_record.case.layout_file	"research/round7/lead/farm/r2/layouts/t100/main_menu/packs_second_tab_computer.json"	"research/round7/lead/farm/r3/layouts/t100/main_menu/packs_second_tab_computer.json"
+panel.gold__796x221.5pt__k1.lay.json	run.id	"lay-fa7f9ef66bc91daf"	"lay-71bbd4adac9f072a"
+panel.gold__796x221.5pt__k1.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__796x221.5pt__k1.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__796x221.5pt__k1.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+panel.gold__796x221.5pt__k1.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+panel.gold__796x221.5pt__k1.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+panel.gold__796x221.5pt__k1.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+slot.hud.final__72x72pt__k1.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+slot.hud.final__72x72pt__k1.lay.json	made_from.the_layout_is	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. the same JSON as the live layout file layouts/hud/h	"a scratch layout of release 6 (R6-SCRATCH.md), not a layout of a round; it lies in the scratch tool folder. 4 of its 84 elements differ from the live layout fi
+slot.hud.final__72x72pt__k1.lay.json	run.id	"lay-a4e0eac155a600f7"	"lay-1ba9e0108344b43d"
+slot.hud.final__72x72pt__k1.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+slot.hud.final__72x72pt__k1.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+slot.hud.final__72x72pt__k1.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+slot.hud.final__72x72pt__k1.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+slot.hud.final__72x72pt__k1.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+slot.hud.final__72x72pt__k1.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0].far_edge_px.after_rounding[0]	398	399
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0].origin_px.after_rounding[1]	1460	1461
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0].rounding_is	"worked out by lay.py, not read from a picture: each edge to the nearest whole device px, a half up, as compose.py takes the browser to draw a picture (MEASURED	"worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. ME
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0].size_px.between_the_rounded_edges[0]	251	252
+slot.hud.final__83.5x83.5pt__k3.lay.json	cases[0].size_px.between_the_rounded_edges[1]	250	249
+slot.hud.final__83.5x83.5pt__k3.lay.json	run.id	"lay-64c09aea887adf43"	"lay-74c9ec438114a67c"
+slot.hud.final__83.5x83.5pt__k3.lay.json	run.recipe.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+slot.hud.final__83.5x83.5pt__k3.lay.json	run.recipe.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+slot.hud.final__83.5x83.5pt__k3.lay.json	run.recipe.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"
+slot.hud.final__83.5x83.5pt__k3.lay.json	tool.compose_py_sha256	"c200036b214b487217252e398eceaa1cb0c9a8656bf96e73861402f709f3d877"	"2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc"
+slot.hud.final__83.5x83.5pt__k3.lay.json	tool.lay_py_sha256	"b5d92578565d851e16af89f03c36b1119d2738e393bc6f47e4b8a171c5b54cc9"	"3d7dc4b2be987ff7630f02090d136781640b37ca334d63bc5bfd554fc9e54a4c"
+slot.hud.final__83.5x83.5pt__k3.lay.json	tool.parts_json_sha256	"75378795791d173b4fdaf5f9fcf86aacf96575451e5e8b0b51b1662b11997c81"	"02648a39455904444f4d1d5ea80b1fa48d9915af56e754e21d811871253e9aa2"

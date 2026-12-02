@@ -56,7 +56,18 @@ ap.add_argument('--own-by-layout', action='store_true', help='a trial, not the r
 ap.add_argument('--lays', default='', help="a folder that holds what lay.py (the tool builder's) writes: <stem>.lay.json and its pictures; each lay a case names is read from it and bound into the table")
 ap.add_argument('--lay-tool', default='', help='the path of lay.py: a lay that is not yet in --lays is made by it there (it is called, never changed)')
 ap.add_argument('--lay-jobs', type=int, default=3, help='how many processes the calls of lay.py are dealt out to')
+ap.add_argument('--bind-lays', action='store_true', help='call lay.py with --layout, --element and --layout-as, so that each lay holds `cases` (release 6 and later): the layout and the element of its first case; with no case, of its first tie; with neither, of the first draw at its longest rail')
 ap.add_argument('--keep-lays', default='cuts', choices=['cuts', 'all'], help='which lays are copied whole into lays/: those of the cases that have a cut and of their ties with other px, or every lay')
+ap.add_argument('--keep-also', default='', help='stems of lays (the names of the files of lay.py, with commas) that are kept whole in lays/ beside those the rule keeps')
+ap.add_argument('--lays-made', default='', help='where this run makes no call: the words that say which run made the files of --lays, and what its calls answered')
+ap.add_argument('--record-is', default='second', help='which record this run is: second or third')
+ap.add_argument('--mended-second', default='', help='the changes list of the mended second record (a table: file, against the commit, SHA-256 before and after), named in the third record')
+ap.add_argument('--mended-second-as', default='', help='its repo path')
+ap.add_argument('--mended-second-tar', default='', help='a tar that holds the files of the mended second record; each is hashed and set against the changes list')
+ap.add_argument('--mended-second-tar-as', default='', help='its repo path')
+ap.add_argument('--mended-second-tar-why', default='', help='who ruled that the tar stays where it is, in plain words')
+ap.add_argument('--release', default='release 5', help='the name of the release of the tool that lay.py is of, as Project Planner states it')
+ap.add_argument('--keep-also-why', default='', help='the words that say who asked for the lays of --keep-also, and where')
 ap.add_argument('--first-record', default='', help='the k_measure.tsv of the first record (commit 224b12a), to set the layouts of round 2 it did not bind against its bounds')
 ap.add_argument('--snapshot', default='', help='where no commit is named yet: the words that name the snapshot this run is the record of (Project Planner mails them)')
 ap.add_argument('--names-as', default='research/round7/compose/list/k_measure', help='the repo path this folder is named by in the page')
@@ -1046,13 +1057,14 @@ def md5f(f):
         try: _MD5[f] = hashlib.md5(open(f, 'rb').read()).hexdigest()
         except OSError: _MD5[f] = 'UNKNOWN (file not read)'
     return _MD5[f]
-def lay_key(pid, w, h, k, q, rk, nm, kind_='cases'):
+def lay_key(pid, w, h, k, q, rk, nm, kind_='cases', src=None):
     key, lines = seams(pid, w, h, k, q)
     if key not in LAYS:
         e_ = P.get(pid) or {}; q_ = q or {}; lw, lh = w, h
         if e_.get('kind') == 'plate' and e_.get('caps') and q_.get('amount') is not None: lw = w * q_['amount']
         if e_.get('kind') == 'frame' and e_.get('fixed') and abs(w - h) > 0.01: lw = lh = min(w, h)
         LAYS[key] = dict(lines=lines, pid=pid, cases=[], ties=[], rails=[], call=dict(w=lw, h=lh, k=k, seat=bool(q_.get('seat')), slice_pt=q_.get('slice_pt')), kind=e_.get('kind', 'piece'))
+    if src is not None and src[0].get('lpath') and src[1] is not None: LAYS[key].setdefault('src_' + kind_, (src[0]['lpath'], src[1], kind_))
     LAYS[key][kind_].append(f'{rk} {BOUND.get(nm, nm)}'); return key
 def dkey(pid, t): return (id(t[5]), pid, t[2], tuple(t[3]) if t[3] else None, t[0], t[1])
 CASE_AT = collections.defaultdict(list); TIE_AT = collections.defaultdict(list)
@@ -1080,13 +1092,13 @@ for row in table:
                      sha_of(c['lpath']) if c.get('lpath') else 'none: no layout file at this Text size on disk', sha_of(c['measures']) if c['measures'] else 'none',
                      sha_of(os.path.join(OUT, rec['file'])) if mine and rec['file'] else '', KEPT.get(c['picture'], '') if mine and rec['file'] else '',
                      ('yes' + (', read from the held set' if c.get('held') else '') if c.get('of_round') else 'no') if A.round else 'no round is named for this run',
-                     lay_key(p['id'], r[0], r[1], k, q, rk, nm), spoiled(r, k), NOT_YET])
+                     lay_key(p['id'], r[0], r[1], k, q, rk, nm, src=(c, r[2])), spoiled(r, k), NOT_YET])
         n_notround += 0 if c.get('of_round') else 1
         CASE_AT[dkey(p['id'], r)].append(f'`{rk}` {BOUND[nm]}')
         for t in tie:
             W2, H2 = raster(t[0], t[1], k)
             ties.append([rk, BOUND[nm], g(t[ax]), g(t[0]), g(t[1]), W2, H2] + ([g(round(t[3][0], 3)), g(round(t[3][1], 3))] if t[3] is not None else ['UNKNOWN', 'UNKNOWN']) +
-                        [t[5]['module'], moment_of(t[5]), lfile(t[5]), g(t[5]['scale']), t[2] if t[2] is not None else 'UNKNOWN', 'yes' if t is r else '', lay_key(p['id'], t[0], t[1], k, t[4], rk, nm, 'ties')])
+                        [t[5]['module'], moment_of(t[5]), lfile(t[5]), g(t[5]['scale']), t[2] if t[2] is not None else 'UNKNOWN', 'yes' if t is r else '', lay_key(p['id'], t[0], t[1], k, t[4], rk, nm, 'ties', src=(t[5], t[2]))])
             if t is not r: TIE_AT[dkey(p['id'], t)].append(f'`{rk}` {BOUND[nm]}')
 # ---------- the longest rails of each frame over every draw (the cutter's seventh question, on Project Planner's order of 11:07 PM MT, Dec 1, 2026) ----------
 RAILS = collections.OrderedDict()
@@ -1115,13 +1127,14 @@ def _rails():
             mx = max(d[ax] for d, _, _ in alld); at = [(d, t, k) for d, t, k in alld if d[ax] == mx]; lays = collections.OrderedDict()
             at.sort(key=lambda v: (not CASE_AT.get(dkey(pid, v[1])), not TIE_AT.get(dkey(pid, v[1])), v[1][2] is None, v[1][5]['picture'] is None, v[1][5]['module'], v[1][5]['layout'], v[1][2] or ''))
             for d, t, k in at:
-                c = t[5]; key = lay_key(pid, t[0], t[1], k, t[4], rowkey(p, c['shape'], c['scale']), f'longest {axn} rail', 'rails')
+                c = t[5]; key = lay_key(pid, t[0], t[1], k, t[4], rowkey(p, c['shape'], c['scale']), f'longest {axn} rail', 'rails', src=(c, t[2]))
                 L_ = lays.setdefault(key, dict(key=key, n=0, sp=d['sp'], over=d['over'], corners=d['corners'], folds=d[ax + 'f'], first=t, case=CASE_AT.get(dkey(pid, t), []), tie=TIE_AT.get(dkey(pid, t), [])))
                 L_['n'] += 1
             R_[ax] = dict(px=mx, draws=len(at), lays=list(lays.values()), kmax=max((d[ax] for d in named), default=None))
 _rails()
 for L_ in LAYS.values():
     L_['n_cases'] = len(L_['cases'])
+    L_['src'] = (L_.get('src_cases') or L_.get('src_ties') or L_.get('src_rails')) if A.bind_lays else None
     if not L_['cases']: L_['cases'] = [(L_['ties'] or L_['rails'])[0] + (' (a draw that ties at this bound; no case names this lay)' if L_['ties'] else ' (no case names this lay)')]
 seam_cols = ['lay key', 'piece (id in the tool)', 'line', 'axis', 'kind', 'join or mirror (left out of every baseline)', 'position on the laid raster (arithmetic)', 'boundary pixel pair (arithmetic)', 'the boundary pixel pair as the tool lays it',
              'span across the seam (arithmetic, half-open)', 'valid spans as laid (half-open)', 'reference intervals of the same run (arithmetic, half-open)', 'reach of the resample', 'note', 'cases of k_measure.tsv with this lay', 'the first of them']
@@ -1136,8 +1149,9 @@ def cm(v):
 def lay_stem(pid, c_):
     k_ = int(c_['k']) if float(c_['k']).is_integer() else c_['k']
     return f"{pid}__{c_['w']:g}x{c_['h']:g}pt__k{k_:g}" + ('__seat' if c_['seat'] else '') + (f"__band{c_['slice_pt']:g}" if c_['slice_pt'] else '')
-def lay_call(pid, c_): return f"lay.py {pid} --w {c_['w']:g} --h {c_['h']:g} --k {g(c_['k'])}" + (' --seat' if c_['seat'] else '') + (f" --slice-pt {c_['slice_pt']:g}" if c_['slice_pt'] else '')
-LAYJ = {}; lay_rows = []; ls_rows = []; lay_stats = collections.Counter(); lay_made = 0; lay_tools = collections.Counter(); lay_keep = {}; lay_unmatched = []; lay_extra = collections.Counter(); lay_conv = set(); lay_na = collections.Counter(); fold_cut = {}
+def lay_call(pid, c_, s_=None): return f"lay.py {pid} --w {c_['w']:g} --h {c_['h']:g} --k {g(c_['k'])}" + (' --seat' if c_['seat'] else '') + (f" --slice-pt {c_['slice_pt']:g}" if c_['slice_pt'] else '') + (f" --layout <the file named next> --layout-as {repo_name(s_[0])} --element `{s_[1]}`" if s_ else '')
+FOLD_COLS = ['K', 'kit piece', 'id in the tool', 'lay key', 'the cut', 'the cut: SHA-256 of the file', 'the cut: SHA-256 of its RGBA bytes', 'the cut: W by H px', 'the cut: pixel format', 'the parent lay', 'the parent: SHA-256 of the file', 'the parent: SHA-256 of its RGBA bytes', 'the box in the parent, px, half-open', 'the parent in that box: SHA-256 of its RGBA bytes', 'the cut read back against the parent in that box (MEASURED here)']
+LAYJ = {}; lay_rows = []; ls_rows = []; lay_stats = collections.Counter(); lay_made = 0; lay_tools = collections.Counter(); lay_keep = {}; lay_unmatched = []; lay_extra = collections.Counter(); lay_conv = set(); lay_na = collections.Counter(); fold_cut = {}; fold_rows = []; lay_keep_also = set(); KEEP_ALSO = {v.strip() for v in A.keep_also.split(',') if v.strip()}
 lay_cols = ['lay key', 'piece (id in the tool)', 'kind', 'the call', 'laid W pt', 'laid H pt', 'device scale, px per pt', 'files, stem', 'read', 'the map laid a second time (lay.py)', 'the lay: kept here as', 'the lay: SHA-256 of the file', 'the lay: SHA-256 of its RGBA bytes',
             'the lay: pixel format', 'the lay: W by H px', 'what the lay is (lay.py)', 'in the page (lay.py)', 'way (lay.py)', 'joins laid in the run or the rails (lay.py)', 'the notes of the tool',
             'Way 3 control (row field): kept here as', 'Way 3 control: SHA-256 of the file', 'Way 3 control: SHA-256 of its RGBA bytes', 'Way 3 control: pixel format', 'Way 3 control: W by H px', 'Way 3 control: constant along each row',
@@ -1156,15 +1170,17 @@ if A.lays:
         global lay_stale
         if not os.path.isfile(jf): return False
         if not (A.lay_tool and os.path.isfile(A.lay_tool)): return True
-        try: T_ = (json.load(open(jf, encoding='utf-8')).get('tool') or {})
+        try: J_ = json.load(open(jf, encoding='utf-8')); T_ = (J_.get('tool') or {})
         except (OSError, ValueError): return False
+        if A.bind_lays and 'cases' not in J_: lay_stale += 1; return False
         ok_ = T_.get('lay_py_sha256') == sha_of(os.path.abspath(A.lay_tool)) and T_.get('compose_py_sha256') == sha_of(os.path.join(os.path.dirname(os.path.abspath(A.lay_tool)), 'compose.py'))
         if not ok_: lay_stale += 1
         return ok_
     need = [(key, L_) for key, L_ in LAYS.items() if '/not drawn' not in key and not _fresh(os.path.join(LAYDIR, L_['stem'] + '.lay.json'))]
     if need and A.lay_tool and os.path.isfile(A.lay_tool):
         qf = os.path.join(LAYDIR, '_calls.json'); json.dump([[L_['pid'], '--w', repr(float(L_['call']['w'])), '--h', repr(float(L_['call']['h'])), '--k', g(L_['call']['k']), '--out', LAYDIR, '--name', L_['stem']] + (['--seat'] if L_['call']['seat'] else []) +
-                                                             (['--slice-pt', repr(float(L_['call']['slice_pt']))] if L_['call']['slice_pt'] else []) for _, L_ in need], open(qf, 'w'))
+                                                             (['--slice-pt', repr(float(L_['call']['slice_pt']))] if L_['call']['slice_pt'] else []) +
+                                                             (['--layout', L_['src'][0], '--element', L_['src'][1], '--layout-as', repo_name(L_['src'][0])] if L_.get('src') else []) for _, L_ in need], open(qf, 'w'))
         helper = ('import sys, json, io, contextlib\nsys.path.insert(0, %r)\nimport lay\nres = []\nJ = int(sys.argv[1]); N = int(sys.argv[2])\nfor a in json.load(open(%r))[J::N]:\n    b = io.StringIO()\n    with contextlib.redirect_stdout(b), contextlib.redirect_stderr(b): c = lay.main(a)\n    res.append([a[10], c, b.getvalue()[-300:]])\njson.dump(res, open(%r + sys.argv[1], "w"))\n' % (os.path.dirname(os.path.abspath(A.lay_tool)), qf, qf + '.done'))
         NJ = max(1, min(A.lay_jobs, len(need)))      # the calls are dealt out to a few processes; each lay is one call of the tool, as before
         procs = [subprocess.Popen(['nice', sys.executable, '-B', '-c', helper, str(j_), str(NJ)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for j_ in range(NJ)]
@@ -1200,16 +1216,17 @@ if A.lays:
                 kept_sha.add(s_); lay_keep_tie[key_] = rec
     os.makedirs(os.path.join(OUT, 'lays'), exist_ok=True)
     kept_now = set(); kept_bytes = collections.Counter()
+    lay_keep_also = {k_ for k_, L_ in LAYS.items() if L_['stem'] in KEEP_ALSO and k_ not in lay_keep and k_ not in lay_keep_tie}
     def keep(key, fn):
         """Copy one of the tool's files, byte for byte, into lays/ where the lay is kept; else say how it is made again."""
         if not fn: return ''
-        if (A.keep_lays == 'all' or key in lay_keep or key in lay_keep_tie) and os.path.isfile(os.path.join(LAYDIR, fn)):
+        if (A.keep_lays == 'all' or key in lay_keep or key in lay_keep_tie or key in lay_keep_also) and os.path.isfile(os.path.join(LAYDIR, fn)):
             shutil.copyfile(os.path.join(LAYDIR, fn), os.path.join(OUT, 'lays', fn))
-            if fn not in kept_now: kept_bytes['case' if key in lay_keep else 'tie' if key in lay_keep_tie else 'other'] += os.path.getsize(os.path.join(LAYDIR, fn))
+            if fn not in kept_now: kept_bytes['case' if key in lay_keep else 'tie' if key in lay_keep_tie else 'asked' if key in lay_keep_also else 'other'] += os.path.getsize(os.path.join(LAYDIR, fn))
             kept_now.add(fn); return 'lays/' + fn
         return 'not kept here: the call makes it again'
     for key, L_ in LAYS.items():
-        pid = L_['pid']; c_ = L_['call']; stem = L_['stem']; jf = os.path.join(LAYDIR, stem + '.lay.json'); base = [key, pid, L_['kind'], lay_call(pid, c_), g(c_['w']), g(c_['h']), g(c_['k']), stem]
+        pid = L_['pid']; c_ = L_['call']; stem = L_['stem']; jf = os.path.join(LAYDIR, stem + '.lay.json'); base = [key, pid, L_['kind'], lay_call(pid, c_, L_.get('src')), g(c_['w']), g(c_['h']), g(c_['k']), stem]
         if '/not drawn' in key: lay_rows.append(base + ['not asked: the piece is not drawn at this amount'] + [''] * (len(lay_cols) - 11) + [L_['n_cases'], L_['cases'][0]]); lay_stats['not drawn'] += 1; continue
         try: J = json.load(open(jf, encoding='utf-8'))
         except (OSError, ValueError): lay_rows.append(base + ['not emitted yet: no file of the tool for this call'] + [''] * (len(lay_cols) - 11) + [L_['n_cases'], L_['cases'][0]]); lay_stats['no file'] += 1; continue
@@ -1295,6 +1312,15 @@ if A.lays:
     snap_word = SNAP_EPOCH or ('UNKNOWN: the folder of the round holds no `snapshot_epoch`' if A.round else 'UNKNOWN: no round is named for this run')
     lay_cols += ["the round's snapshot epoch", 'run id (first case; stem; snapshot epoch)']
     for r_ in lay_rows: r_ += [snap_word, f'{r_[-1]}; {r_[7]}; {snap_word}']
+    def _bound(key_):
+        L_ = LAYS[key_]; J_ = LAYJ.get(key_) or {}; s_ = L_.get('src'); R_ = J_.get('run') or {}; cs_ = J_.get('cases')
+        if not A.bind_lays: return ['not asked in this run'] * 6
+        lw_ = {'cases': 'its first case', 'ties': 'its first draw that ties at a bound (no case names the lay)', 'rails': 'the first draw at its longest rail (no case and no tie names the lay)'}
+        if not s_: return ['none: the plain call (no draw that names this lay has both a layout file of the round and an element name)', '', '', '', '', '']
+        return [repo_name(s_[0]), s_[1], lw_[s_[2]], (R_.get('id') or 'none in the file') if isinstance(R_, dict) else str(R_), ((R_.get('layout') or {}).get('sha256') or '') if isinstance(R_, dict) else '',
+                'none in the file' if cs_ is None else len(cs_)]
+    lay_cols += ['bound to the layout (lay.py --layout)', 'bound to the element (lay.py --element)', 'that draw is', 'run id of the tool (lay.py)', 'the layout read: SHA-256 (lay.py)', 'cases in the file of the tool (lay.py)']
+    for r_ in lay_rows: r_ += _bound(r_[0])
     lay_cols += ['draws that tie at a bound with this lay (lines of k_ties.tsv)', 'the lay is of']
     for r_ in lay_rows: r_ += [len(LAYS[r_[0]]['ties']), 'a case' if LAYS[r_[0]]['n_cases'] else 'a draw that ties at a bound, no case' if LAYS[r_[0]]['ties'] else 'a longest rail, no case']
     LAY_BYTES = sum(os.path.getsize(f_) for L_ in LAYS.values() for f_ in glob.glob(os.path.join(LAYDIR, glob.escape(L_['stem']) + '.*')))
@@ -1320,7 +1346,13 @@ if A.lays:
             if sm.get('axis') == 'x': box = (max(0, math.floor(at) - 24), ac[0] if ac else 0, min(W_, math.ceil(at) + 24), ac[1] if ac else H_)
             else: box = (ac[0] if ac else 0, max(0, math.floor(at) - 24), ac[1] if ac else W_, min(H_, math.ceil(at) + 24))
             fn = f"fold_on_the_lay__{p['k']}_{p['kit']}__{J['lay']['file'][:-9]}.webp"
-            if not A.no_cuts: im.convert('RGBA').crop(box).save(os.path.join(OUT, 'cuts', fn), 'WEBP', lossless=True, quality=80, method=4)
+            if not A.no_cuts:
+                par_ = im.convert('RGBA').crop(box); cf_ = os.path.join(OUT, 'cuts', fn)
+                par_.save(cf_, 'WEBP', lossless=True, quality=80, method=4, exact=True)      # exact: a clear px keeps its colour, so the cut holds the RGBA of its parent
+                a_ = np.asarray(par_); b_ = np.asarray(Image.open(cf_).convert('RGBA')); nd_ = int((a_ != b_).any(axis=2).sum()) if a_.shape == b_.shape else -1
+                fold_rows.append([p['k'], p['kit'], p['id'], key_, 'cuts/' + fn, sha_of(cf_), hashlib.sha256(np.ascontiguousarray(b_).tobytes()).hexdigest(), f'{b_.shape[1]} by {b_.shape[0]}', 'lossless WebP, RGBA, the colour of clear px kept (`exact`)',
+                                  by_key[key_][10], J['lay'].get('sha256', ''), J['lay'].get('sha256_of_the_rgba_bytes', ''), f'x {box[0]} to {box[2]}, y {box[1]} to {box[3]}',
+                                  hashlib.sha256(np.ascontiguousarray(a_).tobytes()).hexdigest(), 'the same in all four channels, every px' if nd_ == 0 else 'NOT the same: the sizes differ' if nd_ < 0 else f'NOT the same: {nd_} px differ'])
             d_.update(file='cuts/' + fn, box=box, first=sm)
         except (OSError, ValueError, KeyError, TypeError) as ex_: d_['why'] = f'not made: {type(ex_).__name__}'
     for fn in os.listdir(os.path.join(OUT, 'lays')):      # a lay kept by an earlier run and not by this one goes
@@ -1406,27 +1438,112 @@ sz_rows = [[r_['pid'], g(r_['w']), g(r_['h']), r_['W'], r_['H'], SHAPE_WORD[r_['
             'yes' if r_['c'].get('of_round') else ('no' if A.round else ''), r_['n']] + _ink(r_['dk']) + [len(r_['same']), ' by '.join(g(v) for v in (P.get(r_['pid']) or {}).get('size') or [])] for r_ in sz_recs]
 say('the sizes asked for by name are listed')
 os.makedirs(OUT, exist_ok=True)
-for fn, hd, body in (('sizes_panel.gold.tsv', sz_cols, sz_rows), ('k_measure.tsv', cols, rows), ('k_ties.tsv', tcols, ties), ('laid_larger.tsv', ll_cols, [r['row'] for r in ll_rows]), ('rasters.tsv', rast_cols, rast_rows), ('k_seams.tsv', seam_cols, seam_rows)) + ((('k_lays.tsv', lay_cols, lay_rows), ('k_lay_seams.tsv', ls_cols, ls_rows)) if A.lays else ()):
+for fn, hd, body in (('sizes_panel.gold.tsv', sz_cols, sz_rows), ('k_measure.tsv', cols, rows), ('k_ties.tsv', tcols, ties), ('laid_larger.tsv', ll_cols, [r['row'] for r in ll_rows]), ('rasters.tsv', rast_cols, rast_rows), ('k_seams.tsv', seam_cols, seam_rows)) + ((('k_lays.tsv', lay_cols, lay_rows), ('k_lay_seams.tsv', ls_cols, ls_rows), ('k_fold_cuts.tsv', FOLD_COLS, fold_rows)) if A.lays else ()):
     with open(os.path.join(OUT, fn), 'w', encoding='utf-8', newline='') as fh:
         wr = csv.writer(fh, delimiter='\t', quoting=csv.QUOTE_NONE, escapechar='\\', lineterminator='\n'); wr.writerow(hd); wr.writerows([[str(v).replace('\t', ' ') for v in o] for o in body])
 
 # ---------- the page ----------
 n_alone = sum(1 for c in cells.values() if c['tool'] is None and c['measures'] is None)
 n_boxes = sum(1 for c in cells.values() if c['boxes'] is not None and c['measures'])
+def ROW_FIELD_WORDS():
+    ci_ = {n_: i_ for i_, n_ in enumerate(lay_cols)}; w3 = [r_ for r_ in lay_rows if len(r_) > ci_['Way 3 control: W by H px'] and ' by ' in r_[ci_['Way 3 control: W by H px']]]
+    n_run = sum(1 for r_ in w3 if r_[ci_['Way 3 control: W by H px']] == r_[ci_['Way 3 run: W by H px']]); n_lay = sum(1 for r_ in w3 if r_[ci_['Way 3 control: W by H px']] == r_[ci_['the lay: W by H px']])
+    n_row = sum(1 for r_ in w3 if r_[ci_['Way 3 control: constant along each row']] == 'yes')
+    return ("`row_field.webp`, in the words of `lay.py`: `the same call with the grain left out: one colour for each row, constant along the row`; on the lines of `k_lays.tsv`, of the " + str(len(w3)) + " row fields " + str(n_run) + " have the px size of their run and " + str(n_lay) + " that of their lay"
+            + ", and " + str(n_row) + " are constant along each row by the tool's own check; it is no baseline, and the columns of `k_lays.tsv` headed `Way 3 control` name this file")
+def KEPT_CASES():
+    ks = [k_ for k_ in lay_keep if k_ in LAYJ]; n_cut = len([1 for k_ in ks if any(rec.get('file') for rec in lay_keep[k_])]); n_no = len(ks) - n_cut; n_pc = len([1 for k_ in ks if not LAYJ[k_].get('lay')])
+    pc = 'no lay exists, the piece is drawn whole, and only the `.lay.json` that says so is kept'
+    if not n_no: return f"the lays of the cases that have a cut ({len(ks)} lays, {kept_bytes['case'] / 1e6:.1f} MB; {n_pc} of them are of kind `piece`: {pc})"
+    return (f"the lays of the cases chosen for a cut ({len(ks)} lays, {kept_bytes['case'] / 1e6:.1f} MB: {n_cut} lays of cases that have a cut and {n_no} lays of cases chosen for a cut that have none, their element lying outside the picture; "
+            f"{n_pc} of the {len(ks)} are of kind `piece`: {pc})")
+def KEPT_ALSO():
+    ks = [k_ for k_ in lay_keep_also if k_ in LAYJ]
+    return f" and, asked for by name ({A.keep_also_why or 'no reason given to this run'}), {len(ks)} more lays ({kept_bytes['asked'] / 1e6:.1f} MB)" if ks else ''
+def BASELINE_WORDS():
+    if not any('way 3' in str((J_.get('map') or {}).get('way', '')) for J_ in LAYJ.values()): return ''
+    return (" The baseline of a run laid the third way is not the row field: PROPOSAL of Project Planner (his mail of 3:10 AM MT, Dec 2, 2026), in his words there, without the marks: "
+            "`in a run laid the third way the row field is constant along the run, so every step between two neighbouring columns of the saved run.webp inside its span with no seam is the grain alone, and the baseline's pool is those steps on run.webp as saved.`")
 asked = A.asked; now = clock(); NM = A.names_as.rstrip('/'); N_BY_SIZE = len(glob.glob(os.path.join(A.layouts_by_size, 't*', '*', '*.json'))) if A.layouts_by_size else 0
 n_cells = len(table); n_drawn = sum(1 for r in table if r['drawing'])
+def THIRD_WORDS():
+    n_ = collections.Counter()
+    if A.mended_second and os.path.isfile(A.mended_second):
+        for i_, l_ in enumerate(open(A.mended_second, encoding='utf-8')):
+            if i_ and l_.strip(): n_[l_.split('\t')[1]] += 1
+    cnt = (f"{sum(n_.values())} lines beside the head: " + ', '.join(f'{v} {k}' for k, v in sorted(n_.items())) + ', each with its SHA-256 and bytes in the commit and after the mend') if n_ else 'not read by this run (UNKNOWN)'
+    return ("- This is the third K record, on round 4. The first is commit 224b12a0a46a2628e2ea2f03001c6d1cb43ff175 on main (round 2), the second commit c48d04576347d6894879f053790d72595a2ba8e2 on main (round 3; STATED by Project Planner, his mail of 2:05 AM MT, Dec 2, 2026), at this same path. "
+            f"The second was mended after its commit (ordered by Project Planner, his mail of 3:10 AM MT, Dec 2, 2026, points 1 to 3), and the mended second record is not kept at this path: it is named by its changes list, `{A.mended_second_as or 'UNKNOWN'}` ({cnt}), "
+            "on the ruling of Project Planner, a PROPOSAL of his (his mail of 3:31 AM MT, Dec 2, 2026, point 5, his words: `If the third record stands by then, the push holds the third and the mended second is named in it by its changes list.`).")
+def HEAD_LAY_WORDS():
+    """Two sentences for the head: the lays with no case, and the lays bound by a tie. Counted on the files of the tool."""
+    n_ = collections.Counter(); cs_ = collections.Counter(); tot = 0
+    for key_, L_ in LAYS.items():
+        if '/not drawn' in key_: continue
+        tot += 1; s_ = L_.get('src'); n_[s_[2] if s_ else 'plain'] += 1
+        J_ = LAYJ.get(key_)
+        if J_ is None: cs_['no file'] += 1; continue
+        c_ = J_.get('cases'); cs_['none' if c_ is None else 'empty' if not c_ else 'some'] += 1
+        if c_ is not None and not c_ and J_.get('kind') == 'piece' and not J_.get('lay'): cs_['empty piece'] += 1
+    return (f"- The lays and their cases, in plain words (MEASURED here on the files of `lay.py`; the section on the lays has the rest). Of the {tot} lays of this record, {cs_['empty']} hold no case: `cases` is empty in them. "
+            + (f"All {cs_['empty']} are of kind `piece`: the tool draws such a piece whole and makes no lay of it, so its file has no draw to set down. " if cs_['empty'] and cs_['empty piece'] == cs_['empty'] else f"{cs_['empty piece']} of them are of kind `piece`, which the tool draws whole and makes no lay of; why the others are empty is UNKNOWN. " if cs_['empty'] else '')
+            + f"The other {cs_['some']} hold one draw or more" + (f"; {cs_['none']} have no `cases` at all and {cs_['no file']} no file" if cs_['none'] or cs_['no file'] else '') + '. '
+            f"{n_['ties']} of the {tot} lays are bound by a tie: no case of `k_measure.tsv` names them, a draw that ties at a bound does, and each is called with the layout and the element of its first such draw. " + (f"The other {n_['cases']} are called with those of their first case." if n_['cases'] == tot - n_['ties'] else f"Of the other {tot - n_['ties']}, {n_['cases']} are called with those of their first case, {n_['rails']} with those of the first draw at their longest rail and {n_['plain']} by the plain call."))
+def TAR_WORDS():
+    """One line: where the files of the mended second record stand, each hashed here against the changes list."""
+    if not A.mended_second_tar: return []
+    import tarfile
+    want = {}
+    if A.mended_second and os.path.isfile(A.mended_second):
+        for i_, l_ in enumerate(open(A.mended_second, encoding='utf-8')):
+            f_ = l_.rstrip('\n').split('\t')
+            if i_ and len(f_) >= 6: want[f_[0]] = (f_[4], f_[5])
+    if not os.path.isfile(A.mended_second_tar): return [f"- The files of the mended second record: the tar `{A.mended_second_tar_as or 'UNKNOWN'}` was not found by this run (UNKNOWN)."]
+    same = 0; n = 0; other = []
+    with tarfile.open(A.mended_second_tar) as t_:
+        for m_ in t_:
+            if not m_.isfile(): continue
+            n += 1; d_ = t_.extractfile(m_).read(); w_ = want.get('research/round7/compose/' + m_.name)
+            if w_ and w_[0] == hashlib.sha256(d_).hexdigest() and str(w_[1]) == str(len(d_)): same += 1
+            else: other.append(m_.name)
+    b_ = open(A.mended_second_tar, 'rb').read()
+    return [f"- Where the mended second record stands. Its files are not at this path, which holds the third record now: the third is on round 4 and is the one the push holds (the ruling above), and one path holds one record. They stand in one tar, `{A.mended_second_tar_as or 'UNKNOWN'}` ({len(b_)} bytes, md5 `{hashlib.md5(b_).hexdigest()}`, MEASURED here)"
+            + (f", which stays in the collator's folder ({A.mended_second_tar_why})" if A.mended_second_tar_why else '')
+            + f": {n} files, the {len(want)} of the changes list; {same} of {n} have the SHA-256 and the bytes the changes list states after the mend (MEASURED here, each file hashed as it lies in the tar)" + (f"; not so: {', '.join('`' + x + '`' for x in other[:8])}" if other else '') + '.']
+def EMPTY_SAYS():
+    for key_ in LAYS:
+        J_ = LAYJ.get(key_) or {}
+        if J_.get('cases') == [] and isinstance(J_.get('made_from'), dict) and J_['made_from'].get('cases_are'): return re.sub(r', those of the element .*$', '', str(J_['made_from']['cases_are']).split('. The lay was not read')[0])
+    return 'nothing'
+def BOUND_WORDS():
+    """How the lays of this run are bound to a layout, counted on the files of the tool."""
+    n_ = collections.Counter(); cs_ = collections.Counter(); idis = ''; nid = set()
+    for key_, L_ in LAYS.items():
+        if '/not drawn' in key_: continue
+        s_ = L_.get('src'); n_[s_[2] if s_ else 'plain'] += 1
+        J_ = LAYJ.get(key_)
+        if J_ is None: cs_['no file'] += 1; continue
+        c_ = J_.get('cases'); cs_['none' if c_ is None else 'empty' if not c_ else 'some'] += 1
+        if c_ is not None and not c_ and J_.get('kind') == 'piece' and not J_.get('lay'): cs_['empty piece'] += 1
+        R_ = J_.get('run')
+        if isinstance(R_, dict) and R_.get('id'): nid.add(R_['id']); idis = idis or R_.get('id_is', '')
+    return (f"beside it, in its own column, stands the run id that `lay.py` of {A.release} writes into its file" + (f" (STATED by `lay.py`: {cm(idis)})" if idis else '') + f"; {len(nid)} distinct ids. "
+            f"Each lay is called with the layout file of the round and the element of one draw that names it (`--layout`, `--element`, `--layout-as`; the call on each line of `k_lays.tsv`, the name of the element in code marks), so that the file of the tool holds `cases`: "
+            f"{n_['cases']} lays with those of their first case, {n_['ties']} with those of their first draw that ties at a bound, no case naming the lay (a PROPOSAL of the tool builder, his mail of 3:56 AM MT, Dec 2, 2026), "
+            f"{n_['rails']} with those of the first draw at their longest rail, {n_['plain']} by the plain call, no draw that names them having both a layout file of the round and an element name. "
+            f"MEASURED here on the files: `cases` holds one draw or more in {cs_['some']} lays, is empty in {cs_['empty']}" + (f" ({cs_['empty piece']} of them are of kind `piece`, of which the tool makes no lay; its file says of them, in its own words, {cm(EMPTY_SAYS())})" if cs_['empty'] else '') + f", is not there or null in {cs_['none']}" + (f"; {cs_['no file']} lays have no file" if cs_['no file'] else '') + '.')
 def lays_section():
     if not A.lays: return []
     o = ['## The lays as the tool emits them', '']
     tl = '; '.join(f"`compose.py` SHA-256 `{t[0]}`, `lay.py` SHA-256 `{t[1]}`, `parts.json` SHA-256 `{t[2]}`, Pillow {t[3]}, numpy {t[4]} ({n} lays)" for t, n in lay_tools.most_common())
     o += [f"Read from the files `lay.py` writes (the tool builder's entry point, his mail of 9:04 PM MT, Dec 1, 2026): one call per lay, the call written on each line of `k_lays.tsv`. Nothing in this section is worked out here; a field is copied, and the words of the file stand in code marks where it had quotation marks. " +
-          f"The tool behind the lays, as each file states it (STATED by `lay.py`): {tl or 'none read'}. " + (f"Calls made in this run: {lay_made}" + (f" ({lay_stale} of them because the file in the folder was written by another `lay.py` or `compose.py` than lie there now)" if lay_stale else '') + '. ' if lay_made else 'No call was made in this run: every file was already in the folder, written by the `lay.py` and the `compose.py` that lie there now. ') +
+          f"The tool behind the lays, as each file states it (STATED by `lay.py`): {tl or 'none read'}. " + (f"Calls made in this run: {lay_made}" + (f" ({lay_stale} of them because the file in the folder was written by another `lay.py` or `compose.py` than lie there now)" if lay_stale else '') + '. ' if lay_made else ('No call was made in this run: every file was already in the folder, written by the `lay.py` and the `compose.py` that lie there now. ' + (A.lays_made + ' ' if A.lays_made else ''))) +
           f"Lays of the table: {len(LAYS)}. " + '; '.join(f'{k_} {v_}' for k_, v_ in sorted(lay_stats.items())) + '. '
           'Of the first record (round 2): all 415 plate and frame lays of its cases were the same pixel for pixel from the `compose.py` and `parts.json` of its snapshot and from those of release 5 (MEASURED by the look DIFF collator at 9:07 PM MT, Dec 1, 2026, outside that record; set here on the word of Project Planner, his mail of 9:31 PM MT, Dec 1, 2026).', '',
           '- The lay is the raster the tool saves for the page before any ink, glow, shadow, grey filter, flip or floor; a lossless WebP, RGBA, 1 px for 1 device px (STATED by `lay.py`). Its SHA-256 (the file, and its RGBA bytes), its pixel format and its size in px stand on every line of `k_lays.tsv` and on every case of `k_measure.tsv`. No figure of this section is taken from a composed picture.',
           '- `the same to the pixel` (MEASURED by `lay.py`): it lays the piece a second time from the numbers of its own map and finds the raster of the tool, px for px; only then is the map written.',
-          f"- Kept here whole, in `lays/`, byte for byte: the lay, its `.lay.json` and, for a run laid the third way, the control (the row field: the same call with the grain left out), the run alone and the grain, of: " + (f"the lays of the cases that have a cut ({len([1 for k_ in lay_keep if k_ in LAYJ])} lays, {kept_bytes['case'] / 1e6:.1f} MB; {len([1 for k_ in lay_keep if k_ in LAYJ and not LAYJ[k_].get('lay')])} of them are of kind `piece`: no lay exists, the piece is drawn whole, and only the `.lay.json` that says so is kept) and, by the PROPOSAL of Project Planner (his mail of 11:30 PM MT, Dec 1, 2026), the lays of the draws that tie at a bound of such a case and whose RGBA bytes have the SHA-256 of no lay kept ({len([1 for k_ in lay_keep_tie if k_ in LAYJ])} lays, {kept_bytes['tie'] / 1e6:.1f} MB; {len(tie_same_px)} more have the px of a lay kept and {len(tie_nolay)} have no lay, being of kind `piece` or not read). A tie is read here as a draw on the lines of `k_ties.tsv` under the row key and bound of the case that has the cut") + f". The other lays are named by SHA-256 and made again by their call. The `.lay.json` is the tool builder's file and is not edited: " + ("it names the kit picture by `repo_path` and also by its path on this machine (`file`)." if any(str((J_.get('source') or {}).get('file') or '').startswith('/') for J_ in LAYJ.values()) else "it names the kit picture by `repo_path` alone."),
-          f"- The matched case of a lay is the first case of `k_measure.tsv` that names it (row key and bound), on its line of `k_lays.tsv`. The run id of a lay (ruled by Project Planner, his mail of 9:34 PM MT, Dec 1, 2026): the row key of its first case, the stem of the tool's files (`<id>__<W>x<H>pt__k<k>`) and the round's snapshot epoch ({snap_word}), which together name the run; the files of `lay.py` carry no run id of their own.",
+          f"- Kept here whole, in `lays/`, byte for byte: the lay, its `.lay.json` and, for a run laid the third way, its three other files (" + ROW_FIELD_WORDS() + "; `run.webp`: the run alone; `grain.npy`: the grain), of: " + (KEPT_CASES() + f" and, by the PROPOSAL of Project Planner (his mail of 11:30 PM MT, Dec 1, 2026), the lays of the draws that tie at a bound of such a case and whose RGBA bytes have the SHA-256 of no lay kept ({len([1 for k_ in lay_keep_tie if k_ in LAYJ])} lays, {kept_bytes['tie'] / 1e6:.1f} MB; {len(tie_same_px)} more have the px of a lay kept and {len(tie_nolay)} have no lay, being of kind `piece` or not read)" + KEPT_ALSO() + ". A tie is read here as a draw on the lines of `k_ties.tsv` under the row key and bound of the case chosen for the cut") + f". The other lays are named by SHA-256 and made again by their call. The `.lay.json` is the tool builder's file and is not edited: " + ("it names the kit picture by `repo_path` and also by its path on this machine (`file`)." if any(str((J_.get('source') or {}).get('file') or '').startswith('/') for J_ in LAYJ.values()) else "it names the kit picture by `repo_path` alone.") + BASELINE_WORDS(),
+          f"- The matched case of a lay is the first case of `k_measure.tsv` that names it (row key and bound), on its line of `k_lays.tsv`. The run id of a lay (ruled by Project Planner, his mail of 9:34 PM MT, Dec 1, 2026): the row key of its first case, the stem of the tool's files (`<id>__<W>x<H>pt__k<k>`) and the round's snapshot epoch ({snap_word}), which together name the run; " + (BOUND_WORDS() if A.bind_lays else 'the files of `lay.py` carry no run id of their own.'),
           '- The convention of the tool, in its own words: ' + ' / '.join(cm(c_) for c_ in sorted(lay_conv) if c_) + '.']
     if lay_na: o += ['- Not available, in the words of the tool: ' + '; '.join(f'{n} lays of kind `{k_[0]}`: {k_[1]}' for k_, n in sorted(lay_na.items())) + '.']
     o += [f"- `k_lay_seams.tsv`: {len(ls_rows)} lines, every seam of every lay as the tool gives it (what, axis, place, the px pair, the span, where both px are solid, MEASURED by `lay.py` on its raster).",
@@ -1439,13 +1556,14 @@ def lays_section():
 md = ['# The K measure table: how large each piece of the nine K pictures is drawn', '',
       f'Made by `{NM}/k_measure.py` (look DIFF collator) at {now} (clock read). It is owed to the reference chat by Project Planner (his Mail 20, 5:50 PM MT, Dec 1, point 7; the order is `research/round7/lead/mail/p192/TO-look_diff_collator-k-measure.md`, and his mail of 7:21 PM MT, Dec 1 with the cutter\'s list of what a K table carries). It rebuilds from the files below, renders nothing for the numbers and decides nothing.', '',
       f'- Commit: {COMMIT}.',
+] + ([THIRD_WORDS()] + TAR_WORDS() + ([HEAD_LAY_WORDS()] if A.lays else []) if A.record_is == 'third' else []) + [
       f'- The tree as this run read it (MEASURED here at {now}): `compose.py` md5 `{MD5_C}`, written {mt(os.path.getmtime(os.path.join(C, "compose.py")))}; `parts/parts.json` md5 `{MD5_P}`, written {mt(PJ_TIME)}.',
       '- The composed picture is lossy (WebP at quality 92, MEASURED in `compose.py`: its save call), and no exact reading of a seam rests on it. The exact reading rests on the piece as the tool lays it before ink and glow' + (': the lay that `lay.py` writes, lossless, bound here (see the section on the lays). A field reads `not emitted yet` only where no file of the tool was read for its call.' if A.lays else ', which the tool does not emit yet: every field that needs it reads `not emitted yet`.'),
       '- Coordinates. On a laid raster x counts the columns from 0 at its left edge and y the rows from 0 at its top. A boundary at x n lies between column n minus 1 and column n. Every interval is half-open: `[a, b)` holds a and does not hold b. A px of the composed picture is the origin px of the element plus the px of the raster, where the origin and the box are on whole px and nothing in the column of what stands between says otherwise.',
       '- The positions of seams, joins, folds and repeats in this record are arithmetic: they are worked out from the size of each case with the steps of `plate()` and `frame()` in `compose.py` (and `unit_run()` for a plate with a `unit`). They are not read from a picture. ' + ('They are set beside the lays of the tool, which are lossless (the sections on the seams and on the lays); the three proofs on composed pictures of the first record are not made here.' if A.lays else 'Three of them are proved on pixels below (one fold, one join, one cap), each with a cut.'),
       f'- `k_measure.tsv`: {len(rows)} lines. One line is one real case: a piece, a shape, a Text size and one bound (least width, greatest width, least height, greatest height), with the one draw that holds it. {n_cells} cells (piece id, shape, Text size); {n_drawn} draw their piece ({n_cases} cases); {n_cells - n_drawn} do not (one line each).',
       f'- `k_ties.tsv`: {len(ties)} lines. Every draw that ties at a bound, the named one marked.',
-      f"- `cuts/`: {sum(1 for c in cuts if c['file'])} cuts of a least or a greatest draw" + ('.' if A.lays else f", and {sum(1 for d in PROOFS if d.get('file'))} cuts for the three proofs."),
+      f"- `cuts/`: {sum(1 for c in cuts if c['file'])} cuts of a least or a greatest draw" + (f". `k_fold_cuts.tsv`: {len(fold_rows)} lines, one per cut of a fold on its lay (the last column of the table of the greatest laid widths): the SHA-256 of the file and of its RGBA bytes, its parent lay with its SHA-256, the box, and the cut read back against the parent ({sum(1 for r_ in fold_rows if str(r_[-1]).startswith('the same'))} of {len(fold_rows)} the same in all four channels; a clear px keeps its colour, WebP `exact`)." if A.lays else f", and {sum(1 for d in PROOFS if d.get('file'))} cuts for the three proofs."),
       f'- `k_seams.tsv`: {len(seam_rows)} lines for {len(LAYS)} lays. One line per seam, join, fold or place where none is laid, of every lay a case of `k_measure.tsv` names by its lay key, and of every lay of a draw that ties at a bound or holds a longest rail (`k_ties.tsv` names it; see `K-ANSWERS-KBA55.md`).',
       f'- `laid_larger.tsv`: {len(ll_rows)} lines. Every piece that a layout lays larger than it is painted.',
       "- `K-ANSWERS-KBA55.md`: the answers to the questions the cutter put on the first record (his check KBA-REDRAW-55), asked for by Project Planner (his mail of 11:07 PM MT, Dec 1, 2026); `k_holders.tsv` goes with it.",
@@ -1644,8 +1762,10 @@ def answers():
     # ---- 1
     o += ['## 1. The commit and the tables that bind the K figures, and the counted universe', ''] + ask(1)
     o += ['- The first record is commit 224b12a0a46a2628e2ea2f03001c6d1cb43ff175 on main, `research/round7/compose/k-measure/` (STATED by Project Planner, his mail of 9:12 PM MT, Dec 1, 2026, and his Mail 24). It binds round 2 of the composer (snapshot epoch 1796181000, 8:10:00 PM MT, Dec 1, 2026).',
-          f'- This record is the second. Commit: {COMMIT}. Where the two differ the second takes the place of the first (STATED by Project Planner, his Mail 24, point 1).',
-          '- The tables that bind a figure, in both records: `k_measure.tsv` binds every bound (one line per piece, shape, Text size and bound, under its row key, with the one draw that holds it, its layout file and that file\'s SHA-256); `k_ties.tsv` binds every draw that ties at that bound; `k_seams.tsv` the arithmetic of each lay; `laid_larger.tsv` the pieces laid larger than painted; `sizes_panel.gold.tsv` every draw of `panel.gold`. '
+          (f'- This record is the second. Commit: {COMMIT}. Where the two differ the second takes the place of the first (STATED by Project Planner, his Mail 24, point 1).' if A.record_is != 'third' else
+           f'- This record is the third. Commit: {COMMIT}. Of the first two, where they differ the second takes the place of the first (STATED by Project Planner, his Mail 24, point 1).'),
+] + ([THIRD_WORDS()] if A.record_is == 'third' else []) + [
+          '- The tables that bind a figure, in ' + ('every record' if A.record_is == 'third' else 'both records') + ': `k_measure.tsv` binds every bound (one line per piece, shape, Text size and bound, under its row key, with the one draw that holds it, its layout file and that file\'s SHA-256); `k_ties.tsv` binds every draw that ties at that bound; `k_seams.tsv` the arithmetic of each lay; `laid_larger.tsv` the pieces laid larger than painted; `sizes_panel.gold.tsv` every draw of `panel.gold`. '
           + ('In this record `k_lays.tsv` and `k_lay_seams.tsv` bind the laid px: one line per lay with its SHA-256, and the lay key stands on every line of `k_measure.tsv` and of `k_ties.tsv`.' if A.lays else '')]
     U = universe(A.layouts_by_size) if A.layouts_by_size else None
     def bridge(U_, name):
@@ -1665,6 +1785,12 @@ def answers():
         o += ['- The three figures of the first record. 3,774 is not a count of mine: it is the number in the order of Project Planner (`research/round7/lead/mail/p192/TO-look_diff_collator-k-measure.md`), and it stands, STATED by the library builder as Project Planner writes it, in `research/round7/lead/mail/p190/TO-marks_kit_rows_writer.md` (counted without render, 50 modules, 3,774 layouts, at the stamp of 5:35 PM MT, Dec 1, 2026), before the snapshot of round 2. Which layouts it counts is UNKNOWN to me; no figure of either record rests on it. '
               '3,818 is the number of measures files of round 2 the first record read, and 3,824 the number of layouts at a Text size its bounds stand on: 3,818 and 6 whose set was written again after the last receipt of the round, read by the boxes of the layout file alone (both STATED in the `K-MEASURE.md` of the commit, MEASURED there at 8:58 PM MT, Dec 1, 2026). ' +
               ('The folder of round 2 is the round of this record: its count stands in the line above.' if U2 is U else f"MEASURED here at {now}, on the folder of round 2 as it stands: " + bridge(U2, 'research/round7/lead/farm/r2')) + ' The sentence of the first record that names 1,295 layout files and 3,885 counted the live `layouts/` folder of the tool, not the round; it is not the universe.']
+    else:
+        tgz_ = os.path.join(R2, 'layouts_r2.tar.gz')
+        o += ['- Round 2 is not read by this run (PROPOSAL of Project Planner, his mail of 3:31 AM MT, Dec 2, 2026: this record needs rounds 3 and 4 alone). MEASURED here at ' + now + ': the folder `research/round7/lead/farm/r2/layouts` does not stand; '
+              + ('its layouts stand packed in `research/round7/lead/farm/r2/layouts_r2.tar.gz`' if os.path.isfile(tgz_) else 'the packed file `research/round7/lead/farm/r2/layouts_r2.tar.gz` does not stand either')
+              + ' (packed by Project Planner: STATED in his line of 3:27 AM MT, Dec 2, 2026 in `research/round7/lead/DISK-NOTES.md`). So two things the second record answered are not counted again here: the three figures of the first record (3,774, 3,818 and 3,824) and the layouts of round 2 that the first record did not bind. '
+              'They stand in the `K-ANSWERS-KBA55.md` of the second record, commit c48d04576347d6894879f053790d72595a2ba8e2 on main (STATED by Project Planner, his mail of 2:05 AM MT, Dec 2, 2026), answer 1.']
     # the layouts not bound: would they move a bound?
     def not_bound(U_, at, own_left):
         ch = []; lines_ = []
@@ -1723,13 +1849,13 @@ def answers():
         ci = {n_: i_ for i_, n_ in enumerate(lay_cols)}; of_ = collections.Counter(r_[ci['the lay is of']] for r_ in lay_rows); rd = [r_ for r_ in lay_rows if r_[8] == 'read']
         fm = collections.Counter(r_[ci['the lay: pixel format']] or 'no lay' for r_ in rd); kept_ = [r_ for r_ in rd if str(r_[10]).startswith('lays/')]
         haspx = [r_ for r_ in rd if r_[ci['the lay: SHA-256 of the file']]]; nopx = [r_ for r_ in rd if not r_[ci['the lay: SHA-256 of the file']]]; nokind = collections.Counter(r_[2] for r_ in nopx)
-        o += [f"- Made with `lay.py` of release 5 (SHA-256 as each file states it: " + ', '.join(f'`{t[1]}` ({n_} lays)' for t, n_ in lay_tools.most_common()) + f"). Lays: {len(lay_rows)}; " + '; '.join(f'{n_} of {k_}' for k_, n_ in sorted(of_.items())) + f". Read: {len(rd)}" + (f"; not read: {len(lay_rows) - len(rd)} (UNKNOWN, their lines say why)" if len(rd) != len(lay_rows) else '') + f". With laid px: {len(haspx)}; `lay.py` laid {lay_stats.get('the same to the pixel', 0)} of them a second time and found the same to the pixel. With no laid px: {len(nopx)}" + (' (' + '; '.join(f'kind `{k_}` {v_}' for k_, v_ in nokind.most_common()) + '): the tool makes no lay of them and says why on each line, in the column `not available (lay.py)`' if nopx else '') + '.',
+        o += [f"- Made with `lay.py` of {A.release} (SHA-256 as each file states it: " + ', '.join(f'`{t[1]}` ({n_} lays)' for t, n_ in lay_tools.most_common()) + f"). Lays: {len(lay_rows)}; " + '; '.join(f'{n_} of {k_}' for k_, n_ in sorted(of_.items())) + f". Read: {len(rd)}" + (f"; not read: {len(lay_rows) - len(rd)} (UNKNOWN, their lines say why)" if len(rd) != len(lay_rows) else '') + f". With laid px: {len(haspx)}; `lay.py` laid {lay_stats.get('the same to the pixel', 0)} of them a second time and found the same to the pixel. With no laid px: {len(nopx)}" + (' (' + '; '.join(f'kind `{k_}` {v_}' for k_, v_ in nokind.most_common()) + '): the tool makes no lay of them and says why on each line, in the column `not available (lay.py)`' if nopx else '') + '.',
               '- Each lay stands on one line of `k_lays.tsv`: the call that makes it, the SHA-256 of the file and of its RGBA bytes, the pixel format, the size in px, and the run id. Pixel formats, in the words of `lay.py`: ' + '; '.join(f'`{k_}` ({v_})' for k_, v_ in fm.most_common()) + '.',
               f"- A case names its lay in the column `case: lay key` of `k_measure.tsv`; a draw that ties names its lay in the last column of `k_ties.tsv`. A tie with the same piece, the same raster and the same overrides as a case has the same lay; {of_.get('a draw that ties at a bound, no case', 0)} lays are of ties that no case names.",
               '- The valid spans, both px of each hard seam, the slice and the fold mapping: `k_lay_seams.tsv`, one line per seam as the tool gives it (the px pair, the span, where both px are solid: MEASURED by `lay.py` on its raster), and the `map` of each `.lay.json` (the slice in source px, the corners in laid px, each segment with its `source_box`, each rail with its tiles, its `cut_from_strip` and its folds).',
               '- The overrides in effect: the call on each line of `k_lays.tsv` carries `--slice-pt` and `--seat` where the draw has them; an `amount` is in the laid width of the call.',
               f"- One run id binds lay, layout and recipe (ruled by Project Planner, his mail of 9:34 PM MT, Dec 1, 2026): the row key and bound of the first case (for a lay no case names, of the first draw that ties), the stem of the tool's files, and the snapshot epoch of the round ({snap_word}). The row key leads to the layout file and its SHA-256 in `k_measure.tsv`; the recipe of a run laid the third way stands on the line of the lay.",
-              f"- Kept here whole in `lays/`, byte for byte: {len(kept_)} lays with laid px" + (' (every lay)' if A.keep_lays == 'all' else ': ' + (f"the lays of the cases that have a cut ({len([1 for k_ in lay_keep if k_ in LAYJ])} lays, {kept_bytes['case'] / 1e6:.1f} MB; {len([1 for k_ in lay_keep if k_ in LAYJ and not LAYJ[k_].get('lay')])} of them are of kind `piece`: no lay exists, the piece is drawn whole, and only the `.lay.json` that says so is kept) and, by the PROPOSAL of Project Planner (his mail of 11:30 PM MT, Dec 1, 2026), the lays of the draws that tie at a bound of such a case and whose RGBA bytes have the SHA-256 of no lay kept ({len([1 for k_ in lay_keep_tie if k_ in LAYJ])} lays, {kept_bytes['tie'] / 1e6:.1f} MB; {len(tie_same_px)} more have the px of a lay kept and {len(tie_nolay)} have no lay, being of kind `piece` or not read). A tie is read here as a draw on the lines of `k_ties.tsv` under the row key and bound of the case that has the cut")) + f". All {len(rd)} lays with their `.lay.json`, controls, runs and grains weigh {LAY_BYTES / 1e6:.1f} MB in the scratch folder (MEASURED here). A lay not kept is made again by its call and proved by its SHA-256; `lay.py` gives the same px on a second lay (its own check, on every line).",
+              f"- Kept here whole in `lays/`, byte for byte: {len(kept_)} lays with laid px" + (' (every lay)' if A.keep_lays == 'all' else ': ' + (KEPT_CASES() + f" and, by the PROPOSAL of Project Planner (his mail of 11:30 PM MT, Dec 1, 2026), the lays of the draws that tie at a bound of such a case and whose RGBA bytes have the SHA-256 of no lay kept ({len([1 for k_ in lay_keep_tie if k_ in LAYJ])} lays, {kept_bytes['tie'] / 1e6:.1f} MB; {len(tie_same_px)} more have the px of a lay kept and {len(tie_nolay)} have no lay, being of kind `piece` or not read)" + KEPT_ALSO() + ". A tie is read here as a draw on the lines of `k_ties.tsv` under the row key and bound of the case chosen for the cut")) + f". All {len(rd)} lays with their `.lay.json`, row fields, runs and grains weigh {LAY_BYTES / 1e6:.1f} MB in the scratch folder (MEASURED here). A lay not kept is made again by its call and proved by its SHA-256; `lay.py` gives the same px on a second lay (its own check, on every line).",
               '- The eight source cuts where C8 is owed: each frame lay names them in its `.lay.json` as the `source_box` of its four corners and four rails, in px of the kit picture (see 4 for the three pieces asked). They are not cut out as files here: UNKNOWN whether the cutter wants them as files; the kit picture and the boxes give them exactly.',
               '- UNKNOWN: a lay of kind `piece` has no map (the browser scales the whole picture); its line says so in the words of the tool.', '']
     else: o += ['- Not emitted in this run: no folder of lays was named.', '']

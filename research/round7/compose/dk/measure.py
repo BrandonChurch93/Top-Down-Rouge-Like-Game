@@ -146,15 +146,23 @@ def _advance(text, fam, weight, tracked, space_after=False):
 def _clean(text): return re.sub(r'[ \t\r\n\f]+', ' ', str(text)).strip(' ')
 
 
+WJ_TRACK = 1          # 1: the letter spacing is not added after a word joiner; 0: it is. Set by what Chromium does (dk/tests/test_joiner.py)
+
+
 def _w(text, st, size, space_after=False):
     tr = st.get('tracking_em', 0) or 0
-    return (_advance(text, st['font'], st['weight'], bool(tr), space_after) + len(text) * tr) * size
+    return (_advance(text, st['font'], st['weight'], bool(tr), space_after) + (len(text) - text.count(WJ) * WJ_TRACK) * tr) * size
 
 
 def width(text, style, size, weight=None, tracking_em=None):
     """Width in pt of the words set on one line (no wrapping). The letter spacing after the last letter is counted,
     as Chromium counts it."""
     return _w(_clean(text), _style(style, weight, tracking_em), size)
+
+
+WJ = '\u2060'          # the word joiner: no width, no mark, and no line may end beside it. strings.fill puts one after a dash that a no-break
+                       # space follows (`• –` + WJ + ` of 176`), for Chromium 159 ends a line after a hyphen or an en dash even where a no-break space
+                       # follows (MEASURED by the text tools builder, 10:06 PM MT, Dec 1, 2026). The lead's mail of 10:22 PM MT, Dec 1, 2026, point 5.
 
 
 def _breaks(t):
@@ -167,6 +175,7 @@ def _breaks(t):
     for i in range(1, len(t)):
         a, b = t[i - 1], t[i]
         if b == ' ' or a == '\u00a0': continue                      # never after a no-break space (glue_last puts one in)
+        if a == WJ or b == WJ: continue                             # never beside a word joiner (the lead's mail of 10:22 PM MT, Dec 1, 2026, point 5)
         if a == ' ': out.append(i)
         elif a == '-' and not (b.isdigit() and (i < 2 or t[i - 2] in ' \u00a0')): out.append(i)
         elif b == '\u00a0' and a == '\u2014': continue            # an em dash holds on to a no-break space after it
@@ -199,14 +208,31 @@ _DOTS = '\u2022\u00b7'; _SP = ' \u00a0'
 _DOT = re.compile('([ \u00a0][\u2022\u00b7][ \u00a0])')          # the separator dot (P2C-50 (f), P2C-61 (g)): a bullet or a middle dot with a space or a no-break space each side
 
 
+LONE_ABOVE = True          # the lead's ruling of 7:33 PM MT, Dec 1, 2026 (P2C-193): see _glue
+
+
+def _one_word(line): line = line.strip(' '); return bool(line) and ' ' not in line and NBSP not in line
+
+
 def _glue(t, st, size, width_pt):
     """G2R-13 point 41 for cleaned text t: a no-break space in place of the last space, where the last two words set
     on one line are no wider than width_pt. The browser then cannot leave the last word alone on the last line: it
     brings the word before it down too. Where the two are wider than the room the words are left as they are (a
     pair that cannot stand on one line would run out of its box). Words that all stand on one line are not changed
-    by it, and a last line that holds two words or more already breaks the same with it or without."""
+    by it, and a last line that holds two words or more already breaks the same with it or without.
+    RULINGS-G2 P2C-114 (a), P2C-117 (a): two words joined by a no-break space count as two words for the last line.
+    Where the last word already holds a no-break space (`3 quarters` of `run.result.survival_bonus`, the count
+    `• 3 of 80` of `menu.store.achievement_task`) the words are left as they are: the last line then shows two
+    words, which is all point 41 asks.
+    The lead's ruling of 7:33 PM MT, Dec 1, 2026 (it goes into P2C-193; the count is P2C-191 (d)): words that the glue
+    would set on three lines or more, with one word alone on the line above the last, are left as they are, and the
+    lines fall as they fall (`of the game and` / `cannot be` / `resumed.`, not `cannot` alone in the middle). Words
+    on two lines keep the glue: there it only chooses which line holds the one word, and it keeps the tail of a name
+    whole (`Beat` / `Castellan Vane`). The lines counted are those of the words given here: a run between forced
+    line ends. LONE_ABOVE = False gives the lines as they were before the ruling (for a proof; never for a picture)."""
     i = t.rfind(' ')
     if i < 0: return t
+    if NBSP in t[i + 1:]: return t          # P2C-114 (a), P2C-117 (a)
     j = t.rfind(' ', 0, i); glued = t[:i] + NBSP + t[i + 1:]
     if t[i - 1] in '-\u2013\u2014':
         # a dash before the last space: a line may end after a hyphen or an en dash, so the glue alone would not hold.
@@ -214,7 +240,11 @@ def _glue(t, st, size, width_pt):
         # a word (not seen in the plan's text) is left alone.
         if j < 0 or j != i - 2: return t
         glued = glued[:j] + NBSP + glued[j + 1:]; j = t.rfind(' ', 0, j)
-    return glued if not _over(_w(glued[j + 1:], st, size), width_pt) else t
+    if _over(_w(glued[j + 1:], st, size), width_pt): return t
+    if LONE_ABOVE:
+        lw = _wrap(glued, st, size, width_pt)
+        if len(lw) >= 3 and _one_word(lw[-2][0]): return t          # P2C-193: no hole in the middle of a longer paragraph
+    return glued
 
 
 def _lay(t, st, size, width_pt, pair_last=False):
@@ -242,7 +272,8 @@ def _lay(t, st, size, width_pt, pair_last=False):
 
 def glue_last(text, style, size, width_pt, weight=None, tracking_em=None):
     """G2R-13 point 41 (no last word alone on the last line of a centred paragraph): the words to give the browser.
-    A no-break space (U+00A0) stands in place of the last space where the last two words fit the room together."""
+    A no-break space (U+00A0) stands in place of the last space where the last two words fit the room together.
+    Where the last word already holds a no-break space nothing is glued (P2C-114 (a), P2C-117 (a))."""
     return _glue(_clean(text), _style(style, weight, tracking_em), size, width_pt)
 
 
@@ -251,9 +282,12 @@ def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
     line, at the sentence end nearest the middle where there is more than one; else the breaker's lines. The sentence
     ends are the string's own (a full stop, a question mark or an exclamation mark before a space); nothing is typed
     into a string or a key.
-    -> None where the words hold on one line, take three lines or more, or no sentence end leaves two parts of one
-       line each (then the breaker's lines stand: wrap()); else a dict:
-       lines   [first line, second line]
+    RULINGS-G2 P2C-167 (c) (asked by the lessons writer, 3:16 PM MT, Dec 1, 2026): words that take three lines or
+    more stand one sentence to a line where they have as many sentences as lines and each sentence holds one line
+    of the room; then `lines` holds every sentence and `glued` breaks at every sentence end.
+    -> None where the words hold on one line, take three lines or more and are not one sentence to a line, or no
+       sentence end leaves two parts of one line each (then the breaker's lines stand: wrap()); else a dict:
+       lines   [first line, second line] (or one line for each sentence)
        glued   ONE string for the browser: a no-break space (U+00A0) for every space but the one at the break, so
                the browser can break nowhere else (as glue_last does for point 41). wrap(glued, ...) gives `lines`.
                Where a separator dot follows the sentence end (P2C-61 (g)) the break is a line feed (U+000A) and
@@ -265,7 +299,9 @@ def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
                no key and no glue. False where no width does it (a short first sentence: the browser pulls words
                of the second up beside it); then only `glued` gives the break"""
     t = _clean(text); st = _style(style, weight, tracking_em)
-    if len(_lay(t, st, size, width_pt)[1]) != 2: return None
+    n = len(_lay(t, st, size, width_pt)[1])
+    if n > 2: return _sentence_lines(t, st, style, size, width_pt, weight, tracking_em, n)
+    if n != 2: return None
     best = None
     for m in re.finditer(r'[.?!]["\u201d\u2019)]?(?= )', t):
         a, b = t[:m.end()], t[m.end() + 1:]
@@ -277,18 +313,390 @@ def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
         wb = max(width(gb, style, size, weight, tracking_em), width(b, style, size, weight, tracking_em))
         if _over(wa, width_pt) or _over(wb, width_pt): continue
         g, got = _lay(g, st, size, width_pt); got = [l.replace(NBSP, ' ') for l, _ in got]
-        if got != [a, b]: continue          # a hyphen in the second part lets the browser pull a piece of it up: not this end
+        if got != [_plain(a), _plain(b)]: continue          # a hyphen in the second part lets the browser pull a piece of it up: not this end
         if best is None or abs(wa - wb) < abs(best[2] - best[3]): best = (a, b, wa, wb, g)
     if best is None: return None
     a, b, wa, wb, g = best; room = math.ceil(max(wa, wb))
     if not _over(max(wa, wb), room - 1): room -= 1
-    plain = [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room)[1]] == [a, b] and [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room, True)[1]] == [a, b]
-    return dict(lines=[a, b], glued=g, widths=[wa, wb], room=room, by_width=plain)
+    plain = [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room)[1]] == [_plain(a), _plain(b)] and [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room, True)[1]] == [_plain(a), _plain(b)]
+    return dict(lines=[_plain(a), _plain(b)], glued=g, widths=[wa, wb], room=room, by_width=plain)
 
 
-def broken(text, style, size, width_pt, how, hl=None, weight=None, tracking_em=None, pair_last=False):
+def _plain(s):
+    """A line as the breaker gives it back: a no-break space the string itself carries (the game's name, the lead's mail
+    of 9:12 PM MT, Dec 1, 2026) reads as a space, so a string that holds one still breaks at its sentence ends."""
+    return s.replace(NBSP, ' ')
+
+
+def _sentence_lines(t, st, style, size, width_pt, weight, tracking_em, n):
+    """sentence_break for words on n lines, three or more (RULINGS-G2 P2C-167 (c)): one sentence to a line, where the
+    words are n sentences and each holds one line of the room; else None. The dict is sentence_break's."""
+    parts = []; i = 0
+    for m in re.finditer(r'[.?!]["\u201d\u2019)]?(?= )', t): parts.append(t[i:m.end()]); i = m.end() + 1
+    if i < len(t): parts.append(t[i:])
+    if len(parts) != n: return None
+    g = ' '.join(p.replace(' ', NBSP) for p in parts)
+    parts = [p[2:] if len(p) > 2 and p[0] in _DOTS and p[1] in _SP else p for p in parts]          # P2C-61 (g): a separator dot after a sentence end is not drawn at the break (_lay makes it a forced line end)
+    ws = [max(width(p.replace(' ', NBSP), style, size, weight, tracking_em), width(p, style, size, weight, tracking_em)) for p in parts]
+    if any(_over(w, width_pt) for w in ws): return None
+    g, got = _lay(g, st, size, width_pt)
+    lines = [_plain(p) for p in parts]
+    if [l.replace(NBSP, ' ') for l, _ in got] != lines: return None          # a hyphen inside a sentence lets the browser pull a piece of it up
+    room = math.ceil(max(ws))
+    if not _over(max(ws), room - 1): room -= 1
+    plain = all([l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room, pl)[1]] == lines for pl in (False, True))
+    return dict(lines=lines, glued=g, widths=ws, room=room, by_width=plain)
+
+
+_SENT = re.compile(r'[.?!]["\u201d\u2019)]?(?= )')
+
+
+# The little words a line does not end on, where a way without it holds (the line rule). The lead's mail of 1:16 AM MT, Dec 2, 2026,
+# point 2 (g) (PROPOSAL of Project Planner): the articles, the three joining words, and the prepositions of up to three letters.
+# `with`, `from`, `up`, `off`, `out` stay out. `in` and `on` can close a phrase: where a turn tears one from its verb the cure is
+# a joiner in the text file, not a case here.
+LITTLE = frozenset(('a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'at', 'in', 'on', 'by', 'for'))
+_SENT_END = re.compile(r'[.?!]["\u201d\u2019)]?$')
+_NAME_END = re.compile(r'[.?!,;:]["\u201d\u2019)]?$')          # PROPOSAL of the text tools builder, 1:30 AM MT, Dec 2, 2026: a word that ends on a comma, a semicolon or a colon closes a name as a sentence end does (`Dread Gold-Thief on a Sand Strider,` / `Phase 3 of 3` parts no name)
+
+
+def ends_little(line):
+    """Does this line end on a little word (LITTLE: the word alone, in any case)? A little word that a no-break space joins to the word before it
+    (`carry on` in `run.ctrl.lost_body`) is one with that word and ends no line as a little word: the lead's mail of 1:52 AM MT, Dec 2, 2026, point 4."""
+    w = line.split(' ')[-1]
+    return NBSP not in w and w.replace(WJ, '').lower() in LITTLE
+
+
+def little_ends(lines, text=None):
+    """For each line but the last: does it end on a little word? The lines of broken() hold plain spaces, so with `text` (the words as the strings
+    hold them, their no-break spaces in them) a little word that a no-break space joins to the word before it is not counted (ends_little)."""
+    out = [ends_little(l) for l in lines[:-1]]
+    if text and NBSP in text and any(out):
+        cut = '[ \n' + NBSP + ']'; words = re.split(cut, text); seps = re.findall(cut, text)          # seps[i] stands before words[i + 1]
+        if [w for l in lines for w in re.split(cut, l)] == words:
+            i = 0
+            for n, l in enumerate(lines[:-1]):
+                i += len(re.split(cut, l))
+                if out[n] and i >= 2 and seps[i - 2] == NBSP: out[n] = False
+    return out
+
+
+def parts_name(line, nxt):
+    """Does the line end between two words that both begin with a capital letter (a name parted)? Not where the line ends
+    a sentence or on a comma, a semicolon or a colon (_NAME_END)."""
+    up = lambda q: next((c for c in q if c.isalnum()), '').isupper()
+    a = re.split('[ ' + NBSP + ']', line)[-1]; b = re.split('[ ' + NBSP + ']', nxt)[0]
+    return up(a) and up(b) and not _NAME_END.search(a)
+
+
+_CAT = []
+
+
+def _cat_names():
+    """One pattern for every name of the catalogue of two words or more (strings.names), the longest first."""
+    if not _CAT:
+        try: from dk import strings as _s
+        except ImportError: import strings as _s
+        ns = set()
+        for i in _s.names.ids():
+            n = str(_s.names.name(i) or '').replace(NBSP, ' ').strip()
+            if ' ' in n: ns.add(n)
+        _CAT.append(re.compile('(?<![A-Za-z0-9])(?:' + '|'.join(re.escape(n) for n in sorted(ns, key=lambda n: (-len(n), n))) + ')(?![A-Za-z0-9])') if ns else None)
+    return _CAT[0]
+
+
+def _name_cuts(tok):
+    """tok: the words, split at plain blanks. -> (two, whole): for each word i, would a line that begins with it part a name?
+    two: the words i-1 and i both begin with a capital letter, and word i-1 does not end a sentence or end on a comma, a
+    semicolon or a colon (the lead's mail of 1:52 AM MT, Dec 2, 2026, point 2: one meaning wherever the capital line is asked).
+    whole: two, or the words i-1 and i both stand inside one name of the catalogue as it stands in the text, little words
+    and commas and all (the same mail, point 3: `Horn of the Long Winter`, `Black and white dye, quartered`)."""
+    k = len(tok); up = [next((c for c in x if c.isalnum()), '').isupper() for x in tok]
+    two = [i > 0 and up[i - 1] and up[i] and not _NAME_END.search(tok[i - 1]) for i in range(k)]
+    whole = list(two); pat = _cat_names()
+    if pat is not None and k > 1:
+        tk = [x.replace(WJ, '') for x in tok]          # a word joiner inside a name (_whole_hyphens) does not hide the name
+        flat = ' '.join(tk).replace(NBSP, ' '); at = []; c = 0
+        for i, x in enumerate(tk): at += [i] * (len(x) + 1); c += len(x) + 1
+        for mt in pat.finditer(flat):
+            for i in range(at[mt.start()] + 1, at[mt.end() - 1] + 1): whole[i] = True
+    return two, whole
+
+
+_HYPH = []
+
+
+def _whole_hyphens(t):
+    """t with a word joiner (WJ) after each hyphen that stands between two letters inside a name of the catalogue
+    (strings.names: `Fox Plunder-Rider`, `Gold-Thief on a Sand Strider`), so that no line ends inside that word.
+    The lead's mail of 3:05 AM MT, Dec 2, 2026, point 7: "a hyphened word of a name stays whole where the name has a space
+    to break at". broken() takes these words only where they keep the count of lines and every line stays inside the room."""
+    if '-' not in t: return t
+    if not _HYPH:
+        try: from dk import strings as _s
+        except ImportError: import strings as _s
+        ns = {str(_s.names.name(i) or '').replace(NBSP, ' ').strip() for i in _s.names.ids()}; ns = {n for n in ns if re.search(r'[A-Za-z]-[A-Za-z]', n)}
+        _HYPH.append(re.compile('(?<![A-Za-z0-9])(?:' + '|'.join(re.escape(n) for n in sorted(ns, key=lambda n: (-len(n), n))) + ')(?![A-Za-z0-9])') if ns else None)
+    if _HYPH[0] is None: return t
+    out = []; i = 0
+    for mt in _HYPH[0].finditer(t.replace(NBSP, ' ')):
+        out.append(t[i:mt.start()]); out.append(re.sub(r'(?<=[A-Za-z])-(?=[A-Za-z])', '-' + WJ, t[mt.start():mt.end()])); i = mt.end()
+    return ''.join(out) + t[i:]
+
+
+def name_ends(lines):
+    """For each line but the last: does it end inside a name (_name_cuts, the whole meaning)?"""
+    tok = ' '.join(l.replace(NBSP, ' ') for l in lines).split(' '); whole = _name_cuts(tok)[1]; out = []; i = 0
+    for l in lines[:-1]: i += len(l.replace(NBSP, ' ').split(' ')); out.append(i < len(tok) and whole[i])
+    return out
+
+
+def _trials(two, whole, with_none):
+    """The order of the trials (the lead's mails of 1:16 and 1:52 AM MT, Dec 2, 2026): the whole names with the line rule; the
+    whole names alone; then as before: two capitals with the line rule; two capitals alone; the line rule alone; neither."""
+    out = [(whole, True), (whole, False)] if whole != two else []
+    return out + [(two, True), (two, False), (None, True)] + ([(None, False)] if with_none else [])
+
+
+def _turn(p, st, size, width_pt, pair_last=False):
+    """The line rule and the capital line for words that keep the breaker's lines (the lead's mail of 1:16 AM MT, Dec 2, 2026,
+    point 2 (b) to (f); PROPOSALS of Project Planner): a text of one sentence, or a part the even break does not turn.
+    p: the cleaned words between two forced line ends. -> None (the breaker's lines stand), or (the words for the browser with
+    a line feed at each line end, [(line, width pt)]), as _even gives them.
+    The lines are turned only where a line of the breaker's ends on a little word (LITTLE) or between two words that both
+    begin with a capital letter (not after a sentence end, a comma, a semicolon or a colon). The count of lines is kept and every line stays inside the room.
+    No even break: of the ways that hold, the one that moves the fewest words to another line; of equals, the one whose
+    first moved word stands earliest. No way leaves one word alone on a line, unless the breaker's own lines have that
+    line (two words a no-break space joins count as two, P2C-114 (a)). The ways are tried in the order of _trials: a
+    name of the catalogue kept whole with the line rule, then alone; then two capitals with the line rule, then alone;
+    then the line rule alone (the lead's mail of 1:52 AM MT, Dec 2, 2026, points 1 to 3). In the trial of two capitals alone no new
+    line ends on a little word inside a name of the catalogue (`Horn of the` / `Long Winter`: the lead's mail of 3:05 AM MT,
+    Dec 2, 2026, point 1; a turn adds no fault that was not there). Where none holds, or the way found is the
+    breaker's own, the breaker's lines stand (None). The pairing of the last two words stands: a last line of one word
+    is no way unless the breaker has it.
+    None also where the words hold a separator dot (P2C-61 (g) has laid them), where a line of the breaker's ends after
+    a hyphen or a dash inside a word (the line ends here are plain blanks only), and where every word begins with a
+    capital letter (a text in capitals is left to the breaker)."""
+    if _DOT.search(p): return None
+    words, base = _lay(p, st, size, width_pt, pair_last); m = len(base)
+    if m < 2 or '\n' in words: return None
+    tok = p.split(' '); k = len(tok); plain = lambda s: s.replace(NBSP, ' ')
+    s0 = []; i = 0
+    for l, _ in base:          # where each line of the breaker's starts, in words
+        s0.append(i); acc = ''; want = plain(l)
+        while i < k and len(acc) < len(want): acc = (acc + ' ' if acc else '') + plain(tok[i]); i += 1
+        if acc != want: return None
+    if i != k: return None
+    up = [next((c for c in x if c.isalnum()), '').isupper() for x in tok]
+    if all(up): return None
+    two, cap = _name_cuts(tok)          # cap: a line that begins with word i parts a name (the whole meaning)
+    lit = [i > 0 and ends_little(tok[i - 1]) for i in range(k)]                                          # a line that begins with word i follows a little word
+    if not any(cap[a] or lit[a] for a in s0[1:]): return None
+    own = set(zip(s0, s0[1:] + [k])); line0 = [0] * k
+    for j, (a, b) in enumerate(sorted(own)):
+        for i in range(a, b): line0[i] = j
+    W = {}
+    def w(a, b):
+        if (a, b) not in W: W[(a, b)] = _w(' '.join(tok[a:b]), st, size)
+        return W[(a, b)]
+    ok = lambda a, b: (a, b) in own or ((b - a >= 2 or NBSP in tok[a]) and not _over(w(a, b), width_pt))
+    INF = (float('inf'), float('inf'), ())
+    def fewest(shut):          # the way on m lines that moves the fewest words, then the earliest first moved word -> the line starts, or None
+        dp = [[INF] * (k + 1) for _ in range(m + 1)]; dp[0][0] = (0, k, ())
+        for j in range(1, m + 1):
+            for b in range(j, k + 1):
+                for a in range(j - 1, b):
+                    if dp[j - 1][a] is INF or shut[a] or not ok(a, b): continue
+                    mv = [i for i in range(a, b) if line0[i] != j - 1]; c0, f0, st0 = dp[j - 1][a]
+                    c = (c0 + len(mv), min(f0, mv[0]) if mv else f0, st0 + (a,))
+                    if c < dp[j][b]: dp[j][b] = c
+        return None if dp[m][k] is INF else list(dp[m][k][2])
+    got = None
+    for names, little in _trials(two, cap, False):
+        inside = names is two and not little          # the lead's mail of 3:05 AM MT, Dec 2, 2026, point 1: a turn made for a name alone ends no new line on a little word of a name of the catalogue
+        got = fewest([bool(names and names[i]) or (little and lit[i]) or (inside and cap[i] and lit[i] and i not in s0) for i in range(k)])
+        if got: break
+    if got is None or got == s0: return None
+    starts = got + [k]; lines = [' '.join(tok[a:b]) for a, b in zip(starts, starts[1:])]
+    if any((a, b) not in own and (len(_wrap(l, st, size, width_pt)) != 1 or _over(w(a, b), width_pt)) for l, a, b in zip(lines, starts, starts[1:])): return None          # a line of the breaker's own may be wider than the room (one long word): it stands as it stood
+    return '\n'.join(lines), [(l, w(a, b)) for l, a, b in zip(lines, starts, starts[1:])]
+
+
+def _even(p, st, size, width_pt, pair_last=False):
+    """One sentence that takes two lines or more, broken evenly inside its own count of lines (the lead's mail of 10:22 PM MT,
+    Dec 1, 2026, point 6: `Update the game, or export` / `the code to keep it.`, not `... the code to` / `keep it.`).
+    p: the cleaned words between two forced line ends. -> None (the breaker's lines stand), or (the words for the browser with
+    a line feed at each new line end, [(line, width pt)]).
+    None where p holds a sentence end inside it (more than one sentence: left to the breaker), a separator dot at a line end
+    (P2C-61 (g) has laid it), one line, or where the even lines are the breaker's own. The line ends are plain blanks only
+    (never a no-break space, never after a hyphen or a dash, never beside a separator dot). Of all ways to set the words on
+    that count of lines with no line wider than the room and no line of one word alone: the one whose widest line is
+    narrowest; among those the one whose lines differ least (the least sum of squares of the widths).
+    The lead's mail of 10:39 PM MT, Dec 1, 2026: a line never ends between two words that both begin with a capital letter,
+    where another way holds (a name stays whole: `Uses Knight's Lance` / `at rank 5.`, not `Uses Knight's` / `Lance at rank 5.`);
+    where none holds, the ways are tried without this line. Words that all begin with a capital letter (a text in capitals)
+    are left to the breaker.
+    The line rule (PROPOSAL of Project Planner, the lead's mails of 10:39 PM MT, Dec 1, 2026 and 1:16 AM MT, Dec 2, 2026; P2C-193 (bj)):
+    a line does not end on a little word (LITTLE, the word alone, in any case) where a way without it holds. The two lines
+    are tried in this order (PROPOSAL of the text tools builder: a name parted is worse than a line that ends on a little
+    word): both; the capital line alone; the line rule alone; neither.
+    The lead's mail of 1:52 AM MT, Dec 2, 2026, points 2 and 3 (PROPOSALS of Project Planner): a word that ends on a comma, a
+    semicolon or a colon closes a name; a name of the catalogue is one name with the little words inside it, and is
+    tried whole first (_name_cuts, _trials); where no way keeps it whole the order above stands, as it stood in the frozen
+    code (`Uses Horn of the` / `Long Winter at rank 5.`: two capitals are not parted to mend the `the`). The lead's mail of
+    3:05 AM MT, Dec 2, 2026, point 1, speaks of a turn of the breaker's lines and is built in _turn alone."""
+    if _SENT.search(p) or _DOT.search(p): return None
+    words, base = _lay(p, st, size, width_pt, pair_last); m = len(base)
+    if m < 2 or '\n' in words: return None
+    tok = p.split(' '); k = len(tok)
+    if k < 2 * m: return None
+    W = {}
+    def w(a, b):          # the line of words a..b-1, drawn alone (a forced end follows it, or the text's end)
+        if (a, b) not in W: W[(a, b)] = _w(' '.join(tok[a:b]), st, size)
+        return W[(a, b)]
+    two = lambda a, b: b - a >= 2 or NBSP in tok[a]          # no line of one word alone (two words joined by a no-break space count as two, P2C-114 (a))
+    INF = float('inf')
+    up = [next((c for c in x if c.isalnum()), '').isupper() for x in tok]          # the word begins with a capital letter
+    if all(up): return None
+    low = [ends_little(x) for x in tok]          # the word is one of the little words a line does not end on (not one a no-break space joins to the word before it)
+    two_, whole_ = _name_cuts(tok)
+    for names, little in _trials(two_, whole_, True):
+        got = _even_ways(tok, m, w, two, width_pt, [i > 0 and (bool(names and names[i]) or (little and low[i - 1])) for i in range(k)])
+        if got: break
+    if got is None: return None
+    starts = got + [k]; lines = [' '.join(tok[a:b]) for a, b in zip(starts, starts[1:])]
+    if [l.replace(NBSP, ' ') for l in lines] == [l.replace(NBSP, ' ') for l, _ in base]: return None
+    lw = [(l, w(a, b)) for l, a, b in zip(lines, starts, starts[1:])]
+    if any(len(_wrap(l, st, size, width_pt)) != 1 for l in lines): return None
+    return '\n'.join(lines), lw
+
+
+def _even_ways(tok, m, w, two, width_pt, shut):
+    """The line starts of the evenest way to set the words tok on m lines (see _even), or None where no way holds.
+    shut[i]: no line may begin with word i (a line end between two words that both begin with a capital letter, or after
+    a little word)."""
+    k = len(tok); INF = float('inf')
+    def best(cap, cost):          # the least sum of cost over the lines, each line no wider than cap -> (sum, the line starts) or None
+        dp = [[(INF, None)] * (k + 1) for _ in range(m + 1)]; dp[0][0] = (0.0, None)
+        for j in range(1, m + 1):
+            for b in range(1, k + 1):
+                for a in range(j - 1, b):
+                    if dp[j - 1][a][0] == INF or not two(a, b) or shut[a]: continue
+                    x = w(a, b)
+                    if _over(x, cap): continue
+                    c = dp[j - 1][a][0] + cost(x)
+                    if c < dp[j][b][0] - 1e-9: dp[j][b] = (c, a)
+        if dp[m][k][0] == INF: return None
+        cuts = []; b = k
+        for j in range(m, 0, -1): a = dp[j][b][1]; cuts.append(a); b = a
+        return dp[m][k][0], cuts[::-1]
+    if best(width_pt, lambda x: 0.0) is None: return None
+    caps = sorted({w(a, b) for a in range(k) for b in range(a + 1, k + 1) if not _over(w(a, b), width_pt)})
+    lo, hi = 0, len(caps) - 1          # the narrowest widest line: the least cap that still holds the words on m lines
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if best(caps[mid], lambda x: 0.0) is None: lo = mid + 1
+        else: hi = mid
+    got = best(caps[lo], lambda x: x * x)
+    return got[1] if got else None
+
+
+_SL = []
+
+
+def _marked(t):
+    """Do the words t carry the mark of strings.sentence_lines()?"""
+    if not _SL:
+        try: from dk import strings as _s
+        except ImportError: import strings as _s
+        _SL.append(_s.sentence_lines())
+    return t.replace(NBSP, ' ').replace(WJ, '') in _SL[0]
+
+
+def by_sentence(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False, max_lines=None, even=None):
+    """The sentence-end break for words on any count of lines (PROPOSAL of Project Planner, ruled in the lead's mail of
+    9:43 PM MT, Dec 1, 2026): "a break at a sentence's end is taken where the text keeps its count of lines, or where
+    its box gives one line more and the balanced break would part a sentence's first word from the rest; else the
+    balanced break stands."
+    The words stay the string's own: a forced line end (U+000A) stands for the space after a sentence end, and each
+    part between forced ends is laid as any words are (_lay: the breaker, point 41's pairing where pair_last, the
+    separator dot of P2C-61 (g); a dot right after the forced end is not drawn).
+    (a) the count kept: of the sets of sentence ends whose forced ends leave the count of lines as the breaker's and no
+        line wider than the room, the one with the most ends; among those the one whose widest line is narrowest.
+    (b) one line more: only where (a) gives nothing, max_lines says the box holds one line more, and a line of the
+        breaker's ends with the first word of a sentence that goes on: a forced end before each such sentence, taken
+        where that makes exactly one line more and no line wider than the room.
+    even (the lead's mail of 10:22 PM MT, Dec 1, 2026, point 6; switch rules.json "sentence_even": true, None reads it): where a
+        sentence-end break is taken, a sentence that then takes two lines or more is broken evenly inside its own count of
+        lines (_even), with a forced line end at each of its line ends; the count of lines of the text does not change.
+    marked (the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6; one key, `run.teach.first_chest`, by a mark in the text file's
+        row, strings.sentence_lines()): "a text of sentences that does not hold one sentence a line starts each sentence on a
+        new line and breaks inside by the line rule" (`Skip the show` / `any time.` / `The reward` / `is the same.`). Tried
+        first, and taken where it makes more lines than the breaker's, no more than max_lines (the box's own `lines`,
+        line_cap(); PROPOSAL of the text tools builder: without that room the breaker's lines stand) and no line wider than the room.
+    -> None (the breaker's lines stand), or a dict: words (ONE string for the browser, line feeds at the forced
+       ends), lines [(line, width pt)], more (0 or 1), ends (how many sentence ends carry a forced end)."""
+    import itertools
+    t = _clean(text); st = _style(style, weight, tracking_em)
+    base = [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, width_pt, pair_last)[1]]; n = len(base)
+    ends = [m.end() for m in _SENT.finditer(t) if t[m.end() + 1:]]
+    if n < 2 or not ends: return None
+    def lay(sub, even=False):
+        parts = []; i = 0
+        for e in sub: parts.append(t[i:e]); i = e + 1
+        parts.append(t[i:])
+        parts = [p[2:] if len(p) > 2 and p[0] in _DOTS and p[1] in _SP else p for p in parts]          # P2C-61 (g)
+        outs = [((_even(p, st, size, width_pt, pair_last) or _turn(p, st, size, width_pt, pair_last)) if even else None) or _lay(p, st, size, width_pt, pair_last) for p in parts]          # _turn: the lead's mail of 1:16 AM MT, Dec 2, 2026, point 2 (b)
+        return '\n'.join(o[0] for o in outs), [lw for o in outs for lw in o[1]]
+    even = bool(_rules().get('sentence_even')) if even is None else even
+    fits = lambda ls: not any(_over(w, width_pt) for _, w in ls)
+    if max_lines is not None and _marked(t):          # the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6 (see the docstring)
+        g, ls = lay(ends, even)
+        if n < len(ls) <= max_lines and fits(ls): return dict(words=g, lines=ls, more=len(ls) - n, ends=len(ends))
+    for k in range(min(len(ends), n - 1), 0, -1):
+        best = None
+        for sub in itertools.combinations(ends, k):
+            g, ls = lay(sub)
+            if len(ls) == n and fits(ls) and (best is None or max(w for _, w in ls) < best[0][0] - 1e-9): best = ((max(w for _, w in ls), sub), g, ls)
+        if best:
+            if even: _b, g, ls = best; g, ls = lay(_b[1], True); assert len(ls) == n and fits(ls); best = (0, g, ls)
+            return dict(words=best[1], lines=best[2], more=0, ends=k)
+    if max_lines is None or n + 1 > max_lines: return None
+    # the sentence ends the breaker's lines part from their sentence: a line (not the last) that ends with the first word of a sentence that goes on
+    parted = []
+    for i in range(n - 1):
+        w = base[i].split(' ')
+        if len(w) >= 2 and re.search(r'[.?!]["\u201d\u2019)]?$', w[-2]) and not re.search(r'[.?!]["\u201d\u2019)]?$', w[-1]):
+            k = len(_SENT.findall(' '.join(base[:i + 1]) + ' '))          # that sentence end is the k-th of the text
+            if 0 < k <= len(ends): parted.append(ends[k - 1])
+    if not parted: return None
+    g, ls = lay(sorted(set(parted)))
+    if len(ls) == n + 1 and fits(ls):
+        if even: g, ls = lay(sorted(set(parted)), True); assert len(ls) == n + 1 and fits(ls)
+        return dict(words=g, lines=ls, more=1, ends=len(set(parted)))
+    return None
+
+
+def line_cap(lines, how, rules=None, room_h=None, line_h=None):
+    """The most lines a text may take by the line more of by_sentence() -> an int, or None for no line more.
+    The lead's mail of 9:58 PM MT, Dec 1, 2026: only a text laid with the "break" key 'sentence' may take the line more,
+    and it takes it up to its `lines`. `how` is the element's own "break" key (not the default of "sentence_first");
+    `lines` is the element's `lines` (the library, before the element is made: the most lines the text may take there).
+    Switch: rules.json "sentence_line_more": true; without it None. The library, the tool and the lint call this one
+    function, so they agree by construction. Pass the answer to broken(..., max_lines=).
+    room_h, line_h (asked by the compose tool builder, 10:25 PM MT, Dec 1, 2026; MEASURED by him: four live layouts carry
+    `lines` 5 or 6 on a box two lines tall and the line more ran out of it): the height in pt of the text's room and of one
+    line; where both are given the cap is no more than the lines that room holds, int((room_h + 0.5) // line_h)."""
+    rules = _rules() if rules is None else rules
+    if not (how == 'sentence' and lines and rules.get('sentence_line_more')): return None
+    cap = int(lines)
+    if room_h is not None and line_h: cap = min(cap, int((room_h + 0.5) // line_h))
+    return cap
+
+
+def broken(text, style, size, width_pt, how, hl=None, weight=None, tracking_em=None, pair_last=False, max_lines=None, even=None):
     """A text element's "break" key, one place for the tool and the lint (so they agree by construction).
-    how 'sentence' (P2-57): sentence_break(); where it gives None the breaker's lines stand.
+    how 'sentence' (P2-57; P2C-167 (c) for three lines or more): sentence_break(); where it gives None the breaker's lines stand.
     how 'hl' (P2C-31, asked by the lessons writer, 2:07 AM MT, Dec 1, 2026): a forced line end before the element's
         `hl` words where they end the text (the found line: the sentence, then the weapon's name alone on the last
         line). The words before it break by the breaker (with point 41's pairing where pair_last); the `hl` words
@@ -300,16 +708,61 @@ def broken(text, style, size, width_pt, how, hl=None, weight=None, tracking_em=N
         room; where the next part does not hold, the dot and its two spaces give way to a forced line end. A part
         wider than the room breaks by the breaker (with point 41's pairing where pair_last). No dot: the breaker's.
     how None, or any other word: the breaker's lines.
+    how 'sentence', more (the lead's mails of 9:31 and 9:43 PM MT, Dec 1, 2026): where sentence_break() gives None, by_sentence():
+        a break at a sentence's end is taken where the text keeps its count of lines, or, where the box gives one line more
+        (max_lines: the most lines the box holds; None: no line more) and the breaker's lines part a sentence's first word
+        from the rest, with that one line more; else the breaker's lines stand. rules.json "sentence_first": true makes
+        'sentence' the `how` of every text that names no "break" (the tool and the lint read the same key).
+        The line more is bounded (the lead's mail of 9:58 PM MT, Dec 1, 2026): only a text that carries the "break" key
+        'sentence' may take it, up to its own `lines`; a text that is 'sentence' by the default alone keeps its count of
+        lines. line_cap() gives that max_lines to the library, the tool and the lint alike. Switch: rules.json
+        "sentence_line_more": true.
+        The even break (the lead's mail of 10:22 PM MT, Dec 1, 2026, point 6; switch rules.json "sentence_even": true): where a
+        sentence-end break is taken, a sentence that then takes two lines or more is broken evenly inside its own count of lines
+        (_even), by forced line ends; the text's count of lines does not change. `even` is the caller's own value of that
+        switch (the lead's mail of 11:07 PM MT, Dec 1, 2026, a PROPOSAL of the compose tool builder; P2C-193 (bj)): the tool and
+        the lint pass the rules they read; None reads the rules.json beside the tools, as before.
+        The line rule and the capital line (the lead's mail of 1:16 AM MT, Dec 2, 2026, point 2) ride with the same switch and
+        reach every text of how 'sentence' on two lines or more: inside the even break (_even), and where the breaker's
+        lines are kept (_turn: a part the even break does not turn, and a text with no sentence-end break). `even=False`
+        turns the even break and both lines off together.
+        A hyphened word of a name (the lead's mail of 3:05 AM MT, Dec 2, 2026, point 7; rides with the same switch): where a
+        name of the catalogue holds a hyphen between two letters (`Fox Plunder-Rider`), the words are tried with a word
+        joiner after that hyphen (_whole_hyphens), and taken where the lines then differ, the count of lines is kept and
+        no line is wider than the room (`Fox` / `Plunder-Rider got away.`, not `Fox Plunder-` / `Rider got away.`); else
+        the words stand as they stood. The lines given back hold no word joiner; the words for the browser do.
+        The first word of the name may then stand alone on its line (`Dread` / `Siege-Breaker Ogre`), which no other turn
+        allows. Switch (PROPOSAL of the text tools builder): rules.json "hyphen_whole": false, read beside the tools, leaves
+        the hyphened word to the breaker; a rules.json without the key keeps it whole.
     In every case RULINGS-G2 P2C-61 (g) holds, for every string: a line never begins or ends with the separator dot;
         where the wrap falls at it the dot, with the space each side of it, gives way to a forced line end (_lay).
         So the tool calls this for every text that may wrap, with how=None where the layout names no "break".
     -> (the words for the browser, [(line, width pt)]). In the words a no-break space (U+00A0) is glue and a line
        feed (U+000A) is a forced line end: the tool writes it as <br>."""
-    t = _clean(text); st = _style(style, weight, tracking_em); kw = dict(weight=weight, tracking_em=tracking_em)
+    t = _clean(text); args = (style, size, width_pt, how, hl, weight, tracking_em, pair_last, max_lines, even)
+    r = _broken(t, *args)
+    if how == 'sentence' and '-' in t and (bool(_rules().get('sentence_even')) if even is None else even) and _rules().get('hyphen_whole', True):          # the lead's mail of 3:05 AM MT, Dec 2, 2026, point 7
+        t2 = _whole_hyphens(t)
+        if t2 != t:
+            r2 = _broken(t2, *args); l2 = [(l.replace(WJ, ''), w) for l, w in r2[1]]
+            if len(l2) == len(r[1]) and [l for l, _ in l2] != [l for l, _ in r[1]] and not any(_over(w, width_pt) for _, w in l2): return r2[0], l2
+    return r
+
+
+def _broken(t, style, size, width_pt, how, hl, weight, tracking_em, pair_last, max_lines, even):
+    """broken() for the cleaned words t, as they stand."""
+    st = _style(style, weight, tracking_em); kw = dict(weight=weight, tracking_em=tracking_em)
     plain = lambda r: (r[0], [(l.replace(NBSP, ' '), w) for l, w in r[1]])
     if how == 'sentence':
         sb = sentence_break(t, style, size, width_pt, **kw)
-        if sb: return plain(_lay(sb['glued'], st, size, width_pt))
+        # the glue's line feed (a separator dot after the sentence end, P2C-61 (g)) is a forced line end: each part is laid alone, so a line
+        # never holds a line feed (found 9:34 PM MT, Dec 1, 2026: the two parts came back as one line, their widths summed)
+        if sb: return sb['glued'], [(l.replace(NBSP, ' '), w) for r in sb['glued'].split('\n') for l, w in _wrap(r, st, size, width_pt)]
+        bs = by_sentence(t, style, size, width_pt, pair_last=pair_last, max_lines=max_lines, even=even, **kw)
+        if bs: return bs['words'], [(l.replace(NBSP, ' '), w) for l, w in bs['lines']]
+        if bool(_rules().get('sentence_even')) if even is None else even:          # the line rule reaches every text on two lines or more (the lead's mail of 1:16 AM MT, Dec 2, 2026, point 2); it rides with the switch of the even break
+            tr = _turn(t, st, size, width_pt, pair_last)
+            if tr: return plain(tr)
     elif how == 'hl':
         tail = next((h for h in sorted((_clean(str(x)) for x in (hl or [])), key=len, reverse=True) if h and t.endswith(' ' + h)), None)
         if tail:
@@ -380,7 +833,7 @@ def cap_height(style, size):
 def missing(text, style):
     """Characters the style's font does not hold. Chromium would draw them in another face, so the measure of a
     string with such a character is not to be trusted."""
-    _, cmap = _tt(_style(style)['font']); return sorted({c for c in _clean(text) if ord(c) not in cmap})
+    _, cmap = _tt(_style(style)['font']); return sorted({c for c in _clean(text) if ord(c) not in cmap and c != WJ})          # the word joiner draws nothing in any face
 
 
 # ---------------------------------------------------------------------------------------------- --fit-all
@@ -434,7 +887,15 @@ def scales(style, element_scales=None, fixed_size=None):
     return bool(st['scales']) if 'scales' in st else _SCALES_START.get(style, True)
 
 
-PAIR_KEY = 'pair_last_word'      # rules.json: true once the tool breaks a centred paragraph as G2R-13 point 41 asks
+PAIR_KEY = 'pair_last_word'      # rules.json: true: a centred paragraph keeps no last word alone (G2R-13 point 41); "all": every wrapped paragraph, centred or not (P2C-143 (s), item 100)
+
+
+def pairs_last(rule, align='center'):
+    """Whether a text that may wrap keeps no last word alone on its last line, by rules.json "pair_last_word" (rule) and
+    the element's "align" (absent: centred). true: a centred paragraph only (G2R-13 point 41). "all": every wrapped
+    paragraph, centred or not (P2C-143 (s), item 100). false or absent: none. One test for the tool and the lint: both
+    call this, so they turn in one edit of rules.json."""
+    return rule == 'all' or (bool(rule) and align == 'center')
 GROW_KEY = 'text_grow_max'       # rules.json: {shape: [cap in pt at 125%, cap at 150%]}, beside "text_scales" after its first entry
 
 
@@ -628,6 +1089,9 @@ def tab_uses(labels, layouts=None):
             if k in labels and e.get('role') == 'tab' and 'part' in e and 'box' in e and 'size' in e and e.get('style'):
                 room = tab_room(e, shape, RJ)
                 spare = room[0] - width(labels[k], e['style'], room[1], e.get('weight'), e.get('tracking_em'))
+                if room[2] > 1:          # a tab whose box holds two lines or more (the Store's, Dec 1, 2026): the widest line of the words as they break there, where they hold in those lines
+                    lw_ = line_widths(labels[k], e['style'], room[1], room[0], e.get('weight'), e.get('tracking_em'))
+                    if lw_ and len(lw_) <= room[2]: spare = room[0] - max(lw_)
                 found.setdefault(k, {}).setdefault(shape, []).append(dict(room=room, file=f, el=e, shape=shape, spare=spare))
             for v in e.values(): walk(v, f, shape)
         elif isinstance(e, list):
@@ -661,7 +1125,7 @@ def _tab_rows_text(strings, tabs=None):
               'MEASURED by `dk.measure.tab_uses()` at this run: the room is the plate\'s width less the side room at each side '
               '(the element\'s `pad`, never under the shape\'s least side room; correction 13) and less an icon beside the word, at the element\'s size and lines, as the lint judges it. '
               'The shape is the upright phone; where no upright phone layout draws the key, the iPad (the text file\'s rule for a room, its line 12). '
-              'PROPOSAL (text tools builder): of the boxes of that shape the hardest stands, the one with the least width to spare beside the word at the box\'s own size. '
+              'PROPOSAL (text tools builder): of the boxes of that shape the hardest stands, the one with the least width to spare beside the word at the box\'s own size (where the box holds two lines or more and the words hold in them, beside their widest line). '
               'Whether a set has one size, stands at its kind\'s size and fills its rows is the lint\'s to judge (`--fit-layout`), not this list\'s.', '',
               '| key | words | layout | shape | plate pt | side room pt | room | word pt | to spare pt | boxes of that shape | the text file\'s room |', '|---|---|---|---|---|---|---|---|---|---|---|']
         for k, u in tabs.items():
@@ -710,7 +1174,7 @@ def fit_all(out_path=None, quiet=False):
     rows = []; miss_chars = []; wider_names = {}; ruled = []; uses = _layout_uses(); size_diff = []
     pend_ph = {}          # placeholder rows and values a ruling set that the text file does not carry yet (strings.pending())
     for d_ in strings.pending():
-        if d_['what'].startswith('placeholder') and not d_['landed']: pend_ph.setdefault(d_['name'], []).append(d_)
+        if d_['what'] in ('placeholder row', 'placeholder value') and not d_['landed']: pend_ph.setdefault(d_['name'], []).append(d_)
     recs = [(k, strings.get(k)) for k in strings.keys()]
     tabs = tab_uses({k: (strings.longest(k) if r['kind'] == 'text' else r['text']) for k, r in recs if is_tab_key(k) and r.get('text')})      # correction list (f)
     for k, (t, room, why) in _RULED_NEW.items():
@@ -756,7 +1220,11 @@ def fit_all(out_path=None, quiet=False):
         if tu:             # the tab's own element, on its own shape
             el = tu['el']; st = el['style']; src = tu['file']; grows = scales(st, el.get('scales'), el.get('fixed_size'))
         elif k in uses:    # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
-            f, el = max(uses[k], key=lambda fe: width(t, fe[1]['style'], size, fe[1].get('weight'), fe[1].get('tracking_em')))
+            us = uses[k]; own_ = strings.TX6_STYLES.get(k)
+            # the lead, 7:55 PM MT, Dec 1, 2026: where a key stands in boxes of two styles, the box the row's room was read from
+            # governs; strings.TX6_STYLES names its style (`menu.packs.restore_failed`: `text` on the list of packs, `small` in Settings)
+            if own_ and any(fe[1]['style'] == own_ for fe in us): us = [fe for fe in us if fe[1]['style'] == own_]
+            f, el = max(us, key=lambda fe: width(t, fe[1]['style'], size, fe[1].get('weight'), fe[1].get('tracking_em')))
             st = el['style']; src = f; grows = scales(st, el.get('scales'), el.get('fixed_size'))
             for f2, e2 in uses[k]:
                 if e2.get('size') is not None and abs(e2['size'] - size) > 0.01: size_diff.append((k, f2, e2.get('name', ''), e2['size'], size))
@@ -768,6 +1236,7 @@ def fit_all(out_path=None, quiet=False):
             if src is None and not tabkey: st = style_for(t, size, r['text'] if r['kind'] == 'text' else None, key=k); grows = scales(st)
         hud = k.startswith(_HUD) and not re.search(r'[.?]$', r['text'])
         if hud and src is None: grows = False
+        if k in strings.SYSTEM_TEXT: grows = False          # the system draws it: judged at 100% alone (the lead's mail of 9:31 PM MT, Dec 1, 2026)
         other = 'small' if _style(st)['font'] == 'display' else ('button_on_gold' if t.upper() == t else 'item_name')
         d = dict(key=k, line=r['line'], text=t, room=room, style=st, kind=r.get('kind', 'text'), grows=grows, hud=hud, layout=src)
         sz = {s: size_at(st, size, s, element_scales=grows, shape=tu['shape'] if tu else 'upright_phone') for s in SCALES}          # the text file's rooms are the upright phone's
@@ -812,6 +1281,7 @@ def fit_all(out_path=None, quiet=False):
          '- Each placeholder is filled with its longest value (section 2 of that file), or with a wider word where the plan holds one (listed below); a plural is checked in its longest form. Room is width in pt / size in pt / most lines (STATED, section 1 of that file).',
          '- Rulings used (STATED, `dk_decisions/round7/lead/RULINGS-3.md`): T1 (what grows with Text size), F1 and F2 (tab labels), F10 (the first-chest lesson). A tab key\'s room comes from the layout that draws the tab (STATED `dk_decisions/round7/lead/g2/RULINGS-G2.md` line 376 (f)); the table is below. Where the text file does not carry a ruling yet, the ruling is used and the row is listed below.',
          f'- What grows (T1 (1)): reading text in mixed case grows; a capitals label on a button, tab or header, the title, and the HUD\'s numerals and name plate do not. The word on a badge grows (RULINGS-5 L2). In this tool: the style\'s `scales` ({in_file}), or the layout element\'s own `scales`. '
+         + ''.join(f'`{k_}` does not grow: {w_}. ' for k_, w_ in sorted(strings.SYSTEM_TEXT.items())) +
          'PROPOSAL (text tools builder), for keys no layout draws yet: HUD text is every key under `run.hud.` and `run.boss.` that is not a sentence; the sentences there (land rule lines, `run.boss.escaped`) are captions and grow.',
          '- Size at 125% and 150%: the room\'s size times 1.25 and 1.5 for a key that grows; the same size for one that does not. The room\'s width stays.',
          '- How a key is judged (T1 (2): "a row or card grows in height ... a line wraps to a second line"; STATED `compose.py`: a text that grows may take one line more than its `lines`). '
@@ -920,6 +1390,25 @@ def fit_all(out_path=None, quiet=False):
 # ---------------------------------------------------------------------------------------------- --fit-layout
 
 OWN_WORDS = 'own_words'      # P2C-71: the element's mark for a box a ruling sizes to its own words
+LONGEST_KEY = 'longest_key'  # the lead's mail of 12:54 AM MT, Dec 2, 2026: the element names the key whose bound its longest values take
+
+
+def longest_as(key, other, style, size):
+    """The words of `key` with its blanks filled, in order, by the bound of another key (the lead's mail of 12:54 AM MT,
+    Dec 2, 2026; a PROPOSAL of the text tools builder): an element may carry "longest_key": "<key>", and the lint's
+    --longest then fills the element's blanks with that key's bound in the place of its own key's. So one block can
+    be laid for two bounds: `run.chest.gold` (`+{amount}`) holds a chest's gold, four digits by its own bound, and a
+    run's total on the same block names `run.hud.gold`, five digits. The first blank of `key` takes the first value of
+    the other key's bound, and so on; of several cases the widest in this style.
+    -> (the words, None), or (None, why) where the other key has no bound of its own or the counts of blanks differ.
+    An unknown key raises strings.UnknownKey."""
+    try: from dk import strings
+    except ImportError: import strings
+    strings.get(other); kl = strings.key_longest(other); mine = strings.used(key)
+    if not kl: return None, f'"{LONGEST_KEY}": `{other}` has no bound of its own (no `Longest:` in its row of the text file and no row in strings.KEY_LONGEST)'
+    cases = [c for c in kl['cases'] if len(c) == len(mine)]
+    if not cases: return None, f'"{LONGEST_KEY}": `{key}` has {len(mine)} blank{"s" if len(mine) != 1 else ""} and the bound of `{other}` gives {len(kl["cases"][0])}; they are filled in order, so the counts must be the same'
+    return max((strings.longest(key, **dict(zip(mine, c.values()))) for c in cases), key=lambda x: width(x, style, size)), None
 _RULING_NAME = re.compile(r'\b(P2C-\d+(?: \([a-z]\))?|P2-\d+|G2R-\d+[a-z]?|RULINGS-[A-Z0-9]+|LR\d+|correction \d+)')      # how a note names a ruling
 _PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')     # as compose.py: these labels keep 8 pt each side on a plate
 _TAB_INSET = 16      # RULINGS-5 L15 (1): a tab's label stood at least 16 pt from each edge of its plate (re-ruled: see _tab_rule)
@@ -993,10 +1482,10 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     with open(os.path.join(ROOT, 'rules.json'), encoding='utf-8') as f: RJ = json.load(f)
     unit = float((RJ.get('shapes', {}).get(L.get('shape'), {}) or {}).get('scale', 1) or 1)     # the computer draws every size at 1.40 times (LR-K4 (1))
     inset = RJ.get('label_inset_pt', 8); tab_top, tab_floor, tab_inset, tab_src = _tab_rule(RJ, L.get('shape'))
-    pair = bool(RJ.get(PAIR_KEY))
+    pair = RJ.get(PAIR_KEY)
     own = L.get('text_scale')
     scales_ = list(text_scales) if text_scales else ([float(own)] if own else [1, 1.25, 1.5])
-    texts = []; misses = []; warns = []; tabs = []; marked = []
+    texts = []; misses = []; warns = []; tabs = []; marked = []; kept = []
     def walk(el, trail):
         if not isinstance(el, dict): return
         nm = el.get('name') or el.get('text_key') or el.get('name_id') or el.get('role') or '?'
@@ -1019,12 +1508,17 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         grows = scales(st, el.get('scales'), el.get('fixed_size')); size = size_at(st, el['size'], s, element_scales=grows, shape=L.get('shape'))     # G2R-13 point 11
         kw = dict(weight=el.get('weight'), tracking_em=el.get('tracking_em')); lh = size * el.get('line_height', 1.2)
         nl = el.get('lines', 1); allowed = nl + (1 if (s > 1 and grows) else 0); wraps = nl > 1 or (s > 1 and grows)
-        if wraps and el.get('break') in ('sentence', 'hl', 'dot'):          # P2-57, P2C-31: the element's "break" key, judged by the same function the tool calls
-            lw = [w_ for _l, w_ in broken(words, st, size, rw, el['break'], hl=hl if hl is not None else el.get('hl'), pair_last=pair and el.get('align', 'center') == 'center', **kw)[1]]
+        how_ = el.get('break') or ('sentence' if RJ.get('sentence_first') else None)          # the lead's mail of 9:43 PM MT, Dec 1, 2026: the sentence-end break for every text, by the switch of rules.json (the tool reads the same key)
+        if wraps and how_ in ('sentence', 'hl', 'dot'):          # P2-57, P2C-31: the element's "break" key, judged by the same function the tool calls
+            ll = broken(words, st, size, rw, how_, max_lines=line_cap(nl, el.get('break'), RJ, room_h=rh, line_h=lh), even=bool(RJ.get('sentence_even')), hl=hl if hl is not None else el.get('hl'), pair_last=pairs_last(pair, el.get('align', 'center')), **kw)[1]
+            lw = [w_ for _l, w_ in ll]; ls_ = [l_ for l_, _w in ll]
+            # the lead's mail of 1:16 AM MT, Dec 2, 2026, point 2 (f): where no way holds the breaker's lines stand; no MISS, no LOOK, one count in the run's last lines
+            lit_ = [l_ for l_, e_ in zip(ls_, little_ends(ls_, words)) if e_]; nam_ = [a_ for a_, x_ in zip(ls_, name_ends(ls_)) if x_]
+            if what == 'drawn' and (lit_ or nam_): kept.append(dict(file=path, element=who, at=s, words=words, lines=ls_, little=len(lit_), names=len(nam_), how=how_))
             used = len(lw); wide = max(lw) if lw else 0; over_y = used * lh - min(rh, allowed * lh) - 0.5
         elif wraps:
-            # G2R-13 point 41: a centred paragraph keeps no last word alone (in force when rules.json says "pair_last_word": true, as the tool then draws it)
-            lw = line_widths(words, st, size, rw, pair_last=pair and el.get('align', 'center') == 'center', **kw); used = len(lw); wide = max(lw) if lw else 0
+            # G2R-13 point 41: a centred paragraph keeps no last word alone (rules.json "pair_last_word": true); every wrapped paragraph where it says "all" (P2C-143 (s)): pairs_last, as the tool then draws it
+            lw = line_widths(words, st, size, rw, pair_last=pairs_last(pair, el.get('align', 'center')), **kw); used = len(lw); wide = max(lw) if lw else 0
             over_y = used * lh - min(rh, allowed * lh) - 0.5
         else:
             used = 1; wide = width(words, st, size, **kw); over_y = lh - rh - 0.5
@@ -1050,13 +1544,24 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
                 for old_, new_ in strings.old_names(key, el.get('vars') or {}):
                     if (key, old_, new_) not in notes: notes.append((key, old_, new_))
                 if strings.used(key): long_words = widest_fill(key, el['style'], el['size'])[0]
+                if el.get(LONGEST_KEY) is not None:          # the lead's mail of 12:54 AM MT, Dec 2, 2026: the longest values are another key's bound
+                    lw_, why_ = longest_as(key, str(el[LONGEST_KEY]), el['style'], el['size'])
+                    if why_: misses.append(dict(file=path, element=who, at=None, what='rule', words=words, why=why_))
+                    else: long_words = lw_
                 if strings.get(key).get('kind') == 'rank_card': long_words = None
             elif 'name_id' in el: words = strings.names.name(el['name_id'])
             else: words = str(el['text'])
+            if not key and el.get(LONGEST_KEY) is not None: misses.append(dict(file=path, element=who, at=None, what='rule', words=words, why=f'"{LONGEST_KEY}" stands on an element with a "text_key" only: it fills that key\'s blanks'))
         except strings.UnknownKey as e: misses.append(dict(file=path, element=who, at=None, what='drawn', words=str(el.get('text', '')), why=f'unknown key or id: {e}')); continue
         except strings.Unfilled as e:
             words = str(el['text']) if 'text' in el else strings.longest(key)
             warns.append(dict(file=path, element=who, at=None, what='drawn', words=words, why=f'a blank is left unfilled ({e}); measured with "{words}"'))
+        ck = (el.get('vars') or {}).get('clock') if key else None          # P2C-106 (a): the clock has one form on every screen
+        if ck is not None and not strings.clock_ok(ck):
+            digits = any(ch.isdigit() for ch in str(ck))          # P2C-111 (e): a clock filled with no digit is a miss too (a fixture gives the time)
+            misses.append(dict(file=path, element=who, at=None, what='rule', words=words, why=(
+                f'P2C-106 (a): the clock is written with two digits of minutes, a colon and two of seconds (`03:30`); `{key}` is filled with clock="{ck}"' if digits else
+                f'P2C-106 (a), P2C-111 (e): the clock is written with two digits of minutes, a colon and two of seconds (`03:30`); `{key}` is filled with clock="{ck}", which holds no time (the fixture gives one)')))
         if el.get(OWN_WORDS, False) is not False:          # P2C-71; false is the same as not written (as compose.py reads it)
             if el[OWN_WORDS] is not True: misses.append(dict(file=path, element=who, at=None, what='rule', words=words, why=f'P2C-71: "{OWN_WORDS}" is true or false; this one is {el[OWN_WORDS]!r}'))
             else:
@@ -1095,12 +1600,15 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
             rws = [sorted(r, key=lambda e: e['box'][0]) for _, r in sorted(rws.items())]
             wd = [[(_tab_words(e, strings), e) for e in r] for r in rws]
             if all(w for r in wd for w, _ in r):
-                need = [[width(w, e['style'], tab_top, e.get('weight'), e.get('tracking_em')) + 2 * tab_inset for w, e in r] for r in wd]
+                def beside(e):          # the room beside a tab's word: the rule's least or the tab's own "pad" where that is more (the rivets' reach, P2C-135 (a); the lead's mail of 12:54 AM MT, Dec 2, 2026; asked by the layout library builder, item F of its OPEN-23.md)
+                    p = e.get('pad', 0); a, b = (p, p) if isinstance(p, (int, float)) else p
+                    return max(a, tab_inset) + max(b, tab_inset)
+                need = [[width(w, e['style'], tab_top, e.get('weight'), e.get('tracking_em')) + beside(e) for w, e in r] for r in wd]
                 grid = len(rws) > 1 and len({len(r) for r in rws}) == 1 and all(abs(a['box'][0] - b['box'][0]) <= 0.5 for r in rws[1:] for a, b in zip(rws[0], r))
                 if grid: need = [[max(col) for col in zip(*need)]] * len(rws)        # the columns line up: each as wide as its widest word asks
                 room = [sum(e['box'][2] for e in r) for r in rws]
                 if all(sum(n) <= rm + tol for n, rm in zip(need, room)):
-                    look(f'{R13}: this set is at {said}, under the kind\'s {tab_top:g} {u}; yet in the rows it has every label holds on one line at {tab_top:g} {u} with {tab_inset:g} {u} beside it (step (b)). '
+                    look(f'{R13}: this set is at {said}, under the kind\'s {tab_top:g} {u}; yet in the rows it has every label holds on one line at {tab_top:g} {u} with its side room beside it ({tab_inset:g} {u}, or the tab\'s own "pad" where that is more) (step (b)). '
                          'A set goes under the kind\'s size only when the most rows its view allows do not hold it')
     if not quiet:
         pc = lambda s: f'{s * 100:g}%'
@@ -1115,7 +1623,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
                 bx = f' box {[round(v, 2) for v in m["box"]]}, {m["style"]} {m["size"]:g}' + (' (grows)' if m['grows'] else ' (does not grow)') + ':' if 'box' in m else ':'
                 wd = f' "{m["words"]}"' if m.get('words') or 'box' in m else ''
                 print(f'  {tag}{at}{lv}: {m["element"]}:{wd}{bx} {m["why"]}')
-    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_, notes=notes, own_words=marked)
+    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_, notes=notes, own_words=marked, kept=kept)
 
 
 # ---------------------------------------------------------------------------------------------- --card-bodies
@@ -1199,7 +1707,7 @@ def card_bodies(out_path=None, quiet=False):
          '## How to read it', '',
          '- MEASURED by `dk/measure.py` in the real typeface (proof: `dk/tests/MEASURE-PROOF.md`). Words: `game-plan/GAME-PLAN-text.md`, each blank at its widest value. Room: width / size / most lines, as the text file gives it (STATED there).',
          '- Each cell is the tallest key of that kind: lines, then height in pt = lines x size x Text size x 1.2 (line height 1.2 is the tool\'s default, STATED `SCHEMA.md`). Card text is reading text, so it grows (RULINGS-3 T1 (1)).',
-         f'- Two styles are given. `ink_text` ({face_of("ink_text")}) is the style the level-up pilot layout draws card words in (STATED `layouts/levelup_upright_phone.json`); `small` ({face_of("small")}) is plain small text. The faces are read from `styles.json` at this run. The layout\'s style decides; use the row of the style you draw in. A name and a number (the mutation stage name, the chest\'s gold) are given in `item_name` ({face_of("item_name")}) and in `ink_text`.',
+         f'- Two styles are given. `ink_text` ({face_of("ink_text")}) is the style the level-up pilot layout draws card words in (STATED `proof/hand_layouts/levelup_upright_phone.json`); `small` ({face_of("small")}) is plain small text. The faces are read from `styles.json` at this run. The layout\'s style decides; use the row of the style you draw in. A name and a number (the mutation stage name, the chest\'s gold) are given in `item_name` ({face_of("item_name")}) and in `ink_text`.',
          '- "over" counts the keys of that kind that need more lines than the room has at that size. At 125% and 150% one line more is allowed where the card has the height (T1 (2)); the card must grow to the height given here. '
          '"too wide" counts keys where one word or one tag alone is wider than the room.',
          '- Ruling 2 of the lead (2:23 AM MT, Nov 30, 2026): widen before wrapping where the card has room. The last column of the second table gives the width a one-line kind needs to stay on one line at 150%.',
@@ -1249,13 +1757,17 @@ def main(argv):
             if a == '--text-scale': ts = [float(next(it))]
             elif not a.startswith('--'): rest.append(a)
         if not rest: print('give one layout file or more: python3 -m dk.measure --fit-layout layouts/x_upright_phone.json'); return 2
-        bad = 0; marked = []
+        bad = 0; marked = []; kept = []
         for p in rest:
-            try: r = fit_layout(p, ts, '--longest' in argv); bad += len(r['misses']); marked += r['own_words']
+            try: r = fit_layout(p, ts, '--longest' in argv); bad += len(r['misses']); marked += r['own_words']; kept += r['kept']
             except (OSError, ValueError) as e: print(f'{p}: could not be read: {e}'); bad += 1
         if marked:          # P2C-71: the run's report lists every marked box by layout and name, with their count
             print(f'Boxes marked "{OWN_WORDS}" (P2C-71: sized to their own words by a ruling; the longest values are not put into them): {len(marked)} in {len({d["file"] for d in marked})} layout{"s" if len({d["file"] for d in marked}) != 1 else ""}')
             for d in marked: print(f'  OWN: {d["file"]}: {d["element"]}: "{d["words"]}"' + (f' ({d["ruling"]})' if d['ruling'] else ' (no ruling named in its note: a MISS above)'))
+        if kept:          # the lead's mail of 1:16 AM MT, Dec 2, 2026, point 2 (f): a count, not a MISS and not a LOOK
+            lit_ = [d for d in kept if d['little']]; nam_ = [d for d in kept if d['names']]; nf = lambda ds: len({d['file'] for d in ds})
+            print(f'The line rule: {len(lit_)} text{"s" if len(lit_) != 1 else ""} in {nf(lit_)} layout{"s" if nf(lit_) != 1 else ""} keep a line that ends on a little word, '
+                  f'and {len(nam_)} in {nf(nam_)} a line that ends inside a name (two words with capitals, or a name of the catalogue), as drawn at the sizes read. The breaker\'s lines stand there: no way holds on the same count of lines, the words are all in capitals, or the text is laid by its own "break"')
         return 1 if bad else 0
     if len(argv) >= 3:
         t, st, size = argv[0], argv[1], float(argv[2]); print(f'{width(t, st, size):.2f} pt wide, capitals {cap_height(st, size):.2f} pt')

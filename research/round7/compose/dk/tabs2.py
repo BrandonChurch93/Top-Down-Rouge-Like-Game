@@ -45,7 +45,10 @@ The rule is correction 13 of the second list (10:36 PM MT, Nov 30, 2026), which 
        two: LR244 (3); five are three over two).
    R3. (c) is (b) at the floor, word for word: equal widths are not tried again at the floor (EQUAL_AT_FLOOR).
    R4. In a grid (rows of the same count) (b) and (c) hold only with the columns lined up; rows of unlike
-       counts (three over two) are laid each by its own words. At (a) each row has its own equal width.
+       counts (three over two) are laid each for itself: within one row the tabs are equal wherever every label
+       of that row holds the equal width, and by the row's own words only where one does not (ruled, P2C-188 (a),
+       Dec 1: the Outfitter's `CARD FRAMES` and `HORSE CLOTH` are 176.5 and 176.5 pt, not 177.5 and 175.5).
+       At (a) each row has its own equal width.
    R5. layout='rail': one tab under the other, each as wide as the rail, one size: the kind's where every label
        holds on one line with S.pad_s at each side, else the floor, else (d). rows= is not read.
    R6. Between the kind's size and the floor nothing is tried: correction 13 names the two sizes only
@@ -87,6 +90,29 @@ def tab_sizes(S):
         if out[-1] > floor + TOL: out.append(floor)         # the floor is always the last size
         return out
     return [top, floor] if floor < top - TOL else [top]
+
+
+def tab_inset(S):
+    """The room at each side of a tab's label. S.pad_s (G2R-13 point 17), or as far as the tab plates' rivets reach in
+    at S.tab_h where that is more (P2C-135 (a): the selected tab keeps its rivets, the word is laid rivet to rivet and
+    steps down the ladder before it may touch one). Both states are read: selecting a tab never changes a width.
+    Read from the rows `tab.selected` and `tab.unselected` of parts/parts.json (`clear_from`), so a first kit's tab
+    with no rivets in the word's rows gives S.pad_s as before."""
+    from . import widgets
+    ends = [c for pid in ('tab.selected', 'tab.unselected') for c in widgets.plate_ends(pid, S.tab_h)]
+    return max(S.pad_s, _up05(max(ends) + 1 / S.k - 1e-6))
+
+
+def tab_reach(S):
+    """The least room beside a tab's label where the tabs stand at equal widths (step (a), and a row laid equal for
+    itself): S.pad_s, or the tab plates' rivets' reach at S.tab_h and one screen pixel where that is more. It is
+    tab_inset() before that is taken up to the next half point: an equal width is given by the row, not built from
+    the word, so nothing has to land on the grid, and the half point tab_inset() adds kept a label that stands clear
+    of the rivets from equal widths (stamp 24 item 14: Pause's BUILD and STATS in 193 pt, 92.5 each, 17.7 beside
+    BUILD where the rivets reach 17.3 and tab_inset() asked 18)."""
+    from . import widgets
+    ends = [c for pid in ('tab.selected', 'tab.unselected') for c in widgets.plate_ends(pid, S.tab_h)]
+    return max(S.pad_s, max(ends) + 1 / S.k)
 
 
 def _unit(S): return 'px' if S.name == 'computer' else 'pt'
@@ -131,7 +157,7 @@ def _drawn(text, size, inner, lines):
 def _least(S, need):
     """The least width of a tab whose label needs that much: the label and S.pad_s at each side, on the half
     point grid, never under S.tab_min_w."""
-    return max(S.tab_min_w, _up05(need + 2 * S.pad_s))
+    return max(S.tab_min_w, _up05(need + 2 * tab_inset(S)))
 
 
 def _fill(S, needs, room):
@@ -140,7 +166,7 @@ def _fill(S, needs, room):
     low = [_least(S, nd) for nd in needs]
     if sum(low) > room + TOL: return None
     f = lambda p: sum(max(S.tab_min_w, nd + 2 * p) for nd in needs)
-    lo, hi = S.pad_s, max(S.pad_s, room)
+    lo, hi = tab_inset(S), max(tab_inset(S), room)
     for _ in range(50):
         mid = (lo + hi) / 2
         if f(mid) > room: hi = mid
@@ -177,23 +203,28 @@ def _rows(per):
 
 
 def _lay_equal(S, W, texts, rows, size, lines):
-    """(a): equal widths in every row, every label holding with S.pad_s at each side. -> widths by row, or None."""
+    """(a): equal widths in every row, every label holding with tab_reach(S) at each side. -> widths by row, or None."""
     out = []
     for row in rows:
         ws = _equal(S, W, len(row))
-        if not ws or any(cw + TOL < _need(texts[i], size, lines) + 2 * S.pad_s for i, cw in zip(row, ws)): return None
+        if not ws or any(cw + TOL < _need(texts[i], size, lines) + 2 * tab_reach(S) for i, cw in zip(row, ws)): return None
         out.append(ws)
     return out
 
 
 def _lay_words(S, W, texts, rows, size, lines):
     """(b), (c): widths as the words ask. A grid of rows (the same count in each): the columns line up, each as
-    wide as its widest word asks. Rows of unlike counts: each row by its own words. -> (widths by row, grid?) or None."""
+    wide as its widest word asks. Rows of unlike counts: each row for itself, its tabs equal where every label of
+    that row holds the equal width, else by its own words (P2C-188 (a)). -> (widths by row, grid?) or None."""
     need = lambda i: _need(texts[i], size, lines)
     if len(rows) > 1 and len({len(r) for r in rows}) == 1:
         cols = _fill(S, [max(need(r[j]) for r in rows) for j in range(len(rows[0]))], W - S.gap * (len(rows[0]) - 1))
         return ([cols] * len(rows), True) if cols else None
-    out = [_fill(S, [need(i) for i in row], W - S.gap * (len(row) - 1)) for row in rows]
+    out = []
+    for row in rows:                # P2C-188 (a): a row of another count is laid for itself and, inside itself, by the same rule
+        eq = _equal(S, W, len(row))
+        if eq and all(cw + TOL >= need(i) + 2 * tab_reach(S) for i, cw in zip(row, eq)): out.append(eq)      # every label of the row holds the equal width
+        else: out.append(_fill(S, [need(i) for i in row], W - S.gap * (len(row) - 1)))
     return None if None in out else (out, False)
 
 
@@ -219,7 +250,7 @@ def _most(n, rows):
 def _plan(S, width, texts, layout, rows=None):
     sizes = tab_sizes(S); asked = rows
     key = (S.name, r05(width), tuple(texts), layout, rows, ROWS_DEFAULT, EQUAL_AT_FLOOR, STEPS_BETWEEN,
-           tuple(sizes), S.tab_h, S.tab_min_w, S.pad_s, S.gap)
+           tuple(sizes), S.tab_h, S.tab_min_w, S.pad_s, tab_inset(S), tab_reach(S), S.gap)
     if key in _P: return _P[key]
     if layout not in ('auto', 'rail'):
         raise LayoutError(f'tab layout is "auto" or "rail", not {layout!r}: the widget picks rows and widths ({RULED}), not the module')
@@ -230,13 +261,13 @@ def _plan(S, width, texts, layout, rows=None):
     if layout == 'rail':
         if W < S.tab_min_w - TOL:
             raise LayoutError(f'a rail of {W:g} {u} is under the least width of a tab, {S.tab_min_w:g}: give the rail more width')
-        inner = W - 2 * S.pad_s; rws = [[i] for i in range(n)]; widths = [[W]] * n
+        inner = W - 2 * tab_inset(S); rws = [[i] for i in range(n)]; widths = [[W]] * n
         if all(_w1(t, top) <= inner + TOL for t in texts): got = (rws, top, 'rail', 'a', widths)
         elif any(all(_w1(t, z) <= inner + TOL for t in texts) for z in sizes[1:]):
             got = (rws, next(z for z in sizes[1:] if all(_w1(t, z) <= inner + TOL for t in texts)), 'rail', 'c', widths)
         elif two and all(_fits(t, floor, inner, 2) for t in texts): got = (rws, floor, 'rail', 'd', widths)
         else:
-            raise LayoutError(f'a rail of {W:g} {u} does not hold its labels at {floor:g} {u} with {S.pad_s:g} at each side, '
+            raise LayoutError(f'a rail of {W:g} {u} does not hold its labels at {floor:g} {u} with {tab_inset(S):g} at each side, '
                               f'on one line or on two ({RULED}; LR244 (2)): give the rail more width, and report the labels to the lead')
     else:
         pers = [_split(n, k) for k in range(1, most + 1)]
@@ -250,7 +281,7 @@ def _plan(S, width, texts, layout, rows=None):
             said = 'one row' if most == 1 else f'{most} rows or fewer'
             raise LayoutError(f'{n} tabs cannot be laid in {W:g} {u} in {said}'
                               + (' (no rows= was named, so the set has one row: point 18; name the most rows the view allows with rows= in tabs_h() and tabs())' if rows is None else ' (rows= names the most)')
-                              + f': a label does not hold at {floor:g} {u} with {S.pad_s:g} at each side, on one line or on two '
+                              + f': a label does not hold at {floor:g} {u} with {tab_inset(S):g} at each side, on one line or on two '
                               f'({RULED}; LR244 (2)): allow the tabs one row more or give them a wider box, and report the labels to the lead')
     rows, size, mode, step, widths = got; lines = 2 if step == 'd' else 1
     cells = []; y = 0.0
@@ -258,7 +289,10 @@ def _plan(S, width, texts, layout, rows=None):
         x = 0.0
         for cw in ws: cells.append(Box(x, y, cw, S.tab_h)); x += cw + S.gap
         y += S.tab_h + S.gap
-    side = [(c.w - _drawn(t, size, c.w - 2 * S.pad_s, lines)) / 2 for c, t in zip(cells, texts)]
+    # the room the element keeps beside its label: tab_inset(S); in a tab of an equal width that holds its label
+    # with tab_reach(S) only, that (the label is centred, so it stands clear of both rivets by the same)
+    pads = [tab_inset(S) if c.w + TOL >= _need(t, size, lines) + 2 * tab_inset(S) else tab_reach(S) for c, t in zip(cells, texts)]
+    side = [(c.w - _drawn(t, size, c.w - 2 * pd, lines)) / 2 for c, t, pd in zip(cells, texts, pads)]
     # ---- the sentence for the measures file
     per = [len(r) for r in rows]
     if mode == 'rail': said = f'a rail of {n} tabs one under the other, {W:g} wide'
@@ -266,13 +300,14 @@ def _plan(S, width, texts, layout, rows=None):
     else: said = (f'{len(rows)} rows of ' + (str(per[0]) if len(set(per)) == 1 else ' and '.join(str(k) for k in per) if len(per) == 2
                   else ', '.join(str(k) for k in per)) + ' tabs, each row filling the width')
     if mode == 'equal': said += ', equal widths (' + ', '.join(sorted({f'{c.w:g}' for c in cells}, key=float)) + ')'
+    elif mode == 'words' and len(set(per)) > 1: said += ', each row for itself: equal widths where every label of the row holds them, else each tab as wide as its word asks (P2C-188 (a))'
     elif mode == 'words': said += ', each tab as wide as its word asks (the same room beside each label)'
     elif mode == 'columns': said += ', the columns lined up, each as wide as its widest word asks'
     said = (f'step ({step}): {said}; every label {size:g} {u} on ' + ('one line' if lines == 1 else 'up to two lines (LR244 (2))')
             + f'; {min(side):.1f} {u} or more beside every label'
             + ('' if mode == 'rail' else f'; rows allowed: {most}' + (' (the writer named none)' if asked is None and n > 1 else '')))
     p = SimpleNamespace(cells=cells, size=size, sizes=[size] * n, rows=rows, mode=mode, step=step, lines=lines, most=most,
-                        sides=side, side=min(side), said=said, width=W, ladder=sizes)
+                        sides=side, side=min(side), pads=pads, said=said, width=W, ladder=sizes)
     _P[key] = p
     return p
 
@@ -339,11 +374,11 @@ def tabs(S, box, items, selected=0, *, layout='auto', focus=None, locked=(), new
         e = el(c, f'tab {w.text}', role='tab', part=sel_part if sel else 'tab',
                state=widgets._states(sel_state if sel else 'unselected', 'locked' if i in locked else None),
                focus=(focus == i), style='tab_selected' if sel else 'tab_unselected', lines=2 if p.lines == 2 else None,
-               pad=S.pad_s, size=p.size, scales=False)
+               pad=p.pads[i], size=p.size, scales=False)
         w.put(e); kids.append(e)
     kids[0]['note'] = f'tabs laid by {RULED}: {p.said}'
     marks = [widgets.badge(S, Box(cells[i].x, cells[i].y - _rise(S, new), cells[i].w - S.pad_s / 2, widgets.badge_h(S)), K('menu.main.new'),
-                           gold=True, align='right', name=f'tab {items[i].text} NEW') for i in new]
+                           gold=True, align='right', valign='bottom', name=f'tab {items[i].text} NEW') for i in new]      # bottom: a tag at a lesser Text size keeps its lap on the plate (P2C-147 (m))
     g = group(union(cells + [m.b for m in marks]), kids + marks, name)
     g.cells = cells; g.step = p.step; g.mode = p.mode; g.size = p.size; g.lines = p.lines; g.plan = p
     return g

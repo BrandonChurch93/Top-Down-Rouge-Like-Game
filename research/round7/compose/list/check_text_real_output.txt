@@ -1,15 +1,11 @@
-Placeholders declared: 48
-Keys with text: 708; rank card keys: 72; total keys: 780
-Tightest five strings (lines used / lines allowed, then widest line / room width): run.hud.land_rule_la7 2/2, 360.7/361 pt; run.chest.choice_closes 2/2, 299.6/300 pt; card.mutation.mutation_fire_scorched_earth.line 2/2, 249.6/250 pt; card.mutation.mutation_frost_winter_crown.line 2/2, 249.1/250 pt; run.teach.first_chest 2/2, 359.1/361 pt
+Placeholders declared: 50
+Keys with text: 710; rank card keys: 72; total keys: 782
+Tightest five strings (lines used / lines allowed, then widest line / room width): card.mutation.mutation_fire_scorched_earth.line 2/2, 249.9/250 pt; run.chest.choice_keeps_fusion 2/2, 299.8/300 pt; run.card.banish_new 2/2, 312.4/313 pt; run.chest.choice_closes 2/2, 298.5/300 pt; run.hud.land_rule_la8 2/2, 358.2/361 pt
+Rows of keys a ruling retired, still in the file (fit checked; they leave with the deletes of sections C and C2 of list/text_file_edits_g2.md): line 405 menu.land.event_found (RULINGS-G2 P2C-106 (b), no key takes its place); line 606 menu.settings.key_bindings.prompt (RULINGS-7 TX4, use menu.remap.capture); line 607 menu.settings.key_bindings.reset (RULINGS-7 TX4, use menu.remap.reset)
 Weapon settings in the weapons file closing table: 312
 Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
 Existing Bestiary entries checked: 104 (104 expected), longest 7 lines of 8
 Lore keys: 72; catalogue lore IDs: 72
 Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
 
-ERRORS: 5
-- placeholder {class}: the table gives `Hit and Run`, which is not one of the plan's words for it; the widest of them is `CRUSHING` (keys menu.codex.health, menu.codex.damage, menu.codex.speed)
-- placeholder {element}: the table gives `Blight`; `Storm` is wider in the real typeface (keys menu.stable.line_stage)
-- placeholder {item}: the table gives `Horn of the Long Winter`; `BLACK AND WHITE DYE, QUARTERED` is wider in the real typeface (keys menu.upgrades.buy_title)
-- placeholder {item}: the table gives `Horn of the Long Winter`; `Black and white dye, quartered` is wider in the real typeface (keys menu.store.item_name)
-- placeholder {look}: the table gives `Crown of Swords Horse Cloth`, which is not one of the plan's words for it; the widest of them is `Black and white dye, quartered` (keys run.result.look_won, menu.achievements.reward)
+ERRORS: none

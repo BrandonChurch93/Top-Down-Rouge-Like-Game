@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compose a game screen by code from painted blank kit parts, a real typeface and painted art, then check it.
 
-  python3 compose.py layouts/pause_upright_phone.json [more ...] [--out out] [--repo ROOT] [--format webp|jpg|png]
+  python3 compose.py proof/hand_layouts/pause_upright_phone.json [more ...] [--out out] [--repo ROOT] [--format webp|jpg|png]
                      [--text-scale 1.25] [--touch] [--keep-metal] [--keep-html]
 
 Input   one layout file per screen and shape (SCHEMA.md), parts/parts.json + the part pictures, styles.json
@@ -22,18 +22,64 @@ ROLES = ('primary', 'secondary', 'small', 'tab', 'row', 'chip', 'pause', 'iconbo
 CONTROL_ROLES = tuple(r for r in ROLES if r != 'read')
 LABEL_ROLES = ('primary', 'secondary', 'tab', 'small')
 BUTTON_ROLES = ('primary', 'secondary', 'small')      # G2R-5: the controls whose content must stand between the art of their plate's ends
+ROW_KINDS = ('one_line',)      # RULINGS-G2 P2C-121 (k): the kinds of a row. one_line: on the computer a row whose words stand on one line has its own floor
 PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')
 SHAPES = ('rect', 'ellipse', 'ring', 'line')
-TOP_KEYS = {'screen', 'screen_id', 'shape', 'ref', 'proposals', 'elements', 'text_scale', 'state', 'notes', 'source'}
+TOP_KEYS = {'screen', 'screen_id', 'shape', 'ref', 'proposals', 'elements', 'text_scale', 'state', 'notes', 'source', 'over_field'}
+# P2C-141 (e), P2C-151 (c): where a piece shown over the live field hangs in a real window: nine anchors and two spans
+PINS = ('top_left', 'top', 'top_right', 'left', 'centre', 'right', 'bottom_left', 'bottom', 'bottom_right', 'span_top', 'span_bottom')
+# P2C-161 (c), P2C-170 (b) (2): the page frame. "page_frame": true on its top-level element; on each of its direct children where that window stands.
+FRAME_CORNERS = ('top_left', 'top_right', 'bottom_left', 'bottom_right'); FRAME_RAILS = ('top', 'bottom', 'left', 'right')
+# P2C-170 (a) and P2C-175 (c), amending P2C-147 (i): an icon whose ink is given one colour by code is the piece itself. It is a STAND-IN only where another piece is owed in its
+# place: on the screens named here (the layout's "screen_id": the Upgrades, and its two confirm panels, which show the same rows behind them). rules.json "ink_stand_in" may give another table.
+INK_STAND_IN = {'icon.reroll.light': {'screens': ['upgrades', 'buy_confirm', 'refund_confirm'], 'until': "the Upgrades' two rows wear icon.single.card_pair and icon.single.chest (P2C-175 (c))"}}
 EL_KEYS = {'box', 'name', 'role', 'bleed', 'opacity', 'rotate', 'flip', 'effect', 'source', 'children',
            'fill', 'shape', 'radius', 'cut', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
            'picture', 'crop', 'fit', 'anchor', 'darken',
            'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'well', 'seat', 'padlock', 'kind', 'layer',
            'icon', 'icon_h', 'icon_side', 'icon_color', 'icon_filter', 'as_label', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines', 'break',
            'line_height', 'pad', 'gap', 'weight', 'color', 'tracking_em', 'hl', 'hl_color', 'fixed_size', 'scales',
-           'clip', 'content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar',
-           'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note', 'own_words'}
+           'clip', 'content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar', 'fade',
+           'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note', 'own_words', 'pin', 'page_frame', 'longest_key', 'at_edge'}
 LANCZOS = Image.LANCZOS
+
+
+# The window rule (P2C-141 (b) to (d), P2C-151): each family's own margins (top, bottom, left, right, in pt at the reference), the system insets of its reference
+# window (STATED window_mock_maker/touch_p2c141.py REF, as the mock maker took them: the phones as the researcher's list gives the iPhone 16; the iPad's 32 and 20
+# taken by the mock maker, the list states none for 1024 by 768), the 1 pt more on the upright phone's top inset ((c)), the most on a touch family ((c)) and where
+# the iPad family is on offer from ((d)). rules.json "window_rule" may give other numbers.
+WINDOW_RULE = {'own_margin': {'upright_phone': [16, 16, 16, 16], 'sideways_phone': [12, 24, 16, 16], 'ipad': [32, 25, 10, 10]},
+               'reference_insets': {'upright_phone': [59, 34, 0, 0], 'sideways_phone': [0, 20, 59, 59], 'ipad': [32, 20, 0, 0], 'computer': [0, 0, 0, 0]},
+               'top_inset_more': {'upright_phone': 1}, 's_max_touch': 2.0, 'ipad_from': 0.75}
+
+
+def window_place(R, fam, Wr, Hr, ins):
+    """P2C-141 (c) and (e): the scale s, the real safe box and the block (the design box times s, centred in the real safe box) of the family `fam` on a
+    window of Wr by Hr real pt whose system insets are ins = (top, bottom, left, right). Returns dict(s, safe [x0, y0, x1, y1], block [x, y, w, h])."""
+    wr = dict(WINDOW_RULE, **{k_: v_ for k_, v_ in (R.get('window_rule') or {}).items() if not k_.startswith('_')}); sh = R['shapes'][fam]; Wd, Hd = sh['pt']; x0, y0, x1, y1 = sh['design_box']; Bw, Bh = x1 - x0, y1 - y0
+    if fam == 'computer' or fam not in wr['own_margin']:
+        s = min(Wr / Wd, Hr / Hd); safe = [0.0, 0.0, float(Wr), float(Hr)]
+    else:
+        mt, mb, ml, mr = wr['own_margin'][fam]; t, b, l, r = ins; t = t + wr['top_inset_more'].get(fam, 0)
+        def axis(L_, B_, a_, b_, p_, q_): return min(L_ / (a_ + b_ + B_), (L_ - p_ - q_) / B_, (L_ - p_) / (b_ + B_), (L_ - q_) / (a_ + B_))
+        s = min(axis(Wr, Bw, ml, mr, l, r), axis(Hr, Bh, mt, mb, t, b), wr['s_max_touch'])
+        safe = [max(l, ml * s), max(t, mt * s), Wr - max(r, mr * s), Hr - max(b, mb * s)]
+    block = [safe[0] + (safe[2] - safe[0] - Bw * s) / 2, safe[1] + (safe[3] - safe[1] - Bh * s) / 2, Bw * s, Bh * s]
+    return dict(s=s, safe=safe, block=block)
+
+
+def window_family(R, Wr, Hr, ins, touch=True):
+    """P2C-141 (d): the family a window gets. No touch: the computer. Touch: s for the three touch families; the iPad family on offer from 0.75; the largest
+    block wins; on an exact tie iPad, then upright, then sideways. Returns (family, {family: dict(s, block area, share of the window, on offer)})."""
+    if not touch: return 'computer', {}
+    wr = dict(WINDOW_RULE, **{k_: v_ for k_, v_ in (R.get('window_rule') or {}).items() if not k_.startswith('_')}); tab = {}
+    for fam in ('ipad', 'upright_phone', 'sideways_phone'):
+        p = window_place(R, fam, Wr, Hr, ins); a = p['block'][2] * p['block'][3]
+        tab[fam] = dict(s=round(p['s'], 4), block_area=round(a, 1), share=round(a / (Wr * Hr), 4), share_less_insets=round(a / ((Wr - ins[2] - ins[3]) * (Hr - ins[0] - ins[1])), 4), on_offer=(fam != 'ipad' or p['s'] >= wr['ipad_from'] - 1e-9))
+    best = None
+    for fam in ('ipad', 'upright_phone', 'sideways_phone'):
+        if tab[fam]['on_offer'] and (best is None or tab[fam]['block_area'] > tab[best]['block_area'] + 1e-6): best = fam
+    return best, tab
 
 
 class LayoutError(Exception):
@@ -54,6 +100,9 @@ def g(v): return f'{v:g}' if isinstance(v, (int, float)) else str(v)
 STATUS = ('passed', 'fault', 'not judged', 'placeholder')      # KIT-RULINGS-2 KP42: where a kit part stands
 # KIT-RULINGS-2 KG7, all PROPOSAL until the emblem's icon exists and is looked at; styles.json "emblem" overrides any of them
 DROP_SHADOW = re.compile(r'drop-shadow\((?:[^()]|\([^()]*\))*\)')
+PLATE_JOIN_SHOWS = 8.0      # P2C-147 (a): the two halves of a plate asked shorter than its caps differ at the join by more than this of 255 on average: a STAND-IN note. A PROPOSAL of the tool builder.
+RUN_END_SHOWS = 2.0      # release 5, PROPOSAL of the tool builder: of 255, on average over the run's outer column; over it the run's end is taken as the cap's art and the long run is walked (Kit.walked_run)
+RUN_END_PLAIN = 1.0      # release 5, PROPOSAL of the tool builder: of 255; a column of the run within it of the run's middle is plain
 EMBLEM = dict(icon='icon.emblem', of_seal=0.56, darken=0.62, alpha=0.9, edge_light=0.45, edge_alpha=0.75, edge_of_size=0.03, wax_ratio=2.6)
 
 
@@ -72,6 +121,7 @@ class Kit:
                 if e['copy_of'] not in self.P: raise LayoutError(f'parts.json: "{pid}" is a copy of "{e["copy_of"]}", which is not there')
                 self.P[pid] = dict(self.P[e['copy_of']], **{a: b for a, b in e.items() if a != 'copy_of'}, _base=e['copy_of'])
         self.im = {}; self.cache = {}; self.n = 0; self.masks = {}
+        tc = os.path.join(self.dir, 'to_come.json'); self.to_come = jload(tc) if os.path.exists(tc) else {}      # P2C-131 point 3: names whose pieces are to come
         self.emblem_style = {}      # styles.json "emblem" (KIT-RULINGS-2 KG7); what is not given there is taken from EMBLEM
         self.run_from = 'ends'      # rules.json "plate_run_from": "ends" (RULINGS-5 L16 (b)) or "centre" (the way before it)
         self.stand_ins = {}         # rules.json "stand_ins": pieces changed by code until the kit cuts them (RULINGS-5 L15 (2)); what was done is in self.stand_in_notes
@@ -79,6 +129,7 @@ class Kit:
 
     def resolve(self, part, states, who):
         """-> (part id with a picture, its entry, the states left to be made by code)"""
+        if part not in self.P and part in self.to_come: raise LayoutError(f'{who}: part "{part}": no piece yet ({self.to_come[part]}); until it lands its marked stand-in is drawn, not this name')
         if part not in self.P: raise LayoutError(f'{who}: part "{part}" is not in parts.json')
         e = self.P[part]; left = [s for s in states if s != 'normal']
         if 'states' in e:
@@ -94,6 +145,10 @@ class Kit:
             im = Image.open(os.path.join(self.dir, self.P[pid]['file'])).convert('RGBA')
             if self.P[pid].get('turned'): im = im.transpose(Image.ROTATE_90)      # an upright strip (the scroll bar) is read lying down: its top is its left end
             if self.P[pid].get('tint'): im = self.tinted(pid, im)                 # RULINGS-3 I3: the face recoloured inside its mask, by code
+            if self.P[pid].get('ink'):                                            # P2C-147 (i): an icon's ink given one colour by code, its shape (alpha) kept; a STAND-IN until it is painted
+                try: c_ = tuple(int(self.P[pid]['ink'][i:i + 2], 16) for i in (1, 3, 5))
+                except (ValueError, TypeError, IndexError): raise LayoutError(f'parts.json: "{pid}": "ink" is a colour like "#f4ecd8"')
+                A_ = np.asarray(im).copy(); A_[..., :3] = c_; im = Image.fromarray(A_, 'RGBA')
             si = self.stand_ins.get(pid)
             if si and self.P[pid].get('rivets', True) is not False:                # RULINGS-5 L15 (2): a stand-in made by code until the kit cuts the piece
                 if si.get('how') != 'no_rivets': raise LayoutError(f'rules.json: stand_ins: "{pid}": "how" must be "no_rivets"')
@@ -101,7 +156,10 @@ class Kit:
             self.im[pid] = im
         return self.im[pid]
 
-    def path(self, pid): return os.path.join(self.dir, self.P[pid]['file'])
+    def path(self, pid):
+        if self.P[pid].get('ink'):      # P2C-147 (i): made by code from its base (image()), kept for the run
+            return self.cache[('ink', pid)] if ('ink', pid) in self.cache else self._save(('ink', pid), self.image(pid))
+        return os.path.join(self.dir, self.P[pid]['file'])
 
     def status(self, pid):
         """KIT-RULINGS-2 KP42 -> (status, the fault in plain words or None). A part with no "status" is a placeholder when it says so, else not judged:
@@ -160,11 +218,24 @@ class Kit:
         xyz = np.array([[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]]) @ c / np.array([0.95047, 1.0, 1.08883])
         f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116); return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
 
+    # PROPOSAL of the tool builder: a pixel is of the face's hue within this many degrees of the hue round the centre, at this saturation or more.
+    # MEASURED on the two takes of button.danger (11:13 AM MT, Dec 1, 2026): the face's own hue lies within 1.1 degrees; from 4 to 15 degrees the face's share of the
+    # piece stays at 77 to 78% and 79 to 80%; at 25 it took the dark side of the rivets and of the rim with it (88% and 82%). 10 stands in the flat.
+    HUE_TOL = 10; HUE_SAT = 0.45
+
     def face_mask(self, pid, im):
         """The face of a plate: the solid region of one colour that holds its centre and ends at its rim line."""
         from scipy import ndimage
         if pid in self.masks: return self.masks[pid]
         A = np.asarray(im).astype(float); h, w = A.shape[:2]; cl, cr = self.P[pid].get('caps', [0, 0]); solid = A[..., 3] > 200
+        if self.P[pid].get('tint_mask') == 'hue':      # P2C-135 (c), Dec 1, 2026: a painted face with its own light and shade (button.danger): the face is found by hue, not by likeness
+            mx = A[..., :3].max(axis=2); mn = A[..., :3].min(axis=2); d = np.maximum(mx - mn, 1e-6); R, G, B = A[..., 0], A[..., 1], A[..., 2]
+            hue = np.where(mx == R, ((G - B) / d) % 6, np.where(mx == G, (B - R) / d + 2, (R - G) / d + 4)) * 60; core = hue[h // 3:h - h // 3, w // 3:w - w // 3]
+            ang = np.deg2rad(core); h0 = np.rad2deg(np.arctan2(np.sin(ang).mean(), np.cos(ang).mean())) % 360      # the mean hue round the centre
+            like = (np.abs((hue - h0 + 180) % 360 - 180) <= self.HUE_TOL) & (d >= self.HUE_SAT * np.maximum(mx, 1)) & (mx >= 24) & solid
+            lab, n = ndimage.label(like); box = lab[h // 3:h - h // 3, w // 3:w - w // 3]; ids = np.bincount(box[box > 0].ravel()) if (box > 0).any() else np.array([0])
+            m = (lab == int(ids.argmax())) if ids.sum() else np.zeros((h, w), bool); self.masks[pid] = m
+            self.masks[(pid, 'hue')] = (np.abs((hue - h0 + 180) % 360 - 180) <= self.HUE_TOL) & solid; return m      # the soft edge of the tint stays on pixels of the face's hue: the rim and the rivets are not touched
         core = A[h // 3:h - h // 3, cl + (w - cl - cr) // 4:w - cr - (w - cl - cr) // 4, :3].reshape(-1, 3); med = np.median(core, axis=0)
         thr = max(26.0, 3.5 * float(core.std(axis=0).max())); like = (np.abs(A[..., :3] - med).max(axis=2) < thr) & solid
         lab, n = ndimage.label(like); box = lab[h // 3:h - h // 3, w // 3:w - w // 3]; ids = np.bincount(box[box > 0].ravel()) if (box > 0).any() else np.array([0])
@@ -184,7 +255,9 @@ class Kit:
         e = self.P[pid]; target = np.array([int(e['tint'][i:i + 2], 16) for i in (1, 3, 5)], float); A = np.asarray(im).astype(float)
         m = self.face_mask(e.get('_base', pid), im)
         if not m.any(): raise LayoutError(f'parts.json: "{pid}": no face found to tint (a solid region of one colour round the centre)')
-        soft = np.minimum(ndimage.gaussian_filter(m.astype(float), 1.0) * 1.15, 1.0) * (A[..., 3] > 200); soft[m] = np.maximum(soft[m], 0.9)
+        soft = np.minimum(ndimage.gaussian_filter(m.astype(float), 1.0) * 1.15, 1.0) * (A[..., 3] > 200)
+        if (e.get('_base', pid), 'hue') in self.masks: soft = soft * self.masks[(e.get('_base', pid), 'hue')]
+        soft[m] = np.maximum(soft[m], 0.9)
         lum = A[..., :3] @ [0.299, 0.587, 0.114]; ml = float(lum[m].mean()); c = target.copy(); out = A
         for _ in range(8):      # the painted light and shade are kept level for level; the colour is moved until the face's mean lands on the tint
             rec = np.clip(c[None, None, :] + e.get('tint_shade', 1.0) * (lum - ml)[..., None], 0, 255); out = A.copy(); out[..., :3] = np.round(A[..., :3] * (1 - soft[..., None]) + rec * soft[..., None])
@@ -229,7 +302,7 @@ class Kit:
         the rivet's width so that no edge shows. Nothing else of the piece changes. -> (picture, what was done)"""
         if ('seat', pid) not in self.cache:
             e = self.P[pid]; A = np.asarray(self.image(pid)).astype(float); H, W = A.shape[:2]; cr = e['caps'][1]; o, i, t, b = e['seat']; jr = W - cr - 1
-            x0, x1 = W - i, W - o; m = max(2, min((x1 - x0) // 4, o - 1)); xs = np.arange(max(0, x0 - m), min(W, x1 + m)); ys = np.arange(max(0, t - m), min(H, b + m))
+            x0, x1 = W - i, W - o; m = max(2, min((x1 - x0) // 4, o - 1, x0 - jr - 2)); xs = np.arange(max(0, x0 - m), min(W, x1 + m)); ys = np.arange(max(0, t - m), min(H, b + m))
             if not len(xs) or not len(ys) or xs.min() <= jr or 2 * jr + 1 - xs.max() < e['caps'][0]: raise LayoutError(f'parts.json: "{pid}": "seat" {e["seat"]} does not lie in the right end, or the plain run is too short to fill it')
             wx = np.clip(np.minimum(xs - (x0 - m), (x1 + m - 1) - xs) / m, 0, 1); wy = np.clip(np.minimum(ys - (t - m), (b + m - 1) - ys) / m, 0, 1); wgt = np.minimum.outer(wy, wx)[..., None]
             out = A.copy(); out[np.ix_(ys, xs)] = A[np.ix_(ys, 2 * jr + 1 - xs)] * wgt + A[np.ix_(ys, xs)] * (1 - wgt)
@@ -262,14 +335,36 @@ class Kit:
         if key in self.cache: return self.cache[key]
         e = self.P[pid]; src = self.seated(pid)[0] if seat else self.image(pid); sw, sh = src.size; s = H / sh; cl, cr = e['caps']; notes = []
         fl, fr = max(1, round(cl * s)), max(1, round(cr * s)); lw, rw = fl, fr
-        if lw + rw > W: lw = W // 2; rw = W - lw          # narrower than its two caps: each cap is cut at the middle
         out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        out.paste(src.resize((fl, H), LANCZOS, box=(0, 0, cl, sh)).crop((0, 0, lw, H)), (0, 0))
-        out.paste(src.resize((fr, H), LANCZOS, box=(sw - cr, 0, sw, sh)).crop((fr - rw, 0, fr, H)), (W - rw, 0))
+        if lw + rw > W and not os.environ.get('DK_PLATE_SHORT_OLD'):
+            # P2C-147 (a) (the lead's ruling of 12:33 PM MT, Dec 1, 2026): a plate asked shorter than its two caps is laid from both ends' own outer
+            # pixels inward, each end giving half the asked length, joined in the middle by a short cross-fade with no flip (KIT-RULINGS-2 R4). No end
+            # is squeezed and nothing is left open. The fade is a quarter of the height long, the number of RULINGS-5 L16 (b) for a use shorter than
+            # the run. Before this each cap was cut at the plate's middle, and a cap narrower than half the plate left the rest of its half clear:
+            # pill.dark.plain (caps 44 and 165 px of 381) was drawn with a hole in 50 of Level up's 60 layouts and the tool said PASS (the switch
+            # runner's run of 12:13 PM MT). DK_PLATE_SHORT_OLD=1 draws as before, for the proof's "before" only.
+            FW = max(W, round(sw * s)); full = np.asarray(src.resize((FW, H), LANCZOS)).astype(float)
+            ov = min(W // 2, max(2, round(H * 0.25))) if W >= 4 else 0; hl = (W + ov + 1) // 2; hr = W - (hl - ov)
+            a = full[:, :hl]; b = full[:, FW - hr:]; m_ = np.zeros((H, W, 4)); m_[:, :hl - ov] = a[:, :hl - ov]; m_[:, hl:] = b[:, ov:]
+            if ov:
+                wt = ((np.arange(ov) + 0.5) / ov)[None, :, None]; m_[:, hl - ov:hl] = a[:, hl - ov:] * (1 - wt) + b[:, :ov] * wt
+                pa = a[:, hl - ov:] * (a[:, hl - ov:, 3:] / 255.0); pb = b[:, :ov] * (b[:, :ov, 3:] / 255.0); pa[..., 3] = a[:, hl - ov:, 3]; pb[..., 3] = b[:, :ov, 3]
+                dj = float(np.abs(pa - pb).max(axis=2).mean())
+                if dj > PLATE_JOIN_SHOWS:
+                    notes.append(f'STAND-IN: {pid} is asked {W / k:g} pt long at {H / k:g} pt high, shorter than its two caps ({(fl + fr) / k:.1f} pt at this height); its two ends are '
+                                 f'laid inward and joined at the middle, and the halves differ there by {dj:.1f} of 255 on average (over {PLATE_JOIN_SHOWS:g}): the join may show '
+                                 f'until the piece has a shorter cut (P2C-147 (a))')
+            out = Image.fromarray(np.round(m_).clip(0, 255).astype('uint8'), 'RGBA'); lw = hl; rw = W - hl
+        else:
+            if lw + rw > W: lw = W // 2; rw = W - lw          # (before P2C-147) narrower than its two caps: each cap is cut at the middle
+            out.paste(src.resize((fl, H), LANCZOS, box=(0, 0, cl, sh)).crop((0, 0, lw, H)), (0, 0))
+            out.paste(src.resize((fr, H), LANCZOS, box=(sw - cr, 0, sw, sh)).crop((fr - rw, 0, fr, H)), (W - rw, 0))
         mw = W - lw - rw
         if mw > 0:
             run = src.crop((cl, 0, sw - cr, sh)); need = mw / s; way = e.get('way'); rep = False
-            if way == 3:     # RULINGS-3 G22 way 3: the run is laid from the median colour of each row of the painted plain run
+            if e.get('unit'):      # release 4 (kit load 3): a run painted as one unit over and over (bar.boss.dread: a stud each 256 px on both rails)
+                mid, nu = self.unit_run(pid, e, src, mw, H, s, k); notes.append(nu)
+            elif way == 3:     # RULINGS-3 G22 way 3: the run is laid from the median colour of each row of the painted plain run
                 mid, n3 = self.laid_run(pid, e, run, mw, H, k); notes.append(n3)
             elif way == 1 and run.width + 0.5 < need <= 2 * run.width:     # G22 way 1: the run and its mirror image, joined at the piece's middle
                 hw = (mw + 1) // 2; left = run.resize((hw, H), LANCZOS, box=(0, 0, min(run.width, hw / s), sh)); mid = Image.new('RGBA', (mw, H), (0, 0, 0, 0))
@@ -285,13 +380,124 @@ class Kit:
                 wt = ((np.arange(ov) + 0.5) / ov)[None, :, None]; m_[:, hl - ov:hl] = a[:, hl - ov:] * (1 - wt) + b[:, :ov] * wt
                 mid = Image.fromarray(np.round(m_).clip(0, 255).astype('uint8'), 'RGBA')
             else:
-                mid, rep = self.run_piece(run, need, 0, (mw, H))
+                # release 5: a run laid longer than painted whose outer columns are not plain (the cap's art reaches into it: tab.selected's rivets) is
+                # walked end to end with its mirror turns in the plain middle (walked_run). DK_RUN_WALK_OLD=1 draws as release 4 did, for the proof's "before" only.
+                ends_ = self.run_ends(pid, run, seat) if need > run.width + 0.5 and not os.environ.get('DK_RUN_WALK_OLD') else None
+                if ends_ and ends_[2] > RUN_END_SHOWS: mid = self.walked_run(run, need, ends_, (mw, H)); rep = True
+                else: mid, rep = self.run_piece(run, need, 0, (mw, H))
                 if rep and way == 1: notes.append(f'{pid}: way 1 does not cover this use: the run is under half of it')
-            if e.get('face_from') and way != 3:   # RULINGS-3 G22 way 2: the face is cropped from the painted field, matched to the tone of the piece's own face; caps and rim lines kept
+            if e.get('face_from') and way != 3 and not e.get('unit'):   # RULINGS-3 G22 way 2: the face is cropped from the painted field, matched to the tone of the piece's own face; caps and rim lines kept
                 mid, n2 = self.face_from_field(pid, e, src.crop((cl, 0, sw - cr, sh)), mid, k); notes.append(n2)
             out.paste(mid, (lw, 0))
             if rep: notes.append(f'{pid}: its plain run is {(sw - cl - cr) * s / k:.0f} pt long at this height and this use needs {mw / k:.0f} pt; the run is mirrored and repeated')
+        # P2C-147 (b): a plate whose inside is left open is a MISS, never a PASS. Read on the plate as it is drawn: a column in which every one of the
+        # middle rows (40% to 60% of the height) is clear (alpha under 128), between two columns that are not. A picture painted with such a
+        # column is left alone (it is its own shape).
+        o_ = self.open_cols(out)
+        if o_ and not self.open_cols(src):
+            notes.append(f'MISS open: {o_[0]} of {W} px across are clear through the middle rows, from {o_[1] / k:.1f} to {(o_[2] + 1) / k:.1f} pt of {W / k:g} pt '
+                         f'({pid} at {W / k:g} by {H / k:g} pt; its caps ask {(fl + fr) / k:.1f} pt at this height)')
         self.cache[key] = (self._save(key, out), notes); return self.cache[key]
+
+    def run_ends(self, pid, run, seat=False):
+        """Release 5: how far each cap's art reaches into the plain run of a plate, read on the piece. The columns of the run (alpha-weighted
+        colour, every row) against the median column of its middle half; an end is the columns from the cap inward up to the first four in a row whose
+        mean colour is within RUN_END_PLAIN of that median. -> (px at the left, px at the right, the largest such difference of the two outer columns)"""
+        key = ('re', pid, bool(seat))      # a plate drawn without its trailing rivet (seat) is read on that picture
+        if key not in self.cache:
+            A = np.asarray(run).astype(float); L = A.shape[1]; pm = A[..., :3] * (A[..., 3:] / 255.0); mid = np.median(pm[:, L // 4:max(L // 4 + 1, 3 * L // 4)], axis=1, keepdims=True)
+            dev = np.abs((pm - mid).mean(axis=0)).max(axis=1); lim = max(1, L // 4)      # per column: how far its mean colour stands from the middle's, the worst channel; grain averages out
+            def end(v):      # the columns from the end inward, up to the first four in a row that are plain
+                return next((x for x in range(lim) if (v[x:x + 4] <= RUN_END_PLAIN).all()), lim)
+            ml = end(dev); mr = end(dev[::-1])
+            self.cache[key] = (ml, mr, float(max(dev[0], dev[L - 1])))
+        return self.cache[key]
+
+    @staticmethod
+    def walked_run(run, need, ends, out_size):
+        """Release 5 (a fault the Codex writer MEASURED at 7:31 PM MT, Dec 1, 2026: the lit tab laid 361 pt long showed the two ends of its run as upright
+        lines). A run laid longer than painted whose ends are not plain: the run is walked from its first column to its last, so each cap meets the
+        very columns it was painted beside, and on the way it turns back and forth inside its plain middle, as often as the length asks. Every turn
+        is a mirror join in the plain part; nothing is stretched. -> picture"""
+        L = run.width; ml, mr = ends[0], ends[1]; W, H = max(1, out_size[0]), max(1, out_size[1]); s = W / need
+        dmax = max(1.0, L - ml - mr); n = int(math.ceil((need - L) / (2 * dmax))); d = (need - L) / (2 * n); q = ml + (dmax - d) / 2; p = q + d
+        R = np.asarray(run.resize((max(1, round(L * s)), H), LANCZOS)).astype(float); rs = R.shape[1] / L
+        u = (np.arange(W) + 0.5) / s; t = u - p; seg = np.clip(np.floor(t / d), 0, 2 * n - 1); r = t - seg * d
+        x = np.where(u < p, u, np.where(seg % 2 == 0, p - r, q + r)); fx = np.clip(x * rs - 0.5, 0, R.shape[1] - 1); i0 = np.floor(fx).astype(int); i1 = np.minimum(i0 + 1, R.shape[1] - 1); w1 = (fx - i0)[None, :, None]
+        return Image.fromarray(np.round(R[:, i0] * (1 - w1) + R[:, i1] * w1).clip(0, 255).astype('uint8'), 'RGBA')
+
+    def unit_run(self, pid, e, src, mw, H, s, k):
+        """Release 4 (kit load 3, Dec 1, 2026; the lead's mail of 5:53 PM MT: "the two pointed end caps fixed whole (each about as wide as the frame is high),
+        the rails repeating one whole stud, nothing stretched through a stud or a point"). The run of the plate is one unit of e["unit"] px painted over and over, a stud in the
+        middle of each (MEASURED by parts_json.py measure_unit). A middle of mw px at this height is laid as n whole units, n the asked length over the
+        unit's, rounded: each stud whole and at its painted size, the studs evenly apart, the plain rail between two of them cut shorter or let run on
+        (it repeats by the unit, so it runs on as painted). Where two pieces of rail meet they are faded into each other over at most 16 px of the
+        picture; the rail beside each cap is the rail painted beside it. Nothing is stretched or mirrored. At the painted length the run is the
+        painting, to the pixel. A middle shorter than half a unit holds no stud. -> (picture mw x H, a sentence for the measures)"""
+        A = np.asarray(src).astype(float); cl, cr = e['caps']; U = int(e['unit']); R = A[:, cl:A.shape[1] - cr]; L = R.shape[1]
+        need = max(1, int(round(mw / s))); n = int(math.floor(need / U + 0.5)); F = max(1, min(16, need // 4)); x = np.arange(need)
+        col = lambda m: R[:, np.mod(m, L)]
+        cur = col(x)      # the rail as it runs on from the left cap
+        if n == 0:
+            wt = np.clip((x - (need - F) / 2 + 0.5) / F, 0, 1)[None, :, None]; cur = cur * (1 - wt) + col(L - need + x) * wt      # the two caps' own rail, met at the middle
+        else:
+            for i in range(n):
+                c = int(round((i + 0.5) * need / n)); b = int(round(i * need / n)); nxt = col(i * U + U // 2 + x - c)      # unit i, its stud's middle at c
+                wt = np.clip((x - b + 0.5) / F if i == 0 else (x - b + F / 2 + 0.5) / F, 0, 1)[None, :, None]; cur = cur * (1 - wt) + nxt * wt
+            wt = np.clip((x - (need - F) + 0.5) / F, 0, 1)[None, :, None]; cur = cur * (1 - wt) + col(L - need + x) * wt      # the rail as it meets the right cap
+        mid = Image.fromarray(np.round(cur).clip(0, 255).astype('uint8'), 'RGBA').resize((mw, H), LANCZOS)
+        apart = f', {need / n * s / k:.1f} pt apart (painted {U * s / k:.1f} pt apart at this height)' if n > 1 else (' (shorter than half a unit)' if n == 0 else ' at its middle')
+        return mid, (f'{pid}: units: its run of {mw / k:.1f} pt at {H / k:.1f} pt high holds {n} whole stud{"" if n == 1 else "s"} on each rail{apart}'
+                     + '; each stud is laid whole at its painted shape, the plain rail between is cut or runs on; nothing is stretched')
+
+    @staticmethod
+    def line_piece(run, ln, H, s):
+        """Release 4: a line `ln` px long at height H cut from the painted line `run` (source px), never stretched: its left part is read from the run's
+        left end onward and its right part up to the run's right end, so each end meets what it was painted beside; the two are faded into each other
+        at the middle over a quarter of the height. A part longer than the run reads the run mirrored and repeated. -> (picture, was it repeated)"""
+        L = run.width
+        def strip(n_px, from_left):
+            need = n_px / s
+            if need <= L: return run.resize((n_px, H), LANCZOS, box=(0, 0, need, run.height) if from_left else (L - need, 0, L, run.height)), False
+            n = int(math.ceil(need / L)); big = Image.new('RGBA', (L * n, run.height), (0, 0, 0, 0))
+            for i in range(n): big.paste(run if i % 2 == 0 else ImageOps.mirror(run), (i * L, 0) if from_left else (L * (n - 1 - i), 0))
+            return big.resize((n_px, H), LANCZOS, box=(0, 0, need, run.height) if from_left else (L * n - need, 0, L * n, run.height)), True
+        if ln < 4: return strip(ln, True)
+        ov = min(ln // 2, max(2, round(H * 0.25))); hl = (ln + ov + 1) // 2; hr = ln - (hl - ov)
+        a_, ra = strip(hl, True); b_, rb = strip(hr, False); a = np.asarray(a_).astype(float); b = np.asarray(b_).astype(float)
+        m_ = np.zeros((H, ln, 4)); m_[:, :hl - ov] = a[:, :hl - ov]; m_[:, hl:] = b[:, ov:]
+        wt = ((np.arange(ov) + 0.5) / ov)[None, :, None]; m_[:, hl - ov:hl] = a[:, hl - ov:] * (1 - wt) + b[:, :ov] * wt
+        return Image.fromarray(np.round(m_).clip(0, 255).astype('uint8'), 'RGBA'), ra or rb
+
+    def rule(self, pid, w, h, k):
+        """Release 4 (kit load 3; P2C-131 (a) 7 and KIT-LOAD-3.md: "flourish.rule with its middle fixed and the line each side stretching"). A piece whose
+        row holds "middle": [first px, px after the last] of its fixed middle and "tips": [px, px] of its two fixed outer ends, asked at another
+        shape than its own: scaled to its height; the middle whole in the middle of the box, the tips whole at the two ends, the line each side
+        as long as the box asks, cut from the painted line and never stretched (line_piece). -> (path or None when the box is too short for the
+        middle and the tips at this height: the piece is then laid whole in the box, as before; notes)"""
+        W, H = max(1, round(w * k)), max(1, round(h * k)); key = ('rule', pid, W, H)
+        if key in self.cache: return self.cache[key]
+        e = self.P[pid]; src = self.image(pid); sw, sh = src.size; s = H / sh; m0, m1 = e['middle']; tl, tr = e.get('tips', (0, 0)); notes = []
+        mw = max(1, round((m1 - m0) * s)); fl, fr = round(tl * s), round(tr * s); rest = W - mw - fl - fr
+        if rest < 2 or not (0 <= tl < m0 < m1 < sw - tr <= sw):
+            self.cache[key] = (None, [f'{pid}: at {H / k:g} pt high its fixed middle and tips ask {(mw + fl + fr) / k:.1f} pt and the box is {W / k:g} pt long: laid whole in the box']); return self.cache[key]
+        ll = rest // 2; lr = rest - ll; out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rep = False
+        if fl: out.paste(src.resize((fl, H), LANCZOS, box=(0, 0, tl, sh)), (0, 0))
+        if fr: out.paste(src.resize((fr, H), LANCZOS, box=(sw - tr, 0, sw, sh)), (W - fr, 0))
+        out.paste(src.resize((mw, H), LANCZOS, box=(m0, 0, m1, sh)), (fl + ll, 0))
+        for a, b, x, ln in ((tl, m0, fl, ll), (m1, sw - tr, fl + ll + mw, lr)):
+            if ln > 0: pc, r_ = self.line_piece(src.crop((a, 0, b, sh)), ln, H, s); out.paste(pc, (x, 0)); rep |= r_
+        if rep: notes.append(f'{pid}: each of its lines is {(m0 - tl) * s / k:.0f} pt long at this height and this use needs {ll / k:.0f} pt; the line is mirrored and repeated')
+        self.cache[key] = (self._save(key, out), notes); return self.cache[key]
+
+    @staticmethod
+    def open_cols(im):
+        """-> (how many, first, last) of the columns of a plate's picture that are clear through its middle rows and lie between two that are not; None if none."""
+        A = np.asarray(im.convert('RGBA'))[..., 3]; H = A.shape[0]; y0 = int(H * 0.4); band = A[y0:max(y0 + 1, int(math.ceil(H * 0.6)))]
+        on = np.flatnonzero(band.max(axis=0) >= 128)
+        if len(on) < 2: return None
+        off = np.flatnonzero(band[:, on[0]:on[-1] + 1].max(axis=0) < 128)
+        return (len(off), int(on[0] + off[0]), int(on[0] + off[-1])) if len(off) else None
 
     def field_light(self, fid, W, H, k):
         """The grain of a painted field as light and dark about 1.0, W x H output px, at the field's own scale; a use
@@ -345,6 +551,34 @@ class Kit:
         out = np.concatenate([np.repeat(col[:, None, :], W, axis=1), np.full((H, W, 1), 255.0)], axis=2)
         self.cache[key] = self._save(key, Image.fromarray(out.clip(0, 255).astype('uint8'), 'RGBA')); return self.cache[key]
 
+    def dashed(self, pid, w, h, k):
+        """RULINGS-G2 P2C-131 (c): a plate drawn by code, for a spent tool: a dashed outline with rounded corners and a see-through dark face, w x h pt.
+        parts.json: "stroke" and "face" (#RRGGBB), "face_alpha", and in pt "line_pt", "dash_pt", "gap_pt", "radius_pt". The dashes are whole at every size:
+        each straight side takes a whole number of dashes, as near "dash_pt" and "gap_pt" as that number lets them be, half a gap at each of its ends; each
+        corner is one dash, its quarter turn. Drawn four times as large and scaled down, so the line is smooth at 1 px; the top left quarter is mirrored
+        into the other three, so both ends and both edges are the same."""
+        W, H = max(1, round(w * k)), max(1, round(h * k)); key = ('d', pid, W, H, round(k, 3))
+        if key in self.cache: return self.cache[key]
+        from PIL import ImageDraw
+        e = self.P[pid]; rgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+        for f in ('stroke', 'face'):
+            if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(e.get(f, ''))): raise LayoutError(f'parts.json: "{pid}" is drawn by code (kind dashed) and needs "{f}": "#RRGGBB"')
+        q = 4; lw = max(1.0, float(e.get('line_pt', 1)) * k) * q; rad = min(float(e.get('radius_pt', 5)) * k * q, (min(W, H) * q - lw) / 2); dp, gp = float(e.get('dash_pt', 5.5)) * k * q, float(e.get('gap_pt', 4)) * k * q
+        im = Image.new('RGBA', (W * q, H * q), (0, 0, 0, 0)); d = ImageDraw.Draw(im); o = lw / 2; x1, y1 = W * q - o, H * q - o; col = rgb(e['stroke']) + (255,)
+        d.rounded_rectangle((o, o, x1, y1), radius=rad, fill=rgb(e['face']) + (round(255 * float(e.get('face_alpha', 0.75))),))
+        for box, a0 in (((o, o, o + 2 * rad, o + 2 * rad), 180), ((x1 - 2 * rad, o, x1, o + 2 * rad), 270), ((x1 - 2 * rad, y1 - 2 * rad, x1, y1), 0), ((o, y1 - 2 * rad, o + 2 * rad, y1), 90)):
+            if rad > 0: d.arc(box, a0, a0 + 90, fill=col, width=max(1, round(lw)))
+        def side(a, b, fixed, across):      # whole dashes from a to b along one side
+            L = b - a
+            if L <= 0: return
+            n = max(1, round(L / (dp + gp))); per = L / n; dl = per * dp / (dp + gp)
+            for i in range(n):
+                s0 = a + i * per + (per - dl) / 2
+                d.line(((s0, fixed), (s0 + dl, fixed)) if across else ((fixed, s0), (fixed, s0 + dl)), fill=col, width=max(1, round(lw)))
+        side(o + rad, x1 - rad, o, True); side(o + rad, x1 - rad, y1, True); side(o + rad, y1 - rad, o, False); side(o + rad, y1 - rad, x1, False)
+        tl = im.crop((0, 0, W * q // 2, H * q // 2)); im.paste(tl, (0, 0)); im.paste(ImageOps.mirror(tl), (W * q // 2, 0)); im.paste(ImageOps.flip(im.crop((0, 0, W * q, H * q // 2))), (0, H * q // 2))      # one quarter drawn, the rest its mirror: the same at both ends
+        self.cache[key] = self._save(key, im.resize((W, H), LANCZOS)); return self.cache[key]
+
     WELL_LIFT = 30      # PROPOSAL: a pixel belongs to the well when it is no more than this much lighter (0 to 255) than the middle of the plate's plain run
 
     def well(self, pid, w, h, k):
@@ -360,7 +594,8 @@ class Kit:
             run = lum[int(sh * 0.4):max(int(sh * 0.6), int(sh * 0.4) + 1), cl:sw - cr]
             if not run.size: why = f'{pid} has no plain run'
             else:
-                dark = (lum <= np.median(run) + self.WELL_LIFT) & (A[..., 3] > 200); row = np.where(dark[sh // 2])[0]
+                clear = (A[int(sh * 0.4):max(int(sh * 0.6), int(sh * 0.4) + 1), cl:sw - cr, 3] < 128).mean() > 0.9      # release 4: a track painted with a clear well (bar.boss.dread): the well is the clear middle itself
+                dark = (A[..., 3] < 128) if clear else (lum <= np.median(run) + self.WELL_LIFT) & (A[..., 3] > 200); row = np.where(dark[sh // 2])[0]
                 if not len(row): why = f'{pid}: no dark floor at the middle of the piece'
                 else:
                     d = Image.fromarray((dark * 255).astype('uint8'), 'L').copy(); ImageDraw.floodfill(d, (int(row[np.argmin(np.abs(row - sw // 2))]), sh // 2), 128)
@@ -376,6 +611,7 @@ class Kit:
                             prof = ((m[:, cl:sw - cr].mean(axis=1) > 0.5) * 255).astype('uint8')
                             out.paste(Image.fromarray(prof[:, None], 'L').resize((W - lw - rw, H), LANCZOS), (lw, 0))
                         M = np.asarray(out).astype(float) / 255
+                        if clear: M = np.clip(2 * M, 0, 1)      # the fill lies over the track, and nothing lies under a clear well: the fill covers the rim's soft inner edge, so no ground shows between the two
                         if not (M > 0.5).any(): why = f'{pid}: no well is left at {W} by {H} px'; M = None
         if M is None:      # not read: a plain rectangle, an eighth of the height in from every side
             M = np.zeros((H, W)); i = max(1, round(H / 8)); M[i:H - i, i:W - i] = 1
@@ -442,14 +678,25 @@ class Kit:
         put((0, 0, l, t), (lw, th), (0, 0)); put((sw - r, 0, sw, t), (rw, th), (W - rw, 0))
         put((0, sh - b, l, sh), (lw, bh), (0, H - bh)); put((sw - r, sh - b, sw, sh), (rw, bh), (W - rw, H - bh))
         mw, mh = W - lw - rw, H - th - bh; rep = False
+        if e.get('middle') == 'own': put((l, t, sw - r, sh - b), (mw, mh), (lw, th))      # P2C-130 point 3: a frame painted solid draws its own middle, resampled whole between its rails
+        stretch = e.get('rails') == 'stretch'      # release 6 (PROPOSAL of Project Planner, 11:07 PM MT, Dec 1, 2026: "laid in nine parts ... A plain stretch first"): each rail resampled whole to its length, once; nothing cut, mirrored or repeated
         if mw > 0:
             for box, hh, y in (((l, 0, sw - r, t), th, 0), ((l, sh - b, sw - r, sh), bh, H - bh)):
-                if hh > 0: p, q = self.run_piece(src.crop(box), mw / s, 0, (mw, hh)); out.paste(p, (lw, y)); rep |= q
+                if hh > 0 and stretch: put(box, (mw, hh), (lw, y))
+                elif hh > 0: p, q = self.run_piece(src.crop(box), mw / s, 0, (mw, hh)); out.paste(p, (lw, y)); rep |= q
         if mh > 0:
             for box, ww, x in (((0, t, l, sh - b), lw, 0), ((sw - r, t, sw, sh - b), rw, W - rw)):
-                if ww > 0: p, q = self.run_piece(src.crop(box), mh / s, 1, (ww, mh)); out.paste(p, (x, th)); rep |= q
+                if ww > 0 and stretch: put(box, (ww, mh), (x, th))
+                elif ww > 0: p, q = self.run_piece(src.crop(box), mh / s, 1, (ww, mh)); out.paste(p, (x, th)); rep |= q
         if rep: notes.append(f'{pid}: an edge run ({(sw - l - r) * s / k:.0f} pt across, {(sh - t - b) * s / k:.0f} pt down at this band) is shorter than this use ({mw / k:.0f} by {mh / k:.0f} pt); it is mirrored and repeated')
         self.cache[key] = (self._save(key, out), th / k, notes, factor); return self.cache[key]
+
+    def whole(self, pid, w, h, k):
+        """release 6: the picture resampled whole to w x h pt, once (LANCZOS); never cut, mirrored or tiled. For a part of kind "stretch" and for a piece
+        whose row says "lay": "tool" (the tool's own raster goes to the page, so lay.py can give it; Chromium then scales nothing where the box lies on whole px)."""
+        W, H = max(1, round(w * k)), max(1, round(h * k)); key = ('wh', pid, W, H)
+        if key not in self.cache: self._save(key, self.image(pid).resize((W, H), LANCZOS))
+        return self.cache[key]
 
     def tile(self, pid, w, h, k, slice_pt=None, layer=None):
         """RULINGS-G2 P2C-67 (b) (the lead's ruling of 4:57 AM MT, Dec 1, 2026): a two-layer part, for a picture tile that is not the well's own shape.
@@ -508,11 +755,16 @@ class Composer:
         self.L = jload(self.path); self.P = kit.P; self.S = env['S']; self.R = env['R']; self.styles_dir = env['styles_dir']; self.caps = env['caps']; self.signs = env.get('signs', {})
         bad = set(self.L) - TOP_KEYS
         if bad: raise LayoutError(f'{self.name}: unknown key(s) at the top of the file: {sorted(bad)}')
+        if 'over_field' in self.L and self.L['over_field'] not in (True, False): raise LayoutError(f'{self.name}: "over_field" is true or false (P2C-141 (e), P2C-151 (c))')
         if self.L.get('shape') not in self.R['shapes']: raise LayoutError(f'{self.name}: "shape" must be one of {list(self.R["shapes"])}')
+        if self.L.get('over_field') is True and self.R.get('pin_missing_stops') is True and isinstance(self.L.get('elements'), list):      # P2C-141 (e): the stop, once Part B has run (rules.json)
+            nopin = [str(e.get('name', f'element {i}')) for i, e in enumerate(self.L['elements']) if isinstance(e, dict) and 'pin' not in e and not e.get('dim') and not e.get('bleed')]
+            if nopin: raise LayoutError(f'{self.name}: "over_field" is true and {len(nopin)} top-level piece(s) have no "pin": ' + ', '.join(f'"{q}"' for q in nopin[:12]) + (' and more' if len(nopin) > 12 else '')
+                                        + f'. One of {", ".join(PINS)} (SCHEMA.md). The backdrop ("bleed": true) and the dim layers need none (P2C-141 (e), P2C-151 (c))')
         self.shape = self.R['shapes'][self.L['shape']]; self.W, self.H = self.shape['pt']; self.k = self.shape['px_per_pt']; self.sz = self.shape['sizes']
         self.ts = float(args.text_scale if args.text_scale else self.L.get('text_scale', 1))
         if self.ts != 1: self.name += f'_t{round(self.ts * 100)}'
-        self.flat = []; self.byid = {}; self.notes = []; self.pre = []     # pre: misses found while the page is built
+        self.in_view = False; self.flat = []; self.byid = {}; self.notes = []; self.pre = []     # pre: misses found while the page is built
         self.used = {}; self.mid = 0; self.sizes = {}; self.drawn = {}; self.grown = {}
 
     # ---------- small helpers
@@ -549,7 +801,13 @@ class Composer:
     def glue_last(self, el, st, txt, size, room_w):
         """G2R-13 point 41: no last word alone on the last line of a centred paragraph. Switch: rules.json "pair_last_word". The test is dk/measure.py's own
         (glue_last), so the tool and the measure agree by construction; where dk cannot be imported nothing is glued."""
-        how = el.get('break'); pair = bool(self.R.get('pair_last_word')) and el.get('align', 'center') == 'center'
+        # P2C-143 (s), item 100 (asked by the layout library builder, 1:03 PM MT, Dec 1, 2026): "pair_last_word": "all" pairs the last two words of every
+        # wrapped paragraph, centred or not; true stays the centred paragraph only (G2R-13 point 41). One switch for this tool and the lint of dk/measure.py.
+        # Release 5 (the lead's ruling of 9:43 PM MT, Dec 1, 2026; the line is the text tools builder's, 9:46 PM): rules.json "sentence_first": true makes
+        # "sentence" the break of every text that names no "break" and whose room is known. Where no sentence end holds, measure.broken gives the breaker's
+        # lines as for None. One switch for this tool and the lint of dk/measure.py; the frozen rules of the proofs do not have it.
+        pv = self.R.get('pair_last_word'); pair = pv == 'all' or (bool(pv) and el.get('align', 'center') == 'center')
+        how = el.get('break') or ('sentence' if (self.R.get('sentence_first') and room_w and room_w > 0) else None)
         if how and (room_w is None or room_w <= 0): self.note('break not made', el.get('name', ''), f'"break": "{how}": the room of these words is not known here; the words break as they fall'); how = None
         # RULINGS-G2 P2C-61 (g) (4:11 AM MT, Dec 1, 2026; agreed with the text tools builder, 4:16 AM): for every string a line never begins or ends with the
         # separator dot; where the wrap falls at it the dot is not drawn. So a text that holds the sign goes to measure.broken with how None too. A text with
@@ -562,12 +820,24 @@ class Composer:
             if how or dot:
                 # P2-57 and P2C-31 (the lead's word of 2:02 AM MT, Dec 1, 2026; asked by the lessons writer): where the words break is dk/measure.py's own
                 # count (broken), so the tool and the lint agree by construction. In its answer a no-break space is glue and a line feed is a forced line end.
-                out = _m.broken(txt, el['style'], size, room_w, how, hl=el.get('hl'), weight=el.get('weight'), tracking_em=el.get('tracking_em'), pair_last=pair)[0]
+                # Release 5 (the lead's mail of 9:58 PM MT, Dec 1, 2026): a text that carries the "break" key "sentence" may take one line more at a sentence's
+                # end, up to its own "lines". The cap is dk/measure.py's own (line_cap), asked with the element's key, not with the default of "sentence_first",
+                # so the library, the tool and the lint agree by construction. Switch: rules.json "sentence_line_more". A dk/measure.py without line_cap: no line more.
+                # The cap is no more than the lines the box holds (found by the tool builder, 10:25 PM MT: four live layouts carry "lines" 5 or 6 on a box two lines
+                # tall and the line more ran out of it; the text tools builder gave line_cap the two arguments at 10:33 PM). On this path the words have no icon beside them.
+                cap = _m.line_cap(el.get('lines', 1), el.get('break'), self.R, room_h=el['box'][3], line_h=size * float(el.get('line_height', 1.2))) if hasattr(_m, 'line_cap') else None
+                # Release 6 (PROPOSAL of the tool builder in release 5's README, agreed in shape by the text tools builder at 10:57 PM MT, Dec 1, 2026; asked for by it at
+                # 1:09 AM MT, Dec 2; STATED in dk/measure.py broken: "P2C-193 (bj)"): the even break's switch "sentence_even" is handed to broken from the rules this run reads (--rules, $DK_RULES), not left to
+                # dk/measure.py's own read of the tool folder's rules.json. With the tool folder's own rules nothing changes. A dk/measure.py whose broken has no "even": as before.
+                ev = {'even': bool(self.R.get('sentence_even'))} if 'even' in _m.broken.__code__.co_varnames[:_m.broken.__code__.co_argcount] else {}
+                out = _m.broken(txt, el['style'], size, room_w, how, hl=el.get('hl'), weight=el.get('weight'), tracking_em=el.get('tracking_em'), pair_last=pair, **({'max_lines': cap} if cap is not None else {}), **ev)[0]
             else: out = _m.glue_last(txt, el['style'], size, room_w, weight=el.get('weight'), tracking_em=el.get('tracking_em'))
         except Exception as e:
             self.note('break not made' if how else ('separator dot rule not made' if dot else 'last pair not glued'), el.get('name', ''), f'dk/measure.py {"broken" if (how or dot) else "glue_last"} could not be called ({type(e).__name__}: {e}); the words are drawn as they are'); return txt
         sep = ('\u2022', '\u00b7') if (how or dot) else ()      # P2C-50 (f), P2C-61 (g): the separator dot at which a line ends is left out; nothing else may differ
-        if not (isinstance(out, str) and [q for q in out.replace('\u00a0', ' ').split() if q not in sep] == [q for q in txt.split() if q not in sep]): return txt
+        # Release 6 (Dec 2, 2026; STATED by the text tools builder at 3:34 AM MT: round 4's broken may put a word joiner, U+2060, after a hyphen inside a name of the catalogue, "write the
+        # words as given"): the joiner is no word and no letter, so it is left out of this comparison on both sides. Before, such an answer read as other words and the text was drawn unbroken.
+        if not (isinstance(out, str) and [q for q in out.replace('\u2060', '').replace('\u00a0', ' ').split() if q not in sep] == [q for q in txt.replace('\u2060', '').split() if q not in sep]): return txt
         gone = sum(txt.count(q) - out.count(q) for q in sep)
         if not how and not pair and gone == 0: return txt      # nothing to do: the words go to the browser as they came
         if gone > 0: self.note('separator dot not drawn', el.get('name', ''), f'{gone} of the text\'s separator dots {"is" if gone == 1 else "are"} left out where a line ends (P2C-61 (g)' + ('; "break": "dot", P2C-50 (f)' if how == 'dot' else '') + '); the words of the text file are whole')
@@ -609,7 +879,9 @@ class Composer:
                 self.pre.append(('words by key', who, f'a blank is left unfilled: {e}', 'every {blank} filled by "vars"')); return str(el.get('text', strings.text(el['text_key'])))
             except Exception as e:
                 self.pre.append(('words by key', who, f'{type(e).__name__}: {e}', 'words from the plan')); return str(el.get('text', ''))
-            if 'text' in el and str(el['text']) != w:
+            # Release 5 (the lead's mail of 10:22 PM MT, Dec 1, 2026, as the text tools builder passed it on at 10:33 PM): dk/strings.py puts a word joiner (U+2060: no width,
+            # no mark) after a dash that a no-break space follows. A layout's own copy of the words written before that is the same text: the joiner is not compared.
+            if 'text' in el and str(el['text']).replace('\u2060', '') != w.replace('\u2060', ''):
                 self.pre.append(('words equal their key', who, f'the layout says "{el["text"]}"', f'{src} says "{w}"'))
             return w
         if 'text' in el:
@@ -632,11 +904,18 @@ class Composer:
         self.grown[pid] = dict(id=pid, factor=round(f, 3), drawn=[round(float(w), 2), round(float(h), 2)], axis=axis, drawn_px=round(float(dpx), 1), source_px=round(float(spx), 1),
                                element=who, draws=(g_['draws'] if g_ else 0) + 1, over=(g_['over'] if g_ else 0) + over)
 
+    def ink_note(self, pid, e, who):
+        """P2C-170 (a): a light form made by code is the piece; a STAND-IN note only on a screen where another piece is owed in its place (INK_STAND_IN)."""
+        si = (self.R.get('ink_stand_in') if isinstance(self.R.get('ink_stand_in'), dict) else INK_STAND_IN).get(pid)
+        if isinstance(si, dict) and self.L.get('screen_id') in (si.get('screens') or []):
+            self.note('STAND-IN', who, f'{pid}: {e.get("_base", pid)} with its ink given the colour {e["ink"]} by code, until {si.get("until", "its own piece is painted")}')
+
     def icon_html(self, name, h, color, who, extra=''):
         if name.startswith('icon.'):
             short = name[5:]; short = self.kit.icons['aliases'].get(short, short); pid = 'icon.' + short
             if pid in self.P:
-                self.use(pid); self.grow_icon(pid, self.P[pid], h, who); return f'<img class="ic" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
+                if self.P[pid].get('ink'): self.ink_note(pid, self.P[pid], who)
+                self.use(pid); self.grow_icon(pid, self.P[pid], h, who); return f'<img class="ic" data-ic="{pid}" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
             gl = self.kit.icons['glyphs'].get(short); self.used[pid] = True
             if gl is None:
                 self.note('icon not in the kit yet', who, f'{name} is drawn as a marked disc')
@@ -645,7 +924,7 @@ class Composer:
             return (f'<svg class="ic" viewBox="0 0 24 24" style="height:{h}px;width:{h}px;color:{color};{extra}" fill="currentColor" stroke="currentColor" '
                     f'stroke-linecap="round" stroke-linejoin="round">{gl}</svg>')
         if name in self.P:
-            pid, e, _ = self.kit.resolve(name, [], who); self.use(pid); self.grow_icon(pid, e, h, who); return f'<img class="ic" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
+            pid, e, _ = self.kit.resolve(name, [], who); self.use(pid); self.grow_icon(pid, e, h, who); return f'<img class="ic" data-ic="{pid}" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
         return f'<img class="ic" src="file://{self.file(name, who)}" style="height:{h}px;{extra}">'
 
     # ---------- text
@@ -686,6 +965,21 @@ class Composer:
         r = lambda v: math.floor(v + 0.5 + 1e-9); off = (box - across) / 2; n = r(origin)
         return n - origin if r(n + off + across) - r(n + off) > r(origin + off + across) - r(origin + off) else 0
 
+    @staticmethod
+    def seen_pt(origin, size, c0, c1):
+        """Release 6 (Dec 2, 2026; a fault shown by round 3: CREDITS on the sideways phone at 150%, read 51.33 pt high in a box of 52). How far a control's own picture,
+        `size` pt long (a whole number) in a box that begins at `origin` on the page and lies whole inside its window (c0 to c1), is moved so that the window's edge hides
+        none of it. The browser draws the picture from the whole point nearest to `origin` (a half goes up; MEASURED Dec 2 on that plate: laid at 286.5 pt, drawn from
+        287). The edge of a window that is cut one way ("clip": "y" or "x", a clip-path) stays on its part of a point (MEASURED on the same picture: at 338.5 pt). So a
+        plate that ends where its window ends lost half a point under that edge. Where the whole point on the other side is inside the window, the picture is laid from
+        there. 0 everywhere else: a picture that no edge cut short, a box that the window cuts by its own numbers, and a size that is not whole stay as they were."""
+        e = 1e-6
+        if abs(size - round(size)) > e or origin < c0 - e or origin + size > c1 + e: return 0
+        n = math.floor(origin + 0.5 + 1e-9)
+        if n >= c0 - e and n + size <= c1 + e: return 0
+        n2 = n - 1 if n > origin else n + 1
+        return n2 - origin if n2 >= c0 - e and n2 + size <= c1 + e else 0
+
     # ---------- pieces of an element
     @staticmethod
     def whole_pt(origin, at):
@@ -696,8 +990,8 @@ class Composer:
         28 before is drawn where it was: no other picture changes."""
         return math.floor(origin + at + 0.5) - origin
 
-    def skin_img(self, path, style, mdepth=None, sub=None, cls=''):
-        m = ''
+    def skin_img(self, path, style, mdepth=None, sub=None, cls='', ic=None):
+        m = f' data-ic="{ic}"' if ic else ''      # P2C-147 (i): a kit icon drawn as an element's own piece is read for the "faint icon" note too
         if mdepth is not None:
             self.mid += 1; m = f' data-m="{mdepth}" data-mid="{self.mid}"'; self.cur['measured'].append(dict(mid=str(self.mid), depth=mdepth, sub=sub))
         return f'<img class="v skin {cls}"{m} src="file://{path}" style="{style}">'
@@ -734,12 +1028,25 @@ class Composer:
             if kind != 'plate' or not e.get('seat'): raise LayoutError(f'{self.name}: {who}: "seat" is for a plate whose trailing rivet was read by load_kit.py ("seat" in parts.json; today button.iron and button.gold, G2R-10 point 5 and point 17 (g) of the corrections); "{pid}" has none')
             if el.get('amount') is not None or el.get('flip'): raise LayoutError(f'{self.name}: {who}: "seat" cannot stand with "amount" or "flip"')
             self.note('trailing rivet not drawn (STAND-IN)', who, self.kit.seated(pid)[1])
+        if mdepth is not None and sub is None and pos == 'left:0;top:0;' and kind in ('plate', 'frame', 'tile', 'stretch', 'dashed') and el.get('amount') is None and not el.get('rotate'):
+            # release 6 (Dec 2, 2026): a control's own picture is drawn at the size of its box wherever its box starts (seen_pt). Only a window cut one way is looked at:
+            # how the browser draws the edge of a window cut on all four sides ("clip": true) on a part of a point is not MEASURED.
+            win = self.byid.get(getattr(self, 'cur', {}).get('clip')); cm_ = (win or {}).get('el', {}).get('clip')
+            if win is not None and cm_ in ('y', 'x') and not win['el'].get('rotate'):
+                wb = win['abs']; gx = self.seen_pt(ax, w, wb[0], wb[0] + wb[2]) if cm_ == 'x' else 0; gy = self.seen_pt(ay, h, wb[1], wb[1] + wb[3]) if cm_ == 'y' else 0
+                if gx or gy:
+                    pos = f'left:{gx:g}px;top:{gy:g}px;'; self.__dict__.setdefault('moved', []).append(dict(id=self.cur['id'], who=who, part=pid, sub=sub, why='window', by=[gx, gy], box=[ax, ay, w, h], window=list(wb)))
         if kind == 'plate':
             amt = el.get('amount'); dw = w * amt if amt is not None else w
             if dw * k >= 1:
                 path, notes = self.kit.plate(pid, dw, h, k, seat)
                 self.grow(pid, e, dw, h, 'height', h * k, self.kit.image(pid).size[1], who)
-                for n in notes: self.note(next((t for m, t in ((': way 1', 'centre mirrored once (G22 way 1)'), (': way 2', 'centre made the second way (G22)'), (': way 3', 'run laid from its cross-section (G22 way 3)')) if m in n), 'run mirrored and repeated'), who, n)
+                for n in [n for n in notes if n.startswith('MISS open: ')]:      # P2C-147 (b)
+                    miss = ('plate drawn whole', who, n[len('MISS open: '):], 'no column of the plate clear through its middle rows: a plate is never drawn with a hole (P2C-147 (b))')
+                    if miss not in self.pre: self.pre.append(miss)
+                for n in [n for n in notes if n.startswith('STAND-IN: ')]: self.note('STAND-IN', who, n[len('STAND-IN: '):])      # P2C-147 (a)
+                notes = [n for n in notes if not n.startswith(('MISS open: ', 'STAND-IN: '))]
+                for n in notes: self.note(next((t for m, t in ((': way 1', 'centre mirrored once (G22 way 1)'), (': way 2', 'centre made the second way (G22)'), (': way 3', 'run laid from its cross-section (G22 way 3)'), (': units', 'run laid in whole units (release 4)')) if m in n), 'run mirrored and repeated'), who, n)
                 out += self.skin_img(path, f'{pos}width:{dw:g}px;height:{h:g}px;{fcss}{flipcss}', mdepth, sub)
         elif kind == 'ramp' and el.get('_well'):     # G2R-8: the fill cut to the well of its parent's track; "amount" is its share of the well's length, from the well's left end
             amt = 1.0 if el.get('amount') is None else max(0.0, min(1.0, float(el['amount'])))
@@ -766,6 +1073,7 @@ class Composer:
             for n in notes: self.note('run mirrored and repeated', who, n)
             fl = el.get('floor', e.get('floor')); ff = e.get('floor_fill') if 'floor' not in el else None
             if fl is False: fl = None; ff = None
+            if e.get('middle') == 'own': ff = None      # P2C-147 point 2: a frame painted solid draws its own middle; the flat floor written for the first piece is not laid over it
             # KIT-RULINGS-2 KG6: how far the floor lies in from the frame's outside, and how wide the shadow inside it is, are the part's own
             # numbers in pt (parts.json "floor_inset_pt", "inner_shadow_pt"). They are not worked out from the slice, so they stay when a slice is fitted again.
             inset = blur = 0.0
@@ -794,8 +1102,15 @@ class Composer:
                 self.grow(pid, e, w, h, 'face', fb[2 + ax_], fs[ax_], who)
             clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
             out += self.skin_img(path, f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}{clipcss}', mdepth, sub)
+        elif kind == 'dashed':      # P2C-131 (c): a spent tool's plate, drawn by code
+            if w * k >= 1 and h * k >= 1: out += self.skin_img(self.kit.dashed(pid, w, h, k), f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}', mdepth, sub)
         elif kind == 'floor':
             out += self.floor_html(pid, e, w, h, pos, ax, ay, who, gcss)
+        elif kind == 'stretch':      # release 6: one picture resampled whole to its box, once; never tiled (the Dread bar's floor under the frame's clear well)
+            if w > 0 and h > 0:
+                if e.get('size'): self.grow(pid, e, w, h, 'height', h * k, e['size'][1], who)
+                clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
+                out += self.skin_img(self.kit.whole(pid, w, h, k), f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}{clipcss}', mdepth, sub)
         else:   # piece: scaled whole, centred
             if e.get('fixed') and e.get('size') and w > 0 and h > 0:
                 # RULINGS-G2 G2R-2 point 3 (Nov 30, 2026): a fixed piece is laid whole and never stretched; a layout that asks for it at another shape gets a MISS
@@ -805,18 +1120,31 @@ class Composer:
                             f'and is laid whole, {dw_:.1f} by {dw_ / pr:.1f}, centred in that box', f'a box of the piece\'s shape, within {100 * tolf:g}% (G2R-2 point 3: laid whole, never stretched)')
                     if miss not in self.pre: self.pre.append(miss)
             clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
-            if e.get('size') and w > 0 and h > 0: self.grow(pid, e, w, h, 'whole', min(w * k, h * k * e['size'][0] / e['size'][1]), e['size'][0], who)
-            src = self.kit.path(pid)
+            src = self.kit.path(pid); ruled = False
+            if e.get('middle') and e.get('size') and w > 0 and h > 0 and el.get('amount') is None and abs(w * k - h * k * e['size'][0] / e['size'][1]) > 0.5:
+                # release 4: a piece with a fixed middle and a line each side (flourish.rule), asked longer or shorter than its own shape. At its own shape it is drawn as before.
+                rp, rn = self.kit.rule(pid, w, h, k)
+                if rp: src = rp; ruled = True
+                for n in rn: self.note('run mirrored and repeated' if rp else 'rule laid whole', who, n)
+            if ruled: self.grow(pid, e, w, h, 'height', h * k, e['size'][1], who)
+            elif e.get('size') and w > 0 and h > 0: self.grow(pid, e, w, h, 'whole', min(w * k, h * k * e['size'][0] / e['size'][1]), e['size'][0], who)
             if e.get('emblem'):       # KG7: off until the emblem's icon is in parts.json
                 pressed, said = self.kit.emblem(pid); self.note('emblem pressed by code (KG7)' if pressed else 'emblem not laid', who, said)
                 if pressed: src = pressed; self.use(EMBLEM['icon'] if not isinstance(e['emblem'], dict) else e['emblem'].get('icon', EMBLEM['icon']))
-            if mdepth is not None and sub is None and pos == 'left:0;top:0;' and e.get('size') and 'rotate' not in fcss + flipcss:
+            if mdepth is not None and sub in (None, 'track') and pos == 'left:0;top:0;' and e.get('size') and 'rotate' not in fcss + flipcss:
                 # Nov 30, 2026, 7:30 PM MT (a fault shown by the Land view writer's run): the real seals are a hair narrower than high, and in a box on a
                 # half point they were drawn and read 51 pt across where 52 is laid. A control's own piece is moved to a whole point of the page, as the
                 # knobs are, only where the browser then draws it a point larger (gain_pt); a piece that is drawn as large as it can be stays where it was.
                 gx, gy = self.gain_pt(ax, w, min(w, h * e['size'][0] / e['size'][1])), self.gain_pt(ay, h, min(h, w * e['size'][1] / e['size'][0]))
-                if gx or gy: pos = f'left:{gx:g}px;top:{gy:g}px;'
-            out += self.skin_img(src, f'{pos}width:{w:g}px;height:{h:g}px;object-fit:contain;{fcss}{flipcss}{clipcss}', mdepth, sub, 'piece')
+                # Release 6 (Dec 2, 2026; a fault shown by round 3: 27 toggles on the iPad at 125%, read 33 pt high in a box of 34): the toggle's track is such a piece
+                # too (273 by 117 px: in a box of 79 by 34 it is 33.86 pt high) and is moved the same way. Before, the track was left out and handed no origin.
+                if gx or gy: pos = f'left:{gx:g}px;top:{gy:g}px;'; self.__dict__.setdefault('moved', []).append(dict(id=self.cur['id'], who=who, part=pid, sub=sub, why='track' if sub else 'gain', by=[gx, gy], box=[ax, ay, w, h], window=None))
+            if e.get('ink'): self.ink_note(pid, e, who)
+            if e.get('lay') == 'tool' and e.get('size') and w > 0 and h > 0 and src == self.kit.path(pid):
+                # release 6: a piece whose row says "lay": "tool" is resampled whole by the tool to the size it is drawn at (its own shape, as large as the box holds), so the raster
+                # of the page is the tool's and lay.py can give it; the page lays it as before (centred, whole)
+                dw_ = min(w, h * e['size'][0] / e['size'][1]); src = self.kit.whole(pid, dw_, dw_ * e['size'][1] / e['size'][0], k)
+            out += self.skin_img(src, f'{pos}width:{w:g}px;height:{h:g}px;object-fit:contain;{fcss}{flipcss}{clipcss}', mdepth, sub, 'piece', ic=pid if pid.startswith('icon.') else None)
         if eff_name in ('glow_gold', 'glow_gold_soft') and kind == 'plate' and not grey: out += f'<div class="v lit" style="{pos}width:{w:g}px;height:{h:g}px"></div>'
         return out, pid, e, left
 
@@ -906,6 +1234,20 @@ class Composer:
         if bad: raise LayoutError(f'{self.name}: {who}: unknown key(s) {sorted(bad)} (see SCHEMA.md)')
         if 'own_words' in el and el['own_words'] not in (True, False):      # RULINGS-G2 P2C-71: a mark for the lint of dk/measure.py (--longest); this tool draws nothing for it
             raise LayoutError(f'{self.name}: {who}: "own_words" is true or false')
+        if 'longest_key' in el and not (isinstance(el['longest_key'], str) and el['longest_key'].strip()):      # release 6 (ruled by Project Planner, 12:54 AM MT, Dec 2, 2026): the text key whose bound the lint of dk/measure.py (--longest) fills this element's blanks with; this tool draws nothing for it
+            raise LayoutError(f'{self.name}: {who}: "longest_key" is a text key, a string')
+        if 'at_edge' in el and el['at_edge'] not in ('picture', 'whole'):      # release 6 (asked by the layout library builder, 1:03 AM MT, Dec 2, 2026; the name is its PROPOSAL): how the library's window foot treats this text; this tool draws nothing for it
+            raise LayoutError(f'{self.name}: {who}: "at_edge" is "picture" or "whole"')
+        if 'pin' in el:      # P2C-141 (e), P2C-151 (c): taken for its form; the window view places by it
+            if el['pin'] not in PINS: raise LayoutError(f'{self.name}: {who}: "pin" is one of {", ".join(PINS)} (P2C-151 (c))')
+        if 'page_frame' in el:      # P2C-161 (c), P2C-170 (b) (2): taken for its form; the window view lays the frame at the window's edge by it
+            pf = el['page_frame']; pr_ = self.byid.get(parent) if parent is not None else None
+            if parent is None:
+                b_ = el.get('box')
+                if pf is not True or not el.get('bleed') or 'pin' in el or not (self.in_view or (isinstance(b_, list) and len(b_) == 4 and abs(b_[0]) <= 0.01 and abs(b_[1]) <= 0.01 and abs(b_[2] - self.W) <= 0.01 and abs(b_[3] - self.H) <= 0.01)):      # in the window view the frame's box is the real window's (frame_at), tested there
+                    raise LayoutError(f'{self.name}: {who}: on a top-level element "page_frame" is true, with "bleed": true, no "pin" and the whole design window as its box [0, 0, {self.W:g}, {self.H:g}] (P2C-161 (c))')
+            elif not pr_ or pr_['el'].get('page_frame') is not True or pr_['parent'] is not None or pf not in FRAME_CORNERS + FRAME_RAILS:
+                raise LayoutError(f'{self.name}: {who}: "page_frame" on a child is one of {", ".join(FRAME_CORNERS + FRAME_RAILS)}, and only on a direct child of the top-level element with "page_frame": true (P2C-161 (c))')
         if el.get('shape') == 'line' or ('points' in el and 'box' not in el):
             if len(el.get('points', [])) != 4: raise LayoutError(f'{self.name}: {who}: a line needs "points": [x1, y1, x2, y2]')
             x1, y1, x2, y2 = el['points']; sw = el.get('stroke_w', 1); rnd = el.get('cap') == 'round'
@@ -927,8 +1269,10 @@ class Composer:
         if role not in ROLES + (None,): raise LayoutError(f'{self.name}: {who}: unknown role "{role}" (one of {ROLES})')
         if el.get('kind') is not None:
             kinds = self.shape.get('kinds') or {}
-            if el['kind'] not in kinds: raise LayoutError(f'{self.name}: {who}: unknown kind "{el["kind"]}" (rules.json names for this shape: {", ".join(k for k in kinds if not k.startswith("_")) or "none"})')
-            if role not in BUTTON_ROLES: raise LayoutError(f'{self.name}: {who}: "kind" is for a button (role primary, secondary or small), not for role {role}')
+            if el['kind'] not in kinds or el['kind'].startswith('_'): raise LayoutError(f'{self.name}: {who}: unknown kind "{el["kind"]}" (rules.json names for this shape: {", ".join(k for k in kinds if not k.startswith("_")) or "none"})')
+            if el['kind'] in ROW_KINDS:
+                if role != 'row': raise LayoutError(f'{self.name}: {who}: "kind": "{el["kind"]}" is for a row (role row), not for role {role}')
+            elif role not in BUTTON_ROLES: raise LayoutError(f'{self.name}: {who}: "kind" is for a button (role primary, secondary or small), not for role {role}')
         if isinstance(el.get('dim'), (int, float)) and not isinstance(el.get('dim'), bool):
             raise LayoutError(f'{self.name}: {who}: "dim" is now the dim layer ("dim": true). To darken a picture use "darken": {el["dim"]}')
         is_ctl = role in CONTROL_ROLES; states = el.get('state', []); states = [states] if isinstance(states, str) else list(states)
@@ -962,12 +1306,13 @@ class Composer:
         known = self.S['states']
         if role == 'toggle':
             tk = self.sz['toggle']['knob']; on = bool(el.get('on')); kx = (w - tk - (h - tk) / 2) if on else (h - tk) / 2
-            hh, _, _, code_states = self.part_html('toggle.track', states + ['on' if on else 'off'], w, h, who, None, md, 'track'); visual += hh
+            hh, _, _, code_states = self.part_html('toggle.track', states + ['on' if on else 'off'], w, h, who, None, md, 'track', ax=ax + x, ay=ay + y); visual += hh
             kl, kt = self.whole_pt(ax + x, kx), self.whole_pt(ay + y, (h - tk) / 2)
             visual += self.part_html('knob.round', [], tk, tk, who, None, md + 1, 'knob', f'left:{kl:g}px;top:{kt:g}px;')[0]
         elif role == 'slider':
             gv = self.sz['slider']['groove']; tk = self.sz['slider']['knob']; v = min(1.0, max(0.0, float(el.get('value', 0)))); gy = (h - gv) / 2
-            hh, _, _, code_states = self.part_html('bar.groove.track', states, w, gv, who, None, md, 'groove', f'left:0;top:{gy:g}px;'); visual += hh
+            gp = 'slider.track' if self.kit.P.get('slider.track', {}).get('kind') == 'plate' else 'bar.groove.track'      # the kit switch (Dec 1, 2026): the slider's own painted groove where the parts hold it
+            hh, _, _, code_states = self.part_html(gp, states, w, gv, who, None, md, 'groove', f'left:0;top:{gy:g}px;'); visual += hh
             cxk = tk / 2 + v * (w - tk)
             if cxk > 2: visual += self.part_html('bar.fill.gold', [], cxk, max(1, gv - 2), who, None, None, None, f'left:0;top:{gy + 1:g}px;')[0]
             kl, kt = self.whole_pt(ax + x, cxk - tk / 2), self.whole_pt(ay + y, (h - tk) / 2)      # the gold fill still ends at the value
@@ -979,7 +1324,9 @@ class Composer:
             hs = min(h, self.sz['stepper']['h']); ah = round(hs * 0.4, 2); col = self.S['icon_colors']['light']
             for side, ic, end in (('left', 'icon.step_left', el.get('at_start')), ('right', 'icon.step_right', el.get('at_end'))):
                 op = f'opacity:{self.S["states"]["at end"]["opacity"]};' if end else ''
-                over += f'<div class="v" style="position:absolute;{side}:0;top:0;width:{hs:g}px;height:{h:g}px;display:flex;align-items:center;justify-content:center;{op}">{self.icon_html(ic, ah, col, who)}</div>'
+                # the kit switch (Dec 1, 2026): the redraw holds one stepper arrow; "icon.step_right" is then the same picture ("copy_of", no tint) and the tool mirrors it
+                mir = 'transform:scaleX(-1);' if side == 'right' and self.P.get(ic, {}).get('_base') == 'icon.step_left' and not self.P[ic].get('tint') else ''
+                over += f'<div class="v" style="position:absolute;{side}:0;top:0;width:{hs:g}px;height:{h:g}px;display:flex;align-items:center;justify-content:center;{op}">{self.icon_html(ic, ah, col, who, mir)}</div>'
         elif 'part' in el:
             hh, _, part_e, code_states = self.part_html(el['part'], states, w, h, who, el, md, None, ax=ax + x, ay=ay + y,
                                                          glow=not any(known.get(s, {}).get('glow') is False for s in states), effect=el.get('effect'))
@@ -1067,6 +1414,12 @@ class Composer:
         if cm in ('y', 'x'):      # P2-52: a region that scrolls is cut at its top and its foot only, so a rim, a focus ring and a glow are drawn whole to the left and right
             for q in (('content_w', 'scroll_x') if cm == 'y' else ('content_h', 'scroll', 'scrollbar')):
                 if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true' + (' or "x"' if cm == 'y' else ' or "y"') + f'; this region is "clip": "{cm}", which does not cut that way')
+        if 'fade' in el:      # RULINGS-G2 P2C-120 (a): a row that scrolls sideways fades out at a side where more of it lies. A mask on the row: nothing is laid over the ground
+            fd = el['fade']
+            if cm not in (True, 'x'): raise LayoutError(f'{self.name}: {who}: "fade" is for a window whose row scrolls sideways: it needs "clip": "x" or "clip": true')
+            if not (isinstance(fd, (list, tuple)) and len(fd) == 2 and all(isinstance(q, (int, float)) and not isinstance(q, bool) and q >= 0 for q in fd)):
+                raise LayoutError(f'{self.name}: {who}: "fade" is [left, right], two widths of 0 or more in pt (0 = no fade at that side); {json.dumps(fd)} is not')
+            if fd[0] + fd[1] > w + 1e-6: raise LayoutError(f'{self.name}: {who}: "fade" {fd[0]:g} and {fd[1]:g} are together wider than the window ({w:g})')
         if cm:
             far = 100000; cut_css = {True: 'overflow:hidden', 'y': f'clip-path:inset(0 {-far}px)', 'x': f'clip-path:inset({-far}px 0)'}[cm]; cut_at = f' data-clip="{cm}"' if cm in ('y', 'x') else ''
             bh, bw = h, w; ch = float(el.get('content_h', bh)); cw = float(el.get('content_w', bw)); sc = float(el.get('scroll', 0)); scx = float(el.get('scroll_x', 0))
@@ -1075,6 +1428,13 @@ class Composer:
                 if c.get('as_label') and lab_treat: self.note('as_label not made', c.get('name') or f'{eid}.{i}', 'its parent is a region that is cut ("clip"); it is drawn under the grey of its parent\'s state as before')
             inner = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, eid, ax + x - scx, ay + y - sc) for i, c in enumerate(el.get('children', [])))
             kids = f'<div class="clipbox"{cut_at} style="position:absolute;inset:0;{cut_css}"><div style="position:absolute;left:{-scx:g}px;top:{-sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div>'
+            if 'fade' in el:
+                fl, fr_ = float(el['fade'][0]), float(el['fade'][1]); rec['fade'] = dict(left=fl, right=fr_, scroll_x=scx, content_w=cw, w=bw)
+                if fl or fr_:      # the mask's box reaches a screen's height over and under a window cut at its sides only, so what hangs out there stays whole
+                    self.any_fade = True; mo = self.H if cm == 'x' else 0
+                    grad = 'linear-gradient(to right,' + (f'transparent 0,#000 {fl:g}px' if fl else '#000 0') + ',' + (f'#000 calc(100% - {fr_:g}px),transparent 100%' if fr_ else '#000 100%') + ')'
+                    kids = (f'<div class="clipbox"{cut_at} style="position:absolute;inset:0;{cut_css}"><div class="fadebox" style="position:absolute;left:0;right:0;top:{-mo:g}px;bottom:{-mo:g}px;'
+                            f'-webkit-mask-image:{grad};mask-image:{grad}"><div style="position:absolute;left:{-scx:g}px;top:{mo - sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div></div>')
             if ch > bh + 0.01 and el.get('scrollbar', True):
                 sbw = self.shape['scrollbar_w']; sb = self.S['scrollbar']; th = max(min(bh, sb['min_thumb'] * self.shape.get('scale', 1)), bh * bh / ch); ty = (bh - th) * (sc / (ch - bh))
                 kids += (f'<div class="v sb" style="position:absolute;right:0;top:0;width:{sbw}px;height:{bh:g}px;background:{sb["track"]};border-radius:{sbw / 2}px">'
@@ -1111,7 +1471,16 @@ class Composer:
         elif st_css or dy:
             sw = lambda q: f'<div class="stw" style="{f}{mv}">{q}</div>'
             if whole: body = (f'{sw(visual + label)}{rk}{sw(kids)}{over}' if rk else f'{sw(visual + label + kids)}{over}')
-            elif any(known.get(s, {}).get('label') for s in code_states): body = (f'{sw(visual)}{rk}{sw(kids)}{label}{kids_out}{over}' if rk else f'{sw(visual + kids)}{label}{kids_out}{over}')
+            elif any(known.get(s, {}).get('label') for s in code_states):
+                # The kit switch (Dec 1, 2026; asked by the layout library builder at 10:53 AM MT): parts.json "painted_as": "<state>" on a part says its picture is
+                # that state already (the redraw's dead plates, the spent tool's dashed plate). The state's filter is then not laid on the part a second time;
+                # the children keep the grey and the label keeps its treatment.
+                pa = (part_e or {}).get('painted_as')
+                if pa in code_states and known.get(pa, {}).get('filter'):
+                    fo = ' '.join(known[s_]['filter'] for s_ in code_states if s_ != pa and known.get(s_, {}).get('filter')); so = f'filter:{fo};' if fo else ''
+                    swv = lambda q: f'<div class="stw" style="{so}{mv}">{q}</div>'
+                else: swv = sw
+                body = (f'{swv(visual)}{rk}{sw(kids)}{label}{kids_out}{over}' if rk else f'{sw(visual + kids)}{label}{kids_out}{over}' if swv is sw else f'{swv(visual)}{sw(kids)}{label}{kids_out}{over}')
             else: body = f'{sw(visual)}{label}{rk}{kids}{over}'
         elif lab_in and lab_in[1]:      # a child with "as_label" under a label state of its parent: its picture and its children keep the grey, its label is clear of it
             sg = lambda q: f'<div class="stw" style="filter:{lab_in[1]};">{q}</div>' if q else ''
@@ -1119,12 +1488,12 @@ class Composer:
         else: body = visual + label + rk + kids + kids_out + over
         return f'<div class="el" data-id="{eid}"' + (' data-rot="1"' if el.get('rotate') else '') + f' style="{style}">{body}</div>'
 
-    def page(self):
-        S = self.S; css = ''
+    def page(self, view=None):
+        self.in_view = bool(view); S = self.S; css = ''; bw, bh = view['size'] if view else (self.W, self.H)      # view: the window view (P2C-141): the body is the real window
         for fam, f in S['fonts'].items():
             css += f"@font-face {{ font-family: F_{fam}; src: url('file://{os.path.join(self.styles_dir, f['file'])}'); font-weight: {f.get('weights', '400')}; }}\n"
         css += f"""* {{ box-sizing:border-box; margin:0; padding:0; }}
-body {{ width:{self.W}px; height:{self.H}px; overflow:hidden; background:#000; font-feature-settings:{S.get('features', 'normal')}; -webkit-font-smoothing:antialiased; }}
+body {{ width:{bw}px; height:{bh}px; overflow:hidden; background:#000; font-feature-settings:{S.get('features', 'normal')}; -webkit-font-smoothing:antialiased; }}
 .el {{ position:absolute; }} .stw {{ position:absolute; inset:0; }}
 img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; overflow:hidden; }}
 .in {{ position:absolute; inset:0; display:flex; white-space:nowrap; }} .ic {{ flex:none; display:block; }}
@@ -1146,7 +1515,11 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         for q in ([tn] if isinstance(tn, str) else tn): self.note('note of the layout', 'screen', str(q))
         els = self.L.get('elements')
         if not isinstance(els, list): raise LayoutError(f'{self.name}: "elements" must be a list')
-        body = ''.join(self.el_html(el, str(i), None, 0, False, None, 0, 0) for i, el in enumerate(els))
+        if view:      # each top-level piece in a box of its own, which is moved and scaled after the page has settled (the words are fitted at the design size first)
+            body = ''.join(self.el_html(el, str(i), None, 0, False, None, 0, 0) if tf is None else
+                           f'<div class="wv" data-wv="{tf}" style="position:absolute;left:0;top:0;width:{self.W}px;height:{self.H}px;transform-origin:0 0;' + ('will-change:transform;' if i in view.get('whole', ()) else '') + '">' + self.el_html(el, str(i), None, 0, False, None, 0, 0) + '</div>'
+                           for i, (el, tf) in enumerate(view['pieces']))
+        else: body = ''.join(self.el_html(el, str(i), None, 0, False, None, 0, 0) for i, el in enumerate(els))
         return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
     JS = """() => { const R = v => Math.round(v*1000)/1000; const rect = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(R) };
@@ -1165,7 +1538,8 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         return { id: e.dataset.t, ink: [il, ir].map(R), group: [gl, gr].map(R), pt: parseFloat(cs.fontSize), family: cs.fontFamily, weight: cs.fontWeight, line_h: parseFloat(cs.lineHeight),
                  box: rect(e), vis: vis(e), room: [rb.left+pad[0], rb.top, rb.width-pad[0]-pad[1], rb.height].map(R),
                  content: [l, t, rr-l, bb-t].map(R), scroll_w: e.scrollWidth, client_w: e.clientWidth } });
-      return { els, vs, ms, texts, fonts: [...document.fonts].map(f => [f.family, f.status]) } }"""
+      const ics = [...document.querySelectorAll('img[data-ic]')].map(e => { const o = e.closest('[data-id]'); return { pid: e.dataset.ic, id: o ? o.dataset.id : null, box: rect(e), vis: vis(e), tf: getComputedStyle(e).transform } });
+      return { els, vs, ms, texts, ics, fonts: [...document.fonts].map(f => [f.family, f.status]) } }"""
 
     # RULINGS-5 L17: an icon beside words that may wrap is drawn with them as one group. The words' box is drawn in to its widest line, so the
     # row's own placing (centre, left or right) acts on icon and words together. Never wider than the room the words had.
@@ -1178,6 +1552,8 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
     CSS_METAL = """body{background:#f0f!important} *{filter:none!important;box-shadow:none!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;clip-path:none}
       .el{background:none!important} .v,.in,.ring{visibility:hidden!important} [data-m="%d"]{visibility:visible!important}"""
     CSS_NOTEXT = "[data-t]{visibility:hidden!important}"
+    CSS_NOICON = "img[data-ic]{visibility:hidden!important}"      # P2C-147 (i): the ground under the kit icons
+    CSS_NOFADE = ".fadebox{-webkit-mask-image:none!important;mask-image:none!important}"      # P2C-120: every read is made with the fades off; only the picture carries them
     CSS_MASK = """body{background:#000!important} *{filter:none!important;box-shadow:none!important;opacity:1!important;text-shadow:none!important;backdrop-filter:none!important}
       .v,.ring,.ic{visibility:hidden!important} .fx .b,.fx .e{visibility:hidden!important}
       .fx .f{background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important} .tx,.tx *{color:#fff!important}"""
@@ -1206,7 +1582,12 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         hp = os.path.join(self.kit.tmp, self.name + '.html'); open(hp, 'w', encoding='utf-8').write(self.page())
         pg = browser.new_page(viewport=dict(width=self.W, height=self.H), device_scale_factor=k)
         pg.goto('file://' + hp, wait_until='load'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(80)
-        pg.evaluate(self.JS_GROUP); A = self.shot(pg); m = pg.evaluate(self.JS)
+        pg.evaluate(self.JS_GROUP); P = None
+        if getattr(self, 'any_fade', False):      # P2C-120: the picture carries the fades; every read from here on is made with them off, so no measure changes
+            P = self.shot(pg); pg.add_style_tag(content=self.CSS_NOFADE)
+        A = self.shot(pg); m = pg.evaluate(self.JS); self.G = None
+        if m.get('ics'):      # P2C-147 (i): the same page without its kit icons, for the ground under each
+            tag = pg.add_style_tag(content=self.CSS_NOICON); self.G = self.shot(pg); tag.evaluate('e => e.remove()')
         for f in self.flat: f['box'] = m['els'][f['id']]; f['vis'] = m['vs'][f['id']]
         if getattr(self, 'turned', False):
             # G2R-13 Part 2, P2-56 (the lead's word of 1:15 AM MT, Dec 1, 2026): a turned element is read by the upright box around its turned corners, which is right for
@@ -1299,6 +1680,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             if ext == 'webp': im.save(p, 'WEBP', quality=92, method=4)
             elif ext == 'jpg': im.save(p, 'JPEG', quality=92)
             else: im.save(p)
+        if P is not None: A = P      # the picture with its fades
         save(Image.fromarray(A), pic); res['picture'] = os.path.basename(pic)
         if args.touch and self.shape['touch']:
             im = Image.fromarray(A).copy(); d = ImageDraw.Draw(im)
@@ -1309,6 +1691,145 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         res['seconds'] = round(time.time() - t0, 2)
         json.dump(res, open(os.path.join(out, self.name + '_measures.json'), 'w'), indent=1)
         open(os.path.join(out, self.name + '_measures.md'), 'w').write(self.report(res))
+        return res
+
+    # ---------- the window view (P2C-141 (c) to (f), P2C-151)
+    def frame_at(self, el, W2, H2, notes, runs=None):
+        """P2C-161 (c): the page frame for a window of W2 by H2 design units (the real window divided by s). Each corner window keeps its offset from its own
+        corner. Each side's rail is laid again from that side's first window, in steps of its run, every second one the mirrored window, the last one cut."""
+        Wd, Hd = self.W, self.H; kids = []; sides = {}; nm = el.get('name', 'page frame')
+        for ch in el.get('children') or []:
+            if isinstance(ch, dict) and ch.get('page_frame') in FRAME_RAILS and isinstance(ch.get('box'), list) and len(ch['box']) == 4: sides.setdefault(ch['page_frame'], []).append(ch)
+        done = set()
+        for ch in el.get('children') or []:
+            pf = ch.get('page_frame') if isinstance(ch, dict) else None; b = ch.get('box') if isinstance(ch, dict) else None
+            if pf in FRAME_CORNERS and isinstance(b, list) and len(b) == 4:
+                kids.append(dict(ch, box=[b[0] if 'left' in pf else W2 - (Wd - b[0]), b[1] if pf.startswith('top') else H2 - (Hd - b[1]), b[2], b[3]]))
+            elif pf in sides:
+                if pf in done: continue
+                done.add(pf); ws = sides[pf]; a = 0 if pf in ('top', 'bottom') else 1; first = ws[0]; fb_ = first['box']; lb_ = ws[-1]['box']
+                c0 = fb_[a]; c1 = (Wd, Hd)[a] - (lb_[a] + lb_[2 + a]); full = (W2, H2)[a] - c0 - c1; cross = fb_[1 - a] if pf in ('top', 'left') else (W2, H2)[1 - a] - ((Wd, Hd)[1 - a] - fb_[1 - a])
+                fk = [q for q in (first.get('children') or []) if isinstance(q, dict) and isinstance(q.get('box'), list) and len(q['box']) == 4]
+                if len(ws) > 1: step = fb_[2 + a]
+                elif len(fk) == 1:      # one window only (a side shorter than one run): the piece's length less its lead at both ends, read from the boxes
+                    step = max(fb_[2 + a], math.floor(fk[0]['box'][2 + a] + 2 * fk[0]['box'][a] + 1e-6)); notes.append(f'"{nm}": the side {pf} has one window; its run ({step:g}) is read from the piece\'s box and may differ from the library\'s by 1')
+                else: step = fb_[2 + a]; notes.append(f'"{nm}": the side {pf} has one window and not one piece in it; its run is taken as the window\'s length')
+                if step <= 0: raise LayoutError(f'{self.name}: element "{nm}": the side {pf} of the page frame has no run')
+                at = 0.0; i = 0
+                while at < full - 0.01:
+                    src = ws[1] if (i % 2 and len(ws) > 1) else first; nb = list(src['box']); nb[a] = c0 + at; nb[2 + a] = min(step, full - at); nb[1 - a] = cross
+                    kk = [dict(q) for q in (src.get('children') or [])]
+                    if i % 2 and len(ws) == 1:
+                        for q in kk: q['flip'] = 'h' if a == 0 else 'v'
+                    w_ = dict(src, box=nb, children=kk)
+                    if 'name' in src: w_['name'] = re.sub(r'\d+$', str(i + 1), str(src['name']))
+                    for q in kk:
+                        if 'name' in q: q['name'] = re.sub(r'\d+$', str(i + 1), str(q['name']))
+                    kids.append(w_); at += nb[2 + a]; i += 1
+                if runs is not None: runs[pf] = dict(windows=i, run=step, length=round(full, 3))
+            else:
+                kids.append(ch)
+                if isinstance(ch, dict): notes.append(f'"{nm}": the child "{ch.get("name", "?")}" says no place ("page_frame"); it stays where the design has it')
+        return dict(el, box=[0, 0, W2, H2], children=kids)
+
+    def window_view(self, browser, out, Wr, Hr, ins, hits=False):
+        """Draws this layout on a real window of Wr by Hr pt with the system insets ins (top, bottom, left, right). No check is run: a picture and a small file.
+        The ground (every top-level element with "bleed" or "dim" whose box is the whole design window) is scaled to cover the window; a piece with a "pin" hangs from its anchor on the real safe box
+        (a span runs from side to side); every other piece is part of the block: the design box times s, centred in the real safe box."""
+        t0 = time.time(); os.makedirs(out, exist_ok=True); k = self.k; fam = self.L['shape']; pl = window_place(self.R, fam, Wr, Hr, ins); s = pl['s']
+        x0, y0, x1, y1 = self.shape['design_box']; Wd, Hd = self.W, self.H; sx0, sy0, sx1, sy1 = pl['safe']; bx, by = pl['block'][:2]
+        g_ = max(Wr / Wd, Hr / Hd); snap = lambda v: round(v * k) / k      # edges are rounded to device pixels ((c))
+        def tf(tx, ty, sc):
+            tx, ty = snap(tx), snap(ty)
+            return None if abs(tx) < 1e-9 and abs(ty) < 1e-9 and abs(sc - 1) < 1e-12 else f'translate({tx:.6f}px,{ty:.6f}px) scale({sc:.9f})'
+        els = self.L.get('elements')
+        if not isinstance(els, list): raise LayoutError(f'{self.name}: "elements" must be a list')
+        pieces = []; said = []; notes = []
+        for i, el in enumerate(els):
+            if not isinstance(el, dict): raise LayoutError(f'{self.name}: element {i} is not an object')
+            nm = el.get('name', f'element {i}'); pin = el.get('pin'); box = el.get('box')
+            if pin is not None and pin not in PINS: raise LayoutError(f'{self.name}: element "{nm}": "pin" is one of {", ".join(PINS)}')
+            whole = isinstance(box, list) and len(box) == 4 and box[0] <= 0.01 and box[1] <= 0.01 and box[0] + box[2] >= Wd - 0.01 and box[1] + box[3] >= Hd - 0.01
+            if el.get('page_frame') is True:      # P2C-161 (c): the page frame stands at the window's edge; rail and corner times s, the run lengthened to the window
+                if not (whole and el.get('bleed') and not pin): raise LayoutError(f'{self.name}: element "{nm}": on a top-level element "page_frame" is true, with "bleed": true, no "pin" and the whole design window as its box [0, 0, {Wd:g}, {Hd:g}] (P2C-161 (c))')
+                runs = {}; pieces.append((self.frame_at(el, Wr / s, Hr / s, notes, runs), tf(0, 0, s))); said.append(dict(id=str(i), name=nm, laid='frame', scale=round(s, 6), rails=runs))
+            elif (el.get('bleed') or el.get('dim')) and whole and not pin:      # the ground: a backdrop or a dim layer over the whole design window
+                pieces.append((el, tf((Wr - Wd * g_) / 2, (Hr - Hd * g_) / 2, g_))); said.append(dict(id=str(i), name=nm, laid='ground', scale=round(g_, 6)))
+            elif el.get('bleed') and not pin and self.L.get('over_field') is True:      # P2C-170 (b) (2): a smaller piece marked "bleed" in a layout over the field is the field's
+                pieces.append((el, tf((Wr - Wd * g_) / 2, (Hr - Hd * g_) / 2, g_))); said.append(dict(id=str(i), name=nm, laid='ground', of='the field (a smaller piece marked "bleed", P2C-170 (b) (2))', scale=round(g_, 6)))
+            elif pin and isinstance(box, list) and len(box) == 4 and pin.startswith('span'):
+                x, y, w, h = box; lo, ro = x - x0, x1 - (x + w); w2 = (sx1 - sx0) / s - lo - ro
+                if w2 <= 0: raise LayoutError(f'{self.name}: element "{nm}": the span has no length left on this window')
+                # release 4 (a fault the Title writer MEASURED at 4:31 PM MT, Dec 1, 2026): a "well" fill that is the span's own child lies at its track's whole box;
+                # where the layout gives that box (the design's [0, 0, w, h]) it takes the span's new length, as the track does. Before, the run ended with exit 2.
+                kids = [dict(c_, box=[0, 0, w2, h]) if isinstance(c_, dict) and c_.get('well') is True and isinstance(c_.get('box'), list) and len(c_['box']) == 4
+                        and all(abs(float(a_) - b_) <= 0.01 for a_, b_ in zip(c_['box'], (0, 0, w, h))) else c_ for c_ in el.get('children') or []]
+                pieces.append((dict(el, box=[x, y, w2, h], **({'children': kids} if el.get('children') else {})), tf(sx0 - x0 * s, (sy0 - y0 * s) if pin == 'span_top' else (sy1 - y1 * s), s))); said.append(dict(id=str(i), name=nm, laid='span', pin=pin, scale=round(s, 6)))
+            elif pin and isinstance(box, list) and len(box) == 4:
+                fx = 0 if 'left' in pin else 1 if 'right' in pin else 0.5; fy = 0 if 'top' in pin else 1 if 'bottom' in pin else 0.5
+                pieces.append((el, tf(sx0 + fx * (sx1 - sx0) - (x0 + fx * (x1 - x0)) * s, sy0 + fy * (sy1 - sy0) - (y0 + fy * (y1 - y0)) * s, s))); said.append(dict(id=str(i), name=nm, laid='pinned', pin=pin, scale=round(s, 6)))
+            else:
+                if pin: notes.append(f'"{nm}": a pin on an element with no box; laid with the block')
+                pieces.append((el, tf(bx - x0 * s, by - y0 * s, s))); said.append(dict(id=str(i), name=nm, laid='block', scale=round(s, 6)))
+        if self.L.get('over_field') is True:
+            lone = [q['name'] for q, (el_, _) in zip(said, pieces) if q['laid'] == 'block' and not el_.get('bleed') and not el_.get('dim')]
+            if lone: notes.append(f'"over_field": true and {len(lone)} top-level piece(s) with no "pin", laid with the block: ' + ', '.join(f'"{n_}"' for n_ in lone[:8]) + (' and more' if len(lone) > 8 else ''))
+        if not any(q['laid'] == 'ground' for q in said): notes.append('no ground (no top-level element with "bleed" or "dim" over the whole design window): the window shows black around the block')
+        part = [q['name'] for q, (el_, _) in zip(said, pieces) if q['laid'] == 'block' and (el_.get('bleed') or el_.get('dim'))]
+        fld = [q['name'] for q in said if q.get('of')]
+        if fld: notes.append(f'"over_field": true: {len(fld)} smaller top-level piece(s) marked "bleed" with no "pin" are the field\'s and take the ground\'s place and scale (P2C-170 (b) (2)): ' + ', '.join(f'"{n_}"' for n_ in fld[:8]) + (' and more' if len(fld) > 8 else ''))
+        if part: notes.append(f'{len(part)} top-level piece(s) with "bleed" or "dim" that do not cover the design window and have no "pin", laid with the block (P2C-170 (b) (2): a layout of blocks): ' + ', '.join(f'"{n_}"' for n_ in part[:8]) + (' and more' if len(part) > 8 else ''))
+        vw, vh = int(math.ceil(Wr - 1e-9)), int(math.ceil(Hr - 1e-9)); tag = f'_w{g(Wr)}x{g(Hr)}' + ('' if not any(ins) else '_i' + '-'.join(g(v) for v in ins))
+        # release 4 (P2C-188 (c) (5): a thin dark line from top to foot at x 335 of the Pause's field in the window of 1366 by 768, seen by the lead). MEASURED by
+        # the tool builder on a page of the field's nine tiles alone, Dec 1, 2026, 5:57 PM MT: two tiles lay over each other by half a point, 0.36 px of that
+        # window; the browser draws each tile's cut edge soft when the ground is scaled by a number that is not whole, and two soft edges do not add up to a
+        # whole cover, so the black page showed through (red through, on a red page). A ground made of more than one piece is now painted whole at the design
+        # size and scaled as one picture ("will-change:transform" on its box): the same page showed no line. A ground of one piece is drawn as before.
+        whole = {i_ for i_, (q_, (el_, t_)) in enumerate(zip(said, pieces)) if q_['laid'] == 'ground' and t_ is not None and len(el_.get('children') or []) > 1}
+        for i_ in whole: said[i_]['painted'] = 'whole at the design size, then scaled as one picture (release 4)'
+        hp = os.path.join(self.kit.tmp, self.name + tag + '.html'); open(hp, 'w', encoding='utf-8').write(self.page(view=dict(size=(vw, vh), pieces=pieces, whole=whole)))
+        pg = browser.new_page(viewport=dict(width=vw, height=vh), device_scale_factor=k)
+        pg.goto('file://' + hp, wait_until='load'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(80)
+        pg.evaluate(self.JS_GROUP)      # the words are fitted at the design size, as in the draw; then each piece goes to its place
+        if any(t_ is not None for _, t_ in pieces):
+            pg.evaluate("() => document.querySelectorAll('[data-wv]').forEach(e => { e.style.transform = e.dataset.wv })"); self.settle(pg)
+        A = self.shot(pg); m = pg.evaluate(self.JS); pg.close()
+        for q in said: q['rect'] = [round(v, 3) for v in m['els'][q['id']]] if q['id'] in m['els'] else None
+        best, tab = window_family(self.R, Wr, Hr, ins, touch=bool(self.shape.get('touch')))
+        if best != fam: notes.append(f'P2C-141 (d) gives this window the family {best}; the layout drawn is of {fam}')
+        res = dict(layout=self.name, file=os.path.relpath(self.path, ROOT), shape=fam, window=[Wr, Hr], insets=dict(zip(('top', 'bottom', 'left', 'right'), ins)), px_per_pt=k, px=[A.shape[1], A.shape[0]],
+                   s=round(s, 6), safe_box=[round(v, 4) for v in pl['safe']], block=[round(v, 4) for v in pl['block']], design_box=[x0, y0, x1, y1], ground_scale=round(g_, 6),
+                   family_by_d=best, families=tab, pieces=said, notes=notes)
+        im = Image.fromarray(A)
+        if hits:
+            if not self.shape.get('touch'): notes.append('--hits: the computer has no touch; no hit rectangle is drawn')
+            else:
+                try:
+                    pd_ = os.path.join(ROOT, 'proof')
+                    if pd_ not in sys.path: sys.path.insert(0, pd_)
+                    import touch_p2c141 as TP
+                except Exception as e:
+                    raise LayoutError(f'--hits needs proof/touch_p2c141.py (the mock maker\'s script, P2C-141 (f)): {e}')
+                L2 = dict(self.L, elements=[el for el, _ in pieces]); th, left, _ = TP.things(L2, fam, self.shape); T = {}
+                for q, (_, t_) in zip(said, pieces):
+                    T[q['id']] = (0.0, 0.0, 1.0) if t_ is None else tuple(float(v) for v in re.match(r'translate\(([-\d.]+)px,([-\d.]+)px\) scale\(([-\d.]+)\)', t_).groups())
+                real = []
+                for t in th:      # each thing's drawn box in the real window, by the place of its own top-level piece
+                    tx, ty, sc = T[t['control'].split('.')[0]]; x, y, w, h = t['drawn']; real.append(dict(t, drawn=[tx + x * sc, ty + y * sc, w * sc, h * sc]))
+                stops = (ins[2], ins[0], Wr - ins[3], Hr - ins[1]); H_ = TP.hits_f(real, 1.0, stops) if real else []; d = ImageDraw.Draw(im); hs = []
+                for t, h_ in zip(real, H_):
+                    x, y, w, h = t['drawn']; r_ = h_['rect']; short = min(h_['w'], h_['h'])
+                    d.rectangle([x * k, y * k, (x + w) * k - 1, (y + h) * k - 1], outline=(0, 255, 255), width=1)
+                    d.rectangle([r_[0] * k, r_[1] * k, r_[2] * k - 1, r_[3] * k - 1], outline=(255, 0, 0) if short < 44 - 0.005 else (255, 160, 0) if short < 48 - 0.005 else (255, 0, 255), width=max(2, k))
+                    hs.append(dict(name=t['name'], role=t['role'], drawn=[round(v, 2) for v in t['drawn']], hit=[round(r_[0], 2), round(r_[1], 2), round(r_[2] - r_[0], 2), round(r_[3] - r_[1], 2)], w=round(h_['w'], 2), h=round(h_['h'], 2), stopped=h_['why']))
+                d.rectangle([sx0 * k, sy0 * k, sx1 * k - 1, sy1 * k - 1], outline=(255, 255, 0), width=1); d.rectangle([bx * k, by * k, (bx + pl['block'][2]) * k - 1, (by + pl['block'][3]) * k - 1], outline=(0, 255, 0), width=1)
+                res['hits'] = hs; res['hits_left_out'] = dict(left); res['hits_by'] = 'proof/touch_p2c141.py hits_f (the mock maker\'s, P2C-141 (f)), on the real window: a side stops at the window\'s edge less the system inset'
+        ext = {'webp': 'webp', 'jpg': 'jpg', 'png': 'png'}[self.args.format]; pic = os.path.join(out, f'{self.name}{tag}' + ('_hits' if hits and 'hits' in res else '') + f'.{ext}')
+        if ext == 'webp': im.save(pic, 'WEBP', quality=92, method=4)
+        elif ext == 'jpg': im.save(pic, 'JPEG', quality=92)
+        else: im.save(pic)
+        res['picture'] = os.path.basename(pic); res['seconds'] = round(time.time() - t0, 2)
+        json.dump(res, open(os.path.join(out, f'{self.name}{tag}_window.json'), 'w'), indent=1)
         return res
 
     # ---------- contrast, on the render
@@ -1345,6 +1866,113 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                     ground='#%02x%02x%02x' % tuple(int(round(v)) for v in grgb))
 
     # ---------- checks
+    def words_cross(self, texts, tol):
+        """P2C-147 point 3. texts: the measures' texts (id, name, box, vis, ink, cap, lines_used, contrast_note, label_of). -> a list of (kind, element, other, said):
+        'cross': two elements with words, neither above the other in the layout's tree, whose drawn word boxes cross by more than tol both ways. The word
+            box of a text: sideways its letters (their ink, left to right); down from the top of its first line's capitals to the foot of its last line's
+            (the line box less the room above and below the capitals: a line box is higher than its letters, and two lines set close do not cross). Only
+            the part that is seen counts (what a list cuts away is not drawn). A text under a dim layer or wholly hidden by a later piece is not read here:
+            it is not there to be read (a HUD under a panel's dim, a row under a prompt).
+        'float': a floating piece (a part named in rules.json "floating_parts": a tooltip, a passing notice, a lesson) drawn later than a control whose
+            words it covers in part or whole, and neither stands in the other."""
+        byid = self.byid; out = []
+        def line(f):
+            s = set()
+            while f: s.add(f['id']); f = byid.get(f['parent'])
+            return s
+        def wbox(t):
+            vx, vy, vw, vh = t['vis']
+            if vw <= 0 or vh <= 0: return None
+            bx, by, bw, bh = t['box']; x0, x1 = max(vx, t['ink'][0]), min(vx + vw, t['ink'][1]); y0, y1 = vy, vy + vh
+            if not t.get('flat_ink'):      # a turned text is read by its seen box
+                lh = bh / max(1, t.get('lines_used') or 1); lead = max(0.0, (lh - t['cap']) / 2); y0, y1 = max(vy, by + lead), min(vy + vh, by + bh - lead)
+            return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
+        def unread(t): return str(t.get('contrast_note') or '').startswith(('under the dim layer', 'covered by'))
+        W = [(t, wbox(t), line(byid[t['id']])) for t in texts]
+        for i, (t, a, la) in enumerate(W):
+            if a is None or unread(t): continue
+            for u, b, lb in W[i + 1:]:
+                if b is None or unread(u) or t['id'] in lb or u['id'] in la: continue
+                if any(q['id'] in lb for q in self.floating_over(byid[t['id']])) or any(q['id'] in la for q in self.floating_over(byid[u['id']])): continue      # the floating case below
+                ox, oy = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+                if ox > tol + 1e-6 and oy > tol + 1e-6:
+                    out.append(('cross', t['name'], u['name'], f'"{t["text"]}" and "{u["text"]}" of "{u["name"]}" cross by {ox:.1f} sideways and {oy:.1f} down '
+                                f'(word boxes x {a[0]:.1f} to {a[2]:.1f}, y {a[1]:.1f} to {a[3]:.1f} and x {b[0]:.1f} to {b[2]:.1f}, y {b[1]:.1f} to {b[3]:.1f})'))
+        for t, a, la in W:      # (ii): one note for a text of a control, with every floating piece over it and the share of the word they cover
+            if a is None: continue
+            f = byid[t['id']]; own = f
+            while own and own['cd'] is None: own = byid.get(own['parent'])
+            if own is None: continue
+            cov = [q for q in self.floating_over(f) if own['id'] not in line(q) and q['order'] > own['order']]
+            cells = []
+            for q in cov:
+                qx, qy, qw, qh = q['vis']; c_ = (max(a[0], qx), max(a[1], qy), min(a[2], qx + qw), min(a[3], qy + qh))
+                if c_[2] - c_[0] > tol + 1e-6 and c_[3] - c_[1] > tol + 1e-6: cells.append((q, c_))
+            if not cells: continue
+            g = np.zeros((200, 400), bool); sx, sy = 400 / (a[2] - a[0]), 200 / (a[3] - a[1])      # the share, on a grid over the word box (pieces may lie on each other)
+            for q, c_ in cells: g[int(round((c_[1] - a[1]) * sy)):int(round((c_[3] - a[1]) * sy)), int(round((c_[0] - a[0]) * sx)):int(round((c_[2] - a[0]) * sx))] = True
+            share = float(g.mean()); names = ', '.join(f'"{q["name"]}" ({q["el"]["part"]})' for q, _ in cells)
+            out.append(('float', cells[0][0]['name'], own['name'], f'{names} {"lies" if len(cells) == 1 else "lie"} over {100 * share:.0f}% of the word "{t["text"]}" of the control "{own["name"]}"'
+                        + ('' if own is f else f' (its text "{t["name"]}")') + f', which {"it does" if len(cells) == 1 else "they do"} not stand in (the word x {a[0]:.1f} to {a[2]:.1f}, y {a[1]:.1f} to {a[3]:.1f}); '
+                        'the covered letters are left out of the contrast read (P2C-147 (c))'))
+        return out
+
+    def faint_icons(self, m, A, under_dim):
+        """P2C-147 (i): a NOTE where a kit icon stands under rules.json "icon_contrast_min" (3) to 1 against the ground under it. PROPOSAL of the compose tool
+        builder for the measure: the icon's opaque pixels (its own alpha, fitted to its drawn box, at least 0.9; at least 0.5 where there are few) are read in
+        the final picture (so a filter, a grey state and what lies over it count) and in the same page drawn without its kit icons (the ground). The ratio is
+        the WCAG one between the two median luminances: the median, so a thin outline of another tone does not decide. Not read: an icon under a dim layer,
+        out of view, turned, or hidden by a later piece. -> [(element, said)]"""
+        out = []; G = getattr(self, 'G', None); k = self.k; lo = float(self.R.get('icon_contrast_min', self.R.get('contrast', {}).get('disabled', 3.0)))
+        if G is None: return out
+        for ic in m.get('ics') or []:
+            f = self.byid.get(ic['id']); x, y, w, h = ic['box']; vx, vy, vw, vh = ic['vis']; tf = ic.get('tf') or 'none'
+            if f is None or min(w, h, vw, vh) <= 0 or under_dim(f): continue
+            if tf != 'none' and not tf.replace(' ', '').startswith(('matrix(1,0,0,1,', 'matrix(-1,0,0,1,')): continue
+            try: al = Image.open(self.kit.path(ic['pid'])).convert('RGBA').getchannel('A')
+            except (OSError, ValueError, LayoutError): continue
+            W_, H_ = max(1, round(w * k)), max(1, round(h * k)); s_ = min(W_ / al.width, H_ / al.height); iw, ih = max(1, round(al.width * s_)), max(1, round(al.height * s_))
+            cv = Image.new('L', (W_, H_), 0); cv.paste(al.resize((iw, ih), Image.LANCZOS), ((W_ - iw) // 2, (H_ - ih) // 2)); al = np.asarray(cv, float) / 255
+            X0, Y0 = round(x * k), round(y * k)
+            cx0, cy0 = max(0, X0, int(math.ceil(vx * k))), max(0, Y0, int(math.ceil(vy * k)))
+            cx1, cy1 = min(A.shape[1], X0 + W_, int(math.floor((vx + vw) * k))), min(A.shape[0], Y0 + H_, int(math.floor((vy + vh) * k)))
+            if cx1 - cx0 < 2 or cy1 - cy0 < 2: continue
+            a = A[cy0:cy1, cx0:cx1].astype(float); g = G[cy0:cy1, cx0:cx1].astype(float); d = np.abs(a - g).max(axis=2); best = None
+            for mk in (al, al[:, ::-1]):      # as painted and mirrored: the one that fits what the icon changed in the picture
+                mk = mk[cy0 - Y0:cy1 - Y0, cx0 - X0:cx1 - X0]; core = mk >= 0.9
+                if core.sum() < 24: core = mk >= 0.5
+                if core.sum() < 12: continue
+                sc = float(d[core].mean())
+                if best is None or sc > best[0]: best = (sc, core)
+            if best is None: continue
+            core = best[1]
+            if float(d.max()) < 3:      # nothing of the icon shows: hidden by a later piece (not read), or the very colour of its ground (read)
+                mine = set(); q = f
+                while q: mine.add(q['id']); q = self.byid.get(q['parent'])
+                mx, my = vx + vw / 2, vy + vh / 2
+                if any(q['order'] > f['order'] and q['id'] not in mine and any(z in q['el'] for z in ('part', 'fill', 'picture'))
+                       and q['vis'][0] <= mx <= q['vis'][0] + q['vis'][2] and q['vis'][1] <= my <= q['vis'][1] + q['vis'][3] for q in self.flat): continue
+            ci, cg = np.median(a[core], axis=0), np.median(g[core], axis=0); li, lg = float(np.median(self.lum(a[core]))), float(np.median(self.lum(g[core])))
+            r = (max(li, lg) + 0.05) / (min(li, lg) + 0.05)
+            if r < lo:
+                hx = lambda c: '#%02x%02x%02x' % tuple(int(round(v)) for v in c)
+                out.append((f['name'], f'{ic["pid"]} stands {r:.2f} to 1 against the ground under it (the icon\'s opaque pixels as drawn: median {hx(ci)}; the ground under them: {hx(cg)}); '
+                            f'under {lo:g} to 1 (rules.json "icon_contrast_min"; P2C-147 (i))' + (f'; the element\'s state is "{f["el"]["state"]}"' if f['el'].get('state') else '')))
+        return out
+
+    def floating_over(self, f):
+        """P2C-147 (c): the floating pieces (a part named in rules.json "floating_parts": a tooltip and its pointer, a passing notice, a lesson) that are
+        drawn later than the element f, are seen, and neither stand in f's line nor hold f."""
+        fp = set(self.R.get('floating_parts', ('tooltip', 'tooltip.pointer', 'plate.notice', 'plate.lesson'))); mine = set(); q = f
+        while q: mine.add(q['id']); q = self.byid.get(q['parent'])
+        out = []
+        for q in self.flat:
+            if q['el'].get('part') not in fp or q['order'] < f['order'] or q['id'] in mine or q['vis'][2] <= 0 or q['vis'][3] <= 0: continue
+            z = q; inq = False
+            while z and not inq: inq = z['id'] == f['id']; z = self.byid.get(z['parent'])
+            if not inq: out.append(q)
+        return out
+
     def check(self, m, A, B, M):
         R, k, W, H, sh, sz = self.R, self.k, self.W, self.H, self.shape, self.sz; tol = R['tolerance_px'] / k; unit = 'px' if sh.get('scale', 1) != 1 else 'pt'
         px = [A.shape[1], A.shape[0]]; checks = []
@@ -1379,9 +2007,16 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             dim_under = under_dim(f); Mt = M
             if B is not None and not dim_under and t['id'] in getattr(self, 'own', {}):
                 ox, oy, own = self.own[t['id']]; Mt = np.zeros_like(M); hh, ww = min(own.shape[0], M.shape[0] - oy), min(own.shape[1], M.shape[1] - ox); Mt[oy:oy + hh, ox:ox + ww] = own[:hh, :ww]
+            # P2C-147 (c): the letters a floating piece covers are left out of the contrast read, whether it covers part of the word or all of it
+            fcov = [q for q in self.floating_over(f) if q['vis'][0] < t['vis'][0] + t['vis'][2] and t['vis'][0] < q['vis'][0] + q['vis'][2] and q['vis'][1] < t['vis'][1] + t['vis'][3] and t['vis'][1] < q['vis'][1] + q['vis'][3]]
+            if fcov and B is not None and not dim_under:
+                Mt = Mt.copy()
+                for q in fcov:
+                    qx, qy, qw, qh = q['vis']; Mt[max(0, int(math.floor(qy * k))):int(math.ceil((qy + qh) * k)), max(0, int(math.floor(qx * k))):int(math.ceil((qx + qw) * k))] = 0
             hal = f.get('halo') and getattr(self, 'Bh', None) is not None; hw = R.get('halo_min_em', 0.06) * t['pt'] if hal else 0
             con = 'under the dim layer' if dim_under else (self.contrast(t['vis'], A, self.Bh if hal else B, Mt, hw * k) if B is not None else 'not measured')
             if hal and isinstance(con, dict): con['halo'] = round(hw, 2)
+            if fcov and con == 'not in view': con = f'covered by "{fcov[-1]["name"]}", drawn later'
             if isinstance(con, dict) and (con.pop('same') or getattr(self, 'hidden', {}).get(t['id'])):
                 vx, vy, vw, vh = t['vis']; mx, my = vx + vw / 2, vy + vh / 2; mine = {q['id'] for q in chain(f)}
                 top = [q for q in self.flat if q['order'] > f['order'] and q['id'] not in mine and f['id'] not in {z['id'] for z in chain(q)}
@@ -1416,6 +2051,8 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                 gap = [gl - (fb(f)[0] + cf[0]), (fb(f)[0] + fb(f)[2] - cf[1]) - gr]; said = f'content {gr - gl:.1f} wide; {f["box"][2] - sum(cf):.1f} between the ends\' art, which stops {cf[0]:.1f} and {cf[1]:.1f} in'
                 if f['role'] in BUTTON_ROLES:
                     add(f'button content clear of its rivets, {unit}', f['name'], f'left {gap[0]:.1f}, right {gap[1]:.1f} ({said})', f'>= {tol:.2f} each side (1 px of the picture): nothing touches or lies over the art of the plate\'s ends', min(gap) >= tol - 1e-6)
+                elif f['role'] == 'tab':      # P2C-135 (a), Dec 1, 2026: a tab's word is laid rivet to rivet; a word on a rivet or stud is a MISS at any shape and Text size
+                    add(f'tab word clear of its rivets, {unit}', f['name'], f'left {gap[0]:.1f}, right {gap[1]:.1f} ({said})', f'>= {tol:.2f} each side (1 px of the picture): the word stands between the rivets of the tab\'s ends (P2C-135 (a))', min(gap) >= tol - 1e-6)
                 elif el.get('lines', 1) == 1 and min(gap) < tol - 1e-6:
                     self.note('label runs onto the ends of its plate', f['name'], f'"{t.get("text") or f.get("words")}": {said}; over an end by {-min(gap):.1f}')
             elif pe is pe0 and pe and pe.get('caps') and not pe.get('fixed') and el.get('lines', 1) == 1:   # a plate with no "clear_from" (a stand-in): a label that runs onto the shaped ends of its plate: told, not failed
@@ -1430,6 +2067,19 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                               contrast=con if isinstance(con, dict) else None, contrast_note=con if isinstance(con, str) else None, contrast_asked=need, disabled=dis,
                               cut=round(1 - (t['vis'][2] * t['vis'][3]) / max(1e-6, t['box'][2] * t['box'][3]), 2), vis=t['vis'], scales=self.grows(el), line_faces=lf, ink=t['ink'], group=t['group']))
             if flat: texts[-1]['flat_ink'] = ti; texts[-1]['flat_box'] = tb      # the fit of a turned text is read with the turn taken off: its letters and its box, flat
+        # ---- P2C-147 point 3 (the lead's mail of 12:33 PM MT, Dec 1, 2026): (i) words that cross are a MISS; (ii) a floating piece over the word of a
+        # control it does not belong to is a NOTE with both names. The cures are the layout writers'.
+        for kind_, a_, b_, said in self.words_cross(texts, tol):
+            if kind_ == 'cross': add(f'words clear of other words, {unit}', a_, said, f'no two elements with words, neither the other\'s parent, have word boxes that cross by more than {tol:.2f} both ways (1 px of the picture)', False)
+            else: self.note('floating piece over the word of a control', a_, said)
+        # ---- P2C-147 (i): a kit icon that stands under 3 to 1 against the ground under it
+        for nm_, said in self.faint_icons(m, A, under_dim): self.note('faint icon', nm_, said)
+        # ---- P2C-141 (e), P2C-151 (c): a layout shown over the live field: every top-level piece but the backdrop and the dim layers says where it hangs.
+        # A NOTE until Part B has run; then a stop (the lead's mail of 12:36 PM MT, Dec 1, 2026).
+        if self.L.get('over_field'):
+            nopin = [f['name'] for f in self.flat if f['parent'] is None and 'pin' not in f['el'] and not f['el'].get('dim') and not f['el'].get('bleed')]
+            if nopin: self.note('pin missing', nopin[0], f'"over_field" is true and {len(nopin)} top-level piece(s) have no "pin": ' + ', '.join(f'"{q}"' for q in nopin)
+                                + f'. One of {", ".join(PINS)} (SCHEMA.md). The backdrop ("bleed": true) and the dim layers need none. A NOTE until Part B has run, then a stop (P2C-141 (e))')
         ttop, tmin, tlad, tin = self.tab_rule()
         def tstep(v): return min(len(tlad) - 1, sum(1 for q in tlad if q > v + 0.05))      # a size between the least and the lowest step counts as the lowest step
         for t in texts:
@@ -1473,7 +2123,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         # G2R-13 point 6 and the lead's word of 11:54 PM MT, Nov 30, 2026: every sign that is not in its style's face is named, so a writer sees which face drew it
         for t in texts:
             fam = self.S['styles'][t['style']]['font']; has = self.signs.get(fam)
-            lack = sorted({c for c in (t.get('text') or '') if not c.isspace() and ord(c) >= 32 and ord(c) not in has}) if has else []
+            lack = sorted({c for c in (t.get('text') or '') if not c.isspace() and ord(c) >= 32 and c != '\u2060' and ord(c) not in has}) if has else []      # the word joiner draws nothing in any face (release 5; dk/measure.py missing() leaves it out too)
             if lack:
                 fb = 'text' if (fam != 'text' and 'text' in self.S['fonts'] and self.S.get('fallback_face', False)) else None; nm_ = lambda q: os.path.basename(self.S['fonts'][q]['file'])
                 drawn = [c for c in lack if fb and ord(c) in self.signs.get(fb, ())]; lost = [c for c in lack if c not in drawn]; said = []
@@ -1526,14 +2176,39 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                 asked.append(f'{what} {minv:g} or more')
                 if val < minv - tol: ok = False
                 elif exact_std and abs(val - minv) > tol + 0.01: odd.append(f'{what} {val:g} (standard {minv:g})')
-            if kind:      # G2R-13 table 13: the kind's own height, this size or more; a least width only where the kind's row names one
+            if kind in ROW_KINDS:      # P2C-121 (k): where the kind's floor is under the row's, it holds for a row whose words stand on one line; a row of more lines keeps the row's
+                more = ''
+                if std['h'] < sz['row']['h'] - tol:
+                    tx = [t for t in texts if t['box'][3] > 0 and any(q is f for q in chain(byid[t['id']]))]
+                    two = [t['name'] for t in tx if t['lines_used'] > 1]
+                    band = (min(t['box'][1] + t['box'][3] for t in tx) - max(t['box'][1] for t in tx)) if tx else 0
+                    if two: more = f'"{two[0]}" stands on {next(t["lines_used"] for t in tx if t["name"] == two[0])} lines'
+                    elif tx and band < 0.5 * min(t['box'][3] for t in tx): more = f'its {len(tx)} texts do not stand in one line'
+                    c['one_line'] = not more
+                if more: need(dh, sz['row']['h'], f'{kind}, but {more}, so the row\'s own floor: high', False)
+                else: need(dh, std['h'], f'{kind}: high', False)
+            elif kind:      # G2R-13 table 13: the kind's own height, this size or more; a least width only where the kind's row names one
                 need(dh, std['h'], f'{kind}: high')
                 if 'min_w' in std: need(dw, std['min_w'], 'wide', False)
             elif role in ('primary', 'small', 'tab', 'chip'): need(dh, std['h'], 'high'); need(dw, std['min_w'], 'wide', False)
             elif role in ('secondary',): need(dh, std['h'], 'high')
             elif role in ('row', 'field'): need(dh, std['h'], 'high', False)
             elif role in ('pause', 'iconbox', 'icon'): need(dw, std['w'], 'wide'); need(dh, std['h'], 'high')
-            elif role == 'seal': need(dw, std['w'], 'across', False); need(dh, std['h'], 'down', False)
+            elif role == 'seal':
+                # P2C-168 (e): a seal's piece that is not as wide as high (node.current, 176 by 183 px), drawn whole in the square asked and so smaller one way by
+                # its own shape, is no MISS: the control's box is what the finger meets. A NOTE says it.
+                shp = None
+                if main and main.get('drawn') and el.get('part') and w >= std['w'] - tol and h >= std['h'] - tol and (dw < std['w'] - tol or dh < std['h'] - tol):
+                    try: ps_ = self.kit.resolve(el['part'], list(f['states']), nm)[1].get('size')
+                    except LayoutError: ps_ = None
+                    if ps_ and ps_[0] > 0 and ps_[1] > 0:
+                        fit_ = min(w / ps_[0], h / ps_[1]); ew, eh = ps_[0] * fit_, ps_[1] * fit_; one = 1 + tol      # as large as it goes in the box, whole; read to one pt (px on the computer)
+                        if abs(dw - ew) <= one and abs(dh - eh) <= one and max(dw - std['w'], dh - std['h']) >= -tol: shp = (ps_, ew, eh)
+                if shp:
+                    asked.append(f'across {std["w"]:g} or more, down {std["h"]:g} or more, or its piece whole in a box that large (P2C-168 (e))')
+                    self.note('seal drawn by its shape', nm, f'{el["part"]} is {shp[0][0]:g} by {shp[0][1]:g} px; drawn whole in its box of {w:g} by {h:g} as {dw:g} by {dh:g}, smaller one way by its own shape. '
+                                                             f'The control\'s box stays the square asked (P2C-168 (e))')
+                else: need(dw, std['w'], 'across', False); need(dh, std['h'], 'down', False)
             elif role == 'toggle':
                 need(dw, std['w'], 'track wide'); need(dh, std['h'], 'track high'); kn = ms.get('knob', {}).get('drawn') or [0, 0]; need(min(kn), std['knob'], 'knob'); c['knob'] = kn
             elif role == 'slider':
@@ -1571,6 +2246,18 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                     l, t_, rr, bb = max(r[0], cb[0]), max(r[1], cb[1]), min(r[0] + r[2], cb[0] + cb[2]), min(r[1] + r[3], cb[1] + cb[3]); r = [l, t_, max(0, rr - l), max(0, bb - t_)]
                 touch.append(dict(name=tn, control=f['id'], rect=[round(v, 2) for v in r], cut=cutr, plate=[round(v, 2) for v in f['vis']]))
             c['touch'] = [q['rect'] for q in touch if q['control'] == f['id']]
+        # ---- P2C-120: the fades of a row that scrolls sideways (only where a window names "fade")
+        for f in self.flat:
+            fd = f.get('fade')
+            if not fd: continue
+            fl, fr_ = fd['left'], fd['right']; past_l = fd['scroll_x']; past_r = max(0.0, fd['content_w'] - fd['w'] - fd['scroll_x'])
+            add('fade where more of the row lies', f['name'], f'fade {fl:g} left and {fr_:g} right; the row lies {past_l:g} past the left edge and {past_r:g} past the right',
+                'a fade at each side where more of the row lies, none at a side whose end is reached (P2C-120 (a))', (fl > 0) == (past_l > 0.5) and (fr_ > 0) == (past_r > 0.5))
+            fx0 = f['box'][0] + fl; fx1 = f['box'][0] + f['box'][2] - fr_
+            for q in self.flat:
+                if q is f or q['cd'] is None or not ({'selected', 'focused'} & set(q['states'])) or not any(a is f for a in chain(q)): continue
+                add('lit control clear of the fade', q['name'], f'x {q["box"][0]:.2f} to {q["box"][0] + q["box"][2]:.2f} ({", ".join(s_ for s_ in q["states"] if s_ in ("selected", "focused"))})',
+                    f'whole between x {fx0:g} and {fx1:g}: in view in "{f["name"]}" and clear of its fades (P2C-120 (b))', q['box'][0] >= fx0 - tol and q['box'][0] + q['box'][2] <= fx1 + tol)
         anc = {f['id']: {q['id'] for q in chain(f)} for f in self.flat}
         def nested(a, b): return a in anc[b] or b in anc[a]
         key = 'rect' if sh['touch'] else 'plate'; gmin = sh['gap_min']; tm = sh['touch_min']
@@ -1829,6 +2516,40 @@ def watch(argv, layouts, limit):
         kill(); shutil.rmtree(base, ignore_errors=True)
 
 
+def fresh(paths):
+    """P2C-147 (c): "A measures file older than its layout is a stop in the release proof." Draws nothing. paths: folders or files, layouts and
+    *_measures.json mixed. A measures file names its layout ("file", from the tool's folder). Listed, each a stop (exit 1): a measures file older than its
+    layout (the layout was written again and not drawn again); a measures file whose layout is gone; a layout given that has no measures file at 100%
+    among those given. A file that will not parse is listed as well. PROPOSAL of the compose tool builder: "older" is by the files' own times (mtime)."""
+    import glob
+    files = sorted({f for p in paths for f in ([p] if os.path.isfile(p) else glob.glob(os.path.join(p, '**', '*.json'), recursive=True))})
+    meas = [f for f in files if f.endswith('_measures.json')]; lays = {}; bad = []; stale = []; gone = []; have = {}
+    for f in files:
+        if f.endswith('_measures.json'): continue
+        try: d = json.load(open(f, encoding='utf-8'))
+        except (OSError, ValueError): bad.append(f); continue
+        if isinstance(d, dict) and 'elements' in d and 'shape' in d: lays[os.path.realpath(f)] = f
+    for f in meas:
+        try: m = json.load(open(f, encoding='utf-8'))
+        except (OSError, ValueError): bad.append(f); continue
+        if not isinstance(m, dict) or 'checks' not in m or not m.get('file'): continue
+        lp = os.path.realpath(os.path.join(ROOT, m['file'])); ts = float(m.get('text_scale') or 1)
+        if not os.path.isfile(lp): gone.append((f, m['file'])); continue
+        dt = os.path.getmtime(lp) - os.path.getmtime(f)
+        if dt > 0: stale.append((f, m['file'], dt))
+        elif ts == 1: have[lp] = f
+        if ts == 1 and dt > 0: have.setdefault(lp, None)
+    none = [lays[p] for p in sorted(lays) if p not in have]
+    n = len(stale) + len(gone) + len(none) + len(bad)
+    print(f'--fresh (P2C-147 (c)): {len(meas)} measures files and {len(lays)} layouts read; older than its layout: {len(stale)}; its layout is gone: {len(gone)}; '
+          f'a layout with no measures file at 100%: {len(none)}; not read: {len(bad)}. ' + ('STOP' if n else 'PASS'))
+    for f, l, dt in stale: print(f'  OLDER   {f}: its layout {l} was written {dt:.0f} s after it; draw it again')
+    for f, l in gone: print(f'  GONE    {f}: its layout {l} is not there')
+    for l in none: print(f'  NONE    {l}: no measures file at 100% among those given')
+    for f in bad: print(f'  UNREAD  {f}')
+    return 1 if n else 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(description='Compose screens from kit parts, a typeface and painted art; check them against the size rules.')
@@ -1843,7 +2564,26 @@ def main(argv=None):
     ap.add_argument('--keep-html', action='store_true', help='keep the page that was drawn, to open in a browser')
     ap.add_argument('--quiet', action='store_true', help='print misses only, not notes')
     ap.add_argument('--stretched', action='store_true', help='draw nothing: read the *_measures.json files in the folders (or files) given and print one table of the kit pieces drawn larger than their pixels')
+    ap.add_argument('--fresh', action='store_true', help='draw nothing: P2C-147 (c). Give the folders (or files) of the layouts and of their *_measures.json; '
+                    'every measures file must be as new as its layout, and every layout given must have one at 100%%. Exit 1 where one is older or missing')
+    ap.add_argument('--window', default=None, help='the window view (P2C-141 (c) to (f)): draw each layout on a real window. WxH in pt (computer: px), as 360x800; or "reference": '
+                    'the reference window of the layout\'s family with its own system insets. No check is run. Writes <name>_w<W>x<H>[_i<insets>].<format> and ..._window.json')
+    ap.add_argument('--insets', default=None, help='with --window: the system insets in pt as top,bottom,left,right (default 0,0,0,0)')
+    ap.add_argument('--hits', action='store_true', help='with --window: draw the hit rectangles of P2C-141 (f) over the picture (<name>..._hits.<format>) and list them in the file')
     args = ap.parse_args(argv)
+    if args.fresh: return fresh(args.layouts)
+    win = None
+    if args.window:
+        try:
+            if args.window != 'reference':
+                win = tuple(float(v) for v in args.window.lower().split('x'))
+                if len(win) != 2 or min(win) <= 0: raise ValueError
+            wins = tuple(float(v) for v in args.insets.split(',')) if args.insets else None
+            if wins is not None and (len(wins) != 4 or min(wins) < 0): raise ValueError
+        except ValueError:
+            print('ERROR --window takes WxH (as 360x800) or "reference"; --insets takes top,bottom,left,right', file=sys.stderr); return 2
+    elif args.insets or args.hits:
+        print('ERROR --insets and --hits go with --window', file=sys.stderr); return 2
     if args.repo is None:
         up = ROOT; found = None       # the tool inside the repo (research/round7/compose): the nearest folder above it that holds game-plan/
         for _ in range(6):
@@ -1875,7 +2615,7 @@ def main(argv=None):
             with open(prog, 'a') as fh: fh.write(line + '\n')
     told(f'start {first} {time.time()}')
     if ROOT not in sys.path: sys.path.insert(0, ROOT)
-    tmp = tempfile.mkdtemp(prefix='dkcompose_'); bad = 0; errors = 0; t0 = time.time(); n = 0; grown = []
+    tmp = tempfile.mkdtemp(prefix='dkcompose_'); bad = 0; errors = 0; t0 = time.time(); n = 0; grown = []; unread = {}
     try:
         env = load_env(args); kit = Kit(args.parts, tmp)
         kit.emblem_style = env['S'].get('emblem', {}); kit.run_from = env['R'].get('plate_run_from', 'ends'); kit.stand_ins = {a: b for a, b in env['R'].get('stand_ins', {}).items() if not a.startswith('_')}
@@ -1890,6 +2630,27 @@ def main(argv=None):
                 if i_ < first: continue       # a run started again after its browser died: the layouts before are done
                 if i_ > first: told(f'start {i_} {time.time()}')
                 if hang and os.path.basename(p) == hang.split(':')[0] and (':once' not in hang or os.environ.get('DK_COMPOSE_RETRY') != '1'): time.sleep(10 ** 6)   # (proof/check_browser_limit.py) a browser that does not answer
+                if args.window:      # the window view: a picture and a small file, no check
+                    try:
+                        c = Composer(p, args, kit, env); wr_ = dict(WINDOW_RULE, **(env['R'].get('window_rule') or {}))
+                        W_, H_ = win if win else c.shape['pt']; in_ = wins if wins is not None else (tuple(wr_['reference_insets'].get(c.L['shape'], (0, 0, 0, 0))) if win is None else (0.0, 0.0, 0.0, 0.0))
+                        v = c.window_view(br, args.out, W_, H_, in_, args.hits)
+                    except LayoutError as e:
+                        print('ERROR', e, file=sys.stderr); errors += 1; sys.stderr.flush(); told(f'done {i_} 0 1'); continue
+                    n += 1; sb = v['safe_box']; bl = v['block']
+                    print(f'VIEW  {v["layout"]}  window {g(W_)} by {g(H_)}, insets top {g(in_[0])} bottom {g(in_[1])} left {g(in_[2])} right {g(in_[3])}: s {v["s"]:.4f}; safe box x {g(sb[0])} to {g(sb[2])}, y {g(sb[1])} to {g(sb[3])}; '
+                          f'block at x {g(bl[0])}, y {g(bl[1])}, {g(bl[2])} by {g(bl[3])}; family by (d): {v["family_by_d"]}; {v["picture"]}')
+                    for nt in v['notes']: print(f'   NOTE  {nt}')
+                    if 'hits' in v:
+                        sh_ = [h_ for h_ in v['hits'] if min(h_['w'], h_['h']) < 48 - 0.005]
+                        print(f'   hit rectangles: {len(v["hits"])}; under 48 pt on a side: {len(sh_)}' + ''.join(f'\n      {h_["name"]}: {h_["w"]:g} by {h_["h"]:g}' + (', stopped ' + ', '.join(h_['stopped']) if h_['stopped'] else '') for h_ in sh_[:12]))
+                    sys.stdout.flush(); told(f'done {i_} 0 0')
+                    for key, v_ in list(kit.cache.items()):
+                        if key[0] in ('p', 'f', 't', 'wh'):      # 'wh': release 6, a picture resampled whole (its value is the path alone)
+                            try: os.remove(v_ if isinstance(v_, str) else v_[0])
+                            except OSError: pass
+                            del kit.cache[key]
+                    continue
                 try:
                     c = Composer(p, args, kit, env); r = c.run(br, args.out)
                 except LayoutError as e:
@@ -1902,14 +2663,19 @@ def main(argv=None):
                     if nt['note'].startswith('LOOK'): print(f'   LOOK  {nt["note"][6:]}: {nt["element"]}: {nt["text"]}')
                     elif not args.quiet: print(f'   STAND-IN  {nt["element"]}: {nt["text"]}' if nt['note'] == 'STAND-IN' else f'   NOTE  {nt["note"]}: {nt["element"]}: {nt["text"]}')
                 grown += [(r['layout'], r['shape'], q) for q in r.get('stretched', [])]
+                for nt in r['notes']:      # P2C-108 (c): a tile's rim that cannot be read is told once more at the run's end, with or without --quiet
+                    if nt['note'] == 'rim of the tile not read': unread.setdefault(nt['text'].split(':', 1)[0], set()).add(r['layout'])
                 bad += r['misses']; sys.stdout.flush(); told(f'done {i_} {r["misses"]} 0')
                 # the plates drawn for this layout are dropped, so a long run does not fill the disk
                 for key, v in list(kit.cache.items()):
-                    if key[0] in ('p', 'f'):
-                        try: os.remove(v[0])
+                    if key[0] in ('p', 'f', 't', 'wh'):      # 't': a two-layer tile's picture (P2C-67 (b)); 'wh': release 6, a picture resampled whole (its value is the path alone)
+                        try: os.remove(v if isinstance(v, str) else v[0])
                         except OSError: pass
                         del kit.cache[key]
             br.close()
+        if unread:
+            print(f'NOTE  rim of the tile not read in this run ({len(unread)} tile part(s); the face is laid as a plain rectangle; RULINGS-G2 P2C-108 (c)): '
+                  + '; '.join(f'{pid} in {len(ls)} layout(s), first {sorted(ls)[0]}' for pid, ls in sorted(unread.items())))
         if grown:      # Job D: the table of the run
             o_, n_ = stretch_table(grown); print(f'Kit pieces drawn larger than their pixels in this run ({n_}; notes, not misses):'); print('\n'.join(o_))
         if n > 1: print(f'{n} layouts in {time.time() - t0:.1f} s ({(time.time() - t0) / n:.1f} s each, browser start included)')

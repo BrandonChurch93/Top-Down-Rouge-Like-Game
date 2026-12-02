@@ -55,6 +55,7 @@ _SIZES = {
  'strip_h':       (32, 28, 40, 48),       # a section head's row (the iron strip, the `rules` form, the pill's row); kit order on the phones, iPad and computer PROPOSAL
  'gold_strip_h':  (36, 36, 60, 82),       # the gold strip, the one strongest head of a screen; its word in `head` (G2R-13a point 8: 36 on the phones; iPad, computer PROPOSAL: 1.5 times `head`)
  'pip':           (8,   8,   10,  12),       # kit order, pips (6 to 10; 8 to 12; 10 to 16)
+ 'fade_w':        (24,  24,  28,  38),       # P2C-120 (a): the fade at a side of a row of chips that scrolls sideways, where more of it lies. STATED by the lead: about 24 pt on the phones. iPad and computer PROPOSAL: half the Back box (S.iconbox), as on the phones
  'pip_l':         (14, 14, 21, 30),       # G2R-13 point 31: a pip where the rank is the thing read
  'pip_row':       (10, 10, 14, 20),       # G2R-13 Part 2, P2-55 (`upgrades UQ2`): a rank pip on a row, between the name and the price
  'pip_row_pitch': (14, 14, 20, 28),       # the same: from one row pip to the next
@@ -82,7 +83,7 @@ _SIZES = {
  'action_col_w':  (343, 306, 456, 796),     # the Title's and the Main menu's column of actions, the painted stack (STATED by the Title writer)  # SHARED S2: on the Main menu (MEASURED by the Title writer)
  'knight_l':      (32.1, 32.1, 49.3, 80.0),  # 1 L, the knight's length on screen (STATED BALANCE-feel.md lines 57 to 60); the Results writer's ask
  'knight_marker_h': (68, 68, 100, 116),    # SHARED S4: the knight marker on the World map (P2C-75: on the computer each screen takes its painting's height)
- 'knight_land_h': (68, 68, 100, 168),      # P2C-72 (f), P2C-75: the knight on the Land view; the computer's 168 px stands beside a seal of 128 px
+ 'knight_land_h': (60, 68, 100, 168),      # P2C-72 (f), P2C-75: the knight on the Land view; the computer's 168 px stands beside a seal of 128 px. The upright phone's 60 is P2C-169 (g) (it was 68; the twentieth stamp)
  'node_seal':     (52, 56, 92, 128),       # `land_view 1` (menus_b.md line 91): a level's seal across; its number in `number_l`
  'buy_tile':      (94, 94, 120, 160),      # `store 7`: the Buy prompt's picture tile on `well.art` (STATED by the Store writer)
  'prompt_plain_w': (0, 530, 770, 1016),    # SHARED S7: a plain confirm or notice is as wide as its longest line asks, up to this; upright the full column
@@ -121,6 +122,10 @@ _SIZES = {
  'head_rule_w':   (200, 160, 280, 395),      # G2R-13 point 22: the rule with a diamond under a head, about (upright MEASURED 202; computer 395 on Pause; others w)
  'hero_min_w':    (180, 156, 248, 392),      # PROPOSAL: 2.8 times the hero's height, so it reads as a plate
  'label_floor':   (15,  15,  18,  26),       # G2R-13 point 14, G2R-13a point 6: the least size of a word on a control
+ 'page_frame_corner': (0, 0, 30, 42),     # the corner block of the page's riveted frame (w.page_frame): the kit's lays, 60 px at 2048 by 1536 px and 42 px at 1920 by 1080 px
+                                          # (STATED on the rows of frame.page in parts.json; P2C-96 (d): about 30 pt, times 1.4). 0: no frame on the phones (P2C-96 (d))
+ 'ornament_w':    (33, 33, 35, 49),        # PROPOSAL: the corner ornament of the parchment panel (w.panel(parchment=True)): painted about 72 px wide on the 852 px upright
+                                          # board (STATED: KIT-REDRAW-ORDER.md line 274), 33 pt; elsewhere 1.75 times S.panel_in. Its height is the piece's (72 by 54 px)
  'main_max_w':    (361, 272, 320, 448),      # PROPOSAL: a main button that stands alone on a wide view is no wider than this (the upright phone's
                                              # full width; elsewhere 2.27 times S.main_min_w, rounded), so it reads as a button, not a bar
  'node_max':      (56,  56,  64,  90),       # RULINGS-3 F12: a level node is drawn S.seal (52) to 56 pt on the phones; iPad, computer: kit list
@@ -289,6 +294,7 @@ KINDS['danger'] = KINDS['warn'] = KINDS['second']
 BTN_LADDER = (1.0, 0.85, 0.72, 0.61)            # point 14: a word steps down so until it fits, then G2R-5's cures
 DISPLAY_STEPS = (1.0, 0.87, 0.74, 0.65)         # point 8 (rewritten by correction 8): `display` by fit on one line; a head of three words or more, or one that holds at none, is set in `display2`
 DISPLAY2_STEPS = (1.0, 0.87, 0.75)              # point 8
+DISPLAY2_PLATE_STEPS = DISPLAY2_STEPS + (0.72,)  # P2C-140 (b): a head on a plate of its own stays on one line down to a fourth step of `display2` (23, 23, 31.5 pt, 40.5 px)
 PLATE_HEAD_FROM = (1, 0, 0, 0)                  # G2R-13a point 9: a head on a plate of its own starts at this step of `display` (the upright phone: 40)
 CREST_LAP = 0.40                                # G2R-13a point 18: the seal laps over the edge it stands on by this share of its height
 TITLE_STEPS = (1.0, 0.86, 0.72)                 # point 8: then the title takes a row of its own
@@ -391,6 +397,8 @@ class Shape:
     def type(self, role):
         """What an element carries for its words: el(box, name, **S.type('tab'), ...). The size at 100%, and
         `scales`: whether the tool draws it larger at Text size 125% and 150% (the role decides: T1 (1))."""
+        if getattr(self, 'inside', None) and role not in FIXED:      # shapes.at(): a part drawn at a lesser Text size inside a layout of a larger one
+            return {'size': self.drawn(role), 'scales': False}
         return {'size': self.type_size(role), 'scales': role not in FIXED}
 
     def kind_h(self, kind):
@@ -450,6 +458,33 @@ def get(name, text_scale=1.0):
     key = (name, text_scale)
     if key not in _cache: _cache[key] = Shape(name, text_scale)
     return _cache[key]
+
+
+def at100(S):
+    """The same shape at Text size 100% (P2C-109: what a group of buttons holds at 125% and 150% is counted there)."""
+    if S.text_scale == 1.0: return S
+    s = get(S.name, 1.0)
+    if (getattr(S, 'device', None), getattr(S, 'banner', None)) != (getattr(s, 'device', None), getattr(s, 'banner', None)):
+        s = copy.copy(s); s.device = getattr(S, 'device', None); s.banner = getattr(S, 'banner', None)      # as S.using() left it
+    return s
+
+
+def at(S, text_scale):
+    """This shape with its reading text at another of the three Text sizes, for a part that is measured and drawn
+    at that size inside this layout (P2C-147 (m), P2C-153 (a): a tag at the largest Text size that holds in its
+    room). Give it to the part's own calls in S's place: w.badge(shapes.at(S, 1.25), box, ...). Its S.type(role)
+    gives the size as drawn and `scales` False, since the tool would grow the word by the layout's own Text size.
+    at(S, S.text_scale) is S."""
+    if text_scale == S.text_scale: return S
+    if text_scale not in TEXT_SCALES or text_scale > S.text_scale: raise ValueError(f'shapes.at(): one of {TEXT_SCALES} and not over this layout\'s {S.text_scale:g}, not {text_scale!r}')
+    T = copy.copy(S); T.inside = getattr(S, 'inside', None) or S.text_scale; T.text_scale = text_scale
+    return T
+
+
+def tag_scales(S):
+    """The Text sizes a tag may be drawn at on this shape, largest first: this one, then the smaller ones down to
+    100% (P2C-147 (m), P2C-153 (a): never under its 100% size)."""
+    return [x for x in reversed(TEXT_SCALES) if x <= S.text_scale + 1e-9]
 
 
 def all_shapes(text_scale=1.0): return [get(n, text_scale) for n in NAMES]

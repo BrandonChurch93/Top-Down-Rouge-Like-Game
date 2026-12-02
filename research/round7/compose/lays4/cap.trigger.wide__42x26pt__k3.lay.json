@@ -1,0 +1,615 @@
+{
+ "part": "cap.trigger.wide",
+ "kind": "plate",
+ "asked": {
+  "w_pt": 42.0,
+  "h_pt": 26.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+  "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+  "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "run": {
+  "id": "lay-bbb8a0cf4c2d1182",
+  "id_is": "the first 16 hex of the SHA-256 of the layout's SHA-256, its text scale and the recipe below (as JSON, keys sorted): the same layout and recipe give the same id",
+  "layout": {
+   "path_from_the_tool_folder": "../lays4/layouts/t150/loadout/focus_ride_out_sideways_phone.json",
+   "sha256": "b83b22df60350a90e0365499e668a0e8a4803050731b74c1d34d77e907769406",
+   "name": "focus_ride_out_sideways_phone",
+   "screen": "Loadout, focus_ride_out",
+   "shape": "sideways_phone",
+   "text_scale": 1.5
+  },
+  "recipe": {
+   "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+   "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+   "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+   "rules_sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb",
+   "plate_run_from": "ends",
+   "pillow": "13.0.0",
+   "numpy": "2.5.5"
+  },
+  "elements": null
+ },
+ "made_from": {
+  "what": "a size given on the command line (--w, --h, --k), not a case: lay.py laid the part at that size; no page was read to lay it",
+  "cases_are": "2 of the 2 draws of this part at this size that building the page of the layout named in \"run\" makes. The lay was not read from that page: it is the same call, so the same raster, and the walk of a layout (--layout alone) proves that for each lay it writes",
+  "other_draws_at_this_size_in_the_layout": [],
+  "the_layout_is": "a scratch copy of round 3's file research/round7/lead/farm/r3/layouts/t150/loadout/focus_ride_out_sideways_phone.json (SHA-256 56ac671a8bd130e3fa02ef26a7e613b051e01a2874d398576f5f31088a6aafcc), not a layout of a round: 2 of its elements draw the part cap.trigger.wide in place of the part key.wide (the caps with the words LT and RT); nothing else differs. It lies in this folder as layouts/t150/loadout/focus_ride_out_sideways_phone.json (MEASURED by the tool builder: made by lays4.py from that file)",
+  "first_k_record": {
+   "record": "research/round7/compose/k-measure",
+   "asked": {
+    "ids": [
+     "cap.trigger.wide",
+     "key.wide"
+    ],
+    "w_pt": 42.0,
+    "h_pt": 26.0,
+    "device_px_per_pt": 3
+   },
+   "files_read": [
+    "k_ties.tsv",
+    "sizes_panel.gold.tsv"
+   ],
+   "case": {
+    "file": "k_ties.tsv",
+    "row_key": "K17/key.wide.cap/key.wide/upright_phone/150",
+    "bound": "least width",
+    "module": "loadout",
+    "moment": "focus_ride_out",
+    "layout_file": "research/round7/lead/farm/r3/layouts/t150/loadout/focus_ride_out_upright_phone.json",
+    "text_scale": "1.5",
+    "element": "turn cap LT",
+    "origin_pt": [
+     "21",
+     "285.5"
+    ],
+    "raster_px": [
+     "126",
+     "78"
+    ],
+    "line": 10812,
+    "piece": "key.wide",
+    "shape": "upright_phone"
+   },
+   "lines_with_this_box": 66,
+   "case_is": "the first such line in the order the files are read (k_ties.tsv, then sizes_panel.gold.tsv)"
+  }
+ },
+ "cases": [
+  {
+   "module": "loadout",
+   "layout": "focus_ride_out_sideways_phone_t150",
+   "layout_file": {
+    "path_from_the_tool_folder": "../lays4/layouts/t150/loadout/focus_ride_out_sideways_phone.json"
+   },
+   "screen": "Loadout, focus_ride_out",
+   "shape": "sideways_phone",
+   "text_size": "150%",
+   "text_scale": 1.5,
+   "element": "turn cap LT",
+   "element_id": "13",
+   "states": [],
+   "state_of_the_layout": null,
+   "part_named": "cap.trigger.wide",
+   "part_drawn": "cap.trigger.wide",
+   "sub_part": null,
+   "box_pt": [
+    64.0,
+    309.0,
+    42.0,
+    26.0
+   ],
+   "box_of_the_part_pt": [
+    42.0,
+    26.0
+   ],
+   "device_px_per_pt": 3,
+   "origin_is": "the origin handed to the part's draw (the element's box on the screen)",
+   "origin_px": {
+    "before_rounding": [
+     192.0,
+     927.0
+    ],
+    "after_rounding": [
+     192,
+     927
+    ]
+   },
+   "far_edge_px": {
+    "before_rounding": [
+     318.0,
+     1005.0
+    ],
+    "after_rounding": [
+     318,
+     1005
+    ]
+   },
+   "size_px": {
+    "before_rounding": [
+     126.0,
+     78.0
+    ],
+    "of_the_lay": [
+     126,
+     78
+    ],
+    "between_the_rounded_edges": [
+     126,
+     78
+    ]
+   },
+   "on_whole_px": true,
+   "rounding_is": "worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. MEASURED by the tool builder on Dec 2, 2026 on two pictures of round 3 (compose.py seen_pt, gain_pt): a plate laid at 286.5 pt at 3 px per pt is drawn from device row 861 (287 pt), not 860; a toggle track 33.86 pt high laid from 278.57 pt at 2 px per pt is drawn 66 px high (279 to 312 pt), not 68. A record made before Dec 2, 2026, 2:10 AM MT rounded to whole device px here: wrong at 2 and 3 px per pt where the box is not on whole points. Where \"between_the_rounded_edges\" is not the lay's size, or the box is not on whole points, Chromium resamples the lay in the page",
+   "clipped_by_a_window": null,
+   "clipped_by_amount": null,
+   "opacity_in_the_page": {
+    "product": 1.0,
+    "of": [],
+    "note": "the \"opacity\" of the element and of the elements it lies in; a state that greys or dims the part is in \"states\" and is laid by the page, not in the lay"
+   }
+  },
+  {
+   "module": "loadout",
+   "layout": "focus_ride_out_sideways_phone_t150",
+   "layout_file": {
+    "path_from_the_tool_folder": "../lays4/layouts/t150/loadout/focus_ride_out_sideways_phone.json"
+   },
+   "screen": "Loadout, focus_ride_out",
+   "shape": "sideways_phone",
+   "text_size": "150%",
+   "text_scale": 1.5,
+   "element": "turn cap RT",
+   "element_id": "14",
+   "states": [],
+   "state_of_the_layout": null,
+   "part_named": "cap.trigger.wide",
+   "part_drawn": "cap.trigger.wide",
+   "sub_part": null,
+   "box_pt": [
+    208.0,
+    309.0,
+    42.0,
+    26.0
+   ],
+   "box_of_the_part_pt": [
+    42.0,
+    26.0
+   ],
+   "device_px_per_pt": 3,
+   "origin_is": "the origin handed to the part's draw (the element's box on the screen)",
+   "origin_px": {
+    "before_rounding": [
+     624.0,
+     927.0
+    ],
+    "after_rounding": [
+     624,
+     927
+    ]
+   },
+   "far_edge_px": {
+    "before_rounding": [
+     750.0,
+     1005.0
+    ],
+    "after_rounding": [
+     750,
+     1005
+    ]
+   },
+   "size_px": {
+    "before_rounding": [
+     126.0,
+     78.0
+    ],
+    "of_the_lay": [
+     126,
+     78
+    ],
+    "between_the_rounded_edges": [
+     126,
+     78
+    ]
+   },
+   "on_whole_px": true,
+   "rounding_is": "worked out by lay.py, not read from a picture: each edge to the nearest whole point of the page (a CSS px; a half goes up), then times the device px per pt. MEASURED by the tool builder on Dec 2, 2026 on two pictures of round 3 (compose.py seen_pt, gain_pt): a plate laid at 286.5 pt at 3 px per pt is drawn from device row 861 (287 pt), not 860; a toggle track 33.86 pt high laid from 278.57 pt at 2 px per pt is drawn 66 px high (279 to 312 pt), not 68. A record made before Dec 2, 2026, 2:10 AM MT rounded to whole device px here: wrong at 2 and 3 px per pt where the box is not on whole points. Where \"between_the_rounded_edges\" is not the lay's size, or the box is not on whole points, Chromium resamples the lay in the page",
+   "clipped_by_a_window": null,
+   "clipped_by_amount": null,
+   "opacity_in_the_page": {
+    "product": 1.0,
+    "of": [],
+    "note": "the \"opacity\" of the element and of the elements it lies in; a state that greys or dims the part is in \"states\" and is laid by the page, not in the lay"
+   }
+  }
+ ],
+ "source": {
+  "repo_path": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+  "sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
+  "size_px": [
+   1405,
+   462
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    1405,
+    462
+   ],
+   "sha256_of_the_rgba_bytes": "41c859b2d4cf5740bb384bbbf5ddf246b8b9e6f58a76975d25ebda3c36daa959",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "cap.trigger.wide__42x26pt__k3.lay.webp",
+  "sha256": "246c0c6220840e2c7ddf75d8d8013be078020be955eaecf914427f37d7c20659",
+  "size_px": [
+   126,
+   78
+  ],
+  "pixel_format": "RGBA, 8 bits a channel, in the order R, G, B, A, rows from the top; alpha is straight (not premultiplied); the colour of a clear px is kept; no colour profile is written and none is applied: the numbers are the source's own after the sampler",
+  "sha256_of_the_rgba_bytes": "438e52f29f3fa5c99f009c9d4cc991fcd6e4faa668acadb01d59c9c97801badc",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 42 by 26 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "scale_laid_px_per_source_px": 0.16883116883116883,
+  "caps_source_px": [
+   232,
+   232
+  ],
+  "run_source_px": [
+   232,
+   1173
+  ],
+  "caps_at_this_height_px": [
+   39,
+   39
+  ],
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "run_joins": "1 laid",
+  "segments": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     39
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "source_box": [
+     0,
+     0,
+     232,
+     462
+    ],
+    "sampled": "the whole source, box as given, to 39 by 78 px",
+    "reads_past_the_cut_px": 13
+   },
+   {
+    "what": "run",
+    "x": [
+     39,
+     87
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "source_box": [
+     232,
+     0,
+     1173,
+     462
+    ],
+    "need_source_px": 284.3076923076923,
+    "left_piece": {
+     "x": [
+      39,
+      73
+     ],
+     "run_source_x": [
+      0,
+      201.3846153846154
+     ]
+    },
+    "right_piece": {
+     "x": [
+      53,
+      87
+     ],
+     "run_source_x": [
+      739.6153846153846,
+      941
+     ]
+    },
+    "fade_px": 20,
+    "sampled": "each piece: the crop of the run, box as given",
+    "spans_with_no_seam": [
+     [
+      39,
+      53
+     ],
+     [
+      73,
+      87
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     87,
+     126
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "source_box": [
+     1173,
+     0,
+     1405,
+     462
+    ],
+    "sampled": "the whole source, box as given, to 39 by 78 px",
+    "reads_past_the_cut_px": 13
+   }
+  ],
+  "seams": [
+   {
+    "what": "left cap to run",
+    "axis": "x",
+    "at": 39,
+    "between_px": [
+     38,
+     39
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      75
+     ],
+     [
+      76,
+      77
+     ]
+    ]
+   },
+   {
+    "what": "fade of the run's two ends (a cross-fade, no flip)",
+    "axis": "x",
+    "span": [
+     53,
+     73
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "weight_of_the_right": "(i + 0.5) / n for the i-th of its n columns"
+   },
+   {
+    "what": "run to right cap",
+    "axis": "x",
+    "at": 87,
+    "between_px": [
+     86,
+     87
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      75
+     ],
+     [
+      76,
+      77
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   126,
+   78
+  ]
+ },
+ "support": {
+  "what": "MEASURED by lay.py on the alpha channel of the lay: opaque is alpha 255, translucent 1 to 254, clear 0; spans are half-open, in px of the lay. A px that is not opaque has no full support; the exact mask is the lay's own alpha channel. \"laid_px_per_source_px\" of a segment is [along x, along y], worked out from its laid box and its source box, given only where the segment is one resampled piece (or two named pieces of a run); the sampler is \"sampler\", one for every segment. What the page clips or draws with an opacity is not in the lay: it stands in \"cases\"",
+  "px": {
+   "opaque": 8826,
+   "translucent": 674,
+   "clear": 328
+  },
+  "box_of_px_not_clear": [
+   0,
+   0,
+   126,
+   78
+  ],
+  "box_of_opaque_px": [
+   1,
+   1,
+   126,
+   77
+  ],
+  "columns": {
+   "all_opaque": [],
+   "hold_translucent_px": [
+    [
+     0,
+     126
+    ]
+   ],
+   "no_opaque_px": [
+    [
+     0,
+     1
+    ]
+   ],
+   "all_clear": []
+  },
+  "rows": {
+   "all_opaque": [],
+   "hold_translucent_px": [
+    [
+     0,
+     78
+    ]
+   ],
+   "no_opaque_px": [
+    [
+     0,
+     1
+    ],
+    [
+     77,
+     78
+    ]
+   ],
+   "all_clear": []
+  },
+  "by_segment": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     39
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "laid_px_per_source_px": [
+     0.16810344827586207,
+     0.16883116883116883
+    ],
+    "px": {
+     "opaque": 2572,
+     "translucent": 303,
+     "clear": 167
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": []
+   },
+   {
+    "what": "run",
+    "x": [
+     39,
+     87
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "pieces": [
+     {
+      "piece": "left_piece",
+      "x": [
+       39,
+       73
+      ],
+      "run_source_x": [
+       0,
+       201.3846153846154
+      ],
+      "laid_px_per_source_px": [
+       0.16883116883116883,
+       0.16883116883116883
+      ]
+     },
+     {
+      "piece": "right_piece",
+      "x": [
+       53,
+       87
+      ],
+      "run_source_x": [
+       739.6153846153846,
+       941
+      ],
+      "laid_px_per_source_px": [
+       0.16883116883116886,
+       0.16883116883116883
+      ]
+     }
+    ],
+    "px": {
+     "opaque": 3603,
+     "translucent": 141,
+     "clear": 0
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": [
+     [
+      1,
+      75
+     ],
+     [
+      76,
+      77
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     87,
+     126
+    ],
+    "y": [
+     0,
+     78
+    ],
+    "laid_px_per_source_px": [
+     0.16810344827586207,
+     0.16883116883116883
+    ],
+    "px": {
+     "opaque": 2651,
+     "translucent": 230,
+     "clear": 161
+    },
+    "columns_all_opaque": [],
+    "rows_all_opaque": [
+     [
+      34,
+      72
+     ],
+     [
+      73,
+      74
+     ]
+    ]
+   }
+  ]
+ }
+}

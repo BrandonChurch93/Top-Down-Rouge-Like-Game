@@ -21,8 +21,10 @@ class Els(list):
 class Screen:
     """Collects the elements of one screen on one shape and gives the layout the tool reads.
     add() stops at once when a thing that is not art lies outside the design box (LR-K4)."""
-    def __init__(self, S, name, screen_id=None, ref=None):
+    def __init__(self, S, name, screen_id=None, ref=None, over_field=False):
         self.S, self.name, self.screen_id, self.ref = S, name, screen_id, ref
+        self.over_field = bool(over_field)          # P2C-141 (e), P2C-151 (c): True = the layout lies over the live field; layout() writes "over_field": true and every top-level piece but the ground wears a "pin" (el.PINS; dk/hud.py writes the HUD's)
+        self._origin = w._build_of(S, 2)            # the module's build(S, m) this screen is made in (w._seen100: what its buttons took at 100%)
         self.elements, self.proposals, self._controls = [], [], []
 
     def add(self, *els):
@@ -127,19 +129,30 @@ class Screen:
         """RULINGS-G2 G2R-13: the words of a group of buttons are one step of their size ladder, the smallest any of
         them needs. A group: buttons side by side in a row (S.gap apart, twice that at most), and rows or single
         buttons of one width stacked as near. A button that stands alone keeps the largest size its plate holds.
+        Buttons made with w.button(group=<a name>) are one group by that name on their layer, however far apart.
+        The icons of the `second` and `second2` buttons of a group whose words stand at one size take one height,
+        the least of them (P2C-111 (f)).
+        At 125% and 150% a group keeps the step it takes at 100% on the shape where its plates hold it, and gives
+        up its icons for that where it must (P2C-109 (a), P2C-111 (g)); what it took at 100% is read from the
+        screen laid there (w._seen100).
+        The doors (kind `dock`) are a group of their own: a row of doors under a column of actions does not step
+        the actions down with it, nor they it (P2C-91 (a): no word loses size by the doors' icons. PROPOSAL).
         Buttons under a dim layer and buttons over it are never one group (a prompt over its parent)."""
-        S = self.S; found = []; lay = []; layer = [0]
+        S = self.S; found = []; lay = []; layer = [0]; over = [None]; held = []
         def walk(e, ox, oy):
-            if e.get('dim'): layer[0] += 1              # a dim layer parts what lies under it from what lies over it (a prompt over its parent)
+            if e.get('dim'): layer[0] += 1; over[0] = e.get('dim')      # a dim layer parts what lies under it from what lies over it (a prompt over its parent)
             b = e.get('box')
             if b is None: return
             ab = Box(b[0] + ox, b[1] + oy, b[2], b[3])
-            if getattr(e, 'btn', None): found.append((e, ab)); lay.append(layer[0])
+            if getattr(e, 'btn', None):
+                found.append((e, ab)); lay.append(layer[0])
+                held.append(bool(getattr(e, 'keep100', False)) or over[0] in PROMPT_DIMS)      # a prompt's button (P2C-143 (m))
             clip = e.get('clip')
             for c in e.get('children', []): walk(c, ab.x - (e.get('scroll_x', 0) if clip else 0), ab.y - (e.get('scroll', 0) if clip else 0))
         for e in self.elements: walk(e, 0, 0)
-        if len(found) < 2: return
+        if not found: return
         near = 2 * S.gap + 0.5; par = list(range(len(found)))
+        fam = [getattr(e, 'kind', None) == 'dock' for e, _ in found]
         def top(i):
             while par[i] != i: i = par[i]
             return i
@@ -147,7 +160,7 @@ class Screen:
             for j in range(i):
                 c = found[j][1]
                 side = min(a.y1, c.y1) - max(a.y, c.y) > 0.5 * min(a.h, c.h) and -0.5 <= max(a.x, c.x) - min(a.x1, c.x1) <= near
-                if side and lay[i] == lay[j]: par[top(i)] = top(j)
+                if side and lay[i] == lay[j] and fam[i] == fam[j]: par[top(i)] = top(j)
         def boxes():
             g = {}
             for i, (_, a) in enumerate(found): g.setdefault(top(i), []).append(a)
@@ -156,22 +169,184 @@ class Screen:
         for x, i in enumerate(ks):
             for j in ks[:x]:
                 a, c = gb[i], gb[j]
-                if lay[i] == lay[j] and abs(a.x - c.x) <= 1 and abs(a.x1 - c.x1) <= 1 and -0.5 <= max(a.y, c.y) - min(a.y1, c.y1) <= near: par[top(i)] = top(j)
-        groups = {}
-        for i, (e, _) in enumerate(found): groups.setdefault(top(i), []).append(e)
-        for es in groups.values():
-            i = max(e.btn[1] for e in es)
+                if lay[i] == lay[j] and fam[i] == fam[j] and abs(a.x - c.x) <= 1 and abs(a.x1 - c.x1) <= 1 and -0.5 <= max(a.y, c.y) - min(a.y1, c.y1) <= near: par[top(i)] = top(j)
+        named = {}                                   # w.button(group=<a name>): one group by name, where the reading by place parts it
+        for i, (e, _) in enumerate(found):
+            g = getattr(e, 'group', None)
+            if g is None: continue
+            j = named.setdefault((g, lay[i]), i)
+            if j != i: par[top(i)] = top(j)
+        groups = {}; keep = {}
+        for i, (e, _) in enumerate(found):
+            groups.setdefault(top(i), []).append(e); keep[top(i)] = keep.get(top(i), False) or held[i]
+        for gk, es in groups.items():
+            i = max(e.btn[1] for e in es); bare = False; cap = {}
+            # P2C-109 (a), P2C-111 (g): at 125% and 150% a group's word keeps the step it takes at 100% on this shape.
+            # Where the group stands under that step and every button holds it with no icon, the group's icons are
+            # not drawn at this Text size (helper lines stay). At 100% correction 15 stands as it is.
+            # (in pt, not in steps: a plate of another height at a larger Text size has another ladder; the step
+            # looked for is the smallest word of this ladder that is not under the 100% size)
+            at100 = [(e, w._seen100(S, 'group', (self.name, str(e.get('name')), getattr(e, 'kind', None)), self._origin, pick=max)) for e in es]
+            if keep[gk] or w.KEEP_100: cap = {id(e): s100 for e, s100 in at100 if s100 is not None}
+            at100 = [max([j for j, z in enumerate(e.btn[0]) if z >= s100 - TOL] or [0]) for e, s100 in at100 if s100 is not None]
+            if at100 and i > max(at100):
+                # the nearest step to the 100% one that every plate holds with no icon (PROPOSAL where that is still
+                # under the 100% step: the word's size before the icon, as far as the plates go)
+                hold = [(e.bare if e.bare is not None else len(e.btn[0])) if getattr(e, 'word', e).get('icon') else e.btn[1] for e in es]
+                j = max(max(at100), max(hold))
+                if j < i: i = j; bare = True
+            elif at100 and cap and i < min(at100): i = min(at100)
+            # P2C-143 (m), P2C-88 (f): the word of a prompt's button is never drawn larger at 125% or 150% than at 100%
+            # on the shape. The group takes the smallest step of this Text size's ladder that is not under the 100%
+            # size, and each word then its own 100% size where that step is still larger (a plate that grew has
+            # another ladder). A prompt's button: one made by chrome.prompt, or one that lies over a prompt's dim
+            # layer (PROMPT_DIMS). No button goes under its 100% size by this.
             for e in es:
-                if getattr(e, 'relay', None): e.relay(i)                # a priced button lays its group again (SHARED N11)
-                else: getattr(e, 'word', e)['size'] = e.btn[0][i]
+                w._log100('group', (self.name, str(e.get('name')), getattr(e, 'kind', None)), e.btn[0][i])
+                wd = getattr(e, 'word', e)
+                if getattr(e, 'relay', None): e.relay(i, False) if (bare and getattr(e, 'figure', None) is None) else e.relay(i)       # a priced button lays its group again (SHARED N11)
+                else:
+                    wd['size'] = min(e.btn[0][i], cap.get(id(e), e.btn[0][i]))
+                    if bare: wd.pop('icon', None); wd.pop('icon_h', None)
+                if bare and e.bare is not None: e.btn = (e.btn[0], min(e.btn[1], e.bare)); e.bare = None     # its own step is now the one it holds with no icon (a parent laid again inside a prompt's screen reads it)
+            # One disc for one word (P2C-111 (f); SEEN by the Title writer, Dec 1, 7:52 AM MT: a
+            # `second2` beside a `second`, both words at 23.5, their icons 23 and 26): the icons of the `second` and
+            # `second2` buttons of a group whose words stand at one size take one height, the least of them. No other
+            # kind is touched (a tool's icon is its face; a priced button's coin is laid with its figure).
+            by = {}
+            for e in es:
+                wd = getattr(e, 'word', e)
+                if getattr(e, 'kind', None) in ('second', 'second2') and wd.get('icon') and wd.get('icon_h') and getattr(e, 'figure', None) is None:
+                    by.setdefault(wd.get('size'), []).append(wd)
+            for ws in by.values():
+                least = min(x['icon_h'] for x in ws)
+                for x in ws: x['icon_h'] = least
                 e.btn = (e.btn[0], i)
 
+    def _words_at(self, e, b):
+        """Where an element's bare words stand inside its box b, as the library measures them (the widest line, the
+        lines at 1.2 of the size unless the element says its own), with S.pad_s / 2 of air about them (PROPOSAL).
+        The whole box where that cannot be read (an icon beside the words, a pad, a turn)."""
+        S = self.S
+        if any(k in e for k in ('icon', 'pad', 'rotate')) or 'style' not in e or 'size' not in e: return b
+        try:
+            t = strings.fill(e['text_key'], **e.get('vars', {})) if 'text_key' in e else strings.names.name(e['name_id']) if 'name_id' in e else e['text']
+            size = e['size'] * (S.text_scale if e.get('scales') else 1); st = w._ms(e['style'])
+            ww = min(b.w, measure.widest(t, st, size, b.w)); hh = min(b.h, measure.lines(t, st, size, b.w) * size * (e.get('line_height') or 1.2))
+        except Exception: return b          # words the library cannot fill or measure here: their whole box counts
+        al, va = e.get('align', 'center'), e.get('valign', 'center')
+        x = b.x if al == 'left' else b.x1 - ww if al == 'right' else b.cx - ww / 2
+        y = b.y if va == 'top' else b.y1 - hh if va == 'bottom' else b.cy - hh / 2
+        return Box(x, y, ww, hh).outset(S.pad_s / 2)
+
+    def _ornaments_clear(self):
+        """A corner ornament (w.ORNAMENT, laid by w.panel(parchment=True)) is decoration: it is drawn only where
+        nothing is laid on it. The pair at the top, or the pair at the foot, is left out where a word, a control,
+        a piece or a picture added after it lies on either of the two (a pair goes together, so a panel never
+        shows one corner alone), and where it is so in any moment of the screen at any Text size on this shape
+        (P2C-147 (o): see _ornaments_off). What lies over a dim layer added later does not count: a view under a
+        prompt keeps the ornaments it shows alone. What a window cuts counts only inside the window."""
+        flat = []
+        def walk(e, ox, oy, sibs, cut):
+            b = None
+            if 'box' in e:
+                b = Box(e['box'][0] + ox, e['box'][1] + oy, e['box'][2], e['box'][3]); ox, oy = b.x, b.y
+            flat.append((e, b, sibs, cut))
+            if b is not None and e.get('clip'):          # True: cut on all four sides; 'x': at the two sides only; 'y': at the top and the foot only
+                far = 1e6; c = e['clip']; x0, x1 = (b.x, b.x1) if c != 'y' else (-far, far); y0, y1 = (b.y, b.y1) if c != 'x' else (-far, far)
+                cut = Box.ltrb(x0, y0, x1, y1) if cut is None else Box.ltrb(max(cut.x, x0), max(cut.y, y0), min(cut.x1, x1), min(cut.y1, y1))
+            for c in e.get('children', []): walk(c, ox, oy, e['children'], cut)
+        for e in self.elements: walk(e, 0, 0, self.elements, None)
+        def on(a, b, cut):
+            x0, y0, x1, y1 = max(a.x, b.x), max(a.y, b.y), min(a.x1, b.x1), min(a.y1, b.y1)
+            if cut is not None: x0, y0, x1, y1 = max(x0, cut.x), max(y0, cut.y), min(x1, cut.x1), min(y1, cut.y1)
+            return x1 - x0 > 0.5 and y1 - y0 > 0.5
+        paints = ('part', 'fill', 'stroke', 'picture', 'text', 'text_key', 'name_id', 'icon', 'role')
+        out = {}
+        for i, (e, b, sibs, cut) in enumerate(flat):
+            if e.get('part') != w.ORNAMENT or b is None: continue
+            nm = str(e.get('name', '')); side = 'top' if ', top ' in nm else 'foot'
+            pair = (id(sibs), side); out.setdefault(pair, [sibs, [], False, (nm.rsplit(' ornament, ', 1)[0], side)])[1].append(e)
+            for e2, b2, _, cut2 in flat[i + 1:]:
+                if e2.get('dim'): break
+                if b2 is None or e2.get('part') == w.ORNAMENT or not any(k in e2 for k in paints): continue
+                if not any(k in e2 for k in ('part', 'fill', 'stroke', 'picture', 'role')): b2 = self._words_at(e2, b2)       # bare words: where they stand, not their whole box
+                if on(b, b2, cut2): out[pair][2] = True; break
+        if not out: return
+        if _ORN['pass'] is not None:                 # read for another layout of this screen: say which pairs are covered here, and no more
+            _ORN['pass'].update(key for _, _, covered, key in out.values() if covered)
+            return
+        off = self._ornaments_off()
+        for sibs, els, covered, key in out.values():
+            if covered or key in off:
+                sibs[:] = [x for x in sibs if not any(x is e for e in els)]
+
+    def _ornaments_off(self):
+        """P2C-147 (o): for one screen on one shape a pair of ornaments is on or off at every moment and every Text
+        size, so that it never comes and goes. The pairs (panel's name, 'top' or 'foot') that are covered in any
+        moment of this screen's module at any of the three Text sizes on this shape: the module's own build(S, m),
+        found on the call stack, is run for each of its moments at each size, once a module and shape, and what
+        each layout covers is kept. No module passes anything for it. Empty where no build is on the stack."""
+        if not self._origin: return frozenset()
+        fn = self._origin[0]; S = self.S
+        key = (fn.__code__, S.name)
+        if key not in _ORN['memo']:
+            import sys, copy
+            mod = sys.modules.get(getattr(fn, '__module__', None)); seen = set()
+            try: moments = mod.moments() if hasattr(mod, 'moments') else []
+            except Exception: moments = []
+            owed = list(OWED); log = w._AT100['log']; _ORN['pass'] = seen; w._AT100['log'] = None
+            try:
+                for m in moments:
+                    if S.name not in m.get('shapes', shapes.NAMES): continue
+                    for sc in shapes.TEXT_SCALES:
+                        try:
+                            r = fn(shapes.get(S.name, sc), copy.deepcopy(m))
+                            if hasattr(r, 'layout'): r.layout()
+                        except Exception: pass          # a moment that stops says so in its own build
+            finally:
+                _ORN['pass'] = None; w._AT100['log'] = log; OWED[:] = owed
+            _ORN['memo'][key] = frozenset(seen)
+        return _ORN['memo'][key]
+
+    def _over_view(self):
+        """A panel over a dim layer, read on the finished screen (the lead, Dec 1, 9:12 PM MT): its seal never lies in
+        part on the seal of the panel under the dim, and it never cuts the words of a button of the view under it.
+        What it finds is written on the panel's element as one note line each, so the measures count it: `SEALS
+        MEET` (the two seals' boxes meet and the two panels' tops differ: give the prompt under=), `PROMPT CUTS n`
+        (n buttons of the view of whose words or mark the panel's box covers a part, in width or in height: the
+        lead, Dec 1, 9:58 PM MT; then `plates only m`: buttons whose plate alone stands out from under the panel,
+        their words covered whole or left whole, which the rule lets be). A note, not a MISS (PROPOSAL, until the
+        lead rules)."""
+        E = self.elements; dims = [i for i, e in enumerate(E) if e.get('dim')]
+        if not dims: return
+        last = dims[-1]
+        pr = next((e for e in E[last + 1:] if str(e.get('part', '')).startswith('panel.') and 'box' in e), None)
+        if pr is None: return
+        pb = Box(*pr['box']); notes = []
+        ps = _seal_of(pr); par = parent_panel(E[:last])
+        if ps is not None and par is not None and _meet(ps, par[1]) and abs(pb.y - par[0].y) > TOL:
+            notes.append(f'{SEALS_MEET}: this panel\'s seal at {ps.list()} lies in part on the seal at {par[1].list()} of the panel under the dim; its top is {pb.y:g} and that panel\'s {par[0].y:g}')
+        cut = []; plates = 0
+        for e in E[:last]:
+            for x, wb, b in _seen(e, whole=True):
+                if not str(x.get('part', '')).startswith('button') or x.get('role') in (None, 'read') or not _part_cut(b, pb): continue
+                ob = _ink(self.S, x, wb, b)
+                if ob is not None and _part_cut(ob, pb): cut.append(str(x.get('name')))
+                else: plates += 1
+        if cut or plates:
+            notes.append(f'{PROMPT_CUTS} {len(cut)}' + (': ' + ', '.join(cut[:6]) + (' and more' if len(cut) > 6 else '') if cut else '') + (f'; plates only {plates}' if plates else ''))
+        for n in notes: pr['note'] = (pr['note'] + ' | ' if pr.get('note') else '') + n
+
     def layout(self):
+        self._ornaments_clear()
         self._button_groups()
+        self._over_view()
         d = {'screen': self.name}
         if self.screen_id: d['screen_id'] = self.screen_id
         d['shape'] = self.S.name
         if self.ref: d['ref'] = self.ref
+        if self.over_field: d['over_field'] = True
         if self.proposals: d['proposals'] = self.proposals
         d['text_scale'] = self.S.text_scale      # always: the boxes are laid for this Text size, and the lint and the tool read it
         d['elements'] = self.elements
@@ -220,40 +395,57 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
     within: a part of the page the header stands over, when a side panel takes the page's whole height beside it
     (point 26); it must start at the page's top.
     .body is the room under the header; .row the plate's own row; .b all it takes; .title the title's box;
-    .plate the plate's box (None with bar=False)."""
+    .plate the plate's box (None with bar=False); .side how far in Back and the wallet stand from the plate's ends
+    (the sideways phone: 8 pt; 6 at a larger Text size where that keeps the title in its row, P2C-99 (a))."""
     pg = within or S.page
     if pg.y > S.page.y + TOL: raise LayoutError(f'a header stands at the top of the page: its room starts at {pg.y:g}, the page at {S.page.y:g}')
     up = S.is_upright and bar
     sh = S.header_seal if bar else 0
     over = r05(sh * shapes.CREST_LAP + 0.249) if up else 0          # the seal's rise over the plate's top edge
     row = Box(pg.x, pg.y + (0 if lap else over), pg.w, S.header_h); out = Els(); out.row = row
-    side = min(S.pad, max(S.pad_s / 2, (S.header_h - S.iconbox) / 2)) if bar else 0    # from the plate's end to Back and to the wallet
-    ctl = []; left = row.x + side; right = row.x1 - side
-    if back:
-        bb = Box(left, row.cy - S.iconbox / 2, S.iconbox, S.iconbox); ctl.append(w.back(S, bb)); left = bb.x1 + S.pad
-    if coins is not None:
-        wroom = Box(row.x, row.y, right - row.x, row.h)
-        cp = w.wallet(S, wroom, coins); ctl.append(cp); right = cp.b.x - S.pad
-        if coins_most is not None:
-            most = F(strings.placeholders()['gold'], 'the fullest wallet (the text file\'s longest {gold})') if coins_most is True else coins_most
-            right = min(right, w.wallet(S, wroom, most).b.x - S.pad)
-    if bar and not up:
-        # an end with no control on it: the title stands between the plate's corner rivets, as a button's word does
-        # (MEASURED by the Codex writer's pictures, Dec 1, 3:28 AM MT: at the least width the title's last letter
-        # lay on the two right rivets, 4, 14 and 20 pt from the plate's end on sideways phone, iPad and computer)
-        # the upright phone's plate with the seal over it is left as it was: not measured there (UNKNOWN)
-        rv = r05(max(w.plate_ends('header.plate', row.h, whole=True)) + 0.249)
-        if not back: left = max(left, row.x + rv)
-        if coins is None: right = min(right, row.x1 - rv)
+    # from the plate's end to Back and to the wallet: 8, 12, 14 pt and 20 px on the sideways phone, the upright phone,
+    # the iPad and the computer (P2C-96 (e): on the sideways phone 8, not 4, so the corner rivets of `header.bar`,
+    # which reach 0.125 of the plate's height, 6.5 pt at 52, stand clear in front of them)
+    side = min(S.pad, max(S.pad_s, (S.header_h - S.iconbox) / 2)) if bar else 0
     title = words(title); st = w.style_for('title'); sizes = S.steps('title', shapes.TITLE_STEPS)
-    sw = r05(sh * 324 / 329) if (bar and not up) else 0              # the seal beside the word
-    lead = (sw + S.pad_s) if sw else 0
     far = [y for t in [title] + [words(t) for t in among] for y in w._far_words(S, t, 'title', st)]      # each at its widest fill
     tw = lambda sz: max(math.ceil(measure.width(y.text, st, sz)) for y in far) + 2
-    size = next((sz for sz in sizes if lead + tw(sz) <= right - left + TOL), None)
-    if size is None and sw and drop_seal:                             # the seal beside the word gives way first
-        size = next((sz for sz in sizes if tw(sz) <= right - left + TOL), None)
-        if size is not None: sw = 0; lead = 0
+    def ends(side):
+        """Back, the wallet and the title's row with the two that far in: (controls, left, right, size, seal's width, lead)."""
+        ctl = []; left = row.x + side; right = row.x1 - side
+        if back:
+            bb = Box(left, row.cy - S.iconbox / 2, S.iconbox, S.iconbox); ctl.append(w.back(S, bb)); left = bb.x1 + S.pad
+        if coins is not None:
+            wroom = Box(row.x, row.y, right - row.x, row.h)
+            cp = w.wallet(S, wroom, coins); ctl.append(cp); right = cp.b.x - S.pad
+            if coins_most is not None:
+                most = F(strings.placeholders()['gold'], 'the fullest wallet (the text file\'s longest {gold})') if coins_most is True else coins_most
+                right = min(right, w.wallet(S, wroom, most).b.x - S.pad)
+        if bar and not up:
+            # an end with no control on it: the title stands between the plate's corner rivets, as a button's word does
+            # (MEASURED by the Codex writer's pictures, Dec 1, 3:28 AM MT: at the least width the title's last letter
+            # lay on the two right rivets, 4, 14 and 20 pt from the plate's end on sideways phone, iPad and computer)
+            # the upright phone's plate with the seal over it is left as it was: not measured there (UNKNOWN)
+            rv = r05(max(w.plate_ends(w.kit_piece('header.bar') or 'header.plate', row.h, whole=True)) + 0.249)
+            if not back: left = max(left, row.x + rv)
+            if coins is None: right = min(right, row.x1 - rv)
+        sw = w.seal_w(sh) if (bar and not up) else 0              # the seal beside the word
+        lead = (sw + S.pad_s) if sw else 0
+        size = next((sz for sz in sizes if lead + tw(sz) <= right - left + TOL), None)
+        if size is None and sw and drop_seal:                             # the seal beside the word gives way first
+            size = next((sz for sz in sizes if tw(sz) <= right - left + TOL), None)
+            if size is not None: sw = 0; lead = 0
+        return ctl, left, right, size, sw, lead
+    ctl, left, right, size, sw, lead = ends(side)
+    # P2C-99 (a): air closes before a row is added. At a larger Text size, where the title holds its row at no step,
+    # the two stand in by three quarters of S.pad_s (the sideways phone: 6 pt, half a point inside the rivets' 6.5,
+    # which lies under their rims) before the header takes a second row. The other shapes have no closer side.
+    tight = min(side, max(0.75 * S.pad_s, (S.header_h - S.iconbox) / 2)) if bar else 0
+    if size is None and bar and not up and S.text_scale > 1 and tight < side - TOL:
+        t_ = ends(tight)
+        if t_[3] is not None: ctl, left, right, size, sw, lead = t_; side = tight
+    out.side = side
+
     # P2C-72 (d), the upright phone: before the header takes a second row, a title of two words or more that holds
     # one line at no step stands on two lines at its smallest step in the one row, centred between Back and the
     # wallet, which keep S.pad_min to it at the least. One form for the set: every title of among= and each widest
@@ -298,16 +490,16 @@ def header(S, title, *, coins=None, back=True, bar=True, within=None, lap=False,
         # writer's picture, Dec 1, 3:00 AM MT: a title 294.4 pt wide in a row of 337 stood on the two rivets)
         def ends(sz, n=1):
             ph = row.h + r05(sz * 1.2 + 0.249) * n + S.pad_s
-            return max(S.pad, r05(max(w.plate_ends('header.plate', ph, whole=True)) + S.pad_s + 0.249)) if bar else S.pad      # the corner rivets, and S.pad_s of air
+            return max(S.pad, r05(max(w.plate_ends(w.kit_piece('header.bar') or 'header.plate', ph, whole=True)) + S.pad_s + 0.249)) if bar else S.pad      # the corner rivets, and S.pad_s of air
         size = next((sz for sz in sizes if tw(sz) <= row.w - 2 * ends(sz) + TOL), sizes[-1])
         lines = 1 if tw(size) <= row.w - 2 * ends(size) + TOL else 2; lh = r05(size * 1.2 + 0.249); side = ends(size, lines)
         tb = Box(row.x + side, row.y1, row.w - 2 * side, lh * lines); foot = tb.y1 + S.pad_s
         out.title_row = tb
     plate = Box(row.x, row.y, row.w, foot - row.y) if bar else None
-    if bar: out.append(w.part(plate, 'header.plate', name='header plate'))
-    if up: out.append(w.part(Box(r05(row.cx - sh * w.CREST_ASPECT / 2), row.y - over, r05(sh * w.CREST_ASPECT), sh), 'panel.crest', name='header crest', **({'bleed': True} if lap else {})))
+    if bar: out.append(w.part(plate, w.kit_piece('header.bar') or 'header.plate', name='header plate'))
+    if up: out.append(w.crest(S, Box(r05(row.cx - sh * w.CREST_ASPECT / 2), row.y - over, r05(sh * w.CREST_ASPECT), sh), 'header crest', **({'bleed': True} if lap else {})))
     out += ctl
-    if sw and not own: out.append(w.part(Box(r05(x), r05(row.cy - sh / 2), sw, sh), 'seal', name='header seal'))
+    if sw and not own: out.append(w.seal(S, Box(r05(x), r05(row.cy - sh / 2), sw, sh), 'header seal'))
     e = w.el(tb, 'screen title', style=st, size=size, scales=False, align='center', lines=lines, line_height=1.2 if lines > 1 else None)
     out.append(title.put(e))
     if rule_y is not None:
@@ -453,6 +645,7 @@ def _banner_plan(S, kind, width):
     # S3: one row where the words stand on one or two lines beside the buttons; else the buttons take a second row,
     # two as equal halves of the banner's width, one alone at the full width (painted so on the upright phone)
     side = inner - bsum - S.pad > 0 and ln.word_fits(S, inner - bsum - S.pad) and ln.need(S, inner - bsum - S.pad) <= 2
+    if w._add('H') and S.name == 'upright_phone': side = False        # H (the lead, Dec 2, 3:05 AM MT): on the upright phone the buttons go under the words at every Text size (KIT-GAP-RULINGS G9); `Take over` stood beside them at 100%
     if not side: bw = [(inner - S.gap * (len(bw) - 1)) / len(bw)] * len(bw); bsum = inner
     if side:
         h = max(th, ln.h(S, inner - bsum - S.pad)) + S.pad_s
@@ -475,7 +668,7 @@ def banner(S, kind=None, within=None, *, name=None):
     code`, or `Dusk Knight is open in another tab` with `Take over`. One part: plate.row, the warning icon, small
     buttons. SHARED S3: its words are `label`; `Take over` is gold, the others iron; one row where the words stand
     on one or two lines beside the buttons, else the buttons take a second row under the words, two as equal
-    halves of the banner's width, one alone at the full width. It stands at the top of `within`, across its width,
+    halves of the banner's width, one alone at the full width; on the upright phone always the second row (stamp 24, H). It stands at the top of `within`, across its width,
     never takes focus and has no X.
     kind: 'cannot_save' or 'other_tab'; left out, it is S.banner (and nothing is drawn when that is None).
     A view with a header never calls this: chrome.header lays it under its row when the shape carries one
@@ -501,17 +694,19 @@ def banner(S, kind=None, within=None, *, name=None):
     x = brow.x
     for k, bw in zip(p['btns'], p['bw']):
         kids.append(w.button(S, Box(x, brow.y, bw, brow.h), K(k), 'small', gold=k in _BANNER_GOLD)); x += bw + S.gap
-    e = el(b, name or f'banner {kind}', role='read', part='plate.row', children=kids)
+    e = el(b, name or f'banner {kind}', role='read', part=w.kit_piece('banner.save') or 'plate.row', children=kids)
     out.append(e); out.b = b
     out.rest = Box(within.x, b.y1 + S.gap, within.w, max(0, within.y1 - b.y1 - S.gap))
     return out
 
 
 # ------------------------------------------------------------------ the view under a prompt (RULINGS-6; LIBRARY-2 item 4)
+_ORN = {'pass': None, 'memo': {}}      # Screen._ornaments_off: the pairs of ornaments a screen keeps off on a shape (P2C-147 (o))
+PROMPT_DIMS = (True, 'panel')    # the dim layers a prompt lies over (w.DIMS: 'menu' and 'panel'): a button over one is a prompt's button (P2C-143 (m))
 OWED = []        # what a build still owes (a parent module that is not written yet); make.py prints these and exits 1
 
 
-def parent(S, module, moment, *, state=None, banner=None, device=None):
+def parent(S, module, moment, *, state=None, banner=None, device=None, reveal=None):
     """The screen a prompt or a panel lies over, built whole by its own module for this shape and Text size, to be
     added before the prompt: a prompt over a menu screen shows that screen under the dim layer, never a flat colour.
 
@@ -522,6 +717,13 @@ def parent(S, module, moment, *, state=None, banner=None, device=None):
     module: the parent's file name in screens/, without .py. moment: the id of one of its moments(), or a moment of
     your own as a dict {'id': ..., 'state': {...}} for a state its list does not hold. state: keys laid over the
     moment's state (another selected thing, a focus ring off). banner, device: as S.using().
+    reveal: the name of a piece of the parent that must be in view under the prompt (the button that opened it:
+      reveal='DELETE SAVE'): where a list's window shows none or a part of it, the list is brought the least way
+      that shows it whole (its `scroll`; the tool draws the bar's thumb from that, so the thumb follows). .revealed
+      says by how much (0: it was in view, or it stands in no window). Only the window's place moves: what the
+      parent's module draws from a place of its own (a ring, an anchor it placed by its own offset) stays where
+      the module put it, and that is its writer's to read from the window. A row that scrolls sideways is not
+      moved. Stops where the parent has no piece of that name.
     A parent that is not written yet, or does not build: a marked placeholder is drawn, make.py prints OWED and
     exits 1, so the prompt can be looked at but the screen is not done."""
     import importlib
@@ -539,16 +741,50 @@ def parent(S, module, moment, *, state=None, banner=None, device=None):
     except Exception as e:
         why = f'{type(e).__name__}: {e}'
         if not isinstance(e, (ImportError, LayoutError)): why += ' (run the parent module by itself to see where)'
-        OWED.append(f'the parent under this prompt is owed: {what}: {why}'[:400])
+        if w._AT100['log'] is None: OWED.append(f'the parent under this prompt is owed: {what}: {why}'[:400])     # not said twice by the 100% reading (w._seen100)
         out = Els([w.backdrop(S), w.placeholder(S, S.box, f'PARENT OWED: {what}')])
         return out
-    out = Els(lay['elements']); out.layout = lay
+    out = Els(lay['elements']); out.layout = lay; out.revealed = 0
+    if reveal is not None: out.revealed = _reveal(S2, out, reveal)
     return out
+
+
+def _reveal(S, under, name):
+    """Bring the piece called `name` into its list's window by the rule for a place brought to a row
+    (w.Scroll.place(); chrome.parent(reveal=)). -> the points the list moved by (down the list is more than 0)."""
+    def walk(e, chain):
+        if 'box' not in e: return None
+        if e.get('name') == name: return chain + [e]
+        for c in e.get('children', []):
+            r = walk(c, chain + [e])
+            if r: return r
+        return None
+    for e in under:
+        ch = walk(e, [])
+        if ch: break
+    else: raise LayoutError(f'chrome.parent(reveal=): the parent has no piece named {name!r}')
+    i = next((j for j in range(len(ch) - 2, -1, -1) if ch[j].get('clip') in (True, 'y') and 'content_h' in ch[j]), None)
+    if i is None: return 0
+    win = ch[i]; H = win['box'][3]; at = win.get('scroll', 0); top = sum(k['box'][1] for k in ch[i + 1:]); foot = top + ch[-1]['box'][3]
+    r = max(w.drawn_reach(S, k) for k in ch[i + 1:])       # what is drawn about it in that moment: a ring, a glow, or nothing (touch)
+    keep = [(k['box'][1], k['box'][1] + k['box'][3]) for k in win.get('children', []) if 'box' in k and k is not ch[i + 1] and w._chosen(k)]
+    py = sum(k['box'][1] for k in ch[:i + 1])       # the window's top on the page: the parent's pieces stand at the page's top level
+    feet = dict(feet=w.foot_bands(S, win.get('children', []), py), feet_half=w.foot_bands(S, win.get('children', []), py + 0.5)) if w._add('C') else {}     # C: the foot takes its test at a brought place
+    got = w.place_at(w.top_lines(S, win.get('children', []), py), H, max(0, win['content_h'] - H), at, top, foot, r, keep, w.top_lines(S, win.get('children', []), py + 0.5), **feet)
+    to, clean = got[:2]; foot_ok = not feet or got[2]
+    to = r05(to)
+    if abs(to - at) <= TOL: return 0
+    if to: win['scroll'] = to
+    else: win.pop('scroll', None)
+    win['note'] = ((win['note'] + ' | ' if win.get('note') else '') + f'REVEALED {to - at:g}: the list is brought from {at:g} to {to:g} so that {name!r} is in view under the prompt (chrome.parent(reveal=))'
+                   + ('' if clean else f'; {w.TOP_IN_LETTERS}: no place that shows it whole has a top clear of letters and of every label')
+                   + ('' if foot_ok else f'; {w.FOOT_IN_LETTERS}: no place that shows it whole with a clean top has a foot that passes the foot\'s test; it stands as it falls'))
+    return to - at
 
 
 # ------------------------------------------------------------------ modal and prompt
 def modal(S, width=None, height=None, title=None, *, box=None, close_x=True, title_role='head', tone=None, crest=False,
-          head=None, small=None, rule=True, seal=True, among=(), word2=False, over='menu', step=0, back=False, foot=None, name='panel'):
+          head=None, small=None, rule=True, seal=True, among=(), word2=False, over='menu', step=0, back=False, foot=None, under=None, opener=None, name='panel'):
     """A panel centred over the dim layer. step=1: the head one step down (SHARED N5); back=True, foot=: as
     w.panel() takes them (Back inside the head: then give close_x=False; a foot band). It asks no question, so it closes with the X at its top right (LR-K5 (2));
     a prompt (below) has close_x=False. width, height: in pt, cut to the design box; or box=, the panel's own box.
@@ -568,10 +804,14 @@ def modal(S, width=None, height=None, title=None, *, box=None, close_x=True, tit
     if box: b = box
     else:
         hh = min(height, S.box.h - ov); b = S.box.centre(min(width, S.box.w), hh + ov); b = Box(b.x, b.y + ov, b.w, hh)
+    OP = None
+    if under is not None:        # over the view that opened it (over_parent()): .inner is as much higher as the panel grew
+        OP = over_parent(S, b, under, rise=ov, opener=opener); b = OP.b
     p = w.panel(S, b, title, close_x=close_x, title_role=title_role, tone=tone, crest=crest, head=head, small=small, rule=rule, seal=seal,
                 among=among, word2=word2, name=name, step=step, back=back, foot=foot)
     d = w.dim(S, over) if over else None
-    out = Els(([d] if d else []) + [p]); out.panel = p; out.inner = p.inner; out.b = b; out.dim = d
+    over_note(p, OP)
+    out = Els(([d] if d else []) + [p]); out.panel = p; out.inner = p.inner; out.b = b; out.dim = d; out.over_parent = OP
     return out
 
 
@@ -598,17 +838,21 @@ def panel_width(S, head, *, small=None, word2=False, among=(), least=None):
     if small is None: small = S.name == 'sideways_phone'
     def at(pw): return w.head_h(S, min(S.box.w, pw) - 2 * S.panel_in, head, small=small, word2=word2, among=among)
     best = at(S.box.w); ws = [min(S.box.w, max(S.pt(v), least or 0)) for v in _PROMPT_W]
+    # The twentieth stamp (found by the Title writer, Dec 1): a head is never larger at 125% or 150% than it
+    # is laid at 100% (P2C-168 (b)), so at a larger Text size a narrower panel may hold the capped word; the panel is
+    # then never narrower than the same call answers at 100% on the shape, so its body never takes more lines for it
+    floor = panel_width(shapes.get(S.name, 1.0), head, small=small, word2=word2, among=among, least=least) if S.text_scale != 1.0 else 0
     for pw in ws:
         h = at(pw)
-        if h.role == best.role and h.size >= best.size - TOL: return pw
-    return ws[-1]
+        if h.role == best.role and h.size >= best.size - TOL: return max(pw, floor)
+    return max(ws[-1], floor)
 
 
 _PROMPT_FAMILY = {'plain': 'prompt_plain_w', 'buy': 'prompt_buy_w', 'refund': 'prompt_refund_w'}      # SHARED S7
 
 
 def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=(), art=None, focus=None, ring=None, more=(), width=None,
-           over='menu', among=(), within=None, stack=False, icon=None, cancel_kind=None, note=None, note_icon=True, step=0, coins=None, name='prompt'):
+           over='menu', among=(), within=None, stack=False, icon=None, cancel_kind=None, note=None, note_icon=True, step=0, coins=None, under=None, opener=None, name='prompt'):
     """A prompt that asks a question (LR-K5 (3)): title, body, two worded buttons, no arrow and no X.
     confirm, cancel: the buttons' words; cancel is on the left, confirm on the right (RULINGS-5 L6). kind: the
     confirm button: 'main' (gold), 'warn' (End the run, Restart, Abandon, Delete step one) or 'danger' (Delete
@@ -647,9 +891,14 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
     none. It is kept where the action holds it with its word.
     note=: the note part under the body (w.note: a saved run a refund would end); note_icon=False: no triangle.
     step=1: the head one step down (SHARED N5).
+    under= what chrome.parent() gave, opener= the button of that view that opened this prompt (its name there, or
+    its Box): the prompt stands seal on seal over a panel whose seal it would lie on in part, and never cuts the
+    button that opened it (over_parent(); the lead, Dec 1, 9:12 PM MT). A prompt with coins= takes it as under=.
     coins= (SHARED N2: a prompt that moves gold, Buy and Refund): what chrome.parent() gave. The parent's wallet
     is drawn again above the black 60%, at its own place; Back stays under it. .wallet is that element.
-    The panel is as tall as its words need, and wider on a shape where they would not fit its height."""
+    The panel is as tall as its words need, and wider on a shape where they would not fit its height.
+    The pair's words keep at 125% and 150% the step they stand at at 100% on the shape (P2C-109): equal widths are
+    taken at a larger Text size only where they cost no step against 100% (w.buttons_widths does it)."""
     if kind not in ('main', 'warn', 'danger'): raise LayoutError(f'prompt kind must be main, warn or danger, not {kind!r}')
     if focus not in (None, 'confirm', 'cancel'): raise LayoutError(f'prompt focus must be confirm or cancel, not {focus!r}')
     if focus == 'confirm' and confirm is None: raise LayoutError('a prompt with one button has its focus on cancel')
@@ -669,7 +918,11 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
                 longest = [measure.width(x.text, w._ms('title'), full) for x in w._head_far(S, title, 'title')]
                 for x in bodies: longest += [w.width_of(S, y, 'body', 'small_bold') for y in w.L(x, 'body', tone='bold')._far(S, 'small_bold')]
                 if note is not None: longest.append(w.width_of(S, note, 'body', 'small_bold') + (w.icon_w('icon.warning', S.line_h('body', 2)) + 3 * S.pad_s + 1 if note_icon else 2 * S.pad_s))
-                btn = (w.button_w(S, cancel, ck, i=0) + S.gap + w.button_w(S, confirm, kind, icon=icon, i=0)) if confirm is not None else w.button_w(S, cancel, ck, i=0)
+                # a pair is drawn at one height, the taller kind's (point 16), and its words are set by that height: the
+                # width is counted there, not at each kind's own (a fault the Pause writer MEASURED, 6:18 AM MT, Dec 1:
+                # End the run's panel 550 pt on the iPad where the pair as drawn asks 594, so its words stepped down)
+                pair_h = w.row_h(S, [(cancel, ck), (confirm, kind)]) if confirm is not None else None
+                btn = (w.button_w(S, cancel, ck, i=0, h=pair_h) + S.gap + w.button_w(S, confirm, kind, icon=icon, i=0, h=pair_h)) if confirm is not None else w.button_w(S, cancel, ck, i=0)
                 width = min(most, max(S.pt(_PROMPT_W[0]), math.ceil(max(longest + [btn])) + 2 + 2 * S.panel_in))
         else: width = most or None
     # a named width is where the prompt starts: where its words do not hold the design box's height there (a larger
@@ -731,7 +984,16 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
         if note is not None:
             rows.append(('note', lambda rb: [w.note(S, rb, note, icon=note_icon, name=f'{name} note')], w.note_h(S, note, iw, icon=note_icon)))
         ph = max(HP.h + S.pad_s, S.panel_in) + S.panel_in + sum(h for _, _, h in rows) + S.pad_s * len(rows) + S.pad + bh
-        if (ph + HP.over <= S.box.h + TOL and t_need <= 2) or pw >= S.box.w - TOL or pw == widths[-1]: break
+        # stamp 23: on the iPad and the computer the prompt takes the next step of its ladder while its body
+        # would open with a lone word or run past four lines at the Text size drawn
+        _bw = (iw - S.art_min - S.pad) if (art and body_rows and body_rows[0][0] == 'body beside its picture') else iw
+        _bl = []
+        for x in bl:
+            _st = x.style or w.style_for(x.role, 'dark', x.tone)
+            _ls = measure.broken(x.w.text, w._ms(_st or w._rs(x.role)), S.drawn(x.role), x.room(S, _bw), x.brk, pair_last=measure.pairs_last(w._pair_rule(), 'left' if _bw != iw else 'center'))[1]
+            _bl.append((len(_ls), len(_ls) > 1 and ' ' not in _ls[0][0].strip()))
+        _bad = S.name in ('ipad', 'computer') and any(n_ > 4 or lone_ for n_, lone_ in _bl)
+        if (ph + HP.over <= S.box.h + TOL and t_need <= 2 and not _bad) or pw >= S.box.w - TOL or pw == widths[-1]: break
     if ph + HP.over > S.box.h + TOL:
         raise LayoutError(f'the prompt needs {ph + HP.over:g} pt of height at {pw:g} pt wide and the design box is {S.box.h:g} pt high: '
                           f'its words are too many for this shape at this Text size; report it to the lead')
@@ -740,10 +1002,18 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
         x = min(max(r05(within.cx - pw / 2), S.box.x), S.box.x1 - pw)
         y = min(max(r05(within.cy - (ph + HP.over) / 2), S.box.y), S.box.y1 - ph - HP.over)
         b = Box(x, y + HP.over, pw, ph)
+    WF = wallet_fit(S, b, coins) if coins is not None else None       # a prompt that moves gold: the lit wallet enters the fit
+    if WF: b = WF.b
+    if under is None and coins is not None and not isinstance(coins, (int, float)): under = coins
+    OP = None
+    if under is not None:        # over the view that opened it: seal on seal, and the opener never cut (over_parent())
+        OP = over_parent(S, b, under, rise=HP.over, opener=opener, wallet=WF.wallet.b if (WF and WF.wallet is not None) else None); b = OP.b
     p = w.panel(S, b, head=title, small=small, word2=True, among=among, step=step, name=name); inner = Box(p.inner.x, p.inner.y, p.inner.w, b.y1 - S.panel_in - p.inner.y)
-    kids = []; y = inner.y
+    over_note(p, OP)
+    air = math.floor((OP.grew if OP else 0) / (len(rows) + 1) * 2) / 2      # the prompt's parts share the height it took with the parent's foot
+    kids = []; y = inner.y + air
     for what, ln, h in rows:
-        rb = Box(inner.x, y, inner.w, h); y += h + S.pad_s
+        rb = Box(inner.x, y, inner.w, h); y += h + S.pad_s + air
         if callable(ln): kids += ln(rb)
         else: kids.append(ln.make(S, rb, align='center', name=f'{name} {what}'))
     strip = inner.bottom(bh)
@@ -756,10 +1026,275 @@ def prompt(S, title, body, confirm, cancel, *, kind='main', price=None, facts=()
         btns = [w.button(S, l.centre(h=pair_h), cancel, ck, focus=fx), w.button(S, r.centre(h=pair_h), confirm, kind, icon=act_icon, focus=fc)]
     else:
         btns = [w.button(S, strip.top(ch), confirm, kind, icon=act_icon, focus=fc), w.button(S, strip.bottom(ckh), cancel, ck, focus=fx)]
+    for e in btns: e.keep100 = True                 # P2C-143 (m): a prompt's words never grow with the Text size (Screen._button_groups)
     d = w.dim(S, over); out = Els([d, p] + kids + btns); out.panel = p; out.inner = inner; out.b = b; out.buttons = btns; out.dim = d; out.head = p.head
-    out.wallet = None
-    if coins is not None: out.wallet = wallet_above(coins); out.append(out.wallet)
+    out.wallet = None; out.wallet_step = None; out.over_parent = OP
+    if WF:
+        out.wallet = WF.wallet; out.wallet_step = WF.step; wallet_note(p, WF)
+        if WF.wallet is not None: out.append(WF.wallet)
+    elif coins is not None: out.wallet = wallet_above(coins); out.append(out.wallet)
     return out
+
+
+OVER_PARENT = 'OVER PARENT'      # the first words of the note over_parent() writes: what the prompt did over the panel under it
+SEALS_MEET = 'SEALS MEET'        # Screen.layout(): a panel over a dim whose seal lies in part on the seal under the dim
+PROMPT_CUTS = 'PROMPT CUTS'      # Screen.layout(): `PROMPT CUTS n`: the view's buttons the panel over the dim covers in part
+SEAL_LAP = 0.40                  # the seal laps its panel's top edge by this share of its height (w.head: `.over`)
+
+
+def _seen(e, ox=0, oy=0, clip=None, whole=False):
+    """Every piece under e with the part of its box that is drawn (a scroll window cuts its children): (el, Box);
+    whole=True: (el, its whole box, the part that is drawn)."""
+    if 'box' not in e: return
+    b = Box(e['box'][0] + ox, e['box'][1] + oy, e['box'][2], e['box'][3])
+    if clip is not None:
+        x0, y0, x1, y1 = max(b.x, clip.x), max(b.y, clip.y), min(b.x1, clip.x1), min(b.y1, clip.y1)
+        if x1 <= x0 or y1 <= y0: return
+        vis = Box.ltrb(x0, y0, x1, y1)
+    else: vis = b
+    yield (e, b, vis) if whole else (e, vis)
+    for c in e.get('children', []):
+        yield from _seen(c, b.x - (e.get('scroll_x', 0) if e.get('clip') else 0), b.y - (e.get('scroll', 0) if e.get('clip') else 0), vis if e.get('clip') else clip, whole)
+
+
+def _seal_of(e):
+    return next((b for x, b in _seen(e) if x.get('part') == 'seal'), None)
+
+
+def _meet(a, b):
+    return min(a.x1, b.x1) - max(a.x, b.x) > TOL and min(a.y1, b.y1) - max(a.y, b.y) > TOL
+
+
+def parent_panel(under):
+    """The panel a prompt stands over: the last panel with a seal among the top pieces of `under` (what
+    chrome.parent() gave, or a list of elements), as (the panel's box, its seal's box); None where there is none."""
+    got = None
+    for e in under:
+        if e.get('dim'): got = None; continue
+        if str(e.get('part', '')).startswith('panel.') and 'box' in e:
+            sb = _seal_of(e)
+            if sb is not None: got = (Box(*e['box']), sb)
+    return got
+
+
+LINE_MORE_NOT_TAKEN = 'LINE MORE NOT TAKEN'
+
+
+def _plain_where_it_stops(make):
+    """A prompt's body counts its lines by the breaker that draws them, so it may take one line more at a
+    sentence's end (w.L._count; the lead, Dec 1, 9:58 PM MT). A prompt that does not hold with that line is laid
+    again with the plain count, its bodies' `lines` at that count so the tool takes no line more either, and
+    its panel's note begins `LINE MORE NOT TAKEN`. A prompt that holds neither way stops with the first reason."""
+    import functools
+    @functools.wraps(make)
+    def prompt(*a, **k):
+        try: return make(*a, **k)
+        except LayoutError as first:
+            if w.PLAIN_BODY[0]: raise
+            w.PLAIN_BODY[0] = True
+            try: out = make(*a, **k)
+            except LayoutError: raise first
+            finally: w.PLAIN_BODY[0] = False
+            pn = next((e for e in out if str(e.get('part', '')).startswith('panel.')), None)
+            if pn is not None:
+                pn['note'] = (pn['note'] + ' | ' if pn.get('note') else '') + f'{LINE_MORE_NOT_TAKEN}: with one line more at a sentence\'s end this prompt does not hold ({str(first)[:160]}); its body keeps the plain count of lines'
+            return out
+    return prompt
+
+
+prompt = _plain_where_it_stops(prompt)
+
+
+def _find(under, name):
+    """(the element, its whole box, the part of it that is drawn) of the first piece called `name`; the last is None
+    where a window shows nothing of it; stops where the view has no piece of that name."""
+    def walk(e, ox, oy, clip):
+        if 'box' not in e: return None
+        b = Box(e['box'][0] + ox, e['box'][1] + oy, e['box'][2], e['box'][3]); vis = b
+        if clip is not None:
+            x0, y0, x1, y1 = max(b.x, clip.x), max(b.y, clip.y), min(b.x1, clip.x1), min(b.y1, clip.y1)
+            vis = Box.ltrb(x0, y0, x1, y1) if (x1 > x0 and y1 > y0) else None
+        if e.get('name') == name: return e, b, vis
+        for c in e.get('children', []):
+            r = walk(c, b.x - (e.get('scroll_x', 0) if e.get('clip') else 0), b.y - (e.get('scroll', 0) if e.get('clip') else 0), (vis or Box(0, 0, 0, 0)) if e.get('clip') else clip)
+            if r is not None: return r
+        return None
+    for e in under:
+        r = walk(e, 0, 0, None)
+        if r is not None: return r
+    raise LayoutError(f'chrome.find: the view under the prompt has no piece named {name!r}')
+
+
+def find(under, name):
+    """The box, as drawn, of the piece called `name` in the view under a prompt (the button that opens it:
+    chrome.find(par, 'DELETE SAVE')). None where the view holds the piece and its window shows nothing of it (a
+    list scrolled past it); stops where the view has no piece of that name at all."""
+    return _find(under, name)[2]
+
+
+def _ink(S, e, b, vis):
+    """The box of a piece's words and mark, as the tool draws them: the lines from the top of the tallest letter
+    to the foot of the lowest, as wide as the widest line, with the icon beside them; cut to `vis`, what the
+    piece's window shows of it. e: the piece, b: its whole box on the screen. None where it holds no words or
+    none of them is drawn."""
+    got = []
+    def walk(k, ox, oy):
+        if 'box' not in k: return
+        x, y, bw, bh = k['box']; ax, ay = ox + x, oy + y
+        if 'style' in k and 'size' in k and any(q in k for q in ('text_key', 'name_id', 'text')):
+            ink = w._text_ink(S, k)
+            if ink:
+                role = k.get('role'); pad = k.get('pad', 8 if (role in w._PAD_ROLES and 'part' in k) else (bh if role == 'stepper' else 0))
+                pl, pr = (pad, pad) if isinstance(pad, (int, float)) else pad
+                wd = strings.fill(k['text_key'], **(k.get('vars') or {})) if 'text_key' in k else strings.names.name(k['name_id']) if 'name_id' in k else str(k['text'])
+                st = k['style']; size = measure.size_at(st, k['size'], S.text_scale, element_scales=measure.scales(st, k.get('scales'), k.get('fixed_size')), shape=S.name)
+                iw = 0; y0, y1 = ay + ink[0][0], ay + ink[-1][2]
+                if k.get('icon') and k.get('icon_side', 'left') != 'top':
+                    ih = k.get('icon_h', round(bh * 0.5, 2)); iw = w.icon_w(k['icon'], ih) + k.get('gap', 8); y0, y1 = min(y0, ay + bh / 2 - ih / 2), max(y1, ay + bh / 2 + ih / 2)
+                rw = bw - pl - pr - iw; kw = dict(weight=k.get('weight'), tracking_em=k.get('tracking_em'))
+                tw = min(rw, (max(measure.line_widths(wd, st, size, rw, **kw) or [0]) if len(ink) > 1 else measure.width(wd, st, size, **kw))) + iw
+                al = k.get('align', 'center'); x0 = ax + pl if al == 'left' else ax + bw - pr - tw if al == 'right' else ax + pl + (bw - pl - pr - tw) / 2
+                got.append(Box.ltrb(x0, y0, x0 + tw, y1))
+        if k.get('clip'): return
+        for c in k.get('children', []): walk(c, ax, ay)
+    walk(e, b.x - e['box'][0], b.y - e['box'][1])
+    if not got or vis is None: return None
+    x0, y0, x1, y1 = max(min(g.x for g in got), vis.x), max(min(g.y for g in got), vis.y), min(max(g.x1 for g in got), vis.x1), min(max(g.y1 for g in got), vis.y1)
+    return Box.ltrb(x0, y0, x1, y1) if (x1 > x0 and y1 > y0) else None
+
+
+def _part_cut(ob, p):
+    """True where the box p covers the box ob in part: more than half a point of it each way, and not all of it."""
+    return (min(ob.x1, p.x1) - max(ob.x, p.x) > 0.5 and min(ob.y1, p.y1) - max(ob.y, p.y) > 0.5
+            and not (ob.x >= p.x - TOL and ob.x1 <= p.x1 + TOL and ob.y >= p.y - TOL and ob.y1 <= p.y1 + TOL))
+
+
+def words_box(S, under, name):
+    """The box of a piece's words and mark, not of its plate (the lead, Dec 1, 9:58 PM MT; see _ink()). None where
+    its window shows nothing of the piece; the piece's own box, as drawn, where it holds no words. What
+    over_parent() tests of the button that opened a prompt."""
+    e, b, vis = _find(under, name)
+    if vis is None: return None
+    return _ink(S, e, b, vis) or vis
+
+
+def over_parent(S, b, under, *, rise=0, opener=None, wallet=None):
+    """Where a prompt's panel stands over the view that opened it (the lead, Dec 1, 9:12 PM and 9:58 PM MT). Two rules:
+    Seal on seal: a prompt's seal never lies in part on the seal of the panel under it. Where the two seals' boxes
+      meet, the prompt takes that panel's top; where its foot then stands within the frame's corner height
+      (w.corner_pt('panel.frame')) above that panel's foot, it takes the foot too and is that much higher: .grew,
+      and the prompt's parts share that air.
+    The opener: a prompt never cuts the words or the mark of the button that opened it; the plate's ends may stand
+      out at the prompt's sides under the dim. The words are covered whole or left whole, in width and in height:
+      where the panel's box would cover them in part, it stands the least lower or higher that covers them whole
+      or leaves them whole, inside the design box and clear of a lit wallet. Where the seals rule holds the top
+      or the box gives no room, it stands as counted and the note says `OPENER CUT`.
+    b: the panel's box as it would stand (after wallet_fit(), for a prompt that moves gold). under: what
+    chrome.parent() gave. rise: what the seal takes above the panel's top (w.head_h(...).over; 0: no seal).
+    opener: the button that opened the prompt: its name in the view (its words and mark are read: words_box()), or
+      a Box of your own (taken as the words' box). A button its window shows nothing of cuts nothing.
+    wallet: the lit wallet's box (wallet_fit().wallet.b): the panel takes no place nearer to it than S.pad_s.
+    Returns .b, .moved (pt down; up is less than 0), .grew (pt of height added), .seals (True: seal on seal),
+    .note (a sentence for the measures, or None: give the panel's element to over_note()).
+    chrome.prompt(under=, opener=) and chrome.modal(under=, opener=) do all of it."""
+    out = type('OverParent', (), {})(); out.b, out.moved, out.grew, out.seals, out.note = b, 0, 0, False, None
+    said = []; a = S.pad_s
+    def free(x):
+        if x.y - rise < S.box.y - TOL or x.y1 > S.box.y1 + TOL: return False
+        return wallet is None or not (x.x < wallet.x1 + a - TOL and x.x1 > wallet.x - a + TOL and x.y - rise < wallet.y1 + a - TOL and x.y1 > wallet.y - a + TOL)
+    par = parent_panel(under) if rise > 0 else None
+    if par is not None:
+        qb, qs = par; sd = r05(rise / SEAL_LAP); ps = Box(b.cx - sd / 2, b.y - rise, sd, sd)
+        if _meet(ps, qs):
+            nb = Box(b.x, qb.y, b.w, b.h)
+            if abs(nb.y - b.y) <= TOL: out.seals = True
+            elif free(nb):
+                out.seals = True; out.moved = nb.y - b.y; out.b = nb
+            else:
+                said.append(f'the seals meet and the panel has no room to take the top of the panel under it ({qb.y:g}): it stands as counted')
+            if out.seals:
+                gap = qb.y1 - out.b.y1
+                if TOL < gap <= w.corner_pt('panel.frame') + TOL:
+                    out.grew = gap; out.b = Box(out.b.x, out.b.y, out.b.w, out.b.h + gap)
+                said.insert(0, 'seal on seal: the panel takes the top of the panel under it' + (f', moved by {out.moved:g} pt' if out.moved else '')
+                            + (f', and its foot too, {out.grew:g} pt higher' if out.grew else ''))
+    if opener is not None:
+        ob = words_box(S, under, opener) if isinstance(opener, str) else opener; x = out.b
+        cuts = lambda p: _part_cut(ob, p)
+        if ob is not None and cuts(x):
+            up = lambda d: math.floor(d * 2 + 1e-6) / 2
+            dn = lambda d: math.ceil(d * 2 - 1e-6) / 2
+            tries = [dn(ob.y1 - x.y1), up(ob.y - x.y),                  # covered whole: the foot under the words, or the top over them
+                     up(ob.y - x.y1), dn(ob.y1 - (x.y - rise))]         # left whole: the panel over the words, or under them with its seal
+            best = None
+            if not out.seals:
+                for d in sorted(set(tries), key=abs):
+                    nb = Box(x.x, x.y + d, x.w, x.h)
+                    if d and free(nb) and not cuts(nb) and not (min(ob.x1, nb.x1) - max(ob.x, nb.x) > 0.5 and nb.y - rise < ob.y1 - TOL and nb.y > ob.y + TOL):
+                        best = (d, nb); break
+            if best:
+                out.b = best[1]; out.moved += best[0]
+                whole = best[1].y <= ob.y + TOL and best[1].y1 >= ob.y1 - TOL
+                said.append(f'the panel moved by {best[0]:g} pt and ' + ('covers the words of the button that opened it whole' if whole else 'leaves the words of the button that opened it whole'))
+            else:
+                said.append(f'OPENER CUT: the panel cuts the words of the button that opened it at {ob.list()}'
+                            + (' and the seals rule holds its top' if out.seals else ' and the box gives no room to cover them whole or leave them whole') + ': it stands as counted')
+    if said: out.note = f'{OVER_PARENT}: ' + '; '.join(said)
+    return out
+
+
+def over_note(panel, fit):
+    """Write over_parent()'s sentence on the panel's element, so the measures carry it."""
+    if fit is not None and fit.note: panel['note'] = (panel['note'] + ' | ' if panel.get('note') else '') + fit.note
+    return panel
+
+
+WALLET_STEP = 'WALLET STEP'      # the first words of the note a gold prompt's panel carries: `WALLET STEP 1`, `2` or `3` (wallet_fit())
+
+
+def wallet_fit(S, b, under, *, second=None):
+    """The ladder of a prompt that moves gold, Buy and Refund (the lead, Dec 1, 8:42 PM and 8:55 PM MT): the view's
+    wallet stays lit above the dim, and the panel never lies under it, never stands nearer to it than S.pad_s, and
+    never leaves the middle sideways.
+    b: the panel's box as it would stand (centred). under: what chrome.parent() gave, or a list of elements.
+      step 1: the panel stands where it is if it clears the wallet by S.pad_s; else it moves down by what clears,
+              where its foot stays in the design box (the room under a panel is counted to the design box's foot);
+      step 2: second= (the Buy prompt alone: a function that gives the panel's box in its second form, the two
+              columns over the buttons): that box, tried as in step 1;
+      step 3: neither clears: the wallet stays under the dim on this layout and nothing lit lies over the panel.
+    Returns .b (the panel's box to draw), .step (1, 2 or 3), .moved (pt down), .wallet (the element to add after
+    the dim and the panel, or None at step 3), .second (True where the second form is the one to draw), .note
+    (the sentence for the measures: give the panel's element to wallet_note()). chrome.prompt(coins=) does all of
+    it; a module that lays its own panel calls this and wallet_note()."""
+    wl = wallet_above(under); a = S.pad_s; wb = wl.b
+    def near(x): return x.x < wb.x1 + a - TOL and x.x1 > wb.x - a + TOL and x.y < wb.y1 + a - TOL and x.y1 > wb.y - a + TOL
+    def tried(x):
+        if not near(x): return x, 0
+        d = math.ceil((wb.y1 + a - x.y) * 2 - 1e-6) / 2
+        return (Box(x.x, x.y + d, x.w, x.h), d) if x.y1 + d <= S.box.y1 + TOL else (None, d)
+    out = type('WalletFit', (), {})(); out.wallet = wl; out.second = False
+    nb, d = tried(b)
+    if nb is not None:
+        out.b, out.step, out.moved = nb, 1, d
+        out.note = f'{WALLET_STEP} 1: the lit wallet is clear of the panel by S.pad_s or more' + (f', the panel moved down by {d:g} pt' if d else ', the panel centred')
+        return out
+    if second is not None:
+        b2 = second(); nb2, d2 = tried(b2)
+        if nb2 is not None:
+            out.b, out.step, out.moved, out.second = nb2, 2, d2, True
+            out.note = f'{WALLET_STEP} 2: the panel in its second form (two columns over the buttons) clears the lit wallet' + (f', moved down by {d2:g} pt' if d2 else '')
+            return out
+    out.b, out.step, out.moved, out.wallet = b, 3, 0, None
+    out.note = (f'{WALLET_STEP} 3: the wallet stays under the dim: the panel would have to move down by {d:g} pt to clear it by S.pad_s '
+                f'and has {max(0, S.box.y1 - b.y1):g} pt under its foot')
+    return out
+
+
+def wallet_note(panel, fit):
+    """Write wallet_fit()'s step on the panel's element, so the measures carry one line that says which step the
+    layout took (`WALLET STEP 3` is counted from the measures, not by eye)."""
+    panel['note'] = (panel['note'] + ' | ' if panel.get('note') else '') + fit.note
+    return panel
 
 
 def wallet_above(under):
@@ -870,15 +1405,24 @@ def skip(S, within=None, *, focus=None, name='Skip'):
     return out
 
 
-def legend(S, items, within=None, *, align='left', name='key legend'):
+LEGEND_GROUND = 'rgba(12,9,6,.75)'      # PROPOSAL of the library builder: the dark ground of a legend that lies over a painting (P2C-183 (d)): the sheet caption's dark, at 75%. Why: by sum, over a white painting it is (73, 70, 68) and the cream of `small` (244, 236, 216) stands 7.9 to 1 on it, so 4.5 to 1 holds over any painting; the tool's measure on the picture is the proof
+
+
+def legend(S, items, within=None, *, align='left', ground=False, name='key legend'):
     """The key legend at the foot of a view: caps and what they do. It is drawn only when keys or a controller
     were used last (S.shows_focus); on touch it draws nothing and takes no room.
     items: (glyph, words) or (glyph, words, cap kind), as w.legend; a glyph may be a dict by device,
     {'keys': 'Esc', 'pad': ('B', 'cap.round')}, and an item with no glyph for the device in use is left out.
-    It stands at the foot of `within` (left out: the page), on as many rows as its width needs.
-    .rest is the room above it (all of `within` when nothing is drawn); .b its box."""
+    It stands at the foot of `within` (left out: the page), on as many rows as its width needs. Before a row is
+    added the gap between its items gives, from S.pad down to S.gap (P2C-90 (a): three items of 446 pt hold the
+    iPad's left column of 466 at gaps of 10, not at 14); the gap is one for the whole legend. .gap says it.
+    ground=True (P2C-183 (d)): the legend lies over a painting, not over a panel or the page's dark ground: each
+    row stands on a dark ground of its own, as wide as the row asks and S.pad_s more at each side, half of S.pad_s
+    over and under; the ground stays inside `within`, so the rows stand that much in from its edges.
+    .rest is the room above it (all of `within` when nothing is drawn); .b its box (with its ground)."""
     within = within or S.page
     out = Els(); out.rest = within; out.b = None
+    gp, gv = (S.pad_s, S.pad_s / 2) if ground else (0, 0); outer = within; within = within.inset(gp, 0) if ground else within
     if not S.shows_focus: return out
     its = []
     for it in items:
@@ -889,16 +1433,30 @@ def legend(S, items, within=None, *, align='left', name='key legend'):
             if isinstance(g, tuple): g, kind = g
         its.append((g, it[1], kind) if kind else (g, it[1]))
     if not its: return out
-    h = S.grown(S.cap_h, 'fine'); rows = [[]]; x = 0
-    for it in its:
-        iw = w.legend(S, Box(0, 0, 100000, h), [it]).b.w
-        if rows[-1] and x + S.pad + iw > within.w + TOL: rows.append([]); x = 0
-        x += (S.pad if rows[-1] else 0) + iw; rows[-1].append(it)
-    total = len(rows) * h + (len(rows) - 1) * S.pad_s / 2
+    h = S.grown(S.cap_h, 'fine'); iws = [w.legend(S, Box(0, 0, 100000, h), [it]).b.w for it in its]
+    def pack(gap):
+        rows = [[]]; x = 0
+        for j, iw in enumerate(iws):
+            if rows[-1] and x + gap + iw > within.w + TOL: rows.append([]); x = 0
+            x += (gap if rows[-1] else 0) + iw; rows[-1].append(j)
+        return rows
+    rows = pack(S.pad); gap = S.pad
+    if len(pack(S.gap)) < len(rows):
+        # the rows at the least gap, and the largest gap (to the half point) at which every one of them still holds
+        rows = pack(S.gap)
+        gap = min([S.pad] + [math.floor((within.w - sum(iws[j] for j in r)) / (len(r) - 1) * 2 + TOL) / 2 for r in rows if len(r) > 1])
+    rows = [[its[j] for j in r] for r in rows]; out.gap = gap
+    total = len(rows) * h + (len(rows) - 1) * S.pad_s / 2 + 2 * gv
     b = within.bottom(total)
     if b.y < within.y - TOL: raise LayoutError(f'the key legend needs {total:g} pt and its room is {within.h:g} pt high')
     for i, row in enumerate(rows):
-        out.append(w.legend(S, Box(b.x, b.y + i * (h + S.pad_s / 2), b.w, h), row, align=align, name=name if len(rows) == 1 else f'{name} {i + 1}'))
+        nm = name if len(rows) == 1 else f'{name} {i + 1}'
+        lg = w.legend(S, Box(b.x, b.y + gv + i * (h + S.pad_s / 2), b.w, h), row, align=align, gap=None if gap == S.pad else gap, name=nm)
+        if ground:      # the rows' grounds meet between two rows and never lie twice over one place
+            y0 = lg.b.y - (gv if i == 0 else S.pad_s / 4); y1 = lg.b.y1 + (gv if i == len(rows) - 1 else S.pad_s / 4)
+            out.append(w.el(Box.ltrb(lg.b.x - gp, y0, lg.b.x1 + gp, y1), f'{nm} ground', fill=LEGEND_GROUND))
+        out.append(lg)
+    if ground: b = Box(outer.x, b.y, outer.w, b.h); within = outer
     out.b = b; out.rest = Box(within.x, within.y, within.w, max(0, b.y - S.gap - within.y))
     return out
 

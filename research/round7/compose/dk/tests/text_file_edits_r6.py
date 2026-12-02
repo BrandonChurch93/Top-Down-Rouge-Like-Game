@@ -155,8 +155,9 @@ def added(src, rows, room_text=None, cover=False, retire=False):
     for ln in sorted(groups, reverse=True):
         out[ln:ln] = [line_for(p['r'], room_text) for p in groups[ln]]
     if retire:
-        gone = tuple('| `%s` |' % k for k in strings.retired()); n0 = len(out)
-        out = [l for l in out if not l.startswith(gone)]; assert n0 - len(out) == len([k for k, v in strings.retired().items() if v['line']]), 'a retired row is not where the list says'
+        ret = {k: v for k, v in strings.retired().items() if v['use']}          # the keys another key takes the place of (RULINGS-7 TX4); a key with none in its place is the G2 list's
+        gone = tuple('| `%s` |' % k for k in ret); n0 = len(out)
+        out = [l for l in out if not l.startswith(gone)]; assert n0 - len(out) == len([k for k, v in ret.items() if v['line']]), 'a retired row is not where the list says'
     if cover:
         assert sum(1 for l in out if l == COV_OLD) == 1, 'the coverage row is not as listed'
         out = [COV_NEW if l == COV_OLD else l for l in out]

@@ -1,0 +1,27 @@
+# `title`
+
+Screen: Title. Row: LR500. The module's own title: `Title`. Built by `research/round7/compose/screens/title.py` from the layouts in `research/round7/compose/layouts/title/`.
+
+7 moments and 28 pictures at Text size 100%, the moments in the order the module draws them. A small picture opens the picture itself. An empty cell: the moment is not drawn on that shape.
+
+| Moment | Upright phone | Sideways phone | iPad | Computer |
+|---|---|---|---|---|
+| `first_ride` | [![first_ride, upright phone](thumbs/first_ride_upright_phone.jpg)](first_ride_upright_phone.webp) | [![first_ride, sideways phone](thumbs/first_ride_sideways_phone.jpg)](first_ride_sideways_phone.webp) | [![first_ride, iPad](thumbs/first_ride_ipad.jpg)](first_ride_ipad.webp) | [![first_ride, computer](thumbs/first_ride_computer.jpg)](first_ride_computer.webp) |
+| `returning_main` | [![returning_main, upright phone](thumbs/returning_main_upright_phone.jpg)](returning_main_upright_phone.webp) | [![returning_main, sideways phone](thumbs/returning_main_sideways_phone.jpg)](returning_main_sideways_phone.webp) | [![returning_main, iPad](thumbs/returning_main_ipad.jpg)](returning_main_ipad.webp) | [![returning_main, computer](thumbs/returning_main_computer.jpg)](returning_main_computer.webp) |
+| `returning_resume` | [![returning_resume, upright phone](thumbs/returning_resume_upright_phone.jpg)](returning_resume_upright_phone.webp) | [![returning_resume, sideways phone](thumbs/returning_resume_sideways_phone.jpg)](returning_resume_sideways_phone.webp) | [![returning_resume, iPad](thumbs/returning_resume_ipad.jpg)](returning_resume_ipad.webp) | [![returning_resume, computer](thumbs/returning_resume_computer.jpg)](returning_resume_computer.webp) |
+| `returning_unreadable` | [![returning_unreadable, upright phone](thumbs/returning_unreadable_upright_phone.jpg)](returning_unreadable_upright_phone.webp) | [![returning_unreadable, sideways phone](thumbs/returning_unreadable_sideways_phone.jpg)](returning_unreadable_sideways_phone.webp) | [![returning_unreadable, iPad](thumbs/returning_unreadable_ipad.jpg)](returning_unreadable_ipad.webp) | [![returning_unreadable, computer](thumbs/returning_unreadable_computer.jpg)](returning_unreadable_computer.webp) |
+| `first_ride_starting` | [![first_ride_starting, upright phone](thumbs/first_ride_starting_upright_phone.jpg)](first_ride_starting_upright_phone.webp) | [![first_ride_starting, sideways phone](thumbs/first_ride_starting_sideways_phone.jpg)](first_ride_starting_sideways_phone.webp) | [![first_ride_starting, iPad](thumbs/first_ride_starting_ipad.jpg)](first_ride_starting_ipad.webp) | [![first_ride_starting, computer](thumbs/first_ride_starting_computer.jpg)](first_ride_starting_computer.webp) |
+| `focus_ride` | [![focus_ride, upright phone](thumbs/focus_ride_upright_phone.jpg)](focus_ride_upright_phone.webp) | [![focus_ride, sideways phone](thumbs/focus_ride_sideways_phone.jpg)](focus_ride_sideways_phone.webp) | [![focus_ride, iPad](thumbs/focus_ride_ipad.jpg)](focus_ride_ipad.webp) | [![focus_ride, computer](thumbs/focus_ride_computer.jpg)](focus_ride_computer.webp) |
+| `first_ride_cannot_save` | [![first_ride_cannot_save, upright phone](thumbs/first_ride_cannot_save_upright_phone.jpg)](first_ride_cannot_save_upright_phone.webp) | [![first_ride_cannot_save, sideways phone](thumbs/first_ride_cannot_save_sideways_phone.jpg)](first_ride_cannot_save_sideways_phone.webp) | [![first_ride_cannot_save, iPad](thumbs/first_ride_cannot_save_ipad.jpg)](first_ride_cannot_save_ipad.webp) | [![first_ride_cannot_save, computer](thumbs/first_ride_cannot_save_computer.jpg)](first_ride_cannot_save_computer.webp) |
+
+What each moment shows, in the module's own words:
+
+- `first_ride`: `DUSK KNIGHT, RIDE and the gear; no Resume, no wallet. RIDE holds the focus. Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+- `returning_main`: `MAIN MENU alone, as the Title's hero. Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+- `returning_resume`: `The gold Resume card first (Borderland Keep, Level 4, Saved time 04:30, the build: two rows of six with rank pips), then MAIN MENU, iron. Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+- `returning_unreadable`: `N15: a dark card in the Resume card's place: RESUME, the warning icon and the reason line, the open mark; no land, level, clock or build. MAIN MENU is gold, leads and holds the focus. Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+- `first_ride_starting`: `title 11: the run's first frame (Keep Level 1, 100/100, 00:00, 0 gold, 0 kills, the Greatsword in slot 1, the Pause box) under a faint Title; no lettering, gear or RIDE. Nothing slides.`
+- `focus_ride`: `PROPOSAL moment: the focus ring on RIDE on every shape (on a touch shape, a controller used last). Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+- `first_ride_cannot_save`: `PROPOSAL moment (M3, rule BN): the banner over the sky at the top of the design box; RIDE keeps the focus. Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it`
+
+Back to [the list of screens](../README.md).

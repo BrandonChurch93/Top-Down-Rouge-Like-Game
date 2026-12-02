@@ -22,8 +22,12 @@ The interface (names fixed Nov 30, 2026):
                                    not hold yet (RULED_NEW, from RULINGS-6 and RULINGS-7): get() gives those
                                    'line' None, 'new' the ruling's row, 'room' None where the row gives none.
                                    A key a ruling retired (RETIRED) is not listed, and get() on it raises
-                                   strings.RetiredKey (an UnknownKey) that names the key to use
-    strings.retired()           -> {retired key: {'use': the new key, 'ruling', 'line': its row in the file or None}}
+                                   strings.RetiredKey (an UnknownKey) that names the key to use, or says that
+                                   no key takes its place and why
+    strings.retired()           -> {retired key: {'use': the new key or None, 'ruling', 'why' (where no key takes
+                                   its place), 'line': its row in the file or None}}
+    strings.clock_ok(value)     -> a fill of `{clock}` has the one form of P2C-106 (a): two digits of minutes, a
+                                   colon, two digits of seconds
     strings.ruled_new()         -> those keys, each with its row and whether the text file holds it now
     strings.placeholders()      -> {placeholder name: longest value}
     strings.pending()           -> what a ruling changed that the text file does not carry yet (PENDING_TEXT: a key's
@@ -99,6 +103,61 @@ RULED_NEW = [
     ('menu.resume.discard_title', 'DISCARD THIS RUN?', (312, 22, 1), 'M13 (LR390)', 'menu.resume.discard', 'Title of the discard prompt'),
     ('menu.resume.discard_body', 'It cannot be resumed. Your gold and unlocks stay as they are.', (312, 16, 3), 'M13 (LR390)', 'menu.resume.discard_title', 'Body of the discard prompt'),
     ('menu.resume.discard_btn', 'DISCARD', (132, 16, 1), 'M13 (LR390)', 'menu.resume.discard_body', 'Confirm button of the discard prompt'),
+    ('menu.save.unreadable', 'This save is damaged and cannot be read. Export the code to keep what is left, or play without saving.', (312, 16, 4), 'N3 of NEW-SMALL-RULINGS.md (read with LR409)', 'menu.save.incompatible', 'Shown in the place of `menu.save.incompatible` when the save is broken and not from a newer version'),
+    ('run.teach.ride_point', 'Point to ride', (331, 55, 1), 'RULINGS-G2 P2C-167 (b)', 'run.teach.ride',
+     'The ride lesson\'s caption on the computer where the mouse steers: while `Mouse control` is `Steer` and `Hold click to steer` is off, shown with the unlit mouse in the place of `run.teach.ride` (RULINGS-G2 P2C-131 (e)); '
+     'nothing is held then, the mount rides toward the pointer. The phones and the iPad keep `run.teach.ride`. '
+     'Room: only the computer draws it, so it is the computer\'s box in px, not the upright phone\'s (PROPOSAL of the text tools builder): MEASURED by the Lessons writer on its layout: one line in `call` Bold at 55 px, 331 px wide, at Text size 100%'),
+    ('run.pause.item_evolved', 'Evolved', (80, 11, 1), 'RULINGS-G2 P2C-179 (f)', 'run.pause.item_rank',
+     'Build row of an evolved weapon on the Pause: it stands where `run.pause.item_rank` stands on a ranked row; no pips and no third line (RULINGS-G2 P2C-179 (e)). The room and the size are those of `run.pause.item_rank`'),
+    ('run.pause.item_fused', 'Fused', (80, 11, 1), 'RULINGS-G2 P2C-179 (f)', 'run.pause.item_evolved',
+     'Build row of a fused weapon on the Pause: it stands where `run.pause.item_rank` stands on a ranked row; no pips and no third line (RULINGS-G2 P2C-179 (e)). The room and the size are those of `run.pause.item_rank`'),
+    ('menu.main.packs', 'PACKS', (59.5, 15, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.main.codex',
+     "The fourth `dock` door on Main, after `menu.main.codex` (RULINGS-G2 P2C-184 (c)). Drawn only where the build setting `packs` is on (RULINGS-G2 P2C-184 (b)). Room: the word's room in the door on the upright phone, where the four doors stand in one row with each icon over its word (RULINGS-G2 P2C-189 (a)): a door 79.5 pt wide less the plate's frame of 8 pt at each side leaves 63.5 pt, and the longest of the four words leaves 2 pt or more at each side (RULINGS-G2 P2C-191 (b)), so the room is 59.5 pt, the word at 15 on one line and not growing with the Text size (RULINGS-G2 P2C-192 (f), which replaces 63.5/16.5/1 in RULINGS-G2 P2C-190 (n); the row read 63.5/16.5/1 until 6:26 PM MT, Dec 1, 2026), MEASURED by the Title writer on `research/round7/compose/layouts/main_menu/packs_saved_upright_phone.json` (its mail of 6:05 PM MT, Dec 1, 2026; RULINGS-G2 P2C-61 (e)). Where packs are on, `menu.main.store`, `menu.main.stable` and `menu.main.codex` stand in the same room (`STABLE`, the longest, is 57.6 pt of the 59.5, MEASURED by the Title writer and by the text tools builder); their rows keep the room they have without packs"),
+    ('menu.packs.title', 'PACKS', (300, 28, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.store.lock_lord',
+     "Title of the list of packs, in the Store's header bar (RULINGS-G2 P2C-184 (d)). The pack pages are drawn only where the build setting `packs` is on (RULINGS-G2 P2C-184 (b)). Room: the Store's header title, `title` at 28 on one line, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/three_packs_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures. The box there is laid to the word, so the width stays that of `menu.store.title` (PROPOSAL of the text tools builder)"),
+    ('menu.packs.contents', 'IN THIS PACK', (361, 16, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.title',
+     "Heading over the things a pack gives, on a pack's page (RULINGS-G2 P2C-184 (e)). Room: the section head's room, `section` at 16 on one line, MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s06_cancelled_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.owned', 'Owned', (321, 18, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.contents',
+     "With the tick, in the price's place on an owned pack's card and in the action place of its page (RULINGS-G2 P2C-184 (d), (e)). The price that stands there otherwise is the store's own string and not a key of this file; it is shown whole, on one line (RULINGS-G2 P2C-187 (b)). Its place is counted for 14 characters, one over the sample `Rp 249.000,00`, which has 13. The sample's measures (MEASURED by the text tools builder, `dk.measure`, at 16): 108.3 pt in a button's weight and 104.1 pt in the weight of `Owned`. The Store's plate of 90 pt is for prices in gold and is not the pack card's place, which the Packs writer lays 126 pt wide for 14 characters, in `number` at 18 on the upright phone (its mail of 5:23 PM MT, Dec 1, 2026); the sample is 117.1 pt there (MEASURED by the text tools builder). Room: a card's price place, `number` at 18 on one line, the tick standing in it before the word, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/three_packs_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures; on the pack's page the place is 345 pt"),
+    ('menu.packs.pending', 'Pending', (345, 18, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.owned',
+     "In the action place while a purchase waits for approval; it cannot be pressed (RULINGS-G2 P2C-184 (f) 8). Room: the action place of a pack's page, `number` at 18 on one line, MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s08_waiting_approval_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.unreachable', 'Cannot reach the store.', (160.5, 16, 3), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.pending',
+     "The store cannot be reached or returns no product (RULINGS-G2 P2C-184 (f) 2). Room: the note part of the list, `body` Bold at 16 on up to three lines, the tighter of its two places, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/store_not_reached_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures; on the pack's page it is `small` at 14 on up to two lines in 345 pt"),
+    ('menu.packs.try_again', 'TRY AGAIN', (107, 18, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.unreachable',
+     "Button with `menu.packs.unreachable` (RULINGS-G2 P2C-184 (f) 2). Room: the word's room on the list's `small` button, a plate 131 pt wide, at 18 on one line, the tighter of its two places (the room MEASURED by the text tools builder with the library's `button_room`; the plate MEASURED by the Packs writer on `research/round7/compose/layouts/packs/store_not_reached_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures); on the pack's page it is a `second` plate 345 pt wide at 30"),
+    ('menu.packs.payments_off', 'Purchases are turned off on this device.', (345, 14, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.try_again',
+     "Purchases are not allowed on the phone: the price shows and the button is dimmed (RULINGS-G2 P2C-184 (f) 3). Room: the line over the action on a pack's page, `small` at 14 on up to two lines, MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s03_purchases_off_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.failed', 'Purchase not completed.', (320, 16, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.payments_off',
+     "Notice when a purchase fails; nothing is said about a charge (RULINGS-G2 P2C-184 (f) 7). Room: the words' room on the notice plate, two lines of `body` Bold at 16 (three on the sideways phone, in 252 pt), MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s07_failed_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.waiting', 'Waiting for approval. The pack arrives when the purchase is approved.', (320, 16, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.failed',
+     "Notice when a purchase waits for approval; nothing is granted (RULINGS-G2 P2C-184 (f) 8). Room: the words' room on the notice plate, two lines of `body` Bold at 16 (three on the sideways phone, in 252 pt), MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s08_waiting_approval_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.added', '{pack} added.', (320, 16, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.waiting',
+     "Notice when a pack is bought, or when its approval arrives (RULINGS-G2 P2C-184 (f) 5 and 8). Room: the words' room on the notice plate, two lines of `body` Bold at 16 (three on the sideways phone, in 252 pt), MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s05_bought_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.removed', '{pack} is no longer owned and was removed.', (320, 16, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.added',
+     "Notice when a pack was refunded or revoked (RULINGS-G2 P2C-184 (f) 10). Room: the words' room on the notice plate, two lines of `body` Bold at 16 (three on the sideways phone, in 252 pt), MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/s10_refunded_upright_phone.json` at Text size 100% (its mail of 5:23 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures"),
+    ('menu.packs.restore', 'RESTORE PURCHASES', (187.3, 17, 1), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.removed',
+     "Button at the foot of the list of packs; it runs only on the player's press (RULINGS-G2 P2C-184 (d), (g)). Room: the word's room between the rivets of a `second` plate 236 pt wide, at 17 on one line; the word is 187.2 pt (the room and the word MEASURED by the text tools builder, the room with the library's `button_room`; the plate MEASURED by the Packs writer on `research/round7/compose/layouts/packs/three_packs_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone of the key's home layout, RULINGS-G2 P2C-61 (e)). The layout is a PROPOSAL of the Packs writer until the lead rules on its pictures)"),
+    ('menu.packs.restored', 'Purchases restored.', (113, 14, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.restore',
+     "One of the three answers of Restore, on a notice (RULINGS-G2 P2C-184 (g)). Room: the line beside the button `menu.packs.restore` in the foot's row of the list of packs, 113 pt, `text` at 14 on up to two lines, the tighter of its two places, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/restore_restored_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone, RULINGS-G2 P2C-61 (e)); in Settings it stands in the `tooltip` part over the button `menu.settings.restore`, 305 pt at 14 on up to two lines (MEASURED by the Settings writer on its upright phone layout, 5:06 PM MT, Dec 1, 2026)"),
+    ('menu.packs.restore_none', 'Nothing to restore.', (113, 14, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.restored',
+     "One of the three answers of Restore, on a notice (RULINGS-G2 P2C-184 (g)). Room: the line beside the button `menu.packs.restore` in the foot's row of the list of packs, 113 pt, `text` at 14 on up to two lines, the tighter of its two places, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/restore_none_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone, RULINGS-G2 P2C-61 (e)); in Settings it stands in the `tooltip` part over the button `menu.settings.restore`, 305 pt at 14 on up to two lines (MEASURED by the Settings writer on its upright phone layout, 5:06 PM MT, Dec 1, 2026)"),
+    ('menu.packs.restore_failed', 'Could not restore. Try again.', (113, 14, 2), 'RULINGS-G2 P2C-184 (l)', 'menu.packs.restore_none',
+     "One of the three answers of Restore, on a notice (RULINGS-G2 P2C-184 (g)). Room: at 100%; a row of its own at 125% and 150% (the lead, 7:55 PM MT, Dec 1, 2026). At 100% it is the line beside the button `menu.packs.restore` in the foot's row of the list of packs, 113 pt, `text` at 14 on up to two lines, the tighter of its two places, MEASURED by the Packs writer on `research/round7/compose/layouts/packs/restore_failed_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone, RULINGS-G2 P2C-61 (e)); in Settings it stands in the `tooltip` part over the button `menu.settings.restore`, 305 pt at 14 on up to two lines (MEASURED by the Settings writer on its upright phone layout, 5:06 PM MT, Dec 1, 2026). At Text size 125% and 150% the words would take three lines in the 113 pt (MEASURED by the Packs writer and by the text tools builder), so the list of packs lays them on a row of their own there, and Settings will lay them on a row of their own over `menu.settings.restore` at every size (the lead, 7:53 PM and 7:55 PM MT); that row's width is added here when the Settings writer names it"),
+    ('menu.packs.kind_weapon', 'WEAPON', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.restore_failed',
+     "The kind of a thing on its tile on a pack's page, in the singular: a weapon (RULINGS-G2 P2C-192 (h) (3), which changes RULINGS-G2 P2C-184 (l)). The Store's tab word, `menu.store.tab_weapons`, is not used there. Room: the tile's line for the kind, 101.5 pt, `small_dim` at 12 on one line, MEASURED by the Packs writer on `research/round7/compose/layouts/pack_page/long_pack_upright_phone.json` at Text size 100% (its mail of 6:55 PM MT, Dec 1, 2026; the upright phone, RULINGS-G2 P2C-61 (e)); it is the room the text tools builder proposed at 6:32 PM MT. The word is 53.2 pt there (MEASURED by the text tools builder)"),
+    ('menu.packs.kind_armour', 'ARMOUR', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.kind_weapon',
+     "The kind of a thing on its tile on a pack's page, in the singular: an armour (RULINGS-G2 P2C-192 (h) (3)); not the Store's tab word `menu.store.tab_armour`. Room: as `menu.packs.kind_weapon`. The word is 54.0 pt there (MEASURED by the text tools builder)"),
+    ('menu.packs.kind_dye', 'DYE', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.kind_armour',
+     "The kind of a thing on its tile on a pack's page, in the singular: a dye (RULINGS-G2 P2C-192 (h) (3)); not the Store's tab word `menu.store.tab_dyes`. Room: as `menu.packs.kind_weapon`. The word is 23.5 pt there (MEASURED by the text tools builder)"),
+    ('menu.packs.kind_banner', 'BANNER', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.kind_dye',
+     "The kind of a thing on its tile on a pack's page, in the singular: a banner (RULINGS-G2 P2C-192 (h) (3)); not the Store's tab word `menu.store.tab_banners`. Room: as `menu.packs.kind_weapon`. The word is 49.7 pt there (MEASURED by the text tools builder)"),
+    ('menu.packs.kind_card_frame', 'CARD FRAME', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.kind_banner',
+     "The kind of a thing on its tile on a pack's page, in the singular: a card frame (RULINGS-G2 P2C-192 (h) (3)); not the Store's tab word `menu.store.tab_card_frames`. Room: as `menu.packs.kind_weapon`. The word is 78.9 pt there (MEASURED by the text tools builder)"),
+    ('menu.packs.kind_horse_cloth', 'HORSE CLOTH', (101.5, 12, 1), 'RULINGS-G2 P2C-192 (h)', 'menu.packs.kind_card_frame',
+     "The kind of a thing on its tile on a pack's page, in the singular: a horse cloth (RULINGS-G2 P2C-192 (h) (3)); not the Store's tab word `menu.store.tab_horse_cloth`. Room: as `menu.packs.kind_weapon`. The word is 84.0 pt there (MEASURED by the text tools builder)"),
+    ('menu.settings.restore', 'RESTORE PURCHASES', (262.3, 23.5, 1), 'RULINGS-G2 P2C-184 (l); capitals RULINGS-G2 P2C-187 (a)', 'menu.settings.credits',
+     "Row in Settings, a button among buttons, so in capitals as its neighbours and as `menu.packs.restore` (RULINGS-G2 P2C-187 (a)); it runs only on the player's press (RULINGS-G2 P2C-184 (g)). Drawn only where the build setting `packs` is on (RULINGS-G2 P2C-184 (b)). Room: the word's room between the rivets of a `second` plate 311 pt wide, one line at 23.5, MEASURED by the Settings writer on its upright phone layout, 5:06 PM MT, Dec 1, 2026 (RULINGS-G2 P2C-61 (e))"),
     ('menu.save.play_unsaved', 'PLAY WITHOUT SAVING', (132, 16, 2), 'M32 (LR409); capitals RULINGS-G2 P2C-88 (c)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
     ('menu.map.enter', 'ENTER', (132, 16, 1), 'RULINGS-7 TX5', 'menu.map.lock_place', 'The land\'s action in the World Map\'s land tip (RULINGS-6 M37); opens the Land view; room as `menu.land.start`'),
     ('menu.land.found_named', 'Found here: {weapon}', (312, 16, 2), 'M41 (LR418)', 'menu.land.found_hint', 'Takes the place of `menu.land.found_hint` once the level\'s weapon is revealed'),
@@ -203,6 +262,11 @@ TX6_ROOMS = {
 # three action names and menu.remap.capture_pad take the style of the box whose room the ruling gives them.
 # measure.style_for gives this style for the key, so the fit list judges the room in the face the layout draws.
 TX6_STYLES = {
+    # the three answers of Restore: the line beside the button on the list of packs is in `text` (the Packs writer's layouts
+    # `layouts/packs/restore_restored_upright_phone.json`, `restore_none_upright_phone.json`, `restore_failed_upright_phone.json`, 6:55 PM MT, Dec 1, 2026)
+    'menu.packs.restored': 'text',
+    'menu.packs.restore_none': 'text',
+    'menu.packs.restore_failed': 'text',
     'menu.settings.shake_reduced': 'number',
     'menu.settings.save_browser': 'number',
     'menu.settings.save_version': 'small_bold',
@@ -236,12 +300,29 @@ RULED_NEW = [(key, txt, room if room is not None else TX6_ROOMS[key], row, after
 # A new key whose blank a caller may still fill under another name while the key is pending: key -> {blank: the other name}
 _NEW_ALIAS = {'run.evolve.recipe': {'base_weapon': 'weapon'}}          # P2-54 wrote `{weapon} + {relic}`; the blank is `{base_weapon}` (see the row)
 
-# Keys a ruling retired: old key -> (the key that takes its place, the ruling). get() on one raises RetiredKey (an
-# UnknownKey) that names the new key, whether or not the text file still holds the old row.
+# Keys a ruling retired: old key -> (the key that takes its place or None, the ruling). get() on one raises RetiredKey
+# (an UnknownKey) that names the new key, whether or not the text file still holds the old row. Where no key takes
+# its place, RETIRED_WHY says in the ruling's words why the key is gone, and the error says that.
 RETIRED = {
     'menu.settings.key_bindings.reset': ('menu.remap.reset', 'RULINGS-7 TX4'),
     'menu.settings.key_bindings.prompt': ('menu.remap.capture', 'RULINGS-7 TX4'),
+    'menu.land.event_found': (None, 'RULINGS-G2 P2C-106 (b)'),
+    'run.card.partner_none': (None, 'RULINGS-G2 P2C-179 (f)'),
 }
+RETIRED_WHY = {
+    'menu.land.event_found': 'it is drawn nowhere: the FEATURED EVENT row names the event of Systems section 9, and a found weapon is told by its own row, '
+                             '`menu.land.found_hint`, then `menu.land.found_named` once revealed',
+    'run.card.partner_none': 'nothing draws it: no hand offers a final form (RULINGS-G2 P2C-165 (a)), and on the Pause the Build row of a final form reads `run.pause.item_evolved` or '
+                             '`run.pause.item_fused` with no third line (RULINGS-G2 P2C-179 (e))',
+}
+
+# P2C-106 (a): the clock has one form on every screen, two digits of minutes, a colon, two digits of seconds.
+CLOCK_FORM = re.compile(r'[0-9][0-9]:[0-5][0-9]')
+
+
+def clock_ok(value):
+    """A fill of `{clock}` is in the one form of P2C-106 (a) (`03:30`, `07:42`, `15:00`)."""
+    return bool(CLOCK_FORM.fullmatch(str(value)))
 
 
 class UnknownKey(KeyError):
@@ -256,7 +337,7 @@ class Unfilled(ValueError):
     pass
 
 
-_rows = None; _order = []; _ph = {}; _problems = []; _retired_in_file = {}
+_rows = None; _order = []; _ph = {}; _problems = []; _retired_in_file = {}; _ph_mean = {}; _ph_line = {}
 
 
 def _cells(line):
@@ -298,6 +379,13 @@ PENDING_TEXT = {
     # RULINGS-G2 P2C-61 (f): no-break spaces (U+00A0) after the dot and inside the count, so the count never splits; with
     # P2C-61 (g) the dot is not drawn where the count starts a line (measure._lay).
     'menu.store.achievement_task': ('{achievement}: {done} of {count}', '{goal} \u2022\u00a0{done}\u00a0of\u00a0{count}', 'RULINGS-G2 P2-54 (SHARED S11), P2C-61 (f)', {'goal': None}),
+    # RULINGS-G2 P2C-111 (d): a no-break space (U+00A0) between `Saved` and `time`, so that where the line breaks the label
+    # stays whole and the clock stands under it (on the iPad's Resume panel the last-two-words glue gave `Saved` over `time 04:30`).
+    'menu.resume.clock': ('Saved time {clock}', 'Saved\u00a0time {clock}', 'RULINGS-G2 P2C-111 (d)', {}),
+    # RULINGS-G2 P2C-112 (c): a no-break space between the number and `quarter` or `quarters`, in both plural forms, so that
+    # where the label takes two lines it breaks after the comma (it broke after the `3` at some widths).
+    'run.result.survival_bonus': ('{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}',
+                                  '{n, plural, one {Survival bonus, 1\u00a0quarter} other {Survival bonus, #\u00a0quarters}}', 'RULINGS-G2 P2C-112 (c)', {}),
     'run.card.partner_evolves_two': ('Evolves {weapon_a} or {weapon_b}', 'Evolves {base_weapon_a} or {base_weapon_b}', 'RULINGS-G2 P2-60',
                                      {'base_weapon_a': 'weapon_a', 'base_weapon_b': 'weapon_b'}),
 }
@@ -443,8 +531,15 @@ PENDING_PH = [
     (('xp',), '9,999', 'Skip\'s experience: `skip_xp_share` of the level\'s cost, 2,551 at run level 199; four digits hold to about run level 400.', 'N17 (3)', '99,999'),
     (('base_weapon', 'base_weapon_a', 'base_weapon_b'), _longest_base_weapon, 'A base weapon a relic evolves', 'RULINGS-G2 P2-60', None),
     (('state',), _longest_state, 'A mount\'s state in the Loadout\'s focus line: `menu.loadout.owned`, `menu.loadout.equipped`, or the lock sentence `menu.loadout.mount_lock` with its lord', 'RULINGS-G2 P2C-43 (a)', None),
-    (('attack',), _longest_attack, 'An attack\'s shown name, as `ENEMIES-elites.md` and `ENEMIES-lords.md` write it in the head of its card (`GAME-PLAN-catalogue.md` holds them by ID once the table lands)', 'RULINGS-G2 P2C-43 (d); the spelling `Judgement` is P2C-61 (b), and the cards of `ENEMIES-elites.md` still write `Judgment` until that row of the plan is made', None),
+    (('attack',), _longest_attack, 'An attack\'s shown name, as `ENEMIES-elites.md` and `ENEMIES-lords.md` write it in the head of its card (`GAME-PLAN-catalogue.md`, Attacks, holds them by ID)', 'RULINGS-G2 P2C-43 (d); the spelling `Judgement` is P2C-61 (b), and the cards of `ENEMIES-elites.md` still write `Judgment` until that row of the plan is made', None),
     (('goal',), _longest_goal, 'An achievement\'s goal sentence: its line `achievement.<id>.task` with the count filled (`strings.goal(id)`)', 'RULINGS-G2 P2-54 (SHARED S11)', None),
+    (('pack',), 'Sample pack of 25 letters', "A pack's name, from the pack list: 2 to 25 characters. No pack is named yet; `Sample pack of 25 letters` is the sample the check counts with. A pack's name and its one line (45 characters at most) are data of the pack list, not keys", 'RULINGS-G2 P2C-184 (j), (l)', None),
+]
+
+# A placeholder row whose words (its last cell) a ruling changed, its value unchanged: (name, the cell the ruling
+# replaces, the ruled cell, the ruling). pending() lists it as 'placeholder meaning' until the file carries it.
+PENDING_PH_MEANING = [
+    ('clock', 'Wave clock, minutes and seconds (`BALANCE.md`, level length)', 'Wave clock, two digits of minutes and two of seconds', 'RULINGS-G2 P2C-106 (a)'),
 ]
 
 
@@ -536,6 +631,9 @@ KEY_LONGEST = [
     ('run.hud.gold', {'gold': '99,999'}, f'No rule caps gold in a run. {_HUD_M}: the largest seen is 6,190. Five digits are laid for; {_HUD_STEP}.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
     ('run.hud.kills', {'kills': '99,999'}, f'No rule caps kills in a run. {_HUD_M}: the largest seen is 11,578. Five digits are laid for; {_HUD_STEP}.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
     ('run.hud.levelups_waiting', {'n': '9'}, f'No rule caps the count. {_HUD_M}: the largest seen is +2, from one boss. One digit is laid for.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.chest.gold', {'amount': '9,999'}, 'MEASURED by Project Planner in `BALANCE.md` (lines 398, 404, 406, 410, 110; the lead\'s mail of 12:51 AM MT, Dec 2, 2026): the most one chest pays is '
+     '(250 + 300 + 5 x 25) x 2.75 x 1.30 = 2,413 gold (a chest of five, a caught Runner\'s war chest, five items with no legal rank, land 8, Gold gain at rank 5). Four digits are laid for. '
+     'The bound is the chest\'s alone: a run\'s total on the same block takes the bound its caller names.', 'P2C-24, P2C-194'),
     ('run.chest.redraw', {'n': '9'}, 'STATED `BALANCE.md` line 1046: `chest_redraw_charges` = 1. One digit is the bound: a setting of ten or more is a layout change.', 'RULINGS-G2 P2C-24'),
     ('menu.store.achievement_task', _achievement_cases, 'The goal and the count are one achievement\'s: the rows `achievement.<id>.task` and their counts (section 15); `{done}` ends at `{count}`.', 'RULINGS-G2 P2C-24'),
     ('menu.loadout.mount_line', _mount_line_cases, 'STATED `GAME-PLAN-catalogue.md`, the Stable table, column Opened by: a locked mount names its own lord; an owned one reads `menu.loadout.owned` or `menu.loadout.equipped`.', 'RULINGS-G2 P2C-43 (a), P2C-24'),
@@ -547,6 +645,8 @@ KEY_LONGEST = [
      'RULINGS-G2 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)'),
     ('run.result.damage_dps', {'dps': '9,999'}, 'No rule caps it. MEASURED in the plan, `BALANCE.md` line 162, the model\'s arithmetic: the whole build\'s ceiling, all six weapons evolved with all upgrades, is 3,960 crowd DPS, and one weapon is a share of it; '
      'the largest in the sample runs of lines 705 to 722 is 103. Four digits are laid for.', 'RULINGS-G2 P2C-24 (asked by the Results writer, 6:17 AM MT, Dec 1, 2026)'),
+    ('run.revive.subline', {'pct': '50', 'n': '1'}, 'STATED `BALANCE.md` line 117: one revive in every run, back on the field at 50% health; line 1019: `revive_health` 0.50; line 1047: `revive_charges` 1; `SCREENS-run.md` line 1086 gives the same line. '
+     'The prompt is shown only while a revive is left. Two digits and one digit are laid for: 100% or ten revives is a layout change.', 'RULINGS-G2 P2C-24 (asked by the Results writer, Dec 1, 2026, for P2C-100 (a))'),
     ('menu.achievements.reward', _reward_cases, 'STATED `GAME-PLAN-catalogue.md` lines 160 to 168, column Reward ID: the nine rewards an achievement gives.', 'RULINGS-G2 P2C-24'),
 ]
 _BOUND = re.compile(r'Longest: ((?:`\{\w+\}` `[^`]*`(?:, | and )?)+)')
@@ -560,12 +660,100 @@ def key_longest(key):
     if m:
         case = dict(re.findall(r'`\{(\w+)\}` `([^`]*)`', m.group(1)))
         return dict(cases=[case], bound=r['fills'], ruling=ent[3] if ent else None, landed=True, source='the text file')
+    if ent is None and r['kind'] == 'text' and re.fullmatch(r'achievement\.[a-z0-9_]+\.task', key) and '{count}' in (r.get('text') or '') and _target(key):
+        # the lead's mail of 3:05 AM MT, Dec 2, 2026, point 8 (asked by the Codex writer, 2:31 AM MT): a deed's task line takes the deed's own target
+        return dict(cases=[{'count': _target(key)}], bound=r['fills'], ruling="P2C-24; the lead's mail of 3:05 AM MT, Dec 2, 2026, point 8", landed=True, source='the text file')
     if ent is None or not _pending_on: return None
     spec = ent[1]; cases = [dict(c) for c in spec()] if callable(spec) else [dict(spec)]
     landed = callable(spec) and 'Longest:' in (r.get('fills') or '')
     return dict(cases=cases, bound=ent[2], ruling=ent[3], landed=landed, source='the plan\'s tables' if callable(spec) else 'strings.KEY_LONGEST') if cases else None
 
 
+# The Banish prompt's two bodies end with a full stop, as the file's other prompt bodies do (the lead's mail of 8:21 PM MT, Dec 1, 2026;
+# PROPOSAL of the text tools builder for the first of the two, the twin of the one the lead named). No line turns for it in the rows' rooms.
+_STOP = "the lead's mail of 8:21 PM MT, Dec 1, 2026"
+PENDING_TEXT['run.card.banish_new'] = ('Remove {item} from choices for this run', 'Remove {item} from choices for this run.', _STOP, {})
+PENDING_TEXT['run.card.banish_carried'] = ('Keep {item}, but it cannot gain more ranks from cards or chests this run', 'Keep {item}, but it cannot gain more ranks from cards or chests this run.', _STOP, {})
+# The game's name never breaks across two lines: a no-break space (U+00A0) stands between `Dusk` and `Knight` in every string that carries
+# the name (the lead's mail of 9:12 PM MT, Dec 1, 2026, a PROPOSAL of Project Planner seen on `menu.save.import_newer`).
+_NAME = "the lead's mail of 9:12 PM MT, Dec 1, 2026"
+# Words the system draws, not the game (key -> why, and who ruled it): they never take the game's Text size, so the fit list
+# (measure.fit_all) judges them at 100% alone, whatever `scales` the layout that shows them carries.
+SYSTEM_TEXT = {'menu.app.name': "the name under the icon is the system's label; it never takes the game's Text size (the lead's mail of 9:31 PM MT, Dec 1, 2026)"}
+for _k, _was in (('menu.app.name', 'Dusk Knight'),
+                 ('menu.save.import_newer', 'This code is from a newer version of Dusk Knight. Update the game to use it. Your save has not changed.'),
+                 ('menu.save.other_tab', 'Dusk Knight is open in another tab')):
+    assert _k not in PENDING_TEXT and _was.count('Dusk Knight') == 1
+    PENDING_TEXT[_k] = (_was, _was.replace('Dusk Knight', 'Dusk\u00a0Knight'), _NAME, {})
+# NO-BREAK-SPACES begin (generated)
+# A no-break space (U+00A0) stands between a figure and the unit that follows it (`gold`, `XP`, `DPS`, `s`, `health`, `degrees`),
+# and between a word that names a figure and the figure (`Level`, `Rank`, `rank`, `Phase`, `Stage`, `LEVEL`). A progress of the form
+# figure, `of`, figure is one group, with no-break spaces from its first figure to its last, and from the word that names it where
+# one stands (`Phase 3 of 3`); `menu.store.achievement_task` holds its group already.
+# Rulings: a the lead's mail of 9:43 PM MT, Dec 1, 2026 (point 3); b the lead's mail of 10:02 PM MT, Dec 1, 2026; c the lead's mail of 10:22 PM MT, Dec 1, 2026 (points 1, 2 and 4).
+# (key, the words, the groups with plain blanks, the ruling): every blank of a group becomes U+00A0.
+# These keep the plain blank, for the no-break space would cost a line or miss the room: `menu.achievements.progress`.
+_NBSP = {'d': "the lead's mail of 1:52 AM MT, Dec 2, 2026, point 4", 'a': "the lead's mail of 9:43 PM MT, Dec 1, 2026", 'b': "the lead's mail of 10:02 PM MT, Dec 1, 2026", 'c': "the lead's mail of 10:22 PM MT, Dec 1, 2026", 'ab': "the lead's mails of 9:43 PM and 10:02 PM MT, Dec 1, 2026", 'ac': "the lead's mails of 9:43 PM and 10:22 PM MT, Dec 1, 2026", 'bc': "the lead's mails of 10:02 PM and 10:22 PM MT, Dec 1, 2026"}
+for _k, _was, _gs, _r in (
+        ('run.hud.level', 'Level {run_level}', ('Level {run_level}',), 'a'),
+        ('run.card.rank_change', 'Rank {from} to {to}', ('Rank {from}',), 'a'),
+        ('run.card.fallback_gold_text', 'Gain {amount} gold.', ('{amount} gold.',), 'a'),
+        ('run.card.tool_skip_xp', '+{xp} XP', ('+{xp} XP',), 'a'),
+        ('run.chest.rank_change', 'Rank {from} to {to}', ('Rank {from}',), 'a'),
+        ('run.chest.choice_uses_evolve', 'Uses {weapon} at rank 5. {relic} stays.', ('rank 5.',), 'a'),
+        ('run.pause.item_rank', 'Rank {rank}', ('Rank {rank}',), 'a'),
+        ('run.pause.leave_end_desc', 'You keep {amount} gold. No survival or clear bonuses.', ('{amount} gold.',), 'ac'),
+        ('run.pause.restart_desc', 'You keep {amount} gold. No survival or clear bonuses.', ('{amount} gold.',), 'ac'),
+        ('run.pause.restart_kept', 'Kept {amount} gold from the last run.', ('{amount} gold',), 'a'),
+        ('run.revive.subline', 'Rise with {pct}% health. Revives left this run: {n}', ('{pct}% health.',), 'ac'),
+        ('run.result.damage_dps', '{dps} DPS', ('{dps} DPS',), 'a'),
+        ('run.result.weapon_price', 'Buy it in the Store or Loadout for {price} gold.', ('{price} gold.',), 'a'),
+        ('menu.main.land_line', '{land} • Level {level}', ('Level {level}',), 'a'),
+        ('menu.resume.level', 'Level {level}', ('Level {level}',), 'a'),
+        ('menu.abandon.body', 'You keep {amount} gold. No survival or clear bonuses.', ('{amount} gold.',), 'a'),
+        ('menu.abandon.receipt', 'Run abandoned. {amount} gold kept.', ('{amount} gold',), 'a'),
+        ('menu.map.lock_place', '{land} • Level 10', ('Level 10',), 'a'),
+        ('menu.upgrades.rank', 'Rank {rank} of 5', ('Rank {rank} of 5',), 'ab'),
+        ('menu.upgrades.single_revive_desc', 'A second life once in every run, in any fight, with {pct}% health.', ('{pct}% health.',), 'ac'),
+        ('menu.upgrades.refund_body', 'You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.', ('{amount} gold',), 'a'),
+        ('menu.stable.trigger_2', 'Stage 2: that weapon reaches rank 3.', ('Stage 2:', 'rank 3.'), 'ac'),
+        ('menu.codex.recipe_evolve', '{weapon} at rank 5 with {relic}', ('rank 5',), 'a'),
+        ('menu.codex.recipe_fuse', '{weapon_a} and {weapon_b}, both at rank 5', ('rank 5',), 'a'),
+        ('menu.codex.hint_evolve', 'A weapon at rank 5 and its relic, at a chest.', ('rank 5',), 'a'),
+        ('menu.codex.hint_fuse', 'Two weapons at rank 5, at a chest.', ('rank 5,',), 'a'),
+        ('menu.codex.found_where', 'Found on {land} • Level {level}', ('Level {level}',), 'a'),
+        ('menu.codex.rank_note', 'Rank 5 and a chest', ('Rank 5',), 'a'),
+        ('menu.settings.choice.delay_s', '{s} s', ('{s} s',), 'a'),
+        ('card.stat.arc', 'Arc +{deg} degrees', ('+{deg} degrees',), 'ac'),
+        ('card.stat.root', 'Root +{s} s', ('+{s} s',), 'a'),
+        ('card.stat.bleed', 'Bleed +{s} s', ('+{s} s',), 'a'),
+        ('card.stat.rot', 'Rot +{s} s', ('+{s} s',), 'a'),
+        ('card.stat.lasts', 'Lasts +{s} s', ('+{s} s',), 'a'),
+        ('card.stat.couch_time', 'Couches {s} s sooner', ('{s} s',), 'a'),
+        ('card.stat.recharge', 'Shield back {s} s sooner', ('{s} s',), 'a'),
+        ('card.relic.trolls_heart.mend', 'Heal {s} health a second', ('{s} health',), 'ac'),
+        ('run.card.queue', '{from} of {to}', ('{from} of {to}',), 'b'),
+        ('run.boss.phase', 'Phase {phase} of {phases}', ('Phase {phase} of {phases}',), 'bc'),
+        ('run.result.achievement_moved', '{achievement}: {done} of {count}', ('{done} of {count}',), 'b'),
+        ('run.defeat.ring_heading_lord', '{boss}, Phase {phase} of {phases}', ('Phase {phase} of {phases}',), 'bc'),
+        ('menu.codex.bestiary_count', '{met} of {met_total} met', ('{met} of {met_total}',), 'b'),
+        ('menu.codex.phases', 'Phase {phase} of {phases}', ('Phase {phase} of {phases}',), 'bc'),
+        ('menu.achievements.count', '{granted} of {total}', ('{granted} of {total}',), 'b'),
+        ('card.mutation.stage', 'Stage {n} of 3', ('Stage {n} of 3',), 'bc'),
+        ('achievement.progress', '{done} of {count}', ('{done} of {count}',), 'b'),
+        ('menu.land.level', 'LEVEL {level}', ('LEVEL {level}',), 'c'),
+        ('menu.stable.trigger_3', 'Stage 3: that weapon evolves. A fusion counts for both its elements.', ('Stage 3:',), 'c'),
+        ('menu.stable.trigger_1_fire', 'Stage 1: carry a Fire weapon.', ('Stage 1:',), 'c'),
+        ('menu.stable.trigger_1_storm', 'Stage 1: carry a Storm weapon.', ('Stage 1:',), 'c'),
+        ('menu.stable.trigger_1_steel', 'Stage 1: carry a Steel weapon.', ('Stage 1:',), 'c'),
+        ('menu.stable.trigger_1_blight', 'Stage 1: carry a Blight weapon.', ('Stage 1:',), 'c'),
+        ('menu.stable.trigger_1_frost', 'Stage 1: carry a Frost weapon.', ('Stage 1:',), 'c'),
+        ('menu.stable.trigger_1_holy', 'Stage 1: carry a Holy weapon.', ('Stage 1:',), 'c'),
+        ('run.ctrl.lost_body', 'Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.', ('carry on',), 'd'),):          # `on` stays with its verb: the line rule would send it down alone
+    assert _k not in PENDING_TEXT; _now = _was
+    for _g in _gs: assert _now.count(_g) == 1; _now = _now.replace(_g, _g.replace(' ', '\u00a0'))
+    PENDING_TEXT[_k] = (_was, _now, _NBSP[_r], {})
+# NO-BREAK-SPACES end
 PENDING_TEXT['menu.store.achievement_task'][3]['goal'] = _goal_from_name      # a caller that still passes achievement=<the name> gets that achievement's goal
 _pending_on = True; _ph_lazy = {}; _pending_seen = []; _old_used = {}
 
@@ -578,7 +766,7 @@ def set_pending(on):
 
 def pending():
     """Every change a ruling made that the text file does not carry, or carries now: [dict(what ('new key', 'words',
-    'placeholder row', 'placeholder value'), name, was, now, ruling, landed (the file carries it), line)]."""
+    'placeholder row', 'placeholder value', 'placeholder meaning'), name, was, now, ruling, landed (the file carries it), line)]."""
     _phs(); out = [dict(what='new key', name=r['key'], was=None, now=r['text'], ruling=_rows[r['key']].get('new') or r['row'], landed=r['in_file'], line=_rows[r['key']]['line']) for r in ruled_new()]
     out += [dict(d) for d in _pending_seen]
     for key, spec, bound, ruling in KEY_LONGEST:          # P2C-24
@@ -621,7 +809,7 @@ def _phs():
 def _load():
     global _rows, _order, _ph, _problems
     if _rows is not None: return
-    rows = {}; order = []; ph = {}; problems = []; head = None; section = ''; body_room = None; rank = []
+    rows = {}; order = []; ph = {}; problems = []; head = None; section = ''; body_room = None; rank = []; _ph_mean.clear(); _ph_line.clear()
     with open(TEXT_FILE, encoding='utf-8') as f: lines = f.read().split('\n')
     for n, line in enumerate(lines, 1):
         if line.startswith('#'): section = line.lstrip('#').strip(); head = None; continue
@@ -649,7 +837,7 @@ def _load():
             val = _uncode(c[1]) if len(c) > 1 else None
             names = re.findall(r'`\{(\w+)\}`', c[0])
             if val is None or not names: problems.append((TEXT_FILE, n, 'placeholder row not read')); continue
-            for nm in names: ph[nm] = val
+            for nm in names: ph[nm] = val; _ph_mean[nm] = c[2] if len(c) > 2 else ''; _ph_line[nm] = n
             continue
         if head[0] != 'key' or 'text' not in head: continue
         d = dict(zip(head, c)); key = _uncode(d.get('key', '')); txt = _uncode(d.get('text', ''))
@@ -677,9 +865,15 @@ def _load():
             if not _pending_on: continue
             if callable(val): _ph_lazy[nm] = val
             else: ph[nm] = val
+    for nm, was, now_, ruling in PENDING_PH_MEANING:          # the words of a placeholder's row: nothing reads them but the reader of the file
+        d = dict(what='placeholder meaning', name=nm, was=was, now=now_, ruling=ruling, landed=False, line=_ph_line.get(nm)); _pending_seen.append(d)
+        have = _ph_mean.get(nm)
+        if have is None: problems.append((TEXT_FILE, 0, f'{{{nm}}}: {ruling} changes the words of its row, and the placeholder table does not hold it')); continue
+        if have == now_: d['landed'] = True; continue
+        if have != was: d['landed'] = True; problems.append((TEXT_FILE, _ph_line[nm], f'{{{nm}}}: the words of its row `{have}` are neither those {ruling} changed nor those it ruled'))
     for key, txt, room, row, after, what in RULED_NEW:          # a key a ruling created: used until the text file holds it
         if key in rows: continue
-        mark = row if row.startswith('RULINGS-') else f'RULINGS-6 {row}'
+        mark = row if (row.startswith('RULINGS-') or ' of NEW-SMALL-RULINGS.md' in row) else f'RULINGS-6 {row}'          # a row that names its own file is not a row of RULINGS-6
         rows[key] = dict(key=key, text=txt, room=(float(room[0]), float(room[1]), int(room[2])) if room else None, status=f'PROPOSAL ({mark})', fills=what,
                          line=None, section='new by a ruling, not in the text file yet', kind='text', new=mark)
         if key in _NEW_ALIAS and _pending_on: rows[key]['alias'] = dict(_NEW_ALIAS[key])
@@ -700,12 +894,28 @@ def _load():
 
 def get(key):
     _load()
-    if key in RETIRED: raise RetiredKey(f'key "{key}" is retired by {RETIRED[key][1]}: use "{RETIRED[key][0]}"')
+    if key in RETIRED:
+        use, ruling = RETIRED[key]
+        raise RetiredKey(f'key "{key}" is retired by {ruling}: use "{use}"' if use else f'key "{key}" is retired by {ruling} and no key takes its place: {RETIRED_WHY[key]}')
     if key not in _rows: raise UnknownKey(f'no key "{key}" in {TEXT_FILE}')
     return dict(_rows[key])
 
 
 def text(key): return get(key)['text']
+
+
+SENTENCE_LINES_MARK = 'Each sentence starts a line'          # the mark, in the Fills cell of the key's row in the text file
+SENTENCE_LINES = {'run.teach.first_chest': "the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6"}          # marked here until the text file's row carries the mark
+
+
+def sentence_lines():
+    """The words of every key that carries the mark of the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6 (one key, by a mark
+    in the text file's row): "a text of sentences that does not hold one sentence a line starts each sentence on a new line
+    and breaks inside by the line rule". -> a frozenset of the words, blanks plain. measure.by_sentence() asks it by the
+    words, so the mark serves a text with no blank to fill (PROPOSAL of the text tools builder: `run.teach.first_chest` has none)."""
+    _load()
+    return frozenset(re.sub(r'[ \u00a0]+', ' ', r['text'].replace('\u2060', '')).strip() for k, r in _rows.items()
+                     if r.get('text') and '{' not in r['text'] and (k in SENTENCE_LINES or SENTENCE_LINES_MARK in (r.get('fills') or '')))
 
 
 def ruled_new():
@@ -720,9 +930,9 @@ def ruled_new():
 
 
 def retired():
-    """-> {old key: dict(use (the key that takes its place), ruling, line (its row in the text file, None once the
-    row is gone))}"""
-    _load(); return {k: dict(use=v[0], ruling=v[1], line=_retired_in_file.get(k)) for k, v in RETIRED.items()}
+    """-> {old key: dict(use (the key that takes its place, None where none does), ruling, why (where none does),
+    line (its row in the text file, None once the row is gone))}"""
+    _load(); return {k: dict(use=v[0], ruling=v[1], why=RETIRED_WHY.get(k), line=_retired_in_file.get(k)) for k, v in RETIRED.items()}
 
 
 def keys(): _load(); return list(_order)
@@ -787,7 +997,20 @@ def _resolve(s, vals, key, pick=None):
 def fill(key, **vars):
     """The words with every placeholder filled. A rank card body takes no fills (it is filled at the start values)."""
     r = get(key)
-    return r['text'] if r['kind'] == 'rank_card' else _resolve(r['text'], _alias(r, vars), key)
+    return r['text'] if r['kind'] == 'rank_card' else joiner(_resolve(r['text'], _alias(r, vars), key))
+
+
+WJ = '\u2060'
+_DASH_NB = re.compile('([-\u2010\u2012\u2013\u2014])(?=\u00a0)')
+
+
+def joiner(s):
+    """A word joiner (U+2060) after a dash that a no-break space follows (the lead's mail of 10:22 PM MT, Dec 1, 2026, point 5):
+    `• –` + U+2060 + no-break space + `of 176` stays one group. Chromium 159 ends a line after a hyphen or an en dash even
+    where a no-break space follows (MEASURED by the text tools builder, 10:06 PM MT, Dec 1, 2026); the joiner forbids it.
+    It has no width and draws nothing (dk/tests/test_joiner.py reads that in the browser); dk/measure.py counts it so.
+    The dashes: hyphen-minus, U+2010, U+2012, the en dash U+2013, the em dash U+2014. Words that hold the joiner already are left."""
+    return _DASH_NB.sub(lambda m: m.group(1) + WJ, s)
 
 
 def _alias(r, vals):

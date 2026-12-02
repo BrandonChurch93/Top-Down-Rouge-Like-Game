@@ -11,7 +11,7 @@ import json, os, shutil, subprocess, sys, tempfile
 from dk import measure
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT = ['layouts/pause_upright_phone.json', 'layouts/levelup_upright_phone.json']
+DEFAULT = ['proof/hand_layouts/pause_upright_phone.json', 'proof/hand_layouts/levelup_upright_phone.json']     # the tool's release 3 (Dec 1, 4:44 PM MT; P2C-170 (f)) moved the hand layouts there
 
 
 def main(argv):

@@ -13,7 +13,7 @@ from dk import measure as m, strings
 KEYS = [f'menu.store.tab_{t}' for t in ('weapons', 'armour', 'dyes', 'banners', 'card_frames', 'horse_cloth')]
 
 
-def layout(shape, size, per_row, h, sizes=None, lines=None, side=None, widths=None):
+def layout(shape, size, per_row, h, sizes=None, lines=None, side=None, widths=None, pad=None):
     top, floor, ins, _ = m._tab_rule(m._rules(), shape); side = ins if side is None else side; els = []; y = 0
     for r in range(0, len(KEYS), per_row):
         x = 0
@@ -21,7 +21,7 @@ def layout(shape, size, per_row, h, sizes=None, lines=None, side=None, widths=No
             n = r + i; sz = (sizes or {}).get(n, size)
             w = (widths or {}).get(n) or m.width(strings.fill(k), 'tab_selected', sz) + 2 * side + 0.5
             if per_row < len(KEYS) and not widths: w = max(m.width(strings.fill(q), 'tab_selected', size) for q in KEYS[i::per_row]) + 2 * side + 0.5      # a grid: columns
-            els.append(dict(name=f'tab {n}', role='tab', part='tab', style='tab_selected', size=sz, scales=False, text_key=k, box=[x, y, round(w, 2), h], lines=(lines or {}).get(n, 1)))
+            els.append(dict(name=f'tab {n}', role='tab', part='tab', style='tab_selected', size=sz, scales=False, text_key=k, box=[x, y, round(w, 2), h], lines=(lines or {}).get(n, 1), **({'pad': pad} if pad is not None else {})))
             x += round(w, 2) + 8
         y += h + 8
     return dict(shape=shape, elements=[dict(name='tabs', box=[0, 0, 2000, y], children=els)])
@@ -52,6 +52,12 @@ def main():
         case(f'{shape}: side room 2 under the least', layout(shape, top, 6, h, side=ins - 2), ['the room is'] * 6)
         case(f'{shape}: two lines above the floor', layout(shape, top, 6, h, lines={4: 2}), ['two lines only at the floor'])
         case(f'{shape}: two lines at the floor', layout(shape, floor, 3, h, lines={4: 2}), [])
+        # the lead's mail of 12:54 AM MT, Dec 2, 2026: the line to look at counts the tab's own "pad" where it is more than the rule's least
+        big = ins + 10; at_top = lambda k, side_: m.width(strings.fill(k), 'tab_selected', top) + 2 * side_
+        case(f'{shape}: at the floor, each plate holds the kind\'s size with the least side room, no "pad"', layout(shape, floor, 6, h, widths={i: at_top(k, ins) + 1 for i, k in enumerate(KEYS)}), [], ['under the kind'])
+        case(f'{shape}: the same plates, each tab with a "pad" of {big:g}: the kind\'s size does not hold beside it', layout(shape, floor, 6, h, widths={i: max(at_top(k, ins), m.width(strings.fill(k), 'tab_selected', floor) + 2 * big) + 1 for i, k in enumerate(KEYS)}, pad=big), [])
+        case(f'{shape}: plates that hold the kind\'s size with the "pad" of {big:g} beside it', layout(shape, floor, 6, h, widths={i: at_top(k, big) + 1 for i, k in enumerate(KEYS)}, pad=big), [], ['under the kind'])
+        case(f'{shape}: a "pad" under the rule\'s least counts as the least', layout(shape, floor, 6, h, widths={i: at_top(k, ins) + 1 for i, k in enumerate(KEYS)}, pad=[ins - 2, ins]), ['the room is'] * 0, ['under the kind'])
     new = {'shapes': {'computer': {'scale': 1.4, 'tab_label': {'size': 38, 'min': 26}, 'tab_label_inset': 11}, 'ipad': {'scale': 1, 'tab_label': {'size': 26, 'min': 18}}}, 'tab_label_inset_pt': 8}
     if m._tab_rule(new, 'computer')[:3] != (38.0, 26.0, 11.0): bad.append(f'rules.json keys, computer: {m._tab_rule(new, "computer")}')
     if m._tab_rule(new, 'ipad')[:3] != (26.0, 18.0, 8.0): bad.append(f'rules.json keys, ipad: {m._tab_rule(new, "ipad")}')

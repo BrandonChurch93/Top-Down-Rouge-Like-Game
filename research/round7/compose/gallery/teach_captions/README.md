@@ -1,0 +1,33 @@
+# `teach_captions`
+
+Screen: Lessons. Row: LR497. The module's own title: `First-run teaching captions`. Built by `research/round7/compose/screens/teach_captions.py` from the layouts in `research/round7/compose/layouts/teach_captions/`.
+
+10 moments and 32 pictures at Text size 100%, the moments in the order the module draws them. A small picture opens the picture itself. An empty cell: the moment is not drawn on that shape.
+
+| Moment | Upright phone | Sideways phone | iPad | Computer |
+|---|---|---|---|---|
+| `teach_ride` | [![teach_ride, upright phone](thumbs/teach_ride_upright_phone.jpg)](teach_ride_upright_phone.webp) | [![teach_ride, sideways phone](thumbs/teach_ride_sideways_phone.jpg)](teach_ride_sideways_phone.webp) | [![teach_ride, iPad](thumbs/teach_ride_ipad.jpg)](teach_ride_ipad.webp) | [![teach_ride, computer](thumbs/teach_ride_computer.jpg)](teach_ride_computer.webp) |
+| `teach_ride_controller` |  | [![teach_ride_controller, sideways phone](thumbs/teach_ride_controller_sideways_phone.jpg)](teach_ride_controller_sideways_phone.webp) |  | [![teach_ride_controller, computer](thumbs/teach_ride_controller_computer.jpg)](teach_ride_controller_computer.webp) |
+| `teach_ride_mouse_point` |  |  |  | [![teach_ride_mouse_point, computer](thumbs/teach_ride_mouse_point_computer.jpg)](teach_ride_mouse_point_computer.webp) |
+| `teach_ride_mouse_hold` |  |  |  | [![teach_ride_mouse_hold, computer](thumbs/teach_ride_mouse_hold_computer.jpg)](teach_ride_mouse_hold_computer.webp) |
+| `teach_first_hand` | [![teach_first_hand, upright phone](thumbs/teach_first_hand_upright_phone.jpg)](teach_first_hand_upright_phone.webp) | [![teach_first_hand, sideways phone](thumbs/teach_first_hand_sideways_phone.jpg)](teach_first_hand_sideways_phone.webp) | [![teach_first_hand, iPad](thumbs/teach_first_hand_ipad.jpg)](teach_first_hand_ipad.webp) | [![teach_first_hand, computer](thumbs/teach_first_hand_computer.jpg)](teach_first_hand_computer.webp) |
+| `teach_second_hand` | [![teach_second_hand, upright phone](thumbs/teach_second_hand_upright_phone.jpg)](teach_second_hand_upright_phone.webp) | [![teach_second_hand, sideways phone](thumbs/teach_second_hand_sideways_phone.jpg)](teach_second_hand_sideways_phone.webp) | [![teach_second_hand, iPad](thumbs/teach_second_hand_ipad.jpg)](teach_second_hand_ipad.webp) | [![teach_second_hand, computer](thumbs/teach_second_hand_computer.jpg)](teach_second_hand_computer.webp) |
+| `teach_first_chest_reveal` | [![teach_first_chest_reveal, upright phone](thumbs/teach_first_chest_reveal_upright_phone.jpg)](teach_first_chest_reveal_upright_phone.webp) | [![teach_first_chest_reveal, sideways phone](thumbs/teach_first_chest_reveal_sideways_phone.jpg)](teach_first_chest_reveal_sideways_phone.webp) | [![teach_first_chest_reveal, iPad](thumbs/teach_first_chest_reveal_ipad.jpg)](teach_first_chest_reveal_ipad.webp) | [![teach_first_chest_reveal, computer](thumbs/teach_first_chest_reveal_computer.jpg)](teach_first_chest_reveal_computer.webp) |
+| `teach_first_chest_summary` | [![teach_first_chest_summary, upright phone](thumbs/teach_first_chest_summary_upright_phone.jpg)](teach_first_chest_summary_upright_phone.webp) | [![teach_first_chest_summary, sideways phone](thumbs/teach_first_chest_summary_sideways_phone.jpg)](teach_first_chest_summary_sideways_phone.webp) | [![teach_first_chest_summary, iPad](thumbs/teach_first_chest_summary_ipad.jpg)](teach_first_chest_summary_ipad.webp) | [![teach_first_chest_summary, computer](thumbs/teach_first_chest_summary_computer.jpg)](teach_first_chest_summary_computer.webp) |
+| `teach_first_boss` | [![teach_first_boss, upright phone](thumbs/teach_first_boss_upright_phone.jpg)](teach_first_boss_upright_phone.webp) | [![teach_first_boss, sideways phone](thumbs/teach_first_boss_sideways_phone.jpg)](teach_first_boss_sideways_phone.webp) | [![teach_first_boss, iPad](thumbs/teach_first_boss_ipad.jpg)](teach_first_boss_ipad.webp) | [![teach_first_boss, computer](thumbs/teach_first_boss_computer.jpg)](teach_first_boss_computer.webp) |
+| `teach_first_boss_alt` | [![teach_first_boss_alt, upright phone](thumbs/teach_first_boss_alt_upright_phone.jpg)](teach_first_boss_alt_upright_phone.webp) | [![teach_first_boss_alt, sideways phone](thumbs/teach_first_boss_alt_sideways_phone.jpg)](teach_first_boss_alt_sideways_phone.webp) | [![teach_first_boss_alt, iPad](thumbs/teach_first_boss_alt_ipad.jpg)](teach_first_boss_alt_ipad.webp) | [![teach_first_boss_alt, computer](thumbs/teach_first_boss_alt_computer.jpg)](teach_first_boss_alt_computer.webp) |
+
+What each moment shows, in the module's own words:
+
+- `teach_ride`: `Hold to ride with the icon of the device last used (R8): the ring and knob on the three touch shapes, the W A S D caps on the computer (Mouse control is off by default). It fades when the knight rides, or after 5 s.`
+- `teach_ride_controller`: `Not in the list: the third icon of R8, the left stick, on the two shapes a controller is most used with. A PROPOSAL moment, so that all three icons are seen laid.`
+- `teach_ride_mouse_point`: `` P2C-131 (e): the unlit mouse in place of the W A S D caps and the words `Point to ride` (`run.teach.ride_point`): nothing is held, the mount rides toward the pointer. A movement key turns the lesson to the caps, a mouse press turns it back. Not in the list: a moment the ruling makes. ``
+- `teach_ride_mouse_hold`: `` P2C-131 (e): the mouse with its left button lit in place of the caps and the words `Hold to ride`. Not in the list: a moment the ruling makes. ``
+- `teach_first_hand`: `Both lessons in one notice plate (P2-41): phones in the strip's place (upright under the head, sideways over the rows); iPad and computer between the strip and the first card. They stay until the hand closes.`
+- `teach_second_hand`: `P2C-56 (f), P2C-76: where a shape and Text size carry one lesson a hand, the tools' lesson stands alone on the second hand, over the tools (sideways phone: in the one plate over the rows). Elsewhere both stood on the first hand and this hand has no plate. Not in the list: a moment the ruling makes. PROPOSAL fixture: the first hand's three offers stand in for the second hand's.`
+- `teach_first_chest_reveal`: `R7: the Skip lesson at Skip, on the reveal only.`
+- `teach_first_chest_summary`: `R7: the Collect lesson at Collect, on the summary only.`
+- `teach_first_boss`: `One lesson: under the warning banner on the upright phone, on one line at the foot on the other shapes. Layout fixture: values not modelled (LR102, R9).`
+- `teach_first_boss_alt`: `The sentence without the colour word. Layout fixture: values not modelled (LR102, R9).`
+
+Back to [the list of screens](../README.md).

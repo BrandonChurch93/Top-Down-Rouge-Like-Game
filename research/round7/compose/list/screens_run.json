@@ -4,8 +4,8 @@
  "by": "screen list builder, RUN half (/root/screen_list_builder_run)",
  "counts": {
   "screens": 21,
-  "moments": 115,
-  "moments_never_drawn": 46,
+  "moments": 116,
+  "moments_never_drawn": 47,
   "open_questions": 44,
   "round6_ui_entries_of_run_sheets": 157,
   "round6_ui_entries_named": 157
@@ -2888,7 +2888,8 @@
      "key_lines": {
       "run.card.partner_none": 137
      },
-     "numbers": "UNKNOWN: the plan names no save or fixture for this state."
+     "numbers": "UNKNOWN: the plan names no save or fixture for this state.",
+     "retired": "Note of Project Planner, 6:32 PM MT, Tue Dec 1, 2026: this moment is retired. The key `run.card.partner_none` is struck from the text file and no hand offers a final form (LR493 P2C-165 (a)); nothing draws it. The row is kept as the list builder wrote it on Nov 30."
     },
     {
      "id": "hand_focus_first_card",
@@ -3484,6 +3485,37 @@
      },
      "numbers": "UNKNOWN: the plan names no save or fixture for this state.",
      "note": "Listed from exact rule D6; see open."
+    },
+    {
+     "id": "chest_summary_one",
+     "what": "The finished screen of a one-item chest with Redraw (1) live: the one item, its rank change, gold, Redraw and Collect.",
+     "plan": [
+      "game-plan/SCREENS-run.md:434",
+      "game-plan/SCREENS-run.md:446",
+      "game-plan/SCREENS-run.md:465-468",
+      "game-plan/SCREENS-run.md:487-488",
+      "game-plan/BALANCE.md:158",
+      "game-plan/BALANCE.md:994"
+     ],
+     "entries": [],
+     "earlier": [],
+     "never_drawn": true,
+     "keys": [
+      "run.chest.title",
+      "run.chest.gold",
+      "run.chest.collect",
+      "run.chest.rank_change",
+      "run.chest.redraw"
+     ],
+     "key_lines": {
+      "run.chest.title": 186,
+      "run.chest.gold": 187,
+      "run.chest.collect": 188,
+      "run.chest.rank_change": 191,
+      "run.chest.redraw": 190
+     },
+     "numbers": "One-item chest in Land 1: Greatsword Rank 3 to 4, +60. STATED game-plan/SCREENS-run.md:487 and 488.",
+     "note": "Added by the lead, Dec 1 2026 (P2C-193). An ordinary chest pays one item in 80 of 100 (MEASURED by the lead from game-plan/BALANCE.md:158 and 994: Gambler's Bones at rank 5 reads 60/32/8 after moving 4 points a rank), and no other moment draws the summary of one. The arrangement is the summary of three with its middle card alone (PROPOSAL of the lead)."
     },
     {
      "id": "chest_peak_one",

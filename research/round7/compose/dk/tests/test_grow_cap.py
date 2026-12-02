@@ -45,6 +45,16 @@ def main():
     eq('pair wider than the room', m.glue_last('Extraordinarily unbreakable', 'item_name', 16, 100), 'Extraordinarily unbreakable')
     eq('a dash by itself', m.glue_last('north \u2013 south', 'small', 13, 200), 'north' + N + '\u2013' + N + 'south'); eq('a dash by itself, three too wide', m.glue_last('north \u2013 south', 'small', 13, 60), 'north \u2013 south')
     eq('a figure with a minus', m.glue_last('Cost of it -5', 'small', 13, 200), 'Cost of it' + N + '-5')
+    # P2C-114 (a), P2C-117 (a): two words joined by a no-break space count as two words for the last line
+    sb = 'Survival bonus, 3' + N + 'quarters'; ach = 'Win all 80 levels. \u2022' + N + '3' + N + 'of' + N + '80'; rc = 'Saved' + N + 'time 04:30'
+    for w in (140, 160, 190, 400):
+        eq(f'a last word with a no-break space is left alone at {w}', m.glue_last(sb, 'small', 16, w), sb); eq(f'the count after a dot is left alone at {w}', m.glue_last(ach, 'small', 16, w), ach)
+    one = m.width(sb.replace(N, ' '), 'small', 16); first = m.width('Survival bonus,', 'small', 16)
+    for w in range(int(first) + 2, int(one), 4): eq(f'survival bonus breaks after the comma at {w}', m.wrap(sb, 'small', 16, w, pair_last=True), ['Survival bonus,', '3 quarters'])
+    eq('survival bonus on one line where it holds', m.wrap(sb, 'small', 16, int(one) + 3, pair_last=True), ['Survival bonus, 3 quarters'])
+    eq('the sentence stays whole and the count stands alone', m.wrap(ach, 'small', 16, 182, pair_last=True), ['Win all 80 levels.', '3 of 80'])
+    eq('a no-break space before the last word does not stop the glue', m.glue_last(rc, 'small_bold', 20, 400), 'Saved' + N + 'time' + N + '04:30')
+    for w in (100, 120, 150): eq(f'saved time breaks only before the clock at {w}', m.wrap(rc, 'small_bold', 20, w, pair_last=True), ['Saved time', '04:30'])
     t = 'It cannot be resumed. Your gold and unlocks stay as they are.'; n = 0
     for w in range(60, 330, 3):
         a = m.wrap(t, 'small', 16, w); b = m.wrap(t, 'small', 16, w, pair_last=True); wb = m.line_widths(t, 'small', 16, w, pair_last=True)
@@ -59,6 +69,13 @@ def main():
     if not n: miss.append('the rule changed no break in 90 widths: the test proves nothing')
     eq('no-break space is as wide as a space', m.width('a' + N + 'b', 'small', 16), m.width('a b', 'small', 16))
     for s in m.styles(): eq(f'no-break space in the font of {s}', m.missing(N, s), m.missing(' ', s))
+    # 5. P2C-143 (s), item 100: rules.json "pair_last_word" says which paragraphs pair. true: the centred ones (as before, to the letter); "all": every one; false or absent: none
+    for rule, al, want in ((True, 'center', True), (True, 'left', False), (True, 'right', False), ('all', 'center', True), ('all', 'left', True), ('all', 'right', True),
+                           (False, 'center', False), (False, 'left', False), (None, 'center', False), (None, 'left', False)):
+        eq(f'pairs_last({rule!r}, {al!r})', m.pairs_last(rule, al), want)
+        if rule != 'all': eq(f'pairs_last({rule!r}, {al!r}) is the test the lint made before', m.pairs_last(rule, al), bool(rule) and al == 'center')
+    eq('pairs_last with no align is the centred answer', (m.pairs_last(True), m.pairs_last('all'), m.pairs_last(False)), (True, True, False))
+    eq('the switch is true or "all" in the live rules.json', m._rules().get(m.PAIR_KEY) in (True, 'all'), True)
     print(f'size_at caps on {len(CAPS)} shapes, glue_last on 90 widths ({n} with a break moved): ' + ('PASS' if not miss else f'{len(miss)} MISSES'))
     live = m._rules().get(m.GROW_KEY)
     print('rules.json carries the ruled table' if live == CAPS else f'LOOK: rules.json\'s "{m.GROW_KEY}" is {live}; the ruled table is {CAPS}')

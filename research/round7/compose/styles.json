@@ -380,8 +380,8 @@
    "glow": false
   },
   "ahead": {
-   "filter": "grayscale(1) brightness(1.23)",
-   "_note": "RULINGS-G2 P2C-67 (c) (4:57 AM MT, Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. The kit's travelled dash is rgb(244, 177, 7) (MEASURED by proof/check_p2c47.py), and through 1.23 it is rgb(220, 220, 220) (MEASURED by the same proof, line C1); painted ahead: cool white (220, 219, 221) (THIRD-LIST T8, MEASURED by the comparer). P2C-47 point 2's 0.94 is void: it started from the cream (249, 234, 196), which is not the kit's dash."
+   "filter": "grayscale(1) brightness(0.94)",
+   "_note": "RULINGS-G2 P2C-67 (c) (4:57 AM MT, Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. The kit's travelled dash is rgb(244, 177, 7) (MEASURED by proof/check_p2c47.py), and through 1.23 it is rgb(220, 220, 220) (MEASURED by the same proof, line C1); painted ahead: cool white (220, 219, 221) (THIRD-LIST T8, MEASURED by the comparer). P2C-47 point 2's 0.94 is void: it started from the cream (249, 234, 196), which is not the kit's dash. Since 12:10 PM MT, Dec 1, 2026 (the lead's decision, to be written as P2C-145 (a), a PROPOSAL of Project Planner): 0.94, the number of P2C-47 point 2. P2C-67 (c)'s 1.23 is withdrawn with the first, orange dash: the dash that landed with the redraw is the cream one, rgb(251, 237, 181) (MEASURED by proof/check_p2c47.py, line C1), through 1.23 it drew white 255 and through 0.94 it is rgb(222, 222, 222) (MEASURED by the same line)."
   },
   "lag ghost": {
    "filter": "saturate(.35) brightness(1.5)",

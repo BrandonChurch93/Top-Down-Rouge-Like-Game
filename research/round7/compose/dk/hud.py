@@ -21,7 +21,29 @@ this module's own stand-in block stands there.
 The clock is bare, `head`, in the tool's style `hud_clock_outline` (P2-15, hud 3; in styles.json since 1:27 AM, Dec 1).
 The slot is the library's `S.hud_slot` (P2-8). The boss's block is screens/boss_bar.block() (live since 1:33 AM).
 
-STAND-IN: none stands (1, 2, 4, 5 and 6 are cured, 3 is closed; they keep their numbers):
+Part B, the kit switch (1:13 PM, Dec 1; the pieces painted again are in parts/parts.json since 11:50 AM): the level
+plate is `plate.level` (its take by drawn height), the pills are the plain dark pill (`w.pill_plate(plain=True)`,
+P2C-41 (e)), the seal is the blank wax with the pale star (`seal.star.pale`) where no count stands on it, the chest's
+edge marker is `marker.chest` laid whole with the chest in it, the sparks keep the piece's own proportion, and the
+health track's left point lies under the level plate's body (hud 9). The coin and the skull are as high as the plain
+pill's inside (P2C-46 (e): 54 of its 72 px, MEASURED on the piece).
+Part B, second half (3:08 PM, Dec 1): every top-level piece hud() returns carries its `pin` (P2C-141 (e), P2C-151 (c);
+pins(S) is the table): the experience bar `span_top`; the seal, the level plate and line, the health bar and the slots
+`top_left`; the clock and its sparks `top`; gold, kills and the Pause box `top_right`; the boss's block `top_left` on
+the upright phone and `top` on the other three (the boss writer's own pins win); an edge marker the middle of its
+edge; the fixed stick `bottom` on the upright phone and `bottom_left` on the sideways phone and the iPad, the floating
+stick `bottom_left`. The field keeps `bleed` and has no pin: it is the ground. A layout that lies over the field
+writes `"over_field": true` on what its Screen.layout() returns; this module writes the pins alone.
+A slot that holds a final form (an evolved or a fused weapon: its rank is None) shows its own icon, no rank marks and
+no READY frame (P2C-166 (b)). P2C-179 (a), (g), P2C-190 (h): the slot's rim is the gold of card.frame.evolved; that
+slot is the kit's slot.hud.final (kit load 3), drawn by the library's hook `w.slot(..., hud=True, final=True)` since
+its twenty-second stamp. The stand-in form (the ordinary slot) has left.
+Where a hand draws the build strip its caller passes hide=('slots',) on the iPad and the computer (P2C-165 (c)).
+STAND-IN (what the kit as loaded does not hold; look/RULES.md section 5 is the list):
+  the field: no HUD-free field is painted (art owed); a tile of the upright painting is laid;
+  the elite's and the boss's edge markers: a backing by code and the tool's `icon.guide_arrow`; no kit entry orders them;
+  `icon.boss_skull` on the kills pill and the boss's marker: the first kit's cut, a placeholder in parts.json (P2C-130 (e)).
+Of the numbered stand-ins of the first build none stands (1, 2, 4, 5 and 6 are cured, 3 is closed; they keep their numbers):
   3. closed 3:15 AM, Dec 1, by P2C-46 (a): the level line is one line in one size on every shape; no split line;
   4. cured 2:27 AM, Dec 1: the longest values (`Level 99`, `+9`, `200 / 200`, `99,999`: P2C-23 (a)) are read from
      `strings.longest` (held per key in `strings.KEY_LONGEST`, P2C-24);
@@ -136,6 +158,9 @@ def hidden(S, st):
     run_panel 'head' (a panel with a head plate: chest, evolution, fusion, the choice): the sideways phone loses the
     clock and the boss's block (P2-1). The upright phone keeps all (P2-2 is not ruled): a writer whose head collides
     with the boss's block there passes hide=('boss',) and says so.
+    P2C-165 (c): where a hand draws the build strip the HUD's two slot rows are not drawn, on the iPad and the computer
+    as on the upright phone: the hand's writer passes hide=('slots',) there. Where no strip is drawn (the iPad at 125%
+    and 150%) the slot rows stay: they are then the only place the build is seen.
     hide=('all',), on any shape: nothing of the HUD is drawn, the Pause box included; .over is empty and .under is the
     field alone (P2C-56 (e): the upright Level up's risen hand)."""
     h = set(st.get('hide') or ()); rp = st.get('run_panel')
@@ -179,11 +204,29 @@ def slot_size(S):
 
 _OUTLINE_EM = 0.06        # P2C-23 (e), styles.json treatment `outline`: 0.12 em in all, 0.06 em outside the letter
 _CLOCK_AIR = 8            # P2C-23 (d): the upright clock's letters keep this much air or more on each side
-_PILL_RIM = 13 / 200      # the rim of the kit's `pill.dark`: MEASURED on the piece, 13 px of its 200 at the most (10 over, 13 under)
+_PILL_RIM = 9 / 72        # the rim of the kit's `pill.dark.plain`: MEASURED on the piece, 9 px of its 72 over and 9 under (the dark face: rows 9 to 62). Before the switch 13 / 200, on the first `pill.dark`
+# The pieces' points, as shares of their height (MEASURED on the pieces, Dec 1, 1:07 PM): the level plate's right point
+# (16 px of 58) and the health track's left point (71 px of 130). hud 9: the track's point lies under the plate's body.
+_PLATE_POINT = 16 / 58
+_TRACK_POINT = 71 / 130
+_LEVEL_TAKES = (('plate.level', 58), ('plate.level.h145', 145))          # the level plate's takes and the height each is painted at, px
+_CHEST_MARK_H = (30, 26, 39, 56)     # the chest's marker, its height: STATED kit order 3.30 (painted 43 x 30) and SCREENS-run.md (45 x 26 pt, 54 x 39 pt, 87 x 56 px); its width is the piece's own
+_CHEST_BODY = (11 + 116) / 2 / 156   # the middle of the marker's body from its blunt end, a share of its length (MEASURED on `marker.chest`: full height from x 11 to 116 of 156)
 _ICON_AIR = 6             # P2C-39 (a): on the upright phone an icon keeps this much from its pill's end
 
 
 def _own(S, k): return _OWN[k][_NAMES.index(S.name)]
+
+
+def _take(S, takes, h):
+    """The take of a kit plate for a drawn height of h pt: the one painted nearest that height in px, by ratio
+    (P2C-130 (g)). A take the kit does not hold is not picked."""
+    have = []
+    for pid, ph in takes:
+        try: w.part_size(pid, h=1); have.append((pid, ph))
+        except LayoutError: pass
+    if not have: raise LayoutError(f'HUD: the kit holds none of {[t[0] for t in takes]}')
+    return min(have, key=lambda t: abs(math.log(h * S.k / t[1])))[0]
 
 
 def _style(S, what, tone=None):
@@ -241,8 +284,14 @@ def geo(S):
         hw = min(hw, math.floor(((right - g.pill_w) - g.plate.x1 - clock_w - 2 * _CLOCK_AIR) * 2) / 2)
     if hw < hp_w + 2 * p: raise LayoutError(f'HUD on {S.name}: the health bar ({hw:g}) does not hold its longest value ({hp_w + 2 * p:g})')
     g.health = Box(g.plate.x1, ry, hw, rh)                        # what is seen of the bar: its numerals stand in it
-    g.health_track = Box.ltrb(g.plate.x1 - r05(rh / 2), ry, g.health.x1, ry + rh)          # hud 9: its left end under the plate
-    sl = slot_size(S); sg = r05(sl / 12); rg = r05(sl / 8)
+    # hud 9: the track's left end under the plate. Since the kit switch both pieces end in a point: the track's own
+    # point (0.546 of the row) lies wholly under the plate's body, which ends 0.276 of the row before the plate's tip
+    g.health_track = Box.ltrb(g.plate.x1 - _up(rh * (_PLATE_POINT + _TRACK_POINT)), ry, g.health.x1, ry + rh)
+    # The lead's word of 2:57 AM MT, Dec 2 (goes into P2C-194): like pictures in a row with gaps under 4 pt stand on
+    # whole points with whole gaps, since a browser draws every box on whole points (round 3: the sideways phone's
+    # gaps of 2.5 were drawn 3, 2, 3, 2, 3). The gaps are whole, a half upward: 2, 2, 4 pt, 6 px between slots
+    # (2.5 and 3.5 before on the sideways phone and the iPad) and 4 pt, 6 pt, 9 px between the two rows (3.5, 5.5).
+    sl = slot_size(S); sg = math.floor(sl / 12 + 0.5); rg = math.floor(sl / 8 + 0.5)
     if S.is_upright:
         g.gold = Box(right - g.pill_w, ry, g.pill_w, rh)
         g.kills = Box(g.gold.x, ry + rh + 2, g.pill_w, rh)        # L2: y 105 to 126, under gold
@@ -259,7 +308,7 @@ def geo(S):
     g.slots = [[Box(left + i * (sl + sg), y, sl, sl) for i in range(6)] for y in rows_y]
     g.slot_block = union(g.slots[0] + g.slots[1])
     # the sparks beside the clock: the three wide shapes only (P2-15)
-    fh = r05(S.drawn(role(S, 'clock')) / 2); fw = r05(fh * 1.6)
+    fh = r05(S.drawn(role(S, 'clock')) / 2); fw = w.part_size('timer.flourish', h=fh)[0]         # the piece's own proportion (200 by 99 px)
     g.sparks = None if S.is_upright else (Box(g.clock.x - S.gap - fw, r05(g.clock.cy - fh / 2), fw, fh),
                                           Box(g.clock.x1 + S.gap, r05(g.clock.cy - fh / 2), fw, fh))
     for a, c in ((g.health, g.sparks[0] if g.sparks else g.clock), (g.sparks[1] if g.sparks else g.clock, g.gold)):
@@ -400,32 +449,64 @@ def _chip(S, g, room, words, icon, tone=None, name='pill'):
     """A dark pill as wide as its room, which holds the longest value: the icon at its left, the number right after
     it (P2C-39 (c): both numbers start at one x on every shape; the air stands at the pill's end)."""
     p = g.pad; pi = g.icon_pad; ih = g.icon_h
-    return [part(room, 'pill.dark', name=f'{name} plate', role='read'),
+    # P2C-41 (e): a readout in a row wears the plain pill (no rivets); its take by the drawn height (P2C-130 (g))
+    return [part(room, w.pill_plate(S, room.h, plain=True), name=f'{name} plate', role='read'),
             part(Box(room.x + pi, r05(room.cy - ih / 2), ih, ih), icon, name=f'{name} icon'),
             _t(S, Box.ltrb(room.x + pi + ih + g.gi, room.y, room.x1 - p, room.y1), words, 'value', tone=tone, align='left', name=name)]
 
 
-def _pips(S, slot, rank):
-    """Rank pips along the slot's lower edge: five places, `rank` filled. They touch on a phone's slot."""
-    p = r05(slot.w / 4)
-    step = min(p * 1.25, (slot.w - p - 2) / 4); x0 = slot.cx - (4 * step + p) / 2; y = slot.y1 - p - 1
-    return [part(Box(r05(x0 + i * step), r05(y), p, p), 'pips', state=f'diamond {"filled" if i < rank else "empty"}',
-                 name=f'rank pip {i + 1}') for i in range(5)]
+# MEASURED on the kit's picture `frame.ready.frame.webp` (Dec 1, 8:44 PM MT; alpha over 128): the canvas is 352 by
+# 346 px; the double frame's body runs x 0 to 328 and y 28 to 346; the rest is the reach of the piece's own corner spark.
+_READY_PX = (352, 346, 328, 28)
+# The piece's own spark, MEASURED on the same picture (Dec 1, 9:16 PM MT): four points, its centre at x 312, y 41 px,
+# its points 40.5 px from the centre, its waist 12 px out on each diagonal. The lead's word of 9:12 PM MT: P2-30's
+# five-pointed star (`pips`, `star filled`) is laid so that it covers the spark whole, its centre on the spark's
+# centre, then moved by the least that hides the last tip, and it is not grown. Counted on the two pictures' own
+# alpha at the four shapes: with the star's box centred on the spark and moved down by 0.07 of its side nothing of
+# the spark shows; at 0.04 and at 0.08 a tip does, and above 0.08 it grows fast. The box stands on the half point as
+# every box does: across to the nearest, down to the half point above, never below. What then shows, counted the
+# same way: under a quarter of one pixel on the upright phone and the iPad, a tenth on the sideways phone, nothing
+# on the computer.
+_READY_SPARK = (312, 41, 0.07)
 
 
 def _slot(S, g, box, item, ready, name):
-    if item is None: return [w.slot(S, box, name=name)]
+    # P2C-57, P2C-67 (f): the slot and its five rank marks are the library's (`w.slot(..., rank=, hud=True)`): one
+    # drawing for the HUD, the Level up's strip, the Pause and the Resume card; the HUD's own slot piece by its hook.
+    if item is None: return [w.slot(S, box, name=name, hud=True)]
     pid, rank = item
-    out = [w.slot(S, box, art.path(pid), name=name)] + _pips(S, box, rank)
-    if ready:
+    # P2C-166 (b): a final form (rank None) shows its own icon, no rank marks, and is never ready for anything.
+    # P2C-179 (a), P2C-190 (h): its slot is the kit's `slot.hud.final`, by the library's hook (the twenty-second stamp).
+    out = [w.slot(S, box, art.path(pid), rank=rank, name=name, hud=True, final=rank is None)]
+    if ready and rank is not None:
         # P2-30: on every shape the gold double frame and a corner star, no word. The key run.hud.ready stays for a
         # screen reader. The frame is a fixed piece laid whole: its box stays square, centred on the slot, and where
         # the slot stands on the design box's edge the whole frame is drawn smaller; it is never cut.
-        d = S.box; out_ = max(1, r05(box.w / 24))
-        half = min(box.w / 2 + out_, box.cx - d.x, d.x1 - box.cx, box.cy - d.y, d.y1 - box.cy)
-        fb = Box(box.cx - half, box.cy - half, 2 * half, 2 * half)
+        # Round 2's pictures (seen 8:44 PM MT, Dec 1): the kit's picture carries its own corner star, and the frame's
+        # body does not fill its canvas (_READY_PX). Laid in a square box on the slot, the body stood left and low and
+        # its right rail cut the fifth rank mark. So the body, not the canvas, is centred on the slot, and the corner
+        # star (P2-30's, at its ruled size, 3/8 of the slot) lies on the piece's own spark and hides it (_READY_SPARK).
+        cw, ch, bw, bt = _READY_PX
+        if w.part_size('frame.ready', w=cw) != (cw, ch):
+            raise LayoutError(f'frame.ready is no longer {cw} by {ch} px: measure its body again (_READY_PX in dk/hud.py)')
+        # Round 3's pictures (seen 2:05 AM MT, Dec 2): the browser draws a picture's box on whole points (each edge to
+        # the nearest whole point, a half upward; MEASURED on the four shapes with the star taken off). A frame laid on
+        # half points was so drawn up to 0.6 pt from where it was reckoned, and on the upright phone the dark rim of the
+        # piece's own star showed left of the corner star's top point. Frame and star are laid on whole points, reckoned
+        # from the slot as it is drawn; the star's side is 3/8 of the slot, cut down to a whole point, never grown.
+        d = S.box; rn = lambda v: math.floor(v + 0.5)
+        x0, y0, x1, y1 = rn(box.x), rn(box.y), rn(box.x1), rn(box.y1); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2      # the slot as drawn
+        out_ = max(1, rn((x1 - x0) / 24)); bh = (ch - bt) / bw
+        half = min((x1 - x0) / 2 + out_, cx - d.x, (d.x1 - cx) / (2 * cw / bw - 1),
+                   (cy - d.y) / (bh + 2 * bt / bw), (d.y1 - cy) / bh)
+        k = 2 * half / bw; fw = rn(cw * k); fh = rn(fw * ch / cw); kx, ky = fw / cw, fh / ch
+        fx = rn(cx - bw / 2 * kx); fy = rn(cy - (bt + (ch - bt) / 2) * ky)
+        fx = max(math.ceil(d.x), min(fx, math.floor(d.x1) - fw)); fy = max(math.ceil(d.y), min(fy, math.floor(d.y1) - fh))
+        fb = Box(fx, fy, fw, fh)
         out.append(part(fb, 'frame.ready', name=f'{name} ready frame', floor=False))
-        s = r05(box.w * 3 / 8); out.append(part(Box(box.x1 - s + out_ + 1, box.y - out_ - 1, s, s), 'pips', state='star filled', name=f'{name} ready star'))
+        sx, sy, down = _READY_SPARK; s = math.floor(box.w * 3 / 8)
+        px = fb.x + sx * kx; py = fb.y + sy * ky
+        out.append(part(Box(rn(px - s / 2), rn(py - s / 2 + down * s), s, s), 'pips', state='star filled', name=f'{name} ready star'))
     return out
 
 
@@ -446,7 +527,10 @@ def health_plate(S, st=None, x=None, y=None, width=None, g=None, _lap=0):
     share = 0.0 if dash or not st['max_hp'] else max(0.0, min(1.0, st['hp'] / st['max_hp']))
     track = Box.ltrb(b.x - _lap, b.y, b.x1, b.y1)
     # hud 9: where the bar's left end lies under the level plate, zero is the plate's visible edge
-    out.append(w.bar(S, track, (_lap + share * b.w) / track.w if share else 0.0, track='bar.health.track', fill='bar.fill.red', name='health bar'))
+    # (the fill is cut to the track's well by the tool: 0 is the well's left tip, 1 its right tip; the share is laid
+    # from the bar's seen left end, b.x, to the well's right tip, so a full bar is full to its point)
+    wl = w.bar_well(S, track, 'bar.health.track'); x0 = max(b.x, wl.x)
+    out.append(w.bar(S, track, (x0 + share * (wl.x1 - x0) - wl.x) / wl.w if share and wl.w > 0 else 0.0, track='bar.health.track', fill='bar.fill.red', name='health bar'))
     hw = F(DASH, 'health: not modelled (R9)') if dash else K('run.hud.health', hp=num(st['hp']), max_hp=num(st['max_hp']))
     # P2C-58 (3:55 AM, Dec 1): the numerals outlined, in the tool's cream outlined style, on all four shapes. Why: on
     # the painted red of P2C-47 (f) (#e00c08) plain cream numerals read 4.22 to 1 at `small` Bold on the phones, under
@@ -492,7 +576,7 @@ def _field(S, g, st):
     if ring_on:
         rx, ry = ring_l * L, ring_l * L * 0.6          # the ring of this kind of fight; drawn as a line, seen from above at a slant
         rb = Box(r05(c[0] - rx), r05(c[1] - ry), r05(2 * rx), r05(2 * ry))
-        kids.append(ring(rb, 'rgba(60,40,20,.55)', 6 if S.is_touch else 8, name='boss ring (stand-in line)'))
+        kids.append(ring(rb, 'rgba(60,40,20,.55)', 6 if S.is_touch else 8, name='boss ring (stand-in line; art owed: the field)'))
         kids.append(ring(rb.inset(2 if S.is_touch else 3), 'rgba(214,180,110,.75)', 2, name='boss ring line'))
         boss = st['boss']
         if boss and boss['kind'] == 'runner':          # STATED ENEMIES-bosses.md line 540: two gates on opposite sides, barred gaps
@@ -500,7 +584,7 @@ def _field(S, g, st):
             for side, gx in (('left', rb.x), ('right', rb.x1)):
                 gb = Box(r05(gx - gw / 2), r05(c[1] - gh / 2), gw, gh)
                 if gb.x1 > 0 and gb.x < scr.w:
-                    kids.append(rect(gb, 'rgba(20,16,12,.8)', name=f'Runner gate mark, {side} (stand-in)', radius=2,
+                    kids.append(rect(gb, 'rgba(20,16,12,.8)', name=f'Runner gate mark, {side} (stand-in; art owed: the field)', radius=2,
                                      stroke='rgba(214,180,110,.85)', stroke_w=1))
         if boss and not boss.get('got_away') and not st['boss_marker']:          # a marker says the boss is off the screen
             tall = 4.1 if boss['kind'] == 'lord' else 3.0 if boss['kind'] in ('giant', 'dread', 'twins') else 2.4
@@ -535,10 +619,21 @@ def _field(S, g, st):
         kids.append(rect(hb.outset(3, 0), 'rgba(12,9,6,.62)', name=f'damage number {v} shade', radius=r05(hh / 2)))
         kids.append(_t(S, hb, F(v, f'damage number, a sample {"big hit" if big else "hit"}'), 'big_hit' if big else 'hit',
                        tone='gold' if big else None, kind=None, name=f'damage number {v}'))
-    return [group(scr, kids, 'the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted)', bleed=True)]
+    return [group(scr, kids, 'the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)', bleed=True)]
 
 
 # ------------------------------------------------------------------ the boss's block, drawn (screens/boss_bar's; this module's only as a dormant fallback)
+def _span_fill(bar):
+    """A bar pinned `span_top` grows with the window, and its fill must grow with it. A fill with "well": true lies
+    at its track's whole box, and the tool gives it that box where the layout names none (compose.py, the `well`
+    branch); a box written here at the design width stops the window view (`with "well": true the fill lies at its
+    track's whole box`, MEASURED by the Title writer, Dec 1, 4:26 PM MT). So the fill of a span names no box. The
+    picture in the design window is the same."""
+    for c in bar.get('children', []):
+        if c.get('well'): c.pop('box', None)
+    return bar
+
+
 def _boss_words(boss):
     if boss['kind'] == 'dread' or boss.get('dread'): return K('run.boss.dread_name', base_boss=N(boss['name']))
     return K('run.boss.bar_name', boss=N(boss['name']))
@@ -585,7 +680,7 @@ def _boss_bar(S, g, st, R, bl):
     return mod.boss_bar(S, R, dict(st['boss']))
 
 
-# ------------------------------------------------------------------ edge markers (LR83; kit: one backing by code)
+# ------------------------------------------------------------------ edge markers (LR83; the chest's: the kit's `marker.chest`; the elite's and the boss's: one backing by code)
 def _marker(S, g, side, kind, slot, boss_y1):
     m = _own(S, 'mark'); b = S.box if S.is_touch else S.screen.inset(20); scr = S.screen
     step = m + S.gap; off = (slot - 1) * step
@@ -596,6 +691,21 @@ def _marker(S, g, side, kind, slot, boss_y1):
         if S.is_upright: bx = Box(r05(scr.w * 0.72 - m / 2), top_y, m, m)
         else: bx = Box(g.zone.x1 + S.gap + off - step, g.gold.y1 + S.gap, m, m)
     else: bx = Box(scr.cx - m / 2 + off, b.y1 - m, m, m)
+    if kind == 'chest':
+        # the kit's `marker.chest` (order 3.30): a gold-rimmed plate with a point, a fixed piece laid whole at its own
+        # proportion; its point toward the screen's edge; the chest in its body. No arrow: the point is the arrow.
+        mh = _CHEST_MARK_H[_NAMES.index(S.name)]; mw = w.part_size('marker.chest', h=mh)[0]
+        if side in ('left', 'right'):
+            tb = Box(bx.x1 - mw if side == 'right' else bx.x, r05(bx.cy - mh / 2), mw, mh)
+            cc = (tb.x + _CHEST_BODY * mw if side == 'right' else tb.x1 - _CHEST_BODY * mw, tb.cy)
+            plate = part(tb, 'marker.chest', name='chest marker plate', flip='h' if side == 'left' else None)       # the piece points right
+        else:                                 # turned: the checks read the upright box round the turned corners (SCHEMA: rotate)
+            tb = Box(r05(bx.cx - mh / 2), bx.y if side == 'top' else bx.y1 - mw, mh, mw)
+            cc = (tb.cx, tb.y1 - _CHEST_BODY * mw if side == 'top' else tb.y + _CHEST_BODY * mw)
+            plate = part(Box(tb.cx - mw / 2, tb.cy - mh / 2, mw, mh), 'marker.chest', name='chest marker plate', rotate=270 if side == 'top' else 90)
+        ch = r05(mh * 0.6)
+        return group(tb, [plate, picture(Box(r05(cc[0] - ch / 2), r05(cc[1] - ch / 2), ch, ch), art.path('chest_ordinary'), name='chest mark', fit='contain')],
+                     f'chest edge marker, {side}', role='read')
     rot = {'top': 0, 'right': 90, 'bottom': 180, 'left': 270}[side]          # the kit's guide arrow points up
     ih = r05(m * 0.5)
     kids = [rect(bx, 'rgba(20,16,12,.82)', name=f'{kind} marker backing', radius=r05(m * 0.2), stroke='rgba(214,180,110,.85)', stroke_w=1)]
@@ -607,10 +717,33 @@ def _marker(S, g, side, kind, slot, boss_y1):
         s2 = r05(m * 0.44)
         mk = Box(r05(bx.cx - ax[0] * m * 0.45 - s2 / 2), r05(bx.cy - ax[1] * m * 0.45 - s2 / 2), s2, s2)
         ar = Box(r05(bx.cx + ax[0] * m * 0.5 - s2 * 0.4), r05(bx.cy + ax[1] * m * 0.5 - s2 * 0.4), r05(s2 * 0.8), r05(s2 * 0.8))
-        if kind == 'chest': kids.append(picture(mk, art.path('chest_ordinary'), name='chest mark (stand-in: the chest art, small)', fit='contain'))
-        else: kids.append(part(mk, 'icon.boss_skull', name='boss mark'))
+        kids.append(part(mk, 'icon.boss_skull', name='boss mark'))
         kids.append(el(ar, f'{kind} guide arrow', icon='icon.guide_arrow', icon_h=ar.h, rotate=rot or None))
     return group(bx, kids, f'{kind} edge marker, {side}', role='read')
+
+
+# ------------------------------------------------------------------ the pins (P2C-141 (e), P2C-151 (c))
+def pins(S):
+    """Where each piece of the HUD hangs in a real window, by room: the `pin` hud() writes on its top-level pieces.
+    A screen that places a piece of its own from one of these rooms gives it that room's pin, so the two keep their
+    places by each other in any window. `stick` is the fixed ring; `stick_floating` the ring under the thumb;
+    `marker` takes the side it stands on."""
+    S = _S0(S)
+    return {'xp': 'span_top', 'level': 'top_left', 'health': 'top_left', 'slots': 'top_left', 'clock': 'top',
+            'gold': 'top_right', 'kills': 'top_right', 'pause': 'top_right',
+            'boss': 'top_left' if S.is_upright else 'top',          # the boss writer's PROPOSAL (its mail of 1:10 PM, Dec 1): upright it stands against the slots, elsewhere under the clock
+            'stick': None if not S.is_touch else 'bottom' if S.is_upright else 'bottom_left',
+            'stick_floating': 'bottom_left' if S.is_touch else None,
+            'marker': {'left': 'left', 'right': 'right', 'top': 'top', 'bottom': 'bottom'}}
+
+
+def _pin(e, where):
+    """Writes `pin` on one top-level piece or on each of a list; a piece that comes with a pin keeps it."""
+    if e is None: return e
+    if isinstance(e, (list, tuple)) and not isinstance(e, El):
+        for x in e: _pin(x, where)
+    elif 'pin' not in e: e['pin'] = where
+    return e
 
 
 # ------------------------------------------------------------------ the HUD
@@ -622,54 +755,62 @@ def hud(S, st=None):
     and .under is the field alone (P2-38)."""
     from .chrome import Els
     St = S; S = _S0(S); st = state(st, S); g = geo(S); out = Els(); out.state = st; R = rooms(St, st); out.rooms = R; out.b = g.top
-    hid = hidden(S, st); gone = 'all' in hid
-    out += _field(S, g, st)
+    hid = hidden(S, st); gone = 'all' in hid; P = pins(S)
+    out += _field(S, g, st)                                       # the ground: `bleed`, no pin
     ov = Els()                                                    # N2: these stand above a run panel's dim layer
     if not gone:
-        ov.append(w.bar(S, g.xp, st['xp'], track='bar.xp.track', fill='bar.fill.cyan', name='experience bar'))
+        ov.append(_pin(_span_fill(w.bar(S, g.xp, st['xp'], track='bar.xp.track', fill='bar.fill.cyan', name='experience bar')), P['xp']))
         # health first: its left end lies under the level plate (hud 9)
         ov += health_plate(S, st, g=g, _lap=g.health.x - g.health_track.x)
         # level: the plate under the seal's right half, the word; the count of level-ups waiting on the seal (P2C-23 (b))
-        ov.append(part(g.plate, 'pill.dark', name='level plate', role='read'))
-        ov.append(part(g.seal, 'seal', name='level seal'))
+        ov.append(part(g.plate, _take(S, _LEVEL_TAKES, g.plate.h), name='level plate', role='read'))
+        ov.append(w.seal(S, g.seal, name='level seal', star=False))            # the blank wax: the HUD lays its own star
         # P2C-46 (a), (b): one keyed line in one size: `small` Bold on the phones, `body` Bold on the iPad and the computer
         lv = F(DASH, 'level: not modelled (R9)') if st['level'] is None else K('run.hud.level', run_level=st['level'])
         n = int(st['levelups_waiting'] or 0); li = g.level_in
         ov.append(_t(S, li, lv, 'word', align='left', name='level'))
         if n:
             # on the seal's face, centred, `fine` Bold, gold, outlined: the tool's style `hud_count_outline`
-            # (P2C-23 (b), P2C-46 (f); STAND-IN 6 cured). The plain wax seal is the kit's as it stands.
+            # (P2C-23 (b), P2C-46 (f); STAND-IN 6 cured). The count stands on the plain wax: no star under it.
             ov.append(_t(S, g.seal, K('run.hud.levelups_waiting', n=n), 'plus', style=_count_style(),
                          name='level-ups waiting'))
+        else:
+            # no level-up waits: the pale star on the wax, the two pieces at one scale (the library's STAR_OF_SEAL)
+            sw, sh = r05(g.seal.w * w.STAR_OF_SEAL[0]), r05(g.seal.h * w.STAR_OF_SEAL[1])
+            ov.append(part(Box(r05(g.seal.cx - sw / 2), r05(g.seal.cy - sh / 2), sw, sh), w.kit_piece('seal.star.pale'), name='level seal star'))
+        _pin(ov, P['level'])                                      # the health bar, the plate, the seal and what stands on them: one corner, so the join holds
         if 'clock' not in hid:
+            n0 = len(ov)
             # bare, outlined numerals (P2-15, hud 3): `head`, on the upright phone `name_l` (P2C-23 (c)); the tool's face
             ov.append(_t(S, g.clock, K('run.hud.clock', clock=st['clock']), 'clock', style=_clock_style(), name='clock'))
             if g.sparks:
                 ov.append(part(g.sparks[0], 'timer.flourish', name='clock flourish left'))
                 ov.append(part(g.sparks[1], 'timer.flourish', name='clock flourish right', flip='h'))
+            _pin(ov[n0:], P['clock'])
         gw = F(DASH, 'gold: not modelled (R9)') if st['gold'] is None else K('run.hud.gold', gold=num(st['gold']))
         kw_ = F(DASH, 'kills: not modelled (R9)') if st['kills'] is None else K('run.hud.kills', kills=num(st['kills']))
-        ov += _chip(S, g, g.gold, gw, 'icon.coin', name='gold')
-        if 'kills' not in hid: ov += _chip(S, g, g.kills, kw_, 'icon.boss_skull', name='kills')
+        ov += _pin(_chip(S, g, g.gold, gw, 'icon.coin', name='gold'), P['gold'])
+        if 'kills' not in hid: ov += _pin(_chip(S, g, g.kills, kw_, 'icon.boss_skull', name='kills'), P['kills'])
         if 'slots' not in hid:                                    # weapons above, relics below
             for r, items in enumerate((st['weapons'], st['relics'])):
                 for i in range(6):
                     it = items[i] if i < len(items) else None
-                    ov += _slot(S, g, g.slots[r][i], it, bool(it and r == 0 and it[0] in st['ready']), f'{"weapon" if r == 0 else "relic"} slot {i + 1}')
+                    ov += _pin(_slot(S, g, g.slots[r][i], it, bool(it and r == 0 and it[0] in st['ready']), f'{"weapon" if r == 0 else "relic"} slot {i + 1}'), P['slots'])
         if st['boss'] and 'boss' not in hid:
-            ov += list(_boss_bar(St, g, st, R, block(St, st['boss'], g)))
+            ov += _pin(list(_boss_bar(St, g, st, R, block(St, st['boss'], g))), P['boss'])          # the boss writer's own pins stand; one that comes bare takes the room's
     out += ov
     if not gone:
         boss_y1 = R['boss'].y1 if st['boss'] and 'boss' not in hid else (g.top.y1 if S.is_upright else g.clock.y1)
         if st['guide_arrows'] == 'on':
-            if st['chest_arrow']: out.append(_marker(S, g, st['chest_arrow'], 'chest', 1, boss_y1))
-            if st['elite_arrow']: out.append(_marker(S, g, st['elite_arrow'], 'elite', 0, boss_y1))
-        if st['boss_marker']: out.append(_marker(S, g, st['boss_marker'], 'boss', 2, boss_y1))
+            if st['chest_arrow']: out.append(_pin(_marker(S, g, st['chest_arrow'], 'chest', 1, boss_y1), P['marker'][st['chest_arrow']]))
+            if st['elite_arrow']: out.append(_pin(_marker(S, g, st['elite_arrow'], 'elite', 0, boss_y1), P['marker'][st['elite_arrow']]))
+        if st['boss_marker']: out.append(_pin(_marker(S, g, st['boss_marker'], 'boss', 2, boss_y1), P['marker'][st['boss_marker']]))
         # the stick: touch only, never under a panel
         if S.is_touch and st['device'] == 'touch' and not st['paused'] and st['stick'] != 'hidden':
             c = g.stick_c if st['stick'] == 'fixed' else (st['stick_at'] or g.thumb)
-            out.append(w.stick(S, c[0], c[1], {'small': 's', 'medium': 'm', 'large': 'l'}[st['stick_size']], tuple(st['stick_push'])))
-        out.append(w.pause_box(S, dimmed=bool(st['paused'])))
+            out.append(_pin(w.stick(S, c[0], c[1], {'small': 's', 'medium': 'm', 'large': 'l'}[st['stick_size']], tuple(st['stick_push'])),
+                            P['stick'] if st['stick'] == 'fixed' else P['stick_floating']))
+        out.append(_pin(w.pause_box(S, dimmed=bool(st['paused'])), P['pause']))
     seen = {id(e) for e in ov}
     out.over = list(ov); out.under = [e for e in out if id(e) not in seen]
     return out

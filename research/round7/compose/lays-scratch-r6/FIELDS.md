@@ -55,7 +55,7 @@ Three things are not as he asked, and are said here first:
 |---|---|---|---|
 | `the floor transform/filter` | `map.way`, `map.laid_px_per_source_px`, `map.segments[0]` (`source_box`, `x`, `y`, `sampled`), `sampler` | | |
 | `isolated floor and frame bindings` | the floor alone: the lay itself. The frame: only in a walked layout, where `<layout>.run.json` lists the floor's lay and the frame's (`bar.boss.dread`) under one `run.id` | a walked lay holds `cases` too, so each of the two lays carries its own box and origin | |
-| `underlap and exposed well/collar bounds or masks` | none | not as one field. Its terms: the floor's `cases[].box_pt`; in a walk, the frame's `cases[].box_pt` and the frame's `support` (its clear columns and rows are the well) | the underlap as drawn |
+| `underlap and exposed well/collar bounds or masks` | none | not as one field. Its terms: the floor's `cases[].box_pt`; in a walk, the frame's `cases[].box_pt` and the frame's `support` (its clear columns and rows; they are not the Dread well: the cutter's reading, taken by Project Planner at 3:05 AM MT, Dec 2, 2026) | the underlap as drawn |
 | `per-layer origin` | none | `cases[].origin_px` of each lay | |
 | `alpha/composite order` | `lay.pixel_format` (alpha is straight) | `cases[].element_id` (the element's place in the layout's tree). The order the page paints in is not written in the record | yes: the order as painted, the frame and the ground |
 

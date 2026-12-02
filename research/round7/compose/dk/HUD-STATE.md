@@ -185,6 +185,13 @@ of sections 1 to 10 still works; the boxes moved.
 
 `hud.hidden(S, state)` gives the set that is left out (`{'all'}` under the sideways Level up).
 
+Added Dec 1, 3:09 PM MT (P2C-165 (c), a PROPOSAL of Project Planner; nothing above is changed): the build is shown
+once under a hand. Where a hand draws the build strip, the HUD's two slot rows are not drawn, on the iPad and the
+computer as on the upright phone: the hand's writer passes `hide=('slots',)` there with `run_panel='level_up'`. Where
+no strip is drawn (the iPad at 125% and 150%) the slot rows stay, since they are then the only place the build is
+seen. The Banish prompt stands over the same hand and follows it. `run_panel='level_up'` alone still keeps the slots
+on the iPad and the computer: the HUD does not know whether a strip is drawn.
+
 ### 11.2 New fixture
 
 `'deep'`: the boss's block at its deepest on the upright phone (P2-2): the Runner `Gold-Thief on a Sand Strider`
@@ -352,3 +359,170 @@ Where this section and sections 13 and 14 differ, this section stands. Calls, ke
   `run_panel`.
 - MEASURED 4:19 AM: on the four shapes at 100% and 150%, `.over` 0 elements, `.under` 1 (the field); tool exit
   0, fit check PASS, `--longest` 0 misses in 58 files at 100, 125, 150%. No picture of mine shows it.
+
+## 19. The slot and its rank marks are the library's (added Dec 1, 10:12 AM MT; nothing above is changed)
+
+- `dk/hud.py` now calls `w.slot(S, box, art, rank=rank, name=name, hud=True)` (the library's fifth and sixth
+  stamps; P2C-57, P2C-67 (f)). `hud._pips` is gone. The five rank marks are the slot's children, named
+  `<slot name> rank pip N`. The slot's piece is `w.kit_piece('slot.hud')`, today the panels' `slot`.
+- MEASURED 10:11 AM: every drawn piece of the 58 layouts stands where it stood before the change (3,994 pieces
+  compared by place, size, part and state); tool exit 0, fit check PASS, `--longest` 0 misses in 58 files at
+  100, 125, 150%.
+
+## 20. Part B, the kit switch (added Dec 1, 1:17 PM MT; nothing above is changed)
+
+Built on the kit as loaded at 11:50 AM MT (STATED, `parts/parts.json`). No key of the state, no fixture and no
+room's name changes. What a screen over the HUD may see:
+
+- **The pills are narrower on the three wide shapes.** The coin and the skull are as high as the plain pill's
+  inside (P2C-46 (e); MEASURED on `pill.dark.plain`: 54 of its 72 px, 0.75), 16, 27, 39 where they were 18.5,
+  31.5, 45. So `rooms()['gold']` and `rooms()['kills']` are 81.5, 132 and 197.5 wide (were 84, 136.5, 203.5):
+  gold x 566 to 647.5, 670 to 802, 1403 to 1600.5; kills x 655.5 to 737, 810 to 942, 1611.5 to 1809. The kills
+  pill's right end, the level row, the clock, the slots, the boss's zone and every room of the upright phone
+  stand where they stood.
+- **The pieces.** The level plate is `plate.level` (its take by drawn height, P2C-130 (g)); the pills are
+  `w.pill_plate(S, h, plain=True)` (`pill.dark.plain`, P2C-41 (e)); the seal is `w.seal(S, box, star=False)` and,
+  where no level-up waits, the pale star `w.kit_piece('seal.star.pale')` named `level seal star`; with a count
+  the wax is plain (P2C-23 (b)). `slot.hud` has not landed: `w.slot(hud=True)` still draws `slot`.
+- **The join (hud 9).** The health track and the level plate both end in a point. The track now starts
+  `_up(rh * (16 / 58 + 71 / 130))` left of the plate's tip (17.5, 17.5, 30, 43), so its left point lies under
+  the plate's body. `rooms()['health']` and `health_plate_size(S)` are as before; the fill is laid from the
+  bar's seen left end to the well's right tip, so a full bar is full to its point.
+- **`health_plate(S, st, x, y)` alone** (the Level up's rail): the same box; the track's left point is seen
+  there, since no plate lies on it.
+- **The sparks** are as wide as `timer.flourish`'s own proportion gives (`w.part_size`): 24 by 12, 40.5 by 20,
+  55.5 by 27.5 (were 19, 32, 44 wide). They still stand S.gap from the clock.
+- **The chest's edge marker** is the kit's `marker.chest` laid whole: 52 by 30, 45 by 26, 67.5 by 39 pt, 97 by
+  56 px; flipped for the left edge and turned (`rotate` 270 or 90) for the top and the bottom; the chest art in
+  its body; no arrow. The elite's and the boss's markers are as they were.
+- **Names.** The field's three notes now end `art owed: the field` (P2C-147 (p)).
+- **The layouts' `proposals`** list what still stands (screens/hud.py): the damage numbers, the field, the
+  chest marker's size, the elite's and boss's markers, the pins.
+- MEASURED 1:17 PM MT: tool exit 0, fit check PASS, `--longest` 0 misses in 58 files at 100, 125, 150%. No picture is
+  made in Part B's first half; the pins (`over_field`, `pin`) go into the layouts in the second half.
+
+## 21. Part B, second half: the pins, a final form in a slot, the build shown once (added Dec 1, 3:09 PM MT; nothing above is changed but the one paragraph added under 11.1)
+
+- **The pins (P2C-141 (e), P2C-151 (c)).** Every top-level piece `hud.hud()` returns carries `"pin"`, so every
+  layout that lays the HUD has the HUD's pins with no code of its own. A piece that comes with a pin keeps it (the
+  boss writer pins its own block). The field group keeps `bleed` and has no pin: it is the ground.
+
+| piece | `pin` |
+|---|---|
+| experience bar | `span_top` |
+| health bar and numerals, level plate, seal, star or count, level line | `top_left` |
+| the two slot rows (slot, READY frame, star) | `top_left` |
+| clock and its two sparks | `top` |
+| gold and kills pills (plate, icon, number) | `top_right` |
+| Pause box | `top_right` |
+| the boss's block | upright phone `top_left`; sideways phone, iPad, computer `top` |
+| an edge marker | the middle of its edge: `left`, `right`, `top`, `bottom` |
+| the fixed stick | upright phone `bottom`; sideways phone and iPad `bottom_left` |
+| the floating stick | `bottom_left` |
+
+- **`hud.pins(S)`** gives the same table by room (`xp`, `level`, `health`, `slots`, `clock`, `gold`, `kills`,
+  `pause`, `boss`, `stick`, `stick_floating`, `marker` by side). A screen that places a piece of its own from one
+  of the HUD's rooms gives it that room's pin, so the two keep their places by each other in any window.
+- **`over_field`.** This module writes pins alone. A layout that lies over the field writes
+  `lay['over_field'] = True` on what its `Screen.layout()` returns (screens/hud.py does).
+- **A final form in a slot (P2C-166 (b)).** An item of `weapons` whose rank is `None`, for example
+  `('evolved_morning_star_of_ruin', None)`, is a final form: the slot shows its own icon, no rank marks, and never
+  the READY frame or star, whatever `ready` holds. The slot's size and place do not change. What says "final"
+  beyond the icon is not painted: a STAND-IN until the PAINT order of P2C-166 (d) lands.
+- **The moment that shows it (P2C-166 (e)).** `hud_longest_values`: weapon slot 3 holds the Morning Star of Ruin
+  beside the Greatsword at rank 3 and the Knight's Lance at rank 5, READY. No moment is added, no box moves.
+- **The build shown once (P2C-165 (c)).** The paragraph added under 11.1.
+
+## 22. After the window views (added Dec 1, 4:58 PM MT; nothing above is changed)
+
+- **The pins are proved.** 36 window pictures (five moments on each shape's two windows, drawn 4:47 to 4:51 PM MT
+  on the compose tool's release 3): every pinned piece stands where its pin says, inside the real safe box, on no
+  piece of another pin. The numbers are in `out/hud/look/RULES.md`, Arrangement.
+- **The experience bar's fill names no box** (`_span_fill`, 4:33 PM MT). A `span_top` bar grows with the window;
+  a fill with `well` written at the design width stops the window view on a window of another width. The tool
+  gives the fill its track's whole box, so the picture in the design window is the same. A module that lays a bar
+  of its own with a span pin does the same: leave `box` out of the `well` fill. A module that takes the HUD's
+  pieces from `hud.hud()` needs no line of its own.
+- **A final form in a slot, P2C-179 (4:16 PM MT).** The slot's rim is the gold of `card.frame.evolved`: a kit
+  piece asked of the reference chat (to load as `slot.hud.final`). Until it lands the form of section 21 stands
+  in: the ordinary slot, the final form's own icon, no rank marks. This completes the last sentence of section
+  21's point on the final form. `READY` does not change; no box moves.
+
+## 23. Kit load 2 and the boss's name plate (added Dec 1, 5:57 PM MT; nothing above is changed)
+
+- **`slot.hud` is drawn.** Since the library's twenty-first stamp (5:35 PM MT, STATED by the library builder) the
+  HUD's slot is the kit's `slot.hud`, a fixed piece, through `w.slot(..., hud=True)`. No call changes and no box
+  moves; the part's name in the layout does. The slot of section 20 is no longer a stand-in. The gold-rim slot of
+  a final form (`slot.hud.final`, section 22) is still owed.
+- **The boss's block reaches lower where the name takes two lines.** The boss writer draws the name plate as
+  `plate.boss_name` since 5:47 PM MT (STATED by the boss writer); its studs take room from the name, and the
+  longest name now takes two lines on every shape. MEASURED by me at 5:57 PM MT, the same at the three Text sizes:
+  `hud.deepest_boss(S)` ends at y 228 on the upright phone, 145.5 on the sideways phone, 236.5 on the iPad and
+  313.5 px on the computer (228, 126, 210 and 272.5 before, STATED by the boss writer). Fixture C's block ends at
+  y 200, 120.5, 202 and 260. A head or a panel laid under the boss's block asks `hud.deepest_boss(S)` or
+  `hud.rooms(S, st)['boss']` again; a number typed from the old feet is stale.
+- **What an overlay may leave out (P2C-188 (b), 5:23 PM MT).** The clock, the boss's block, the kills and the
+  slots: the four names `hide` takes, and it gains no other. The level with the health, and the gold, are never
+  left out for an overlay: the overlay keeps clear of them. `hide=('all',)` (P2C-56 (e)) and the sideways Level
+  up (P2-38) leave all of the HUD out and are older rulings; which governs there is asked of the lead in
+  `close/READING.md` (b). Nothing in the module changes until it is ruled.
+- **Added 7:13 PM MT: the upright phone's deepest block ends at y 247.5, not 228.** The boss writer's
+  `boss_bar.deepest()` grew at 6:59 PM MT (STATED by the boss writer: with `plate.boss_name` the lord
+  `The Winter Sovereign` takes two lines on the upright phone). MEASURED by me at 7:12 PM MT:
+  `hud.deepest_boss(S)` ends at y 247.5 on the upright phone, 145.5 on the sideways phone, 236.5 on the iPad and
+  313.5 px on the computer, the same at the three Text sizes. Fixture C's block is as written above.
+- **Added 7:42 PM MT: kit load 3 and the library's twenty-second stamp.** `_slot` passes `final=rank is None`
+  to `w.slot(..., hud=True)` since 7:31 PM MT (`STAMP-22.md`, the HUD's line; P2C-190 (h)): a slot that holds a
+  final form is drawn as `slot.hud.final`. No box moves and no name a caller uses changes. `dk/hud.py` md5
+  c3d29f99b118908fa65e4a1278c2bc73, `screens/hud.py` cc4887c3663e7513f06a8ec58c1a854c. MEASURED by me at 7:31 PM MT:
+  `hud.deepest_boss(S)` now ends at y 239.5 on the upright phone, 140.5 on the sideways phone, 258 on the iPad and
+  307 px on the computer, the same at the three Text sizes (the Dread frame lies higher on its bar since the
+  stamp, STATED in `STAMP-22.md`). Fixture C's block ends at 200, 120.5, 202 and 260.
+- **Added 8:57 PM MT: the ready frame's body is centred on its slot.** One line of section 8 is replaced by this:
+  the frame's box is no longer square. The kit's `frame.ready` is a canvas of 352 by 346 px whose double frame
+  runs x 0 to 328 and y 28 to 346 (MEASURED by me at 8:44 PM MT); the rest is the reach of the piece's own small
+  star. `_slot` now centres that body on the slot; the body stands out of the slot by what the square box
+  stood out before (1 pt on the phones, 2 on the iPad, 3 px on the computer); the box follows the canvas: on weapon
+  slot 2 it is [41, 114, 27.5, 27] on the upright phone, [88.5, 56, 32, 31.5] on the sideways phone,
+  [55.5, 98.5, 51.5, 50.5] on the iPad and [95, 117.5, 83.5, 82] on the computer. Near the design box's edge the
+  whole piece is drawn smaller, never cut. The element names `... ready frame` and `... ready star` are as before
+  and the star's box is as before. No name a caller uses changes and no other box moves. `dk/hud.py` md5
+  6d62a16fe6400e6eaff029d5aed5d534, `screens/hud.py` cc4887c3663e7513f06a8ec58c1a854c.
+- **Added 9:19 PM MT: the ready star lies on the piece's own star.** One clause of the line above is replaced by
+  this: the star's box moved. By the lead's word of 9:12 PM MT the five-pointed star keeps its side (3/8 of the
+  slot) and is laid so that it hides the small star the kit's frame carries (centre x 312, y 41 px on the canvas,
+  MEASURED by me at 9:16 PM MT): its box is centred there, then moved down by 0.07 of its side, on the half point
+  (`_READY_SPARK`). On weapon slot 2 the star's box is [61, 113, 9, 9] on the upright phone,
+  [111.5, 55, 10.5, 10.5] on the sideways phone, [93, 97, 16.5, 16.5] on the iPad and [155.5, 115.5, 27, 27] on
+  the computer. Its right point reaches 2 pt, 2 pt, 4.5 pt and 6.5 px past the next slot's left edge. The element's
+  name is as before; no name a caller uses changes and no other box moves. `dk/hud.py` md5
+  0211f71bdfe2d38cfd1d6b8b16e68cbd, `screens/hud.py` cc4887c3663e7513f06a8ec58c1a854c.
+- **Added 2:17 AM MT, Wed Dec 2: the ready frame and the ready star lie on whole points.** The boxes in the two lines
+  above are replaced by these; the rule of both lines stands (the frame's body centred on the slot, the star on
+  the piece's own star). MEASURED by me in round 3's pictures on the four shapes, 2:05 to 2:08 AM MT: the tool's
+  browser draws a picture's box on whole points, each edge to the nearest whole point and a half upward, so a
+  box on a half point is drawn up to 0.6 pt from where it is laid; on the upright phone the dark rim of the
+  piece's own star showed left of the five-pointed star. Frame and star are now reckoned from the slot as it is
+  drawn and laid on whole points; the star's side is 3/8 of the slot cut down to a whole point (9 pt, 10 pt, 16 pt,
+  27 px). On weapon slot 2 the frame is [41, 114, 28, 28] on the upright phone, [89, 56, 32, 31] on the sideways
+  phone, [56, 98, 52, 51] on the iPad and [95, 117, 84, 83] on the computer; the star is [61, 113, 9, 9],
+  [112, 55, 10, 10], [94, 97, 16, 16] and [156, 115, 27, 27]. The star's right point reaches 2 pt, 2 pt, 5 pt and
+  7 px past the next slot's left edge. The element names are as before, `_READY_PX` and `_READY_SPARK` keep
+  their names and values, no name a caller uses changes and no other box moves. `dk/hud.py` md5
+  604c09234ec3ac2d18e8500fecb0b9d9, `screens/hud.py` cc4887c3663e7513f06a8ec58c1a854c.
+- **Added 3:00 AM MT, Wed Dec 2: the slot gaps are whole points on the sideways phone and the iPad.** By the lead's word
+  of 2:57 AM MT (a PROPOSAL of Project Planner, it goes into P2C-194: like pictures in a row with gaps under 4 pt
+  stand on whole points with whole gaps, since a browser draws every box on whole points). The gap between slots is
+  2 pt on the sideways phone (2.5 before) and 4 pt on the iPad (3.5 before); the gap between the two rows is 4 pt
+  and 6 pt (3.5 and 5.5 before). The upright phone (2 and 3 pt) and the computer (6 and 9 px) keep theirs. Every
+  slot now stands on whole points on the four shapes. What moved in `rooms()`, on these two shapes only, MEASURED
+  by me at 3:00 AM MT: `slots` is [59, 59, 178, 60] on the sideways phone (180.5 by 59.5 before) and
+  [10, 104, 284, 94] on the iPad (281.5 by 93.5 before); `top` is 0.5 pt taller (107 and 166 high) and `field` begins
+  0.5 pt lower (y 119 and 198); `boss_zone`, `warning` and `caption` begin at x 245 and are 362 wide on the
+  sideways phone (247.5, 357 before) and begin at x 302 and are 420 wide on the iPad (299.5, 425 before), their y
+  and height as before. The boss's block does not move and `deepest_boss(S)` is as before. On weapon slot 2 the
+  frame and the star are [88, 56, 32, 31] and [111, 55, 10, 10] on the sideways phone (1 pt left of the line
+  above, with the slot, now [89, 59, 28, 28]); on the iPad they stand as in the line above, [56, 98, 52, 51] and
+  [94, 97, 16, 16], on the slot now [58, 104, 44, 44]. The star's right point reaches 2 pt, 2 pt, 4 pt and 7 px
+  past the next slot's left edge. `dk/hud.py` md5 07dd23a6a263f718ff87218ea592490c, `screens/hud.py`
+  cc4887c3663e7513f06a8ec58c1a854c. Counted without render at 2:59 AM MT: 58 layouts, 0 misses at each size.

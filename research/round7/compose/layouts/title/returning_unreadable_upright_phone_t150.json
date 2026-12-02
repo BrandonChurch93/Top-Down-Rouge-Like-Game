@@ -1,0 +1,219 @@
+{
+ "screen": "Title, returning_unreadable",
+ "screen_id": "title",
+ "shape": "upright_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder at the whole picture and the rider is a layer of his own over it, whole in the room the lettering and the actions leave him: made smaller where the room is lower than he is, never cut by a card, and not under 0.5 of his size on the shape. Why: no clean Title painting exists (each has its buttons painted in), and Main must show the look that is equipped (M5, M7), which a painted-in rider cannot.",
+  "The card of a saved run this build cannot read (N15, LR390) is the dark card frame, as high as its words need: RESUME, under it the warning icon with the one reason line, and at its right end the kit's small icon box (the one Close wears) with Back's arrow turned round. No land, level, clock or build; no gold, no glow. Why the icon box: it is the kit's one part that is only ever pressed (gear, Back, Close), so the dark card reads as a way in and not as a notice; the whole card is the touch space and opens the panel.",
+  "With a run this build cannot read, MAIN MENU is the Title's gold hero under the dark card. Why: one gold thing leads each view, and the dark card cannot lead."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      60.0,
+      301.0,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    47.0,
+    277.0,
+    298.5,
+    204.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    88.5,
+    116.0,
+    216.0,
+    57.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      127.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      79.5,
+      0.0,
+      57.0,
+      57.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        15.0,
+        14.0,
+        27.5,
+        28.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    168.0,
+    361.0,
+    58.0
+   ],
+   "style": "title",
+   "size": 48.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    29.0,
+    214.0,
+    335.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    60.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card, unreadable run",
+   "box": [
+    25.0,
+    526.0,
+    343.0,
+    182.0
+   ],
+   "role": "row",
+   "part": "card.frame.dark",
+   "children": [
+    {
+     "name": "Resume card, unreadable run, heading",
+     "box": [
+      12.0,
+      12.0,
+      267.0,
+      38.5
+     ],
+     "style": "title",
+     "size": 32,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card, unreadable run, reason line",
+     "box": [
+      12.0,
+      54.5,
+      267.0,
+      115.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 8,
+     "icon": "icon.warning",
+     "icon_h": 23.0,
+     "gap": 4.0,
+     "text_key": "menu.resume.incompatible"
+    },
+    {
+     "name": "Resume card, unreadable run, open mark",
+     "box": [
+      291.0,
+      71.0,
+      40.0,
+      40.0
+     ],
+     "part": "button.iconbox",
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    }
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    31.0,
+    716.0,
+    331.0,
+    86.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.5,
+   "scales": false,
+   "kind": "hero_title",
+   "text_key": "menu.title.main_menu"
+  }
+ ]
+}

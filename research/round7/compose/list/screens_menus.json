@@ -2579,7 +2579,7 @@
     },
     {
      "id": "focus_land",
-     "what": "Controller focus ring on a land flag; focus clamps at the edges of the map.",
+     "what": "The focus ring on a land's plaque; focus clamps at the edges of the map.",
      "plan": [
       "game-plan/GAME-PLAN-settings.md:246",
       "game-plan/GAME-PLAN-settings.md:248",
@@ -2717,7 +2717,7 @@
       "menu.land.start",
       "menu.common.back"
      ],
-     "numbers": "Save A (early Keep; SCREENS-menus.md:456): wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open; Borderland Keep Level 4: Ring or wall; Brigand Quarrelmaster 3:30, Giant Battering Rammer 7:00, Battlement Gargoyle 10:00; LENGTH 10:00; first clear +200 (SCREENS-menus.md:480).",
+     "numbers": "Save A (early Keep; SCREENS-menus.md:456): wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open; Borderland Keep Level 4: Ring or wall; Brigand Quarrelmaster 03:30, Giant Battering Rammer 07:00, Battlement Gargoyle 10:00; LENGTH 10:00; first clear +200 (SCREENS-menus.md:480).",
      "drawn_on": [
       "upright phone",
       "sideways phone",
@@ -2884,7 +2884,7 @@
       "menu.land.length",
       "menu.land.start"
      ],
-     "numbers": "Save B story, Blackwood Weald Level 10 (SCREENS-menus.md:467,480): Dread Wolfmother Thane 5:00, Dread Hollow Sentinel 10:00, The Horned Warden 15:00; LENGTH 15:00; Longest survived 15:00; Best lord fight 34% left in phase II; wallet 10,519.",
+     "numbers": "Save B story, Blackwood Weald Level 10 (SCREENS-menus.md:467,480): Dread Wolfmother Thane 05:00, Dread Hollow Sentinel 10:00, The Horned Warden 15:00; LENGTH 15:00; Longest survived 15:00; Best lord fight 34% left in phase II; wallet 10,519.",
      "drawn_on": [
       "upright phone",
       "sideways phone",
@@ -2912,7 +2912,7 @@
       "menu.land.first_clear_value",
       "menu.land.start"
      ],
-     "numbers": "Save B (later Keep; SCREENS-menus.md:457): wallet 4,825, Keep Levels 1 to 9 cleared, Pyre Nova and Rune Stones revealed at 400 each; Borderland Keep Level 10: Dread Skull-Banner Warchief 5:00, Dread Siege-Breaker Ogre 10:00, Castellan Vane 15:00; LENGTH 15:00; first clear +400 (SCREENS-menus.md:480).",
+     "numbers": "Save B (later Keep; SCREENS-menus.md:457): wallet 4,825, Keep Levels 1 to 9 cleared, Pyre Nova and Rune Stones revealed at 400 each; Borderland Keep Level 10: Dread Skull-Banner Warchief 05:00, Dread Siege-Breaker Ogre 10:00, Castellan Vane 15:00; LENGTH 15:00; first clear +400 (SCREENS-menus.md:480).",
      "drawn_on": []
     },
     {
@@ -2985,7 +2985,7 @@
     },
     {
      "id": "featured_event_others",
-     "what": "The other featured event words on a Level Panel: New foes, Land rule, A weapon to find, Stampede lane, Gold runner, Ambush.",
+     "what": "The other featured event words on a Level Panel: New foes, Land rule, Stampede lane, Gold runner, Ambush.",
      "plan": [
       "game-plan/GAME-PLAN-text.md:395-407",
       "game-plan/SCREENS-menus.md:480",
@@ -2998,7 +2998,6 @@
       "menu.land.featured",
       "menu.land.event_new_foes",
       "menu.land.event_rule",
-      "menu.land.event_found",
       "menu.land.event_stampede",
       "menu.land.event_gold_runner",
       "menu.land.event_ambush"
@@ -5075,7 +5074,7 @@
      "keys": [
       "menu.upgrades.singles_heading"
      ],
-     "numbers": "Save A (early Keep; SCREENS-menus.md:456): wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open.",
+     "numbers": "Save B story after refund and rebuy (SCREENS-menus.md:469): wallet 13,021; Pickup range 5 of 5 (+50%); Chest redraw owned, so `Owned` stands in view at the list's end (PROPOSAL of Project Planner, 10:02 PM MT, Dec 1; Save A before).",
      "drawn_on": [],
      "only_shapes": [
       "upright phone",

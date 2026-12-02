@@ -1,0 +1,27 @@
+# `land_rules`
+
+Screen: Lessons. Row: LR497. The module's own title: `Land-rule lessons`. Built by `research/round7/compose/screens/land_rules.py` from the layouts in `research/round7/compose/layouts/land_rules/`.
+
+7 moments and 28 pictures at Text size 100%, the moments in the order the module draws them. A small picture opens the picture itself. An empty cell: the moment is not drawn on that shape.
+
+| Moment | Upright phone | Sideways phone | iPad | Computer |
+|---|---|---|---|---|
+| `land_rule_la2` | [![land_rule_la2, upright phone](thumbs/land_rule_la2_upright_phone.jpg)](land_rule_la2_upright_phone.webp) | [![land_rule_la2, sideways phone](thumbs/land_rule_la2_sideways_phone.jpg)](land_rule_la2_sideways_phone.webp) | [![land_rule_la2, iPad](thumbs/land_rule_la2_ipad.jpg)](land_rule_la2_ipad.webp) | [![land_rule_la2, computer](thumbs/land_rule_la2_computer.jpg)](land_rule_la2_computer.webp) |
+| `land_rule_la3` | [![land_rule_la3, upright phone](thumbs/land_rule_la3_upright_phone.jpg)](land_rule_la3_upright_phone.webp) | [![land_rule_la3, sideways phone](thumbs/land_rule_la3_sideways_phone.jpg)](land_rule_la3_sideways_phone.webp) | [![land_rule_la3, iPad](thumbs/land_rule_la3_ipad.jpg)](land_rule_la3_ipad.webp) | [![land_rule_la3, computer](thumbs/land_rule_la3_computer.jpg)](land_rule_la3_computer.webp) |
+| `land_rule_la4` | [![land_rule_la4, upright phone](thumbs/land_rule_la4_upright_phone.jpg)](land_rule_la4_upright_phone.webp) | [![land_rule_la4, sideways phone](thumbs/land_rule_la4_sideways_phone.jpg)](land_rule_la4_sideways_phone.webp) | [![land_rule_la4, iPad](thumbs/land_rule_la4_ipad.jpg)](land_rule_la4_ipad.webp) | [![land_rule_la4, computer](thumbs/land_rule_la4_computer.jpg)](land_rule_la4_computer.webp) |
+| `land_rule_la5` | [![land_rule_la5, upright phone](thumbs/land_rule_la5_upright_phone.jpg)](land_rule_la5_upright_phone.webp) | [![land_rule_la5, sideways phone](thumbs/land_rule_la5_sideways_phone.jpg)](land_rule_la5_sideways_phone.webp) | [![land_rule_la5, iPad](thumbs/land_rule_la5_ipad.jpg)](land_rule_la5_ipad.webp) | [![land_rule_la5, computer](thumbs/land_rule_la5_computer.jpg)](land_rule_la5_computer.webp) |
+| `land_rule_la6` | [![land_rule_la6, upright phone](thumbs/land_rule_la6_upright_phone.jpg)](land_rule_la6_upright_phone.webp) | [![land_rule_la6, sideways phone](thumbs/land_rule_la6_sideways_phone.jpg)](land_rule_la6_sideways_phone.webp) | [![land_rule_la6, iPad](thumbs/land_rule_la6_ipad.jpg)](land_rule_la6_ipad.webp) | [![land_rule_la6, computer](thumbs/land_rule_la6_computer.jpg)](land_rule_la6_computer.webp) |
+| `land_rule_la7` | [![land_rule_la7, upright phone](thumbs/land_rule_la7_upright_phone.jpg)](land_rule_la7_upright_phone.webp) | [![land_rule_la7, sideways phone](thumbs/land_rule_la7_sideways_phone.jpg)](land_rule_la7_sideways_phone.webp) | [![land_rule_la7, iPad](thumbs/land_rule_la7_ipad.jpg)](land_rule_la7_ipad.webp) | [![land_rule_la7, computer](thumbs/land_rule_la7_computer.jpg)](land_rule_la7_computer.webp) |
+| `land_rule_la8` | [![land_rule_la8, upright phone](thumbs/land_rule_la8_upright_phone.jpg)](land_rule_la8_upright_phone.webp) | [![land_rule_la8, sideways phone](thumbs/land_rule_la8_sideways_phone.jpg)](land_rule_la8_sideways_phone.webp) | [![land_rule_la8, iPad](thumbs/land_rule_la8_ipad.jpg)](land_rule_la8_ipad.webp) | [![land_rule_la8, computer](thumbs/land_rule_la8_computer.jpg)](land_rule_la8_computer.webp) |
+
+What each moment shows, in the module's own words:
+
+- `land_rule_la2`: `Briar Snags: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la3`: `Lingering Bile: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la4`: `Sand Ridges: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la5`: `Shatter Shards: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la6`: `Cinder Fall: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la7`: `Fae Glamour: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+- `land_rule_la8`: `Geometric Formation: its ground mark beside the carrier and the caption in the Found banner's place; it stays 4.5 s in all and fades over its last 0.4 s. HUD values are the Borderland Keep sample's (R10). Layout fixture: values not modelled. Floor and mark are stand-ins`
+
+Back to [the list of screens](../README.md).

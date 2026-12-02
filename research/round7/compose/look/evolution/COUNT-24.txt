@@ -1,0 +1,177 @@
+Note of 6:15 AM MT, Wed Dec 2, 2026 (read from the clock): the lines below are counts of Dec 1 and their figures are of that day. The count that holds, on the module as the lead's snapshot took it, is in `RULES.md` beside this file, and for Fusion in `research/round7/compose/look/fusion/RULES.md`, under `Moments and counts` (MEASURED by me, 5:53 to 6:12 AM MT, Wed Dec 2, 2026, no render).
+
+The reveal's cards over the catalogue's 24 changes (18 evolutions, 6 fusions), each with its true name, description, recipe, mount stages and, for a fusion, the freed slot; and the 6 fusions again with each legal state of their parents (one or both evolved).
+Writer: /root/evolve_layout_writer. Written 7:15 AM MT, Tue Dec 1, 2026. Built by screens/evolution.py reveal() with each change's own spec (scratch: /tmp/evl/rest24.py, all24.py, fus_states.py; the specs from the plan's tables, /tmp/evl/legal.py).
+
+MEASURED 7:13 to 7:15 AM MT with the modules on disk: moment 4, 288 of 288 stand; moments 1 to 3, 864 of 864 stand; moments 1 to 3 of the fusions with an evolved parent, 648 of 648 stand. 0 MISS in 1,800.
+P2C-98 (b), counted again 8:40 AM MT, Tue Dec 1, 2026 (MEASURED 8:21 to 8:25 AM MT with the modules on disk): moment 4, 288 of 288 stand; moments 1 to 3, 864 of 864; the fusions with an evolved parent, 648 of 648. 0 MISS in 1,800.
+Sideways phone, moment 3, the new card lying wide at every Text size (picture at the left, the name over its divider and the recipe at its right). Over the 24 changes:
+- 100%: picture 130 on 24; card 396 to 446 wide, 187 to 195 high; the tilt kept on 22; the words' column wider than its start (199) on 6.
+- 125%: picture 130 on 24; card 396 to 458.5 wide, 187 to 203 high; the tilt kept on 18; the column wider on 9.
+- 150%: picture 130 on 22, 110 at the least (cathedral_of_dawn); card 396 to 463.5 wide, 187 to 221.5 high; the tilt kept on 12; the column wider on 10; the rows' air closed on 3.
+- The fixtures: Sunderlance 396 by 187, picture 130, tilt 5 at the three sizes. Comet Flail the same at 100% and 125%; at 150% 396 by 199, no tilt.
+Before P2C-98 (b) (the upright card, 215 wide): picture 58 on the fixture at 100%, 48 on most changes at 125% and 150%. The third cure below (the card wider than named) falls with it; the sideways lines of the last section are of before it.
+By hash, the two fixtures' 108 layouts: only the 6 of moment 3 on the sideways phone changed.
+
+
+Before the cures (MEASURED 7:01, 7:05 and 7:11 AM MT):
+- moment 4: 18 of 288 did not stand (sideways phone 6 at 125%, 11 at 150%; iPad 1 at 150%).
+- moment 3: 20 of 864 did not stand (upright phone 5 at 125%, 5 at 150%; sideways phone 5 at 125%, 5 at 150%).
+- moment 2, a fusion with an evolved parent: 10 of 648 did not stand (upright phone at 150%).
+The module's two fixtures (Sunderlance, Comet Flail) stood in every cell, so the bar did not see it. The fixtures' 108 layouts are the same before and after the cures (MEASURED 7:12 AM MT, by hash): no picture changed.
+
+The cures (PROPOSALs R6 to R8 in ../../evolve_fuse_choice/look/OPEN.md):
+- a name that took two lines in the narrower card's room keeps its size and takes the whole width of a wider column, where it stands on one line;
+- on moments 1 to 3 the picture gives way in the room over the foot too, not only in the deep room beside Skip (which is narrower than the card on the upright phone);
+- last, on moment 3 the card is wider than named (sideways phone, 5 fusions at 125% and 150%).
+
+## Moment 4, the resting card (picture: least to most over the changes; gave: how many changes gave each thing)
+upright_phone 1 evolution: 18 of 18 stand; picture 126 (evolved_aegis_of_the_last_keep) to 150; card w 311 to 311, h 392 to 425; marks over the words on 0; gave: {'nothing': 12, "the resting card's well": 6}
+upright_phone 1 fusion: 6 of 6 stand; picture 133 (frostfire_maelstrom) to 144.5; card w 311 to 311, h 425 to 425; marks over the words on 1; gave: {"the resting card's well": 6}
+sideways_phone 1 evolution: 18 of 18 stand; picture 88 (evolved_bow_of_the_long_winter) to 104.5; card w 734 to 734, h 137 to 162; marks over the words on 0; gave: {"the card's named width": 18, "the air between the card's rows": 5, "the ember frame's extra air": 4}
+sideways_phone 1 fusion: 6 of 6 stand; picture 48 (cathedral_of_dawn) to 114.5; card w 734 to 734, h 163.5 to 163.5; marks over the words on 0; gave: {"the air between the card's rows": 6, "the ember frame's extra air": 6, "the card's named width": 6, 'the picture': 3}
+ipad 1 evolution: 18 of 18 stand; picture 207 (evolved_hellfire_barrage) to 215; card w 591 to 599, h 273 to 353.5; marks over the words on 0; gave: {'nothing': 18}
+ipad 1 fusion: 6 of 6 stand; picture 215 (cathedral_of_dawn) to 215; card w 599 to 725, h 326.5 to 362.5; marks over the words on 2; gave: {"the width of the card's words": 4, 'nothing': 2}
+computer 1 evolution: 18 of 18 stand; picture 298 (evolved_crimson_oath) to 320; card w 882 to 904, h 381 to 477.5; marks over the words on 0; gave: {'nothing': 18}
+computer 1 fusion: 6 of 6 stand; picture 320 (cathedral_of_dawn) to 320; card w 904 to 904, h 477 to 488.5; marks over the words on 0; gave: {'nothing': 6}
+upright_phone 1.25 evolution: 18 of 18 stand; picture 76.5 (evolved_bow_of_the_long_winter) to 150; card w 311 to 311, h 412.5 to 425; marks over the words on 0; gave: {"the resting card's well": 14, 'nothing': 4}
+upright_phone 1.25 fusion: 6 of 6 stand; picture 65.5 (frostfire_maelstrom) to 96.5; card w 311 to 311, h 425 to 425; marks over the words on 1; gave: {"the resting card's well": 6}
+sideways_phone 1.25 evolution: 18 of 18 stand; picture 48 (evolved_aegis_of_the_last_keep) to 48; card w 734 to 734, h 153 to 159.5; marks over the words on 0; gave: {"the air between the card's rows": 18, "the ember frame's extra air": 18, "the card's named width": 18, 'the picture': 18, 'the divider under the name': 2}
+sideways_phone 1.25 fusion: 6 of 6 stand; picture 48 (cathedral_of_dawn) to 48; card w 734 to 734, h 165 to 165; marks over the words on 0; gave: {"the air between the card's rows": 6, "the ember frame's extra air": 6, "the card's named width": 6, 'the picture': 6, 'the divider under the name': 6, "the card's words in one view: they scroll under the name": 6}
+ipad 1.25 evolution: 18 of 18 stand; picture 215 (evolved_aegis_of_the_last_keep) to 215; card w 599 to 767, h 287 to 366; marks over the words on 0; gave: {'nothing': 11, "the width of the card's words": 7}
+ipad 1.25 fusion: 6 of 6 stand; picture 215 (cathedral_of_dawn) to 215; card w 767 to 809, h 350.5 to 355; marks over the words on 0; gave: {"the width of the card's words": 6}
+computer 1.25 evolution: 18 of 18 stand; picture 320 (evolved_aegis_of_the_last_keep) to 320; card w 904 to 998.5, h 460 to 550; marks over the words on 0; gave: {'nothing': 16, "the width of the card's words": 2}
+computer 1.25 fusion: 6 of 6 stand; picture 320 (cathedral_of_dawn) to 320; card w 904 to 998.5, h 527 to 538.5; marks over the words on 0; gave: {"the width of the card's words": 3, 'nothing': 3}
+upright_phone 1.5 evolution: 18 of 18 stand; picture 53 (evolved_sunderlance) to 111.5; card w 311 to 311, h 425 to 425; marks over the words on 0; gave: {"the resting card's well": 18, "the air between the card's rows": 7, "the ember frame's extra air": 1, 'the divider under the name': 1}
+upright_phone 1.5 fusion: 6 of 6 stand; picture 50 (unbroken_charge) to 54.5; card w 311 to 311, h 425 to 425; marks over the words on 6; gave: {"the air between the card's rows": 6, "the resting card's well": 6, "the ember frame's extra air": 2}
+sideways_phone 1.5 evolution: 18 of 18 stand; picture 48 (evolved_aegis_of_the_last_keep) to 48; card w 734 to 734, h 165 to 165; marks over the words on 0; gave: {"the air between the card's rows": 18, "the ember frame's extra air": 18, "the card's named width": 18, 'the picture': 18, 'the divider under the name': 18, "the card's words in one view: they scroll under the name": 18}
+sideways_phone 1.5 fusion: 6 of 6 stand; picture 48 (cathedral_of_dawn) to 48; card w 734 to 734, h 165 to 165; marks over the words on 0; gave: {"the air between the card's rows": 6, "the ember frame's extra air": 6, "the card's named width": 6, 'the picture': 6, 'the divider under the name': 6, "the card's words in one view: they scroll under the name": 6}
+ipad 1.5 evolution: 18 of 18 stand; picture 215 (evolved_aegis_of_the_last_keep) to 215; card w 641 to 851, h 304.5 to 365; marks over the words on 0; gave: {"the width of the card's words": 18}
+ipad 1.5 fusion: 6 of 6 stand; picture 88 (unbroken_charge) to 215; card w 847 to 976, h 343.5 to 364; marks over the words on 0; gave: {"the width of the card's words": 6, "the air between the card's rows": 1, "the ember frame's extra air": 1}
+computer 1.5 evolution: 18 of 18 stand; picture 320 (evolved_aegis_of_the_last_keep) to 320; card w 904 to 1188, h 462 to 551; marks over the words on 0; gave: {"the width of the card's words": 12, 'nothing': 6}
+computer 1.5 fusion: 6 of 6 stand; picture 320 (cathedral_of_dawn) to 320; card w 1188 to 1188, h 531 to 542.5; marks over the words on 0; gave: {"the width of the card's words": 6}
+
+## Moments 1 to 3, the 24 changes
+upright_phone 1 moment 1: 24 of 24 stand
+upright_phone 1 moment 2: 24 of 24 stand
+upright_phone 1 moment 3: 24 of 24 stand
+sideways_phone 1 moment 1: 24 of 24 stand
+sideways_phone 1 moment 2: 24 of 24 stand
+sideways_phone 1 moment 3: 24 of 24 stand
+ipad 1 moment 1: 24 of 24 stand
+ipad 1 moment 2: 24 of 24 stand
+ipad 1 moment 3: 24 of 24 stand
+computer 1 moment 1: 24 of 24 stand
+computer 1 moment 2: 24 of 24 stand
+computer 1 moment 3: 24 of 24 stand
+upright_phone 1.25 moment 1: 24 of 24 stand
+upright_phone 1.25 moment 2: 24 of 24 stand
+upright_phone 1.25 moment 3: 24 of 24 stand
+sideways_phone 1.25 moment 1: 24 of 24 stand
+sideways_phone 1.25 moment 2: 24 of 24 stand
+sideways_phone 1.25 moment 3: 24 of 24 stand
+ipad 1.25 moment 1: 24 of 24 stand
+ipad 1.25 moment 2: 24 of 24 stand
+ipad 1.25 moment 3: 24 of 24 stand
+computer 1.25 moment 1: 24 of 24 stand
+computer 1.25 moment 2: 24 of 24 stand
+computer 1.25 moment 3: 24 of 24 stand
+upright_phone 1.5 moment 1: 24 of 24 stand
+upright_phone 1.5 moment 2: 24 of 24 stand
+upright_phone 1.5 moment 3: 24 of 24 stand
+sideways_phone 1.5 moment 1: 24 of 24 stand
+sideways_phone 1.5 moment 2: 24 of 24 stand
+sideways_phone 1.5 moment 3: 24 of 24 stand
+ipad 1.5 moment 1: 24 of 24 stand
+ipad 1.5 moment 2: 24 of 24 stand
+ipad 1.5 moment 3: 24 of 24 stand
+computer 1.5 moment 1: 24 of 24 stand
+computer 1.5 moment 2: 24 of 24 stand
+computer 1.5 moment 3: 24 of 24 stand
+
+## Moments 1 to 3, the 6 fusions with one or both parents evolved (18 states)
+upright_phone 1 moment 1: 18 of 18 stand
+upright_phone 1 moment 2: 18 of 18 stand
+upright_phone 1 moment 3: 18 of 18 stand
+sideways_phone 1 moment 1: 18 of 18 stand
+sideways_phone 1 moment 2: 18 of 18 stand
+sideways_phone 1 moment 3: 18 of 18 stand
+ipad 1 moment 1: 18 of 18 stand
+ipad 1 moment 2: 18 of 18 stand
+ipad 1 moment 3: 18 of 18 stand
+computer 1 moment 1: 18 of 18 stand
+computer 1 moment 2: 18 of 18 stand
+computer 1 moment 3: 18 of 18 stand
+upright_phone 1.25 moment 1: 18 of 18 stand
+upright_phone 1.25 moment 2: 18 of 18 stand
+upright_phone 1.25 moment 3: 18 of 18 stand
+sideways_phone 1.25 moment 1: 18 of 18 stand
+sideways_phone 1.25 moment 2: 18 of 18 stand
+sideways_phone 1.25 moment 3: 18 of 18 stand
+ipad 1.25 moment 1: 18 of 18 stand
+ipad 1.25 moment 2: 18 of 18 stand
+ipad 1.25 moment 3: 18 of 18 stand
+computer 1.25 moment 1: 18 of 18 stand
+computer 1.25 moment 2: 18 of 18 stand
+computer 1.25 moment 3: 18 of 18 stand
+upright_phone 1.5 moment 1: 18 of 18 stand
+upright_phone 1.5 moment 2: 18 of 18 stand
+upright_phone 1.5 moment 3: 18 of 18 stand
+sideways_phone 1.5 moment 1: 18 of 18 stand
+sideways_phone 1.5 moment 2: 18 of 18 stand
+sideways_phone 1.5 moment 3: 18 of 18 stand
+ipad 1.5 moment 1: 18 of 18 stand
+ipad 1.5 moment 2: 18 of 18 stand
+ipad 1.5 moment 3: 18 of 18 stand
+computer 1.5 moment 1: 18 of 18 stand
+computer 1.5 moment 2: 18 of 18 stand
+computer 1.5 moment 3: 18 of 18 stand
+
+## Moment 3 on the phones at 125% and 150%: the changes that gave the divider or the named width, and two long names on the upright phone
+upright_phone 1.25 evolved_morning_star_of_ruin {'card new card': [298.0, 390.5], 'new card art': [241.0, 192.0]} ["the tilt; the air between the card's rows; the new card's well, 192 for 196"]
+upright_phone 1.25 evolved_thurible_of_judgement {'card new card': [298.0, 390.5], 'new card art': [241.0, 192.0]} ["the tilt; the air between the card's rows; the new card's well, 192 for 196"]
+upright_phone 1.5 evolved_morning_star_of_ruin {'card new card': [298.0, 399.0], 'new card art': [241.0, 192.0]} ["the tilt; the air between the card's rows; the new card's well, 192 for 196"]
+upright_phone 1.5 evolved_thurible_of_judgement {'card new card': [298.0, 399.0], 'new card art': [241.0, 192.0]} ["the tilt; the air between the card's rows; the new card's well, 192 for 196"]
+sideways_phone 1.25 evolved_crimson_oath {'card new card': [215.0, 216.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 evolved_morning_star_of_ruin {'card new card': [215.0, 223.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air"]
+sideways_phone 1.25 evolved_hellfire_barrage {'card new card': [215.0, 216.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 evolved_wildfire_volley {'card new card': [215.0, 216.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 evolved_winters_crescent {'card new card': [215.0, 216.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 evolved_maw_of_the_pit {'card new card': [215.0, 216.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 evolved_thurible_of_judgement {'card new card': [215.0, 209.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.25 unbroken_charge {'card new card': [256.5, 227.0], 'new card art': [207.5, 58.5]} ["the tilt; the air between the card's rows; the new card's well, 58.5 for 130; the ember frame's extra air; the divider under the name; the card's named width (256.5 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.25 stormward_snares {'card new card': [256.5, 227.0], 'new card art': [207.5, 66.0]} ["the tilt; the air between the card's rows; the new card's well, 66 for 130; the ember frame's extra air; the divider under the name; the card's named width (256.5 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.25 frostfire_maelstrom {'card new card': [256.5, 227.0], 'new card art': [207.5, 66.0]} ["the tilt; the air between the card's rows; the new card's well, 66 for 130; the ember frame's extra air; the divider under the name; the card's named width (256.5 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.25 the_wild_hunt {'card new card': [256.5, 227.0], 'new card art': [207.5, 58.5]} ["the tilt; the air between the card's rows; the new card's well, 58.5 for 130; the ember frame's extra air; the divider under the name; the card's named width (256.5 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.25 cathedral_of_dawn {'card new card': [256.5, 227.0], 'new card art': [207.5, 58.5]} ["the tilt; the air between the card's rows; the new card's well, 58.5 for 130; the ember frame's extra air; the divider under the name; the card's named width (256.5 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 evolved_crimson_oath {'card new card': [215.0, 225.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_morning_star_of_ruin {'card new card': [215.0, 209.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_bow_of_the_long_winter {'card new card': [215.0, 209.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_hellfire_barrage {'card new card': [215.0, 225.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_wildfire_volley {'card new card': [215.0, 225.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_horn_of_the_long_winter {'card new card': [215.0, 209.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_winters_crescent {'card new card': [215.0, 225.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_aegis_of_the_last_keep {'card new card': [215.0, 209.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_maw_of_the_pit {'card new card': [215.0, 225.0], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 evolved_thurible_of_judgement {'card new card': [215.0, 217.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+sideways_phone 1.5 unbroken_charge {'card new card': [298.0, 227.0], 'new card art': [249.0, 50.0]} ["the tilt; the air between the card's rows; the new card's well, 50 for 130; the ember frame's extra air; the divider under the name; the card's named width (298 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 stormward_snares {'card new card': [298.0, 227.0], 'new card art': [249.0, 88.0]} ["the tilt; the air between the card's rows; the new card's well, 88 for 130; the ember frame's extra air; the divider under the name; the card's named width (298 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 frostfire_maelstrom {'card new card': [298.0, 227.0], 'new card art': [249.0, 57.5]} ["the tilt; the air between the card's rows; the new card's well, 57.5 for 130; the ember frame's extra air; the divider under the name; the card's named width (298 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 the_wild_hunt {'card new card': [277.0, 227.0], 'new card art': [228.0, 59.0]} ["the tilt; the air between the card's rows; the new card's well, 59 for 130; the ember frame's extra air; the divider under the name; the card's named width (277 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 cathedral_of_dawn {'card new card': [298.0, 227.0], 'new card art': [249.0, 50.0]} ["the tilt; the air between the card's rows; the new card's well, 50 for 130; the ember frame's extra air; the divider under the name; the card's named width (298 for 215: wider, so its lines wrap less)"]
+sideways_phone 1.5 comet_flail {'card new card': [215.0, 212.5], 'new card art': [166.0, 48.0]} ["the tilt; the air between the card's rows; the new card's well, 48 for 130; the ember frame's extra air; the divider under the name"]
+m4 upright 1.5 drops the divider: evolved_bow_of_the_long_winter ["the air between the card's rows; the resting card's well, 61.5 for 150; the divider under the name"]
+
+The fifteenth stamp. MEASURED 10:31 to 10:34 AM MT, Tue Dec 1, 2026, on the library's fifteenth stamp (Dec 1, 10:08 AM MT, STATED `dk/README.md`), with the modules on disk: moment 4, 288 of 288 stand; moments 1 to 3, 864 of 864; the fusions with an evolved parent, 648 of 648. 0 MISS in 1,800.
+
+The nineteenth stamp. MEASURED 3:40 to 3:44 PM MT, Tue Dec 1, 2026, by me, on the library's nineteenth stamp (live since 3:13 PM MT, STATED by Project Planner's mail of 3:14 PM MT), with the modules on disk (the plain takes of the mount's pill, the collar under the seal): moment 4, 288 of 288 stand (3:40 to 3:41 PM MT); moments 1 to 3, 864 of 864 (3:41 to 3:42 PM MT); the fusions with an evolved parent, 648 of 648 (3:42 to 3:44 PM MT). 0 MISS in 1,800. The sections above are of the earlier counts.
+
+The twentieth stamp, with the two cures of Part B's second half. MEASURED 4:31 to 4:38 PM MT, Tue Dec 1, 2026, by me, on the library's twentieth stamp (`dk/chrome.py` da12aa658a717efcb462f69f9b05b22f, `dk/widgets.py` ead5bdc7d9b0b8d8fde36d93cf5a6ba9, `dk/el.py` 31cbfbcfc2dd1c4eee98ef0b486a6fad, read by me 4:22 PM MT; its hour, 4:13 PM MT, STATED `dk/README.md`), with the modules on disk: moment 4, 288 of 288 stand (4:31 to 4:32 PM MT); moments 1 to 3, 864 of 864 (4:32 to 4:35 PM MT); the fusions with an evolved parent, 648 of 648 (4:35 to 4:37 PM MT). 0 MISS in 1,800. The two cures: on the upright phone's resting card the picture starts under the foot of the collar; the lines on a parchment strip stand clear of the strip's rim and cut corners.
+- The upright phone's resting card after the first cure (before it in brackets). 100%, the 18 evolutions: picture 150 on all (150), card 377.5 to 422.5 high (356 to 401), nothing gave. 100%, the 6 fusions: picture 149.5 to 150 (150), card 422 to 425 (400.5 to 404). 125%, evolutions: picture 112 to 150 (133.5 to 150), the well gave on 9 (2). 125%, fusions: picture 77.5 to 126 (99 to 147.5). 150%, evolutions: picture 65.5 to 123 (78 to 144.5). 150%, fusions: picture 58 to 97 (79.5 to 83). The collar is drawn on all 72 upright cards (24 changes at the three Text sizes) and the divider on all 72; no card took the two last steps (the divider leaves; the collar leaves).
+- The strips after the second cure (4:36 to 4:38 PM MT): the 504 strips of moments 3 and 4 of the 24 changes on the four shapes at the three Text sizes; by the module's own measure every line of all 504 stands on the parchment. 3 strips are higher than the library's height for their lines: upright phone 150%, moment 4, Sunderlance, 85 for 84; sideways phone 150%, moment 3, `evolved_pestilence`, 63.5 for 58.5; sideways phone 150%, moment 4, `evolved_eye_of_dawn`, 84.5 for 84.
+- Counted again after the order of the card's last two steps was set (the collar leaves before the divider, so the divider stays the last thing to leave, P2C-98 (a)), MEASURED by me on the same stamp, Tue Dec 1, 2026: moment 4, 288 of 288 stand, every line the same as in the count of 4:31 PM MT (4:40 to 4:41 PM MT); the fusions with an evolved parent, 648 of 648 (4:42 to 4:45 PM MT); moments 1 to 3, 864 of 864 (4:45 to 4:48 PM MT); the 504 strips, 0 with a line off the parchment, the same 3 higher (4:48 to 4:50 PM MT). 0 MISS in 1,800. `dk/hud.py` carries the file time 4:34:42 PM MT and no stamp names it: in my layouts of 4:43 PM MT the HUD's `experience bar fill` is 0 by 0, where those of 4:30 PM MT had the bar's width (the HUD's, not this module's; nothing else differs).
+
+The twenty-first stamp, kit load 2, with the fourth cure (pass 2). MEASURED by me, Tue Dec 1, 2026, on the library's twenty-first stamp (`dk/widgets.py` 1c970870ea555a7e984ada09f03ba597, `dk/chrome.py` da12aa658a717efcb462f69f9b05b22f, `dk/el.py` 31cbfbcfc2dd1c4eee98ef0b486a6fad, read by me 6:49 PM MT; its hour, 5:35 PM MT, STATED `dk/README.md`) and kit load 2 (`parts/parts.json` b94f0f643c20c7ea415878ccffb73159), with the modules on disk (`screens/evolution.py` bbeb9ecf80d51c235d3f22aa01c7f5f4, with the part cards' places rounded toward the middle since 6:03 PM MT), no render: the fusions with an evolved parent, 648 of 648 (6:24 to 6:33 PM MT); moments 1 to 3, 864 of 864 (6:33 to 6:43 PM MT); moment 4, 288 of 288 stand, every line the same as in the count of 4:40 PM MT (6:37 to 6:40 PM MT). 0 MISS in 1,800.
+- The strips (6:43 to 6:52 PM MT): the 504 strips of moments 3 and 4 of the 24 changes on the four shapes at the three Text sizes; by the module's own measure every line of all 504 stands on the parchment. 3 strips are higher than the library's height for their lines, the same three as on the twentieth stamp: upright phone 150%, moment 4, Sunderlance, 85 for 84; sideways phone 150%, moment 3, `evolved_pestilence`, 63.5 for 58.5; sideways phone 150%, moment 4, `evolved_eye_of_dawn`, 84.5 for 84.
+- The turned cards (6:03 to 6:05 PM MT): the upright box round every turned group of Evolution's and Fusion's fixtures on the four shapes at the three Text sizes, 436 groups, 0 outside the design box. The render of 5:35 to 6:01 PM MT said MISS for it on four pictures of the module before the cure (the upright phone's moments 1 and 2 at 100% and 125%, 0.1 pt and 0.08 pt outside).
+This section is the count that stands. The sections above it are of the earlier counts.

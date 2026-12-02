@@ -1,0 +1,113 @@
+{
+ "part": "pips.diamond.filled",
+ "kind": "piece",
+ "asked": {
+  "w_pt": 15.0,
+  "h_pt": 15.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+  "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+  "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "run": {
+  "id": "lay-b4f8f9e7e7bccd29",
+  "id_is": "the first 16 hex of the SHA-256 of the layout's SHA-256, its text scale and the recipe below (as JSON, keys sorted): the same layout and recipe give the same id",
+  "layout": {
+   "repo_path": "research/round7/lead/farm/r4/layouts/t100/resume_panel/boss_note_sideways_phone.json",
+   "repo_path_is": "given with --layout-as; lay.py did not check it against the repo. The SHA-256 of the file that was read is in \"run\".\"layout\"",
+   "sha256": "28a3bed8e95c941e55c63bd719a71f6d1e1910bce9e94eb6db04a2b4697e2cbb",
+   "name": "boss_note_sideways_phone",
+   "screen": "Resume Run panel, boss_note",
+   "shape": "sideways_phone",
+   "text_scale": 1.0
+  },
+  "recipe": {
+   "compose_py_sha256": "2aeee42163f7e1e0fa6ebbc716e8748547e1481310579f56edb80f85fc8c4afc",
+   "lay_py_sha256": "efa54eda669a26325c33221b99dfce4938049738c8013e7c201d069f5182b4ee",
+   "parts_json_sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e",
+   "rules_sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb",
+   "plate_run_from": "ends",
+   "pillow": "13.0.0",
+   "numpy": "2.5.5"
+  },
+  "elements": [
+   "relics tile 1 rank pip 1"
+  ]
+ },
+ "made_from": {
+  "what": "a size given on the command line (--w, --h, --k), not a case: lay.py laid the part at that size; no page was read to lay it",
+  "cases_are": "0 of the 0 draws of this part at this size that building the page of the layout named in \"run\" makes, those of the element \"relics tile 1 rank pip 1\". The lay was not read from that page: it is the same call, so the same raster, and the walk of a layout (--layout alone) proves that for each lay it writes",
+  "other_draws_at_this_size_in_the_layout": [],
+  "first_k_record": {
+   "record": "research/round7/compose/k-measure",
+   "asked": {
+    "ids": [
+     "pips.diamond.filled"
+    ],
+    "w_pt": 15.0,
+    "h_pt": 15.0,
+    "device_px_per_pt": 3
+   },
+   "files_read": [],
+   "case": null,
+   "lines_with_this_box": 0,
+   "why_none": "the record was not read: no folder was given (--k-record)"
+  }
+ },
+ "cases": [],
+ "source": {
+  "repo_path": "references/kit/parts/redraw/pips.diamond.filled.png",
+  "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+  "size_px": [
+   60,
+   63
+  ],
+  "pixel_format": {
+   "file_format": "PNG",
+   "mode_as_stored": "RGBA",
+   "has_a_colour_profile": false,
+   "read_by_the_tool_as": "RGBA, 8 bits a channel, straight alpha (Pillow convert('RGBA'))"
+  },
+  "as_the_tool_reads_it": {
+   "size_px": [
+    60,
+    63
+   ],
+   "sha256_of_the_rgba_bytes": "d6ce21a2d32bb651b7425c84632480754f486e9e3a76cb16f501ef3e3add0207",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "lay": null,
+ "not_available": "a part of kind \"piece\": the tool makes no lay of it. Chromium scales the picture whole in the page (CSS object-fit: contain, centred in the box): there is no cap, cut, fold or join, and the scaled px are Chromium's, not the tool's",
+ "fitted": {
+  "box_pt": [
+   15.0,
+   15.0
+  ],
+  "drawn_pt": [
+   14.285714285714286,
+   15.0
+  ],
+  "drawn_device_px": [
+   42.85714285714286,
+   45.0
+  ],
+  "source_px": [
+   60,
+   63
+  ],
+  "scale_device_px_per_source_px": 0.7142857142857143,
+  "note": "worked out from the box and the picture's shape as the tool's own check does (min(w, h * pw / ph)); a piece with \"middle\" asked at another shape is laid by Kit.rule(), which lay.py does not serve"
+ }
+}

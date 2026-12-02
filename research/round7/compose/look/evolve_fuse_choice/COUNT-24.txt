@@ -1,0 +1,187 @@
+Note of 6:15 AM MT, Wed Dec 2, 2026 (read from the clock): the lines below are counts of Dec 1 and their figures are of that day. The count that holds, on the module as the lead's snapshot took it, is in `RULES.md` beside this file, under `Moments and counts` (MEASURED by me, 5:53 to 6:12 AM MT, Wed Dec 2, 2026, no render).
+
+Count over the 54 legal cards of the 24 changes, under P2C-49 (a), P2C-54, P2C-84 (f) and P2C-88. Fixed in a cell by the legal chest that asks the most: whole or one open, the card's form, the card's width, where the head, the cards and Not now stand. Free per chest: the picture's size, the cut-outs' size, the gaps, the air between a card's rows, the hair line. MEASURED 6:21 to 6:23 AM MT, Tue Dec 1, 2026, by count, with `NOT NOW` in capitals (P2C-88, live in `dk/strings.py` since 6:11 AM, STATED by the text tools builder).
+0 MISS in 12 cells (4 shapes by 3 Text sizes); one form, one width and one place of Not now in every cell.
+Order of giving up (P2C-84 (f)): the gap between cards; the space over Not now; the helper beside Not now; then the picture, the cut-outs, the compact form (phones), the air between a card's rows; last the hair line. One open: the gap, the rows' air, the helper beside Not now, the hair line (not changed).
+Against the count of 5:18 to 5:20 AM (the old order, `Not now` in mixed case), what changed. Upright phone 100%, two: the roomy card with the helper beside Not now (was the compact card, rows closed up on 15 of 45). iPad 100%: two, picture 88 on all 45 pairs (was 68 to 88); one alone 92 to 136 (was 68 to 136); helper beside Not now. Computer 100%: two, picture 104 as before, cards 643 wide (583), all the furniture in place; one alone 142.5 to 192 (was 104 to 192). iPad 125%: two 60 to 84 (was 48 to 56), no rows closed up. Computer 125%: two 104 on all pairs (was 82 to 104). Upright phone 150%, one alone: 104 to 128 (was 64 to 128). The other cells: each line the same.
+P2C-88 on the upright phone at 150%: the plate of `NOT NOW` is 135 pt (120 with `Not now`); the helper's 3 lines ask 219 of the row's 361, so the space between plate and helper is 7 pt for 12 (PROPOSAL in the module, `_row_gap`). MEASURED 6:19 AM without it: 0 of 90 pairs held. With it: 90 of 90.
+P2C-98 (c), counted again 8:40 AM MT, Tue Dec 1, 2026 (MEASURED 8:21 to 8:25 AM MT with the module on disk; the cells below are of this count): 0 MISS in 12 cells. The six cells of the phones are the same, line for line, as in the count of 6:21 AM. The iPad and the computer, the order now: the gap between cards; the space over NOT NOW; the helper beside NOT NOW; the rows' air and the hair line's air to the least (4 pt, 5.5 px); the picture; the cut-outs. On two or more whole cards the picture starts at what one card alone shows (136, 192: PROPOSAL; P2C-49 (c) named 88, 104), and the card grows wider only once the air is closed, before the picture gives way (PROPOSAL).
+Two whole, the cell's width and the picture over the legal pairs of the 10 tallest changes (before: width, the cell's least picture): iPad 100% 473, 112 to 136 (473, 88); computer 100% 643, 192 on all (643, 104); iPad 125% 479, 80 to 96 (479, 60); computer 125% 723.5, 148 to 181 (703.5, 104); computer 150% 864.5, 82 to 131.5 (844.5, 67). iPad 150%: one open, as before.
+One alone: iPad 100% 413 wide, the painted width (was 469), picture 88 to 136, 136 on 29 of the 54 and 124 on 18 (was 92 to 136); computer 100% 612, picture 192 on 53 and 164.5 on 1 (was 142.5 to 192).
+P2C-115 (c), counted again 9:23 AM MT, Tue Dec 1, 2026 (MEASURED 9:19 to 9:21 AM MT with the module on disk; the cells below are of this count): 0 MISS in 12 cells. Ten cells are the same, line for line, as in the count of 8:21 to 8:25 AM. The two that changed, one card alone: iPad 100% 469 wide (was 413), picture 112 to 136, 136 on 37 of the 54, 132 on 1, 124 on 15, 112 on 1 (was 88 to 136, 136 on 29); computer 100% 643 wide (was 612), picture 192 on all 54 (was 192 on 53, 164.5 on 1). One alone now takes the order of a card of two on the iPad and the computer: the air closes, the card widens, no wider than a card of two (473, 643 at 100%), then the picture gives way. On two or more whole cards the ceiling of 136 and 192 is STATED (P2C-115 (a)), and the width rule stands (P2C-115 (b)); neither is a PROPOSAL now.
+
+## upright_phone 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest unbroken_charge(bb) 368, least 201
+     54 x under/2 wide card, 361 wide: picture 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 249.5, unbroken_charge(bb) 245.5, stormward_snares(bb) 245.5, frostfire_maelstrom(bb) 245.5, the_wild_hunt(bb) 245.5, cathedral_of_dawn(bb) 245.5, comet_flail(bb) 245.5, evolved_morning_star_of_ruin+keeps 231, evolved_maw_of_the_pit+keeps 230.5, evolved_thurible_of_judgement+keeps 230
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 wide card, 361 wide: picture 48, cut-outs 24, gap 8, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (5 s)
+## sideways_phone 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 302.5, least 238
+     54 x under/2 tall card, 566 wide: picture 96, cut-outs 48, gap 10, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 196, comet_flail(bb) 195, unbroken_charge(bb) 194.5, stormward_snares(bb) 194.5, cathedral_of_dawn(bb) 194, the_wild_hunt(bb) 193, frostfire_maelstrom(bb) 192.5, evolved_morning_star_of_ruin+keeps 178, evolved_aegis_of_the_last_keep+keeps 177.5, evolved_maw_of_the_pit+keeps 177.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x under/2 compact card, 566 wide: picture 48, cut-outs 24, gap 8, hair line on 45 of 45, rows closed up on 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (2 s)
+## ipad 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 401, least 328
+     54 x beside/1 tall card, 469 wide: picture 112 to 136, cut-outs 48, gap 14, hair line on 54 of 54
+  tallest at the measure plan: stormward_snares(bb) 423.5, cathedral_of_dawn(bb) 423.5, frostfire_maelstrom(bb) 419.5, comet_flail(bb) 376, unbroken_charge(bb) 375.5, the_wild_hunt(bb) 373.5, evolved_morning_star_of_ruin+keeps 347.5, evolved_bow_of_the_long_winter+keeps 347.5, evolved_horn_of_the_long_winter+keeps 347.5, evolved_aegis_of_the_last_keep+keeps 347.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 473 wide: picture 112 to 136, cut-outs 48, gap 8, hair line on 45 of 45   e.g. stormward_snares(bb) + unbroken_charge(bb)
+  (8 s)
+## computer 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 595.5, least 457
+     54 x beside/1 tall card, 643 wide: picture 192, cut-outs 67, gap 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_morning_star_of_ruin+keeps 457, evolved_bow_of_the_long_winter+keeps 456.5, evolved_thurible_of_judgement+keeps 456.5, evolved_sunderlance+keeps 426.5, unbroken_charge(bb) 421.5, stormward_snares(bb) 421.5, frostfire_maelstrom(bb) 421.5, the_wild_hunt(bb) 421.5, cathedral_of_dawn(bb) 421.5, comet_flail(bb) 421.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 643 wide: picture 192, cut-outs 67, gap 11 to 20, hair line on 45 of 45   e.g. evolved_morning_star_of_ruin+keeps + evolved_thurible_of_judgement+keeps
+  (7 s)
+## upright_phone 1.25: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest unbroken_charge(bb) 433, least 231
+     54 x under/2 wide card, 361 wide: picture 124 to 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 338, stormward_snares(bb) 338, frostfire_maelstrom(bb) 338, the_wild_hunt(bb) 338, cathedral_of_dawn(bb) 338, comet_flail(bb) 338, evolved_sunderlance+keeps 299, evolved_morning_star_of_ruin+keeps 275, evolved_bow_of_the_long_winter+keeps 275, evolved_pyre_of_kings+keeps 275
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 12, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (3 s)
+## sideways_phone 1.25: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest comet_flail(bb) 355, least 246.5
+     54 x under/2 tall card, 566 wide: picture 84 to 96, cut-outs 48, gap 10, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 359, stormward_snares(bb) 359, frostfire_maelstrom(bb) 359, the_wild_hunt(bb) 359, cathedral_of_dawn(bb) 359, comet_flail(bb) 359, evolved_bow_of_the_long_winter+keeps 325, evolved_horn_of_the_long_winter+keeps 325, evolved_thurible_of_judgement+keeps 325, evolved_sunderlance+keeps 320
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 10, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (2 s)
+## ipad 1.25: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_bow_of_the_long_winter+keeps 400.5, least 344.5
+     54 x beside/1 tall card, 479 wide: picture 80 to 136, cut-outs 48, gap 8 to 14, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 397, stormward_snares(bb) 397, frostfire_maelstrom(bb) 397, the_wild_hunt(bb) 397, cathedral_of_dawn(bb) 397, comet_flail(bb) 397, evolved_bow_of_the_long_winter+keeps 364, evolved_horn_of_the_long_winter+keeps 364, evolved_thurible_of_judgement+keeps 364, evolved_sunderlance+keeps 346
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 479 wide: picture 80 to 96, cut-outs 48, gap 8, hair line on 45 of 45   e.g. stormward_snares(bb) + unbroken_charge(bb)
+  (26 s)
+## computer 1.25: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_doom_bell+keeps 603, least 481.5
+     54 x beside/1 tall card, 723.5 wide: picture 148 to 192, cut-outs 67, gap 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 492, unbroken_charge(bb) 486, stormward_snares(bb) 486, frostfire_maelstrom(bb) 486, the_wild_hunt(bb) 486, cathedral_of_dawn(bb) 486, comet_flail(bb) 486, evolved_morning_star_of_ruin+keeps 447, evolved_bow_of_the_long_winter+keeps 447, evolved_pyre_of_kings+keeps 447
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 723.5 wide: picture 148 to 181, cut-outs 67, gap 11, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (11 s)
+## upright_phone 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest unbroken_charge(bb) 495.5, least 316.5
+     54 x beside/1 wide card, 361 wide: picture 104 to 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: comet_flail(bb) 441.5, unbroken_charge(bb) 413, stormward_snares(bb) 413, frostfire_maelstrom(bb) 413, the_wild_hunt(bb) 413, cathedral_of_dawn(bb) 413, evolved_sunderlance+keeps 365, evolved_bow_of_the_long_winter+keeps 365, evolved_morning_star_of_ruin+keeps 336.5, evolved_pyre_of_kings+keeps 336.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x beside/1 compact card: picture 48, cut-outs 24, gap 8 to 12, hair line on 72 of 90, rows closed up on 78   e.g. comet_flail(bb) + unbroken_charge(bb)
+  (6 s)
+## sideways_phone 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 357, least 281
+     54 x under/2 tall card, 566 wide: picture 48 to 96, cut-outs 48, gap 8 to 10, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 441.5, frostfire_maelstrom(bb) 441.5, the_wild_hunt(bb) 441.5, comet_flail(bb) 441.5, evolved_bow_of_the_long_winter+keeps 419.5, stormward_snares(bb) 413, cathedral_of_dawn(bb) 413, evolved_horn_of_the_long_winter+keeps 391, evolved_thurible_of_judgement+keeps 391, evolved_sunderlance+keeps 390.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 8, hair line on 90 of 90, rows closed up on 90   e.g. unbroken_charge(bb) + frostfire_maelstrom(bb)
+  (5 s)
+## ipad 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_maw_of_the_pit+keeps 400.5, least 365.5
+     54 x beside/1 tall card, 619.5 wide: picture 48 to 136, cut-outs 32 to 48, gap 8 to 14, hair line on 54 of 54, rows closed up on 18
+  tallest at the measure plan: unbroken_charge(bb) 419, stormward_snares(bb) 419, frostfire_maelstrom(bb) 419, the_wild_hunt(bb) 419, cathedral_of_dawn(bb) 419, comet_flail(bb) 419, evolved_sunderlance+keeps 386.5, evolved_bow_of_the_long_winter+keeps 386.5, evolved_morning_star_of_ruin+keeps 350.5, evolved_hellfire_barrage+keeps 350.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x beside/1 compact card: picture 48, cut-outs 32, gap 14, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (28 s)
+## computer 1.5: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_horn_of_the_long_winter+keeps 603.5, least 514
+     54 x beside/1 tall card, 864.5 wide: picture 82 to 192, cut-outs 67, gap 11 to 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 559, unbroken_charge(bb) 552, stormward_snares(bb) 552, frostfire_maelstrom(bb) 552, the_wild_hunt(bb) 552, cathedral_of_dawn(bb) 552, comet_flail(bb) 552, evolved_bow_of_the_long_winter+keeps 505, evolved_pyre_of_kings+keeps 505, evolved_maw_of_the_pit+keeps 505
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 864.5 wide: picture 82 to 131.5, cut-outs 67, gap 11, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (31 s)
+
+## The fifteenth stamp
+MEASURED 10:31 to 10:33 AM MT, Tue Dec 1, 2026, on the library's fifteenth stamp (Dec 1, 10:08 AM MT, STATED `dk/README.md`), `count24.py all 10`: the 12 cells' lines are the same as the last block of each cell above, line for line; 0 MISS.
+
+## The nineteenth stamp
+MEASURED 3:44 to 3:49 PM MT, Tue Dec 1, 2026, by me, on the library's nineteenth stamp (live since 3:13 PM MT, STATED by Project Planner's mail of 3:14 PM MT), `count24.py all 10`, with the module on disk: 0 MISS in 12 cells. The cards are lower than on the fifteenth stamp (8 pt on the phones, 4 pt on the iPad, on the tallest cards at the measure plan, at the three Text sizes), so more is kept. The computer's three cells are the same, line for line. What changed against the fifteenth stamp's cells, by the lines below: upright phone 100%, two whole: picture 48 to 64, cut-outs 24 to 48, gap 8 to 12 (was 48, 24, 8); sideways phone 100%, two: rows closed up on 35 of 45 (was 45); iPad 100%: one alone, picture 116 to 136 (was 112 to 136); two whole 484 wide, picture 128 to 136, gap 8 to 14 (was 473, 112 to 136, 8); upright phone 125%, one alone: picture 128 on all 54 (was 124 to 128); sideways phone 125%, one alone: picture 92 to 96 (was 84 to 96); iPad 125%: one alone 84 to 136 (was 80 to 136), two whole 84 to 100 (was 80 to 96); upright phone 150%: one alone 112 to 128 (was 104 to 128), one open: hair line on 90 of 90, rows closed up on 18 (was 72 and 78); sideways phone 150%: one alone 56 to 96 (was 48 to 96), one open: gap 10, no rows closed up (was 8, closed up on 90). The cells of this count:
+
+## upright_phone 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest frostfire_maelstrom(bb) 354, least 193
+     54 x under/2 wide card, 361 wide: picture 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 241.5, unbroken_charge(bb) 237.5, stormward_snares(bb) 237.5, frostfire_maelstrom(bb) 237.5, the_wild_hunt(bb) 237.5, cathedral_of_dawn(bb) 237.5, comet_flail(bb) 237.5, evolved_morning_star_of_ruin+keeps 223, evolved_maw_of_the_pit+keeps 222.5, evolved_thurible_of_judgement+keeps 222
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 wide card, 361 wide: picture 48 to 64, cut-outs 24 to 48, gap 8 to 12, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (14 s)
+## sideways_phone 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 294.5, least 230
+     54 x under/2 tall card, 566 wide: picture 96, cut-outs 48, gap 10, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 188, comet_flail(bb) 187, unbroken_charge(bb) 186.5, stormward_snares(bb) 186.5, cathedral_of_dawn(bb) 186, the_wild_hunt(bb) 185, frostfire_maelstrom(bb) 184.5, evolved_morning_star_of_ruin+keeps 170, evolved_aegis_of_the_last_keep+keeps 169.5, evolved_maw_of_the_pit+keeps 169.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x under/2 compact card, 566 wide: picture 48, cut-outs 24, gap 8, hair line on 45 of 45, rows closed up on 35   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (3 s)
+## ipad 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 401, least 324
+     54 x beside/1 tall card, 469 wide: picture 116 to 136, cut-outs 48, gap 14, hair line on 54 of 54
+  tallest at the measure plan: stormward_snares(bb) 419.5, cathedral_of_dawn(bb) 419.5, frostfire_maelstrom(bb) 415.5, comet_flail(bb) 372, unbroken_charge(bb) 371.5, the_wild_hunt(bb) 369.5, evolved_morning_star_of_ruin+keeps 343.5, evolved_bow_of_the_long_winter+keeps 343.5, evolved_horn_of_the_long_winter+keeps 343.5, evolved_aegis_of_the_last_keep+keeps 343.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 484 wide: picture 128 to 136, cut-outs 48, gap 8 to 14, hair line on 45 of 45   e.g. stormward_snares(bb) + unbroken_charge(bb)
+  (13 s)
+## computer 1: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 595.5, least 457
+     54 x beside/1 tall card, 643 wide: picture 192, cut-outs 67, gap 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_morning_star_of_ruin+keeps 457, evolved_bow_of_the_long_winter+keeps 456.5, evolved_thurible_of_judgement+keeps 456.5, evolved_sunderlance+keeps 426.5, unbroken_charge(bb) 421.5, stormward_snares(bb) 421.5, frostfire_maelstrom(bb) 421.5, the_wild_hunt(bb) 421.5, cathedral_of_dawn(bb) 421.5, comet_flail(bb) 421.5
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 643 wide: picture 192, cut-outs 67, gap 11 to 20, hair line on 45 of 45   e.g. evolved_morning_star_of_ruin+keeps + evolved_thurible_of_judgement+keeps
+  (8 s)
+## upright_phone 1.25: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest stormward_snares(bb) 425, least 223
+     54 x under/2 wide card, 361 wide: picture 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 330, stormward_snares(bb) 330, frostfire_maelstrom(bb) 330, the_wild_hunt(bb) 330, cathedral_of_dawn(bb) 330, comet_flail(bb) 330, evolved_sunderlance+keeps 291, evolved_morning_star_of_ruin+keeps 267, evolved_bow_of_the_long_winter+keeps 267, evolved_pyre_of_kings+keeps 267
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 12, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (7 s)
+## sideways_phone 1.25: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest comet_flail(bb) 355, least 238.5
+     54 x under/2 tall card, 566 wide: picture 92 to 96, cut-outs 48, gap 10, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 351, stormward_snares(bb) 351, frostfire_maelstrom(bb) 351, the_wild_hunt(bb) 351, cathedral_of_dawn(bb) 351, comet_flail(bb) 351, evolved_horn_of_the_long_winter+keeps 317, evolved_sunderlance+keeps 312, evolved_morning_star_of_ruin+keeps 288, evolved_bow_of_the_long_winter+keeps 288
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 10, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (3 s)
+## ipad 1.25: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_bow_of_the_long_winter+keeps 400.5, least 340.5
+     54 x beside/1 tall card, 479 wide: picture 84 to 136, cut-outs 48, gap 8 to 14, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 393, stormward_snares(bb) 393, frostfire_maelstrom(bb) 393, the_wild_hunt(bb) 393, cathedral_of_dawn(bb) 393, comet_flail(bb) 393, evolved_bow_of_the_long_winter+keeps 360, evolved_horn_of_the_long_winter+keeps 360, evolved_sunderlance+keeps 342, evolved_morning_star_of_ruin+keeps 312
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 479 wide: picture 84 to 100, cut-outs 48, gap 8, hair line on 45 of 45   e.g. stormward_snares(bb) + unbroken_charge(bb)
+  (59 s)
+## computer 1.25: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_doom_bell+keeps 603, least 481.5
+     54 x beside/1 tall card, 723.5 wide: picture 148 to 192, cut-outs 67, gap 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 492, unbroken_charge(bb) 486, stormward_snares(bb) 486, frostfire_maelstrom(bb) 486, the_wild_hunt(bb) 486, cathedral_of_dawn(bb) 486, comet_flail(bb) 486, evolved_morning_star_of_ruin+keeps 447, evolved_bow_of_the_long_winter+keeps 447, evolved_pyre_of_kings+keeps 447
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 723.5 wide: picture 148 to 181, cut-outs 67, gap 11, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (25 s)
+## upright_phone 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_bow_of_the_long_winter+keeps 494, least 308.5
+     54 x beside/1 wide card, 361 wide: picture 112 to 128, cut-outs 48, gap 12, hair line on 54 of 54
+  tallest at the measure plan: comet_flail(bb) 433.5, unbroken_charge(bb) 405, stormward_snares(bb) 405, frostfire_maelstrom(bb) 405, the_wild_hunt(bb) 405, cathedral_of_dawn(bb) 405, evolved_sunderlance+keeps 357, evolved_bow_of_the_long_winter+keeps 357, evolved_morning_star_of_ruin+keeps 328.5, evolved_pyre_of_kings+keeps 328.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x beside/1 compact card: picture 48, cut-outs 24, gap 8 to 12, hair line on 90 of 90, rows closed up on 18   e.g. comet_flail(bb) + unbroken_charge(bb)
+  (17 s)
+## sideways_phone 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_sunderlance+keeps 357, least 273
+     54 x under/2 tall card, 566 wide: picture 56 to 96, cut-outs 48, gap 10, hair line on 54 of 54
+  tallest at the measure plan: unbroken_charge(bb) 433.5, comet_flail(bb) 433.5, stormward_snares(bb) 405, frostfire_maelstrom(bb) 405, the_wild_hunt(bb) 405, cathedral_of_dawn(bb) 405, evolved_horn_of_the_long_winter+keeps 357.5, evolved_sunderlance+keeps 357, evolved_bow_of_the_long_winter+keeps 357, evolved_morning_star_of_ruin+keeps 328.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x under/2 compact card: picture 48, cut-outs 24, gap 10, hair line on 90 of 90   e.g. unbroken_charge(bb) + comet_flail(bb)
+  (14 s)
+## ipad 1.5: two or more are shown one open
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_maw_of_the_pit+keeps 400.5, least 361.5
+     54 x beside/1 tall card, 619.5 wide: picture 48 to 136, cut-outs 32 to 48, gap 8 to 14, hair line on 54 of 54, rows closed up on 18
+  tallest at the measure plan: unbroken_charge(bb) 415, stormward_snares(bb) 415, frostfire_maelstrom(bb) 415, the_wild_hunt(bb) 415, cathedral_of_dawn(bb) 415, comet_flail(bb) 415, evolved_sunderlance+keeps 382.5, evolved_bow_of_the_long_winter+keeps 382.5, evolved_morning_star_of_ruin+keeps 346.5, evolved_hellfire_barrage+keeps 346.5
+  two: 90 legal pairs of the 10 tallest changes; 90 hold; MISS []
+     90 x beside/1 compact card: picture 48, cut-outs 32, gap 14, hair line on 90 of 90   e.g. unbroken_charge(bb) + stormward_snares(bb)
+  (59 s)
+## computer 1.5: two or more are shown whole
+  one alone: 54 of 54 hold whole; MISS []; tallest evolved_horn_of_the_long_winter+keeps 603.5, least 514
+     54 x beside/1 tall card, 864.5 wide: picture 82 to 192, cut-outs 67, gap 11 to 20, hair line on 54 of 54
+  tallest at the measure plan: evolved_sunderlance+keeps 559, unbroken_charge(bb) 552, stormward_snares(bb) 552, frostfire_maelstrom(bb) 552, the_wild_hunt(bb) 552, cathedral_of_dawn(bb) 552, comet_flail(bb) 552, evolved_bow_of_the_long_winter+keeps 505, evolved_pyre_of_kings+keeps 505, evolved_maw_of_the_pit+keeps 505
+  two: 45 legal pairs of the 10 tallest changes; 45 hold; MISS []
+     45 x beside/1 tall card, 864.5 wide: picture 82 to 131.5, cut-outs 67, gap 11, hair line on 45 of 45   e.g. evolved_sunderlance+keeps + unbroken_charge(bb)
+  (104 s)
