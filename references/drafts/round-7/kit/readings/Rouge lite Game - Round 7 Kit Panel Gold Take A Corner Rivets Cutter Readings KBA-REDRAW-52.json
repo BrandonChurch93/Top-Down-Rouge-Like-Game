@@ -1,0 +1,2005 @@
+{
+  "take": "A",
+  "scope": "ROOT ONLY. MEASURED where indicated. This scratch lay is not the composer lay. The entry stays not judged.",
+  "raw": {
+    "file": "Rouge lite Game - Round 7 Kit Panel Gold Take A Corner Rivets Raw - 1448x1086.png",
+    "bytes": 1890664,
+    "sha256": "f330126b37806058fd00afae0f02a4d55b7d852ba7306771c18ba0f2fd122277",
+    "md5": "9dc959378705cccc7cc236a8ff185a62"
+  },
+  "maker_record": {
+    "file": "PANEL-GOLD Take A.txt",
+    "bytes": 6443,
+    "sha256": "c2dcd8f33c42a1a69c1feeeac709e09dac1cb739104e7425634e031edc9d87c0",
+    "md5": "f595364e6bccfe123b15571ca618fc36"
+  },
+  "frozen_checks": {
+    "blank": {
+      "frozen": [
+        {
+          "name": "6 Reading: OCR",
+          "number": 0,
+          "unit": "confirmed hits",
+          "limit": 0,
+          "result": "passed"
+        }
+      ],
+      "eye_nonblind": "No recognizable unintended lettering, pictogram or scene in the inspected plate. Gold rivets are intended."
+    },
+    "key": {
+      "frozen": [
+        {
+          "name": "1 Background (a) one colour: corner medians spread",
+          "number": 2.0,
+          "unit": "RGB levels",
+          "limit": 4.0,
+          "result": "passed"
+        },
+        {
+          "name": "1 Background (a) one colour: 16px frame p99 spread",
+          "number": 9.0,
+          "unit": "RGB levels",
+          "limit": 12.0,
+          "result": "passed"
+        },
+        {
+          "name": "1 Background (b) key asked for: measured key in asked hue band",
+          "number": "rgb(251, 3, 250) (dist from literal 5.0 RGB, reading only)",
+          "unit": "",
+          "limit": "asked (255, 0, 255) hue band",
+          "result": "passed"
+        },
+        {
+          "name": "3 Fringe: visible pixels in key hue",
+          "number": 0,
+          "unit": "pixels",
+          "limit": 0,
+          "result": "passed"
+        },
+        {
+          "name": "3 Fringe: dark visible key at contour",
+          "number": 0,
+          "unit": "pixels",
+          "limit": 0,
+          "result": "passed"
+        }
+      ],
+      "T2_beyond_2px": {
+        "reading": {
+          "component_count": 0,
+          "patches_xywh_area": [],
+          "largest_connected_px": 0
+        },
+        "result": "passed"
+      },
+      "ground_beyond_6px": {
+        "median_rgb": [
+          251.0,
+          3.0,
+          250.0
+        ],
+        "distance_more_than_px": 6,
+        "max_channel_spread": 34.0,
+        "p99": 3.0,
+        "peak_xy": [
+          0,
+          1085
+        ],
+        "ground_n": 486054,
+        "key_band": 37,
+        "pick184_patches_xywh_area": [],
+        "pick184_largest_patch_px": 0
+      },
+      "margins_48px": {
+        "reading": [
+          64,
+          131,
+          65,
+          137
+        ],
+        "result": "passed"
+      },
+      "exact_asked_magenta_pixels": 0
+    },
+    "alone": {
+      "frozen": [
+        {
+          "name": "2 Cut: connected pieces",
+          "number": 1,
+          "unit": "pieces",
+          "limit": 1,
+          "result": "passed"
+        },
+        {
+          "name": "2 Cut: piece touches canvas",
+          "number": 64,
+          "unit": "px",
+          "limit": ">0",
+          "result": "passed"
+        }
+      ]
+    },
+    "straight": {
+      "result": "passed",
+      "tilt_deg": {
+        "T": 0.02996926470478946,
+        "B": 0.0,
+        "L": 0.0,
+        "R": 0.0
+      },
+      "center_half_edge_station_spread": {
+        "T": {
+          "range_px": 1,
+          "p05_p95_px": [
+            0.0,
+            1.0
+          ]
+        },
+        "B": {
+          "range_px": 0,
+          "p05_p95_px": [
+            0.0,
+            0.0
+          ]
+        },
+        "L": {
+          "range_px": 0,
+          "p05_p95_px": [
+            0.0,
+            0.0
+          ]
+        },
+        "R": {
+          "range_px": 0,
+          "p05_p95_px": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "basis": "Nonblind straight-on visual read; slope and centre-half line spread are separate readings."
+    },
+    "size": {
+      "frozen": [
+        {
+          "name": "7 Size floor: keyed short side",
+          "number": 818.0,
+          "unit": "px",
+          "limit": 180.0,
+          "result": "passed"
+        }
+      ],
+      "explicit_1029_by_729": {
+        "reading": [
+          1319,
+          818
+        ],
+        "result": "passed",
+        "limit": [
+          1029,
+          729
+        ],
+        "wider_than_tall": true,
+        "ratio": 1.6124694376528117
+      }
+    },
+    "complete_frozen_checks": [
+      {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 2.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            251,
+            3,
+            250
+          ],
+          "corner_medians": [
+            [
+              250,
+              3,
+              251
+            ],
+            [
+              252,
+              5,
+              251
+            ],
+            [
+              251,
+              4,
+              249
+            ],
+            [
+              252,
+              4,
+              249
+            ]
+          ],
+          "corner_pair_max": 2.0,
+          "corner_to_frame_max": 2.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      {
+        "check": "1 Background (a) one colour: 16px frame p99 spread",
+        "value": 9.0,
+        "line": 12.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            251,
+            3,
+            250
+          ],
+          "frame_px": 16,
+          "frame_p99": 9.0,
+          "frame_max": 34.0,
+          "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+        }
+      },
+      {
+        "check": "1 Background (b) key asked for: measured key in asked hue band",
+        "value": "rgb(251, 3, 250) (dist from literal 5.0 RGB, reading only)",
+        "line": "asked (255, 0, 255) hue band",
+        "tolerance": 0,
+        "unit": "",
+        "verdict": "pass",
+        "details": {
+          "asked_rgb": [
+            255,
+            0,
+            255
+          ],
+          "measured_key_rgb": [
+            251,
+            3,
+            250
+          ],
+          "distance_from_literal_rgb": 5.0,
+          "hue_band": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3
+          },
+          "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+        }
+      },
+      {
+        "check": "2 Cut: connected pieces",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "pieces",
+        "verdict": "pass",
+        "details": {
+          "tiny_component_sizes": [],
+          "min_piece_area_px": 9,
+          "measured_key_rgb": [
+            251,
+            3,
+            250
+          ],
+          "mask_band_rgb": 37,
+          "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 37 RGB around measured key (251, 3, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        }
+      },
+      {
+        "check": "2 Cut: piece touches canvas",
+        "value": 64,
+        "line": ">0",
+        "tolerance": 0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": {
+          "asked_clear_px": 48,
+          "minimum_bbox_gap_px": null
+        }
+      },
+      {
+        "check": "3 Fringe: visible pixels in key hue",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "pixels",
+        "verdict": "pass",
+        "details": {
+          "radius_deg": 18,
+          "min_saturation": 0.55,
+          "min_value": 0.3,
+          "solved": 3404,
+          "ambiguous": 242,
+          "alpha_px": 3404,
+          "max_recompose_channel_error": 3.831,
+          "measured_key_rgb": [
+            251,
+            3,
+            250
+          ],
+          "edge_residual_tol": 30.5,
+          "dark_key": {
+            "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+            "dark_before": 21,
+            "dark_opaque_before": 4,
+            "dark_after": 0,
+            "dark_recovered": 21,
+            "dark_core_kept": 0,
+            "median_dark_before_rgb": [
+              74.0,
+              3.5,
+              63.0
+            ],
+            "r4_dark_after": 0
+          },
+          "contour_r5": {
+            "contour_px": 7840,
+            "donor_unavailable": 0,
+            "cut_a": 782,
+            "recoloured_b": 2933,
+            "rule_b_eligible": 2933,
+            "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+            "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+            "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+            "deepest_cut": 1.0,
+            "deepest_recolour": 2.0,
+            "highest_cut_alpha": 255,
+            "largest_cut_projection_residual_RGB": 36.51898827240438,
+            "farthest_used_donor_px": 2.0
+          },
+          "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+        }
+      },
+      {
+        "check": "3 Fringe: dark visible key at contour",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "pixels",
+        "verdict": "pass",
+        "details": {
+          "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+          "dark_before": 21,
+          "dark_opaque_before": 4,
+          "dark_after": 0,
+          "dark_recovered": 21,
+          "dark_core_kept": 0,
+          "median_dark_before_rgb": [
+            74.0,
+            3.5,
+            63.0
+          ],
+          "r4_dark_after": 0
+        }
+      },
+      {
+        "check": "4 Plain run",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "fixed piece"
+      },
+      {
+        "check": "5 Mirror",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "fixed piece"
+      },
+      {
+        "check": "6 Reading: OCR",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "confirmed hits",
+        "verdict": "pass",
+        "details": {
+          "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+          "findings": [
+            {
+              "probe": "gray",
+              "text": "De",
+              "confidence": 33.1,
+              "contrast": 24.849999999999994,
+              "box": [
+                1263,
+                229,
+                14,
+                6
+              ]
+            },
+            {
+              "probe": "gray",
+              "text": "e",
+              "confidence": 71.1,
+              "contrast": 215.0,
+              "box": [
+                52,
+                670,
+                71,
+                35
+              ]
+            },
+            {
+              "probe": "gray",
+              "text": "eo",
+              "confidence": 46.7,
+              "contrast": 218.0,
+              "box": [
+                1192,
+                668,
+                67,
+                37
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "eo",
+              "confidence": 40.2,
+              "contrast": 217.0,
+              "box": [
+                1200,
+                81,
+                68,
+                43
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "eer",
+              "confidence": 31.9,
+              "contrast": 21.0,
+              "box": [
+                51,
+                188,
+                42,
+                16
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "ae,",
+              "confidence": 35.1,
+              "contrast": 25.0,
+              "box": [
+                1215,
+                182,
+                53,
+                29
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "B=",
+              "confidence": 35.8,
+              "contrast": 23.0,
+              "box": [
+                1214,
+                227,
+                63,
+                29
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "i",
+              "confidence": 49.2,
+              "contrast": 33.0,
+              "box": [
+                1168,
+                418,
+                89,
+                15
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "pee",
+              "confidence": 43.2,
+              "contrast": 26.0,
+              "box": [
+                1169,
+                436,
+                94,
+                16
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "ae",
+              "confidence": 39.2,
+              "contrast": 24.0,
+              "box": [
+                79,
+                509,
+                76,
+                27
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "ee",
+              "confidence": 40.6,
+              "contrast": 29.0,
+              "box": [
+                1156,
+                518,
+                82,
+                24
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "hmm",
+              "confidence": 37.5,
+              "contrast": 20.0,
+              "box": [
+                1158,
+                627,
+                73,
+                20
+              ]
+            },
+            {
+              "probe": "block",
+              "text": "7",
+              "confidence": 58.2,
+              "contrast": 100.85,
+              "box": [
+                1237,
+                795,
+                8,
+                8
+              ]
+            }
+          ],
+          "confirmed_recurrences": [],
+          "confirmed_compact": [],
+          "probe_seconds": {
+            "gray": 0.358,
+            "contrast": 0.233,
+            "block": 0.435
+          },
+          "elapsed_s": 1.168,
+          "timeout_per_probe_s": 54,
+          "rev1": {
+            "verdict": "fail",
+            "value": 2,
+            "legacy_label": null,
+            "symmetric_small_end_marks": [],
+            "timeout_each_s": 12
+          },
+          "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+          "box_space": "piece-local"
+        }
+      },
+      {
+        "check": "7 Slices: measured in the extracted piece",
+        "value": {
+          "kind": "fixed"
+        },
+        "line": "actual pixel boundaries, not plan substitutes",
+        "tolerance": 0,
+        "unit": "half-open px",
+        "verdict": "pass",
+        "details": null
+      },
+      {
+        "check": "7 Size floor: keyed short side",
+        "value": 818.0,
+        "line": 180.0,
+        "tolerance": 0.0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": null
+      },
+      {
+        "check": "8 Slice set",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "fixed piece or field, whole crop delivered"
+      },
+      {
+        "check": "9 Way 1",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "no run"
+      },
+      {
+        "check": "10 Way 3",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "no run"
+      },
+      {
+        "check": "11 Phone join",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "no run"
+      },
+      {
+        "check": "12 Selected tab",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "only selected tabs"
+      }
+    ]
+  },
+  "native_matting": {
+    "source_box_half_open": [
+      64,
+      131,
+      1383,
+      949
+    ],
+    "native_png_size": [
+      1319,
+      818
+    ],
+    "no_resample": true,
+    "opaque_interior_pixels_rgb_exact": 1043509,
+    "r5_native_cut_sha256": "dc3d21c629293b93f4d090f393311a6585af198ed0e865bf62ce4875f0745b5c"
+  },
+  "cut": {
+    "file": "Rouge lite Game - Round 7 Kit Panel Gold Take A Corner Rivets Cut - 1319x818.png",
+    "bytes": 1559100,
+    "sha256": "cd5f7849910b4312e38ff158d84afa75413bea69283a41f2a16625e0e283e75d",
+    "md5": "7a3086dab750eb5ba296e13df12011c1"
+  },
+  "scratch_lay": {
+    "file": "Rouge lite Game - Round 7 Kit Panel Gold Take A Corner Rivets Scratch Lay In Nine Parts - 1029x729.png",
+    "bytes": 1156090,
+    "sha256": "e65530e5a4ee4f71c2e5b7bef950f6941009fec839d58dfbeef9f049906f2282",
+    "md5": "72e594514d4e2754133795a22c1ed3c8"
+  },
+  "insets_LTRB": [
+    156,
+    156,
+    156,
+    156
+  ],
+  "cut_readings": {
+    "source_size": [
+      1319,
+      818
+    ],
+    "rim_depth_px": {
+      "T": 44,
+      "B": 44,
+      "L": 40,
+      "R": 40
+    },
+    "corner_read": {
+      "corners": {
+        "TL": {
+          "outer_cut_inward_xy": [
+            91,
+            92
+          ],
+          "rim_turn_inward_xy": [
+            103,
+            103
+          ],
+          "rivets": [
+            {
+              "box": [
+                57,
+                66,
+                136,
+                151
+              ],
+              "corner_square_px": 151,
+              "cannot_fit_any_corner_strictly_under_half_height": false
+            }
+          ],
+          "smallest_square_px_at_reading_resolution": 151,
+          "share_of_height": 0.1845965770171149,
+          "over_maker_target_0_38h": false
+        },
+        "TR": {
+          "outer_cut_inward_xy": [
+            90,
+            92
+          ],
+          "rim_turn_inward_xy": [
+            128,
+            104
+          ],
+          "rivets": [
+            {
+              "box": [
+                1184,
+                66,
+                1264,
+                151
+              ],
+              "corner_square_px": 151,
+              "cannot_fit_any_corner_strictly_under_half_height": false
+            }
+          ],
+          "smallest_square_px_at_reading_resolution": 151,
+          "share_of_height": 0.1845965770171149,
+          "over_maker_target_0_38h": false
+        },
+        "BL": {
+          "outer_cut_inward_xy": [
+            91,
+            92
+          ],
+          "rim_turn_inward_xy": [
+            100,
+            105
+          ],
+          "rivets": [
+            {
+              "box": [
+                56,
+                662,
+                137,
+                751
+              ],
+              "corner_square_px": 156,
+              "cannot_fit_any_corner_strictly_under_half_height": false
+            }
+          ],
+          "smallest_square_px_at_reading_resolution": 156,
+          "share_of_height": 0.19070904645476772,
+          "over_maker_target_0_38h": false
+        },
+        "BR": {
+          "outer_cut_inward_xy": [
+            91,
+            92
+          ],
+          "rim_turn_inward_xy": [
+            101,
+            106
+          ],
+          "rivets": [
+            {
+              "box": [
+                1184,
+                662,
+                1265,
+                751
+              ],
+              "corner_square_px": 156,
+              "cannot_fit_any_corner_strictly_under_half_height": false
+            }
+          ],
+          "smallest_square_px_at_reading_resolution": 156,
+          "share_of_height": 0.19070904645476772,
+          "over_maker_target_0_38h": false
+        }
+      },
+      "shared_square_px": 156,
+      "square_fits_positive_middle": true,
+      "edge_profile": {
+        "T": {
+          "outer": [
+            91,
+            90
+          ],
+          "rim_turn": [
+            103,
+            128
+          ],
+          "reference_depth_px": 44,
+          "inner_ridge_depth": 35,
+          "ridge_depth_tolerance_px": 3,
+          "ridge_strength_floor_L": 5.196197509765625
+        },
+        "B": {
+          "outer": [
+            91,
+            91
+          ],
+          "rim_turn": [
+            100,
+            101
+          ],
+          "reference_depth_px": 44,
+          "inner_ridge_depth": 40,
+          "ridge_depth_tolerance_px": 3,
+          "ridge_strength_floor_L": 5.335174560546875
+        },
+        "L": {
+          "outer": [
+            92,
+            92
+          ],
+          "rim_turn": [
+            103,
+            105
+          ],
+          "reference_depth_px": 40,
+          "inner_ridge_depth": 36,
+          "ridge_depth_tolerance_px": 3,
+          "ridge_strength_floor_L": 5.31060791015625
+        },
+        "R": {
+          "outer": [
+            92,
+            92
+          ],
+          "rim_turn": [
+            104,
+            106
+          ],
+          "reference_depth_px": 40,
+          "inner_ridge_depth": 35,
+          "ridge_depth_tolerance_px": 3,
+          "ridge_strength_floor_L": 5.3541259765625
+        }
+      },
+      "method": "First stable eight stations of the outer alpha shoulder and the straight inner bevel ridge; ridge position not absolute tone. Proved against planted chamfer and side shading. Rivet extents are separately guarded."
+    },
+    "ink_native_wcag": {
+      "opaque_face_points": 861626,
+      "blur": "9\u00d79 Gaussian, face-only weights, no rim/rivets; conversion to WCAG Y after blur",
+      "inks": {
+        "(17, 2, 0)": {
+          "min_contrast_ratio": 3.400258540276237,
+          "at_xy": [
+            94,
+            151
+          ],
+          "blurred_face_rgb": [
+            153.69684533227849,
+            79.83138844936708,
+            0.5278876582278481
+          ],
+          "face_luminance": 0.1255413096393664
+        },
+        "(0, 0, 0)": {
+          "min_contrast_ratio": 3.5108261927873285,
+          "at_xy": [
+            94,
+            151
+          ],
+          "blurred_face_rgb": [
+            153.69684533227849,
+            79.83138844936708,
+            0.5278876582278481
+          ],
+          "face_luminance": 0.1255413096393664
+        }
+      }
+    },
+    "rails": {
+      "T": {
+        "along_piece_half_open": [
+          156,
+          1163
+        ],
+        "rim_depth_half_open": [
+          0,
+          44
+        ],
+        "edge_face_depth_half_open": [
+          44,
+          156
+        ],
+        "rim": {
+          "asked_half_open": [
+            0,
+            1007
+          ],
+          "detected_plain_run_half_open": [
+            533,
+            603
+          ],
+          "structural_interruptions_half_open": [
+            [
+              0,
+              77
+            ],
+            [
+              80,
+              97
+            ],
+            [
+              108,
+              133
+            ],
+            [
+              158,
+              168
+            ],
+            [
+              197,
+              235
+            ],
+            [
+              304,
+              323
+            ],
+            [
+              329,
+              343
+            ],
+            [
+              385,
+              388
+            ],
+            [
+              392,
+              405
+            ],
+            [
+              407,
+              412
+            ],
+            [
+              415,
+              426
+            ],
+            [
+              432,
+              440
+            ],
+            [
+              506,
+              533
+            ],
+            [
+              603,
+              612
+            ],
+            [
+              639,
+              642
+            ],
+            [
+              669,
+              679
+            ],
+            [
+              696,
+              734
+            ],
+            [
+              758,
+              781
+            ],
+            [
+              806,
+              842
+            ],
+            [
+              872,
+              883
+            ],
+            [
+              889,
+              950
+            ],
+            [
+              964,
+              1007
+            ]
+          ],
+          "thirds_max_dE_CIE76": 1.9193464517593384,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": false
+        },
+        "inner_face": {
+          "asked_half_open": [
+            0,
+            1007
+          ],
+          "detected_plain_run_half_open": [
+            42,
+            858
+          ],
+          "structural_interruptions_half_open": [
+            [
+              0,
+              42
+            ],
+            [
+              858,
+              861
+            ],
+            [
+              865,
+              876
+            ],
+            [
+              879,
+              1007
+            ]
+          ],
+          "thirds_max_dE_CIE76": 5.1423468589782715,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": true
+        }
+      },
+      "B": {
+        "along_piece_half_open": [
+          156,
+          1163
+        ],
+        "rim_depth_half_open": [
+          0,
+          44
+        ],
+        "edge_face_depth_half_open": [
+          44,
+          156
+        ],
+        "rim": {
+          "asked_half_open": [
+            0,
+            1007
+          ],
+          "detected_plain_run_half_open": [
+            371,
+            611
+          ],
+          "structural_interruptions_half_open": [
+            [
+              0,
+              27
+            ],
+            [
+              32,
+              36
+            ],
+            [
+              89,
+              128
+            ],
+            [
+              362,
+              371
+            ],
+            [
+              611,
+              623
+            ],
+            [
+              681,
+              686
+            ],
+            [
+              688,
+              691
+            ],
+            [
+              827,
+              832
+            ],
+            [
+              971,
+              989
+            ],
+            [
+              991,
+              1007
+            ]
+          ],
+          "thirds_max_dE_CIE76": 2.756042718887329,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": false
+        },
+        "inner_face": {
+          "asked_half_open": [
+            0,
+            1007
+          ],
+          "detected_plain_run_half_open": [
+            0,
+            905
+          ],
+          "structural_interruptions_half_open": [
+            [
+              905,
+              912
+            ],
+            [
+              940,
+              943
+            ],
+            [
+              945,
+              960
+            ],
+            [
+              977,
+              980
+            ]
+          ],
+          "thirds_max_dE_CIE76": 4.027199745178223,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": true
+        }
+      },
+      "L": {
+        "along_piece_half_open": [
+          156,
+          662
+        ],
+        "rim_depth_half_open": [
+          0,
+          40
+        ],
+        "edge_face_depth_half_open": [
+          40,
+          156
+        ],
+        "rim": {
+          "asked_half_open": [
+            0,
+            506
+          ],
+          "detected_plain_run_half_open": [
+            194,
+            506
+          ],
+          "structural_interruptions_half_open": [
+            [
+              167,
+              194
+            ]
+          ],
+          "thirds_max_dE_CIE76": 0.9908167719841003,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": false
+        },
+        "inner_face": {
+          "asked_half_open": [
+            0,
+            506
+          ],
+          "detected_plain_run_half_open": [
+            0,
+            506
+          ],
+          "structural_interruptions_half_open": [],
+          "thirds_max_dE_CIE76": 5.434363842010498,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": true
+        }
+      },
+      "R": {
+        "along_piece_half_open": [
+          156,
+          662
+        ],
+        "rim_depth_half_open": [
+          0,
+          40
+        ],
+        "edge_face_depth_half_open": [
+          40,
+          156
+        ],
+        "rim": {
+          "asked_half_open": [
+            0,
+            506
+          ],
+          "detected_plain_run_half_open": [
+            9,
+            501
+          ],
+          "structural_interruptions_half_open": [
+            [
+              2,
+              9
+            ],
+            [
+              501,
+              504
+            ]
+          ],
+          "thirds_max_dE_CIE76": 0.6506511569023132,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": false
+        },
+        "inner_face": {
+          "asked_half_open": [
+            0,
+            506
+          ],
+          "detected_plain_run_half_open": [
+            0,
+            506
+          ],
+          "structural_interruptions_half_open": [],
+          "thirds_max_dE_CIE76": 5.701588153839111,
+          "structural_probe": "Horizontal sigma 2, per-station depth p80 >9 dE to middle profile or alpha shape mismatch >2.5%, for 3 consecutive pixels.",
+          "T4_3dE_numeric_screen_over": true
+        }
+      }
+    },
+    "face_light_native": {
+      "median_L_star_9": {
+        "middle": 77.069091796875,
+        "T": 78.50341796875,
+        "B": 70.91064453125,
+        "L": 68.00537109375,
+        "R": 67.67578125,
+        "TL": 69.9951171875,
+        "TR": 70.794677734375,
+        "BL": 64.605712890625,
+        "BR": 62.847900390625
+      },
+      "probe_xy_in_panel": {
+        "middle": [
+          659,
+          408
+        ],
+        "T": [
+          659,
+          162
+        ],
+        "B": [
+          659,
+          655
+        ],
+        "L": [
+          162,
+          408
+        ],
+        "R": [
+          1156,
+          408
+        ],
+        "TL": [
+          162,
+          162
+        ],
+        "TR": [
+          1156,
+          162
+        ],
+        "BL": [
+          162,
+          655
+        ],
+        "BR": [
+          1156,
+          655
+        ]
+      },
+      "probe_patch_px": 13,
+      "source_box": [
+        156,
+        156,
+        1163,
+        662
+      ],
+      "ray_summary": {
+        "T": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            78.12485019907412,
+            78.01255133201593,
+            78.2816419764109,
+            79.27657815169417,
+            78.66717014818173,
+            78.43657579382129,
+            78.64750306731901,
+            78.50950014903783
+          ],
+          "largest_outward_rise_L": 1.7007585116881785,
+          "largest_1_16_radius_change_L": 0.884614444612339,
+          "nonmonotone_over_1_L": true,
+          "rapid_change_over_2_L": false
+        },
+        "B": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            76.48879339491738,
+            76.80167025843112,
+            76.21143760756904,
+            75.11822216921699,
+            75.01375640791215,
+            73.56270105902351,
+            72.1454004825639,
+            70.94709291190695
+          ],
+          "largest_outward_rise_L": 0.3970870451419586,
+          "largest_1_16_radius_change_L": 1.2310355658516698,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": false
+        },
+        "L": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            78.31087087703054,
+            76.86018163553018,
+            77.01791213262075,
+            75.68938039359222,
+            73.04822657200872,
+            72.56716664226992,
+            71.01396195466123,
+            68.55646959456746
+          ],
+          "largest_outward_rise_L": 0.7382399895880667,
+          "largest_1_16_radius_change_L": 1.5915911175796396,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": false
+        },
+        "R": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            77.20873822540437,
+            76.58161327331317,
+            75.1880223024749,
+            74.86814902927784,
+            74.26606961500674,
+            72.15087039339171,
+            70.72136752518382,
+            68.1503101129331
+          ],
+          "largest_outward_rise_L": 0.24411148058304377,
+          "largest_1_16_radius_change_L": 1.4298088514384943,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": false
+        },
+        "TL": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            78.26094012975551,
+            77.86066299480976,
+            77.54438037319824,
+            77.58099247795005,
+            77.31401003609096,
+            76.06973187629326,
+            74.90014390823085,
+            71.25986326005845
+          ],
+          "largest_outward_rise_L": 0.9848231046298395,
+          "largest_1_16_radius_change_L": 2.903569123688655,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": true
+        },
+        "TR": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            77.62938598790284,
+            77.81945474899834,
+            77.03517600265667,
+            77.40426896360648,
+            75.74210895930565,
+            74.7238786300725,
+            73.81125858281014,
+            71.32972035139848
+          ],
+          "largest_outward_rise_L": 0.5687379734320217,
+          "largest_1_16_radius_change_L": 1.9415234659643943,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": false
+        },
+        "BL": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            77.73309694083719,
+            76.31385820943706,
+            76.4047184846534,
+            73.6815810426108,
+            72.52187131459934,
+            70.52636913071149,
+            67.48398029347109,
+            64.92050527508552
+          ],
+          "largest_outward_rise_L": 0.5237619719983542,
+          "largest_1_16_radius_change_L": 1.9619312336035932,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": false
+        },
+        "BR": {
+          "L_center_to_edge": [
+            77.57581964000599,
+            76.48711517173994,
+            75.93340627403309,
+            74.39331886148204,
+            73.28012736835088,
+            71.32039432764276,
+            68.87039989787051,
+            65.95686427242458,
+            63.872396846213334
+          ],
+          "largest_outward_rise_L": 0.2733904642097542,
+          "largest_1_16_radius_change_L": 2.118155713711147,
+          "nonmonotone_over_1_L": false,
+          "rapid_change_over_2_L": true
+        }
+      },
+      "centre_lighter_than_all_eight": false,
+      "min_midpoint_drop_L": -1.434326171875,
+      "outbound_reversal_rays": [
+        "T"
+      ],
+      "rapid_change_rays": [
+        "TL",
+        "BR"
+      ],
+      "distributed_reversal_ring_screen": false,
+      "local_reversal_blotch_screen": true,
+      "off_ray_quadratic_residual_screen": {
+        "mesh_size": [
+          96,
+          96
+        ],
+        "abs_residual_threshold_L": 3.0,
+        "minimum_area_mesh_cells": 16,
+        "excluded_outer_mesh_px": 4,
+        "components": []
+      },
+      "scope": "Numeric screens for review, not a verdict or proof of absence."
+    },
+    "grain_native": {
+      "source_box": [
+        156,
+        156,
+        1163,
+        662
+      ],
+      "slow_Gaussian_sigma_px": 17.71,
+      "threshold_abs_residual_L_star": 5.0736559799356575,
+      "residual_p95_abs_L_star": 3.6350024984250284,
+      "component_count": 1614,
+      "largest_mark": {
+        "xyxy": [
+          181,
+          183,
+          199,
+          190
+        ],
+        "width_px": 18,
+        "height_px": 7,
+        "longest_extent_px": 18,
+        "area_px": 27,
+        "sign": 1
+      },
+      "method": "8-connected same-sign residual; size in pixels above the stated threshold, not all grain."
+    },
+    "scratch_nine_part_lays": {
+      "1029x729": {
+        "size": [
+          1029,
+          729
+        ],
+        "parts": {
+          "TL": {
+            "source_box": [
+              0,
+              0,
+              156,
+              156
+            ],
+            "laid_box": [
+              0,
+              0,
+              122,
+              122
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0,
+            "over_1_25": false
+          },
+          "T": {
+            "source_box": [
+              156,
+              0,
+              1163,
+              156
+            ],
+            "laid_box": [
+              122,
+              0,
+              907,
+              122
+            ],
+            "stretch_x": 0.7795431976166832,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0032173771027275,
+            "over_1_25": false
+          },
+          "TR": {
+            "source_box": [
+              1163,
+              0,
+              1319,
+              156
+            ],
+            "laid_box": [
+              907,
+              0,
+              1029,
+              122
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0,
+            "over_1_25": false
+          },
+          "L": {
+            "source_box": [
+              0,
+              156,
+              156,
+              662
+            ],
+            "laid_box": [
+              0,
+              122,
+              122,
+              607
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.958498023715415,
+            "anisotropy": 1.225620423767252,
+            "over_1_25": false
+          },
+          "face": {
+            "source_box": [
+              156,
+              156,
+              1163,
+              662
+            ],
+            "laid_box": [
+              122,
+              122,
+              907,
+              607
+            ],
+            "stretch_x": 0.7795431976166832,
+            "stretch_y": 0.958498023715415,
+            "anisotropy": 1.2295637068553158,
+            "over_1_25": false
+          },
+          "R": {
+            "source_box": [
+              1163,
+              156,
+              1319,
+              662
+            ],
+            "laid_box": [
+              907,
+              122,
+              1029,
+              607
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.958498023715415,
+            "anisotropy": 1.225620423767252,
+            "over_1_25": false
+          },
+          "BL": {
+            "source_box": [
+              0,
+              662,
+              156,
+              818
+            ],
+            "laid_box": [
+              0,
+              607,
+              122,
+              729
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0,
+            "over_1_25": false
+          },
+          "B": {
+            "source_box": [
+              156,
+              662,
+              1163,
+              818
+            ],
+            "laid_box": [
+              122,
+              607,
+              907,
+              729
+            ],
+            "stretch_x": 0.7795431976166832,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0032173771027275,
+            "over_1_25": false
+          },
+          "BR": {
+            "source_box": [
+              1163,
+              662,
+              1319,
+              818
+            ],
+            "laid_box": [
+              907,
+              607,
+              1029,
+              729
+            ],
+            "stretch_x": 0.782051282051282,
+            "stretch_y": 0.782051282051282,
+            "anisotropy": 1.0,
+            "over_1_25": false
+          }
+        },
+        "anisotropic_over_1_25": [],
+        "face_light": {
+          "median_L_star_9": {
+            "middle": 77.197265625,
+            "T": 78.741455078125,
+            "B": 70.78857421875,
+            "L": 67.901611328125,
+            "R": 67.779541015625,
+            "TL": 70.6787109375,
+            "TR": 70.672607421875,
+            "BL": 64.642333984375,
+            "BR": 62.75634765625
+          },
+          "probe_xy_in_panel": {
+            "middle": [
+              514,
+              364
+            ],
+            "T": [
+              514,
+              128
+            ],
+            "B": [
+              514,
+              600
+            ],
+            "L": [
+              128,
+              364
+            ],
+            "R": [
+              900,
+              364
+            ],
+            "TL": [
+              128,
+              128
+            ],
+            "TR": [
+              900,
+              128
+            ],
+            "BL": [
+              128,
+              600
+            ],
+            "BR": [
+              900,
+              600
+            ]
+          },
+          "probe_patch_px": 13,
+          "source_box": [
+            122,
+            122,
+            907,
+            607
+          ],
+          "ray_summary": {
+            "T": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                78.14810805438728,
+                78.0533173771476,
+                78.31659981188295,
+                79.25595361800598,
+                78.68182475117858,
+                78.46386472891952,
+                78.66618418698935,
+                78.54369217531756
+              ],
+              "largest_outward_rise_L": 1.6494639713769175,
+              "largest_1_16_radius_change_L": 0.807217718471037,
+              "nonmonotone_over_1_L": true,
+              "rapid_change_over_2_L": false
+            },
+            "B": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                76.53714732141216,
+                76.84086318377776,
+                76.16564447967662,
+                75.11374854069294,
+                74.99092602371567,
+                73.55099428481388,
+                72.20874725263621,
+                70.90475299819846
+              ],
+              "largest_outward_rise_L": 0.3385432129474566,
+              "largest_1_16_radius_change_L": 1.1637049713458367,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": false
+            },
+            "L": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                78.28968375084625,
+                76.88400329077167,
+                76.93673538408815,
+                75.68029652205243,
+                73.16359611640254,
+                72.61445887319456,
+                71.0492387704214,
+                68.63882191747211
+              ],
+              "largest_outward_rise_L": 0.6773631484533098,
+              "largest_1_16_radius_change_L": 1.5489265072251754,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": false
+            },
+            "R": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                77.23792058453165,
+                76.53683243565467,
+                75.17693665018135,
+                74.85895479672457,
+                74.25689986736626,
+                72.18868214550415,
+                70.73589246749268,
+                68.27187125246651
+              ],
+              "largest_outward_rise_L": 0.1528796538957522,
+              "largest_1_16_radius_change_L": 1.340589148696381,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": false
+            },
+            "TL": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                78.27385175729808,
+                77.86013579068475,
+                77.53121539859092,
+                77.54660934739482,
+                77.25484453061685,
+                76.11426409906426,
+                74.96692743748216,
+                71.54334305904413
+              ],
+              "largest_outward_rise_L": 0.8735329764821529,
+              "largest_1_16_radius_change_L": 2.6928818332343383,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": true
+            },
+            "TR": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                77.65867578252605,
+                77.81394051148243,
+                77.04928175908043,
+                77.38794905865062,
+                75.78463514934458,
+                74.74446715663287,
+                73.82831589076469,
+                71.52619722372357
+              ],
+              "largest_outward_rise_L": 0.511251642537772,
+              "largest_1_16_radius_change_L": 1.767856601802194,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": false
+            },
+            "BL": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                77.69154797934448,
+                76.33963477255483,
+                76.36620371653422,
+                73.68878823047274,
+                72.5224294443893,
+                70.57306192713077,
+                67.5521779760594,
+                65.00197743088623
+              ],
+              "largest_outward_rise_L": 0.38660169785164555,
+              "largest_1_16_radius_change_L": 1.9682242280590145,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": false
+            },
+            "BR": {
+              "L_center_to_edge": [
+                77.61232060239294,
+                76.50519331390127,
+                75.92329119181085,
+                74.3988830970087,
+                73.28830711194462,
+                71.37298098343878,
+                68.9609047153235,
+                65.94381252832302,
+                64.04561824678024
+              ],
+              "largest_outward_rise_L": 0.15703252203657314,
+              "largest_1_16_radius_change_L": 2.064464803617028,
+              "nonmonotone_over_1_L": false,
+              "rapid_change_over_2_L": true
+            }
+          },
+          "centre_lighter_than_all_eight": false,
+          "min_midpoint_drop_L": -1.544189453125,
+          "outbound_reversal_rays": [
+            "T"
+          ],
+          "rapid_change_rays": [
+            "TL",
+            "BR"
+          ],
+          "distributed_reversal_ring_screen": false,
+          "local_reversal_blotch_screen": true,
+          "off_ray_quadratic_residual_screen": {
+            "mesh_size": [
+              96,
+              96
+            ],
+            "abs_residual_threshold_L": 3.0,
+            "minimum_area_mesh_cells": 16,
+            "excluded_outer_mesh_px": 4,
+            "components": []
+          },
+          "scope": "Numeric screens for review, not a verdict or proof of absence."
+        },
+        "grain": {
+          "source_box": [
+            122,
+            122,
+            907,
+            607
+          ],
+          "slow_Gaussian_sigma_px": 16.975,
+          "threshold_abs_residual_L_star": 5.067290175254258,
+          "residual_p95_abs_L_star": 3.643788493728007,
+          "component_count": 1318,
+          "largest_mark": {
+            "xyxy": [
+              847,
+              557,
+              861,
+              563
+            ],
+            "width_px": 14,
+            "height_px": 6,
+            "longest_extent_px": 14,
+            "area_px": 22,
+            "sign": 1
+          },
+          "method": "8-connected same-sign residual; size in pixels above the stated threshold, not all grain."
+        },
+        "ink_wcag": {
+          "opaque_face_points": 606805,
+          "blur": "9\u00d79 Gaussian, face-only weights, no rim/rivets; conversion to WCAG Y after blur",
+          "inks": {
+            "(17, 2, 0)": {
+              "min_contrast_ratio": 4.444481518929588,
+              "at_xy": [
+                73,
+                119
+              ],
+              "blurred_face_rgb": [
+                176.82567903037383,
+                97.36083528037383,
+                0.9782418224299065
+              ],
+              "face_luminance": 0.1794502306984803
+            },
+            "(0, 0, 0)": {
+              "min_contrast_ratio": 4.589004613969606,
+              "at_xy": [
+                73,
+                119
+              ],
+              "blurred_face_rgb": [
+                176.82567903037383,
+                97.36083528037383,
+                0.9782418224299065
+              ],
+              "face_luminance": 0.1794502306984803
+            }
+          }
+        },
+        "layout_scope": "Scratch nine-part Lanczos, uniform intact corners. Not the composer lay, not a bin reading."
+      }
+    }
+  },
+  "nonblind_visual": "Blank and straight; four corner domes are whole. Hammered scallops are visible, and the face is not clearly brightest at the centre.",
+  "edge_threshold_basis": "Unchanged frozen cutter tolerance; exact #FF00FF count, T2 near exterior and T2 ground are separate.",
+  "geometry_basis": "Native-raster rim profile and explicitly guarded nonblind rivet boxes. Four squares are operational complete-bound readings, not subpixel edge claims.",
+  "inner_bevel_turn_proof": {
+    "T": {
+      "outer": [
+        24,
+        24
+      ],
+      "rim_turn": [
+        29,
+        29
+      ],
+      "reference_depth_px": 7,
+      "inner_ridge_depth": 6,
+      "ridge_depth_tolerance_px": 2,
+      "ridge_strength_floor_L": 4.24932861328125
+    },
+    "B": {
+      "outer": [
+        24,
+        24
+      ],
+      "rim_turn": [
+        29,
+        29
+      ],
+      "reference_depth_px": 7,
+      "inner_ridge_depth": 6,
+      "ridge_depth_tolerance_px": 2,
+      "ridge_strength_floor_L": 4.24932861328125
+    },
+    "L": {
+      "outer": [
+        24,
+        24
+      ],
+      "rim_turn": [
+        29,
+        29
+      ],
+      "reference_depth_px": 7,
+      "inner_ridge_depth": 6,
+      "ridge_depth_tolerance_px": 2,
+      "ridge_strength_floor_L": 4.24932861328125
+    },
+    "R": {
+      "outer": [
+        24,
+        24
+      ],
+      "rim_turn": [
+        29,
+        29
+      ],
+      "reference_depth_px": 7,
+      "inner_ridge_depth": 6,
+      "ridge_depth_tolerance_px": 2,
+      "ridge_strength_floor_L": 4.24932861328125
+    }
+  }
+}

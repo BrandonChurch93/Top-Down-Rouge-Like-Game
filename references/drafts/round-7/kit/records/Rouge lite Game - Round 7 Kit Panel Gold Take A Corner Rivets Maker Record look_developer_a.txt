@@ -1,0 +1,47 @@
+PANEL-GOLD Take A, corner rivets. look_developer_a, LDA-REDRAW-26. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit Panel Gold Take A Corner Rivets Raw - 1448x1086.png
+  sha256 f330126b37806058fd00afae0f02a4d55b7d852ba7306771c18ba0f2fd122277, 1,890,664 B, 1448x1086. The generator wrote it as PANEL-GOLD_TakeA_raw.png; it was renamed by mv only, and the sha256 is the same (MEASURED before and after). Under 3,400,000 B, so it is sent as returned.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which; no model named), background "opaque", aspect_ratio "4:3".
+Size asked: 3:2 (1536x1024) is not offered by the tool (1:1, 3:4, 4:3, 9:16, 16:9). Nearest shape asked, my pick 300: 4:3 (|ln| 0.118 from 3:2, against 0.170 for 16:9). The plate was asked at about 1300x920.
+Returned (MEASURED): 1448x1086.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 20:29:41 MST 2026; after, Tue Dec  1 20:30:21 MST 2026.
+Key: magenta #FF00FF.
+Handed in (MEASURED sha256):
+  image 1: image1_UI32-3_plate.png a0fbfc6eedd07a8a7cfcd4fb7167e3702cd34afa077e9e75931d5dc5e3b99a9d. Controls: the look only: the gold, the bevelled rim, the domed rivets, the light on the face (its picture, words and divider left out).
+  image 2: image2_UI68-3_card.webp 0894f31a072af02033159ac22462d0b2aabf7b36de429098a7a3c0a239f5f887. Controls: only where the rivets sit: one in each corner (its picture, words, icons and stars left out).
+Not handed in: UI32-3_m3_t1.webp and panel.gold.panel.png (eye only). No Lanczos enlargement was handed in (my pick: image 1 is already 746 px wide).
+
+Words sent, exactly (2,228 characters):
+-----
+Image 1 is a cut from a painted game screen: a gold plate that holds a picture and words. Image 1 controls the LOOK only: this gold, this bevelled rim, these large domed rivets, this light on the face. Image 2 is the same plate in a taller shape; image 2 controls only WHERE THE RIVETS SIT: one rivet in each of the four corners. The picture, the words, the divider line, the icons, the stars and the grass in both images are not part of the plate: leave them all out.
+
+Paint the plate again, alone and blank, as a clean game interface panel.
+
+Layout: a 4:3 picture with the plate centred, about 1300 px wide and 920 px high (wider than tall), with at least 60 px of bare background to every edge. Flat front view, straight and level, no tilt, no curve, no perspective. The left half mirrors the right half and the top mirrors the bottom.
+
+The plate: an eight-sided plate, its four corners cut off at 45 degrees as in image 1. The rim is bevelled in three steps as in image 1: a bright outer edge, a dark line, a lit inner edge. Along each of the four sides, between the corners, the rim is one plain run, the same from end to end, with no rivet, notch, ornament, bright spot or change of shade.
+
+Rivets: exactly four. ONE large domed gold rivet in each corner, on the face just inside the rim, as large and as domed as in image 1, each with its ring and its shade, sitting close into its corner. No other rivets.
+
+The face: hammered gold with fine, even grain; no large dents, no rows of scallops, no cracks, scratches or stains. Lit from its middle and falling softly and evenly darker toward the rim on all four sides, with no ring, hot spot, blotch or band. The whole face stays light gold, light enough for dark ink to read at every point.
+
+Blank: nothing on the face: no picture, no picture well, no inner frame, no divider line, no word, no letter, no number, no icon, no slot, no diamond, no emblem. Gold, brown and dark bronze only; no red, crimson, pink or purple anywhere.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the plate, with nothing on it. The plate's outer edge is crisp against the magenta: no glow, no halo, no rays, no shadow, no floor, no gradient, no texture outside the plate.
+-----
+
+Readings (tools/read_panel.py; readings_TakeA.json, MEASURED; proof in tools/proof/PROOF.txt):
+  picture 1448x1086; 1 piece(s) after the key is removed; 0 small islands.
+  plate box x64-1382 y131-948: 1319x818 px, ratio 1.612 (asked about 1.41; floor 1029x729); nearest edge 64 px (floor 48).
+  ground median (251, 3, 250), spread p95 2.83; ground 3-24 px off the plate more than 48 off the median: 0.00% (glow/shadow check).
+  outline against its own mirror (IoU): left-right 0.9999, top-bottom 0.9999.
+  rivets found: 4
+    centre (159,238) r 31, box [127, 206, 190, 269], at 0.131 of h from the top; smallest corner square that holds it: 0.17 of h
+    centre (1288,238) r 31, box [1256, 206, 1319, 269], at 0.131 of h from the top; smallest corner square that holds it: 0.17 of h
+    centre (157,831) r 34, box [123, 796, 192, 865], at 0.856 of h from the top; smallest corner square that holds it: 0.186 of h
+    centre (1287,834) r 38, box [1248, 796, 1325, 873], at 0.86 of h from the top; smallest corner square that holds it: 0.186 of h
+  face L* (blur sigma 4, 21x21 mean; the sides 0.14 h inside the outer edge): middle 77.6, top 78.5, bottom 67.3, left 63.6, right 63.2; lowest 63.2 (root's floor: L* about 55, STATED).
+By eye at 200% (seen): the plate is alone and blank, with no picture, well, inner frame, divider, word, letter, number, icon or slot. It is straight and level, with no tilt, curve or perspective. The corners are cut at 45 degrees. There are four domed rivets, one in each corner, each with a dark ring and shade. There is no glow or shadow outside, and the edge is crisp against the magenta. Faults named from root's list: none. Notes, not faults: the hammered cells on the face are larger than 'fine' (about 25-30 px across), and they read as small scallops at 200%. The rim's bevel shows a bright outer edge, a dark line and a lit inner edge, with faint mottled highlights along the top run. The top of the face is not darker than the middle.
+What in these words did not work, and what I changed: Three things did not work. The plate came out 1.61 to 1 against 1.41 asked, and 818 px high, so it is wide but above the 729 floor. The face does not fall darker at the top (78.5 at the top against 77.6 in the middle), only at the bottom and the sides. The grain is coarser than 'fine'. For Take B I add three things: the plate's height in px with the margin above and below; that the dents are smaller than a rivet's ring; and that the top edge of the face darkens like the bottom.
+The readings that count are the cutter's.

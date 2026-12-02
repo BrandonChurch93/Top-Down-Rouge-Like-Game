@@ -1,0 +1,41 @@
+LDA-REDRAW-26 (root to look_developer_a; clock read 8:28:29 PM MT, Tue Dec 1 2026). Project Planner's ask of 8:00 PM MT: the Resume panel, panel.gold, painted again. Two takes are yours (A and B); a third (C) is painted by horse_builder_b in another way. Paint only; the cutter cuts; you do not cut and you do not push.
+Receipt first: answer "LDA-REDRAW-26 received" at priority high.
+
+Whose words. Planner's ask (his proposal, not Brandon's rule), quoted from his Mail 22: "It is the Resume panel, the first thing a returning player presses, and it is the weakest piece on the first screen." The piece in the kit today is "a flat orange face with a thin rim, square corners and four small rivets". The reference (UI32-3, the plate that holds RESUME) "shows what Brandon saw: cut corners, a bevelled rim (bright outer edge, dark line, lit inner edge), a face lit from its middle and darker to the edges, large domed rivets, a soft glow round the plate." What his composer needs: "A frame it can lay in nine parts: each corner whole inside its own block, a plain run on all four sides, and the face as its own middle that may be stretched, so the face's light is a soft fall with fine grain and nothing that smears when stretched." It is laid at "343 by 243 pt on the upright phone (about 1,029 by 729 px), wider than tall on every shape." "Dark ink stands on it (`RESUME`, the land's name, the level, the saved time) and a row of slots; the face stays light enough for dark ink at every point." Everything else below is root's working pick (pick 394), not an approval and not Brandon's rule. Only Brandon approves a look.
+
+Attached (4 files; sha256 MEASURED by root)
+1. Rouge lite Game - Round 5 UI32-3 m3 Take 1 Resume Plate Crop - 746x368.png, 447,738 B, a0fbfc6eedd07a8a7cfcd4fb7167e3702cd34afa077e9e75931d5dc5e3b99a9d. THE LOOK: this gold, this bevelled rim, these domed rivets, this light on the face. Handed to the generator.
+2. Rouge lite Game - Round 6 UI68-3 m1 Take 4 Resume Card Order Crop - 724x499.webp, 120,196 B, 0894f31a072af02033159ac22462d0b2aabf7b36de429098a7a3c0a239f5f887. The same card in its taller shape, with one rivet in each corner. It shows the SHAPE and where corner rivets sit. Handed to the generator for Take A only.
+3. UI32-3_m3_t1.webp, 794x1981, 426,788 B, 9bb708a3b5f254fd2937dc462a1869dfc2fe8ddf94783fd795b316bb6a6c5a43. The whole screen, for your eye only.
+4. panel.gold.panel.png, 549x717, 639,040 B, c3d30b53d5da8cdf4d7b7e584c7ca4acaf5e8d181583d75da3e71eeaa2e35c8a. The piece of today, for your eye only: what the new takes must not be. Never handed to the generator.
+When you hand the generator more than one image, say in the words what each one controls. You may also hand it a crop enlarged by Lanczos and say that the enlargement shows the same thing.
+
+What to paint: two pictures, one plate in each, one call each. The plate alone and blank.
+- Take A, corner rivets: ONE large domed rivet in each of the four corners, on the face just inside the rim (where image 2 has them), as large and as domed as image 1 shows them. Each corner's cut, the rim's turn and the rivet with its ring and shade stay whole inside a corner square whose side is about 0.22 of the plate's height.
+- Take B, side rivets, as the reference has them: TWO large domed rivets at each short side, at about one third and two thirds of the plate's height, on the face just inside the rim (as image 1). Each rivet stays whole inside a corner square whose side is at most 0.38 of the plate's height, so that between the two rivets of a side the rim and the face are plain for at least 0.20 of the height.
+Nothing else differs between the two.
+
+What both must be
+- The picture: 3:2, 1536 x 1024 where the generator gives it. The plate centred, about 1,300 x 920 px (1.41 to 1, wider than tall), never under 1,029 x 729 px, at least 48 px of bare ground to every edge. Flat front view, straight and level, no tilt, curve or perspective. The left half mirrors the right half and the top mirrors the bottom, in outline, rim and rivets.
+- The ground: one flat solid magenta #FF00FF everywhere outside the plate; background "opaque". The plate's outer edge is crisp against it. NO glow, halo, rays, shadow or floor outside the plate: the soft glow of the reference is not painted (the composer may lay it by code).
+- The corners: cut at 45 degrees, as the reference.
+- The rim: bevelled in three steps as the reference: a bright outer edge, a dark line, a lit inner edge. Between the corner squares each of the four sides is a PLAIN RUN: the same rim from end to end, with no rivet, notch, nick, crack, ornament, bright spot or change of shade along it.
+- The face: hammered gold with FINE, even grain; no large dents, no rows of scallops, no cracks, scratches or stains, because the face is stretched when it is laid and a large mark would smear. Lit from its middle and falling softly and evenly darker toward the rim on all four sides: no ring, no hot spot, no blotch, no band. Light enough for dark ink everywhere: no part of the face darker than the reference's face at its sides (MEASURED by root on image 1 after a small blur: L* about 55).
+- Blank: no picture, picture well, frame inside the face, divider line, word, letter, number, icon, slot, diamond, heraldry, or scratch that reads as writing. No red heart vial (G21). No red, crimson, pink or purple anywhere in the plate.
+
+The words are yours: start from these needs, change them where a take shows it is needed, and write down exactly what you sent and what it did.
+
+Tries and faults
+- One call for each take. A call that fails or returns no picture is run again and is not a take. A second call for a take only for a fault you can name from this list: the plate is not alone or not blank; the ground is not one flat magenta, or a glow or shadow lies outside the plate; the plate is cut by the picture's edge, has under 48 px of ground to an edge, is under 1,029 x 729 px or is taller than wide; tilt, curve or perspective; a rivet or other mark in a plain run; a rivet missing or one too many; red, pink or purple in the plate. Two tries the same way at most. No retake for taste. Keep every take and hand in every take, with its fault named.
+- No ElevenLabs calls.
+
+Readings for each take (MEASURED by code, so that the hand-in does not wait): the picture's size; pieces found after the key is removed; the plate's box, width, height and ratio; the nearest edge; the ground's median colour and spread; the outline against its own mirror, left to right and top to bottom; each rivet's box and the smallest corner square that holds it, as a share of the plate's height; the face's L* at its middle and at the middle of each side. By eye at 200%: blank, alone, straight, no glow outside. The readings that count are the cutter's.
+
+Hand in (by message to /root, priority high, files attached; each under 3,400,000 B). One mail for each take, the minute the take exists; do not hold Take A for Take B.
+- The raw exactly as the generator returned it, named "Rouge lite Game - Round 7 Kit Panel Gold Take A Corner Rivets Raw - <W>x<H>.png" or "Rouge lite Game - Round 7 Kit Panel Gold Take B Side Rivets Raw - <W>x<H>.png" (a second try: "Take A2 ..."). If a raw is over 3,400,000 B, send a lossless copy that fits, say so, and give the sha256 of both.
+- One record for each take ("PANEL-GOLD Take A.txt"): the words sent exactly, the images handed in with sha256, the generator and its settings, the size asked and returned, calls and failed calls, the clock before and after (TZ=America/Boise date), the raw's sha256 and bytes, the readings, and one line on what in these words did not work and what you changed.
+- With the last take, one small view (JPEG, under 1,000,000 B): each take beside image 1, for the eye only.
+- Label what you say MEASURED, STATED or UNKNOWN. Times in Mountain Time, read from the clock.
+Due: Take A by 8:42 PM MT and Take B by 8:52 PM MT, Tue Dec 1. One mail to root at priority high for each.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, with four attachments (kit/redraw/sent/attach_lda26/); clock after the send 8:29:00 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_a","delivered":true}; 7993 characters]
