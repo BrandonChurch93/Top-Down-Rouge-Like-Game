@@ -1,0 +1,21 @@
+point	status	basis	location	check	evidence
+M15	mended	MEASURED	Report MD 13,285	Counts filled entry STAND-IN cells, not named stand-ins	25 = 24 not landed + 3.32; sentence break missing before MEASURED at MD 13
+M21	mended	MEASURED	Report MD 416	Points to list above	List precedes reference
+N01	mended wrongly	MEASURED	Report MD 160; TSV B/RI.26	Keeper t1/t2 fixed, but sibling readings lost or lumped	JR17-007 228 x 228 shows, t1 not landed; JR18-003 clear, 228 x 228, keeper t2 landed L13; omitted clear JR17-014 all_six_ablaze and -025 slayer_of_hosts, 228 x 228, c t1 L12; six a/b card IDs omitted
+N02	mended wrongly	MEASURED	Report MD 94; TSV B/2.8	JR14 filed t6 vs landed JR8 t3 fixed; JR14 plain card misused for way 3	JR14-014 1179 x 216 plain, shows; way 3 shows on JR14-002 2048 x 192, -004 1179 x 216, -009 1920 x 128, -013 2556 x 156; JR8-024 393 x 72 pt (1179 x 216 px) clear
+N03	mended	MEASURED	Report MD 164-166; TSV B/A1.3,A1.4,A1.5	Faults name the bought entry's own Pick 182 JR1b shows	No sibling faults
+N04	mended	MEASURED	Path MD 5	Report name and hash match Draft 20 TSV	fe4afc871e87eb6e5e775a2163548019bb594f35c678ef87318a00f200459704
+N05	mended	MEASURED	Report MD 102; TSV B/3.3	Landed run970 t2 separated from other t2 sizes and later JR11 t3	Later generic missing card detail covered in N07
+N06	mended	MEASURED	Report MD 189; TSV B/T5a	Landed JR13 hybrid t2 corners/t1 rails separated from filed whole t2	JR10 earlier t1 distinguished
+N07	new mismatch	MEASURED	Report MD and TSV Part B generic readings	77 clear readings across 60 changed cells lack available cards/lay or size; five show-card IDs also clipped	Examples: JR18-002 186 x 186; JR17-016/-019 78 x 114; omitted show IDs JR10-039/-061 on 1.12 and JR12-033/-035/-039 on A1.3L/A1.4L/A1.5L
+N08	new mismatch	MEASURED; STATED by root	Report MD 104,124,204,205; TSV B/3.5,3.25,O5,O6	Four JR19 exact landed lays wrongly left unmatched	Picks 339-340; JR19-016 1809 x 159, -007 1875 x 152, -005 1185 x 72, -010 555 x 108; -016 strict not judged; all binding clear
+N09	new mismatch	MEASURED	Path MD and TSV; DRAFT20-FIXES.tsv	44 changed entry reasons unlisted; also Report MD 1,3,7,235 and Path MD 1,3,17,31,43 and TSV header	1.1,1.10,1.11,1.13,1.2,1.3,1.5,1.7,1.8,1.9,2.1,2.10,2.13,2.2,2.3,2.6,2.9,3.14,3.17,3.2,3.21,3.23,3.24,3.27,3.28,3.6,3.7,3.9,A12,A17,A5,A6,A7a,A7b,A7c,A7d,A8,A9,T1,T11,T12,T2,T3,T5b
+N10	new mismatch	MEASURED	Path MD and TSV same 44 IDs as N09	Reasons are clipped to first 160 chars plus prefix (182 total)	A5 ends ): c; A17 ends in; 1.1 ends file + space; 2.3 excludes landed clear evidence after filed shows
+N11	new mismatch	MEASURED; STATED by root	Report MD 1,3,235; Path MD 3; commit draft	Draft 20 credited to PAB-REDRAW-34; retimes earlier M01 mend; PCD36 called mended without qualification	Root assigned Draft 20 in PAB-REDRAW-35; Draft 19 MD 235 already credited M01; N01/N02 still not clean
+N12	new mismatch	MEASURED	DRAFT20-FIXES TSV 74	Manifest says bought A1.1 clear was JR1b	JR3a RESULT-states and Report MD 162 say JR3a for card.frame.cosmetic.1, bought scaled Pick 182; faults cell remains correctly empty
+PINS	checked	MEASURED	Draft 20 hand-in	8/8 byte/SHA-256 pins match	2026-12-01 19:05:55 MST, TZ=America/Boise
+DIFF	checked	MEASURED	Report and Path MD and TSV, K paths TSV	Report 65 readings and 3 faults; Path 53 reasons, 9 K + 44 entry; K paths byte-identical	All 68 Report cells listed; no lost keys or reorder; Path header separate
+COUNTS	checked	MEASURED	Pass 15, parts rev 17, Part A and Path	135 = 0/15/120, 111/24; incl. O9F 136 = 0/15/121, 112/24; rev17 171 = 0/17/154; K 31 = 6/10/15	Path 142 = 126/9/7/0; labels 38 MEASURED, 104 STATED
+STAGE	checked	MEASURED	STAGE-PLAN-R17C	9 row sizes and SHA-256 match; 4,055,966 B; no duplicate or main/L14-L16 collision	Staged ledger copies equal unchanged originals; no stage action taken
+COMMIT	checked with N11 finding	MEASURED	COMMIT-MSG-R17C	Nine records only, base 648b68ff, counts reconcile; one final co-author trailer	False all-mended claim under N11
+PLACEHOLDER	checked	MEASURED	All eight hand-in files	Zero double-at placeholders	No Git, no pictures, no generator, no protected paths

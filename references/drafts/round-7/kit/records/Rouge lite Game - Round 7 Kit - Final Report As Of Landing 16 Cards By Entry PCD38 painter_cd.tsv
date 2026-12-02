@@ -1,0 +1,341 @@
+round	entry	take	piece	card	binding	strict	size_or_exclusions	q1	q2	export	lay
+JR1b	1.13	R1.13_t2	well.art.normal	JR1b-001	clear		64.6 x 62.7 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.13	R1.13_t2	well.art.locked	JR1b-002	clear		64.6 x 62.7 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.4	bought scaled Pick 182	card.frame.cosmetic.4	JR1b-003	shows		361 x 112 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.3	bought scaled Pick 182	card.frame.cosmetic.3	JR1b-004	shows		361 x 140 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.2	R1.2_t3	card.frame.dark	JR1b-005	clear		96 x 96 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.12	R1.12_t3	plate.row.normal	JR1b-006	clear		384 x 69 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.13	R1.13_t2	well.art.normal	JR1b-008	shows		176 x 56 pt	shows	shows	JR1b-RESULT-states.tsv	
+JR1b	A1.2	bought scaled Pick 182	card.frame.cosmetic.2	JR1b-009	clear		361 x 140 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.6	bought scaled Pick 182	card.frame.cosmetic.6	JR1b-011	clear		361 x 140 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.4	bought scaled Pick 182	card.frame.cosmetic.4	JR1b-013	shows		361 x 140 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.9	R1.9_t1	badge.gold	JR1b-015	shows		180 x 30 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.3	R1.3_t3	card.frame.gold	JR1b-016	clear		361 x 96 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.13	R1.13_t2	well.art.locked	JR1b-017	shows		176 x 56 pt	shows	shows	JR1b-RESULT-states.tsv	
+JR1b	A1.3	bought scaled Pick 182	card.frame.cosmetic.3	JR1b-018	shows		361 x 112 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.5	bought scaled Pick 182	card.frame.cosmetic.5	JR1b-019	shows		361 x 140 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.2	R1.2_t3	card.frame.dark	JR1b-020	shows		361 x 140 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.6	bought scaled Pick 182	card.frame.cosmetic.6	JR1b-021	clear		361 x 112 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.9	R1.9_t1	badge.iron	JR1b-022	clear		44 x 20 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.4	R1.4_t2	card.frame.evolved	JR1b-023	shows		254.5 x 344 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.12	R1.12_t3	plate.row.normal	JR1b-025	clear		384 x 62 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.12	R1.12_t4	plate.row.selected	JR1b-026	shows		384 x 69 pt	shows	does not show (one unsure)	JR1b-RESULT-states.tsv	
+JR1b	1.9	R1.9_t1	badge.gold	JR1b-028	clear		44 x 20 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.14	R1.14_t3	slot	JR1b-030	shows		50 x 50 pt	shows	shows	JR1b-RESULT-states.tsv	
+JR1b	1.12	R1.12_t4	plate.row.selected	JR1b-032	shows		384 x 62 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.2	bought scaled Pick 182	card.frame.cosmetic.2	JR1b-037	clear		361 x 112 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.9	R1.9_t1	badge.iron	JR1b-039	shows		180 x 30 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.14	R1.14_t3	slot	JR1b-042	clear		24 x 24 pt	does not show	does not show	JR1b-RESULT-states.tsv	
+JR1b	A1.5	bought scaled Pick 182	card.frame.cosmetic.5	JR1b-043	shows		361 x 112 pt	shows	does not show	JR1b-RESULT-states.tsv	
+JR1b	1.3	R1.3_t3	card.frame.gold	JR1b-045	not judged		361 x 160 pt	not judged	does not show (one unsure)	JR1b-RESULT-states.tsv	
+JR2	2.4	R2.4_t3	button.second2.plate	JR2-002	shows		350 x 74 pt	shows	does not show	JR2-RESULT-states.tsv	
+JR2	2.8	R2.8_t3	header.bar.bar	JR2-003	shows		374 x 72 pt	shows	shows	JR2-RESULT-states.tsv	
+JR2	2.3	R2.3_t3	button.small.gold.normal	JR2-004	shows		170 x 40 pt	shows	shows	JR2-RESULT-states.tsv	
+JR2	2.2	R2.2_t2	button.iron.normal	JR2-005	shows		361 x 52 pt	shows	does not show	JR2-RESULT-states.tsv	
+JR2	2.13	R2.13_t2	section.pill.pill	JR2-007	clear		161 x 24 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.10	R2.10_t2	header.plate.plate	JR2-010	shows		305 x 64 pt	shows	shows	JR2-RESULT-states.tsv	
+JR2	2.2	R2.2_t2	button.iron.normal	JR2-012	clear		120 x 52 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.9	R2.9_t2	plate.wallet.plate	JR2-015	clear		101 x 34 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.1	R2.1_t2	button.gold.normal	JR2-017	clear		120 x 56 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.10	R2.10_t2	header.plate.plate	JR2-019	shows		340 x 80 pt	shows	shows	JR2-RESULT-states.tsv	
+JR2	2.4	R2.4_t4	button.second2.plate	JR2-021	shows		350 x 74 pt	shows	does not show	JR2-RESULT-states.tsv	
+JR2	2.6	R2.6_t2	button.warn.normal	JR2-022	clear		171 x 50.5 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.3	R2.3_t3	button.small.iron.normal	JR2-023	clear		64 x 40 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.8	R2.8_t3	header.bar.bar	JR2-027	shows		393 x 72 pt	shows	shows	JR2-RESULT-states.tsv	
+JR2	2.5	R2.5_t2	button.dock.plate	JR2-028	shows		124 x 56 pt	does not show	shows	JR2-RESULT-states.tsv	
+JR2	2.1	R2.1_t2	button.gold.normal	JR2-029	clear		361 x 56 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.4	R2.4_t3	button.second2.plate	JR2-030	shows		350 x 72 pt	shows	does not show	JR2-RESULT-states.tsv	
+JR2	2.13	R2.13_t2	section.pill.pill	JR2-031	clear		161 x 23 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.3	R2.3_t3	button.small.gold.normal	JR2-035	clear		64 x 40 pt	does not show	does not show	JR2-RESULT-states.tsv	
+JR2	2.4	R2.4_t4	button.second2.plate	JR2-036	shows		350 x 72 pt	shows	does not show	JR2-RESULT-states.tsv	
+JR2	2.3	R2.3_t3	button.small.iron.normal	JR2-037	shows		170 x 40 pt	shows	shows	JR2-RESULT-states.tsv	
+JR3a	1.11	R1.11_t1	pill.pale	JR3a-001	clear		57 x 18 pt (171 x 54 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A1.1	bought scaled Pick 182	card.frame.cosmetic.1	JR3a-002	clear		361 x 140 pt (1083 x 420 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	2.3	RA2g_t3	button.small.gold	JR3a-004	clear		64 x 40 pt (192 x 120 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.9	RA3d_t1	badge.iron	JR3a-005	clear		44 x 20 pt (132 x 60 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A5	RA5_t1	seal.star	JR3a-006	clear		38.3 x 40 pt (115 x 120 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A1.1	bought scaled Pick 182	card.frame.cosmetic.1	JR3a-007	clear		361 x 112 pt (1083 x 336 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.7	R1.7_t4	tab.unselected	JR3a-010	clear		180 x 64 pt (540 x 192 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A9	RA9_t1	icon.crown	JR3a-014	clear		12 x 7.7 pt (36 x 23 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A8	RA8_t1	strip.parchment	JR3a-018	clear		220 x 31 pt (660 x 93 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A7b	RA7b_t1	plate.lesson.stud	JR3a-019	clear		6 x 6 pt (18 x 18 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.7	R1.7_t4	tab.unselected	JR3a-020	clear		88 x 52 pt (264 x 156 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A9	RA9_t4	icon.crown	JR3a-021	clear		12 x 7.7 pt (36 x 23 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.3	R1.3_t3	card.frame.gold	JR3a-023	shows		361 x 160 pt (1083 x 480 px)	does not show (one unsure)	shows	JR3a-RESULT-states.tsv	
+JR3a	1.8	R1.8_t4	chip.unselected	JR3a-025	clear		56 x 40 pt (168 x 120 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A9	RA9_t2	icon.crown	JR3a-026	clear		12 x 7.7 pt (36 x 23 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.8	R1.8_t4	chip.unselected	JR3a-027	clear		94 x 52 pt (282 x 156 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	2.3	RA2g_t3	button.small.gold	JR3a-029	clear		170 x 40 pt (510 x 120 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	1.9	RA3d_t1	badge.iron	JR3a-034	clear		180 x 30 pt (540 x 90 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3a	A5	RA5_t1	seal.star	JR3a-035	clear		11.7 x 12.3 pt (35 x 37 px)	does not show	does not show	JR3a-RESULT-states.tsv	
+JR3b	1.9	RA3g_t3	badge.gold	JR3b-003	clear		180 x 30 pt (540 x 90 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.9	RA3g_t3	badge.gold	JR3b-004	clear		44 x 20 pt (132 x 60 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	A12	RA12_t3	timer.flourish	JR3b-005	clear		63.3 x 31.3 pt (190 x 94 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.10	R1.10_t2	pill.dark	JR3b-007	clear		61 x 24 pt (183 x 72 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.8	R1.8_t4	chip.selected	JR3b-009	clear		94 x 52 pt (282 x 156 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.8	R1.8_t4	chip.selected	JR3b-012	clear		56 x 40 pt (168 x 120 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.1	R1.1_t3	card.frame.default	JR3b-013	clear		311.3 x 118 pt (934 x 354 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	A12	RA12_t3	timer.flourish	JR3b-017	clear		28.3 x 14 pt (85 x 42 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	2.3	RA2i_t1	button.small.iron	JR3b-020	clear		64 x 40 pt (192 x 120 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.7	R1.7_t4	tab.selected	JR3b-021	clear		88 x 52 pt (264 x 156 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	A6	RA6_t1	pennant.victory	JR3b-022	clear		260 x 65.7 pt (780 x 197 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	A6	RA6_t1	pennant.victory	JR3b-025	clear		235 x 59.3 pt (705 x 178 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.7	R1.7_t4	tab.selected	JR3b-027	clear		180 x 64 pt (540 x 192 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	A7d	RA7d_t1	plate.notice.stud	JR3b-028	clear		3 x 3 pt (9 x 9 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.10	R1.10_t2	pill.dark	JR3b-029	clear		120 x 28 pt (360 x 84 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.1	R1.1_t3	card.frame.default	JR3b-030	shows		311.3 x 126 pt (934 x 378 px)	shows	does not show	JR3b-RESULT-states.tsv	
+JR3b	2.3	RA2i_t1	button.small.iron	JR3b-032	clear		170 x 40 pt (510 x 120 px)	does not show	does not show	JR3b-RESULT-states.tsv	
+JR3b	1.14	R1.14_t3	slot	JR3b-034	clear		50 x 50 pt (150 x 150 px)	does not show	does not show	JR3b-RESULT-states.tsv	Job 1 whole-rail unmirrored re-lay
+JR4	T1	RT1_t2	plate.level	JR4-001	clear		52 x 19.3 pt (156 x 58 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.2	R2.2c_t2	button.iron	JR4-002	clear		361 x 52 pt (1083 x 156 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.4	R1.4c_t2	card.frame.evolved	JR4-003	shows		254.7 x 344 pt (764 x 1032 px)	shows	does not show	JR4-RESULT-states.tsv	
+JR4	A7c	RA7c_t3	plate.notice	JR4-005	clear		351 x 36.3 pt (1053 x 109 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.5	R1.5_t3	panel.crest	JR4-008	clear		90.3 x 25 pt (271 x 75 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	T3	RT3_t1	pill.dark.plain	JR4-009	clear		65.7 x 22.3 pt (197 x 67 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.1	R1.1_t3	card.frame.default	JR4-010	clear		311.3 x 126 pt (934 x 378 px)	does not show	does not show	JR4-RESULT-states.tsv	Pick 221 phone lay
+JR4	1.2	R1.2c_t2	card.frame.dark	JR4-013	clear		96 x 96 pt (288 x 288 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.1	R1.1_t3	card.frame.default	JR4-014	clear		311.3 x 118 pt (934 x 354 px)	does not show	does not show	JR4-RESULT-states.tsv	Pick 221 phone lay
+JR4	2.10	R2.10c_t2	header.plate	JR4-015	clear		305 x 64 pt (915 x 192 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	A17	R3.2h_t2	button.iconbox.pause	JR4-016	clear		55.3 x 55 pt (166 x 165 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.10	R2.10c_t3	header.plate	JR4-020	clear		340 x 80 pt (1020 x 240 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.3	R1.3c_t1	card.frame.gold	JR4-021	clear		361 x 160 pt (1083 x 480 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	T12	RT12_t2	plate.note	JR4-022	clear		323 x 50 pt (969 x 150 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.3	R1.3c_t1	card.frame.gold	JR4-023	clear		361 x 96 pt (1083 x 288 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.2	R2.2c_t2	button.iron	JR4-024	clear		120 x 52 pt (360 x 156 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	A7c	RA7c_t3	plate.notice	JR4-025	clear		348.3 x 29 pt (1045 x 87 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	1.2	R1.2c_t2	card.frame.dark	JR4-027	clear		361 x 140 pt (1083 x 420 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.10	R2.10c_t3	header.plate	JR4-029	clear		305 x 64 pt (915 x 192 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.5	R2.5c_t1	button.dock	JR4-030	clear		124 x 56 pt (372 x 168 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	T12	RT12_t3	plate.note	JR4-035	clear		323 x 50 pt (969 x 150 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	2.10	R2.10c_t2	header.plate	JR4-037	clear		340 x 80 pt (1020 x 240 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR4	T3	RT3_t1	pill.dark.plain	JR4-038	clear		100 x 24 pt (300 x 72 px)	does not show	does not show	JR4-RESULT-states.tsv	
+JR5	2.8	R2.8c_t3	header.bar	JR5-002	clear		374 x 72 pt (1122 x 216 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	A7a	RA7a_t4	plate.lesson	JR5-003	clear		363 x 29 pt (1089 x 87 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	A7a	RA7a_t4	plate.lesson	JR5-006	clear		240 x 40.7 pt (720 x 122 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	2.4	R2.4c_t1	button.second2	JR5-008	clear		350 x 74 pt (1050 x 222 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	2.8	R2.8c_t3	header.bar	JR5-013	clear		393 x 72 pt (1179 x 216 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	3.21	R3.21c_t2	bar.xp.track	JR5-014	clear		380 x 14.7 pt (1140 x 44 px)	does not show	does not show	JR5-RESULT-states.tsv	named 1:1 raster
+JR5	T12	RT12_t4	plate.note	JR5-016	clear		323 x 50 pt (969 x 150 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	T2	RT2_t3	bar.health.track	JR5-019	clear		91 x 18.3 pt (273 x 55 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	1.4	R1.4c_t3	card.frame.evolved	JR5-020	shows		254.7 x 344 pt (764 x 1032 px)	shows	does not show	JR5-RESULT-states.tsv	
+JR5	T11	RT11_t2	banner.save	JR5-021	clear		347 x 95 pt (1041 x 285 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR5	1.10	R1.10c_t1	pill.dark.riveted	JR5-023	clear		165 x 52 pt (495 x 156 px)	does not show	does not show	JR5-RESULT-states.tsv	
+JR6	3.3	R3.3_t1	button.disabled.plate	JR6-001	clear		204 x 68 pt (612 x 204 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.1	R3.1_t3	button.danger.plate	JR6-002	clear		79 x 52 pt (237 x 156 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.28	R3.28_t2	tag.new.tag	JR6-005	clear		59 x 29 pt (177 x 87 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.3	R3.3_t1	button.disabled.plate	JR6-007	shows		245.7 x 68 pt (737 x 204 px)	shows	does not show	JR6-RESULT-states.tsv	
+JR6	3.19	R3.19_t3	field.text.field	JR6-009	clear		323 x 52 pt (969 x 156 px)	does not show	does not show (one unsure)	JR6-RESULT-states.tsv	
+JR6	3.14	R3.14_t2	banner.danger.plate	JR6-010	clear		216 x 51 pt (648 x 153 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.18	R3.18_t1	plaque.land.plaque	JR6-012	shows		147 x 21 pt (441 x 63 px)	shows	does not show	JR6-RESULT-states.tsv	
+JR6	3.6	R3.6_t3	section.strip.gold.strip	JR6-013	clear		285.3 x 36 pt (856 x 108 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.2	R3.2_t3	button.iconbox.box	JR6-016	clear		76 x 76 pt (228 x 228 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.9	R3.9_t1	slider.track.track	JR6-017	clear		67.3 x 6.7 pt (202 x 20 px)	does not show	does not show	JR6-RESULT-states.tsv	visible track span only
+JR6	3.22	R3.22_t1	bar.boss.track.track	JR6-021	clear		226 x 18.7 pt (678 x 56 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	A17	R3.2h_t2	button.iconbox.pause	JR6-022	clear		55.3 x 55 pt (166 x 165 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.2	R3.2_t3	button.iconbox.box	JR6-023	clear		48 x 48 pt (144 x 144 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.9	R3.9_t1	slider.track.track	JR6-026	clear		23 x 6.7 pt (69 x 20 px)	does not show	does not show	JR6-RESULT-states.tsv	both B1 caps plus one cap length
+JR6	3.1	R3.1_t3	button.danger.plate	JR6-027	shows		320.3 x 68 pt (961 x 204 px)	shows	does not show	JR6-RESULT-states.tsv	
+JR6	3.24	R3.24_t2	bar.escape.track.track	JR6-030	clear		225 x 14.7 pt (675 x 44 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.17	R3.17_t2	scroll.thumb	JR6-033	clear		12 x 27 pt (36 x 81 px)	does not show	does not show	JR6-RESULT-states.tsv	
+JR6	3.7	R3.7_t3	panel.gold.panel	JR6-034	clear		350 x 239 pt (1050 x 717 px)	does not show (one unsure)	does not show (one unsure)	JR6-RESULT-states.tsv	
+JR7	1.13	RA4n_t1	well.art.normal	JR7-002	clear		64.7 x 62.7 pt (194 x 188 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	T5b	RT5b_t2	plate.name.mount	JR7-004	clear		466.7 x 51.3 pt (1400 x 154 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	1.13	RA4c_t1	well.art.chosen	JR7-006	clear		176 x 56 pt (528 x 168 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	1.13	RA4c_t1	well.art.chosen	JR7-007	clear		64.7 x 62.7 pt (194 x 188 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	3.3	R3.3_t1	button.disabled.plate	JR7-008	shows		237.7 x 68 pt (713 x 204 px)	shows	does not show	JR7-RESULT-states.tsv	
+JR7	1.13	RA4l_t1	well.art.locked	JR7-012	clear		64.7 x 62.7 pt (194 x 188 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	1.13	RA4n_t1	well.art.normal	JR7-014	clear		176 x 56 pt (528 x 168 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	1.4	R1.4c_t4	card.frame.evolved	JR7-021	shows		254.7 x 344 pt (764 x 1032 px)	shows	does not show	JR7-RESULT-states.tsv	
+JR7	1.13	RA4l_t1	well.art.locked	JR7-023	clear		176 x 56 pt (528 x 168 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR7	3.1	R3.1_t3	button.danger.plate	JR7-026	clear		225.3 x 68 pt (676 x 204 px)	does not show	does not show	JR7-RESULT-states.tsv	
+JR8	1.1	R1.1_t3	card.frame.default	JR8-001	clear		594.5 x 623.5 px	does not show	does not show	JR8-RESULT-states.tsv	Pick 221 whole paint, mirrored repeat
+JR8	3.21	R3.21c_t2	bar.xp.track	JR8-004	shows		678 x 10 pt (2034 x 30 px)	shows	shows	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.22	R3.22_t1	bar.boss.track	JR8-005	clear		400 x 24 pt (800 x 48 px)	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.24	R3.24_t2	bar.escape.track	JR8-006	clear		360 x 40 pt (720 x 80 px)	does not show	does not show	JR8-RESULT-states.tsv	one centred contiguous painted run
+JR8	3.9	R3.9_t1	slider.track	JR8-009	clear		212 x 8 pt (424 x 16 px)	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.9	R3.9_t1	slider.track	JR8-012	clear		212 x 8 pt (636 x 24 px)	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.9	R3.9_t1	slider.track	JR8-014	clear		259 x 8 pt (777 x 24 px)	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	2.4	R2.4c_t1	button.second2	JR8-016	clear		350 x 74 pt (1050 x 222 px)	does not show	does not show	JR8-RESULT-states.tsv	
+JR8	3.24	R3.24_t2	bar.escape.track	JR8-017	clear		578 x 47 px	does not show	does not show	JR8-RESULT-states.tsv	one centred contiguous painted run
+JR8	1.1	R1.1_t3	card.frame.default	JR8-018	clear		566 x 101 pt (1698 x 303 px)	does not show	does not show	JR8-RESULT-states.tsv	Pick 221 whole paint, mirrored repeat
+JR8	3.9	R3.9_t1	slider.track	JR8-019	clear		297 x 11 px	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	1.1	R1.1_t3	card.frame.default	JR8-020	clear		323 x 251.5 pt (969 x 754 px)	does not show	does not show	JR8-RESULT-states.tsv	Pick 221 whole paint, mirrored repeat
+JR8	3.21	R3.21c_t2	bar.xp.track	JR8-022	clear		309 x 10 pt (927 x 30 px)	does not show	does not show	JR8-RESULT-states.tsv	one centred contiguous painted run
+JR8	2.8	R2.8c_t3	header.bar	JR8-024	clear		393 x 72 pt (1179 x 216 px)	does not show	does not show	JR8-RESULT-states.tsv	
+JR8	3.22	R3.22_t1	bar.boss.track	JR8-026	clear		625 x 38 px	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.21	R3.21c_t2	bar.xp.track	JR8-029	shows		932 x 17 pt (1864 x 34 px)	shows	shows	JR8-RESULT-states.tsv	mirrored repeat
+JR8	1.1	R1.1_t3	card.frame.default	JR8-030	clear		695.5 x 234 px	does not show	does not show	JR8-RESULT-states.tsv	Pick 221 whole paint, one contiguous span per edge
+JR8	3.24	R3.24_t2	bar.escape.track	JR8-032	clear		274 x 22 pt (822 x 66 px)	does not show	does not show	JR8-RESULT-states.tsv	one centred contiguous painted run
+JR8	3.21	R3.21c_t2	bar.xp.track	JR8-033	clear		380 x 14.7 pt (1140 x 44 px)	does not show	does not show	JR8-RESULT-states.tsv	archived 1:1 lay
+JR8	3.21	R3.21c_t2	bar.xp.track	JR8-034	shows		1880 x 27 px	shows	shows	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.22	R3.22_t1	bar.boss.track	JR8-035	clear		296 x 16 pt (888 x 48 px)	does not show	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.22	R3.22_t1	bar.boss.track	JR8-036	shows		323 x 16 pt (969 x 48 px)	shows	does not show	JR8-RESULT-states.tsv	mirrored repeat
+JR8	3.24	R3.24_t2	bar.escape.track	JR8-039	clear		175 x 24 pt (525 x 72 px)	does not show	does not show	JR8-RESULT-states.tsv	one centred contiguous painted run
+JR8	1.1	R1.1_t3	card.frame.default	JR8-040	clear		481 x 367 pt (962 x 734 px)	does not show	does not show	JR8-RESULT-states.tsv	Pick 221 whole paint, mirrored repeat
+JR9	3.18	R3.18_t3	plaque.land	JR9-002	clear		444 x 226 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	full painted sides laid once
+JR9	3.27	R3.27_t2	bar.bestlord.track	JR9-003	clear		681 x 48 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	
+JR9	3.27	R3.27_t2	bar.bestlord.track	JR9-004	clear		933 x 48 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	
+JR9	3.27	R3.27_t2	bar.bestlord.track	JR9-009	clear		553 x 30 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	
+JR9	A1.4L	RA1.4L_t1	card.frame.cosmetic.frame_4	JR9-010	shows		962 x 734 px (raster of the lay on the card)	does not show	shows	JR9-RESULT-states.tsv	
+JR9	3.21	R3.21c_t2	bar.xp.track	JR9-012	clear		1880 x 27 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	one-direction XP tile
+JR9	1.12	R1.12n_t1	plate.row.normal	JR9-014	clear		862 x 436 px (raster of the lay on the card)	does not show	does not show (one unsure)	JR9-RESULT-states.tsv	provisional paired cuts at 1.29× scale
+JR9	3.21	R3.21c_t2	bar.xp.track	JR9-017	clear		1864 x 34 px (raster of the lay on the card)	does not show (one unsure)	does not show	JR9-RESULT-states.tsv	one-direction XP tile
+JR9	3.27	R3.27_t2	bar.bestlord.track	JR9-019	clear		608 x 40 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	
+JR9	1.12	R1.12s_t2	plate.row.selected	JR9-021	shows		862 x 436 px (raster of the lay on the card)	shows	shows	JR9-RESULT-states.tsv	provisional paired cuts at 1.29× scale
+JR9	A1.5L	RA1.5L_t1	card.frame.cosmetic.frame_5	JR9-023	shows		962 x 734 px (raster of the lay on the card)	shows	does not show	JR9-RESULT-states.tsv	
+JR9	3.21	R3.21c_t2	bar.xp.track	JR9-024	clear		2034 x 30 px (raster of the lay on the card)	does not show (one unsure)	does not show	JR9-RESULT-states.tsv	one-direction XP tile
+JR9	3.3	R3.3_t2	button.disabled	JR9-025	shows		970 x 90 px (raster of the lay on the card)	shows	does not show	JR9-RESULT-states.tsv	
+JR9	T5a	RT5a_t1	frame.page	JR9-026	shows		1440 x 900 px (raster of the lay on the card)	shows	does not show (one unsure)	JR9-RESULT-states.tsv	source corners at 0.75×, original-direction rail tiles
+JR9	3.23	R3.23_t2	bar.groove.track	JR9-027	clear		435 x 30 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	
+JR9	3.3	R3.3_t2	button.disabled	JR9-029	shows		1566 x 156 px (raster of the lay on the card)	shows	does not show	JR9-RESULT-states.tsv	
+JR9	3.3	R3.3_t2	button.disabled	JR9-032	shows		1566 x 156 px (raster of the lay on the card)	shows	does not show	JR9-RESULT-states.tsv	
+JR9	3.3	R3.3_t2	button.disabled	JR9-033	shows		1002 x 102 px (raster of the lay on the card)	shows	does not show	JR9-RESULT-states.tsv	
+JR9	3.18	R3.18_t3	plaque.land	JR9-035	clear		801 x 96 px (raster of the lay on the card)	does not show	does not show	JR9-RESULT-states.tsv	full painted sides laid once
+JR10	3.22	R3.22_t2	bar.boss.track	JR10-001	clear		888 x 48 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	
+JR10	1.12	R1.12n_t1	plate.row.normal	JR10-002	shows		1047 x 858 px (art on the card)	shows	shows	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.22	R3.22_t2	bar.boss.track	JR10-003	clear		625 x 38 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	
+JR10	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR10-004	clear		594 x 624 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR10-005	clear		594 x 624 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12n_t1	plate.row.normal	JR10-006	shows		862 x 436 px (art on the card)	shows	shows	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR10-007	clear		962 x 734 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.1	R1.1_t3	card.frame.default	JR10-008	clear		1698 x 303 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12s_t2	plate.row.selected	JR10-009	clear		2202 x 183 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.22	R3.22_t2	bar.boss.track	JR10-013	clear		800 x 48 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	
+JR10	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR10-014	shows		1698 x 303 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.1	R1.1_t3	card.frame.default	JR10-015	clear		594 x 624 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12s_t2	plate.row.selected	JR10-017	shows		1047 x 858 px (art on the card)	does not show (one unsure)	shows	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR10-018	clear		969 x 754 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	T5a	RT5a_t1	frame.page	JR10-019	clear		2048 x 1536 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.9	R3.9_t1	slider.track	JR10-020	clear		861 x 24 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirrored repeat
+JR10	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR10-021	clear		969 x 754 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.3	R3.3_t2	button.disabled	JR10-022	clear		970 x 90 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	run970 (way 3)
+JR10	3.9	R3.9_t1	slider.track	JR10-023	clear		336 x 11 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirrored repeat
+JR10	3.18	R3.18_t3	plaque.land	JR10-024	clear		801 x 96 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.1	R1.1_t3	card.frame.default	JR10-027	clear		962 x 734 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.1	R3.1_t3	button.danger	JR10-030	shows		726 x 156 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirrored repeat
+JR10	T5a	RT5a_t1	frame.page	JR10-032	clear		1920 x 1080 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR10-033	clear		962 x 734 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12n_t1	plate.row.normal	JR10-035	clear		2202 x 183 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.18	R3.18_t3	plaque.land	JR10-036	clear		331 x 73 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.1	R1.1_t3	card.frame.default	JR10-037	clear		969 x 754 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR10-038	clear		1698 x 303 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12n_t1	plate.row.normal	JR10-039	shows		1952 x 138 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12s_t2	plate.row.selected	JR10-040	shows		862 x 436 px (art on the card)	does not show (one unsure)	shows	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR10-043	shows		1698 x 303 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.1	R1.1_t3	card.frame.default	JR10-044	clear		696 x 234 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.3	R3.3_t2	button.disabled	JR10-045	shows		1566 x 156 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	way 3
+JR10	3.1	R3.1_t3	button.danger	JR10-046	shows		474 x 90 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirrored repeat
+JR10	3.22	R3.22_t2	bar.boss.track	JR10-047	clear		969 x 48 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	
+JR10	3.18	R3.18_t3	plaque.land	JR10-048	clear		444 x 226 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.18	R3.18_t3	plaque.land	JR10-049	clear		415 x 77 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12s_t2	plate.row.selected	JR10-051	shows		1952 x 138 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR10-052	shows		962 x 734 px (art on the card)	does not show	shows	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.18	R3.18_t3	plaque.land	JR10-053	clear		1053 x 126 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR10-056	clear		594 x 624 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR10-057	clear		969 x 754 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	3.3	R3.3_t2	button.disabled	JR10-058	shows		1002 x 102 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	way 3
+JR10	1.1	R1.1_t3	card.frame.default	JR10-059	clear		684 x 920 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12s_t2	plate.row.selected	JR10-061	shows		1824 x 95 px (art on the card)	shows	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR10	1.12	R1.12n_t1	plate.row.normal	JR10-062	clear		1824 x 95 px (art on the card)	does not show	does not show	JR10-RESULT-states.tsv	mirror-repeat only where needed, centred paint otherwise
+JR11	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR11-001	clear		969 x 754 px (art on the card)	does not show	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR11-002	shows		594 x 624 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new LR rails once, t2 corners and uncalled rails
+JR11	3.3	R3.3_t3	button.disabled	JR11-007	clear		1002 x 102 px (art on the card)	does not show	does not show	JR11-RESULT-states.tsv	contiguous native crop
+JR11	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR11-008	shows		594 x 624 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR11-009	shows		962 x 734 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	3.1	R3.1_t3	button.danger	JR11-012	shows		474 x 90 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	way 3
+JR11	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR11-013	shows		969 x 754 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	3.1	R3.1_t3	button.danger	JR11-020	shows		726 x 156 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	way 3
+JR11	3.19	R3.19_t3	field.text	JR11-021	shows		2088 x 394 px (art on the card)	shows	shows	JR11-RESULT-states.tsv	outside-fringe-only scratch treatment
+JR11	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR11-023	shows		962 x 734 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR11-024	shows		962 x 734 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new LR rails once, t2 corners and uncalled rails
+JR11	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR11-025	shows		969 x 754 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new LR rails once, t2 corners and uncalled rails
+JR11	3.19	R3.19_t3	field.text	JR11-027	shows		969 x 394 px (art on the card)	shows	shows	JR11-RESULT-states.tsv	outside-fringe-only scratch treatment
+JR11	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR11-029	shows		1698 x 303 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR11-030	shows		594 x 624 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	3.3	R3.3_t3	button.disabled	JR11-032	clear		1566 x 156 px (art on the card)	does not show	does not show	JR11-RESULT-states.tsv	whole native plate widened once at fixed height
+JR11	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR11-033	shows		1698 x 303 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new TB rails once, t2 corners and uncalled rails
+JR11	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR11-034	shows		1698 x 303 px (art on the card)	shows	does not show	JR11-RESULT-states.tsv	new LR rails once, t2 corners and uncalled rails
+JR12	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR12-001	shows		1698 x 303 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	3.19	R3.19_t3	field.text	JR12-002	clear		969 x 394 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	way 3
+JR12	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR12-005	clear		962 x 734 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR12-006	shows		969 x 754 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR12-007	clear		1698 x 303 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR12-008	shows		969 x 754 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR12-010	clear		594 x 624 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR12-011	shows		594 x 624 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR12-012	shows		969 x 754 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	3.19	R3.19_t3	field.text	JR12-013	clear		2088 x 394 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	way 3
+JR12	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR12-014	clear		1698 x 303 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR12-017	shows		1698 x 303 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR12-018	clear		969 x 754 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR12-022	shows		962 x 734 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR12-025	shows		594 x 624 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR12-026	shows		969 x 754 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR12-027	shows		962 x 734 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR12-031	shows		962 x 734 px (art on the card)	does not show	shows	JR12-RESULT-states.tsv	Lay B
+JR12	A1.3L	RA1.3L_t3	card.frame.cosmetic.frame_3	JR12-033	shows		594 x 624 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR12-034	shows		962 x 734 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.4L	RA1.4L_t3	card.frame.cosmetic.frame_4	JR12-035	shows		594 x 624 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR12-037	shows		962 x 734 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.5L	RA1.5L_t3	card.frame.cosmetic.frame_5	JR12-039	shows		1698 x 303 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay A
+JR12	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR12-040	shows		1698 x 303 px (art on the card)	shows	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.5L	RA1.5L_t2	card.frame.cosmetic.frame_5	JR12-041	clear		969 x 754 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR12	A1.3L	RA1.3L_t2	card.frame.cosmetic.frame_3	JR12-049	clear		594 x 624 px (art on the card)	does not show	does not show	JR12-RESULT-states.tsv	Lay B
+JR13	T5a	RT5a_t2	frame.page	JR13-001	clear		1920 x 1080 px (art on the card)	does not show	does not show (one unsure)	JR13-RESULT-states.tsv	t2 corners with t1 rails
+JR13	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR13-002	clear		1698 x 303 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	B2
+JR13	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR13-005	clear		962 x 734 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	B2
+JR13	3.1	R3.1c_t1	button.danger	JR13-010	clear		540 x 156 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	
+JR13	3.1	R3.1c_t1	button.danger	JR13-011	clear		474 x 90 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	
+JR13	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR13-013	clear		594 x 624 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	B2
+JR13	A1.4L	RA1.4L_t2	card.frame.cosmetic.frame_4	JR13-014	clear		969 x 754 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	B2
+JR13	3.1	R3.1c_t1	button.danger	JR13-015	clear		697 x 136 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	
+JR13	T5a	RT5a_t2	frame.page	JR13-016	shows		1920 x 1080 px (art on the card)	shows	does not show	JR13-RESULT-states.tsv	whole t2
+JR13	T5a	RT5a_t2	frame.page	JR13-019	clear		2048 x 1536 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	t2 corners with t1 rails
+JR13	T5a	RT5a_t2	frame.page	JR13-020	shows		2048 x 1536 px (art on the card)	shows	does not show	JR13-RESULT-states.tsv	whole t2
+JR13	3.1	R3.1c_t1	button.danger	JR13-022	clear		726 x 156 px (art on the card)	does not show	does not show	JR13-RESULT-states.tsv	
+JR14	2.8	R2.8c_t6	header.bar	JR14-002	shows		2048 x 192 px (art on the card)	shows	does not show	JR14-RESULT-states.tsv	way 3
+JR14	2.8	R2.8c_t6	header.bar	JR14-004	shows		1179 x 216 px (art on the card)	shows	does not show	JR14-RESULT-states.tsv	way 3
+JR14	2.8	R2.8c_t6	header.bar	JR14-009	shows		1920 x 128 px (art on the card)	shows	not judged (fewer than two counting seats left after the set-aside)	JR14-RESULT-states.tsv	way 3
+JR14	1.12	R1.12n_t3	plate.row.normal	JR14-011	clear		1824 x 95 px (art on the card)	does not show	does not show	JR14-RESULT-states.tsv	way 3
+JR14	1.12	R1.12n_t3	plate.row.normal	JR14-012	clear		862 x 436 px (art on the card)	does not show	does not show	JR14-RESULT-states.tsv	way 3
+JR14	2.8	R2.8c_t6	header.bar	JR14-013	shows		2556 x 156 px (art on the card)	shows	does not show	JR14-RESULT-states.tsv	way 3
+JR14	2.8	R2.8c_t6	header.bar	JR14-014	shows		1179 x 216 px (art on the card)	shows	does not show (one unsure)	JR14-RESULT-states.tsv	plain
+JR14	1.12	R1.12n_t3	plate.row.normal	JR14-017	clear		2202 x 183 px (art on the card)	does not show	does not show	JR14-RESULT-states.tsv	way 3
+JR14	1.12	R1.12n_t3	plate.row.normal	JR14-018	clear		1952 x 138 px (art on the card)	does not show	does not show	JR14-RESULT-states.tsv	way 3
+JR14	1.12	R1.12n_t3	plate.row.normal	JR14-019	clear		1047 x 858 px (art on the card)	does not show	does not show	JR14-RESULT-states.tsv	way 3
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-003	clear	not judged	933 x 1275 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-005	clear	not judged	740 x 917 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-006	clear	not judged	645 x 672 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-007	clear	not judged	600 x 590 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-008	clear	not judged	2202 x 495 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-010	clear	not judged	1437 x 402 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR15	1.4	R1.4c_t5	card.frame.evolved	JR15-011	clear	not judged	1198 x 696 px (art on the card)	does not show	does not show	JR15-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-003	clear	not judged	600 x 590 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-006	clear	not judged	1437 x 402 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-007	clear	clear	2202 x 495 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-010	clear	clear	933 x 1275 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-015	clear	clear	740 x 917 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-017	clear	clear	1198 x 696 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR16	1.4	R1.4c_t6	card.frame.evolved	JR16-018	clear	clear	645 x 672 px (art on the card)	does not show	does not show	JR16-RESULT-states.tsv	
+JR17	RI.25	RI.25b_t1	icon.element.frost	JR17-001	clear	clear	186 x 186 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26a_t1	icon.achievement.unbroken_oath	JR17-003	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.25	RI.25a_t1	icon.element.steel	JR17-006	clear	clear	186 x 186 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26c_t1	icon.achievement.keeper_of_the_bestiary	JR17-007	shows	shows	228 x 228 px	shows	shows	JR17-RESULT-states.tsv	
+JR17	RI.25	RI.25b_t1	icon.element.holy	JR17-008	clear	clear	186 x 186 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26b_t1	icon.achievement.forge_master	JR17-009	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26c_t1	icon.achievement.all_six_ablaze	JR17-014	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26b_t1	icon.achievement.bound_in_union	JR17-015	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	O7	RO7b_t1	icon.lesson.mouse.unlit	JR17-016	clear	clear	78 x 114 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	O7	RO7_t1	icon.lesson.mouse.lit	JR17-019	clear	clear	78 x 114 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.25	RI.25a_t1	icon.element.storm	JR17-020	clear	clear	186 x 186 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26a_t1	icon.achievement.dawnbringer	JR17-021	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.25	RI.25b_t1	icon.element.blight	JR17-024	clear	clear	186 x 186 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26c_t1	icon.achievement.slayer_of_hosts	JR17-025	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26b_t1	icon.achievement.unscathed	JR17-027	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR17	RI.26	RI.26a_t1	icon.achievement.rider_of_every_beast	JR17-028	clear	clear	228 x 228 px	does not show	does not show	JR17-RESULT-states.tsv	
+JR18	RI.25	RI.25a_t2	icon.element.fire	JR18-002	clear		186 x 186 px	does not show	does not show	JR18-RESULT-states.tsv	
+JR18	RI.26	RI.26c_t2	icon.achievement.keeper_of_the_bestiary	JR18-003	clear		228 x 228 px	does not show	does not show	JR18-RESULT-states.tsv	
+JR19	O5	RO5_t2	flourish.rule	JR19-005	clear	clear	1185 x 72 px (art on the card)	does not show		JR19-RESULT-states.tsv	
+JR19	3.25	R3.25_t3	bar.boss.dread	JR19-007	clear	clear	1875 x 152 px (art on the card)	does not show		JR19-RESULT-states.tsv	
+JR19	O6	RO6_t2	ribbon.card	JR19-010	clear	clear	555 x 108 px (art on the card)	does not show		JR19-RESULT-states.tsv	
+JR19	3.5	R3.5_t2	plate.boss_name	JR19-016	clear	not judged	1809 x 159 px (art on the card)	does not show		JR19-RESULT-states.tsv	

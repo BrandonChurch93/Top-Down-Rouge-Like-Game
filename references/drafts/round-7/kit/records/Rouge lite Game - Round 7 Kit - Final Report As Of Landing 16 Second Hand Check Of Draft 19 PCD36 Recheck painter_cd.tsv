@@ -1,0 +1,30 @@
+id	status	label	file	line_or_key	report_value	second_hand_value
+M01	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 76, 235; B/1.4	Seven binding clear; two strict not judged	JR16-003 600 x 590 px and JR16-006 1437 x 402 px; take 5 drawn, take 6 held
+M02	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 78; B/1.6	No own reading	RA5_t1 is A5, not the seal redraw
+M03	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 89; B/2.3	Gold JR3a RA2g_t3 and iron JR3b RA2i_t1 clear	Both are owned and landed under 2.3
+M04	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 101; B/3.2	JR6 R3.2_t3 box only	Pause R3.2h_t2 belongs to separate A17
+M05	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 164; B/A1.3	Own JR1b bought-frame shows; repaint separate	JR1b-004 and JR1b-018 confirm own blind shows; no painted take
+M06	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 165; B/A1.4	Own JR1b bought-frame shows; repaint separate	JR1b-003 and JR1b-013 confirm own blind shows; no painted take
+M07	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 166; B/A1.5	Own JR1b bought-frame shows; repaint separate	JR1b-019 and JR1b-043 confirm own blind shows; no painted take
+M08	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 187; B/T3	JR4 pill.dark.plain RT3_t1 clear	Exact own reading; riveted R1.10c_t1 remains at 1.10
+M09	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 198; B/T12.brown	No own take or blind reading	Refund brown unpainted; RT12_t4 belongs to T12
+M10	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 59; Part B	Ledger pointer and take-role prose without extra column	Root's instructed presentation present; new piece/lay/reading defects tracked separately
+M11	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv; PATH-TO-DONE-L16B.md and .tsv	Draft MD 118; Path MD 78; 3.19	L6 words on c2 file from L5; old L3 file removed L10	Exact L5 and L6 status comparison agrees; c2 mended L16
+M12	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	231	L13 rev14 170 total, 0/17/153	L13 status TSV agrees
+M13	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	258	L10 rev12 147 total, 0/16/131	L10 status TSV agrees
+M14	mended	STATED	FINAL-KIT-REPORT-DRAFT19.md	232	JR18 8 cards, 2 real and 6 controls	Root's final packet picks 332, 333, 336 agree
+M15	mended wrongly	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	13, 285	25 entries name a STAND-IN; 6 K notes but 0 K stand-ins	25 non-placeholder entry cells, including explicit no-substitute notes, not 25 named substitutes; K distinction now correct
+M16	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	231, 426	L13 full kit commit, no placeholder	22e6f41f91f18db7ca32f2760d45e3d6a4f83b32 on root's main list
+M17	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	233, 426	L12 full kit commit, no placeholder	ba2cdf23e3b9fd274c756ee7b531543d3407a5fb on root's main list
+M18	mended	MEASURED	PATH-TO-DONE-L16B.md and .tsv	MD 153; RI.8	Brandon, 126/9/7/0 overall	Pick 385 and 142 actual unique rows agree
+M19	mended	STATED	PATH-TO-DONE-L16B.md and .tsv	MD 20; K03	Owes Check 9 Way 1 widest use mirror proof on iron strip	Cutter's KBA-NJ14 matches; stock placeholder is not proof
+M20	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	315	K Paths basis L16 rev17	88 exact selected paths agree with revision 17
+M21	mended wrongly	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	416	Named Brandon rows, but STAND-IN list below	The list is above at MD 283; reviewer scope otherwise narrowed
+M22	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md	424	L13 block history only; L14-L16 load and Ask 4 already landed	Scope explicitly corrected; looks landing 2 resolves
+M23	mended	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	31 Part B longest-use cells	Computer px of 1920 x 1080	LONGEST-USES basis agrees; values unchanged, phones/iPad in pt
+N01	new mismatch	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 160; B/RI.26	JR17-007 keeper RI.26c take 1 marked landed	Keeper t1 shows and did not land; two sibling t1 emblems landed L12; keeper t2 lands L13 and clears JR18-003
+N02	new mismatch	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 94; B/2.8	Newest reading is JR8 R2.8c_t3 clear only	JR14 t6 plain and way 3 shows, filed not landed; JR8 t3 is older, landed and drawn
+N03	new mismatch	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 164-166; B/A1.3,A1.4,A1.5	Faults named = none in all three bought-frame rows	Own JR1b joins show; name those faults at their two sizes each, separately from repaint, without moving bins
+N04	new mismatch	MEASURED	PATH-TO-DONE-L16B.md	5	Beside final kit report draft 18, naming Draft 19 filename and hash	Companion is draft 19; actual Draft 19 hash is correct
+N05	new mismatch	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 102; B/3.3	R3.3_t2 landed and shows at two other JR10 sizes	JR10-022 landed 970 x 90 lay clear; JR10-045 and JR10-058 show on two different lays; t3's L5 cutter fault remains
+N06	new mismatch	MEASURED	FINAL-KIT-REPORT-DRAFT19.md and .tsv	MD 189; B/T5a	Whole RT5a_t2 and hybrid both called landed	Whole t2 (JR13-016/020) shows but not landed; hybrid t2 corners/t1 rails (JR13-001/019) landed and clears, cutter fault remains
