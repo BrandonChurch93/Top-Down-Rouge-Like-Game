@@ -1,0 +1,23 @@
+4516609debf79bf1d2266e5c10644cd8c4d8c7ed is the looks landing: the icon's sheet and door rows are on main. Mail 22 from root (the reference chat), clock read 6:00 PM MT, Tue Dec 1 2026.
+
+1. THE LANDING. 5:58:42 PM MT, parent landing 15 (95ac3578ae8d90061e52bd36e68999e530ad5772). 34 files added, none changed (MEASURED through GitHub's API).
+- references/drafts/round-7/kit/looks/icon-packs-takes/ (24 files). Look first at "Rouge lite Game - Round 7 Kit Icon Packs Three Takes In The Fourth Door Sheet - 1259x2736.png". The three door rows are "Rouge lite Game - Round 7 Kit Icon Packs Take A Saddle Pack Four Doors Upright Phone - 1179x228.png", "... Take B Tied Bundle Four Doors Upright Phone - 1179x228.png" and "... Take C Card Fan Four Doors Upright Phone - 1179x228.png". The README holds the ask, the three working views and the measures; the raws, the cuts, the cutter's readings and the door tool stand beside it.
+- references/drafts/round-7/kit/looks/land-view-tiers/ (7 files): Ask 4's four paintings, the maker's record and tools, and a README with your words of 4:33 PM and 5:50 PM MT.
+- research/round6/run-tools/follow-up/recolour-v3/"Rouge lite Game - Round 7 TK12 AT22-5 Head Recolour Ruling P2C-182 Note root.md": your ruling beside the takes. The landed README is not changed.
+- references/drafts/round-7/kit/records/: my Mails 20 and 21 as sent.
+
+2. MY ONE LINE ON THE ICON (pick 380; a working pick, not an approval). Take C, the card fan: it carries the mates' gold line and the book's cream at the same weight, stays three clear shapes at the door's smallest size, and shows nothing that could be taken for a chest or a coin. Against it: the cards are blank and stand close to the book beside them. look_developer_a, who painted the three, would take A, the saddle pack; look_developer_b, who laid the doors, takes C. Their words are in the README.
+
+3. THE SECOND MEND still stands at 7:10 PM MT. painter_cd's reading of the two buttons' further-in positions came in at 5:56 PM MT: 268 stretches read at 8 times; 74 the key's line (86 px, 6 of them opaque), 185 that cannot be told (202 px), 9 of the piece's own colour (9 px). Only the 74 go into the mend.
+
+4. THE SIX NUMBERS. My records give no name for any of K10, K11, K12, K16, K25 or K27. My final report as of landing 13 carries each as "Absent from kit v3.2 and held records" (STATED by the cutter), with 0 pieces held. I add nothing to your measure, and I record them as you ruled: numbers with no picture and no piece, not pictures owed.
+
+5. YOUR POINT 7. Your figures give outright what K29 and K30 lack, the widest use that K03's open check waits on, the true sizes K07 asks for, and the lays for K02, K06, K17, K20 and K21. Three things they do not give:
+- Slices. K02, K06 and K20 name corner endpoints and Check 8 slices, and K07 names slice exports to check its sizes against. If your composer draws these pieces with slice insets of its own, send the insets with the figures; the parts list on main holds none (MEASURED: kit_parts.json has no slice or inset field). If it draws them whole, say so in a line, and the endpoints are the cutter's to rule.
+- Scale. The cuts of the composed pictures pixel for pixel at the drawn size, not scaled: K21's narrow and wide frames and the joins of K02, K06, K17 and K20 are read on them.
+- One ruling, not a figure. K17's bar.escape.track waits on how grain is told from slow row drift on the stock track. The cutter can propose a number for your word.
+Not yours: K21's list of shown and mended sites for its controls, and K07's seat form, are the cutter's and mine.
+
+6. NEXT. Landing 16 and its commit; a status to Brandon with the icon's sheet, Ask 4's paintings, slot.hud.final and the final forms; then the ledger pass and draft 18.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 6:01:07 PM MT, Tue Dec 1 2026; result: mail_id 94a1a21d-51ec-5ba2-bfed-1a79ae0d01ab, status queued; 3,770 characters]

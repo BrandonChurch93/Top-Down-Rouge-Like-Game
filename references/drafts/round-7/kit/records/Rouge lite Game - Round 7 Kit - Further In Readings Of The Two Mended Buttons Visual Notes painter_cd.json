@@ -1,0 +1,29 @@
+{
+  "legend": {
+    "I": ["key line", "Distinct plum stair-step outside the iron button's pale bevel."],
+    "J": ["key line", "Dark violet fleck projects beyond the iron button's lower-right dark rim."],
+    "G": ["key line", "Distinct pink or violet pixel in the fringe outside the small gold button's bright shoulder."],
+    "H": ["key line", "Distinct wine or purple fleck beyond the small gold button's dark lower bevel."],
+    "B": ["piece colour", "Warm shaded lip, continuous with the small gold button's yellow-orange upper bevel."],
+    "D": ["piece colour", "Warm dark-brown edge shading, continuous with the small gold button's lower bevel."],
+    "f": ["cannot tell", "Almost disappears on mid-grey outside the contour; cannot identify a key line."],
+    "i": ["cannot tell", "Muted fleck touches the iron rim; not separable from contour shading at 8x."],
+    "g": ["cannot tell", "Muted warm-rose or grey transition at the upper gold bevel; not separable from its soft edge."],
+    "h": ["cannot tell", "Muted tint against the dark lower gold rim; cannot separate it from the bevel or antialiasing."]
+  },
+  "sheets": [
+    "f I f f I I I If f fII iI f f I Ifff I f fI f I",
+    "f f I fffI f f f I I I f f f f fI f f I f fI",
+    "I f I f f I I f I f I f I f I I f f Jf f",
+    "f f i f f f G f f f G f f G gf f f G Gf f",
+    "f G G f f Gg Gf f f Gg Gf f f Gg Gff f B g f g",
+    "f g f g g G f g G f G G f H f f f h f f",
+    "h f f f f h f hff f D f f f H f f H f H h",
+    "f h f f g h f f fG h f f fG D f f fB h f f",
+    "g f f g f f g f g f G H f f G DH f f g H",
+    "f H f f G h f f G h f g h G f f G f f GG",
+    "f GG f f GG Df f f GG hf f f GG Df f f GG hf f f",
+    "G f f f f f B f G H f G Hf f g f f f B f",
+    "f"
+  ]
+}

@@ -338,7 +338,7 @@ Prepared by painter_ab (PAB-REDRAW-29) for root. This revision sits on revision 
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
 
-## Revision 16: the fifteenth redraw landing (`redraw/`, Redraw Mend 1)
+## Revision 16: the fifteenth redraw landing (`redraw/`, Redraw Mend 1, landing 15)
 
 Prepared by painter_ab (PAB-REDRAW-31) for root. This revision sits on revision 15 (landing 14). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
 
@@ -347,5 +347,58 @@ Two pictures are replaced at their own paths by their mended bytes, on Project P
 - `redraw/button.iron.normal.png` (R2.2c take 2, not judged, 1500x156): row 0 (the top row of pixels, above the rim's light line), 1,448 px cleared. Was sha256 `4109f0d869da535539822290bcddf481ac2e54e823ef8efe9ac951f796b98a65`, 354,334 B, md5 `3d1e51d9bc3e7092298124dea6f88ec5`; now sha256 `b233528e28d3d8fcab14ba7bdf4a2e23fe2f403ce92be0bf1c4bf48e56d2c708`, 337,800 B, md5 `7120cce221aa0deb20b6f4d26ff8bd52`.
 - `redraw/button.small.gold.normal.png` (RA2g take 3, not judged, 1278x192): column 0 (the left column of pixels), 42 px cleared. Was sha256 `be0b1f2b9ee3d2b7f773e2397c964b5592a17ff7dd38506b2d07e486cff88ef3`, 196,149 B, md5 `f09b7e32e39c77886a33dd562f75e1af`; now sha256 `d4fec92dd4714945e9408370e619a146716167002bced0cbaefe657c8e927d2f`, 195,868 B, md5 `8b9d838f9c2dd8716cde4c8e6b210494`.
 - Other pixels with the key's tint on these two pictures (other edges, and the soft contour within) are named in the record, not changed.
+
+MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
+
+## Revision 17: the sixteenth landing (`parts/` and `redraw/`, Redraw Mend 2)
+
+Prepared by painter_ab (PAB-REDRAW-32) for root. This revision sits on revision 16 (landing 15). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
+
+42 pictures are replaced at their own paths by their mended bytes (22 directly under `parts/`, 20 under `redraw/`), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's). By code, Mend 1's rule, line by line: on each line position read as the key's line (painter_cd's PCD32 scan and its eye sort; on the two Mend 1 buttons also his 8x stretches, PCD33), pixels carrying the key's tint were cleared to (0, 0, 0, 0); nothing was painted; 0 px differ outside those lines on every picture (MEASURED). WebP files are written lossless with exact pixels and checked by decoding. Where a picture's control failed, only the pixels the scan itself counted were cleared; the record names them. Takes and bins are unchanged. The cutter's readings on these rows were taken on the pre-mend files and are not taken again.
+
+| file | lines | px cleared | was sha256 | now sha256 |
+|---|---|---|---|---|
+| `banner.danger.banner.webp` | 1 | 817 | `1d0633d22fca2146b165d06e3eb9092dc78b154372b5b520cda6bec583657c5e` | `14dcd88c5bc7140ecfacc7ad51b9b5148d280c01767ce91fc4b8852642822705` |
+| `bar.xp.track.track.webp` | 1 | 14 | `36526639b459a41f36f995e6482bc0267dcb1fdf2e703d50be7070bda8a31ea4` | `444a33da10f41bb4986805b95e95fb7b547ddf281c16ae5476e7737940d2569b` |
+| `button.iconbox.normal.webp` | 2 | 25 | `6f0b486ae7c1dd3383b27ea903bbc86256305574ae6ccbed5aec7646073dd501` | `16ee69533ef8175d5266e3eeffb224034ca00fce11f3b373dc75cac08a6fb3c2` |
+| `button.iron.normal.webp` | 2 | 58 | `1cf5e170e375a1c9aee777b117f776dde0bc12042db2238f551e36bbeddbc4eb` | `5e27f9d87b3e5744ac585708b69f9bf1918986f2314726541dfec157937cdbd4` |
+| `cap.dpad.cap.webp` | 1 | 69 | `6a313bd8ab75cb91ea41de47cfb2159da2f1cd9be687106b86a21890ef9794cc` | `3812a160e897fb1c39485999af2bff5050b6f4e54b7ee591998d0876ee78e4ed` |
+| `card.frame.cosmetic.frame_5.webp` | 2 | 292 | `a568cd2d31e526500274150b835196c58e249e38e32d39aaefb4492639be535f` | `9cb026f834518b84a62182c2c08fdc4564076ee56946d7d43c70fffaf70cfa48` |
+| `card.frame.cosmetic.frame_6.webp` | 1 | 409 | `a41aeee479566689257540866e33537ad395423db0966777214e3ba870d8052c` | `185b513262f07fbe8e8d80ab5b89bd38155fbc2562c5c30c3346ccfb7fe50670` |
+| `chip.selected.webp` | 2 | 117 | `e6e55b6856965fb6628a1aa622e8d63851b72ae3db1c850f874129399b181e3c` | `a54151188ab5c788dfd8ec9df6ef89ac750f526a41ada540bccf6b9640e34df2` |
+| `chip.unselected.webp` | 2 | 250 | `e3dc1ac86d09e6333b78459046b812d88b13d6e9da39bbfdd943d753eda4afcc` | `6edb89fc195f798c77550ddc33e21461f1f189df06f3680a9dd34c85fbc35a3b` |
+| `node.current.webp` | 1 | 5 | `cdec8778425f4defb25512cd493035356a3f429c068722f6fc24a944e523d895` | `e9625a89de3423acc7c5f38c86bb3637f27502188ba1cf5efef58c99b12c0b01` |
+| `panel.crest.crest.webp` | 1 | 7 | `39889ef12f05532c655d46a4e78e96a5b1453d22bd125cfe034874ce877cff34` | `8dbc04ef0c4344801e8dd45de892055d50d8b0a7971c1c7244a9ead76591ae7c` |
+| `panel.frame.frame.webp` | 2 | 66 | `800870d36798207664b24ed19325b48827e7609364b4f2fa659773159558071e` | `cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4` |
+| `path.dash.travelled.webp` | 2 | 62 | `098a52ef16bf5efdf175723db983967608d8efc14f4e0b4a028ab657dbf787c1` | `ec2c32a87838f07b464b4de9b3c32f9cc92e6f6171fe96c374226345cb923636` |
+| `plate.row.row.webp` | 1 | 127 | `da85c6606bee5c4a7ac763efb241ccfebc0a558276cb6c1201cecfdeefe150e1` | `2ec468732f93f798ad7d3038410b5655927209c8f7a89c5e422693b6ef3ccbfd` |
+| `redraw/button.danger.plate_c_t1.webp` | 1 | 34 | `7218bada099ad279137fbbe4f25aff79972ee32b9edab264bfdc9849defc0400` | `221c702ec2537985cf1495fef69a78d19a7bc0d2c343eb46001fb096e00cae4c` |
+| `redraw/button.disabled.plate.png` | 1 | 1,833 | `d5101fbbc0cd0385d4cd19aa501530818e735eafaba40ba97985cce715983708` | `3c78cd04c482f17cbefb78cfbf9e2fa8c52ee9ed50ef5a2a85209805eb911967` |
+| `redraw/button.iron.normal.png` | 32 | 92 | `b233528e28d3d8fcab14ba7bdf4a2e23fe2f403ce92be0bf1c4bf48e56d2c708` | `9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef` |
+| `redraw/button.small.gold.normal.png` | 45 | 121 | `d4fec92dd4714945e9408370e619a146716167002bced0cbaefe657c8e927d2f` | `ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3` |
+| `redraw/card.frame.cosmetic.frame_3_t2.png` | 2 | 36 | `7d9df6deebbb585a56973415c53569039a796d1b7af66175a65866d7e9000b84` | `b75ec4b578770568f8ec51e14cf3df3908ade3e6ef1152ebdc1378bd61583bfd` |
+| `redraw/card.frame.cosmetic.frame_4_t2.png` | 1 | 48 | `a18af841a203f51efd90cad2a381e3a65d43a1ecbcc67db11f44e613757d0490` | `623dd681fc0bbec9d56c37da3383af0569b01aabb1b701c948a7032884c4bcab` |
+| `redraw/card.frame.cosmetic.frame_5_t2.png` | 10 | 2,681 | `d72465a4859967d0e46acc484139b68401b486c96b8506ab184da4eb72f36929` | `a3b14af19138e9fa39d8e2db0ddca21c7121d00039abdec00de07c6fdb479868` |
+| `redraw/card.frame.evolved.frame_t6.webp` | 2 | 10 | `502e6238f9c824baf28cfacd2c2d1fdf21a48d5cd344cb920a7b50fb6b63d33d` | `5708babb759336c98eb60942622dca8c3da9df6daf55379eb334dc2ae0d112f0` |
+| `redraw/card.frame.gold.frame.png` | 1 | 906 | `f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c` | `ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909` |
+| `redraw/field.text.field_c2.png` | 1 | 589 | `d629f29aff2d015a8243310ef42e78ed3dc1b26f243e619a72a1762ede111a5c` | `ec422cda272c7a6e253f19f822b37f4f7fe082fc406cb204bdd9ac8bd2445f8c` |
+| `redraw/flourish.rule.png` | 1 | 12 | `e076940f1d3b9c19a60c0f20abad0ce09593dcbd093810925d6f01ffbfe97866` | `9f37b7acd7b304aef25de678b865581228f6e035f63884c22c47d21b67036178` |
+| `redraw/frame.page.rails_t1.png` | 1 | 7 | `2c0a62016acc92b8bbe1f2e846b7fd71b63d01483705e27badc99531d97d146b` | `cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7` |
+| `redraw/header.bar.bar.png` | 1 | 103 | `576f6fe68fb7dac6367354c5d60b1b977e13cf80c2a0fb2ad647f229bbaded14` | `935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4` |
+| `redraw/pennant.victory.pennant.png` | 1 | 231 | `23b1977223fbeec3861ab3143fa00bdc6640e9232be5a7ec861a18f722c4e85d` | `f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2` |
+| `redraw/plaque.land.plaque.png` | 1 | 1,763 | `971cfa35b307b1e6388ea53ed306b1fa57f9cdf80de7029b55b736d58351e1ab` | `3753e3b7278de523d41bc53cd42e414482dece6aa625ad11b338d0b22bd09c88` |
+| `redraw/plate.row.normal_t3.webp` | 3 | 326 | `d5c35eb609ea7d7985f164027c014563080648ce1220c3b9a79b2c8dca6668bb` | `bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef` |
+| `redraw/plinth.turning_t1.webp` | 5 | 116 | `52d41899e2b4cc6b7cc384898a75a2f41d0756c8e4eb445b00595ff694fc1c63` | `e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0` |
+| `redraw/plinth.turning_t2.webp` | 4 | 389 | `9e48059c77b40f3d43da8643b54a363554a8ad0391b86f6b0fe96fba452b42c3` | `62ded60d4d0eb930cde8bc208278f718c8bb94aa7b72ab19a636083142c08701` |
+| `redraw/plinth.turning_t3.webp` | 4 | 104 | `78d1b141eb682137cf6fb0d22cbf02d224105f7df1ab19a83da30b11978a3d11` | `2fe8fa37c6895329e6b13d9107c3d61877d53eee26516af574b31bd71dfaa957` |
+| `redraw/tab.selected.png` | 1 | 266 | `b71025ea63e20fb83ee7b38d1fee1311974d9a05805d2899bbbea8b7daffb0c9` | `0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419` |
+| `ribbon.caption.ribbon.webp` | 1 | 112 | `2a56c11ae15d4efbebf11db2620c22c93d0a3cd9e0b8ead38e3353a6b32d2abe` | `be5515eea13eea7b0659eec40820be68c6933aba9fac16cb8d0f688e0cbe67ee` |
+| `scroll.thumb.webp` | 1 | 27 | `6ecb7645f40250b31fffeaaaf562181af8139196dd13719868e2ef63c6b5638a` | `28b7eafdddcd103178125fec9055fcf3a56d83f5964b6953eb6e9c614efc9ee2` |
+| `seal.seal.webp` | 2 | 12 | `58ba890842cf2c7926d616138636bb907e77f90e9fc330b208eab08cf52aee11` | `a4402ebcd9e9f78eac60b4613c7d92dc0b5d64b874dc96175cabe4a986e0b9db` |
+| `slot.slot.webp` | 1 | 9 | `44f5924cd1373abadc17f5ffe8c2c020f9ac97bcca2531430fc90182ccc5e377` | `761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d` |
+| `stepper.plate.plate.webp` | 1 | 12 | `05f59867065f240d45335c3e6fdc2da213be85527bdcfca3f73279adbab83d62` | `1054c9b164ead04d46a65a64a2550d1817d2e2e9e75ddc21109fbd637cd9acb0` |
+| `tooltip.plate.webp` | 1 | 7 | `69255fefebdb01e2360eafffee7b2f95e61216377f0d4289d8762dc671965b79` | `95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80` |
+| `tooltip.pointer.webp` | 1 | 46 | `ef15ee4a0123ffebfef3c78b71803403e47af8ae61cf223740ce7a8c7f9fd968` | `fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f` |
+| `well.art.well.webp` | 1 | 92 | `fb1abdcc0fb2c394d770246331b0361d169ea65fd5694b947c7c0db8b10af6f7` | `9b0638f9b556a049d1c24cf54fb14efb7a003592bd81b1319aa4e4d1e9ea2dba` |
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
