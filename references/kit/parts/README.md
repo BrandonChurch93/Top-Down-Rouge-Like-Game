@@ -426,3 +426,42 @@ Edge mend only. One picture is replaced at its own path, on root's working pick 
 | `redraw/card.frame.gold.frame.png` | 1 | 266 | `ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909` | `f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd` |
 
 MEASURED in this revision's kit_parts_status.json: 171 redraw rows; passed 0, fault 17, not judged 154.
+
+## Revision 20: landing 25, Edge Mend 1 (18 pictures, 22 outside lines)
+
+Prepared by painter_ab (PAB79) for root. This revision sits on revision 19. Root's working picks; nothing here is Brandon's rule or an approval. A status is not an approval, a count is not an approval, and only Brandon approves a look.
+
+Edge mend only. Eighteen pictures are replaced at their own paths by the cutter's Edge Take A of KBA-REDRAW-63 (knight_builder_a), the bytes as they lie in his two stored zips: 14 under `parts/` and 4 under `parts/redraw/`. Each take sets only the listed outside lines to (0, 0, 0, 0); nothing is painted; size and mode are unchanged; 0 px differ off those lines (MEASURED by decoding, by root's table ROOT-EDGE63-TAKES-CHECK.tsv and again by painter_ab's read PAB79-TAKES-READ.tsv, 80 rows, 0 disagree). The first line exposed by each clear passes the unchanged REDRAW-62 test (MEASURED by the cutter and by root): a count, not a verdict on any look. Take names, bins and counts stay as they are, and measured_on_sha256 is unchanged, as in pick 377 and landing 23. The three inner lines the finder listed stay not judged.
+
+Two stopped takes do not land and are kept in the drafts as evidence: `redraw/banner.red.banner.png` (top) and `redraw/panel.parchment.ornament.corner.png` (left), whose first exposed line faults on the same test. Those two pieces keep their earlier bytes here.
+
+Join read, from data only (PAB79-JOIN-READ.tsv): of the 22 cleared sides, 0 are laid flush against another piece or a repeat (join), 17 are free and 5 are UNKNOWN, so no take is held. Held is not a fault, and nothing is judged by this read. The UNKNOWN sides:
+
+- `badge.iron.webp` top: references/kit/KIT-PARTS.md:99; references/kit/kit_parts.json:2505
+- `badge.iron.webp` left: references/kit/KIT-PARTS.md:99; references/kit/kit_parts.json:2505
+- `bar.groove.track.track.webp` top: references/kit/KIT-PARTS.md:79; references/kit/KIT-PARTS.md:192
+- `redraw/bar.boss.track.track.png` bottom: references/kit/parts/kit_parts_status.json:4443; references/kit/KIT-PARTS.md:76
+- `redraw/plinth.turning_t2.webp` top: references/kit/parts/kit_parts_status.json:4575; references/kit/parts/kit_parts_status.json:4557
+
+| file | outside lines cleared | px changed | was sha256 | now sha256 |
+|---|---|---|---|---|
+| `badge.iron.webp` | top, left | 246 | `7a572d7082374fb525220a21a104ff14de8408bc9016c466f8a0871b8e08c26d` | `8ad30a7a47f2759a37846b7b9d1cab49a6033099304054c8c4d5f181ae90ece9` |
+| `bar.groove.track.track.webp` | top | 37 | `9ccd5d3274a2935cb40f15d6f8ce0c4354811589d528a710725eaabe5ffb0b6c` | `eac3b811f92bfab57540d6cb8dce3f209f7b0bd55da8d0ebf5f16d4a8d8ce5a3` |
+| `bar.health.track.track.webp` | top | 38 | `e3a3a73dae2e79ecab81573d11c1247e49e1b7692ea52ac7f5928cbd7261311d` | `cd30e34e20c729a816dfd71c95a2cfea907a365621c1cad48aa9cadf15d0d610` |
+| `bar.xp.track.track.webp` | top | 204 | `444a33da10f41bb4986805b95e95fb7b547ddf281c16ae5476e7737940d2569b` | `c621b8b4bfdb8467f842f5c436514595be2743e9fd07588a2f76148a2006d1f3` |
+| `button.small.gold.normal.webp` | bottom | 130 | `fb4abf7b03dffa34cb3938b08379e5229c59a4c3c5792bae69c7db3f73ab9fe0` | `630c6045f69da0a779fb45eb09e9e4e6cdab7932582cfe9e6967ae51f3aa3ebc` |
+| `button.small.iron.normal.webp` | top | 36 | `b77d0deafc967b7d1bd6fa450071e42bfeb940d55312a15eac85a32f883355fa` | `8cd538137eb9182e666cae3106eb61faf14c01731c7637c50771731646599383` |
+| `cap.bumper.cap.webp` | top, right | 120 | `aab5d46b7fcd4aa8fce4b9414d94d673ee755d50dc1961ebe1e8dd0fd66b7117` | `5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b` |
+| `card.frame.cosmetic.frame_2.webp` | left | 61 | `5335d880178c653d0e8db9109441f50e800b8ff22885b0e390c920ea6a19b02f` | `1caaf65ae610ed4342ef80b5ebd45a4ab63f44bd4ca58a786b6553088bcdbe87` |
+| `card.frame.cosmetic.frame_4.webp` | top | 47 | `13646e6d51ff9e78fb43baed45f7ccb4134f6e189d51df0ef094b4ea45baea50` | `1fbe602c5f610f231c44037a652bd787696d73431be52f9c2b842901c97475e9` |
+| `chip.selected.webp` | top | 451 | `a54151188ab5c788dfd8ec9df6ef89ac750f526a41ada540bccf6b9640e34df2` | `213fc74e78a336b9b93ca9171406f0109428e6d3bdc019176fae5cddc63e8ccc` |
+| `field.text.field.webp` | top, right | 143 | `6097ac99bcd51c3d58fcc26400be2dca04a57dc87afac012f84f154f60fd28fc` | `f41a1d2a5b50478a01f631579b226a88a60d7eec48e2725728d7844daef14d88` |
+| `key.wide.cap.webp` | top | 190 | `5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1` | `1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf` |
+| `redraw/bar.boss.track.track.png` | bottom | 494 | `0f9a2f9eaede7982c3e2a2f59570e644fa69781b83c994a42e04533dbba0d014` | `43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28` |
+| `redraw/button.disabled.plate.png` | top | 161 | `3c78cd04c482f17cbefb78cfbf9e2fa8c52ee9ed50ef5a2a85209805eb911967` | `31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7` |
+| `redraw/card.frame.cosmetic.frame_5_t2.png` | right | 18 | `a3b14af19138e9fa39d8e2db0ddca21c7121d00039abdec00de07c6fdb479868` | `a16cd59086d5bfd1b7508ea14bb3e5ae019bcb8380a14209981b61a60115f36d` |
+| `redraw/plinth.turning_t2.webp` | top | 42 | `62ded60d4d0eb930cde8bc208278f718c8bb94aa7b72ab19a636083142c08701` | `d96dcef74f467fb6b19c172ff359a874b0022c108e76b177c567458945e93a38` |
+| `ribbon.caption.ribbon.webp` | top, right | 217 | `be5515eea13eea7b0659eec40820be68c6933aba9fac16cb8d0f688e0cbe67ee` | `63d341104d97e7635ef4760090099de300953b75725729cf066580dde7d47ce2` |
+| `stepper.plate.plate.webp` | top | 251 | `1054c9b164ead04d46a65a64a2550d1817d2e2e9e75ddc21109fbd637cd9acb0` | `aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93` |
+
+MEASURED in this revision's kit_parts_status.json: parts fault 31; parts not judged 14; parts passed 41; redraw_parts fault 17; redraw_parts not judged 154 (the same as revision 19).
