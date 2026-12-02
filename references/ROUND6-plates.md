@@ -9,6 +9,7 @@ How to read it:
 - Every entry is a PROPOSAL of Project Planner, written by a helper who looked at the Round 5 picture and the plan. Brandon approved the nine recommendations as a whole on Nov 29, 2026; he chose no entry. MEASURED in an entry is its writer's measurement.
 - `Pass in` lists what the picture call is given, in order. `Keep` is what must not change. `Test` is how the new picture is passed or failed. `Source` is the plan line the entry rests on.
 - `picked` or `the pick` in an entry means the take that passed the reference chat's check, never a choice of Brandon's.
+- Read with LR333 and LR466 of Nov 30, 2026: a danger mark on a plate is laid by code as the card's shape grown outward by `mark_paint_outset_L` = 0.47 L on every side; harmless cues stay at the card's size (LR333 point 9). No entry below is edited by hand.
 
 A plate here is a picture made by code that takes no code of its own. Each is filed under what it follows.
 

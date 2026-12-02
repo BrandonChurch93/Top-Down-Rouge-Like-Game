@@ -9,6 +9,7 @@ How to read it:
 - Every entry is a PROPOSAL of Project Planner, written by a helper who looked at the Round 5 picture and the plan. Brandon approved the nine recommendations as a whole on Nov 29, 2026; he chose no entry. MEASURED in an entry is its writer's measurement.
 - `Pass in` lists what the picture call is given, in order. `Keep` is what must not change. `Test` is how the new picture is passed or failed. `Source` is the plan line the entry rests on.
 - `picked` or `the pick` in an entry means the take that passed the reference chat's check, never a choice of Brandon's.
+- Read with LR333 and LR465 of Nov 30, 2026: the footprint these entries test is the card's shape; the paint is that shape grown outward by `mark_paint_outset_L` = 0.47 L on every side, and the marks of `FX11` and `FX12` are laid again by code under LR465 (5). `FX6` and `FX8` are records for the look of marks (LR466). No entry below is edited by hand.
 
 ## `FX11`, follows `FX6`: Enemy danger marks, each as a strip of three moments (9 tiles, 0 pictures to draw)
 

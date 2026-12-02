@@ -604,7 +604,7 @@ Every setting with its default, what Reduce Motion changes, the three colour set
 
 - The sound list is research/round2/sound_asset_list.md (D56).
 - Each weapon, evolution, mutation stage, chest moment and boss warning needs its own sound; the list covers them.
-- The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner, an outline pulse, the save banner, the summary. Nothing a player needs is in sound alone, and with flashing Off no cue is a bright flash. A save that fails while the ride is live gives its cue, the sound and the banner together, on the first screen after it where the banner stands (LR408: the banner is not drawn over live play), so the sound is never heard without its picture.
+- The cues that carry meaning (boss warning, hurt, a save that failed, Collect) are the same every time and each also has a picture: a banner, an outline pulse, the save banner, the summary. Nothing a player needs is in sound alone, and with flashing Off no cue is a bright flash. A save that fails while the ride is live gives its cue, the sound and the banner together, on the first screen after it where the banner stands (LR408: the banner is not drawn over live play), so the sound is never heard without its picture (PROPOSAL of Project Planner, Nov 30, 2026).
 - No ElevenLabs number is stated here; Brandon has set none.
 
 ## 14. Still Brandon's to decide

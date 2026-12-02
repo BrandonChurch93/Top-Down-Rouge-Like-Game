@@ -313,7 +313,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.title.logo` | `DUSK KNIGHT` | PROPOSAL (Systems section 11; drawn `ROUGELITE` is MEASURED, retired) | 300/28/1 | Game name; the painted logo carries it, this key is its read-out text |
 | `menu.title.ride` | `RIDE` | PROPOSAL (SCREENS-menus, Title) | 300/22/1 | First launch |
 | `menu.title.main_menu` | `MAIN MENU` | PROPOSAL (SCREENS-menus, Title) | 300/22/1 | Returning Title |
-| `menu.title.resume` | `RESUME` | MEASURED UI10-3 | 300/22/1 | Only with a valid saved run |
+| `menu.title.resume` | `RESUME` | MEASURED UI10-3 | 300/22/1 | Only with a valid saved run, or as the heading of the dark card of a run this build cannot read (LR390) |
 | `menu.app.name` | `Dusk Knight` | PROPOSAL | 90/12/1 | Name under the app icon (UI9-4) |
 | `menu.main.level_select` | `LEVEL SELECT` | MEASURED UI10-3 | 300/22/1 | |
 | `menu.main.upgrades` | `UPGRADES` | MEASURED UI10-3 | 300/22/1 | |
@@ -512,7 +512,7 @@ Featured event names on the level panel (Systems section 9, D33). The event kind
 | `menu.outfitter.get_in_store` | `Buy this look in the Store.` | PROPOSAL | 312/16/2 | Unowned look shown locked |
 | `menu.stable.title` | `STABLE` | MEASURED UI10-3 | 300/28/1 | |
 | `menu.stable.mount_name` | `{mount}` | PROPOSAL | 200/16/1 | |
-| `menu.stable.ninth` | `White Hart` | PROPOSAL (`GAME-PLAN-catalogue.md`, `mount_ninth`, LR111) | 200/16/1 | Working name for Land 7's mount (MO15-1 until second take passes); same stats as every mount |
+| `menu.stable.ninth` | `White Hart` | PROPOSAL (`GAME-PLAN-catalogue.md`, `mount_ninth`, LR111) | 200/16/1 | Working name for Land 7's mount (MO15-1, the working picture, LR233); same stats as every mount |
 | `menu.stable.equipped` | `Equipped` | PROPOSAL (SCREENS-menus) | 90/16/1 | |
 | `menu.stable.equip` | `EQUIP` | PROPOSAL (LR441) | 132/16/1 | Action of an owned mount that is not equipped |
 | `menu.stable.preview` | `MUTATION PREVIEW` | PROPOSAL (SCREENS-menus) | 312/22/1 | |

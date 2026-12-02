@@ -146,10 +146,10 @@ Every lord level Clear records the mount ridden on its receipt as `mount_used_id
 | mount_sabre_cat | Sabre Cat | Spotted cat with long pale sabres. | MO9-3 | First clear LA4 level 10, Pharaoh of Dust |
 | mount_war_bear | War Bear | Ivory-white bear with heavy shoulders. | MO5-3 | First clear LA5 level 10, The Winter Sovereign |
 | mount_wingless_drake | Wingless Drake | Grounded drake in ember red. | MO14-2 | First clear LA6 level 10, The Ashen Monarch |
-| mount_ninth | White Hart | Ivory-white hart with wide branching pale antlers. | MO15-1 (until second take passes) | First clear LA7 level 10, The Gloaming Queen |
+| mount_ninth | White Hart | Ivory-white hart with wide branching pale antlers. | MO15-1 (the working picture, LR233; the second take is MO16-1 and the pick is Brandon's, LR225 (3)) | First clear LA7 level 10, The Gloaming Queen |
 | mount_gryphon | Gryphon | Pale-grey gryphon, riding on the ground with folded wings. | MO12-3 | First clear LA8 level 10, The Dawn Archon |
 
-White Hart (MO15-1) is Land 7's mount, recommended by Project Planner from the six MO15 candidates (LR72) and approved by Brandon with the Round 5 report on Nov 29, 2026 (LR111). Like every mount, it is a cosmetic look with unchanged riding stats. MO15-1 is the picture until its second take passes the six-place mutation clearance check in `GAME-PLAN-systems.md` section 7. White Hart is a low-risk working name and has not had trademark clearance. The three rejected mounts do not return.
+White Hart (MO15-1) is Land 7's mount, recommended by Project Planner from the six MO15 candidates (LR72) and approved by Brandon with the Round 5 report on Nov 29, 2026 (LR111). Like every mount, it is a cosmetic look with unchanged riding stats. MO15-1 is the working picture (LR233). The second take, MO16-1, is drawn; both takes meet the six-place mutation clearance check in `GAME-PLAN-systems.md` section 7 as now worded (LR225), and which of the two is the picture is Brandon's to pick (LR225 (3)). White Hart is a low-risk working name and has not had trademark clearance. The three rejected mounts do not return.
 
 ## Achievements
 
@@ -463,7 +463,7 @@ From the Round 5 folder run `python3 game-plan/model/check_catalogue.py`; use `-
 
 ## Review notes
 
-- UNKNOWN: trademark clearance for the working name White Hart (`mount_ninth`) and passing art for its `MO15-1` second take; `MO15-1` stands until that second take passes (LR111), and standalone reveal paintings beyond the `UI46` Giant Boar and Gryphon proofs remain to draw.
+- UNKNOWN: trademark clearance for the working name White Hart (`mount_ninth`) and which take is its picture, the first (`MO15-1`, the working picture, LR233) or the second (`MO16-1`), which is Brandon's to pick (LR225 (3)); standalone reveal paintings beyond the `UI46` Giant Boar and Gryphon proofs remain to draw.
 - UNKNOWN: whether Brandon will use the matching-cloak versions of the three earned dyes. Store them as art alternatives to the same items, not six separate deeds.
 - UNKNOWN: whether Survivor.io has a full in-game Bestiary with lifetime per-body kills, or Vampire Survivors has a rider mount catalogue separate from character selection. The opened pages do not establish either.
 - PROPOSAL for the art review: verify the stock sunburst banner and clean stock card border read separately from every paid option at upright phone size.
