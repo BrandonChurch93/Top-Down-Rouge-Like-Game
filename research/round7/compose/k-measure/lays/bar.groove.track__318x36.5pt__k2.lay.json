@@ -1,0 +1,270 @@
+{
+ "part": "bar.groove.track",
+ "kind": "plate",
+ "asked": {
+  "w_pt": 318.0,
+  "h_pt": 36.5,
+  "device_px_per_pt": 2,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
+  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
+  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": "references/kit/parts/redraw/bar.groove.track.track.png",
+  "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+  "size_px": [
+   515,
+   30
+  ],
+  "as_the_tool_reads_it": {
+   "size_px": [
+    515,
+    30
+   ],
+   "sha256_of_the_rgba_bytes": "72139136f99a8d39b37901c35e3540a7f17c77966242419df4b2d49a11aa23b7",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "bar.groove.track__318x36.5pt__k2.lay.webp",
+  "sha256": "6f402a7bd90ed5771e63f451ee7a70697bb6adfe06a75d98aaaf1999236062a3",
+  "size_px": [
+   636,
+   73
+  ],
+  "sha256_of_the_rgba_bytes": "0fc4d167edfef54a3f45821518e8a7420e8e72420c40bc75aa30a045a13bac46",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 318 by 36.5 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px"
+ },
+ "notes_of_the_tool": [
+  "bar.groove.track: way 3: the run (245 pt) is laid from the row colours of its 455 px painted plain run; the grain of floor.iron multiplied in at 0.35"
+ ],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "scale_laid_px_per_source_px": 2.433333333333333,
+  "caps_source_px": [
+   30,
+   30
+  ],
+  "run_source_px": [
+   30,
+   485
+  ],
+  "caps_at_this_height_px": [
+   73,
+   73
+  ],
+  "way": "way 3 of G22: the run is not cut from the painting; it is generated: one colour for each row (the median colour of that row of the painted plain run), constant along the row, times the grain of a painted field (Kit.laid_run)",
+  "run_joins": "none laid",
+  "segments": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     73
+    ],
+    "y": [
+     0,
+     73
+    ],
+    "source_box": [
+     0,
+     0,
+     30,
+     30
+    ],
+    "sampled": "the whole source, box as given, to 73 by 73 px",
+    "reads_past_the_cut_px": 3
+   },
+   {
+    "what": "run",
+    "x": [
+     73,
+     563
+    ],
+    "y": [
+     0,
+     73
+    ],
+    "source_box": [
+     30,
+     0,
+     485,
+     30
+    ],
+    "need_source_px": 201.36986301369865,
+    "generated": true,
+    "recipe": {
+     "row_field": "for each source row y of the plain run (the crop source_box): RGB = the median, channel by channel, of its px with alpha over 128 (a row with 4 such px or fewer takes the last such row above it; the rows before the first take the first); alpha = the median alpha of the row. The column of 30 rows is written as 8-bit RGBA (clipped, cut down to whole numbers) and resampled to 1 by H px with the sampler; that column is repeated along the row, W times",
+     "blend": "RGB = row_field RGB * (1 + strength * (field_light - 1)), in float; alpha is the row field's alpha, the grain does not touch it",
+     "quantization": "clipped to 0..255 and cut down to a whole number (numpy astype uint8), not rounded",
+     "seed": "none: nothing is random",
+     "mask": "none beyond the row field's alpha",
+     "strength": 0.35,
+     "texture": {
+      "part": "floor.iron",
+      "source": {
+       "repo_path": "references/kit/parts/floor.iron.floor.webp",
+       "sha256": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
+       "size_px": [
+        1536,
+        1024
+       ],
+       "as_the_tool_reads_it": {
+        "size_px": [
+         1536,
+         1024
+        ],
+        "sha256_of_the_rgba_bytes": "954a2f61c8cae311fa0b387464590e0660fc47c620dae877e67ea6fed712159c",
+        "steps_by_code": "none: the file as it is, read as RGBA"
+       }
+      },
+      "px_per_pt": 2.0,
+      "tile_the_tool_reads": {
+       "what": "the field and its mirror pictures, made by Kit.floor_tile() for this run",
+       "size_px": [
+        3072,
+        2048
+       ],
+       "sha256_of_the_rgba_bytes": "3c6c4fb8cee2226500d510e35b02099c23025a65b42c5bc49d60f152f61ad390",
+       "field_px": [
+        1536,
+        1024
+       ]
+      }
+     },
+     "field_light": "the tile as 8-bit grey (Pillow convert(\"L\")); a crop of 490 by 73 px (W / k * px_per_pt by H / k * px_per_pt, rounded) with its top left at (523, 475), px taken with wrap-around past the tile's edge (numpy take, mode \"wrap\"); written as 8-bit grey and resampled to W by H = 490 by 73 px with the sampler; divided by its own mean (or by 1 if the mean is under 1)",
+     "crop": {
+      "origin_px": [
+       523,
+       475
+      ],
+      "size_px": [
+       490,
+       73
+      ],
+      "wrap": "numpy take, mode \"wrap\", on both axes",
+      "phase": "the origin above; the same for every lay of this size"
+     }
+    },
+    "files": {
+     "grain": {
+      "file": "bar.groove.track__318x36.5pt__k2.grain.npy",
+      "sha256": "1d1f466774ef9ed604fcb83af99aab60eb069e83ad78ebf93e402a2fd507928d",
+      "shape": [
+       73,
+       490
+      ],
+      "dtype": "float64",
+      "what": "1 + strength * (field_light - 1): what the row field's RGB is multiplied by"
+     },
+     "check": "row_field * grain, clipped and cut down, is the run the tool laid, px for px (compared here)",
+     "run": {
+      "file": "bar.groove.track__318x36.5pt__k2.run.webp",
+      "sha256": "2279393d18de57f48989cd2066bde758896bfc5ef1ad3a4c4dfcbe42ac1fc983",
+      "size_px": [
+       490,
+       73
+      ],
+      "sha256_of_the_rgba_bytes": "016122a75185204fcd2c2e0b6ec13762d0843db4827e9d197a24b56bc381e2df",
+      "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+      "what": "the generated run alone, as it lies in the lay at x = 73 to 563: the row field, constant along each row, times the grain"
+     },
+     "row_field": {
+      "file": "bar.groove.track__318x36.5pt__k2.row_field.webp",
+      "sha256": "3c8af0a29f29b2b9b1c50e1a15baf487224f78a823dac7ff7dc6e6212310789f",
+      "size_px": [
+       490,
+       73
+      ],
+      "sha256_of_the_rgba_bytes": "ce9536c6337cf9dd73eb730673a2b6e0bf69038330dd8e59d96c778f01abe525",
+      "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+      "what": "the same call with the grain left out, all else the same: one colour for each row, constant along the row",
+      "constant_along_each_row": true
+     }
+    },
+    "sampler_of_the_row_field": "the sampler, on a picture 1 px wide",
+    "spans_with_no_seam": [
+     [
+      73,
+      563
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     563,
+     636
+    ],
+    "y": [
+     0,
+     73
+    ],
+    "source_box": [
+     485,
+     0,
+     515,
+     30
+    ],
+    "sampled": "the whole source, box as given, to 73 by 73 px",
+    "reads_past_the_cut_px": 3
+   }
+  ],
+  "seams": [
+   {
+    "what": "left cap to run",
+    "axis": "x",
+    "at": 73,
+    "between_px": [
+     72,
+     73
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": false,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      70
+     ]
+    ]
+   },
+   {
+    "what": "run to right cap",
+    "axis": "x",
+    "at": 563,
+    "between_px": [
+     562,
+     563
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": false,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      73
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   636,
+   73
+  ]
+ }
+}

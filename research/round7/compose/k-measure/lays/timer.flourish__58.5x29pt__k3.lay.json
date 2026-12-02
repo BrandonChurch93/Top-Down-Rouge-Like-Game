@@ -1,0 +1,61 @@
+{
+ "part": "timer.flourish",
+ "kind": "piece",
+ "asked": {
+  "w_pt": 58.5,
+  "h_pt": 29.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
+  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
+  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": "references/kit/parts/redraw/timer.flourish.flourish.png",
+  "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+  "size_px": [
+   200,
+   99
+  ],
+  "as_the_tool_reads_it": {
+   "size_px": [
+    200,
+    99
+   ],
+   "sha256_of_the_rgba_bytes": "1dec0166111234c401cbfa43bb8c5aca29b03fec375314bb5226616ea1d2c553",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "lay": null,
+ "not_available": "a part of kind \"piece\": the tool makes no lay of it. Chromium scales the picture whole in the page (CSS object-fit: contain, centred in the box): there is no cap, cut, fold or join, and the scaled px are Chromium's, not the tool's",
+ "fitted": {
+  "box_pt": [
+   58.5,
+   29.0
+  ],
+  "drawn_pt": [
+   58.5,
+   28.9575
+  ],
+  "drawn_device_px": [
+   175.5,
+   86.8725
+  ],
+  "source_px": [
+   200,
+   99
+  ],
+  "scale_device_px_per_source_px": 0.8775,
+  "note": "worked out from the box and the picture's shape as the tool's own check does (min(w, h * pw / ph)); a piece with \"middle\" asked at another shape is laid by Kit.rule(), which lay.py does not serve"
+ }
+}

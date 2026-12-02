@@ -1,0 +1,1088 @@
+{
+ "part": "card.frame.evolved",
+ "kind": "frame",
+ "asked": {
+  "w_pt": 734.0,
+  "h_pt": 163.5,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
+  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
+  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": "references/kit/parts/redraw/card.frame.evolved.frame_t5.webp",
+  "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+  "size_px": [
+   2046,
+   602
+  ],
+  "as_the_tool_reads_it": {
+   "size_px": [
+    2046,
+    602
+   ],
+   "sha256_of_the_rgba_bytes": "912e009972b1eda6d133c48a9b309275d60152910ae8db38d507f41ff1b66090",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "band_as_laid_pt": 52.666666666666664,
+ "factor_of_its_own_band": 1.0,
+ "lay": {
+  "file": "card.frame.evolved__734x163.5pt__k3.lay.webp",
+  "sha256": "85647604b21bc6c4e02dfdd087d03b307560c43519cdc1f24bd5a63124cdaf21",
+  "size_px": [
+   2202,
+   490
+  ],
+  "sha256_of_the_rgba_bytes": "b0155dded0f705fb882f548b3c1d7ae095107a2ddbc696e0916da24cdee0ed0f",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.frame() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 734 by 163.5 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px; this size is not whole device px (2202 by 490.5): Chromium resamples the raster a little in the page, and that is not in this file"
+ },
+ "notes_of_the_tool": [
+  "card.frame.evolved: an edge run (290 pt across, 11 pt down at this band) is shorter than this use (629 by 58 pt); it is mirrored and repeated"
+ ],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "way": "a frame: four corners at their own shape, the rails cut from their runs (mirrored and repeated where the use is longer), the middle left clear",
+  "scale_laid_px_per_source_px": 0.5791208791208792,
+  "slice_source_px": {
+   "left": 273,
+   "top": 273,
+   "right": 273,
+   "bottom": 273
+  },
+  "band_pt": {
+   "own": 52.7,
+   "asked": 52.7
+  },
+  "corners_laid_px": {
+   "left": 158,
+   "right": 158,
+   "top": 158,
+   "bottom": 158
+  },
+  "middle_laid_px": [
+   1886,
+   174
+  ],
+  "axis_of_a_seam": "\"x\": a line between two columns, at x; \"y\": a line between two rows, at y; \"across\": the half-open span of the other axis it runs through",
+  "rail_joins": "14 laid",
+  "segments": [
+   {
+    "what": "corner top left",
+    "x": [
+     0,
+     158
+    ],
+    "y": [
+     0,
+     158
+    ],
+    "source_box": [
+     0,
+     0,
+     273,
+     273
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 0,
+     "right": 4,
+     "above": 0,
+     "below": 4
+    }
+   },
+   {
+    "what": "corner top right",
+    "x": [
+     2044,
+     2202
+    ],
+    "y": [
+     0,
+     158
+    ],
+    "source_box": [
+     1773,
+     0,
+     2046,
+     273
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 4,
+     "right": 0,
+     "above": 0,
+     "below": 4
+    }
+   },
+   {
+    "what": "corner bottom left",
+    "x": [
+     0,
+     158
+    ],
+    "y": [
+     332,
+     490
+    ],
+    "source_box": [
+     0,
+     329,
+     273,
+     602
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 0,
+     "right": 4,
+     "above": 4,
+     "below": 0
+    }
+   },
+   {
+    "what": "corner bottom right",
+    "x": [
+     2044,
+     2202
+    ],
+    "y": [
+     332,
+     490
+    ],
+    "source_box": [
+     1773,
+     329,
+     2046,
+     602
+    ],
+    "sampled": "the whole source, box as given",
+    "reads_past_the_cut_px": {
+     "left": 4,
+     "right": 0,
+     "above": 4,
+     "below": 0
+    }
+   },
+   {
+    "what": "rail top",
+    "x": [
+     158,
+     2044
+    ],
+    "y": [
+     0,
+     158
+    ],
+    "source_box": [
+     273,
+     0,
+     1773,
+     273
+    ],
+    "runs_along": "x",
+    "sampled": "the strip (made of crops of the rail), box = cut_from_strip along its axis, its whole thickness",
+    "run_px": 1500,
+    "need_source_px": 3256.660341555977,
+    "repeated": true,
+    "tiles": 3,
+    "tiles_are": "the run, its mirror image, the run, ... laid end to end (the strip)",
+    "strip_px": 4500,
+    "cut_from_strip": [
+     621.6698292220115,
+     3878.3301707779883
+    ],
+    "laid_px": 1886,
+    "laid_px_per_source_px": 0.5791208791208792,
+    "folds": [
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       1499,
+       1500
+      ],
+      "run_px_pair": [
+       1499,
+       1499
+      ],
+      "at": 508.65934065934067,
+      "inside_laid_px": 508,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       2999,
+       3000
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 1377.3406593406594,
+      "inside_laid_px": 1377,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     }
+    ],
+    "resampled": true
+   },
+   {
+    "what": "rail bottom",
+    "x": [
+     158,
+     2044
+    ],
+    "y": [
+     332,
+     490
+    ],
+    "source_box": [
+     273,
+     329,
+     1773,
+     602
+    ],
+    "runs_along": "x",
+    "sampled": "the strip (made of crops of the rail), box = cut_from_strip along its axis, its whole thickness",
+    "run_px": 1500,
+    "need_source_px": 3256.660341555977,
+    "repeated": true,
+    "tiles": 3,
+    "tiles_are": "the run, its mirror image, the run, ... laid end to end (the strip)",
+    "strip_px": 4500,
+    "cut_from_strip": [
+     621.6698292220115,
+     3878.3301707779883
+    ],
+    "laid_px": 1886,
+    "laid_px_per_source_px": 0.5791208791208792,
+    "folds": [
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       1499,
+       1500
+      ],
+      "run_px_pair": [
+       1499,
+       1499
+      ],
+      "at": 508.65934065934067,
+      "inside_laid_px": 508,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       2999,
+       3000
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 1377.3406593406594,
+      "inside_laid_px": 1377,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     }
+    ],
+    "resampled": true
+   },
+   {
+    "what": "rail left",
+    "x": [
+     0,
+     158
+    ],
+    "y": [
+     158,
+     332
+    ],
+    "source_box": [
+     0,
+     273,
+     273,
+     329
+    ],
+    "runs_along": "y",
+    "sampled": "the strip (made of crops of the rail), box = cut_from_strip along its axis, its whole thickness",
+    "run_px": 56,
+    "need_source_px": 300.45540796963945,
+    "repeated": true,
+    "tiles": 6,
+    "tiles_are": "the run, its mirror image, the run, ... laid end to end (the strip)",
+    "strip_px": 336,
+    "cut_from_strip": [
+     17.772296015180274,
+     318.22770398481975
+    ],
+    "laid_px": 174,
+    "laid_px_per_source_px": 0.5791208791208791,
+    "folds": [
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       55,
+       56
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 22.13846153846153,
+      "inside_laid_px": 22,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       111,
+       112
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 54.56923076923076,
+      "inside_laid_px": 54,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       167,
+       168
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 86.99999999999999,
+      "inside_laid_px": 86,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       223,
+       224
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 119.43076923076922,
+      "inside_laid_px": 119,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       279,
+       280
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 151.86153846153846,
+      "inside_laid_px": 151,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     }
+    ],
+    "resampled": true
+   },
+   {
+    "what": "rail right",
+    "x": [
+     2044,
+     2202
+    ],
+    "y": [
+     158,
+     332
+    ],
+    "source_box": [
+     1773,
+     273,
+     2046,
+     329
+    ],
+    "runs_along": "y",
+    "sampled": "the strip (made of crops of the rail), box = cut_from_strip along its axis, its whole thickness",
+    "run_px": 56,
+    "need_source_px": 300.45540796963945,
+    "repeated": true,
+    "tiles": 6,
+    "tiles_are": "the run, its mirror image, the run, ... laid end to end (the strip)",
+    "strip_px": 336,
+    "cut_from_strip": [
+     17.772296015180274,
+     318.22770398481975
+    ],
+    "laid_px": 174,
+    "laid_px_per_source_px": 0.5791208791208791,
+    "folds": [
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       55,
+       56
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 22.13846153846153,
+      "inside_laid_px": 22,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       111,
+       112
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 54.56923076923076,
+      "inside_laid_px": 54,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       167,
+       168
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 86.99999999999999,
+      "inside_laid_px": 86,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       223,
+       224
+      ],
+      "run_px_pair": [
+       0,
+       0
+      ],
+      "at": 119.43076923076922,
+      "inside_laid_px": 119,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     },
+     {
+      "what": "mirror join of a repeat",
+      "strip_px_pair": [
+       279,
+       280
+      ],
+      "run_px_pair": [
+       55,
+       55
+      ],
+      "at": 151.86153846153846,
+      "inside_laid_px": 151,
+      "between_px": null,
+      "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it"
+     }
+    ],
+    "resampled": true
+   }
+  ],
+  "seams": [
+   {
+    "what": "corner to rail, top left to top",
+    "axis": "x",
+    "at": 158,
+    "between_px": [
+     157,
+     158
+    ],
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      14,
+      15
+     ],
+     [
+      16,
+      43
+     ],
+     [
+      44,
+      45
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top to top right",
+    "axis": "x",
+    "at": 2044,
+    "between_px": [
+     2043,
+     2044
+    ],
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      14,
+      15
+     ],
+     [
+      16,
+      43
+     ],
+     [
+      44,
+      45
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, bottom left to bottom",
+    "axis": "x",
+    "at": 158,
+    "between_px": [
+     157,
+     158
+    ],
+    "across": [
+     332,
+     490
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      444,
+      445
+     ],
+     [
+      446,
+      473
+     ],
+     [
+      474,
+      475
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, bottom to bottom right",
+    "axis": "x",
+    "at": 2044,
+    "between_px": [
+     2043,
+     2044
+    ],
+    "across": [
+     332,
+     490
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      444,
+      445
+     ],
+     [
+      446,
+      473
+     ],
+     [
+      474,
+      475
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top left to left",
+    "axis": "y",
+    "at": 158,
+    "between_px": [
+     157,
+     158
+    ],
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      12,
+      13
+     ],
+     [
+      14,
+      40
+     ],
+     [
+      41,
+      42
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, left to bottom left",
+    "axis": "y",
+    "at": 332,
+    "between_px": [
+     331,
+     332
+    ],
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      12,
+      13
+     ],
+     [
+      14,
+      40
+     ],
+     [
+      41,
+      42
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, top right to right",
+    "axis": "y",
+    "at": 158,
+    "between_px": [
+     157,
+     158
+    ],
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      2160,
+      2161
+     ],
+     [
+      2162,
+      2189
+     ],
+     [
+      2190,
+      2191
+     ]
+    ]
+   },
+   {
+    "what": "corner to rail, right to bottom right",
+    "axis": "y",
+    "at": 332,
+    "between_px": [
+     331,
+     332
+    ],
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      2160,
+      2161
+     ],
+     [
+      2162,
+      2189
+     ],
+     [
+      2190,
+      2191
+     ]
+    ]
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     1499,
+     1500
+    ],
+    "run_px_pair": [
+     1499,
+     1499
+    ],
+    "at": 666.6593406593406,
+    "inside_laid_px": 666,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail top",
+    "axis": "x",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     2999,
+     3000
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 1535.3406593406594,
+    "inside_laid_px": 1535,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail top",
+    "axis": "x",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     1499,
+     1500
+    ],
+    "run_px_pair": [
+     1499,
+     1499
+    ],
+    "at": 666.6593406593406,
+    "inside_laid_px": 666,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail bottom",
+    "axis": "x",
+    "across": [
+     332,
+     490
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     2999,
+     3000
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 1535.3406593406594,
+    "inside_laid_px": 1535,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail bottom",
+    "axis": "x",
+    "across": [
+     332,
+     490
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     55,
+     56
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 180.13846153846154,
+    "inside_laid_px": 180,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail left",
+    "axis": "y",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     111,
+     112
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 212.56923076923076,
+    "inside_laid_px": 212,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail left",
+    "axis": "y",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     167,
+     168
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 245.0,
+    "inside_laid_px": 244,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail left",
+    "axis": "y",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     223,
+     224
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 277.4307692307692,
+    "inside_laid_px": 277,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail left",
+    "axis": "y",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     279,
+     280
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 309.86153846153843,
+    "inside_laid_px": 309,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail left",
+    "axis": "y",
+    "across": [
+     0,
+     158
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     55,
+     56
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 180.13846153846154,
+    "inside_laid_px": 180,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail right",
+    "axis": "y",
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     111,
+     112
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 212.56923076923076,
+    "inside_laid_px": 212,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail right",
+    "axis": "y",
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     167,
+     168
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 245.0,
+    "inside_laid_px": 244,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail right",
+    "axis": "y",
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     223,
+     224
+    ],
+    "run_px_pair": [
+     0,
+     0
+    ],
+    "at": 277.4307692307692,
+    "inside_laid_px": 277,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail right",
+    "axis": "y",
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "mirror join of a repeat",
+    "strip_px_pair": [
+     279,
+     280
+    ],
+    "run_px_pair": [
+     55,
+     55
+    ],
+    "at": 309.86153846153843,
+    "inside_laid_px": 309,
+    "between_px": null,
+    "why_no_between_px": "the strip is resampled once after the fold: the seam lies inside the laid px named, and the sampler mixes both sides into the px round it",
+    "of": "rail right",
+    "axis": "y",
+    "across": [
+     2044,
+     2202
+    ],
+    "join": "laid",
+    "exclude_from_baseline": true
+   }
+  ],
+  "raster_px": [
+   2202,
+   490
+  ]
+ }
+}

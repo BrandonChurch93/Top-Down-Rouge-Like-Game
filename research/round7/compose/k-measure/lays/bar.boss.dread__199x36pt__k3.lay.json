@@ -1,0 +1,286 @@
+{
+ "part": "bar.boss.dread",
+ "kind": "plate",
+ "asked": {
+  "w_pt": 199.0,
+  "h_pt": 36.0,
+  "device_px_per_pt": 3,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
+  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
+  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": "references/kit/parts/redraw/bar.boss.dread.png",
+  "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+  "size_px": [
+   1875,
+   152
+  ],
+  "as_the_tool_reads_it": {
+   "size_px": [
+    1875,
+    152
+   ],
+   "sha256_of_the_rgba_bytes": "1d85fb89ee5afe199b1ba5f5bdaf176d7700fc52fe8713eb96a7918b569befbd",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "bar.boss.dread__199x36pt__k3.lay.webp",
+  "sha256": "81c061c7597ea121ae721d550c5e249330d12116c362671bed45b6b2db57ed96",
+  "size_px": [
+   597,
+   108
+  ],
+  "sha256_of_the_rgba_bytes": "78d00479069cdbf00186e978ef1b85d713bdb51e998a7fdcfa3da7c52ff0388d",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 199 by 36 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px"
+ },
+ "notes_of_the_tool": [
+  "bar.boss.dread: units: its run of 118.7 pt at 36.0 pt high holds 2 whole studs on each rail, 59.3 pt apart (painted 60.6 pt apart at this height); each stud is laid whole at its painted shape, the plain rail between is cut or runs on; nothing is stretched"
+ ],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "scale_laid_px_per_source_px": 0.7105263157894737,
+  "caps_source_px": [
+   169,
+   170
+  ],
+  "run_source_px": [
+   169,
+   1705
+  ],
+  "caps_at_this_height_px": [
+   120,
+   121
+  ],
+  "way": "units (release 4): the run is one unit painted over and over; whole units are laid, their studs evenly apart, the rail between them faded, nothing mirrored (Kit.unit_run)",
+  "run_joins": "3 laid",
+  "segments": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     120
+    ],
+    "y": [
+     0,
+     108
+    ],
+    "source_box": [
+     0,
+     0,
+     169,
+     152
+    ],
+    "sampled": "the whole source, box as given, to 120 by 108 px",
+    "reads_past_the_cut_px": 3
+   },
+   {
+    "what": "run",
+    "x": [
+     120,
+     476
+    ],
+    "y": [
+     0,
+     108
+    ],
+    "source_box": [
+     169,
+     0,
+     1705,
+     152
+    ],
+    "need_source_px": 501.03703703703707,
+    "unit_source_px": 256,
+    "strip_px": 501,
+    "whole_units": 2,
+    "fade_px": 16,
+    "laid_px_per_strip_px": 0.7105788423153693,
+    "resampled": true,
+    "fades": [
+     {
+      "what": "unit 0 faded in",
+      "stud_middle_strip_px": 125,
+      "unit_source_px": [
+       169,
+       425
+      ],
+      "strip_span": [
+       [
+        0,
+        16
+       ]
+      ],
+      "laid_span": null,
+      "why_no_laid_span": "the strip of 501 px is resampled once to 356 px after the fades: a strip px lies at laid x = lw + px * 0.7105788423153693"
+     },
+     {
+      "what": "unit 1 faded in",
+      "stud_middle_strip_px": 376,
+      "unit_source_px": [
+       425,
+       681
+      ],
+      "strip_span": [
+       [
+        242,
+        258
+       ]
+      ],
+      "laid_span": null,
+      "why_no_laid_span": "the strip of 501 px is resampled once to 356 px after the fades: a strip px lies at laid x = lw + px * 0.7105788423153693"
+     },
+     {
+      "what": "the rail as it meets the right cap, faded in",
+      "strip_span": [
+       [
+        485,
+        501
+       ]
+      ],
+      "laid_span": null,
+      "why_no_laid_span": "the strip of 501 px is resampled once to 356 px after the fades: a strip px lies at laid x = lw + px * 0.7105788423153693"
+     }
+    ],
+    "spans_with_no_seam": null,
+    "why_no_spans": "a fold, turn or fade of this run does not lie on whole laid px (see the seams): how far the sampler carries it to either side is not given here"
+   },
+   {
+    "what": "right cap",
+    "x": [
+     476,
+     597
+    ],
+    "y": [
+     0,
+     108
+    ],
+    "source_box": [
+     1705,
+     0,
+     1875,
+     152
+    ],
+    "sampled": "the whole source, box as given, to 121 by 108 px",
+    "reads_past_the_cut_px": 3
+   }
+  ],
+  "seams": [
+   {
+    "what": "left cap to run",
+    "axis": "x",
+    "at": 120,
+    "between_px": [
+     119,
+     120
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      27
+     ],
+     [
+      28,
+      29
+     ],
+     [
+      79,
+      80
+     ],
+     [
+      81,
+      108
+     ]
+    ]
+   },
+   {
+    "what": "unit 0 faded in (a cross-fade, no flip)",
+    "axis": "x",
+    "span": null,
+    "strip_span": [
+     0,
+     16
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "unit 1 faded in (a cross-fade, no flip)",
+    "axis": "x",
+    "span": null,
+    "strip_span": [
+     242,
+     258
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "the rail as it meets the right cap, faded in (a cross-fade, no flip)",
+    "axis": "x",
+    "span": null,
+    "strip_span": [
+     485,
+     501
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true
+   },
+   {
+    "what": "run to right cap",
+    "axis": "x",
+    "at": 476,
+    "between_px": [
+     475,
+     476
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      0,
+      27
+     ],
+     [
+      28,
+      29
+     ],
+     [
+      79,
+      80
+     ],
+     [
+      81,
+      108
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   597,
+   108
+  ]
+ }
+}

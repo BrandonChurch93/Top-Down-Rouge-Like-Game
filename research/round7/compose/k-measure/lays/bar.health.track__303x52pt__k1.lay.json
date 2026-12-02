@@ -1,0 +1,219 @@
+{
+ "part": "bar.health.track",
+ "kind": "plate",
+ "asked": {
+  "w_pt": 303.0,
+  "h_pt": 52.0,
+  "device_px_per_pt": 1,
+  "seat": false,
+  "slice_pt": null
+ },
+ "convention": "px (x, y) of the laid raster: x counts columns from its left edge, y rows from its top, both from 0; a span [a, b] in this file is half-open: it holds px a up to b - 1; a seam \"at\" a lies on the line between px a - 1 and px a, which are its \"between_px\"; source px are counted the same way on the picture as the tool reads it; \"spans_with_no_seam\" of a run: the x spans, on every row of the raster, that hold no fade, fold or turn of that run (its two seams with the caps are its ends); \"reads_past_the_cut_px\": MEASURED here at 8-bit depth with a white line one px wide on black, laid j px beyond the cut: the count of j for which a px of the resampled piece is not black",
+ "tool": {
+  "compose_py_sha256": "d91391075fb0e7af448162075c2cac7c66f105f4ffa47cd15c83ac4315d65a32",
+  "lay_py_sha256": "bfdf5d92681807a61113b0073259a519a7a281e3c411cba357682f94023b2d2e",
+  "parts_json_sha256": "1539cd88994de7f817f213fd5507c3e29a73e9607099f68d50f0014d87b6798c",
+  "rules": {
+   "file": "rules.json",
+   "plate_run_from": "ends"
+  },
+  "pillow": "13.0.0",
+  "numpy": "2.5.5"
+ },
+ "source": {
+  "repo_path": "references/kit/parts/redraw/bar.health.track.track.png",
+  "sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+  "size_px": [
+   943,
+   130
+  ],
+  "as_the_tool_reads_it": {
+   "size_px": [
+    943,
+    130
+   ],
+   "sha256_of_the_rgba_bytes": "3cbab888c84fdb01a2d11efaedf19b8d20eb5787c4b0a1b2baf81b3596620f2e",
+   "steps_by_code": "none: the file as it is, read as RGBA"
+  }
+ },
+ "sampler": "Pillow 13.0.0 Image.resize(size, LANCZOS, box): an RGBA picture is turned to premultiplied alpha (RGBa), resampled, and turned back (PIL/Image.py). Called on the whole source with a box, its taps can read source px beyond the box (\"reads_past_the_cut_px\", MEASURED here); called on a crop, no px outside the crop can be read",
+ "lay": {
+  "file": "bar.health.track__303x52pt__k1.lay.webp",
+  "sha256": "22d1ec4a2659f02589587b296c13a4d9b5cfd6c96b0d11b7000fb8fdcf10a3c4",
+  "size_px": [
+   303,
+   52
+  ],
+  "sha256_of_the_rgba_bytes": "9c88f6f50f85a6d82b7a39d0905a88a41c29609f46a7230186aadccb6b3a07a9",
+  "how": "lossless WebP, RGBA, the colour of clear px kept; read back and found the same px for px",
+  "what": "the raster Kit.plate() saved for the page: before any ink, glow, shadow, grey filter, flip or floor (those are laid by the page, over or under this picture, and are not in it)",
+  "in_the_page": "an <img> 303 by 52 pt wide and high: 1 px of it is 1 device px when the box lies on whole device px"
+ },
+ "notes_of_the_tool": [],
+ "replay": "the same to the pixel: the lay made a second time from this map's numbers is the tool's raster",
+ "map": {
+  "scale_laid_px_per_source_px": 0.4,
+  "caps_source_px": [
+   83,
+   83
+  ],
+  "run_source_px": [
+   83,
+   860
+  ],
+  "caps_at_this_height_px": [
+   33,
+   33
+  ],
+  "way": "shorter than the run (RULINGS-5 L16 (b)): the run's two ends, each beside its own cap, faded into each other at the middle; nothing mirrored",
+  "run_joins": "1 laid",
+  "segments": [
+   {
+    "what": "left cap",
+    "x": [
+     0,
+     33
+    ],
+    "y": [
+     0,
+     52
+    ],
+    "source_box": [
+     0,
+     0,
+     83,
+     130
+    ],
+    "sampled": "the whole source, box as given, to 33 by 52 px",
+    "reads_past_the_cut_px": 6
+   },
+   {
+    "what": "run",
+    "x": [
+     33,
+     270
+    ],
+    "y": [
+     0,
+     52
+    ],
+    "source_box": [
+     83,
+     0,
+     860,
+     130
+    ],
+    "need_source_px": 592.5,
+    "left_piece": {
+     "x": [
+      33,
+      158
+     ],
+     "run_source_x": [
+      0,
+      312.5
+     ]
+    },
+    "right_piece": {
+     "x": [
+      145,
+      270
+     ],
+     "run_source_x": [
+      464.5,
+      777
+     ]
+    },
+    "fade_px": 13,
+    "sampled": "each piece: the crop of the run, box as given",
+    "spans_with_no_seam": [
+     [
+      33,
+      145
+     ],
+     [
+      158,
+      270
+     ]
+    ]
+   },
+   {
+    "what": "right cap",
+    "x": [
+     270,
+     303
+    ],
+    "y": [
+     0,
+     52
+    ],
+    "source_box": [
+     860,
+     0,
+     943,
+     130
+    ],
+    "sampled": "the whole source, box as given, to 33 by 52 px",
+    "reads_past_the_cut_px": 6
+   }
+  ],
+  "seams": [
+   {
+    "what": "left cap to run",
+    "axis": "x",
+    "at": 33,
+    "between_px": [
+     32,
+     33
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      52
+     ]
+    ]
+   },
+   {
+    "what": "fade of the run's two ends (a cross-fade, no flip)",
+    "axis": "x",
+    "span": [
+     145,
+     158
+    ],
+    "between_px": null,
+    "join": "laid",
+    "exclude_from_baseline": true,
+    "weight_of_the_right": "(i + 0.5) / n for the i-th of its n columns"
+   },
+   {
+    "what": "run to right cap",
+    "axis": "x",
+    "at": 270,
+    "between_px": [
+     269,
+     270
+    ],
+    "join": "laid",
+    "the_run_px_beside_the_cap_is_the_one_painted_beside_it": true,
+    "exclude_from_baseline": true,
+    "spans_where_both_px_are_solid": [
+     [
+      1,
+      52
+     ]
+    ]
+   }
+  ],
+  "raster_px": [
+   303,
+   52
+  ]
+ }
+}
