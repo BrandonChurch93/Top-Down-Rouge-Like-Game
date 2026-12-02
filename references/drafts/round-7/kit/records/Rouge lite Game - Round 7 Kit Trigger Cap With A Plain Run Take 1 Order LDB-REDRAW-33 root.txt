@@ -1,0 +1,33 @@
+LDB-REDRAW-33 (root to look_developer_b; clock read 9:02:17 PM MT, Tue Dec 1 2026). Project Planner's ask of 8:00 PM MT: a trigger cap with a plain run. One painting, yours because K26 was yours. Paint only; the cutter cuts; you do not cut and you do not push.
+Receipt first: answer "LDB-REDRAW-33 received" at priority high.
+
+Whose words. Planner's (his proposal, not Brandon's rule), from his Mail 22: "`cap.trigger` is one painted piece and cannot grow; `RT` is wider than it holds, so the pair of turn caps (`LT`, `RT`) stands on `key.wide` (STATED by my Store writer). A trigger cap with a plain run is owed." Everything else below is root's working pick (pick 400), not an approval and not Brandon's rule. Only Brandon approves a look.
+
+Attached (3 files; sha256 MEASURED by root)
+1. cap.trigger.cap.webp, 269x330, 91,472 B, 8f6c87deb19534d625021059bd68f56c14ac6a8282130ffa129d874d42266923. The piece of today, your K26 take 1 as cut. THE LOOK, and the shape of the two ends: this rim, this gold inner line, this dark face, this arch.
+2. key.wide.cap.webp, 924x211, 219,390 B, 5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1. The family's wide key. It shows what a plain run is: between its two ends the rim, the gold line and the face run on unchanged.
+3. cap.bumper.cap.webp, 436x206, 93,542 B, aab5d46b7fcd4aa8fce4b9414d94d673ee755d50dc1961ebe1e8dd0fd66b7117. The neighbour, for your eye only: the new piece must not be taken for it. The bumper is shallow; the trigger stays tall, and its upper corners keep the trigger's own wide round.
+When you hand the generator more than one image, say in the words what each one controls.
+
+What to paint: one picture, one cap, blank. Today's trigger cap pulled apart at its middle: the left half of the arch, then a long straight stretch, then the right half of the arch.
+- The two ends: each is half of today's cap: the quarter round of the upper corner with the trigger's own radius (about 0.4 of the cap's height), the straight side below it and the small rounded lower corner. The left end mirrors the right.
+- The plain run between the ends: at least twice as long as the cap is high. Along it the top edge and the bottom edge are straight and level, and rim, gold line and face are the same from end to end: no rivet, notch, nick, crack, bright spot or mark, and no rise or fall of tone along it. From top to bottom the face may differ as today's does.
+- The picture: 3:2, 1536 x 1024 where the generator gives it. The cap centred, about 1,400 px wide and about 500 px high, at least 48 px of bare ground to every edge. Flat front view, straight and level; no tilt, curve or perspective.
+- The ground: one flat solid magenta #FF00FF everywhere outside the cap; background "opaque". The cap's outer edge crisp against it. No glow, halo, rays, sparkles or dust, and no cast shadow or floor outside the cap.
+- Blank: no letter, number, symbol, arrow, icon, heraldry, or scratch that reads as writing. No pressed, disabled, locked or focused look. No red heart vial (G21). No red, pink or purple anywhere in the cap.
+The words are yours: start from your K26 words for cap.trigger, change them where the take shows it is needed, and write down exactly what you sent and what it did.
+
+Tries and faults
+- One call. A call that fails or returns no picture is run again and is not a take. A second call only for a fault you can name from this list: the cap is not alone or not blank; the ground is not one flat magenta, or a glow or shadow lies outside the cap; the cap is cut by the picture's edge or has under 48 px of ground to an edge; tilt, curve or perspective; the plain run is shorter than twice the height, or its top or bottom edge is not straight and level; a mark in the plain run; an end is not the trigger's arch; red, pink or purple in the cap. Two tries the same way at most. No retake for taste. Keep every take and hand in every take, with its fault named.
+- No ElevenLabs calls.
+
+Readings (MEASURED by code, so that the hand-in does not wait): the picture's size; pieces found after the key is removed; the cap's box, width, height and ratio; the nearest edge; the ground's median colour and spread; the outline against its own mirror, left to right; the plain run: from which x to which x the top edge and the bottom edge each stay within 1 px of level, and that length as a share of the height; the face's tone along its middle row over the run (median, lowest, highest). By eye at 200%: blank, alone, straight, no glow outside. The readings that count are the cutter's.
+
+Hand in (by message to /root, priority high, files attached; each under 3,400,000 B), the minute the take exists:
+- The raw exactly as the generator returned it, named "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Raw - <W>x<H>.png" (a second try: "Take 2"). If a raw is over 3,400,000 B, send a lossless copy that fits, say so, and give the sha256 of both.
+- One record, "TRIGGER-CAP-RUN Take 1.txt": the words sent exactly, the images handed in with sha256, the generator and its settings, the size asked and returned, calls and failed calls, the clock before and after (TZ=America/Boise date), the raw's sha256 and bytes, the readings, and one line on what in these words did not work and what you changed.
+- In that record too, because root's own record lacks it: the words and the images you handed the generator for K26 take 1 (cap.trigger's sheet), word for word, each image with its path, px and sha256, or UNKNOWN where you no longer hold them.
+- Label what you say MEASURED, STATED or UNKNOWN. Times in Mountain Time, read from the clock.
+Due: 9:28 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/look_developer_b at priority high, with three attachments (/dev/shm/attach_ldb33/); clock after the send not read in the same command (the footer's clock did not expand); this file was last written at 9:02:28 PM MT by the footer itself, MEASURED from the file's own time; footer mended by root, clock read 9:02:38 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_b","delivered":true}; 5687 characters]

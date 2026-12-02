@@ -1,0 +1,5044 @@
+{
+  "scope": "ROOT ONLY. MEASURED except readings marked STATED or UNKNOWN. Frozen r5 untouched. This is a new piece, no kit entry; production and composer lays not judged. Nonblind.",
+  "raw": {
+    "name": "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Raw - 1536x1024.png",
+    "bytes": 1523114,
+    "sha256": "304ea2b7ecc2156dd803a57097dc668479223d8a474ad095fb3fceab5e790e64"
+  },
+  "maker_record": {
+    "name": "TRIGGER-CAP-RUN Take 1.txt",
+    "bytes": 14433,
+    "sha256": "0dd93aa50cfbde0b3b1aeeabfbcb077672170a0bdb66a1a92c494a72aa2b212f"
+  },
+  "comparison_landed_trigger": {
+    "name": "cap.trigger.cap.webp",
+    "bytes": 91472,
+    "sha256": "8f6c87deb19534d625021059bd68f56c14ac6a8282130ffa129d874d42266923"
+  },
+  "family_wide_reference": {
+    "name": "key.wide.cap.webp",
+    "bytes": 219390,
+    "sha256": "5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1"
+  },
+  "maker_STATED_raw_box_half_open": [
+    66,
+    282,
+    1470,
+    742
+  ],
+  "maker_STATED_inclusive_x_run": [
+    228,
+    1311
+  ],
+  "ordered_STATED": {
+    "key": "#FF00FF",
+    "count": 1,
+    "minimum_run_per_height": 2,
+    "minimum_run_is_root_pick400": true
+  },
+  "frozen": {
+    "proof_performed_first": {
+      "bound_standing_regression": {
+        "name": "control_table.json",
+        "bytes": 223218,
+        "sha256": "e1904da765d2aa9a3b67259cdc96d2257086a17ccd71cc27aae2510bbd1c10ea"
+      },
+      "standing_proved_count": 43,
+      "active_kitcut7_r5_sha256": "7371d0b2e234c653c3c2d9bfa4361d099d6a797fe8a1969ddbd7882687cdd744",
+      "clean_fixture": {
+        "name": "control.raw.png",
+        "bytes": 11645,
+        "sha256": "628b8517a4fc72d418749395614af97ca82938a09da19029049bb920f019a056"
+      },
+      "clean_lines_1_2_3_4_5_7_pass": true,
+      "planted_faults": {
+        "wrong_corner": {
+          "input": {
+            "name": "control.raw.png",
+            "bytes": 11653,
+            "sha256": "dcdd8e6f2c1c383940c745356baf6bdac310303bc912cab1a2c0d6c5599470b1"
+          },
+          "planted_fault_caught": [
+            {
+              "check": "1 Background (a) one colour: corner medians spread",
+              "value": 5.0
+            }
+          ]
+        },
+        "wrong_count": {
+          "input": {
+            "name": "control.raw.png",
+            "bytes": 11668,
+            "sha256": "7eb4fe290cca1046dbdf0cf81b03abaadf264b55115fa8a5f3a0ece03a886ff0"
+          },
+          "planted_fault_caught": [
+            {
+              "check": "2 Cut: connected pieces",
+              "value": 3
+            }
+          ]
+        },
+        "pink_fringe": {
+          "input": {
+            "name": "control.raw.png",
+            "bytes": 11675,
+            "sha256": "7906c4525762de21cef6e0eb8c422c43841996b763b3c837d243272ccd600803"
+          },
+          "planted_fault_caught": [
+            {
+              "check": "3 Fringe: visible pixels in key hue",
+              "value": 112
+            }
+          ]
+        },
+        "short_run": {
+          "input": {
+            "name": "control.raw.png",
+            "bytes": 11752,
+            "sha256": "b911882e7306b2772745008da35ef0027d70eab1ca926148035f262a4c661412"
+          },
+          "planted_fault_caught": [
+            {
+              "check": "4 Plain run",
+              "value": 5.859459459459459
+            }
+          ]
+        },
+        "uneven_caps": {
+          "input": {
+            "name": "control.raw.png",
+            "bytes": 11601,
+            "sha256": "50deb60b50b75966f24bd9a324cf2d5249e4e217c4a8e7fc51737cb03afcc3f1"
+          },
+          "planted_fault_caught": [
+            {
+              "check": "5 Mirror: end caps (low-pass p90 CIE76)",
+              "value": 76.11339569091797
+            }
+          ]
+        }
+      },
+      "contour_r5_control": {
+        "verdict": "PASS",
+        "tested": [
+          "over-half outer and hole contour cut",
+          "exact-half retained",
+          "under-half and V >= 8 recovered",
+          "existing despill recovered",
+          "V < 8 unchanged",
+          "deeper than 2 px unchanged",
+          "all surviving alpha unchanged"
+        ],
+        "measured": {
+          "contour_px": 128,
+          "donor_unavailable": 0,
+          "cut_a": 2,
+          "recoloured_b": 4,
+          "rule_b_eligible": 4,
+          "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+          "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+          "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+          "deepest_cut": 1.0,
+          "deepest_recolour": 1.0,
+          "highest_cut_alpha": 110,
+          "largest_cut_projection_residual_RGB": 0.0,
+          "farthest_used_donor_px": 1.0
+        }
+      },
+      "OCR_good": {
+        "input": {
+          "name": "button.iron.webp",
+          "bytes": 1056,
+          "sha256": "bf61639cfd647d5a898d044ef0b54a487518d3a8424004bc4b458de6aed31101"
+        },
+        "count": 0
+      },
+      "OCR_letter": {
+        "input": {
+          "name": "K13b_t2_letter_control_NOT_ART.png",
+          "bytes": 627785,
+          "sha256": "c4074517547eb1cb085f083dca0e783110e43a11fe4add9a132c31f1f07287b3"
+        },
+        "count": 2
+      },
+      "exact_2H_and_one_px_short": [
+        {
+          "value": 2.0,
+          "result": "pass"
+        },
+        {
+          "value": 1.99,
+          "result": "fail"
+        }
+      ],
+      "measured_slice_reassembly_exact": true,
+      "altered_mark_split_refused": true
+    },
+    "checks_1_through_7": [
+      {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 3.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            248,
+            3,
+            250
+          ],
+          "corner_medians": [
+            [
+              248,
+              4,
+              251
+            ],
+            [
+              251,
+              5,
+              251
+            ],
+            [
+              249,
+              3,
+              249
+            ],
+            [
+              250,
+              4,
+              251
+            ]
+          ],
+          "corner_pair_max": 2.5,
+          "corner_to_frame_max": 3.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      {
+        "check": "1 Background (a) one colour: 16px frame p99 spread",
+        "value": 9.0,
+        "line": 12.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            248,
+            3,
+            250
+          ],
+          "frame_px": 16,
+          "frame_p99": 9.0,
+          "frame_max": 31.0,
+          "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+        }
+      },
+      {
+        "check": "1 Background (b) key asked for: measured key in asked hue band",
+        "value": "rgb(248, 3, 250) (dist from literal 7.0 RGB, reading only)",
+        "line": "asked (255, 0, 255) hue band",
+        "tolerance": 0,
+        "unit": "",
+        "verdict": "pass",
+        "details": {
+          "asked_rgb": [
+            255,
+            0,
+            255
+          ],
+          "measured_key_rgb": [
+            248,
+            3,
+            250
+          ],
+          "distance_from_literal_rgb": 7.0,
+          "hue_band": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3
+          },
+          "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+        }
+      },
+      {
+        "check": "2 Cut: connected pieces",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "pieces",
+        "verdict": "pass",
+        "details": {
+          "tiny_component_sizes": [],
+          "min_piece_area_px": 9,
+          "measured_key_rgb": [
+            248,
+            3,
+            250
+          ],
+          "mask_band_rgb": 34,
+          "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 34 RGB around measured key (248, 3, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        }
+      },
+      {
+        "check": "2 Cut: piece touches canvas",
+        "value": 65,
+        "line": ">0",
+        "tolerance": 0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": {
+          "asked_clear_px": 48,
+          "minimum_bbox_gap_px": null
+        }
+      },
+      {
+        "check": "3 Fringe: visible pixels in key hue",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "pixels",
+        "verdict": "pass",
+        "details": {
+          "radius_deg": 18,
+          "min_saturation": 0.55,
+          "min_value": 0.3,
+          "solved": 3631,
+          "ambiguous": 3,
+          "alpha_px": 3631,
+          "max_recompose_channel_error": 8.992,
+          "measured_key_rgb": [
+            248,
+            3,
+            250
+          ],
+          "edge_residual_tol": 30.5,
+          "dark_key": {
+            "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+            "dark_before": 732,
+            "dark_opaque_before": 456,
+            "dark_after": 0,
+            "dark_recovered": 732,
+            "dark_core_kept": 0,
+            "median_dark_before_rgb": [
+              16.0,
+              2.0,
+              16.0
+            ],
+            "r4_dark_after": 0
+          },
+          "contour_r5": {
+            "contour_px": 6956,
+            "donor_unavailable": 0,
+            "cut_a": 1628,
+            "recoloured_b": 2444,
+            "rule_b_eligible": 2445,
+            "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+            "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+            "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+            "deepest_cut": 1.4142135623730951,
+            "deepest_recolour": 2.0,
+            "highest_cut_alpha": 255,
+            "largest_cut_projection_residual_RGB": 63.893086323484226,
+            "farthest_used_donor_px": 2.8284271247461903
+          },
+          "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+        }
+      },
+      {
+        "check": "3 Fringe: dark visible key at contour",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "pixels",
+        "verdict": "pass",
+        "details": {
+          "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+          "dark_before": 732,
+          "dark_opaque_before": 456,
+          "dark_after": 0,
+          "dark_recovered": 732,
+          "dark_core_kept": 0,
+          "median_dark_before_rgb": [
+            16.0,
+            2.0,
+            16.0
+          ],
+          "r4_dark_after": 0
+        }
+      },
+      {
+        "check": "4 Plain run",
+        "value": 2.5,
+        "line": 2.0,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "pass",
+        "details": {
+          "run": [
+            127,
+            1282
+          ],
+          "pooled_run": [
+            127,
+            1282
+          ],
+          "mark_probe": {
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              127,
+              1282
+            ],
+            "grain_hot_Lab": 2.2585322856903076,
+            "grain_component_peak_areas_px": [
+              20.0,
+              24.0,
+              18.0
+            ],
+            "compact_area_line_px": 66.0,
+            "compact_p90_Lab_line": 4.533632397651672,
+            "dark_residual_Lstar_line": 1.1879228353500366,
+            "dark_row_coverage_line": 0.72
+          },
+          "reading": 1155,
+          "solid_depth": 462,
+          "broad_median": 0.22500650584697723,
+          "broad_max": 9.127437591552734,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 115,
+          "central_p95_unsmoothed_Lab": 3.3543553352355957,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 3.0,
+          "alpha50_height_definition": "rows at least 1% solid",
+          "extracted_bbox_height_px": 462,
+          "measured_run_px": 1155,
+          "measured_depth_px": 462,
+          "ordered_run_px": 920,
+          "ordered_depth_px": 460
+        }
+      },
+      {
+        "check": "4 Plain run: interior marks",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "confirmed interruptions",
+        "verdict": "pass",
+        "details": {
+          "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            127,
+            1282
+          ],
+          "grain_hot_Lab": 2.2585322856903076,
+          "grain_component_peak_areas_px": [
+            20.0,
+            24.0,
+            18.0
+          ],
+          "compact_area_line_px": 66.0,
+          "compact_p90_Lab_line": 4.533632397651672,
+          "dark_residual_Lstar_line": 1.1879228353500366,
+          "dark_row_coverage_line": 0.72
+        }
+      },
+      {
+        "check": "5 Mirror: end caps (low-pass p90 CIE76)",
+        "value": 1.3883824348449707,
+        "line": 10.0,
+        "tolerance": 0.0,
+        "unit": "delta E",
+        "verdict": "pass",
+        "details": {
+          "alpha_mismatch_percent": 0.8502156049141648,
+          "cap_width_delta_over_height": 0.008658008658008658,
+          "lowpass_p90_Lab": 1.3883824348449707,
+          "raw_cap_px": [
+            127,
+            123
+          ],
+          "common_crop_px": 123,
+          "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+        }
+      },
+      {
+        "check": "5 Mirror: end caps (alpha mismatch)",
+        "value": 0.8502156049141648,
+        "line": 5.0,
+        "tolerance": 0.0,
+        "unit": "percent",
+        "verdict": "pass",
+        "details": {
+          "alpha_mismatch_percent": 0.8502156049141648,
+          "cap_width_delta_over_height": 0.008658008658008658,
+          "lowpass_p90_Lab": 1.3883824348449707,
+          "raw_cap_px": [
+            127,
+            123
+          ],
+          "common_crop_px": 123,
+          "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+        }
+      },
+      {
+        "check": "5 Mirror: cap widths",
+        "value": 0.008658008658008658,
+        "line": 0.15,
+        "tolerance": 0.0,
+        "unit": "of piece height",
+        "verdict": "pass",
+        "details": {
+          "alpha_mismatch_percent": 0.8502156049141648,
+          "cap_width_delta_over_height": 0.008658008658008658,
+          "lowpass_p90_Lab": 1.3883824348449707,
+          "raw_cap_px": [
+            127,
+            123
+          ],
+          "common_crop_px": 123,
+          "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+        }
+      },
+      {
+        "check": "6 Reading: OCR",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "confirmed hits",
+        "verdict": "pass",
+        "details": {
+          "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+          "findings": [
+            {
+              "probe": "contrast",
+              "text": "ae",
+              "confidence": 34.1,
+              "contrast": 30.0,
+              "box": [
+                608,
+                9,
+                46,
+                5
+              ]
+            }
+          ],
+          "confirmed_recurrences": [],
+          "confirmed_compact": [],
+          "probe_seconds": {
+            "gray": 0.123,
+            "contrast": 0.158,
+            "block": 0.105
+          },
+          "elapsed_s": 0.469,
+          "timeout_per_probe_s": 47,
+          "rev1": {
+            "verdict": "UNKNOWN",
+            "value": 1,
+            "legacy_label": "tie",
+            "symmetric_small_end_marks": [],
+            "timeout_each_s": 12
+          },
+          "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+          "box_space": "piece-local"
+        }
+      },
+      {
+        "check": "7 Slices: measured in the extracted piece",
+        "value": {
+          "axis": "x",
+          "plain": [
+            127,
+            1282
+          ],
+          "pooled_plain": [
+            127,
+            1282
+          ],
+          "cap_widths": [
+            127,
+            123
+          ],
+          "cap_endpoints": "measured",
+          "paint_interruptions": []
+        },
+        "line": "actual pixel boundaries, not plan substitutes",
+        "tolerance": 0,
+        "unit": "half-open px",
+        "verdict": "pass",
+        "details": null
+      },
+      {
+        "check": "7 Size floor: keyed short side",
+        "value": 462.0,
+        "line": 180.0,
+        "tolerance": 0.0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": null
+      }
+    ],
+    "freeze_slice_record": {
+      "axis": "x",
+      "plain": [
+        127,
+        1282
+      ],
+      "pooled_plain": [
+        127,
+        1282
+      ],
+      "cap_widths": [
+        127,
+        123
+      ],
+      "cap_endpoints": "measured",
+      "paint_interruptions": []
+    },
+    "key": [
+      248,
+      3,
+      250
+    ],
+    "source_box_half_open": [
+      65,
+      281,
+      1470,
+      743
+    ],
+    "standing_limits_unchanged": true,
+    "read_8_plus": "Not judged here; no production use or kit entry.",
+    "T2_patch": {
+      "cut_perimeter_distance_px": 2,
+      "ignored_canvas_border_px": 2,
+      "per_channel_strict_gt": 48,
+      "min_connected_area_px": 25,
+      "patches_ge25": [],
+      "largest": null,
+      "tiny_8px_or_less": []
+    },
+    "T2_ground_beyond_6_px": {
+      "median_rgb": [
+        249.0,
+        3.0,
+        250.0
+      ],
+      "distance_more_than_px": 6,
+      "max_channel_spread": 31.0,
+      "p99": 2.0,
+      "peak_xy": [
+        0,
+        1023
+      ],
+      "ground_n": 919411,
+      "key_band": 34,
+      "pick184_patches_xywh_area": [],
+      "pick184_largest_patch_px": 0
+    }
+  },
+  "native_cut": {
+    "name": "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+    "bytes": 761897,
+    "sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c"
+  },
+  "native_cut_RGBA_matches_lossless_cutter_output": true,
+  "cut_note": "No additional repaint, recolour or resample after the frozen matte. Every delivered native pixel equals its frozen r5 extraction, whose contour despill is recorded.",
+  "selected_scratch_parts": {
+    "method": "PROPOSAL for this scratch: scan all equal integer insets ascending, inside the native frozen unmarked span and preserving at least 2H. Require alpha>=128 top/bottom ranges no greater than 1 px, painted gold chroma-weighted centre ranges of at most 1 px (separate straightness screen), and actual face/rim/gold thirds within 3.0 CIE76. Report slow drift against its own grain independently, not as a new frozen verdict.",
+    "outer_outline_only_first_equal_inset_px": 164,
+    "selected_insets_LR_px": [
+      232,
+      232
+    ],
+    "run_half_open": [
+      232,
+      1173
+    ],
+    "run_length_px": 941,
+    "run_per_height": 2.036796536796537,
+    "each_end_width_per_height": 0.5021645021645021,
+    "native_exact_part_boxes_half_open": [
+      [
+        0,
+        0,
+        232,
+        462
+      ],
+      [
+        232,
+        0,
+        1173,
+        462
+      ],
+      [
+        1173,
+        0,
+        1405,
+        462
+      ]
+    ],
+    "geometry_search_trace": [
+      {
+        "inset": 127,
+        "outline_range_top_bottom_px": [
+          11,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4542695495188127
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 128,
+        "outline_range_top_bottom_px": [
+          10,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4542695495188127
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 129,
+        "outline_range_top_bottom_px": [
+          10,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4542695495188127
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 130,
+        "outline_range_top_bottom_px": [
+          9,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4536511594411614
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 131,
+        "outline_range_top_bottom_px": [
+          9,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4536511594411614
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 132,
+        "outline_range_top_bottom_px": [
+          9,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4536511594411614
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 133,
+        "outline_range_top_bottom_px": [
+          8,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 134,
+        "outline_range_top_bottom_px": [
+          8,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": null,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 135,
+        "outline_range_top_bottom_px": [
+          8,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 17.0,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 136,
+        "outline_range_top_bottom_px": [
+          7,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 7.943502824858758,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 137,
+        "outline_range_top_bottom_px": [
+          7,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 7.943502824858758,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 138,
+        "outline_range_top_bottom_px": [
+          7,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 7.943502824858758,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 139,
+        "outline_range_top_bottom_px": [
+          7,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 7.544626420364377,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 140,
+        "outline_range_top_bottom_px": [
+          6,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 7.143502824858761,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 141,
+        "outline_range_top_bottom_px": [
+          6,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.674467291863831,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 142,
+        "outline_range_top_bottom_px": [
+          6,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.510602391958326,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 143,
+        "outline_range_top_bottom_px": [
+          6,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.445850242699134,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 144,
+        "outline_range_top_bottom_px": [
+          5,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.445850242699134,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 145,
+        "outline_range_top_bottom_px": [
+          5,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.445850242699134,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 146,
+        "outline_range_top_bottom_px": [
+          5,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.445850242699134,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 147,
+        "outline_range_top_bottom_px": [
+          5,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.353026634382569,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 148,
+        "outline_range_top_bottom_px": [
+          4,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.139510084386888,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 149,
+        "outline_range_top_bottom_px": [
+          4,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.139510084386888,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 150,
+        "outline_range_top_bottom_px": [
+          4,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 6.132215346904612,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 151,
+        "outline_range_top_bottom_px": [
+          4,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 5.705707549268208,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 152,
+        "outline_range_top_bottom_px": [
+          4,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 5.664497299996878,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 153,
+        "outline_range_top_bottom_px": [
+          3,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 5.569723187480793,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 154,
+        "outline_range_top_bottom_px": [
+          3,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 5.454802259887007,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 155,
+        "outline_range_top_bottom_px": [
+          3,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 5.075528968649611,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 156,
+        "outline_range_top_bottom_px": [
+          3,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 4.86667824099192,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 157,
+        "outline_range_top_bottom_px": [
+          3,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 4.716230097586031,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 158,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 4.602039410224613,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 159,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 4.13963542154384,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 160,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 3.976313095900128,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 161,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 3.872719692328637,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 162,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 3.770335898181692,
+          "bottom": 0.4399779505142547
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 163,
+        "outline_range_top_bottom_px": [
+          2,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 3.494391354745673,
+          "bottom": 0.436987948438329
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 164,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 3.1254533343201842,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 165,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.9630286268113366,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 166,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.810821260612947,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 167,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.692438995071523,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 168,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.592151473507407,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 169,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.592151473507407,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 170,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.2619741624383742,
+          "bottom": 0.43236756881794847
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 171,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 2.115203937736343,
+          "bottom": 0.43154164036044307
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 172,
+        "outline_range_top_bottom_px": [
+          1,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.9563233376792724,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 173,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.8229816522203208,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 174,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.6050674507090967,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 175,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.2994083366697815,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 176,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.2179507743855709,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 177,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.1223002932131898,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 178,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 1.0121455705685847,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": null,
+        "chosen": false
+      },
+      {
+        "inset": 179,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.8771378173172799,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.718028084371893,
+        "chosen": false
+      },
+      {
+        "inset": 180,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.779038801363896,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.532738283345974,
+        "chosen": false
+      },
+      {
+        "inset": 181,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.7354790507131419,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.515037108962695,
+        "chosen": false
+      },
+      {
+        "inset": 182,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.7021805108091712,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.488762393988482,
+        "chosen": false
+      },
+      {
+        "inset": 183,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.7021805108091712,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.323610009659173,
+        "chosen": false
+      },
+      {
+        "inset": 184,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.7021805108091712,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.309479306848713,
+        "chosen": false
+      },
+      {
+        "inset": 185,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.278085975176401,
+        "chosen": false
+      },
+      {
+        "inset": 186,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.246374154329447,
+        "chosen": false
+      },
+      {
+        "inset": 187,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.19795413824858,
+        "chosen": false
+      },
+      {
+        "inset": 188,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.18625243840128,
+        "chosen": false
+      },
+      {
+        "inset": 189,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.224016281095762,
+        "chosen": false
+      },
+      {
+        "inset": 190,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.312891391256213,
+        "chosen": false
+      },
+      {
+        "inset": 191,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.3992449288663895,
+        "chosen": false
+      },
+      {
+        "inset": 192,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.494030942411497,
+        "chosen": false
+      },
+      {
+        "inset": 193,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.454004736217778,
+        "chosen": false
+      },
+      {
+        "inset": 194,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.41559922635331,
+        "chosen": false
+      },
+      {
+        "inset": 195,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.488513332970104,
+        "chosen": false
+      },
+      {
+        "inset": 196,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.428828391606882,
+        "chosen": false
+      },
+      {
+        "inset": 197,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.366799408962853,
+        "chosen": false
+      },
+      {
+        "inset": 198,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.305600799836408,
+        "chosen": false
+      },
+      {
+        "inset": 199,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.295967699842304,
+        "chosen": false
+      },
+      {
+        "inset": 200,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.286419415403486,
+        "chosen": false
+      },
+      {
+        "inset": 201,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.1661210473765875,
+        "chosen": false
+      },
+      {
+        "inset": 202,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.124137737723575,
+        "chosen": false
+      },
+      {
+        "inset": 203,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.110926275480831,
+        "chosen": false
+      },
+      {
+        "inset": 204,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.936500543571792,
+        "chosen": false
+      },
+      {
+        "inset": 205,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.006175669919359,
+        "chosen": false
+      },
+      {
+        "inset": 206,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.108417502781341,
+        "chosen": false
+      },
+      {
+        "inset": 207,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.011352760089961,
+        "chosen": false
+      },
+      {
+        "inset": 208,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.03353656009352,
+        "chosen": false
+      },
+      {
+        "inset": 209,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.09653945701032,
+        "chosen": false
+      },
+      {
+        "inset": 210,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.9258915083855084,
+        "chosen": false
+      },
+      {
+        "inset": 211,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.023264688650848,
+        "chosen": false
+      },
+      {
+        "inset": 212,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.201381286197366,
+        "chosen": false
+      },
+      {
+        "inset": 213,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.170477586653746,
+        "chosen": false
+      },
+      {
+        "inset": 214,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.313115953602609,
+        "chosen": false
+      },
+      {
+        "inset": 215,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.374861258622936,
+        "chosen": false
+      },
+      {
+        "inset": 216,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.189364466584929,
+        "chosen": false
+      },
+      {
+        "inset": 217,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.189364466584929,
+        "chosen": false
+      },
+      {
+        "inset": 218,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.2243604935037045,
+        "chosen": false
+      },
+      {
+        "inset": 219,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.210215915434824,
+        "chosen": false
+      },
+      {
+        "inset": 220,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.210215915434824,
+        "chosen": false
+      },
+      {
+        "inset": 221,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.238524258586354,
+        "chosen": false
+      },
+      {
+        "inset": 222,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 4.1113210573837895,
+        "chosen": false
+      },
+      {
+        "inset": 223,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.9857338476848514,
+        "chosen": false
+      },
+      {
+        "inset": 224,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.7887197123153538,
+        "chosen": false
+      },
+      {
+        "inset": 225,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.5101064814748146,
+        "chosen": false
+      },
+      {
+        "inset": 226,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.459790765301234,
+        "chosen": false
+      },
+      {
+        "inset": 227,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.3963836514595585,
+        "chosen": false
+      },
+      {
+        "inset": 228,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.2949043481492906,
+        "chosen": false
+      },
+      {
+        "inset": 229,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.2570052667662472,
+        "chosen": false
+      },
+      {
+        "inset": 230,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.1810881601622993,
+        "chosen": false
+      },
+      {
+        "inset": 231,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 3.029100462143253,
+        "chosen": false
+      },
+      {
+        "inset": 232,
+        "outline_range_top_bottom_px": [
+          0,
+          1
+        ],
+        "gold_centroid_range_px": {
+          "top": 0.5306299834144887,
+          "bottom": 0.42940954333342063
+        },
+        "max_material_thirds_dE": 2.9807842682584553,
+        "chosen": true
+      }
+    ],
+    "material_thirds_dE": {
+      "top_iron_rim": {
+        "max_thirds_dE": 1.6270403340609112,
+        "thirds_median_Lab": [
+          [
+            45.49560546875,
+            3.953125,
+            7.40625
+          ],
+          [
+            46.002197265625,
+            3.578125,
+            5.90625
+          ],
+          [
+            45.0408935546875,
+            3.859375,
+            6.984375
+          ]
+        ],
+        "thirds_valid_pixels": [
+          5024,
+          5024,
+          5008
+        ]
+      },
+      "top_gold": {
+        "max_thirds_dE": 2.9807842682584553,
+        "thirds_median_Lab": [
+          [
+            56.939697265625,
+            11.875,
+            48.046875
+          ],
+          [
+            59.075927734375,
+            10.1796875,
+            49.25
+          ],
+          [
+            58.251953125,
+            11.09375,
+            49.0
+          ]
+        ],
+        "thirds_valid_pixels": [
+          2113,
+          2058,
+          2084
+        ]
+      },
+      "upper_face": {
+        "max_thirds_dE": 0.5359762550332549,
+        "thirds_median_Lab": [
+          [
+            16.49169921875,
+            0.296875,
+            1.0
+          ],
+          [
+            16.119384765625,
+            0.296875,
+            0.859375
+          ],
+          [
+            15.97900390625,
+            0.296875,
+            0.84375
+          ]
+        ],
+        "thirds_valid_pixels": [
+          26376,
+          26376,
+          26292
+        ]
+      },
+      "middle_face": {
+        "max_thirds_dE": 0.3582108757819518,
+        "thirds_median_Lab": [
+          [
+            14.947509765625,
+            0.3125,
+            1.0
+          ],
+          [
+            14.678955078125,
+            0.3125,
+            1.0
+          ],
+          [
+            14.61181640625,
+            0.3125,
+            0.875
+          ]
+        ],
+        "thirds_valid_pixels": [
+          28888,
+          28888,
+          28796
+        ]
+      },
+      "lower_face": {
+        "max_thirds_dE": 0.3752466820932966,
+        "thirds_median_Lab": [
+          [
+            13.092041015625,
+            0.28125,
+            0.90625
+          ],
+          [
+            13.116455078125,
+            0.296875,
+            1.015625
+          ],
+          [
+            12.7685546875,
+            0.296875,
+            0.875
+          ]
+        ],
+        "thirds_valid_pixels": [
+          26376,
+          26376,
+          26292
+        ]
+      },
+      "bottom_gold": {
+        "max_thirds_dE": 2.9538386960945107,
+        "thirds_median_Lab": [
+          [
+            80.87158203125,
+            7.859375,
+            40.5625
+          ],
+          [
+            82.208251953125,
+            5.890625,
+            38.8125
+          ],
+          [
+            81.707763671875,
+            6.453125,
+            38.6640625
+          ]
+        ],
+        "thirds_valid_pixels": [
+          1905,
+          1995,
+          2068
+        ]
+      },
+      "bottom_iron_rim": {
+        "max_thirds_dE": 1.002440581249375,
+        "thirds_median_Lab": [
+          [
+            31.103515625,
+            0.828125,
+            0.953125
+          ],
+          [
+            30.694580078125,
+            0.5625,
+            0.3125
+          ],
+          [
+            30.1055908203125,
+            0.84375,
+            0.859375
+          ]
+        ],
+        "thirds_valid_pixels": [
+          5024,
+          5024,
+          5008
+        ]
+      }
+    },
+    "measured_outline_top_bottom_range_px": [
+      0,
+      1
+    ],
+    "gold_centroid_top_bottom_range_px": {
+      "top": 0.5306299834144887,
+      "bottom": 0.42940954333342063
+    },
+    "drift_against_own_grain": {
+      "top_iron_rim": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          3,
+          19
+        ],
+        "axis": "x",
+        "rows_requested": 16,
+        "fully_opaque_rows": 16,
+        "rows_strictly_over_1": 16,
+        "max_D_row": {
+          "depth": 4,
+          "opaque_columns": 941,
+          "D_slow_dE": 24.874648705244308,
+          "G95_residual_dE": 8.670603032511401,
+          "end_to_end_dE": 3.1635495961445153,
+          "ratio": 2.868848753884132,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 17.594349249454492,
+        "median_residual_grain_p95_dE": 6.702205190640381,
+        "median_end_to_end_dE": 3.6314570804063333,
+        "end_to_end_over_own_grain": 0
+      },
+      "top_gold": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          23,
+          30
+        ],
+        "axis": "x",
+        "rows_requested": 7,
+        "fully_opaque_rows": 7,
+        "rows_strictly_over_1": 7,
+        "max_D_row": {
+          "depth": 25,
+          "opaque_columns": 941,
+          "D_slow_dE": 26.48088782392348,
+          "G95_residual_dE": 4.944911136783309,
+          "end_to_end_dE": 11.234413919310908,
+          "ratio": 5.355179717374949,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 14.80566923984673,
+        "median_residual_grain_p95_dE": 2.4988266512222044,
+        "median_end_to_end_dE": 2.3815644355248717,
+        "end_to_end_over_own_grain": 3
+      },
+      "upper_face": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          92,
+          176
+        ],
+        "axis": "x",
+        "rows_requested": 84,
+        "fully_opaque_rows": 84,
+        "rows_strictly_over_1": 84,
+        "max_D_row": {
+          "depth": 94,
+          "opaque_columns": 941,
+          "D_slow_dE": 3.537935394242177,
+          "G95_residual_dE": 1.7292542664657498,
+          "end_to_end_dE": 0.6662766264895321,
+          "ratio": 2.0459312796567564,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 2.5977226558878117,
+        "median_residual_grain_p95_dE": 1.7507084148337735,
+        "median_end_to_end_dE": 0.8343179479632175,
+        "end_to_end_over_own_grain": 2
+      },
+      "middle_face": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          185,
+          277
+        ],
+        "axis": "x",
+        "rows_requested": 92,
+        "fully_opaque_rows": 92,
+        "rows_strictly_over_1": 92,
+        "max_D_row": {
+          "depth": 208,
+          "opaque_columns": 941,
+          "D_slow_dE": 3.246222189628482,
+          "G95_residual_dE": 1.582038351586423,
+          "end_to_end_dE": 1.4134821329315013,
+          "ratio": 2.0519238274933493,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 2.473021946968365,
+        "median_residual_grain_p95_dE": 1.5889994143243837,
+        "median_end_to_end_dE": 0.7374661445391104,
+        "end_to_end_over_own_grain": 6
+      },
+      "lower_face": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          286,
+          370
+        ],
+        "axis": "x",
+        "rows_requested": 84,
+        "fully_opaque_rows": 84,
+        "rows_strictly_over_1": 84,
+        "max_D_row": {
+          "depth": 317,
+          "opaque_columns": 941,
+          "D_slow_dE": 2.9144969117536674,
+          "G95_residual_dE": 1.4956939814442978,
+          "end_to_end_dE": 1.5718819717654957,
+          "ratio": 1.9485917225790537,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 2.126893948932495,
+        "median_residual_grain_p95_dE": 1.5085178393783307,
+        "median_end_to_end_dE": 0.6538857842056154,
+        "end_to_end_over_own_grain": 1
+      },
+      "bottom_gold": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          434,
+          442
+        ],
+        "axis": "x",
+        "rows_requested": 8,
+        "fully_opaque_rows": 8,
+        "rows_strictly_over_1": 8,
+        "max_D_row": {
+          "depth": 436,
+          "opaque_columns": 941,
+          "D_slow_dE": 24.12349922143289,
+          "G95_residual_dE": 3.2890890912629644,
+          "end_to_end_dE": 12.41680637235249,
+          "ratio": 7.334401274052994,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 15.927164183317984,
+        "median_residual_grain_p95_dE": 3.229921329767933,
+        "median_end_to_end_dE": 5.697995656699914,
+        "end_to_end_over_own_grain": 7
+      },
+      "bottom_iron_rim": {
+        "run_span_half_open": [
+          232,
+          1173
+        ],
+        "depth_span_half_open": [
+          443,
+          459
+        ],
+        "axis": "x",
+        "rows_requested": 16,
+        "fully_opaque_rows": 16,
+        "rows_strictly_over_1": 16,
+        "max_D_row": {
+          "depth": 443,
+          "opaque_columns": 941,
+          "D_slow_dE": 21.223498426925264,
+          "G95_residual_dE": 4.159963171794562,
+          "end_to_end_dE": 2.3845885783119383,
+          "ratio": 5.101847672793142,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_slow_dE": 11.063357687887489,
+        "median_residual_grain_p95_dE": 4.1381824447996465,
+        "median_end_to_end_dE": 2.3266317759359154,
+        "end_to_end_over_own_grain": 2
+      }
+    },
+    "frozen_mark_boxes_xywh": [],
+    "strict_grain_check": {
+      "label": "PROPOSAL screen only",
+      "tested_inset_range_inclusive": [
+        164,
+        240
+      ],
+      "candidate_count": 77,
+      "candidates_with_at_least_one_slow_over_own_grain": 77,
+      "witness_depth_rows": [
+        27,
+        28,
+        29,
+        436,
+        438,
+        26,
+        25,
+        443,
+        24,
+        23,
+        444,
+        439
+      ],
+      "smallest_worst_sampled_ratio": {
+        "inset_px": 186,
+        "depth_px": 27,
+        "D_slow_dE": 22.964709088062946,
+        "G95_dE": 2.5586359263775065,
+        "ratio": 8.975371936005047
+      },
+      "method": "Same sigma 6 per-depth drift and p95 residual grain at 12 most informative depths. Any one ratio >1 rules out a claim that all depths stay within their grain at that inset."
+    }
+  },
+  "shape_measure_proof": {
+    "radii_px": {
+      "TL": 58.67519826476351,
+      "TR": 58.67519826476351,
+      "BL": 20.49790743730382,
+      "BR": 20.49790743730382
+    },
+    "desired_radii_top_bottom_px": [
+      60,
+      19
+    ],
+    "both_within_2px": true,
+    "identical_and_one_px_shift_proved": true
+  },
+  "cut_features": {
+    "L": {
+      "upper_corner": {
+        "corner": "TL",
+        "circle_centre_in_inward_oriented_xy": [
+          189.45260593798366,
+          187.90888520886287
+        ],
+        "radius_px": 188.31067774840662,
+        "radius_per_height": 0.40759886958529573,
+        "contour_points": 323,
+        "median_abs_circle_residual_px": 0.21023175926006843,
+        "p95_abs_circle_residual_px": 0.5640191734047192,
+        "tangent_offsets_px": [
+          188.45260593798366,
+          187.90888520886287
+        ]
+      },
+      "lower_corner": {
+        "corner": "BL",
+        "circle_centre_in_inward_oriented_xy": [
+          25.33761297914187,
+          24.337612974465706
+        ],
+        "radius_px": 23.906192330998966,
+        "radius_per_height": 0.051745005045452305,
+        "contour_points": 32,
+        "median_abs_circle_residual_px": 0.1668303606628072,
+        "p95_abs_circle_residual_px": 0.40361871952736333,
+        "tangent_offsets_px": [
+          24.33761297914187,
+          24.337612974465706
+        ]
+      },
+      "outer_rim_gold_depth_and_width": {
+        "side_vertical": {
+          "lines_measured": 106,
+          "lines_requested": 106,
+          "median_px": {
+            "rim_to_gold_near": 22.0,
+            "gold_centre": 25.0,
+            "gold_width": 7.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.047619047619047616,
+            "gold_centre": 0.05411255411255411,
+            "gold_width": 0.015151515151515152
+          },
+          "rim_median_RGB": [
+            87.0,
+            79.0,
+            78.0
+          ],
+          "gold_median_RGB": [
+            208.0,
+            127.0,
+            5.0
+          ]
+        },
+        "lower_straight": {
+          "lines_measured": 88,
+          "lines_requested": 88,
+          "median_px": {
+            "rim_to_gold_near": 21.0,
+            "gold_centre": 23.0,
+            "gold_width": 7.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.045454545454545456,
+            "gold_centre": 0.049783549783549784,
+            "gold_width": 0.015151515151515152
+          },
+          "rim_median_RGB": [
+            77.0,
+            72.0,
+            71.0
+          ],
+          "gold_median_RGB": [
+            243.0,
+            192.5,
+            45.5
+          ]
+        },
+        "upper_arc_normal": {
+          "lines_measured": 13,
+          "lines_requested": 13,
+          "median_px": {
+            "rim_to_gold_near": 27.0,
+            "gold_centre": 30.0,
+            "gold_width": 6.5
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.05844155844155844,
+            "gold_centre": 0.06493506493506493,
+            "gold_width": 0.01406926406926407
+          },
+          "rim_median_RGB": [
+            118.07418056963203,
+            107.93225950579193,
+            102.66839334213526
+          ],
+          "gold_median_RGB": [
+            207.25764118609567,
+            135.8524457479384,
+            25.413846433388606
+          ]
+        }
+      },
+      "face": {
+        "native_pixels": 22274,
+        "median_RGB": [
+          36.0,
+          35.0,
+          34.0
+        ],
+        "median_Lab": [
+          13.861083984375,
+          0.296875,
+          1.03125
+        ],
+        "upper_RGB": [
+          39.0,
+          38.0,
+          37.0
+        ],
+        "lower_RGB": [
+          33.0,
+          32.0,
+          31.0
+        ],
+        "upper_Lab": [
+          15.179443359375,
+          0.296875,
+          1.0
+        ],
+        "lower_Lab": [
+          12.188720703125,
+          0.28125,
+          1.03125
+        ],
+        "top_minus_bottom_Lstar": 2.99072265625,
+        "top_to_bottom_CIE76": 2.990926730920043
+      }
+    },
+    "R": {
+      "upper_corner": {
+        "corner": "TR",
+        "circle_centre_in_inward_oriented_xy": [
+          188.3910687450272,
+          187.72650652807272
+        ],
+        "radius_px": 187.96024552386916,
+        "radius_per_height": 0.40684035827677306,
+        "contour_points": 328,
+        "median_abs_circle_residual_px": 0.22375332982223028,
+        "p95_abs_circle_residual_px": 0.513740620092443,
+        "tangent_offsets_px": [
+          188.3910687450272,
+          187.72650652807272
+        ]
+      },
+      "lower_corner": {
+        "corner": "BR",
+        "circle_centre_in_inward_oriented_xy": [
+          24.16193979782842,
+          24.916429085335373
+        ],
+        "radius_px": 23.939224410238012,
+        "radius_per_height": 0.05181650305246323,
+        "contour_points": 32,
+        "median_abs_circle_residual_px": 0.24344603032314893,
+        "p95_abs_circle_residual_px": 0.48005380172740725,
+        "tangent_offsets_px": [
+          24.16193979782842,
+          24.916429085335373
+        ]
+      },
+      "outer_rim_gold_depth_and_width": {
+        "side_vertical": {
+          "lines_measured": 106,
+          "lines_requested": 106,
+          "median_px": {
+            "rim_to_gold_near": 23.0,
+            "gold_centre": 26.0,
+            "gold_width": 7.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.049783549783549784,
+            "gold_centre": 0.05627705627705628,
+            "gold_width": 0.015151515151515152
+          },
+          "rim_median_RGB": [
+            84.0,
+            79.0,
+            76.0
+          ],
+          "gold_median_RGB": [
+            223.0,
+            151.0,
+            14.0
+          ]
+        },
+        "lower_straight": {
+          "lines_measured": 88,
+          "lines_requested": 88,
+          "median_px": {
+            "rim_to_gold_near": 20.0,
+            "gold_centre": 23.0,
+            "gold_width": 7.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.04329004329004329,
+            "gold_centre": 0.049783549783549784,
+            "gold_width": 0.015151515151515152
+          },
+          "rim_median_RGB": [
+            80.0,
+            78.0,
+            79.0
+          ],
+          "gold_median_RGB": [
+            243.0,
+            203.0,
+            55.0
+          ]
+        },
+        "upper_arc_normal": {
+          "lines_measured": 13,
+          "lines_requested": 13,
+          "median_px": {
+            "rim_to_gold_near": 27.0,
+            "gold_centre": 30.0,
+            "gold_width": 6.5
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.05844155844155844,
+            "gold_centre": 0.06493506493506493,
+            "gold_width": 0.01406926406926407
+          },
+          "rim_median_RGB": [
+            107.66488146248028,
+            97.09120772406251,
+            93.02008738249953
+          ],
+          "gold_median_RGB": [
+            211.26582500011517,
+            131.68976664826639,
+            22.691401352294726
+          ]
+        }
+      },
+      "face": {
+        "native_pixels": 22274,
+        "median_RGB": [
+          36.0,
+          35.0,
+          34.0
+        ],
+        "median_Lab": [
+          13.751220703125,
+          0.28125,
+          0.875
+        ],
+        "upper_RGB": [
+          39.0,
+          38.0,
+          37.0
+        ],
+        "lower_RGB": [
+          33.0,
+          32.0,
+          30.0
+        ],
+        "upper_Lab": [
+          15.081787109375,
+          0.3125,
+          0.859375
+        ],
+        "lower_Lab": [
+          12.1978759765625,
+          0.28125,
+          0.90625
+        ],
+        "top_minus_bottom_Lstar": 2.8839111328125,
+        "top_to_bottom_CIE76": 2.884461344876176
+      }
+    },
+    "height_px": 462,
+    "end_search_width_px": 232,
+    "method": "Alpha>=128 digitized contour, robust circle fit to corner arcs away from tangencies, with residuals. Rim depth is first solid to gold near edge; gold depth is its midpoint, width its inclusive warm trace. Sample vertical side and lower straight normal plus upper arc normals, not across the whole picture. Face read in a fixed height-relative end patch inside the 0.106H exterior guard; top to bottom is upper versus lower median."
+  },
+  "landed_trigger_features": {
+    "L": {
+      "upper_corner": {
+        "corner": "TL",
+        "circle_centre_in_inward_oriented_xy": [
+          135.18345092788053,
+          136.78859989625892
+        ],
+        "radius_px": 135.9276659298891,
+        "radius_per_height": 0.4119020179693609,
+        "contour_points": 231,
+        "median_abs_circle_residual_px": 0.19815828037704364,
+        "p95_abs_circle_residual_px": 0.48299027738711686,
+        "tangent_offsets_px": [
+          135.18345092788053,
+          136.78859989625892
+        ]
+      },
+      "lower_corner": {
+        "corner": "BL",
+        "circle_centre_in_inward_oriented_xy": [
+          23.748367370965955,
+          23.49530037000344
+        ],
+        "radius_px": 23.180348820819155,
+        "radius_per_height": 0.07024348127520956,
+        "contour_points": 30,
+        "median_abs_circle_residual_px": 0.1890873117716545,
+        "p95_abs_circle_residual_px": 0.4206227590230625,
+        "tangent_offsets_px": [
+          23.748367370965955,
+          23.49530037000344
+        ]
+      },
+      "outer_rim_gold_depth_and_width": {
+        "side_vertical": {
+          "lines_measured": 76,
+          "lines_requested": 76,
+          "median_px": {
+            "rim_to_gold_near": 15.0,
+            "gold_centre": 16.0,
+            "gold_width": 3.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.045454545454545456,
+            "gold_centre": 0.048484848484848485,
+            "gold_width": 0.00909090909090909
+          },
+          "rim_median_RGB": [
+            88.0,
+            72.0,
+            69.0
+          ],
+          "gold_median_RGB": [
+            171.0,
+            105.0,
+            32.0
+          ]
+        },
+        "lower_straight": {
+          "lines_measured": 50,
+          "lines_requested": 50,
+          "median_px": {
+            "rim_to_gold_near": 15.0,
+            "gold_centre": 16.0,
+            "gold_width": 3.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.045454545454545456,
+            "gold_centre": 0.048484848484848485,
+            "gold_width": 0.00909090909090909
+          },
+          "rim_median_RGB": [
+            70.0,
+            58.0,
+            51.0
+          ],
+          "gold_median_RGB": [
+            204.0,
+            194.0,
+            147.5
+          ]
+        },
+        "upper_arc_normal": {
+          "lines_measured": 13,
+          "lines_requested": 13,
+          "median_px": {
+            "rim_to_gold_near": 14.5,
+            "gold_centre": 15.75,
+            "gold_width": 3.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.04393939393939394,
+            "gold_centre": 0.04772727272727273,
+            "gold_width": 0.00909090909090909
+          },
+          "rim_median_RGB": [
+            168.01064503768663,
+            152.56097426831226,
+            146.9796745833333
+          ],
+          "gold_median_RGB": [
+            149.87749636176736,
+            96.32303253328976,
+            10.595559012698388
+          ]
+        }
+      },
+      "face": {
+        "native_pixels": 9250,
+        "median_RGB": [
+          38.0,
+          35.0,
+          33.0
+        ],
+        "median_Lab": [
+          13.92822265625,
+          1.015625,
+          1.65625
+        ],
+        "upper_RGB": [
+          39.0,
+          36.0,
+          35.0
+        ],
+        "lower_RGB": [
+          37.0,
+          34.0,
+          32.0
+        ],
+        "upper_Lab": [
+          14.581298828125,
+          1.1875,
+          1.375
+        ],
+        "lower_Lab": [
+          13.3056640625,
+          1.015625,
+          1.890625
+        ],
+        "top_minus_bottom_Lstar": 1.275634765625,
+        "top_to_bottom_CIE76": 1.3865980713678887
+      }
+    },
+    "R": {
+      "upper_corner": {
+        "corner": "TR",
+        "circle_centre_in_inward_oriented_xy": [
+          126.05494070162767,
+          126.76749963943345
+        ],
+        "radius_px": 125.99196439444695,
+        "radius_per_height": 0.3817938314983241,
+        "contour_points": 217,
+        "median_abs_circle_residual_px": 0.21149825434963532,
+        "p95_abs_circle_residual_px": 0.4605624065403049,
+        "tangent_offsets_px": [
+          126.05494070162767,
+          126.76749963943345
+        ]
+      },
+      "lower_corner": {
+        "corner": "BR",
+        "circle_centre_in_inward_oriented_xy": [
+          22.840348751981992,
+          22.63875515692114
+        ],
+        "radius_px": 22.3305401597964,
+        "radius_per_height": 0.06766830351453454,
+        "contour_points": 28,
+        "median_abs_circle_residual_px": 0.13014864559581696,
+        "p95_abs_circle_residual_px": 0.34288728107390626,
+        "tangent_offsets_px": [
+          22.840348751981992,
+          22.63875515692114
+        ]
+      },
+      "outer_rim_gold_depth_and_width": {
+        "side_vertical": {
+          "lines_measured": 76,
+          "lines_requested": 76,
+          "median_px": {
+            "rim_to_gold_near": 15.0,
+            "gold_centre": 16.0,
+            "gold_width": 3.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.045454545454545456,
+            "gold_centre": 0.048484848484848485,
+            "gold_width": 0.00909090909090909
+          },
+          "rim_median_RGB": [
+            71.0,
+            64.0,
+            60.0
+          ],
+          "gold_median_RGB": [
+            189.0,
+            163.0,
+            67.0
+          ]
+        },
+        "lower_straight": {
+          "lines_measured": 50,
+          "lines_requested": 50,
+          "median_px": {
+            "rim_to_gold_near": 15.0,
+            "gold_centre": 16.0,
+            "gold_width": 3.0
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.045454545454545456,
+            "gold_centre": 0.048484848484848485,
+            "gold_width": 0.00909090909090909
+          },
+          "rim_median_RGB": [
+            64.0,
+            57.0,
+            54.0
+          ],
+          "gold_median_RGB": [
+            208.0,
+            200.5,
+            148.0
+          ]
+        },
+        "upper_arc_normal": {
+          "lines_measured": 13,
+          "lines_requested": 13,
+          "median_px": {
+            "rim_to_gold_near": 14.5,
+            "gold_centre": 16.0,
+            "gold_width": 3.5
+          },
+          "median_per_height": {
+            "rim_to_gold_near": 0.04393939393939394,
+            "gold_centre": 0.048484848484848485,
+            "gold_width": 0.010606060606060607
+          },
+          "rim_median_RGB": [
+            88.53540362034487,
+            78.28576804540252,
+            74.5496780924021
+          ],
+          "gold_median_RGB": [
+            172.3573476056969,
+            131.95322953569718,
+            36.96664716107817
+          ]
+        }
+      },
+      "face": {
+        "native_pixels": 9250,
+        "median_RGB": [
+          38.0,
+          35.0,
+          34.0
+        ],
+        "median_Lab": [
+          13.96484375,
+          1.015625,
+          1.703125
+        ],
+        "upper_RGB": [
+          40.0,
+          37.0,
+          35.0
+        ],
+        "lower_RGB": [
+          36.0,
+          34.0,
+          32.0
+        ],
+        "upper_Lab": [
+          14.776611328125,
+          1.015625,
+          1.65625
+        ],
+        "lower_Lab": [
+          13.3056640625,
+          1.015625,
+          1.84375
+        ],
+        "top_minus_bottom_Lstar": 1.470947265625,
+        "top_to_bottom_CIE76": 1.4828493208177507
+      }
+    },
+    "height_px": 330,
+    "end_search_width_px": 134,
+    "method": "Alpha>=128 digitized contour, robust circle fit to corner arcs away from tangencies, with residuals. Rim depth is first solid to gold near edge; gold depth is its midpoint, width its inclusive warm trace. Sample vertical side and lower straight normal plus upper arc normals, not across the whole picture. Face read in a fixed height-relative end patch inside the 0.106H exterior guard; top to bottom is upper versus lower median."
+  },
+  "supplemental_bevel_texture_boxes": {
+    "method": "Supplemental boxes for visible fine metal texture on the iron bevel only: absolute horizontal sigma-6 L* residual above own bevel p99.5 and 8-connected area at least 4 px. A box names a trace for inspection, not a confirmed mark or frozen T4 fault.",
+    "bands": {
+      "top": {
+        "own_abs_residual_p99_5_Lstar": 15.27748966217041,
+        "candidates": [
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 8,
+            "cut_box_half_open": [
+              246,
+              3,
+              249,
+              7
+            ]
+          },
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 7,
+            "cut_box_half_open": [
+              551,
+              3,
+              554,
+              7
+            ]
+          },
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 7,
+            "cut_box_half_open": [
+              853,
+              3,
+              856,
+              7
+            ]
+          },
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 5,
+            "cut_box_half_open": [
+              1157,
+              3,
+              1159,
+              6
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 4,
+            "cut_box_half_open": [
+              1053,
+              4,
+              1055,
+              6
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 4,
+            "cut_box_half_open": [
+              521,
+              6,
+              523,
+              9
+            ]
+          }
+        ]
+      },
+      "bottom": {
+        "own_abs_residual_p99_5_Lstar": 9.13377857208252,
+        "candidates": [
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 4,
+            "cut_box_half_open": [
+              457,
+              445,
+              460,
+              447
+            ]
+          },
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 4,
+            "cut_box_half_open": [
+              946,
+              445,
+              949,
+              447
+            ]
+          },
+          {
+            "kind": "bright bevel fleck",
+            "area_px": 6,
+            "cut_box_half_open": [
+              457,
+              453,
+              459,
+              456
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 5,
+            "cut_box_half_open": [
+              427,
+              443,
+              430,
+              446
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 5,
+            "cut_box_half_open": [
+              454,
+              445,
+              457,
+              447
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 5,
+            "cut_box_half_open": [
+              975,
+              445,
+              978,
+              447
+            ]
+          },
+          {
+            "kind": "dark bevel scuff",
+            "area_px": 5,
+            "cut_box_half_open": [
+              460,
+              453,
+              463,
+              455
+            ]
+          }
+        ]
+      }
+    },
+    "face_or_glyph_marks_from_r5": 0
+  },
+  "collapsed_outline_comparison": {
+    "alpha128_IoU": 0.7983237297014144,
+    "alpha128_xor_px": 20405,
+    "worst_boundary_distance_px": 32.38826948140329,
+    "worst_boundary_example_xy": [
+      331,
+      314
+    ],
+    "worst_boundary_on": "first",
+    "worst_rowwise_left_or_right_difference_px": 38,
+    "worst_rowwise_y": 0,
+    "worst_rowwise_at_least_quarter_width_support_px": 36,
+    "new_no_run_wh": [
+      332,
+      330
+    ],
+    "landed_wh": [
+      269,
+      330
+    ],
+    "centred_xy": [
+      0,
+      31
+    ],
+    "method": "Ends joined without any run; both whole ends uniformly reduced to 330 high in float-premultiplied Lanczos. Compare the tight alpha128 silhouettes at common height, horizontal centres aligned to the nearest pixel without width warping.",
+    "same_shape_exact": false
+  },
+  "reflected_new_cap_comparison": {
+    "alpha128_IoU": 0.9946610254860482,
+    "alpha128_xor_px": 530,
+    "worst_boundary_distance_px": 1.0,
+    "worst_boundary_example_xy": [
+      173,
+      1
+    ],
+    "worst_boundary_on": "first",
+    "worst_rowwise_left_or_right_difference_px": 114,
+    "worst_rowwise_y": 461,
+    "worst_rowwise_at_least_quarter_width_support_px": 2,
+    "reflected_R_at_native_one_px": true,
+    "rim_differences": {
+      "side_vertical": {
+        "left_RGB": [
+          87.0,
+          79.0,
+          78.0
+        ],
+        "right_RGB": [
+          84.0,
+          79.0,
+          76.0
+        ],
+        "median_CIE76_dE": 1.8094340734770542
+      },
+      "lower_straight": {
+        "left_RGB": [
+          77.0,
+          72.0,
+          71.0
+        ],
+        "right_RGB": [
+          80.0,
+          78.0,
+          79.0
+        ],
+        "median_CIE76_dE": 2.9865815259106516
+      },
+      "upper_arc_normal": {
+        "left_RGB": [
+          118.07418056963203,
+          107.93225950579193,
+          102.66839334213526
+        ],
+        "right_RGB": [
+          107.66488146248028,
+          97.09120772406251,
+          93.02008738249953
+        ],
+        "median_CIE76_dE": 4.1723097171101875
+      }
+    },
+    "face_left_Lab": [
+      13.861083984375,
+      0.296875,
+      1.03125
+    ],
+    "face_right_Lab": [
+      13.751220703125,
+      0.28125,
+      0.875
+    ],
+    "face_median_CIE76_dE": 0.19164588096804117
+  },
+  "scratch_lays": {
+    "file": {
+      "name": "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Scratch Lays In Three Parts - 2616x1079.png",
+      "bytes": 1188579,
+      "sha256": "12a7f5d5ed58773a9661bbedbd6b1ba48c3f0ee2f026594d391a469b940e9e75"
+    },
+    "fixed_height_px": 330,
+    "background_RGBs": [
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        24,
+        20,
+        18
+      ]
+    ],
+    "method": "Scratch only. Two whole end caps reduced once at the common height, without aspect-fitting to the requested width. One continuous centre is Lanczos fitted horizontally to the remaining width and vertically to 330, no tiles or repeat marks. Ends are the identical two pixel blocks in every layout. Paste at hard one-pixel joins. Compose each picture against two grounds and show the original cap beside it without resizing.",
+    "versions": {
+      "363": {
+        "total_width_px": 363,
+        "output_per_height": 1.1,
+        "each_end_px": 166,
+        "run_width_px": 31,
+        "run_ratio_x": 0.03294367693942614,
+        "run_ratio_y": 0.7142857142857143,
+        "join_between_columns": [
+          [
+            165,
+            166
+          ],
+          [
+            196,
+            197
+          ]
+        ],
+        "face_grain_by_join": {
+          "left_cap": {
+            "x_span": [
+              142,
+              166
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9412392115892896,
+                "p95_CIE76": 2.0585277550927303
+              },
+              "x": {
+                "median_CIE76": 0.8694605714045043,
+                "p95_CIE76": 1.8571115586808127
+              }
+            }
+          },
+          "run_by_left": {
+            "x_span": [
+              166,
+              190
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.49623278102406365,
+                "p95_CIE76": 0.9280139381414299
+              },
+              "x": {
+                "median_CIE76": 0.6975148928156413,
+                "p95_CIE76": 1.2141590212596742
+              }
+            }
+          },
+          "run_by_right": {
+            "x_span": [
+              173,
+              197
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.49561779589426186,
+                "p95_CIE76": 0.9280139381414299
+              },
+              "x": {
+                "median_CIE76": 0.6975148928156413,
+                "p95_CIE76": 1.211617895860289
+              }
+            }
+          },
+          "right_cap": {
+            "x_span": [
+              197,
+              221
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9355356936493388,
+                "p95_CIE76": 1.996447501399939
+              },
+              "x": {
+                "median_CIE76": 0.865756055326741,
+                "p95_CIE76": 1.8316549950271066
+              }
+            }
+          },
+          "face_rows": [
+            53,
+            277
+          ],
+          "basis": "Pooled same-one-pixel Lab differences along and across the face next to the joins, keeping both cap/run regions separate."
+        },
+        "scratch_adjacent_screens": {
+          "left": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 330,
+              "run_pair_p95_dE": 9.594101320077062,
+              "join_dE": 4.5181237999084285,
+              "join_summary_dE": {
+                "median": 4.5181237999084285,
+                "p95": 9.14081560647157,
+                "max": 9.930798508192327
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.4709272551097196,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 4.1908924446328255,
+                "reference_pair_mean_dE_p95": 7.781098483933211,
+                "ratio": 0.5385990748332492,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 210,
+              "run_pair_p95_dE": 6.72385867224702,
+              "join_dE": 1.8445655344548184,
+              "join_summary_dE": {
+                "median": 1.8445655344548184,
+                "p95": 7.57347781910951,
+                "max": 8.598410937659724
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.27433139576064147,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.8143431592333574,
+                "reference_pair_mean_dE_p95": 2.1489581847961134,
+                "ratio": 0.8442896525720424,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 7800,
+              "run_pair_p95_dE": 1.2105176874749108,
+              "join_dE": 0.9591431823578895,
+              "join_summary_dE": {
+                "median": 0.9591431823578895,
+                "p95": 2.0414607519819103,
+                "max": 3.2833611372595026
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.7923413199840327,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.08040676459590503,
+                "reference_pair_mean_dE_p95": 0.22346615794254998,
+                "ratio": 0.3598162931524355,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 240,
+              "run_pair_p95_dE": 6.903494783212096,
+              "join_dE": 0.9587945402121033,
+              "join_summary_dE": {
+                "median": 0.9587945402121033,
+                "p95": 4.507601080780615,
+                "max": 4.9101584107508796
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.13888538636165812,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.180882360377894,
+                "reference_pair_mean_dE_p95": 2.6424146003558135,
+                "ratio": 0.44689518450998666,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 330,
+              "run_pair_p95_dE": 8.592729443373676,
+              "join_dE": 1.7214750708182947,
+              "join_summary_dE": {
+                "median": 1.7214750708182947,
+                "p95": 3.940947491095951,
+                "max": 4.724533099362652
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.20034089076851108,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.6040638199619897,
+                "reference_pair_mean_dE_p95": 5.395422259326864,
+                "ratio": 0.2973008863558556,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          },
+          "right": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                196,
+                197
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 330,
+              "run_pair_p95_dE": 9.594101320077062,
+              "join_dE": 3.661545212078052,
+              "join_summary_dE": {
+                "median": 3.661545212078052,
+                "p95": 10.83631669722307,
+                "max": 12.669852684541263
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.38164546005113914,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 4.191647286876914,
+                "reference_pair_mean_dE_p95": 7.781098483933211,
+                "ratio": 0.538696084560815,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                196,
+                197
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 210,
+              "run_pair_p95_dE": 6.72385867224702,
+              "join_dE": 2.335112716355797,
+              "join_summary_dE": {
+                "median": 2.335112716355797,
+                "p95": 4.08051147856826,
+                "max": 4.116149836728174
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.34728759633126477,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.1531334634869814,
+                "reference_pair_mean_dE_p95": 2.1489581847961134,
+                "ratio": 0.536601164064245,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                196,
+                197
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 7800,
+              "run_pair_p95_dE": 1.2105176874749108,
+              "join_dE": 0.9519095253146518,
+              "join_summary_dE": {
+                "median": 0.9519095253146518,
+                "p95": 1.865260528872959,
+                "max": 3.3459987120098593
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.7863656476596349,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.11782833059779999,
+                "reference_pair_mean_dE_p95": 0.22346615794254998,
+                "ratio": 0.5272759494441749,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                196,
+                197
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 240,
+              "run_pair_p95_dE": 6.903494783212096,
+              "join_dE": 1.457544264012559,
+              "join_summary_dE": {
+                "median": 1.457544264012559,
+                "p95": 6.2192497138502185,
+                "max": 6.9844607661568965
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.21113136314045056,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.6662503442742465,
+                "reference_pair_mean_dE_p95": 2.6424146003558135,
+                "ratio": 0.6305786927039678,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  197
+                ]
+              ],
+              "join_pixel_pair": [
+                196,
+                197
+              ],
+              "excluded_boundaries": [
+                166,
+                197
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 30,
+              "run_pairs_total": 330,
+              "run_pair_p95_dE": 8.592729443373676,
+              "join_dE": 2.984660040140269,
+              "join_summary_dE": {
+                "median": 2.984660040140269,
+                "p95": 14.086775736821973,
+                "max": 19.080888134111195
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.3473471450264158,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 4.359340744541611,
+                "reference_pair_mean_dE_p95": 5.395422259326864,
+                "ratio": 0.807970263496204,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          }
+        }
+      },
+      "528": {
+        "total_width_px": 528,
+        "output_per_height": 1.6,
+        "each_end_px": 166,
+        "run_width_px": 196,
+        "run_ratio_x": 0.20828905419766205,
+        "run_ratio_y": 0.7142857142857143,
+        "join_between_columns": [
+          [
+            165,
+            166
+          ],
+          [
+            361,
+            362
+          ]
+        ],
+        "face_grain_by_join": {
+          "left_cap": {
+            "x_span": [
+              142,
+              166
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9412392115892896,
+                "p95_CIE76": 2.0585277550927303
+              },
+              "x": {
+                "median_CIE76": 0.8694605714045043,
+                "p95_CIE76": 1.8571115586808127
+              }
+            }
+          },
+          "run_by_left": {
+            "x_span": [
+              166,
+              190
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.8095922524639386,
+                "p95_CIE76": 1.5540497204891617
+              },
+              "x": {
+                "median_CIE76": 0.8708227788173012,
+                "p95_CIE76": 1.7225729029401544
+              }
+            }
+          },
+          "run_by_right": {
+            "x_span": [
+              338,
+              362
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.7697988906404386,
+                "p95_CIE76": 1.5449419506150717
+              },
+              "x": {
+                "median_CIE76": 0.873163885344301,
+                "p95_CIE76": 1.68675656278503
+              }
+            }
+          },
+          "right_cap": {
+            "x_span": [
+              362,
+              386
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9355356936493388,
+                "p95_CIE76": 1.996447501399939
+              },
+              "x": {
+                "median_CIE76": 0.865756055326741,
+                "p95_CIE76": 1.8316549950271066
+              }
+            }
+          },
+          "face_rows": [
+            53,
+            277
+          ],
+          "basis": "Pooled same-one-pixel Lab differences along and across the face next to the joins, keeping both cap/run regions separate."
+        },
+        "scratch_adjacent_screens": {
+          "left": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 2145,
+              "run_pair_p95_dE": 7.51166132507622,
+              "join_dE": 2.6251425931439187,
+              "join_summary_dE": {
+                "median": 2.6251425931439187,
+                "p95": 8.75776126544421,
+                "max": 9.602720114790426
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.349475632558192,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 2.270652458989039,
+                "reference_pair_mean_dE_p95": 4.423011599887161,
+                "ratio": 0.5133724856265282,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 1365,
+              "run_pair_p95_dE": 4.510132269642096,
+              "join_dE": 0.9000373196811606,
+              "join_summary_dE": {
+                "median": 0.9000373196811606,
+                "p95": 1.9301548381199949,
+                "max": 2.3021577172898584
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.19955896321253205,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.7076033684943784,
+                "reference_pair_mean_dE_p95": 1.8510086522405789,
+                "ratio": 0.3822798816406667,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 50700,
+              "run_pair_p95_dE": 1.7008755235401525,
+              "join_dE": 0.9179826463559166,
+              "join_summary_dE": {
+                "median": 0.9179826463559166,
+                "p95": 1.9512455847486083,
+                "max": 2.838306803421588
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.5397118329066518,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.0360144062039456,
+                "reference_pair_mean_dE_p95": 0.22387976583125624,
+                "ratio": 0.16086494494143144,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 1560,
+              "run_pair_p95_dE": 4.050141113079882,
+              "join_dE": 1.2549168874803156,
+              "join_summary_dE": {
+                "median": 1.2549168874803156,
+                "p95": 2.0571766688826605,
+                "max": 2.0925006982444407
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.30984522574474666,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.9839806769779705,
+                "reference_pair_mean_dE_p95": 1.5630427585937245,
+                "ratio": 0.6295289566251289,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 2145,
+              "run_pair_p95_dE": 4.711704268878386,
+              "join_dE": 1.1077236726387663,
+              "join_summary_dE": {
+                "median": 1.1077236726387663,
+                "p95": 2.215526108348551,
+                "max": 2.683249772194359
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.23510042426802352,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.3310310941065636,
+                "reference_pair_mean_dE_p95": 2.4850334944691244,
+                "ratio": 0.13320991239889968,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          },
+          "right": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                361,
+                362
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 2145,
+              "run_pair_p95_dE": 7.51166132507622,
+              "join_dE": 1.719371215222657,
+              "join_summary_dE": {
+                "median": 1.719371215222657,
+                "p95": 7.147312022014814,
+                "max": 10.701983985504112
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.22889360167009534,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.3252438181631154,
+                "reference_pair_mean_dE_p95": 4.423011599887161,
+                "ratio": 0.299624766572379,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                361,
+                362
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 1365,
+              "run_pair_p95_dE": 4.510132269642096,
+              "join_dE": 0.939869746659629,
+              "join_summary_dE": {
+                "median": 0.939869746659629,
+                "p95": 2.0390111228757535,
+                "max": 2.4685074409402077
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.208390727914109,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.2672513742260634,
+                "reference_pair_mean_dE_p95": 1.8510086522405789,
+                "ratio": 0.14438148298365072,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                361,
+                362
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 50700,
+              "run_pair_p95_dE": 1.7008755235401525,
+              "join_dE": 0.9553275669171978,
+              "join_summary_dE": {
+                "median": 0.9553275669171978,
+                "p95": 1.8875929897819792,
+                "max": 2.818160580757111
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.5616681254421293,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.10227410298513188,
+                "reference_pair_mean_dE_p95": 0.22387976583125624,
+                "ratio": 0.4568260226885284,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                361,
+                362
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 1560,
+              "run_pair_p95_dE": 4.050141113079882,
+              "join_dE": 1.7884239513661147,
+              "join_summary_dE": {
+                "median": 1.7884239513661147,
+                "p95": 3.216973541127062,
+                "max": 3.6612379904042434
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.4415707752972905,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.134622773323362,
+                "reference_pair_mean_dE_p95": 1.5630427585937245,
+                "ratio": 0.7259064200803991,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  362
+                ]
+              ],
+              "join_pixel_pair": [
+                361,
+                362
+              ],
+              "excluded_boundaries": [
+                166,
+                362
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 195,
+              "run_pairs_total": 2145,
+              "run_pair_p95_dE": 4.711704268878386,
+              "join_dE": 1.3038221447551661,
+              "join_summary_dE": {
+                "median": 1.3038221447551661,
+                "p95": 6.029752231749054,
+                "max": 8.25758473019925
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.2767198598110528,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.1414960165395298,
+                "reference_pair_mean_dE_p95": 2.4850334944691244,
+                "ratio": 0.4593483424187756,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          }
+        }
+      },
+      "990": {
+        "total_width_px": 990,
+        "output_per_height": 3.0,
+        "each_end_px": 166,
+        "run_width_px": 658,
+        "run_ratio_x": 0.6992561105207227,
+        "run_ratio_y": 0.7142857142857143,
+        "join_between_columns": [
+          [
+            165,
+            166
+          ],
+          [
+            823,
+            824
+          ]
+        ],
+        "face_grain_by_join": {
+          "left_cap": {
+            "x_span": [
+              142,
+              166
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9412392115892896,
+                "p95_CIE76": 2.0585277550927303
+              },
+              "x": {
+                "median_CIE76": 0.8694605714045043,
+                "p95_CIE76": 1.8571115586808127
+              }
+            }
+          },
+          "run_by_left": {
+            "x_span": [
+              166,
+              190
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9595249928573394,
+                "p95_CIE76": 2.207370827549897
+              },
+              "x": {
+                "median_CIE76": 0.8751242413189916,
+                "p95_CIE76": 1.8863616909056866
+              }
+            }
+          },
+          "run_by_right": {
+            "x_span": [
+              800,
+              824
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9416027892792549,
+                "p95_CIE76": 2.0646066451857656
+              },
+              "x": {
+                "median_CIE76": 0.8751242413189916,
+                "p95_CIE76": 1.8315793613769267
+              }
+            }
+          },
+          "right_cap": {
+            "x_span": [
+              824,
+              848
+            ],
+            "adjacent_pairs": {
+              "y": {
+                "median_CIE76": 0.9355356936493388,
+                "p95_CIE76": 1.996447501399939
+              },
+              "x": {
+                "median_CIE76": 0.865756055326741,
+                "p95_CIE76": 1.8316549950271066
+              }
+            }
+          },
+          "face_rows": [
+            53,
+            277
+          ],
+          "basis": "Pooled same-one-pixel Lab differences along and across the face next to the joins, keeping both cap/run regions separate."
+        },
+        "scratch_adjacent_screens": {
+          "left": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 7227,
+              "run_pair_p95_dE": 7.656833233041173,
+              "join_dE": 3.0568896304950157,
+              "join_summary_dE": {
+                "median": 3.0568896304950157,
+                "p95": 7.49091867995708,
+                "max": 8.836056388911851
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.39923680423177604,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.4090127519497446,
+                "reference_pair_mean_dE_p95": 3.3875955196161964,
+                "ratio": 0.41593299548034035,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 4599,
+              "run_pair_p95_dE": 2.0079132529780725,
+              "join_dE": 0.4947086733096095,
+              "join_summary_dE": {
+                "median": 0.4947086733096095,
+                "p95": 1.2733061401673804,
+                "max": 1.386560565361649
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.246379504979049,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.5028274556184916,
+                "reference_pair_mean_dE_p95": 0.9489014896308199,
+                "ratio": 0.5299048016186821,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 170820,
+              "run_pair_p95_dE": 1.8391786089781517,
+              "join_dE": 0.8719933320808011,
+              "join_summary_dE": {
+                "median": 0.8719933320808011,
+                "p95": 1.9442431630862327,
+                "max": 2.838306803421588
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.47412107112602886,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.041161180772634046,
+                "reference_pair_mean_dE_p95": 0.18587122135763154,
+                "ratio": 0.221449993559985,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 5256,
+              "run_pair_p95_dE": 2.522610400304466,
+              "join_dE": 1.0880391279438721,
+              "join_summary_dE": {
+                "median": 1.0880391279438721,
+                "p95": 2.135679770703126,
+                "max": 2.2132747010451572
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.43131477132281365,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.5611412273430624,
+                "reference_pair_mean_dE_p95": 0.8966518101586773,
+                "ratio": 0.6258184291667901,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                165,
+                166
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 7227,
+              "run_pair_p95_dE": 4.821808766617648,
+              "join_dE": 1.0251795960302865,
+              "join_summary_dE": {
+                "median": 1.0251795960302865,
+                "p95": 1.7603825865138591,
+                "max": 1.9124702058603096
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.21261307647201005,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.23711804929266214,
+                "reference_pair_mean_dE_p95": 1.8556516330205968,
+                "ratio": 0.1277815539690958,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          },
+          "right": {
+            "top_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                3,
+                14
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                823,
+                824
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 7227,
+              "run_pair_p95_dE": 7.656833233041173,
+              "join_dE": 1.3618402160992238,
+              "join_summary_dE": {
+                "median": 1.3618402160992238,
+                "p95": 7.901524286335979,
+                "max": 11.040455057438031
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.17785945895001848,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.1235621522995871,
+                "reference_pair_mean_dE_p95": 3.3875955196161964,
+                "ratio": 0.3316695118391475,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "top_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                16,
+                23
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                823,
+                824
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 7,
+              "rows_requested": 7,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 4599,
+              "run_pair_p95_dE": 2.0079132529780725,
+              "join_dE": 0.5799375421503683,
+              "join_summary_dE": {
+                "median": 0.5799375421503683,
+                "p95": 1.6526905045624805,
+                "max": 1.9728459937365719
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.2888259944946444,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.4155159559463946,
+                "reference_pair_mean_dE_p95": 0.9489014896308199,
+                "ratio": 0.43789156249302075,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "face": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                35,
+                295
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                823,
+                824
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 260,
+              "rows_requested": 260,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 170820,
+              "run_pair_p95_dE": 1.8391786089781517,
+              "join_dE": 0.9077998096412918,
+              "join_summary_dE": {
+                "median": 0.9077998096412918,
+                "p95": 1.780904684106329,
+                "max": 2.3235273727346266
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.493589804279893,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.07525370136750151,
+                "reference_pair_mean_dE_p95": 0.18587122135763154,
+                "ratio": 0.4048701074746111,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_gold": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                308,
+                316
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                823,
+                824
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 8,
+              "rows_requested": 8,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 5256,
+              "run_pair_p95_dE": 2.522610400304466,
+              "join_dE": 1.0589459179721705,
+              "join_summary_dE": {
+                "median": 1.0589459179721705,
+                "p95": 1.5247068790659857,
+                "max": 1.556679297987494
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.4197817934328509,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 0.5696603961208068,
+                "reference_pair_mean_dE_p95": 0.8966518101586773,
+                "ratio": 0.6353195183088918,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            },
+            "bottom_iron": {
+              "axis": "x",
+              "requested_depth_half_open": [
+                316,
+                327
+              ],
+              "run_spans_half_open": [
+                [
+                  166,
+                  824
+                ]
+              ],
+              "join_pixel_pair": [
+                823,
+                824
+              ],
+              "excluded_boundaries": [
+                166,
+                824
+              ],
+              "min_alpha": 250,
+              "rows_supported": 11,
+              "rows_requested": 11,
+              "run_pairs_per_supported_row": 657,
+              "run_pairs_total": 7227,
+              "run_pair_p95_dE": 4.821808766617648,
+              "join_dE": 1.060167782298413,
+              "join_summary_dE": {
+                "median": 1.060167782298413,
+                "p95": 5.100068692367898,
+                "max": 5.139468935572286
+              },
+              "screen_word": "grain",
+              "seam_kind": "cap seam",
+              "seam_median": {
+                "ratio": 0.21986931328305007,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              },
+              "mean_step": {
+                "numerator_dE": 1.0908395501661634,
+                "reference_pair_mean_dE_p95": 1.8556516330205968,
+                "ratio": 0.5878471641740827,
+                "strictly_over_1": false,
+                "positive_over_zero": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eye_nonblind": {
+    "scope": "Familiar eye at 1:1, no look approval. The drawn native cap is blank; fine silver-rim wear remains. No word, number or distinct mid-face object located.",
+    "no_run": "Not the same unextended shape: the new outline is visibly wider and flat across the top between the rounded shoulders at this selected cut; the landed piece has a much narrower apex.",
+    "W363": "The narrow centre is a visibly smoother vertical strip against the two caps on both grounds. The grain changes at both joins. No hard colour step or break in the gold line was located.",
+    "W528": "A milder change from cap grain to the compressed centre remains near each join; no clear rim seam or hard face-tone step was located.",
+    "W990": "No isolated line or hard step located at either join in these views. Near-native x sampling keeps the grain much closer in character. This does not certify anything at another size."
+  },
+  "limit_one_line": "The frozen run passes and the chosen 941 px scratch centre is level and within the selected material thirds limit, but no equal inset retaining 2H stayed within its own grain at all sampled depths; the narrowest lay visibly compresses the run grain."
+}

@@ -1,0 +1,29 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: Tuesday, December 01, 2026, 9:09 PM MST; saved by root, clock read 9:10:37 PM MT, Tue Dec 1 2026]
+
+LDA-REDRAW-27, slot.hud.final Take 2 is attached: the piece, the view, the code and the record. 0 model calls, 1 run, 21:07:03–21:09:37 MT.
+
+All five inputs match your sha256. Rebuilding Take 1 with the same code at 8.5 / 1.8 on file 5 gives file 4 with 0 px different.
+
+The piece is 440x440 RGBA PNG, 178,605 B, sha256 c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75.
+
+Checks, MEASURED on the file read back from disk:
+- 4a holds.
+- 4b: 0 alpha px differ.
+- 4c: the rim band is 28,167 px; 0 RGB px differ outside it and 26,586 differ inside it.
+- 4d: rim median (247,190,63) over 13,795 px. The rail is (249,192,65), and Take 1 is (246,188,62), both STATED and MEASURED.
+- 4e: 0 red px, and no vial, word or symbol seen.
+
+Against file 4, with Take 2 halved by premultiplied Lanczos in mode F (RGB difference is the mean of the three channel differences):
+- Rim band: RGB mean 6.86, p95 24.67, worst 39.67 at (183,213); alpha mean 0.23, worst 10.
+- Outside the band: RGB mean 0.22, worst 2.33; alpha 0.
+
+These differ from your probe. My largest-channel measure gives mean 12.16 and worst 72, close to your worst of 71.5 but not your mean of 10.2. Which measure you used is UNKNOWN to me.
+
+At 250 px: the rim is 8/8/7/8 px wide (left, right, top, bottom) on both Take 2 and file 4 enlarged. Seen at 200–600%, Take 2 holds the crisper inner edge, by a little.
+
+The view is 1310x1000, 651,750 B, sha256 594b37d2…3341. It has two rows (dark, then parchment), each showing Take 2 at 440, Take 2 at 250, file 4 at 250 and file 4 at 220.
+
+No faults. stamp.py not run.
+
+[attachments, as delivered: "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png", "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Beside Take 1 - 1310x1000.png", "make_slot_hud_final_take2.py" and "SLOT-HUD-FINAL Take 2.txt", all at /home/user/.perplexity/attachments/b872d37dd83f43108d5c699aa1fe55f0/; filed by hard link in r6/kit/redraw/inbox/SHF_t2/]
+[root's note, not part of the mail: root's probe measured the largest channel difference over the opaque pixels within 10.5 px of the outer edge on the 220 grid (6,932 px), a wider band than his rim band, which is why its mean (10.2) lies under his largest-channel mean on the band proper (12.16); the worst agree (71.5 and 72).]

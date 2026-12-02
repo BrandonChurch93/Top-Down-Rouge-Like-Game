@@ -1,0 +1,1108 @@
+{
+  "scope": "ROOT ONLY. MEASURED except readings expressly named STATED or UNKNOWN. Visual scratch, not a composer lay; not blind, no look judged.",
+  "take_2": {
+    "name": "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
+    "bytes": 178605,
+    "sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75"
+  },
+  "take_2_maker_record": {
+    "name": "SLOT-HUD-FINAL Take 2.txt",
+    "bytes": 6726,
+    "sha256": "9b22606b458fe8cc5a5d43e1d4f7262720985f050b8f4a99031f7b36614abce2"
+  },
+  "exact_440_source": {
+    "name": "Rouge lite Game - Round 7 Kit Slot Hud RO9 Take 1 Cut At Twice The Landed Size - 440x440.png",
+    "bytes": 186625,
+    "sha256": "a626b54972ed276b12c2f811fcd79947072352f7ba8d2f2a38a3ecd39eeb14e1"
+  },
+  "take_1": {
+    "name": "slot.hud.final_t1.png",
+    "bytes": 48588,
+    "sha256": "5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71"
+  },
+  "handover_size_note": "The maker record is 6,726 bytes MEASURED with the stated exact SHA-256; 9,986 bytes is the script size listed in that record.",
+  "use_width_STATED": "Planner Pause writer: 250 device pixels at 150%, not an attached production lay.",
+  "source_compare_and_applied_checks": {
+    "alpha_differences_px": 0,
+    "RGB_changed_px": 26586,
+    "band_px": 28167,
+    "RGB_changed_inside_band": 26586,
+    "RGB_changed_outside_band": 0,
+    "mask_basis": "EDT centre distance inside source alpha>20 to nearest false padded pixel. Distances <=17.0 px included.",
+    "direct_record_replay_RGB_mismatch_px": 0,
+    "final_components_and_holes_by_threshold": {
+      "21": {
+        "components": [
+          192809
+        ],
+        "holes": []
+      },
+      "128": {
+        "components": [
+          192700
+        ],
+        "holes": []
+      },
+      "255": {
+        "components": [
+          190211,
+          2
+        ],
+        "holes": [
+          156,
+          34,
+          30,
+          20,
+          13,
+          6,
+          1
+        ]
+      }
+    },
+    "bright_literal_key_hues_thresholds_as_r5": {
+      "green": {
+        "any_alpha_px": 0,
+        "alpha_zero_px": 0,
+        "alpha_1_to_127_px": 0,
+        "alpha_128_to_254_px": 0,
+        "opaque_px": 0
+      },
+      "magenta": {
+        "any_alpha_px": 0,
+        "alpha_zero_px": 0,
+        "alpha_1_to_127_px": 0,
+        "alpha_128_to_254_px": 0,
+        "opaque_px": 0
+      }
+    },
+    "dark_key_candidates_diagnostic_only": {
+      "green": {
+        "derived_440_candidate_pixels": 7,
+        "base_440_candidates": 61,
+        "newly_flagged": 0,
+        "still_opaque_candidates": 0
+      },
+      "magenta": {
+        "derived_440_candidate_pixels": 0,
+        "base_440_candidates": 5,
+        "newly_flagged": 0,
+        "still_opaque_candidates": 0
+      }
+    },
+    "native_frozen_key_fringe_zero_unchanged_in_record": true,
+    "exterior_T2": {
+      "original_key_ground": "not judged: only coded RGBA, no fresh keyed raw",
+      "delta_screen_basis": "Compare to bound 440 cut. Outside source shape, beyond 2 px, any channel strict >48; 8-connected patches \u226525 px.",
+      "qualifying_patches_px": [],
+      "all_nonzero_candidates": []
+    },
+    "blank_OCR": {
+      "alone": {
+        "dim": [
+          440,
+          440
+        ],
+        "verdict": "pass",
+        "count": 0,
+        "confirmed_compact": [],
+        "confirmed_recurrences": [],
+        "all_confirmed_dedup_text_box": [],
+        "unconfirmed_probes": [
+          {
+            "probe": "block",
+            "text": "Ne",
+            "confidence": 85.9,
+            "contrast": 195.04999999999973,
+            "box": [
+              0,
+              418,
+              37,
+              22
+            ]
+          }
+        ]
+      },
+      "pale": {
+        "dim": [
+          440,
+          440
+        ],
+        "verdict": "pass",
+        "count": 0,
+        "confirmed_compact": [],
+        "confirmed_recurrences": [],
+        "all_confirmed_dedup_text_box": [],
+        "unconfirmed_probes": [
+          {
+            "probe": "block",
+            "text": "\\S",
+            "confidence": 67.0,
+            "contrast": 195.5,
+            "box": [
+              0,
+              417,
+              37,
+              23
+            ]
+          }
+        ]
+      },
+      "dark": {
+        "dim": [
+          440,
+          440
+        ],
+        "verdict": "pass",
+        "count": 0,
+        "confirmed_compact": [],
+        "confirmed_recurrences": [],
+        "all_confirmed_dedup_text_box": [],
+        "unconfirmed_probes": []
+      }
+    }
+  },
+  "filter": "Pillow Lanczos on float32 premultiplied RGB and alpha separately; unpremultiply, round and clip once. All uses here are scratch.",
+  "take_2_at_440": {
+    "rows_TBLR": {
+      "T": {
+        "first_last_inclusive": [
+          1,
+          11
+        ],
+        "bright_rim_span_px": 11,
+        "well_inset_px": 12,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 2143,
+          "median_RGB": [
+            248.0,
+            192.0,
+            65.0
+          ],
+          "median_CIE_Lab": [
+            80.65190124511719,
+            8.218799591064453,
+            65.15619659423828
+          ],
+          "Lab_bstar_quartiles": [
+            48.2812,
+            67.8594
+          ]
+        }
+      },
+      "B": {
+        "first_last_inclusive": [
+          3,
+          12
+        ],
+        "bright_rim_span_px": 10,
+        "well_inset_px": 13,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 1973,
+          "median_RGB": [
+            243.0,
+            184.0,
+            58.0
+          ],
+          "median_CIE_Lab": [
+            78.15550231933594,
+            9.968799591064453,
+            67.7656021118164
+          ],
+          "Lab_bstar_quartiles": [
+            46.5781,
+            67.9531
+          ]
+        }
+      },
+      "L": {
+        "first_last_inclusive": [
+          3,
+          12
+        ],
+        "bright_rim_span_px": 10,
+        "well_inset_px": 13,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 2200,
+          "median_RGB": [
+            247.0,
+            190.0,
+            63.0
+          ],
+          "median_CIE_Lab": [
+            80.05370330810547,
+            8.75,
+            67.59380340576172
+          ],
+          "Lab_bstar_quartiles": [
+            59.2969,
+            67.9375
+          ]
+        }
+      },
+      "R": {
+        "first_last_inclusive": [
+          3,
+          13
+        ],
+        "bright_rim_span_px": 11,
+        "well_inset_px": 14,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 2198,
+          "median_RGB": [
+            241.0,
+            182.0,
+            56.0
+          ],
+          "median_CIE_Lab": [
+            77.44750213623047,
+            10.515600204467773,
+            67.7343978881836
+          ],
+          "Lab_bstar_quartiles": [
+            56.4297,
+            67.9375
+          ]
+        }
+      }
+    },
+    "well_box_half_open": [
+      13,
+      12,
+      426,
+      427
+    ],
+    "basis": "Same RO9 central-half rail contrast >=10 L* over the inner dark baseline at alpha>=128. The baseline depth and probe window scale by 2 from the landed file. Box is the axis-aligned well proxy beyond those four bright rims, not an alpha aperture or an imposed repaint.",
+    "pooled_gold": {
+      "pixels": 8514,
+      "median_RGB": [
+        245.0,
+        187.0,
+        61.0
+      ],
+      "median_CIE_Lab": [
+        79.11380004882812,
+        9.390600204467773,
+        67.4843978881836
+      ],
+      "Lab_bstar_quartiles": [
+        53.4375,
+        67.9375
+      ]
+    },
+    "colour_read": "Opaque within the side span; L* at least 35, Lab chroma at least 24 and hue 55\u2013105 degrees. Central half of each side. Measuring thresholds are not acceptance limits."
+  },
+  "take_2_at_250": {
+    "rows_TBLR": {
+      "T": {
+        "first_last_inclusive": [
+          1,
+          6
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 7,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 724,
+          "median_RGB": [
+            245.0,
+            188.0,
+            70.0
+          ],
+          "median_CIE_Lab": [
+            79.33350372314453,
+            7.789100170135498,
+            61.17190170288086
+          ],
+          "Lab_bstar_quartiles": [
+            47.0742,
+            67.375
+          ]
+        }
+      },
+      "B": {
+        "first_last_inclusive": [
+          2,
+          7
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 534,
+          "median_RGB": [
+            243.0,
+            186.0,
+            58.0
+          ],
+          "median_CIE_Lab": [
+            79.05879974365234,
+            7.625,
+            58.04690170288086
+          ],
+          "Lab_bstar_quartiles": [
+            38.4375,
+            69.0625
+          ]
+        }
+      },
+      "L": {
+        "first_last_inclusive": [
+          1,
+          7
+        ],
+        "bright_rim_span_px": 7,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 545,
+          "median_RGB": [
+            247.0,
+            188.0,
+            60.0
+          ],
+          "median_CIE_Lab": [
+            79.52880096435547,
+            9.609399795532227,
+            67.1406021118164
+          ],
+          "Lab_bstar_quartiles": [
+            53.5625,
+            69.4688
+          ]
+        }
+      },
+      "R": {
+        "first_last_inclusive": [
+          2,
+          7
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 626,
+          "median_RGB": [
+            243.0,
+            190.0,
+            64.0
+          ],
+          "median_CIE_Lab": [
+            79.9011001586914,
+            8.593799591064453,
+            62.1953010559082
+          ],
+          "Lab_bstar_quartiles": [
+            54.1055,
+            68.5117
+          ]
+        }
+      }
+    },
+    "well_box_half_open": [
+      8,
+      7,
+      242,
+      242
+    ],
+    "basis": "Same RO9 central-half rail contrast >=10 L* over the inner dark baseline at alpha>=128. The baseline depth and probe window scale by 2 from the landed file. Box is the axis-aligned well proxy beyond those four bright rims, not an alpha aperture or an imposed repaint.",
+    "pooled_gold": {
+      "pixels": 2429,
+      "median_RGB": [
+        245.0,
+        188.0,
+        64.0
+      ],
+      "median_CIE_Lab": [
+        79.46170043945312,
+        8.328100204467773,
+        63.60940170288086
+      ],
+      "Lab_bstar_quartiles": [
+        48.3125,
+        68.5469
+      ]
+    },
+    "colour_read": "Opaque within the side span; L* at least 35, Lab chroma at least 24 and hue 55\u2013105 degrees. Central half of each side. Measuring thresholds are not acceptance limits."
+  },
+  "take_1_at_250": {
+    "rows_TBLR": {
+      "T": {
+        "first_last_inclusive": [
+          1,
+          6
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 7,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 672,
+          "median_RGB": [
+            241.0,
+            185.5,
+            70.0
+          ],
+          "median_CIE_Lab": [
+            78.41490173339844,
+            8.421899795532227,
+            52.75
+          ],
+          "Lab_bstar_quartiles": [
+            48.8594,
+            66.5352
+          ]
+        }
+      },
+      "B": {
+        "first_last_inclusive": [
+          2,
+          7
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 625,
+          "median_RGB": [
+            239.0,
+            176.0,
+            42.0
+          ],
+          "median_CIE_Lab": [
+            75.81790161132812,
+            11.796899795532227,
+            52.71879959106445
+          ],
+          "Lab_bstar_quartiles": [
+            48.6406,
+            55.2656
+          ]
+        }
+      },
+      "L": {
+        "first_last_inclusive": [
+          1,
+          7
+        ],
+        "bright_rim_span_px": 7,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 533,
+          "median_RGB": [
+            245.0,
+            186.0,
+            59.0
+          ],
+          "median_CIE_Lab": [
+            78.93070220947266,
+            9.640600204467773,
+            65.1718978881836
+          ],
+          "Lab_bstar_quartiles": [
+            41.625,
+            69.2969
+          ]
+        }
+      },
+      "R": {
+        "first_last_inclusive": [
+          2,
+          7
+        ],
+        "bright_rim_span_px": 6,
+        "well_inset_px": 8,
+        "dark_well_reference_Lstar": 9.002685546875,
+        "gold": {
+          "pixels": 631,
+          "median_RGB": [
+            236.0,
+            175.0,
+            48.0
+          ],
+          "median_CIE_Lab": [
+            75.177001953125,
+            11.171899795532227,
+            59.76559829711914
+          ],
+          "Lab_bstar_quartiles": [
+            51.4062,
+            64.7109
+          ]
+        }
+      }
+    },
+    "well_box_half_open": [
+      8,
+      7,
+      242,
+      242
+    ],
+    "basis": "Same RO9 central-half rail contrast >=10 L* over the inner dark baseline at alpha>=128. The baseline depth and probe window scale by 2 from the landed file. Box is the axis-aligned well proxy beyond those four bright rims, not an alpha aperture or an imposed repaint.",
+    "pooled_gold": {
+      "pixels": 2461,
+      "median_RGB": [
+        241.0,
+        182.0,
+        58.0
+      ],
+      "median_CIE_Lab": [
+        77.36820220947266,
+        9.828100204467773,
+        55.04690170288086
+      ],
+      "Lab_bstar_quartiles": [
+        49.375,
+        67.1875
+      ]
+    },
+    "colour_read": "Opaque within the side span; L* at least 35, Lab chroma at least 24 and hue 55\u2013105 degrees. Central half of each side. Measuring thresholds are not acceptance limits."
+  },
+  "halved_220_against_take_1": {
+    "whole": {
+      "alpha": {
+        "pixels": 48400,
+        "mean_abs": 0.032520661157024795,
+        "p95_abs": 0.0,
+        "worst_abs": 10.0,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            17,
+            219
+          ]
+        ],
+        "worst_example_half_RGBA": [
+          12,
+          7,
+          3,
+          145
+        ],
+        "worst_example_take1_RGBA": [
+          14,
+          8,
+          3,
+          155
+        ]
+      },
+      "straight_RGB_pixel_mean": {
+        "pixels": 48400,
+        "mean_abs": 1.2283471074380166,
+        "p95_abs": 5.666666666666667,
+        "worst_abs": 202.0,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            0,
+            4
+          ]
+        ],
+        "worst_example_half_RGBA": [
+          255,
+          255,
+          96,
+          0
+        ],
+        "worst_example_take1_RGBA": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "premultiplied_RGB_pixel_mean": {
+        "pixels": 48400,
+        "mean_abs": 1.1239256198347107,
+        "p95_abs": 5.572875816993438,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ],
+        "worst_example_half_RGBA": [
+          134,
+          110,
+          54,
+          255
+        ],
+        "worst_example_take1_RGBA": [
+          206,
+          153,
+          50,
+          255
+        ]
+      }
+    },
+    "Take_1_alpha_over_20": {
+      "alpha": {
+        "pixels": 48220,
+        "mean_abs": 0.03216507673164662,
+        "p95_abs": 0.0,
+        "worst_abs": 10.0,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            17,
+            219
+          ]
+        ]
+      },
+      "straight_RGB_pixel_mean": {
+        "pixels": 48220,
+        "mean_abs": 1.1423752246647314,
+        "p95_abs": 5.666666666666667,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      },
+      "premultiplied_RGB_pixel_mean": {
+        "pixels": 48220,
+        "mean_abs": 1.1277731963793398,
+        "p95_abs": 5.6444444444444315,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      }
+    },
+    "Take_1_rim_inside_8_5px": {
+      "alpha": {
+        "pixels": 6664,
+        "mean_abs": 0.23274309723889555,
+        "p95_abs": 2.0,
+        "worst_abs": 10.0,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            17,
+            219
+          ]
+        ]
+      },
+      "straight_RGB_pixel_mean": {
+        "pixels": 6664,
+        "mean_abs": 6.864145658263306,
+        "p95_abs": 25.333333333333332,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      },
+      "premultiplied_RGB_pixel_mean": {
+        "pixels": 6664,
+        "mean_abs": 6.758486924181438,
+        "p95_abs": 25.333333333333332,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      }
+    },
+    "Take_1_well_after_8_5px": {
+      "alpha": {
+        "pixels": 41556,
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "worst_abs": 0.0,
+        "worst_count": 41556,
+        "first_worst_xy": [
+          [
+            13,
+            8
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      },
+      "straight_RGB_pixel_mean": {
+        "pixels": 41556,
+        "mean_abs": 0.224821124907755,
+        "p95_abs": 0.6666666666666666,
+        "worst_abs": 2.3333333333333335,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            8,
+            192
+          ]
+        ]
+      },
+      "premultiplied_RGB_pixel_mean": {
+        "pixels": 41556,
+        "mean_abs": 0.224821124907755,
+        "p95_abs": 0.6666666666666666,
+        "worst_abs": 2.3333333333333335,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            8,
+            192
+          ]
+        ]
+      }
+    },
+    "both_opaque": {
+      "alpha": {
+        "pixels": 46908,
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "worst_abs": 0.0,
+        "worst_count": 46908,
+        "first_worst_xy": [
+          [
+            10,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ]
+      },
+      "straight_RGB_pixel_mean": {
+        "pixels": 46908,
+        "mean_abs": 1.028381796992695,
+        "p95_abs": 4.666666666666667,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      },
+      "premultiplied_RGB_pixel_mean": {
+        "pixels": 46908,
+        "mean_abs": 1.028381796992695,
+        "p95_abs": 4.666666666666667,
+        "worst_abs": 39.666666666666664,
+        "worst_count": 1,
+        "first_worst_xy": [
+          [
+            183,
+            213
+          ]
+        ]
+      }
+    },
+    "direct_per_RGB_channel_check": {
+      "pixels": 48400,
+      "mean_abs": 2.254586776859504,
+      "p95_abs": 10.0,
+      "worst_abs": 255.0,
+      "worst_count": 7,
+      "first_worst_xy": [
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          219,
+          4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "worst_channels_at_first_xy": [
+        "R"
+      ],
+      "pooled_RGB_channel_mean_abs": 1.2283471074380166,
+      "pooled_RGB_channel_p95_abs": 5.0
+    }
+  },
+  "inner_rim_edge_250": {
+    "proof": {
+      "sharp_10_90_px": 0.8000000000000007,
+      "soft_10_90_px": 4.800000000000001,
+      "flat_declined": true,
+      "contrast_offset_invariance": true
+    },
+    "take_2": {
+      "by_side": {
+        "T": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.5477139461622,
+            "p10_px": 1.499846015402806,
+            "p90_px": 1.6068314628383873,
+            "mean_px": 1.560752839164167
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.1496960621453285,
+            "p10_px": 1.1061971274258136,
+            "p90_px": 1.200903859564076,
+            "mean_px": 1.1501195232933157
+          },
+          "edge_of_median_profile_px": 1.5500624153379965
+        },
+        "B": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.2648140094378846,
+            "p10_px": 1.2067252520843923,
+            "p90_px": 1.32372678369591,
+            "mean_px": 1.2645029487143769
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 0.9108216290647331,
+            "p10_px": 0.8606908546557615,
+            "p90_px": 0.9635078995864728,
+            "mean_px": 0.9090576633535095
+          },
+          "edge_of_median_profile_px": 1.2645776363276289
+        },
+        "L": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 3.433100761840489,
+            "p10_px": 1.4551652030960316,
+            "p90_px": 3.61755248756538,
+            "mean_px": 2.614790751329158
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.0330512913634182,
+            "p10_px": 0.9743852089331595,
+            "p90_px": 1.0935309455664535,
+            "mean_px": 1.0336476196556643
+          },
+          "edge_of_median_profile_px": 1.5664505619425997
+        },
+        "R": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.3406328621179657,
+            "p10_px": 1.3015649082140388,
+            "p90_px": 1.3779356044713504,
+            "mean_px": 1.340178946274008
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 0.9968318849227913,
+            "p10_px": 0.9677559563779559,
+            "p90_px": 1.0266430122217245,
+            "mean_px": 0.9975780099249851
+          },
+          "edge_of_median_profile_px": 1.33633237781381
+        }
+      },
+      "pooled_10_90": {
+        "lines_measured": 500,
+        "lines_requested": 500,
+        "median_px": 1.4004256106234467,
+        "p10_px": 1.2519864732343622,
+        "p90_px": 3.5000378608226583,
+        "mean_px": 1.6950563713704274
+      },
+      "pooled_20_80": {
+        "lines_measured": 500,
+        "lines_requested": 500,
+        "median_px": 1.0112657306545696,
+        "p10_px": 0.8960514281186358,
+        "p90_px": 1.1572263586572875,
+        "mean_px": 1.0226007040568688
+      }
+    },
+    "take_1": {
+      "by_side": {
+        "T": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.5713460738420242,
+            "p10_px": 1.4997042821870343,
+            "p90_px": 1.63302451555043,
+            "mean_px": 1.5740723268964092
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.1730850242835658,
+            "p10_px": 1.1051525381236096,
+            "p90_px": 1.2243924899476593,
+            "mean_px": 1.1676805052404833
+          },
+          "edge_of_median_profile_px": 1.5582007760566352
+        },
+        "B": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.335140919654446,
+            "p10_px": 1.2863945570118918,
+            "p90_px": 1.3660134687385155,
+            "mean_px": 1.3330075762236244
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 0.9931323248490811,
+            "p10_px": 0.9362537769242012,
+            "p90_px": 1.020475639567597,
+            "mean_px": 0.9864875478776742
+          },
+          "edge_of_median_profile_px": 1.331007914350562
+        },
+        "L": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 3.7788683265633987,
+            "p10_px": 3.646913081187303,
+            "p90_px": 3.866604919994351,
+            "mean_px": 3.7712587593040046
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.2623382068821476,
+            "p10_px": 1.1705649051217573,
+            "p90_px": 1.3179381594587514,
+            "mean_px": 1.2535368862887797
+          },
+          "edge_of_median_profile_px": 3.788186905048626
+        },
+        "R": {
+          "edge_10_90": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.4491490734804504,
+            "p10_px": 1.3863273297451555,
+            "p90_px": 1.4889903034753957,
+            "mean_px": 1.4589273915711418
+          },
+          "edge_20_80": {
+            "lines_measured": 125,
+            "lines_requested": 125,
+            "median_px": 1.0789414046518342,
+            "p10_px": 1.0259399324423064,
+            "p90_px": 1.1118481660824493,
+            "mean_px": 1.071521263630541
+          },
+          "edge_of_median_profile_px": 1.441552114514507
+        }
+      },
+      "pooled_10_90": {
+        "lines_measured": 500,
+        "lines_requested": 500,
+        "median_px": 1.4939798840918765,
+        "p10_px": 1.3248539425110268,
+        "p90_px": 3.8026899381398085,
+        "mean_px": 2.034316513498795
+      },
+      "pooled_20_80": {
+        "lines_measured": 500,
+        "lines_requested": 500,
+        "median_px": 1.105606693806318,
+        "p10_px": 0.9821979772278558,
+        "p90_px": 1.27894269407454,
+        "mean_px": 1.1198065507593697
+      }
+    },
+    "basis": "Central-half lines outside to in; CIE L*, local median of three brightest samples at depths 2\u20138, local dark well median at depths 15\u201321. Linearly interpolate the last-bright descent from 90 to 10 percent of this contrast, with an independent 80\u201320 check. Smaller width is sharper, not a look judgement."
+  },
+  "eye": "Nonblind side-by-side 250 px scratch on mid grey: Take 2 looks a little cleaner at the gold-to-dark edge, but the difference is subtle at 1:1. Both appear empty without a mark or a vial. This is separate from the edge read and is not approval.",
+  "limit_one_line": "Take 2 does not reproduce Take 1 pixel for pixel when halved: the full-size colour change is correctly confined to its band, but the two resized rims differ; the longer left-side edge shoulder is present in both."
+}

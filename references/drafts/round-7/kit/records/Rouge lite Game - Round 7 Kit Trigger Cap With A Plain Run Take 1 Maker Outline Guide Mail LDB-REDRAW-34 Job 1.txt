@@ -1,0 +1,11 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Tuesday, December 01, 2026, 9:58 PM MST; two attachments; saved by root, clock read 9:59:15 PM MT, Tue Dec 1 2026]
+
+LDB-REDRAW-34 Job 1 done at 2026-12-01 21:58 MST (MEASURED via TZ=America/Boise date).
+
+Attached (2 files, both MEASURED):
+- trigger_cap_run_silhouette_guide_1536x1024.png (7,860 B, 1536x1024 RGB PNG, sha256 5b5be3064316ec87b2f89b41d8bfbb9ccb202f37b8bd61fa59ecabc1798fe8a8, exact file handed to the generator for LDB-REDRAW-33 Take 1)
+- make_trigger_cap_run_silhouette_guide.py (1,657 B, sha256 71253b4709765a4ce2abf22d670096da517637167f2f896cfc230f959734a259; re-run verified byte-for-byte identical output with sha256 5b5be3064316ec87b2f89b41d8bfbb9ccb202f37b8bd61fa59ecabc1798fe8a8)
+
+Free disk: 4.1G available of 25G on / (84% used, MEASURED). Starting Job 2 (LDB-PAINT-4 AT1-1_m4_t1) now.
+<attachment name="trigger_cap_run_silhouette_guide_1536x1024.png" path="/home/user/.perplexity/attachments/dade4015fd154f5f9f4e16e9b34f97f5/trigger_cap_run_silhouette_guide_1536x1024.png" />
+<attachment name="make_trigger_cap_run_silhouette_guide.py" path="/home/user/.perplexity/attachments/dade4015fd154f5f9f4e16e9b34f97f5/make_trigger_cap_run_silhouette_guide.py" />

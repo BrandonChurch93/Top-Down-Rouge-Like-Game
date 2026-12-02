@@ -1,0 +1,5032 @@
+{
+  "receipt": {
+    "outer_files": {
+      "KBA55 K-MEASURE record at 224b12a cuts part 1 of 5.tar": {
+        "bytes": 3297280,
+        "sha256": "3d19e524e73be4604d842eeda799beb04eb759c3ab20a106356b10d33fa0eec7"
+      },
+      "KBA55 K-MEASURE record at 224b12a cuts part 2 of 5.tar": {
+        "bytes": 3297280,
+        "sha256": "882d8b3f2b253714e46f9d001328b9d56c72c6309737d89243ad52df48187c56"
+      },
+      "KBA55 K-MEASURE record at 224b12a cuts part 3 of 5.tar": {
+        "bytes": 3297280,
+        "sha256": "ce1e4eaf98a6859f711caf2bae548d047daa05cc89388129fceb94c2c8295a41"
+      },
+      "KBA55 K-MEASURE record at 224b12a cuts part 4 of 5.tar": {
+        "bytes": 3297280,
+        "sha256": "e922beee96224e5d1c3360178cbea52f8581429111082ef7080b6fd3280de26f"
+      },
+      "KBA55 K-MEASURE record at 224b12a cuts part 5 of 5.tar": {
+        "bytes": 634880,
+        "sha256": "1c1952f5c400ebbeb4813efb9da0cc93d117090f6432c902d94563a8e2b8601b"
+      },
+      "KBA55 K-MEASURE record at 224b12a text files.tar.xz": {
+        "bytes": 538812,
+        "sha256": "921ace6bb3c4a351fe7bc9e8d4a9e316f40d9028c60a109494778e5997561e80"
+      },
+      "KBA55-ATTACHMENTS.tsv": {
+        "bytes": 28465,
+        "sha256": "a5197ac3e6fc215de4afed64386c71eed6cbf14d5d37d48f30059c5d23209d01"
+      }
+    },
+    "outer_count": 7,
+    "member_count": 94,
+    "member_bytes": 30480449,
+    "index_says_commit": "224b12a0a46a2628e2ea2f03001c6d1cb43ff175",
+    "main_commit_scope_STATED": "Root supplied this snapshot as at main commit 224b12a; no Git command used. The record itself says commit none yet."
+  },
+  "record": {
+    "counts": {
+      "k_measure.tsv": {
+        "stated": 1356,
+        "measured_data_rows": 1356,
+        "physical_lines": 1357
+      },
+      "k_ties.tsv": {
+        "stated": 52502,
+        "measured_data_rows": 52502,
+        "physical_lines": 52503
+      },
+      "k_seams.tsv": {
+        "stated": 3457,
+        "measured_data_rows": 3457,
+        "physical_lines": 3458
+      },
+      "laid_larger.tsv": {
+        "stated": 72,
+        "measured_data_rows": 72,
+        "physical_lines": 73
+      },
+      "sizes_panel.gold.tsv": {
+        "stated": 195,
+        "measured_data_rows": 195,
+        "physical_lines": 196
+      },
+      "rasters.tsv": {
+        "stated": 76,
+        "measured_data_rows": 76,
+        "physical_lines": 77
+      }
+    },
+    "cells": 384,
+    "cells_drawing": 324,
+    "cells_no_draw": 60,
+    "seam_lays": 495,
+    "seam_keys_record_only": [],
+    "seam_keys_case_only": [],
+    "total_cuts": 86,
+    "extrema_cuts": 83,
+    "extrema_cut_mentions": 104,
+    "proof_cuts": [
+      "cuts/proof_cap__badge.gold__one_done_computer.webp",
+      "cuts/proof_fold__card.frame.dark.frame__chest_overflow_upright_phone_t125.webp",
+      "cuts/proof_join__section.strip.gold__victory_first_clear_sideways_phone.webp"
+    ],
+    "crop_failures": [],
+    "dimensions": [
+      {
+        "cut": "cuts/K02_divider.divider_greatest_h__ending_upright_phone.webp",
+        "row": "K02/divider.divider/divider/upright_phone/100 greatest height",
+        "width_height_px": [
+          1029,
+          78
+        ],
+        "rect_xyxy": [
+          75,
+          573,
+          1104,
+          651
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_divider.divider_greatest_w__ending_ipad.webp",
+        "row": "K02/divider.divider/divider/ipad/100 greatest width",
+        "width_height_px": [
+          1280,
+          64
+        ],
+        "rect_xyxy": [
+          384,
+          460,
+          1664,
+          524
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_divider.divider_least_h__chest_focus_collect_computer.webp",
+        "row": "K02/divider.divider/divider/computer/100 least height",
+        "width_height_px": [
+          408,
+          35
+        ],
+        "rect_xyxy": [
+          1210,
+          519,
+          1618,
+          554
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_divider.divider_least_w__chest_war_chest_ipad.webp",
+        "row": "K02/divider.divider/divider/ipad/100 least width",
+        "width_height_px": [
+          323,
+          40
+        ],
+        "rect_xyxy": [
+          1266,
+          721,
+          1589,
+          761
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_header.plate.plate_greatest_h__chest_burst_upright_phone.webp",
+        "row": "K02/header.plate.plate/header.plate/upright_phone/100 greatest height",
+        "width_height_px": [
+          867,
+          265
+        ],
+        "rect_xyxy": [
+          156,
+          358,
+          1023,
+          623
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_header.plate.plate_greatest_w__hand_pick_banish_ipad.webp",
+        "row": "K02/header.plate.plate/header.plate/ipad/100 greatest width",
+        "width_height_px": [
+          1024,
+          176
+        ],
+        "rect_xyxy": [
+          512,
+          233,
+          1536,
+          409
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_header.plate.plate_least_h__focus_tab_grid_computer.webp",
+        "row": "K02/header.plate.plate/header.plate/computer/100 least height",
+        "width_height_px": [
+          440,
+          120
+        ],
+        "rect_xyxy": [
+          740,
+          52,
+          1180,
+          172
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_header.plate.plate_least_w__hand_fallback_only_computer.webp",
+        "row": "K02/header.plate.plate/header.plate/computer/100 least width",
+        "width_height_px": [
+          388,
+          129
+        ],
+        "rect_xyxy": [
+          695,
+          138,
+          1083,
+          267
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.plate_greatest_h__packs_from_pause_reason_sideways_phone_t150.webp",
+        "row": "K02/tooltip.plate/tooltip/sideways_phone/150 greatest height",
+        "width_height_px": [
+          1012,
+          242
+        ],
+        "rect_xyxy": [
+          1252,
+          454,
+          2264,
+          696
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.plate_greatest_w__packs_from_pause_reason_sideways_phone.webp",
+        "row": "K02/tooltip.plate/tooltip/sideways_phone/100 greatest width",
+        "width_height_px": [
+          1012,
+          192
+        ],
+        "rect_xyxy": [
+          1252,
+          666,
+          2264,
+          858
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.plate_least_h__locked_row_tooltip_codex_computer.webp",
+        "row": "K02/tooltip.plate/tooltip/computer/100 least height",
+        "width_height_px": [
+          326,
+          80
+        ],
+        "rect_xyxy": [
+          552,
+          638,
+          878,
+          718
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_tooltip.plate_least_w__save_export_done_computer.webp",
+        "row": "K02/tooltip.plate/tooltip/computer/100 least width",
+        "width_height_px": [
+          277,
+          80
+        ],
+        "rect_xyxy": [
+          984,
+          274,
+          1261,
+          354
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K02_tooltip.pointer_greatest_w+greatest_h__packs_restore_answer_upright_phone.webp",
+        "row": "K02/tooltip.pointer/tooltip.pointer/upright_phone/100 greatest width",
+        "width_height_px": [
+          73,
+          49
+        ],
+        "rect_xyxy": [
+          535,
+          1702,
+          608,
+          1751
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.pointer_greatest_w+greatest_h__packs_restore_answer_upright_phone.webp",
+        "row": "K02/tooltip.pointer/tooltip.pointer/upright_phone/100 greatest height",
+        "width_height_px": [
+          73,
+          49
+        ],
+        "rect_xyxy": [
+          535,
+          1702,
+          608,
+          1751
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.pointer_least_w+least_h__locked_row_tooltip_codex_computer.webp",
+        "row": "K02/tooltip.pointer/tooltip.pointer/computer/100 least width",
+        "width_height_px": [
+          47,
+          36
+        ],
+        "rect_xyxy": [
+          692,
+          628,
+          739,
+          664
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K02_tooltip.pointer_least_w+least_h__locked_row_tooltip_codex_computer.webp",
+        "row": "K02/tooltip.pointer/tooltip.pointer/computer/100 least height",
+        "width_height_px": [
+          47,
+          36
+        ],
+        "rect_xyxy": [
+          692,
+          628,
+          739,
+          664
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_bar.boss.notch.notch_greatest_w+greatest_h__defeat_lord_ring_upright_phone.webp",
+        "row": "K03/bar.boss.notch.notch/bar.boss.notch/upright_phone/100 greatest width",
+        "width_height_px": [
+          36,
+          91
+        ],
+        "rect_xyxy": [
+          417,
+          919,
+          453,
+          1010
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_bar.boss.notch.notch_greatest_w+greatest_h__defeat_lord_ring_upright_phone.webp",
+        "row": "K03/bar.boss.notch.notch/bar.boss.notch/upright_phone/100 greatest height",
+        "width_height_px": [
+          36,
+          91
+        ],
+        "rect_xyxy": [
+          417,
+          919,
+          453,
+          1010
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_bar.boss.notch.notch_least_w+least_h__lord_level_best_bar_computer.webp",
+        "row": "K03/bar.boss.notch.notch/bar.boss.notch/computer/100 least width",
+        "width_height_px": [
+          32,
+          65
+        ],
+        "rect_xyxy": [
+          1438,
+          643,
+          1470,
+          708
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_bar.boss.notch.notch_least_w+least_h__lord_level_best_bar_computer.webp",
+        "row": "K03/bar.boss.notch.notch/bar.boss.notch/computer/100 least height",
+        "width_height_px": [
+          32,
+          65
+        ],
+        "rect_xyxy": [
+          1438,
+          643,
+          1470,
+          708
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_node.badge.badge_greatest_w+greatest_h__featured_event_others_ipad.webp",
+        "row": "K03/node.badge.badge/node.badge/ipad/100 greatest width",
+        "width_height_px": [
+          112,
+          112
+        ],
+        "rect_xyxy": [
+          798,
+          1250,
+          910,
+          1362
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_node.badge.badge_greatest_w+greatest_h__featured_event_others_ipad.webp",
+        "row": "K03/node.badge.badge/node.badge/ipad/100 greatest height",
+        "width_height_px": [
+          112,
+          112
+        ],
+        "rect_xyxy": [
+          798,
+          1250,
+          910,
+          1362
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_node.badge.badge_least_w+least_h__hand_pick_banish_computer.webp",
+        "row": "K03/node.badge.badge/node.badge/computer/100 least width",
+        "width_height_px": [
+          60,
+          60
+        ],
+        "rect_xyxy": [
+          333,
+          530,
+          393,
+          590
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_node.badge.badge_least_w+least_h__hand_pick_banish_computer.webp",
+        "row": "K03/node.badge.badge/node.badge/computer/100 least height",
+        "width_height_px": [
+          60,
+          60
+        ],
+        "rect_xyxy": [
+          333,
+          530,
+          393,
+          590
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_section.strip.gold_greatest_h__defeat_boss_ring_ipad.webp",
+        "row": "K03/section.strip.gold/section.strip.gold/ipad/100 greatest height",
+        "width_height_px": [
+          516,
+          144
+        ],
+        "rect_xyxy": [
+          534,
+          631,
+          1050,
+          775
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_section.strip.gold_greatest_w__victory_first_clear_upright_phone.webp",
+        "row": "K03/section.strip.gold/section.strip.gold/upright_phone/100 greatest width",
+        "width_height_px": [
+          993,
+          133
+        ],
+        "rect_xyxy": [
+          93,
+          823,
+          1086,
+          956
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.gold_least_h__defeat_boss_ring_computer.webp",
+        "row": "K03/section.strip.gold/section.strip.gold/computer/100 least height",
+        "width_height_px": [
+          399,
+          106
+        ],
+        "rect_xyxy": [
+          688,
+          447,
+          1087,
+          553
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.gold_least_w__defeat_focus_retry_computer.webp",
+        "row": "K03/section.strip.gold/section.strip.gold/computer/100 least width",
+        "width_height_px": [
+          364,
+          107
+        ],
+        "rect_xyxy": [
+          676,
+          333,
+          1040,
+          440
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.iron_greatest_h__chest_peak_one_upright_phone_t150.webp",
+        "row": "K03/section.strip.iron/section.strip.iron/upright_phone/150 greatest height",
+        "width_height_px": [
+          1107,
+          259
+        ],
+        "rect_xyxy": [
+          36,
+          1003,
+          1143,
+          1262
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.iron_greatest_w__chest_peak_one_sideways_phone_t150.webp",
+        "row": "K03/section.strip.iron/section.strip.iron/sideways_phone/150 greatest width",
+        "width_height_px": [
+          1211,
+          154
+        ],
+        "rect_xyxy": [
+          672,
+          514,
+          1883,
+          668
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.iron_least_w+least_h__chest_peak_five_computer.webp",
+        "row": "K03/section.strip.iron/section.strip.iron/computer/100 least width",
+        "width_height_px": [
+          304,
+          67
+        ],
+        "rect_xyxy": [
+          1099,
+          598,
+          1403,
+          665
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_section.strip.iron_least_w+least_h__chest_peak_five_computer.webp",
+        "row": "K03/section.strip.iron/section.strip.iron/computer/100 least height",
+        "width_height_px": [
+          304,
+          67
+        ],
+        "rect_xyxy": [
+          1099,
+          598,
+          1403,
+          665
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K03_timer.flourish.flourish_greatest_w+greatest_h__teach_ride_upright_phone_t150.webp",
+        "row": "K03/timer.flourish.flourish/timer.flourish/upright_phone/150 greatest width",
+        "width_height_px": [
+          200,
+          111
+        ],
+        "rect_xyxy": [
+          816,
+          783,
+          1016,
+          894
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_timer.flourish.flourish_greatest_w+greatest_h__teach_ride_upright_phone_t150.webp",
+        "row": "K03/timer.flourish.flourish/timer.flourish/upright_phone/150 greatest height",
+        "width_height_px": [
+          200,
+          111
+        ],
+        "rect_xyxy": [
+          816,
+          783,
+          1016,
+          894
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_timer.flourish.flourish_least_w+least_h__bar_dread_computer.webp",
+        "row": "K03/timer.flourish.flourish/timer.flourish/computer/100 least width",
+        "width_height_px": [
+          80,
+          52
+        ],
+        "rect_xyxy": [
+          808,
+          53,
+          888,
+          105
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K03_timer.flourish.flourish_least_w+least_h__bar_dread_computer.webp",
+        "row": "K03/timer.flourish.flourish/timer.flourish/computer/100 least height",
+        "width_height_px": [
+          80,
+          52
+        ],
+        "rect_xyxy": [
+          808,
+          53,
+          888,
+          105
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K06_card.frame.default.frame_greatest_h__hand_risen_heal_sideways_phone_t150.webp",
+        "row": "K06/card.frame.default.frame/card.frame.default/sideways_phone/150 greatest height",
+        "width_height_px": [
+          738,
+          1044
+        ],
+        "rect_xyxy": [
+          1149,
+          75,
+          1887,
+          1119
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K06_card.frame.default.frame_greatest_w__hand_fallback_only_sideways_phone.webp",
+        "row": "K06/card.frame.default.frame/card.frame.default/sideways_phone/100 greatest width",
+        "width_height_px": [
+          1722,
+          324
+        ],
+        "rect_xyxy": [
+          165,
+          582,
+          1887,
+          906
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K06_card.frame.default.frame_least_h__hand_reroll_dim_with_items_upright_phone_t150.webp",
+        "row": "K06/card.frame.default.frame/card.frame.default/upright_phone/150 least height",
+        "width_height_px": [
+          993,
+          217
+        ],
+        "rect_xyxy": [
+          93,
+          1717,
+          1086,
+          1934
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K06_card.frame.default.frame_least_w__swatch_computer.webp",
+        "row": "K06/card.frame.default.frame/card.frame.default/computer/100 least width",
+        "width_height_px": [
+          385,
+          371
+        ],
+        "rect_xyxy": [
+          1008,
+          469,
+          1393,
+          840
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K06_panel.parchment.frame.frame_greatest_h__first_defeat_buy_upright_phone_t150.webp",
+        "row": "K06/panel.parchment.frame.frame/panel.parchment.frame/upright_phone/150 greatest height",
+        "width_height_px": [
+          993,
+          1233
+        ],
+        "rect_xyxy": [
+          93,
+          1176,
+          1086,
+          2409
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K06_panel.parchment.frame.frame_greatest_w__first_defeat_buy_upright_phone.webp",
+        "row": "K06/panel.parchment.frame.frame/panel.parchment.frame/upright_phone/100 greatest width",
+        "width_height_px": [
+          993,
+          926
+        ],
+        "rect_xyxy": [
+          93,
+          1483,
+          1086,
+          2409
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K06_panel.parchment.frame.frame_least_h__first_defeat_buy_computer.webp",
+        "row": "K06/panel.parchment.frame.frame/panel.parchment.frame/computer/100 least height",
+        "width_height_px": [
+          557,
+          481
+        ],
+        "rect_xyxy": [
+          985,
+          263,
+          1542,
+          744
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K06_panel.parchment.frame.frame_least_w__first_defeat_buy_computer_t125.webp",
+        "row": "K06/panel.parchment.frame.frame/panel.parchment.frame/computer/125 least width",
+        "width_height_px": [
+          470,
+          743
+        ],
+        "rect_xyxy": [
+          1035,
+          273,
+          1505,
+          1016
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K07_card.frame.dark.frame_greatest_h__chest_war_chest_upright_phone_t125.webp",
+        "row": "K07/card.frame.dark.frame/card.frame.dark/upright_phone/125 greatest height",
+        "width_height_px": [
+          1107,
+          1361
+        ],
+        "rect_xyxy": [
+          36,
+          622,
+          1143,
+          1983
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.dark.frame_greatest_w__focus_first_card_sideways_phone.webp",
+        "row": "K07/card.frame.dark.frame/card.frame.dark/sideways_phone/100 greatest width",
+        "width_height_px": [
+          2154,
+          347
+        ],
+        "rect_xyxy": [
+          186,
+          225,
+          2340,
+          572
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.dark.frame_least_h__focus_tab_grid_computer.webp",
+        "row": "K07/card.frame.dark.frame/card.frame.dark/computer/100 least height",
+        "width_height_px": [
+          776,
+          103
+        ],
+        "rect_xyxy": [
+          50,
+          735,
+          826,
+          838
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.dark.frame_least_w__chest_peak_five_computer.webp",
+        "row": "K07/card.frame.dark.frame/card.frame.dark/computer/100 least width",
+        "width_height_px": [
+          304,
+          301
+        ],
+        "rect_xyxy": [
+          1099,
+          418,
+          1403,
+          719
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.gold.frame_greatest_h__choice_one_fusion_upright_phone_t150.webp",
+        "row": "K07/card.frame.gold.frame/card.frame.gold/upright_phone/150 greatest height",
+        "width_height_px": [
+          1107,
+          1487
+        ],
+        "rect_xyxy": [
+          36,
+          651,
+          1143,
+          2138
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.gold.frame_greatest_w__choice_closes_lines_sideways_phone.webp",
+        "row": "K07/card.frame.gold.frame/card.frame.gold/sideways_phone/100 greatest width",
+        "width_height_px": [
+          1722,
+          539
+        ],
+        "rect_xyxy": [
+          165,
+          30,
+          1887,
+          569
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K07_card.frame.gold.frame_least_h__choice_many_scrolling_upright_phone_t125.webp",
+        "row": "K07/card.frame.gold.frame/card.frame.gold/upright_phone/125 least height",
+        "width_height_px": [
+          1107,
+          240
+        ],
+        "rect_xyxy": [
+          36,
+          1740,
+          1143,
+          1980
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K07_card.frame.gold.frame_least_w__choice_many_scrolling_computer.webp",
+        "row": "K07/card.frame.gold.frame/card.frame.gold/computer/100 least width",
+        "width_height_px": [
+          608,
+          624
+        ],
+        "rect_xyxy": [
+          1250,
+          308,
+          1858,
+          932
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.boss.dread.band_greatest_w__bar_dread_sideways_phone.webp",
+        "row": "K17/bar.boss.dread.band/bar.boss.dread/sideways_phone/100 greatest width",
+        "width_height_px": [
+          912,
+          133
+        ],
+        "rect_xyxy": [
+          822,
+          223,
+          1734,
+          356
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.boss.dread.band_least_h__bar_dread_computer.webp",
+        "row": "K17/bar.boss.dread.band/bar.boss.dread/computer/100 least height",
+        "width_height_px": [
+          650,
+          110
+        ],
+        "rect_xyxy": [
+          635,
+          157,
+          1285,
+          267
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.boss.dread.band_least_w+greatest_h__bar_dread_upright_phone.webp",
+        "row": "K17/bar.boss.dread.band/bar.boss.dread/upright_phone/100 least width",
+        "width_height_px": [
+          621,
+          133
+        ],
+        "rect_xyxy": [
+          522,
+          514,
+          1143,
+          647
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.boss.dread.band_least_w+greatest_h__bar_dread_upright_phone.webp",
+        "row": "K17/bar.boss.dread.band/bar.boss.dread/upright_phone/100 greatest height",
+        "width_height_px": [
+          621,
+          133
+        ],
+        "rect_xyxy": [
+          522,
+          514,
+          1143,
+          647
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.boss.twin.divider_greatest_w+greatest_h__bar_twin_upright_phone.webp",
+        "row": "K17/bar.boss.twin.divider/bar.boss.twin/upright_phone/100 greatest width",
+        "width_height_px": [
+          39,
+          96
+        ],
+        "rect_xyxy": [
+          813,
+          444,
+          852,
+          540
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_bar.boss.twin.divider_greatest_w+greatest_h__bar_twin_upright_phone.webp",
+        "row": "K17/bar.boss.twin.divider/bar.boss.twin/upright_phone/100 greatest height",
+        "width_height_px": [
+          39,
+          96
+        ],
+        "rect_xyxy": [
+          813,
+          444,
+          852,
+          540
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_bar.boss.twin.divider_least_w+least_h__bar_twin_computer.webp",
+        "row": "K17/bar.boss.twin.divider/bar.boss.twin/computer/100 least width",
+        "width_height_px": [
+          34,
+          73
+        ],
+        "rect_xyxy": [
+          943,
+          152,
+          977,
+          225
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_bar.boss.twin.divider_least_w+least_h__bar_twin_computer.webp",
+        "row": "K17/bar.boss.twin.divider/bar.boss.twin/computer/100 least height",
+        "width_height_px": [
+          34,
+          73
+        ],
+        "rect_xyxy": [
+          943,
+          152,
+          977,
+          225
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_bar.escape.track.track_greatest_h__bar_runner_escaping_ipad.webp",
+        "row": "K17/bar.escape.track.track/bar.escape.track/ipad/100 greatest height",
+        "width_height_px": [
+          744,
+          104
+        ],
+        "rect_xyxy": [
+          692,
+          312,
+          1436,
+          416
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_bar.escape.track.track_greatest_w__bar_runner_escaping_sideways_phone.webp",
+        "row": "K17/bar.escape.track.track/bar.escape.track/sideways_phone/100 greatest width",
+        "width_height_px": [
+          846,
+          91
+        ],
+        "rect_xyxy": [
+          888,
+          283,
+          1734,
+          374
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.escape.track.track_least_h__bar_runner_longest_running_computer.webp",
+        "row": "K17/bar.escape.track.track/bar.escape.track/computer/100 least height",
+        "width_height_px": [
+          603,
+          63
+        ],
+        "rect_xyxy": [
+          682,
+          252,
+          1285,
+          315
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_bar.escape.track.track_least_w__bar_runner_paused_upright_phone_t125.webp",
+        "row": "K17/bar.escape.track.track/bar.escape.track/upright_phone/125 least width",
+        "width_height_px": [
+          477,
+          72
+        ],
+        "rect_xyxy": [
+          666,
+          528,
+          1143,
+          600
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_key.wide.cap_greatest_h__focus_ride_out_upright_phone_t150.webp",
+        "row": "K17/key.wide.cap/key.wide/upright_phone/150 greatest height",
+        "width_height_px": [
+          150,
+          103
+        ],
+        "rect_xyxy": [
+          51,
+          844,
+          201,
+          947
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_key.wide.cap_greatest_w__key_caps_ipad_t150.webp",
+        "row": "K17/key.wide.cap/key.wide/ipad/150 greatest width",
+        "width_height_px": [
+          326,
+          97
+        ],
+        "rect_xyxy": [
+          1531,
+          739,
+          1857,
+          836
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_key.wide.cap_least_h__ending_computer.webp",
+        "row": "K17/key.wide.cap/key.wide/computer/100 least height",
+        "width_height_px": [
+          115,
+          60
+        ],
+        "rect_xyxy": [
+          47,
+          979,
+          162,
+          1039
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K17_key.wide.cap_least_w__focus_ride_out_computer.webp",
+        "row": "K17/key.wide.cap/key.wide/computer/100 least width",
+        "width_height_px": [
+          82,
+          60
+        ],
+        "rect_xyxy": [
+          45,
+          790,
+          127,
+          850
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_plate.row.row_greatest_h__list_save_a_upright_phone_t150.webp",
+        "row": "K17/plate.row.row/plate.row/upright_phone/150 greatest height",
+        "width_height_px": [
+          957,
+          929
+        ],
+        "rect_xyxy": [
+          93,
+          1614,
+          1050,
+          2543
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_plate.row.row_greatest_w__victory_lord_unlocks_sideways_phone_t125.webp",
+        "row": "K17/plate.row.row/plate.row/sideways_phone/125 greatest width",
+        "width_height_px": [
+          2112,
+          217
+        ],
+        "rect_xyxy": [
+          222,
+          361,
+          2334,
+          578
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K17_plate.row.row_least_h__single_selected_computer.webp",
+        "row": "K17/plate.row.row/plate.row/computer/100 least height",
+        "width_height_px": [
+          545,
+          76
+        ],
+        "rect_xyxy": [
+          991,
+          803,
+          1536,
+          879
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_card.frame.evolved.frame_greatest_h__evolution_frame_loop_upright_phone.webp",
+        "row": "K20/card.frame.evolved.frame/card.frame.evolved/upright_phone/100 greatest height",
+        "width_height_px": [
+          957,
+          1299
+        ],
+        "rect_xyxy": [
+          111,
+          915,
+          1068,
+          2214
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_card.frame.evolved.frame_greatest_w+least_h__evolution_frame_loop_sideways_phone.webp",
+        "row": "K20/card.frame.evolved.frame/card.frame.evolved/sideways_phone/100 greatest width",
+        "width_height_px": [
+          2226,
+          488
+        ],
+        "rect_xyxy": [
+          165,
+          429,
+          2391,
+          917
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_card.frame.evolved.frame_greatest_w+least_h__evolution_frame_loop_sideways_phone.webp",
+        "row": "K20/card.frame.evolved.frame/card.frame.evolved/sideways_phone/100 least height",
+        "width_height_px": [
+          2226,
+          488
+        ],
+        "rect_xyxy": [
+          165,
+          429,
+          2391,
+          917
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_card.frame.evolved.frame_least_w__evolution_m3_computer.webp",
+        "row": "K20/card.frame.evolved.frame/card.frame.evolved/computer/100 least width",
+        "width_height_px": [
+          624,
+          539
+        ],
+        "rect_xyxy": [
+          648,
+          426,
+          1272,
+          965
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K20_seal.seal_greatest_w+greatest_h__abandon_and_ride_upright_phone.webp",
+        "row": "K20/seal.seal/seal/upright_phone/100 greatest width",
+        "width_height_px": [
+          195,
+          195
+        ],
+        "rect_xyxy": [
+          492,
+          960,
+          687,
+          1155
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_seal.seal_greatest_w+greatest_h__abandon_and_ride_upright_phone.webp",
+        "row": "K20/seal.seal/seal/upright_phone/100 greatest height",
+        "width_height_px": [
+          195,
+          195
+        ],
+        "rect_xyxy": [
+          492,
+          960,
+          687,
+          1155
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K20_seal.seal_least_w+least_h__evolution_m1_computer.webp",
+        "row": "K20/seal.seal/seal/computer/100 least width",
+        "width_height_px": [
+          64,
+          64
+        ],
+        "rect_xyxy": [
+          549,
+          445,
+          613,
+          509
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K20_seal.seal_least_w+least_h__evolution_m1_computer.webp",
+        "row": "K20/seal.seal/seal/computer/100 least height",
+        "width_height_px": [
+          64,
+          64
+        ],
+        "rect_xyxy": [
+          549,
+          445,
+          613,
+          509
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K29_bar.groove.track.track_greatest_h__list_save_a_ipad_t125.webp",
+        "row": "K29/bar.groove.track.track/bar.groove.track/ipad/125 greatest height",
+        "width_height_px": [
+          662,
+          97
+        ],
+        "rect_xyxy": [
+          1250,
+          1107,
+          1912,
+          1204
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.groove.track.track_greatest_w__one_done_sideways_phone_t150.webp",
+        "row": "K29/bar.groove.track.track/bar.groove.track/sideways_phone/150 greatest width",
+        "width_height_px": [
+          924,
+          60
+        ],
+        "rect_xyxy": [
+          1410,
+          912,
+          2334,
+          972
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.groove.track.track_least_h__list_save_a_ipad_t150.webp",
+        "row": "K29/bar.groove.track.track/bar.groove.track/ipad/150 least height",
+        "width_height_px": [
+          662,
+          52
+        ],
+        "rect_xyxy": [
+          1250,
+          1251,
+          1912,
+          1303
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.health.track.track_greatest_h__bar_dread_ipad.webp",
+        "row": "K29/bar.health.track.track/bar.health.track/ipad/100 greatest height",
+        "width_height_px": [
+          424,
+          96
+        ],
+        "rect_xyxy": [
+          236,
+          94,
+          660,
+          190
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.health.track.track_greatest_w+least_h__swatch_computer.webp",
+        "row": "K29/bar.health.track.track/bar.health.track/computer/100 greatest width",
+        "width_height_px": [
+          606,
+          76
+        ],
+        "rect_xyxy": [
+          1306,
+          63,
+          1912,
+          139
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.health.track.track_greatest_w+least_h__swatch_computer.webp",
+        "row": "K29/bar.health.track.track/bar.health.track/computer/100 least height",
+        "width_height_px": [
+          606,
+          76
+        ],
+        "rect_xyxy": [
+          1306,
+          63,
+          1912,
+          139
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_bar.health.track.track_least_w__bar_dread_upright_phone.webp",
+        "row": "K29/bar.health.track.track/bar.health.track/upright_phone/100 least width",
+        "width_height_px": [
+          297,
+          87
+        ],
+        "rect_xyxy": [
+          261,
+          234,
+          558,
+          321
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_plaque.land.plaque_greatest_h__focus_land_ipad_t150.webp",
+        "row": "K29/plaque.land.plaque/plaque.land/ipad/150 greatest height",
+        "width_height_px": [
+          542,
+          328
+        ],
+        "rect_xyxy": [
+          1433,
+          485,
+          1975,
+          813
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_plaque.land.plaque_greatest_w__fully_open_sideways_phone_t150.webp",
+        "row": "K29/plaque.land.plaque/plaque.land/sideways_phone/150 greatest width",
+        "width_height_px": [
+          1087,
+          160
+        ],
+        "rect_xyxy": [
+          631,
+          223,
+          1718,
+          383
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K29_plaque.land.plaque_least_h__focus_land_computer.webp",
+        "row": "K29/plaque.land.plaque/plaque.land/computer/100 least height",
+        "width_height_px": [
+          390,
+          97
+        ],
+        "rect_xyxy": [
+          81,
+          195,
+          471,
+          292
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K29_plaque.land.plaque_least_w__fully_open_computer_t150.webp",
+        "row": "K29/plaque.land.plaque/plaque.land/computer/150 least width",
+        "width_height_px": [
+          278,
+          160
+        ],
+        "rect_xyxy": [
+          1049,
+          525,
+          1327,
+          685
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K30_badge.gold_greatest_h__one_done_upright_phone_t150.webp",
+        "row": "K30/badge.gold/badge.gold/upright_phone/150 greatest height",
+        "width_height_px": [
+          234,
+          114
+        ],
+        "rect_xyxy": [
+          129,
+          1332,
+          363,
+          1446
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.gold_greatest_w__fusion_m4_upright_phone_t150.webp",
+        "row": "K30/badge.gold/badge.gold/upright_phone/150 greatest width",
+        "width_height_px": [
+          669,
+          114
+        ],
+        "rect_xyxy": [
+          255,
+          1950,
+          924,
+          2064
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.gold_least_w+least_h__one_done_computer.webp",
+        "row": "K30/badge.gold/badge.gold/computer/100 least width",
+        "width_height_px": [
+          123,
+          60
+        ],
+        "rect_xyxy": [
+          1496,
+          331,
+          1619,
+          391
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.gold_least_w+least_h__one_done_computer.webp",
+        "row": "K30/badge.gold/badge.gold/computer/100 least height",
+        "width_height_px": [
+          123,
+          60
+        ],
+        "rect_xyxy": [
+          1496,
+          331,
+          1619,
+          391
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.iron_greatest_w+greatest_h__hand_focus_first_card_ipad_t150.webp",
+        "row": "K30/badge.iron/badge.iron/ipad/150 greatest width",
+        "width_height_px": [
+          356,
+          96
+        ],
+        "rect_xyxy": [
+          463,
+          725,
+          819,
+          821
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.iron_greatest_w+greatest_h__hand_focus_first_card_ipad_t150.webp",
+        "row": "K30/badge.iron/badge.iron/ipad/150 greatest height",
+        "width_height_px": [
+          356,
+          96
+        ],
+        "rect_xyxy": [
+          463,
+          725,
+          819,
+          821
+        ],
+        "paper_device_box_px": [
+          2048,
+          1536
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_badge.iron_least_h__hand_focus_first_card_computer.webp",
+        "row": "K30/badge.iron/badge.iron/computer/100 least height",
+        "width_height_px": [
+          210,
+          61
+        ],
+        "rect_xyxy": [
+          919,
+          398,
+          1129,
+          459
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K30_badge.iron_least_w__focus_ride_out_computer.webp",
+        "row": "K30/badge.iron/badge.iron/computer/100 least width",
+        "width_height_px": [
+          61,
+          61
+        ],
+        "rect_xyxy": [
+          933,
+          372,
+          994,
+          433
+        ],
+        "paper_device_box_px": [
+          1920,
+          1080
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": true
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_empty_greatest_w+greatest_h__boss_note_sideways_phone.webp",
+        "row": "K30/pips.diamond_empty/pips.diamond.empty/sideways_phone/100 greatest width",
+        "width_height_px": [
+          68,
+          68
+        ],
+        "rect_xyxy": [
+          1038,
+          639,
+          1106,
+          707
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_empty_greatest_w+greatest_h__boss_note_sideways_phone.webp",
+        "row": "K30/pips.diamond_empty/pips.diamond.empty/sideways_phone/100 greatest height",
+        "width_height_px": [
+          68,
+          68
+        ],
+        "rect_xyxy": [
+          1038,
+          639,
+          1106,
+          707
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_empty_least_w+least_h__bar_dread_upright_phone.webp",
+        "row": "K30/pips.diamond_empty/pips.diamond.empty/upright_phone/100 least width",
+        "width_height_px": [
+          42,
+          42
+        ],
+        "rect_xyxy": [
+          87,
+          390,
+          129,
+          432
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_empty_least_w+least_h__bar_dread_upright_phone.webp",
+        "row": "K30/pips.diamond_empty/pips.diamond.empty/upright_phone/100 least height",
+        "width_height_px": [
+          42,
+          42
+        ],
+        "rect_xyxy": [
+          87,
+          390,
+          129,
+          432
+        ],
+        "paper_device_box_px": [
+          1179,
+          2556
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_filled_greatest_w+greatest_h__boss_note_sideways_phone.webp",
+        "row": "K30/pips.diamond_filled/pips.diamond.filled/sideways_phone/100 greatest width",
+        "width_height_px": [
+          68,
+          68
+        ],
+        "rect_xyxy": [
+          913,
+          639,
+          981,
+          707
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      },
+      {
+        "cut": "cuts/K30_pips.diamond_filled_greatest_w+greatest_h__boss_note_sideways_phone.webp",
+        "row": "K30/pips.diamond_filled/pips.diamond.filled/sideways_phone/100 greatest height",
+        "width_height_px": [
+          68,
+          68
+        ],
+        "rect_xyxy": [
+          913,
+          639,
+          981,
+          707
+        ],
+        "paper_device_box_px": [
+          2556,
+          1179
+        ],
+        "clipping_from_exact_12_LTRB": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fractional_edge": false
+      }
+    ],
+    "unique_raster_manifest_tuples": 76,
+    "unique_kept_raster_paths": 76,
+    "unique_raster_bytes": 37239006,
+    "raster_folders": 23,
+    "source_byte_check": "UNKNOWN for the 76 unforwarded original composed WebPs. Root corrected the cover: 76 files in 23 folders. Crop dimensions and raster manifest metadata checked; no claim of byte or pixel equality with missing originals."
+  },
+  "bindings": {
+    "pieces": [
+      {
+        "K": "K02",
+        "kit piece": "header.plate.plate",
+        "id in the tool": "header.plate",
+        "kit picture": "references/kit/parts/redraw/header.plate.plate.png",
+        "kit picture size px": "1390 by 240",
+        "kit picture md5": "ec56391e474f79aae579269361ef8333",
+        "kit picture sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/R2.10c_t3/paint.png",
+            "md5": "ec56391e474f79aae579269361ef8333",
+            "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+            "size": [
+              1390,
+              240
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/out/R2.10c_t3 ROOT ONLY.tar::paint.png",
+            "md5": "ec56391e474f79aae579269361ef8333",
+            "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+            "size": [
+              1390,
+              240
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 10
+      },
+      {
+        "K": "K02",
+        "kit piece": "divider.divider",
+        "id in the tool": "divider",
+        "kit picture": "references/kit/parts/divider.divider.webp",
+        "kit picture size px": "1393 by 211",
+        "kit picture md5": "c02472f2b73451ce18e4c620e6c9dece",
+        "kit picture sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K02B_take2_review/R5 Cut NOT ART/divider.webp",
+            "md5": "c02472f2b73451ce18e4c620e6c9dece",
+            "sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+            "size": [
+              1393,
+              211
+            ],
+            "filename": "divider.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K02B Take 2 - Edited Divider Desk Read.tar::R5 Cut NOT ART/divider.webp",
+            "md5": "c02472f2b73451ce18e4c620e6c9dece",
+            "sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+            "size": [
+              1393,
+              211
+            ],
+            "filename": "divider.webp"
+          }
+        ],
+        "total_held_candidates": 14
+      },
+      {
+        "K": "K02",
+        "kit piece": "tooltip.pointer",
+        "id in the tool": "tooltip.pointer",
+        "kit picture": "references/kit/parts/tooltip.pointer.webp",
+        "kit picture size px": "239 by 217",
+        "kit picture md5": "493cffa98514f00ecaf3449e86dbd3b9",
+        "kit picture sha256": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "r7/K02B_take1_review/R5 Cut NOT ART/tooltip.pointer.webp",
+            "md5": "92052f3b8b552f91c9f76b1680e54590",
+            "sha256": "ef15ee4a0123ffebfef3c78b71803403e47af8ae61cf223740ce7a8c7f9fd968",
+            "size": [
+              239,
+              217
+            ],
+            "filename": "tooltip.pointer.webp"
+          },
+          {
+            "location": "r7/K02B_take1_review/Frozen Cut/tooltip.pointer.webp",
+            "md5": "9abb5db05f57382782ea3e1ed896c22a",
+            "sha256": "883926ada502962f877220b640ef74b14c9890c76f81f4ce0576e7a504af3984",
+            "size": [
+              240,
+              219
+            ],
+            "filename": "tooltip.pointer.webp"
+          },
+          {
+            "location": "r7/K02B_take2_review/Frozen Cut/tooltip.pointer.webp",
+            "md5": "ee9c97e29d4de99e3c92543cc73f22b0",
+            "sha256": "f7c36cfb03197fca9f0e22867939a91e907f4dc915747c10ce9f8baad984a2e2",
+            "size": [
+              240,
+              219
+            ],
+            "filename": "tooltip.pointer.webp"
+          },
+          {
+            "location": "r7/K02B_take2_review/R5 Cut NOT ART/tooltip.pointer.webp",
+            "md5": "eaf8a94f487a907e0807dd2ad64da8d6",
+            "sha256": "607791cc45e6d157057f22bacd4b320f6f7650bf48a89be04a1659e25384ea6c",
+            "size": [
+              240,
+              218
+            ],
+            "filename": "tooltip.pointer.webp"
+          }
+        ],
+        "total_held_candidates": 4
+      },
+      {
+        "K": "K02",
+        "kit piece": "tooltip.plate",
+        "id in the tool": "tooltip",
+        "kit picture": "references/kit/parts/tooltip.plate.webp",
+        "kit picture size px": "759 by 314",
+        "kit picture md5": "e356f02a09c2acd3e5e022477b395ba1",
+        "kit picture sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "r7/K02B_take1_review/R5 Cut NOT ART/tooltip.plate.webp",
+            "md5": "377a865ce5128f994a424bf0763f8923",
+            "sha256": "69255fefebdb01e2360eafffee7b2f95e61216377f0d4289d8762dc671965b79",
+            "size": [
+              759,
+              314
+            ],
+            "filename": "tooltip.plate.webp"
+          },
+          {
+            "location": "r7/K02B_take2_review/R5 Cut NOT ART/tooltip.plate.webp",
+            "md5": "9e0e3d3145455f2e12dce76eefb0414c",
+            "sha256": "01a51920941721a28afe1787d55a5a5b08fde4409f4b2c989d367b062722df2d",
+            "size": [
+              759,
+              314
+            ],
+            "filename": "tooltip.plate.webp"
+          },
+          {
+            "location": "r7/K02B_take1_review/Frozen Cut/tooltip.plate.webp",
+            "md5": "dc3b37f852e5a8221595c8c00a4954e5",
+            "sha256": "fc4b5969715482452593a34136735ce77f4d86d47b491766f9e08c43488c08f2",
+            "size": [
+              759,
+              315
+            ],
+            "filename": "tooltip.plate.webp"
+          },
+          {
+            "location": "r7/K02B_take2_review/Frozen Cut/tooltip.plate.webp",
+            "md5": "cad54935452f06eea2ee30be1b6e6874",
+            "sha256": "57ef98379298c2d9bf6af11a6363264e9d4bf6119d027965468b32967d115dbb",
+            "size": [
+              760,
+              315
+            ],
+            "filename": "tooltip.plate.webp"
+          }
+        ],
+        "total_held_candidates": 4
+      },
+      {
+        "K": "K03",
+        "kit piece": "section.strip.iron",
+        "id in the tool": "section.strip.iron",
+        "kit picture": "references/kit/parts/section.strip.iron.webp",
+        "kit picture size px": "2078 by 214",
+        "kit picture md5": "4d0492b3a3dfb87fbbcba5e9df5ee6a7",
+        "kit picture sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K03A_take1_review/R5 Cut NOT ART/section.strip.webp",
+            "md5": "4d0492b3a3dfb87fbbcba5e9df5ee6a7",
+            "sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+            "size": [
+              2078,
+              214
+            ],
+            "filename": "section.strip.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K03A Take 1 - Dark Iron Strip Desk Read.tar::R5 Cut NOT ART/section.strip.webp",
+            "md5": "4d0492b3a3dfb87fbbcba5e9df5ee6a7",
+            "sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+            "size": [
+              2078,
+              214
+            ],
+            "filename": "section.strip.webp"
+          }
+        ],
+        "total_held_candidates": 2
+      },
+      {
+        "K": "K03",
+        "kit piece": "section.strip.gold",
+        "id in the tool": "section.strip.gold",
+        "kit picture": "references/kit/parts/redraw/section.strip.gold.strip.png",
+        "kit picture size px": "864 by 108",
+        "kit picture md5": "72268c18ed6154ff14a0fc2695125222",
+        "kit picture sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b-final/R3.6_t3/desk/section.strip.gold.strip.png",
+            "md5": "72268c18ed6154ff14a0fc2695125222",
+            "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+            "size": [
+              864,
+              108
+            ],
+            "filename": "section.strip.gold.strip.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b-final/R3.6_t3/R3.6_t3 desk.tar::./section.strip.gold.strip.png",
+            "md5": "72268c18ed6154ff14a0fc2695125222",
+            "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+            "size": [
+              864,
+              108
+            ],
+            "filename": "section.strip.gold.strip.png"
+          }
+        ],
+        "total_held_candidates": 8
+      },
+      {
+        "K": "K03",
+        "kit piece": "node.badge.badge",
+        "id in the tool": "node.badge",
+        "kit picture": "references/kit/parts/node.badge.badge.webp",
+        "kit picture size px": "251 by 255",
+        "kit picture md5": "e9676b5a2c12ece64b30e9d435cf6b08",
+        "kit picture sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K03B_take1_review/R5 Cut NOT ART/node.badge.webp",
+            "md5": "e9676b5a2c12ece64b30e9d435cf6b08",
+            "sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+            "size": [
+              251,
+              255
+            ],
+            "filename": "node.badge.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K03B Take 1 - Fixed Pieces Desk Read.tar::R5 Cut NOT ART/node.badge.webp",
+            "md5": "e9676b5a2c12ece64b30e9d435cf6b08",
+            "sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+            "size": [
+              251,
+              255
+            ],
+            "filename": "node.badge.webp"
+          }
+        ],
+        "total_held_candidates": 3
+      },
+      {
+        "K": "K03",
+        "kit piece": "bar.boss.notch.notch",
+        "id in the tool": "bar.boss.notch",
+        "kit picture": "references/kit/parts/bar.boss.notch.notch.webp",
+        "kit picture size px": "192 by 1054",
+        "kit picture md5": "26677bda9e0a2b642f300d271a61be47",
+        "kit picture sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K03D_take1_review/R5 Cut NOT ART/bar.boss.notch.webp",
+            "md5": "26677bda9e0a2b642f300d271a61be47",
+            "sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+            "size": [
+              192,
+              1054
+            ],
+            "filename": "bar.boss.notch.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K03D Take 1 - Fixed Notch Desk Read.tar::R5 Cut NOT ART/bar.boss.notch.webp",
+            "md5": "26677bda9e0a2b642f300d271a61be47",
+            "sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+            "size": [
+              192,
+              1054
+            ],
+            "filename": "bar.boss.notch.webp"
+          }
+        ],
+        "total_held_candidates": 3
+      },
+      {
+        "K": "K03",
+        "kit piece": "timer.flourish.flourish",
+        "id in the tool": "timer.flourish",
+        "kit picture": "references/kit/parts/redraw/timer.flourish.flourish.png",
+        "kit picture size px": "200 by 99",
+        "kit picture md5": "d3e9405e153067ac96c5f4d647922a01",
+        "kit picture sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/home/user/.perplexity/attachments/edbba70e800b437f9b754f3dfcc4ee8a/JR17 control sources second batch proven on main.tar::timer.flourish.flourish.png",
+            "md5": "d3e9405e153067ac96c5f4d647922a01",
+            "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+            "size": [
+              200,
+              99
+            ],
+            "filename": "timer.flourish.flourish.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/RA12_t3/paint.png",
+            "md5": "d3e9405e153067ac96c5f4d647922a01",
+            "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+            "size": [
+              200,
+              99
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/out/RA12_t3 ROOT ONLY.tar::paint.png",
+            "md5": "d3e9405e153067ac96c5f4d647922a01",
+            "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+            "size": [
+              200,
+              99
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 9
+      },
+      {
+        "K": "K06",
+        "kit piece": "card.frame.default.frame",
+        "id in the tool": "card.frame.default",
+        "kit picture": "references/kit/parts/redraw/card.frame.default.frame.png",
+        "kit picture size px": "1075 by 374",
+        "kit picture md5": "023ab7edeb52556416273c7936f3508b",
+        "kit picture sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/outbox/KBA-REDRAW-R1.1_t3/card.frame.default.frame.png",
+            "md5": "023ab7edeb52556416273c7936f3508b",
+            "sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+            "size": [
+              1075,
+              374
+            ],
+            "filename": "card.frame.default.frame.png"
+          }
+        ],
+        "total_held_candidates": 11
+      },
+      {
+        "K": "K06",
+        "kit piece": "panel.parchment.frame.frame",
+        "id in the tool": "panel.parchment.frame",
+        "kit picture": "references/kit/parts/panel.parchment.frame.frame.webp",
+        "kit picture size px": "721 by 720",
+        "kit picture md5": "0cac38108bfec79d32afd3e6af26bfa2",
+        "kit picture sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K06_take2_review/R5 Cut NOT ART/panel.parchment.frame.webp",
+            "md5": "0cac38108bfec79d32afd3e6af26bfa2",
+            "sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+            "size": [
+              721,
+              720
+            ],
+            "filename": "panel.parchment.frame.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K06 Take 2 - Thin Border and Heavy Comparison Desk Read.tar::R5 Cut NOT ART/panel.parchment.frame.webp",
+            "md5": "0cac38108bfec79d32afd3e6af26bfa2",
+            "sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+            "size": [
+              721,
+              720
+            ],
+            "filename": "panel.parchment.frame.webp"
+          }
+        ],
+        "total_held_candidates": 5
+      },
+      {
+        "K": "K07",
+        "kit piece": "card.frame.dark.frame",
+        "id in the tool": "card.frame.dark",
+        "kit picture": "references/kit/parts/redraw/card.frame.dark.frame.png",
+        "kit picture size px": "1160 by 447",
+        "kit picture md5": "706700e5cd56f432475285d5ac4dd8a1",
+        "kit picture sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/R1.2c_t2/paint.png",
+            "md5": "706700e5cd56f432475285d5ac4dd8a1",
+            "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+            "size": [
+              1160,
+              447
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/R1.2c_t2-prior-1/paint.png",
+            "md5": "706700e5cd56f432475285d5ac4dd8a1",
+            "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+            "size": [
+              1160,
+              447
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/out/R1.2c_t2 ROOT ONLY.tar::paint.png",
+            "md5": "706700e5cd56f432475285d5ac4dd8a1",
+            "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+            "size": [
+              1160,
+              447
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 14
+      },
+      {
+        "K": "K07",
+        "kit piece": "card.frame.gold.frame",
+        "id in the tool": "card.frame.gold",
+        "kit picture": "references/kit/parts/redraw/card.frame.gold.frame.png",
+        "kit picture size px": "1191 by 531",
+        "kit picture md5": "fb6389b72cf1c9997d0c4fad63b067df",
+        "kit picture sha256": "ba3c92d051d8bea770a6ef17a914c819e99374b48df195a3e9ce57d312a5b909",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/pick187-desks/R1.3_t2/card.frame.gold.frame.png",
+            "md5": "d9c3491e06fe198102018346f3aa4843",
+            "sha256": "0295af932244b6edd2ba969e55ce32b92e992655c23b56a40d698b33c7fd17f1",
+            "size": [
+              531,
+              359
+            ],
+            "filename": "card.frame.gold.frame.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/pick187-desks/R1.3_t3/card.frame.gold.frame.png",
+            "md5": "2a66ced7b4a2c204f0843b2a680720ec",
+            "sha256": "e62adc448cea85778624ba1c6bdef6d7ab01bcfdb07aa3441eec50d2a70f1f8c",
+            "size": [
+              616,
+              413
+            ],
+            "filename": "card.frame.gold.frame.png"
+          },
+          {
+            "location": "r7/K07_take1_review/Frozen Cut/card.frame.gold.webp",
+            "md5": "e6f563625e6efcb7a9c471d71051b86f",
+            "sha256": "04e15594d14acfd9f7eac7151cf646bece8f2ddc6b3c2257a03b1e836e6009ab",
+            "size": [
+              697,
+              698
+            ],
+            "filename": "card.frame.gold.webp"
+          },
+          {
+            "location": "r7/K07_take2_review/Frozen Cut/card.frame.gold.webp",
+            "md5": "96043ec089ed912d50ad1f8b0c3367cb",
+            "sha256": "b383a416605cc9b78cedb1012109fd9a56d2c48984b6dcae0ec5ba28b49bb53d",
+            "size": [
+              696,
+              697
+            ],
+            "filename": "card.frame.gold.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-15/RA1.3L_t1/scan/card.frame.gold.webp",
+            "md5": "4e6cb6290dc2c32c484b9bbd96f2f8cc",
+            "sha256": "cd44520a975579702cf33d2ffff9d03756de5d5133b3bba9dcc3e992917b894f",
+            "size": [
+              1342,
+              992
+            ],
+            "filename": "card.frame.gold.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P5-cure/R1.3c_t1/scan/card.frame.gold.webp",
+            "md5": "f97e3a6a3bc714c2b6f941073f170b91",
+            "sha256": "86d692c1ca97aedcfe956224a33a2bc294466aaa85382421986f8d6c614f4895",
+            "size": [
+              1702,
+              759
+            ],
+            "filename": "card.frame.gold.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/refs/order_crops/card.frame.gold.webp",
+            "md5": "95f4a74e84a25ad7d126381793b5248f",
+            "sha256": "450aea3f85da72d6d39b7e25ab27ca0d6b485d16d360ee73b38bb4b5a15689ab",
+            "size": [
+              412,
+              283
+            ],
+            "filename": "card.frame.gold.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/takes/R1.3_t2/card.frame.gold.webp",
+            "md5": "2e64c8c49e8416165cb2fd3d772ca155",
+            "sha256": "646b2f7815e2403b1f6e88ca6724de77f8c29882f4c65dbb12ba542613d8d27f",
+            "size": [
+              1226,
+              828
+            ],
+            "filename": "card.frame.gold.webp"
+          }
+        ],
+        "total_held_candidates": 11
+      },
+      {
+        "K": "K17",
+        "kit piece": "bar.escape.track.track",
+        "id in the tool": "bar.escape.track",
+        "kit picture": "references/kit/parts/redraw/bar.escape.track.track.png",
+        "kit picture size px": "698 by 44",
+        "kit picture md5": "f5e76016dc4a6b17e7aca77c7123584f",
+        "kit picture sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b-new/R3.24_t2/desk/bar.escape.track.track.png",
+            "md5": "f5e76016dc4a6b17e7aca77c7123584f",
+            "sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+            "size": [
+              698,
+              44
+            ],
+            "filename": "bar.escape.track.track.png"
+          },
+          {
+            "location": "/home/user/.perplexity/attachments/27b111d2d817472681d402092e6bae09/bar.escape.track.track.png",
+            "md5": "f5e76016dc4a6b17e7aca77c7123584f",
+            "sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+            "size": [
+              698,
+              44
+            ],
+            "filename": "bar.escape.track.track.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b-new/R3.24_t2/R3.24_t2 desk.tar::./bar.escape.track.track.png",
+            "md5": "f5e76016dc4a6b17e7aca77c7123584f",
+            "sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+            "size": [
+              698,
+              44
+            ],
+            "filename": "bar.escape.track.track.png"
+          }
+        ],
+        "total_held_candidates": 13
+      },
+      {
+        "K": "K17",
+        "kit piece": "plate.row.row",
+        "id in the tool": "plate.row.row",
+        "kit picture": "references/kit/parts/redraw/plate.row.row.png",
+        "kit picture size px": "1152 by 194",
+        "kit picture md5": "6454d7d2ea1be55daa514ef1de1017d0",
+        "kit picture sha256": "88390664c8d662b625745483363f7035fc52e6001944c284c29b3fd236246c60",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/outbox/KBA-REDRAW-R1.12_t3/plate.row.row.png",
+            "md5": "6454d7d2ea1be55daa514ef1de1017d0",
+            "sha256": "88390664c8d662b625745483363f7035fc52e6001944c284c29b3fd236246c60",
+            "size": [
+              1152,
+              194
+            ],
+            "filename": "plate.row.row.png"
+          }
+        ],
+        "total_held_candidates": 2
+      },
+      {
+        "K": "K17",
+        "kit piece": "plate.row.row",
+        "id in the tool": "plate.row",
+        "kit picture": "references/kit/parts/redraw/plate.row.normal_t3.webp",
+        "kit picture size px": "2040 by 478",
+        "kit picture md5": "efbc387ddf4cd70cab44dcb3c8ba33ae",
+        "kit picture sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "r7/K17A_take1_review/Frozen Cut/plate.row.webp",
+            "md5": "615a2fa3f5330fa59ab87c7dd465aede",
+            "sha256": "c7c7165eaa1cfb82c246e4c8b7c8fbad202b46ef99e14a69d34823b5e5cb97e2",
+            "size": [
+              1202,
+              337
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "r7/K17A_take2_review/Frozen Cut/plate.row.webp",
+            "md5": "86f3663449911b3e36798c4ab616872f",
+            "sha256": "e3ad1a463ad006a4bfb678cf3099d5aae04cb208b37f3d1c9c957ddb68f74f6d",
+            "size": [
+              1202,
+              338
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/refs/order_crops/plate.row.webp",
+            "md5": "52c98588a1f3c6622494d1fd8b8951b4",
+            "sha256": "7ec118d0146230edbc333cb447beece1a5314cc82ad0bbe3bce034ff1630994c",
+            "size": [
+              929,
+              347
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/takes/R1.12_t3/plate.row.webp",
+            "md5": "708ee2e290117a980eba0c6898f3b705",
+            "sha256": "5f1ec2d7b1198b7effec0b7ce3ff00d0295744b0437c4ab9fc69df5fdd8b8f2e",
+            "size": [
+              2057,
+              346
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/takes/R1.12_t4/plate.row.webp",
+            "md5": "0020df35cc4bff1fc10e2792077ca841",
+            "sha256": "398a21a391c82759a3226bea58ff48a402035d194742153b45a09950584b5e14",
+            "size": [
+              2058,
+              346
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "r7/K17A_take1_review/R5 Cut NOT ART/plate.row.webp",
+            "md5": "3e643e6fac7d5e1be77a994f27e802a2",
+            "sha256": "55772e0b3b7b25df8b717cc83993c64cd95af58910db57e5c3f9f202f39488b3",
+            "size": [
+              1200,
+              337
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "r7/K17A_take2_review/R5 Cut NOT ART/plate.row.webp",
+            "md5": "aef07bcb65df6b9574aa26a25b0a3092",
+            "sha256": "da85c6606bee5c4a7ac763efb241ccfebc0a558276cb6c1201cecfdeefe150e1",
+            "size": [
+              1200,
+              337
+            ],
+            "filename": "plate.row.webp"
+          },
+          {
+            "location": "r7/outbox/KBA-REDRAW-R1.12_t2/plate.row.row.png",
+            "md5": "f638f446b07cbbd316e1681b15677efc",
+            "sha256": "62bacd69af4682b9610648a86b63b3c3ddc473b3d866bb264b3e9b2448769396",
+            "size": [
+              954,
+              195
+            ],
+            "filename": "plate.row.row.png"
+          }
+        ],
+        "total_held_candidates": 9
+      },
+      {
+        "K": "K17",
+        "kit piece": "bar.boss.dread.band",
+        "id in the tool": "bar.boss.dread",
+        "kit picture": "references/kit/parts/redraw/bar.boss.dread.png",
+        "kit picture size px": "1875 by 152",
+        "kit picture md5": "ef9d4b3e5f4a50f4b6ece30e3d568eb4",
+        "kit picture sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-42/landing-13-root/bar.boss.dread/bar.boss.dread.png",
+            "md5": "ef9d4b3e5f4a50f4b6ece30e3d568eb4",
+            "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+            "size": [
+              1875,
+              152
+            ],
+            "filename": "bar.boss.dread.png"
+          },
+          {
+            "location": "/home/user/.perplexity/attachments/0d28e61da66648cbbba69dd1347cf847/bar.boss.dread.png",
+            "md5": "ef9d4b3e5f4a50f4b6ece30e3d568eb4",
+            "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+            "size": [
+              1875,
+              152
+            ],
+            "filename": "bar.boss.dread.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-42/landing-13-root/R3.25_t3 cut only.tar::bar.boss.dread.png",
+            "md5": "ef9d4b3e5f4a50f4b6ece30e3d568eb4",
+            "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+            "size": [
+              1875,
+              152
+            ],
+            "filename": "bar.boss.dread.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-40/Job 4 R3.25 take 3 and cross-fade ROOT ONLY.tar::R3.25 take 3 named long proof NOT LANDED.png",
+            "md5": "ef9d4b3e5f4a50f4b6ece30e3d568eb4",
+            "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+            "size": [
+              1875,
+              152
+            ],
+            "filename": "R3.25 take 3 named long proof NOT LANDED.png"
+          }
+        ],
+        "total_held_candidates": 17
+      },
+      {
+        "K": "K17",
+        "kit piece": "bar.boss.twin.divider",
+        "id in the tool": "bar.boss.twin",
+        "kit picture": "references/kit/parts/redraw/bar.boss.twin.pin.png",
+        "kit picture size px": "22 by 108",
+        "kit picture md5": "b2a496d6ec8c8077c25f089410c58af5",
+        "kit picture sha256": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/late/R3.26_t1/desk/bar.boss.twin.pin.png",
+            "md5": "b2a496d6ec8c8077c25f089410c58af5",
+            "sha256": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
+            "size": [
+              22,
+              108
+            ],
+            "filename": "bar.boss.twin.pin.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late/R3.26_t1/R3.26_t1 desk.tar::./bar.boss.twin.pin.png",
+            "md5": "b2a496d6ec8c8077c25f089410c58af5",
+            "sha256": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
+            "size": [
+              22,
+              108
+            ],
+            "filename": "bar.boss.twin.pin.png"
+          }
+        ],
+        "total_held_candidates": 6
+      },
+      {
+        "K": "K17",
+        "kit piece": "key.wide.cap",
+        "id in the tool": "key.wide",
+        "kit picture": "references/kit/parts/key.wide.cap.webp",
+        "kit picture size px": "924 by 211",
+        "kit picture md5": "050d8c90fec6bac7a8f70ae7a1be8215",
+        "kit picture sha256": "5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/home/user/.perplexity/attachments/eff4664fe073479fa0929be3d5fa765e/key.wide.cap.webp",
+            "md5": "050d8c90fec6bac7a8f70ae7a1be8215",
+            "sha256": "5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1",
+            "size": [
+              924,
+              211
+            ],
+            "filename": "key.wide.cap.webp"
+          },
+          {
+            "location": "r7/K17B_take1_review/R5 Cut NOT ART/key.wide.webp",
+            "md5": "050d8c90fec6bac7a8f70ae7a1be8215",
+            "sha256": "5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1",
+            "size": [
+              924,
+              211
+            ],
+            "filename": "key.wide.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K17B Take 1 - Desk Read.tar::R5 Cut NOT ART/key.wide.webp",
+            "md5": "050d8c90fec6bac7a8f70ae7a1be8215",
+            "sha256": "5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1",
+            "size": [
+              924,
+              211
+            ],
+            "filename": "key.wide.webp"
+          }
+        ],
+        "total_held_candidates": 4
+      },
+      {
+        "K": "K20",
+        "kit piece": "card.frame.evolved.frame",
+        "id in the tool": "card.frame.evolved",
+        "kit picture": "references/kit/parts/redraw/card.frame.evolved.frame_t5.webp",
+        "kit picture size px": "2046 by 602",
+        "kit picture md5": "38d371e5c274dd5dc98ede1fcb2378d3",
+        "kit picture sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/home/user/.perplexity/attachments/c4afe0e233a948b989314b3977df9e0c/card.frame.evolved.frame_t5.webp",
+            "md5": "38d371e5c274dd5dc98ede1fcb2378d3",
+            "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+            "size": [
+              2046,
+              602
+            ],
+            "filename": "card.frame.evolved.frame_t5.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-24/R1.4c_t5 ROOT ONLY/scan/card.frame.evolved.webp",
+            "md5": "38d371e5c274dd5dc98ede1fcb2378d3",
+            "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+            "size": [
+              2046,
+              602
+            ],
+            "filename": "card.frame.evolved.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-31/card.frame.evolved R1.4c_t5 own medians lay cut only.tar::card.frame.evolved.R1.4c_t5.webp",
+            "md5": "38d371e5c274dd5dc98ede1fcb2378d3",
+            "sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+            "size": [
+              2046,
+              602
+            ],
+            "filename": "card.frame.evolved.R1.4c_t5.webp"
+          }
+        ],
+        "total_held_candidates": 14
+      },
+      {
+        "K": "K20",
+        "kit piece": "card.frame.evolved.frame",
+        "id in the tool": "card.frame.evolved.frame.t6",
+        "kit picture": "references/kit/parts/redraw/card.frame.evolved.frame_t6.webp",
+        "kit picture size px": "2044 by 601",
+        "kit picture md5": "ce0169957d946fbd436a5fc2059d0af6",
+        "kit picture sha256": "5708babb759336c98eb60942622dca8c3da9df6daf55379eb334dc2ae0d112f0",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "r7/outbox/KBA-REDRAW-R1.4_t2/card.frame.evolved.frame.png",
+            "md5": "836d13226928431614724a9a49c66d73",
+            "sha256": "bd53e561901b873b847f0c04df00200a259730495e8692c2fbc12eaf112d5523",
+            "size": [
+              359,
+              460
+            ],
+            "filename": "card.frame.evolved.frame.png"
+          }
+        ],
+        "total_held_candidates": 1
+      },
+      {
+        "K": "K20",
+        "kit piece": "seal.seal",
+        "id in the tool": "seal",
+        "kit picture": "references/kit/parts/redraw/seal.seal.png",
+        "kit picture size px": "240 by 240",
+        "kit picture md5": "f968db2a7b5c1e5a18c2868b48451b6b",
+        "kit picture sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/pick187-desks/R1.6_t1/seal.seal.png",
+            "md5": "f968db2a7b5c1e5a18c2868b48451b6b",
+            "sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+            "size": [
+              240,
+              240
+            ],
+            "filename": "seal.seal.png"
+          }
+        ],
+        "total_held_candidates": 5
+      },
+      {
+        "K": "K21",
+        "kit piece": "card.frame.cosmetic.frame_1",
+        "id in the tool": "card.frame.cosmetic.1",
+        "kit picture": "references/kit/parts/redraw/card.frame.cosmetic.frame_1.png",
+        "kit picture size px": "203 by 202",
+        "kit picture md5": "6abbf7f44562bffb4193808e9b0f4c70",
+        "kit picture sha256": "fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/outbox/KBA-REDRAW-A/card.frame.cosmetic.frame_1.png",
+            "md5": "6abbf7f44562bffb4193808e9b0f4c70",
+            "sha256": "fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807",
+            "size": [
+              203,
+              202
+            ],
+            "filename": "card.frame.cosmetic.frame_1.png"
+          }
+        ],
+        "total_held_candidates": 5
+      },
+      {
+        "K": "K21",
+        "kit piece": "card.frame.cosmetic.frame_2",
+        "id in the tool": "card.frame.cosmetic.2",
+        "kit picture": "references/kit/parts/redraw/card.frame.cosmetic.frame_2.png",
+        "kit picture size px": "204 by 202",
+        "kit picture md5": "2b5f103ab3385d10a37a9bd078876d3e",
+        "kit picture sha256": "77e968c4b3a9f6f1d58098e2088f3650487d1c9a4297b88b016b8f9f46974975",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/outbox/KBA-REDRAW-A/card.frame.cosmetic.frame_2.png",
+            "md5": "2b5f103ab3385d10a37a9bd078876d3e",
+            "sha256": "77e968c4b3a9f6f1d58098e2088f3650487d1c9a4297b88b016b8f9f46974975",
+            "size": [
+              204,
+              202
+            ],
+            "filename": "card.frame.cosmetic.frame_2.png"
+          }
+        ],
+        "total_held_candidates": 6
+      },
+      {
+        "K": "K29",
+        "kit piece": "bar.groove.track.track",
+        "id in the tool": "bar.groove.track",
+        "kit picture": "references/kit/parts/redraw/bar.groove.track.track.png",
+        "kit picture size px": "515 by 30",
+        "kit picture md5": "df21098aff400fb3ad9f407019fc5883",
+        "kit picture sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-14/R3.23_t2/paint.png",
+            "md5": "df21098aff400fb3ad9f407019fc5883",
+            "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+            "size": [
+              515,
+              30
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-19/cut-only-root/R3.23_t2 cut only.tar::paint.png",
+            "md5": "df21098aff400fb3ad9f407019fc5883",
+            "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+            "size": [
+              515,
+              30
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 14
+      },
+      {
+        "K": "K29",
+        "kit piece": "plate.pointed.plate",
+        "id in the tool": "plate.pointed",
+        "kit picture": "references/kit/parts/plate.pointed.plate.webp",
+        "kit picture size px": "791 by 205",
+        "kit picture md5": "4338a2ab4567c98cf94f51169da4ec70",
+        "kit picture sha256": "5eb4704f0f12e4b18f75e31e5f8eee09c2eebaf30aadd8fc7137c75022981a22",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "r7/K29_take1_review/R5 Cut NOT ART/plate.pointed.webp",
+            "md5": "4338a2ab4567c98cf94f51169da4ec70",
+            "sha256": "5eb4704f0f12e4b18f75e31e5f8eee09c2eebaf30aadd8fc7137c75022981a22",
+            "size": [
+              791,
+              205
+            ],
+            "filename": "plate.pointed.webp"
+          },
+          {
+            "location": "r7/outbox/Rouge lite Game - Round 7 Kit K29 Take 1 - Four Plates and Tracks Desk Read.tar::R5 Cut NOT ART/plate.pointed.webp",
+            "md5": "4338a2ab4567c98cf94f51169da4ec70",
+            "sha256": "5eb4704f0f12e4b18f75e31e5f8eee09c2eebaf30aadd8fc7137c75022981a22",
+            "size": [
+              791,
+              205
+            ],
+            "filename": "plate.pointed.webp"
+          }
+        ],
+        "total_held_candidates": 10
+      },
+      {
+        "K": "K29",
+        "kit piece": "plaque.land.plaque",
+        "id in the tool": "plaque.land",
+        "kit picture": "references/kit/parts/redraw/plaque.land.plaque.png",
+        "kit picture size px": "1927 by 681",
+        "kit picture md5": "fab11ea7d9a8b62f393653df04def817",
+        "kit picture sha256": "3753e3b7278de523d41bc53cd42e414482dece6aa625ad11b338d0b22bd09c88",
+        "match": "held same-name copies differ",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-15/R3.18_t3/scan/plaque.land.webp",
+            "md5": "173cc386cecd043da6cd36d4460e8b31",
+            "sha256": "cde74446c70cdca287d8610dec30dc0f37cf078c38435c58f5d29917fe5928ef",
+            "size": [
+              1927,
+              681
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b-new/R3.18_t1/desk/plaque.land.plaque.png",
+            "md5": "915bd42c4083210c1cd1a02afbabf724",
+            "sha256": "fa7dd8ff37633906f330be26cac509c2192854b21cb53479ae33dbcb115873cd",
+            "size": [
+              362,
+              63
+            ],
+            "filename": "plaque.land.plaque.png"
+          },
+          {
+            "location": "r7/K29_take2_review/Frozen Cut/plaque.land.webp",
+            "md5": "b043f42de9ea4189ae147bc74aaa5580",
+            "sha256": "dbe49951b35c78760978441117002e7d5cf8b5bcf48c031cc9023a0cce8a90ee",
+            "size": [
+              1523,
+              210
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-14/R3.18_t2/scan/plaque.land.webp",
+            "md5": "d7371af5f949fac028b66fbb95e825bd",
+            "sha256": "3a221507b0c136c4a72eb5b9771c676427de7393e2dd7d4125968b9fedb9462c",
+            "size": [
+              2003,
+              254
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-17/R3.18_t4/scan/plaque.land.webp",
+            "md5": "dee1ea565075edb3aaaee2d2efc4bb75",
+            "sha256": "a92c2bf1c1a22d7d931aacfa0c82c4205ccc699960d9dd186496d763e3ee48a4",
+            "size": [
+              1929,
+              677
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-p3b/R3.18_t1/scan/plaque.land.webp",
+            "md5": "ecaf088e0698dad17c7350909cac8b6e",
+            "sha256": "e0f03238aee104b5311f46d063b3a939322537844c0578fea0693da13eb18ce0",
+            "size": [
+              1168,
+              203
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/refs/order_crops/plaque.land.webp",
+            "md5": "6161f60c0c03455a4260be8d4e56573d",
+            "sha256": "8fcc3264a6fc0881ee1dfb26435eaee5f0e24a0f13e142e9f019967dabf72b40",
+            "size": [
+              469,
+              117
+            ],
+            "filename": "plaque.land.webp"
+          },
+          {
+            "location": "r7/K29_take1_review/First Stock Probe/plaque.land.webp",
+            "md5": "b4c05c480f802d9c7021d1c5647a1fc4",
+            "sha256": "613416b2cb581e631b06773bba0ace27acec2995c2cd8b28ae0697ed734cbb25",
+            "size": [
+              1523,
+              211
+            ],
+            "filename": "plaque.land.webp"
+          }
+        ],
+        "total_held_candidates": 10
+      },
+      {
+        "K": "K29",
+        "kit piece": "bar.health.track.track",
+        "id in the tool": "bar.health.track",
+        "kit picture": "references/kit/parts/redraw/bar.health.track.track.png",
+        "kit picture size px": "943 by 130",
+        "kit picture md5": "eda79e14165029b3c4731a4f40a95b60",
+        "kit picture sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-15/HUD/bar.health.track.png",
+            "md5": "eda79e14165029b3c4731a4f40a95b60",
+            "sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+            "size": [
+              943,
+              130
+            ],
+            "filename": "bar.health.track.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/KBA-REDRAW-15/HUD heights ROOT ONLY.tar::bar.health.track.png",
+            "md5": "eda79e14165029b3c4731a4f40a95b60",
+            "sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+            "size": [
+              943,
+              130
+            ],
+            "filename": "bar.health.track.png"
+          }
+        ],
+        "total_held_candidates": 9
+      },
+      {
+        "K": "K30",
+        "kit piece": "badge.iron",
+        "id in the tool": "badge.iron",
+        "kit picture": "references/kit/parts/redraw/badge.iron.png",
+        "kit picture size px": "583 by 72",
+        "kit picture md5": "b07c5a87962304075446b56c930acf12",
+        "kit picture sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/RA3d_t1/paint.png",
+            "md5": "b07c5a87962304075446b56c930acf12",
+            "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+            "size": [
+              583,
+              72
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/out/RA3d_t1 ROOT ONLY.tar::paint.png",
+            "md5": "b07c5a87962304075446b56c930acf12",
+            "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+            "size": [
+              583,
+              72
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 11
+      },
+      {
+        "K": "K30",
+        "kit piece": "badge.gold",
+        "id in the tool": "badge.gold",
+        "kit picture": "references/kit/parts/redraw/badge.gold.png",
+        "kit picture size px": "652 by 72",
+        "kit picture md5": "9e434c7e15b47f1bd4c7bbfcdcf8c5d8",
+        "kit picture sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/RA3g_t3/paint.png",
+            "md5": "9e434c7e15b47f1bd4c7bbfcdcf8c5d8",
+            "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+            "size": [
+              652,
+              72
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/RA3g_t3-pooled/paint.png",
+            "md5": "9e434c7e15b47f1bd4c7bbfcdcf8c5d8",
+            "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+            "size": [
+              652,
+              72
+            ],
+            "filename": "paint.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/P4/out/RA3g_t3 ROOT ONLY.tar::paint.png",
+            "md5": "9e434c7e15b47f1bd4c7bbfcdcf8c5d8",
+            "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+            "size": [
+              652,
+              72
+            ],
+            "filename": "paint.png"
+          }
+        ],
+        "total_held_candidates": 15
+      },
+      {
+        "K": "K30",
+        "kit piece": "pips.diamond_filled",
+        "id in the tool": "pips.diamond.filled",
+        "kit picture": "references/kit/parts/redraw/pips.diamond.filled.png",
+        "kit picture size px": "60 by 63",
+        "kit picture md5": "8884dcfa8ca22bd020913e8cbce55529",
+        "kit picture sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/late/R2.12_t1/desk/pips.diamond.filled.png",
+            "md5": "8884dcfa8ca22bd020913e8cbce55529",
+            "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.filled.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-verified/R2.12_t1/desk/pips.diamond.filled.png",
+            "md5": "8884dcfa8ca22bd020913e8cbce55529",
+            "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.filled.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-verified/R2.12_t1/R2.12_t1 desk.tar::./pips.diamond.filled.png",
+            "md5": "8884dcfa8ca22bd020913e8cbce55529",
+            "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.filled.png"
+          }
+        ],
+        "total_held_candidates": 9
+      },
+      {
+        "K": "K30",
+        "kit piece": "pips.diamond_empty",
+        "id in the tool": "pips.diamond.empty",
+        "kit picture": "references/kit/parts/redraw/pips.diamond.empty.png",
+        "kit picture size px": "60 by 63",
+        "kit picture md5": "625e605527ec9a70a109b2e2a2cfda27",
+        "kit picture sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+        "match": "exact held bytes",
+        "candidates": [
+          {
+            "location": "/dev/shm/kba-matte/redraw/late/R2.12_t1/desk/pips.diamond.empty.png",
+            "md5": "625e605527ec9a70a109b2e2a2cfda27",
+            "sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.empty.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-verified/R2.12_t1/desk/pips.diamond.empty.png",
+            "md5": "625e605527ec9a70a109b2e2a2cfda27",
+            "sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.empty.png"
+          },
+          {
+            "location": "/dev/shm/kba-matte/redraw/late-verified/R2.12_t1/R2.12_t1 desk.tar::./pips.diamond.empty.png",
+            "md5": "625e605527ec9a70a109b2e2a2cfda27",
+            "sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+            "size": [
+              60,
+              63
+            ],
+            "filename": "pips.diamond.empty.png"
+          }
+        ],
+        "total_held_candidates": 9
+      }
+    ],
+    "archive_errors": []
+  },
+  "binding_count": {
+    "exact held bytes": 26,
+    "held same-name copies differ": 6
+  },
+  "arithmetic": [
+    {
+      "kind": "plain plate",
+      "case": {
+        "row key": "K30/badge.gold/badge.gold/computer/100",
+        "bound": "least width",
+        "case: drawn W pt": "99",
+        "case: drawn H pt": "36",
+        "case: raster W px": "99",
+        "case: raster H px": "36",
+        "device scale, px per pt": "1",
+        "case: origin x px": "1508",
+        "case: origin y px": "343",
+        "case: origin x pt": "1508",
+        "case: origin y pt": "343",
+        "case: module": "codex_achievements",
+        "case: moment": "one_done",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t100/codex_achievements/one_done_computer.json",
+        "case: element": "Unscathed done",
+        "case: lay key (its seams stand in k_seams.tsv)": "badge.gold/99x36",
+        "case: cut": "cuts/K30_badge.gold_least_w+least_h__one_done_computer.webp",
+        "case: picture": "out/codex_achievements/one_done_computer.webp",
+        "case: picture sha256": "3a35210156fa3dc6fd7303c3a76b6665541906df9fc7dd1fe9956abc0df75588",
+        "shape": "computer",
+        "Text size": "100%"
+      },
+      "input": {
+        "slice or caps, picture px": "caps 44 and 86 px",
+        "kit picture size px": "652 by 72",
+        "slice_pt": "",
+        "other keys in parts.json": "`clear_from` 29, 29"
+      },
+      "recomputed": {
+        "laid_size": [
+          99,
+          36
+        ],
+        "positions": [
+          "x 22",
+          "x 56",
+          "x 35 to x 44"
+        ],
+        "repeat_count": [],
+        "axis_rail_length": {
+          "x": 34
+        },
+        "native_caps": [
+          44,
+          86
+        ],
+        "laid_caps_px": [
+          22,
+          43
+        ],
+        "scale": 0.5,
+        "way": null,
+        "native_length": 522,
+        "native_needed": 68.0,
+        "fade_laid": [
+          35,
+          44
+        ]
+      },
+      "record_positions": [
+        [
+          "x 22",
+          "cap seam, cap to run, hard, left",
+          "21 and 22",
+          ""
+        ],
+        [
+          "x 35 to x 44",
+          "cross-fade (join): the run's two ends faded into each other",
+          "none: an interval of columns, [35, 44)",
+          ""
+        ],
+        [
+          "x 56",
+          "cap seam, cap to run, hard, right",
+          "55 and 56",
+          ""
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 99 by 36 px; the picture scaled by 0.5000 (its height to the height of the draw); caps x 0 to 22 and x 56 to 99; seams at x 22 and x 56; the middle (34 px, 68.0 px of the run's 522) is the run's two ends, cross-faded from x 35 to x 44; no repeat"
+    },
+    {
+      "kind": "plate with a unit",
+      "case": {
+        "row key": "K17/bar.boss.dread.band/bar.boss.dread/upright_phone/100",
+        "bound": "greatest width",
+        "case: drawn W pt": "199",
+        "case: drawn H pt": "36",
+        "case: raster W px": "597",
+        "case: raster H px": "108",
+        "device scale, px per pt": "3",
+        "case: origin x px": "534",
+        "case: origin y px": "526.5",
+        "case: origin x pt": "178",
+        "case: origin y pt": "175.5",
+        "case: module": "boss_bar",
+        "case: moment": "bar_dread",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t100/boss_bar/bar_dread_upright_phone.json",
+        "case: element": "boss health bar",
+        "case: lay key (its seams stand in k_seams.tsv)": "bar.boss.dread/597x108",
+        "case: cut": "",
+        "case: picture": "out/boss_bar/bar_dread_upright_phone.webp",
+        "case: picture sha256": "56d46577392b68e58f889d40a09f89f26af5c61afcc10ccdb748d4ecd7227fa9",
+        "shape": "upright phone",
+        "Text size": "100%"
+      },
+      "input": {
+        "slice or caps, picture px": "caps 169 and 170 px",
+        "kit picture size px": "1875 by 152",
+        "slice_pt": "",
+        "other keys in parts.json": "`clear_from` 169, 170; `stud` 115, 140; `unit` 256"
+      },
+      "recomputed": {
+        "laid_size": [
+          597,
+          108
+        ],
+        "positions": [
+          "x 120",
+          "x 476",
+          "x 120.00 to x 131.37",
+          "x 291.96 to x 303.33",
+          "x 464.63 to x 476.00"
+        ],
+        "repeat_count": [],
+        "axis_rail_length": {
+          "x": 356
+        },
+        "native_caps": [
+          169,
+          170
+        ],
+        "laid_caps_px": [
+          120,
+          121
+        ],
+        "scale": 0.7105263157894737,
+        "way": null,
+        "native_length": 1536,
+        "native_needed": 501.03703703703707,
+        "unit_native_px": 256,
+        "stud_centres": [
+          208.82235528942115,
+          387.1776447105788
+        ],
+        "fade_length_native": 16,
+        "unit_native_draw": 501
+      },
+      "record_positions": [
+        [
+          "x 120",
+          "cap seam, cap to run, hard, left",
+          "119 and 120",
+          ""
+        ],
+        [
+          "x 120.00 to x 131.37",
+          "fade (join of two pieces of rail), laid by `unit_run()` at the picture's own px, then the middle scaled as one piece",
+          "none: an interval of columns, [120, 132)",
+          "2 whole studs on each rail, the middle of each at x 208.8, 387.2; the studs lie inside the reference intervals"
+        ],
+        [
+          "x 291.96 to x 303.33",
+          "fade (join of two pieces of rail), laid by `unit_run()` at the picture's own px, then the middle scaled as one piece",
+          "none: an interval of columns, [291, 304)",
+          "2 whole studs on each rail, the middle of each at x 208.8, 387.2; the studs lie inside the reference intervals"
+        ],
+        [
+          "x 464.63 to x 476.00",
+          "fade (join of two pieces of rail), laid by `unit_run()` at the picture's own px, then the middle scaled as one piece",
+          "none: an interval of columns, [464, 476)",
+          "2 whole studs on each rail, the middle of each at x 208.8, 387.2; the studs lie inside the reference intervals"
+        ],
+        [
+          "x 476",
+          "cap seam, cap to run, hard, right",
+          "475 and 476",
+          ""
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 597 by 108 px; the picture scaled by 0.7105 (its height to the height of the draw); caps x 0 to 120 and x 476 to 597; seams at x 120 and x 476; the middle (356 px, 501 px of the picture) is laid by `unit_run()` (`unit` 256 px): 2 whole studs on each rail, the middle of each at x 208.8, 387.2; the pieces of rail are joined by fades of 16 px of the picture, from x 120.0 to x 131.4; x 292.0 to x 303.3; x 464.6 to x 476.0; nothing mirrored, no fold; the middle is laid at the picture's own px and then scaled as one piece by 0.7106"
+    },
+    {
+      "kind": "frame",
+      "case": {
+        "row key": "K07/card.frame.dark.frame/card.frame.dark/upright_phone/125",
+        "bound": "greatest width",
+        "case: drawn W pt": "361",
+        "case: drawn H pt": "158",
+        "case: raster W px": "1083",
+        "case: raster H px": "474",
+        "device scale, px per pt": "3",
+        "case: origin x px": "48",
+        "case: origin y px": "1191",
+        "case: origin x pt": "16",
+        "case: origin y pt": "397",
+        "case: module": "chest",
+        "case: moment": "chest_overflow",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t125/chest/chest_overflow_upright_phone.json",
+        "case: element": "Gilded Spurs card",
+        "case: lay key (its seams stand in k_seams.tsv)": "card.frame.dark/1083x474/k3",
+        "case: cut": "",
+        "case: picture": "out/chest/chest_overflow_upright_phone_t125.webp",
+        "case: picture sha256": "af148a2e112fa2ef57f375aa058b435c5c5c303c63ef484e0f05a939be949dfd",
+        "shape": "upright phone",
+        "Text size": "125%"
+      },
+      "input": {
+        "slice or caps, picture px": "slice left 30, top 30, right 31, bottom 30 px",
+        "kit picture size px": "1160 by 447",
+        "slice_pt": "5.04",
+        "other keys in parts.json": "`floor` floor.iron; `floor_inset_pt` 2.5; `inner_shadow_pt` 4.5"
+      },
+      "recomputed": {
+        "laid_size": [
+          1083,
+          474
+        ],
+        "positions": [
+          "x 15",
+          "x 1067",
+          "x 541.00",
+          "y 15",
+          "y 459",
+          "y 139.48",
+          "y 334.52"
+        ],
+        "repeat_count": [
+          [
+            "x",
+            2
+          ],
+          [
+            "y",
+            3
+          ]
+        ],
+        "axis_rail_length": {
+          "x": 1052,
+          "y": 444
+        },
+        "native_insets_LTRB": [
+          30,
+          30,
+          31,
+          30
+        ],
+        "laid_insets_LTRB": [
+          15,
+          15,
+          16,
+          15
+        ],
+        "scale": 0.504
+      },
+      "record_positions": [
+        [
+          "x 15",
+          "corner seam, corner to edge, hard, left",
+          "14 and 15",
+          ""
+        ],
+        [
+          "x 1067",
+          "corner seam, corner to edge, hard, right",
+          "1066 and 1067",
+          ""
+        ],
+        [
+          "x 541.00",
+          "fold (mirror) in the top and bottom edges: the run mirrored and repeated, inside one resample",
+          "540 and 541, the pair nearest to x 541.00 (0.00 px from it)",
+          ""
+        ],
+        [
+          "y 15",
+          "corner seam, corner to edge, hard, top",
+          "14 and 15",
+          ""
+        ],
+        [
+          "y 459",
+          "corner seam, corner to edge, hard, bottom",
+          "458 and 459",
+          ""
+        ],
+        [
+          "y 139.48",
+          "fold (mirror) in the left and right edges: the run mirrored and repeated, inside one resample",
+          "138 and 139, the pair nearest to y 139.48 (0.48 px from it)",
+          ""
+        ],
+        [
+          "y 334.52",
+          "fold (mirror) in the left and right edges: the run mirrored and repeated, inside one resample",
+          "334 and 335, the pair nearest to y 334.52 (0.48 px from it)",
+          "the middle of the picture is not drawn"
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 1083 by 474 px; the picture scaled by 0.5040; band 5 pt (15 px); corners: left 15, right 16, top 15, bottom 15 px; seams at x 15 and x 1067, y 15 and y 459; the top and bottom edges (1052 px) need 2087.3 px of a run of 1099 px: the run is mirrored and repeated, 2 lengths, folds at x 541.0; the left and right edges (444 px) need 881.0 px of a run of 387 px: the run is mirrored and repeated, 3 lengths, folds at y 139.5, 334.5; the middle of the picture is not drawn"
+    },
+    {
+      "kind": "Way 1",
+      "case": {
+        "row key": "K03/section.strip.iron/section.strip.iron/upright_phone/125",
+        "bound": "greatest width",
+        "case: drawn W pt": "361",
+        "case: drawn H pt": "32",
+        "case: raster W px": "1083",
+        "case: raster H px": "96",
+        "device scale, px per pt": "3",
+        "case: origin x px": "48",
+        "case: origin y px": "1392",
+        "case: origin x pt": "16",
+        "case: origin y pt": "464",
+        "case: module": "chest",
+        "case: moment": "chest_overflow",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t125/chest/chest_overflow_upright_phone.json",
+        "case: element": "Gilded Spurs ribbon",
+        "case: lay key (its seams stand in k_seams.tsv)": "section.strip.iron/1083x96",
+        "case: cut": "",
+        "case: picture": "out/chest/chest_overflow_upright_phone_t125.webp",
+        "case: picture sha256": "af148a2e112fa2ef57f375aa058b435c5c5c303c63ef484e0f05a939be949dfd",
+        "shape": "upright phone",
+        "Text size": "125%"
+      },
+      "input": {
+        "slice or caps, picture px": "caps 165 and 165 px",
+        "kit picture size px": "2078 by 214",
+        "slice_pt": "",
+        "other keys in parts.json": "`clear_from` 108, 107; `way` 1"
+      },
+      "recomputed": {
+        "laid_size": [
+          1083,
+          96
+        ],
+        "positions": [
+          "x 74",
+          "x 1009",
+          "x 541.5 (the middle of column 541)"
+        ],
+        "repeat_count": [
+          [
+            "x",
+            2
+          ]
+        ],
+        "axis_rail_length": {
+          "x": 935
+        },
+        "native_caps": [
+          165,
+          165
+        ],
+        "laid_caps_px": [
+          74,
+          74
+        ],
+        "scale": 0.4485981308411215,
+        "way": 1,
+        "native_length": 1748,
+        "native_needed": 2084.2708333333335,
+        "hard_way_1_centre": 541.5
+      },
+      "record_positions": [
+        [
+          "x 74",
+          "cap seam, cap to run, hard, left",
+          "73 and 74",
+          ""
+        ],
+        [
+          "x 541.5 (the middle of column 541)",
+          "fold (mirror), `way` 1: the run and its mirror image, hard",
+          "none: column 541 is the fold itself; columns 540 and 542 mirror each other",
+          ""
+        ],
+        [
+          "x 1009",
+          "cap seam, cap to run, hard, right",
+          "1008 and 1009",
+          ""
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 1083 by 96 px; the picture scaled by 0.4486 (its height to the height of the draw); caps x 0 to 74 and x 1009 to 1083; seams at x 74 and x 1009; the middle (935 px) is the run and its mirror image (`way` 1), folded at x 542"
+    },
+    {
+      "kind": "Way 3",
+      "case": {
+        "row key": "K17/bar.escape.track.track/bar.escape.track/upright_phone/100",
+        "bound": "greatest width",
+        "case: drawn W pt": "175",
+        "case: drawn H pt": "24",
+        "case: raster W px": "525",
+        "case: raster H px": "72",
+        "device scale, px per pt": "3",
+        "case: origin x px": "606",
+        "case: origin y px": "528",
+        "case: origin x pt": "202",
+        "case: origin y pt": "176",
+        "case: module": "boss_bar",
+        "case: moment": "bar_runner_escaping",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t100/boss_bar/bar_runner_escaping_upright_phone.json",
+        "case: element": "gate clock strip (run out)",
+        "case: lay key (its seams stand in k_seams.tsv)": "bar.escape.track/525x72",
+        "case: cut": "",
+        "case: picture": "out/boss_bar/bar_runner_escaping_upright_phone.webp",
+        "case: picture sha256": "317c8c63daab863411fd1333cc952d22b555b816b95ddf364f7780988eb597a8",
+        "shape": "upright phone",
+        "Text size": "100%"
+      },
+      "input": {
+        "slice or caps, picture px": "caps 60 and 60 px",
+        "kit picture size px": "698 by 44",
+        "slice_pt": "",
+        "other keys in parts.json": "`clear_from` 16, 16; `grain_from` fill.goldleaf; `way` 3"
+      },
+      "recomputed": {
+        "laid_size": [
+          525,
+          72
+        ],
+        "positions": [
+          "x 98",
+          "x 427",
+          "x 98 to x 427"
+        ],
+        "repeat_count": [],
+        "axis_rail_length": {
+          "x": 329
+        },
+        "native_caps": [
+          60,
+          60
+        ],
+        "laid_caps_px": [
+          98,
+          98
+        ],
+        "scale": 1.6363636363636365,
+        "way": 3,
+        "native_length": 578,
+        "native_needed": 201.05555555555554
+      },
+      "record_positions": [
+        [
+          "x 98",
+          "laid join, cap to generated run, hard (no fade), left",
+          "97 and 98",
+          ""
+        ],
+        [
+          "x 98 to x 427",
+          "none laid: a generated run (`way` 3), each row one colour, the grain of `fill.goldleaf` multiplied in",
+          "none",
+          "how the run is generated is not emitted yet"
+        ],
+        [
+          "x 427",
+          "laid join, cap to generated run, hard (no fade), right",
+          "426 and 427",
+          ""
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 525 by 72 px; the picture scaled by 1.6364 (its height to the height of the draw); caps x 0 to 98 and x 427 to 525; seams at x 98 and x 427; the middle (329 px) is a generated run (`way` 3): each row the median colour of that row of the painted run, with the grain of `fill.goldleaf` multiplied in at 0.35; inside it: none laid (no join, no fold, no repeat); its two meetings with the caps, at x 98 and x 427, are laid joins, hard, with no fade"
+    },
+    {
+      "kind": "plain two-end cross-fade proof",
+      "case": {
+        "row key": "K03/section.strip.gold/section.strip.gold/sideways_phone/100",
+        "bound": "greatest width",
+        "case: drawn W pt": "201",
+        "case: drawn H pt": "36",
+        "case: raster W px": "603",
+        "case: raster H px": "108",
+        "device scale, px per pt": "3",
+        "case: origin x px": "459",
+        "case: origin y px": "369",
+        "case: origin x pt": "153",
+        "case: origin y pt": "123",
+        "case: module": "victory",
+        "case: moment": "victory_first_clear",
+        "case: layout file": "research/round7/lead/farm/r2/layouts/t100/victory/victory_first_clear_sideways_phone.json",
+        "case: element": "strip GOLD",
+        "case: lay key (its seams stand in k_seams.tsv)": "section.strip.gold/603x108",
+        "case: cut": "",
+        "case: picture": "out/victory/victory_first_clear_sideways_phone.webp",
+        "case: picture sha256": "c87672eb8b3a3561f8b006b3a09a896122c51dc82830ba266650d0d3d4a598cf",
+        "shape": "sideways phone",
+        "Text size": "100%"
+      },
+      "input": {
+        "slice or caps, picture px": "caps 108 and 108 px",
+        "kit picture size px": "864 by 108",
+        "slice_pt": "",
+        "other keys in parts.json": "`clear_from` 88, 102; `way` 1"
+      },
+      "recomputed": {
+        "laid_size": [
+          603,
+          108
+        ],
+        "positions": [
+          "x 108",
+          "x 495",
+          "x 288 to x 315"
+        ],
+        "repeat_count": [],
+        "axis_rail_length": {
+          "x": 387
+        },
+        "native_caps": [
+          108,
+          108
+        ],
+        "laid_caps_px": [
+          108,
+          108
+        ],
+        "scale": 1.0,
+        "way": 1,
+        "native_length": 648,
+        "native_needed": 387.0,
+        "fade_laid": [
+          288,
+          315
+        ]
+      },
+      "record_positions": [
+        [
+          "x 108",
+          "cap seam, cap to run, hard, left",
+          "107 and 108",
+          ""
+        ],
+        [
+          "x 288 to x 315",
+          "cross-fade (join): the run's two ends faded into each other",
+          "none: an interval of columns, [288, 315)",
+          ""
+        ],
+        [
+          "x 495",
+          "cap seam, cap to run, hard, right",
+          "494 and 495",
+          ""
+        ]
+      ],
+      "positions_match": true,
+      "repeat_note": "raster 603 by 108 px; the picture scaled by 1.0000 (its height to the height of the draw); caps x 0 to 108 and x 495 to 603; seams at x 108 and x 495; the middle (387 px, 387.0 px of the run's 648) is the run's two ends, cross-faded from x 288 to x 315; no repeat"
+    }
+  ],
+  "lossy_proofs": {
+    "control": {
+      "existing CIE76 step/negative recomputed": true,
+      "smooth ramp max adjoining change": 1.0,
+      "positive planted crossing recovered": 34,
+      "planted mirror recovered": 36.0,
+      "smooth no mirror": true,
+      "CIE76 planted join": 14.935384466885322,
+      "CIE76 smooth control": 1.648023291159362
+    },
+    "fold": {
+      "file": "cuts/proof_fold__card.frame.dark.frame__chest_overflow_upright_phone_t125.webp",
+      "sha256": "d60743bb86c943dc8d37f0f5d1af08079dc29cf423763f7710c064c3fafdf316",
+      "shape_px": [
+        1179,
+        2556
+      ],
+      "size_px": [
+        72,
+        39
+      ],
+      "crop_on_composed_px": [
+        553,
+        1638,
+        625,
+        1677
+      ],
+      "row_key": "K07/card.frame.dark.frame/card.frame.dark/upright_phone/125",
+      "layout_origin_within_cut": [
+        -505,
+        -447
+      ],
+      "source_picture": {
+        "picture (from the top of dk_compose)": "out/chest/chest_overflow_upright_phone_t125.webp",
+        "kept here as": "rasters/chest/chest_overflow_upright_phone_t125.webp",
+        "bytes": "411932",
+        "sha256": "af148a2e112fa2ef57f375aa058b435c5c5c303c63ef484e0f05a939be949dfd",
+        "md5": "d3cbb08be098d8d206919d264e64babd",
+        "file time": "8:28 PM MT, Dec 1",
+        "what it proves": "proof of a fold (`cuts/proof_fold__card.frame.dark.frame__chest_overflow_upright_phone_t125.webp`)"
+      },
+      "cut_hash_scope": "This proof cut is not itself referenced or hashed in k_measure.tsv. Its digest is verified against the hand-over index.",
+      "expected_x": 36.0,
+      "all_six_row_subbands": [
+        {
+          "row_band_half_open": [
+            12,
+            18
+          ],
+          "best_x": 46.0,
+          "best": 2.155215277777778,
+          "at_prediction": 2.9124722222222235,
+          "scan_median": 2.7261944444444453,
+          "ratio": 0.7905581651263971
+        },
+        {
+          "row_band_half_open": [
+            13,
+            19
+          ],
+          "best_x": 46.0,
+          "best": 2.222104166666667,
+          "at_prediction": 2.9443819444444452,
+          "scan_median": 2.7095972222222233,
+          "ratio": 0.8200865237248256
+        },
+        {
+          "row_band_half_open": [
+            14,
+            20
+          ],
+          "best_x": 46.0,
+          "best": 2.1835763888888895,
+          "at_prediction": 2.8447569444444447,
+          "scan_median": 2.593430555555556,
+          "ratio": 0.8419644721973791
+        },
+        {
+          "row_band_half_open": [
+            15,
+            21
+          ],
+          "best_x": 46.0,
+          "best": 2.2496944444444447,
+          "at_prediction": 2.727409722222222,
+          "scan_median": 2.570166666666667,
+          "ratio": 0.8753107234723212
+        },
+        {
+          "row_band_half_open": [
+            16,
+            22
+          ],
+          "best_x": 36.0,
+          "best": 2.6520347222222216,
+          "at_prediction": 2.6520347222222216,
+          "scan_median": 4.296,
+          "ratio": 0.6173265182081521
+        },
+        {
+          "row_band_half_open": [
+            17,
+            23
+          ],
+          "best_x": 36.0,
+          "best": 2.4544930555555555,
+          "at_prediction": 2.4544930555555555,
+          "scan_median": 7.059423611111111,
+          "ratio": 0.3476902918380376
+        },
+        {
+          "row_band_half_open": [
+            18,
+            24
+          ],
+          "best_x": 36.0,
+          "best": 2.3491666666666666,
+          "at_prediction": 2.3491666666666666,
+          "scan_median": 9.361069444444444,
+          "ratio": 0.2509506718872636
+        },
+        {
+          "row_band_half_open": [
+            19,
+            25
+          ],
+          "best_x": 36.0,
+          "best": 2.1139374999999996,
+          "at_prediction": 2.1139374999999996,
+          "scan_median": 9.950729166666665,
+          "ratio": 0.21244046185895085
+        },
+        {
+          "row_band_half_open": [
+            20,
+            26
+          ],
+          "best_x": 36.0,
+          "best": 1.9977569444444443,
+          "at_prediction": 1.9977569444444443,
+          "scan_median": 10.304777777777778,
+          "ratio": 0.19386705735203733
+        },
+        {
+          "row_band_half_open": [
+            21,
+            27
+          ],
+          "best_x": 36.0,
+          "best": 1.774611111111111,
+          "at_prediction": 1.774611111111111,
+          "scan_median": 10.271055555555554,
+          "ratio": 0.17277787093179864
+        }
+      ],
+      "best_local_match": {
+        "row_band_half_open": [
+          21,
+          27
+        ],
+        "best_x": 36.0,
+        "best": 1.774611111111111,
+        "at_prediction": 1.774611111111111,
+        "scan_median": 10.271055555555554,
+        "ratio": 0.17277787093179864
+      },
+      "number_localizing_within_half_px": 5,
+      "held_asset_used": false,
+      "scope": "Cut-only mirror locator. It does not bind source alpha, verify source identity, or judge a fold."
+    },
+    "join": {
+      "file": "cuts/proof_join__section.strip.gold__victory_first_clear_sideways_phone.webp",
+      "sha256": "e4e9a72de7406cdb1b6ef19ed7263a4622bedd5a8e94cbb17c096b01fe6ca6bc",
+      "shape_px": [
+        2556,
+        1179
+      ],
+      "size_px": [
+        107,
+        132
+      ],
+      "crop_on_composed_px": [
+        707,
+        357,
+        814,
+        489
+      ],
+      "row_key": "K03/section.strip.gold/section.strip.gold/sideways_phone/100",
+      "layout_origin_within_cut": [
+        -248,
+        12
+      ],
+      "source_picture": {
+        "picture (from the top of dk_compose)": "out/victory/victory_first_clear_sideways_phone.webp",
+        "kept here as": "rasters/victory/victory_first_clear_sideways_phone.webp",
+        "bytes": "555522",
+        "sha256": "c87672eb8b3a3561f8b006b3a09a896122c51dc82830ba266650d0d3d4a598cf",
+        "md5": "1cf481333e7a50803ec457025c4ddefa",
+        "file time": "8:22 PM MT, Dec 1",
+        "what it proves": "proof of a join (`cuts/proof_join__section.strip.gold__victory_first_clear_sideways_phone.webp`)"
+      },
+      "cut_hash_scope": "This proof cut is not itself referenced or hashed in k_measure.tsv. Its digest is verified against the hand-over index.",
+      "matched_source": true,
+      "source_file": "/dev/shm/kba-matte/REDRAW-55/held_exact/section.strip.gold",
+      "kit_sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+      "fade_cut_x_halfopen": [
+        40,
+        67
+      ],
+      "template_errors": {
+        "left flank": {
+          "mean of column medians": [
+            10.272699999999997,
+            12.532199999999992
+          ],
+          "median of column medians": [
+            1.4139999999999873,
+            6.274999999999977
+          ]
+        },
+        "right flank": {
+          "mean of column medians": [
+            6.956575000000001,
+            1.6498999999999988
+          ],
+          "median of column medians": [
+            5.663000000000011,
+            1.1739999999999924
+          ]
+        },
+        "fade": {
+          "mean of column medians": [
+            23.895814814814806,
+            19.69237037037037
+          ],
+          "median of column medians": [
+            6.4199999999999875,
+            3.969000000000001
+          ]
+        }
+      },
+      "fade_shift_search": [
+        [
+          -10,
+          1.5625,
+          3.038000000000011
+        ],
+        [
+          -9,
+          1.5415925925925862,
+          2.935833333333335
+        ],
+        [
+          -8,
+          1.4989999999999668,
+          2.7928333333333057
+        ],
+        [
+          -7,
+          1.4840000000000089,
+          2.5330000000000155
+        ],
+        [
+          -6,
+          1.5245555555555654,
+          2.384999999999991
+        ],
+        [
+          -5,
+          1.4840000000000089,
+          2.283388888888908
+        ],
+        [
+          -4,
+          1.4840000000000089,
+          2.2450000000000045
+        ],
+        [
+          -3,
+          1.4840000000000089,
+          2.1244999999999834
+        ],
+        [
+          -2,
+          1.4730000000000132,
+          1.87211111111111
+        ],
+        [
+          -1,
+          1.461999999999989,
+          1.7779999999999916
+        ],
+        [
+          0,
+          1.4559999999999889,
+          1.799907407407403
+        ],
+        [
+          1,
+          1.4559999999999889,
+          1.7995370370370267
+        ],
+        [
+          2,
+          1.4730000000000132,
+          1.7934999999999945
+        ],
+        [
+          3,
+          1.4840000000000089,
+          1.8888148148148503
+        ],
+        [
+          4,
+          1.4840000000000089,
+          2.096851851851852
+        ],
+        [
+          5,
+          1.4840000000000089,
+          2.3018888888888966
+        ],
+        [
+          6,
+          1.4840000000000089,
+          2.569666666666677
+        ],
+        [
+          7,
+          1.4840000000000089,
+          2.836666666666673
+        ],
+        [
+          8,
+          1.4840000000000089,
+          3.1427037037037167
+        ],
+        [
+          9,
+          1.4840000000000089,
+          3.4157962962962927
+        ],
+        [
+          10,
+          1.4840000000000089,
+          3.6602222222221883
+        ]
+      ],
+      "best_fade_shift_by_local_median": -1,
+      "opposite_flanks_favour_expected_end": true,
+      "scope": "This cut omits most full-run flanks and contains overlaid ink near the fade. A favourable template swap localizes a transition, not necessarily both fade boundaries."
+    },
+    "cap": {
+      "file": "cuts/proof_cap__badge.gold__one_done_computer.webp",
+      "sha256": "d6101b07adb379090c25ec764a3ea8bdb9da912053d3b18fa66b697ea8048784",
+      "shape_px": [
+        1920,
+        1080
+      ],
+      "size_px": [
+        58,
+        60
+      ],
+      "crop_on_composed_px": [
+        1496,
+        331,
+        1554,
+        391
+      ],
+      "row_key": "K30/badge.gold/badge.gold/computer/100",
+      "layout_origin_within_cut": [
+        12,
+        12
+      ],
+      "source_picture": {
+        "picture (from the top of dk_compose)": "out/codex_achievements/one_done_computer.webp",
+        "kept here as": "rasters/codex_achievements/one_done_computer.webp",
+        "bytes": "400550",
+        "sha256": "3a35210156fa3dc6fd7303c3a76b6665541906df9fc7dd1fe9956abc0df75588",
+        "md5": "946188e8bdaf392bdefeaf71063d0ede",
+        "file time": "8:22 PM MT, Dec 1",
+        "what it proves": "K30 badge.gold: least width, least height (`cuts/K30_badge.gold_least_w+least_h__one_done_computer.webp`); proof of a cap (`cuts/proof_cap__badge.gold__one_done_computer.webp`)"
+      },
+      "cut_hash_scope": "This proof cut is not itself referenced or hashed in k_measure.tsv. Its digest is verified against the hand-over index.",
+      "matched_source": true,
+      "source_file": "/dev/shm/kba-matte/REDRAW-55/held_exact/badge.gold",
+      "kit_sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+      "expected_cap_box_x": [
+        12,
+        34
+      ],
+      "best_shift": 0,
+      "seam_cut_x": 34,
+      "average_column_median_luma_by_shift": [
+        [
+          -4,
+          39.77793181818183
+        ],
+        [
+          -3,
+          33.154863636363636
+        ],
+        [
+          -2,
+          29.2350909090909
+        ],
+        [
+          -1,
+          18.401681818181817
+        ],
+        [
+          0,
+          1.7552499999999966
+        ],
+        [
+          1,
+          14.96906818181818
+        ],
+        [
+          2,
+          20.676727272727273
+        ],
+        [
+          3,
+          16.295568181818183
+        ],
+        [
+          4,
+          21.666545454545457
+        ]
+      ],
+      "near_match": true
+    }
+  },
+  "supplemental_badge_gold": {
+    "new_root_copy": "/home/user/.perplexity/attachments/a1a34fd236d94c6c90cbf733bc06df45/badge.gold.png",
+    "size": [
+      652,
+      72
+    ],
+    "bytes": 45359,
+    "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+    "md5": "9e434c7e15b47f1bd4c7bbfcdcf8c5d8",
+    "counted_as_preheld": false,
+    "matches_separately_held_copy": true
+  },
+  "policy": {
+    "scope": "Root only. Revision 5 stands. This is a read-only record audit, not a check score or a bin move.",
+    "exposure": "I have seen the handed encoded cuts and inspected their pixels in code, including the three proof sites, and seen the held native cuts and earlier bounded layouts. I am not eligible at these sites as a blind reader."
+  }
+}

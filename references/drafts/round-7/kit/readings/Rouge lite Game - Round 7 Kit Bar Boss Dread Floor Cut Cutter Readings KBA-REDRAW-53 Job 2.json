@@ -1,0 +1,545 @@
+{
+  "scope": "ROOT ONLY. MEASURED cut and scratch. Dread frame unchanged; not a composer lay, not bin placement, no appearance approval.",
+  "landed_track": {
+    "name": "bar.boss.track.track.png",
+    "bytes": 130564,
+    "sha256": "0f9a2f9eaede7982c3e2a2f59570e644fa69781b83c994a42e04533dbba0d014"
+  },
+  "landed_dread_frame": {
+    "name": "bar.boss.dread.png",
+    "bytes": 86315,
+    "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681"
+  },
+  "delivered_exact_donor": {
+    "name": "Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png",
+    "bytes": 36113,
+    "sha256": "f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895"
+  },
+  "delivered_scratch": {
+    "name": "Rouge lite Game - Round 7 Kit Bar Boss Dread Take 3 Over The Track Floor Scratch Lay - 1875x304.png",
+    "bytes": 240713,
+    "sha256": "fa4b1bacc7e91de7d0106ffcf03a3b70592d7c680376bc074aaed30612f16628"
+  },
+  "donor_isolation": {
+    "scope": "MEASURED maximum for this donor isolation test only. Threshold method is a PROPOSAL, not a cut rule or an inferred source-layer boundary.",
+    "basis": "CIE76 to the median Lab of the handover reference. Require opaque alpha, individual pixels within 1.10 times the largest CIE76 distance in the reference, and 5 px high by 11 px wide centred mean Lab within 1.20 times the largest such neighbourhood wholly in the reference. The small headroom allows native grain; the neighbourhood rejects coherent rail, cap, and shade colour. No filtering is applied to output pixels.",
+    "reference_box_half_open": [
+      700,
+      30,
+      1400,
+      64
+    ],
+    "reference_stats": {
+      "median_RGB": [
+        35.0,
+        32.0,
+        23.0
+      ],
+      "standard_deviation_RGB": [
+        0.7981041273412068,
+        0.7058748048816703,
+        0.641542808382724
+      ],
+      "min_RGB": [
+        33,
+        29,
+        21
+      ],
+      "max_RGB": [
+        38,
+        34,
+        26
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255
+    },
+    "reference_median_Lab": [
+      12.14599609375,
+      0.25,
+      6.109375
+    ],
+    "individual_limit_dE": 2.1380406439107706,
+    "neighbourhood_limit_dE": 1.194616358304731,
+    "chosen_box_half_open": [
+      73,
+      26,
+      1982,
+      64
+    ],
+    "chosen_area_px": 72542,
+    "total_eligible_px": 91386,
+    "inside": {
+      "pixels": 72542,
+      "not_eligible_px": 0,
+      "pooled_median_dE": 0.33863515402584854,
+      "pooled_max_dE": 1.186885266109318,
+      "pixel_max_dE": 1.943673312646155
+    },
+    "each_one_px_expansion_outside": {
+      "left": {
+        "pixels": 38,
+        "not_eligible_px": 2,
+        "pooled_median_dE": 0.34738074596095403,
+        "pooled_max_dE": 1.2063154074945364,
+        "pixel_max_dE": 1.8112702143865995
+      },
+      "top": {
+        "pixels": 1909,
+        "not_eligible_px": 14,
+        "pooled_median_dE": 0.7809377193078175,
+        "pooled_max_dE": 1.2705813446828302,
+        "pixel_max_dE": 2.0049722375636225
+      },
+      "right": {
+        "pixels": 38,
+        "not_eligible_px": 1,
+        "pooled_median_dE": 0.6781507524788167,
+        "pooled_max_dE": 1.1960694511379242,
+        "pixel_max_dE": 1.8009467555716248
+      },
+      "bottom": {
+        "pixels": 1909,
+        "not_eligible_px": 13,
+        "pooled_median_dE": 0.5755706056504485,
+        "pooled_max_dE": 1.290095647184903,
+        "pixel_max_dE": 1.8112702143865995
+      }
+    },
+    "sensitivity": {
+      "1.0": {
+        "area_px": 53312,
+        "box_half_open": [
+          74,
+          27,
+          1978,
+          55
+        ]
+      },
+      "1.1": {
+        "area_px": 66605,
+        "box_half_open": [
+          77,
+          27,
+          1980,
+          62
+        ]
+      },
+      "1.3": {
+        "area_px": 76560,
+        "box_half_open": [
+          73,
+          25,
+          1987,
+          65
+        ]
+      }
+    },
+    "exact_semantic_boundary": "UNKNOWN: only flattened painted pixels exist. The donor avoids the identifiable rim/cap colour and their coherent shading by the stated screen; no claim that a shade-layer edge is separately recoverable."
+  },
+  "strip_stats": {
+    "median_RGB": [
+      35.0,
+      31.0,
+      23.0
+    ],
+    "standard_deviation_RGB": [
+      0.8628379214375361,
+      0.7817536383045921,
+      0.7200945417060789
+    ],
+    "min_RGB": [
+      32,
+      28,
+      20
+    ],
+    "max_RGB": [
+      39,
+      34,
+      26
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255
+  },
+  "pixel_exact_RGBA_source_crop": true,
+  "native_drift": {
+    "basis": "Held plain-run Check 10 read: Gaussian sigma 6 px in output pixel units, reflected endpoints; slow extent in CIE76 along the principal colour axis; same-line p95 Lab residual grain; end-to-end is a separate read. Numbers are screens only.",
+    "along_x": {
+      "run_span_half_open": [
+        0,
+        1909
+      ],
+      "depth_span_half_open": [
+        0,
+        38
+      ],
+      "axis": "x",
+      "rows_requested": 38,
+      "fully_opaque_rows": 38,
+      "rows_strictly_over_1": 38,
+      "max_D_row": {
+        "depth": 13,
+        "opaque_columns": 1909,
+        "D_slow_dE": 1.8370441191759352,
+        "G95_residual_dE": 0.9036266401086298,
+        "end_to_end_dE": 0.4688683091452119,
+        "ratio": 2.0329680839811166,
+        "positive_D_over_zero_G": false,
+        "strictly_over_1": true
+      },
+      "median_D_slow_dE": 1.2952347954400723,
+      "median_G95_residual_dE": 0.8517827256758845,
+      "median_end_to_end_dE": 0.5662817446161282,
+      "end_to_end_over_own_grain": 8,
+      "max_end_to_end_row": {
+        "depth": 23,
+        "opaque_columns": 1909,
+        "D_slow_dE": 1.6702214323069535,
+        "G95_residual_dE": 0.9187474547267427,
+        "end_to_end_dE": 1.0602811009756277,
+        "ratio": 1.8179331259249225,
+        "positive_D_over_zero_G": false,
+        "strictly_over_1": true
+      },
+      "local_trace_sha256": "2d4579a8e02a7a13a9321e71e8eb25139c933ae3ce1b4cb3b0ecf624cb115d5b"
+    },
+    "across_y": {
+      "run_span_half_open": [
+        0,
+        38
+      ],
+      "depth_span_half_open": [
+        0,
+        1909
+      ],
+      "axis": "y",
+      "rows_requested": 1909,
+      "fully_opaque_rows": 1909,
+      "rows_strictly_over_1": 422,
+      "max_D_row": {
+        "depth": 1591,
+        "opaque_columns": 38,
+        "D_slow_dE": 1.4218025129742833,
+        "G95_residual_dE": 1.1069362494464838,
+        "end_to_end_dE": 1.4218025129742833,
+        "ratio": 1.2844484166863686,
+        "positive_D_over_zero_G": false,
+        "strictly_over_1": true
+      },
+      "median_D_slow_dE": 0.6685162725050613,
+      "median_G95_residual_dE": 0.8804663968206244,
+      "median_end_to_end_dE": 0.6581987039059608,
+      "end_to_end_over_own_grain": 402,
+      "max_end_to_end_row": {
+        "depth": 1591,
+        "opaque_columns": 38,
+        "D_slow_dE": 1.4218025129742833,
+        "G95_residual_dE": 1.1069362494464838,
+        "end_to_end_dE": 1.4218025129742833,
+        "ratio": 1.2844484166863686,
+        "positive_D_over_zero_G": false,
+        "strictly_over_1": true
+      },
+      "local_trace_sha256": "8160828339a85d20f7c118829a28df83d45e6ec83d69d21608a9327ad0f34653"
+    }
+  },
+  "tile_without_blend": {
+    "left_right": {
+      "axis": "x",
+      "requested_depth_half_open": [
+        0,
+        38
+      ],
+      "run_spans_half_open": [
+        [
+          0,
+          1909
+        ]
+      ],
+      "join_pixel_pair": [
+        1908,
+        1909
+      ],
+      "excluded_boundaries": [
+        1909
+      ],
+      "min_alpha": 250,
+      "rows_supported": 38,
+      "rows_requested": 38,
+      "run_pairs_per_supported_row": 1908,
+      "run_pairs_total": 72504,
+      "run_pair_p95_dE": 0.9316897589244854,
+      "join_dE": 0.8162300294179445,
+      "join_summary_dE": {
+        "median": 0.8162300294179445,
+        "p95": 1.4338074644842203,
+        "max": 1.4767285611863346
+      },
+      "screen_word": "look owed",
+      "seam_kind": "tile wrap",
+      "seam_median": {
+        "ratio": 0.876074918286293,
+        "strictly_over_1": false,
+        "positive_over_zero": false
+      },
+      "mean_step": {
+        "numerator_dE": 0.45956007909968444,
+        "reference_pair_mean_dE_p95": 0.2902898621209657,
+        "ratio": 1.5831075730374033,
+        "strictly_over_1": true,
+        "positive_over_zero": false
+      },
+      "seam_over_own_row_p95_count": 11,
+      "edge_mean_RGB_delta_after_minus_before": [
+        0.4473684210526316,
+        -0.2631578947368421,
+        -0.6052631578947368
+      ]
+    },
+    "top_bottom": {
+      "axis": "y",
+      "requested_depth_half_open": [
+        0,
+        1909
+      ],
+      "run_spans_half_open": [
+        [
+          0,
+          38
+        ]
+      ],
+      "join_pixel_pair": [
+        37,
+        38
+      ],
+      "excluded_boundaries": [
+        38
+      ],
+      "min_alpha": 250,
+      "rows_supported": 1909,
+      "rows_requested": 1909,
+      "run_pairs_per_supported_row": 37,
+      "run_pairs_total": 70633,
+      "run_pair_p95_dE": 1.3831448775154631,
+      "join_dE": 1.2067310737752106,
+      "join_summary_dE": {
+        "median": 1.2067310737752106,
+        "p95": 2.060495037855076,
+        "max": 2.5624777164885963
+      },
+      "screen_word": "look owed",
+      "seam_kind": "tile wrap",
+      "seam_median": {
+        "ratio": 0.8724545731918236,
+        "strictly_over_1": false,
+        "positive_over_zero": false
+      },
+      "mean_step": {
+        "numerator_dE": 1.0612285413551745,
+        "reference_pair_mean_dE_p95": 0.3889685448990214,
+        "ratio": 2.7283145520948895,
+        "strictly_over_1": true,
+        "positive_over_zero": false
+      },
+      "seam_over_own_row_p95_count": 1063,
+      "edge_mean_RGB_delta_after_minus_before": [
+        -2.2320586694604505,
+        -2.1267679413305394,
+        -1.9465688842325826
+      ]
+    },
+    "method": "Hard wrap, last pixel to first, once along each axis. Compare against same-length grain/support in the donor, using the two held seam screens. Appearance still needs an eye."
+  },
+  "stretch_to_alpha0_box": {
+    "dims_px": [
+      1698,
+      65
+    ],
+    "filter": "Pillow Lanczos independently in x and y; only the scratch/probe is resized.",
+    "scale_xy": [
+      0.8894709271870089,
+      1.7105263157894737
+    ],
+    "stats": {
+      "median_RGB": [
+        35.0,
+        31.0,
+        23.0
+      ],
+      "standard_deviation_RGB": [
+        0.8746892446812985,
+        0.7952104410294046,
+        0.7324615213937249
+      ],
+      "min_RGB": [
+        32,
+        28,
+        20
+      ],
+      "max_RGB": [
+        39,
+        34,
+        26
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255
+    },
+    "RGB_std_ratio_stretch_over_donor": [
+      1.013735283243019,
+      1.017213610612669,
+      1.0171741055811165
+    ],
+    "drift": {
+      "basis": "Held plain-run Check 10 read: Gaussian sigma 6 px in output pixel units, reflected endpoints; slow extent in CIE76 along the principal colour axis; same-line p95 Lab residual grain; end-to-end is a separate read. Numbers are screens only.",
+      "along_x": {
+        "run_span_half_open": [
+          0,
+          1698
+        ],
+        "depth_span_half_open": [
+          0,
+          65
+        ],
+        "axis": "x",
+        "rows_requested": 65,
+        "fully_opaque_rows": 65,
+        "rows_strictly_over_1": 65,
+        "max_D_row": {
+          "depth": 23,
+          "opaque_columns": 1698,
+          "D_slow_dE": 1.721967860792443,
+          "G95_residual_dE": 0.9221597012526286,
+          "end_to_end_dE": 0.5037094157703412,
+          "ratio": 1.8673206587247129,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_D_slow_dE": 1.26419650447245,
+        "median_G95_residual_dE": 0.8902992124351519,
+        "median_end_to_end_dE": 0.5558699466220998,
+        "end_to_end_over_own_grain": 8,
+        "max_end_to_end_row": {
+          "depth": 56,
+          "opaque_columns": 1698,
+          "D_slow_dE": 1.4559364010788778,
+          "G95_residual_dE": 0.9745466028260752,
+          "end_to_end_dE": 1.024865021537983,
+          "ratio": 1.4939628303631929,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "local_trace_sha256": "250870a003b166e4d955467f34a27e5f83a0e7c08a231111d5a27adb6facc88d"
+      },
+      "across_y": {
+        "run_span_half_open": [
+          0,
+          65
+        ],
+        "depth_span_half_open": [
+          0,
+          1698
+        ],
+        "axis": "y",
+        "rows_requested": 1698,
+        "fully_opaque_rows": 1698,
+        "rows_strictly_over_1": 833,
+        "max_D_row": {
+          "depth": 1560,
+          "opaque_columns": 65,
+          "D_slow_dE": 1.7460860316852584,
+          "G95_residual_dE": 0.9764565069771423,
+          "end_to_end_dE": 1.7460860316852584,
+          "ratio": 1.7881861805506227,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "median_D_slow_dE": 0.861301186314535,
+        "median_G95_residual_dE": 0.8735888372783789,
+        "median_end_to_end_dE": 0.7950851707086861,
+        "end_to_end_over_own_grain": 698,
+        "max_end_to_end_row": {
+          "depth": 1560,
+          "opaque_columns": 65,
+          "D_slow_dE": 1.7460860316852584,
+          "G95_residual_dE": 0.9764565069771423,
+          "end_to_end_dE": 1.7460860316852584,
+          "ratio": 1.7881861805506227,
+          "positive_D_over_zero_G": false,
+          "strictly_over_1": true
+        },
+        "local_trace_sha256": "8b15db8cb34758be3a90a17cacd2f874a34832b5098aadcd605218e9ed2c6368"
+      }
+    }
+  },
+  "box_layout": {
+    "exact_clear_component_xyxy_half_open": [
+      89,
+      43,
+      1787,
+      108
+    ],
+    "clear_px": 107313,
+    "connected_nonopaque_well_xyxy_half_open": [
+      85,
+      40,
+      1790,
+      113
+    ],
+    "nonopaque_well_px": 119431,
+    "centre_col_clear_y_inclusive": [
+      43,
+      107
+    ],
+    "centre_col_nonopaque_y_inclusive": [
+      40,
+      112
+    ],
+    "centre_row_clear_x_inclusive": [
+      89,
+      1785
+    ],
+    "centre_row_nonopaque_x_inclusive": [
+      86,
+      1788
+    ],
+    "under_lap_patch_xyxy_half_open": [
+      81,
+      36,
+      1794,
+      117
+    ],
+    "pad_on_all_four_sides_beyond_nonopaque_box_px": 4,
+    "covered_pixels_hidden_by_fully_opaque_frame": 19322,
+    "uncovered_nonopaque_well_px": 0,
+    "nonwell_nonopaque_pixels_under_patch": 0,
+    "one_px_partial_alpha_collar_neighbouring_clear_well_px": 5256,
+    "underlap_border_entirely_alpha255_frame": true,
+    "opaque_frame_RGBA_unchanged": true,
+    "outside_underlay_RGBA_unchanged": true,
+    "same_every_well_pixel_on_both_grounds": true,
+    "patch_size_px": [
+      1713,
+      81
+    ],
+    "patch_scale_xy": [
+      0.8973284442116292,
+      2.1315789473684212
+    ],
+    "scratch_method": "Stretch one donor rectangle with Lanczos, no repeats, paste wholly under frame; compose the unchanged frame on top. Stack the two whole 1875\u00d7152 composites at original pixel pitch, no resample after layout.",
+    "scratch_top_RGB": [
+      225,
+      241,
+      255
+    ],
+    "scratch_bottom_RGB": [
+      128,
+      128,
+      128
+    ]
+  },
+  "appearance": {
+    "scope": "Nonblind cutter scratch inspection after measuring the same hash-bound inputs. No production look verdict.",
+    "scratch": "The three native 1:1 crops (left end, middle and right end) on the bright and mid-grey fields showed gold meeting dark floor. No exposed ground gap, ground-coloured halo or extra donor-edge step was located at the inner line. The ordinary gold-to-dark contrast is present.",
+    "tile": "In the native hard-wrap swatch, the stacked y wraps have faint horizontal band edges. No definite vertical x wrap was located by this familiar eye, but the coherent mean step exceeds along-run grain; do not call x seamless. Neither axis is proved invisible.",
+    "stretch": "The one-piece stretch introduces no repeat boundary. No new line or obvious stretching artifact was located in the scratch at this scale. The broad donor variation remains, and the y screen is higher when the well is stretched; this is not a claim of invisibility at any use."
+  }
+}

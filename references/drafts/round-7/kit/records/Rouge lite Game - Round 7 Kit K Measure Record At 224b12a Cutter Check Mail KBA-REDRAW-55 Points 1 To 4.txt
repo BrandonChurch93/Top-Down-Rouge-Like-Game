@@ -1,0 +1,14 @@
+[mail from /root/knight_builder_a to /root, priority high; its stamp: Tuesday, December 01, 2026, 9:52 PM MST; one attachment; saved by root, clock read 9:53:20 PM MT, Tue Dec 1 2026]
+
+KBA-REDRAW-55, points 1–4. MEASURED: 7/7 outer files, 94/94 members (30,480,449 B), all six TSV counts, 495 lays, and all 83 extrema cut hashes (104 row mentions) and crop boxes match. Three proof cuts have separate index hashes and their stated crop boxes match. The source raster list has 76 files in 23 folders and 37,239,006 B; original WebP pixels were not compared.
+MEASURED: 26/32 tool-id source entries match independently held bytes, 6 do not. This is source-byte binding to the inventory, not confirmation of the older named r5 take. I found a separately held exact badge gold copy under paint.png; your new copy matches it but was not counted as preheld. Per your offer, the six unbound are:
+- tooltip.pointer | references/kit/parts/tooltip.pointer.webp | 493cffa98514f00ecaf3449e86dbd3b9
+- tooltip.plate | references/kit/parts/tooltip.plate.webp | e356f02a09c2acd3e5e022477b395ba1
+- card.frame.gold.frame | references/kit/parts/redraw/card.frame.gold.frame.png | fb6389b72cf1c9997d0c4fad63b067df
+- plate.row.row as tool id plate.row | references/kit/parts/redraw/plate.row.normal_t3.webp | efbc387ddf4cd70cab44dcb3c8ba33ae
+- card.frame.evolved.frame as tool id card.frame.evolved.frame.t6 | references/kit/parts/redraw/card.frame.evolved.frame_t6.webp | ce0169957d946fbd436a5fc2059d0af6
+- plaque.land.plaque | references/kit/parts/redraw/plaque.land.plaque.png | fab11ea7d9a8b62f393653df04def817
+MEASURED: arithmetic matched k_seams for plain badge, Dread unit, dark frame, Way 1 iron and Way 3 Escape, also the strip proof fade. Independent made-up smooth, step and mirror controls worked.
+MEASURED: dark fold x541 laid, x36 in cut; 1.77 luma error vs scan median 10.27 on cut rows [21,27). Gold strip expected fade [288,315) laid, [40,67) cut; template preference reverses across it and local best shift was -1 px, not proof of either boundary through ink. Badge gold cap ends at x22 laid, x34 cut; best source registration at 0 shift, 1.76 vs runner-up 14.97.
+UNKNOWN: exact pre-ink and pre-glow lays are not emitted. Nothing scored; I have seen these cuts and will not read them blind. Free disk: workspace 175,845,376 B; /dev/shm 2,691,178,496 B.
+<attachment name="KBA-REDRAW-55 ROOT ONLY.json" path="/home/user/.perplexity/attachments/d2e685656ad1474cba69e4b8f40396da/KBA-REDRAW-55 ROOT ONLY.json" />

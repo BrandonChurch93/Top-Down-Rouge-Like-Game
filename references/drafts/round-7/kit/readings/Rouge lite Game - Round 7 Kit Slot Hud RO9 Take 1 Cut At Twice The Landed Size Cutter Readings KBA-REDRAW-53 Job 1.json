@@ -1,0 +1,731 @@
+{
+  "scope": "ROOT ONLY. MEASURED cut and shape reads; not a new painting, not an approval/binned composer case.",
+  "handover": {
+    "name": "RO9_t1.tar",
+    "bytes": 1259520,
+    "sha256": "5be79081d53e04dae7accfef1042b6b51160fa24693439df1a4340567a3c51d1"
+  },
+  "raw_sha256": "920b3e42e7d2889b8a89e0bc12ff07b2aa70090bd098e876a36469d958a2aa84",
+  "maker_record_sha256": "656f38ad51bb5e5f8f144cb40570df854db8b23157f2f0a5a026b89a7504ac37",
+  "delivered": {
+    "name": "Rouge lite Game - Round 7 Kit Slot Hud RO9 Take 1 Cut At Twice The Landed Size - 440x440.png",
+    "bytes": 186625,
+    "sha256": "a626b54972ed276b12c2f811fcd79947072352f7ba8d2f2a38a3ecd39eeb14e1"
+  },
+  "landed": {
+    "name": "slot.hud.slot.png",
+    "bytes": 50656,
+    "sha256": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76"
+  },
+  "same_raw_box_half_open": [
+    371,
+    371,
+    882,
+    882
+  ],
+  "raw_native_cut_sha256": "68936d2942f298803069adaa2d96434c219424db1c924aad160654a58e9e2eb5",
+  "landed_recomputed_byte_for_byte": true,
+  "fit_220": {
+    "uniform_scale": 0.4305,
+    "fit_px": [
+      220,
+      220
+    ],
+    "offset_xy": [
+      0,
+      0
+    ],
+    "output_px": [
+      220,
+      220
+    ],
+    "method": "One premultiplied RGBA Lanczos reduction, centered transparently to the ordered square. No warp, painted padding or upscale."
+  },
+  "fit_440": {
+    "uniform_scale": 0.8611,
+    "fit_px": [
+      440,
+      440
+    ],
+    "offset_xy": [
+      0,
+      0
+    ],
+    "output_px": [
+      440,
+      440
+    ],
+    "method": "One premultiplied RGBA Lanczos reduction, centered transparently to the ordered square. No warp, painted padding or upscale."
+  },
+  "raw_frozen_sheet_checks": [
+    {
+      "check": "1 Background (a) one colour: corner medians spread",
+      "value": 3.0,
+      "line": 4.0,
+      "tolerance": 0.0,
+      "unit": "RGB levels",
+      "verdict": "pass",
+      "details": {
+        "measured_key_rgb": [
+          4,
+          249,
+          3
+        ],
+        "corner_medians": [
+          [
+            4,
+            249,
+            4
+          ],
+          [
+            3,
+            249,
+            1
+          ],
+          [
+            2,
+            251,
+            2
+          ],
+          [
+            2,
+            250,
+            2
+          ]
+        ],
+        "corner_pair_max": 3.0,
+        "corner_to_frame_max": 2.5,
+        "corner_px": 6,
+        "frame_px": 16,
+        "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+      }
+    },
+    {
+      "check": "1 Background (a) one colour: 16px frame p99 spread",
+      "value": 3.0,
+      "line": 12.0,
+      "tolerance": 0.0,
+      "unit": "RGB levels",
+      "verdict": "pass",
+      "details": {
+        "measured_key_rgb": [
+          4,
+          249,
+          3
+        ],
+        "frame_px": 16,
+        "frame_p99": 3.0,
+        "frame_max": 14.0,
+        "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+      }
+    },
+    {
+      "check": "1 Background (b) key asked for: measured key in asked hue band",
+      "value": "rgb(4, 249, 3) (dist from literal 6.0 RGB, reading only)",
+      "line": "asked (0, 255, 0) hue band",
+      "tolerance": 0,
+      "unit": "",
+      "verdict": "pass",
+      "details": {
+        "asked_rgb": [
+          0,
+          255,
+          0
+        ],
+        "measured_key_rgb": [
+          4,
+          249,
+          3
+        ],
+        "distance_from_literal_rgb": 6.0,
+        "hue_band": {
+          "radius_deg": 18,
+          "min_saturation": 0.55,
+          "min_value": 0.3
+        },
+        "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+      }
+    },
+    {
+      "check": "2 Cut: connected pieces",
+      "value": 1,
+      "line": 1,
+      "tolerance": 0,
+      "unit": "pieces",
+      "verdict": "pass",
+      "details": {
+        "tiny_component_sizes": [],
+        "min_piece_area_px": 9,
+        "measured_key_rgb": [
+          4,
+          249,
+          3
+        ],
+        "mask_band_rgb": 17,
+        "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 17 RGB around measured key (4, 249, 3) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+      }
+    },
+    {
+      "check": "2 Cut: piece touches canvas",
+      "value": 370,
+      "line": ">0",
+      "tolerance": 0,
+      "unit": "px",
+      "verdict": "pass",
+      "details": {
+        "asked_clear_px": 48,
+        "minimum_bbox_gap_px": null
+      }
+    }
+  ],
+  "raw_frozen_piece_checks": [
+    {
+      "check": "3 Fringe: visible pixels in key hue",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "pass",
+      "details": {
+        "radius_deg": 18,
+        "min_saturation": 0.55,
+        "min_value": 0.3,
+        "solved": 2720,
+        "ambiguous": 10,
+        "alpha_px": 2720,
+        "max_recompose_channel_error": 2.506,
+        "measured_key_rgb": [
+          4,
+          249,
+          3
+        ],
+        "edge_residual_tol": 15.5,
+        "dark_key": {
+          "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+          "dark_before": 280,
+          "dark_opaque_before": 255,
+          "dark_after": 0,
+          "dark_recovered": 280,
+          "dark_core_kept": 0,
+          "median_dark_before_rgb": [
+            3.0,
+            12.0,
+            2.0
+          ],
+          "r4_dark_after": 0
+        },
+        "contour_r5": {
+          "contour_px": 3903,
+          "donor_unavailable": 0,
+          "cut_a": 1303,
+          "recoloured_b": 1580,
+          "rule_b_eligible": 1580,
+          "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+          "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+          "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+          "deepest_cut": 1.4142135623730951,
+          "deepest_recolour": 2.0,
+          "highest_cut_alpha": 133,
+          "largest_cut_projection_residual_RGB": 23.604957264472695,
+          "farthest_used_donor_px": 3.0
+        },
+        "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+      }
+    },
+    {
+      "check": "3 Fringe: dark visible key at contour",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "pass",
+      "details": {
+        "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+        "dark_before": 280,
+        "dark_opaque_before": 255,
+        "dark_after": 0,
+        "dark_recovered": 280,
+        "dark_core_kept": 0,
+        "median_dark_before_rgb": [
+          3.0,
+          12.0,
+          2.0
+        ],
+        "r4_dark_after": 0
+      }
+    },
+    {
+      "check": "4 Plain run",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "fixed piece"
+    },
+    {
+      "check": "5 Mirror",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "fixed piece"
+    },
+    {
+      "check": "6 Reading: OCR",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed hits",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+        "findings": [
+          {
+            "probe": "gray",
+            "text": "No",
+            "confidence": 46.0,
+            "contrast": 141.14999999999986,
+            "box": [
+              0,
+              485,
+              43,
+              26
+            ]
+          },
+          {
+            "probe": "block",
+            "text": "4",
+            "confidence": 82.4,
+            "contrast": 120.55,
+            "box": [
+              500,
+              482,
+              10,
+              29
+            ]
+          }
+        ],
+        "confirmed_recurrences": [],
+        "confirmed_compact": [],
+        "probe_seconds": {
+          "gray": 0.149,
+          "contrast": 0.096,
+          "block": 0.124
+        },
+        "elapsed_s": 0.416,
+        "timeout_per_probe_s": 40,
+        "rev1": {
+          "verdict": "fail",
+          "value": 1,
+          "legacy_label": null,
+          "symmetric_small_end_marks": [],
+          "timeout_each_s": 12
+        },
+        "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+        "box_space": "piece-local"
+      }
+    },
+    {
+      "check": "7 Slices: measured in the extracted piece",
+      "value": {
+        "kind": "fixed"
+      },
+      "line": "actual pixel boundaries, not plan substitutes",
+      "tolerance": 0,
+      "unit": "half-open px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "7 Size floor: keyed short side",
+      "value": 511.0,
+      "line": 180.0,
+      "tolerance": 0.0,
+      "unit": "px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "8 Slice set",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "fixed piece or field, whole crop delivered"
+    },
+    {
+      "check": "9 Way 1",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "no run"
+    },
+    {
+      "check": "10 Way 3",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "no run"
+    },
+    {
+      "check": "11 Phone join",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "no run"
+    },
+    {
+      "check": "12 Selected tab",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "only selected tabs"
+    }
+  ],
+  "ground_T2": {
+    "cut_perimeter_distance_px": 2,
+    "ignored_canvas_border_px": 2,
+    "per_channel_strict_gt": 48,
+    "min_connected_area_px": 25,
+    "patches_ge25": [],
+    "largest": null,
+    "tiny_8px_or_less": []
+  },
+  "ground_beyond_6px": {
+    "median_rgb": [
+      4.0,
+      249.0,
+      3.0
+    ],
+    "distance_more_than_px": 6,
+    "max_channel_spread": 14.0,
+    "p99": 2.0,
+    "peak_xy": [
+      0,
+      0
+    ],
+    "ground_n": 1300589,
+    "key_band": 17,
+    "pick184_patches_xywh_area": [],
+    "pick184_largest_patch_px": 0
+  },
+  "resized_440_diagnostics": {
+    "positive_alpha_green_hue": 0,
+    "positive_alpha_dark_key_candidates": 61,
+    "alpha128_components": [
+      192700
+    ],
+    "alpha128_holes": [],
+    "ocr": {
+      "dim": [
+        440,
+        440
+      ],
+      "verdict": "pass",
+      "count": 0,
+      "confirmed_compact": [],
+      "confirmed_recurrences": [],
+      "all_confirmed_dedup_text_box": [],
+      "unconfirmed_probes": [
+        {
+          "probe": "block",
+          "text": "44",
+          "confidence": 58.1,
+          "contrast": 177.69999999999993,
+          "box": [
+            413,
+            419,
+            27,
+            21
+          ]
+        }
+      ]
+    },
+    "straight_slope_TBLR_deg": {
+      "T": 0.0,
+      "B": 0.0117844053280865,
+      "L": 0.0,
+      "R": 0.0
+    }
+  },
+  "half_440_against_landed_220": {
+    "filter": "Pillow premultiplied RGBA Lanczos (LANCZOS) for both reductions; not a pixel-replication upscale.",
+    "alpha_8bit": {
+      "pixels": 48400,
+      "mean_abs": 0.03328512396694215,
+      "mean_abs_by_channel": null,
+      "worst_abs": 10.0,
+      "worst_location_count": 1,
+      "worst_first_locations": [
+        {
+          "xy": [
+            17,
+            219
+          ],
+          "from_half": 145.0,
+          "landed": 155.0
+        }
+      ],
+      "any_difference_px": 806
+    },
+    "all_straight_RGB_8bit": {
+      "pixels": 48400,
+      "mean_abs": 0.2553305785123967,
+      "mean_abs_by_channel": [
+        0.26111570247933885,
+        0.2525413223140496,
+        0.25233471074380165
+      ],
+      "worst_abs": 51.0,
+      "worst_location_count": 1,
+      "worst_first_locations": [
+        {
+          "xy": [
+            214,
+            2
+          ],
+          "channel": "G",
+          "from_half": 0.0,
+          "landed": 51.0
+        }
+      ],
+      "any_difference_px": 26734
+    },
+    "RGB_where_both_alpha_255_8bit": {
+      "pixels": 46898,
+      "mean_abs": 0.25210741040840406,
+      "mean_abs_by_channel": [
+        0.25708985457802036,
+        0.24676958505693206,
+        0.2524627915902597
+      ],
+      "worst_abs": 2.0,
+      "worst_location_count": 64,
+      "worst_first_locations": [
+        {
+          "xy": [
+            126,
+            0
+          ],
+          "channel": "R",
+          "from_half": 9.0,
+          "landed": 11.0
+        },
+        {
+          "xy": [
+            17,
+            3
+          ],
+          "channel": "B",
+          "from_half": 106.0,
+          "landed": 108.0
+        },
+        {
+          "xy": [
+            25,
+            3
+          ],
+          "channel": "G",
+          "from_half": 120.0,
+          "landed": 122.0
+        },
+        {
+          "xy": [
+            38,
+            3
+          ],
+          "channel": "G",
+          "from_half": 117.0,
+          "landed": 119.0
+        },
+        {
+          "xy": [
+            39,
+            3
+          ],
+          "channel": "R",
+          "from_half": 150.0,
+          "landed": 152.0
+        },
+        {
+          "xy": [
+            42,
+            3
+          ],
+          "channel": "B",
+          "from_half": 118.0,
+          "landed": 120.0
+        },
+        {
+          "xy": [
+            45,
+            3
+          ],
+          "channel": "R",
+          "from_half": 207.0,
+          "landed": 209.0
+        },
+        {
+          "xy": [
+            59,
+            3
+          ],
+          "channel": "G",
+          "from_half": 113.0,
+          "landed": 115.0
+        }
+      ],
+      "any_difference_px": 25916
+    },
+    "premultiplied_RGB_8bit_equivalent": {
+      "pixels": 48400,
+      "mean_abs": 0.252492950899368,
+      "mean_abs_by_channel": [
+        0.2581082482579818,
+        0.24791152163344726,
+        0.25145908280667695
+      ],
+      "worst_abs": 2.674509803921568,
+      "worst_location_count": 1,
+      "worst_first_locations": [
+        {
+          "xy": [
+            0,
+            134
+          ],
+          "channel": "R",
+          "from_half": 14.266666666666667,
+          "landed": 16.941176470588236
+        }
+      ],
+      "any_difference_px": 26970
+    }
+  },
+  "geometry": {
+    "landed_rim": {
+      "rows_TBLR": {
+        "T": {
+          "first_last_inclusive": [
+            1,
+            5
+          ],
+          "bright_rim_span_px": 5,
+          "well_inset_px": 6,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "B": {
+          "first_last_inclusive": [
+            2,
+            6
+          ],
+          "bright_rim_span_px": 5,
+          "well_inset_px": 7,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "L": {
+          "first_last_inclusive": [
+            1,
+            5
+          ],
+          "bright_rim_span_px": 5,
+          "well_inset_px": 6,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "R": {
+          "first_last_inclusive": [
+            2,
+            6
+          ],
+          "bright_rim_span_px": 5,
+          "well_inset_px": 7,
+          "dark_well_reference_Lstar": 9.002685546875
+        }
+      },
+      "well_box_half_open": [
+        6,
+        6,
+        213,
+        213
+      ],
+      "basis": "Same RO9 central-half rail contrast >=10 L* over the inner dark baseline at alpha>=128. The baseline depth and probe window scale by 2 from the landed file. Box is the axis-aligned well proxy beyond those four bright rims, not an alpha aperture or an imposed repaint."
+    },
+    "cut_440_rim": {
+      "rows_TBLR": {
+        "T": {
+          "first_last_inclusive": [
+            2,
+            10
+          ],
+          "bright_rim_span_px": 9,
+          "well_inset_px": 11,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "B": {
+          "first_last_inclusive": [
+            5,
+            12
+          ],
+          "bright_rim_span_px": 8,
+          "well_inset_px": 13,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "L": {
+          "first_last_inclusive": [
+            3,
+            12
+          ],
+          "bright_rim_span_px": 10,
+          "well_inset_px": 13,
+          "dark_well_reference_Lstar": 9.002685546875
+        },
+        "R": {
+          "first_last_inclusive": [
+            4,
+            12
+          ],
+          "bright_rim_span_px": 9,
+          "well_inset_px": 13,
+          "dark_well_reference_Lstar": 9.002685546875
+        }
+      },
+      "well_box_half_open": [
+        13,
+        11,
+        427,
+        427
+      ],
+      "basis": "Same RO9 central-half rail contrast >=10 L* over the inner dark baseline at alpha>=128. The baseline depth and probe window scale by 2 from the landed file. Box is the axis-aligned well proxy beyond those four bright rims, not an alpha aperture or an imposed repaint."
+    },
+    "exact_doubling_target_well_box_half_open": [
+      12,
+      12,
+      426,
+      426
+    ],
+    "measured_440_box_minus_doubled_landed": [
+      1,
+      -1,
+      1,
+      1
+    ]
+  },
+  "operation_limit": "The native source box and scale/centre rule repeat exactly. A second Lanczos pass at half-size does not commute with the original single pass; threshold crossing/rounding can move a measured inset. No edge or paint pixels were snapped to force an equality."
+}

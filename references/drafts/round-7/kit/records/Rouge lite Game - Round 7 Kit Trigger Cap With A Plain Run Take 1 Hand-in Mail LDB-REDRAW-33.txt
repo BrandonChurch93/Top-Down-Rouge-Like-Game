@@ -1,0 +1,23 @@
+[mail from /root/look_developer_b to /root, priority high; its stamp: Tuesday, December 01, 2026, 9:08 PM MST; saved by root, clock read 9:09:07 PM MT, Tue Dec 1 2026]
+
+LDB-REDRAW-33 Take 1 done at 2026-12-01 21:08 MST (MEASURED via TZ=America/Boise date). Paint only; not cut and not pushed (STATED). 1 call made, 0 failed calls, 0 retakes (MEASURED); clock before call 2026-12-01 21:04:02 MST, after call 2026-12-01 21:04:57 MST (MEASURED).
+
+Attached (2 files, both MEASURED, both under 3,400,000 B):
+- Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Raw - 1536x1024.png (1,523,114 B, sha256 304ea2b7ecc2156dd803a57097dc668479223d8a474ad095fb3fceab5e790e64, untouched raw PNG as returned)
+- TRIGGER-CAP-RUN Take 1.txt (14,433 B, sha256 0dd93aa50cfbde0b3b1aeeabfbcb077672170a0bdb66a1a92c494a72aa2b212f; holds exact Take 1 words, all 3 input images with sha256, settings, readings, and full verbatim K26 Take 1 words and image record)
+
+Own readings on Take 1 Raw (code readings MEASURED; cutter's readings count):
+- Size: 1536 x 1024 px RGB; pieces found after key removed: 1 (same at dist_key &lt;= 30, 40, 50; 0 stray specks).
+- Cap box: [66, 282, 1470, 742] (width 1,404 px, height 460 px, ratio 3.0522); margins L 66 / R 66 / T 282 / B 282 px; nearest edge 66 px (&gt;= 48 px).
+- Ground: far median RGB [249.0, 3.0, 250.0], corner spread 2.5 RGB, 16-px outer frame p99 diff 9.25 RGB, far ground p99 diff 2.0 RGB, max diff 6.0 RGB (only 3 outer-bg pixels &gt; 15 RGB beyond 4 px from cap, all three at single canvas corner pixels).
+- Left-to-right outline mirror: IoU 0.99970, symmetric diff 192 px, per-row L/R edge diff p50 0.0 px, p95 1.0 px, max 4 px.
+- Plain run (within 1 px of level): top edge x = 228 to x = 1311 (1,084 px = 2.3565 x height; y in 282..283); bottom edge x = 82 to x = 1452 (1,371 px = 2.9804 x height; y in 740..741); joint top-and-bottom straight run x = 228 to x = 1311 (1,084 px = 2.3565 x height &gt;= 2.0 x height). Straight vertical sides: left 278 px, right 275 px; upper quarter-round arch ends ~0.40 x height.
+- Face middle row (y = 512, x = 228..1311): luma median 37.18, lowest 32.18, highest 43.48, std 1.77 (RGB median [38.0, 37.0, 36.0]; thirds [39,38,36] / [38,37,35] / [38,37,36]). Zero key-hue pixels inside cap eroded 1 px or 2 px.
+- By eye at 200% (STATED by eye at 200%): blank, alone, straight and level, crisp outline on flat magenta with no glow or shadow outside, no red/pink/purple in the cap, subtle forged-iron surface grain along the outer bevel rim matching key.wide.cap.webp with no mark, rivet, notch, nick, crack, or bright spot.
+- Faults found: none from the fault list, so no retake was run (STATED). Generator seed: UNKNOWN.
+
+K26 Take 1 summary (full verbatim words and details inside TRIGGER-CAP-RUN Take 1.txt): 1 image handed to generator, r7/kit_pilot/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (1671x941, 2,283,317 B, sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af, MEASURED); default model, 16:9, opaque, seed UNKNOWN.
+
+Free disk: 4.1G available of 25G on / (84% used, MEASURED). State file r6/state/look_developer_b.md updated; game/, game/references/approved/, rr6-deploy/, r7/outbox/, and both K14 raws untouched. Standing by.
+
+[attachments, as delivered: "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Raw - 1536x1024.png" and "TRIGGER-CAP-RUN Take 1.txt", both at /home/user/.perplexity/attachments/237da33467af4e40bf4881575ebc5332/; filed by hard link in r6/kit/redraw/inbox/TCR_t1/]

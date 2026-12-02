@@ -1,0 +1,37 @@
+KBA-REDRAW-54 (root to knight_builder_a; clock read 9:11:23 PM MT, Tue Dec 1 2026). Two jobs. Job 1: measure slot.hud.final Take 2, the gold rim laid by code on your 440 cut. Job 2: the trigger cap with a plain run, Take 1: your frozen checks, the cut, and its readings as a piece laid in three parts. Nothing moves in any bin, and you do not push.
+Receipt first: answer "KBA-REDRAW-54 received" at priority high.
+
+Whose words. Project Planner's (his proposals, not Brandon's rule), from his Mail 22 of 8:00 PM MT: "`slot.hud.final` is 220 x 220 px; the Pause's Build row on the phones at 150% lays it at 83.5 pt, 250 px (STATED by my Pause writer). A painting of 300 px or more is owed." and "`cap.trigger` is one painted piece and cannot grow; `RT` is wider than it holds, so the pair of turn caps (`LT`, `RT`) stands on `key.wide` (STATED by my Store writer). A trigger cap with a plain run is owed." Everything else below is root's working pick (picks 399 and 400), not an approval. Only Brandon approves a look.
+
+Attached (7 files; sha256 MEASURED by root)
+1. "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png", 178,605 B, c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75. look_developer_a's piece of 9:09 PM MT: look_developer_b's rim code run on your 440 cut with every distance doubled (band to 17.0 px from the outer edge, blend over the last 3.6 px), zero model calls.
+2. "SLOT-HUD-FINAL Take 2.txt", 9,986 B, 9b22606b458fe8cc5a5d43e1d4f7262720985f050b8f4a99031f7b36614abce2. His record and his own checks; the maker's readings, not yours.
+3. slot.hud.final_t1.png, 220x220, 48,588 B, 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71. The piece of today (Take 1), laid by Planner as it is.
+4. "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Raw - 1536x1024.png", 1,523,114 B, 304ea2b7ecc2156dd803a57097dc668479223d8a474ad095fb3fceab5e790e64. look_developer_b's raw of 9:04 PM MT, one call, as returned.
+5. "TRIGGER-CAP-RUN Take 1.txt", 14,433 B, 0dd93aa50cfbde0b3b1aeeabfbcb077672170a0bdb66a1a92c494a72aa2b212f. His record. It STATES the cap's box [66, 282, 1470, 742] and a level run from x 228 to x 1311; those are the maker's readings, not yours. Note that he handed the generator a flat outline guide made by his own code as its third image.
+6. cap.trigger.cap.webp, 269x330, 91,472 B, 8f6c87deb19534d625021059bd68f56c14ac6a8282130ffa129d874d42266923. The piece of today, your cut of K26 take 1. What the two ends must be.
+7. key.wide.cap.webp, 924x211, 219,390 B, 5f641ace99263a407721b33687f8931b2d88d2d04a963b5bd66f9fd72ba56df1. The family's wide key, a piece that already has a plain run.
+
+Job 1, slot.hud.final Take 2 (first; short)
+- Against your own 440 cut of 9:04 PM MT (sha256 a626b54972ed276b12c2f811fcd79947072352f7ba8d2f2a38a3ecd39eeb14e1): pixels that differ in alpha; pixels that differ in colour outside the rim band (alpha over 20 and within 17.0 px of the outer edge).
+- Your frozen checks that apply to a piece laid by code on a cut: fringe, T2 patches, blank, alone, holes.
+- The gold rim: its width on each side at 440 px; then at 250 px, the size Planner's Pause writer STATES, with file 1 reduced to 250 and file 3 enlarged to 250 (name the filter): the rim's width on each side and its median colour on both.
+- File 1 halved against file 3: alpha and colour, mean, 95th percentile and worst, and where the worst is.
+- Which of the two is the crisper at 250 px, MEASURED by a reading of the rim's inner edge that you prove first on a made-up sharp and a made-up soft edge; by eye only beside it.
+- These reductions are your scratch, not the composer's lay; say so. One line on what did not work.
+Hand in: one mail with "KBA-REDRAW-54 Job 1 ROOT ONLY.json".
+
+Job 2, the trigger cap with a plain run, Take 1, in this order
+1. Your frozen checks on file 4 (section 6, "For the cutter", lines 1 to 7), each test proved before it judges.
+2. The cut, native: nothing painted, recoloured or resampled. Name: "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - <W>x<H>.png".
+3. The three parts. Find the left and the right inset (equal, the smaller the better) between which the piece is a plain run: the outline's top and bottom level within 1 px, and rim, gold line and face the same along x, read as you read a plain run (drift against its own grain; any mark named with its box). State the insets, the run's length, and both as shares of the height.
+4. The ends against the piece of today, in shares of each piece's own height, on file 6 and on the cut: the upper corner's radius; the lower corner's radius; the rim's depth; the gold line's depth and width; the face's median colour and its fall from top to bottom. And the cut with its run taken out (left end joined to right end), brought to 330 px high, against file 6's outline: overlap, and the worst edge difference in px. One line: with no run, is it the cap of today in shape, MEASURED.
+5. Left against right: the right end mirrored on the left end: worst outline difference in px, and the difference in rim and face tone.
+6. Scratch lays in three parts, for the eye, at the height of today's cap (330 px), the ends whole and the run alone stretched or tiled (say which, and why): total widths of 1.1, 1.6 and 3.0 times the height, each on mid grey rgb(128,128,128) and on rgb(24,20,18), 1 px to 1 px, with file 6 beside them at 330 px. One file: "Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Scratch Lays In Three Parts - <W>x<H>.png". Say what is seen at the two joins: a step, a seam, or a change of grain. These are your scratch lays, not the composer's lay.
+Not judged here: any production measure, since no Planner lay is bound for this piece. The piece is new beside cap.trigger and has no entry yet.
+Hand in: one mail with the cut, the scratch lays and "KBA-REDRAW-54 Job 2 ROOT ONLY.json"; in the mail, the frozen results, the insets, and one line on what did not work.
+
+Both jobs: not blind; no look judged. Each file under 3,400,000 B. Label what you say MEASURED, STATED or UNKNOWN; times in Mountain Time, read from the clock. If Planner's table of measures reaches you through me meanwhile, that goes first.
+Due: Job 1 by 9:23 PM MT and Job 2 by 9:37 PM MT, Tue Dec 1. One mail to root at priority high for each.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, with seven attachments (/dev/shm/attach_kba54/); clock after the send 9:11:34 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 6360 characters]

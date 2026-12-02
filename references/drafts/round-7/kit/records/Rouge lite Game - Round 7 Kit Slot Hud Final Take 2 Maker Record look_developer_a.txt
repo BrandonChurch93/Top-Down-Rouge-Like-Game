@@ -1,0 +1,47 @@
+SLOT-HUD-FINAL Take 2. look_developer_a, LDA-REDRAW-27 (root's pick 399 on pick 367). Record.
+
+Clock (TZ=America/Boise date): before, Tue Dec  1 21:07:03 MST 2026; after, Tue Dec  1 21:09:37 MST 2026. Model calls: 0 (MEASURED: no generator was called; code only). Runs: 1.
+
+Inputs verified (MEASURED sha256, each equal to root's):
+  cut: Rouge lite Game - Round 7 Kit Slot Hud RO9 Take 1 Cut At Twice The Landed Size - 440x440.png, 186,625 B, a626b54972ed276b12c2f811fcd79947072352f7ba8d2f2a38a3ecd39eeb14e1 - equal
+  method: make_slot_hud_final.py, 8,665 B, cc9f9065e2ec0ed06d496fc1b2fdee0f3429211502985be3246c9aea3f713114 - equal
+  take1: slot.hud.final_t1.png, 48,588 B, 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71 - equal
+  take1_slot: slot.hud.slot.png, 50,656 B, afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76 - equal
+  evolved: card.frame.evolved.frame_t5.webp, 243,314 B, 12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06 - equal
+  card.frame.evolved.frame_t5.webp also read for 4d; ASK5 RECORD.md b5d7c4ad...6bf68 read for 4d's method.
+
+Numbers used (file 2's method, every distance doubled, nothing else changed):
+  inside = alpha > 20 (not a distance; unchanged); padded by 1 False px; scipy distance_transform_edt; sliced [1:-1, 1:-1].
+  rim band = inside & dist_edge <= 17.0 (was 8.5); rim_w = clip((17.0 - dist_edge) / 3.6, 0, 1) * inside (was / 1.8): full weight to 13.4 px, feather 13.4 to 17.0.
+  luma = 0.299 R + 0.587 G + 0.114 B; t = clip((luma - 8.0) / 190.0, 0, 1); stops t [0.0, 0.08, 0.2, 0.42, 0.62, 0.84, 1.0] -> RGB [[14, 8, 3], [78, 46, 11], [174, 114, 26], [232, 168, 44], [249, 193, 66], [253, 219, 128], [255, 243, 194]] (unchanged to the digit).
+  RGB out = round(src * (1 - rim_w) + gold * rim_w); alpha copied from file 1 at every pixel; saved PNG optimize=True.
+  Method check (MEASURED): the same code at 8.5 / 1.8 on file 5 rebuilds file 4 with 0 pixels different.
+
+Checks, on the saved file read back from disk (MEASURED):
+  4a: 440 x 440 px, RGBA, PNG: holds.
+  4b: alpha pixels that differ from file 1: 0 of 193,600: holds.
+  4c: rim band 28,167 px; RGB differs outside it at 0 px (holds) and inside it at 26,586 px (the rest map to the same values). 80 edge px of alpha 1-20 lie outside the band and are unchanged (Take 1: 32).
+  4d: rim median RGB over 3.0-12.4 px from the outer contour where file 1's luma > 50: (247, 190, 63) over 13,795 px. File 6's rail median, measured as file 3 says (top and bottom 55 px, x 500-1550, alpha >= 220, R > 120, G > 80, G-B > 30, R-G < 95): (249, 192, 65) over 17,661 px. Take 1: (246, 188, 62) STATED, and (246, 188, 62) MEASURED by me over 1.5-6.2 px.
+  4e: red px (hue >= 330 or <= 10 deg, saturation > 0.5, value > 0.35, alpha > 20): 0 (MEASURED). Seen at 100% and 200%: no red heart vial, no word, number or symbol.
+
+Against the piece of today (MEASURED): Take 2 halved to 220 x 220 by premultiplied Lanczos. R, G and B were multiplied by alpha/255 in float32, and each of R*a, G*a, B*a and A was resized by PIL Image.resize(LANCZOS) in mode 'F'. Each was divided back by the new alpha where it is over 0, then rounded and clipped to 0-255 (out/take2_halved_premult_lanczos_220.png). Compared with file 4. RGB difference per px is the mean of |dR|, |dG| and |dB|, taken where file 4's alpha > 20. The rim band is file 4's (file 5, alpha > 20, dist_edge <= 8.5).
+  inside the rim band (6,664 px): alpha mean 0.23, p95 2.0, worst 10.0; RGB mean 6.86, p95 24.67, worst 39.67 at x 183, y 213 (7.0 px from the outer contour).
+  outside the rim band (inside the slot) (41,556 px): alpha mean 0.0, p95 0.0, worst 0.0; RGB mean 0.22, p95 0.67, worst 2.33 at x 8, y 192 (9.0 px from the outer contour).
+  alpha over the whole picture: mean 0.03, p95 0.0, worst 10.0.
+  My figure differs from root's probe (10.2 mean, worst 71.5), so the measure is the likely cause. The rim band by other per-px measures (MEASURED): the largest channel |d| gives mean 12.16, p95 46.0, worst 72; Euclidean RGB gives mean 14.29, p95 52.5, worst 83.96; luma |d| gives mean 6.9, p95 28.44, worst 46.31. Root's worst of 71.5 is nearest my largest-channel worst of 72, but the means differ (10.2 against 12.16). UNKNOWN which measure and which halving root used.
+
+At the size it is laid, 250 x 250 (both by the same premultiplied Lanczos; out/take2_250_premult_lanczos.png, out/take1_250_premult_lanczos.png), MEASURED:
+  Rim width, as the rim weight map resized the same way and counted at >= 0.5 along the middle row and column: Take 2 left 8, right 8, top 8, bottom 8 px; Take 1 enlarged left 8, right 8, top 8, bottom 8 px.
+  Painted gold run, from the first px of alpha > 20 to the last px with R-B > 40 and luma > 60 within 20 px, middle row and column: Take 2 left 8, right 8, top 7, bottom 8 px; Take 1 enlarged left 8, right 8, top 7, bottom 8 px.
+  Inner edge, by eye at 200% and 600% (seen): Take 2 holds the crisper inner edge by a little. Its last gold px falls to the dark face in one step, (242,177,50) -> (98,65,16) -> (13,9,9), against Take 1 enlarged (225,167,50) -> (108,69,20) -> (16,11,8), which is softer and browner just inside (middle row, MEASURED values). The grain in the rim is finer in Take 2.
+
+View: Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Beside Take 1 - 1310x1000.png, 1310x1000 RGB PNG. Layout: two rows of the same four, left to right: Take 2 at 440, Take 2 at 250, Take 1 (file 4) enlarged to 250, Take 1 at 220; top row on rgb(24,20,18), bottom row on rgb(236,222,192); 30 px pad and gaps; each smaller piece centred on the 440 height; no words or numbers.
+
+Outputs (MEASURED):
+  Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png: 178,605 B, sha256 c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75
+  Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Beside Take 1 - 1310x1000.png: 651,750 B, sha256 594b37d25211074212a04b560bcb12d642c2a8bbf8cfcd98ae5ab3650d463341
+  make_slot_hud_final_take2.py: 9,986 B, sha256 240eae726d1ba673b81f8b49adc00c09de79a149c5ac405bee7dfbd20d052799
+  Kept beside them (not handed in): take2_halved_premult_lanczos_220.png, take2_250_premult_lanczos.png, take1_250_premult_lanczos.png, take2_summary.json.
+
+What in file 2's way did not carry to 440, in one line: its 220 x 220 assert, its paths, its ASK 3 cross-check file and its 73 px proof row are tied to 220 and were left out or replaced. The 4d measuring band (1.5-6.2) is a distance too and was doubled to 3.0-12.4 as root's order says. The alpha > 20 test is not doubled, so the soft edge outside the band is 80 px here against 32 at 220.
+Faults: none. 4a, 4b and 4c hold, so there was no second run. stamp.py not run.

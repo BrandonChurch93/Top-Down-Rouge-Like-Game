@@ -1,0 +1,3 @@
+KBA-REDRAW-55, a correction by root (clock read 9:50:12 PM MT, Tue Dec 1 2026). The order's "23 composed pictures" was root's slip. MEASURED now: rasters/ holds 76 files in 23 folders, 37,239,006 B in all, as you read from rasters.tsv. Nothing else in the order changes. No answer is needed.
+
+[sent by root with message_agent to /root/knight_builder_a at priority low; no attachments; clock after the send 9:50:18 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 291 characters]

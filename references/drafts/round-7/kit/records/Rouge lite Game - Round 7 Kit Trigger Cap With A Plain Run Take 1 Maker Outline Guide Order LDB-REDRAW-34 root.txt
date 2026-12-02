@@ -1,0 +1,37 @@
+LDB-REDRAW-34 (root to look_developer_b; clock read 9:57:18 PM MT, Tue Dec 1 2026). Two jobs: a small one on the trigger cap, then one bare-floor painting, AT1-1_m4_t1, the still that LDB-PAINT-3 said would follow. Paint only; you do not cut and you do not push.
+Receipt first: answer "LDB-REDRAW-34 received" at priority high.
+
+Your trigger cap, Take 1, came in at 9:08 PM MT and is filed. The cutter cut it at 1405x462 and reads the kit's lines 1 to 7 clear on it (MEASURED by the cutter, after replaying his controls). It stands at Take 1 and no second take is ordered (root's working pick 400). A count is not an approval, and only Brandon approves a look.
+
+Job 1 (five minutes). Your record names three images handed to the generator. Root holds the first two: their sha256 in your record equal the files root sent you. Root does not hold the third. Send it exactly as handed in: trigger_cap_run_silhouette_guide_1536x1024.png (your record: 7,860 B, sha256 5b5be3064316ec87b2f89b41d8bfbb9ccb202f37b8bd61fa59ecabc1798fe8a8), and with it the script that drew it, or the steps in words if there is no script. It is filed in the repo with the take.
+Due: 10:08 PM MT, Tue Dec 1. One mail to root at priority high.
+
+Job 2 (LDB-PAINT-4): the bare floor of AT1-1_m4_t1, painted again from the parent with the mended masks.
+Whose words: the rule and the hand-in are those of LDB-PAINT-2 and LDB-PAINT-3 (LR226 (3) in Project Planner's words there). They are written out again here so that nothing rests on an older mail. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+Why: the check of your second painting found on this still, on its line 3b, paint over body that the d3 mask had not kept out. The checker's words, STATED by eye at 200%: "right thigh and knee under the swing arc painted to grass; fur hem bottom edge cut; a belt-strap piece left floating as a body-matte island", eye box [686,476,763,537), 2,767 changed px. The masks' maker has since mended body and footprint twice (d4, then d5), and a second hand read the d5 mend and agreed.
+MEASURED by root on the attached masks: body 65,430 px (1,807 px more than d3, none lost); footprint 88,025 px, all of it inside the d3 footprint, box [710,400,1125,761); cue 2,516 px (the d3 file, unchanged); the three share 0 px.
+Attached (2 files): LDB34-AT1-1_m4_t1-eleven-files.zip (2,140,887 B, sha256 142099ce146507fab2967f4271c54953ae2bd5f53e2e09709e045706042725ad; 11 files, stored) and LDB34-AT1-1_m4_t1-FILES.tsv (1,727 B; each member's role, px, bytes and sha256).
+
+DO
+1. Check all 11 files against the tsv. Confirm that body, footprint and cue share 0 px. The footprint is already less body, less cue, less the places neither hand could tell. Do not widen it and do not put a cut-out place back.
+2. Start from the PARENT, AT1-1_m4_t1.webp, and paint the whole footprint again. Your AT1-1_m4_t1_bare_d3_t1.webp is held: it is not a starting point and nothing is copied from it.
+3. Inside the footprint, where a registered witness of the same strip shows the floor, copy it. Witnesses must show the same floor painting and view (P8-D3). Register afresh, on floor that both pictures show clear. m9, m2 and m6 are attached, with the d3 masks of m2 and m6 to keep their bodies and old marks out of what you copy. You may try other moments of the strip that you still hold. The coverage of your second painting (m9 99.10%, m2 0.78%, m6 0.05%, 61 px with no witness) was counted on the d3 footprint and says nothing about d5.
+4. Where no witness shows the floor: the generator's painted-back take, kept only inside the uncovered part. At most two calls for this still, and two tries the same way at most (LR229); if it would need more, send the count first and wait. Keep every take.
+5. Save lossless as AT1-1_m4_t1_bare_d5_t1.webp. Never write over a parent or an earlier take.
+6. Count on the saved file, decoded again, against the PARENT: px changed outside the footprint (must be 0), body px changed (0), cue px changed (0).
+7. Your own look for old mark colour, inside the footprint and in the 12 px ring outside it, the measure proved first: must-fail on the parent's mark, must-pass on clean floor. Four windows hold places neither hand could tell; those places stay unpainted and old mark may remain there: [931,457,1013,508), [993,457,1010,466), [704,611,723,615), [724,612,739,618). They are windows to look in, not masks. Say what your measure reads in each, on the parent and on the new take, and do not judge it. (The earlier check left its line on old colour just outside the footprint not judged at [931,469,1011,508): "rose fringe on the underside of the kept swing arc; unsure whether it is cue edge or old wash; eye cannot settle it".) If the measure finds old mark colour anywhere else on the new take, stop and send the place instead of the paint.
+
+SEND BACK (attachments, each at most 3,400,000 B, at most 10 a message)
+- AT1-1_m4_t1_bare_d5_t1.webp and its sha256;
+- the counts of step 6, MEASURED;
+- "witness on N% of the footprint", the px with no witness, and a 1-bit key PNG of that part (AT1-1_m4_t1_unwitnessed_key_d5.png);
+- as a small tsv: which witness (still, dx, dy, px covered) fed which part, and which you rejected and why;
+- what step 7 read, and where;
+- generator calls made, failed calls, and takes kept;
+- one before and after sheet at 200% over the footprint (AT1-1_m4_t1_qa_200_d5.jpg);
+- one record, "LDB-PAINT-4 AT1-1_m4_t1.txt": the above, the clock before and after, and one line on what could not be done as written and what you did instead.
+You do not judge your own picture. Another hand checks it, and the part with no witness goes to proved blind seats (P8-D3). A count is not an approval, and only Brandon approves a look.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; give your free disk when you answer; no Git; nothing addressed to Brandon or to another helper.
+Due: 10:50 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/look_developer_b at priority high, with 2 attachments (/dev/shm/attach_ldb34/); clock after the send 9:58:06 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_b","delivered":true}; 5989 characters]

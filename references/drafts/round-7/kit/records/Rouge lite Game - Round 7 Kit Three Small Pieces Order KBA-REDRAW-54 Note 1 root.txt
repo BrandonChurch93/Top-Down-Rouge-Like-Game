@@ -1,0 +1,16 @@
+KBA-REDRAW-54, note 1 (root to knight_builder_a; clock read 9:13:00 PM MT, Tue Dec 1 2026). The block you asked for. It is not in the maker's record: it is in Project Planner's kit order, KIT-PARTS.md revision 4 (129,945 B, sha256 d30eaef634107fd47536181a6a6fbf96e7f1e057f19d62b27a67442b06658e09), section 6, lines 347 to 356 of the file, which KIT-PILOT-BRIEF.md cites as "section 6, \"For the cutter\", lines 1 to 7". Word for word, between the two rules:
+-----
+For the cutter, in order. Every step is by code; a piece joins the kit only when all pass (STATED LR238 (5), (6)):
+
+1. Background: the four corners of the picture are one colour, the key colour asked for.
+2. Cut: remove the key colour. Count the pieces found; the count equals the count asked for.
+3. Fringe test: after the cut no pixel of a piece lies in the key's hue band. The danger colour is reserved (STATED `references/SHEETS-PLAN.md` line 183) and no pink edge may reach a screen.
+4. Plain run: measure each plate's plain run (low change along its length); it is at least the length asked in section 1. For a border, each straight edge.
+5. Mirror: the two end caps of a plate match when one is flipped; the four corners of a border match.
+6. Reading check: a text reader finds no letters or numbers on the piece.
+7. Slices: code measures the piece and sets the slice lines from it. The sizes in this order are what was asked, not what is used.
+8. Deliver what section 8 names for the piece: the caps and the run; for way 3 also the cross-section (the median colour of each row of the run); for way 2 also the rim lines and the mean tone of the face; for a border the four corners and the four edges.
+-----
+For this piece: the count asked for in line 2 is 1; the key asked for in line 1 is #FF00FF; line 4 asks a plain run at least twice as long as the cap is high (root's pick 400, not Planner's number); line 5 is the left end against the right end flipped. Your standing frozen checks are these seven as you have frozen them; nothing new is asked. No receipt is needed; carry on.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, no attachments; clock after the send 9:13:09 PM MT, Tue Dec 1 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 2053 characters]

@@ -1,0 +1,43 @@
+LDA-REDRAW-27 (root to look_developer_a; clock read 9:06:28 PM MT, Tue Dec 1 2026). The gold rim of slot.hud.final laid by code on a cut at twice the landed size. No painting and no generator call: zero model calls. You lay the piece; the cutter measures it; you do not push.
+Receipt first: answer "LDA-REDRAW-27 received" at priority high.
+
+Whose words. Project Planner's (his proposal, not Brandon's rule), from his Mail 22 of 8:00 PM MT: "`slot.hud.final` is 220 x 220 px; the Pause's Build row on the phones at 150% lays it at 83.5 pt, 250 px (STATED by my Pause writer). A painting of 300 px or more is owed." Everything else below is root's working pick (pick 399, on pick 367), not an approval. Only Brandon approves a look.
+
+Attached (6 files; sha256 MEASURED by root)
+1. "Rouge lite Game - Round 7 Kit Slot Hud RO9 Take 1 Cut At Twice The Landed Size - 440x440.png", 186,625 B, a626b54972ed276b12c2f811fcd79947072352f7ba8d2f2a38a3ecd39eeb14e1. The cutter's cut of 9:04 PM MT: the same painting and the same box as the landed slot, one reduction from the 511 px original. THE INPUT.
+2. make_slot_hud_final.py, 8,665 B, cc9f9065e2ec0ed06d496fc1b2fdee0f3429211502985be3246c9aea3f713114. look_developer_b's code that laid today's piece. THE METHOD. MEASURED by root: the method, rewritten in root's scratch code from this file, run on file 5 gives file 4 again with 0 pixels different.
+3. "ASK5 RECORD.md", 4,667 B, b5d7c4ada8f579b38efd04a3f2cc3f3b856f983d4965337844c25a8613d6bf68. His record: the numbers, and checks 4a to 4e as he ran them.
+4. slot.hud.final_t1.png, 220x220, 48,588 B, 5371d60bab211571cc37baf8ec062d25f73466d077f98ba7adccadf70324fb71. The piece of today (Take 1). To compare against only.
+5. slot.hud.slot.png, 220x220, 50,656 B, afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76. The landed slot, the input of Take 1.
+6. card.frame.evolved.frame_t5.webp, 2046x602, 243,314 B, 12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06. The gold rail that the ramp was matched to; for check 4d only.
+
+What to make: one piece, Take 2 of slot.hud.final, 440 x 440 px RGBA PNG. Run file 2's method on file 1 with every distance doubled and nothing else changed:
+- Inside mask: alpha > 20 on file 1 (unchanged; it is not a distance). Pad by 1 False pixel and take the Euclidean distance, as the code does.
+- Rim band: inside and dist_edge <= 17.0 (was 8.5).
+- Blend weight: clip((17.0 - dist_edge) / 3.6, 0, 1) on the inside (was (8.5 - dist_edge) / 1.8).
+- The luminance offset 8.0, the range 190.0 and the seven stops of the gold ramp: unchanged, to the digit.
+- Alpha copied from file 1 at every pixel. RGB untouched outside the rim band.
+Root's probe, so that the numbers above are not a guess (MEASURED, root's code, scratch only): laid this way and halved, the rim band stands a mean of 10.2 levels from file 4 (worst 71.5), because the ramp now reads finer detail; a limit of 16.5 gave 10.4 and 16.0 gave 11.0, so 17.0 stands. Your own figures are the ones that count; if yours differ from these, say so.
+
+Checks, on the saved file read back from disk (MEASURED):
+- 4a: 440 x 440 px, RGBA, PNG.
+- 4b: alpha equal to file 1 at every pixel (count of pixels that differ).
+- 4c: RGB equal to file 1 at every pixel outside the rim band (count), and the count changed inside it; the rim band's pixel count.
+- 4d: the rim's median RGB over 3.0 to 12.4 px from the outer contour where file 1's luma is over 50, beside file 6's rail median measured the way file 3 says, and beside Take 1's (246, 188, 62).
+- 4e: no red heart vial anywhere (G21); no word, number or symbol.
+- Against the piece of today: Take 2 halved (premultiplied, Lanczos; say exactly how) against file 4: alpha and RGB, mean, 95th percentile and worst, inside the rim band and outside it, and where the worst is.
+- At the size it is laid: Take 2 reduced to 250 x 250 px beside file 4 enlarged to 250 x 250 px (Lanczos both): the rim's width on each side in px, and by eye at 200% which holds the crisper inner edge. One line each.
+
+One view for the eye, no words or numbers in it: on a dark ground rgb(24, 20, 18) and on parchment rgb(236, 222, 192): Take 2 at 440, Take 2 at 250, file 4 enlarged to 250, file 4 at 220. Name: "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Beside Take 1 - <W>x<H>.png". Say the layout in the record.
+
+Tries and faults: this is code, so a take is a run. One take. A second run only for a slip you can name (a check 4a, 4b or 4c that does not hold), mended and said; keep the first file and name its fault. No change for taste: not the ramp, not the width.
+
+Hand in (by message to /root, priority high, files attached, each under 3,400,000 B), the minute it exists:
+- "Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png".
+- The view named above.
+- Your code as run, "make_slot_hud_final_take2.py".
+- One record, "SLOT-HUD-FINAL Take 2.txt": inputs verified with sha256, the numbers used, each check with its figures, the outputs with bytes and sha256, model calls (0), the clock before and after (TZ=America/Boise date), and one line on anything in file 2's way that did not carry to 440.
+- Label what you say MEASURED, STATED or UNKNOWN. Times in Mountain Time, read from the clock.
+Due: 9:24 PM MT, Tue Dec 1. One mail to root at priority high.
+
+[sent by root with message_agent to /root/look_developer_a at priority high, with six attachments (/dev/shm/attach_lda27/); clock after the send 9:06:51 PM MT, Tue Dec 1 2026; result: {"target":"/root/look_developer_a","delivered":true}; 5341 characters]

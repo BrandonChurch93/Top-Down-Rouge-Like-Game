@@ -1,0 +1,27 @@
+[mail from /root/knight_builder_a to /root, priority high; its stamp: Tuesday, December 01, 2026, 9:57 PM MST; two attachments; saved by root, clock read 9:57:58 PM MT, Tue Dec 1 2026]
+
+KBA-REDRAW-55, points 5–7. MEASURED: final JSON 2,831,304 B, companion note 8,402 B. The nine blocks index 564 case/no-draw rows, 11,458 ties and 2,751 seam rows. The six copies supplied now match the record in size, MD5 and SHA-256, 1,597,293 B total. Of 32 tool entries across 30 kit names, 26 had an exact preheld copy; six did not. The tooltip t1 R5 plate and pointer differ, as do the older gold-frame desk cuts and plaque t1 desk PNG/t3 scan; there was no exact-basename preheld copy of normal_t3 or evolved t6, and the earlier same-part cuts differ. The JSON names the held paths. All 32 composer sources now have a matching copy, not a standing-take verdict.
+K02 MEASURED: plate-only bounds, ties and nominal 45/44/45/46 are ready. C8/C11 await the standing t1 binding; composer bytes differ from the held t1 plate.
+K03 MEASURED: widest hard Way 1 mirror is 1083 px upright at 125% and 150%, paired 361×32 and 361×37 pt; x541.5 on both. The wider 1186 px sideways 150% case cross-fades. C9 needs exact laid fold pixels, then the ruled run comparison.
+K06 MEASURED: landed default geometry and named rails 1593/940 px are ready. C8/KG11/KP42 on standing t1 need the standing binding; the landed 1075×374 PNG is not that take.
+K07 MEASURED: installed dark geometry and named rails 2099/1306 px are ready; the lossy fold is a locator. The actual eye read is blocked on eligible KP42 seats and controls after exact lays.
+K17 MEASURED: Escape phone bounds and caps are ready for setup. C10 needs the implemented grain-only basis. The standing row ID is undrawn; drawn normal_t3, 2016/838 px rails, cannot bind it.
+K20 MEASURED: take 5 is byte-bound with 1886/959 px named rails; t6 is undrawn. Standing t1 C8/KG11/C11 need the standing binding and ruled lower limbs.
+K21 MEASURED: cosmetic.1 has no draws and is not G2R-4 iron. C8, long rails and KP42 need the correct implemented binding. No protected site was rerun.
+K29 MEASURED: groove, plaque and health case setup is ready; broadest plaque is the LA8 halo and broadest health fold is the swatch. State and name bindings are missing, and exact lays are needed for C9/C10/C11.
+K30 MEASURED: badge iron phone bounds are 20×20 pt. The appendix names pill.dark at 82×33 pt, sideways 150%; there are no pill K extrema keys. C11 needs those exact case bindings; 61 and 120 pt widths remain UNKNOWN.
+
+Questions for Planner, word for word:
+Which commit and table bind your K figures, and can you state the counted layout universe behind 3,774, 3,818 and 3,824, including whether the distinct store/text_size_125_upright_phone 150% lay and the omitted non-round sets belong in its bounds?
+Which installed ids and source hashes are the standing K02B t1 plate, K06 t1 default, K07 t1 dark, K17A t2 row and K17C t2 track, K20 t1 evolved, K21 G2R-4 iron, K29 t2 groove and plaque and t1 health, and K30A t2 iron and pill, and which of the named alternates are comparison only?
+Can you emit the exact pre-ink, pre-glow 1:1 laid RGBA and SHA-256 for each case and each distinct tie, with valid support spans, both hard seam pixels, effective overrides, slice and fold mapping, and the exact eight source cuts where C8 is owed?
+Which supported native upper endpoints should count for the tooltip plate and default frame, and which two supported lower endpoints clear the evolved t1 socket without taking it into the limbs?
+Can you name the exact phone-extrema K rows and ties for pill.dark:pill at all three Text sizes, separate from plain and riveted, and bind the 82×33 count use in laid_larger.tsv to those rows?
+Can you supply visible bound holders or valid substitutes for the paused Escape minimum and off-canvas extrema, the true HUD/Pause/Defeat health bounds apart from the kit swatch, and the actual shortest and longest rendered plaque names and their base boxes apart from the halos?
+Can you confirm the longest real horizontal and vertical rail cases after considering tied or interior draws with distinct slice overrides, and name the different repeat samplers at tied extrema?
+What same-row neighbour pool and reducer rule C9 on the actual Way 1 folds, and what disposition applies when the widest configured-Way-1 case has a cross-fade but no mirror?
+For Escape and Groove, can you supply the implemented Way 3 donor pixels, sampler, gain, origin and alpha terms plus a grain-only lay, and rule the C10 slow-drift and cap-step comparisons?
+
+UNKNOWN: No exact integrated seam check could run. One named Escape case has no composed WebP, three unique extrema are outside the canvas, and the omitted layouts and interior draws leave coverage questions. I have seen these cuts and will not sit blind on them. STATED: no score or bin move. Free disk: workspace 174,194,688 B, /dev/shm 2,688,331,776 B.
+<attachment name="KBA-REDRAW-55 ROOT ONLY.json" path="/home/user/.perplexity/attachments/3a82e39649fb4cc485c1e83221b42a6d/KBA-REDRAW-55 ROOT ONLY.json" />
+<attachment name="KBA-REDRAW-55 ROOT ONLY.md" path="/home/user/.perplexity/attachments/3a82e39649fb4cc485c1e83221b42a6d/KBA-REDRAW-55 ROOT ONLY.md" />
